@@ -5,9 +5,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+use ZenBoards\Utils\Helper;
+
 class CreateCardsTable {
 	public static function up( $prefix, $charset_collate ) {
-		$table_name = $prefix . ZENBOARDS_PLUGIN_SLUG . '_cards';
+        $table_name = $prefix . Helper::BOARD_CARD_TABLE_NAME;
 		$sql        = "CREATE TABLE IF NOT EXISTS $table_name (
             id INT AUTO_INCREMENT PRIMARY KEY,
             board_id INT,
