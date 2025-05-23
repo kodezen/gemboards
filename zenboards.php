@@ -1,0 +1,115 @@
+<?php
+/*
+ * Plugin Name:		ZenBoards
+ * Plugin URI:		http://zenboardslms.net
+ * Description:		Project management software
+ * Version:			2.9.0
+ * Author:			Kodezen Limited
+ * Author URI:		http://zenboardslms.net
+ * License:			GPL-3.0+
+ * License URI:		http://www.gnu.org/licenses/gpl-3.0.txt
+ * Text Domain:		zenboards
+ * Domain Path:		/languages/
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+final class ZenBoards {
+
+	private function __construct() {
+		$this->define_constants();
+		$this->load_dependency();
+		register_activation_hook( __FILE__, [ $this, 'activate' ] );
+		register_deactivation_hook( __FILE__, [ $this, 'deactivate' ] );
+		add_action( 'activated_plugin', array( $this, 'activated_redirect' ), 10, 2 );
+		add_action( 'plugins_loaded', [ $this, 'on_plugins_loaded' ] );
+		add_action( 'zenboards_loaded', [ $this, 'init_plugin' ] );
+
+	}
+
+	public static function init() {
+		static $instance = false;
+
+		if ( ! $instance ) {
+			$instance = new self();
+		}
+
+		return $instance;
+	}
+	public function define_constants() {
+		/**
+		 * Defines CONSTANTS for Whole plugins.
+		 */
+		define( 'ZENBOARDS_VERSION', '2.9.0' );
+		define( 'ZENBOARDS_DB_VERSION', '1.1' );
+		define( 'ZENBOARDS_SETTINGS_NAME', 'zenboards_settings' );
+		define( 'ZENBOARDS_PLUGIN_FILE', __FILE__ );
+		define( 'ZENBOARDS_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );
+		define( 'ZENBOARDS_PLUGIN_SLUG', 'zenboards' );
+		define( 'ZENBOARDS_PLUGIN_ROOT_URI', plugins_url( '/', __FILE__ ) );
+		define( 'ZENBOARDS_ROOT_DIR_PATH', plugin_dir_path( __FILE__ ) );
+		define( 'ZENBOARDS_INCLUDES_DIR_PATH', ZENBOARDS_ROOT_DIR_PATH . 'includes/' );
+		define( 'ZENBOARDS_ASSETS_DIR_PATH', ZENBOARDS_ROOT_DIR_PATH . 'assets/' );
+		define( 'ZENBOARDS_ADDONS_DIR_PATH', ZENBOARDS_ROOT_DIR_PATH . 'addons/' );
+		define( 'ZENBOARDS_ASSETS_URI', ZENBOARDS_PLUGIN_ROOT_URI . 'assets/' );
+		define( 'ZENBOARDS_TEMPLATE_DEBUG_MODE', false );
+	}
+
+	/**
+	 * When WP has loaded all plugins, trigger the `zenboards_loaded` hook.
+	 *
+	 * This ensures `zenboards_loaded` is called only after all other plugins
+	 * are loaded, to avoid issues caused by plugin directory naming changing
+	 *
+	 * @since 1.0.0
+	 */
+	public function on_plugins_loaded() {
+		do_action( 'zenboards_loaded' );
+	}
+
+	/**
+	 * Initialize the plugin
+	 *
+	 * @return void
+	 */
+	public function init_plugin() {
+		// Init action.
+		do_action( 'zenboards_before_init' );
+		
+		$this->dispatch_hooks();
+		// Init action.
+		do_action( 'zenboards_init' );
+	}
+
+	public function dispatch_hooks() {
+
+	}
+
+
+	public function load_dependency() {
+		require_once ZENBOARDS_INCLUDES_DIR_PATH . 'autoload.php';
+	}
+
+	public function activate() {
+		
+	}
+
+	public function deactivate() {
+
+	}
+
+}
+
+/**
+ * Initializes the main plugin
+ *
+ * @return \ZenBoards
+ */
+function zenboards_start() {
+	return ZenBoards::init();
+}
+
+// Plugin Start
+zenboards_start();

@@ -1,5 +1,5 @@
 <?php
-namespace ZenBoard;
+namespace ZenBoards;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
@@ -22,7 +22,7 @@ class Autoload {
 	 * @var array
 	 */
 	private $autoload_directories = array(
-		'ZenBoard' => ZENBOARD_ROOT_DIR_PATH . 'includes/',
+		'ZenBoards' => ZENBOARDS_ROOT_DIR_PATH . 'includes/',
 	);
 
 	/**
