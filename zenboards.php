@@ -23,7 +23,6 @@ final class ZenBoards {
 		$this->load_dependency();
 		register_activation_hook( __FILE__, [ $this, 'activate' ] );
 		register_deactivation_hook( __FILE__, [ $this, 'deactivate' ] );
-		add_action( 'activated_plugin', array( $this, 'activated_redirect' ), 10, 2 );
 		add_action( 'plugins_loaded', [ $this, 'on_plugins_loaded' ] );
 		add_action( 'zenboards_loaded', [ $this, 'init_plugin' ] );
 
