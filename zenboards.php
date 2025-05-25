@@ -41,8 +41,8 @@ final class ZenBoards {
 		/**
 		 * Defines CONSTANTS for Whole plugins.
 		 */
-		define( 'ZENBOARDS_VERSION', '2.9.0' );
-		define( 'ZENBOARDS_DB_VERSION', '1.1' );
+		define( 'ZENBOARDS_VERSION', '0.0.1' );
+		define( 'ZENBOARDS_DB_VERSION', '0.0.1' );
 		define( 'ZENBOARDS_SETTINGS_NAME', 'zenboards_settings' );
 		define( 'ZENBOARDS_PLUGIN_FILE', __FILE__ );
 		define( 'ZENBOARDS_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );
@@ -50,6 +50,7 @@ final class ZenBoards {
 		define( 'ZENBOARDS_PLUGIN_ROOT_URI', plugins_url( '/', __FILE__ ) );
 		define( 'ZENBOARDS_ROOT_DIR_PATH', plugin_dir_path( __FILE__ ) );
 		define( 'ZENBOARDS_INCLUDES_DIR_PATH', ZENBOARDS_ROOT_DIR_PATH . 'includes/' );
+		define( 'ZENBOARDS_TEMPLATES_DIR_PATH', ZENBOARDS_ROOT_DIR_PATH . 'templates/' );
 		define( 'ZENBOARDS_ASSETS_DIR_PATH', ZENBOARDS_ROOT_DIR_PATH . 'assets/' );
 		define( 'ZENBOARDS_ADDONS_DIR_PATH', ZENBOARDS_ROOT_DIR_PATH . 'addons/' );
 		define( 'ZENBOARDS_ASSETS_URI', ZENBOARDS_PLUGIN_ROOT_URI . 'assets/' );
@@ -83,7 +84,9 @@ final class ZenBoards {
 	}
 
 	public function dispatch_hooks() {
-
+		ZenBoards\RewriteRules::init();
+		ZenBoards\Frontend::init();
+		ZenBoards\Assets::init();
 	}
 
 
