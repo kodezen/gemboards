@@ -13,11 +13,9 @@ class Template {
 
     public function template_include($template){
         $page = get_query_var('zenboards_app_route');
-
         if ($page === 'workspace') {
             return ZENBOARDS_TEMPLATES_DIR_PATH . 'app.php';
         }
-
         return $template;
     }
 }
