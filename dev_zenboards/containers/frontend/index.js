@@ -1,10 +1,24 @@
 import { Button } from '@chakra-ui/react';
-import React from 'react';
+import ZbDrawer from '@ZComponents/Drawer';
+import React, { useState } from 'react';
+
 
 const Frontend = () => {
+    // const [isOpen, setIsOpen] = useState(false)
+
     return (
         <div>
-            Frontend
+            {/* <Button onClick={() => setIsOpen(true)} variant="outline" size="sm">
+                Open Drawer
+            </Button>
+
+            <ZbDrawer
+                isOpen={isOpen}
+                onClose={(open) => setIsOpen(open)}
+                title="My Reusable Drawer"
+            >
+             
+            </ZbDrawer> */}
         </div>
     );
 };
