@@ -1,14 +1,16 @@
-import { Button } from '@chakra-ui/react';
+import { Button, Input, Stack } from '@chakra-ui/react';
 import ZbDrawer from '@ZComponents/Drawer';
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 
 
 const Frontend = () => {
-    const [isOpen, setIsOpen] = useState(false)
+    const [isOpen, setIsOpen] = useState(false);
+    const emailRef = useRef(null);
 
     return (
         <div>
-            <Button  onClick={() => setIsOpen(true)} variant="outline" size="sm">
+            {/* Demo test */}
+            <Button onClick={() => setIsOpen(true)} variant="outline" size="sm">
                 Open Drawer
             </Button>
 
@@ -16,6 +18,8 @@ const Frontend = () => {
                 isOpen={isOpen}
                 onClose={(open) => setIsOpen(open)}
                 title="My Reusable Drawer"
+                placement='end'
+                initialFocusEl={() => emailRef.current}
                 footerButtons={
                     <>
                         <Button variant="outline" onClick={() => setIsOpen(false)}>
@@ -27,7 +31,10 @@ const Frontend = () => {
                     </>
                 }
             >
-                <p>Here is My reusable components function </p>
+                <Stack spacing={4}>
+                    <Input placeholder="Name" />
+                    <Input ref={emailRef} placeholder="Email (will be focused)" />
+                </Stack>
             </ZbDrawer>
         </div>
     );

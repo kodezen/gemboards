@@ -11,13 +11,21 @@ const ZbDrawer = ({
   title = "Drawer Title",
   children,
   size = "xs",
+  placement = "end",
+  initialFocusEl = null,
   footerButtons = null,
 }) => {
   const recipe = useRecipe({ key: "defaultBorderStyle" });
   const styles = recipe();
 
   return (
-    <Drawer.Root open={isOpen} onOpenChange={(e) => onClose(e.open)} size={size}>
+    <Drawer.Root
+      open={isOpen}
+      onOpenChange={(e) => onClose(e.open)}
+      size={size}
+      placement={placement}
+      initialFocusEl={initialFocusEl}
+    >
       <Portal>
         <Drawer.Backdrop />
         <Drawer.Positioner>
