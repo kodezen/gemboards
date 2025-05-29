@@ -10,14 +10,14 @@ const ZbDrawer = ({
   onClose,
   title = "Drawer Title",
   children,
+  size = "xs",
   footerButtons = null,
 }) => {
-    const recipe = useRecipe({ key: "defaultBorderStyle" });
-    const styles = recipe();
-    console.log( {styles} );
+  const recipe = useRecipe({ key: "defaultBorderStyle" });
+  const styles = recipe();
 
   return (
-    <Drawer.Root open={isOpen} onOpenChange={(e) => onClose(e.open)}>
+    <Drawer.Root open={isOpen} onOpenChange={(e) => onClose(e.open)} size={size}>
       <Portal>
         <Drawer.Backdrop />
         <Drawer.Positioner>
