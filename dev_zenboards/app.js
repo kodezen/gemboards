@@ -4,8 +4,8 @@ import { createRoot } from 'react-dom/client';
 import { HashRouter } from 'react-router-dom';
 import { ChakraProvider} from '@chakra-ui/react';
 import Frontend from '@ZContainers/frontend';
-import { theme } from './utils/helper';
 import './app.scss';
+import { theme } from '@ZUtils/theme';
 
 
 

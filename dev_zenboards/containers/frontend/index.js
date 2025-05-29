@@ -4,11 +4,11 @@ import React, { useState } from 'react';
 
 
 const Frontend = () => {
-    // const [isOpen, setIsOpen] = useState(false)
+    const [isOpen, setIsOpen] = useState(false)
 
     return (
         <div>
-            {/* <Button onClick={() => setIsOpen(true)} variant="outline" size="sm">
+            <Button  onClick={() => setIsOpen(true)} variant="outline" size="sm">
                 Open Drawer
             </Button>
 
@@ -16,9 +16,19 @@ const Frontend = () => {
                 isOpen={isOpen}
                 onClose={(open) => setIsOpen(open)}
                 title="My Reusable Drawer"
+                footerButtons={
+                    <>
+                        <Button variant="outline" onClick={() => setIsOpen(false)}>
+                            Cancel
+                        </Button>
+                        <Button colorScheme="blue" ml={3} onClick={() => alert("Submitted!")}>
+                            Submit
+                        </Button>
+                    </>
+                }
             >
-             
-            </ZbDrawer> */}
+                <p>Here is My reusable components function </p>
+            </ZbDrawer>
         </div>
     );
 };
