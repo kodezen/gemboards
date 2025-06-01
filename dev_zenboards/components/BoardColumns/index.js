@@ -69,7 +69,7 @@ const BoardColumns = ({
                 {cards.length > 0 && cards.map((card, index) => (
                     <ColumnCard key={index}
                         title={card.title}
-                        date={card.date}
+                        date_time={card.date_time}
                         assignee={card.assignee}  
                     />
                 ))}

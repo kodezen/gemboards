@@ -6,42 +6,57 @@ import './styles.scss';
 
 const BoardsColumns = [
     {
-        title: __("To Do", "zenboards"),
-        cards: [
-            {
-                title: __("Task 1", "zenboards"),
-                date: __("01/01/2021", "zenboards"),
-                assignee: __("John Doe", "zenboards"),
-            },
-            {
-                title: __("Task 2", "zenboards"),
-                date: __("01/01/2021", "zenboards"),
-                assignee: __("John Doe", "zenboards"),
-            },
-            {
-                title: __("Task 3", "zenboards"),
-                date: __("01/01/2021", "zenboards"),
-                assignee: __("John Doe", "zenboards"),
-            }
-        ]
+      title: __("To Do", "zenboards"),
+      cards: [
+        {
+          title: __("Task 1", "zenboards"),
+          date_time: {
+            startDate: "2021-01-01",
+            endDate: "2021-01-05",
+            time: "23:40",
+          },
+          assignee: __("John Doe", "zenboards"),
+        },
+        {
+          title: __("Task 2", "zenboards"),
+          date_time: {
+            startDate: "2021-01-03",
+            endDate: "2021-01-07",
+            time: "16:20",
+          },
+          assignee: __("John Doe", "zenboards"),
+        },
+        {
+          title: __("Task 3", "zenboards"),
+          date_time: {
+            startDate: "2021-01-02",
+            endDate: "2021-01-08",
+            time: "22:40",
+          },
+          assignee: __("John Doe", "zenboards"),
+        },
+      ],
     },
     {
-        title: __("In Progress", "zenboards"),
-        cards: [
-            {
-                title: __("Task 1", "zenboards"),
-                date: __("01/01/2021", "zenboards"),
-                assignee: __("John Doe", "zenboards"),
-            },
-        ]
+      title: __("In Progress", "zenboards"),
+      cards: [
+        {
+          title: __("Task 1", "zenboards"),
+          date_time: {
+            startDate: "2021-01-04",
+            endDate: "2021-01-10",
+            time: "16:55",
+          },
+          assignee: __("John Doe", "zenboards"),
+        },
+      ],
     },
     {
-        title: __("Done", "zenboards"),
-        cards: [
-
-        ]
-    }
-]
+      title: __("Done", "zenboards"),
+      cards: [],
+    },
+  ];
+  
 const BoardPage = () => {
     const [isLoading, setIsLoading] = useState(false);
 
@@ -58,6 +73,7 @@ const BoardPage = () => {
             {BoardsColumns.map((column, index) => (
                 <BoardColumns key={index} title={column.title} cards={column.cards} />
             ))}
+
             <Box
                 cursor="pointer"
                 display="flex"

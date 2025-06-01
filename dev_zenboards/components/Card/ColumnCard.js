@@ -2,10 +2,11 @@ import React from 'react';
 import { __ } from '@wordpress/i18n';
 import { Box, Text } from '@chakra-ui/react';
 import { Avatar, AvatarGroup } from "@chakra-ui/react"
+import { formatCardDate } from '@ZUtils/helper';
 
 const ColumnCard = ({
     title = __('New Card', 'zenboards'),
-    date = __('01/01/2021', 'zenboards'),
+    date_time = __('01/01/2021', 'zenboards'),
     assignee = __('John Doe', 'zenboards'),
 }) => {
     return (
@@ -44,7 +45,7 @@ const ColumnCard = ({
                     fontWeight="500"
                     color="#758191"
                 >
-                    {date}
+                    {formatCardDate(date_time.startDate, date_time.endDate, date_time.time)}
                 </Text>
             </Box>
         </Box>
