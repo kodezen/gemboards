@@ -1,4 +1,5 @@
 import AvatarGroupList from '@ZComponents/AvatarGroup';
+import ZbSidebar from '@ZComponents/Sidebar';
 import React from 'react';
 
 const avatars = [
@@ -22,8 +23,7 @@ const avatars = [
 const Frontend = () => {
     return (
        <div>
-      <h2>Avatar List</h2>
-      <AvatarGroupList avatars={avatars} maxDisplay={2} />
+      <ZbSidebar></ZbSidebar>
     </div>
     );
 };
