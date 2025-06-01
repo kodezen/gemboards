@@ -1,30 +1,42 @@
-import AvatarGroupList from '@ZComponents/AvatarGroup';
-import ZbSidebar from '@ZComponents/Sidebar';
-import React from 'react';
+import { Button, Input, Stack } from '@chakra-ui/react';
+import ZbDrawer from '@ZComponents/Drawer';
+import React, { useRef, useState } from 'react';
 
-const avatars = [
-  {
-    name: "Uchiha Sasuke",
-    src: "https://cdn.myanimelist.net/r/84x124/images/characters/9/131317.webp?s=d4b03c7291407bde303bc0758047f6bd",
-  },
-  {
-    name: "Baki Ani",
-    src: "https://cdn.myanimelist.net/r/84x124/images/characters/7/284129.webp?s=a8998bf668767de58b33740886ca571c",
-  },
-  {
-    name: "Uchiha Chan",
-    src: "https://cdn.myanimelist.net/r/84x124/images/characters/9/105421.webp?s=269ff1b2bb9abe3ac1bc443d3a76e863",
-  },
-  {
-    name: "Extra Guy",
-    src: "https://via.placeholder.com/150",
-  },
-];
+
 const Frontend = () => {
+    const [isOpen, setIsOpen] = useState(false);
+    const emailRef = useRef(null);
+
     return (
-       <div>
-      <ZbSidebar></ZbSidebar>
-    </div>
+        <div>
+            {/* Demo test */}
+            <Button onClick={() => setIsOpen(true)} variant="outline" size="sm">
+                Open Drawer
+            </Button>
+
+            <ZbDrawer
+                isOpen={isOpen}
+                onClose={(open) => setIsOpen(open)}
+                title="My Reusable Drawer"
+                placement='end'
+                initialFocusEl={() => emailRef.current}
+                footerButtons={
+                    <>
+                        <Button variant="outline" onClick={() => setIsOpen(false)}>
+                            Cancel
+                        </Button>
+                        <Button colorScheme="blue" ml={3} onClick={() => alert("Submitted!")}>
+                            Submit
+                        </Button>
+                    </>
+                }
+            >
+                <Stack spacing={4}>
+                    <Input placeholder="Name" />
+                    <Input ref={emailRef} placeholder="Email (will be focused)" />
+                </Stack>
+            </ZbDrawer>
+        </div>
     );
 };
 
