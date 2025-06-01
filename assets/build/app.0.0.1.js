@@ -29,11 +29,13 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/.pnpm/@chakra-ui+react@3.19.1_@em_42230217caa064232e20e509d3ab1f2d/node_modules/@chakra-ui/react/dist/esm/components/box/box.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/.pnpm/@chakra-ui+react@3.19.1_@em_42230217caa064232e20e509d3ab1f2d/node_modules/@chakra-ui/react/dist/esm/components/typography/text.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/.pnpm/@chakra-ui+react@3.19.1_@em_42230217caa064232e20e509d3ab1f2d/node_modules/@chakra-ui/react/dist/esm/components/box/box.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/.pnpm/@chakra-ui+react@3.19.1_@em_42230217caa064232e20e509d3ab1f2d/node_modules/@chakra-ui/react/dist/esm/components/typography/text.js");
 /* harmony import */ var _styles_scss__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./styles.scss */ "./dev_zenboards/components/BoardColumns/styles.scss");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__);
+/* harmony import */ var _ZComponents_Card_ColumnCard__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @ZComponents/Card/ColumnCard */ "./dev_zenboards/components/Card/ColumnCard.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__);
+
 
 
 
@@ -44,7 +46,7 @@ const BoardColumns = ({
   cards = []
 }) => {
   title = title.toUpperCase();
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Box, {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Box, {
     border: "1px solid",
     borderColor: "gray.200",
     borderRadius: "md",
@@ -54,30 +56,30 @@ const BoardColumns = ({
     gap: "8px",
     width: "256px",
     bg: "#F6F7F8",
-    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Box, {
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Box, {
       display: "flex",
       justifyContent: "space-between",
       alignItems: "center",
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Text, {
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Text, {
         fontSize: "14px",
         fontWeight: "600",
         color: "var(--zenboards-text-color)",
         children: title
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Box, {
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Box, {
         display: "flex",
         gap: "8px",
         alignItems: "center",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Box, {
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Box, {
           cursor: "pointer",
           as: "svg",
           viewBox: "0 0 32.055 32.055",
           boxSize: "10px",
           fill: "currentColor",
           color: "var(--zenboards-text-color)",
-          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("path", {
+          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("path", {
             d: "M3.968,12.061C1.775,12.061,0,13.835,0,16.027c0,2.192,1.773,3.967,3.968,3.967c2.189,0,3.966-1.772,3.966-3.967C7.934,13.835,6.157,12.061,3.968,12.061z M16.233,12.061c-2.188,0-3.968,1.773-3.968,3.965c0,2.192,1.778,3.967,3.968,3.967s3.97-1.772,3.97-3.967C20.201,13.835,18.423,12.061,16.233,12.061z M28.09,12.061c-2.192,0-3.969,1.774-3.969,3.967c0,2.19,1.774,3.965,3.969,3.965c2.188,0,3.965-1.772,3.965-3.965S30.278,12.061,28.09,12.061z"
           })
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Box, {
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Box, {
           cursor: "pointer",
           as: "svg",
           viewBox: "0 0 24 24",
@@ -85,13 +87,13 @@ const BoardColumns = ({
           fill: "currentColor",
           xmlns: "http://www.w3.org/2000/svg",
           color: "var(--zenboards-text-color)",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("path", {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("path", {
             d: "M6 12H18",
             stroke: "#13191B",
             "stroke-width": "1.5",
             "stroke-linecap": "round",
             "stroke-linejoin": "round"
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("path", {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("path", {
             d: "M12 18V6",
             stroke: "#13191B",
             "stroke-width": "1.5",
@@ -100,42 +102,44 @@ const BoardColumns = ({
           })]
         })]
       })]
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Box, {
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Box, {
       display: "flex",
       flexDirection: "column",
       gap: "12px",
-      children: cards.map((card, index) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Box, {
-        children: card
+      children: cards.length > 0 && cards.map((card, index) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_ZComponents_Card_ColumnCard__WEBPACK_IMPORTED_MODULE_3__["default"], {
+        title: card.title,
+        date: card.date,
+        assignee: card.assignee
       }, index))
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Box, {
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Box, {
       display: "flex",
       gap: "8px",
-      alignItems: "flex-start",
+      alignItems: "center",
       minW: "36px",
       minH: "36px",
       cursor: "pointer",
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Box, {
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Box, {
         cursor: "pointer",
         as: "svg",
-        viewBox: "0 0 32 32",
+        viewBox: "0 0 24 24",
         boxSize: "32px",
         fill: "currentColor",
         xmlns: "http://www.w3.org/2000/svg",
         color: "var(--zenboards-text-color)",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("path", {
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("path", {
           d: "M6 12H18",
           stroke: "#13191B",
           "stroke-width": "1.5",
           "stroke-linecap": "round",
           "stroke-linejoin": "round"
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("path", {
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("path", {
           d: "M12 18V6",
           stroke: "#13191B",
           "stroke-width": "1.5",
           "stroke-linecap": "round",
           "stroke-linejoin": "round"
         })]
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Text, {
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Text, {
         fontSize: "14px",
         fontWeight: "600",
         color: "var(--zenboards-text-color)",
@@ -158,6 +162,102 @@ const BoardColumns = ({
 __webpack_require__.r(__webpack_exports__);
 // extracted by mini-css-extract-plugin
 
+
+/***/ }),
+
+/***/ "./dev_zenboards/components/Card/ColumnCard.js":
+/*!*****************************************************!*\
+  !*** ./dev_zenboards/components/Card/ColumnCard.js ***!
+  \*****************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/.pnpm/@chakra-ui+react@3.19.1_@em_42230217caa064232e20e509d3ab1f2d/node_modules/@chakra-ui/react/dist/esm/components/box/box.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/.pnpm/@chakra-ui+react@3.19.1_@em_42230217caa064232e20e509d3ab1f2d/node_modules/@chakra-ui/react/dist/esm/components/typography/text.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/.pnpm/@chakra-ui+react@3.19.1_@em_42230217caa064232e20e509d3ab1f2d/node_modules/@chakra-ui/react/dist/esm/components/avatar/avatar.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__);
+
+
+
+
+
+const ColumnCard = ({
+  title = (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('New Card', 'zenboards'),
+  date = (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('01/01/2021', 'zenboards'),
+  assignee = (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('John Doe', 'zenboards')
+}) => {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Box, {
+    cursor: "pointer",
+    bg: "#ffffff",
+    borderRadius: "4px",
+    border: "1px solid",
+    borderColor: "#ffffff",
+    display: "flex",
+    flexDirection: "column",
+    boxShadow: "0px 0px 1px 0px rgba(20, 26, 36, 0.20), 0px 1px 2px 0px rgba(20, 26, 36, 0.10)",
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Text, {
+      fontSize: "16px",
+      fontWeight: "600",
+      color: "var(--zenboards-text-color)",
+      padding: "16px",
+      borderBottom: "1px solid",
+      borderColor: "gray.200",
+      children: title
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Box, {
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "space-between",
+      padding: "8px",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(DemoAvatars, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Text, {
+        fontSize: "12px",
+        fontWeight: "500",
+        color: "#758191",
+        children: date
+      })]
+    })]
+  });
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (ColumnCard);
+const DemoAvatars = () => {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.AvatarGroup, {
+    gap: "0",
+    spaceX: "-3",
+    size: "xs",
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.AvatarRoot, {
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.AvatarFallback, {
+        name: "Uchiha Sasuke"
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.AvatarImage, {
+        src: "https://cdn.myanimelist.net/r/84x124/images/characters/9/131317.webp?s=d4b03c7291407bde303bc0758047f6bd"
+      })]
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.AvatarRoot, {
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.AvatarFallback, {
+        name: "Baki Ani"
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.AvatarImage, {
+        src: "https://cdn.myanimelist.net/r/84x124/images/characters/7/284129.webp?s=a8998bf668767de58b33740886ca571c"
+      })]
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.AvatarRoot, {
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.AvatarFallback, {
+        name: "Uchiha Chan"
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.AvatarImage, {
+        src: "https://cdn.myanimelist.net/r/84x124/images/characters/9/105421.webp?s=269ff1b2bb9abe3ac1bc443d3a76e863"
+      })]
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.AvatarRoot, {
+      variant: "solid",
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.AvatarFallback, {
+        children: "+3"
+      })
+    })]
+  });
+};
 
 /***/ }),
 
@@ -246,6 +346,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
 /* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/.pnpm/@chakra-ui+react@3.19.1_@em_42230217caa064232e20e509d3ab1f2d/node_modules/@chakra-ui/react/dist/esm/components/container/container.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/.pnpm/@chakra-ui+react@3.19.1_@em_42230217caa064232e20e509d3ab1f2d/node_modules/@chakra-ui/react/dist/esm/components/box/box.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/.pnpm/@chakra-ui+react@3.19.1_@em_42230217caa064232e20e509d3ab1f2d/node_modules/@chakra-ui/react/dist/esm/components/typography/text.js");
 /* harmony import */ var _ZComponents_BoardColumns__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @ZComponents/BoardColumns */ "./dev_zenboards/components/BoardColumns/index.js");
 /* harmony import */ var _styles_scss__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./styles.scss */ "./dev_zenboards/containers/BoardPage/styles.scss");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
@@ -256,31 +358,85 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
+const BoardsColumns = [{
+  title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("To Do", "zenboards"),
+  cards: [{
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Task 1", "zenboards"),
+    date: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("01/01/2021", "zenboards"),
+    assignee: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("John Doe", "zenboards")
+  }, {
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Task 2", "zenboards"),
+    date: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("01/01/2021", "zenboards"),
+    assignee: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("John Doe", "zenboards")
+  }, {
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Task 3", "zenboards"),
+    date: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("01/01/2021", "zenboards"),
+    assignee: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("John Doe", "zenboards")
+  }]
+}, {
+  title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("In Progress", "zenboards"),
+  cards: [{
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Task 1", "zenboards"),
+    date: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("01/01/2021", "zenboards"),
+    assignee: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("John Doe", "zenboards")
+  }]
+}, {
+  title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Done", "zenboards"),
+  cards: []
+}];
 const BoardPage = () => {
   const [isLoading, setIsLoading] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
-  return (
-    /*#__PURE__*/
-    // <Stack>
-    //     <For each={["sm", "md", "xl", "2xl"]}>
-    //         {(size) => (
-    (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Container, {
-      px: "2",
-      padding: "12px",
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Container, {
+    px: "2",
+    padding: "12px",
+    display: "flex",
+    gap: "12px",
+    alignItems: "flex-start",
+    bg: "#ffffff",
+    minH: "100vh",
+    children: [BoardsColumns.map((column, index) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_ZComponents_BoardColumns__WEBPACK_IMPORTED_MODULE_2__["default"], {
+      title: column.title,
+      cards: column.cards
+    }, index)), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Box, {
+      cursor: "pointer",
       display: "flex",
-      gap: "12px",
-      alignItems: "flex-start",
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_ZComponents_BoardColumns__WEBPACK_IMPORTED_MODULE_2__["default"], {
-        title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("To Do", "zenboards")
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_ZComponents_BoardColumns__WEBPACK_IMPORTED_MODULE_2__["default"], {
-        title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("In Progress", "zenboards")
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_ZComponents_BoardColumns__WEBPACK_IMPORTED_MODULE_2__["default"], {
-        title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Done", "zenboards")
+      gap: "8px",
+      alignItems: "center",
+      justifyContent: "center",
+      bg: "#F6F7F8",
+      borderRadius: "4px",
+      border: "1px solid",
+      borderColor: "gray.200",
+      p: "2px",
+      width: "200px",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Box, {
+        as: "svg",
+        viewBox: "0 0 24 24",
+        boxSize: "32px",
+        fill: "currentColor",
+        xmlns: "http://www.w3.org/2000/svg",
+        color: "var(--zenboards-text-color)",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("path", {
+          d: "M6 12H18",
+          stroke: "#13191B",
+          "stroke-width": "1.5",
+          "stroke-linecap": "round",
+          "stroke-linejoin": "round"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("path", {
+          d: "M12 18V6",
+          stroke: "#13191B",
+          "stroke-width": "1.5",
+          "stroke-linecap": "round",
+          "stroke-linejoin": "round"
+        })]
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Text, {
+        fontSize: "14px",
+        fontWeight: "600",
+        color: "var(--zenboards-text-color)",
+        children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Add Another State', 'zenboards')
       })]
-    })
-    //         )}
-    //     </For>
-    // </Stack>
-  );
+    })]
+  });
 };
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (BoardPage);
 
@@ -424,6 +580,244 @@ const customConfig = (0,_chakra_ui_react__WEBPACK_IMPORTED_MODULE_0__.defineConf
   }
 });
 const theme = (0,_chakra_ui_react__WEBPACK_IMPORTED_MODULE_1__.createSystem)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.defaultConfig, customConfig);
+
+/***/ }),
+
+/***/ "./node_modules/.pnpm/@ark-ui+react@5.9.1_react-d_81b7fa93c1b118d89fd53e2c6d1832ca/node_modules/@ark-ui/react/dist/components/avatar/avatar-context.js":
+/*!*************************************************************************************************************************************************************!*\
+  !*** ./node_modules/.pnpm/@ark-ui+react@5.9.1_react-d_81b7fa93c1b118d89fd53e2c6d1832ca/node_modules/@ark-ui/react/dist/components/avatar/avatar-context.js ***!
+  \*************************************************************************************************************************************************************/
+/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   AvatarContext: () => (/* binding */ AvatarContext)
+/* harmony export */ });
+/* harmony import */ var _use_avatar_context_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./use-avatar-context.js */ "./node_modules/.pnpm/@ark-ui+react@5.9.1_react-d_81b7fa93c1b118d89fd53e2c6d1832ca/node_modules/@ark-ui/react/dist/components/avatar/use-avatar-context.js");
+'use client';
+
+
+const AvatarContext = (props) => props.children((0,_use_avatar_context_js__WEBPACK_IMPORTED_MODULE_0__.useAvatarContext)());
+
+
+
+
+/***/ }),
+
+/***/ "./node_modules/.pnpm/@ark-ui+react@5.9.1_react-d_81b7fa93c1b118d89fd53e2c6d1832ca/node_modules/@ark-ui/react/dist/components/avatar/avatar-fallback.js":
+/*!**************************************************************************************************************************************************************!*\
+  !*** ./node_modules/.pnpm/@ark-ui+react@5.9.1_react-d_81b7fa93c1b118d89fd53e2c6d1832ca/node_modules/@ark-ui/react/dist/components/avatar/avatar-fallback.js ***!
+  \**************************************************************************************************************************************************************/
+/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   AvatarFallback: () => (/* binding */ AvatarFallback)
+/* harmony export */ });
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var _zag_js_react__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @zag-js/react */ "./node_modules/.pnpm/@zag-js+core@1.12.2/node_modules/@zag-js/core/dist/index.mjs");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var _factory_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../factory.js */ "./node_modules/.pnpm/@ark-ui+react@5.9.1_react-d_81b7fa93c1b118d89fd53e2c6d1832ca/node_modules/@ark-ui/react/dist/components/factory.js");
+/* harmony import */ var _use_avatar_context_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./use-avatar-context.js */ "./node_modules/.pnpm/@ark-ui+react@5.9.1_react-d_81b7fa93c1b118d89fd53e2c6d1832ca/node_modules/@ark-ui/react/dist/components/avatar/use-avatar-context.js");
+'use client';
+
+
+
+
+
+
+const AvatarFallback = (0,react__WEBPACK_IMPORTED_MODULE_1__.forwardRef)((props, ref) => {
+  const avatar = (0,_use_avatar_context_js__WEBPACK_IMPORTED_MODULE_2__.useAvatarContext)();
+  const mergedProps = (0,_zag_js_react__WEBPACK_IMPORTED_MODULE_3__.mergeProps)(avatar.getFallbackProps(), props);
+  return /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_factory_js__WEBPACK_IMPORTED_MODULE_4__.ark.span, { ...mergedProps, ref });
+});
+AvatarFallback.displayName = "AvatarFallback";
+
+
+
+
+/***/ }),
+
+/***/ "./node_modules/.pnpm/@ark-ui+react@5.9.1_react-d_81b7fa93c1b118d89fd53e2c6d1832ca/node_modules/@ark-ui/react/dist/components/avatar/avatar-image.js":
+/*!***********************************************************************************************************************************************************!*\
+  !*** ./node_modules/.pnpm/@ark-ui+react@5.9.1_react-d_81b7fa93c1b118d89fd53e2c6d1832ca/node_modules/@ark-ui/react/dist/components/avatar/avatar-image.js ***!
+  \***********************************************************************************************************************************************************/
+/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   AvatarImage: () => (/* binding */ AvatarImage)
+/* harmony export */ });
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var _zag_js_react__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @zag-js/react */ "./node_modules/.pnpm/@zag-js+core@1.12.2/node_modules/@zag-js/core/dist/index.mjs");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var _factory_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../factory.js */ "./node_modules/.pnpm/@ark-ui+react@5.9.1_react-d_81b7fa93c1b118d89fd53e2c6d1832ca/node_modules/@ark-ui/react/dist/components/factory.js");
+/* harmony import */ var _use_avatar_context_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./use-avatar-context.js */ "./node_modules/.pnpm/@ark-ui+react@5.9.1_react-d_81b7fa93c1b118d89fd53e2c6d1832ca/node_modules/@ark-ui/react/dist/components/avatar/use-avatar-context.js");
+'use client';
+
+
+
+
+
+
+const AvatarImage = (0,react__WEBPACK_IMPORTED_MODULE_1__.forwardRef)((props, ref) => {
+  const avatar = (0,_use_avatar_context_js__WEBPACK_IMPORTED_MODULE_2__.useAvatarContext)();
+  const mergedProps = (0,_zag_js_react__WEBPACK_IMPORTED_MODULE_3__.mergeProps)(avatar.getImageProps(), props);
+  return /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_factory_js__WEBPACK_IMPORTED_MODULE_4__.ark.img, { ...mergedProps, ref });
+});
+AvatarImage.displayName = "AvatarImage";
+
+
+
+
+/***/ }),
+
+/***/ "./node_modules/.pnpm/@ark-ui+react@5.9.1_react-d_81b7fa93c1b118d89fd53e2c6d1832ca/node_modules/@ark-ui/react/dist/components/avatar/avatar-root-provider.js":
+/*!*******************************************************************************************************************************************************************!*\
+  !*** ./node_modules/.pnpm/@ark-ui+react@5.9.1_react-d_81b7fa93c1b118d89fd53e2c6d1832ca/node_modules/@ark-ui/react/dist/components/avatar/avatar-root-provider.js ***!
+  \*******************************************************************************************************************************************************************/
+/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   AvatarRootProvider: () => (/* binding */ AvatarRootProvider)
+/* harmony export */ });
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var _zag_js_react__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @zag-js/react */ "./node_modules/.pnpm/@zag-js+core@1.12.2/node_modules/@zag-js/core/dist/index.mjs");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var _utils_create_split_props_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../utils/create-split-props.js */ "./node_modules/.pnpm/@ark-ui+react@5.9.1_react-d_81b7fa93c1b118d89fd53e2c6d1832ca/node_modules/@ark-ui/react/dist/utils/create-split-props.js");
+/* harmony import */ var _factory_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../factory.js */ "./node_modules/.pnpm/@ark-ui+react@5.9.1_react-d_81b7fa93c1b118d89fd53e2c6d1832ca/node_modules/@ark-ui/react/dist/components/factory.js");
+/* harmony import */ var _use_avatar_context_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./use-avatar-context.js */ "./node_modules/.pnpm/@ark-ui+react@5.9.1_react-d_81b7fa93c1b118d89fd53e2c6d1832ca/node_modules/@ark-ui/react/dist/components/avatar/use-avatar-context.js");
+'use client';
+
+
+
+
+
+
+
+const AvatarRootProvider = (0,react__WEBPACK_IMPORTED_MODULE_1__.forwardRef)((props, ref) => {
+  const [{ value: avatar }, localProps] = (0,_utils_create_split_props_js__WEBPACK_IMPORTED_MODULE_2__.createSplitProps)()(props, ["value"]);
+  const mergedProps = (0,_zag_js_react__WEBPACK_IMPORTED_MODULE_3__.mergeProps)(avatar.getRootProps(), localProps);
+  return /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_use_avatar_context_js__WEBPACK_IMPORTED_MODULE_4__.AvatarProvider, { value: avatar, children: /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_factory_js__WEBPACK_IMPORTED_MODULE_5__.ark.div, { ...mergedProps, ref }) });
+});
+AvatarRootProvider.displayName = "AvatarRootProvider";
+
+
+
+
+/***/ }),
+
+/***/ "./node_modules/.pnpm/@ark-ui+react@5.9.1_react-d_81b7fa93c1b118d89fd53e2c6d1832ca/node_modules/@ark-ui/react/dist/components/avatar/avatar-root.js":
+/*!**********************************************************************************************************************************************************!*\
+  !*** ./node_modules/.pnpm/@ark-ui+react@5.9.1_react-d_81b7fa93c1b118d89fd53e2c6d1832ca/node_modules/@ark-ui/react/dist/components/avatar/avatar-root.js ***!
+  \**********************************************************************************************************************************************************/
+/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   AvatarRoot: () => (/* binding */ AvatarRoot)
+/* harmony export */ });
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var _zag_js_react__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @zag-js/react */ "./node_modules/.pnpm/@zag-js+core@1.12.2/node_modules/@zag-js/core/dist/index.mjs");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var _utils_create_split_props_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../utils/create-split-props.js */ "./node_modules/.pnpm/@ark-ui+react@5.9.1_react-d_81b7fa93c1b118d89fd53e2c6d1832ca/node_modules/@ark-ui/react/dist/utils/create-split-props.js");
+/* harmony import */ var _factory_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../factory.js */ "./node_modules/.pnpm/@ark-ui+react@5.9.1_react-d_81b7fa93c1b118d89fd53e2c6d1832ca/node_modules/@ark-ui/react/dist/components/factory.js");
+/* harmony import */ var _use_avatar_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./use-avatar.js */ "./node_modules/.pnpm/@ark-ui+react@5.9.1_react-d_81b7fa93c1b118d89fd53e2c6d1832ca/node_modules/@ark-ui/react/dist/components/avatar/use-avatar.js");
+/* harmony import */ var _use_avatar_context_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./use-avatar-context.js */ "./node_modules/.pnpm/@ark-ui+react@5.9.1_react-d_81b7fa93c1b118d89fd53e2c6d1832ca/node_modules/@ark-ui/react/dist/components/avatar/use-avatar-context.js");
+'use client';
+
+
+
+
+
+
+
+
+const AvatarRoot = (0,react__WEBPACK_IMPORTED_MODULE_1__.forwardRef)((props, ref) => {
+  const [useAvatarProps, localProps] = (0,_utils_create_split_props_js__WEBPACK_IMPORTED_MODULE_2__.createSplitProps)()(props, ["id", "ids", "onStatusChange"]);
+  const avatar = (0,_use_avatar_js__WEBPACK_IMPORTED_MODULE_3__.useAvatar)(useAvatarProps);
+  const mergedProps = (0,_zag_js_react__WEBPACK_IMPORTED_MODULE_4__.mergeProps)(avatar.getRootProps(), localProps);
+  return /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_use_avatar_context_js__WEBPACK_IMPORTED_MODULE_5__.AvatarProvider, { value: avatar, children: /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_factory_js__WEBPACK_IMPORTED_MODULE_6__.ark.div, { ...mergedProps, ref }) });
+});
+AvatarRoot.displayName = "AvatarRoot";
+
+
+
+
+/***/ }),
+
+/***/ "./node_modules/.pnpm/@ark-ui+react@5.9.1_react-d_81b7fa93c1b118d89fd53e2c6d1832ca/node_modules/@ark-ui/react/dist/components/avatar/use-avatar-context.js":
+/*!*****************************************************************************************************************************************************************!*\
+  !*** ./node_modules/.pnpm/@ark-ui+react@5.9.1_react-d_81b7fa93c1b118d89fd53e2c6d1832ca/node_modules/@ark-ui/react/dist/components/avatar/use-avatar-context.js ***!
+  \*****************************************************************************************************************************************************************/
+/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   AvatarProvider: () => (/* binding */ AvatarProvider),
+/* harmony export */   useAvatarContext: () => (/* binding */ useAvatarContext)
+/* harmony export */ });
+/* harmony import */ var _utils_create_context_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../utils/create-context.js */ "./node_modules/.pnpm/@ark-ui+react@5.9.1_react-d_81b7fa93c1b118d89fd53e2c6d1832ca/node_modules/@ark-ui/react/dist/utils/create-context.js");
+'use client';
+
+
+const [AvatarProvider, useAvatarContext] = (0,_utils_create_context_js__WEBPACK_IMPORTED_MODULE_0__.createContext)({
+  name: "AvatarContext",
+  hookName: "useAvatarContext",
+  providerName: "<AvatarProvider />"
+});
+
+
+
+
+/***/ }),
+
+/***/ "./node_modules/.pnpm/@ark-ui+react@5.9.1_react-d_81b7fa93c1b118d89fd53e2c6d1832ca/node_modules/@ark-ui/react/dist/components/avatar/use-avatar.js":
+/*!*********************************************************************************************************************************************************!*\
+  !*** ./node_modules/.pnpm/@ark-ui+react@5.9.1_react-d_81b7fa93c1b118d89fd53e2c6d1832ca/node_modules/@ark-ui/react/dist/components/avatar/use-avatar.js ***!
+  \*********************************************************************************************************************************************************/
+/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   useAvatar: () => (/* binding */ useAvatar)
+/* harmony export */ });
+/* harmony import */ var _zag_js_avatar__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @zag-js/avatar */ "./node_modules/.pnpm/@zag-js+avatar@1.12.2/node_modules/@zag-js/avatar/dist/index.mjs");
+/* harmony import */ var _zag_js_react__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @zag-js/react */ "./node_modules/.pnpm/@zag-js+react@1.12.2_react-_03f2f0c6674fe4943daad7792c3d9793/node_modules/@zag-js/react/dist/index.mjs");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var _providers_environment_use_environment_context_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../providers/environment/use-environment-context.js */ "./node_modules/.pnpm/@ark-ui+react@5.9.1_react-d_81b7fa93c1b118d89fd53e2c6d1832ca/node_modules/@ark-ui/react/dist/providers/environment/use-environment-context.js");
+/* harmony import */ var _providers_locale_use_locale_context_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../providers/locale/use-locale-context.js */ "./node_modules/.pnpm/@ark-ui+react@5.9.1_react-d_81b7fa93c1b118d89fd53e2c6d1832ca/node_modules/@ark-ui/react/dist/providers/locale/use-locale-context.js");
+'use client';
+
+
+
+
+
+
+const useAvatar = (props) => {
+  const id = (0,react__WEBPACK_IMPORTED_MODULE_0__.useId)();
+  const { getRootNode } = (0,_providers_environment_use_environment_context_js__WEBPACK_IMPORTED_MODULE_1__.useEnvironmentContext)();
+  const { dir } = (0,_providers_locale_use_locale_context_js__WEBPACK_IMPORTED_MODULE_2__.useLocaleContext)();
+  const context = {
+    id,
+    dir,
+    getRootNode,
+    ...props
+  };
+  const service = (0,_zag_js_react__WEBPACK_IMPORTED_MODULE_3__.useMachine)(_zag_js_avatar__WEBPACK_IMPORTED_MODULE_4__.machine, context);
+  return _zag_js_avatar__WEBPACK_IMPORTED_MODULE_4__.connect(service, _zag_js_react__WEBPACK_IMPORTED_MODULE_3__.normalizeProps);
+};
+
+
+
 
 /***/ }),
 
@@ -1867,6 +2261,137 @@ const colorPickerAnatomy = _ark_ui_react_color_picker__WEBPACK_IMPORTED_MODULE_2
 
 /***/ }),
 
+/***/ "./node_modules/.pnpm/@chakra-ui+react@3.19.1_@em_42230217caa064232e20e509d3ab1f2d/node_modules/@chakra-ui/react/dist/esm/components/avatar/avatar.js":
+/*!************************************************************************************************************************************************************!*\
+  !*** ./node_modules/.pnpm/@chakra-ui+react@3.19.1_@em_42230217caa064232e20e509d3ab1f2d/node_modules/@chakra-ui/react/dist/esm/components/avatar/avatar.js ***!
+  \************************************************************************************************************************************************************/
+/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   AvatarContext: () => (/* binding */ AvatarContext),
+/* harmony export */   AvatarFallback: () => (/* binding */ AvatarFallback),
+/* harmony export */   AvatarGroup: () => (/* binding */ AvatarGroup),
+/* harmony export */   AvatarIcon: () => (/* binding */ AvatarIcon),
+/* harmony export */   AvatarImage: () => (/* binding */ AvatarImage),
+/* harmony export */   AvatarPropsProvider: () => (/* binding */ AvatarPropsProvider),
+/* harmony export */   AvatarRoot: () => (/* binding */ AvatarRoot),
+/* harmony export */   AvatarRootProvider: () => (/* binding */ AvatarRootProvider),
+/* harmony export */   useAvatarStyles: () => (/* binding */ useAvatarStyles)
+/* harmony export */ });
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var _ark_ui_react_avatar__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @ark-ui/react/avatar */ "./node_modules/.pnpm/@ark-ui+react@5.9.1_react-d_81b7fa93c1b118d89fd53e2c6d1832ca/node_modules/@ark-ui/react/dist/components/avatar/avatar-root-provider.js");
+/* harmony import */ var _ark_ui_react_avatar__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @ark-ui/react/avatar */ "./node_modules/.pnpm/@ark-ui+react@5.9.1_react-d_81b7fa93c1b118d89fd53e2c6d1832ca/node_modules/@ark-ui/react/dist/components/avatar/avatar-root.js");
+/* harmony import */ var _ark_ui_react_avatar__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @ark-ui/react/avatar */ "./node_modules/.pnpm/@ark-ui+react@5.9.1_react-d_81b7fa93c1b118d89fd53e2c6d1832ca/node_modules/@ark-ui/react/dist/components/avatar/avatar-fallback.js");
+/* harmony import */ var _ark_ui_react_avatar__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @ark-ui/react/avatar */ "./node_modules/.pnpm/@ark-ui+react@5.9.1_react-d_81b7fa93c1b118d89fd53e2c6d1832ca/node_modules/@ark-ui/react/dist/components/avatar/avatar-image.js");
+/* harmony import */ var _ark_ui_react_avatar__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @ark-ui/react/avatar */ "./node_modules/.pnpm/@ark-ui+react@5.9.1_react-d_81b7fa93c1b118d89fd53e2c6d1832ca/node_modules/@ark-ui/react/dist/components/avatar/avatar-context.js");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var _utils_cx_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../utils/cx.js */ "./node_modules/.pnpm/@chakra-ui+react@3.19.1_@em_42230217caa064232e20e509d3ab1f2d/node_modules/@chakra-ui/react/dist/esm/utils/cx.js");
+/* harmony import */ var _styled_system_create_slot_recipe_context_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../styled-system/create-slot-recipe-context.js */ "./node_modules/.pnpm/@chakra-ui+react@3.19.1_@em_42230217caa064232e20e509d3ab1f2d/node_modules/@chakra-ui/react/dist/esm/styled-system/create-slot-recipe-context.js");
+/* harmony import */ var _styled_system_factory_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../styled-system/factory.js */ "./node_modules/.pnpm/@chakra-ui+react@3.19.1_@em_42230217caa064232e20e509d3ab1f2d/node_modules/@chakra-ui/react/dist/esm/styled-system/factory.js");
+/* harmony import */ var _styled_system_use_slot_recipe_js__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../../styled-system/use-slot-recipe.js */ "./node_modules/.pnpm/@chakra-ui+react@3.19.1_@em_42230217caa064232e20e509d3ab1f2d/node_modules/@chakra-ui/react/dist/esm/styled-system/use-slot-recipe.js");
+/* harmony import */ var _group_group_js__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ../group/group.js */ "./node_modules/.pnpm/@chakra-ui+react@3.19.1_@em_42230217caa064232e20e509d3ab1f2d/node_modules/@chakra-ui/react/dist/esm/components/group/group.js");
+
+"use client";
+
+
+
+
+
+
+
+
+
+const {
+  withProvider,
+  withContext,
+  useStyles: useAvatarStyles,
+  useClassNames,
+  PropsProvider
+} = (0,_styled_system_create_slot_recipe_context_js__WEBPACK_IMPORTED_MODULE_2__.createSlotRecipeContext)({ key: "avatar" });
+const AvatarRootProvider = withProvider(_ark_ui_react_avatar__WEBPACK_IMPORTED_MODULE_3__.AvatarRootProvider, "root", { forwardAsChild: true });
+const AvatarRoot = withProvider(
+  _ark_ui_react_avatar__WEBPACK_IMPORTED_MODULE_4__.AvatarRoot,
+  "root",
+  { forwardAsChild: true }
+);
+const AvatarPropsProvider = PropsProvider;
+const StyledFallback = (0,_styled_system_factory_js__WEBPACK_IMPORTED_MODULE_5__.chakra)(_ark_ui_react_avatar__WEBPACK_IMPORTED_MODULE_6__.AvatarFallback, {}, { forwardAsChild: true });
+function getFallbackChildren(props) {
+  if (props.children || props.asChild) return props.children;
+  if (props.name) return getInitials(props.name);
+  return /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(AvatarIcon, {});
+}
+function getInitials(name) {
+  const names = name.trim().split(" ");
+  const firstName = names[0] != null ? names[0] : "";
+  const lastName = names.length > 1 ? names[names.length - 1] : "";
+  return firstName && lastName ? `${firstName.charAt(0)}${lastName.charAt(0)}` : firstName.charAt(0);
+}
+const AvatarFallback = (0,react__WEBPACK_IMPORTED_MODULE_1__.forwardRef)(
+  function AvatarFallback2(props, ref) {
+    const styles = useAvatarStyles();
+    const classNames = useClassNames();
+    const { name: _, ...rest } = props;
+    return /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(
+      StyledFallback,
+      {
+        ref,
+        ...rest,
+        className: (0,_utils_cx_js__WEBPACK_IMPORTED_MODULE_7__.cx)(props.className, classNames.fallback),
+        css: [styles.fallback, props.css],
+        children: getFallbackChildren(props)
+      }
+    );
+  }
+);
+const AvatarImage = withContext(
+  _ark_ui_react_avatar__WEBPACK_IMPORTED_MODULE_8__.AvatarImage,
+  "image",
+  {
+    forwardAsChild: true,
+    defaultProps: {
+      draggable: "false",
+      referrerPolicy: "no-referrer"
+    }
+  }
+);
+const AvatarIcon = (0,react__WEBPACK_IMPORTED_MODULE_1__.forwardRef)(
+  function AvatarIcon2(props, ref) {
+    return /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(
+      _styled_system_factory_js__WEBPACK_IMPORTED_MODULE_5__.chakra.svg,
+      {
+        stroke: "currentColor",
+        fill: "currentColor",
+        strokeWidth: "0",
+        viewBox: "0 0 24 24",
+        height: "1.2em",
+        width: "1.2em",
+        ref,
+        ...props,
+        children: /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("path", { d: "M20 22H18V20C18 18.3431 16.6569 17 15 17H9C7.34315 17 6 18.3431 6 20V22H4V20C4 17.2386 6.23858 15 9 15H15C17.7614 15 20 17.2386 20 20V22ZM12 13C8.68629 13 6 10.3137 6 7C6 3.68629 8.68629 1 12 1C15.3137 1 18 3.68629 18 7C18 10.3137 15.3137 13 12 13ZM12 11C14.2091 11 16 9.20914 16 7C16 4.79086 14.2091 3 12 3C9.79086 3 8 4.79086 8 7C8 9.20914 9.79086 11 12 11Z" })
+      }
+    );
+  }
+);
+const AvatarContext = _ark_ui_react_avatar__WEBPACK_IMPORTED_MODULE_9__.AvatarContext;
+const AvatarGroup = (0,react__WEBPACK_IMPORTED_MODULE_1__.forwardRef)(
+  function AvatarGroup2(props, ref) {
+    const recipe = (0,_styled_system_use_slot_recipe_js__WEBPACK_IMPORTED_MODULE_10__.useSlotRecipe)({ key: "avatar" });
+    const [variantProps, localProps] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useMemo)(
+      () => recipe.splitVariantProps(props),
+      [props, recipe]
+    );
+    return /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(PropsProvider, { value: variantProps, children: /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_group_group_js__WEBPACK_IMPORTED_MODULE_11__.Group, { gap: "0", spaceX: "-3", ref, ...localProps }) });
+  }
+);
+
+
+
+
+/***/ }),
+
 /***/ "./node_modules/.pnpm/@chakra-ui+react@3.19.1_@em_42230217caa064232e20e509d3ab1f2d/node_modules/@chakra-ui/react/dist/esm/components/box/box.js":
 /*!******************************************************************************************************************************************************!*\
   !*** ./node_modules/.pnpm/@chakra-ui+react@3.19.1_@em_42230217caa064232e20e509d3ab1f2d/node_modules/@chakra-ui/react/dist/esm/components/box/box.js ***!
@@ -2251,6 +2776,171 @@ const DrawerHeader = withContext(
   "header"
 );
 const DrawerContext = _ark_ui_react_dialog__WEBPACK_IMPORTED_MODULE_14__.DialogContext;
+
+
+
+
+/***/ }),
+
+/***/ "./node_modules/.pnpm/@chakra-ui+react@3.19.1_@em_42230217caa064232e20e509d3ab1f2d/node_modules/@chakra-ui/react/dist/esm/components/group/group.js":
+/*!**********************************************************************************************************************************************************!*\
+  !*** ./node_modules/.pnpm/@chakra-ui+react@3.19.1_@em_42230217caa064232e20e509d3ab1f2d/node_modules/@chakra-ui/react/dist/esm/components/group/group.js ***!
+  \**********************************************************************************************************************************************************/
+/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   Group: () => (/* binding */ Group)
+/* harmony export */ });
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var _utils_attr_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../utils/attr.js */ "./node_modules/.pnpm/@chakra-ui+react@3.19.1_@em_42230217caa064232e20e509d3ab1f2d/node_modules/@chakra-ui/react/dist/esm/utils/attr.js");
+/* harmony import */ var _utils_cx_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../utils/cx.js */ "./node_modules/.pnpm/@chakra-ui+react@3.19.1_@em_42230217caa064232e20e509d3ab1f2d/node_modules/@chakra-ui/react/dist/esm/utils/cx.js");
+/* harmony import */ var _styled_system_factory_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../styled-system/factory.js */ "./node_modules/.pnpm/@chakra-ui+react@3.19.1_@em_42230217caa064232e20e509d3ab1f2d/node_modules/@chakra-ui/react/dist/esm/styled-system/factory.js");
+
+"use client";
+
+
+
+
+
+
+const StyledGroup = (0,_styled_system_factory_js__WEBPACK_IMPORTED_MODULE_2__.chakra)("div", {
+  base: {
+    display: "inline-flex",
+    gap: "0.5rem",
+    isolation: "isolate",
+    position: "relative",
+    "& [data-group-item]": {
+      _focusVisible: {
+        zIndex: 1
+      }
+    }
+  },
+  variants: {
+    orientation: {
+      horizontal: {
+        flexDirection: "row"
+      },
+      vertical: {
+        flexDirection: "column"
+      }
+    },
+    attached: {
+      true: {
+        gap: "0!"
+      }
+    },
+    grow: {
+      true: {
+        display: "flex",
+        "& > *": {
+          flex: 1
+        }
+      }
+    },
+    stacking: {
+      "first-on-top": {
+        "& > [data-group-item]": {
+          zIndex: "calc(var(--group-count) - var(--group-index))"
+        }
+      },
+      "last-on-top": {
+        "& > [data-group-item]": {
+          zIndex: "var(--group-index)"
+        }
+      }
+    }
+  },
+  compoundVariants: [
+    {
+      orientation: "horizontal",
+      attached: true,
+      css: {
+        "& > *[data-first]": {
+          borderEndRadius: "0!",
+          marginEnd: "-1px"
+        },
+        "& > *[data-between]": {
+          borderRadius: "0!",
+          marginEnd: "-1px"
+        },
+        "& > *[data-last]": {
+          borderStartRadius: "0!"
+        }
+      }
+    },
+    {
+      orientation: "vertical",
+      attached: true,
+      css: {
+        "& > *[data-first]": {
+          borderBottomRadius: "0!",
+          marginBottom: "-1px"
+        },
+        "& > *[data-between]": {
+          borderRadius: "0!",
+          marginBottom: "-1px"
+        },
+        "& > *[data-last]": {
+          borderTopRadius: "0!"
+        }
+      }
+    }
+  ],
+  defaultVariants: {
+    orientation: "horizontal"
+  }
+});
+const Group = (0,react__WEBPACK_IMPORTED_MODULE_1__.memo)(
+  (0,react__WEBPACK_IMPORTED_MODULE_1__.forwardRef)(function Group2(props, ref) {
+    const {
+      align = "center",
+      justify = "flex-start",
+      children,
+      wrap,
+      skip,
+      ...rest
+    } = props;
+    const _children = (0,react__WEBPACK_IMPORTED_MODULE_1__.useMemo)(() => {
+      let childArray = react__WEBPACK_IMPORTED_MODULE_1__.Children.toArray(children).filter(react__WEBPACK_IMPORTED_MODULE_1__.isValidElement);
+      if (childArray.length === 1) return childArray;
+      const validChildArray = childArray.filter((child) => !skip?.(child));
+      const validChildCount = validChildArray.length;
+      if (validChildArray.length === 1) return childArray;
+      return childArray.map((child) => {
+        const childProps = child.props;
+        if (skip?.(child)) return child;
+        const index = validChildArray.indexOf(child);
+        return (0,react__WEBPACK_IMPORTED_MODULE_1__.cloneElement)(child, {
+          ...childProps,
+          "data-group-item": "",
+          "data-first": (0,_utils_attr_js__WEBPACK_IMPORTED_MODULE_3__.dataAttr)(index === 0),
+          "data-last": (0,_utils_attr_js__WEBPACK_IMPORTED_MODULE_3__.dataAttr)(index === validChildCount - 1),
+          "data-between": (0,_utils_attr_js__WEBPACK_IMPORTED_MODULE_3__.dataAttr)(index > 0 && index < validChildCount - 1),
+          style: {
+            "--group-count": validChildCount,
+            "--group-index": index,
+            ...childProps?.style ?? {}
+          }
+        });
+      });
+    }, [children, skip]);
+    return /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(
+      StyledGroup,
+      {
+        ref,
+        alignItems: align,
+        justifyContent: justify,
+        flexWrap: wrap,
+        ...rest,
+        className: (0,_utils_cx_js__WEBPACK_IMPORTED_MODULE_4__.cx)("chakra-group", props.className),
+        children: _children
+      }
+    );
+  })
+);
 
 
 
@@ -17512,6 +18202,25 @@ const zIndices = _styled_system_config_js__WEBPACK_IMPORTED_MODULE_0__.defineTok
   tooltip: { value: 1800 },
   max: { value: 2147483647 }
 });
+
+
+
+
+/***/ }),
+
+/***/ "./node_modules/.pnpm/@chakra-ui+react@3.19.1_@em_42230217caa064232e20e509d3ab1f2d/node_modules/@chakra-ui/react/dist/esm/utils/attr.js":
+/*!**********************************************************************************************************************************************!*\
+  !*** ./node_modules/.pnpm/@chakra-ui+react@3.19.1_@em_42230217caa064232e20e509d3ab1f2d/node_modules/@chakra-ui/react/dist/esm/utils/attr.js ***!
+  \**********************************************************************************************************************************************/
+/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   dataAttr: () => (/* binding */ dataAttr)
+/* harmony export */ });
+
+const dataAttr = (condition) => condition ? "" : void 0;
 
 
 

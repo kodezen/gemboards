@@ -2,6 +2,7 @@ import React from 'react';
 import { __ } from '@wordpress/i18n';
 import { Box, Icon, Text } from '@chakra-ui/react';
 import './styles.scss';
+import ColumnCard from '@ZComponents/Card/ColumnCard';
 
 const BoardColumns = ({
     title = __('New Column', 'zenboards'),
@@ -65,17 +66,19 @@ const BoardColumns = ({
                 flexDirection="column"
                 gap="12px"
             >
-                {cards.map((card, index) => (
-                    <Box key={index}>
-                        {card}
-                    </Box>
+                {cards.length > 0 && cards.map((card, index) => (
+                    <ColumnCard key={index}
+                        title={card.title}
+                        date={card.date}
+                        assignee={card.assignee}  
+                    />
                 ))}
             </Box>
 
             <Box
                 display="flex"
                 gap="8px"
-                alignItems="flex-start"
+                alignItems="center"
                 minW="36px"
                 minH="36px"
                 cursor="pointer"
@@ -83,7 +86,7 @@ const BoardColumns = ({
                 <Box
                     cursor="pointer"
                     as="svg"
-                    viewBox="0 0 32 32"
+                    viewBox="0 0 24 24"
                     boxSize="32px"
                     fill="currentColor"
                     xmlns="http://www.w3.org/2000/svg"
