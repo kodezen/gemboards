@@ -9,6 +9,7 @@ const BoardsColumns = [
       title: __("To Do", "zenboards"),
       cards: [
         {
+          id: 'card_1',
           title: __("Task 1", "zenboards"),
           date_time: {
             startDate: "2021-01-01",
@@ -18,6 +19,7 @@ const BoardsColumns = [
           assignee: __("John Doe", "zenboards"),
         },
         {
+          id: 'card_2',
           title: __("Task 2", "zenboards"),
           date_time: {
             startDate: "2021-01-03",
@@ -27,6 +29,7 @@ const BoardsColumns = [
           assignee: __("John Doe", "zenboards"),
         },
         {
+          id: 'card_3',
           title: __("Task 3", "zenboards"),
           date_time: {
             startDate: "2021-01-02",
@@ -41,6 +44,7 @@ const BoardsColumns = [
       title: __("In Progress", "zenboards"),
       cards: [
         {
+          id: 'card_4',
           title: __("Task 1", "zenboards"),
           date_time: {
             startDate: "2021-01-04",
