@@ -1,7 +1,0 @@
-/**
- * @param {Object} props
- * @param {Array} props.avatars - Array of avatar objects { name: string, src: string }
- * @param {number} props.maxDisplay - Maximum number of avatars to show before showing "+N"
- * @param {string} props.size - Chakra UI avatar size (e.g. "sm", "md", "lg")
- * @param {string | number} props.spacing - Space between avatars (e.g. "-3")
- */
