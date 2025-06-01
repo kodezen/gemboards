@@ -1,17 +1,23 @@
 import { Button, Input, Stack } from '@chakra-ui/react';
 import ZbDrawer from '@ZComponents/Drawer';
 import React, { useRef, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 
 const Frontend = () => {
     const [isOpen, setIsOpen] = useState(false);
     const emailRef = useRef(null);
+    const navigate = useNavigate();
 
     return (
         <div>
             {/* Demo test */}
             <Button onClick={() => setIsOpen(true)} variant="outline" size="sm">
                 Open Drawer
+            </Button>
+
+            <Button onClick={() => navigate('/board-page')} variant="outline" size="sm" margin={10}>
+                Open Board
             </Button>
 
             <ZbDrawer
