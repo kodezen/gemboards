@@ -102,6 +102,7 @@ const ZbSidebar = () => {
               color={item.isActive ? "blue.600" : "gray.600"}
               hover={{ bg: "blue.50", color: "blue.600" }}
               gap={3}
+              mb={1}
             >
               {item.icon && <item.icon />}
               <Text fontSize={item.isActive ? "md" : "sm"} color={item.isActive ? "blue.600" : "gray.600"}>
