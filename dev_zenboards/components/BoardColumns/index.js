@@ -20,7 +20,7 @@ import { CSS } from '@dnd-kit/utilities';
 import './styles.scss';
 
 // Sortable wrapper for each card
-const SortableCard = ({ card, index }) => {
+const SortableCard = ({ card, index, id }) => {
   const {
     attributes,
     listeners,
@@ -28,7 +28,7 @@ const SortableCard = ({ card, index }) => {
     transform,
     transition,
     isDragging,
-  } = useSortable({ id: card.id });
+  } = useSortable({ id });
 
   return (
     <Box
@@ -52,6 +52,8 @@ const SortableCard = ({ card, index }) => {
 const BoardColumns = ({
   title = __('New Column', 'zenboards'),
   cards = [],
+  columnId = null,
+  setActiveCard = null,
 }) => {
   const [items, setItems] = useState(cards || []);
   const [activeTask, setActiveTask] = useState(null);
@@ -144,19 +146,24 @@ const BoardColumns = ({
         onDragStart={handleDragStart}
       >
         <SortableContext
-          items={items.map(card => card.id)}
+          items={cards.map(card => `${columnId}:${card?.id}`)}
           strategy={verticalListSortingStrategy}
         >
           <VStack align="stretch" gap="12px">
-            {items.map((card, index) => (
-              <SortableCard key={card.id} card={card} index={index} />
+            {cards.map((card, index) => (
+              <SortableCard
+                key={card.id}
+                card={card}
+                index={index}
+                id={`${columnId}:${card?.id}`} // important
+              />
             ))}
           </VStack>
         </SortableContext>
         <DragOverlay>
-        {activeTask ? (
+          {activeTask ? (
             <Box transform="rotate(3deg)" opacity={0.8}>
-              <ColumnCard title={activeTask.title} cards={activeTask.cards} isDragging/>
+              <ColumnCard title={activeTask.title} cards={activeTask.cards} isDragging />
             </Box>
           ) : null}
         </DragOverlay>

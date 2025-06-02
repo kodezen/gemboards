@@ -7,6 +7,7 @@ import { arrayMove, horizontalListSortingStrategy, rectSortingStrategy, rectSwap
 import { CSS } from '@dnd-kit/utilities';
 import './styles.scss';
 import ColumnCard from '@ZComponents/Card/ColumnCard';
+import SortableColumn from './SortableColumn';
 
 const BoardsColumns = [
   {
@@ -68,33 +69,35 @@ const BoardsColumns = [
   },
 ];
 
-const SortableBoardColumns = ({ columns }) => {
-  const {
-    attributes,
-    listeners,
-    setNodeRef,
-    transform,
-    transition,
-    isDragging,
-  } = useSortable({ id: columns.id });
-  return (
-    <Box
-      cursor="grab"
-      {...attributes}
-      {...listeners}
-      ref={setNodeRef}
-      transform={CSS.Transform.toString(transform)}
-      transition={transition}
-      opacity={isDragging ? 0.5 : 1}
-    >
-      <BoardColumns title={columns.title} cards={columns.cards} />
-    </Box>
-  );
-};
+// const SortableBoardColumns = ({ columns, columnId, setActiveCard }) => {
+//   const {
+//     attributes,
+//     listeners,
+//     setNodeRef,
+//     transform,
+//     transition,
+//     isDragging,
+//   } = useSortable({ id: columnId });
+//   return (
+//     <Box
+//       cursor="grab"
+//       {...attributes}
+//       {...listeners}
+//       ref={setNodeRef}
+//       transform={CSS.Transform.toString(transform)}
+//       transition={transition}
+//       opacity={isDragging ? 0.5 : 1}
+//     >
+//       <BoardColumns title={columns.title} cards={columns.cards} columnId={columnId} setActiveCard={setActiveCard} />
+//     </Box>
+//   );
+// };
+
+
 const BoardPage = () => {
   const [isLoading, setIsLoading] = useState(false);
-  const [columns, setColumns] = useState(BoardsColumns || []);
-  const [activeTask, setActiveTask] = useState(null);
+  const [columns, setColumns] = useState(BoardsColumns);
+  const [activeCard, setActiveCard] = useState(null);
 
   const sensors = useSensors(
     useSensor(PointerSensor, {
@@ -105,24 +108,86 @@ const BoardPage = () => {
   );
 
   const handleDragStart = (event) => {
-    setActiveTask(event.active.id);
-  };
+    const { active } = event;
+    const { id } = active;
 
+    const foundCard = columns
+      .flatMap((col) => col.cards)
+      .find((card) => card.id === id);
+
+    if (foundCard) setActiveCard(foundCard);
+  };
 
   const handleDragEnd = (event) => {
     const { active, over } = event;
+    setActiveCard(null);
 
-    if (!over) {
-      setActiveTask(null);
+    if (!over || active.id === over.id) return;
+
+    let sourceColumnIndex, destinationColumnIndex;
+    let sourceCardIndex, destinationCardIndex;
+
+    columns.forEach((column, colIndex) => {
+      const cardIndex = column.cards.findIndex((c) => c.id === active.id);
+      if (cardIndex > -1) {
+        sourceColumnIndex = colIndex;
+        sourceCardIndex = cardIndex;
+      }
+
+      const overCardIndex = column.cards.findIndex((c) => c.id === over.id);
+      if (overCardIndex > -1) {
+        destinationColumnIndex = colIndex;
+        destinationCardIndex = overCardIndex;
+      }
+    });
+
+    if (
+      sourceColumnIndex === undefined ||
+      destinationColumnIndex === undefined
+    )
       return;
+
+    const sourceColumn = columns[sourceColumnIndex];
+    const destinationColumn = columns[destinationColumnIndex];
+
+    const cardToMove = sourceColumn.cards[sourceCardIndex];
+
+    let newColumns = [...columns];
+
+    newColumns[sourceColumnIndex].cards.splice(sourceCardIndex, 1);
+
+    if (sourceColumnIndex === destinationColumnIndex) {
+      newColumns[destinationColumnIndex].cards.splice(
+        destinationCardIndex,
+        0,
+        cardToMove
+      );
+    } else {
+      newColumns[destinationColumnIndex].cards.splice(
+        destinationCardIndex + 1,
+        0,
+        cardToMove
+      );
     }
 
-    if (active.id !== over?.id) {
-      const oldIndex = columns.findIndex(column => column.id === active.id);
-      const newIndex = columns.findIndex(column => column.id === over?.id);
-      setColumns((items) => arrayMove(items, oldIndex, newIndex));
-    }
+    setColumns(newColumns);
   };
+
+
+  // const handleDragEnd = (event) => {
+  //   const { active, over } = event;
+
+  //   if (!over) {
+  //     setActiveTask(null);
+  //     return;
+  //   }
+
+  //   if (active.id !== over?.id) {
+  //     const oldIndex = columns.findIndex(column => column.id === active.id);
+  //     const newIndex = columns.findIndex(column => column.id === over?.id);
+  //     setColumns((items) => arrayMove(items, oldIndex, newIndex));
+  //   }
+  // };
 
   return (
     <Box
@@ -135,17 +200,31 @@ const BoardPage = () => {
       minH="100vh"
       w="100%"
     >
-      <DndContext sensors={sensors} onDragEnd={handleDragEnd} onDragStart={handleDragStart}>
-        <SortableContext items={columns} strategy={horizontalListSortingStrategy}>
-          {columns.map((column, index) => (
-            <SortableBoardColumns key={index} columns={column} />
+      <DndContext
+        sensors={sensors}
+        onDragStart={handleDragStart}
+        onDragEnd={handleDragEnd}
+      >
+        <SortableContext items={columns.map((col) => col.id)} strategy={horizontalListSortingStrategy}>
+          {columns.map((column) => (
+            <SortableColumn
+              key={column.id}
+              column={column}
+              setColumns={setColumns}
+              columns={columns}
+            />
           ))}
         </SortableContext>
 
         <DragOverlay>
-          {activeTask ? (
+          {activeCard ? (
             <Box transform="rotate(3deg)" opacity={0.8}>
-              <BoardColumns title={activeTask.title} cards={activeTask.cards} isDragging/>
+              <ColumnCard
+                title={activeCard.title}
+                date_time={activeCard.date_time}
+                assignee={activeCard.assignee}
+                isDragging
+              />
             </Box>
           ) : null}
         </DragOverlay>
