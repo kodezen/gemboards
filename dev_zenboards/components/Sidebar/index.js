@@ -76,13 +76,11 @@ const ZbSidebar = () => {
 
   return (
     <Box w="64" divideY={1} borderRight="1px" borderColor="gray.200" h="100vh" bg="white">
-      <Box mb={4} px={4} py={3}>
-          <Flex justify="space-between" align="center">
-            <Text fontSize="12px" fontWeight="medium" color="gray.500" ml='25px' letterSpacing="wider">
+      <Box py={3}>
+          <Text fontSize="12px" my={'6px'} fontWeight="medium" color="gray.500" ml='25px' letterSpacing="wider">
               MAIN
             </Text>
-          </Flex>
-        <VStack align="stretch" spacing={1} px={3}>
+        <VStack align="stretch" spacing={1} px={3} mb={4}>
           {mainItems.map((item) => (
             <Flex
               textDecoration="none"
@@ -114,8 +112,8 @@ const ZbSidebar = () => {
           ))}
         </VStack>
       </Box>
-      <Box mt={4} px={3} mb={3}>
-          <Flex justify="space-between" align="center">
+      <Box >
+          <Flex justify="space-between" align="center" mt={4}>
             <Text fontSize="xs" fontWeight="medium" color="gray.500" ml='25px' letterSpacing="wider">
               BOARD
             </Text>
