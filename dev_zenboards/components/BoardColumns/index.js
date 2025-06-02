@@ -1,15 +1,14 @@
 import React, { useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { Box, Icon, Text } from '@chakra-ui/react';
-import './styles.scss';
+import { Box, Icon, Text, VStack } from '@chakra-ui/react';
 import ColumnCard from '@ZComponents/Card/ColumnCard';
-
 import {
   DndContext,
   closestCenter,
   PointerSensor,
   useSensor,
-  useSensors
+  useSensors,
+  DragOverlay
 } from '@dnd-kit/core';
 import {
   arrayMove,
@@ -18,6 +17,7 @@ import {
   verticalListSortingStrategy
 } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
+import './styles.scss';
 
 // Sortable wrapper for each card
 const SortableCard = ({ card, index }) => {
@@ -54,6 +54,8 @@ const BoardColumns = ({
   cards = [],
 }) => {
   const [items, setItems] = useState(cards || []);
+  const [activeTask, setActiveTask] = useState(null);
+
   title = title.toUpperCase();
 
   const sensors = useSensors(
@@ -64,8 +66,19 @@ const BoardColumns = ({
     })
   );
 
+
+  const handleDragStart = (event) => {
+    setActiveTask(event.active.id);
+  };
+
   const handleDragEnd = (event) => {
     const { active, over } = event;
+
+    if (!over) {
+      setActiveTask(null);
+      return;
+    }
+
     if (active.id !== over?.id) {
       const oldIndex = items.findIndex(card => card.id === active.id);
       const newIndex = items.findIndex(card => card.id === over?.id);
@@ -128,17 +141,25 @@ const BoardColumns = ({
         sensors={sensors}
         collisionDetection={closestCenter}
         onDragEnd={handleDragEnd}
+        onDragStart={handleDragStart}
       >
         <SortableContext
           items={items.map(card => card.id)}
           strategy={verticalListSortingStrategy}
         >
-          <Box display="flex" flexDirection="column" gap="12px">
+          <VStack align="stretch" gap="12px">
             {items.map((card, index) => (
               <SortableCard key={card.id} card={card} index={index} />
             ))}
-          </Box>
+          </VStack>
         </SortableContext>
+        <DragOverlay>
+        {activeTask ? (
+            <Box transform="rotate(3deg)" opacity={0.8}>
+              <ColumnCard title={activeTask.title} cards={activeTask.cards} isDragging/>
+            </Box>
+          ) : null}
+        </DragOverlay>
       </DndContext>
 
       <Box
