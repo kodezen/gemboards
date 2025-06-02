@@ -1,50 +1,25 @@
-import { Button, Input, Stack } from '@chakra-ui/react';
-import ZbDrawer from '@ZComponents/Drawer';
+import { Box, Flex,} from '@chakra-ui/react';
 import ZbSidebar from '@ZComponents/Sidebar';
-import React, { useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import React from 'react';
+import { Routes, Route } from 'react-router-dom';
+import BoardPage from '@ZContainers/BoardPage';
+import { __ } from '@wordpress/i18n';
 
 
 const Frontend = () => {
-    const [isOpen, setIsOpen] = useState(false);
-    const emailRef = useRef(null);
-    const navigate = useNavigate();
 
     return (
-        <div>
-            {/* Demo test */}
-            <Button onClick={() => setIsOpen(true)} variant="outline" size="sm">
-                Open Drawer
-            </Button>
-
-            <Button onClick={() => navigate('/board-page')} variant="outline" size="sm" margin={10}>
-                Open Board
-            </Button>
-
-            <ZbDrawer
-                isOpen={isOpen}
-                onClose={(open) => setIsOpen(open)}
-                title="My Reusable Drawer"
-                placement='end'
-                initialFocusEl={() => emailRef.current}
-                footerButtons={
-                    <>
-                        <Button variant="outline" onClick={() => setIsOpen(false)}>
-                            Cancel
-                        </Button>
-                        <Button colorScheme="blue" ml={3} onClick={() => alert("Submitted!")}>
-                            Submit
-                        </Button>
-                    </>
-                }
-            >
-                <Stack spacing={4}>
-                    <Input placeholder="Name" />
-                    <Input ref={emailRef} placeholder="Email (will be focused)" />
-                </Stack>
-            </ZbDrawer>
-            <ZbSidebar></ZbSidebar>
-        </div>
+        <Flex height="100vh" overflow="hidden">
+            <Box width="260px" borderRight="1px solid #E2E8F0" bg="white">
+                <ZbSidebar />
+            </Box>
+            <Box flex="1" p={6} bg="gray.50" overflowY="auto">
+                <h1 style={{ fontSize: '24px', fontWeight: 'bold' }}>{__('Welcome to the Board Page', 'zenboards')}</h1>
+                <Routes>
+                    <Route path="/board-page" element={<BoardPage />} />
+                </Routes>
+            </Box>
+        </Flex>
     );
 };
 

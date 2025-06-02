@@ -3,10 +3,9 @@ import { createRoot } from 'react-dom/client';
 // import store from '@Redux/store';
 import { HashRouter, Route, Routes } from 'react-router-dom';
 import { ChakraProvider } from '@chakra-ui/react';
-import Frontend from '@ZContainers/frontend';
 import './app.scss';
 import { theme } from '@ZUtils/theme';
-import BoardPage from '@ZContainers/BoardPage';
+import Frontend from '@ZContainers/frontend';
 
 
 
@@ -19,8 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <HashRouter basename="/">
                 <ChakraProvider value={theme}>
                     <Routes>
-                        <Route path="/" element={<Frontend />} />
-                        <Route path="/board-page" element={<BoardPage />} />
+                        <Route path="*" element={<Frontend />} />
                     </Routes>
                 </ChakraProvider>
             </HashRouter>

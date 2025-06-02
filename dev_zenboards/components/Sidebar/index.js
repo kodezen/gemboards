@@ -6,6 +6,7 @@ import {
   VStack,
 } from "@chakra-ui/react"
 import { useState } from "react"
+import { useNavigate } from "react-router-dom"
 
 const Grid3x3Icon = () => (
   <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="4" height="4" x="3" y="3" /><rect width="4" height="4" x="17" y="3" /><rect width="4" height="4" x="3" y="17" /><rect width="4" height="4" x="17" y="17" /><rect width="4" height="4" x="10" y="10" /></svg>
@@ -43,7 +44,7 @@ const PlusIcon =
   </svg>
 const mainItems = [
   { title: "Dashboard", icon: Grid3x3Icon, url: "/", },
-  { title: "Boards", icon: BarChart3Icon, url: "/", isActive: true },
+  { title: "Boards", icon: BarChart3Icon, url: "/board-page", isActive: true },
   { title: "Report", icon: ClockIcon, url: "/" },
   { title: "Settings", icon: SettingsIcon, url: "/" },
 ]
@@ -64,7 +65,8 @@ const boardItems = [
 ]
 
 const ZbSidebar = () => {
-  const [expandedBoards, setExpandedBoards] = useState(["Kanban board"])
+  const [expandedBoards, setExpandedBoards] = useState(["Kanban board"]);
+  const navigate = useNavigate();
 
   const toggleBoard = (boardTitle) => {
     setExpandedBoards((prev) =>
@@ -84,7 +86,7 @@ const ZbSidebar = () => {
           {mainItems.map((item) => (
             <Flex
               textDecoration="none"
-              href="/"
+              onClick={() => navigate(item.url)}
               justify="space-between"
               align="center"
               px={3}
