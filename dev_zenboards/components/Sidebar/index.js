@@ -76,14 +76,12 @@ const ZbSidebar = () => {
 
   return (
     <Box w="64" divideY={1} borderRight="1px" borderColor="gray.200" h="100vh" bg="white">
-      <Box mb={4}>
-        <Box px={4} py={3}>
+      <Box mb={4} px={4} py={3}>
           <Flex justify="space-between" align="center">
-            <Text fontSize="xs" fontWeight="medium" color="gray.500" letterSpacing="wider">
+            <Text fontSize="12px" fontWeight="medium" color="gray.500" ml='25px' letterSpacing="wider">
               MAIN
             </Text>
           </Flex>
-        </Box>
         <VStack align="stretch" spacing={1} px={3}>
           {mainItems.map((item) => (
             <Flex
@@ -102,13 +100,13 @@ const ZbSidebar = () => {
               size="sm"
               fontWeight={item.isActive ? "medium" : "normal"}
               variant="ghost"
-              bg={item.isActive ? "blue.50" : "transparent"}
+              bg={item.isActive ? "#E9F2FF" : "transparent"}
               color={item.isActive ? "blue.600" : "gray.600"}
               hover={{ bg: "blue.50", color: "blue.600" }}
               gap={3}
             >
               {item.icon && <item.icon />}
-              <Text fontSize="sm" color="gray.600">
+              <Text fontSize={item.isActive ? "md" : "sm"} color={item.isActive ? "blue.600" : "gray.600"}>
                 {item.title}
               </Text>
 
@@ -116,10 +114,9 @@ const ZbSidebar = () => {
           ))}
         </VStack>
       </Box>
-      <Box>
-        <Box mt={4} px={3} mb={3}>
+      <Box mt={4} px={3} mb={3}>
           <Flex justify="space-between" align="center">
-            <Text fontSize="xs" fontWeight="medium" color="gray.500" letterSpacing="wider">
+            <Text fontSize="xs" fontWeight="medium" color="gray.500" ml='25px' letterSpacing="wider">
               BOARD
             </Text>
             <IconButton
@@ -130,7 +127,6 @@ const ZbSidebar = () => {
               color="gray.400"
             >{PlusIcon}</IconButton>
           </Flex>
-        </Box>
         <VStack align="stretch" spacing={1} px={3}>
           {boardItems.map((item) => (
             <Box key={item.title}>
