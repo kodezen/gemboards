@@ -1,9 +1,13 @@
 import {
+  Box,
   CloseButton,
   Drawer,
   Portal,
+  Text,
   useRecipe,
-} from "@chakra-ui/react"
+} from "@chakra-ui/react";
+
+import './styles.scss';
 
 const ZbDrawer = ({
   isOpen,
@@ -16,7 +20,7 @@ const ZbDrawer = ({
   footerButtons = null,
 }) => {
   const recipe = useRecipe({ key: "defaultBorderStyle" });
-  const styles = recipe();
+  const defaultBorderStyles = recipe();
 
   return (
     <Drawer.Root
@@ -30,25 +34,38 @@ const ZbDrawer = ({
         <Drawer.Backdrop />
         <Drawer.Positioner>
           <Drawer.Content>
-            <Drawer.Header>
-              <Drawer.Title>{title}</Drawer.Title>
+            <Drawer.Header
+            borderBottomWidth="1px"
+            borderColor={defaultBorderStyles.borderColor}>
+                <Text
+                  fontSize="sm"
+                  fontWeight="semibold"
+                  lineHeight="28px"
+                >
+                  {title}
+                </Text>
+                <Drawer.CloseTrigger asChild>
+                  <CloseButton
+                    size="sm"
+                    position="absolute"
+                    top="1rem"
+                    right="1rem"
+                    css={defaultBorderStyles}
+                  />
+                </Drawer.CloseTrigger>
             </Drawer.Header>
-
             <Drawer.Body>{children}</Drawer.Body>
-
             {footerButtons && (
-              <Drawer.Footer>{footerButtons}</Drawer.Footer>
+              <Box
+                display="flex"
+                gap={4}
+                justifyContent="space-between"
+                p={4}
+                borderTopWidth="1px"
+                borderColor={defaultBorderStyles.borderColor}>
+                {footerButtons}
+              </Box>
             )}
-
-            <Drawer.CloseTrigger asChild>
-              <CloseButton
-                size="sm"
-                position="absolute"
-                top="1rem"
-                right="1rem"
-                css={styles}
-              />
-            </Drawer.CloseTrigger>
           </Drawer.Content>
         </Drawer.Positioner>
       </Portal>

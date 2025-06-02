@@ -1,4 +1,4 @@
-import { Button, Input, Stack } from '@chakra-ui/react';
+import { Button, Input, Stack, useRecipe } from '@chakra-ui/react';
 import ZbDrawer from '@ZComponents/Drawer';
 import React, { useRef, useState } from 'react';
 
@@ -6,6 +6,8 @@ import React, { useRef, useState } from 'react';
 const Frontend = () => {
     const [isOpen, setIsOpen] = useState(false);
     const emailRef = useRef(null);
+    const recipe = useRecipe({ key: "defaultBorderStyle" });
+    const defaultBorderStyles = recipe();
 
     return (
         <div>
@@ -17,15 +19,23 @@ const Frontend = () => {
             <ZbDrawer
                 isOpen={isOpen}
                 onClose={(open) => setIsOpen(open)}
-                title="My Reusable Drawer"
+                title="Edit"
                 placement='end'
                 initialFocusEl={() => emailRef.current}
                 footerButtons={
                     <>
-                        <Button variant="outline" onClick={() => setIsOpen(false)}>
+                        <Button
+                            w="1/2"
+                            variant="outline"
+                            css={defaultBorderStyles}
+                            onClick={() => setIsOpen(false)}>
                             Cancel
                         </Button>
-                        <Button colorScheme="blue" ml={3} onClick={() => alert("Submitted!")}>
+                        <Button
+                            w="1/2"
+                            colorPalette="blue"
+                            borderRadius={defaultBorderStyles.borderRadius}
+                            onClick={() => alert("Submitted!")}>
                             Submit
                         </Button>
                     </>
