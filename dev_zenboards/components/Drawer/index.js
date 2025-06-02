@@ -16,6 +16,7 @@ const ZbDrawer = ({
   children,
   size = "xs",
   placement = "end",
+  showCloseButton = true,
   initialFocusEl = null,
   footerButtons = null,
 }) => {
@@ -35,24 +36,28 @@ const ZbDrawer = ({
         <Drawer.Positioner>
           <Drawer.Content>
             <Drawer.Header
-            borderBottomWidth="1px"
-            borderColor={defaultBorderStyles.borderColor}>
-                <Text
-                  fontSize="sm"
-                  fontWeight="semibold"
-                  lineHeight="28px"
-                >
-                  {title}
-                </Text>
-                <Drawer.CloseTrigger asChild>
-                  <CloseButton
-                    size="sm"
-                    position="absolute"
-                    top="1rem"
-                    right="1rem"
-                    css={defaultBorderStyles}
-                  />
-                </Drawer.CloseTrigger>
+              borderBottomWidth="1px"
+              borderColor={defaultBorderStyles.borderColor}>
+              <Text
+                fontSize="sm"
+                fontWeight="semibold"
+                lineHeight="28px"
+              >
+                {title}
+              </Text>
+              {
+                showCloseButton && (
+                  <Drawer.CloseTrigger asChild>
+                    <CloseButton
+                      size="sm"
+                      position="absolute"
+                      top="1rem"
+                      right="1rem"
+                      css={defaultBorderStyles}
+                    />
+                  </Drawer.CloseTrigger>
+                )
+              }
             </Drawer.Header>
             <Drawer.Body>{children}</Drawer.Body>
             {footerButtons && (
@@ -73,5 +78,5 @@ const ZbDrawer = ({
   )
 }
 
-export default ZbDrawer
+export default ZbDrawer;
 

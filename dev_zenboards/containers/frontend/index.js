@@ -19,9 +19,11 @@ const Frontend = () => {
             <ZbDrawer
                 isOpen={isOpen}
                 onClose={(open) => setIsOpen(open)}
-                title="Edit"
+                title="Update Information"
                 placement='end'
                 initialFocusEl={() => emailRef.current}
+                closeOnEsc={false}
+                closeOnOverlayClick={false}
                 footerButtons={
                     <>
                         <Button
