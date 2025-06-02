@@ -15,15 +15,13 @@ const Frontend = () => {
             <Button onClick={() => setIsOpen(true)} variant="outline" size="sm">
                 Open Drawer
             </Button>
-
             <ZbDrawer
                 isOpen={isOpen}
                 onClose={(open) => setIsOpen(open)}
                 title="Update Information"
                 placement='end'
                 initialFocusEl={() => emailRef.current}
-                closeOnEsc={false}
-                closeOnOverlayClick={false}
+                closeOnInteractOutside={false}
                 footerButtons={
                     <>
                         <Button

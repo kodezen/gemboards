@@ -12,6 +12,7 @@ import './styles.scss';
 const ZbDrawer = ({
   isOpen,
   onClose,
+  closeOnInteractOutside = true,
   title = "Drawer Title",
   children,
   size = "xs",
@@ -30,10 +31,14 @@ const ZbDrawer = ({
       size={size}
       placement={placement}
       initialFocusEl={initialFocusEl}
+      closeOnInteractOutside={closeOnInteractOutside}
+      modal={closeOnInteractOutside}
     >
       <Portal>
-        <Drawer.Backdrop />
-        <Drawer.Positioner>
+        {closeOnInteractOutside && <Drawer.Backdrop />}
+        <Drawer.Positioner
+          style={!closeOnInteractOutside ? { pointerEvents: "none" } : ''}
+        >
           <Drawer.Content>
             <Drawer.Header
               borderBottomWidth="1px"
@@ -79,4 +84,3 @@ const ZbDrawer = ({
 }
 
 export default ZbDrawer;
-
