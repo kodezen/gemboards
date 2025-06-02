@@ -420,20 +420,17 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/.pnpm/@chakra-ui+react@3.19.1_@em_42230217caa064232e20e509d3ab1f2d/node_modules/@chakra-ui/react/dist/esm/components/box/box.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/.pnpm/@chakra-ui+react@3.19.1_@em_42230217caa064232e20e509d3ab1f2d/node_modules/@chakra-ui/react/dist/esm/components/typography/text.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/.pnpm/@chakra-ui+react@3.19.1_@em_42230217caa064232e20e509d3ab1f2d/node_modules/@chakra-ui/react/dist/esm/components/box/box.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/.pnpm/@chakra-ui+react@3.19.1_@em_42230217caa064232e20e509d3ab1f2d/node_modules/@chakra-ui/react/dist/esm/components/typography/text.js");
 /* harmony import */ var _dnd_kit_core__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @dnd-kit/core */ "./node_modules/.pnpm/@dnd-kit+core@6.3.1_react-d_dd28f9613915b34fadb5fb09ef9e129f/node_modules/@dnd-kit/core/dist/core.esm.js");
 /* harmony import */ var _dnd_kit_sortable__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @dnd-kit/sortable */ "./node_modules/.pnpm/@dnd-kit+sortable@10.0.0_@d_c1e55cf3798f3fa02aae1475903908f9/node_modules/@dnd-kit/sortable/dist/sortable.esm.js");
-/* harmony import */ var _dnd_kit_utilities__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @dnd-kit/utilities */ "./node_modules/@dnd-kit/utilities/dist/utilities.esm.js");
-/* harmony import */ var _styles_scss__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./styles.scss */ "./dev_zenboards/containers/BoardPage/styles.scss");
-/* harmony import */ var _ZComponents_Card_ColumnCard__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @ZComponents/Card/ColumnCard */ "./dev_zenboards/components/Card/ColumnCard.js");
-/* harmony import */ var _SortableColumn__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./SortableColumn */ "./dev_zenboards/containers/BoardPage/SortableColumn.js");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__);
+/* harmony import */ var _ZComponents_Card_ColumnCard__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @ZComponents/Card/ColumnCard */ "./dev_zenboards/components/Card/ColumnCard.js");
+/* harmony import */ var _SortableColumn__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./SortableColumn */ "./dev_zenboards/containers/BoardPage/SortableColumn.js");
+/* harmony import */ var _styles_scss__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./styles.scss */ "./dev_zenboards/containers/BoardPage/styles.scss");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__);
 
 
-
-// import BoardColumns from '@ZComponents/BoardColumns';
 
 
 
@@ -490,31 +487,6 @@ const BoardsColumns = [{
   title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Done", "zenboards"),
   cards: []
 }];
-
-// const SortableBoardColumns = ({ columns, columnId, setActiveCard }) => {
-//   const {
-//     attributes,
-//     listeners,
-//     setNodeRef,
-//     transform,
-//     transition,
-//     isDragging,
-//   } = useSortable({ id: columnId });
-//   return (
-//     <Box
-//       cursor="grab"
-//       {...attributes}
-//       {...listeners}
-//       ref={setNodeRef}
-//       transform={CSS.Transform.toString(transform)}
-//       transition={transition}
-//       opacity={isDragging ? 0.5 : 1}
-//     >
-//       <BoardColumns title={columns.title} cards={columns.cards} columnId={columnId} setActiveCard={setActiveCard} />
-//     </Box>
-//   );
-// };
-
 const BoardPage = () => {
   const [isLoading, setIsLoading] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
   const [columns, setColumns] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(BoardsColumns);
@@ -524,6 +496,8 @@ const BoardPage = () => {
       distance: 5
     }
   }));
+
+  // Triggered when a drag action starts
   const handleDragStart = event => {
     const {
       active
@@ -531,60 +505,85 @@ const BoardPage = () => {
     const {
       id
     } = active;
-    const foundCard = columns.flatMap(col => col.cards).find(card => card.id === id);
+
+    // Find the card being dragged based on its unique ID
+    const foundCard = columns.flatMap(col => col.cards) // Flatten all cards from all columns
+    .find(card => card.id === id); // Look for the matching card
+
+    // If the card exists, set it as the currently active card (for styling or tracking)
     if (foundCard) setActiveCard(foundCard);
   };
+
+  // Triggered when a drag action ends (either a card or a column is dropped)
   const handleDragEnd = event => {
     const {
       active,
       over
     } = event;
-    setActiveCard(null);
+    setActiveCard(null); // Clear the active card (drag state cleanup)
+
+    // If nothing is hovered or dragged item is dropped in same position, do nothing
     if (!over || active.id === over.id) return;
+
+    // Check if a column (not a card) is being dragged
+    const activeColumn = columns.find(col => col.id === active.id);
+    const overColumn = columns.find(col => col.id === over.id);
+
+    // If both active and over items are columns, reorder columns
+    if (activeColumn && overColumn) {
+      const oldIndex = columns.findIndex(c => c.id === active.id);
+      const newIndex = columns.findIndex(c => c.id === over.id);
+      const newColumns = [...columns];
+      const [movedColumn] = newColumns.splice(oldIndex, 1); // Remove the dragged column
+      newColumns.splice(newIndex, 0, movedColumn); // Insert it at the new position
+
+      setColumns(newColumns); // Update state with new column order
+      return;
+    }
+
+    // Otherwise, we're dragging a card — prepare to move it
     let sourceColumnIndex, destinationColumnIndex;
     let sourceCardIndex, destinationCardIndex;
     columns.forEach((column, colIndex) => {
+      // Look for the source column and card index
       const cardIndex = column.cards.findIndex(c => c.id === active.id);
       if (cardIndex > -1) {
         sourceColumnIndex = colIndex;
         sourceCardIndex = cardIndex;
       }
+
+      // Look for the destination column and card index
       const overCardIndex = column.cards.findIndex(c => c.id === over.id);
       if (overCardIndex > -1) {
         destinationColumnIndex = colIndex;
         destinationCardIndex = overCardIndex;
       }
+
+      // If the card is dropped over an empty column (no target card),
+      // fallback to placing it at the start of that column
+      if (column.id === over.id) {
+        destinationColumnIndex = colIndex;
+        destinationCardIndex = 0;
+      }
     });
+
+    // If either source or destination is not identified, exit early
     if (sourceColumnIndex === undefined || destinationColumnIndex === undefined) return;
-    const sourceColumn = columns[sourceColumnIndex];
-    const destinationColumn = columns[destinationColumnIndex];
-    const cardToMove = sourceColumn.cards[sourceCardIndex];
-    let newColumns = [...columns];
+
+    // Move the card from source to destination
+    const cardToMove = columns[sourceColumnIndex].cards[sourceCardIndex];
+    const newColumns = [...columns];
+
+    // Remove the card from its original location
     newColumns[sourceColumnIndex].cards.splice(sourceCardIndex, 1);
-    if (sourceColumnIndex === destinationColumnIndex) {
-      newColumns[destinationColumnIndex].cards.splice(destinationCardIndex, 0, cardToMove);
-    } else {
-      newColumns[destinationColumnIndex].cards.splice(destinationCardIndex + 1, 0, cardToMove);
-    }
+
+    // Insert it at the new location
+    newColumns[destinationColumnIndex].cards.splice(destinationCardIndex, 0, cardToMove);
+
+    // Update the state to reflect the new card arrangement
     setColumns(newColumns);
   };
-
-  // const handleDragEnd = (event) => {
-  //   const { active, over } = event;
-
-  //   if (!over) {
-  //     setActiveTask(null);
-  //     return;
-  //   }
-
-  //   if (active.id !== over?.id) {
-  //     const oldIndex = columns.findIndex(column => column.id === active.id);
-  //     const newIndex = columns.findIndex(column => column.id === over?.id);
-  //     setColumns((items) => arrayMove(items, oldIndex, newIndex));
-  //   }
-  // };
-
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Box, {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Box, {
     px: "2",
     padding: "12px",
     display: "flex",
@@ -593,23 +592,23 @@ const BoardPage = () => {
     bg: "#ffffff",
     minH: "100vh",
     w: "100%",
-    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_dnd_kit_core__WEBPACK_IMPORTED_MODULE_2__.DndContext, {
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_dnd_kit_core__WEBPACK_IMPORTED_MODULE_2__.DndContext, {
       sensors: sensors,
       onDragStart: handleDragStart,
       onDragEnd: handleDragEnd,
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_dnd_kit_sortable__WEBPACK_IMPORTED_MODULE_3__.SortableContext, {
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_dnd_kit_sortable__WEBPACK_IMPORTED_MODULE_3__.SortableContext, {
         items: columns.map(col => col.id),
         strategy: _dnd_kit_sortable__WEBPACK_IMPORTED_MODULE_3__.horizontalListSortingStrategy,
-        children: columns.map(column => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_SortableColumn__WEBPACK_IMPORTED_MODULE_7__["default"], {
+        children: columns.map(column => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_SortableColumn__WEBPACK_IMPORTED_MODULE_5__["default"], {
           column: column,
           setColumns: setColumns,
           columns: columns
         }, column.id))
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_dnd_kit_core__WEBPACK_IMPORTED_MODULE_2__.DragOverlay, {
-        children: activeCard ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Box, {
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_dnd_kit_core__WEBPACK_IMPORTED_MODULE_2__.DragOverlay, {
+        children: activeCard ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Box, {
           transform: "rotate(3deg)",
           opacity: 0.8,
-          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_ZComponents_Card_ColumnCard__WEBPACK_IMPORTED_MODULE_6__["default"], {
+          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_Card_ColumnCard__WEBPACK_IMPORTED_MODULE_4__["default"], {
             title: activeCard.title,
             date_time: activeCard.date_time,
             assignee: activeCard.assignee,
@@ -617,7 +616,7 @@ const BoardPage = () => {
           })
         }) : null
       })]
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Box, {
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Box, {
       cursor: "pointer",
       display: "flex",
       gap: "8px",
@@ -629,27 +628,27 @@ const BoardPage = () => {
       borderColor: "gray.200",
       p: "2px",
       width: "200px",
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Box, {
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Box, {
         as: "svg",
         viewBox: "0 0 24 24",
         boxSize: "32px",
         fill: "currentColor",
         xmlns: "http://www.w3.org/2000/svg",
         color: "var(--zenboards-text-color)",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)("path", {
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)("path", {
           d: "M6 12H18",
           stroke: "#13191B",
           "stroke-width": "1.5",
           "stroke-linecap": "round",
           "stroke-linejoin": "round"
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)("path", {
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)("path", {
           d: "M12 18V6",
           stroke: "#13191B",
           "stroke-width": "1.5",
           "stroke-linecap": "round",
           "stroke-linejoin": "round"
         })]
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Text, {
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Text, {
         fontSize: "14px",
         fontWeight: "600",
         color: "var(--zenboards-text-color)",

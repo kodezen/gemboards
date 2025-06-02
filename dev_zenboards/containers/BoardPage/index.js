@@ -1,13 +1,11 @@
 import React, { useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { Box, Text } from '@chakra-ui/react';
-// import BoardColumns from '@ZComponents/BoardColumns';
 import { DndContext, DragOverlay, PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
-import { arrayMove, horizontalListSortingStrategy, rectSortingStrategy, rectSwappingStrategy, SortableContext, useSortable } from '@dnd-kit/sortable';
-import { CSS } from '@dnd-kit/utilities';
-import './styles.scss';
+import { horizontalListSortingStrategy, SortableContext } from '@dnd-kit/sortable';
 import ColumnCard from '@ZComponents/Card/ColumnCard';
 import SortableColumn from './SortableColumn';
+import './styles.scss';
 
 const BoardsColumns = [
   {
@@ -69,30 +67,6 @@ const BoardsColumns = [
   },
 ];
 
-// const SortableBoardColumns = ({ columns, columnId, setActiveCard }) => {
-//   const {
-//     attributes,
-//     listeners,
-//     setNodeRef,
-//     transform,
-//     transition,
-//     isDragging,
-//   } = useSortable({ id: columnId });
-//   return (
-//     <Box
-//       cursor="grab"
-//       {...attributes}
-//       {...listeners}
-//       ref={setNodeRef}
-//       transform={CSS.Transform.toString(transform)}
-//       transition={transition}
-//       opacity={isDragging ? 0.5 : 1}
-//     >
-//       <BoardColumns title={columns.title} cards={columns.cards} columnId={columnId} setActiveCard={setActiveCard} />
-//     </Box>
-//   );
-// };
-
 const BoardPage = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [columns, setColumns] = useState(BoardsColumns);
@@ -106,87 +80,89 @@ const BoardPage = () => {
     })
   );
 
+  // Triggered when a drag action starts
   const handleDragStart = (event) => {
     const { active } = event;
     const { id } = active;
 
+    // Find the card being dragged based on its unique ID
     const foundCard = columns
-      .flatMap((col) => col.cards)
-      .find((card) => card.id === id);
+      .flatMap((col) => col.cards) // Flatten all cards from all columns
+      .find((card) => card.id === id); // Look for the matching card
 
+    // If the card exists, set it as the currently active card (for styling or tracking)
     if (foundCard) setActiveCard(foundCard);
   };
 
+  // Triggered when a drag action ends (either a card or a column is dropped)
   const handleDragEnd = (event) => {
     const { active, over } = event;
-    setActiveCard(null);
+    setActiveCard(null); // Clear the active card (drag state cleanup)
 
+    // If nothing is hovered or dragged item is dropped in same position, do nothing
     if (!over || active.id === over.id) return;
 
+    // Check if a column (not a card) is being dragged
+    const activeColumn = columns.find(col => col.id === active.id);
+    const overColumn = columns.find(col => col.id === over.id);
+
+    // If both active and over items are columns, reorder columns
+    if (activeColumn && overColumn) {
+      const oldIndex = columns.findIndex(c => c.id === active.id);
+      const newIndex = columns.findIndex(c => c.id === over.id);
+
+      const newColumns = [...columns];
+      const [movedColumn] = newColumns.splice(oldIndex, 1); // Remove the dragged column
+      newColumns.splice(newIndex, 0, movedColumn); // Insert it at the new position
+
+      setColumns(newColumns); // Update state with new column order
+      return;
+    }
+
+    // Otherwise, we're dragging a card — prepare to move it
     let sourceColumnIndex, destinationColumnIndex;
     let sourceCardIndex, destinationCardIndex;
 
     columns.forEach((column, colIndex) => {
+      // Look for the source column and card index
       const cardIndex = column.cards.findIndex((c) => c.id === active.id);
       if (cardIndex > -1) {
         sourceColumnIndex = colIndex;
         sourceCardIndex = cardIndex;
       }
 
+      // Look for the destination column and card index
       const overCardIndex = column.cards.findIndex((c) => c.id === over.id);
       if (overCardIndex > -1) {
         destinationColumnIndex = colIndex;
         destinationCardIndex = overCardIndex;
       }
+
+      // If the card is dropped over an empty column (no target card),
+      // fallback to placing it at the start of that column
+      if (column.id === over.id) {
+        destinationColumnIndex = colIndex;
+        destinationCardIndex = 0;
+      }
     });
 
-    if (
-      sourceColumnIndex === undefined ||
-      destinationColumnIndex === undefined
-    )
-      return;
+    // If either source or destination is not identified, exit early
+    if (sourceColumnIndex === undefined || destinationColumnIndex === undefined) return;
 
-    const sourceColumn = columns[sourceColumnIndex];
-    const destinationColumn = columns[destinationColumnIndex];
+    // Move the card from source to destination
+    const cardToMove = columns[sourceColumnIndex].cards[sourceCardIndex];
+    const newColumns = [...columns];
 
-    const cardToMove = sourceColumn.cards[sourceCardIndex];
-
-    let newColumns = [...columns];
-
+    // Remove the card from its original location
     newColumns[sourceColumnIndex].cards.splice(sourceCardIndex, 1);
 
-    if (sourceColumnIndex === destinationColumnIndex) {
-      newColumns[destinationColumnIndex].cards.splice(
-        destinationCardIndex,
-        0,
-        cardToMove
-      );
-    } else {
-      newColumns[destinationColumnIndex].cards.splice(
-        destinationCardIndex + 1,
-        0,
-        cardToMove
-      );
-    }
+    // Insert it at the new location
+    newColumns[destinationColumnIndex].cards.splice(destinationCardIndex, 0, cardToMove);
 
+    // Update the state to reflect the new card arrangement
     setColumns(newColumns);
   };
 
-
-  // const handleDragEnd = (event) => {
-  //   const { active, over } = event;
-
-  //   if (!over) {
-  //     setActiveTask(null);
-  //     return;
-  //   }
-
-  //   if (active.id !== over?.id) {
-  //     const oldIndex = columns.findIndex(column => column.id === active.id);
-  //     const newIndex = columns.findIndex(column => column.id === over?.id);
-  //     setColumns((items) => arrayMove(items, oldIndex, newIndex));
-  //   }
-  // };
 
   return (
     <Box
