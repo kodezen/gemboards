@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { Box, Text } from '@chakra-ui/react';
-import BoardColumns from '@ZComponents/BoardColumns';
+// import BoardColumns from '@ZComponents/BoardColumns';
 import { DndContext, DragOverlay, PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
 import { arrayMove, horizontalListSortingStrategy, rectSortingStrategy, rectSwappingStrategy, SortableContext, useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
@@ -92,7 +92,6 @@ const BoardsColumns = [
 //     </Box>
 //   );
 // };
-
 
 const BoardPage = () => {
   const [isLoading, setIsLoading] = useState(false);

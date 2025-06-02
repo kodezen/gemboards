@@ -1,17 +1,16 @@
 import React, { useState } from 'react';
 import { Box, Text } from '@chakra-ui/react';
+import { __ } from '@wordpress/i18n';
 import {
   SortableContext,
   useSortable,
   verticalListSortingStrategy,
 } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import SortableCard from './SortableCard';
-import { __ } from '@wordpress/i18n';
+import SortableCard from '@ZComponents/Card/SortableCard';
 
 const SortableColumn = ({ column, columns, setColumns }) => {
-  const { attributes, listeners, setNodeRef, transform, transition, isDragging } =
-    useSortable({ id: column.id });
+  const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: column.id });
 
   const handleCardReorder = (newCards) => {
     const updatedColumns = columns.map((col) =>
