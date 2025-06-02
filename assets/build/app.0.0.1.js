@@ -96,9 +96,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/box/box.js");
 /* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/typography/text.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/stack/v-stack.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/flex/flex.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/button/icon-button.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/flex/flex.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/button/icon-button.js");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
@@ -328,12 +327,13 @@ const ZbSidebar = () => {
         ml: "25px",
         letterSpacing: "wider",
         children: "MAIN"
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.VStack, {
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Box, {
+        as: "ul",
         align: "stretch",
         spacing: 1,
         px: 3,
         mb: 4,
-        children: mainItems.map(item => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Flex, {
+        children: mainItems.map(item => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
           textDecoration: "none",
           href: "/",
           justify: "space-between",
@@ -345,7 +345,7 @@ const ZbSidebar = () => {
             bg: "gray.50"
           },
           borderRadius: "lg",
-          as: "a",
+          as: "li",
           justifyContent: "flex-start",
           size: "sm",
           fontWeight: item.isActive ? "medium" : "normal",
@@ -365,7 +365,7 @@ const ZbSidebar = () => {
         }, item.title))
       })]
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Box, {
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Flex, {
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
         justify: "space-between",
         align: "center",
         mt: 4,
@@ -376,7 +376,7 @@ const ZbSidebar = () => {
           ml: "25px",
           letterSpacing: "wider",
           children: "BOARD"
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.IconButton, {
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.IconButton, {
           "aria-label": "Add board",
           icon: PlusIcon,
           variant: "ghost",
@@ -384,12 +384,14 @@ const ZbSidebar = () => {
           color: "gray.400",
           children: PlusIcon
         })]
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.VStack, {
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Box, {
+        as: "ul",
         align: "stretch",
         spacing: 1,
         px: 3,
-        children: boardItems.map(item => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Box, {
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Flex, {
+        children: boardItems.map(item => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.Fragment, {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
+            as: "li",
             onClick: () => item.hasSubmenu && toggleBoard(item.title),
             justify: "space-between",
             align: "center",
@@ -400,7 +402,7 @@ const ZbSidebar = () => {
               bg: "gray.50"
             },
             borderRadius: "lg",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Flex, {
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
               align: "center",
               gap: 3,
               children: [item.icon && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(item.icon, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Text, {
@@ -410,6 +412,7 @@ const ZbSidebar = () => {
               })]
             }), item.hasSubmenu && (expandedBoards.includes(item.title) ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(ChevronDownIcon, {}) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(ChevronDownIcon, {}))]
           }), item.hasSubmenu && expandedBoards.includes(item.title) && item.subItems?.map((subItem, subIndex) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Box, {
+            as: "li",
             ml: 6,
             mt: "5px",
             px: 3,
@@ -424,7 +427,7 @@ const ZbSidebar = () => {
             },
             children: subItem.title
           }, subIndex))]
-        }, item.title))
+        }))
       })]
     })]
   });
@@ -2647,172 +2650,6 @@ const { withContext, PropsProvider } = (0,_styled_system_create_recipe_context_j
 });
 const Spinner = withContext("span");
 const SpinnerPropsProvider = PropsProvider;
-
-
-
-
-/***/ }),
-
-/***/ "./node_modules/@chakra-ui/react/dist/esm/components/stack/get-separator-style.js":
-/*!****************************************************************************************!*\
-  !*** ./node_modules/@chakra-ui/react/dist/esm/components/stack/get-separator-style.js ***!
-  \****************************************************************************************/
-/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   getSeparatorStyles: () => (/* binding */ getSeparatorStyles)
-/* harmony export */ });
-/* harmony import */ var _utils_walk_object_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../utils/walk-object.js */ "./node_modules/@chakra-ui/react/dist/esm/utils/walk-object.js");
-
-
-
-function getSeparatorStyles(options) {
-  const { gap, direction } = options;
-  const styles = {
-    column: {
-      marginY: gap,
-      marginX: 0,
-      borderInlineStartWidth: 0,
-      borderTopWidth: "1px"
-    },
-    "column-reverse": {
-      marginY: gap,
-      marginX: 0,
-      borderInlineStartWidth: 0,
-      borderTopWidth: "1px"
-    },
-    row: {
-      marginX: gap,
-      marginY: 0,
-      borderInlineStartWidth: "1px",
-      borderTopWidth: 0
-    },
-    "row-reverse": {
-      marginX: gap,
-      marginY: 0,
-      borderInlineStartWidth: "1px",
-      borderTopWidth: 0
-    }
-  };
-  return {
-    "&": (0,_utils_walk_object_js__WEBPACK_IMPORTED_MODULE_0__.mapObject)(direction, (value) => styles[value])
-  };
-}
-
-
-
-
-/***/ }),
-
-/***/ "./node_modules/@chakra-ui/react/dist/esm/components/stack/stack.js":
-/*!**************************************************************************!*\
-  !*** ./node_modules/@chakra-ui/react/dist/esm/components/stack/stack.js ***!
-  \**************************************************************************/
-/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   Stack: () => (/* binding */ Stack)
-/* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "react");
-/* harmony import */ var _utils_cx_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../utils/cx.js */ "./node_modules/@chakra-ui/react/dist/esm/utils/cx.js");
-/* harmony import */ var _styled_system_factory_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../styled-system/factory.js */ "./node_modules/@chakra-ui/react/dist/esm/styled-system/factory.js");
-/* harmony import */ var _get_separator_style_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./get-separator-style.js */ "./node_modules/@chakra-ui/react/dist/esm/components/stack/get-separator-style.js");
-
-"use client";
-
-
-
-
-
-
-function getValidChildren(children) {
-  return react__WEBPACK_IMPORTED_MODULE_1__.Children.toArray(children).filter(
-    (child) => (0,react__WEBPACK_IMPORTED_MODULE_1__.isValidElement)(child)
-  );
-}
-const Stack = (0,react__WEBPACK_IMPORTED_MODULE_1__.forwardRef)(
-  function Stack2(props, ref) {
-    const {
-      direction = "column",
-      align,
-      justify,
-      gap = "0.5rem",
-      wrap,
-      children,
-      separator,
-      className,
-      ...rest
-    } = props;
-    const separatorStyle = (0,react__WEBPACK_IMPORTED_MODULE_1__.useMemo)(
-      () => (0,_get_separator_style_js__WEBPACK_IMPORTED_MODULE_2__.getSeparatorStyles)({ gap, direction }),
-      [gap, direction]
-    );
-    const clones = (0,react__WEBPACK_IMPORTED_MODULE_1__.useMemo)(() => {
-      if (!separator) return children;
-      return getValidChildren(children).map((child, index, arr) => {
-        const key = typeof child.key !== "undefined" ? child.key : index;
-        const sep = (0,react__WEBPACK_IMPORTED_MODULE_1__.cloneElement)(separator, {
-          css: [separatorStyle, separator.props.css]
-        });
-        return /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(react__WEBPACK_IMPORTED_MODULE_1__.Fragment, { children: [
-          child,
-          index === arr.length - 1 ? null : sep
-        ] }, key);
-      });
-    }, [children, separator, separatorStyle]);
-    return /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(
-      _styled_system_factory_js__WEBPACK_IMPORTED_MODULE_3__.chakra.div,
-      {
-        ref,
-        display: "flex",
-        alignItems: align,
-        justifyContent: justify,
-        flexDirection: direction,
-        flexWrap: wrap,
-        gap: separator ? void 0 : gap,
-        className: (0,_utils_cx_js__WEBPACK_IMPORTED_MODULE_4__.cx)("chakra-stack", className),
-        ...rest,
-        children: clones
-      }
-    );
-  }
-);
-
-
-
-
-/***/ }),
-
-/***/ "./node_modules/@chakra-ui/react/dist/esm/components/stack/v-stack.js":
-/*!****************************************************************************!*\
-  !*** ./node_modules/@chakra-ui/react/dist/esm/components/stack/v-stack.js ***!
-  \****************************************************************************/
-/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   VStack: () => (/* binding */ VStack)
-/* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "react");
-/* harmony import */ var _stack_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./stack.js */ "./node_modules/@chakra-ui/react/dist/esm/components/stack/stack.js");
-
-"use client";
-
-
-
-
-const VStack = (0,react__WEBPACK_IMPORTED_MODULE_1__.forwardRef)(
-  function VStack2(props, ref) {
-    return /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_stack_js__WEBPACK_IMPORTED_MODULE_2__.Stack, { align: "center", ...props, direction: "column", ref });
-  }
-);
 
 
 

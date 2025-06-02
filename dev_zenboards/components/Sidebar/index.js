@@ -77,10 +77,10 @@ const ZbSidebar = () => {
   return (
     <Box w="64" divideY={1} borderRight="1px" borderColor="gray.200" h="100vh" bg="white">
       <Box py={3}>
-          <Text fontSize="12px" my={'6px'} fontWeight="medium" color="gray.500" ml='25px' letterSpacing="wider">
-              MAIN
-            </Text>
-        <VStack align="stretch" spacing={1} px={3} mb={4}>
+        <Text fontSize="12px" my={'6px'} fontWeight="medium" color="gray.500" ml='25px' letterSpacing="wider">
+          MAIN
+        </Text>
+        <Box as="ul" align="stretch" spacing={1} px={3} mb={4}>
           {mainItems.map((item) => (
             <Flex
               textDecoration="none"
@@ -92,7 +92,7 @@ const ZbSidebar = () => {
               cursor="pointer"
               _hover={{ bg: "gray.50" }}
               borderRadius="lg"
-              as="a"
+              as="li"
               key={item.title}
               justifyContent="flex-start"
               size="sm"
@@ -110,25 +110,26 @@ const ZbSidebar = () => {
 
             </Flex>
           ))}
-        </VStack>
+        </Box>
       </Box>
       <Box >
-          <Flex justify="space-between" align="center" mt={4}>
-            <Text fontSize="xs" fontWeight="medium" color="gray.500" ml='25px' letterSpacing="wider">
-              BOARD
-            </Text>
-            <IconButton
-              aria-label="Add board"
-              icon={PlusIcon}
-              variant="ghost"
-              size="sm"
-              color="gray.400"
-            >{PlusIcon}</IconButton>
-          </Flex>
-        <VStack align="stretch" spacing={1} px={3}>
+        <Flex justify="space-between" align="center" mt={4}>
+          <Text fontSize="xs" fontWeight="medium" color="gray.500" ml='25px' letterSpacing="wider">
+            BOARD
+          </Text>
+          <IconButton
+            aria-label="Add board"
+            icon={PlusIcon}
+            variant="ghost"
+            size="sm"
+            color="gray.400"
+          >{PlusIcon}</IconButton>
+        </Flex>
+        <Box as="ul" align="stretch" spacing={1} px={3}>
           {boardItems.map((item) => (
-            <Box key={item.title}>
+            <>
               <Flex
+                as="li"
                 onClick={() => item.hasSubmenu && toggleBoard(item.title)}
                 justify="space-between"
                 align="center"
@@ -149,6 +150,7 @@ const ZbSidebar = () => {
               </Flex>
               {item.hasSubmenu && expandedBoards.includes(item.title) && item.subItems?.map((subItem, subIndex) => (
                 <Box
+                  as={"li"}
                   key={subIndex}
                   ml={6}
                   mt="5px"
@@ -164,9 +166,9 @@ const ZbSidebar = () => {
                   {subItem.title}
                 </Box>
               ))}
-            </Box>
+            </>
           ))}
-        </VStack>
+        </Box>
       </Box>
     </Box>
   )
