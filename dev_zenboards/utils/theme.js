@@ -18,7 +18,6 @@ const borderStyle = {
   },
 };
 
-
 const defaultBorderStyle = defineRecipe({
   base: {
     borderWidth: "borderWidth",
