@@ -16,6 +16,7 @@ class Board extends AbstractAjaxHandler
             'create_board' => [
                 'callback' => 'create_board',
                 'fields' => [
+                    'id' => 'integer',
                     'title' => 'string',
                     'board_type' => 'string',
                     'slug' => 'string',
@@ -39,6 +40,7 @@ class Board extends AbstractAjaxHandler
 
     public function create_board($request)
     {
+        $id = $request['id'] ?? 0; // Optional ID for updates
         $title = $request['title'];
         $board_type = $request['board_type'] ?? '';
         $slug = $request['slug'] ?? '';
@@ -53,12 +55,15 @@ class Board extends AbstractAjaxHandler
         $board = new DB(Helper::BOARDS_TABLE_NAME);
 
         try {
-            $id = $board->insert([
-                'title' => $title,
-                'board_type' => $board_type,
-                'slug' => $slug,
-                'owner_id' => $owner_id,
-            ]);
+            $id = $board->updateOrCreate(
+                ['id' => $id],
+                [
+                    'title' => $title,
+                    'board_type' => $board_type,
+                    'slug' => $slug,
+                    'owner_id' => $owner_id,
+                ]
+            );
         } catch (\Exception $e) {
             wp_send_json_error([
                 'message' => 'Failed to create board: ' . $e->getMessage()

@@ -16,6 +16,7 @@ class Card extends AbstractAjaxHandler
             'create_card' => [
                 'callback' => 'create_card',
                 'fields' => [
+                    'id' => 'integer', // Optional ID for updates
                     'column_id' => 'integer',
                     'board_id' => 'integer',
                     'sort_order' => 'integer',
@@ -67,6 +68,7 @@ class Card extends AbstractAjaxHandler
 
     public function create_card($request)
     {
+        $id = $request['id'] ?? 0; // Optional ID for updates
         $column_id = $request['column_id'] ?? 0;
         $board_id = $request['board_id'] ?? 0;
         $slug = $request['slug'] ?? '';
@@ -82,12 +84,16 @@ class Card extends AbstractAjaxHandler
         $card = new DB(Helper::BOARD_CARD_TABLE_NAME);
 
         try {
-            $id = $card->insert([
-                'column_id' => $column_id,
-                'board_id' => $board_id,
-                'sort_order' => $sort_order,
-                'due_date' => $due_date,
-            ]);
+            $id = $card->updateOrCreate(
+                ['id' => $id],
+                [
+                    'column_id' => $column_id,
+                    'board_id' => $board_id,
+                    'sort_order' => $sort_order,
+                    'due_date' => $due_date,
+                    'slug' => $slug,
+                ]
+            );
         } catch (\Exception $e) {
             wp_send_json_error([
                 'message' => 'Failed to create card: ' . $e->getMessage()
