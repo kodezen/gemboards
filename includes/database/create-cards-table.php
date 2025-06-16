@@ -16,6 +16,7 @@ class CreateCardsTable {
             column_id INT,
             sprint_id INT,
             sort_order INT,
+            archived TINYINT(1) DEFAULT 0,
             due_date DATE
         ) $charset_collate;";
 		dbDelta( $sql );

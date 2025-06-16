@@ -4,6 +4,7 @@ namespace ZenBoards\Ajax;
 
 use ZenBoards\Classes\AbstractAjaxHandler;
 use ZenBoards\Orm\DB;
+use ZenBoards\Schemas\ColumnSchema;
 use ZenBoards\Utils\Helper;
 
 if (! defined("ABSPATH")) exit;
@@ -36,14 +37,14 @@ class Columns extends AbstractAjaxHandler
                 'callback' => [$this, 'get_column'],
                 'capability' => 'manage_options',
                 'fields' => [
-                    'board_id' => 'integer',
+                    'column_id' => 'integer',
                 ]
             ],
             'delete_column' => [
                 'callback' => [$this, 'delete_column'],
                 'capability' => 'manage_options',
                 'fields' => [
-                    'id' => 'integer',
+                    'column_id' => 'integer',
                 ]
             ],
         ];
@@ -66,7 +67,7 @@ class Columns extends AbstractAjaxHandler
         $column = new DB(Helper::BOARD_COLUMN_TABLE_NAME);
 
         try {
-            $id = $column->updateOrCreate(
+            $data = $column->updateOrCreate(
                 ['id' => $id],
                 [
                     'title' => $title,
@@ -75,19 +76,12 @@ class Columns extends AbstractAjaxHandler
                     'sort_order' => $sort_order,
                 ]
             );
+            wp_send_json_success($data->withSchema(ColumnSchema::class)->toArray());
         } catch (\Exception $e) {
             wp_send_json_error([
                 'message' => 'Failed to create column: ' . $e->getMessage()
             ]);
             return;
-        }
-
-        if ($id) {
-            wp_send_json_success($column->findOrFail($id));
-        } else {
-            wp_send_json_error([
-                'message' => 'Failed to create column.'
-            ]);
         }
     }
 
@@ -96,9 +90,9 @@ class Columns extends AbstractAjaxHandler
         $column_id = $request['column_id'] ?? 0;
         $sort_order = $request['sort_order'] ?? 0;
 
-        if (empty($board_id) || empty($sort_order)) {
+        if (empty($column_id) || empty($sort_order)) {
             wp_send_json_error([
-                'message' => 'Board ID and sort order are required.'
+                'message' => 'column ID and sort order are required.'
             ]);
         }
 
@@ -107,6 +101,8 @@ class Columns extends AbstractAjaxHandler
         try {
             $column->where('id', $column_id)
                 ->update(['sort_order' => $sort_order]);
+
+            wp_send_json_success($column->findOrFail($column_id)->withSchema(ColumnSchema::class)->toArray());
         } catch (\Exception $e) {
             wp_send_json_error([
                 'message' => 'Failed to sort columns: ' . $e->getMessage()
@@ -119,9 +115,9 @@ class Columns extends AbstractAjaxHandler
 
     public function get_column($request)
     {
-        $board_id = $request['board_id'] ?? 0;
+        $column_id = $request['column_id'] ?? 0;
 
-        if (empty($board_id)) {
+        if (empty($column_id)) {
             wp_send_json_error([
                 'message' => 'Board ID is required.'
             ]);
@@ -130,21 +126,21 @@ class Columns extends AbstractAjaxHandler
         $column = new DB(Helper::BOARD_COLUMN_TABLE_NAME);
 
         try {
-            $columns = $column->where('board_id', $board_id)
-                ->orderBy('sort_order', 'asc')
-                ->get();
+            $columns = $column->findOrFail($column_id)
+                ->withSchema(ColumnSchema::class)
+                ->toArray();
+            wp_send_json_success($columns);
         } catch (\Exception $e) {
             wp_send_json_error([
                 'message' => 'Failed to retrieve columns: ' . $e->getMessage()
             ]);
             return;
         }
-
-        wp_send_json_success($columns);
     }
+
     public function delete_column($request)
     {
-        $id = $request['id'] ?? 0;
+        $id = $request['column_id'] ?? 0;
 
         if (empty($id)) {
             wp_send_json_error([
