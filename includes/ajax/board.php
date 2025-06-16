@@ -4,6 +4,7 @@ namespace ZenBoards\Ajax;
 
 use ZenBoards\Classes\AbstractAjaxHandler;
 use ZenBoards\Orm\DB;
+use ZenBoards\Schemas\BoardSchema;
 use ZenBoards\Utils\Helper;
 
 if (! defined("ABSPATH")) exit;
@@ -14,7 +15,8 @@ class Board extends AbstractAjaxHandler
     {
         $this->actions = [
             'create_board' => [
-                'callback' => 'create_board',
+                'callback' => [$this, 'create_board'],
+                'capability' => 'manage_options',
                 'fields' => [
                     'id' => 'integer',
                     'title' => 'string',
@@ -24,13 +26,22 @@ class Board extends AbstractAjaxHandler
                 ]
             ],
             'get_board' => [
-                'callback' => 'get_board',
+                'callback' => [$this, 'get_board'],
+                'capability' => 'manage_options',
+                'fields' => [
+                    'id' => 'integer',
+                ]
+            ],
+            'close_board' => [
+                'callback' => [$this, 'close_board'],
+                'capability' => 'manage_options',
                 'fields' => [
                     'id' => 'integer',
                 ]
             ],
             'delete_board' => [
-                'callback' => 'delete_board',
+                'callback' => [$this, 'delete_board'],
+                'capability' => 'manage_options',
                 'fields' => [
                     'id' => 'integer',
                 ]
@@ -40,11 +51,11 @@ class Board extends AbstractAjaxHandler
 
     public function create_board($request)
     {
-        $id = $request['id'] ?? 0; // Optional ID for updates
+        $id = $request['id'] ?? 0;
         $title = $request['title'];
         $board_type = $request['board_type'] ?? '';
         $slug = $request['slug'] ?? '';
-        $owner_id = $request['owner_id'] ?? 0;
+        $owner_id = $request['owner_id'] ?? get_current_user_id();
 
         if (empty($title) || empty($board_type) || empty($slug) || empty($owner_id)) {
             wp_send_json_error([
@@ -55,7 +66,7 @@ class Board extends AbstractAjaxHandler
         $board = new DB(Helper::BOARDS_TABLE_NAME);
 
         try {
-            $id = $board->updateOrCreate(
+            $data = $board->updateOrCreate(
                 ['id' => $id],
                 [
                     'title' => $title,
@@ -64,19 +75,13 @@ class Board extends AbstractAjaxHandler
                     'owner_id' => $owner_id,
                 ]
             );
+
+            wp_send_json_success($data->withSchema(BoardSchema::class)->toArray() ?? []);
         } catch (\Exception $e) {
             wp_send_json_error([
-                'message' => 'Failed to create board: ' . $e->getMessage()
+                'message' => 'Failed: ' . $e->getMessage()
             ]);
             return;
-        }
-
-        if ($id) {
-            wp_send_json_success($board->findOrFail($id));
-        } else {
-            wp_send_json_error([
-                'message' => 'Failed to create board.'
-            ]);
         }
     }
 
@@ -94,10 +99,36 @@ class Board extends AbstractAjaxHandler
 
         try {
             $board_data = $board->findOrFail($id);
-            wp_send_json_success($board_data);
+            wp_send_json_success($board_data->withSchema(BoardSchema::class)->toArray() ?? []);
         } catch (\Exception $e) {
             wp_send_json_error([
                 'message' => 'Board not found: ' . $e->getMessage()
+            ]);
+        }
+    }
+
+    public function close_board($request)
+    {
+        $id = $request['id'] ?? 0;
+
+        if (empty($id)) {
+            wp_send_json_error([
+                'message' => 'Board ID is required.'
+            ]);
+        }
+
+        $board = new DB(Helper::BOARDS_TABLE_NAME);
+
+        try {
+            $updated = $board->where('id', $id)->update(['board_status' => 'closed']);
+            if ($updated) {
+                wp_send_json_success(['message' => 'Board closed successfully.']);
+            } else {
+                wp_send_json_error(['message' => 'Failed to close board.']);
+            }
+        } catch (\Exception $e) {
+            wp_send_json_error([
+                'message' => 'Error closing board: ' . $e->getMessage()
             ]);
         }
     }
@@ -115,7 +146,7 @@ class Board extends AbstractAjaxHandler
         $board = new DB(Helper::BOARDS_TABLE_NAME);
 
         try {
-            $deleted = $board->where('id', $id)->delete();
+            $deleted = $board->where('id', '=', $id)->delete();
             if ($deleted) {
                 wp_send_json_success(['message' => 'Board deleted successfully.']);
             } else {

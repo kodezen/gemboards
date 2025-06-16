@@ -14,7 +14,8 @@ class Columns extends AbstractAjaxHandler
     {
         $this->actions = [
             'create_column' => [
-                'callback' => 'create_column',
+                'callback' => [$this, 'create_column'],
+                'capability' => 'manage_options',
                 'fields' => [
                     'id' => 'integer',
                     'title' => 'string',
@@ -24,20 +25,23 @@ class Columns extends AbstractAjaxHandler
                 ]
             ],
             'sort_column_order' => [
-                'callback' => 'sort_column_order',
+                'callback' => [$this, 'sort_column_order'],
+                'capability' => 'manage_options',
                 'fields' => [
                     'column_id' => 'integer',
                     'sort_order' => 'integer',
                 ]
             ],
             'get_column' => [
-                'callback' => 'get_column',
+                'callback' => [$this, 'get_column'],
+                'capability' => 'manage_options',
                 'fields' => [
                     'board_id' => 'integer',
                 ]
             ],
             'delete_column' => [
-                'callback' => 'delete_column',
+                'callback' => [$this, 'delete_column'],
+                'capability' => 'manage_options',
                 'fields' => [
                     'id' => 'integer',
                 ]

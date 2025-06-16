@@ -14,7 +14,8 @@ class Card extends AbstractAjaxHandler
     {
         $this->actions = [
             'create_card' => [
-                'callback' => 'create_card',
+                'callback' => [$this, 'create_card'],
+                'capability' => 'manage_options',
                 'fields' => [
                     'id' => 'integer', // Optional ID for updates
                     'column_id' => 'integer',
@@ -24,41 +25,47 @@ class Card extends AbstractAjaxHandler
                 ]
             ],
             'card_assignee' => [
-                'callback' => 'card_assignee',
+                'callback' => [$this, 'card_assignee'],
+                'capability' => 'manage_options',
                 'fields' => [
                     'card_id' => 'integer',
                     'user_id' => 'integer',
                 ]
             ],
             'remove_card_assignee' => [
-                'callback' => 'remove_card_assignee',
+                'callback' => [$this, 'remove_card_assignee'],
+                'capability' => 'manage_options',
                 'fields' => [
                     'card_id' => 'integer',
                     'user_id' => 'integer',
                 ]
             ],
             'move_card' => [
-                'callback' => 'move_card',
+                'callback' => [$this, 'move_card'],
+                'capability' => 'manage_options',
                 'fields' => [
                     'card_id' => 'integer',
                     'column_id' => 'integer',
                 ]
             ],
             'sort_card_order' => [
-                'callback' => 'sort_card_order',
+                'callback' => [$this, 'sort_card_order'],
+                'capability' => 'manage_options',
                 'fields' => [
                     'card_id' => 'integer',
                     'sort_order' => 'integer',
                 ]
             ],
             'get_card' => [
-                'callback' => 'get_card',
+                'callback' => [$this, 'get_card'],
+                'capability' => 'manage_options',
                 'fields' => [
                     'card_id' => 'integer',
                 ]
             ],
             'delete_card' => [
-                'callback' => 'delete_card',
+                'callback' => [$this, 'delete_card'],
+                'capability' => 'manage_options',
                 'fields' => [
                     'card_id' => 'integer',
                 ]
