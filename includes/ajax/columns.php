@@ -40,6 +40,10 @@ class Columns extends AbstractAjaxHandler
                     'column_id' => 'integer',
                 ]
             ],
+            'get_columns' => [
+                'callback' => [$this, 'get_columns'],
+                'capability' => 'manage_options',
+            ],
             'delete_column' => [
                 'callback' => [$this, 'delete_column'],
                 'capability' => 'manage_options',
@@ -127,6 +131,23 @@ class Columns extends AbstractAjaxHandler
 
         try {
             $columns = $column->findOrFail($column_id)
+                ->withSchema(ColumnSchema::class)
+                ->toArray();
+            wp_send_json_success($columns);
+        } catch (\Exception $e) {
+            wp_send_json_error([
+                'message' => 'Failed to retrieve columns: ' . $e->getMessage()
+            ]);
+            return;
+        }
+    }
+
+    public function get_columns($request)
+    {
+        $column = new DB(Helper::BOARD_COLUMN_TABLE_NAME);
+
+        try {
+            $columns = $column->get()
                 ->withSchema(ColumnSchema::class)
                 ->toArray();
             wp_send_json_success($columns);

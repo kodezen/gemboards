@@ -32,6 +32,10 @@ class Board extends AbstractAjaxHandler
                     'id' => 'integer',
                 ]
             ],
+            'get_boards' => [
+                'callback' => [$this, 'get_boards'],
+                'capability' => 'manage_options',
+            ],
             'close_board' => [
                 'callback' => [$this, 'close_board'],
                 'capability' => 'manage_options',
@@ -103,6 +107,20 @@ class Board extends AbstractAjaxHandler
         } catch (\Exception $e) {
             wp_send_json_error([
                 'message' => 'Board not found: ' . $e->getMessage()
+            ]);
+        }
+    }
+
+    public function get_boards($request)
+    {
+        $board = new DB(Helper::BOARDS_TABLE_NAME);
+
+        try {
+            $boards = $board->get()->withSchema(BoardSchema::class)->toArray();
+            wp_send_json_success($boards ?? []);
+        } catch (\Exception $e) {
+            wp_send_json_error([
+                'message' => 'Error fetching boards: ' . $e->getMessage()
             ]);
         }
     }
