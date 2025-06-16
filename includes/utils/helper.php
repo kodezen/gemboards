@@ -9,10 +9,12 @@ if (! defined('ABSPATH')) {
 class Helper
 {
     const BOARDS_TABLE_NAME = ZENBOARDS_PLUGIN_SLUG . '_boards';
+    const BOARD_MEMBERS_TABLE = ZENBOARDS_PLUGIN_SLUG . '_board_members';
     const BOARD_CARD_TABLE_NAME =  ZENBOARDS_PLUGIN_SLUG . '_cards';
     const BOARD_CARD_ASSIGNEES_TABLE_NAME = ZENBOARDS_PLUGIN_SLUG . '_card_assignees';
     const BOARD_COLUMN_TABLE_NAME = ZENBOARDS_PLUGIN_SLUG . '_columns';
     const BOARD_SPRINTS_TABLE_NAME = ZENBOARDS_PLUGIN_SLUG . '_sprints';
+    const USER_BOARD_IDS_META_KEY = 'zenboards_user_board_ids';
 
     public static function is_valid_site_url(string $url): bool
     {
