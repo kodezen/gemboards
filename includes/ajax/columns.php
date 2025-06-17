@@ -3,7 +3,7 @@
 namespace ZenBoards\Ajax;
 
 use ZenBoards\Classes\AbstractAjaxHandler;
-use ZenBoards\Orm\DB;
+use ZenBoards\WpOrm\DB;
 use ZenBoards\Schemas\ColumnSchema;
 use ZenBoards\Utils\Helper;
 
