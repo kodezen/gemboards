@@ -3,7 +3,7 @@ import { Avatar, AvatarGroup } from "@chakra-ui/react";
 const AvatarGroupList = (props) => {
     const { avatars,
         maxDisplay = 2,
-        size = "md",
+        size = "xs",
         spacing = "-3",
       ...rest } = props;
     const visibleAvatars = avatars.slice(0, maxDisplay);
