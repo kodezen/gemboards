@@ -4,12 +4,17 @@ import { Box, Flex,} from '@chakra-ui/react';
 import { Routes, Route} from 'react-router-dom';
 import ZbSidebar from '@ZComponents/Sidebar';
 import TaskPage from './pages/TaskPage';
+import Topbar from '@ZComponents/TobBar';
 
 
 const Frontend = () => {
 
     return (
+        <>
+            <Topbar />
+       
         <Flex height="100vh" overflow="hidden">
+           
             <Box width="260px" borderRight="1px solid #E2E8F0" bg="white">
                 <ZbSidebar />
             </Box>
@@ -20,6 +25,7 @@ const Frontend = () => {
                 </Routes>
             </Box>
         </Flex>
+         </>
     );
 };
 
