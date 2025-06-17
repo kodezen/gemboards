@@ -56135,7 +56135,7 @@ const resolveBodyLength = async (headers, body) => {
       credentials: isCredentialsSupported ? withCredentials : undefined
     });
 
-    let response = await fetch(request, fetchOptions);
+    let response = await fetch(request);
 
     const isStreamResponse = supportsResponseStream && (responseType === 'stream' || responseType === 'response');
 
@@ -58126,7 +58126,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   VERSION: () => (/* binding */ VERSION)
 /* harmony export */ });
-const VERSION = "1.10.0";
+const VERSION = "1.9.0";
 
 /***/ }),
 
@@ -59313,10 +59313,6 @@ function toFormData(obj, formData, options) {
 
     if (_utils_js__WEBPACK_IMPORTED_MODULE_0__["default"].isDate(value)) {
       return value.toISOString();
-    }
-
-    if (_utils_js__WEBPACK_IMPORTED_MODULE_0__["default"].isBoolean(value)) {
-      return value.toString();
     }
 
     if (!useBlob && _utils_js__WEBPACK_IMPORTED_MODULE_0__["default"].isBlob(value)) {
@@ -78768,10 +78764,9 @@ const routes = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_8__.createBrowserRou
     element: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZContainers_frontend_pages_TaskPage__WEBPACK_IMPORTED_MODULE_5__["default"], {})
   }]
 }], {
-  basename: '/workspace'
+  basename: window.location.pathname
 });
 document.addEventListener('DOMContentLoaded', () => {
-  ;
   const container = document.getElementById('ZenBoardsAppElement');
   if (container) {
     const root = (0,react_dom_client__WEBPACK_IMPORTED_MODULE_0__.createRoot)(container);

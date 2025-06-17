@@ -29,11 +29,11 @@ const routes = createBrowserRouter(
     },
   ],
   {
-    basename: '/workspace',
+    basename: window.location.pathname,
   }
 );
 
-document.addEventListener('DOMContentLoaded', () => {;
+document.addEventListener('DOMContentLoaded', () => {
     const container = document.getElementById('ZenBoardsAppElement');
     if (container) {
         const root = createRoot(container);
