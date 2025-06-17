@@ -14,8 +14,7 @@ class RewriteRules {
 
     public function add_rewrite_rules(){
         add_rewrite_rule(
-            // '^workspace/?$',  // URL path: yoursite.com/workspace
-            '^workspace(?:/(.*))?/?$',  // URL path: yoursite.com/workspace, @Fixed for nested submenu like yoursite.com/workspace/boards
+            '^workspace/?$',  // URL path: yoursite.com/workspace
             'index.php?zenboards_app_route=workspace',
             'top'
         );

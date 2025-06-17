@@ -368,16 +368,16 @@ const mainItems = [{
 }, {
   title: "Boards",
   icon: BarChart3Icon,
-  url: "/workspace/boards",
+  url: "/workspace?boards",
   isActive: true
 }, {
   title: "Report",
   icon: ClockIcon,
-  url: "/workspace/reports"
+  url: "/workspace?reports"
 }, {
   title: "Settings",
   icon: SettingsIcon,
-  url: "/workspace/settings"
+  url: "/workspace?settings"
 }];
 const boardItems = [{
   title: "Kanban board",
