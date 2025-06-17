@@ -1,7 +1,7 @@
 import { createRoot } from 'react-dom/client';
 // import { Provider } from 'react-redux';
 // import store from '@Redux/store';
-import { HashRouter, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, HashRouter, Route, Routes } from 'react-router-dom';
 import { ChakraProvider } from '@chakra-ui/react';
 import './app.scss';
 import { theme } from '@ZUtils/theme';
@@ -15,13 +15,13 @@ document.addEventListener('DOMContentLoaded', () => {
         const root = createRoot(container);
         root.render(
             // <Provider store={store}>
-            <HashRouter basename="/">
+            <BrowserRouter basename="/workspace">
                 <ChakraProvider value={theme}>
                     <Routes>
-                        <Route path="*" element={<Frontend />} />
+                        <Route path="/*" element={<Frontend />} />
                     </Routes>
                 </ChakraProvider>
-            </HashRouter>
+            </BrowserRouter>
             // </Provider>
         );
     }
