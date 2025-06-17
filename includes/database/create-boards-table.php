@@ -13,6 +13,7 @@ class CreateBoardsTable {
 		$sql        = "CREATE TABLE IF NOT EXISTS $table_name (
             id INT AUTO_INCREMENT PRIMARY KEY,
             board_type VARCHAR(20),
+            board_status VARCHAR(20) DEFAULT 'active',
             title VARCHAR(255),
             slug VARCHAR(200),
             owner_id BIGINT UNSIGNED,

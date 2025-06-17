@@ -12,6 +12,8 @@
  * Domain Path:		/languages/
  */
 
+use ZenBoards\Classes\Exception\ZenboardsException;
+
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
@@ -77,7 +79,7 @@ final class ZenBoards {
 	public function init_plugin() {
 		// Init action.
 		do_action( 'zenboards_before_init' );
-		
+
 		$this->dispatch_hooks();
 		// Init action.
 		do_action( 'zenboards_init' );
@@ -87,6 +89,8 @@ final class ZenBoards {
 		ZenBoards\RewriteRules::init();
 		ZenBoards\Frontend::init();
 		ZenBoards\Assets::init();
+        ZenBoards\Ajax::init();
+        ZenBoards\Database::init();
 	}
 
 
@@ -95,7 +99,7 @@ final class ZenBoards {
 	}
 
 	public function activate() {
-		
+        ZenBoards\Installer::init();
 	}
 
 	public function deactivate() {
