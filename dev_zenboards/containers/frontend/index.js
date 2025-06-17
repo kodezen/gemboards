@@ -1,9 +1,9 @@
-import { Box, Flex,} from '@chakra-ui/react';
-import ZbSidebar from '@ZComponents/Sidebar';
 import React from 'react';
-import { Routes, Route } from 'react-router-dom';
-import BoardPage from '@ZContainers/BoardPage';
 import { __ } from '@wordpress/i18n';
+import { Box, Flex,} from '@chakra-ui/react';
+import { Routes, Route} from 'react-router-dom';
+import ZbSidebar from '@ZComponents/Sidebar';
+import TaskPage from './pages/TaskPage';
 
 
 const Frontend = () => {
@@ -16,7 +16,7 @@ const Frontend = () => {
             <Box flex="1" p={6} bg="gray.50" overflowY="auto">
                 <h1 style={{ fontSize: '24px', fontWeight: 'bold' }}>{__('Welcome to the Board Page', 'zenboards')}</h1>
                 <Routes>
-                    <Route path="/board-page" element={<BoardPage />} />
+                    <Route path="/board-page" element={<TaskPage />} />
                 </Routes>
             </Box>
         </Flex>

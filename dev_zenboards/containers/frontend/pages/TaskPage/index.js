@@ -67,7 +67,7 @@ const BoardsColumns = [
   },
 ];
 
-const BoardPage = () => {
+const TaskPage = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [columns, setColumns] = useState(BoardsColumns);
   const [activeCard, setActiveCard] = useState(null);
@@ -242,4 +242,4 @@ const BoardPage = () => {
   );
 };
 
-export default BoardPage;
+export default TaskPage;
