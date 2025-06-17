@@ -14,7 +14,8 @@ class Assets {
 	
 
 	public function frontend_scripts() {
-		if (get_query_var('zenboards_app_route') !== 'workspace') { 
+		$route = get_query_var( 'zenboards_app_route' );
+		if (empty( $route )) { 
 			return;
 		}
 
