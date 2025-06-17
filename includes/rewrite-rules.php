@@ -28,6 +28,12 @@ class RewriteRules {
 
         // === Boards ===
         add_rewrite_rule(
+            '^workspace/boards/?$',
+            'index.php?zenboards_app_route=boards',
+            'top'
+        );
+        
+        add_rewrite_rule(
             '^workspace/boards/([0-9]+)/?$',
             'index.php?zenboards_app_route=boards&board_id=$matches[1]',
             'top'
