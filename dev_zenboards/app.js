@@ -10,11 +10,12 @@ import BoardPage from '@ZContainers/frontend/pages/BoardPage';
 import TaskPage from '@ZContainers/frontend/pages/TaskPage';
 
 import './app.scss';
+import { site_url } from '@ZUtils/helper';
 
 
 const routes = createBrowserRouter([
     {
-        path: '/workspace',
+        path: `${site_url.split('/')[3] ?? ''}/workspace`,
         element: <Frontend />,
         children: [
             {
