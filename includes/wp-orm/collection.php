@@ -1,8 +1,8 @@
 <?php
 
-namespace ZenBoards\Orm;
+namespace ZenBoards\WpOrm;
 
-use ZenBoards\Classes\Exception\ZenboardsException;
+use ZenBoards\WpOrm\Exception\Exceptions;
 
 if (! defined('ABSPATH')) {
 	exit;
@@ -48,11 +48,11 @@ class Collection implements \IteratorAggregate, \Countable {
 	 *
 	 * @param string $schemaClass
 	 * @return self
-	 * @throws ZenboardsException
+	 * @throws Exceptions
 	 */
 	public function withSchema(string $schemaClass): self {
 		if (!class_exists($schemaClass) || !property_exists($schemaClass, 'casts')) {
-			throw new ZenboardsException("Invalid schema class {$schemaClass}");
+			throw new Exceptions("Invalid schema class {$schemaClass}");
 		}
 		$this->castSchema = $schemaClass;
 		$this->schemaMap = null;
@@ -64,12 +64,12 @@ class Collection implements \IteratorAggregate, \Countable {
 	 *
 	 * @param array $map [prefix => SchemaClass]
 	 * @return self
-	 * @throws ZenboardsException
+	 * @throws Exceptions
 	 */
 	public function withSchemaMap(array $map): self {
 		foreach ($map as $prefix => $schemaClass) {
 			if (!class_exists($schemaClass) || !property_exists($schemaClass, 'casts')) {
-				throw new ZenboardsException("Invalid schema class for prefix '{$prefix}'");
+				throw new Exceptions("Invalid schema class for prefix '{$prefix}'");
 			}
 		}
 		$this->castSchema = null;
