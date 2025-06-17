@@ -557,7 +557,7 @@ const PlusIcon = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.
 const mainItems = [{
   title: "Dashboard",
   icon: Grid3x3Icon,
-  url: "/workspace"
+  url: "/"
 }, {
   title: "Boards",
   icon: BarChart3Icon,
@@ -56135,7 +56135,7 @@ const resolveBodyLength = async (headers, body) => {
       credentials: isCredentialsSupported ? withCredentials : undefined
     });
 
-    let response = await fetch(request);
+    let response = await fetch(request, fetchOptions);
 
     const isStreamResponse = supportsResponseStream && (responseType === 'stream' || responseType === 'response');
 
@@ -58126,7 +58126,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   VERSION: () => (/* binding */ VERSION)
 /* harmony export */ });
-const VERSION = "1.9.0";
+const VERSION = "1.10.0";
 
 /***/ }),
 
@@ -59313,6 +59313,10 @@ function toFormData(obj, formData, options) {
 
     if (_utils_js__WEBPACK_IMPORTED_MODULE_0__["default"].isDate(value)) {
       return value.toISOString();
+    }
+
+    if (_utils_js__WEBPACK_IMPORTED_MODULE_0__["default"].isBoolean(value)) {
+      return value.toString();
     }
 
     if (!useBlob && _utils_js__WEBPACK_IMPORTED_MODULE_0__["default"].isBlob(value)) {
@@ -78753,6 +78757,14 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
+console.log(window.location);
+const test = () => {
+  const pathSegments = window.location.pathname.split('/');
+  const workspaceIndex = pathSegments.findIndex(segment => segment === 'workspace');
+  return workspaceIndex !== -1 ? '/' + pathSegments.slice(1, workspaceIndex + 1).join('/') : '';
+};
+console.log(test()); // e.g., "/wpdev/custom/workspace"
+
 const routes = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_8__.createBrowserRouter)([{
   path: '/',
   element: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZContainers_frontend__WEBPACK_IMPORTED_MODULE_3__["default"], {}),
@@ -78763,8 +78775,11 @@ const routes = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_8__.createBrowserRou
     path: 'tasks',
     element: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZContainers_frontend_pages_TaskPage__WEBPACK_IMPORTED_MODULE_5__["default"], {})
   }]
+}, {
+  path: '*',
+  errorElement: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZContainers_frontend__WEBPACK_IMPORTED_MODULE_3__["default"], {})
 }], {
-  basename: window.location.pathname
+  basename: test()
 });
 document.addEventListener('DOMContentLoaded', () => {
   const container = document.getElementById('ZenBoardsAppElement');

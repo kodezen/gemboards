@@ -11,6 +11,19 @@ import TaskPage from '@ZContainers/frontend/pages/TaskPage';
 
 import './app.scss';
 
+console.log(window.location);
+
+const test = () => {
+  const pathSegments = window.location.pathname.split('/');
+  const workspaceIndex = pathSegments.findIndex(segment => segment === 'workspace');
+
+  return workspaceIndex !== -1
+    ? '/' + pathSegments.slice(1, workspaceIndex + 1).join('/')
+    : '';
+}
+
+console.log(test()); // e.g., "/wpdev/custom/workspace"
+
 const routes = createBrowserRouter(
   [
     {
@@ -27,22 +40,26 @@ const routes = createBrowserRouter(
         },
       ],
     },
+    {
+      path: '*',
+      errorElement: <Frontend />,
+    }
   ],
   {
-    basename: window.location.pathname,
+    basename: test(),
   }
 );
 
 document.addEventListener('DOMContentLoaded', () => {
-    const container = document.getElementById('ZenBoardsAppElement');
-    if (container) {
-        const root = createRoot(container);
-        root.render(
-            <Provider store={store}>
-                <ChakraProvider value={theme}>
-                    <RouterProvider router={routes} />
-                </ChakraProvider>
-            </Provider>
-        );
-    }
+  const container = document.getElementById('ZenBoardsAppElement');
+  if (container) {
+    const root = createRoot(container);
+    root.render(
+      <Provider store={store}>
+        <ChakraProvider value={theme}>
+          <RouterProvider router={routes} />
+        </ChakraProvider>
+      </Provider>
+    );
+  }
 });
