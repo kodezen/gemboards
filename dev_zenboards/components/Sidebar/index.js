@@ -45,9 +45,9 @@ const PlusIcon =
   </svg>
 const mainItems = [
   { title: "Dashboard", icon: Grid3x3Icon, url: "/workspace", },
-  { title: "Boards", icon: BarChart3Icon, url: "/workspace?boards", isActive: true },
-  { title: "Report", icon: ClockIcon, url: "/workspace?reports" },
-  { title: "Settings", icon: SettingsIcon, url: "/workspace?settings" },
+  { title: "Boards", icon: BarChart3Icon, url: "/boards", isActive: true },
+  { title: "Report", icon: ClockIcon, url: "/reports" },
+  { title: "Settings", icon: SettingsIcon, url: "/settings" },
 ]
 
 const boardItems = [

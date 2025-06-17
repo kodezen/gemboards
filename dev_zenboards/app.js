@@ -10,25 +10,28 @@ import BoardPage from '@ZContainers/frontend/pages/BoardPage';
 import TaskPage from '@ZContainers/frontend/pages/TaskPage';
 
 import './app.scss';
-import { site_url } from '@ZUtils/helper';
 
-
-const routes = createBrowserRouter([
+const routes = createBrowserRouter(
+  [
     {
-        path: `${site_url.split('/')[3] ?? ''}/workspace`,
-        element: <Frontend />,
-        children: [
-            {
-                path: 'boards',
-                element: <BoardPage />,
-            },
-            {
-                path: 'tasks',
-                element: <TaskPage />,
-            }
-        ]
-    }
-])
+      path: '/',
+      element: <Frontend />,
+      children: [
+        {
+          path: 'boards',
+          element: <BoardPage />,
+        },
+        {
+          path: 'tasks',
+          element: <TaskPage />,
+        },
+      ],
+    },
+  ],
+  {
+    basename: '/workspace',
+  }
+);
 
 document.addEventListener('DOMContentLoaded', () => {;
     const container = document.getElementById('ZenBoardsAppElement');
