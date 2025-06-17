@@ -37,16 +37,12 @@ const Topbar = (props) => {
 
     const [searchQuery, setSearchQuery] = useState('');
     const [showDropdown, setShowDropdown] = useState(false);
-    const notifications = [
-        { id: 1, title: 'New course available', message: 'Advanced React Patterns is now live', time: '2 hours ago', unread: true },
-        { id: 2, title: 'Assignment due', message: 'JavaScript Fundamentals assignment due tomorrow', time: '1 day ago', unread: true },
-        { id: 3, title: 'Course completed', message: 'You completed CSS Grid Mastery', time: '3 days ago', unread: false },
-    ];
+
 
 
 
     return (
-        <Box bg={'white'} borderBottom="1px" borderColor={'gray'} position="sticky" top="0" zIndex="50">
+        <Box bg={'white'} borderBottom={'1px solid #e1dede'} position="sticky" top="0" zIndex="50"  >
             <Container maxW="full">
                 <Flex justify="space-between" align="center" h="16">
                     {/* Left side - Logo and Menu */}

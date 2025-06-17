@@ -598,29 +598,9 @@ const Topbar = props => {
   } = props;
   const [searchQuery, setSearchQuery] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('');
   const [showDropdown, setShowDropdown] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
-  const notifications = [{
-    id: 1,
-    title: 'New course available',
-    message: 'Advanced React Patterns is now live',
-    time: '2 hours ago',
-    unread: true
-  }, {
-    id: 2,
-    title: 'Assignment due',
-    message: 'JavaScript Fundamentals assignment due tomorrow',
-    time: '1 day ago',
-    unread: true
-  }, {
-    id: 3,
-    title: 'Course completed',
-    message: 'You completed CSS Grid Mastery',
-    time: '3 days ago',
-    unread: false
-  }];
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Box, {
     bg: 'white',
-    borderBottom: "1px",
-    borderColor: 'gray',
+    borderBottom: '1px solid #e1dede',
     position: "sticky",
     top: "0",
     zIndex: "50",
