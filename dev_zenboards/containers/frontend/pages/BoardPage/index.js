@@ -12,6 +12,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { getAllBoards } from '@ZRedux/slices/BoardSlice/BoardSlice';
 
 import './styles.scss';
+import BoardFormik from './BoardFormik';
 
 const tabsData = [
     {
@@ -100,27 +101,10 @@ const BoardPage = () => {
                             {__('Add new board', 'zenboards')}
                         </Button>
 
-                        <ZbDrawer
-                            title="Add new board"
-                            isOpen={openDrawer}
-                            onClose={() => setOpenDrawer(false)}
-                            footerButtons={
-                                <>
-                                    <Button
-                                        variant="outline"
-                                        onClick={() => setOpenDrawer(false)}>
-                                        Cancel
-                                    </Button>
-                                    <Button
-                                        bg="var(--zenboards-primary-color)"
-                                        onClick={() => alert("Action Confirmed")}>
-                                        Add Board
-                                    </Button>
-                                </>
-                            }
-                        >
-                            <AddBoardDrawerInner />
-                        </ZbDrawer>
+                        <BoardFormik
+                            openDrawer={openDrawer}
+                            setOpenDrawer={setOpenDrawer}
+                        />
                     </Box>
 
                 </Box>

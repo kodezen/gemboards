@@ -6,7 +6,6 @@ export const getAllBoards = createAsyncThunk('contentManager/getAllBoards', (_, 
     try {
         return makeRequest('get_boards')
             .then((res) => {
-                console.log({res});
                 return res;
             })
     } catch (error) {
