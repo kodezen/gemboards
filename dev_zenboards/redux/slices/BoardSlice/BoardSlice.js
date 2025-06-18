@@ -1,5 +1,6 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import { makeRequest } from "@ZUtils/helper";
+import { showNotification } from "../notificationSlice/notificationSlice";
 
 export const getAllBoards = createAsyncThunk('contentManager/getAllBoards', (_, thunkAPI) => {
     try {
@@ -11,7 +12,7 @@ export const getAllBoards = createAsyncThunk('contentManager/getAllBoards', (_, 
     } catch (error) {
         thunkAPI.dispatch(
             showNotification({
-                message: error?.response?.data?.message ?? error.message,
+                message: error,
                 isShow: true,
                 type: 'error',
             })
@@ -30,7 +31,7 @@ export const createBoard = createAsyncThunk('contentManager/createBoard', (board
     } catch (error) {
         thunkAPI.dispatch(
             showNotification({
-                message: error?.response?.data?.message ?? error.message,
+                message: error,
                 isShow: true,
                 type: 'error',
             })
