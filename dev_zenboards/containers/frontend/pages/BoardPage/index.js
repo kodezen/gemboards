@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { Box, Button, Input, InputGroup, Tabs, Text } from '@chakra-ui/react';
+import { Box, Button, Input, InputGroup, Spinner, Tabs, Text, VStack } from '@chakra-ui/react';
 import { DownArrowIcon, GridIcon, MenuIcon, SearchIcon } from '../../../../../assets/StaticIcons';
 import BoardCard from '@ZComponents/Card/BoardCard';
 import TabContent from './TabContent';
@@ -37,14 +37,16 @@ const BoardPage = () => {
     const boards = useSelector((state) => state.boards);
     const [tabValue, setTabValue] = useState('upcoming');
     const [openDrawer, setOpenDrawer] = useState(false);
+    const [dataFetchingStatus, setDataFetchingStatus] = useState(false);
 
     const dispatch = useDispatch();
 
     useEffect(() => {
-        dispatch(getAllBoards());
+        setDataFetchingStatus(true);
+        dispatch(getAllBoards()).then(({ payload }) => {
+            setDataFetchingStatus(false);
+        })
     }, [])
-
-    console.log({ boards });
 
     return (
         <Box
@@ -171,13 +173,19 @@ const BoardPage = () => {
                     boxShadow="var(--zenboards-box-shadow)"
                     w="100%"
                 >
-                    {boards.data.slice(0, 3).map(item => (
-                        <BoardCard
-                        // key={item.id}
-                        // title={item.title}
-                        // description={item.description}
-                        // status={item.status}
-                        />
+
+                    {dataFetchingStatus ? (
+                        <VStack>
+                            <Spinner color="var(--zenboards-primary-color)" size="lg" />
+                            <Text color="var(--zenboards-primary-color)">Loading...</Text>
+                        </VStack>
+                    ) : boards.data.slice(0, 3).map(item => (
+                    <BoardCard
+                        key={item.id}
+                        title={item.title}
+                        status={item.board_status}
+                        tag={item.board_type}
+                    />
                     ))}
 
                 </Box>

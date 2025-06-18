@@ -1,6 +1,7 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import { makeRequest } from "@ZUtils/helper";
 import { showNotification } from "../notificationSlice/notificationSlice";
+import { __ } from "@wordpress/i18n";
 
 export const getAllBoards = createAsyncThunk('contentManager/getAllBoards', (_, thunkAPI) => {
     try {
@@ -25,6 +26,15 @@ export const createBoard = createAsyncThunk('contentManager/createBoard', (board
         return makeRequest('create_board', boardData)
             .then((res) => {
                 console.log({res});
+                if (res?.success) {
+                    thunkAPI.dispatch(
+                        showNotification({
+                            message: __('Board created successfully', 'zenboards'),
+                            isShow: true,
+                            type: 'success',
+                        })
+                    );
+                }
                 return res;
             })
     } catch (error) {

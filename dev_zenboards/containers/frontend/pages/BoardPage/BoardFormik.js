@@ -16,12 +16,13 @@ const BoardFormik = ({
     const [id, setId] = React.useState(null);
 
     const dispatch = useDispatch();
-    
+
     return (
         <Formik
-        enableReinitialize={true}
+            enableReinitialize={true}
             initialValues={getInitialValue(id, boards.data)}
             onSubmit={(values, { setSubmitting, resetForm }) => {
+                setSubmitting(true);
                 delete values.description; // Remove description for test purpose
 
                 if (!id) {
@@ -30,18 +31,13 @@ const BoardFormik = ({
                             setId(payload.data.id);
                             setOpenDrawer(false);
                             resetForm();
-                        } 
+                        }
                     }).finally(() => {
                         setSubmitting(false);
+                        resetForm();
+                        setOpenDrawer(false);
                     });
                 }
-
-
-                // Handle form submission logic here
-                console.log('Form submitted with values:', values);
-                setSubmitting(false);
-                // resetForm();
-                // setOpenDrawer(false);
             }}
         >
             {({ handleSubmit, isSubmitting }) => (

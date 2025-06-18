@@ -18,7 +18,7 @@ const BoardCard = ({
             borderRadius="4px"
             boxShadow='var(--zenboards-box-shadow)'
             onClick={onClick}
-            width="100%"
+            width="336px"
             cursor="pointer"
             border="1px solid #CBD1D7"
         >
