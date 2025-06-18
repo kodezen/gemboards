@@ -495,8 +495,6 @@ const Dropdown = ({
   label = "",
   placeholder = "Select...",
   options = [],
-  value,
-  onChange,
   showClear = true,
   size = "sm",
   width = "240px",
@@ -517,8 +515,7 @@ const Dropdown = ({
     width: width,
     multiple: isMulti,
     disabled: disabled,
-    value: value,
-    onValueChange: onChange,
+    bg: "white",
     ...rest,
     children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.SelectHiddenSelect, {}), label && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.SelectLabel, {
       children: label

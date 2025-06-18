@@ -11,8 +11,6 @@ const Dropdown = ({
   label = "",
   placeholder = "Select...",
   options = [],
-  value,
-  onChange,
   showClear = true,
   size = "sm",
   width = "240px",
@@ -33,8 +31,7 @@ const Dropdown = ({
       width={width}
       multiple={isMulti}
       disabled={disabled}
-      value={value}
-      onValueChange={onChange}
+      bg="white"
       {...rest}
     >
       <Select.HiddenSelect />
