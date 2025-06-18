@@ -13,7 +13,7 @@ const Dropdown = ({
   options = [],
   showClear = true,
   size = "sm",
-  width = "120px",
+  width = "240px",
   isMulti = false,
   disabled = false,
   popover = false,
@@ -32,7 +32,6 @@ const Dropdown = ({
       multiple={isMulti}
       disabled={disabled}
       bg="white"
-      cursor="pointer"
       {...rest}
     >
       <Select.HiddenSelect />
@@ -65,7 +64,7 @@ const Dropdown = ({
     return selectElement;
   }
   return (
-    <Popover.Root cursor="pointer" size={popoverSize} placement={popoverPlacement}>
+    <Popover.Root size={popoverSize} placement={popoverPlacement}>
       <Popover.Trigger asChild>
         <Button variant="outline" size={size}>
           {popoverTriggerLabel}
