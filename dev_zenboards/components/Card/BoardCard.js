@@ -1,8 +1,6 @@
 import React from 'react';
 import { __ } from '@wordpress/i18n';
-import { Avatar, AvatarGroup, Box, Button, Tag, Text } from '@chakra-ui/react';
-import { useDispatch } from 'react-redux';
-import { deleteBoard } from '@ZRedux/slices/BoardSlice/BoardSlice';
+import { Avatar, AvatarGroup, Box, Button, Text } from '@chakra-ui/react';
 
 const BoardCard = ({
     tag = __('Kanaban', 'zenboards'),
@@ -11,16 +9,7 @@ const BoardCard = ({
     onClick = () => { },
     memberLimit = 100,
     memberCount = 10,
-    id = 0,
-    setId = () => {},
-    setOpenDrawer = () => {}
 }) => {
-    const dispatch = useDispatch();
-
-    const handleDelete = (ID) => {
-        dispatch(deleteBoard(ID))
-    }
-
     return (
         <Box
             display="flex"
@@ -29,7 +18,7 @@ const BoardCard = ({
             borderRadius="4px"
             boxShadow='var(--zenboards-box-shadow)'
             onClick={onClick}
-            width="336px"
+            width="100%"
             cursor="pointer"
             border="1px solid #CBD1D7"
         >
@@ -58,41 +47,17 @@ const BoardCard = ({
                         fontWeight="400"
                     >{description}</Text>
                 </Box>
-                <Tag.Root
+                <Button
+                    variant="solid"
                     bg="#B270DB"
-                    variant="subtle"
+                    borderRadius="4px"
                 >
-                    <Tag.Label
-                        color="#FFF"
-                        fontSize="12px"
+                    <Text
+                        fontSize="14px"
                         fontWeight="400"
-                    >{tag}</Tag.Label>
-                </Tag.Root>
-
-                {/* make those button in a dropdown letter */}
-                <Box onClick={(e) => e.stopPropagation()}>
-                    <Button
-                        variant="solid"
-                        bg="#B270DB"
-                        borderRadius="4px"
-                        size="xs"
-                        onClick={() => handleDelete(id)}
-                    >
-                        Delete
-                    </Button>
-                    <Button
-                        variant="solid"
-                        bg="#B270DB"
-                        borderRadius="4px"
-                        size="xs"
-                        onClick={()=>{
-                            setId(id)
-                            setOpenDrawer(true)
-                        }}
-                    >
-                        Update
-                    </Button>
-                </Box>
+                        color="#FFF"
+                    >{tag}</Text>
+                </Button>
             </Box>
             <Box
                 display="flex"
@@ -115,25 +80,25 @@ const BoardCard = ({
 export default BoardCard;
 
 const DemoAvatars = () => {
-    return (
-        <AvatarGroup gap="0" spaceX="-3" size="xs">
-            <Avatar.Root>
-                <Avatar.Fallback name="Uchiha Sasuke" />
-                <Avatar.Image src="https://cdn.myanimelist.net/r/84x124/images/characters/9/131317.webp?s=d4b03c7291407bde303bc0758047f6bd" />
-            </Avatar.Root>
+  return (
+    <AvatarGroup gap="0" spaceX="-3" size="xs">
+      <Avatar.Root>
+        <Avatar.Fallback name="Uchiha Sasuke" />
+        <Avatar.Image src="https://cdn.myanimelist.net/r/84x124/images/characters/9/131317.webp?s=d4b03c7291407bde303bc0758047f6bd" />
+      </Avatar.Root>
 
-            <Avatar.Root>
-                <Avatar.Fallback name="Baki Ani" />
-                <Avatar.Image src="https://cdn.myanimelist.net/r/84x124/images/characters/7/284129.webp?s=a8998bf668767de58b33740886ca571c" />
-            </Avatar.Root>
+      <Avatar.Root>
+        <Avatar.Fallback name="Baki Ani" />
+        <Avatar.Image src="https://cdn.myanimelist.net/r/84x124/images/characters/7/284129.webp?s=a8998bf668767de58b33740886ca571c" />
+      </Avatar.Root>
 
-            <Avatar.Root>
-                <Avatar.Fallback name="Uchiha Chan" />
-                <Avatar.Image src="https://cdn.myanimelist.net/r/84x124/images/characters/9/105421.webp?s=269ff1b2bb9abe3ac1bc443d3a76e863" />
-            </Avatar.Root>
-            <Avatar.Root variant="solid">
-                <Avatar.Fallback>+3</Avatar.Fallback>
-            </Avatar.Root>
-        </AvatarGroup>
-    )
+      <Avatar.Root>
+        <Avatar.Fallback name="Uchiha Chan" />
+        <Avatar.Image src="https://cdn.myanimelist.net/r/84x124/images/characters/9/105421.webp?s=269ff1b2bb9abe3ac1bc443d3a76e863" />
+      </Avatar.Root>
+      <Avatar.Root variant="solid">
+        <Avatar.Fallback>+3</Avatar.Fallback>
+      </Avatar.Root>
+    </AvatarGroup>
+  )
 }

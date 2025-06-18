@@ -1,15 +1,10 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { Box, Field, Input, Text } from '@chakra-ui/react';
+import { Box, Text } from '@chakra-ui/react';
 import { DndContext, DragOverlay, PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
 import { horizontalListSortingStrategy, SortableContext } from '@dnd-kit/sortable';
 import ColumnCard from '@ZComponents/Card/ColumnCard';
 import SortableColumn from './SortableColumn';
-import { useParams } from 'react-router-dom';
-import { useDispatch, useSelector } from 'react-redux';
-import { getBoard } from '@ZRedux/slices/BoardSlice/BoardSlice';
-import Loader from '@ZComponents/Loader';
-
 import './styles.scss';
 import { createColumn, getAllColumns } from '@ZRedux/slices/BoardSlice/columns/columns';
 import { Formik } from 'formik';
@@ -18,7 +13,7 @@ import { createCard } from '@ZRedux/slices/BoardSlice/cards/cards';
 
 const BoardsColumns = [
   {
-    id: 1,
+    id: 'column_1',
     title: __("To Do", "zenboards"),
     cards: [
       {
@@ -54,7 +49,7 @@ const BoardsColumns = [
     ],
   },
   {
-    id: 2,
+    id: 'column_2',
     title: __("In Progress", "zenboards"),
     cards: [
       {
@@ -70,16 +65,15 @@ const BoardsColumns = [
     ],
   },
   {
-    id: 3,
+    id: 'column_3',
     title: __("Done", "zenboards"),
     cards: [],
   },
 ];
 
 const TaskPage = () => {
-  const boards = useSelector((state) => state.boards);
   const [isLoading, setIsLoading] = useState(false);
-  const [columns, setColumns] = useState(boards?.columns ?? []);
+  const [columns, setColumns] = useState(BoardsColumns);
   const [activeCard, setActiveCard] = useState(null);
   const [openColumnInput, setOpenColumnInput] = useState(false);
   const [currentColumnId, setCurrentColumnId] = useState(null);
@@ -268,6 +262,31 @@ const TaskPage = () => {
                       />
                     ))}
                   </SortableContext>
+    <Box
+      px="2"
+      padding="12px"
+      display="flex"
+      gap="12px"
+      alignItems="flex-start"
+      bg="#ffffff"
+      minH="100vh"
+      w="100%"
+    >
+      <DndContext
+        sensors={sensors}
+        onDragStart={handleDragStart}
+        onDragEnd={handleDragEnd}
+      >
+        <SortableContext items={columns.map((col) => col.id)} strategy={horizontalListSortingStrategy}>
+          {columns.map((column) => (
+            <SortableColumn
+              key={column.id}
+              column={column}
+              setColumns={setColumns}
+              columns={columns}
+            />
+          ))}
+        </SortableContext>
 
                   <DragOverlay>
                     {activeCard ? (
@@ -348,6 +367,51 @@ const TaskPage = () => {
                       />
                     </Field.Root>
                   )}
+        <DragOverlay>
+          {activeCard ? (
+            <Box transform="rotate(3deg)" opacity={0.8}>
+              <ColumnCard
+                title={activeCard.title}
+                date_time={activeCard.date_time}
+                assignee={activeCard.assignee}
+                isDragging
+              />
+            </Box>
+          ) : null}
+        </DragOverlay>
+      </DndContext>
+
+      <Box
+        cursor="pointer"
+        display="flex"
+        gap="8px"
+        alignItems="center"
+        justifyContent="center"
+        bg="#F6F7F8"
+        borderRadius="4px"
+        border="1px solid"
+        borderColor="gray.200"
+        p="2px"
+        width="200px"
+      >
+        <Box
+          as="svg"
+          viewBox="0 0 24 24"
+          boxSize="32px"
+          fill="currentColor"
+          xmlns="http://www.w3.org/2000/svg"
+          color="var(--zenboards-text-color)"
+        >
+          <path d="M6 12H18" stroke="#13191B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M12 18V6" stroke="#13191B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        </Box>
+        <Text
+          fontSize="14px"
+          fontWeight="600"
+          color="var(--zenboards-text-color)"
+        >
+          {__('Add Another State', 'zenboards')}
+        </Text>
 
                 </Box>
               </Box>
@@ -355,6 +419,8 @@ const TaskPage = () => {
         </Formik>
       )}
     </>
+      </Box>
+    </Box>
   );
 };
 
