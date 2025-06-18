@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { Box, Text } from '@chakra-ui/react';
+import { Box, Field, Input, Text } from '@chakra-ui/react';
 import { DndContext, DragOverlay, PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
 import { horizontalListSortingStrategy, SortableContext } from '@dnd-kit/sortable';
 import ColumnCard from '@ZComponents/Card/ColumnCard';
@@ -11,11 +11,12 @@ import { getBoard } from '@ZRedux/slices/BoardSlice/BoardSlice';
 import Loader from '@ZComponents/Loader';
 
 import './styles.scss';
-import { getAllColumns } from '@ZRedux/slices/BoardSlice/columns/columns';
+import { createColumn, getAllColumns } from '@ZRedux/slices/BoardSlice/columns/columns';
+import { Formik } from 'formik';
 
 const BoardsColumns = [
   {
-    id: 'column_1',
+    id: 1,
     title: __("To Do", "zenboards"),
     cards: [
       {
@@ -51,7 +52,7 @@ const BoardsColumns = [
     ],
   },
   {
-    id: 'column_2',
+    id: 2,
     title: __("In Progress", "zenboards"),
     cards: [
       {
@@ -67,7 +68,7 @@ const BoardsColumns = [
     ],
   },
   {
-    id: 'column_3',
+    id: 3,
     title: __("Done", "zenboards"),
     cards: [],
   },
@@ -76,24 +77,24 @@ const BoardsColumns = [
 const TaskPage = () => {
   const boards = useSelector((state) => state.boards);
   const [isLoading, setIsLoading] = useState(false);
-  const [columns, setColumns] = useState(BoardsColumns);
+  const [columns, setColumns] = useState(boards?.columns ?? []);
   const [activeCard, setActiveCard] = useState(null);
+  const [openColumnInput, setOpenColumnInput] = useState(false);
 
   const { boardId } = useParams();
   const dispatch = useDispatch();
 
   useEffect(() => {
     setIsLoading(true);
-    dispatch(getBoard(boardId)).then(({payload}) => {
+    dispatch(getBoard(boardId)).then(({ payload }) => {
       if (payload.id) {
-        dispatch(getAllColumns()).then(()=>{
+        dispatch(getAllColumns()).then(({payload : columns}) => {
+          setColumns(columns);
           setIsLoading(false);
         })
       }
     });
   }, [boardId]);
-
-  console.log({ boards });
 
   const sensors = useSensors(
     useSensor(PointerSensor, {
@@ -186,6 +187,8 @@ const TaskPage = () => {
     setColumns(newColumns);
   };
 
+  console.log({ columns });
+
 
   return (
     <>
@@ -230,39 +233,99 @@ const TaskPage = () => {
             </DragOverlay>
           </DndContext>
 
-          <Box
-            cursor="pointer"
-            display="flex"
-            gap="8px"
-            alignItems="center"
-            justifyContent="center"
-            bg="#F6F7F8"
-            borderRadius="4px"
-            border="1px solid"
-            borderColor="gray.200"
-            p="2px"
-            width="200px"
-          >
-            <Box
-              as="svg"
-              viewBox="0 0 24 24"
-              boxSize="32px"
-              fill="currentColor"
-              xmlns="http://www.w3.org/2000/svg"
-              color="var(--zenboards-text-color)"
-            >
-              <path d="M6 12H18" stroke="#13191B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-              <path d="M12 18V6" stroke="#13191B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-            </Box>
-            <Text
-              fontSize="14px"
-              fontWeight="600"
-              color="var(--zenboards-text-color)"
-            >
-              {__('Add Another State', 'zenboards')}
-            </Text>
+          <Formik
+            enableReinitialize={true}
+            initialValues={{
+              title: '',
+              board_id: boardId,
+              slug: '',
+              sort_order: columns.length > 0 ? columns.map((col) => col?.id) : [],
+            }}
+            onSubmit={(values, { resetForm, setSubmitting }) => {
+              setSubmitting(true);
 
-          </Box>
+              dispatch(createColumn(values)).then(({payload}) => {
+                setColumns([...columns, payload]);
+              }).finally(() => {
+                setOpenColumnInput(false);
+                setSubmitting(false);
+                resetForm();
+              });
+            }}
+          >
+            {({ handleSubmit, setFieldValue }) => {
+              return (
+                <Box
+                  cursor="pointer"
+                  display="flex"
+                  gap="8px"
+                  flexDirection="column"
+                  alignItems="center"
+                  justifyContent="center"
+                  borderRadius="4px"
+                  bg="#F6F7F8"
+                  border="1px solid"
+                  borderColor="gray.200"
+                  p="2px"
+                  width="200px"
+                  onClick={() => setOpenColumnInput(true)}
+                >
+                  <Box
+                    cursor="pointer"
+                    display="flex"
+                    gap="8px"
+                    alignItems="center"
+                    justifyContent="center"
+                    bg="#F6F7F8"
+                    borderRadius="4px"
+                    border="1px solid"
+                    borderColor="gray.200"
+                    p="2px"
+                    width="100%"
+                  >
+                    <Box
+                      as="svg"
+                      viewBox="0 0 24 24"
+                      boxSize="32px"
+                      fill="currentColor"
+                      xmlns="http://www.w3.org/2000/svg"
+                      color="var(--zenboards-text-color)"
+                    >
+                      <path d="M6 12H18" stroke="#13191B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                      <path d="M12 18V6" stroke="#13191B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                    </Box>
+                    <Text
+                      fontSize="14px"
+                      fontWeight="600"
+                      color="var(--zenboards-text-color)"
+                    >
+                      {__('Add Another State', 'zenboards')}
+                    </Text>
+                  </Box>
+                  {openColumnInput && (
+                    <Field.Root
+                    bg="white"
+                    >
+                      <Field.Label>Name</Field.Label>
+                      <Input
+                        placeholder="To Do"
+                        name="title"
+                        bg="#FFF"
+                        isRequired
+                        onChange={(e) => {
+                          setFieldValue('title', e.target.value);
+                          setFieldValue('slug', e.target.value.toLowerCase().replace(/\s+/g, '-'));
+                          // handleSubmit();
+                        }}
+                        onBlur={handleSubmit}
+                      />
+                    </Field.Root>
+                  )}
+
+                </Box>
+              )
+            }}
+          </Formik>
         </Box>
       )}
     </>

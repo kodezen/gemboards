@@ -20,3 +20,28 @@ export const getAllColumns = createAsyncThunk('contentManager/getAllColumns', (_
         return thunkAPI.rejectWithValue(error.message);
     }
 })
+
+export const createColumn = createAsyncThunk('contentManager/createColumn', (columnData, thunkAPI) => {
+    try {
+        return makeRequest('create_column', columnData)
+            .then((res) => {
+                thunkAPI.dispatch(
+                    showNotification({
+                        message: __('Column created successfully', 'zenboards'),
+                        isShow: true,
+                        type: 'success',
+                    })
+                );
+                return res;
+            })
+    } catch (error) {
+        thunkAPI.dispatch(
+            showNotification({
+                message: error,
+                isShow: true,
+                type: 'error',
+            })
+        );
+        return thunkAPI.rejectWithValue(error.message);
+    }
+})
