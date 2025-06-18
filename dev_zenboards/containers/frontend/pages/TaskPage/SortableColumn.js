@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Box, Text } from '@chakra-ui/react';
+import { Box, Button, Input, Text } from '@chakra-ui/react';
 import { __ } from '@wordpress/i18n';
 import {
   SortableContext,
@@ -8,9 +8,17 @@ import {
 } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import SortableCard from '@ZComponents/Card/SortableCard';
+import { useFormikContext } from 'formik';
 
-const SortableColumn = ({ column, columns, setColumns }) => {
+const SortableColumn = ({
+  column,
+  columns,
+  setColumns,
+  setCurrentColumnId
+}) => {
+  const { values, setFieldValue, isSubmitting, handleSubmit } = useFormikContext();
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: column.id });
+  const [openTaskInput, setOpenTaskInput] = useState(false);
 
   const handleCardReorder = (newCards) => {
     const updatedColumns = columns.map((col) =>
@@ -22,8 +30,6 @@ const SortableColumn = ({ column, columns, setColumns }) => {
   return (
     <Box
       ref={setNodeRef}
-      {...attributes}
-      {...listeners}
       style={{
         transform: CSS.Transform.toString(transform),
         transition,
@@ -38,12 +44,14 @@ const SortableColumn = ({ column, columns, setColumns }) => {
       gap="8px"
       width="256px"
       bg="#F6F7F8"
-      cursor="grab"
     >
       <Box
+        {...attributes}
+        {...listeners}
         display="flex"
         justifyContent="space-between"
         alignItems="center"
+        cursor="grab"
       >
         <Text
           fontSize="14px"
@@ -92,33 +100,67 @@ const SortableColumn = ({ column, columns, setColumns }) => {
           />
         ))}
       </SortableContext>
+
       <Box
         display="flex"
         gap="8px"
         alignItems="center"
-        minW="36px"
-        minH="36px"
+        width="100%"
         cursor="pointer"
+        bg="transparent"
+        onClick={(e) => {
+          setOpenTaskInput(true);
+        }}
       >
-        <Box
-          cursor="pointer"
-          as="svg"
-          viewBox="0 0 24 24"
-          boxSize="32px"
-          fill="currentColor"
-          xmlns="http://www.w3.org/2000/svg"
-          color="var(--zenboards-text-color)"
+        {openTaskInput ? <Box
+          display="flex"
+          flexDirection="column"
+          width="100%"
+          gap="8px"
+          alignItems="start"
         >
-          <path d="M6 12H18" stroke="#13191B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-          <path d="M12 18V6" stroke="#13191B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-        </Box>
-        <Text
-          fontSize="14px"
-          fontWeight="600"
-          color="var(--zenboards-text-color)"
-        >
-          {__('Add Task', 'zenboards')}
-        </Text>
+          <Input
+            width="100%"
+            bg="#FFF"
+            name='card_title'
+            placeholder="Enter task name"
+            onChange={() => {
+              setCurrentColumnId(column.id);
+            }}
+            onBlur={(e) => {
+              setFieldValue('card_title', e.target.value)
+            }} />
+          <Box
+            display="flex"
+            alignItems="center"
+            gap="8px"
+          >
+            <Button variant="solid" size="xs" bg="var(--zenboards-primary-color)" color="#FFF" loading={isSubmitting} disabled={isSubmitting} onClick={handleSubmit}>{__('Save', 'zenboards')}</Button>
+            <Button variant="solid" size="xs" onClick={(e) => { e.stopPropagation(); setOpenTaskInput(false); }}>{__('Close', 'zenboards')}</Button>
+          </Box>
+        </Box> :
+          <>
+            <Box
+              cursor="pointer"
+              as="svg"
+              viewBox="0 0 24 24"
+              boxSize="32px"
+              fill="currentColor"
+              xmlns="http://www.w3.org/2000/svg"
+              color="var(--zenboards-text-color)"
+            >
+              <path d="M6 12H18" stroke="#13191B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M12 18V6" stroke="#13191B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </Box>
+            <Text
+              fontSize="14px"
+              fontWeight="600"
+              color="var(--zenboards-text-color)"
+            >
+              {__('Add Task', 'zenboards')}
+            </Text>
+          </>
+        }
       </Box>
     </Box>
   );
