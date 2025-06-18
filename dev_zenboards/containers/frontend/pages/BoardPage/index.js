@@ -4,7 +4,10 @@ import { Box, Button, Input, InputGroup, Tabs, Text } from '@chakra-ui/react';
 import { DownArrowIcon, GridIcon, MenuIcon, SearchIcon } from '../../../../../assets/StaticIcons';
 import BoardCard from '@ZComponents/Card/BoardCard';
 import TabContent from './TabContent';
+
+import './styles.scss';
 import ZbDrawer from '@ZComponents/Drawer';
+import AddBoardDrawerInner from './AddBoardDrawerInner';
 import { useDispatch, useSelector } from 'react-redux';
 import { getAllBoards } from '@ZRedux/slices/BoardSlice/BoardSlice';
 
@@ -116,7 +119,7 @@ const BoardPage = () => {
                                 </>
                             }
                         >
-
+                            <AddBoardDrawerInner />
                         </ZbDrawer>
                     </Box>
 
