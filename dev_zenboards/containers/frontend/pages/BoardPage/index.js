@@ -6,13 +6,10 @@ import BoardCard from '@ZComponents/Card/BoardCard';
 import TabContent from './TabContent';
 
 import './styles.scss';
-<<<<<<< HEAD
 import ZbDrawer from '@ZComponents/Drawer';
 import AddBoardDrawerInner from './AddBoardDrawerInner';
-=======
 import { useDispatch, useSelector } from 'react-redux';
 import { getAllBoards } from '@ZRedux/slices/BoardSlice/BoardSlice';
->>>>>>> 5d3fb1cfa066e91ae198d87c73f296992be02211
 
 const tabsData = [
     {
