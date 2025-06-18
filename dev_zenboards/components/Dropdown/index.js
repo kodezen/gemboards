@@ -1,35 +1,44 @@
-"use client";
-
+import React from "react";
 import {
+  Button,
+  Popover,
+  Portal,
   Select,
   createListCollection,
-  Portal,
 } from "@chakra-ui/react";
-import React from "react";
 
 const Dropdown = ({
   label = "",
-  placeholder = "",
+  placeholder = "Select...",
   options = [],
+  value,
+  onChange,
   showClear = true,
   size = "sm",
-  width = "120px",
-  isMulti=true,
+  width = "240px",
+  isMulti = false,
+  disabled = false,
+  popover = false,
+  popoverSize = "xs",
+  popoverPlacement = "bottom",
+  popoverTriggerLabel = "Open Dropdown",
   ...rest
 }) => {
-  const collections = createListCollection({ items: options });
+  const collection = createListCollection({ items: options });
 
-
-  return (
+  const selectElement = (
     <Select.Root
-      collection={collections}
+      collection={collection}
       size={size}
       width={width}
       multiple={isMulti}
+      disabled={disabled}
+      value={value}
+      onValueChange={onChange}
       {...rest}
     >
       <Select.HiddenSelect />
-      <Select.Label>{label}</Select.Label>
+      {label && <Select.Label>{label}</Select.Label>}
 
       <Select.Control>
         <Select.Trigger>
@@ -41,19 +50,39 @@ const Dropdown = ({
         </Select.IndicatorGroup>
       </Select.Control>
 
-      <Portal>
-        <Select.Positioner>
-          <Select.Content>
-            {collections.items.map((collection) => (
-              <Select.Item item={collection} key={collection.value} >
-                {collection.label}
-                <Select.ItemIndicator />
-              </Select.Item>
-            ))}
-          </Select.Content>
-        </Select.Positioner>
-      </Portal>
+      <Select.Positioner>
+        <Select.Content>
+          {collection.items.map((item) => (
+            <Select.Item item={item} key={item.value}>
+              {item.label}
+              <Select.ItemIndicator />
+            </Select.Item>
+          ))}
+        </Select.Content>
+      </Select.Positioner>
     </Select.Root>
+  );
+
+  if (!popover) {
+    return selectElement;
+  }
+  return (
+    <Popover.Root size={popoverSize} placement={popoverPlacement}>
+      <Popover.Trigger asChild>
+        <Button variant="outline" size={size}>
+          {popoverTriggerLabel}
+        </Button>
+      </Popover.Trigger>
+
+      <Portal>
+        <Popover.Positioner>
+          <Popover.Content minWidth={width}>
+            {label && <Popover.Header>{label}</Popover.Header>}
+            <Popover.Body>{selectElement}</Popover.Body>
+          </Popover.Content>
+        </Popover.Positioner>
+      </Portal>
+    </Popover.Root>
   );
 };
 

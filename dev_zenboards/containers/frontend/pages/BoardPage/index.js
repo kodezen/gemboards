@@ -39,11 +39,11 @@ const tabsData = [
 const activeOptions = [
     { label: "Active", value: "Active" },
     { label: "Inactive", value: "inactive" },
-  ];
+];
 const ascendingOptions = [
     { label: "Ascending", value: "Ascending" },
     { label: "Deascending", value: "deascending" },
-  ];
+];
 
 
 
@@ -158,14 +158,16 @@ const BoardPage = () => {
                             color="gray.800"
                         >{__('Filter by', 'zenboards')}</Text>
                         <Dropdown
+                            placeholder='Select'
                             options={activeOptions}
                             isMulti={false}
                         />
                         <Dropdown
+                            placeholder='Select'
                             options={ascendingOptions}
                             isMulti={false}
                         />
-                        
+
                     </Box>
 
                     <Box

@@ -479,38 +479,48 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@ark-ui/react/dist/components/collection.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/select/select.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@ark-ui/react/dist/components/portal/portal.js");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@ark-ui/react/dist/components/collection.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/select/select.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/popover/popover.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/button/button.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@ark-ui/react/dist/components/portal/portal.js");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__);
-"use client";
-
 
 
 
 const Dropdown = ({
   label = "",
-  placeholder = "",
+  placeholder = "Select...",
   options = [],
+  value,
+  onChange,
   showClear = true,
   size = "sm",
-  width = "120px",
-  isMulti = true,
+  width = "240px",
+  isMulti = false,
+  disabled = false,
+  popover = false,
+  popoverSize = "xs",
+  popoverPlacement = "bottom",
+  popoverTriggerLabel = "Open Dropdown",
   ...rest
 }) => {
-  const collections = (0,_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.createListCollection)({
+  const collection = (0,_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.createListCollection)({
     items: options
   });
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.SelectRoot, {
-    collection: collections,
+  const selectElement = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.SelectRoot, {
+    collection: collection,
     size: size,
     width: width,
     multiple: isMulti,
+    disabled: disabled,
+    value: value,
+    onValueChange: onChange,
     ...rest,
-    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.SelectHiddenSelect, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.SelectLabel, {
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.SelectHiddenSelect, {}), label && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.SelectLabel, {
       children: label
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.SelectControl, {
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.SelectTrigger, {
@@ -520,13 +530,37 @@ const Dropdown = ({
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.SelectIndicatorGroup, {
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.SelectIndicator, {}), showClear && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.SelectClearTrigger, {})]
       })]
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Portal, {
-      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.SelectPositioner, {
-        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.SelectContent, {
-          children: collections.items.map(collection => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.SelectItem, {
-            item: collection,
-            children: [collection.label, /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.SelectItemIndicator, {})]
-          }, collection.value))
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.SelectPositioner, {
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.SelectContent, {
+        children: collection.items.map(item => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.SelectItem, {
+          item: item,
+          children: [item.label, /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.SelectItemIndicator, {})]
+        }, item.value))
+      })
+    })]
+  });
+  if (!popover) {
+    return selectElement;
+  }
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.PopoverRoot, {
+    size: popoverSize,
+    placement: popoverPlacement,
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.PopoverTrigger, {
+      asChild: true,
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Button, {
+        variant: "outline",
+        size: size,
+        children: popoverTriggerLabel
+      })
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Portal, {
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.PopoverPositioner, {
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.PopoverContent, {
+          minWidth: width,
+          children: [label && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.PopoverHeader, {
+            children: label
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.PopoverBody, {
+            children: selectElement
+          })]
         })
       })
     })]
@@ -1262,9 +1296,11 @@ const BoardPage = () => {
             color: "gray.800",
             children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Filter by', 'zenboards')
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_ZComponents_Dropdown__WEBPACK_IMPORTED_MODULE_9__["default"], {
+            placeholder: "Select",
             options: activeOptions,
             isMulti: false
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_ZComponents_Dropdown__WEBPACK_IMPORTED_MODULE_9__["default"], {
+            placeholder: "Select",
             options: ascendingOptions,
             isMulti: false
           })]
@@ -4632,6 +4668,545 @@ const useMenu = (props) => {
   const service = (0,_zag_js_react__WEBPACK_IMPORTED_MODULE_3__.useMachine)(_zag_js_menu__WEBPACK_IMPORTED_MODULE_4__.machine, machineProps);
   const api = _zag_js_menu__WEBPACK_IMPORTED_MODULE_4__.connect(service, _zag_js_react__WEBPACK_IMPORTED_MODULE_3__.normalizeProps);
   return { api, service };
+};
+
+
+
+
+/***/ }),
+
+/***/ "./node_modules/@ark-ui/react/dist/components/popover/popover-anchor.js":
+/*!******************************************************************************!*\
+  !*** ./node_modules/@ark-ui/react/dist/components/popover/popover-anchor.js ***!
+  \******************************************************************************/
+/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   PopoverAnchor: () => (/* binding */ PopoverAnchor)
+/* harmony export */ });
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var _zag_js_react__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @zag-js/react */ "./node_modules/@zag-js/core/dist/index.mjs");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var _factory_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../factory.js */ "./node_modules/@ark-ui/react/dist/components/factory.js");
+/* harmony import */ var _use_popover_context_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./use-popover-context.js */ "./node_modules/@ark-ui/react/dist/components/popover/use-popover-context.js");
+'use client';
+
+
+
+
+
+
+const PopoverAnchor = (0,react__WEBPACK_IMPORTED_MODULE_1__.forwardRef)((props, ref) => {
+  const popover = (0,_use_popover_context_js__WEBPACK_IMPORTED_MODULE_2__.usePopoverContext)();
+  const mergedProps = (0,_zag_js_react__WEBPACK_IMPORTED_MODULE_3__.mergeProps)(popover.getAnchorProps(), props);
+  return /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_factory_js__WEBPACK_IMPORTED_MODULE_4__.ark.div, { ...mergedProps, ref });
+});
+PopoverAnchor.displayName = "PopoverAnchor";
+
+
+
+
+/***/ }),
+
+/***/ "./node_modules/@ark-ui/react/dist/components/popover/popover-arrow-tip.js":
+/*!*********************************************************************************!*\
+  !*** ./node_modules/@ark-ui/react/dist/components/popover/popover-arrow-tip.js ***!
+  \*********************************************************************************/
+/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   PopoverArrowTip: () => (/* binding */ PopoverArrowTip)
+/* harmony export */ });
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var _zag_js_react__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @zag-js/react */ "./node_modules/@zag-js/core/dist/index.mjs");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var _factory_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../factory.js */ "./node_modules/@ark-ui/react/dist/components/factory.js");
+/* harmony import */ var _use_popover_context_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./use-popover-context.js */ "./node_modules/@ark-ui/react/dist/components/popover/use-popover-context.js");
+'use client';
+
+
+
+
+
+
+const PopoverArrowTip = (0,react__WEBPACK_IMPORTED_MODULE_1__.forwardRef)((props, ref) => {
+  const popover = (0,_use_popover_context_js__WEBPACK_IMPORTED_MODULE_2__.usePopoverContext)();
+  const mergedProps = (0,_zag_js_react__WEBPACK_IMPORTED_MODULE_3__.mergeProps)(popover.getArrowTipProps(), props);
+  return /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_factory_js__WEBPACK_IMPORTED_MODULE_4__.ark.div, { ...mergedProps, ref });
+});
+PopoverArrowTip.displayName = "PopoverArrowTip";
+
+
+
+
+/***/ }),
+
+/***/ "./node_modules/@ark-ui/react/dist/components/popover/popover-arrow.js":
+/*!*****************************************************************************!*\
+  !*** ./node_modules/@ark-ui/react/dist/components/popover/popover-arrow.js ***!
+  \*****************************************************************************/
+/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   PopoverArrow: () => (/* binding */ PopoverArrow)
+/* harmony export */ });
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var _zag_js_react__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @zag-js/react */ "./node_modules/@zag-js/core/dist/index.mjs");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var _factory_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../factory.js */ "./node_modules/@ark-ui/react/dist/components/factory.js");
+/* harmony import */ var _use_popover_context_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./use-popover-context.js */ "./node_modules/@ark-ui/react/dist/components/popover/use-popover-context.js");
+'use client';
+
+
+
+
+
+
+const PopoverArrow = (0,react__WEBPACK_IMPORTED_MODULE_1__.forwardRef)((props, ref) => {
+  const popover = (0,_use_popover_context_js__WEBPACK_IMPORTED_MODULE_2__.usePopoverContext)();
+  const mergedProps = (0,_zag_js_react__WEBPACK_IMPORTED_MODULE_3__.mergeProps)(popover.getArrowProps(), props);
+  return /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_factory_js__WEBPACK_IMPORTED_MODULE_4__.ark.div, { ...mergedProps, ref });
+});
+PopoverArrow.displayName = "PopoverArrow";
+
+
+
+
+/***/ }),
+
+/***/ "./node_modules/@ark-ui/react/dist/components/popover/popover-close-trigger.js":
+/*!*************************************************************************************!*\
+  !*** ./node_modules/@ark-ui/react/dist/components/popover/popover-close-trigger.js ***!
+  \*************************************************************************************/
+/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   PopoverCloseTrigger: () => (/* binding */ PopoverCloseTrigger)
+/* harmony export */ });
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var _zag_js_react__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @zag-js/react */ "./node_modules/@zag-js/core/dist/index.mjs");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var _factory_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../factory.js */ "./node_modules/@ark-ui/react/dist/components/factory.js");
+/* harmony import */ var _use_popover_context_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./use-popover-context.js */ "./node_modules/@ark-ui/react/dist/components/popover/use-popover-context.js");
+'use client';
+
+
+
+
+
+
+const PopoverCloseTrigger = (0,react__WEBPACK_IMPORTED_MODULE_1__.forwardRef)((props, ref) => {
+  const popover = (0,_use_popover_context_js__WEBPACK_IMPORTED_MODULE_2__.usePopoverContext)();
+  const mergedProps = (0,_zag_js_react__WEBPACK_IMPORTED_MODULE_3__.mergeProps)(popover.getCloseTriggerProps(), props);
+  return /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_factory_js__WEBPACK_IMPORTED_MODULE_4__.ark.button, { ...mergedProps, ref });
+});
+PopoverCloseTrigger.displayName = "PopoverCloseTrigger";
+
+
+
+
+/***/ }),
+
+/***/ "./node_modules/@ark-ui/react/dist/components/popover/popover-content.js":
+/*!*******************************************************************************!*\
+  !*** ./node_modules/@ark-ui/react/dist/components/popover/popover-content.js ***!
+  \*******************************************************************************/
+/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   PopoverContent: () => (/* binding */ PopoverContent)
+/* harmony export */ });
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var _zag_js_react__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @zag-js/react */ "./node_modules/@zag-js/core/dist/index.mjs");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var _utils_compose_refs_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../utils/compose-refs.js */ "./node_modules/@ark-ui/react/dist/utils/compose-refs.js");
+/* harmony import */ var _factory_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../factory.js */ "./node_modules/@ark-ui/react/dist/components/factory.js");
+/* harmony import */ var _presence_use_presence_context_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../presence/use-presence-context.js */ "./node_modules/@ark-ui/react/dist/components/presence/use-presence-context.js");
+/* harmony import */ var _use_popover_context_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./use-popover-context.js */ "./node_modules/@ark-ui/react/dist/components/popover/use-popover-context.js");
+'use client';
+
+
+
+
+
+
+
+
+const PopoverContent = (0,react__WEBPACK_IMPORTED_MODULE_1__.forwardRef)((props, ref) => {
+  const popover = (0,_use_popover_context_js__WEBPACK_IMPORTED_MODULE_2__.usePopoverContext)();
+  const presence = (0,_presence_use_presence_context_js__WEBPACK_IMPORTED_MODULE_3__.usePresenceContext)();
+  const mergedProps = (0,_zag_js_react__WEBPACK_IMPORTED_MODULE_4__.mergeProps)(popover.getContentProps(), presence.getPresenceProps(), props);
+  if (presence.unmounted) {
+    return null;
+  }
+  return /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_factory_js__WEBPACK_IMPORTED_MODULE_5__.ark.div, { ...mergedProps, ref: (0,_utils_compose_refs_js__WEBPACK_IMPORTED_MODULE_6__.composeRefs)(presence.ref, ref) });
+});
+PopoverContent.displayName = "PopoverContent";
+
+
+
+
+/***/ }),
+
+/***/ "./node_modules/@ark-ui/react/dist/components/popover/popover-context.js":
+/*!*******************************************************************************!*\
+  !*** ./node_modules/@ark-ui/react/dist/components/popover/popover-context.js ***!
+  \*******************************************************************************/
+/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   PopoverContext: () => (/* binding */ PopoverContext)
+/* harmony export */ });
+/* harmony import */ var _use_popover_context_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./use-popover-context.js */ "./node_modules/@ark-ui/react/dist/components/popover/use-popover-context.js");
+'use client';
+
+
+const PopoverContext = (props) => props.children((0,_use_popover_context_js__WEBPACK_IMPORTED_MODULE_0__.usePopoverContext)());
+
+
+
+
+/***/ }),
+
+/***/ "./node_modules/@ark-ui/react/dist/components/popover/popover-description.js":
+/*!***********************************************************************************!*\
+  !*** ./node_modules/@ark-ui/react/dist/components/popover/popover-description.js ***!
+  \***********************************************************************************/
+/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   PopoverDescription: () => (/* binding */ PopoverDescription)
+/* harmony export */ });
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var _zag_js_react__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @zag-js/react */ "./node_modules/@zag-js/core/dist/index.mjs");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var _factory_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../factory.js */ "./node_modules/@ark-ui/react/dist/components/factory.js");
+/* harmony import */ var _use_popover_context_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./use-popover-context.js */ "./node_modules/@ark-ui/react/dist/components/popover/use-popover-context.js");
+'use client';
+
+
+
+
+
+
+const PopoverDescription = (0,react__WEBPACK_IMPORTED_MODULE_1__.forwardRef)((props, ref) => {
+  const popover = (0,_use_popover_context_js__WEBPACK_IMPORTED_MODULE_2__.usePopoverContext)();
+  const mergedProps = (0,_zag_js_react__WEBPACK_IMPORTED_MODULE_3__.mergeProps)(popover.getDescriptionProps(), props);
+  return /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_factory_js__WEBPACK_IMPORTED_MODULE_4__.ark.div, { ...mergedProps, ref });
+});
+PopoverDescription.displayName = "PopoverDescription";
+
+
+
+
+/***/ }),
+
+/***/ "./node_modules/@ark-ui/react/dist/components/popover/popover-indicator.js":
+/*!*********************************************************************************!*\
+  !*** ./node_modules/@ark-ui/react/dist/components/popover/popover-indicator.js ***!
+  \*********************************************************************************/
+/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   PopoverIndicator: () => (/* binding */ PopoverIndicator)
+/* harmony export */ });
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var _zag_js_react__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @zag-js/react */ "./node_modules/@zag-js/core/dist/index.mjs");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var _factory_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../factory.js */ "./node_modules/@ark-ui/react/dist/components/factory.js");
+/* harmony import */ var _use_popover_context_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./use-popover-context.js */ "./node_modules/@ark-ui/react/dist/components/popover/use-popover-context.js");
+'use client';
+
+
+
+
+
+
+const PopoverIndicator = (0,react__WEBPACK_IMPORTED_MODULE_1__.forwardRef)((props, ref) => {
+  const popover = (0,_use_popover_context_js__WEBPACK_IMPORTED_MODULE_2__.usePopoverContext)();
+  const mergedProps = (0,_zag_js_react__WEBPACK_IMPORTED_MODULE_3__.mergeProps)(popover.getIndicatorProps(), props);
+  return /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_factory_js__WEBPACK_IMPORTED_MODULE_4__.ark.div, { ...mergedProps, ref });
+});
+PopoverIndicator.displayName = "PopoverIndicator";
+
+
+
+
+/***/ }),
+
+/***/ "./node_modules/@ark-ui/react/dist/components/popover/popover-positioner.js":
+/*!**********************************************************************************!*\
+  !*** ./node_modules/@ark-ui/react/dist/components/popover/popover-positioner.js ***!
+  \**********************************************************************************/
+/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   PopoverPositioner: () => (/* binding */ PopoverPositioner)
+/* harmony export */ });
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var _zag_js_react__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @zag-js/react */ "./node_modules/@zag-js/core/dist/index.mjs");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var _factory_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../factory.js */ "./node_modules/@ark-ui/react/dist/components/factory.js");
+/* harmony import */ var _presence_use_presence_context_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../presence/use-presence-context.js */ "./node_modules/@ark-ui/react/dist/components/presence/use-presence-context.js");
+/* harmony import */ var _use_popover_context_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./use-popover-context.js */ "./node_modules/@ark-ui/react/dist/components/popover/use-popover-context.js");
+'use client';
+
+
+
+
+
+
+
+const PopoverPositioner = (0,react__WEBPACK_IMPORTED_MODULE_1__.forwardRef)((props, ref) => {
+  const popover = (0,_use_popover_context_js__WEBPACK_IMPORTED_MODULE_2__.usePopoverContext)();
+  const presence = (0,_presence_use_presence_context_js__WEBPACK_IMPORTED_MODULE_3__.usePresenceContext)();
+  const mergedProps = (0,_zag_js_react__WEBPACK_IMPORTED_MODULE_4__.mergeProps)(popover.getPositionerProps(), props);
+  if (presence.unmounted) {
+    return null;
+  }
+  return /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_factory_js__WEBPACK_IMPORTED_MODULE_5__.ark.div, { ...mergedProps, ref });
+});
+PopoverPositioner.displayName = "PopoverPositioner";
+
+
+
+
+/***/ }),
+
+/***/ "./node_modules/@ark-ui/react/dist/components/popover/popover-root-provider.js":
+/*!*************************************************************************************!*\
+  !*** ./node_modules/@ark-ui/react/dist/components/popover/popover-root-provider.js ***!
+  \*************************************************************************************/
+/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   PopoverRootProvider: () => (/* binding */ PopoverRootProvider)
+/* harmony export */ });
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var _zag_js_react__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @zag-js/react */ "./node_modules/@zag-js/core/dist/index.mjs");
+/* harmony import */ var _presence_split_presence_props_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../presence/split-presence-props.js */ "./node_modules/@ark-ui/react/dist/components/presence/split-presence-props.js");
+/* harmony import */ var _presence_use_presence_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../presence/use-presence.js */ "./node_modules/@ark-ui/react/dist/components/presence/use-presence.js");
+/* harmony import */ var _presence_use_presence_context_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../presence/use-presence-context.js */ "./node_modules/@ark-ui/react/dist/components/presence/use-presence-context.js");
+/* harmony import */ var _use_popover_context_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./use-popover-context.js */ "./node_modules/@ark-ui/react/dist/components/popover/use-popover-context.js");
+'use client';
+
+
+
+
+
+
+
+const PopoverRootProvider = (props) => {
+  const [presenceProps, { value: popover, children }] = (0,_presence_split_presence_props_js__WEBPACK_IMPORTED_MODULE_1__.splitPresenceProps)(props);
+  const presence = (0,_presence_use_presence_js__WEBPACK_IMPORTED_MODULE_2__.usePresence)((0,_zag_js_react__WEBPACK_IMPORTED_MODULE_3__.mergeProps)({ present: popover.open }, presenceProps));
+  return /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_use_popover_context_js__WEBPACK_IMPORTED_MODULE_4__.PopoverProvider, { value: popover, children: /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_presence_use_presence_context_js__WEBPACK_IMPORTED_MODULE_5__.PresenceProvider, { value: presence, children }) });
+};
+
+
+
+
+/***/ }),
+
+/***/ "./node_modules/@ark-ui/react/dist/components/popover/popover-root.js":
+/*!****************************************************************************!*\
+  !*** ./node_modules/@ark-ui/react/dist/components/popover/popover-root.js ***!
+  \****************************************************************************/
+/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   PopoverRoot: () => (/* binding */ PopoverRoot)
+/* harmony export */ });
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var _zag_js_react__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @zag-js/react */ "./node_modules/@zag-js/core/dist/index.mjs");
+/* harmony import */ var _presence_split_presence_props_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../presence/split-presence-props.js */ "./node_modules/@ark-ui/react/dist/components/presence/split-presence-props.js");
+/* harmony import */ var _presence_use_presence_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../presence/use-presence.js */ "./node_modules/@ark-ui/react/dist/components/presence/use-presence.js");
+/* harmony import */ var _presence_use_presence_context_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../presence/use-presence-context.js */ "./node_modules/@ark-ui/react/dist/components/presence/use-presence-context.js");
+/* harmony import */ var _use_popover_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./use-popover.js */ "./node_modules/@ark-ui/react/dist/components/popover/use-popover.js");
+/* harmony import */ var _use_popover_context_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./use-popover-context.js */ "./node_modules/@ark-ui/react/dist/components/popover/use-popover-context.js");
+'use client';
+
+
+
+
+
+
+
+
+const PopoverRoot = (props) => {
+  const [presenceProps, { children, ...localProps }] = (0,_presence_split_presence_props_js__WEBPACK_IMPORTED_MODULE_1__.splitPresenceProps)(props);
+  const popover = (0,_use_popover_js__WEBPACK_IMPORTED_MODULE_2__.usePopover)(localProps);
+  const presence = (0,_presence_use_presence_js__WEBPACK_IMPORTED_MODULE_3__.usePresence)((0,_zag_js_react__WEBPACK_IMPORTED_MODULE_4__.mergeProps)({ present: popover.open }, presenceProps));
+  return /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_use_popover_context_js__WEBPACK_IMPORTED_MODULE_5__.PopoverProvider, { value: popover, children: /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_presence_use_presence_context_js__WEBPACK_IMPORTED_MODULE_6__.PresenceProvider, { value: presence, children }) });
+};
+
+
+
+
+/***/ }),
+
+/***/ "./node_modules/@ark-ui/react/dist/components/popover/popover-title.js":
+/*!*****************************************************************************!*\
+  !*** ./node_modules/@ark-ui/react/dist/components/popover/popover-title.js ***!
+  \*****************************************************************************/
+/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   PopoverTitle: () => (/* binding */ PopoverTitle)
+/* harmony export */ });
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var _zag_js_react__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @zag-js/react */ "./node_modules/@zag-js/core/dist/index.mjs");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var _factory_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../factory.js */ "./node_modules/@ark-ui/react/dist/components/factory.js");
+/* harmony import */ var _use_popover_context_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./use-popover-context.js */ "./node_modules/@ark-ui/react/dist/components/popover/use-popover-context.js");
+'use client';
+
+
+
+
+
+
+const PopoverTitle = (0,react__WEBPACK_IMPORTED_MODULE_1__.forwardRef)((props, ref) => {
+  const popover = (0,_use_popover_context_js__WEBPACK_IMPORTED_MODULE_2__.usePopoverContext)();
+  const mergedProps = (0,_zag_js_react__WEBPACK_IMPORTED_MODULE_3__.mergeProps)(popover.getTitleProps(), props);
+  return /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_factory_js__WEBPACK_IMPORTED_MODULE_4__.ark.div, { ...mergedProps, ref });
+});
+PopoverTitle.displayName = "PopoverTitle";
+
+
+
+
+/***/ }),
+
+/***/ "./node_modules/@ark-ui/react/dist/components/popover/popover-trigger.js":
+/*!*******************************************************************************!*\
+  !*** ./node_modules/@ark-ui/react/dist/components/popover/popover-trigger.js ***!
+  \*******************************************************************************/
+/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   PopoverTrigger: () => (/* binding */ PopoverTrigger)
+/* harmony export */ });
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var _zag_js_react__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @zag-js/react */ "./node_modules/@zag-js/core/dist/index.mjs");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var _factory_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../factory.js */ "./node_modules/@ark-ui/react/dist/components/factory.js");
+/* harmony import */ var _presence_use_presence_context_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../presence/use-presence-context.js */ "./node_modules/@ark-ui/react/dist/components/presence/use-presence-context.js");
+/* harmony import */ var _use_popover_context_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./use-popover-context.js */ "./node_modules/@ark-ui/react/dist/components/popover/use-popover-context.js");
+'use client';
+
+
+
+
+
+
+
+const PopoverTrigger = (0,react__WEBPACK_IMPORTED_MODULE_1__.forwardRef)((props, ref) => {
+  const popover = (0,_use_popover_context_js__WEBPACK_IMPORTED_MODULE_2__.usePopoverContext)();
+  const presence = (0,_presence_use_presence_context_js__WEBPACK_IMPORTED_MODULE_3__.usePresenceContext)();
+  const mergedProps = (0,_zag_js_react__WEBPACK_IMPORTED_MODULE_4__.mergeProps)(
+    {
+      ...popover.getTriggerProps(),
+      "aria-controls": presence.unmounted ? void 0 : popover.getTriggerProps()["aria-controls"]
+    },
+    props
+  );
+  return /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_factory_js__WEBPACK_IMPORTED_MODULE_5__.ark.button, { ...mergedProps, ref });
+});
+PopoverTrigger.displayName = "PopoverTrigger";
+
+
+
+
+/***/ }),
+
+/***/ "./node_modules/@ark-ui/react/dist/components/popover/use-popover-context.js":
+/*!***********************************************************************************!*\
+  !*** ./node_modules/@ark-ui/react/dist/components/popover/use-popover-context.js ***!
+  \***********************************************************************************/
+/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   PopoverProvider: () => (/* binding */ PopoverProvider),
+/* harmony export */   usePopoverContext: () => (/* binding */ usePopoverContext)
+/* harmony export */ });
+/* harmony import */ var _utils_create_context_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../utils/create-context.js */ "./node_modules/@ark-ui/react/dist/utils/create-context.js");
+'use client';
+
+
+const [PopoverProvider, usePopoverContext] = (0,_utils_create_context_js__WEBPACK_IMPORTED_MODULE_0__.createContext)({
+  name: "PopoverContext",
+  hookName: "usePopoverContext",
+  providerName: "<PopoverProvider />"
+});
+
+
+
+
+/***/ }),
+
+/***/ "./node_modules/@ark-ui/react/dist/components/popover/use-popover.js":
+/*!***************************************************************************!*\
+  !*** ./node_modules/@ark-ui/react/dist/components/popover/use-popover.js ***!
+  \***************************************************************************/
+/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   usePopover: () => (/* binding */ usePopover)
+/* harmony export */ });
+/* harmony import */ var _zag_js_popover__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @zag-js/popover */ "./node_modules/@zag-js/popover/dist/index.mjs");
+/* harmony import */ var _zag_js_react__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @zag-js/react */ "./node_modules/@zag-js/react/dist/index.mjs");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var _providers_environment_use_environment_context_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../providers/environment/use-environment-context.js */ "./node_modules/@ark-ui/react/dist/providers/environment/use-environment-context.js");
+/* harmony import */ var _providers_locale_use_locale_context_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../providers/locale/use-locale-context.js */ "./node_modules/@ark-ui/react/dist/providers/locale/use-locale-context.js");
+'use client';
+
+
+
+
+
+
+const usePopover = (props) => {
+  const id = (0,react__WEBPACK_IMPORTED_MODULE_0__.useId)();
+  const { getRootNode } = (0,_providers_environment_use_environment_context_js__WEBPACK_IMPORTED_MODULE_1__.useEnvironmentContext)();
+  const { dir } = (0,_providers_locale_use_locale_context_js__WEBPACK_IMPORTED_MODULE_2__.useLocaleContext)();
+  const machineProps = {
+    id,
+    dir,
+    getRootNode,
+    ...props
+  };
+  const service = (0,_zag_js_react__WEBPACK_IMPORTED_MODULE_3__.useMachine)(_zag_js_popover__WEBPACK_IMPORTED_MODULE_4__.machine, machineProps);
+  return _zag_js_popover__WEBPACK_IMPORTED_MODULE_4__.connect(service, _zag_js_react__WEBPACK_IMPORTED_MODULE_3__.normalizeProps);
 };
 
 
@@ -8255,6 +8830,114 @@ const MenuRadioItem = withContext(
 );
 const MenuContext = _ark_ui_react_menu__WEBPACK_IMPORTED_MODULE_22__.MenuContext;
 const MenuItemContext = _ark_ui_react_menu__WEBPACK_IMPORTED_MODULE_23__.MenuItemContext;
+
+
+
+
+/***/ }),
+
+/***/ "./node_modules/@chakra-ui/react/dist/esm/components/popover/popover.js":
+/*!******************************************************************************!*\
+  !*** ./node_modules/@chakra-ui/react/dist/esm/components/popover/popover.js ***!
+  \******************************************************************************/
+/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   PopoverAnchor: () => (/* binding */ PopoverAnchor),
+/* harmony export */   PopoverArrow: () => (/* binding */ PopoverArrow),
+/* harmony export */   PopoverArrowTip: () => (/* binding */ PopoverArrowTip),
+/* harmony export */   PopoverBody: () => (/* binding */ PopoverBody),
+/* harmony export */   PopoverCloseTrigger: () => (/* binding */ PopoverCloseTrigger),
+/* harmony export */   PopoverContent: () => (/* binding */ PopoverContent),
+/* harmony export */   PopoverContext: () => (/* binding */ PopoverContext),
+/* harmony export */   PopoverDescription: () => (/* binding */ PopoverDescription),
+/* harmony export */   PopoverFooter: () => (/* binding */ PopoverFooter),
+/* harmony export */   PopoverHeader: () => (/* binding */ PopoverHeader),
+/* harmony export */   PopoverIndicator: () => (/* binding */ PopoverIndicator),
+/* harmony export */   PopoverPositioner: () => (/* binding */ PopoverPositioner),
+/* harmony export */   PopoverPropsProvider: () => (/* binding */ PopoverPropsProvider),
+/* harmony export */   PopoverRoot: () => (/* binding */ PopoverRoot),
+/* harmony export */   PopoverRootProvider: () => (/* binding */ PopoverRootProvider),
+/* harmony export */   PopoverTitle: () => (/* binding */ PopoverTitle),
+/* harmony export */   PopoverTrigger: () => (/* binding */ PopoverTrigger),
+/* harmony export */   usePopoverStyles: () => (/* binding */ usePopoverStyles)
+/* harmony export */ });
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var _ark_ui_react_popover__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @ark-ui/react/popover */ "./node_modules/@ark-ui/react/dist/components/popover/popover-root-provider.js");
+/* harmony import */ var _ark_ui_react_popover__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @ark-ui/react/popover */ "./node_modules/@ark-ui/react/dist/components/popover/popover-root.js");
+/* harmony import */ var _ark_ui_react_popover__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @ark-ui/react/popover */ "./node_modules/@ark-ui/react/dist/components/popover/popover-trigger.js");
+/* harmony import */ var _ark_ui_react_popover__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @ark-ui/react/popover */ "./node_modules/@ark-ui/react/dist/components/popover/popover-positioner.js");
+/* harmony import */ var _ark_ui_react_popover__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @ark-ui/react/popover */ "./node_modules/@ark-ui/react/dist/components/popover/popover-content.js");
+/* harmony import */ var _ark_ui_react_popover__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @ark-ui/react/popover */ "./node_modules/@ark-ui/react/dist/components/popover/popover-arrow-tip.js");
+/* harmony import */ var _ark_ui_react_popover__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @ark-ui/react/popover */ "./node_modules/@ark-ui/react/dist/components/popover/popover-arrow.js");
+/* harmony import */ var _ark_ui_react_popover__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @ark-ui/react/popover */ "./node_modules/@ark-ui/react/dist/components/popover/popover-close-trigger.js");
+/* harmony import */ var _ark_ui_react_popover__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @ark-ui/react/popover */ "./node_modules/@ark-ui/react/dist/components/popover/popover-indicator.js");
+/* harmony import */ var _ark_ui_react_popover__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @ark-ui/react/popover */ "./node_modules/@ark-ui/react/dist/components/popover/popover-title.js");
+/* harmony import */ var _ark_ui_react_popover__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @ark-ui/react/popover */ "./node_modules/@ark-ui/react/dist/components/popover/popover-description.js");
+/* harmony import */ var _ark_ui_react_popover__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! @ark-ui/react/popover */ "./node_modules/@ark-ui/react/dist/components/popover/popover-anchor.js");
+/* harmony import */ var _ark_ui_react_popover__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! @ark-ui/react/popover */ "./node_modules/@ark-ui/react/dist/components/popover/popover-context.js");
+/* harmony import */ var _styled_system_create_slot_recipe_context_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../styled-system/create-slot-recipe-context.js */ "./node_modules/@chakra-ui/react/dist/esm/styled-system/create-slot-recipe-context.js");
+
+"use client";
+
+
+
+
+const {
+  withRootProvider,
+  withContext,
+  useStyles: usePopoverStyles,
+  PropsProvider
+} = (0,_styled_system_create_slot_recipe_context_js__WEBPACK_IMPORTED_MODULE_1__.createSlotRecipeContext)({ key: "popover" });
+const PopoverRootProvider = withRootProvider(
+  _ark_ui_react_popover__WEBPACK_IMPORTED_MODULE_2__.PopoverRootProvider
+);
+const PopoverRoot = withRootProvider(_ark_ui_react_popover__WEBPACK_IMPORTED_MODULE_3__.PopoverRoot);
+const PopoverPropsProvider = PropsProvider;
+const PopoverTrigger = withContext(_ark_ui_react_popover__WEBPACK_IMPORTED_MODULE_4__.PopoverTrigger, "trigger", { forwardAsChild: true });
+const PopoverPositioner = withContext(_ark_ui_react_popover__WEBPACK_IMPORTED_MODULE_5__.PopoverPositioner, "positioner", { forwardAsChild: true });
+const PopoverContent = withContext(
+  _ark_ui_react_popover__WEBPACK_IMPORTED_MODULE_6__.PopoverContent,
+  "content",
+  { forwardAsChild: true }
+);
+const PopoverArrowTip = withContext(_ark_ui_react_popover__WEBPACK_IMPORTED_MODULE_7__.PopoverArrowTip, "arrowTip", { forwardAsChild: true });
+const PopoverArrow = withContext(
+  _ark_ui_react_popover__WEBPACK_IMPORTED_MODULE_8__.PopoverArrow,
+  "arrow",
+  {
+    forwardAsChild: true,
+    defaultProps: { children: /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(PopoverArrowTip, {}) }
+  }
+);
+const PopoverCloseTrigger = withContext(_ark_ui_react_popover__WEBPACK_IMPORTED_MODULE_9__.PopoverCloseTrigger, "closeTrigger", { forwardAsChild: true });
+const PopoverIndicator = withContext(_ark_ui_react_popover__WEBPACK_IMPORTED_MODULE_10__.PopoverIndicator, "indicator", { forwardAsChild: true });
+const PopoverTitle = withContext(
+  _ark_ui_react_popover__WEBPACK_IMPORTED_MODULE_11__.PopoverTitle,
+  "title",
+  { forwardAsChild: true }
+);
+const PopoverDescription = withContext(_ark_ui_react_popover__WEBPACK_IMPORTED_MODULE_12__.PopoverDescription, "description", { forwardAsChild: true });
+const PopoverFooter = withContext(
+  "footer",
+  "footer"
+);
+const PopoverHeader = withContext(
+  "header",
+  "header"
+);
+const PopoverBody = withContext(
+  "div",
+  "body"
+);
+const PopoverAnchor = withContext(
+  _ark_ui_react_popover__WEBPACK_IMPORTED_MODULE_13__.PopoverAnchor,
+  void 0,
+  { forwardAsChild: true }
+);
+const PopoverContext = _ark_ui_react_popover__WEBPACK_IMPORTED_MODULE_14__.PopoverContext;
 
 
 
