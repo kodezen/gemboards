@@ -1,16 +1,13 @@
 import {
   Dialog,
   Portal,
-  Button,
   CloseButton,
   DialogHeader,
-  DialogFooter,
   DialogBody,
   DialogContent,
   DialogPositioner,
   DialogBackdrop,
   DialogTitle,
-  DialogTrigger,
   DialogCloseTrigger,
   useRecipe,
   Box,
@@ -18,25 +15,39 @@ import {
 } from "@chakra-ui/react";
 
 const Modal = ({
-  open,
-  onOpenChange,
-  title = "Dialog Title",
+  title = "Modal Title",
+  size = "xs",
+  placement = "center",
+  scrollBehavior = "outside",
+  motionPreset = "slide-in-bottom",
   children,
+  isOpen,
+  onClose,
+  closeOnInteractOutside = true,
   footerButtons = null,
-  onSave,
-  onCancel,
-  showActions = true,
+  initialFocusEl = null,
 }) => {
   const recipe = useRecipe({ key: "defaultBorderStyle" });
   const defaultBorderStyles = recipe();
   return (
-    <Dialog.Root lazyMount open={open} onOpenChange={onOpenChange}>
+    <Dialog.Root
+      lazyMount
+      open={isOpen}
+      onOpenChange={(e) => onClose(e.open)}
+      size={size}
+      placement={placement}
+      initialFocusEl={initialFocusEl}
+      scrollBehavior={scrollBehavior}
+      motionPreset={motionPreset}
+      closeOnInteractOutside={closeOnInteractOutside}
+      modal={closeOnInteractOutside}
+    >
       <Portal>
-        <DialogBackdrop />
+        {closeOnInteractOutside && <DialogBackdrop />}
         <DialogPositioner>
           <DialogContent>
             <DialogHeader
-            borderBottomWidth="1px"
+              borderBottomWidth="1px"
               borderColor={defaultBorderStyles.borderColor}
             >
               <DialogTitle
@@ -49,11 +60,15 @@ const Modal = ({
                   {title}
                 </Text>
               </DialogTitle>
-              {!footerButtons &&
-                <DialogCloseTrigger asChild>
-                  <CloseButton size="sm" />
-                </DialogCloseTrigger>
-              }
+              <DialogCloseTrigger asChild>
+                <CloseButton
+                  size="sm"
+                  position="absolute"
+                  top="1rem"
+                  right="1rem"
+                  css={defaultBorderStyles}
+                />
+              </DialogCloseTrigger>
             </DialogHeader>
             <DialogBody>{children}</DialogBody>
 
