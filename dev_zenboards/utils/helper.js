@@ -1,20 +1,20 @@
 import axios, { AxiosError } from "axios";
 
 export const {
-academy_nonce, // @Replace with your actual nonce variable
-ajax_url,
-admin_url,
-current_user_can,
-current_user_id,
-is_admin,
-is_rtl,
-namespace,
-nonce,
-plugin_root_path,
-plugin_root_url,
-rest_url,
-route_path,
-site_url,
+	zenboards_nonce,
+	ajax_url,
+	admin_url,
+	current_user_can,
+	current_user_id,
+	is_admin,
+	is_rtl,
+	namespace,
+	nonce,
+	plugin_root_path,
+	plugin_root_url,
+	rest_url,
+	route_path,
+	site_url,
 } = ZenBoardsGlobal;
 
 /**
@@ -89,47 +89,6 @@ const processAjaxError = (data, response) => {
 /**
  * Send post request to WP ajax endpoint action.
  *
- * @param  action
- * @param  payload
- * @param  isRaw
- * @return {Promise<axios.AxiosResponse<any>|void>}
- *
- * @deprecated use makeRequest2
- * @see makeRequest2
- */
-export const makeRequest = async (
-	action,
-	payload = {},
-	isRaw = false,
-	suffix = ''
-) => {
-	let form_data = new FormData(); // eslint-disable-line
-	form_data.append('action', `zenboards${suffix}/${action}`);
-	if (!payload.security) {
-		form_data.append('security', academy_nonce); // @Replace with your actual nonce variable
-	}
-	Object.entries(payload).forEach(([key, value]) => {
-		if (!isRaw && typeof value === 'object' && value !== null) {
-			form_data.append(key, JSON.stringify(value));
-		} else {
-			form_data.append(key, value);
-		}
-	});
-	return await axios.post(ajax_url, form_data).then(
-		(response) => {
-			return response;
-		},
-		(error) => {
-      console.error('Error in makeRequest:', error);
-			// fireNotify( error?.message, 'error' );
-		}
-	);
-};
-
-
-/**
- * Send post request to WP ajax endpoint action.
- *
  * Send post request and throw if success false, enhancing error handling.
  *
  * @param {string}  action  Ajax Action name.
@@ -138,11 +97,11 @@ export const makeRequest = async (
  * @return {Promise<any>}
  * @throws {Error|AxiosError}
  */
-export const makeRequest2 = async (action, payload = {}, isRaw = false) => {
+export const makeRequest = async (action, payload = {}, isRaw = false) => {
 	let form_data = new FormData(); // eslint-disable-line
 	form_data.append('action', `zenboards/${action}`);
 	if (!payload.security) {
-		form_data.append('security', academy_nonce); // @Replace with your actual nonce variable
+		form_data.append('security', zenboards_nonce);
 	}
 	Object.entries(payload).forEach(([key, value]) => {
 		if (!isRaw && typeof value === 'object' && value !== null) {
@@ -152,43 +111,49 @@ export const makeRequest2 = async (action, payload = {}, isRaw = false) => {
 		}
 	});
 
-  const response = await axios.post(ajax_url, form_data);
+	const response = await axios.post(ajax_url, form_data);
 
-  const {
-    data: { success, data },
-  } = response;
+	const {
+		data: { success, data },
+		headers
+	} = response;
 
-  if (!success) {
-    processAjaxError(data, response);
-  }
+	if (!success) {
+		processAjaxError(data, response);
+	}
+	if (headers['x-wp-total']) {
+		return {
+			data,
+			total: headers['x-wp-total'],
+		}
+	}
 
-  return data;
+	return data;
 };
 
 export const formatCardDate = (start, end, time) => {
-    const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", 
-                    "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-    try {
-      const startDate = new Date(start);
-      const endDate = new Date(end);
-  
-      const startDay = startDate.getDate();
-      const endDay = endDate.getDate();
-      const endMonth = months[endDate.getMonth()];
-  
-      let timeStr = "";
-      if (time) {
-        const [hourStr, minuteStr] = time.split(":");
-        let hour = parseInt(hourStr, 10);
-        const minute = minuteStr;
-        const ampm = hour >= 12 ? "pm" : "am";
-        hour = hour % 12 || 12;
-        timeStr = ` @ ${hour}:${minute}${ampm}`;
-      }
-  
-      return `${startDay} - ${endDay} ${endMonth}${timeStr}`;
-    } catch {
-      return "";
-    }
-  };
-  
+	const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
+		"Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+	try {
+		const startDate = new Date(start);
+		const endDate = new Date(end);
+
+		const startDay = startDate.getDate();
+		const endDay = endDate.getDate();
+		const endMonth = months[endDate.getMonth()];
+
+		let timeStr = "";
+		if (time) {
+			const [hourStr, minuteStr] = time.split(":");
+			let hour = parseInt(hourStr, 10);
+			const minute = minuteStr;
+			const ampm = hour >= 12 ? "pm" : "am";
+			hour = hour % 12 || 12;
+			timeStr = ` @ ${hour}:${minute}${ampm}`;
+		}
+
+		return `${startDay} - ${endDay} ${endMonth}${timeStr}`;
+	} catch {
+		return "";
+	}
+};
