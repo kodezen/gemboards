@@ -12,6 +12,7 @@ import BoardDrawer from './BoardDrawer';
 import { Formik } from 'formik';
 import { getInitialValue, initialColumnData } from './helper';
 import { createColumn } from '@ZRedux/slices/BoardSlice/columns/columns';
+import Dropdown from '@ZComponents/Dropdown';
 
 import './styles.scss';
 
@@ -32,7 +33,16 @@ const tabsData = [
         value: "others",
         label: __('Others', 'zenboards'),
     }
-]
+];
+
+const activeOptions = [
+    { label: "Active", value: "Active" },
+    { label: "Inactive", value: "inactive" },
+];
+const ascendingOptions = [
+    { label: "Ascending", value: "Ascending" },
+    { label: "Deascending", value: "deascending" },
+];
 
 const BoardPage = () => {
     const boards = useSelector((state) => state.boards);
@@ -168,22 +178,16 @@ const BoardPage = () => {
                                 color="gray.800"
                             >{__('Filter by', 'zenboards')}</Text>
 
-                            <Button bg="#FFF" variant="outline">
-                                <Text
-                                    fontSize="14px"
-                                    fontWeight="400"
-                                    color="#738496"
-                                >{__('Active', 'zenboards')}</Text>
-                                <DownArrowIcon />
-                            </Button>
-                            <Button bg="#FFF" variant="outline">
-                                <Text
-                                    fontSize="14px"
-                                    fontWeight="400"
-                                    color="#738496"
-                                >{__('Ascending', 'zenboards')}</Text>
-                                <DownArrowIcon />
-                            </Button>
+                            <Dropdown
+                                placeholder='Select'
+                                options={activeOptions}
+                                isMulti={false}
+                            />
+                            <Dropdown
+                                placeholder='Select'
+                                options={ascendingOptions}
+                                isMulti={false}
+                            />
                         </Box>
 
                         <Box
