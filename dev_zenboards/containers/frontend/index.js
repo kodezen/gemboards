@@ -1,56 +1,96 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { Box, Button, Flex, } from '@chakra-ui/react';
+import { Box, Button, Flex, Text, } from '@chakra-ui/react';
 import { Routes, Route } from 'react-router-dom';
 import ZbSidebar from '@ZComponents/Sidebar';
 import TaskPage from './pages/TaskPage';
 import Modal from '@ZComponents/Modal/Modal';
+import ZbDrawer from '@ZComponents/Drawer';
 
 
 const Frontend = () => {
 
+    const [openModal, setOpenModal] = useState(false);
+    const [openDrawer, setOpenDrawer] = useState(false);
+    const initialFocusRef = useRef();
 
-    const [open, setOpen] = useState(false);
 
-  const handleSave = () => {
-    console.log("Saved!");
-    setOpen(false);
-  };
+    const handleSave = () => {
+        console.log("Saved!");
+        setOpenModal(false);
+    };
 
-  const handleCancel = () => {
-    console.log("Cancelled.");
-    setOpen(false);
-  };
+    const handleCloseModal = () => {
+        console.log("Cancelled.");
+        setOpenModal(false);
+    };
+    const handleCloseDrawer = () => {
+        console.log("Cancelled.");
+        setOpenDrawer(false);
+    };
 
 
     return (
         <Flex height="100vh" overflow="hidden">
-            {/* <Box width="260px" borderRight="1px solid #E2E8F0" bg="white">
-                <ZbSidebar />
-            </Box>
-            <Box flex="1" p={6} bg="gray.50" overflowY="auto">
-                <h1 style={{ fontSize: '24px', fontWeight: 'bold' }}>{__('Welcome to the Board Page', 'zenboards')}</h1>
-                <Routes>
-                    <Route path="/board-page" element={<TaskPage />} />
-                </Routes>
-            </Box> */}
 
-
-
-
-            <Button variant="outline" onClick={() => setOpen(true)}>
+            <Button variant="outline" onClick={() => setOpenModal(true)}>
                 Open Modal
+            </Button>
+            <Button variant="outline" onClick={() => setOpenDrawer(true)}>
+                Open Drawer
             </Button>
 
             <Modal
-                open={open}
-                onOpenChange={(e) => setOpen(e.open)}
+                open={openModal}
+                onOpenChange={(e) => setOpenModal(e.open)}
                 title="Custom Title"
                 onSave={handleSave}
-                onCancel={handleCancel}
+                onCancel={handleCloseModal}
+                footerButtons={
+                    <>
+                        <Button variant="outline" onClick={() => setOpenModal(false)}>
+                            Cancel
+                        </Button>
+                        <Button colorScheme="blue" onClick={() => alert("Action Confirmed")}>
+                            Save
+                        </Button>
+                    </>
+                }
             >
                 jhfdkfs faijdskfj sfdsio
             </Modal>
+
+
+
+            <ZbDrawer
+                isOpen={openDrawer}
+                onClose={() => setOpenDrawer(false)}
+                closeOnInteractOutside={true}
+                title="Manage Your Settings"
+                size="sm"
+                placement="end"
+                showCloseButton={true}
+                initialFocusEl={initialFocusRef}
+                footerButtons={
+                    <>
+                        <Button variant="outline" onClick={() => setOpenDrawer(false)}>
+                            Cancel
+                        </Button>
+                        <Button colorScheme="blue" onClick={() => alert("Action Confirmed")}>
+                            Confirm
+                        </Button>
+                    </>
+                }
+            >
+                <Text ref={initialFocusRef}>
+                    This is the main content area inside the drawer. You can place forms, information,
+                    or any other interactive elements here.
+                </Text>
+            </ZbDrawer>
+
+
+
+
         </Flex>
     );
 };
