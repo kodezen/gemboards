@@ -37,9 +37,13 @@ const tabsData = [
 
 
 const activeOptions = [
-    { value: "active", label: "Active" },
-    { value: "inactive", label: "Inactive" },
-];
+    { label: "Active", value: "Active" },
+    { label: "Inactive", value: "inactive" },
+  ];
+const ascendingOptions = [
+    { label: "Ascending", value: "Ascending" },
+    { label: "Deascending", value: "deascending" },
+  ];
 
 
 
@@ -47,7 +51,6 @@ const BoardPage = () => {
     const boards = useSelector((state) => state.boards);
     const [tabValue, setTabValue] = useState('upcoming');
     const [openDrawer, setOpenDrawer] = useState(false);
-    const [selected, setSelected] = useState("active");
 
     const dispatch = useDispatch();
 
@@ -55,7 +58,6 @@ const BoardPage = () => {
         dispatch(getAllBoards());
     }, [])
 
-    console.log({ boards });
 
     return (
         <Box
@@ -156,30 +158,14 @@ const BoardPage = () => {
                             color="gray.800"
                         >{__('Filter by', 'zenboards')}</Text>
                         <Dropdown
-                            placeholder="Select Options"
-                            value={selected}
-                            onChange={setSelected}
                             options={activeOptions}
+                            isMulti={false}
                         />
-
-
-
-                        {/* <Button bg="#FFF" variant="outline">
-                            <Text
-                                fontSize="14px"
-                                fontWeight="400"
-                                color="#738496"
-                            >{__('Active', 'zenboards')}</Text>
-                            <DownArrowIcon />
-                        </Button> */}
-                        <Button bg="#FFF" variant="outline">
-                            <Text
-                                fontSize="14px"
-                                fontWeight="400"
-                                color="#738496"
-                            >{__('Ascending', 'zenboards')}</Text>
-                            <DownArrowIcon />
-                        </Button>
+                        <Dropdown
+                            options={ascendingOptions}
+                            isMulti={false}
+                        />
+                        
                     </Box>
 
                     <Box
