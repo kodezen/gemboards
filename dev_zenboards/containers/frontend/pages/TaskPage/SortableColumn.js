@@ -80,14 +80,14 @@ const SortableColumn = ({ column, columns, setColumns }) => {
       </Box>
 
       <SortableContext
-        items={column.cards.map((card) => card.id)}
+        items={column?.cards ? column?.cards.map((card) => card.id) : []}
         strategy={verticalListSortingStrategy}
       >
-        {column.cards.map((card) => (
+        {column?.cards && column.cards.map((card) => (
           <SortableCard
             key={card.id}
             card={card}
-            cards={column.cards}
+            cards={column?.cards ?? []}
             onReorder={handleCardReorder}
           />
         ))}
