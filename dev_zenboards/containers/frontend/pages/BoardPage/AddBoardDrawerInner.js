@@ -1,29 +1,38 @@
 import { Field, Input, Textarea } from "@chakra-ui/react";
-import Select from 'react-select'
+import { useFormikContext } from "formik";
 
-import './styles.scss';
-
-
-const options = [
-    { value: 'kanban_board', label: 'Kanban Board' },
-    { value: 'serum_board', label: 'Serum Board ' },
-]
 
 const AddBoardDrawerInner = () => {
+    const {setFieldValue, values} = useFormikContext();
     return (
         <>
             <Field.Root>
                 <Field.Label>Name</Field.Label>
-                <Input placeholder="Development Team" />
-                <Field.Label>
-                    Type
-                </Field.Label>
-                <Select
-                    options={options} />
+                <Input
+                    placeholder="Development Team"
+                    name="title"
+                    defaultValue={values?.title}
+                    isRequired
+                    onBlur={(e) => {
+                        setFieldValue('title', e.target.value);
+                        setFieldValue('slug', e.target.value.toLowerCase().replace(/\s+/g, '-'));
+                    }}
+                    />
+                <Field.Label>Type</Field.Label>
+                <Input 
+                placeholder="Type" 
+                name="board_type" 
+                defaultValue={values?.board_type}
+                onBlur={(e) => setFieldValue('board_type', e.target.value)}
+                />
                 <Field.Label>
                     Description <span style={{ fontWeight: 'normal', fontSize: '0.875rem' }}>(optional)</span>
                 </Field.Label>
-                <Textarea placeholder="Add More details description..." />
+                <Textarea
+                 placeholder="Add More details description..." 
+                 name="description" 
+                 onBlur={(e) => setFieldValue('description', e.target.value)}
+                 />
             </Field.Root>
         </>
     );
