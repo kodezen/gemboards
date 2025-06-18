@@ -13,6 +13,8 @@ import { getAllBoards } from '@ZRedux/slices/BoardSlice/BoardSlice';
 
 import './styles.scss';
 import BoardFormik from './BoardFormik';
+import { useNavigate } from 'react-router-dom';
+import Loader from '@ZComponents/Loader';
 
 const tabsData = [
     {
@@ -40,6 +42,7 @@ const BoardPage = () => {
     const [dataFetchingStatus, setDataFetchingStatus] = useState(false);
 
     const dispatch = useDispatch();
+    const navigate = useNavigate();
 
     useEffect(() => {
         setDataFetchingStatus(true);
@@ -175,16 +178,16 @@ const BoardPage = () => {
                 >
 
                     {dataFetchingStatus ? (
-                        <VStack>
-                            <Spinner color="var(--zenboards-primary-color)" size="lg" />
-                            <Text color="var(--zenboards-primary-color)">Loading...</Text>
-                        </VStack>
+                        <Loader/>
                     ) : boards.data.slice(0, 3).map(item => (
                     <BoardCard
                         key={item.id}
                         title={item.title}
                         status={item.board_status}
                         tag={item.board_type}
+                        onClick={() => {
+                            navigate(`/boards/${item.id}`)
+                        }}
                     />
                     ))}
 

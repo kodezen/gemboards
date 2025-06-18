@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { Box, Text } from '@chakra-ui/react';
 import { DndContext, DragOverlay, PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
@@ -6,6 +6,9 @@ import { horizontalListSortingStrategy, SortableContext } from '@dnd-kit/sortabl
 import ColumnCard from '@ZComponents/Card/ColumnCard';
 import SortableColumn from './SortableColumn';
 import './styles.scss';
+import { useParams } from 'react-router-dom';
+import { useDispatch, useSelector } from 'react-redux';
+import { getBoard } from '@ZRedux/slices/BoardSlice/BoardSlice';
 
 const BoardsColumns = [
   {
@@ -68,9 +71,22 @@ const BoardsColumns = [
 ];
 
 const TaskPage = () => {
+  const boards = useSelector((state) => state.boards);
   const [isLoading, setIsLoading] = useState(false);
   const [columns, setColumns] = useState(BoardsColumns);
   const [activeCard, setActiveCard] = useState(null);
+
+  const { boardId } = useParams();
+  const dispatch = useDispatch();
+
+  useEffect(() => {
+    setIsLoading(true);
+    dispatch(getBoard(boardId)).then(() => {
+      setIsLoading(false);
+    });
+  }, [boardId]);
+
+  console.log({boards});
 
   const sensors = useSensors(
     useSensor(PointerSensor, {
