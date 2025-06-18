@@ -1669,6 +1669,7 @@ const SortableColumn = ({
   setColumns,
   setCurrentColumnId
 }) => {
+  var _column$cards$length, _column$cards$map, _column$cards;
   const {
     values,
     setFieldValue,
@@ -1759,17 +1760,18 @@ const SortableColumn = ({
         })]
       })]
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_dnd_kit_sortable__WEBPACK_IMPORTED_MODULE_2__.SortableContext, {
-      items: column?.cards ? column?.cards.map(card => card.id) : [],
+      // key changes when cards are added
+      items: (_column$cards$map = column.cards?.map(card => card.id)) !== null && _column$cards$map !== void 0 ? _column$cards$map : [],
       strategy: _dnd_kit_sortable__WEBPACK_IMPORTED_MODULE_2__.verticalListSortingStrategy,
-      children: column?.cards && column.cards.map(card => {
-        var _column$cards;
+      children: ((_column$cards = column.cards) !== null && _column$cards !== void 0 ? _column$cards : []).map(card => {
+        var _column$cards2;
         return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_ZComponents_Card_SortableCard__WEBPACK_IMPORTED_MODULE_4__["default"], {
           card: card,
-          cards: (_column$cards = column?.cards) !== null && _column$cards !== void 0 ? _column$cards : [],
+          cards: (_column$cards2 = column.cards) !== null && _column$cards2 !== void 0 ? _column$cards2 : [],
           onReorder: handleCardReorder
         }, card.id);
       })
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Box, {
+    }, `${column.id}-${(_column$cards$length = column.cards?.length) !== null && _column$cards$length !== void 0 ? _column$cards$length : 0}`), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Box, {
       display: "flex",
       gap: "8px",
       alignItems: "center",
@@ -2111,17 +2113,17 @@ const TaskPage = () => {
    },[columns])
     */
 
-  console.log({
-    columns
-  });
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    var _boards$columns2;
+    setColumns((_boards$columns2 = boards.columns) !== null && _boards$columns2 !== void 0 ? _boards$columns2 : []);
+  }, [boards.columns]);
   const onSubmit = (values, {
     resetForm,
     setSubmitting
   }) => {
     setSubmitting(true);
-    console.log({
-      values
-    });
+    // console.log({ values });
+
     if (values.card_title) {
       const cardData = {
         column_id: values.id,
@@ -2135,9 +2137,7 @@ const TaskPage = () => {
       dispatch((0,_ZRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_11__.createCard)(cardData)).then(({
         payload
       }) => {
-        console.log({
-          payload
-        });
+        // console.log({ payload });
       }).finally(() => {
         setSubmitting(false);
         resetForm();
@@ -2453,14 +2453,15 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_5__.createSlice)
     // card management
     .addCase(_cards_cards__WEBPACK_IMPORTED_MODULE_4__.createCard.fulfilled, (state, action) => {
       const {
-        column_id,
+        columnId,
         res: newCard
       } = action.payload;
       state.columns = state.columns.map(column => {
-        if (parseInt(column.id) === parseInt(column_id)) {
+        if (parseInt(column.id) === parseInt(columnId)) {
+          var _column$cards;
           return {
             ...column,
-            cards: [...column?.cards, newCard]
+            cards: [...((_column$cards = column.cards) !== null && _column$cards !== void 0 ? _column$cards : []), newCard]
           };
         }
         return column;

@@ -196,11 +196,13 @@ const TaskPage = () => {
    },[columns])
     */
 
-  console.log({ columns });
+  useEffect(() => {
+    setColumns(boards.columns ?? []);
+  }, [boards.columns]);
 
   const onSubmit = (values, { resetForm, setSubmitting }) => {
     setSubmitting(true);
-    console.log({values});
+    // console.log({ values });
 
     if (values.card_title) {
       const cardData = {
@@ -209,13 +211,13 @@ const TaskPage = () => {
         card_title: values.card_title,
 
         // todo: change later when the ajax is fixed
-        sprint_id : 1,
+        sprint_id: 1,
         sort_order: 11,
         due_date: '10th Dec 2025'
       }
       dispatch(createCard(cardData)).then(({ payload }) => {
-        console.log({payload});
-      }).finally(()=>{
+        // console.log({ payload });
+      }).finally(() => {
         setSubmitting(false);
         resetForm();
       })
@@ -351,7 +353,8 @@ const TaskPage = () => {
 
                 </Box>
               </Box>
-            )}}
+            )
+          }}
         </Formik>
       )}
     </>

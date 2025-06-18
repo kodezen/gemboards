@@ -163,13 +163,13 @@ const boardSlice = createSlice({
 
             // card management
             .addCase(createCard.fulfilled, (state, action) => {
-                const { column_id, res: newCard } = action.payload;
+                const { columnId, res: newCard } = action.payload;
 
                 state.columns = state.columns.map((column) => {
-                    if (parseInt(column.id) === parseInt(column_id)) {
+                    if (parseInt(column.id) === parseInt(columnId)) {
                         return {
                             ...column,
-                            cards: [...column?.cards, newCard],
+                            cards: [...(column.cards ?? []), newCard],
                         };
                     }
                     return column;
