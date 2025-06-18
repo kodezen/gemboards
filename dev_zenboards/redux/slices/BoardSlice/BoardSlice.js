@@ -2,6 +2,7 @@ import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import { makeRequest } from "@ZUtils/helper";
 import { showNotification } from "../notificationSlice/notificationSlice";
 import { __ } from "@wordpress/i18n";
+import { getAllColumns } from "./columns/columns";
 
 export const getAllBoards = createAsyncThunk('contentManager/getAllBoards', (_, thunkAPI) => {
     try {
@@ -71,12 +72,14 @@ const boardSlice = createSlice({
     name: 'boards',
     initialState: {
         data: [],
+        columns: [],
     },
     reducers: {
 
     },
     extraReducers: (builder) => {
         builder
+            // board management
             .addCase(getAllBoards.fulfilled, (state, action) => {
                 state.data = action.payload;
             })
@@ -85,6 +88,11 @@ const boardSlice = createSlice({
             })
             .addCase(createBoard.fulfilled, (state, action) => {
                 state.data =  [...state.data, action.payload];
+            })
+
+            // column management
+            .addCase(getAllColumns.fulfilled, (state, action) => {
+                state.columns = action.payload;
             });
     },
 })

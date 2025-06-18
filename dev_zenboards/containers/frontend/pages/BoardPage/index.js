@@ -4,17 +4,13 @@ import { Box, Button, Input, InputGroup, Spinner, Tabs, Text, VStack } from '@ch
 import { DownArrowIcon, GridIcon, MenuIcon, SearchIcon } from '../../../../../assets/StaticIcons';
 import BoardCard from '@ZComponents/Card/BoardCard';
 import TabContent from './TabContent';
-
-import './styles.scss';
-import ZbDrawer from '@ZComponents/Drawer';
-import AddBoardDrawerInner from './AddBoardDrawerInner';
 import { useDispatch, useSelector } from 'react-redux';
 import { getAllBoards } from '@ZRedux/slices/BoardSlice/BoardSlice';
-
-import './styles.scss';
 import BoardFormik from './BoardFormik';
 import { useNavigate } from 'react-router-dom';
 import Loader from '@ZComponents/Loader';
+
+import './styles.scss';
 
 const tabsData = [
     {

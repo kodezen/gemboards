@@ -5,10 +5,13 @@ import { DndContext, DragOverlay, PointerSensor, useSensor, useSensors } from '@
 import { horizontalListSortingStrategy, SortableContext } from '@dnd-kit/sortable';
 import ColumnCard from '@ZComponents/Card/ColumnCard';
 import SortableColumn from './SortableColumn';
-import './styles.scss';
 import { useParams } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { getBoard } from '@ZRedux/slices/BoardSlice/BoardSlice';
+import Loader from '@ZComponents/Loader';
+
+import './styles.scss';
+import { getAllColumns } from '@ZRedux/slices/BoardSlice/columns/columns';
 
 const BoardsColumns = [
   {
@@ -81,12 +84,16 @@ const TaskPage = () => {
 
   useEffect(() => {
     setIsLoading(true);
-    dispatch(getBoard(boardId)).then(() => {
-      setIsLoading(false);
+    dispatch(getBoard(boardId)).then(({payload}) => {
+      if (payload.id) {
+        dispatch(getAllColumns()).then(()=>{
+          setIsLoading(false);
+        })
+      }
     });
   }, [boardId]);
 
-  console.log({boards});
+  console.log({ boards });
 
   const sensors = useSensors(
     useSensor(PointerSensor, {
@@ -181,80 +188,84 @@ const TaskPage = () => {
 
 
   return (
-    <Box
-      px="2"
-      padding="12px"
-      display="flex"
-      gap="12px"
-      alignItems="flex-start"
-      bg="#ffffff"
-      minH="100vh"
-      w="100%"
-    >
-      <DndContext
-        sensors={sensors}
-        onDragStart={handleDragStart}
-        onDragEnd={handleDragEnd}
-      >
-        <SortableContext items={columns.map((col) => col.id)} strategy={horizontalListSortingStrategy}>
-          {columns.map((column) => (
-            <SortableColumn
-              key={column.id}
-              column={column}
-              setColumns={setColumns}
-              columns={columns}
-            />
-          ))}
-        </SortableContext>
-
-        <DragOverlay>
-          {activeCard ? (
-            <Box transform="rotate(3deg)" opacity={0.8}>
-              <ColumnCard
-                title={activeCard.title}
-                date_time={activeCard.date_time}
-                assignee={activeCard.assignee}
-                isDragging
-              />
-            </Box>
-          ) : null}
-        </DragOverlay>
-      </DndContext>
-
-      <Box
-        cursor="pointer"
-        display="flex"
-        gap="8px"
-        alignItems="center"
-        justifyContent="center"
-        bg="#F6F7F8"
-        borderRadius="4px"
-        border="1px solid"
-        borderColor="gray.200"
-        p="2px"
-        width="200px"
-      >
+    <>
+      {isLoading ? <Loader /> : (
         <Box
-          as="svg"
-          viewBox="0 0 24 24"
-          boxSize="32px"
-          fill="currentColor"
-          xmlns="http://www.w3.org/2000/svg"
-          color="var(--zenboards-text-color)"
+          px="2"
+          padding="12px"
+          display="flex"
+          gap="12px"
+          alignItems="flex-start"
+          bg="#ffffff"
+          minH="calc(100vh - 8vh)"
+          w="100%"
         >
-          <path d="M6 12H18" stroke="#13191B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-          <path d="M12 18V6" stroke="#13191B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-        </Box>
-        <Text
-          fontSize="14px"
-          fontWeight="600"
-          color="var(--zenboards-text-color)"
-        >
-          {__('Add Another State', 'zenboards')}
-        </Text>
+          <DndContext
+            sensors={sensors}
+            onDragStart={handleDragStart}
+            onDragEnd={handleDragEnd}
+          >
+            <SortableContext items={columns.map((col) => col.id)} strategy={horizontalListSortingStrategy}>
+              {columns.map((column) => (
+                <SortableColumn
+                  key={column.id}
+                  column={column}
+                  setColumns={setColumns}
+                  columns={columns}
+                />
+              ))}
+            </SortableContext>
 
-      </Box>
-    </Box>
+            <DragOverlay>
+              {activeCard ? (
+                <Box transform="rotate(3deg)" opacity={0.8}>
+                  <ColumnCard
+                    title={activeCard.title}
+                    date_time={activeCard.date_time}
+                    assignee={activeCard.assignee}
+                    isDragging
+                  />
+                </Box>
+              ) : null}
+            </DragOverlay>
+          </DndContext>
+
+          <Box
+            cursor="pointer"
+            display="flex"
+            gap="8px"
+            alignItems="center"
+            justifyContent="center"
+            bg="#F6F7F8"
+            borderRadius="4px"
+            border="1px solid"
+            borderColor="gray.200"
+            p="2px"
+            width="200px"
+          >
+            <Box
+              as="svg"
+              viewBox="0 0 24 24"
+              boxSize="32px"
+              fill="currentColor"
+              xmlns="http://www.w3.org/2000/svg"
+              color="var(--zenboards-text-color)"
+            >
+              <path d="M6 12H18" stroke="#13191B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M12 18V6" stroke="#13191B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </Box>
+            <Text
+              fontSize="14px"
+              fontWeight="600"
+              color="var(--zenboards-text-color)"
+            >
+              {__('Add Another State', 'zenboards')}
+            </Text>
+
+          </Box>
+        </Box>
+      )}
+    </>
   );
 };
 

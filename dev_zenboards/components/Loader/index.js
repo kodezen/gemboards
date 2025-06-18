@@ -1,6 +1,6 @@
 import React from 'react';
 import { __ } from '@wordpress/i18n';
-import { Spinner, VStack } from '@chakra-ui/react';
+import { Spinner, Text, VStack } from '@chakra-ui/react';
 
 const Loader = () => {
     return (
