@@ -3,9 +3,10 @@ import { makeRequest } from "@ZUtils/helper";
 import { __ } from "@wordpress/i18n";
 import { showNotification } from "@ZRedux/slices/notificationSlice/notificationSlice";
 
-export const getAllColumns = createAsyncThunk('contentManager/getAllColumns', (_, thunkAPI) => {
+export const getAllColumns = createAsyncThunk('contentManager/getAllColumns', (boardId, thunkAPI) => {
     try {
-        return makeRequest('get_columns')
+        const params = boardId ? { board_id: boardId } : {};
+        return makeRequest('get_columns', params)
             .then((res) => {
                 return res;
             })

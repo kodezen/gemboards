@@ -1,0 +1,48 @@
+import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
+import { makeRequest } from "@ZUtils/helper";
+import { __ } from "@wordpress/i18n";
+import { showNotification } from "@ZRedux/slices/notificationSlice/notificationSlice";
+
+// export const getAllColumns = createAsyncThunk('contentManager/getAllColumns', (boardId, thunkAPI) => {
+//     try {
+//         const params = boardId ? { board_id: boardId } : {};
+//         return makeRequest('get_columns', params)
+//             .then((res) => {
+//                 return res;
+//             })
+//     } catch (error) {
+//         thunkAPI.dispatch(
+//             showNotification({
+//                 message: error,
+//                 isShow: true,
+//                 type: 'error',
+//             })
+//         );
+//         return thunkAPI.rejectWithValue(error.message);
+//     }
+// })
+
+export const createCard = createAsyncThunk('contentManager/createCard', (cardData, thunkAPI) => {
+    try {
+        return makeRequest('create_card', cardData)
+            .then((res) => {
+                thunkAPI.dispatch(
+                    showNotification({
+                        message: __('Card created successfully', 'zenboards'),
+                        isShow: true,
+                        type: 'success',
+                    })
+                );
+                return {res, columnId: cardData.column_id, boardId: cardData.board_id};
+            })
+    } catch (error) {
+        thunkAPI.dispatch(
+            showNotification({
+                message: error,
+                isShow: true,
+                type: 'error',
+            })
+        );
+        return thunkAPI.rejectWithValue(error.message);
+    }
+})

@@ -3,6 +3,7 @@ import { makeRequest } from "@ZUtils/helper";
 import { showNotification } from "../notificationSlice/notificationSlice";
 import { __ } from "@wordpress/i18n";
 import { createColumn, getAllColumns } from "./columns/columns";
+import { createCard } from "./cards/cards";
 
 export const getAllBoards = createAsyncThunk('contentManager/getAllBoards', (_, thunkAPI) => {
     try {
@@ -134,9 +135,9 @@ const boardSlice = createSlice({
             .addCase(getAllBoards.fulfilled, (state, action) => {
                 state.data = action.payload;
             })
-            .addCase(getBoard.fulfilled, (state, action) => {
-                state.data = [action.payload];
-            })
+            // .addCase(getBoard.fulfilled, (state, action) => {
+            //     state.data = [action.payload];
+            // })
             .addCase(createBoard.fulfilled, (state, action) => {
                 state.data = [...state.data, action.payload];
             })
@@ -159,6 +160,21 @@ const boardSlice = createSlice({
             .addCase(createColumn.fulfilled, (state, action) => {
                 state.columns = [...state.columns, action.payload];
             })
+
+            // card management
+            .addCase(createCard.fulfilled, (state, action) => {
+                const { column_id, res: newCard } = action.payload;
+
+                state.columns = state.columns.map((column) => {
+                    if (parseInt(column.id) === parseInt(column_id)) {
+                        return {
+                            ...column,
+                            cards: [...column?.cards, newCard],
+                        };
+                    }
+                    return column;
+                });
+            });
     },
 })
 

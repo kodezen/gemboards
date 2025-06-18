@@ -13,6 +13,8 @@ import Loader from '@ZComponents/Loader';
 import './styles.scss';
 import { createColumn, getAllColumns } from '@ZRedux/slices/BoardSlice/columns/columns';
 import { Formik } from 'formik';
+import { getInitialValue } from './helper';
+import { createCard } from '@ZRedux/slices/BoardSlice/cards/cards';
 
 const BoardsColumns = [
   {
@@ -80,6 +82,7 @@ const TaskPage = () => {
   const [columns, setColumns] = useState(boards?.columns ?? []);
   const [activeCard, setActiveCard] = useState(null);
   const [openColumnInput, setOpenColumnInput] = useState(false);
+  const [currentColumnId, setCurrentColumnId] = useState(null);
 
   const { boardId } = useParams();
   const dispatch = useDispatch();
@@ -88,7 +91,7 @@ const TaskPage = () => {
     setIsLoading(true);
     dispatch(getBoard(boardId)).then(({ payload }) => {
       if (payload.id) {
-        dispatch(getAllColumns()).then(({payload : columns}) => {
+        dispatch(getAllColumns(boardId)).then(({ payload: columns }) => {
           setColumns(columns);
           setIsLoading(false);
         })
@@ -112,7 +115,7 @@ const TaskPage = () => {
     // Find the card being dragged based on its unique ID
     const foundCard = columns
       .flatMap((col) => col.cards) // Flatten all cards from all columns
-      .find((card) => card.id === id); // Look for the matching card
+      .find((card) => card?.id === id); // Look for the matching card
 
     // If the card exists, set it as the currently active card (for styling or tracking)
     if (foundCard) setActiveCard(foundCard);
@@ -187,74 +190,98 @@ const TaskPage = () => {
     setColumns(newColumns);
   };
 
+  /** @todo: apply sorting ajax.
+   useEffect(()=>{
+  
+   },[columns])
+    */
+
   console.log({ columns });
 
+  const onSubmit = (values, { resetForm, setSubmitting }) => {
+    setSubmitting(true);
+    console.log({values});
+
+    if (values.card_title) {
+      const cardData = {
+        column_id: values.id,
+        board_id: values.board_id,
+        card_title: values.card_title,
+
+        // todo: change later when the ajax is fixed
+        sprint_id : 1,
+        sort_order: 11,
+        due_date: '10th Dec 2025'
+      }
+      dispatch(createCard(cardData)).then(({ payload }) => {
+        console.log({payload});
+      }).finally(()=>{
+        setSubmitting(false);
+        resetForm();
+      })
+      return;
+    }
+
+    dispatch(createColumn(values)).then(({ payload }) => {
+      setColumns([...columns, payload]);
+    }).finally(() => {
+      setOpenColumnInput(false);
+      setSubmitting(false);
+      resetForm();
+    });
+  }
 
   return (
     <>
       {isLoading ? <Loader /> : (
-        <Box
-          px="2"
-          padding="12px"
-          display="flex"
-          gap="12px"
-          alignItems="flex-start"
-          bg="#ffffff"
-          minH="calc(100vh - 8vh)"
-          w="100%"
+
+        <Formik
+          enableReinitialize={true}
+          initialValues={getInitialValue(currentColumnId, boards.columns, boardId, columns)}
+          onSubmit={onSubmit}
         >
-          <DndContext
-            sensors={sensors}
-            onDragStart={handleDragStart}
-            onDragEnd={handleDragEnd}
-          >
-            <SortableContext items={columns.map((col) => col.id)} strategy={horizontalListSortingStrategy}>
-              {columns.map((column) => (
-                <SortableColumn
-                  key={column.id}
-                  column={column}
-                  setColumns={setColumns}
-                  columns={columns}
-                />
-              ))}
-            </SortableContext>
+          {({ handleSubmit, setFieldValue }) => {
+            return (
+              <Box
+                px="2"
+                padding="12px"
+                display="flex"
+                gap="12px"
+                alignItems="flex-start"
+                bg="#ffffff"
+                minH="calc(100vh - 8vh)"
+                w="100%"
+              >
+                <DndContext
+                  sensors={sensors}
+                  onDragStart={handleDragStart}
+                  onDragEnd={handleDragEnd}
+                >
+                  <SortableContext items={columns.map((col) => col.id)} strategy={horizontalListSortingStrategy}>
+                    {columns.map((column) => (
+                      <SortableColumn
+                        key={column.id}
+                        setCurrentColumnId={setCurrentColumnId}
+                        column={column}
+                        setColumns={setColumns}
+                        columns={columns}
+                      />
+                    ))}
+                  </SortableContext>
 
-            <DragOverlay>
-              {activeCard ? (
-                <Box transform="rotate(3deg)" opacity={0.8}>
-                  <ColumnCard
-                    title={activeCard.title}
-                    date_time={activeCard.date_time}
-                    assignee={activeCard.assignee}
-                    isDragging
-                  />
-                </Box>
-              ) : null}
-            </DragOverlay>
-          </DndContext>
-
-          <Formik
-            enableReinitialize={true}
-            initialValues={{
-              title: '',
-              board_id: boardId,
-              slug: '',
-              sort_order: columns.length > 0 ? columns.map((col) => col?.id) : [],
-            }}
-            onSubmit={(values, { resetForm, setSubmitting }) => {
-              setSubmitting(true);
-
-              dispatch(createColumn(values)).then(({payload}) => {
-                setColumns([...columns, payload]);
-              }).finally(() => {
-                setOpenColumnInput(false);
-                setSubmitting(false);
-                resetForm();
-              });
-            }}
-          >
-            {({ handleSubmit, setFieldValue }) => {
-              return (
+                  <DragOverlay>
+                    {activeCard ? (
+                      <Box transform="rotate(3deg)" opacity={0.8}>
+                        <ColumnCard
+                          title={activeCard.title}
+                          date_time={activeCard.date_time}
+                          assignee={activeCard.assignee}
+                          isDragging
+                        />
+                      </Box>
+                    ) : null}
+                  </DragOverlay>
+                </DndContext>
                 <Box
                   cursor="pointer"
                   display="flex"
@@ -304,7 +331,7 @@ const TaskPage = () => {
                   </Box>
                   {openColumnInput && (
                     <Field.Root
-                    bg="white"
+                      bg="white"
                     >
                       <Field.Label>Name</Field.Label>
                       <Input
@@ -323,10 +350,9 @@ const TaskPage = () => {
                   )}
 
                 </Box>
-              )
-            }}
-          </Formik>
-        </Box>
+              </Box>
+            )}}
+        </Formik>
       )}
     </>
   );
