@@ -87,10 +87,25 @@ const BoardPage = () => {
                         </Button>
 
                         <ZbDrawer
+                            title="Add new board"
                             isOpen={openDrawer}
                             onClose={() => setOpenDrawer(false)}
+                            footerButtons={
+                                <>
+                                    <Button
+                                        variant="outline"
+                                        onClick={() => setOpenDrawer(false)}>
+                                        Cancel
+                                    </Button>
+                                    <Button
+                                        bg="var(--zenboards-primary-color)"
+                                        onClick={() => alert("Action Confirmed")}>
+                                        Add Board
+                                    </Button>
+                                </>
+                            }
                         >
-
+                            
                         </ZbDrawer>
                     </Box>
 
