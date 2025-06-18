@@ -10,8 +10,11 @@ import ZbDrawer from '@ZComponents/Drawer';
 import AddBoardDrawerInner from './AddBoardDrawerInner';
 import { useDispatch, useSelector } from 'react-redux';
 import { getAllBoards } from '@ZRedux/slices/BoardSlice/BoardSlice';
+import Dropdown from '@ZComponents/Dropdown';
+
 
 import './styles.scss';
+
 
 const tabsData = [
     {
@@ -32,10 +35,19 @@ const tabsData = [
     }
 ]
 
+
+const activeOptions = [
+    { value: "active", label: "Active" },
+    { value: "inactive", label: "Inactive" },
+];
+
+
+
 const BoardPage = () => {
     const boards = useSelector((state) => state.boards);
     const [tabValue, setTabValue] = useState('upcoming');
     const [openDrawer, setOpenDrawer] = useState(false);
+    const [selected, setSelected] = useState("active");
 
     const dispatch = useDispatch();
 
@@ -143,15 +155,23 @@ const BoardPage = () => {
                             fontWeight="400"
                             color="gray.800"
                         >{__('Filter by', 'zenboards')}</Text>
+                        <Dropdown
+                            placeholder="Select Options"
+                            value={selected}
+                            onChange={setSelected}
+                            options={activeOptions}
+                        />
 
-                        <Button bg="#FFF" variant="outline">
+
+
+                        {/* <Button bg="#FFF" variant="outline">
                             <Text
                                 fontSize="14px"
                                 fontWeight="400"
                                 color="#738496"
                             >{__('Active', 'zenboards')}</Text>
                             <DownArrowIcon />
-                        </Button>
+                        </Button> */}
                         <Button bg="#FFF" variant="outline">
                             <Text
                                 fontSize="14px"
