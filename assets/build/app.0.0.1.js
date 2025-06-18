@@ -912,6 +912,53 @@ const Frontend = () => {
 
 /***/ }),
 
+/***/ "./dev_zenboards/containers/frontend/pages/BoardPage/AddBoardDrawerInner.js":
+/*!**********************************************************************************!*\
+  !*** ./dev_zenboards/containers/frontend/pages/BoardPage/AddBoardDrawerInner.js ***!
+  \**********************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/field/field.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/input/input.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/textarea/textarea.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__);
+
+
+const AddBoardDrawerInner = () => {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.Fragment, {
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_1__.FieldRoot, {
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_1__.FieldLabel, {
+        children: "Name"
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Input, {
+        placeholder: "Development Team"
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_1__.FieldLabel, {
+        children: "Type"
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Input, {
+        placeholder: "Type"
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_1__.FieldLabel, {
+        children: ["Description ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
+          style: {
+            fontWeight: 'normal',
+            fontSize: '0.875rem'
+          },
+          children: "(optional)"
+        })]
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Textarea, {
+        placeholder: "Add More details description..."
+      })]
+    })
+  });
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (AddBoardDrawerInner);
+
+/***/ }),
+
 /***/ "./dev_zenboards/containers/frontend/pages/BoardPage/TabContent.js":
 /*!*************************************************************************!*\
   !*** ./dev_zenboards/containers/frontend/pages/BoardPage/TabContent.js ***!
@@ -986,19 +1033,21 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/box/box.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/typography/text.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/input/input-group.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/input/input.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/button/button.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/tabs/tabs.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/box/box.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/typography/text.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/input/input-group.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/input/input.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/button/button.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/tabs/tabs.js");
 /* harmony import */ var _assets_StaticIcons__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../assets/StaticIcons */ "./assets/StaticIcons/index.js");
 /* harmony import */ var _ZComponents_Card_BoardCard__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @ZComponents/Card/BoardCard */ "./dev_zenboards/components/Card/BoardCard.js");
 /* harmony import */ var _TabContent__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./TabContent */ "./dev_zenboards/containers/frontend/pages/BoardPage/TabContent.js");
 /* harmony import */ var _styles_scss__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./styles.scss */ "./dev_zenboards/containers/frontend/pages/BoardPage/styles.scss");
 /* harmony import */ var _ZComponents_Drawer__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @ZComponents/Drawer */ "./dev_zenboards/components/Drawer/index.js");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__);
+/* harmony import */ var _AddBoardDrawerInner__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./AddBoardDrawerInner */ "./dev_zenboards/containers/frontend/pages/BoardPage/AddBoardDrawerInner.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__);
+
 
 
 
@@ -1024,7 +1073,7 @@ const tabsData = [{
 const BoardPage = () => {
   const [tabValue, setTabValue] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('upcoming');
   const [openDrawer, setOpenDrawer] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Box, {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Box, {
     display: "flex",
     flexDirection: "column",
     alignItems: "center",
@@ -1032,51 +1081,51 @@ const BoardPage = () => {
     margin: "174px auto auto auto",
     gap: "40px",
     maxW: "1072px",
-    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Box, {
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Box, {
       display: "flex",
       flexDirection: "column",
       alignItems: "center",
       gap: "24px",
       width: "100%",
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Box, {
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Box, {
         display: "flex",
         flexDirection: "row",
         alignItems: "center",
         justifyContent: "space-between",
         w: "100%",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Text, {
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Text, {
           fontSize: "24px",
           fontWeight: "600",
           children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Recently Opens', 'zenboards')
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Box, {
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Box, {
           display: "flex",
           flexDirection: "row",
           alignItems: "center",
           gap: "12px",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.InputGroup, {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.InputGroup, {
             flex: "1",
-            startElement: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_assets_StaticIcons__WEBPACK_IMPORTED_MODULE_2__.SearchIcon, {}),
-            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.Input, {
+            startElement: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_assets_StaticIcons__WEBPACK_IMPORTED_MODULE_2__.SearchIcon, {}),
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.Input, {
               placeholder: "Search board..."
             })
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.Button, {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.Button, {
             onClick: () => setOpenDrawer(true),
             bg: "var(--zenboards-primary-color)",
             variant: "solid",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Box, {
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Box, {
               as: "svg",
               viewBox: "0 0 24 24",
               boxSize: "32px",
               fill: "#ffffff",
               xmlns: "http://www.w3.org/2000/svg",
               color: "#ffffff",
-              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)("path", {
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)("path", {
                 d: "M6 12H18",
                 stroke: "#fff",
                 "stroke-width": "1.5",
                 "stroke-linecap": "round",
                 "stroke-linejoin": "round"
-              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)("path", {
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)("path", {
                 d: "M12 18V6",
                 stroke: "#fff",
                 "stroke-width": "1.5",
@@ -1084,76 +1133,77 @@ const BoardPage = () => {
                 "stroke-linejoin": "round"
               })]
             }), (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Add new board', 'zenboards')]
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_Drawer__WEBPACK_IMPORTED_MODULE_6__["default"], {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_ZComponents_Drawer__WEBPACK_IMPORTED_MODULE_6__["default"], {
             title: "Add new board",
             isOpen: openDrawer,
             onClose: () => setOpenDrawer(false),
-            footerButtons: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.Fragment, {
-              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.Button, {
+            footerButtons: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.Fragment, {
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.Button, {
                 variant: "outline",
                 onClick: () => setOpenDrawer(false),
                 children: "Cancel"
-              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.Button, {
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.Button, {
                 bg: "var(--zenboards-primary-color)",
                 onClick: () => alert("Action Confirmed"),
                 children: "Add Board"
               })]
-            })
+            }),
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_AddBoardDrawerInner__WEBPACK_IMPORTED_MODULE_7__["default"], {})
           })]
         })]
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Box, {
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Box, {
         display: "flex",
         flexDirection: "row",
         alignItems: "center",
         justifyContent: "space-between",
         w: "100%",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Box, {
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Box, {
           display: "flex",
           flexDirection: "row",
           alignItems: "center",
           gap: "8px",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Text, {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Text, {
             fontSize: "16px",
             fontWeight: "400",
             color: "gray.800",
             children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Filter by', 'zenboards')
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.Button, {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.Button, {
             bg: "#FFF",
             variant: "outline",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Text, {
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Text, {
               fontSize: "14px",
               fontWeight: "400",
               color: "#738496",
               children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Active', 'zenboards')
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_assets_StaticIcons__WEBPACK_IMPORTED_MODULE_2__.DownArrowIcon, {})]
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.Button, {
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_assets_StaticIcons__WEBPACK_IMPORTED_MODULE_2__.DownArrowIcon, {})]
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.Button, {
             bg: "#FFF",
             variant: "outline",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Text, {
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Text, {
               fontSize: "14px",
               fontWeight: "400",
               color: "#738496",
               children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Ascending', 'zenboards')
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_assets_StaticIcons__WEBPACK_IMPORTED_MODULE_2__.DownArrowIcon, {})]
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_assets_StaticIcons__WEBPACK_IMPORTED_MODULE_2__.DownArrowIcon, {})]
           })]
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Box, {
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Box, {
           display: "flex",
           flexDirection: "row",
           alignItems: "center",
           gap: "8px",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.Button, {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.Button, {
             bg: "#E0E4E8",
             variant: "outline",
             borderRadius: "4px",
-            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_assets_StaticIcons__WEBPACK_IMPORTED_MODULE_2__.GridIcon, {})
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.Button, {
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_assets_StaticIcons__WEBPACK_IMPORTED_MODULE_2__.GridIcon, {})
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.Button, {
             bg: "#FFF",
             variant: "outline",
             borderRadius: "4px",
-            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_assets_StaticIcons__WEBPACK_IMPORTED_MODULE_2__.MenuIcon, {})
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_assets_StaticIcons__WEBPACK_IMPORTED_MODULE_2__.MenuIcon, {})
           })]
         })]
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Box, {
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Box, {
         display: "flex",
         flexDirection: "row",
         alignItems: "center",
@@ -1163,36 +1213,36 @@ const BoardPage = () => {
         bg: "#FFF",
         boxShadow: "var(--zenboards-box-shadow)",
         w: "100%",
-        children: [1, 2, 3].map(item => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_Card_BoardCard__WEBPACK_IMPORTED_MODULE_3__["default"], {}))
+        children: [1, 2, 3].map(item => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_ZComponents_Card_BoardCard__WEBPACK_IMPORTED_MODULE_3__["default"], {}))
       })]
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Box, {
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Box, {
       display: "flex",
       flexDirection: "column",
       alignItems: "start",
       gap: "16px",
       width: "100%",
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Text, {
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Text, {
         fontSize: "24px",
         fontWeight: "600",
         children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('My Tasks', 'zenboards')
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Box, {
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Box, {
         display: "flex",
         flexDirection: "column",
         bg: "#FFF",
         boxShadow: "var(--zenboards-box-shadow)",
         borderRadius: "6px",
         width: "100%",
-        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.TabsRoot, {
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_14__.TabsRoot, {
           value: tabValue,
           onValueChange: e => setTabValue(e.value),
           defaultValue: "upcoming",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.TabsList, {
-            children: tabsData.map(tab => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.TabsTrigger, {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_14__.TabsList, {
+            children: tabsData.map(tab => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_14__.TabsTrigger, {
               value: tab.value,
               className: `zenboards-tab-trigger${tabValue === tab.value ? '--active' : ''}`,
               children: tab.label
             }, tab.value))
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_TabContent__WEBPACK_IMPORTED_MODULE_4__["default"], {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_TabContent__WEBPACK_IMPORTED_MODULE_4__["default"], {
             tabValue: tabValue
           })]
         })
@@ -2775,6 +2825,79 @@ const ark = jsxFactory();
 
 /***/ }),
 
+/***/ "./node_modules/@ark-ui/react/dist/components/field/field-error-text.js":
+/*!******************************************************************************!*\
+  !*** ./node_modules/@ark-ui/react/dist/components/field/field-error-text.js ***!
+  \******************************************************************************/
+/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   FieldErrorText: () => (/* binding */ FieldErrorText)
+/* harmony export */ });
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var _zag_js_react__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @zag-js/react */ "./node_modules/@zag-js/core/dist/index.mjs");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var _factory_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../factory.js */ "./node_modules/@ark-ui/react/dist/components/factory.js");
+/* harmony import */ var _use_field_context_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./use-field-context.js */ "./node_modules/@ark-ui/react/dist/components/field/use-field-context.js");
+'use client';
+
+
+
+
+
+
+const FieldErrorText = (0,react__WEBPACK_IMPORTED_MODULE_1__.forwardRef)((props, ref) => {
+  const field = (0,_use_field_context_js__WEBPACK_IMPORTED_MODULE_2__.useFieldContext)();
+  const mergedProps = (0,_zag_js_react__WEBPACK_IMPORTED_MODULE_3__.mergeProps)(field.getErrorTextProps(), props);
+  if (field?.invalid) {
+    return /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_factory_js__WEBPACK_IMPORTED_MODULE_4__.ark.span, { ...mergedProps, ref });
+  }
+  return null;
+});
+FieldErrorText.displayName = "FieldErrorText";
+
+
+
+
+/***/ }),
+
+/***/ "./node_modules/@ark-ui/react/dist/components/field/field-helper-text.js":
+/*!*******************************************************************************!*\
+  !*** ./node_modules/@ark-ui/react/dist/components/field/field-helper-text.js ***!
+  \*******************************************************************************/
+/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   FieldHelperText: () => (/* binding */ FieldHelperText)
+/* harmony export */ });
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var _zag_js_react__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @zag-js/react */ "./node_modules/@zag-js/core/dist/index.mjs");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var _factory_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../factory.js */ "./node_modules/@ark-ui/react/dist/components/factory.js");
+/* harmony import */ var _use_field_context_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./use-field-context.js */ "./node_modules/@ark-ui/react/dist/components/field/use-field-context.js");
+'use client';
+
+
+
+
+
+
+const FieldHelperText = (0,react__WEBPACK_IMPORTED_MODULE_1__.forwardRef)((props, ref) => {
+  const field = (0,_use_field_context_js__WEBPACK_IMPORTED_MODULE_2__.useFieldContext)();
+  const mergedProps = (0,_zag_js_react__WEBPACK_IMPORTED_MODULE_3__.mergeProps)(field?.getHelperTextProps(), props);
+  return /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_factory_js__WEBPACK_IMPORTED_MODULE_4__.ark.span, { ...mergedProps, ref });
+});
+FieldHelperText.displayName = "FieldHelperText";
+
+
+
+
+/***/ }),
+
 /***/ "./node_modules/@ark-ui/react/dist/components/field/field-input.js":
 /*!*************************************************************************!*\
   !*** ./node_modules/@ark-ui/react/dist/components/field/field-input.js ***!
@@ -2804,6 +2927,139 @@ const FieldInput = (0,react__WEBPACK_IMPORTED_MODULE_1__.forwardRef)((props, ref
   return /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_factory_js__WEBPACK_IMPORTED_MODULE_4__.ark.input, { ...mergedProps, ref });
 });
 FieldInput.displayName = "FieldInput";
+
+
+
+
+/***/ }),
+
+/***/ "./node_modules/@ark-ui/react/dist/components/field/field-label.js":
+/*!*************************************************************************!*\
+  !*** ./node_modules/@ark-ui/react/dist/components/field/field-label.js ***!
+  \*************************************************************************/
+/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   FieldLabel: () => (/* binding */ FieldLabel)
+/* harmony export */ });
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var _zag_js_react__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @zag-js/react */ "./node_modules/@zag-js/core/dist/index.mjs");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var _factory_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../factory.js */ "./node_modules/@ark-ui/react/dist/components/factory.js");
+/* harmony import */ var _use_field_context_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./use-field-context.js */ "./node_modules/@ark-ui/react/dist/components/field/use-field-context.js");
+'use client';
+
+
+
+
+
+
+const FieldLabel = (0,react__WEBPACK_IMPORTED_MODULE_1__.forwardRef)((props, ref) => {
+  const field = (0,_use_field_context_js__WEBPACK_IMPORTED_MODULE_2__.useFieldContext)();
+  const mergedProps = (0,_zag_js_react__WEBPACK_IMPORTED_MODULE_3__.mergeProps)(field?.getLabelProps(), props);
+  return /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_factory_js__WEBPACK_IMPORTED_MODULE_4__.ark.label, { ...mergedProps, ref });
+});
+FieldLabel.displayName = "FieldLabel";
+
+
+
+
+/***/ }),
+
+/***/ "./node_modules/@ark-ui/react/dist/components/field/field-root.js":
+/*!************************************************************************!*\
+  !*** ./node_modules/@ark-ui/react/dist/components/field/field-root.js ***!
+  \************************************************************************/
+/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   FieldRoot: () => (/* binding */ FieldRoot)
+/* harmony export */ });
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var _zag_js_react__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @zag-js/react */ "./node_modules/@zag-js/core/dist/index.mjs");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var _utils_compose_refs_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../utils/compose-refs.js */ "./node_modules/@ark-ui/react/dist/utils/compose-refs.js");
+/* harmony import */ var _utils_create_split_props_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../utils/create-split-props.js */ "./node_modules/@ark-ui/react/dist/utils/create-split-props.js");
+/* harmony import */ var _factory_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../factory.js */ "./node_modules/@ark-ui/react/dist/components/factory.js");
+/* harmony import */ var _use_field_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./use-field.js */ "./node_modules/@ark-ui/react/dist/components/field/use-field.js");
+/* harmony import */ var _use_field_context_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./use-field-context.js */ "./node_modules/@ark-ui/react/dist/components/field/use-field-context.js");
+'use client';
+
+
+
+
+
+
+
+
+
+const FieldRoot = (0,react__WEBPACK_IMPORTED_MODULE_1__.forwardRef)((props, ref) => {
+  const [useFieldProps, localProps] = (0,_utils_create_split_props_js__WEBPACK_IMPORTED_MODULE_2__.createSplitProps)()(props, [
+    "id",
+    "ids",
+    "disabled",
+    "invalid",
+    "readOnly",
+    "required"
+  ]);
+  const field = (0,_use_field_js__WEBPACK_IMPORTED_MODULE_3__.useField)(useFieldProps);
+  const mergedProps = (0,_zag_js_react__WEBPACK_IMPORTED_MODULE_4__.mergeProps)(field.getRootProps(), localProps);
+  return /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_use_field_context_js__WEBPACK_IMPORTED_MODULE_5__.FieldProvider, { value: field, children: /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_factory_js__WEBPACK_IMPORTED_MODULE_6__.ark.div, { ...mergedProps, ref: (0,_utils_compose_refs_js__WEBPACK_IMPORTED_MODULE_7__.composeRefs)(ref, field.refs.rootRef) }) });
+});
+FieldRoot.displayName = "FieldRoot";
+
+
+
+
+/***/ }),
+
+/***/ "./node_modules/@ark-ui/react/dist/components/field/field-textarea.js":
+/*!****************************************************************************!*\
+  !*** ./node_modules/@ark-ui/react/dist/components/field/field-textarea.js ***!
+  \****************************************************************************/
+/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   FieldTextarea: () => (/* binding */ FieldTextarea)
+/* harmony export */ });
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var _zag_js_auto_resize__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @zag-js/auto-resize */ "./node_modules/@zag-js/auto-resize/dist/index.mjs");
+/* harmony import */ var _zag_js_react__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @zag-js/react */ "./node_modules/@zag-js/core/dist/index.mjs");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var _utils_compose_refs_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../utils/compose-refs.js */ "./node_modules/@ark-ui/react/dist/utils/compose-refs.js");
+/* harmony import */ var _factory_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../factory.js */ "./node_modules/@ark-ui/react/dist/components/factory.js");
+/* harmony import */ var _use_field_context_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./use-field-context.js */ "./node_modules/@ark-ui/react/dist/components/field/use-field-context.js");
+'use client';
+
+
+
+
+
+
+
+
+const FieldTextarea = (0,react__WEBPACK_IMPORTED_MODULE_1__.forwardRef)((props, ref) => {
+  const { autoresize, ...textareaProps } = props;
+  const textareaRef = (0,react__WEBPACK_IMPORTED_MODULE_1__.useRef)(null);
+  const field = (0,_use_field_context_js__WEBPACK_IMPORTED_MODULE_2__.useFieldContext)();
+  const mergedProps = (0,_zag_js_react__WEBPACK_IMPORTED_MODULE_3__.mergeProps)(
+    field?.getTextareaProps(),
+    { style: { resize: autoresize ? "none" : void 0 } },
+    textareaProps
+  );
+  (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(() => {
+    if (!autoresize) return;
+    return (0,_zag_js_auto_resize__WEBPACK_IMPORTED_MODULE_4__.autoresizeTextarea)(textareaRef.current);
+  }, [autoresize]);
+  return /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_factory_js__WEBPACK_IMPORTED_MODULE_5__.ark.textarea, { ...mergedProps, ref: (0,_utils_compose_refs_js__WEBPACK_IMPORTED_MODULE_6__.composeRefs)(ref, textareaRef) });
+});
+FieldTextarea.displayName = "FieldTextarea";
 
 
 
@@ -2871,6 +3127,173 @@ const [FieldProvider, useFieldContext] = (0,_utils_create_context_js__WEBPACK_IM
 
 /***/ }),
 
+/***/ "./node_modules/@ark-ui/react/dist/components/field/use-field.js":
+/*!***********************************************************************!*\
+  !*** ./node_modules/@ark-ui/react/dist/components/field/use-field.js ***!
+  \***********************************************************************/
+/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   useField: () => (/* binding */ useField)
+/* harmony export */ });
+/* harmony import */ var _zag_js_dom_query__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @zag-js/dom-query */ "./node_modules/@zag-js/dom-query/dist/index.mjs");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var _utils_use_safe_layout_effect_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../utils/use-safe-layout-effect.js */ "./node_modules/@ark-ui/react/dist/utils/use-safe-layout-effect.js");
+/* harmony import */ var _fieldset_use_fieldset_context_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../fieldset/use-fieldset-context.js */ "./node_modules/@ark-ui/react/dist/components/fieldset/use-fieldset-context.js");
+/* harmony import */ var _field_anatomy_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./field.anatomy.js */ "./node_modules/@ark-ui/react/dist/components/field/field.anatomy.js");
+'use client';
+
+
+
+
+
+
+const useField = (props = {}) => {
+  const fieldset = (0,_fieldset_use_fieldset_context_js__WEBPACK_IMPORTED_MODULE_1__.useFieldsetContext)();
+  const { ids, disabled = Boolean(fieldset?.disabled), invalid = false, readOnly = false, required = false } = props;
+  const [hasErrorText, setHasErrorText] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
+  const [hasHelperText, setHasHelperText] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
+  const id = props.id ?? (0,react__WEBPACK_IMPORTED_MODULE_0__.useId)();
+  const rootRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(null);
+  const rootId = ids?.control ?? `field::${id}`;
+  const errorTextId = ids?.errorText ?? `field::${id}::error-text`;
+  const helperTextId = ids?.helperText ?? `field::${id}::helper-text`;
+  const labelId = ids?.label ?? `field::${id}::label`;
+  (0,_utils_use_safe_layout_effect_js__WEBPACK_IMPORTED_MODULE_2__.useSafeLayoutEffect)(() => {
+    const rootNode = rootRef.current;
+    if (!rootNode) return;
+    const win = (0,_zag_js_dom_query__WEBPACK_IMPORTED_MODULE_3__.getWindow)(rootNode);
+    const doc = win.document;
+    const checkTextElements = () => {
+      setHasErrorText(!!doc.getElementById(errorTextId));
+      setHasHelperText(!!doc.getElementById(helperTextId));
+    };
+    checkTextElements();
+    const observer = new win.MutationObserver(checkTextElements);
+    observer.observe(rootNode, { childList: true, subtree: true });
+    return () => observer.disconnect();
+  }, [errorTextId, helperTextId]);
+  const labelIds = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => {
+    const ids2 = [];
+    if (hasErrorText && invalid) ids2.push(errorTextId);
+    if (hasHelperText) ids2.push(helperTextId);
+    return ids2.join(" ") || void 0;
+  }, [invalid, errorTextId, helperTextId, hasErrorText, hasHelperText]);
+  const getRootProps = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(
+    () => () => ({
+      ..._field_anatomy_js__WEBPACK_IMPORTED_MODULE_4__.parts.root.attrs,
+      id: rootId,
+      ref: rootRef,
+      role: "group",
+      "data-disabled": (0,_zag_js_dom_query__WEBPACK_IMPORTED_MODULE_3__.dataAttr)(disabled),
+      "data-invalid": (0,_zag_js_dom_query__WEBPACK_IMPORTED_MODULE_3__.dataAttr)(invalid),
+      "data-readonly": (0,_zag_js_dom_query__WEBPACK_IMPORTED_MODULE_3__.dataAttr)(readOnly)
+    }),
+    [disabled, invalid, readOnly, rootId]
+  );
+  const getLabelProps = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(
+    () => () => ({
+      ..._field_anatomy_js__WEBPACK_IMPORTED_MODULE_4__.parts.label.attrs,
+      id: labelId,
+      "data-disabled": (0,_zag_js_dom_query__WEBPACK_IMPORTED_MODULE_3__.dataAttr)(disabled),
+      "data-invalid": (0,_zag_js_dom_query__WEBPACK_IMPORTED_MODULE_3__.dataAttr)(invalid),
+      "data-readonly": (0,_zag_js_dom_query__WEBPACK_IMPORTED_MODULE_3__.dataAttr)(readOnly),
+      htmlFor: id
+    }),
+    [disabled, invalid, readOnly, id, labelId]
+  );
+  const getControlProps = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(
+    () => () => ({
+      "aria-describedby": labelIds,
+      "aria-invalid": (0,_zag_js_dom_query__WEBPACK_IMPORTED_MODULE_3__.ariaAttr)(invalid),
+      "data-invalid": (0,_zag_js_dom_query__WEBPACK_IMPORTED_MODULE_3__.dataAttr)(invalid),
+      "data-required": (0,_zag_js_dom_query__WEBPACK_IMPORTED_MODULE_3__.dataAttr)(required),
+      "data-readonly": (0,_zag_js_dom_query__WEBPACK_IMPORTED_MODULE_3__.dataAttr)(readOnly),
+      id,
+      required,
+      disabled,
+      readOnly
+    }),
+    [labelIds, invalid, required, readOnly, id, disabled]
+  );
+  const getInputProps = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(
+    () => () => ({
+      ...getControlProps(),
+      ..._field_anatomy_js__WEBPACK_IMPORTED_MODULE_4__.parts.input.attrs
+    }),
+    [getControlProps]
+  );
+  const getTextareaProps = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(
+    () => () => ({
+      ...getControlProps(),
+      ..._field_anatomy_js__WEBPACK_IMPORTED_MODULE_4__.parts.textarea.attrs
+    }),
+    [getControlProps]
+  );
+  const getSelectProps = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(
+    () => () => ({
+      ...getControlProps(),
+      ..._field_anatomy_js__WEBPACK_IMPORTED_MODULE_4__.parts.select.attrs
+    }),
+    [getControlProps]
+  );
+  const getHelperTextProps = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(
+    () => () => ({
+      id: helperTextId,
+      ..._field_anatomy_js__WEBPACK_IMPORTED_MODULE_4__.parts.helperText.attrs,
+      "data-disabled": (0,_zag_js_dom_query__WEBPACK_IMPORTED_MODULE_3__.dataAttr)(disabled)
+    }),
+    [disabled, helperTextId]
+  );
+  const getErrorTextProps = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(
+    () => () => ({
+      id: errorTextId,
+      ..._field_anatomy_js__WEBPACK_IMPORTED_MODULE_4__.parts.errorText.attrs,
+      "aria-live": "polite"
+    }),
+    [errorTextId]
+  );
+  const getRequiredIndicatorProps = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(
+    () => () => ({
+      "aria-hidden": true,
+      ..._field_anatomy_js__WEBPACK_IMPORTED_MODULE_4__.parts.requiredIndicator.attrs
+    }),
+    []
+  );
+  return {
+    ariaDescribedby: labelIds,
+    ids: {
+      root: rootId,
+      control: id,
+      label: labelId,
+      errorText: errorTextId,
+      helperText: helperTextId
+    },
+    refs: {
+      rootRef
+    },
+    disabled,
+    invalid,
+    readOnly,
+    required,
+    getLabelProps,
+    getRootProps,
+    getInputProps,
+    getTextareaProps,
+    getSelectProps,
+    getHelperTextProps,
+    getErrorTextProps,
+    getRequiredIndicatorProps
+  };
+};
+
+
+
+
+/***/ }),
+
 /***/ "./node_modules/@ark-ui/react/dist/components/fieldset/fieldset.anatomy.js":
 /*!*********************************************************************************!*\
   !*** ./node_modules/@ark-ui/react/dist/components/fieldset/fieldset.anatomy.js ***!
@@ -2889,6 +3312,34 @@ __webpack_require__.r(__webpack_exports__);
 
 const fieldsetAnatomy = (0,_zag_js_anatomy__WEBPACK_IMPORTED_MODULE_0__.createAnatomy)("fieldset").parts("root", "errorText", "helperText", "legend");
 const parts = fieldsetAnatomy.build();
+
+
+
+
+/***/ }),
+
+/***/ "./node_modules/@ark-ui/react/dist/components/fieldset/use-fieldset-context.js":
+/*!*************************************************************************************!*\
+  !*** ./node_modules/@ark-ui/react/dist/components/fieldset/use-fieldset-context.js ***!
+  \*************************************************************************************/
+/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   FieldsetProvider: () => (/* binding */ FieldsetProvider),
+/* harmony export */   useFieldsetContext: () => (/* binding */ useFieldsetContext)
+/* harmony export */ });
+/* harmony import */ var _utils_create_context_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../utils/create-context.js */ "./node_modules/@ark-ui/react/dist/utils/create-context.js");
+'use client';
+
+
+const [FieldsetProvider, useFieldsetContext] = (0,_utils_create_context_js__WEBPACK_IMPORTED_MODULE_0__.createContext)({
+  name: "FieldsetContext",
+  hookName: "useFieldsetContext",
+  providerName: "<FieldsetProvider />",
+  strict: false
+});
 
 
 
@@ -4832,6 +5283,28 @@ function useLatestRef(value) {
 
 /***/ }),
 
+/***/ "./node_modules/@ark-ui/react/dist/utils/use-safe-layout-effect.js":
+/*!*************************************************************************!*\
+  !*** ./node_modules/@ark-ui/react/dist/utils/use-safe-layout-effect.js ***!
+  \*************************************************************************/
+/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   useSafeLayoutEffect: () => (/* binding */ useSafeLayoutEffect)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+'use client';
+
+
+const useSafeLayoutEffect = typeof window !== "undefined" ? react__WEBPACK_IMPORTED_MODULE_0__.useLayoutEffect : react__WEBPACK_IMPORTED_MODULE_0__.useEffect;
+
+
+
+
+/***/ }),
+
 /***/ "./node_modules/@babel/runtime/helpers/esm/extends.js":
 /*!************************************************************!*\
   !*** ./node_modules/@babel/runtime/helpers/esm/extends.js ***!
@@ -5643,6 +6116,98 @@ const DrawerContext = _ark_ui_react_dialog__WEBPACK_IMPORTED_MODULE_14__.DialogC
 
 /***/ }),
 
+/***/ "./node_modules/@chakra-ui/react/dist/esm/components/field/field.js":
+/*!**************************************************************************!*\
+  !*** ./node_modules/@chakra-ui/react/dist/esm/components/field/field.js ***!
+  \**************************************************************************/
+/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   FieldErrorIcon: () => (/* binding */ FieldErrorIcon),
+/* harmony export */   FieldErrorText: () => (/* binding */ FieldErrorText),
+/* harmony export */   FieldHelperText: () => (/* binding */ FieldHelperText),
+/* harmony export */   FieldLabel: () => (/* binding */ FieldLabel),
+/* harmony export */   FieldPropsProvider: () => (/* binding */ FieldPropsProvider),
+/* harmony export */   FieldRequiredIndicator: () => (/* binding */ FieldRequiredIndicator),
+/* harmony export */   FieldRoot: () => (/* binding */ FieldRoot),
+/* harmony export */   useFieldStyles: () => (/* binding */ useFieldStyles)
+/* harmony export */ });
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var _ark_ui_react_field__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @ark-ui/react/field */ "./node_modules/@ark-ui/react/dist/components/field/field-root.js");
+/* harmony import */ var _ark_ui_react_field__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @ark-ui/react/field */ "./node_modules/@ark-ui/react/dist/components/field/field-label.js");
+/* harmony import */ var _ark_ui_react_field__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @ark-ui/react/field */ "./node_modules/@ark-ui/react/dist/components/field/field-helper-text.js");
+/* harmony import */ var _ark_ui_react_field__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @ark-ui/react/field */ "./node_modules/@ark-ui/react/dist/components/field/field-error-text.js");
+/* harmony import */ var _ark_ui_react_field__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @ark-ui/react/field */ "./node_modules/@ark-ui/react/dist/components/field/use-field-context.js");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var _utils_cx_js__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../../utils/cx.js */ "./node_modules/@chakra-ui/react/dist/esm/utils/cx.js");
+/* harmony import */ var _styled_system_create_slot_recipe_context_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../styled-system/create-slot-recipe-context.js */ "./node_modules/@chakra-ui/react/dist/esm/styled-system/create-slot-recipe-context.js");
+/* harmony import */ var _styled_system_factory_js__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../../styled-system/factory.js */ "./node_modules/@chakra-ui/react/dist/esm/styled-system/factory.js");
+/* harmony import */ var _icon_create_icon_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../icon/create-icon.js */ "./node_modules/@chakra-ui/react/dist/esm/components/icon/create-icon.js");
+
+"use client";
+
+
+
+
+
+
+
+
+const {
+  withProvider,
+  withContext,
+  useStyles: useFieldStyles,
+  useClassNames,
+  PropsProvider
+} = (0,_styled_system_create_slot_recipe_context_js__WEBPACK_IMPORTED_MODULE_2__.createSlotRecipeContext)({ key: "field" });
+const FieldRoot = withProvider(
+  _ark_ui_react_field__WEBPACK_IMPORTED_MODULE_3__.FieldRoot,
+  "root",
+  { forwardAsChild: true }
+);
+const FieldPropsProvider = PropsProvider;
+const FieldLabel = withContext(
+  _ark_ui_react_field__WEBPACK_IMPORTED_MODULE_4__.FieldLabel,
+  "label",
+  { forwardAsChild: true }
+);
+const FieldHelperText = withContext(_ark_ui_react_field__WEBPACK_IMPORTED_MODULE_5__.FieldHelperText, "helperText", { forwardAsChild: true });
+const FieldErrorText = withContext(
+  _ark_ui_react_field__WEBPACK_IMPORTED_MODULE_6__.FieldErrorText,
+  "errorText",
+  { forwardAsChild: true }
+);
+const FieldErrorIcon = (0,_icon_create_icon_js__WEBPACK_IMPORTED_MODULE_7__.createIcon)({
+  d: "M11.983,0a12.206,12.206,0,0,0-8.51,3.653A11.8,11.8,0,0,0,0,12.207,11.779,11.779,0,0,0,11.8,24h.214A12.111,12.111,0,0,0,24,11.791h0A11.766,11.766,0,0,0,11.983,0ZM10.5,16.542a1.476,1.476,0,0,1,1.449-1.53h.027a1.527,1.527,0,0,1,1.523,1.47,1.475,1.475,0,0,1-1.449,1.53h-.027A1.529,1.529,0,0,1,10.5,16.542ZM11,12.5v-6a1,1,0,0,1,2,0v6a1,1,0,1,1-2,0Z"
+});
+const FieldRequiredIndicator = (0,react__WEBPACK_IMPORTED_MODULE_1__.forwardRef)(function RequiredIndicator(props, ref) {
+  const { fallback, children = "*", ...restProps } = props;
+  const field = (0,_ark_ui_react_field__WEBPACK_IMPORTED_MODULE_8__.useFieldContext)();
+  const classNames = useClassNames();
+  const styles = useFieldStyles();
+  if (!field?.required) {
+    return fallback;
+  }
+  return /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(
+    _styled_system_factory_js__WEBPACK_IMPORTED_MODULE_9__.chakra.span,
+    {
+      ref,
+      "aria-hidden": "true",
+      ...restProps,
+      className: (0,_utils_cx_js__WEBPACK_IMPORTED_MODULE_10__.cx)(classNames.requiredIndicator, props.className),
+      css: [styles.requiredIndicator, props.css],
+      children
+    }
+  );
+});
+
+
+
+
+/***/ }),
+
 /***/ "./node_modules/@chakra-ui/react/dist/esm/components/flex/flex.js":
 /*!************************************************************************!*\
   !*** ./node_modules/@chakra-ui/react/dist/esm/components/flex/flex.js ***!
@@ -5861,6 +6426,107 @@ const Group = (0,react__WEBPACK_IMPORTED_MODULE_1__.memo)(
     );
   })
 );
+
+
+
+
+/***/ }),
+
+/***/ "./node_modules/@chakra-ui/react/dist/esm/components/icon/create-icon.js":
+/*!*******************************************************************************!*\
+  !*** ./node_modules/@chakra-ui/react/dist/esm/components/icon/create-icon.js ***!
+  \*******************************************************************************/
+/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   createIcon: () => (/* binding */ createIcon)
+/* harmony export */ });
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var _icon_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./icon.js */ "./node_modules/@chakra-ui/react/dist/esm/components/icon/icon.js");
+
+"use client";
+
+
+
+
+function createIcon(options) {
+  const {
+    viewBox = "0 0 24 24",
+    d: pathDefinition,
+    displayName,
+    defaultProps = {}
+  } = options;
+  const path = react__WEBPACK_IMPORTED_MODULE_1__.Children.toArray(options.path);
+  const Comp = (0,react__WEBPACK_IMPORTED_MODULE_1__.forwardRef)((props, ref) => /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(
+    _icon_js__WEBPACK_IMPORTED_MODULE_2__.Icon,
+    {
+      ref,
+      asChild: false,
+      viewBox,
+      ...defaultProps,
+      ...props,
+      children: path.length ? path : /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("path", { fill: "currentColor", d: pathDefinition })
+    }
+  ));
+  Comp.displayName = displayName;
+  return Comp;
+}
+
+
+
+
+/***/ }),
+
+/***/ "./node_modules/@chakra-ui/react/dist/esm/components/icon/icon.js":
+/*!************************************************************************!*\
+  !*** ./node_modules/@chakra-ui/react/dist/esm/components/icon/icon.js ***!
+  \************************************************************************/
+/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   Icon: () => (/* binding */ Icon),
+/* harmony export */   IconPropsProvider: () => (/* binding */ IconPropsProvider)
+/* harmony export */ });
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var _utils_cx_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../utils/cx.js */ "./node_modules/@chakra-ui/react/dist/esm/utils/cx.js");
+/* harmony import */ var _styled_system_create_recipe_context_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../styled-system/create-recipe-context.js */ "./node_modules/@chakra-ui/react/dist/esm/styled-system/create-recipe-context.js");
+/* harmony import */ var _styled_system_factory_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../styled-system/factory.js */ "./node_modules/@chakra-ui/react/dist/esm/styled-system/factory.js");
+
+"use client";
+
+
+
+
+
+
+const { useRecipeResult, PropsProvider } = (0,_styled_system_create_recipe_context_js__WEBPACK_IMPORTED_MODULE_2__.createRecipeContext)({ key: "icon" });
+const Icon = react__WEBPACK_IMPORTED_MODULE_1__.forwardRef(
+  function Icon2(props, ref) {
+    const {
+      styles,
+      className,
+      props: otherProps
+    } = useRecipeResult({ asChild: !props.as, ...props });
+    return /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(
+      _styled_system_factory_js__WEBPACK_IMPORTED_MODULE_3__.chakra.svg,
+      {
+        ref,
+        focusable: false,
+        "aria-hidden": "true",
+        ...otherProps,
+        css: [styles, props.css],
+        className: (0,_utils_cx_js__WEBPACK_IMPORTED_MODULE_4__.cx)(className, props.className)
+      }
+    );
+  }
+);
+const IconPropsProvider = PropsProvider;
 
 
 
@@ -6615,6 +7281,38 @@ const TabsIndicator = withContext(
   { forwardAsChild: true }
 );
 const TabsContext = _ark_ui_react_tabs__WEBPACK_IMPORTED_MODULE_7__.TabsContext;
+
+
+
+
+/***/ }),
+
+/***/ "./node_modules/@chakra-ui/react/dist/esm/components/textarea/textarea.js":
+/*!********************************************************************************!*\
+  !*** ./node_modules/@chakra-ui/react/dist/esm/components/textarea/textarea.js ***!
+  \********************************************************************************/
+/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   Textarea: () => (/* binding */ Textarea),
+/* harmony export */   TextareaPropsProvider: () => (/* binding */ TextareaPropsProvider)
+/* harmony export */ });
+/* harmony import */ var _ark_ui_react_field__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @ark-ui/react/field */ "./node_modules/@ark-ui/react/dist/components/field/field-textarea.js");
+/* harmony import */ var _styled_system_create_recipe_context_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../styled-system/create-recipe-context.js */ "./node_modules/@chakra-ui/react/dist/esm/styled-system/create-recipe-context.js");
+
+"use client";
+
+
+
+const { withContext, PropsProvider } = (0,_styled_system_create_recipe_context_js__WEBPACK_IMPORTED_MODULE_0__.createRecipeContext)({
+  key: "textarea"
+});
+const Textarea = withContext(
+  _ark_ui_react_field__WEBPACK_IMPORTED_MODULE_1__.FieldTextarea
+);
+const TextareaPropsProvider = PropsProvider;
 
 
 
@@ -35822,6 +36520,116 @@ function ariaHidden(targetsOrFn, options = {}) {
     cleanups.forEach((fn) => fn?.());
   };
 }
+
+
+
+
+/***/ }),
+
+/***/ "./node_modules/@zag-js/auto-resize/dist/index.mjs":
+/*!*********************************************************!*\
+  !*** ./node_modules/@zag-js/auto-resize/dist/index.mjs ***!
+  \*********************************************************/
+/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   autoResizeInput: () => (/* binding */ autoResizeInput),
+/* harmony export */   autoresizeTextarea: () => (/* binding */ autoresizeTextarea)
+/* harmony export */ });
+/* harmony import */ var _zag_js_dom_query__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @zag-js/dom-query */ "./node_modules/@zag-js/dom-query/dist/index.mjs");
+
+
+// src/autoresize-input.ts
+function getVisualStyles(node) {
+  if (!node) return;
+  const style = (0,_zag_js_dom_query__WEBPACK_IMPORTED_MODULE_0__.getComputedStyle)(node);
+  return "box-sizing:" + style.boxSizing + ";border-left:" + style.borderLeftWidth + " solid red;border-right:" + style.borderRightWidth + " solid red;font-family:" + style.fontFamily + ";font-feature-settings:" + style.fontFeatureSettings + ";font-kerning:" + style.fontKerning + ";font-size:" + style.fontSize + ";font-stretch:" + style.fontStretch + ";font-style:" + style.fontStyle + ";font-variant:" + style.fontVariant + ";font-variant-caps:" + style.fontVariantCaps + ";font-variant-ligatures:" + style.fontVariantLigatures + ";font-variant-numeric:" + style.fontVariantNumeric + ";font-weight:" + style.fontWeight + ";letter-spacing:" + style.letterSpacing + ";margin-left:" + style.marginLeft + ";margin-right:" + style.marginRight + ";padding-left:" + style.paddingLeft + ";padding-right:" + style.paddingRight + ";text-indent:" + style.textIndent + ";text-transform:" + style.textTransform;
+}
+
+// src/autoresize-input.ts
+function createGhostElement(doc) {
+  var el = doc.createElement("div");
+  el.id = "ghost";
+  el.style.cssText = "display:inline-block;height:0;overflow:hidden;position:absolute;top:0;visibility:hidden;white-space:nowrap;";
+  doc.body.appendChild(el);
+  return el;
+}
+function autoResizeInput(input) {
+  if (!input) return;
+  const doc = (0,_zag_js_dom_query__WEBPACK_IMPORTED_MODULE_0__.getDocument)(input);
+  const win = (0,_zag_js_dom_query__WEBPACK_IMPORTED_MODULE_0__.getWindow)(input);
+  const ghost = createGhostElement(doc);
+  const cssText = getVisualStyles(input);
+  if (cssText) ghost.style.cssText += cssText;
+  function resize() {
+    win.requestAnimationFrame(() => {
+      ghost.innerHTML = input.value;
+      const rect = win.getComputedStyle(ghost);
+      input?.style.setProperty("width", rect.width);
+    });
+  }
+  resize();
+  input?.addEventListener("input", resize);
+  input?.addEventListener("change", resize);
+  return () => {
+    doc.body.removeChild(ghost);
+    input?.removeEventListener("input", resize);
+    input?.removeEventListener("change", resize);
+  };
+}
+var autoresizeTextarea = (el) => {
+  if (!el) return;
+  const style = (0,_zag_js_dom_query__WEBPACK_IMPORTED_MODULE_0__.getComputedStyle)(el);
+  const win = (0,_zag_js_dom_query__WEBPACK_IMPORTED_MODULE_0__.getWindow)(el);
+  const doc = (0,_zag_js_dom_query__WEBPACK_IMPORTED_MODULE_0__.getDocument)(el);
+  const resize = () => {
+    requestAnimationFrame(() => {
+      el.style.height = "auto";
+      let newHeight;
+      if (style.boxSizing === "content-box") {
+        newHeight = el.scrollHeight - (parseFloat(style.paddingTop) + parseFloat(style.paddingBottom));
+      } else {
+        newHeight = el.scrollHeight + parseFloat(style.borderTopWidth) + parseFloat(style.borderBottomWidth);
+      }
+      if (style.maxHeight !== "none" && newHeight > parseFloat(style.maxHeight)) {
+        if (style.overflowY === "hidden") {
+          el.style.overflowY = "scroll";
+        }
+        newHeight = parseFloat(style.maxHeight);
+      } else if (style.overflowY !== "hidden") {
+        el.style.overflowY = "hidden";
+      }
+      el.style.height = `${newHeight}px`;
+    });
+  };
+  el.addEventListener("input", resize);
+  el.form?.addEventListener("reset", resize);
+  const elementPrototype = Object.getPrototypeOf(el);
+  const descriptor = Object.getOwnPropertyDescriptor(elementPrototype, "value");
+  Object.defineProperty(el, "value", {
+    ...descriptor,
+    set() {
+      descriptor?.set?.apply(this, arguments);
+      resize();
+    }
+  });
+  const resizeObserver = new win.ResizeObserver(() => {
+    requestAnimationFrame(() => resize());
+  });
+  resizeObserver.observe(el);
+  const attrObserver = new win.MutationObserver(() => resize());
+  attrObserver.observe(el, { attributes: true, attributeFilter: ["rows", "placeholder"] });
+  doc.fonts?.addEventListener("loadingdone", resize);
+  return () => {
+    el.removeEventListener("input", resize);
+    el.form?.removeEventListener("reset", resize);
+    doc.fonts?.removeEventListener("loadingdone", resize);
+    resizeObserver.disconnect();
+    attrObserver.disconnect();
+  };
+};
 
 
 

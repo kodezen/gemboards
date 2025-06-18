@@ -7,6 +7,7 @@ import TabContent from './TabContent';
 
 import './styles.scss';
 import ZbDrawer from '@ZComponents/Drawer';
+import AddBoardDrawerInner from './AddBoardDrawerInner';
 
 const tabsData = [
     {
@@ -105,7 +106,7 @@ const BoardPage = () => {
                                 </>
                             }
                         >
-                            
+                            <AddBoardDrawerInner />
                         </ZbDrawer>
                     </Box>
 
