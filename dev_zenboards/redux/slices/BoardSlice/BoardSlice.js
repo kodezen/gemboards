@@ -24,9 +24,34 @@ export const getAllBoards = createAsyncThunk('contentManager/getAllBoards', (_, 
 
 export const getBoard = createAsyncThunk('contentManager/getBoard', (boardId, thunkAPI) => {
     try {
-        return makeRequest(`get_board`, {id: boardId})
+        return makeRequest(`get_board`, { id: boardId })
             .then((res) => {
                 return res;
+            })
+    } catch (error) {
+        thunkAPI.dispatch(
+            showNotification({
+                message: error,
+                isShow: true,
+                type: 'error',
+            })
+        );
+        return thunkAPI.rejectWithValue(error.message);
+    }
+})
+
+export const deleteBoard = createAsyncThunk('contentManager/deleteBoard', (id , thunkAPI) => {
+    try {
+        return makeRequest('delete_board', { id })
+            .then((res) => {
+                thunkAPI.dispatch(
+                    showNotification({
+                        message: __('Board deleted successfully', 'zenboards'),
+                        isShow: true,
+                        type: 'success',
+                    })
+                );
+                return id;
             })
     } catch (error) {
         thunkAPI.dispatch(
@@ -44,7 +69,6 @@ export const createBoard = createAsyncThunk('contentManager/createBoard', (board
     try {
         return makeRequest('create_board', boardData)
             .then((res) => {
-                console.log({res});
                 if (res?.success) {
                     thunkAPI.dispatch(
                         showNotification({
@@ -87,7 +111,10 @@ const boardSlice = createSlice({
                 state.data = [action.payload];
             })
             .addCase(createBoard.fulfilled, (state, action) => {
-                state.data =  [...state.data, action.payload];
+                state.data = [...state.data, action.payload];
+            })
+            .addCase(deleteBoard.fulfilled, (state, action) => {
+                state.data = state.data.filter((item) => item.id !== action.payload);
             })
 
             // column management

@@ -53,7 +53,7 @@ const BoardPage = () => {
             flexDirection="column"
             alignItems="center"
             justifyContent="center"
-            margin="174px auto auto auto"
+            margin="0px auto auto auto"
             gap="40px"
             maxW="1072px"
         >
@@ -178,6 +178,7 @@ const BoardPage = () => {
                     ) : boards.data.slice(0, 3).map(item => (
                     <BoardCard
                         key={item.id}
+                        id={item.id}
                         title={item.title}
                         status={item.board_status}
                         tag={item.board_type}

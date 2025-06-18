@@ -1,6 +1,8 @@
 import React from 'react';
 import { __ } from '@wordpress/i18n';
-import { Avatar, AvatarGroup, Box, Button, Text } from '@chakra-ui/react';
+import { Avatar, AvatarGroup, Box, Button, Tag, Text } from '@chakra-ui/react';
+import { useDispatch } from 'react-redux';
+import { deleteBoard } from '@ZRedux/slices/BoardSlice/BoardSlice';
 
 const BoardCard = ({
     tag = __('Kanaban', 'zenboards'),
@@ -9,7 +11,15 @@ const BoardCard = ({
     onClick = () => { },
     memberLimit = 100,
     memberCount = 10,
+    id = 0,
 }) => {
+    const dispatch = useDispatch();
+
+    const handleDelete = (ID) => {
+        dispatch(deleteBoard(ID))
+    }
+
+
     return (
         <Box
             display="flex"
@@ -47,17 +57,37 @@ const BoardCard = ({
                         fontWeight="400"
                     >{description}</Text>
                 </Box>
-                <Button
-                    variant="solid"
+                <Tag.Root
                     bg="#B270DB"
-                    borderRadius="4px"
+                    variant="subtle"
                 >
-                    <Text
-                        fontSize="14px"
-                        fontWeight="400"
+                    <Tag.Label
                         color="#FFF"
-                    >{tag}</Text>
-                </Button>
+                        fontSize="12px"
+                        fontWeight="400"
+                    >{tag}</Tag.Label>
+                </Tag.Root>
+
+                {/* make those button in a dropdown letter */}
+                <Box onClick={(e) => e.stopPropagation()}>
+                    <Button
+                        variant="solid"
+                        bg="#B270DB"
+                        borderRadius="4px"
+                        size="xs"
+                        onClick={() => handleDelete(id)}
+                    >
+                        Delete
+                    </Button>
+                    <Button
+                        variant="solid"
+                        bg="#B270DB"
+                        borderRadius="4px"
+                        size="xs"
+                    >
+                        Update
+                    </Button>
+                </Box>
             </Box>
             <Box
                 display="flex"
@@ -80,25 +110,25 @@ const BoardCard = ({
 export default BoardCard;
 
 const DemoAvatars = () => {
-  return (
-    <AvatarGroup gap="0" spaceX="-3" size="xs">
-      <Avatar.Root>
-        <Avatar.Fallback name="Uchiha Sasuke" />
-        <Avatar.Image src="https://cdn.myanimelist.net/r/84x124/images/characters/9/131317.webp?s=d4b03c7291407bde303bc0758047f6bd" />
-      </Avatar.Root>
+    return (
+        <AvatarGroup gap="0" spaceX="-3" size="xs">
+            <Avatar.Root>
+                <Avatar.Fallback name="Uchiha Sasuke" />
+                <Avatar.Image src="https://cdn.myanimelist.net/r/84x124/images/characters/9/131317.webp?s=d4b03c7291407bde303bc0758047f6bd" />
+            </Avatar.Root>
 
-      <Avatar.Root>
-        <Avatar.Fallback name="Baki Ani" />
-        <Avatar.Image src="https://cdn.myanimelist.net/r/84x124/images/characters/7/284129.webp?s=a8998bf668767de58b33740886ca571c" />
-      </Avatar.Root>
+            <Avatar.Root>
+                <Avatar.Fallback name="Baki Ani" />
+                <Avatar.Image src="https://cdn.myanimelist.net/r/84x124/images/characters/7/284129.webp?s=a8998bf668767de58b33740886ca571c" />
+            </Avatar.Root>
 
-      <Avatar.Root>
-        <Avatar.Fallback name="Uchiha Chan" />
-        <Avatar.Image src="https://cdn.myanimelist.net/r/84x124/images/characters/9/105421.webp?s=269ff1b2bb9abe3ac1bc443d3a76e863" />
-      </Avatar.Root>
-      <Avatar.Root variant="solid">
-        <Avatar.Fallback>+3</Avatar.Fallback>
-      </Avatar.Root>
-    </AvatarGroup>
-  )
+            <Avatar.Root>
+                <Avatar.Fallback name="Uchiha Chan" />
+                <Avatar.Image src="https://cdn.myanimelist.net/r/84x124/images/characters/9/105421.webp?s=269ff1b2bb9abe3ac1bc443d3a76e863" />
+            </Avatar.Root>
+            <Avatar.Root variant="solid">
+                <Avatar.Fallback>+3</Avatar.Fallback>
+            </Avatar.Root>
+        </AvatarGroup>
+    )
 }
