@@ -11,9 +11,7 @@ import TaskPage from '@ZContainers/frontend/pages/TaskPage';
 
 import './app.scss';
 
-console.log(window.location);
-
-const test = () => {
+const basePathName = () => {
   const pathSegments = window.location.pathname.split('/');
   const workspaceIndex = pathSegments.findIndex(segment => segment === 'workspace');
 
@@ -21,8 +19,6 @@ const test = () => {
     ? '/' + pathSegments.slice(1, workspaceIndex + 1).join('/')
     : '';
 }
-
-console.log(test()); // e.g., "/wpdev/custom/workspace"
 
 const routes = createBrowserRouter(
   [
@@ -46,7 +42,7 @@ const routes = createBrowserRouter(
     }
   ],
   {
-    basename: test(),
+    basename: basePathName(),
   }
 );
 

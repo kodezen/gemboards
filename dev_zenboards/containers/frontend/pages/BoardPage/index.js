@@ -1,10 +1,34 @@
 import React from 'react';
 import { __ } from '@wordpress/i18n';
-import { Box, Button, Input, InputGroup, Text } from '@chakra-ui/react';
+import { Box, Button, Input, InputGroup, Link as ChakraLink, Tabs, Text } from '@chakra-ui/react';
 import { DownArrowIcon, GridIcon, MenuIcon, SearchIcon } from '../../../../../assets/StaticIcons';
 import BoardCard from '@ZComponents/Card/BoardCard';
+import TabContent from './TabContent';
+
+import './styles.scss';
+
+const tabsData = [
+    {
+        value: "upcoming",
+        label: __('Upcoming', 'zenboards'),
+    },
+    {
+        value: "overdue",
+        label: __('Overdue', 'zenboards'),
+    },
+    {
+        value: "completed",
+        label: __('Completed', 'zenboards'),
+    },
+    {
+        value: "others",
+        label: __('Others', 'zenboards'),
+    }
+]
 
 const BoardPage = () => {
+    const [tabValue, setTabValue] = React.useState('upcoming');
+
     return (
         <Box
             display="flex"
@@ -12,6 +36,7 @@ const BoardPage = () => {
             alignItems="center"
             justifyContent="center"
             margin="174px auto auto auto"
+            gap="40px"
             maxW="1072px"
         >
             <Box
@@ -121,17 +146,49 @@ const BoardPage = () => {
                     boxShadow="var(--zenboards-box-shadow)"
                     w="100%"
                 >
-                    {[1,2,3].map(item => (
+                    {[1, 2, 3].map(item => (
                         <BoardCard
-                        
+
                         />
                     ))}
 
                 </Box>
             </Box>
-            <Box>
-                <Text>{__('My Tasks', 'zenboards')}</Text>
+            <Box
+                display="flex"
+                flexDirection="column"
+                alignItems="start"
+                gap="16px"
+                width="100%"
+            >
                 {/* Render my tasks here */}
+                <Text fontSize="24px" fontWeight="600">{__('My Tasks', 'zenboards')}</Text>
+
+                <Box
+                    display="flex"
+                    flexDirection="column"
+                    bg="#FFF"
+                    boxShadow="var(--zenboards-box-shadow)"
+                    borderRadius="6px"
+                    width="100%"
+                >
+                    <Tabs.Root value={tabValue} onValueChange={(e) => setTabValue(e.value)} defaultValue="upcoming">
+                        <Tabs.List>
+                            {tabsData.map(tab => (
+                                <Tabs.Trigger
+                                    key={tab.value}
+                                    value={tab.value}
+                                    className={`zenboards-tab-trigger${tabValue === tab.value ? '--active' : ''}`}
+                                >
+                                    {tab.label}
+                                </Tabs.Trigger>
+                            ))}
+                        </Tabs.List>
+
+                        <TabContent tabValue={tabValue} />
+                    </Tabs.Root>
+
+                </Box>
             </Box>
         </Box>
     );
