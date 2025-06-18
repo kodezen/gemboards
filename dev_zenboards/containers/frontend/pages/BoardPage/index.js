@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { Box, Button, Input, InputGroup, Link as ChakraLink, Tabs, Text } from '@chakra-ui/react';
 import { DownArrowIcon, GridIcon, MenuIcon, SearchIcon } from '../../../../../assets/StaticIcons';
@@ -6,6 +6,7 @@ import BoardCard from '@ZComponents/Card/BoardCard';
 import TabContent from './TabContent';
 
 import './styles.scss';
+import ZbDrawer from '@ZComponents/Drawer';
 
 const tabsData = [
     {
@@ -27,7 +28,8 @@ const tabsData = [
 ]
 
 const BoardPage = () => {
-    const [tabValue, setTabValue] = React.useState('upcoming');
+    const [tabValue, setTabValue] = useState('upcoming');
+    const [openDrawer, setOpenDrawer] = useState(false);
 
     return (
         <Box
@@ -66,7 +68,10 @@ const BoardPage = () => {
                             <Input placeholder="Search board..." />
                         </InputGroup>
 
-                        <Button bg="var(--zenboards-primary-color)" variant="solid">
+                        <Button
+                            onClick={() => setOpenDrawer(true)}
+                            bg="var(--zenboards-primary-color)"
+                            variant="solid">
                             <Box
                                 as="svg"
                                 viewBox="0 0 24 24"
@@ -80,6 +85,13 @@ const BoardPage = () => {
                             </Box>
                             {__('Add new board', 'zenboards')}
                         </Button>
+
+                        <ZbDrawer
+                            isOpen={openDrawer}
+                            onClose={() => setOpenDrawer(false)}
+                        >
+
+                        </ZbDrawer>
                     </Box>
 
                 </Box>
