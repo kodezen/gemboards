@@ -14,6 +14,7 @@ import {
   DialogCloseTrigger,
   useRecipe,
   Box,
+  Text,
 } from "@chakra-ui/react";
 
 const Modal = ({
@@ -26,18 +27,33 @@ const Modal = ({
   onCancel,
   showActions = true,
 }) => {
-
   const recipe = useRecipe({ key: "defaultBorderStyle" });
-    const defaultBorderStyles = recipe();
-
+  const defaultBorderStyles = recipe();
   return (
     <Dialog.Root lazyMount open={open} onOpenChange={onOpenChange}>
       <Portal>
         <DialogBackdrop />
         <DialogPositioner>
           <DialogContent>
-            <DialogHeader>
-              <DialogTitle>{title}</DialogTitle>
+            <DialogHeader
+            borderBottomWidth="1px"
+              borderColor={defaultBorderStyles.borderColor}
+            >
+              <DialogTitle
+              >
+                <Text
+                  fontSize="sm"
+                  fontWeight="semibold"
+                  lineHeight="28px"
+                >
+                  {title}
+                </Text>
+              </DialogTitle>
+              {!footerButtons &&
+                <DialogCloseTrigger asChild>
+                  <CloseButton size="sm" />
+                </DialogCloseTrigger>
+              }
             </DialogHeader>
             <DialogBody>{children}</DialogBody>
 
@@ -45,17 +61,11 @@ const Modal = ({
               <Box
                 display="flex"
                 gap={4}
-                justifyContent="space-between"
-                p={4}
-                borderTopWidth="1px"
-                borderColor={defaultBorderStyles.borderColor}>
+                justifyContent="flex-end"
+                p={4}>
                 {footerButtons}
               </Box>
             )}
-
-            <DialogCloseTrigger asChild>
-              <CloseButton size="sm" />
-            </DialogCloseTrigger>
           </DialogContent>
         </DialogPositioner>
       </Portal>

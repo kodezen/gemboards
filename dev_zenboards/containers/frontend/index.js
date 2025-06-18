@@ -57,7 +57,8 @@ const Frontend = () => {
                     </>
                 }
             >
-                jhfdkfs faijdskfj sfdsio
+                However, it seems you're using Chakra UI with a non-standard Drawer API — probably Chakra UI's recipe system or custom components built on top of Radix or a similar system.
+                Here’s a checklist to ensure everything works and a few suggestions for improvement
             </Modal>
 
 
