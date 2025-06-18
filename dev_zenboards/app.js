@@ -31,7 +31,7 @@ const routes = createBrowserRouter(
           element: <BoardPage />,
         },
         {
-          path: 'boards/:boardId',
+          path: 'tasks',
           element: <TaskPage />,
         },
       ],
