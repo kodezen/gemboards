@@ -31,7 +31,7 @@ const Modal = ({
   const defaultBorderStyles = recipe();
   return (
     <Dialog.Root
-      lazyMount
+      lazyMount={true}
       open={isOpen}
       onOpenChange={(e) => onClose(e.open)}
       size={size}
