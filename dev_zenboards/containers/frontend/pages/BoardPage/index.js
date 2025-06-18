@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { Box, Button, Input, InputGroup, Spinner, Tabs, Text, VStack } from '@chakra-ui/react';
+import { Box, Button, Input, InputGroup, Tabs, Text } from '@chakra-ui/react';
 import { DownArrowIcon, GridIcon, MenuIcon, SearchIcon } from '../../../../../assets/StaticIcons';
 import BoardCard from '@ZComponents/Card/BoardCard';
 import TabContent from './TabContent';
@@ -8,11 +8,12 @@ import { useDispatch, useSelector } from 'react-redux';
 import { createBoard, getAllBoards, updateBoard } from '@ZRedux/slices/BoardSlice/BoardSlice';
 import { useNavigate } from 'react-router-dom';
 import Loader from '@ZComponents/Loader';
-
-import './styles.scss';
 import BoardDrawer from './BoardDrawer';
 import { Formik } from 'formik';
-import { getInitialValue } from './helper';
+import { getInitialValue, initialColumnData } from './helper';
+import { createColumn } from '@ZRedux/slices/BoardSlice/columns/columns';
+
+import './styles.scss';
 
 const tabsData = [
     {
@@ -44,30 +45,40 @@ const BoardPage = () => {
     const navigate = useNavigate();
 
     useEffect(() => {
-        setDataFetchingStatus(true);
-        dispatch(getAllBoards()).then(({ payload }) => {
-            setDataFetchingStatus(false);
-        })
+        if (!boards.data || !boards.data.length) {
+            setDataFetchingStatus(true);
+            dispatch(getAllBoards()).then(({ payload }) => {
+                setDataFetchingStatus(false);
+            })
+        }
     }, [])
 
-    const onSubmit = (values, { setSubmitting, resetForm }) => {
+    const onSubmit = async (values, { setSubmitting, resetForm }) => {
         setSubmitting(true);
         delete values.description; // Remove description for test purpose
 
-        if (!values.id) {
-            dispatch(createBoard(values)).finally(() => {
-                setSubmitting(false);
-                resetForm();
-                setOpenDrawer(false);
-            });
-        } else {
-            dispatch(updateBoard(values)).finally(() => {
-                setSubmitting(false);
-                resetForm();
-                setOpenDrawer(false);
-            })
+        try {
+            if (!values.id) {
+                const { payload } = await dispatch(createBoard(values));
+
+                if (payload?.id) {
+                    const columnData = initialColumnData();
+                    await Promise.all(
+                        columnData.map((column) =>
+                            dispatch(createColumn({ ...column, board_id: payload.id }))
+                        )
+                    );
+                }
+            } else {
+                await dispatch(updateBoard(values));
+            }
+        } finally {
+            resetForm();
+            setOpenDrawer(false);
+            setSubmitting(false);
         }
-    }
+    };
+
 
     return (
         <Box

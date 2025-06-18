@@ -10,6 +10,27 @@ export const getInitialValue = (id = null, data = null) => {
         slug: '',
         board_type: '',
         description: '',
-        owner_id : current_user_id,
+        owner_id: current_user_id,
     };
+}
+
+export const initialColumnData = () => {
+
+    return [
+        {
+            title: 'To Do',
+            slug: 'to-do',
+            sort_order: [],
+        },
+        {
+            title: 'In Progress',
+            slug: 'in-progress',
+            sort_order: [],
+        },
+        {
+            title: 'Done',
+            slug: 'done',
+            sort_order: [],
+        },
+    ]
 }
