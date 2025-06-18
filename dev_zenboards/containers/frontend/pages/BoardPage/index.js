@@ -1,13 +1,18 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { Box, Button, Input, InputGroup, Link as ChakraLink, Tabs, Text } from '@chakra-ui/react';
+import { Box, Button, Input, InputGroup, Tabs, Text } from '@chakra-ui/react';
 import { DownArrowIcon, GridIcon, MenuIcon, SearchIcon } from '../../../../../assets/StaticIcons';
 import BoardCard from '@ZComponents/Card/BoardCard';
 import TabContent from './TabContent';
 
 import './styles.scss';
+<<<<<<< HEAD
 import ZbDrawer from '@ZComponents/Drawer';
 import AddBoardDrawerInner from './AddBoardDrawerInner';
+=======
+import { useDispatch, useSelector } from 'react-redux';
+import { getAllBoards } from '@ZRedux/slices/BoardSlice/BoardSlice';
+>>>>>>> 5d3fb1cfa066e91ae198d87c73f296992be02211
 
 const tabsData = [
     {
@@ -29,8 +34,16 @@ const tabsData = [
 ]
 
 const BoardPage = () => {
+    const boards = useSelector((state) => state.boards);
     const [tabValue, setTabValue] = useState('upcoming');
-    const [openDrawer, setOpenDrawer] = useState(false);
+
+    const dispatch = useDispatch();
+
+    useEffect(()=>{
+        dispatch(getAllBoards());
+    },[])
+
+    console.log({boards});
 
     return (
         <Box
@@ -174,9 +187,12 @@ const BoardPage = () => {
                     boxShadow="var(--zenboards-box-shadow)"
                     w="100%"
                 >
-                    {[1, 2, 3].map(item => (
+                    {boards.data.slice(0 , 3).map(item => (
                         <BoardCard
-
+                            // key={item.id}
+                            // title={item.title}
+                            // description={item.description}
+                            // status={item.status}
                         />
                     ))}
 

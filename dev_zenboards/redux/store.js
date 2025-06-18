@@ -2,6 +2,7 @@ import { configureStore } from '@reduxjs/toolkit';
 import logger from 'redux-logger';
 
 import boardReducer from './slices/BoardSlice/BoardSlice';
+import notificationReducer from './slices/notificationSlice/notificationSlice';
 
 let middleware = [];
 if ( process.env.NODE_ENV !== 'production' ) {
@@ -10,7 +11,8 @@ if ( process.env.NODE_ENV !== 'production' ) {
 
 const store = configureStore( {
 	reducer: {
-		boards: boardReducer
+		boards: boardReducer,
+		notification: notificationReducer,
 	},
 	middleware: ( getDefaultMiddleware ) =>
 		getDefaultMiddleware().concat( ...middleware ),
