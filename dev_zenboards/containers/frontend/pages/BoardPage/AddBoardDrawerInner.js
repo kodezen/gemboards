@@ -3,7 +3,7 @@ import { useFormikContext } from "formik";
 
 
 const AddBoardDrawerInner = () => {
-    const {setFieldValue} = useFormikContext();
+    const {setFieldValue, values} = useFormikContext();
     return (
         <>
             <Field.Root>
@@ -11,6 +11,7 @@ const AddBoardDrawerInner = () => {
                 <Input
                     placeholder="Development Team"
                     name="title"
+                    defaultValue={values?.title}
                     isRequired
                     onBlur={(e) => {
                         setFieldValue('title', e.target.value);
@@ -21,6 +22,7 @@ const AddBoardDrawerInner = () => {
                 <Input 
                 placeholder="Type" 
                 name="board_type" 
+                defaultValue={values?.board_type}
                 onBlur={(e) => setFieldValue('board_type', e.target.value)}
                 />
                 <Field.Label>

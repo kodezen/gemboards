@@ -5,12 +5,14 @@ import { DownArrowIcon, GridIcon, MenuIcon, SearchIcon } from '../../../../../as
 import BoardCard from '@ZComponents/Card/BoardCard';
 import TabContent from './TabContent';
 import { useDispatch, useSelector } from 'react-redux';
-import { getAllBoards } from '@ZRedux/slices/BoardSlice/BoardSlice';
-import BoardFormik from './BoardFormik';
+import { createBoard, getAllBoards, updateBoard } from '@ZRedux/slices/BoardSlice/BoardSlice';
 import { useNavigate } from 'react-router-dom';
 import Loader from '@ZComponents/Loader';
 
 import './styles.scss';
+import BoardDrawer from './BoardDrawer';
+import { Formik } from 'formik';
+import { getInitialValue } from './helper';
 
 const tabsData = [
     {
@@ -36,6 +38,7 @@ const BoardPage = () => {
     const [tabValue, setTabValue] = useState('upcoming');
     const [openDrawer, setOpenDrawer] = useState(false);
     const [dataFetchingStatus, setDataFetchingStatus] = useState(false);
+    const [id, setId] = useState(null);
 
     const dispatch = useDispatch();
     const navigate = useNavigate();
@@ -47,6 +50,25 @@ const BoardPage = () => {
         })
     }, [])
 
+    const onSubmit = (values, { setSubmitting, resetForm }) => {
+        setSubmitting(true);
+        delete values.description; // Remove description for test purpose
+
+        if (!values.id) {
+            dispatch(createBoard(values)).finally(() => {
+                setSubmitting(false);
+                resetForm();
+                setOpenDrawer(false);
+            });
+        } else {
+            dispatch(updateBoard(values)).finally(() => {
+                setSubmitting(false);
+                resetForm();
+                setOpenDrawer(false);
+            })
+        }
+    }
+
     return (
         <Box
             display="flex"
@@ -57,139 +79,151 @@ const BoardPage = () => {
             gap="40px"
             maxW="1072px"
         >
-            <Box
-                display="flex"
-                flexDirection="column"
-                alignItems="center"
-                gap="24px"
-                width="100%"
+
+            <Formik
+                enableReinitialize={true}
+                initialValues={getInitialValue(id, boards.data)}
+                onSubmit={onSubmit}
             >
-                {/* Render recent boards here */}
-
                 <Box
                     display="flex"
-                    flexDirection="row"
+                    flexDirection="column"
                     alignItems="center"
-                    justifyContent="space-between"
-                    w="100%"
+                    gap="24px"
+                    width="100%"
                 >
-                    <Text fontSize="24px" fontWeight="600">{__('Recently Opens', 'zenboards')}</Text>
+                    {/* Render recent boards here */}
+
                     <Box
                         display="flex"
                         flexDirection="row"
                         alignItems="center"
-                        gap="12px"
+                        justifyContent="space-between"
+                        w="100%"
                     >
-                        <InputGroup flex="1" startElement={<SearchIcon />} >
-                            <Input placeholder="Search board..." />
-                        </InputGroup>
+                        <Text fontSize="24px" fontWeight="600">{__('Recently Opens', 'zenboards')}</Text>
+                        <Box
+                            display="flex"
+                            flexDirection="row"
+                            alignItems="center"
+                            gap="12px"
+                        >
+                            <InputGroup flex="1" startElement={<SearchIcon />} >
+                                <Input placeholder="Search board..." />
+                            </InputGroup>
 
-                        <Button
-                            onClick={() => setOpenDrawer(true)}
-                            bg="var(--zenboards-primary-color)"
-                            variant="solid">
-                            <Box
-                                as="svg"
-                                viewBox="0 0 24 24"
-                                boxSize="32px"
-                                fill="#ffffff"
-                                xmlns="http://www.w3.org/2000/svg"
-                                color="#ffffff"
-                            >
-                                <path d="M6 12H18" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                                <path d="M12 18V6" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                            </Box>
-                            {__('Add new board', 'zenboards')}
-                        </Button>
+                            <Button
+                                onClick={() => setOpenDrawer(true)}
+                                bg="var(--zenboards-primary-color)"
+                                variant="solid">
+                                <Box
+                                    as="svg"
+                                    viewBox="0 0 24 24"
+                                    boxSize="32px"
+                                    fill="#ffffff"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    color="#ffffff"
+                                >
+                                    <path d="M6 12H18" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                    <path d="M12 18V6" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                </Box>
+                                {__('Add new board', 'zenboards')}
+                            </Button>
 
-                        <BoardFormik
-                            openDrawer={openDrawer}
-                            setOpenDrawer={setOpenDrawer}
-                        />
+                            <BoardDrawer
+                                openDrawer={openDrawer}
+                                setOpenDrawer={setOpenDrawer}
+                            />
+                        </Box>
+
                     </Box>
-
-                </Box>
-                <Box
-                    display="flex"
-                    flexDirection="row"
-                    alignItems="center"
-                    justifyContent="space-between"
-                    w="100%"
-                >
                     <Box
                         display="flex"
                         flexDirection="row"
                         alignItems="center"
-                        gap="8px"
-
+                        justifyContent="space-between"
+                        w="100%"
                     >
-                        <Text
-                            fontSize="16px"
-                            fontWeight="400"
-                            color="gray.800"
-                        >{__('Filter by', 'zenboards')}</Text>
+                        <Box
+                            display="flex"
+                            flexDirection="row"
+                            alignItems="center"
+                            gap="8px"
 
-                        <Button bg="#FFF" variant="outline">
+                        >
                             <Text
-                                fontSize="14px"
+                                fontSize="16px"
                                 fontWeight="400"
-                                color="#738496"
-                            >{__('Active', 'zenboards')}</Text>
-                            <DownArrowIcon />
-                        </Button>
-                        <Button bg="#FFF" variant="outline">
-                            <Text
-                                fontSize="14px"
-                                fontWeight="400"
-                                color="#738496"
-                            >{__('Ascending', 'zenboards')}</Text>
-                            <DownArrowIcon />
-                        </Button>
-                    </Box>
+                                color="gray.800"
+                            >{__('Filter by', 'zenboards')}</Text>
 
+                            <Button bg="#FFF" variant="outline">
+                                <Text
+                                    fontSize="14px"
+                                    fontWeight="400"
+                                    color="#738496"
+                                >{__('Active', 'zenboards')}</Text>
+                                <DownArrowIcon />
+                            </Button>
+                            <Button bg="#FFF" variant="outline">
+                                <Text
+                                    fontSize="14px"
+                                    fontWeight="400"
+                                    color="#738496"
+                                >{__('Ascending', 'zenboards')}</Text>
+                                <DownArrowIcon />
+                            </Button>
+                        </Box>
+
+                        <Box
+                            display="flex"
+                            flexDirection="row"
+                            alignItems="center"
+                            gap="8px"
+                        >
+                            <Button bg="#E0E4E8" variant="outline" borderRadius="4px">
+                                <GridIcon />
+                            </Button>
+                            <Button bg="#FFF" variant="outline" borderRadius="4px">
+                                <MenuIcon />
+                            </Button>
+                        </Box>
+                    </Box>
                     <Box
                         display="flex"
                         flexDirection="row"
                         alignItems="center"
-                        gap="8px"
+                        gap="16px"
+                        padding="16px"
+                        borderRadius="6px"
+                        bg="#FFF"
+                        boxShadow="var(--zenboards-box-shadow)"
+                        w="100%"
                     >
-                        <Button bg="#E0E4E8" variant="outline" borderRadius="4px">
-                            <GridIcon />
-                        </Button>
-                        <Button bg="#FFF" variant="outline" borderRadius="4px">
-                            <MenuIcon />
-                        </Button>
+
+                        {dataFetchingStatus ? (
+                            <Loader />
+                        ) : boards.data.slice(0, 3).map(item => (
+                            <BoardCard
+                                key={item.id}
+                                setId={setId}
+                                setOpenDrawer={setOpenDrawer}
+                                id={item.id}
+                                title={item.title}
+                                status={item.board_status}
+                                tag={item.board_type}
+                                onClick={() => {
+                                    navigate(`/boards/${item.id}`)
+                                }}
+                            />
+                        ))}
+
                     </Box>
                 </Box>
-                <Box
-                    display="flex"
-                    flexDirection="row"
-                    alignItems="center"
-                    gap="16px"
-                    padding="16px"
-                    borderRadius="6px"
-                    bg="#FFF"
-                    boxShadow="var(--zenboards-box-shadow)"
-                    w="100%"
-                >
+            </Formik>
 
-                    {dataFetchingStatus ? (
-                        <Loader/>
-                    ) : boards.data.slice(0, 3).map(item => (
-                    <BoardCard
-                        key={item.id}
-                        id={item.id}
-                        title={item.title}
-                        status={item.board_status}
-                        tag={item.board_type}
-                        onClick={() => {
-                            navigate(`/boards/${item.id}`)
-                        }}
-                    />
-                    ))}
 
-                </Box>
-            </Box>
+
             <Box
                 display="flex"
                 flexDirection="column"

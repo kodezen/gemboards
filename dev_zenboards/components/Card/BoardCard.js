@@ -12,13 +12,14 @@ const BoardCard = ({
     memberLimit = 100,
     memberCount = 10,
     id = 0,
+    setId = () => {},
+    setOpenDrawer = () => {}
 }) => {
     const dispatch = useDispatch();
 
     const handleDelete = (ID) => {
         dispatch(deleteBoard(ID))
     }
-
 
     return (
         <Box
@@ -84,6 +85,10 @@ const BoardCard = ({
                         bg="#B270DB"
                         borderRadius="4px"
                         size="xs"
+                        onClick={()=>{
+                            setId(id)
+                            setOpenDrawer(true)
+                        }}
                     >
                         Update
                     </Button>
