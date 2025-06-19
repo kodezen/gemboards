@@ -47,6 +47,31 @@ export const createColumn = createAsyncThunk('contentManager/createColumn', (col
     }
 })
 
+export const updateColumn = createAsyncThunk('contentManager/updateColumn', (columnData, thunkAPI) => {
+    try {
+        return makeRequest('create_column', columnData)
+            .then((res) => {
+                thunkAPI.dispatch(
+                    showNotification({
+                        message: __('Column updated successfully', 'zenboards'),
+                        isShow: true,
+                        type: 'success',
+                    })
+                );
+                return res;
+            })
+    } catch (error) {
+        thunkAPI.dispatch(
+            showNotification({
+                message: error,
+                isShow: true,
+                type: 'error',
+            })
+        );
+        return thunkAPI.rejectWithValue(error.message);
+    }
+})
+
 export const deleteColumn = createAsyncThunk('contentManager/deleteColumn', (id, thunkAPI) => {
     try {
         return makeRequest('delete_column', {column_id: id})

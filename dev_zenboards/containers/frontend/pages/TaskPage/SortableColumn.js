@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Box, Button, Input, Text, Wrap } from '@chakra-ui/react';
+import React, { useEffect, useState } from 'react';
+import { Box, Button, Editable, EditableInput, EditablePreview, IconButton, Input, Text, useEditable, Wrap } from '@chakra-ui/react';
 import { __ } from '@wordpress/i18n';
 import {
   SortableContext,
@@ -12,6 +12,8 @@ import { useFormikContext } from 'formik';
 import ZMenu from '@ZComponents/Menu';
 import { useDispatch } from 'react-redux';
 import { deleteColumn } from '@ZRedux/slices/BoardSlice/columns/columns';
+import { generateSlug } from '@ZUtils/helper';
+import { CheckMarkIcon, CrossIcon } from '../../../../../assets/StaticIcons';
 
 const SortableColumn = ({
   column,
@@ -19,9 +21,11 @@ const SortableColumn = ({
   setColumns,
   setCurrentColumnId
 }) => {
-  const { values, setFieldValue, isSubmitting, handleSubmit } = useFormikContext();
-  const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: column.id });
+  const { values, setFieldValue, isSubmitting, handleSubmit, } = useFormikContext();
+  const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: column?.id });
   const [openTaskInput, setOpenTaskInput] = useState(false);
+  const [isValueChanged, setIsValueChanged] = useState(true);
+  const [editableValue, setEditableValue] = useState(column?.title ?? '');
 
   const dispatch = useDispatch();
 
@@ -35,7 +39,7 @@ const SortableColumn = ({
   const handleDeleteColumn = (column_id) => {
     dispatch(deleteColumn(column_id))
   };
-
+  
   return (
     <Box
       ref={setNodeRef}
@@ -62,41 +66,63 @@ const SortableColumn = ({
         alignItems="center"
         cursor="grab"
       >
-        <Text
+
+        <Editable.Root
+          value={editableValue}
+          onValueChange={(e) => {
+            setCurrentColumnId(column?.id);
+            setEditableValue(e.value);
+            setIsValueChanged(false);
+            setFieldValue('title', e.value);
+            setFieldValue('slug', generateSlug(e.value));
+          }}
+          placeholder="Click to edit"
           fontSize="14px"
           fontWeight="600"
           color="var(--zenboards-text-color)"
         >
-          {column.title}
-        </Text>
+          <Editable.Preview />
+          <Editable.Input width="70%" outline="1px solid var(--zenboards-primary-color)" />
+          <Editable.Control>
+            <Editable.CancelTrigger asChild>
+              <IconButton variant="outline" size="xs">
+                <CrossIcon />
+              </IconButton>
+            </Editable.CancelTrigger>
+            <Editable.SubmitTrigger asChild>
+              <IconButton
+                variant="outline"
+                size="xs"
+                onClick={()=>{handleSubmit(); }}
+                onKeyDown={(e) => e.key === 'Enter' && handleSubmit()}
+                loading={isSubmitting}
+                disabled={isValueChanged}
+              >
+                <CheckMarkIcon />
+              </IconButton>
+            </Editable.SubmitTrigger>
+          </Editable.Control>
+        </Editable.Root>
+
+
         <Box display="flex" gap="8px" alignItems="center">
 
           <ZMenu
-          items={[
-            {
-              label: __('Update', 'zenboards'),
-              value: 'update',
-              styles: {
-                fontWeight: '600',
-              },
-              onClick: () => {
-
-              },
-            },
-            {
-              label: __('Delete', 'zenboards'),
-              value: 'delete',
-              styles: {
-                color: 'fg.error',
-                fontWeight: '600',
-                _hover: {
-                  bg: 'bg.error',
+            items={[
+              {
+                label: __('Delete', 'zenboards'),
+                value: 'delete',
+                styles: {
                   color: 'fg.error',
+                  fontWeight: '600',
+                  _hover: {
+                    bg: 'bg.error',
+                    color: 'fg.error',
+                  },
                 },
+                onClick: () => handleDeleteColumn(column?.id),
               },
-              onClick: () => handleDeleteColumn(column.id),
-            },
-          ]}   
+            ]}
           />
 
           <Box
@@ -118,15 +144,15 @@ const SortableColumn = ({
       </Box>
 
       <SortableContext
-        key={`${column.id}-${column.cards?.length ?? 0}`} // key changes when cards are added
-        items={column.cards?.map((card) => card.id) ?? []}
+        key={`${column?.id}-${column?.cards?.length ?? 0}`} // key changes when cards are added
+        items={column?.cards?.map((card) => card?.id) ?? []}
         strategy={verticalListSortingStrategy}
       >
-        {(column.cards ?? []).map((card) => (
+        {(column?.cards ?? []).map((card) => (
           <SortableCard
-            key={card.id}
+            key={card?.id}
             card={card}
-            cards={column.cards ?? []}
+            cards={column?.cards ?? []}
             onReorder={handleCardReorder}
           />
         ))}
@@ -157,7 +183,7 @@ const SortableColumn = ({
             name='card_title'
             placeholder="Enter task name"
             onChange={() => {
-              setCurrentColumnId(column.id);
+              setCurrentColumnId(column?.id);
             }}
             onBlur={(e) => {
               setFieldValue('card_title', e.target.value)

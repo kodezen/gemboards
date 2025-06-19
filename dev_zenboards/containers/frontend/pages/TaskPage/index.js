@@ -11,7 +11,7 @@ import { getBoard } from '@ZRedux/slices/BoardSlice/BoardSlice';
 import Loader from '@ZComponents/Loader';
 
 import './styles.scss';
-import { createColumn, getAllColumns } from '@ZRedux/slices/BoardSlice/columns/columns';
+import { createColumn, getAllColumns, updateColumn } from '@ZRedux/slices/BoardSlice/columns/columns';
 import { Formik } from 'formik';
 import { getInitialValue } from './helper';
 import { createCard } from '@ZRedux/slices/BoardSlice/cards/cards';
@@ -224,6 +224,16 @@ const TaskPage = () => {
       return;
     }
 
+    if (values.id) {
+      dispatch(updateColumn(values)).then(({ payload }) => {
+        // console.log({payload});
+      }).finally(() => {
+        setSubmitting(false);
+        resetForm();
+      })
+      return;
+    }
+
     dispatch(createColumn(values)).then(({ payload }) => {
       setColumns([...columns, payload]);
     }).finally(() => {
@@ -259,10 +269,10 @@ const TaskPage = () => {
                   onDragStart={handleDragStart}
                   onDragEnd={handleDragEnd}
                 >
-                  <SortableContext items={columns.map((col) => col.id)} strategy={horizontalListSortingStrategy}>
+                  <SortableContext items={columns.map((col) => col?.id)} strategy={horizontalListSortingStrategy}>
                     {columns.map((column) => (
                       <SortableColumn
-                        key={column.id}
+                        key={column?.id}
                         setCurrentColumnId={setCurrentColumnId}
                         column={column}
                         setColumns={setColumns}

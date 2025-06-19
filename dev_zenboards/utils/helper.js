@@ -131,6 +131,13 @@ export const makeRequest = async (action, payload = {}, isRaw = false) => {
 	return data;
 };
 
+export const generateSlug = (value) => {
+	return value
+		.toLowerCase()
+		.replace(/\s+/g, '-')
+		.replace(/[^a-z0-9-]/g, '');
+};
+
 export const formatCardDate = (start, end, time) => {
 	const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
 		"Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
