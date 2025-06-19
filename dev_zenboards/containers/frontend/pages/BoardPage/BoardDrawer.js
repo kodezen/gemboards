@@ -4,9 +4,6 @@ import ZbDrawer from '@ZComponents/Drawer';
 import AddBoardDrawerInner from './AddBoardDrawerInner';
 import { Button } from '@chakra-ui/react';
 import { useFormikContext } from 'formik';
-import { getInitialValue } from './helper';
-import { useDispatch, useSelector } from 'react-redux';
-import { createBoard } from '@ZRedux/slices/BoardSlice/BoardSlice';
 
 const BoardDrawer = ({
     openDrawer,

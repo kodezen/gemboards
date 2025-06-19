@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { Box, Button, Input, InputGroup, Tabs, Text } from '@chakra-ui/react';
+import { Box, Button, Grid, GridItem, Input, InputGroup, Tabs, Text } from '@chakra-ui/react';
 import { DownArrowIcon, GridIcon, MenuIcon, SearchIcon } from '../../../../../assets/StaticIcons';
 import BoardCard from '@ZComponents/Card/BoardCard';
 import TabContent from './TabContent';
@@ -204,10 +204,8 @@ const BoardPage = () => {
                             </Button>
                         </Box>
                     </Box>
-                    <Box
-                        display="flex"
-                        flexDirection="row"
-                        alignItems="center"
+                    <Grid
+                        templateColumns="repeat(3, 1fr)"
                         gap="16px"
                         padding="16px"
                         borderRadius="6px"
@@ -218,25 +216,26 @@ const BoardPage = () => {
 
                         {dataFetchingStatus ? (
                             <Loader />
-                        ) : boards.data.slice(0, 3).map(item => (
-                            <BoardCard
-                                key={item.id}
-                                setId={setId}
-                                setOpenDrawer={setOpenDrawer}
-                                id={item.id}
-                                title={item.title}
-                                status={item.board_status}
-                                tag={item.board_type}
-                                onClick={() => {
-                                    navigate(`/boards/${item.id}`)
-                                }}
-                            />
+                        ) : boards.data.map(item => (
+                            <GridItem colSpan={1}>
+                                <BoardCard
+                                    key={item.id}
+                                    setId={setId}
+                                    setOpenDrawer={setOpenDrawer}
+                                    id={item.id}
+                                    title={item.title}
+                                    status={item.board_status}
+                                    tag={item.board_type}
+                                    onClick={() => {
+                                        navigate(`/boards/${item.id}`)
+                                    }}
+                                />
+                            </GridItem>
                         ))}
 
-                    </Box>
+                    </Grid>
                 </Box>
-            </Formik>
-
+            </Formik >
 
 
             <Box
@@ -275,7 +274,7 @@ const BoardPage = () => {
 
                 </Box>
             </Box>
-        </Box>
+        </Box >
     );
 };
 

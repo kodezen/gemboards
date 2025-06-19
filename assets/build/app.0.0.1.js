@@ -512,19 +512,22 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@ark-ui/react/dist/components/collection.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/select/select.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/popover/popover.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/button/button.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@ark-ui/react/dist/components/portal/portal.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@ark-ui/react/dist/components/collection/list-collection.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/select/select.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/popover/popover.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/button/button.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@ark-ui/react/dist/components/portal/portal.js");
+/* harmony import */ var formik__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! formik */ "./node_modules/formik/dist/formik.esm.js");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__);
+
 
 
 
 const Dropdown = ({
   label = "",
   placeholder = "Select...",
+  name = '',
   options = [],
   showClear = true,
   size = "sm",
@@ -535,12 +538,20 @@ const Dropdown = ({
   popoverSize = "xs",
   popoverPlacement = "bottom",
   popoverTriggerLabel = "Open Dropdown",
+  onChange = () => {},
   ...rest
 }) => {
-  const collection = (0,_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.createListCollection)({
+  const {
+    setFieldValue
+  } = (0,formik__WEBPACK_IMPORTED_MODULE_2__.useFormikContext)();
+  const collection = (0,_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.createListCollection)({
     items: options
   });
-  const selectElement = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.SelectRoot, {
+  ;
+  const handleChange = param => {
+    if (!isMulti) setFieldValue(name, param.value[0]);else setFieldValue(name, param.value);
+  };
+  const selectElement = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.SelectRoot, {
     collection: collection,
     size: size,
     width: width,
@@ -548,22 +559,23 @@ const Dropdown = ({
     disabled: disabled,
     bg: "white",
     cursor: "pointer",
+    onValueChange: handleChange,
     ...rest,
-    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.SelectHiddenSelect, {}), label && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.SelectLabel, {
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.SelectHiddenSelect, {}), label && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.SelectLabel, {
       children: label
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.SelectControl, {
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.SelectTrigger, {
-        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.SelectValueText, {
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.SelectControl, {
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.SelectTrigger, {
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.SelectValueText, {
           placeholder: placeholder
         })
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.SelectIndicatorGroup, {
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.SelectIndicator, {}), showClear && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.SelectClearTrigger, {})]
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.SelectIndicatorGroup, {
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.SelectIndicator, {}), showClear && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.SelectClearTrigger, {})]
       })]
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.SelectPositioner, {
-      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.SelectContent, {
-        children: collection.items.map(item => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.SelectItem, {
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.SelectPositioner, {
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.SelectContent, {
+        children: collection.items.map(item => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.SelectItem, {
           item: item,
-          children: [item.label, /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.SelectItemIndicator, {})]
+          children: [item.label, /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.SelectItemIndicator, {})]
         }, item.value))
       })
     })]
@@ -571,24 +583,24 @@ const Dropdown = ({
   if (!popover) {
     return selectElement;
   }
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.PopoverRoot, {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.PopoverRoot, {
     cursor: "pointer",
     size: popoverSize,
     placement: popoverPlacement,
-    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.PopoverTrigger, {
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.PopoverTrigger, {
       asChild: true,
-      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Button, {
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Button, {
         variant: "outline",
         size: size,
         children: popoverTriggerLabel
       })
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Portal, {
-      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.PopoverPositioner, {
-        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.PopoverContent, {
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Portal, {
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.PopoverPositioner, {
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.PopoverContent, {
           minWidth: width,
-          children: [label && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.PopoverHeader, {
+          children: [label && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.PopoverHeader, {
             children: label
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.PopoverBody, {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.PopoverBody, {
             children: selectElement
           })]
         })
@@ -1094,25 +1106,42 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/field/field.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/input/input.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/textarea/textarea.js");
-/* harmony import */ var formik__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! formik */ "./node_modules/formik/dist/formik.esm.js");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/flex/flex.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/field/field.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/input/input.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/textarea/textarea.js");
+/* harmony import */ var _ZComponents_Dropdown__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @ZComponents/Dropdown */ "./dev_zenboards/components/Dropdown/index.js");
+/* harmony import */ var formik__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! formik */ "./node_modules/formik/dist/formik.esm.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__);
 
 
 
+
+const options = [{
+  value: 'kanaban',
+  label: 'Kanaban Board'
+}, {
+  value: 'scrum',
+  label: 'Scrum Board'
+}, {
+  value: 'another',
+  label: 'Another Board'
+}];
 const AddBoardDrawerInner = () => {
   const {
     setFieldValue,
     values
-  } = (0,formik__WEBPACK_IMPORTED_MODULE_1__.useFormikContext)();
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.Fragment, {
-    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.FieldRoot, {
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.FieldLabel, {
-        children: "Name"
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Input, {
+  } = (0,formik__WEBPACK_IMPORTED_MODULE_2__.useFormikContext)();
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Flex, {
+    flexDirection: "column",
+    gap: "12px",
+    width: "full",
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.FieldRoot, {
+      required: true,
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.FieldLabel, {
+        children: ["Name ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.FieldRequiredIndicator, {})]
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Input, {
         placeholder: "Development Team",
         name: "title",
         defaultValue: values?.title,
@@ -1121,27 +1150,33 @@ const AddBoardDrawerInner = () => {
           setFieldValue('title', e.target.value);
           setFieldValue('slug', e.target.value.toLowerCase().replace(/\s+/g, '-'));
         }
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.FieldLabel, {
-        children: "Type"
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Input, {
-        placeholder: "Type",
+      })]
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.FieldRoot, {
+      required: true,
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.FieldLabel, {
+        children: ["Type ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.FieldRequiredIndicator, {})]
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_ZComponents_Dropdown__WEBPACK_IMPORTED_MODULE_0__["default"], {
         name: "board_type",
-        defaultValue: values?.board_type,
-        onBlur: e => setFieldValue('board_type', e.target.value)
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.FieldLabel, {
-        children: ["Description ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
+        placeholder: "Select Board",
+        options: options,
+        width: "100%",
+        isMulti: false
+      })]
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.FieldRoot, {
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.FieldLabel, {
+        children: ["Description ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("span", {
           style: {
             fontWeight: 'normal',
             fontSize: '0.875rem'
           },
           children: "(optional)"
         })]
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Textarea, {
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Textarea, {
         placeholder: "Add More details description...",
         name: "description",
         onBlur: e => setFieldValue('description', e.target.value)
       })]
-    })
+    })]
   });
 };
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (AddBoardDrawerInner);
@@ -1165,15 +1200,10 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
 /* harmony import */ var _ZComponents_Drawer__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @ZComponents/Drawer */ "./dev_zenboards/components/Drawer/index.js");
 /* harmony import */ var _AddBoardDrawerInner__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./AddBoardDrawerInner */ "./dev_zenboards/containers/frontend/pages/BoardPage/AddBoardDrawerInner.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/button/button.js");
-/* harmony import */ var formik__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! formik */ "./node_modules/formik/dist/formik.esm.js");
-/* harmony import */ var _helper__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./helper */ "./dev_zenboards/containers/frontend/pages/BoardPage/helper.js");
-/* harmony import */ var _ZRedux_slices_BoardSlice_BoardSlice__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @ZRedux/slices/BoardSlice/BoardSlice */ "./dev_zenboards/redux/slices/BoardSlice/BoardSlice.js");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__);
-
-
-
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/button/button.js");
+/* harmony import */ var formik__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! formik */ "./node_modules/formik/dist/formik.esm.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__);
 
 
 
@@ -1188,17 +1218,17 @@ const BoardDrawer = ({
   const {
     handleSubmit,
     isSubmitting
-  } = (0,formik__WEBPACK_IMPORTED_MODULE_7__.useFormikContext)();
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_Drawer__WEBPACK_IMPORTED_MODULE_2__["default"], {
+  } = (0,formik__WEBPACK_IMPORTED_MODULE_5__.useFormikContext)();
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_ZComponents_Drawer__WEBPACK_IMPORTED_MODULE_2__["default"], {
     title: "Add new board",
     isOpen: openDrawer,
     onClose: () => setOpenDrawer(false),
-    footerButtons: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.Fragment, {
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Button, {
+    footerButtons: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.Fragment, {
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Button, {
         variant: "outline",
         onClick: () => setOpenDrawer(false),
         children: "Cancel"
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Button, {
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Button, {
         bg: "var(--zenboards-primary-color)",
         onClick: handleSubmit,
         loading: isSubmitting,
@@ -1207,7 +1237,7 @@ const BoardDrawer = ({
         children: "Add Board"
       })]
     }),
-    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_AddBoardDrawerInner__WEBPACK_IMPORTED_MODULE_3__["default"], {})
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_AddBoardDrawerInner__WEBPACK_IMPORTED_MODULE_3__["default"], {})
   });
 };
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (BoardDrawer);
@@ -1338,7 +1368,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/input/input-group.js");
 /* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/input/input.js");
 /* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/button/button.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/tabs/tabs.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/grid/grid.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/grid/grid-item.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/tabs/tabs.js");
 /* harmony import */ var _assets_StaticIcons__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../assets/StaticIcons */ "./assets/StaticIcons/index.js");
 /* harmony import */ var _ZComponents_Card_BoardCard__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @ZComponents/Card/BoardCard */ "./dev_zenboards/components/Card/BoardCard.js");
 /* harmony import */ var _TabContent__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./TabContent */ "./dev_zenboards/containers/frontend/pages/BoardPage/TabContent.js");
@@ -1555,27 +1587,28 @@ const BoardPage = () => {
               children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_assets_StaticIcons__WEBPACK_IMPORTED_MODULE_2__.MenuIcon, {})
             })]
           })]
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_15__.Box, {
-          display: "flex",
-          flexDirection: "row",
-          alignItems: "center",
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_21__.Grid, {
+          templateColumns: "repeat(3, 1fr)",
           gap: "16px",
           padding: "16px",
           borderRadius: "6px",
           bg: "#FFF",
           boxShadow: "var(--zenboards-box-shadow)",
           w: "100%",
-          children: dataFetchingStatus ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_ZComponents_Loader__WEBPACK_IMPORTED_MODULE_6__["default"], {}) : boards.data.slice(0, 3).map(item => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_ZComponents_Card_BoardCard__WEBPACK_IMPORTED_MODULE_3__["default"], {
-            setId: setId,
-            setOpenDrawer: setOpenDrawer,
-            id: item.id,
-            title: item.title,
-            status: item.board_status,
-            tag: item.board_type,
-            onClick: () => {
-              navigate(`/boards/${item.id}`);
-            }
-          }, item.id))
+          children: dataFetchingStatus ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_ZComponents_Loader__WEBPACK_IMPORTED_MODULE_6__["default"], {}) : boards.data.map(item => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_22__.GridItem, {
+            colSpan: 1,
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_ZComponents_Card_BoardCard__WEBPACK_IMPORTED_MODULE_3__["default"], {
+              setId: setId,
+              setOpenDrawer: setOpenDrawer,
+              id: item.id,
+              title: item.title,
+              status: item.board_status,
+              tag: item.board_type,
+              onClick: () => {
+                navigate(`/boards/${item.id}`);
+              }
+            }, item.id)
+          }))
         })]
       })
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_15__.Box, {
@@ -1595,12 +1628,12 @@ const BoardPage = () => {
         boxShadow: "var(--zenboards-box-shadow)",
         borderRadius: "6px",
         width: "100%",
-        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_21__.TabsRoot, {
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_23__.TabsRoot, {
           value: tabValue,
           onValueChange: e => setTabValue(e.value),
           defaultValue: "upcoming",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_21__.TabsList, {
-            children: tabsData.map(tab => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_21__.TabsTrigger, {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_23__.TabsList, {
+            children: tabsData.map(tab => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_23__.TabsTrigger, {
               value: tab.value,
               className: `zenboards-tab-trigger${tabValue === tab.value ? '--active' : ''}`,
               children: tab.label
@@ -3197,25 +3230,22 @@ const checkboxAnatomy = _zag_js_checkbox__WEBPACK_IMPORTED_MODULE_0__.anatomy.ex
 
 /***/ }),
 
-/***/ "./node_modules/@ark-ui/react/dist/components/collection.js":
-/*!******************************************************************!*\
-  !*** ./node_modules/@ark-ui/react/dist/components/collection.js ***!
-  \******************************************************************/
+/***/ "./node_modules/@ark-ui/react/dist/components/collection/list-collection.js":
+/*!**********************************************************************************!*\
+  !*** ./node_modules/@ark-ui/react/dist/components/collection/list-collection.js ***!
+  \**********************************************************************************/
 /***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   createFileTreeCollection: () => (/* binding */ createFileTreeCollection),
-/* harmony export */   createListCollection: () => (/* binding */ createListCollection),
-/* harmony export */   createTreeCollection: () => (/* binding */ createTreeCollection)
+/* harmony export */   createListCollection: () => (/* binding */ createListCollection)
 /* harmony export */ });
 /* harmony import */ var _zag_js_collection__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @zag-js/collection */ "./node_modules/@zag-js/collection/dist/index.mjs");
+'use client';
 
 
 const createListCollection = (options) => new _zag_js_collection__WEBPACK_IMPORTED_MODULE_0__.ListCollection(options);
-const createTreeCollection = (options) => new _zag_js_collection__WEBPACK_IMPORTED_MODULE_0__.TreeCollection(options);
-const createFileTreeCollection = (paths) => (0,_zag_js_collection__WEBPACK_IMPORTED_MODULE_0__.filePathToTree)(paths);
 
 
 
@@ -4083,9 +4113,10 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   useField: () => (/* binding */ useField)
 /* harmony export */ });
-/* harmony import */ var _zag_js_dom_query__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @zag-js/dom-query */ "./node_modules/@zag-js/dom-query/dist/index.mjs");
+/* harmony import */ var _zag_js_dom_query__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @zag-js/dom-query */ "./node_modules/@zag-js/dom-query/dist/index.mjs");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
-/* harmony import */ var _utils_use_safe_layout_effect_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../utils/use-safe-layout-effect.js */ "./node_modules/@ark-ui/react/dist/utils/use-safe-layout-effect.js");
+/* harmony import */ var _providers_environment_use_environment_context_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../providers/environment/use-environment-context.js */ "./node_modules/@ark-ui/react/dist/providers/environment/use-environment-context.js");
+/* harmony import */ var _utils_use_safe_layout_effect_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../utils/use-safe-layout-effect.js */ "./node_modules/@ark-ui/react/dist/utils/use-safe-layout-effect.js");
 /* harmony import */ var _fieldset_use_fieldset_context_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../fieldset/use-fieldset-context.js */ "./node_modules/@ark-ui/react/dist/components/fieldset/use-fieldset-context.js");
 /* harmony import */ var _field_anatomy_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./field.anatomy.js */ "./node_modules/@ark-ui/react/dist/components/field/field.anatomy.js");
 'use client';
@@ -4095,8 +4126,10 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
+
 const useField = (props = {}) => {
   const fieldset = (0,_fieldset_use_fieldset_context_js__WEBPACK_IMPORTED_MODULE_1__.useFieldsetContext)();
+  const env = (0,_providers_environment_use_environment_context_js__WEBPACK_IMPORTED_MODULE_2__.useEnvironmentContext)();
   const { ids, disabled = Boolean(fieldset?.disabled), invalid = false, readOnly = false, required = false } = props;
   const [hasErrorText, setHasErrorText] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
   const [hasHelperText, setHasHelperText] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
@@ -4106,20 +4139,20 @@ const useField = (props = {}) => {
   const errorTextId = ids?.errorText ?? `field::${id}::error-text`;
   const helperTextId = ids?.helperText ?? `field::${id}::helper-text`;
   const labelId = ids?.label ?? `field::${id}::label`;
-  (0,_utils_use_safe_layout_effect_js__WEBPACK_IMPORTED_MODULE_2__.useSafeLayoutEffect)(() => {
+  (0,_utils_use_safe_layout_effect_js__WEBPACK_IMPORTED_MODULE_3__.useSafeLayoutEffect)(() => {
     const rootNode = rootRef.current;
     if (!rootNode) return;
-    const win = (0,_zag_js_dom_query__WEBPACK_IMPORTED_MODULE_3__.getWindow)(rootNode);
-    const doc = win.document;
     const checkTextElements = () => {
-      setHasErrorText(!!doc.getElementById(errorTextId));
-      setHasHelperText(!!doc.getElementById(helperTextId));
+      const docOrShadowRoot = env.getRootNode();
+      setHasErrorText(!!docOrShadowRoot.getElementById(errorTextId));
+      setHasHelperText(!!docOrShadowRoot.getElementById(helperTextId));
     };
     checkTextElements();
+    const win = env.getWindow();
     const observer = new win.MutationObserver(checkTextElements);
     observer.observe(rootNode, { childList: true, subtree: true });
     return () => observer.disconnect();
-  }, [errorTextId, helperTextId]);
+  }, [env, errorTextId, helperTextId]);
   const labelIds = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => {
     const ids2 = [];
     if (hasErrorText && invalid) ids2.push(errorTextId);
@@ -4132,9 +4165,9 @@ const useField = (props = {}) => {
       id: rootId,
       ref: rootRef,
       role: "group",
-      "data-disabled": (0,_zag_js_dom_query__WEBPACK_IMPORTED_MODULE_3__.dataAttr)(disabled),
-      "data-invalid": (0,_zag_js_dom_query__WEBPACK_IMPORTED_MODULE_3__.dataAttr)(invalid),
-      "data-readonly": (0,_zag_js_dom_query__WEBPACK_IMPORTED_MODULE_3__.dataAttr)(readOnly)
+      "data-disabled": (0,_zag_js_dom_query__WEBPACK_IMPORTED_MODULE_5__.dataAttr)(disabled),
+      "data-invalid": (0,_zag_js_dom_query__WEBPACK_IMPORTED_MODULE_5__.dataAttr)(invalid),
+      "data-readonly": (0,_zag_js_dom_query__WEBPACK_IMPORTED_MODULE_5__.dataAttr)(readOnly)
     }),
     [disabled, invalid, readOnly, rootId]
   );
@@ -4142,9 +4175,9 @@ const useField = (props = {}) => {
     () => () => ({
       ..._field_anatomy_js__WEBPACK_IMPORTED_MODULE_4__.parts.label.attrs,
       id: labelId,
-      "data-disabled": (0,_zag_js_dom_query__WEBPACK_IMPORTED_MODULE_3__.dataAttr)(disabled),
-      "data-invalid": (0,_zag_js_dom_query__WEBPACK_IMPORTED_MODULE_3__.dataAttr)(invalid),
-      "data-readonly": (0,_zag_js_dom_query__WEBPACK_IMPORTED_MODULE_3__.dataAttr)(readOnly),
+      "data-disabled": (0,_zag_js_dom_query__WEBPACK_IMPORTED_MODULE_5__.dataAttr)(disabled),
+      "data-invalid": (0,_zag_js_dom_query__WEBPACK_IMPORTED_MODULE_5__.dataAttr)(invalid),
+      "data-readonly": (0,_zag_js_dom_query__WEBPACK_IMPORTED_MODULE_5__.dataAttr)(readOnly),
       htmlFor: id
     }),
     [disabled, invalid, readOnly, id, labelId]
@@ -4152,10 +4185,10 @@ const useField = (props = {}) => {
   const getControlProps = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(
     () => () => ({
       "aria-describedby": labelIds,
-      "aria-invalid": (0,_zag_js_dom_query__WEBPACK_IMPORTED_MODULE_3__.ariaAttr)(invalid),
-      "data-invalid": (0,_zag_js_dom_query__WEBPACK_IMPORTED_MODULE_3__.dataAttr)(invalid),
-      "data-required": (0,_zag_js_dom_query__WEBPACK_IMPORTED_MODULE_3__.dataAttr)(required),
-      "data-readonly": (0,_zag_js_dom_query__WEBPACK_IMPORTED_MODULE_3__.dataAttr)(readOnly),
+      "aria-invalid": (0,_zag_js_dom_query__WEBPACK_IMPORTED_MODULE_5__.ariaAttr)(invalid),
+      "data-invalid": (0,_zag_js_dom_query__WEBPACK_IMPORTED_MODULE_5__.dataAttr)(invalid),
+      "data-required": (0,_zag_js_dom_query__WEBPACK_IMPORTED_MODULE_5__.dataAttr)(required),
+      "data-readonly": (0,_zag_js_dom_query__WEBPACK_IMPORTED_MODULE_5__.dataAttr)(readOnly),
       id,
       required,
       disabled,
@@ -4188,7 +4221,7 @@ const useField = (props = {}) => {
     () => () => ({
       id: helperTextId,
       ..._field_anatomy_js__WEBPACK_IMPORTED_MODULE_4__.parts.helperText.attrs,
-      "data-disabled": (0,_zag_js_dom_query__WEBPACK_IMPORTED_MODULE_3__.dataAttr)(disabled)
+      "data-disabled": (0,_zag_js_dom_query__WEBPACK_IMPORTED_MODULE_5__.dataAttr)(disabled)
     }),
     [disabled, helperTextId]
   );
@@ -4406,7 +4439,7 @@ const MenuCheckboxItem = (0,react__WEBPACK_IMPORTED_MODULE_1__.forwardRef)((prop
   const menu = (0,_use_menu_context_js__WEBPACK_IMPORTED_MODULE_3__.useMenuContext)();
   const mergedProps = (0,_zag_js_react__WEBPACK_IMPORTED_MODULE_4__.mergeProps)(menu.getOptionItemProps(optionItemProps), localProps);
   const optionItemState = menu.getOptionItemState(optionItemProps);
-  return /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_use_menu_option_item_props_context_js__WEBPACK_IMPORTED_MODULE_5__.MenuOptionItemPropsProvider, { value: optionItemProps, children: /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_use_menu_item_context_js__WEBPACK_IMPORTED_MODULE_6__.MenuItemProvider, { value: optionItemState, children: /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_factory_js__WEBPACK_IMPORTED_MODULE_7__.ark.div, { ...mergedProps, ref }) }) });
+  return /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_use_menu_option_item_props_context_js__WEBPACK_IMPORTED_MODULE_5__.MenuItemPropsProvider, { value: optionItemProps, children: /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_use_menu_item_context_js__WEBPACK_IMPORTED_MODULE_6__.MenuItemProvider, { value: optionItemState, children: /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_factory_js__WEBPACK_IMPORTED_MODULE_7__.ark.div, { ...mergedProps, ref }) }) });
 });
 MenuCheckboxItem.displayName = "MenuCheckboxItem";
 
@@ -4679,8 +4712,8 @@ __webpack_require__.r(__webpack_exports__);
 
 const MenuItemIndicator = (0,react__WEBPACK_IMPORTED_MODULE_1__.forwardRef)((props, ref) => {
   const menu = (0,_use_menu_context_js__WEBPACK_IMPORTED_MODULE_2__.useMenuContext)();
-  const optionItemProps = (0,_use_menu_option_item_props_context_js__WEBPACK_IMPORTED_MODULE_3__.useMenuOptionItemPropsContext)();
-  const mergedProps = (0,_zag_js_react__WEBPACK_IMPORTED_MODULE_4__.mergeProps)(menu.getItemIndicatorProps(optionItemProps), props);
+  const itemProps = (0,_use_menu_option_item_props_context_js__WEBPACK_IMPORTED_MODULE_3__.useMenuItemPropsContext)();
+  const mergedProps = (0,_zag_js_react__WEBPACK_IMPORTED_MODULE_4__.mergeProps)(menu.getItemIndicatorProps(itemProps), props);
   return /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_factory_js__WEBPACK_IMPORTED_MODULE_5__.ark.div, { ...mergedProps, ref });
 });
 MenuItemIndicator.displayName = "MenuItemIndicator";
@@ -4717,8 +4750,8 @@ __webpack_require__.r(__webpack_exports__);
 
 const MenuItemText = (0,react__WEBPACK_IMPORTED_MODULE_1__.forwardRef)((props, ref) => {
   const menu = (0,_use_menu_context_js__WEBPACK_IMPORTED_MODULE_2__.useMenuContext)();
-  const optionItemProps = (0,_use_menu_option_item_props_context_js__WEBPACK_IMPORTED_MODULE_3__.useMenuOptionItemPropsContext)();
-  const mergedProps = (0,_zag_js_react__WEBPACK_IMPORTED_MODULE_4__.mergeProps)(menu.getItemTextProps(optionItemProps), props);
+  const itemProps = (0,_use_menu_option_item_props_context_js__WEBPACK_IMPORTED_MODULE_3__.useMenuItemPropsContext)();
+  const mergedProps = (0,_zag_js_react__WEBPACK_IMPORTED_MODULE_4__.mergeProps)(menu.getItemTextProps(itemProps), props);
   return /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_factory_js__WEBPACK_IMPORTED_MODULE_5__.ark.div, { ...mergedProps, ref });
 });
 MenuItemText.displayName = "MenuItemText";
@@ -4743,10 +4776,12 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _zag_js_react__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @zag-js/react */ "./node_modules/@zag-js/core/dist/index.mjs");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var _utils_create_split_props_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../utils/create-split-props.js */ "./node_modules/@ark-ui/react/dist/utils/create-split-props.js");
-/* harmony import */ var _factory_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../factory.js */ "./node_modules/@ark-ui/react/dist/components/factory.js");
+/* harmony import */ var _factory_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../factory.js */ "./node_modules/@ark-ui/react/dist/components/factory.js");
 /* harmony import */ var _use_menu_context_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./use-menu-context.js */ "./node_modules/@ark-ui/react/dist/components/menu/use-menu-context.js");
-/* harmony import */ var _use_menu_item_context_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./use-menu-item-context.js */ "./node_modules/@ark-ui/react/dist/components/menu/use-menu-item-context.js");
+/* harmony import */ var _use_menu_item_context_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./use-menu-item-context.js */ "./node_modules/@ark-ui/react/dist/components/menu/use-menu-item-context.js");
+/* harmony import */ var _use_menu_option_item_props_context_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./use-menu-option-item-props-context.js */ "./node_modules/@ark-ui/react/dist/components/menu/use-menu-option-item-props-context.js");
 'use client';
+
 
 
 
@@ -4769,7 +4804,7 @@ const MenuItem = (0,react__WEBPACK_IMPORTED_MODULE_1__.forwardRef)((props, ref) 
   (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(() => {
     return menu.addItemListener({ id: itemState.id, onSelect: itemProps.onSelect });
   }, [itemState.id, itemProps.onSelect]);
-  return /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_use_menu_item_context_js__WEBPACK_IMPORTED_MODULE_5__.MenuItemProvider, { value: itemState, children: /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_factory_js__WEBPACK_IMPORTED_MODULE_6__.ark.div, { ...mergedProps, ref }) });
+  return /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_use_menu_option_item_props_context_js__WEBPACK_IMPORTED_MODULE_5__.MenuItemPropsProvider, { value: itemProps, children: /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_use_menu_item_context_js__WEBPACK_IMPORTED_MODULE_6__.MenuItemProvider, { value: itemState, children: /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_factory_js__WEBPACK_IMPORTED_MODULE_7__.ark.div, { ...mergedProps, ref }) }) });
 });
 MenuItem.displayName = "MenuItem";
 
@@ -4913,7 +4948,7 @@ const MenuRadioItem = (0,react__WEBPACK_IMPORTED_MODULE_1__.forwardRef)((props, 
   };
   const mergedProps = (0,_zag_js_react__WEBPACK_IMPORTED_MODULE_5__.mergeProps)(menu.getOptionItemProps(optionItemProps), localProps);
   const optionItemState = menu.getOptionItemState(optionItemProps);
-  return /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_use_menu_option_item_props_context_js__WEBPACK_IMPORTED_MODULE_6__.MenuOptionItemPropsProvider, { value: optionItemProps, children: /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_use_menu_item_context_js__WEBPACK_IMPORTED_MODULE_7__.MenuItemProvider, { value: optionItemState, children: /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_factory_js__WEBPACK_IMPORTED_MODULE_8__.ark.div, { ...mergedProps, ref }) }) });
+  return /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_use_menu_option_item_props_context_js__WEBPACK_IMPORTED_MODULE_6__.MenuItemPropsProvider, { value: optionItemProps, children: /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_use_menu_item_context_js__WEBPACK_IMPORTED_MODULE_7__.MenuItemProvider, { value: optionItemState, children: /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_factory_js__WEBPACK_IMPORTED_MODULE_8__.ark.div, { ...mergedProps, ref }) }) });
 });
 MenuRadioItem.displayName = "MenuRadioItem";
 
@@ -5290,17 +5325,17 @@ const [MenuMachineProvider, useMenuMachineContext] = (0,_utils_create_context_js
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   MenuOptionItemPropsProvider: () => (/* binding */ MenuOptionItemPropsProvider),
-/* harmony export */   useMenuOptionItemPropsContext: () => (/* binding */ useMenuOptionItemPropsContext)
+/* harmony export */   MenuItemPropsProvider: () => (/* binding */ MenuItemPropsProvider),
+/* harmony export */   useMenuItemPropsContext: () => (/* binding */ useMenuItemPropsContext)
 /* harmony export */ });
 /* harmony import */ var _utils_create_context_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../utils/create-context.js */ "./node_modules/@ark-ui/react/dist/utils/create-context.js");
 'use client';
 
 
-const [MenuOptionItemPropsProvider, useMenuOptionItemPropsContext] = (0,_utils_create_context_js__WEBPACK_IMPORTED_MODULE_0__.createContext)({
-  name: "MenuOptionItemPropsContext",
-  hookName: "useMenuOptionItemPropsContext",
-  providerName: "<MenuOptionItemPropsProvider />"
+const [MenuItemPropsProvider, useMenuItemPropsContext] = (0,_utils_create_context_js__WEBPACK_IMPORTED_MODULE_0__.createContext)({
+  name: "MenuItemPropsContext",
+  hookName: "useMenuItemPropsContext",
+  providerName: "<MenuItemPropsProvider />"
 });
 
 
@@ -6722,6 +6757,7 @@ const SelectImpl = (props, ref) => {
     "onInteractOutside",
     "onOpenChange",
     "onPointerDownOutside",
+    "onSelect",
     "onValueChange",
     "open",
     "positioning",
@@ -8171,12 +8207,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var _merge_props_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../merge-props.js */ "./node_modules/@chakra-ui/react/dist/esm/merge-props.js");
-/* harmony import */ var _utils_cx_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../utils/cx.js */ "./node_modules/@chakra-ui/react/dist/esm/utils/cx.js");
+/* harmony import */ var _utils_attr_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../utils/attr.js */ "./node_modules/@chakra-ui/react/dist/esm/utils/attr.js");
+/* harmony import */ var _utils_cx_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../utils/cx.js */ "./node_modules/@chakra-ui/react/dist/esm/utils/cx.js");
 /* harmony import */ var _styled_system_create_recipe_context_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../styled-system/create-recipe-context.js */ "./node_modules/@chakra-ui/react/dist/esm/styled-system/create-recipe-context.js");
 /* harmony import */ var _styled_system_factory_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../styled-system/factory.js */ "./node_modules/@chakra-ui/react/dist/esm/styled-system/factory.js");
-/* harmony import */ var _loader_loader_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../loader/loader.js */ "./node_modules/@chakra-ui/react/dist/esm/components/loader/loader.js");
+/* harmony import */ var _loader_loader_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../loader/loader.js */ "./node_modules/@chakra-ui/react/dist/esm/components/loader/loader.js");
 
 "use client";
+
 
 
 
@@ -8210,11 +8248,12 @@ const Button = (0,react__WEBPACK_IMPORTED_MODULE_1__.forwardRef)(
         type: "button",
         ref,
         ...rest,
+        "data-loading": (0,_utils_attr_js__WEBPACK_IMPORTED_MODULE_5__.dataAttr)(loading),
         disabled: loading || rest.disabled,
-        className: (0,_utils_cx_js__WEBPACK_IMPORTED_MODULE_5__.cx)(result.className, props.className),
+        className: (0,_utils_cx_js__WEBPACK_IMPORTED_MODULE_6__.cx)(result.className, props.className),
         css: [result.styles, props.css],
         children: !props.asChild && loading ? /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(
-          _loader_loader_js__WEBPACK_IMPORTED_MODULE_6__.Loader,
+          _loader_loader_js__WEBPACK_IMPORTED_MODULE_7__.Loader,
           {
             spinner,
             text: loadingText,
@@ -8612,6 +8651,129 @@ const Flex = (0,react__WEBPACK_IMPORTED_MODULE_1__.forwardRef)(
           flexShrink: shrink,
           ...props.css
         }
+      }
+    );
+  }
+);
+
+
+
+
+/***/ }),
+
+/***/ "./node_modules/@chakra-ui/react/dist/esm/components/grid/grid-item.js":
+/*!*****************************************************************************!*\
+  !*** ./node_modules/@chakra-ui/react/dist/esm/components/grid/grid-item.js ***!
+  \*****************************************************************************/
+/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   GridItem: () => (/* binding */ GridItem)
+/* harmony export */ });
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var _utils_compact_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../utils/compact.js */ "./node_modules/@chakra-ui/react/dist/esm/utils/compact.js");
+/* harmony import */ var _utils_walk_object_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../utils/walk-object.js */ "./node_modules/@chakra-ui/react/dist/esm/utils/walk-object.js");
+/* harmony import */ var _styled_system_factory_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../styled-system/factory.js */ "./node_modules/@chakra-ui/react/dist/esm/styled-system/factory.js");
+
+"use client";
+
+
+
+
+
+
+function spanFn(span) {
+  return (0,_utils_walk_object_js__WEBPACK_IMPORTED_MODULE_2__.mapObject)(
+    span,
+    (value) => value === "auto" ? "auto" : `span ${value}/span ${value}`
+  );
+}
+const GridItem = (0,react__WEBPACK_IMPORTED_MODULE_1__.forwardRef)(
+  function GridItem2(props, ref) {
+    const {
+      area,
+      colSpan,
+      colStart,
+      colEnd,
+      rowEnd,
+      rowSpan,
+      rowStart,
+      ...rest
+    } = props;
+    const styles = (0,_utils_compact_js__WEBPACK_IMPORTED_MODULE_3__.compact)({
+      gridArea: area,
+      gridColumn: spanFn(colSpan),
+      gridRow: spanFn(rowSpan),
+      gridColumnStart: colStart,
+      gridColumnEnd: colEnd,
+      gridRowStart: rowStart,
+      gridRowEnd: rowEnd
+    });
+    return /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_styled_system_factory_js__WEBPACK_IMPORTED_MODULE_4__.chakra.div, { ref, css: styles, ...rest });
+  }
+);
+
+
+
+
+/***/ }),
+
+/***/ "./node_modules/@chakra-ui/react/dist/esm/components/grid/grid.js":
+/*!************************************************************************!*\
+  !*** ./node_modules/@chakra-ui/react/dist/esm/components/grid/grid.js ***!
+  \************************************************************************/
+/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   Grid: () => (/* binding */ Grid)
+/* harmony export */ });
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var _styled_system_factory_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../styled-system/factory.js */ "./node_modules/@chakra-ui/react/dist/esm/styled-system/factory.js");
+
+"use client";
+
+
+
+
+const Grid = (0,react__WEBPACK_IMPORTED_MODULE_1__.forwardRef)(
+  function Grid2(props, ref) {
+    const {
+      templateAreas,
+      column,
+      row,
+      autoFlow,
+      autoRows,
+      templateRows,
+      autoColumns,
+      templateColumns,
+      inline,
+      ...rest
+    } = props;
+    return /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(
+      _styled_system_factory_js__WEBPACK_IMPORTED_MODULE_2__.chakra.div,
+      {
+        ...rest,
+        ref,
+        css: [
+          {
+            display: inline ? "inline-grid" : "grid",
+            gridTemplateAreas: templateAreas,
+            gridAutoColumns: autoColumns,
+            gridColumn: column,
+            gridRow: row,
+            gridAutoFlow: autoFlow,
+            gridAutoRows: autoRows,
+            gridTemplateRows: templateRows,
+            gridTemplateColumns: templateColumns
+          },
+          props.css
+        ]
       }
     );
   }
@@ -9374,7 +9536,7 @@ const Loader = react__WEBPACK_IMPORTED_MODULE_1__.forwardRef(
     if (spinner) {
       return /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_box_span_js__WEBPACK_IMPORTED_MODULE_3__.Span, { ref, display: "contents", ...rest, children: [
         /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_center_absolute_center_js__WEBPACK_IMPORTED_MODULE_4__.AbsoluteCenter, { display: "inline-flex", children: spinner }),
-        /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_box_span_js__WEBPACK_IMPORTED_MODULE_3__.Span, { opacity: 0, children })
+        /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_box_span_js__WEBPACK_IMPORTED_MODULE_3__.Span, { visibility: "hidden", display: "contents", children })
       ] });
     }
     return /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_box_span_js__WEBPACK_IMPORTED_MODULE_3__.Span, { ref, display: "contents", ...rest, children });
@@ -11538,7 +11700,10 @@ function getPermutations(values) {
   });
   return result;
 }
-function build({ min, max }) {
+function build({
+  min,
+  max
+}) {
   if (min == null && max == null) return "";
   return [
     "@media screen",
@@ -14847,37 +15012,167 @@ const globalCss = (0,_styled_system_config_js__WEBPACK_IMPORTED_MODULE_0__.defin
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   defaultThemeConfig: () => (/* binding */ defaultThemeConfig)
+/* harmony export */   accordionSlotRecipe: () => (/* reexport safe */ _recipes_accordion_js__WEBPACK_IMPORTED_MODULE_19__.accordionSlotRecipe),
+/* harmony export */   actionBarSlotRecipe: () => (/* reexport safe */ _recipes_action_bar_js__WEBPACK_IMPORTED_MODULE_20__.actionBarSlotRecipe),
+/* harmony export */   alertSlotRecipe: () => (/* reexport safe */ _recipes_alert_js__WEBPACK_IMPORTED_MODULE_21__.alertSlotRecipe),
+/* harmony export */   avatarSlotRecipe: () => (/* reexport safe */ _recipes_avatar_js__WEBPACK_IMPORTED_MODULE_22__.avatarSlotRecipe),
+/* harmony export */   badgeRecipe: () => (/* reexport safe */ _recipes_badge_js__WEBPACK_IMPORTED_MODULE_0__.badgeRecipe),
+/* harmony export */   blockquoteSlotRecipe: () => (/* reexport safe */ _recipes_blockquote_js__WEBPACK_IMPORTED_MODULE_23__.blockquoteSlotRecipe),
+/* harmony export */   breadcrumbSlotRecipe: () => (/* reexport safe */ _recipes_breadcrumb_js__WEBPACK_IMPORTED_MODULE_24__.breadcrumbSlotRecipe),
+/* harmony export */   buttonRecipe: () => (/* reexport safe */ _recipes_button_js__WEBPACK_IMPORTED_MODULE_1__.buttonRecipe),
+/* harmony export */   cardSlotRecipe: () => (/* reexport safe */ _recipes_card_js__WEBPACK_IMPORTED_MODULE_25__.cardSlotRecipe),
+/* harmony export */   checkboxCardSlotRecipe: () => (/* reexport safe */ _recipes_checkbox_card_js__WEBPACK_IMPORTED_MODULE_27__.checkboxCardSlotRecipe),
+/* harmony export */   checkboxSlotRecipe: () => (/* reexport safe */ _recipes_checkbox_js__WEBPACK_IMPORTED_MODULE_26__.checkboxSlotRecipe),
+/* harmony export */   checkmarkRecipe: () => (/* reexport safe */ _recipes_checkmark_js__WEBPACK_IMPORTED_MODULE_2__.checkmarkRecipe),
+/* harmony export */   codeRecipe: () => (/* reexport safe */ _recipes_code_js__WEBPACK_IMPORTED_MODULE_3__.codeRecipe),
+/* harmony export */   collapsibleSlotRecipe: () => (/* reexport safe */ _recipes_collapsible_js__WEBPACK_IMPORTED_MODULE_28__.collapsibleSlotRecipe),
+/* harmony export */   colorPickerSlotRecipe: () => (/* reexport safe */ _recipes_color_picker_js__WEBPACK_IMPORTED_MODULE_29__.colorPickerSlotRecipe),
+/* harmony export */   colorSwatchRecipe: () => (/* reexport safe */ _recipes_color_swatch_js__WEBPACK_IMPORTED_MODULE_4__.colorSwatchRecipe),
+/* harmony export */   comboboxSlotRecipe: () => (/* reexport safe */ _recipes_combobox_js__WEBPACK_IMPORTED_MODULE_30__.comboboxSlotRecipe),
+/* harmony export */   containerRecipe: () => (/* reexport safe */ _recipes_container_js__WEBPACK_IMPORTED_MODULE_5__.containerRecipe),
+/* harmony export */   dataListSlotRecipe: () => (/* reexport safe */ _recipes_data_list_js__WEBPACK_IMPORTED_MODULE_31__.dataListSlotRecipe),
+/* harmony export */   defaultThemeConfig: () => (/* binding */ defaultThemeConfig),
+/* harmony export */   dialogSlotRecipe: () => (/* reexport safe */ _recipes_dialog_js__WEBPACK_IMPORTED_MODULE_32__.dialogSlotRecipe),
+/* harmony export */   drawerSlotRecipe: () => (/* reexport safe */ _recipes_drawer_js__WEBPACK_IMPORTED_MODULE_33__.drawerSlotRecipe),
+/* harmony export */   editableSlotRecipe: () => (/* reexport safe */ _recipes_editable_js__WEBPACK_IMPORTED_MODULE_34__.editableSlotRecipe),
+/* harmony export */   emptyStateSlotRecipe: () => (/* reexport safe */ _recipes_empty_state_js__WEBPACK_IMPORTED_MODULE_35__.emptyStateSlotRecipe),
+/* harmony export */   fieldSlotRecipe: () => (/* reexport safe */ _recipes_field_js__WEBPACK_IMPORTED_MODULE_36__.fieldSlotRecipe),
+/* harmony export */   fieldsetSlotRecipe: () => (/* reexport safe */ _recipes_fieldset_js__WEBPACK_IMPORTED_MODULE_37__.fieldsetSlotRecipe),
+/* harmony export */   fileUploadSlotRecipe: () => (/* reexport safe */ _recipes_file_upload_js__WEBPACK_IMPORTED_MODULE_38__.fileUploadSlotRecipe),
+/* harmony export */   headingRecipe: () => (/* reexport safe */ _recipes_heading_js__WEBPACK_IMPORTED_MODULE_6__.headingRecipe),
+/* harmony export */   hoverCardSlotRecipe: () => (/* reexport safe */ _recipes_hover_card_js__WEBPACK_IMPORTED_MODULE_39__.hoverCardSlotRecipe),
+/* harmony export */   iconRecipe: () => (/* reexport safe */ _recipes_icon_js__WEBPACK_IMPORTED_MODULE_7__.iconRecipe),
+/* harmony export */   inputAddonRecipe: () => (/* reexport safe */ _recipes_input_addon_js__WEBPACK_IMPORTED_MODULE_9__.inputAddonRecipe),
+/* harmony export */   inputRecipe: () => (/* reexport safe */ _recipes_input_js__WEBPACK_IMPORTED_MODULE_8__.inputRecipe),
+/* harmony export */   kbdRecipe: () => (/* reexport safe */ _recipes_kbd_js__WEBPACK_IMPORTED_MODULE_10__.kbdRecipe),
+/* harmony export */   linkRecipe: () => (/* reexport safe */ _recipes_link_js__WEBPACK_IMPORTED_MODULE_11__.linkRecipe),
+/* harmony export */   listSlotRecipe: () => (/* reexport safe */ _recipes_list_js__WEBPACK_IMPORTED_MODULE_40__.listSlotRecipe),
+/* harmony export */   markRecipe: () => (/* reexport safe */ _recipes_mark_js__WEBPACK_IMPORTED_MODULE_12__.markRecipe),
+/* harmony export */   menuSlotRecipe: () => (/* reexport safe */ _recipes_menu_js__WEBPACK_IMPORTED_MODULE_41__.menuSlotRecipe),
+/* harmony export */   nativeSelectSlotRecipe: () => (/* reexport safe */ _recipes_native_select_js__WEBPACK_IMPORTED_MODULE_42__.nativeSelectSlotRecipe),
+/* harmony export */   numberInputSlotRecipe: () => (/* reexport safe */ _recipes_number_input_js__WEBPACK_IMPORTED_MODULE_43__.numberInputSlotRecipe),
+/* harmony export */   pinInputSlotRecipe: () => (/* reexport safe */ _recipes_pin_input_js__WEBPACK_IMPORTED_MODULE_44__.pinInputSlotRecipe),
+/* harmony export */   popoverSlotRecipe: () => (/* reexport safe */ _recipes_popover_js__WEBPACK_IMPORTED_MODULE_45__.popoverSlotRecipe),
+/* harmony export */   progressCircleSlotRecipe: () => (/* reexport safe */ _recipes_progress_circle_js__WEBPACK_IMPORTED_MODULE_47__.progressCircleSlotRecipe),
+/* harmony export */   progressSlotRecipe: () => (/* reexport safe */ _recipes_progress_js__WEBPACK_IMPORTED_MODULE_46__.progressSlotRecipe),
+/* harmony export */   qrCodeSlotRecipe: () => (/* reexport safe */ _recipes_qr_code_js__WEBPACK_IMPORTED_MODULE_48__.qrCodeSlotRecipe),
+/* harmony export */   radioCardSlotRecipe: () => (/* reexport safe */ _recipes_radio_card_js__WEBPACK_IMPORTED_MODULE_49__.radioCardSlotRecipe),
+/* harmony export */   radioGroupSlotRecipe: () => (/* reexport safe */ _recipes_radio_group_js__WEBPACK_IMPORTED_MODULE_50__.radioGroupSlotRecipe),
+/* harmony export */   radiomarkRecipe: () => (/* reexport safe */ _recipes_radiomark_js__WEBPACK_IMPORTED_MODULE_13__.radiomarkRecipe),
+/* harmony export */   ratingGroupSlotRecipe: () => (/* reexport safe */ _recipes_rating_group_js__WEBPACK_IMPORTED_MODULE_51__.ratingGroupSlotRecipe),
+/* harmony export */   segmentGroupSlotRecipe: () => (/* reexport safe */ _recipes_segment_group_js__WEBPACK_IMPORTED_MODULE_52__.segmentGroupSlotRecipe),
+/* harmony export */   selectSlotRecipe: () => (/* reexport safe */ _recipes_select_js__WEBPACK_IMPORTED_MODULE_53__.selectSlotRecipe),
+/* harmony export */   separatorRecipe: () => (/* reexport safe */ _recipes_separator_js__WEBPACK_IMPORTED_MODULE_14__.separatorRecipe),
+/* harmony export */   skeletonRecipe: () => (/* reexport safe */ _recipes_skeleton_js__WEBPACK_IMPORTED_MODULE_15__.skeletonRecipe),
+/* harmony export */   skipNavLinkRecipe: () => (/* reexport safe */ _recipes_skip_nav_link_js__WEBPACK_IMPORTED_MODULE_16__.skipNavLinkRecipe),
+/* harmony export */   sliderSlotRecipe: () => (/* reexport safe */ _recipes_slider_js__WEBPACK_IMPORTED_MODULE_54__.sliderSlotRecipe),
+/* harmony export */   spinnerRecipe: () => (/* reexport safe */ _recipes_spinner_js__WEBPACK_IMPORTED_MODULE_17__.spinnerRecipe),
+/* harmony export */   statSlotRecipe: () => (/* reexport safe */ _recipes_stat_js__WEBPACK_IMPORTED_MODULE_55__.statSlotRecipe),
+/* harmony export */   statusSlotRecipe: () => (/* reexport safe */ _recipes_status_js__WEBPACK_IMPORTED_MODULE_56__.statusSlotRecipe),
+/* harmony export */   stepsSlotRecipe: () => (/* reexport safe */ _recipes_steps_js__WEBPACK_IMPORTED_MODULE_57__.stepsSlotRecipe),
+/* harmony export */   switchSlotRecipe: () => (/* reexport safe */ _recipes_switch_js__WEBPACK_IMPORTED_MODULE_58__.switchSlotRecipe),
+/* harmony export */   tableSlotRecipe: () => (/* reexport safe */ _recipes_table_js__WEBPACK_IMPORTED_MODULE_59__.tableSlotRecipe),
+/* harmony export */   tabsSlotRecipe: () => (/* reexport safe */ _recipes_tabs_js__WEBPACK_IMPORTED_MODULE_60__.tabsSlotRecipe),
+/* harmony export */   tagSlotRecipe: () => (/* reexport safe */ _recipes_tag_js__WEBPACK_IMPORTED_MODULE_61__.tagSlotRecipe),
+/* harmony export */   textareaRecipe: () => (/* reexport safe */ _recipes_textarea_js__WEBPACK_IMPORTED_MODULE_18__.textareaRecipe),
+/* harmony export */   timelineSlotRecipe: () => (/* reexport safe */ _recipes_timeline_js__WEBPACK_IMPORTED_MODULE_62__.timelineSlotRecipe),
+/* harmony export */   toastSlotRecipe: () => (/* reexport safe */ _recipes_toast_js__WEBPACK_IMPORTED_MODULE_63__.toastSlotRecipe),
+/* harmony export */   tooltipSlotRecipe: () => (/* reexport safe */ _recipes_tooltip_js__WEBPACK_IMPORTED_MODULE_64__.tooltipSlotRecipe)
 /* harmony export */ });
-/* harmony import */ var _styled_system_config_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../styled-system/config.js */ "./node_modules/@chakra-ui/react/dist/esm/styled-system/config.js");
-/* harmony import */ var _breakpoints_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./breakpoints.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/breakpoints.js");
-/* harmony import */ var _global_css_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./global-css.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/global-css.js");
-/* harmony import */ var _layer_styles_js__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(/*! ./layer-styles.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/layer-styles.js");
-/* harmony import */ var _motion_styles_js__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(/*! ./motion-styles.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/motion-styles.js");
-/* harmony import */ var _recipes_js__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(/*! ./recipes.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/recipes.js");
-/* harmony import */ var _semantic_tokens_colors_js__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! ./semantic-tokens/colors.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/semantic-tokens/colors.js");
-/* harmony import */ var _semantic_tokens_radii_js__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! ./semantic-tokens/radii.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/semantic-tokens/radii.js");
-/* harmony import */ var _semantic_tokens_shadows_js__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! ./semantic-tokens/shadows.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/semantic-tokens/shadows.js");
-/* harmony import */ var _slot_recipes_js__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(/*! ./slot-recipes.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/slot-recipes.js");
-/* harmony import */ var _text_styles_js__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(/*! ./text-styles.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/text-styles.js");
-/* harmony import */ var _tokens_animations_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./tokens/animations.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/tokens/animations.js");
-/* harmony import */ var _tokens_aspect_ratios_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./tokens/aspect-ratios.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/tokens/aspect-ratios.js");
-/* harmony import */ var _tokens_blurs_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./tokens/blurs.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/tokens/blurs.js");
-/* harmony import */ var _tokens_borders_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./tokens/borders.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/tokens/borders.js");
-/* harmony import */ var _tokens_colors_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./tokens/colors.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/tokens/colors.js");
-/* harmony import */ var _tokens_cursor_js__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ./tokens/cursor.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/tokens/cursor.js");
-/* harmony import */ var _tokens_durations_js__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./tokens/durations.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/tokens/durations.js");
-/* harmony import */ var _tokens_easings_js__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./tokens/easings.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/tokens/easings.js");
-/* harmony import */ var _tokens_font_sizes_js__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./tokens/font-sizes.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/tokens/font-sizes.js");
-/* harmony import */ var _tokens_font_weights_js__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./tokens/font-weights.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/tokens/font-weights.js");
-/* harmony import */ var _tokens_fonts_js__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./tokens/fonts.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/tokens/fonts.js");
-/* harmony import */ var _tokens_keyframes_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./tokens/keyframes.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/tokens/keyframes.js");
-/* harmony import */ var _tokens_letter_spacing_js__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ./tokens/letter-spacing.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/tokens/letter-spacing.js");
-/* harmony import */ var _tokens_line_heights_js__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ./tokens/line-heights.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/tokens/line-heights.js");
-/* harmony import */ var _tokens_radius_js__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ./tokens/radius.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/tokens/radius.js");
-/* harmony import */ var _tokens_sizes_js__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ./tokens/sizes.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/tokens/sizes.js");
-/* harmony import */ var _tokens_spacing_js__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ./tokens/spacing.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/tokens/spacing.js");
-/* harmony import */ var _tokens_z_indices_js__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ./tokens/z-indices.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/tokens/z-indices.js");
+/* harmony import */ var _styled_system_config_js__WEBPACK_IMPORTED_MODULE_65__ = __webpack_require__(/*! ../styled-system/config.js */ "./node_modules/@chakra-ui/react/dist/esm/styled-system/config.js");
+/* harmony import */ var _breakpoints_js__WEBPACK_IMPORTED_MODULE_67__ = __webpack_require__(/*! ./breakpoints.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/breakpoints.js");
+/* harmony import */ var _global_css_js__WEBPACK_IMPORTED_MODULE_66__ = __webpack_require__(/*! ./global-css.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/global-css.js");
+/* harmony import */ var _layer_styles_js__WEBPACK_IMPORTED_MODULE_92__ = __webpack_require__(/*! ./layer-styles.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/layer-styles.js");
+/* harmony import */ var _motion_styles_js__WEBPACK_IMPORTED_MODULE_93__ = __webpack_require__(/*! ./motion-styles.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/motion-styles.js");
+/* harmony import */ var _recipes_js__WEBPACK_IMPORTED_MODULE_89__ = __webpack_require__(/*! ./recipes.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/recipes.js");
+/* harmony import */ var _semantic_tokens_colors_js__WEBPACK_IMPORTED_MODULE_86__ = __webpack_require__(/*! ./semantic-tokens/colors.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/semantic-tokens/colors.js");
+/* harmony import */ var _semantic_tokens_radii_js__WEBPACK_IMPORTED_MODULE_88__ = __webpack_require__(/*! ./semantic-tokens/radii.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/semantic-tokens/radii.js");
+/* harmony import */ var _semantic_tokens_shadows_js__WEBPACK_IMPORTED_MODULE_87__ = __webpack_require__(/*! ./semantic-tokens/shadows.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/semantic-tokens/shadows.js");
+/* harmony import */ var _slot_recipes_js__WEBPACK_IMPORTED_MODULE_90__ = __webpack_require__(/*! ./slot-recipes.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/slot-recipes.js");
+/* harmony import */ var _text_styles_js__WEBPACK_IMPORTED_MODULE_91__ = __webpack_require__(/*! ./text-styles.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/text-styles.js");
+/* harmony import */ var _tokens_animations_js__WEBPACK_IMPORTED_MODULE_70__ = __webpack_require__(/*! ./tokens/animations.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/tokens/animations.js");
+/* harmony import */ var _tokens_aspect_ratios_js__WEBPACK_IMPORTED_MODULE_69__ = __webpack_require__(/*! ./tokens/aspect-ratios.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/tokens/aspect-ratios.js");
+/* harmony import */ var _tokens_blurs_js__WEBPACK_IMPORTED_MODULE_71__ = __webpack_require__(/*! ./tokens/blurs.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/tokens/blurs.js");
+/* harmony import */ var _tokens_borders_js__WEBPACK_IMPORTED_MODULE_72__ = __webpack_require__(/*! ./tokens/borders.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/tokens/borders.js");
+/* harmony import */ var _tokens_colors_js__WEBPACK_IMPORTED_MODULE_73__ = __webpack_require__(/*! ./tokens/colors.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/tokens/colors.js");
+/* harmony import */ var _tokens_cursor_js__WEBPACK_IMPORTED_MODULE_85__ = __webpack_require__(/*! ./tokens/cursor.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/tokens/cursor.js");
+/* harmony import */ var _tokens_durations_js__WEBPACK_IMPORTED_MODULE_74__ = __webpack_require__(/*! ./tokens/durations.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/tokens/durations.js");
+/* harmony import */ var _tokens_easings_js__WEBPACK_IMPORTED_MODULE_75__ = __webpack_require__(/*! ./tokens/easings.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/tokens/easings.js");
+/* harmony import */ var _tokens_font_sizes_js__WEBPACK_IMPORTED_MODULE_77__ = __webpack_require__(/*! ./tokens/font-sizes.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/tokens/font-sizes.js");
+/* harmony import */ var _tokens_font_weights_js__WEBPACK_IMPORTED_MODULE_78__ = __webpack_require__(/*! ./tokens/font-weights.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/tokens/font-weights.js");
+/* harmony import */ var _tokens_fonts_js__WEBPACK_IMPORTED_MODULE_76__ = __webpack_require__(/*! ./tokens/fonts.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/tokens/fonts.js");
+/* harmony import */ var _tokens_keyframes_js__WEBPACK_IMPORTED_MODULE_68__ = __webpack_require__(/*! ./tokens/keyframes.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/tokens/keyframes.js");
+/* harmony import */ var _tokens_letter_spacing_js__WEBPACK_IMPORTED_MODULE_79__ = __webpack_require__(/*! ./tokens/letter-spacing.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/tokens/letter-spacing.js");
+/* harmony import */ var _tokens_line_heights_js__WEBPACK_IMPORTED_MODULE_80__ = __webpack_require__(/*! ./tokens/line-heights.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/tokens/line-heights.js");
+/* harmony import */ var _tokens_radius_js__WEBPACK_IMPORTED_MODULE_81__ = __webpack_require__(/*! ./tokens/radius.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/tokens/radius.js");
+/* harmony import */ var _tokens_sizes_js__WEBPACK_IMPORTED_MODULE_83__ = __webpack_require__(/*! ./tokens/sizes.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/tokens/sizes.js");
+/* harmony import */ var _tokens_spacing_js__WEBPACK_IMPORTED_MODULE_82__ = __webpack_require__(/*! ./tokens/spacing.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/tokens/spacing.js");
+/* harmony import */ var _tokens_z_indices_js__WEBPACK_IMPORTED_MODULE_84__ = __webpack_require__(/*! ./tokens/z-indices.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/tokens/z-indices.js");
+/* harmony import */ var _recipes_badge_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./recipes/badge.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/recipes/badge.js");
+/* harmony import */ var _recipes_button_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./recipes/button.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/recipes/button.js");
+/* harmony import */ var _recipes_checkmark_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./recipes/checkmark.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/recipes/checkmark.js");
+/* harmony import */ var _recipes_code_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./recipes/code.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/recipes/code.js");
+/* harmony import */ var _recipes_color_swatch_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./recipes/color-swatch.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/recipes/color-swatch.js");
+/* harmony import */ var _recipes_container_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./recipes/container.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/recipes/container.js");
+/* harmony import */ var _recipes_heading_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./recipes/heading.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/recipes/heading.js");
+/* harmony import */ var _recipes_icon_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./recipes/icon.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/recipes/icon.js");
+/* harmony import */ var _recipes_input_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./recipes/input.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/recipes/input.js");
+/* harmony import */ var _recipes_input_addon_js__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./recipes/input-addon.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/recipes/input-addon.js");
+/* harmony import */ var _recipes_kbd_js__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./recipes/kbd.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/recipes/kbd.js");
+/* harmony import */ var _recipes_link_js__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./recipes/link.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/recipes/link.js");
+/* harmony import */ var _recipes_mark_js__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./recipes/mark.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/recipes/mark.js");
+/* harmony import */ var _recipes_radiomark_js__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./recipes/radiomark.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/recipes/radiomark.js");
+/* harmony import */ var _recipes_separator_js__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ./recipes/separator.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/recipes/separator.js");
+/* harmony import */ var _recipes_skeleton_js__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ./recipes/skeleton.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/recipes/skeleton.js");
+/* harmony import */ var _recipes_skip_nav_link_js__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ./recipes/skip-nav-link.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/recipes/skip-nav-link.js");
+/* harmony import */ var _recipes_spinner_js__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ./recipes/spinner.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/recipes/spinner.js");
+/* harmony import */ var _recipes_textarea_js__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ./recipes/textarea.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/recipes/textarea.js");
+/* harmony import */ var _recipes_accordion_js__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ./recipes/accordion.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/recipes/accordion.js");
+/* harmony import */ var _recipes_action_bar_js__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ./recipes/action-bar.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/recipes/action-bar.js");
+/* harmony import */ var _recipes_alert_js__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! ./recipes/alert.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/recipes/alert.js");
+/* harmony import */ var _recipes_avatar_js__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! ./recipes/avatar.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/recipes/avatar.js");
+/* harmony import */ var _recipes_blockquote_js__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! ./recipes/blockquote.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/recipes/blockquote.js");
+/* harmony import */ var _recipes_breadcrumb_js__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(/*! ./recipes/breadcrumb.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/recipes/breadcrumb.js");
+/* harmony import */ var _recipes_card_js__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(/*! ./recipes/card.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/recipes/card.js");
+/* harmony import */ var _recipes_checkbox_js__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(/*! ./recipes/checkbox.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/recipes/checkbox.js");
+/* harmony import */ var _recipes_checkbox_card_js__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(/*! ./recipes/checkbox-card.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/recipes/checkbox-card.js");
+/* harmony import */ var _recipes_collapsible_js__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(/*! ./recipes/collapsible.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/recipes/collapsible.js");
+/* harmony import */ var _recipes_color_picker_js__WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(/*! ./recipes/color-picker.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/recipes/color-picker.js");
+/* harmony import */ var _recipes_combobox_js__WEBPACK_IMPORTED_MODULE_30__ = __webpack_require__(/*! ./recipes/combobox.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/recipes/combobox.js");
+/* harmony import */ var _recipes_data_list_js__WEBPACK_IMPORTED_MODULE_31__ = __webpack_require__(/*! ./recipes/data-list.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/recipes/data-list.js");
+/* harmony import */ var _recipes_dialog_js__WEBPACK_IMPORTED_MODULE_32__ = __webpack_require__(/*! ./recipes/dialog.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/recipes/dialog.js");
+/* harmony import */ var _recipes_drawer_js__WEBPACK_IMPORTED_MODULE_33__ = __webpack_require__(/*! ./recipes/drawer.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/recipes/drawer.js");
+/* harmony import */ var _recipes_editable_js__WEBPACK_IMPORTED_MODULE_34__ = __webpack_require__(/*! ./recipes/editable.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/recipes/editable.js");
+/* harmony import */ var _recipes_empty_state_js__WEBPACK_IMPORTED_MODULE_35__ = __webpack_require__(/*! ./recipes/empty-state.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/recipes/empty-state.js");
+/* harmony import */ var _recipes_field_js__WEBPACK_IMPORTED_MODULE_36__ = __webpack_require__(/*! ./recipes/field.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/recipes/field.js");
+/* harmony import */ var _recipes_fieldset_js__WEBPACK_IMPORTED_MODULE_37__ = __webpack_require__(/*! ./recipes/fieldset.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/recipes/fieldset.js");
+/* harmony import */ var _recipes_file_upload_js__WEBPACK_IMPORTED_MODULE_38__ = __webpack_require__(/*! ./recipes/file-upload.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/recipes/file-upload.js");
+/* harmony import */ var _recipes_hover_card_js__WEBPACK_IMPORTED_MODULE_39__ = __webpack_require__(/*! ./recipes/hover-card.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/recipes/hover-card.js");
+/* harmony import */ var _recipes_list_js__WEBPACK_IMPORTED_MODULE_40__ = __webpack_require__(/*! ./recipes/list.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/recipes/list.js");
+/* harmony import */ var _recipes_menu_js__WEBPACK_IMPORTED_MODULE_41__ = __webpack_require__(/*! ./recipes/menu.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/recipes/menu.js");
+/* harmony import */ var _recipes_native_select_js__WEBPACK_IMPORTED_MODULE_42__ = __webpack_require__(/*! ./recipes/native-select.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/recipes/native-select.js");
+/* harmony import */ var _recipes_number_input_js__WEBPACK_IMPORTED_MODULE_43__ = __webpack_require__(/*! ./recipes/number-input.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/recipes/number-input.js");
+/* harmony import */ var _recipes_pin_input_js__WEBPACK_IMPORTED_MODULE_44__ = __webpack_require__(/*! ./recipes/pin-input.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/recipes/pin-input.js");
+/* harmony import */ var _recipes_popover_js__WEBPACK_IMPORTED_MODULE_45__ = __webpack_require__(/*! ./recipes/popover.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/recipes/popover.js");
+/* harmony import */ var _recipes_progress_js__WEBPACK_IMPORTED_MODULE_46__ = __webpack_require__(/*! ./recipes/progress.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/recipes/progress.js");
+/* harmony import */ var _recipes_progress_circle_js__WEBPACK_IMPORTED_MODULE_47__ = __webpack_require__(/*! ./recipes/progress-circle.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/recipes/progress-circle.js");
+/* harmony import */ var _recipes_qr_code_js__WEBPACK_IMPORTED_MODULE_48__ = __webpack_require__(/*! ./recipes/qr-code.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/recipes/qr-code.js");
+/* harmony import */ var _recipes_radio_card_js__WEBPACK_IMPORTED_MODULE_49__ = __webpack_require__(/*! ./recipes/radio-card.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/recipes/radio-card.js");
+/* harmony import */ var _recipes_radio_group_js__WEBPACK_IMPORTED_MODULE_50__ = __webpack_require__(/*! ./recipes/radio-group.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/recipes/radio-group.js");
+/* harmony import */ var _recipes_rating_group_js__WEBPACK_IMPORTED_MODULE_51__ = __webpack_require__(/*! ./recipes/rating-group.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/recipes/rating-group.js");
+/* harmony import */ var _recipes_segment_group_js__WEBPACK_IMPORTED_MODULE_52__ = __webpack_require__(/*! ./recipes/segment-group.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/recipes/segment-group.js");
+/* harmony import */ var _recipes_select_js__WEBPACK_IMPORTED_MODULE_53__ = __webpack_require__(/*! ./recipes/select.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/recipes/select.js");
+/* harmony import */ var _recipes_slider_js__WEBPACK_IMPORTED_MODULE_54__ = __webpack_require__(/*! ./recipes/slider.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/recipes/slider.js");
+/* harmony import */ var _recipes_stat_js__WEBPACK_IMPORTED_MODULE_55__ = __webpack_require__(/*! ./recipes/stat.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/recipes/stat.js");
+/* harmony import */ var _recipes_status_js__WEBPACK_IMPORTED_MODULE_56__ = __webpack_require__(/*! ./recipes/status.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/recipes/status.js");
+/* harmony import */ var _recipes_steps_js__WEBPACK_IMPORTED_MODULE_57__ = __webpack_require__(/*! ./recipes/steps.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/recipes/steps.js");
+/* harmony import */ var _recipes_switch_js__WEBPACK_IMPORTED_MODULE_58__ = __webpack_require__(/*! ./recipes/switch.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/recipes/switch.js");
+/* harmony import */ var _recipes_table_js__WEBPACK_IMPORTED_MODULE_59__ = __webpack_require__(/*! ./recipes/table.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/recipes/table.js");
+/* harmony import */ var _recipes_tabs_js__WEBPACK_IMPORTED_MODULE_60__ = __webpack_require__(/*! ./recipes/tabs.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/recipes/tabs.js");
+/* harmony import */ var _recipes_tag_js__WEBPACK_IMPORTED_MODULE_61__ = __webpack_require__(/*! ./recipes/tag.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/recipes/tag.js");
+/* harmony import */ var _recipes_timeline_js__WEBPACK_IMPORTED_MODULE_62__ = __webpack_require__(/*! ./recipes/timeline.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/recipes/timeline.js");
+/* harmony import */ var _recipes_toast_js__WEBPACK_IMPORTED_MODULE_63__ = __webpack_require__(/*! ./recipes/toast.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/recipes/toast.js");
+/* harmony import */ var _recipes_tooltip_js__WEBPACK_IMPORTED_MODULE_64__ = __webpack_require__(/*! ./recipes/tooltip.js */ "./node_modules/@chakra-ui/react/dist/esm/theme/recipes/tooltip.js");
 
 
 
@@ -14909,43 +15204,108 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-const defaultThemeConfig = (0,_styled_system_config_js__WEBPACK_IMPORTED_MODULE_0__.defineConfig)({
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+const defaultThemeConfig = (0,_styled_system_config_js__WEBPACK_IMPORTED_MODULE_65__.defineConfig)({
   preflight: true,
   cssVarsPrefix: "chakra",
   cssVarsRoot: ":where(html, .chakra-theme)",
-  globalCss: _global_css_js__WEBPACK_IMPORTED_MODULE_1__.globalCss,
+  globalCss: _global_css_js__WEBPACK_IMPORTED_MODULE_66__.globalCss,
   theme: {
-    breakpoints: _breakpoints_js__WEBPACK_IMPORTED_MODULE_2__.breakpoints,
-    keyframes: _tokens_keyframes_js__WEBPACK_IMPORTED_MODULE_3__.keyframes,
+    breakpoints: _breakpoints_js__WEBPACK_IMPORTED_MODULE_67__.breakpoints,
+    keyframes: _tokens_keyframes_js__WEBPACK_IMPORTED_MODULE_68__.keyframes,
     tokens: {
-      aspectRatios: _tokens_aspect_ratios_js__WEBPACK_IMPORTED_MODULE_4__.aspectRatios,
-      animations: _tokens_animations_js__WEBPACK_IMPORTED_MODULE_5__.animations,
-      blurs: _tokens_blurs_js__WEBPACK_IMPORTED_MODULE_6__.blurs,
-      borders: _tokens_borders_js__WEBPACK_IMPORTED_MODULE_7__.borders,
-      colors: _tokens_colors_js__WEBPACK_IMPORTED_MODULE_8__.colors,
-      durations: _tokens_durations_js__WEBPACK_IMPORTED_MODULE_9__.durations,
-      easings: _tokens_easings_js__WEBPACK_IMPORTED_MODULE_10__.easings,
-      fonts: _tokens_fonts_js__WEBPACK_IMPORTED_MODULE_11__.fonts,
-      fontSizes: _tokens_font_sizes_js__WEBPACK_IMPORTED_MODULE_12__.fontSizes,
-      fontWeights: _tokens_font_weights_js__WEBPACK_IMPORTED_MODULE_13__.fontWeights,
-      letterSpacings: _tokens_letter_spacing_js__WEBPACK_IMPORTED_MODULE_14__.letterSpacings,
-      lineHeights: _tokens_line_heights_js__WEBPACK_IMPORTED_MODULE_15__.lineHeights,
-      radii: _tokens_radius_js__WEBPACK_IMPORTED_MODULE_16__.radii,
-      spacing: _tokens_spacing_js__WEBPACK_IMPORTED_MODULE_17__.spacing,
-      sizes: _tokens_sizes_js__WEBPACK_IMPORTED_MODULE_18__.sizes,
-      zIndex: _tokens_z_indices_js__WEBPACK_IMPORTED_MODULE_19__.zIndices,
-      cursor: _tokens_cursor_js__WEBPACK_IMPORTED_MODULE_20__.cursor
+      aspectRatios: _tokens_aspect_ratios_js__WEBPACK_IMPORTED_MODULE_69__.aspectRatios,
+      animations: _tokens_animations_js__WEBPACK_IMPORTED_MODULE_70__.animations,
+      blurs: _tokens_blurs_js__WEBPACK_IMPORTED_MODULE_71__.blurs,
+      borders: _tokens_borders_js__WEBPACK_IMPORTED_MODULE_72__.borders,
+      colors: _tokens_colors_js__WEBPACK_IMPORTED_MODULE_73__.colors,
+      durations: _tokens_durations_js__WEBPACK_IMPORTED_MODULE_74__.durations,
+      easings: _tokens_easings_js__WEBPACK_IMPORTED_MODULE_75__.easings,
+      fonts: _tokens_fonts_js__WEBPACK_IMPORTED_MODULE_76__.fonts,
+      fontSizes: _tokens_font_sizes_js__WEBPACK_IMPORTED_MODULE_77__.fontSizes,
+      fontWeights: _tokens_font_weights_js__WEBPACK_IMPORTED_MODULE_78__.fontWeights,
+      letterSpacings: _tokens_letter_spacing_js__WEBPACK_IMPORTED_MODULE_79__.letterSpacings,
+      lineHeights: _tokens_line_heights_js__WEBPACK_IMPORTED_MODULE_80__.lineHeights,
+      radii: _tokens_radius_js__WEBPACK_IMPORTED_MODULE_81__.radii,
+      spacing: _tokens_spacing_js__WEBPACK_IMPORTED_MODULE_82__.spacing,
+      sizes: _tokens_sizes_js__WEBPACK_IMPORTED_MODULE_83__.sizes,
+      zIndex: _tokens_z_indices_js__WEBPACK_IMPORTED_MODULE_84__.zIndices,
+      cursor: _tokens_cursor_js__WEBPACK_IMPORTED_MODULE_85__.cursor
     },
     semanticTokens: {
-      colors: _semantic_tokens_colors_js__WEBPACK_IMPORTED_MODULE_21__.semanticColors,
-      shadows: _semantic_tokens_shadows_js__WEBPACK_IMPORTED_MODULE_22__.semanticShadows,
-      radii: _semantic_tokens_radii_js__WEBPACK_IMPORTED_MODULE_23__.semanticRadii
+      colors: _semantic_tokens_colors_js__WEBPACK_IMPORTED_MODULE_86__.semanticColors,
+      shadows: _semantic_tokens_shadows_js__WEBPACK_IMPORTED_MODULE_87__.semanticShadows,
+      radii: _semantic_tokens_radii_js__WEBPACK_IMPORTED_MODULE_88__.semanticRadii
     },
-    recipes: _recipes_js__WEBPACK_IMPORTED_MODULE_24__.recipes,
-    slotRecipes: _slot_recipes_js__WEBPACK_IMPORTED_MODULE_25__.slotRecipes,
-    textStyles: _text_styles_js__WEBPACK_IMPORTED_MODULE_26__.textStyles,
-    layerStyles: _layer_styles_js__WEBPACK_IMPORTED_MODULE_27__.layerStyles,
-    animationStyles: _motion_styles_js__WEBPACK_IMPORTED_MODULE_28__.animationStyles
+    recipes: _recipes_js__WEBPACK_IMPORTED_MODULE_89__.recipes,
+    slotRecipes: _slot_recipes_js__WEBPACK_IMPORTED_MODULE_90__.slotRecipes,
+    textStyles: _text_styles_js__WEBPACK_IMPORTED_MODULE_91__.textStyles,
+    layerStyles: _layer_styles_js__WEBPACK_IMPORTED_MODULE_92__.layerStyles,
+    animationStyles: _motion_styles_js__WEBPACK_IMPORTED_MODULE_93__.animationStyles
   }
 });
 
@@ -18115,7 +18475,7 @@ const drawerSlotRecipe = (0,_styled_system_config_js__WEBPACK_IMPORTED_MODULE_0_
           _closed: {
             animationName: {
               base: "slide-to-right-full, fade-out",
-              _rtl: "slide-to-right-full, fade-out"
+              _rtl: "slide-to-left-full, fade-out"
             }
           }
         }
@@ -19002,7 +19362,11 @@ const inputRecipe = (0,_styled_system_config_js__WEBPACK_IMPORTED_MODULE_0__.def
         px: "0",
         _focusVisible: {
           borderColor: "var(--focus-color)",
-          boxShadow: "0px 1px 0px 0px var(--focus-color)"
+          boxShadow: "0px 1px 0px 0px var(--focus-color)",
+          _invalid: {
+            borderColor: "var(--error-color)",
+            boxShadow: "0px 1px 0px 0px var(--error-color)"
+          }
         }
       }
     }
@@ -19757,7 +20121,10 @@ const pinInputSlotRecipe = (0,_styled_system_config_js__WEBPACK_IMPORTED_MODULE_
     }
   },
   variants: {
-    size: (0,_utils_entries_js__WEBPACK_IMPORTED_MODULE_3__.mapEntries)(variants.size, (key, value) => [key, { input: value }]),
+    size: (0,_utils_entries_js__WEBPACK_IMPORTED_MODULE_3__.mapEntries)(variants.size, (key, value) => [
+      key,
+      { input: { ...value, px: "1" } }
+    ]),
     variant: (0,_utils_entries_js__WEBPACK_IMPORTED_MODULE_3__.mapEntries)(variants.variant, (key, value) => [
       key,
       { input: value }
@@ -23444,7 +23811,7 @@ const semanticColors = _styled_system_config_js__WEBPACK_IMPORTED_MODULE_0__.def
       value: { _light: "{colors.red.600}", _dark: "{colors.red.600}" }
     },
     focusRing: {
-      value: { _light: "{colors.red.400}", _dark: "{colors.red.400}" }
+      value: { _light: "{colors.red.500}", _dark: "{colors.red.500}" }
     }
   },
   orange: {
@@ -23467,7 +23834,7 @@ const semanticColors = _styled_system_config_js__WEBPACK_IMPORTED_MODULE_0__.def
       value: { _light: "{colors.orange.600}", _dark: "{colors.orange.500}" }
     },
     focusRing: {
-      value: { _light: "{colors.orange.400}", _dark: "{colors.orange.400}" }
+      value: { _light: "{colors.orange.500}", _dark: "{colors.orange.500}" }
     }
   },
   green: {
@@ -23490,7 +23857,7 @@ const semanticColors = _styled_system_config_js__WEBPACK_IMPORTED_MODULE_0__.def
       value: { _light: "{colors.green.600}", _dark: "{colors.green.600}" }
     },
     focusRing: {
-      value: { _light: "{colors.green.400}", _dark: "{colors.green.400}" }
+      value: { _light: "{colors.green.500}", _dark: "{colors.green.500}" }
     }
   },
   blue: {
@@ -23513,7 +23880,7 @@ const semanticColors = _styled_system_config_js__WEBPACK_IMPORTED_MODULE_0__.def
       value: { _light: "{colors.blue.600}", _dark: "{colors.blue.600}" }
     },
     focusRing: {
-      value: { _light: "{colors.blue.400}", _dark: "{colors.blue.400}" }
+      value: { _light: "{colors.blue.500}", _dark: "{colors.blue.500}" }
     }
   },
   yellow: {
@@ -23536,7 +23903,7 @@ const semanticColors = _styled_system_config_js__WEBPACK_IMPORTED_MODULE_0__.def
       value: { _light: "{colors.yellow.300}", _dark: "{colors.yellow.300}" }
     },
     focusRing: {
-      value: { _light: "{colors.yellow.400}", _dark: "{colors.yellow.400}" }
+      value: { _light: "{colors.yellow.500}", _dark: "{colors.yellow.500}" }
     }
   },
   teal: {
@@ -23559,7 +23926,7 @@ const semanticColors = _styled_system_config_js__WEBPACK_IMPORTED_MODULE_0__.def
       value: { _light: "{colors.teal.600}", _dark: "{colors.teal.600}" }
     },
     focusRing: {
-      value: { _light: "{colors.teal.400}", _dark: "{colors.teal.400}" }
+      value: { _light: "{colors.teal.500}", _dark: "{colors.teal.500}" }
     }
   },
   purple: {
@@ -23582,7 +23949,7 @@ const semanticColors = _styled_system_config_js__WEBPACK_IMPORTED_MODULE_0__.def
       value: { _light: "{colors.purple.600}", _dark: "{colors.purple.600}" }
     },
     focusRing: {
-      value: { _light: "{colors.purple.400}", _dark: "{colors.purple.400}" }
+      value: { _light: "{colors.purple.500}", _dark: "{colors.purple.500}" }
     }
   },
   pink: {
@@ -23605,7 +23972,7 @@ const semanticColors = _styled_system_config_js__WEBPACK_IMPORTED_MODULE_0__.def
       value: { _light: "{colors.pink.600}", _dark: "{colors.pink.600}" }
     },
     focusRing: {
-      value: { _light: "{colors.pink.400}", _dark: "{colors.pink.400}" }
+      value: { _light: "{colors.pink.500}", _dark: "{colors.pink.500}" }
     }
   },
   cyan: {
@@ -23628,7 +23995,7 @@ const semanticColors = _styled_system_config_js__WEBPACK_IMPORTED_MODULE_0__.def
       value: { _light: "{colors.cyan.600}", _dark: "{colors.cyan.600}" }
     },
     focusRing: {
-      value: { _light: "{colors.cyan.400}", _dark: "{colors.cyan.400}" }
+      value: { _light: "{colors.cyan.500}", _dark: "{colors.cyan.500}" }
     }
   }
 });
@@ -33547,10 +33914,11 @@ const flip = function (options) {
         const nextIndex = (((_middlewareData$flip2 = middlewareData.flip) == null ? void 0 : _middlewareData$flip2.index) || 0) + 1;
         const nextPlacement = placements[nextIndex];
         if (nextPlacement) {
-          var _overflowsData$;
           const ignoreCrossAxisOverflow = checkCrossAxis === 'alignment' ? initialSideAxis !== (0,_floating_ui_utils__WEBPACK_IMPORTED_MODULE_0__.getSideAxis)(nextPlacement) : false;
-          const hasInitialMainAxisOverflow = ((_overflowsData$ = overflowsData[0]) == null ? void 0 : _overflowsData$.overflows[0]) > 0;
-          if (!ignoreCrossAxisOverflow || hasInitialMainAxisOverflow) {
+          if (!ignoreCrossAxisOverflow ||
+          // We leave the current main axis only if every placement on that axis
+          // overflows the main axis.
+          overflowsData.every(d => d.overflows[0] > 0 && (0,_floating_ui_utils__WEBPACK_IMPORTED_MODULE_0__.getSideAxis)(d.placement) === initialSideAxis)) {
             // Try next placement and re-run the lifecycle.
             return {
               data: {
@@ -34527,6 +34895,12 @@ function getRectRelativeToOffsetParent(element, offsetParent, strategy) {
     scrollTop: 0
   };
   const offsets = (0,_floating_ui_utils__WEBPACK_IMPORTED_MODULE_1__.createCoords)(0);
+
+  // If the <body> scrollbar appears on the left (e.g. RTL systems). Use
+  // Firefox with layout.scrollbar.side = 3 in about:config to test this.
+  function setLeftRTLScrollbarOffset() {
+    offsets.x = getWindowScrollBarX(documentElement);
+  }
   if (isOffsetParentAnElement || !isOffsetParentAnElement && !isFixed) {
     if ((0,_floating_ui_utils_dom__WEBPACK_IMPORTED_MODULE_0__.getNodeName)(offsetParent) !== 'body' || (0,_floating_ui_utils_dom__WEBPACK_IMPORTED_MODULE_0__.isOverflowElement)(documentElement)) {
       scroll = (0,_floating_ui_utils_dom__WEBPACK_IMPORTED_MODULE_0__.getNodeScroll)(offsetParent);
@@ -34536,10 +34910,11 @@ function getRectRelativeToOffsetParent(element, offsetParent, strategy) {
       offsets.x = offsetRect.x + offsetParent.clientLeft;
       offsets.y = offsetRect.y + offsetParent.clientTop;
     } else if (documentElement) {
-      // If the <body> scrollbar appears on the left (e.g. RTL systems). Use
-      // Firefox with layout.scrollbar.side = 3 in about:config to test this.
-      offsets.x = getWindowScrollBarX(documentElement);
+      setLeftRTLScrollbarOffset();
     }
+  }
+  if (isFixed && !isOffsetParentAnElement && documentElement) {
+    setLeftRTLScrollbarOffset();
   }
   const htmlOffset = documentElement && !isOffsetParentAnElement && !isFixed ? getHTMLOffset(documentElement, scroll) : (0,_floating_ui_utils__WEBPACK_IMPORTED_MODULE_1__.createCoords)(0);
   const x = rect.left + scroll.scrollLeft - offsets.x - htmlOffset.x;
@@ -34717,7 +35092,7 @@ function observeMove(element, onMove) {
         // Handle <iframe>s
         root: root.ownerDocument
       });
-    } catch (e) {
+    } catch (_e) {
       io = new IntersectionObserver(handleObserve, options);
     }
     io.observe(element);
@@ -35537,6 +35912,7 @@ class $6c7bd7858deea686$var$NumberParserImpl {
             // javascript is bad at dividing by 100 and maintaining the same significant figures, so perform it on the string before parsing
             let isNegative = fullySanitizedValue.indexOf('-');
             fullySanitizedValue = fullySanitizedValue.replace('-', '');
+            fullySanitizedValue = fullySanitizedValue.replace('+', '');
             let index = fullySanitizedValue.indexOf('.');
             if (index === -1) index = fullySanitizedValue.length;
             fullySanitizedValue = fullySanitizedValue.replace('.', '');
@@ -35604,6 +35980,16 @@ class $6c7bd7858deea686$var$NumberParserImpl {
     }
     constructor(locale, options = {}){
         this.locale = locale;
+        // see https://tc39.es/ecma402/#sec-setnfdigitoptions, when using roundingIncrement, the maximumFractionDigits and minimumFractionDigits must be equal
+        // by default, they are 0 and 3 respectively, so we set them to 0 if neither are set
+        if (options.roundingIncrement !== 1 && options.roundingIncrement != null) {
+            if (options.maximumFractionDigits == null && options.minimumFractionDigits == null) {
+                options.maximumFractionDigits = 0;
+                options.minimumFractionDigits = 0;
+            } else if (options.maximumFractionDigits == null) options.maximumFractionDigits = options.minimumFractionDigits;
+            else if (options.minimumFractionDigits == null) options.minimumFractionDigits = options.maximumFractionDigits;
+        // if both are specified, let the normal Range Error be thrown
+        }
         this.formatter = new Intl.NumberFormat(locale, options);
         this.options = this.formatter.resolvedOptions();
         this.symbols = $6c7bd7858deea686$var$getSymbols(locale, this.formatter, this.options, options);
@@ -40065,8 +40451,13 @@ var machine = (0,_zag_js_core__WEBPACK_IMPORTED_MODULE_2__.createMachine)({
   },
   context({ bindable }) {
     return {
-      size: bindable(() => ({ defaultValue: { height: 0, width: 0 } })),
-      initial: bindable(() => ({ defaultValue: false }))
+      size: bindable(() => ({
+        defaultValue: { height: 0, width: 0 },
+        sync: true
+      })),
+      initial: bindable(() => ({
+        defaultValue: false
+      }))
     };
   },
   refs() {
@@ -40235,15 +40626,13 @@ var machine = (0,_zag_js_core__WEBPACK_IMPORTED_MODULE_2__.createMachine)({
       cleanupNode: ({ refs }) => {
         refs.set("stylesRef", null);
       },
-      measureSize: ({ context, flush, scope }) => {
+      measureSize: ({ context, scope }) => {
         const contentEl = getContentEl(scope);
         if (!contentEl) return;
         const { height, width } = contentEl.getBoundingClientRect();
-        flush(() => {
-          context.set("size", { height, width });
-        });
+        context.set("size", { height, width });
       },
-      computeSize: ({ refs, scope, flush, context }) => {
+      computeSize: ({ refs, scope, context }) => {
         refs.get("cleanup")?.();
         const rafCleanup = (0,_zag_js_dom_query__WEBPACK_IMPORTED_MODULE_1__.raf)(() => {
           const contentEl = getContentEl(scope);
@@ -40253,9 +40642,7 @@ var machine = (0,_zag_js_core__WEBPACK_IMPORTED_MODULE_2__.createMachine)({
           contentEl.style.animationDuration = "0s";
           contentEl.hidden = false;
           const rect = contentEl.getBoundingClientRect();
-          flush(() => {
-            context.set("size", { height: rect.height, width: rect.width });
-          });
+          context.set("size", { height: rect.height, width: rect.width });
           if (context.get("initial")) {
             contentEl.style.animationName = "";
             contentEl.style.animationDuration = "";
@@ -41180,7 +41567,7 @@ function visit(node, options) {
 }
 
 // src/tree-collection.ts
-var TreeCollection = class {
+var TreeCollection = class _TreeCollection {
   constructor(options) {
     this.options = options;
     __publicField(this, "rootNode");
@@ -41189,6 +41576,12 @@ var TreeCollection = class {
     });
     __publicField(this, "getNodeChildren", (node) => {
       return this.options.nodeToChildren?.(node) ?? fallback2.nodeToChildren(node) ?? [];
+    });
+    __publicField(this, "_indexPath", (valueOrIndexPath) => {
+      return typeof valueOrIndexPath === "string" ? this.getIndexPath(valueOrIndexPath) : valueOrIndexPath;
+    });
+    __publicField(this, "getNodeChildrenCount", (node) => {
+      return this.options.nodeToChildrenCount?.(node) ?? fallback2.nodeToChildrenCount(node);
     });
     __publicField(this, "getNodeValue", (node) => {
       return this.options.nodeToValue?.(node) ?? fallback2.nodeToValue(node);
@@ -41244,14 +41637,11 @@ var TreeCollection = class {
       });
     });
     __publicField(this, "sort", (values) => {
-      return values.reduce(
-        (acc, value) => {
-          const indexPath = this.getIndexPath(value);
-          if (indexPath != null) acc.push({ value, indexPath });
-          return acc;
-        },
-        []
-      ).sort((a, b) => compareIndexPaths(a.indexPath, b.indexPath)).map(({ value }) => value);
+      return values.reduce((acc, value) => {
+        const indexPath = this.getIndexPath(value);
+        if (indexPath) acc.push({ value, indexPath });
+        return acc;
+      }, []).sort((a, b) => compareIndexPaths(a.indexPath, b.indexPath)).map(({ value }) => value);
     });
     __publicField(this, "getIndexPath", (value) => {
       return findIndexPath(this.rootNode, {
@@ -41335,9 +41725,9 @@ var TreeCollection = class {
       });
       return found ? previousNode : void 0;
     });
-    __publicField(this, "getParentNodes", (values) => {
+    __publicField(this, "getParentNodes", (valueOrIndexPath) => {
+      const indexPath = this._indexPath(valueOrIndexPath);
       const result = [];
-      let indexPath = this.getIndexPath(values);
       while (indexPath && indexPath.length > 0) {
         indexPath.pop();
         const parentNode = this.at(indexPath);
@@ -41351,7 +41741,7 @@ var TreeCollection = class {
       return indexPath.slice(0, -1);
     });
     __publicField(this, "getParentNode", (valueOrIndexPath) => {
-      const indexPath = typeof valueOrIndexPath === "string" ? this.getIndexPath(valueOrIndexPath) : valueOrIndexPath;
+      const indexPath = this._indexPath(valueOrIndexPath);
       return indexPath ? this.at(this.getParentIndexPath(indexPath)) : void 0;
     });
     __publicField(this, "visit", (opts) => {
@@ -41404,7 +41794,7 @@ var TreeCollection = class {
       return indexPath.length === depth;
     });
     __publicField(this, "isBranchNode", (node) => {
-      return this.getNodeChildren(node).length > 0;
+      return this.getNodeChildren(node).length > 0 || this.getNodeChildrenCount(node) != null;
     });
     __publicField(this, "getBranchValues", (rootNode = this.rootNode, opts = {}) => {
       let values = [];
@@ -41413,7 +41803,7 @@ var TreeCollection = class {
         onEnter: (node, indexPath) => {
           const nodeValue = this.getNodeValue(node);
           if (opts.skip?.({ value: nodeValue, node, indexPath })) return "skip";
-          if (this.getNodeChildren(node).length > 0 && this.isSameDepth(indexPath, opts.depth)) {
+          if (this.isBranchNode(node) && this.isSameDepth(indexPath, opts.depth)) {
             values.push(this.getNodeValue(node));
           }
         }
@@ -41441,16 +41831,23 @@ var TreeCollection = class {
       return (0,_zag_js_utils__WEBPACK_IMPORTED_MODULE_0__.compact)({ ...node, children });
     });
     __publicField(this, "_insert", (rootNode, indexPath, nodes) => {
-      return insert2(rootNode, { at: indexPath, nodes, getChildren: this.getNodeChildren, create: this._create });
+      return this.copy(
+        insert2(rootNode, { at: indexPath, nodes, getChildren: this.getNodeChildren, create: this._create })
+      );
+    });
+    __publicField(this, "copy", (rootNode) => {
+      return new _TreeCollection({ ...this.options, rootNode });
     });
     __publicField(this, "_replace", (rootNode, indexPath, node) => {
-      return replace(rootNode, { at: indexPath, node, getChildren: this.getNodeChildren, create: this._create });
+      return this.copy(
+        replace(rootNode, { at: indexPath, node, getChildren: this.getNodeChildren, create: this._create })
+      );
     });
     __publicField(this, "_move", (rootNode, indexPaths, to) => {
-      return move2(rootNode, { indexPaths, to, getChildren: this.getNodeChildren, create: this._create });
+      return this.copy(move2(rootNode, { indexPaths, to, getChildren: this.getNodeChildren, create: this._create }));
     });
     __publicField(this, "_remove", (rootNode, indexPaths) => {
-      return remove(rootNode, { indexPaths, getChildren: this.getNodeChildren, create: this._create });
+      return this.copy(remove(rootNode, { indexPaths, getChildren: this.getNodeChildren, create: this._create }));
     });
     __publicField(this, "replace", (indexPath, node) => {
       return this._replace(this.rootNode, indexPath, node);
@@ -41539,6 +41936,9 @@ var fallback2 = {
   },
   nodeToChildren(node) {
     return node.children;
+  },
+  nodeToChildrenCount(node) {
+    if ((0,_zag_js_utils__WEBPACK_IMPORTED_MODULE_0__.isObject)(node) && (0,_zag_js_utils__WEBPACK_IMPORTED_MODULE_0__.hasProp)(node, "childrenCount")) return node.childrenCount;
   }
 };
 var Selection = class _Selection extends Set {
@@ -43013,7 +43413,7 @@ var machine = (0,_zag_js_core__WEBPACK_IMPORTED_MODULE_4__.createMachine)({
           valueAsString: computed("valueAsString")
         });
       },
-      setChannelColorFromInput({ context, event, scope }) {
+      setChannelColorFromInput({ context, event, scope, prop }) {
         const { channel, isTextField, value } = event;
         const currentAlpha = context.get("value").getChannelValue("alpha");
         let color;
@@ -43033,6 +43433,10 @@ var machine = (0,_zag_js_core__WEBPACK_IMPORTED_MODULE_4__.createMachine)({
         }
         syncChannelInputs(scope, context.get("value"), color);
         context.set("value", color);
+        prop("onValueChangeEnd")?.({
+          value: color,
+          valueAsString: color.toString(context.get("format"))
+        });
       },
       incrementChannel({ context, event }) {
         const color = context.get("value").incrementChannel(event.channel, event.step);
@@ -44130,10 +44534,10 @@ function connect(service, normalize) {
         dir: prop("dir"),
         "aria-invalid": (0,_zag_js_dom_query__WEBPACK_IMPORTED_MODULE_2__.ariaAttr)(invalid),
         "data-invalid": (0,_zag_js_dom_query__WEBPACK_IMPORTED_MODULE_2__.dataAttr)(invalid),
+        "data-autofocus": (0,_zag_js_dom_query__WEBPACK_IMPORTED_MODULE_2__.dataAttr)(prop("autoFocus")),
         name: prop("name"),
         form: prop("form"),
         disabled,
-        autoFocus: prop("autoFocus"),
         required: prop("required"),
         autoComplete: "off",
         autoCorrect: "off",
@@ -44405,8 +44809,9 @@ function connect(service, normalize) {
     }
   };
 }
-var { and, not } = (0,_zag_js_core__WEBPACK_IMPORTED_MODULE_5__.createGuards)();
-var machine = (0,_zag_js_core__WEBPACK_IMPORTED_MODULE_5__.createMachine)({
+var { guards, createMachine, choose } = (0,_zag_js_core__WEBPACK_IMPORTED_MODULE_5__.setup)();
+var { and, not } = guards;
+var machine = createMachine({
   props({ props: props2 }) {
     return {
       loopFocus: true,
@@ -44553,6 +44958,12 @@ var machine = (0,_zag_js_core__WEBPACK_IMPORTED_MODULE_5__.createMachine)({
       actions: ["reposition"]
     }
   },
+  entry: choose([
+    {
+      guard: "autoFocus",
+      actions: ["setInitialFocus"]
+    }
+  ]),
   states: {
     idle: {
       tags: ["idle", "closed"],
@@ -45054,7 +45465,8 @@ var machine = (0,_zag_js_core__WEBPACK_IMPORTED_MODULE_5__.createMachine)({
         return !!openOnChange?.({ inputValue: context.get("inputValue") });
       },
       restoreFocus: ({ event }) => event.restoreFocus == null ? true : !!event.restoreFocus,
-      isChangeEvent: ({ event }) => event.previousEvent?.type === "INPUT.CHANGE"
+      isChangeEvent: ({ event }) => event.previousEvent?.type === "INPUT.CHANGE",
+      autoFocus: ({ prop }) => !!prop("autoFocus")
     },
     effects: {
       trackDismissableLayer({ send, prop, scope }) {
@@ -46506,14 +46918,11 @@ var isSelfTarget = (event) => {
 function isOpeningInNewTab(event) {
   const element = event.currentTarget;
   if (!element) return false;
-  const isAppleDevice = isApple();
-  if (isAppleDevice && !event.metaKey) return false;
-  if (!isAppleDevice && !event.ctrlKey) return false;
-  const localName = element.localName;
-  if (localName === "a") return true;
-  if (localName === "button" && element.type === "submit") return true;
-  if (localName === "input" && element.type === "submit") return true;
-  return false;
+  const validElement = element.matches("a[href], button[type='submit'], input[type='submit']");
+  if (!validElement) return false;
+  const isMiddleClick = event.button === 1;
+  const isModKeyClick = isCtrlOrMetaKey(event);
+  return isMiddleClick || isModKeyClick;
 }
 function isDownloadingEvent(event) {
   const element = event.currentTarget;
@@ -48051,7 +48460,7 @@ function isFilesWithinRange(ctx, incomingCount) {
   if (incomingCount + context.get("acceptedFiles").length > prop("maxFiles")) return false;
   return true;
 }
-function getFilesFromEvent(ctx, files) {
+function getEventFiles(ctx, files) {
   const { context, prop, computed } = ctx;
   const acceptedFiles = [];
   const rejectedFiles = [];
@@ -48118,8 +48527,7 @@ function connect(service, normalize) {
     acceptedFiles: context.get("acceptedFiles"),
     rejectedFiles: context.get("rejectedFiles"),
     setFiles(files) {
-      const count = files.length;
-      send({ type: "FILES.SET", files, count });
+      send({ type: "FILES.SET", files, count: files.length });
     },
     clearRejectedFiles() {
       send({ type: "REJECTED_FILES.CLEAR" });
@@ -48267,7 +48675,7 @@ function connect(service, normalize) {
         onInput(event) {
           if (disabled) return;
           const { files } = event.currentTarget;
-          send({ type: "FILES.SET", files: files ? Array.from(files) : [] });
+          send({ type: "FILE.SELECT", files: files ? Array.from(files) : [] });
         },
         style: _zag_js_dom_query__WEBPACK_IMPORTED_MODULE_1__.visuallyHiddenStyle
       });
@@ -48425,7 +48833,10 @@ var machine = (0,_zag_js_core__WEBPACK_IMPORTED_MODULE_5__.createMachine)({
   },
   on: {
     "FILES.SET": {
-      actions: ["setFilesFromEvent"]
+      actions: ["setFiles"]
+    },
+    "FILE.SELECT": {
+      actions: ["setEventFiles"]
     },
     "FILE.DELETE": {
       actions: ["removeFile"]
@@ -48475,7 +48886,7 @@ var machine = (0,_zag_js_core__WEBPACK_IMPORTED_MODULE_5__.createMachine)({
       on: {
         "DROPZONE.DROP": {
           target: "idle",
-          actions: ["setFilesFromEvent"]
+          actions: ["setEventFiles"]
         },
         "DROPZONE.DRAG_LEAVE": {
           target: "idle"
@@ -48515,32 +48926,51 @@ var machine = (0,_zag_js_core__WEBPACK_IMPORTED_MODULE_5__.createMachine)({
           getHiddenInputEl(scope)?.click();
         });
       },
-      setFilesFromEvent(params) {
+      setFiles(params) {
         const { computed, context, event } = params;
-        const result = getFilesFromEvent(params, event.files);
-        const { acceptedFiles, rejectedFiles } = result;
-        if (computed("multiple")) {
-          context.set("acceptedFiles", (prev) => [...prev, ...acceptedFiles]);
-          context.set("rejectedFiles", rejectedFiles);
-          return;
-        }
-        if (acceptedFiles.length) {
-          const files = [acceptedFiles[0]];
-          context.set("acceptedFiles", files);
-          context.set("rejectedFiles", rejectedFiles);
-        } else if (rejectedFiles.length) {
-          context.set("acceptedFiles", context.get("acceptedFiles"));
-          context.set("rejectedFiles", rejectedFiles);
+        const { acceptedFiles, rejectedFiles } = getEventFiles(params, event.files);
+        context.set(
+          "acceptedFiles",
+          computed("multiple") ? acceptedFiles : acceptedFiles.length > 0 ? [acceptedFiles[0]] : []
+        );
+        context.set("rejectedFiles", rejectedFiles);
+      },
+      setEventFiles(params) {
+        const { computed, context, event, prop } = params;
+        const { acceptedFiles, rejectedFiles } = getEventFiles(params, event.files);
+        const set = (files) => {
+          if (computed("multiple")) {
+            context.set("acceptedFiles", (prev) => [...prev, ...files]);
+            context.set("rejectedFiles", rejectedFiles);
+            return;
+          }
+          if (files.length) {
+            context.set("acceptedFiles", [files[0]]);
+            context.set("rejectedFiles", rejectedFiles);
+            return;
+          }
+          if (rejectedFiles.length) {
+            context.set("acceptedFiles", context.get("acceptedFiles"));
+            context.set("rejectedFiles", rejectedFiles);
+          }
+        };
+        const transform = prop("transformFiles");
+        if (transform) {
+          transform(acceptedFiles).then(set).catch((err) => {
+            (0,_zag_js_utils__WEBPACK_IMPORTED_MODULE_4__.warn)(`[zag-js/file-upload] error transforming files
+${err}`);
+          });
+        } else {
+          set(acceptedFiles);
         }
       },
       removeFile({ context, event }) {
-        const files = context.get("acceptedFiles").filter((file) => file !== event.file);
-        const rejectedFiles = context.get("rejectedFiles").filter((item) => item.file !== event.file);
+        const files = context.get("acceptedFiles").filter((file) => !(0,_zag_js_file_utils__WEBPACK_IMPORTED_MODULE_2__.isFileEqual)(file, event.file));
+        const rejectedFiles = context.get("rejectedFiles").filter((item) => !(0,_zag_js_file_utils__WEBPACK_IMPORTED_MODULE_2__.isFileEqual)(item.file, event.file));
         context.set("acceptedFiles", files);
         context.set("rejectedFiles", rejectedFiles);
       },
       clearRejectedFiles({ context }) {
-        context.set("acceptedFiles", context.get("acceptedFiles"));
         context.set("rejectedFiles", []);
       },
       clearFiles({ context }) {
@@ -48572,6 +49002,7 @@ var props = (0,_zag_js_types__WEBPACK_IMPORTED_MODULE_6__.createProps)()([
   "preventDocumentDrop",
   "required",
   "translations",
+  "transformFiles",
   "validate"
 ]);
 var splitProps = (0,_zag_js_utils__WEBPACK_IMPORTED_MODULE_4__.createSplitProps)(props);
@@ -49418,12 +49849,16 @@ function setupGlobalFocusEvents(root) {
   const win = (0,_zag_js_dom_query__WEBPACK_IMPORTED_MODULE_0__.getWindow)(root);
   const doc = (0,_zag_js_dom_query__WEBPACK_IMPORTED_MODULE_0__.getDocument)(root);
   let focus = win.HTMLElement.prototype.focus;
-  win.HTMLElement.prototype.focus = function() {
+  function patchedFocus() {
     currentModality = "virtual";
     triggerChangeHandlers("virtual", null);
     hasEventBeforeFocus = true;
     focus.apply(this, arguments);
-  };
+  }
+  Object.defineProperty(win.HTMLElement.prototype, "focus", {
+    configurable: true,
+    value: patchedFocus
+  });
   doc.addEventListener("keydown", handleKeyboardEvent, true);
   doc.addEventListener("keyup", handleKeyboardEvent, true);
   doc.addEventListener("click", handleClickEvent, true);
@@ -51093,24 +51528,26 @@ function connect(service, normalize) {
       };
     },
     getItemIndicatorProps(props2) {
-      const itemState = getOptionItemState(props2);
+      const itemState = getOptionItemState((0,_zag_js_utils__WEBPACK_IMPORTED_MODULE_2__.cast)(props2));
+      const dataState = itemState.checked ? "checked" : "unchecked";
       return normalize.element({
         ...parts.itemIndicator.attrs,
         dir: prop("dir"),
         "data-disabled": (0,_zag_js_dom_query__WEBPACK_IMPORTED_MODULE_1__.dataAttr)(itemState.disabled),
         "data-highlighted": (0,_zag_js_dom_query__WEBPACK_IMPORTED_MODULE_1__.dataAttr)(itemState.highlighted),
-        "data-state": itemState.checked ? "checked" : "unchecked",
-        hidden: !itemState.checked
+        "data-state": (0,_zag_js_utils__WEBPACK_IMPORTED_MODULE_2__.hasProp)(props2, "checked") ? dataState : void 0,
+        hidden: (0,_zag_js_utils__WEBPACK_IMPORTED_MODULE_2__.hasProp)(props2, "checked") ? !itemState.checked : void 0
       });
     },
     getItemTextProps(props2) {
-      const itemState = getOptionItemState(props2);
+      const itemState = getOptionItemState((0,_zag_js_utils__WEBPACK_IMPORTED_MODULE_2__.cast)(props2));
+      const dataState = itemState.checked ? "checked" : "unchecked";
       return normalize.element({
         ...parts.itemText.attrs,
         dir: prop("dir"),
         "data-disabled": (0,_zag_js_dom_query__WEBPACK_IMPORTED_MODULE_1__.dataAttr)(itemState.disabled),
         "data-highlighted": (0,_zag_js_dom_query__WEBPACK_IMPORTED_MODULE_1__.dataAttr)(itemState.highlighted),
-        "data-state": itemState.checked ? "checked" : "unchecked"
+        "data-state": (0,_zag_js_utils__WEBPACK_IMPORTED_MODULE_2__.hasProp)(props2, "checked") ? dataState : void 0
       });
     },
     getItemGroupLabelProps(props2) {
@@ -56986,8 +57423,8 @@ function preventBodyScroll(_document) {
   const { documentElement, body } = doc;
   const locked = body.hasAttribute(LOCK_CLASSNAME);
   if (locked) return;
-  body.setAttribute(LOCK_CLASSNAME, "");
   const scrollbarWidth = win.innerWidth - documentElement.clientWidth;
+  body.setAttribute(LOCK_CLASSNAME, "");
   const setScrollbarWidthProperty = () => (0,_zag_js_dom_query__WEBPACK_IMPORTED_MODULE_0__.setStyleProperty)(documentElement, "--scrollbar-width", `${scrollbarWidth}px`);
   const paddingProperty = getPaddingProperty(documentElement);
   const setBodyStyle = () => (0,_zag_js_dom_query__WEBPACK_IMPORTED_MODULE_0__.setStyle)(body, {
@@ -57980,12 +58417,14 @@ var machine = (0,_zag_js_core__WEBPACK_IMPORTED_MODULE_5__.createMachine)({
         const highlightedValue = context.get("highlightedValue");
         if (highlightedValue == null) return;
         const value = prop("collection").getPreviousValue(highlightedValue, 1, prop("loopFocus"));
+        if (value == null) return;
         context.set("highlightedValue", value);
       },
       highlightNextItem({ context, prop }) {
         const highlightedValue = context.get("highlightedValue");
         if (highlightedValue == null) return;
         const value = prop("collection").getNextValue(highlightedValue, 1, prop("loopFocus"));
+        if (value == null) return;
         context.set("highlightedValue", value);
       },
       highlightFirstItem({ context, prop }) {
@@ -58014,6 +58453,7 @@ var machine = (0,_zag_js_core__WEBPACK_IMPORTED_MODULE_5__.createMachine)({
       selectHighlightedItem({ context, prop, event }) {
         let value = event.value ?? context.get("highlightedValue");
         if (value == null) return;
+        prop("onSelect")?.({ value });
         const nullable = prop("deselectable") && !prop("multiple") && context.get("value").includes(value);
         value = nullable ? null : value;
         context.set("value", (prev) => {
@@ -58055,6 +58495,7 @@ var machine = (0,_zag_js_core__WEBPACK_IMPORTED_MODULE_5__.createMachine)({
         context.set("highlightedValue", null);
       },
       selectItem({ context, prop, event }) {
+        prop("onSelect")?.({ value: event.value });
         const nullable = prop("deselectable") && !prop("multiple") && context.get("value").includes(event.value);
         const value = nullable ? null : event.value;
         context.set("value", (prev) => {
@@ -58167,9 +58608,13 @@ function restoreFocusFn(event) {
 var props = (0,_zag_js_types__WEBPACK_IMPORTED_MODULE_7__.createProps)()([
   "closeOnSelect",
   "collection",
+  "composite",
+  "defaultHighlightedValue",
+  "defaultOpen",
+  "defaultValue",
+  "deselectable",
   "dir",
   "disabled",
-  "deselectable",
   "form",
   "getRootNode",
   "highlightedValue",
@@ -58184,17 +58629,14 @@ var props = (0,_zag_js_types__WEBPACK_IMPORTED_MODULE_7__.createProps)()([
   "onInteractOutside",
   "onOpenChange",
   "onPointerDownOutside",
+  "onSelect",
   "onValueChange",
-  "defaultOpen",
   "open",
-  "composite",
   "positioning",
-  "required",
   "readOnly",
+  "required",
   "scrollToIndexFn",
-  "value",
-  "defaultValue",
-  "defaultHighlightedValue"
+  "value"
 ]);
 var splitProps = (0,_zag_js_utils__WEBPACK_IMPORTED_MODULE_2__.createSplitProps)(props);
 var itemProps = (0,_zag_js_types__WEBPACK_IMPORTED_MODULE_7__.createProps)()(["item", "persistFocus"]);
@@ -58433,7 +58875,8 @@ function normalizeValues(params, nextValues) {
 }
 function getRangeAtIndex(params, index) {
   const { context, prop } = params;
-  return (0,_zag_js_utils__WEBPACK_IMPORTED_MODULE_2__.getValueRanges)(context.get("value"), prop("min"), prop("max"), prop("minStepsBetweenThumbs"))[index];
+  const step = prop("step") * prop("minStepsBetweenThumbs");
+  return (0,_zag_js_utils__WEBPACK_IMPORTED_MODULE_2__.getValueRanges)(context.get("value"), prop("min"), prop("max"), step)[index];
 }
 function constrainValue(params, value, index) {
   const { prop } = params;
@@ -58776,7 +59219,13 @@ var normalize = (value, min, max, step, minStepsBetweenThumbs) => {
   const ranges = (0,_zag_js_utils__WEBPACK_IMPORTED_MODULE_2__.getValueRanges)(value, min, max, minStepsBetweenThumbs * step);
   return ranges.map((range) => {
     const snapValue = (0,_zag_js_utils__WEBPACK_IMPORTED_MODULE_2__.snapValueToStep)(range.value, range.min, range.max, step);
-    return (0,_zag_js_utils__WEBPACK_IMPORTED_MODULE_2__.clampValue)(snapValue, range.min, range.max);
+    const rangeValue = (0,_zag_js_utils__WEBPACK_IMPORTED_MODULE_2__.clampValue)(snapValue, range.min, range.max);
+    if (!(0,_zag_js_utils__WEBPACK_IMPORTED_MODULE_2__.isValueWithinRange)(rangeValue, min, max)) {
+      throw new Error(
+        "[zag-js/slider] The configured `min`, `max`, `step` or `minStepsBetweenThumbs` values are invalid"
+      );
+    }
+    return rangeValue;
   });
 };
 var machine = (0,_zag_js_core__WEBPACK_IMPORTED_MODULE_3__.createMachine)({
@@ -58958,6 +59407,7 @@ var machine = (0,_zag_js_core__WEBPACK_IMPORTED_MODULE_3__.createMachine)({
             return getOffsetRect(el);
           },
           onEntry({ rects }) {
+            if (rects.length === 0) return;
             const size = (0,_zag_js_utils__WEBPACK_IMPORTED_MODULE_2__.pick)(rects[0], ["width", "height"]);
             if (isEqualSize(context.get("thumbSize"), size)) return;
             context.set("thumbSize", size);
@@ -58976,7 +59426,9 @@ var machine = (0,_zag_js_core__WEBPACK_IMPORTED_MODULE_3__.createMachine)({
         });
       },
       invokeOnChangeEnd({ prop, context }) {
-        prop("onValueChangeEnd")?.({ value: context.get("value") });
+        queueMicrotask(() => {
+          prop("onValueChangeEnd")?.({ value: context.get("value") });
+        });
       },
       setClosestThumbIndex(params) {
         const { context, event } = params;
@@ -59881,9 +60333,6 @@ function connect(service, normalize) {
             },
             End() {
               send({ type: "END" });
-            },
-            Enter() {
-              send({ type: "ENTER" });
             }
           };
           let key = (0,_zag_js_dom_query__WEBPACK_IMPORTED_MODULE_1__.getEventKey)(event, {
@@ -59894,6 +60343,7 @@ function connect(service, normalize) {
           if (exec) {
             event.preventDefault();
             exec(event);
+            return;
           }
         }
       });
@@ -59931,6 +60381,7 @@ function connect(service, normalize) {
         },
         onClick(event) {
           if (event.defaultPrevented) return;
+          if ((0,_zag_js_dom_query__WEBPACK_IMPORTED_MODULE_1__.isOpeningInNewTab)(event)) return;
           if (disabled) return;
           if ((0,_zag_js_dom_query__WEBPACK_IMPORTED_MODULE_1__.isSafari)()) {
             event.currentTarget.focus();
@@ -59980,8 +60431,8 @@ function connect(service, normalize) {
     }
   };
 }
-var { not } = (0,_zag_js_core__WEBPACK_IMPORTED_MODULE_3__.createGuards)();
-var machine = (0,_zag_js_core__WEBPACK_IMPORTED_MODULE_3__.createMachine)({
+var { createMachine } = (0,_zag_js_core__WEBPACK_IMPORTED_MODULE_3__.setup)();
+var machine = createMachine({
   props({ props: props2 }) {
     return {
       dir: "ltr",
@@ -60062,7 +60513,6 @@ var machine = (0,_zag_js_core__WEBPACK_IMPORTED_MODULE_3__.createMachine)({
     focused: {
       on: {
         TAB_CLICK: {
-          target: "focused",
           actions: ["setFocusedValue", "setValue"]
         },
         ARROW_PREV: [
@@ -60101,10 +60551,6 @@ var machine = (0,_zag_js_core__WEBPACK_IMPORTED_MODULE_3__.createMachine)({
             actions: ["focusLastTab"]
           }
         ],
-        ENTER: {
-          guard: not("selectOnFocus"),
-          actions: ["selectFocusedTab"]
-        },
         TAB_FOCUS: {
           actions: ["setFocusedValue"]
         },
@@ -60876,7 +61322,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   clear: () => (/* binding */ clear),
 /* harmony export */   compact: () => (/* binding */ compact),
 /* harmony export */   createSplitProps: () => (/* binding */ createSplitProps),
+/* harmony export */   debounce: () => (/* binding */ debounce),
 /* harmony export */   decrementValue: () => (/* binding */ decrementValue),
+/* harmony export */   diff: () => (/* binding */ diff),
 /* harmony export */   ensure: () => (/* binding */ ensure),
 /* harmony export */   ensureProps: () => (/* binding */ ensureProps),
 /* harmony export */   first: () => (/* binding */ first),
@@ -60950,7 +61398,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 // src/array.ts
 function toArray(v) {
-  if (!v) return [];
+  if (v == null) return [];
   return Array.isArray(v) ? v : [v];
 }
 var fromLength = (length) => Array.from(Array(length).keys());
@@ -60963,6 +61411,10 @@ var remove = (v, ...items) => v.filter((t) => !items.includes(t));
 var removeAt = (v, i) => v.filter((_, idx) => idx !== i);
 var insertAt = (v, i, ...items) => [...v.slice(0, i), ...items, ...v.slice(i)];
 var uniq = (v) => Array.from(new Set(v));
+var diff = (a, b) => {
+  const set = new Set(b);
+  return a.filter((t) => !set.has(t));
+};
 var addOrRemove = (v, item) => {
   if (has(v, item)) return remove(v, item);
   return add(v, item);
@@ -61127,6 +61579,18 @@ function throttle(fn, wait = 0) {
     }
   };
 }
+function debounce(fn, wait = 0) {
+  let timeout = null;
+  return (...args) => {
+    if (timeout) {
+      clearTimeout(timeout);
+      timeout = null;
+    }
+    timeout = setTimeout(() => {
+      fn(...args);
+    }, wait);
+  };
+}
 
 // src/number.ts
 var { floor, abs, round, min, max, pow, sign } = Math;
@@ -61157,23 +61621,19 @@ var roundToStepPrecision = (v, step) => {
 };
 var roundToDpr = (v, dpr) => typeof dpr === "number" ? floor(v * dpr + 0.5) / dpr : round(v);
 var snapValueToStep = (v, vmin, vmax, step) => {
-  vmin = Number(vmin);
-  vmax = Number(vmax);
-  let remainder = (v - (isNaN(vmin) ? 0 : vmin)) % step;
-  let sv = roundToStepPrecision(
-    abs(remainder) * 2 >= step ? v + sign(remainder) * (step - abs(remainder)) : v - remainder,
-    step
-  );
-  if (!isNaN(vmin)) {
-    if (sv < vmin) {
-      sv = vmin;
-    } else if (!isNaN(vmax) && sv > vmax) {
-      sv = vmin + floor(roundToStepPrecision((vmax - vmin) / step, step)) * step;
-    }
-  } else if (!isNaN(vmax) && sv > vmax) {
-    sv = vmin + floor(roundToStepPrecision((vmax - vmin) / step, step)) * step;
+  const min2 = vmin != null ? Number(vmin) : 0;
+  const max2 = Number(vmax);
+  const remainder = (v - min2) % step;
+  let snapped = abs(remainder) * 2 >= step ? v + sign(remainder) * (step - abs(remainder)) : v - remainder;
+  snapped = roundToStepPrecision(snapped, step);
+  if (!isNaN(min2) && snapped < min2) {
+    snapped = min2;
+  } else if (!isNaN(max2) && snapped > max2) {
+    const stepsInRange = floor((max2 - min2) / step);
+    const largestValidStep = min2 + stepsInRange * step;
+    snapped = stepsInRange <= 0 || largestValidStep < min2 ? max2 : largestValidStep;
   }
-  return roundToStepPrecision(sv, step);
+  return roundToStepPrecision(snapped, step);
 };
 var setValueAtIndex = (vs, i, v) => {
   if (vs[i] === v) return vs;

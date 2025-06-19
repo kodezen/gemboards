@@ -1,4 +1,4 @@
-import React from "react";
+import React, { cloneElement } from "react";
 import {
   Button,
   Popover,
@@ -6,10 +6,12 @@ import {
   Select,
   createListCollection,
 } from "@chakra-ui/react";
+import { useFormikContext } from "formik";
 
 const Dropdown = ({
   label = "",
   placeholder = "Select...",
+  name = '',
   options = [],
   showClear = true,
   size = "sm",
@@ -20,9 +22,16 @@ const Dropdown = ({
   popoverSize = "xs",
   popoverPlacement = "bottom",
   popoverTriggerLabel = "Open Dropdown",
+  onChange = () => {},
   ...rest
 }) => {
-  const collection = createListCollection({ items: options });
+  const {setFieldValue} = useFormikContext();
+  const collection = createListCollection({ items: options });;
+
+  const handleChange = (param) => {
+    if (!isMulti) setFieldValue(name, param.value[0]);
+    else setFieldValue(name, param.value);
+  }
 
   const selectElement = (
     <Select.Root
@@ -33,6 +42,7 @@ const Dropdown = ({
       disabled={disabled}
       bg="white"
       cursor="pointer"
+      onValueChange={handleChange}
       {...rest}
     >
       <Select.HiddenSelect />
