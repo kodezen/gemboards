@@ -13,7 +13,7 @@ const Frontend = () => {
             <Box width="260px" borderRight="1px solid #E2E8F0" bg="white">
                 <ZbSidebar />
             </Box>
-            <Box flex="1" p={6} bg="gray.50" overflowY="auto">
+            <Box flex="1" p={6} bg="gray.50" overflowX="auto">
                 <Outlet />
             </Box>
         </Flex>

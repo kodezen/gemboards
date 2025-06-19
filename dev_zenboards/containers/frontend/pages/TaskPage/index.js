@@ -208,13 +208,14 @@ const TaskPage = () => {
       const cardData = {
         column_id: values.id,
         board_id: values.board_id,
-        card_title: values.card_title,
+        title: values.card_title,
 
         // todo: change later when the ajax is fixed
         sprint_id: 1,
         sort_order: 11,
         due_date: '10th Dec 2025'
       }
+      // console.log({cardData});
       dispatch(createCard(cardData)).then(({ payload }) => {
         // console.log({ payload });
       }).finally(() => {
@@ -262,7 +263,8 @@ const TaskPage = () => {
                 alignItems="flex-start"
                 bg="#ffffff"
                 minH="calc(100vh - 8vh)"
-                w="100%"
+                overflowX="auto"
+                w="fit-content"
               >
                 <DndContext
                   sensors={sensors}

@@ -1,8 +1,9 @@
 import React from 'react';
 import { __ } from '@wordpress/i18n';
-import { Avatar, AvatarGroup, Box, Button, Tag, Text } from '@chakra-ui/react';
+import { Avatar, AvatarGroup, Box, Button, Flex, Tag, Text } from '@chakra-ui/react';
 import { useDispatch } from 'react-redux';
 import { deleteBoard } from '@ZRedux/slices/BoardSlice/BoardSlice';
+import ZMenu from '@ZComponents/Menu';
 
 const BoardCard = ({
     tag = __('Kanaban', 'zenboards'),
@@ -12,8 +13,8 @@ const BoardCard = ({
     memberLimit = 100,
     memberCount = 10,
     id = 0,
-    setId = () => {},
-    setOpenDrawer = () => {}
+    setId = () => { },
+    setOpenDrawer = () => { }
 }) => {
     const dispatch = useDispatch();
 
@@ -58,19 +59,55 @@ const BoardCard = ({
                         fontWeight="400"
                     >{description}</Text>
                 </Box>
-                <Tag.Root
-                    bg="#B270DB"
-                    variant="subtle"
+                <Flex
+                gap="8px"
+                alignItems="center"
+                onClick={(e) => e.stopPropagation()}
                 >
-                    <Tag.Label
-                        color="#FFF"
-                        fontSize="12px"
-                        fontWeight="400"
-                    >{tag}</Tag.Label>
-                </Tag.Root>
+                    <Tag.Root
+                        bg="#B270DB"
+                        variant="subtle"
+                    >
+                        <Tag.Label
+                            color="#FFF"
+                            fontSize="12px"
+                            fontWeight="400"
+                        >{tag}</Tag.Label>
+                    </Tag.Root>
+
+                    <ZMenu
+                        items={[
+                            {
+                                label: __('Update', 'zenboards'),
+                                value: 'update',
+                                styles: {
+                                    fontWeight: '600',
+                                },
+                                onClick: () => {
+                                    setId(id)
+                                    setOpenDrawer(true)
+                                }
+                            },
+                            {
+                                label: __('Delete', 'zenboards'),
+                                value: 'delete',
+                                styles: {
+                                    color: 'fg.error',
+                                    fontWeight: '600',
+                                    _hover: {
+                                        bg: 'bg.error',
+                                        color: 'fg.error',
+                                    },
+                                },
+                                onClick: () => handleDelete(id)
+                            },
+                        ]}
+
+                    />
+                </Flex>
 
                 {/* make those button in a dropdown letter */}
-                <Box onClick={(e) => e.stopPropagation()}>
+                {/* <Box onClick={(e) => e.stopPropagation()}>
                     <Button
                         variant="solid"
                         bg="#B270DB"
@@ -85,14 +122,14 @@ const BoardCard = ({
                         bg="#B270DB"
                         borderRadius="4px"
                         size="xs"
-                        onClick={()=>{
+                        onClick={() => {
                             setId(id)
                             setOpenDrawer(true)
                         }}
                     >
                         Update
                     </Button>
-                </Box>
+                </Box> */}
             </Box>
             <Box
                 display="flex"
