@@ -15,6 +15,7 @@ class Helper
     const BOARD_COLUMN_TABLE_NAME = ZENBOARDS_PLUGIN_SLUG . '_columns';
     const BOARD_SPRINTS_TABLE_NAME = ZENBOARDS_PLUGIN_SLUG . '_sprints';
     const USER_BOARD_IDS_META_KEY = 'zenboards_user_board_ids';
+    const BOARD_TASK_POST_TYPE = 'zenboards_task';
 
     public static function is_valid_site_url(string $url): bool
     {
