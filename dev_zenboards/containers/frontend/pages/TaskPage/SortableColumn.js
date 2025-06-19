@@ -11,6 +11,7 @@ import SortableCard from '@ZComponents/Card/SortableCard';
 import { useFormikContext } from 'formik';
 import ZMenu from '@ZComponents/Menu';
 import { useDispatch } from 'react-redux';
+import { deleteColumn } from '@ZRedux/slices/BoardSlice/columns/columns';
 
 const SortableColumn = ({
   column,
@@ -31,9 +32,8 @@ const SortableColumn = ({
     setColumns(updatedColumns);
   };
 
-  const handleDeleteColumn = () => {
-    const updatedColumns = columns.filter((col) => col.id !== column.id);
-    setColumns(updatedColumns);
+  const handleDeleteColumn = (column_id) => {
+    dispatch(deleteColumn(column_id))
   };
 
   return (
@@ -94,12 +94,7 @@ const SortableColumn = ({
                   color: 'fg.error',
                 },
               },
-              onClick: () => {
-                // const updatedColumns = columns.filter(
-                //   (col) => col.id !== column.id
-                // );
-                // setColumns(updatedColumns);
-              },
+              onClick: () => handleDeleteColumn(column.id),
             },
           ]}   
           />

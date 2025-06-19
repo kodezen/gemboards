@@ -15,8 +15,9 @@ const ZMenu = ({
                 <Menu.Positioner>
                     <Menu.Content>
                         {items.map((item, index) => <Menu.Item
-                            value={item.value}
                             key={index}
+                            value={item.value}
+                            onClick={item.onClick}
                             cursor="pointer"
                             {...item.styles}
                             >
