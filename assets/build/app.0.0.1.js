@@ -433,7 +433,7 @@ const SortableCard = ({
       cursor: 'grab'
     },
     children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_ZComponents_Card_ColumnCard__WEBPACK_IMPORTED_MODULE_3__["default"], {
-      title: card.title,
+      title: card.post_title,
       date_time: card.date_time,
       assignee: card.assignee
     })
