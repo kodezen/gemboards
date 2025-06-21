@@ -28,7 +28,7 @@ const SortableCard = ({ card }) => {
       }}
     >
       <ColumnCard
-        title={card.title}
+        title={card.post_title}
         date_time={card.date_time}
         assignee={card.assignee}
       />

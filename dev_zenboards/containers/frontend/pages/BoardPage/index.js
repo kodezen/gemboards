@@ -205,7 +205,13 @@ const BoardPage = () => {
                         </Box>
                     </Box>
                     <Grid
-                        templateColumns="repeat(3, 1fr)"
+                        templateColumns={{
+                            base: "repeat(1, 1fr)", 
+                            sm: "repeat(2, 1fr)",    
+                            md: "repeat(2, 1fr)",    
+                            lg: "repeat(2, 1fr)",     
+                            xl: "repeat(3, 1fr)" 
+                        }}
                         gap="16px"
                         padding="16px"
                         borderRadius="6px"

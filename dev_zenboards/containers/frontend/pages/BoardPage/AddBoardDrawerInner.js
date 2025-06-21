@@ -25,16 +25,16 @@ const AddBoardDrawerInner = () => {
                     }}
                 />
             </Field.Root>
-            <Field.Root required>
-                <Field.Label>Type <Field.RequiredIndicator /></Field.Label>
-                <Dropdown
-                    name="board_type"
-                    placeholder='Select Board'
-                    options={options}
-                    width="100%"
-                    isMulti={false}
-                />
-            </Field.Root>
+            <Dropdown
+                name="board_type"
+                label="Type"
+                placeholder='Select Board'
+                options={options}
+                width="100%"
+                isMulti={false}
+                isRequired={true}
+                _defaultValue={values.board_type}
+            />
             <Field.Root>
                 <Field.Label>
                     Description <span style={{ fontWeight: 'normal', fontSize: '0.875rem' }}>(optional)</span>

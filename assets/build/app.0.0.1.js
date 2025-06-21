@@ -10,6 +10,8 @@
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   CheckMarkIcon: () => (/* binding */ CheckMarkIcon),
+/* harmony export */   CrossIcon: () => (/* binding */ CrossIcon),
 /* harmony export */   DownArrowIcon: () => (/* binding */ DownArrowIcon),
 /* harmony export */   GridIcon: () => (/* binding */ GridIcon),
 /* harmony export */   MenuIcon: () => (/* binding */ MenuIcon),
@@ -76,6 +78,27 @@ const ThreeDotIcon = () => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_M
     })
   })
 });
+const CheckMarkIcon = () => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("svg", {
+  xmlns: "http://www.w3.org/2000/svg",
+  width: "13",
+  height: "9",
+  viewBox: "0 0 13 9",
+  fill: "none",
+  children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("path", {
+    d: "M11.3619 0.528636C11.6223 0.268287 12.0443 0.268287 12.3046 0.528636C12.565 0.788986 12.565 1.21099 12.3046 1.47134L4.9713 8.80468C4.71095 9.06503 4.28894 9.06503 4.0286 8.80468L0.695262 5.47134C0.434913 5.211 0.434913 4.78899 0.695262 4.52864C0.955612 4.26829 1.37762 4.26829 1.63797 4.52864L4.49995 7.39062L11.3619 0.528636Z",
+    fill: "#141A24"
+  })
+});
+const CrossIcon = () => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("svg", {
+  xmlns: "http://www.w3.org/2000/svg",
+  fill: "#000000",
+  width: "800px",
+  height: "800px",
+  viewBox: "0 0 1024 1024",
+  children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("path", {
+    d: "M697.4 759.2l61.8-61.8L573.8 512l185.4-185.4-61.8-61.8L512 450.2 326.6 264.8l-61.8 61.8L450.2 512 264.8 697.4l61.8 61.8L512 573.8z"
+  })
+});
 
 /***/ }),
 
@@ -107,15 +130,17 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/box/box.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/typography/text.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/tag/tag.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/button/button.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/avatar/avatar.js");
-/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/dist/react-redux.mjs");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/box/box.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/typography/text.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/flex/flex.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/tag/tag.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/avatar/avatar.js");
+/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/dist/react-redux.mjs");
 /* harmony import */ var _ZRedux_slices_BoardSlice_BoardSlice__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @ZRedux/slices/BoardSlice/BoardSlice */ "./dev_zenboards/redux/slices/BoardSlice/BoardSlice.js");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__);
+/* harmony import */ var _ZComponents_Menu__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @ZComponents/Menu */ "./dev_zenboards/components/Menu/index.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__);
+
 
 
 
@@ -133,11 +158,11 @@ const BoardCard = ({
   setId = () => {},
   setOpenDrawer = () => {}
 }) => {
-  const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_4__.useDispatch)();
+  const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_5__.useDispatch)();
   const handleDelete = ID => {
     dispatch((0,_ZRedux_slices_BoardSlice_BoardSlice__WEBPACK_IMPORTED_MODULE_2__.deleteBoard)(ID));
   };
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Box, {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Box, {
     display: "flex",
     flexDirection: "column",
     alignItems: "center",
@@ -147,60 +172,69 @@ const BoardCard = ({
     width: "336px",
     cursor: "pointer",
     border: "1px solid #CBD1D7",
-    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Box, {
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Box, {
       display: "flex",
       flexDirection: "row",
       alignItems: "start",
       justifyContent: "space-between",
       w: "100%",
       padding: "16px",
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Box, {
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Box, {
         display: "flex",
         flexDirection: "column",
         alignItems: "flex-start",
         gap: "4px",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Text, {
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Text, {
           color: "Var(--zenboards-text-color)",
           fontSize: "20px",
           fontWeight: "500",
           children: title
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Text, {
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Text, {
           color: "gray.500",
           fontSize: "14px",
           fontWeight: "400",
           children: description
         })]
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.TagRoot, {
-        bg: "#B270DB",
-        variant: "subtle",
-        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.TagLabel, {
-          color: "#FFF",
-          fontSize: "12px",
-          fontWeight: "400",
-          children: tag
-        })
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Box, {
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Flex, {
+        gap: "8px",
+        alignItems: "center",
         onClick: e => e.stopPropagation(),
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Button, {
-          variant: "solid",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.TagRoot, {
           bg: "#B270DB",
-          borderRadius: "4px",
-          size: "xs",
-          onClick: () => handleDelete(id),
-          children: "Delete"
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Button, {
-          variant: "solid",
-          bg: "#B270DB",
-          borderRadius: "4px",
-          size: "xs",
-          onClick: () => {
-            setId(id);
-            setOpenDrawer(true);
-          },
-          children: "Update"
+          variant: "subtle",
+          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.TagLabel, {
+            color: "#FFF",
+            fontSize: "12px",
+            fontWeight: "400",
+            children: tag
+          })
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_ZComponents_Menu__WEBPACK_IMPORTED_MODULE_3__["default"], {
+          items: [{
+            label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Update', 'zenboards'),
+            value: 'update',
+            styles: {
+              fontWeight: '600'
+            },
+            onClick: () => {
+              setId(id);
+              setOpenDrawer(true);
+            }
+          }, {
+            label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Delete', 'zenboards'),
+            value: 'delete',
+            styles: {
+              color: 'fg.error',
+              fontWeight: '600',
+              _hover: {
+                bg: 'bg.error',
+                color: 'fg.error'
+              }
+            },
+            onClick: () => handleDelete(id)
+          }]
         })]
       })]
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Box, {
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Box, {
       display: "flex",
       flexDirection: "row",
       alignItems: "center",
@@ -208,7 +242,7 @@ const BoardCard = ({
       w: "100%",
       padding: "8px 16px",
       borderTop: "1px solid #CBD1D7",
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(DemoAvatars, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Text, {
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(DemoAvatars, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Text, {
         fontSize: "16px",
         fontWeight: "500",
         color: "gray.800",
@@ -219,31 +253,31 @@ const BoardCard = ({
 };
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (BoardCard);
 const DemoAvatars = () => {
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.AvatarGroup, {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.AvatarGroup, {
     gap: "0",
     spaceX: "-3",
     size: "xs",
-    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.AvatarRoot, {
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.AvatarFallback, {
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.AvatarRoot, {
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.AvatarFallback, {
         name: "Uchiha Sasuke"
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.AvatarImage, {
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.AvatarImage, {
         src: "https://cdn.myanimelist.net/r/84x124/images/characters/9/131317.webp?s=d4b03c7291407bde303bc0758047f6bd"
       })]
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.AvatarRoot, {
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.AvatarFallback, {
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.AvatarRoot, {
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.AvatarFallback, {
         name: "Baki Ani"
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.AvatarImage, {
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.AvatarImage, {
         src: "https://cdn.myanimelist.net/r/84x124/images/characters/7/284129.webp?s=a8998bf668767de58b33740886ca571c"
       })]
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.AvatarRoot, {
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.AvatarFallback, {
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.AvatarRoot, {
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.AvatarFallback, {
         name: "Uchiha Chan"
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.AvatarImage, {
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.AvatarImage, {
         src: "https://cdn.myanimelist.net/r/84x124/images/characters/9/105421.webp?s=269ff1b2bb9abe3ac1bc443d3a76e863"
       })]
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.AvatarRoot, {
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.AvatarRoot, {
       variant: "solid",
-      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.AvatarFallback, {
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.AvatarFallback, {
         children: "+3"
       })
     })]
@@ -399,7 +433,7 @@ const SortableCard = ({
       cursor: 'grab'
     },
     children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_ZComponents_Card_ColumnCard__WEBPACK_IMPORTED_MODULE_3__["default"], {
-      title: card.title,
+      title: card.post_title,
       date_time: card.date_time,
       assignee: card.assignee
     })
@@ -552,11 +586,14 @@ const Dropdown = ({
   popoverSize = "xs",
   popoverPlacement = "bottom",
   popoverTriggerLabel = "Open Dropdown",
+  _defaultValue,
+  isRequired = false,
   onChange = () => {},
   ...rest
 }) => {
   const {
-    setFieldValue
+    setFieldValue,
+    values
   } = (0,formik__WEBPACK_IMPORTED_MODULE_2__.useFormikContext)();
   const collection = (0,_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.createListCollection)({
     items: options
@@ -574,6 +611,8 @@ const Dropdown = ({
     bg: "white",
     cursor: "pointer",
     onValueChange: handleChange,
+    defaultValue: _defaultValue,
+    required: isRequired,
     ...rest,
     children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.SelectHiddenSelect, {}), label && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.SelectLabel, {
       children: label
@@ -1154,7 +1193,7 @@ const Frontend = () => {
       flex: "1",
       p: 6,
       bg: "gray.50",
-      overflowY: "auto",
+      overflowX: "auto",
       children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_6__.Outlet, {})
     })]
   });
@@ -1219,17 +1258,15 @@ const AddBoardDrawerInner = () => {
           setFieldValue('slug', e.target.value.toLowerCase().replace(/\s+/g, '-'));
         }
       })]
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.FieldRoot, {
-      required: true,
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.FieldLabel, {
-        children: ["Type ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.FieldRequiredIndicator, {})]
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_ZComponents_Dropdown__WEBPACK_IMPORTED_MODULE_0__["default"], {
-        name: "board_type",
-        placeholder: "Select Board",
-        options: options,
-        width: "100%",
-        isMulti: false
-      })]
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_ZComponents_Dropdown__WEBPACK_IMPORTED_MODULE_0__["default"], {
+      name: "board_type",
+      label: "Type",
+      placeholder: "Select Board",
+      options: options,
+      width: "100%",
+      isMulti: false,
+      isRequired: true,
+      _defaultValue: values.board_type
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.FieldRoot, {
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.FieldLabel, {
         children: ["Description ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("span", {
@@ -1656,7 +1693,13 @@ const BoardPage = () => {
             })]
           })]
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_21__.Grid, {
-          templateColumns: "repeat(3, 1fr)",
+          templateColumns: {
+            base: "repeat(1, 1fr)",
+            sm: "repeat(2, 1fr)",
+            md: "repeat(2, 1fr)",
+            lg: "repeat(2, 1fr)",
+            xl: "repeat(3, 1fr)"
+          },
           gap: "16px",
           padding: "16px",
           borderRadius: "6px",
@@ -1744,21 +1787,27 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/box/box.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/typography/text.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/input/input.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/button/button.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/box/box.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/editable/editable.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/button/icon-button.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/input/input.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/button/button.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/typography/text.js");
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
 /* harmony import */ var _dnd_kit_sortable__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @dnd-kit/sortable */ "./node_modules/@dnd-kit/sortable/dist/sortable.esm.js");
 /* harmony import */ var _dnd_kit_utilities__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @dnd-kit/utilities */ "./node_modules/@dnd-kit/utilities/dist/utilities.esm.js");
 /* harmony import */ var _ZComponents_Card_SortableCard__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @ZComponents/Card/SortableCard */ "./dev_zenboards/components/Card/SortableCard.js");
-/* harmony import */ var formik__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! formik */ "./node_modules/formik/dist/formik.esm.js");
+/* harmony import */ var formik__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! formik */ "./node_modules/formik/dist/formik.esm.js");
 /* harmony import */ var _ZComponents_Menu__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @ZComponents/Menu */ "./dev_zenboards/components/Menu/index.js");
-/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/dist/react-redux.mjs");
+/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/dist/react-redux.mjs");
 /* harmony import */ var _ZRedux_slices_BoardSlice_columns_columns__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @ZRedux/slices/BoardSlice/columns/columns */ "./dev_zenboards/redux/slices/BoardSlice/columns/columns.js");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__);
+/* harmony import */ var _ZUtils_helper__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @ZUtils/helper */ "./dev_zenboards/utils/helper.js");
+/* harmony import */ var _assets_StaticIcons__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../../../../assets/StaticIcons */ "./assets/StaticIcons/index.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__);
+
+
 
 
 
@@ -1776,13 +1825,13 @@ const SortableColumn = ({
   setColumns,
   setCurrentColumnId
 }) => {
-  var _column$cards$length, _column$cards$map, _column$cards;
+  var _column$title, _column$cards$length, _column$cards$map, _column$cards;
   const {
     values,
     setFieldValue,
     isSubmitting,
     handleSubmit
-  } = (0,formik__WEBPACK_IMPORTED_MODULE_8__.useFormikContext)();
+  } = (0,formik__WEBPACK_IMPORTED_MODULE_10__.useFormikContext)();
   const {
     attributes,
     listeners,
@@ -1791,10 +1840,12 @@ const SortableColumn = ({
     transition,
     isDragging
   } = (0,_dnd_kit_sortable__WEBPACK_IMPORTED_MODULE_2__.useSortable)({
-    id: column.id
+    id: column?.id
   });
   const [openTaskInput, setOpenTaskInput] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
-  const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_9__.useDispatch)();
+  const [isValueChanged, setIsValueChanged] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(true);
+  const [editableValue, setEditableValue] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)((_column$title = column?.title) !== null && _column$title !== void 0 ? _column$title : '');
+  const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_11__.useDispatch)();
   const handleCardReorder = newCards => {
     const updatedColumns = columns.map(col => col.id === column.id ? {
       ...col,
@@ -1805,7 +1856,7 @@ const SortableColumn = ({
   const handleDeleteColumn = column_id => {
     dispatch((0,_ZRedux_slices_BoardSlice_columns_columns__WEBPACK_IMPORTED_MODULE_6__.deleteColumn)(column_id));
   };
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Box, {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.Box, {
     ref: setNodeRef,
     style: {
       transform: _dnd_kit_utilities__WEBPACK_IMPORTED_MODULE_3__.CSS.Transform.toString(transform),
@@ -1821,31 +1872,58 @@ const SortableColumn = ({
     gap: "8px",
     width: "256px",
     bg: "#F6F7F8",
-    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Box, {
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.Box, {
       ...attributes,
       ...listeners,
       display: "flex",
       justifyContent: "space-between",
       alignItems: "center",
       cursor: "grab",
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.Text, {
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.EditableRoot, {
+        value: editableValue,
+        onValueChange: e => {
+          setCurrentColumnId(column?.id);
+          setEditableValue(e.value);
+          setIsValueChanged(false);
+          setFieldValue('title', e.value);
+          setFieldValue('slug', (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_7__.generateSlug)(e.value));
+        },
+        placeholder: "Click to edit",
         fontSize: "14px",
         fontWeight: "600",
         color: "var(--zenboards-text-color)",
-        children: column.title
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Box, {
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.EditablePreview, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.EditableInput, {
+          width: "70%",
+          outline: "1px solid var(--zenboards-primary-color)"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.EditableControl, {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.EditableCancelTrigger, {
+            asChild: true,
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_14__.IconButton, {
+              variant: "outline",
+              size: "xs",
+              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_assets_StaticIcons__WEBPACK_IMPORTED_MODULE_8__.CrossIcon, {})
+            })
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.EditableSubmitTrigger, {
+            asChild: true,
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_14__.IconButton, {
+              variant: "outline",
+              size: "xs",
+              onClick: () => {
+                handleSubmit();
+              },
+              onKeyDown: e => e.key === 'Enter' && handleSubmit(),
+              loading: isSubmitting,
+              disabled: isValueChanged,
+              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_assets_StaticIcons__WEBPACK_IMPORTED_MODULE_8__.CheckMarkIcon, {})
+            })
+          })]
+        })]
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.Box, {
         display: "flex",
         gap: "8px",
         alignItems: "center",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_Menu__WEBPACK_IMPORTED_MODULE_5__["default"], {
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_ZComponents_Menu__WEBPACK_IMPORTED_MODULE_5__["default"], {
           items: [{
-            label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Update', 'zenboards'),
-            value: 'update',
-            styles: {
-              fontWeight: '600'
-            },
-            onClick: () => {}
-          }, {
             label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Delete', 'zenboards'),
             value: 'delete',
             styles: {
@@ -1856,9 +1934,9 @@ const SortableColumn = ({
                 color: 'fg.error'
               }
             },
-            onClick: () => handleDeleteColumn(column.id)
+            onClick: () => handleDeleteColumn(column?.id)
           }]
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Box, {
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.Box, {
           cursor: "pointer",
           as: "svg",
           viewBox: "0 0 24 24",
@@ -1869,13 +1947,13 @@ const SortableColumn = ({
           onClick: e => {
             setOpenTaskInput(true);
           },
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)("path", {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)("path", {
             d: "M6 12H18",
             stroke: "#13191B",
             "stroke-width": "1.5",
             "stroke-linecap": "round",
             "stroke-linejoin": "round"
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)("path", {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)("path", {
             d: "M12 18V6",
             stroke: "#13191B",
             "stroke-width": "1.5",
@@ -1884,19 +1962,19 @@ const SortableColumn = ({
           })]
         })]
       })]
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_dnd_kit_sortable__WEBPACK_IMPORTED_MODULE_2__.SortableContext, {
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_dnd_kit_sortable__WEBPACK_IMPORTED_MODULE_2__.SortableContext, {
       // key changes when cards are added
-      items: (_column$cards$map = column.cards?.map(card => card.id)) !== null && _column$cards$map !== void 0 ? _column$cards$map : [],
+      items: (_column$cards$map = column?.cards?.map(card => card?.id)) !== null && _column$cards$map !== void 0 ? _column$cards$map : [],
       strategy: _dnd_kit_sortable__WEBPACK_IMPORTED_MODULE_2__.verticalListSortingStrategy,
-      children: ((_column$cards = column.cards) !== null && _column$cards !== void 0 ? _column$cards : []).map(card => {
+      children: ((_column$cards = column?.cards) !== null && _column$cards !== void 0 ? _column$cards : []).map(card => {
         var _column$cards2;
-        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_Card_SortableCard__WEBPACK_IMPORTED_MODULE_4__["default"], {
+        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_ZComponents_Card_SortableCard__WEBPACK_IMPORTED_MODULE_4__["default"], {
           card: card,
-          cards: (_column$cards2 = column.cards) !== null && _column$cards2 !== void 0 ? _column$cards2 : [],
+          cards: (_column$cards2 = column?.cards) !== null && _column$cards2 !== void 0 ? _column$cards2 : [],
           onReorder: handleCardReorder
-        }, card.id);
+        }, card?.id);
       })
-    }, `${column.id}-${(_column$cards$length = column.cards?.length) !== null && _column$cards$length !== void 0 ? _column$cards$length : 0}`), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Box, {
+    }, `${column?.id}-${(_column$cards$length = column?.cards?.length) !== null && _column$cards$length !== void 0 ? _column$cards$length : 0}`), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.Box, {
       display: "flex",
       gap: "8px",
       alignItems: "center",
@@ -1906,28 +1984,28 @@ const SortableColumn = ({
       onClick: e => {
         setOpenTaskInput(true);
       },
-      children: openTaskInput ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Box, {
+      children: openTaskInput ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.Box, {
         display: "flex",
         flexDirection: "column",
         width: "100%",
         gap: "8px",
         alignItems: "start",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.Input, {
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_15__.Input, {
           width: "100%",
           bg: "#FFF",
           name: "card_title",
           placeholder: "Enter task name",
           onChange: () => {
-            setCurrentColumnId(column.id);
+            setCurrentColumnId(column?.id);
           },
           onBlur: e => {
             setFieldValue('card_title', e.target.value);
           }
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Box, {
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.Box, {
           display: "flex",
           alignItems: "center",
           gap: "8px",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.Button, {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_16__.Button, {
             variant: "solid",
             size: "xs",
             bg: "var(--zenboards-primary-color)",
@@ -1936,7 +2014,7 @@ const SortableColumn = ({
             disabled: isSubmitting,
             onClick: handleSubmit,
             children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Save', 'zenboards')
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.Button, {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_16__.Button, {
             variant: "solid",
             size: "xs",
             onClick: e => {
@@ -1946,8 +2024,8 @@ const SortableColumn = ({
             children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Close', 'zenboards')
           })]
         })]
-      }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.Fragment, {
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Box, {
+      }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.Fragment, {
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.Box, {
           cursor: "pointer",
           as: "svg",
           viewBox: "0 0 24 24",
@@ -1955,20 +2033,20 @@ const SortableColumn = ({
           fill: "currentColor",
           xmlns: "http://www.w3.org/2000/svg",
           color: "var(--zenboards-text-color)",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)("path", {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)("path", {
             d: "M6 12H18",
             stroke: "#13191B",
             "stroke-width": "1.5",
             "stroke-linecap": "round",
             "stroke-linejoin": "round"
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)("path", {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)("path", {
             d: "M12 18V6",
             stroke: "#13191B",
             "stroke-width": "1.5",
             "stroke-linecap": "round",
             "stroke-linejoin": "round"
           })]
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.Text, {
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_17__.Text, {
           fontSize: "14px",
           fontWeight: "600",
           color: "var(--zenboards-text-color)",
@@ -2253,16 +2331,28 @@ const TaskPage = () => {
       const cardData = {
         column_id: values.id,
         board_id: values.board_id,
-        card_title: values.card_title,
+        title: values.card_title,
         // todo: change later when the ajax is fixed
         sprint_id: 1,
         sort_order: 11,
         due_date: '10th Dec 2025'
       };
+      // console.log({cardData});
       dispatch((0,_ZRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_11__.createCard)(cardData)).then(({
         payload
       }) => {
         // console.log({ payload });
+      }).finally(() => {
+        setSubmitting(false);
+        resetForm();
+      });
+      return;
+    }
+    if (values.id) {
+      dispatch((0,_ZRedux_slices_BoardSlice_columns_columns__WEBPACK_IMPORTED_MODULE_9__.updateColumn)(values)).then(({
+        payload
+      }) => {
+        // console.log({payload});
       }).finally(() => {
         setSubmitting(false);
         resetForm();
@@ -2296,20 +2386,21 @@ const TaskPage = () => {
           alignItems: "flex-start",
           bg: "#ffffff",
           minH: "calc(100vh - 8vh)",
-          w: "100%",
+          overflowX: "auto",
+          w: "fit-content",
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsxs)(_dnd_kit_core__WEBPACK_IMPORTED_MODULE_2__.DndContext, {
             sensors: sensors,
             onDragStart: handleDragStart,
             onDragEnd: handleDragEnd,
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_dnd_kit_sortable__WEBPACK_IMPORTED_MODULE_3__.SortableContext, {
-              items: columns.map(col => col.id),
+              items: columns.map(col => col?.id),
               strategy: _dnd_kit_sortable__WEBPACK_IMPORTED_MODULE_3__.horizontalListSortingStrategy,
               children: columns.map(column => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_SortableColumn__WEBPACK_IMPORTED_MODULE_5__["default"], {
                 setCurrentColumnId: setCurrentColumnId,
                 column: column,
                 setColumns: setColumns,
                 columns: columns
-              }, column.id))
+              }, column?.id))
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_dnd_kit_core__WEBPACK_IMPORTED_MODULE_2__.DragOverlay, {
               children: activeCard ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_16__.Box, {
                 transform: "rotate(3deg)",
@@ -2573,16 +2664,17 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_5__.createSlice)
       state.columns = action.payload;
     }).addCase(_columns_columns__WEBPACK_IMPORTED_MODULE_3__.createColumn.fulfilled, (state, action) => {
       state.columns = [...state.columns, action.payload];
-    })
-    // .addCase(updateColumn.fulfilled, (state, action) => {
-    //     state.columns = state.columns.map((item) => {
-    //         if (parseInt(item.id) === parseInt(action.payload.id)) {
-    //             return { ...item, ...action.payload };
-    //         }
-    //         return item;
-    //     });
-    // })
-    .addCase(_columns_columns__WEBPACK_IMPORTED_MODULE_3__.deleteColumn.fulfilled, (state, action) => {
+    }).addCase(_columns_columns__WEBPACK_IMPORTED_MODULE_3__.updateColumn.fulfilled, (state, action) => {
+      state.columns = state.columns.map(item => {
+        if (parseInt(item.id) === parseInt(action.payload.id)) {
+          return {
+            ...item,
+            ...action.payload
+          };
+        }
+        return item;
+      });
+    }).addCase(_columns_columns__WEBPACK_IMPORTED_MODULE_3__.deleteColumn.fulfilled, (state, action) => {
       state.columns = state.columns.filter(item => item.id !== action.payload);
     })
 
@@ -2686,7 +2778,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   createColumn: () => (/* binding */ createColumn),
 /* harmony export */   deleteColumn: () => (/* binding */ deleteColumn),
-/* harmony export */   getAllColumns: () => (/* binding */ getAllColumns)
+/* harmony export */   getAllColumns: () => (/* binding */ getAllColumns),
+/* harmony export */   updateColumn: () => (/* binding */ updateColumn)
 /* harmony export */ });
 /* harmony import */ var _reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @reduxjs/toolkit */ "./node_modules/@reduxjs/toolkit/dist/redux-toolkit.modern.mjs");
 /* harmony import */ var _ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @ZUtils/helper */ "./dev_zenboards/utils/helper.js");
@@ -2719,6 +2812,25 @@ const createColumn = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyn
     return (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.makeRequest)('create_column', columnData).then(res => {
       thunkAPI.dispatch((0,_ZRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_2__.showNotification)({
         message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Column created successfully', 'zenboards'),
+        isShow: true,
+        type: 'success'
+      }));
+      return res;
+    });
+  } catch (error) {
+    thunkAPI.dispatch((0,_ZRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_2__.showNotification)({
+      message: error,
+      isShow: true,
+      type: 'error'
+    }));
+    return thunkAPI.rejectWithValue(error.message);
+  }
+});
+const updateColumn = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('contentManager/updateColumn', (columnData, thunkAPI) => {
+  try {
+    return (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.makeRequest)('create_column', columnData).then(res => {
+      thunkAPI.dispatch((0,_ZRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_2__.showNotification)({
+        message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Column updated successfully', 'zenboards'),
         isShow: true,
         type: 'success'
       }));
@@ -2902,6 +3014,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   current_user_can: () => (/* binding */ current_user_can),
 /* harmony export */   current_user_id: () => (/* binding */ current_user_id),
 /* harmony export */   formatCardDate: () => (/* binding */ formatCardDate),
+/* harmony export */   generateSlug: () => (/* binding */ generateSlug),
 /* harmony export */   is_admin: () => (/* binding */ is_admin),
 /* harmony export */   is_rtl: () => (/* binding */ is_rtl),
 /* harmony export */   makeRequest: () => (/* binding */ makeRequest),
@@ -3016,6 +3129,9 @@ const makeRequest = async (action, payload = {}, isRaw = false) => {
     };
   }
   return data;
+};
+const generateSlug = value => {
+  return value.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
 };
 const formatCardDate = (start, end, time) => {
   const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -3843,6 +3959,461 @@ const useDialog = (props) => {
   };
   const service = (0,_zag_js_react__WEBPACK_IMPORTED_MODULE_3__.useMachine)(_zag_js_dialog__WEBPACK_IMPORTED_MODULE_4__.machine, machineProps);
   return _zag_js_dialog__WEBPACK_IMPORTED_MODULE_4__.connect(service, _zag_js_react__WEBPACK_IMPORTED_MODULE_3__.normalizeProps);
+};
+
+
+
+
+/***/ }),
+
+/***/ "./node_modules/@ark-ui/react/dist/components/editable/editable-area.js":
+/*!******************************************************************************!*\
+  !*** ./node_modules/@ark-ui/react/dist/components/editable/editable-area.js ***!
+  \******************************************************************************/
+/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   EditableArea: () => (/* binding */ EditableArea)
+/* harmony export */ });
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var _zag_js_react__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @zag-js/react */ "./node_modules/@zag-js/core/dist/index.mjs");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var _factory_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../factory.js */ "./node_modules/@ark-ui/react/dist/components/factory.js");
+/* harmony import */ var _use_editable_context_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./use-editable-context.js */ "./node_modules/@ark-ui/react/dist/components/editable/use-editable-context.js");
+'use client';
+
+
+
+
+
+
+const EditableArea = (0,react__WEBPACK_IMPORTED_MODULE_1__.forwardRef)((props, ref) => {
+  const editable = (0,_use_editable_context_js__WEBPACK_IMPORTED_MODULE_2__.useEditableContext)();
+  const mergedProps = (0,_zag_js_react__WEBPACK_IMPORTED_MODULE_3__.mergeProps)(editable.getAreaProps(), props);
+  return /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_factory_js__WEBPACK_IMPORTED_MODULE_4__.ark.div, { ...mergedProps, ref });
+});
+EditableArea.displayName = "EditableArea";
+
+
+
+
+/***/ }),
+
+/***/ "./node_modules/@ark-ui/react/dist/components/editable/editable-cancel-trigger.js":
+/*!****************************************************************************************!*\
+  !*** ./node_modules/@ark-ui/react/dist/components/editable/editable-cancel-trigger.js ***!
+  \****************************************************************************************/
+/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   EditableCancelTrigger: () => (/* binding */ EditableCancelTrigger)
+/* harmony export */ });
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var _zag_js_react__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @zag-js/react */ "./node_modules/@zag-js/core/dist/index.mjs");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var _factory_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../factory.js */ "./node_modules/@ark-ui/react/dist/components/factory.js");
+/* harmony import */ var _use_editable_context_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./use-editable-context.js */ "./node_modules/@ark-ui/react/dist/components/editable/use-editable-context.js");
+'use client';
+
+
+
+
+
+
+const EditableCancelTrigger = (0,react__WEBPACK_IMPORTED_MODULE_1__.forwardRef)((props, ref) => {
+  const editable = (0,_use_editable_context_js__WEBPACK_IMPORTED_MODULE_2__.useEditableContext)();
+  const mergedProps = (0,_zag_js_react__WEBPACK_IMPORTED_MODULE_3__.mergeProps)(editable.getCancelTriggerProps(), props);
+  return /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_factory_js__WEBPACK_IMPORTED_MODULE_4__.ark.button, { ...mergedProps, ref });
+});
+EditableCancelTrigger.displayName = "EditableCancelTrigger";
+
+
+
+
+/***/ }),
+
+/***/ "./node_modules/@ark-ui/react/dist/components/editable/editable-context.js":
+/*!*********************************************************************************!*\
+  !*** ./node_modules/@ark-ui/react/dist/components/editable/editable-context.js ***!
+  \*********************************************************************************/
+/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   EditableContext: () => (/* binding */ EditableContext)
+/* harmony export */ });
+/* harmony import */ var _use_editable_context_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./use-editable-context.js */ "./node_modules/@ark-ui/react/dist/components/editable/use-editable-context.js");
+'use client';
+
+
+const EditableContext = (props) => props.children((0,_use_editable_context_js__WEBPACK_IMPORTED_MODULE_0__.useEditableContext)());
+
+
+
+
+/***/ }),
+
+/***/ "./node_modules/@ark-ui/react/dist/components/editable/editable-control.js":
+/*!*********************************************************************************!*\
+  !*** ./node_modules/@ark-ui/react/dist/components/editable/editable-control.js ***!
+  \*********************************************************************************/
+/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   EditableControl: () => (/* binding */ EditableControl)
+/* harmony export */ });
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var _zag_js_react__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @zag-js/react */ "./node_modules/@zag-js/core/dist/index.mjs");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var _factory_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../factory.js */ "./node_modules/@ark-ui/react/dist/components/factory.js");
+/* harmony import */ var _use_editable_context_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./use-editable-context.js */ "./node_modules/@ark-ui/react/dist/components/editable/use-editable-context.js");
+'use client';
+
+
+
+
+
+
+const EditableControl = (0,react__WEBPACK_IMPORTED_MODULE_1__.forwardRef)((props, ref) => {
+  const editable = (0,_use_editable_context_js__WEBPACK_IMPORTED_MODULE_2__.useEditableContext)();
+  const mergedProps = (0,_zag_js_react__WEBPACK_IMPORTED_MODULE_3__.mergeProps)(editable.getControlProps(), props);
+  return /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_factory_js__WEBPACK_IMPORTED_MODULE_4__.ark.div, { ...mergedProps, ref });
+});
+EditableControl.displayName = "EditableControl";
+
+
+
+
+/***/ }),
+
+/***/ "./node_modules/@ark-ui/react/dist/components/editable/editable-edit-trigger.js":
+/*!**************************************************************************************!*\
+  !*** ./node_modules/@ark-ui/react/dist/components/editable/editable-edit-trigger.js ***!
+  \**************************************************************************************/
+/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   EditableEditTrigger: () => (/* binding */ EditableEditTrigger)
+/* harmony export */ });
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var _zag_js_react__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @zag-js/react */ "./node_modules/@zag-js/core/dist/index.mjs");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var _factory_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../factory.js */ "./node_modules/@ark-ui/react/dist/components/factory.js");
+/* harmony import */ var _use_editable_context_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./use-editable-context.js */ "./node_modules/@ark-ui/react/dist/components/editable/use-editable-context.js");
+'use client';
+
+
+
+
+
+
+const EditableEditTrigger = (0,react__WEBPACK_IMPORTED_MODULE_1__.forwardRef)((props, ref) => {
+  const editable = (0,_use_editable_context_js__WEBPACK_IMPORTED_MODULE_2__.useEditableContext)();
+  const mergedProps = (0,_zag_js_react__WEBPACK_IMPORTED_MODULE_3__.mergeProps)(editable.getEditTriggerProps(), props);
+  return /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_factory_js__WEBPACK_IMPORTED_MODULE_4__.ark.button, { ...mergedProps, ref });
+});
+EditableEditTrigger.displayName = "EditableEditTrigger";
+
+
+
+
+/***/ }),
+
+/***/ "./node_modules/@ark-ui/react/dist/components/editable/editable-input.js":
+/*!*******************************************************************************!*\
+  !*** ./node_modules/@ark-ui/react/dist/components/editable/editable-input.js ***!
+  \*******************************************************************************/
+/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   EditableInput: () => (/* binding */ EditableInput)
+/* harmony export */ });
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var _zag_js_react__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @zag-js/react */ "./node_modules/@zag-js/core/dist/index.mjs");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var _factory_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../factory.js */ "./node_modules/@ark-ui/react/dist/components/factory.js");
+/* harmony import */ var _field_use_field_context_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../field/use-field-context.js */ "./node_modules/@ark-ui/react/dist/components/field/use-field-context.js");
+/* harmony import */ var _use_editable_context_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./use-editable-context.js */ "./node_modules/@ark-ui/react/dist/components/editable/use-editable-context.js");
+'use client';
+
+
+
+
+
+
+
+const EditableInput = (0,react__WEBPACK_IMPORTED_MODULE_1__.forwardRef)((props, ref) => {
+  const editable = (0,_use_editable_context_js__WEBPACK_IMPORTED_MODULE_2__.useEditableContext)();
+  const mergedProps = (0,_zag_js_react__WEBPACK_IMPORTED_MODULE_3__.mergeProps)(editable.getInputProps(), props);
+  const field = (0,_field_use_field_context_js__WEBPACK_IMPORTED_MODULE_4__.useFieldContext)();
+  return /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_factory_js__WEBPACK_IMPORTED_MODULE_5__.ark.input, { "aria-describedby": field?.ariaDescribedby, ...mergedProps, ref });
+});
+EditableInput.displayName = "EditableInput";
+
+
+
+
+/***/ }),
+
+/***/ "./node_modules/@ark-ui/react/dist/components/editable/editable-preview.js":
+/*!*********************************************************************************!*\
+  !*** ./node_modules/@ark-ui/react/dist/components/editable/editable-preview.js ***!
+  \*********************************************************************************/
+/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   EditablePreview: () => (/* binding */ EditablePreview)
+/* harmony export */ });
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var _zag_js_react__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @zag-js/react */ "./node_modules/@zag-js/core/dist/index.mjs");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var _factory_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../factory.js */ "./node_modules/@ark-ui/react/dist/components/factory.js");
+/* harmony import */ var _use_editable_context_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./use-editable-context.js */ "./node_modules/@ark-ui/react/dist/components/editable/use-editable-context.js");
+'use client';
+
+
+
+
+
+
+const EditablePreview = (0,react__WEBPACK_IMPORTED_MODULE_1__.forwardRef)((props, ref) => {
+  const editable = (0,_use_editable_context_js__WEBPACK_IMPORTED_MODULE_2__.useEditableContext)();
+  const mergedProps = (0,_zag_js_react__WEBPACK_IMPORTED_MODULE_3__.mergeProps)(editable.getPreviewProps(), props);
+  return /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_factory_js__WEBPACK_IMPORTED_MODULE_4__.ark.span, { ...mergedProps, ref });
+});
+EditablePreview.displayName = "EditablePreview";
+
+
+
+
+/***/ }),
+
+/***/ "./node_modules/@ark-ui/react/dist/components/editable/editable-root-provider.js":
+/*!***************************************************************************************!*\
+  !*** ./node_modules/@ark-ui/react/dist/components/editable/editable-root-provider.js ***!
+  \***************************************************************************************/
+/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   EditableRootProvider: () => (/* binding */ EditableRootProvider)
+/* harmony export */ });
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var _zag_js_react__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @zag-js/react */ "./node_modules/@zag-js/core/dist/index.mjs");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var _utils_create_split_props_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../utils/create-split-props.js */ "./node_modules/@ark-ui/react/dist/utils/create-split-props.js");
+/* harmony import */ var _factory_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../factory.js */ "./node_modules/@ark-ui/react/dist/components/factory.js");
+/* harmony import */ var _use_editable_context_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./use-editable-context.js */ "./node_modules/@ark-ui/react/dist/components/editable/use-editable-context.js");
+'use client';
+
+
+
+
+
+
+
+const EditableRootProvider = (0,react__WEBPACK_IMPORTED_MODULE_1__.forwardRef)((props, ref) => {
+  const [{ value: editable }, localProps] = (0,_utils_create_split_props_js__WEBPACK_IMPORTED_MODULE_2__.createSplitProps)()(props, ["value"]);
+  const mergedProps = (0,_zag_js_react__WEBPACK_IMPORTED_MODULE_3__.mergeProps)(editable.getRootProps(), localProps);
+  return /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_use_editable_context_js__WEBPACK_IMPORTED_MODULE_4__.EditableProvider, { value: editable, children: /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_factory_js__WEBPACK_IMPORTED_MODULE_5__.ark.div, { ...mergedProps, ref }) });
+});
+EditableRootProvider.displayName = "EditableRootProvider";
+
+
+
+
+/***/ }),
+
+/***/ "./node_modules/@ark-ui/react/dist/components/editable/editable-root.js":
+/*!******************************************************************************!*\
+  !*** ./node_modules/@ark-ui/react/dist/components/editable/editable-root.js ***!
+  \******************************************************************************/
+/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   EditableRoot: () => (/* binding */ EditableRoot)
+/* harmony export */ });
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var _zag_js_react__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @zag-js/react */ "./node_modules/@zag-js/core/dist/index.mjs");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var _utils_create_split_props_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../utils/create-split-props.js */ "./node_modules/@ark-ui/react/dist/utils/create-split-props.js");
+/* harmony import */ var _factory_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../factory.js */ "./node_modules/@ark-ui/react/dist/components/factory.js");
+/* harmony import */ var _use_editable_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./use-editable.js */ "./node_modules/@ark-ui/react/dist/components/editable/use-editable.js");
+/* harmony import */ var _use_editable_context_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./use-editable-context.js */ "./node_modules/@ark-ui/react/dist/components/editable/use-editable-context.js");
+'use client';
+
+
+
+
+
+
+
+
+const EditableRoot = (0,react__WEBPACK_IMPORTED_MODULE_1__.forwardRef)((props, ref) => {
+  const [useEditableProps, localProps] = (0,_utils_create_split_props_js__WEBPACK_IMPORTED_MODULE_2__.createSplitProps)()(props, [
+    "activationMode",
+    "autoResize",
+    "defaultEdit",
+    "defaultValue",
+    "disabled",
+    "edit",
+    "finalFocusEl",
+    "form",
+    "id",
+    "ids",
+    "invalid",
+    "maxLength",
+    "name",
+    "onEditChange",
+    "onFocusOutside",
+    "onInteractOutside",
+    "onPointerDownOutside",
+    "onValueChange",
+    "onValueCommit",
+    "onValueRevert",
+    "placeholder",
+    "readOnly",
+    "required",
+    "selectOnFocus",
+    "submitMode",
+    "translations",
+    "value"
+  ]);
+  const editable = (0,_use_editable_js__WEBPACK_IMPORTED_MODULE_3__.useEditable)(useEditableProps);
+  const mergedProps = (0,_zag_js_react__WEBPACK_IMPORTED_MODULE_4__.mergeProps)(editable.getRootProps(), localProps);
+  return /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_use_editable_context_js__WEBPACK_IMPORTED_MODULE_5__.EditableProvider, { value: editable, children: /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_factory_js__WEBPACK_IMPORTED_MODULE_6__.ark.div, { ...mergedProps, ref }) });
+});
+EditableRoot.displayName = "EditableRoot";
+
+
+
+
+/***/ }),
+
+/***/ "./node_modules/@ark-ui/react/dist/components/editable/editable-submit-trigger.js":
+/*!****************************************************************************************!*\
+  !*** ./node_modules/@ark-ui/react/dist/components/editable/editable-submit-trigger.js ***!
+  \****************************************************************************************/
+/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   EditableSubmitTrigger: () => (/* binding */ EditableSubmitTrigger)
+/* harmony export */ });
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var _zag_js_react__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @zag-js/react */ "./node_modules/@zag-js/core/dist/index.mjs");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var _factory_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../factory.js */ "./node_modules/@ark-ui/react/dist/components/factory.js");
+/* harmony import */ var _use_editable_context_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./use-editable-context.js */ "./node_modules/@ark-ui/react/dist/components/editable/use-editable-context.js");
+'use client';
+
+
+
+
+
+
+const EditableSubmitTrigger = (0,react__WEBPACK_IMPORTED_MODULE_1__.forwardRef)((props, ref) => {
+  const editable = (0,_use_editable_context_js__WEBPACK_IMPORTED_MODULE_2__.useEditableContext)();
+  const mergedProps = (0,_zag_js_react__WEBPACK_IMPORTED_MODULE_3__.mergeProps)(editable.getSubmitTriggerProps(), props);
+  return /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_factory_js__WEBPACK_IMPORTED_MODULE_4__.ark.button, { ...mergedProps, ref });
+});
+EditableSubmitTrigger.displayName = "EditableSubmitTrigger";
+
+
+
+
+/***/ }),
+
+/***/ "./node_modules/@ark-ui/react/dist/components/editable/use-editable-context.js":
+/*!*************************************************************************************!*\
+  !*** ./node_modules/@ark-ui/react/dist/components/editable/use-editable-context.js ***!
+  \*************************************************************************************/
+/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   EditableProvider: () => (/* binding */ EditableProvider),
+/* harmony export */   useEditableContext: () => (/* binding */ useEditableContext)
+/* harmony export */ });
+/* harmony import */ var _utils_create_context_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../utils/create-context.js */ "./node_modules/@ark-ui/react/dist/utils/create-context.js");
+'use client';
+
+
+const [EditableProvider, useEditableContext] = (0,_utils_create_context_js__WEBPACK_IMPORTED_MODULE_0__.createContext)({
+  name: "EditableContext",
+  hookName: "useEditableContext",
+  providerName: "<EditableProvider />"
+});
+
+
+
+
+/***/ }),
+
+/***/ "./node_modules/@ark-ui/react/dist/components/editable/use-editable.js":
+/*!*****************************************************************************!*\
+  !*** ./node_modules/@ark-ui/react/dist/components/editable/use-editable.js ***!
+  \*****************************************************************************/
+/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   useEditable: () => (/* binding */ useEditable)
+/* harmony export */ });
+/* harmony import */ var _zag_js_editable__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @zag-js/editable */ "./node_modules/@zag-js/editable/dist/index.mjs");
+/* harmony import */ var _zag_js_react__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @zag-js/react */ "./node_modules/@zag-js/react/dist/index.mjs");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var _providers_environment_use_environment_context_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../providers/environment/use-environment-context.js */ "./node_modules/@ark-ui/react/dist/providers/environment/use-environment-context.js");
+/* harmony import */ var _providers_locale_use_locale_context_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../providers/locale/use-locale-context.js */ "./node_modules/@ark-ui/react/dist/providers/locale/use-locale-context.js");
+/* harmony import */ var _field_use_field_context_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../field/use-field-context.js */ "./node_modules/@ark-ui/react/dist/components/field/use-field-context.js");
+'use client';
+
+
+
+
+
+
+
+const useEditable = (props) => {
+  const id = (0,react__WEBPACK_IMPORTED_MODULE_0__.useId)();
+  const { getRootNode } = (0,_providers_environment_use_environment_context_js__WEBPACK_IMPORTED_MODULE_1__.useEnvironmentContext)();
+  const { dir } = (0,_providers_locale_use_locale_context_js__WEBPACK_IMPORTED_MODULE_2__.useLocaleContext)();
+  const field = (0,_field_use_field_context_js__WEBPACK_IMPORTED_MODULE_3__.useFieldContext)();
+  const machineProps = {
+    id,
+    ids: {
+      label: field?.ids.label,
+      input: field?.ids.control
+    },
+    dir,
+    disabled: field?.disabled,
+    invalid: field?.invalid,
+    readOnly: field?.readOnly,
+    required: field?.required,
+    getRootNode,
+    ...props
+  };
+  const service = (0,_zag_js_react__WEBPACK_IMPORTED_MODULE_4__.useMachine)(_zag_js_editable__WEBPACK_IMPORTED_MODULE_5__.machine, machineProps);
+  return _zag_js_editable__WEBPACK_IMPORTED_MODULE_5__.connect(service, _zag_js_react__WEBPACK_IMPORTED_MODULE_4__.normalizeProps);
 };
 
 
@@ -8629,6 +9200,95 @@ const DrawerHeader = withContext(
   "header"
 );
 const DrawerContext = _ark_ui_react_dialog__WEBPACK_IMPORTED_MODULE_14__.DialogContext;
+
+
+
+
+/***/ }),
+
+/***/ "./node_modules/@chakra-ui/react/dist/esm/components/editable/editable.js":
+/*!********************************************************************************!*\
+  !*** ./node_modules/@chakra-ui/react/dist/esm/components/editable/editable.js ***!
+  \********************************************************************************/
+/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   EditableArea: () => (/* binding */ EditableArea),
+/* harmony export */   EditableCancelTrigger: () => (/* binding */ EditableCancelTrigger),
+/* harmony export */   EditableContext: () => (/* binding */ EditableContext),
+/* harmony export */   EditableControl: () => (/* binding */ EditableControl),
+/* harmony export */   EditableEditTrigger: () => (/* binding */ EditableEditTrigger),
+/* harmony export */   EditableInput: () => (/* binding */ EditableInput),
+/* harmony export */   EditablePreview: () => (/* binding */ EditablePreview),
+/* harmony export */   EditablePropsProvider: () => (/* binding */ EditablePropsProvider),
+/* harmony export */   EditableRoot: () => (/* binding */ EditableRoot),
+/* harmony export */   EditableRootProvider: () => (/* binding */ EditableRootProvider),
+/* harmony export */   EditableSubmitTrigger: () => (/* binding */ EditableSubmitTrigger),
+/* harmony export */   EditableTextarea: () => (/* binding */ EditableTextarea),
+/* harmony export */   useEditableStyles: () => (/* binding */ useEditableStyles)
+/* harmony export */ });
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var _ark_ui_react_editable__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @ark-ui/react/editable */ "./node_modules/@ark-ui/react/dist/components/editable/editable-root-provider.js");
+/* harmony import */ var _ark_ui_react_editable__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @ark-ui/react/editable */ "./node_modules/@ark-ui/react/dist/components/editable/editable-root.js");
+/* harmony import */ var _ark_ui_react_editable__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @ark-ui/react/editable */ "./node_modules/@ark-ui/react/dist/components/editable/editable-preview.js");
+/* harmony import */ var _ark_ui_react_editable__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @ark-ui/react/editable */ "./node_modules/@ark-ui/react/dist/components/editable/editable-input.js");
+/* harmony import */ var _ark_ui_react_editable__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @ark-ui/react/editable */ "./node_modules/@ark-ui/react/dist/components/editable/use-editable-context.js");
+/* harmony import */ var _ark_ui_react_editable__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @ark-ui/react/editable */ "./node_modules/@ark-ui/react/dist/components/editable/editable-control.js");
+/* harmony import */ var _ark_ui_react_editable__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @ark-ui/react/editable */ "./node_modules/@ark-ui/react/dist/components/editable/editable-area.js");
+/* harmony import */ var _ark_ui_react_editable__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @ark-ui/react/editable */ "./node_modules/@ark-ui/react/dist/components/editable/editable-edit-trigger.js");
+/* harmony import */ var _ark_ui_react_editable__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! @ark-ui/react/editable */ "./node_modules/@ark-ui/react/dist/components/editable/editable-submit-trigger.js");
+/* harmony import */ var _ark_ui_react_editable__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! @ark-ui/react/editable */ "./node_modules/@ark-ui/react/dist/components/editable/editable-cancel-trigger.js");
+/* harmony import */ var _ark_ui_react_editable__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! @ark-ui/react/editable */ "./node_modules/@ark-ui/react/dist/components/editable/editable-context.js");
+/* harmony import */ var _ark_ui_react_factory__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @ark-ui/react/factory */ "./node_modules/@ark-ui/react/dist/components/factory.js");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var _merge_props_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../merge-props.js */ "./node_modules/@chakra-ui/react/dist/esm/merge-props.js");
+/* harmony import */ var _styled_system_create_slot_recipe_context_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../styled-system/create-slot-recipe-context.js */ "./node_modules/@chakra-ui/react/dist/esm/styled-system/create-slot-recipe-context.js");
+
+"use client";
+
+
+
+
+
+
+
+const {
+  withProvider,
+  withContext,
+  useStyles: useEditableStyles,
+  PropsProvider
+} = (0,_styled_system_create_slot_recipe_context_js__WEBPACK_IMPORTED_MODULE_2__.createSlotRecipeContext)({ key: "editable" });
+const EditableRootProvider = withProvider(_ark_ui_react_editable__WEBPACK_IMPORTED_MODULE_3__.EditableRootProvider, "root", { forwardAsChild: true });
+const EditableRoot = withProvider(
+  _ark_ui_react_editable__WEBPACK_IMPORTED_MODULE_4__.EditableRoot,
+  "root",
+  { forwardAsChild: true }
+);
+const EditablePropsProvider = PropsProvider;
+const EditablePreview = withContext(_ark_ui_react_editable__WEBPACK_IMPORTED_MODULE_5__.EditablePreview, "preview", { forwardAsChild: true });
+const EditableInput = withContext(
+  _ark_ui_react_editable__WEBPACK_IMPORTED_MODULE_6__.EditableInput,
+  "input",
+  { forwardAsChild: true }
+);
+const ArkEditableTextarea = (0,react__WEBPACK_IMPORTED_MODULE_1__.forwardRef)(function EditableTextarea2(props, ref) {
+  const editable = (0,_ark_ui_react_editable__WEBPACK_IMPORTED_MODULE_7__.useEditableContext)();
+  const mergedProps = (0,_merge_props_js__WEBPACK_IMPORTED_MODULE_8__.mergeProps)(editable.getInputProps(), props);
+  return /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_ark_ui_react_factory__WEBPACK_IMPORTED_MODULE_9__.ark.textarea, { ref, ...mergedProps });
+});
+const EditableTextarea = withContext(ArkEditableTextarea, "input", { forwardAsChild: true });
+const EditableControl = withContext(_ark_ui_react_editable__WEBPACK_IMPORTED_MODULE_10__.EditableControl, "control", { forwardAsChild: true });
+const EditableArea = withContext(
+  _ark_ui_react_editable__WEBPACK_IMPORTED_MODULE_11__.EditableArea,
+  "area",
+  { forwardAsChild: true }
+);
+const EditableEditTrigger = withContext(_ark_ui_react_editable__WEBPACK_IMPORTED_MODULE_12__.EditableEditTrigger, "editTrigger", { forwardAsChild: true });
+const EditableSubmitTrigger = withContext(_ark_ui_react_editable__WEBPACK_IMPORTED_MODULE_13__.EditableSubmitTrigger, "submitTrigger", { forwardAsChild: true });
+const EditableCancelTrigger = withContext(_ark_ui_react_editable__WEBPACK_IMPORTED_MODULE_14__.EditableCancelTrigger, "cancelTrigger", { forwardAsChild: true });
+const EditableContext = _ark_ui_react_editable__WEBPACK_IMPORTED_MODULE_15__.EditableContext;
 
 
 

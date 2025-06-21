@@ -2,7 +2,7 @@ import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import { makeRequest } from "@ZUtils/helper";
 import { showNotification } from "../notificationSlice/notificationSlice";
 import { __ } from "@wordpress/i18n";
-import { createColumn, deleteColumn, getAllColumns } from "./columns/columns";
+import { createColumn, deleteColumn, getAllColumns, updateColumn } from "./columns/columns";
 import { createCard } from "./cards/cards";
 
 export const getAllBoards = createAsyncThunk('contentManager/getAllBoards', (_, thunkAPI) => {
@@ -160,14 +160,14 @@ const boardSlice = createSlice({
             .addCase(createColumn.fulfilled, (state, action) => {
                 state.columns = [...state.columns, action.payload];
             })
-            // .addCase(updateColumn.fulfilled, (state, action) => {
-            //     state.columns = state.columns.map((item) => {
-            //         if (parseInt(item.id) === parseInt(action.payload.id)) {
-            //             return { ...item, ...action.payload };
-            //         }
-            //         return item;
-            //     });
-            // })
+            .addCase(updateColumn.fulfilled, (state, action) => {
+                state.columns = state.columns.map((item) => {
+                    if (parseInt(item.id) === parseInt(action.payload.id)) {
+                        return { ...item, ...action.payload };
+                    }
+                    return item;
+                });
+            })
             .addCase(deleteColumn.fulfilled, (state, action) => {
                 state.columns = state.columns.filter((item) => item.id !== action.payload);
             })

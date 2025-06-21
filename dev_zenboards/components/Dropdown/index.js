@@ -22,10 +22,12 @@ const Dropdown = ({
   popoverSize = "xs",
   popoverPlacement = "bottom",
   popoverTriggerLabel = "Open Dropdown",
-  onChange = () => {},
+  _defaultValue,
+  isRequired = false,
+  onChange = () => { },
   ...rest
 }) => {
-  const {setFieldValue} = useFormikContext();
+  const { setFieldValue, values } = useFormikContext();
   const collection = createListCollection({ items: options });;
 
   const handleChange = (param) => {
@@ -43,6 +45,8 @@ const Dropdown = ({
       bg="white"
       cursor="pointer"
       onValueChange={handleChange}
+      defaultValue={_defaultValue}
+      required={isRequired}
       {...rest}
     >
       <Select.HiddenSelect />
