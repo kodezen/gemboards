@@ -2,6 +2,8 @@
 
 namespace ZenBoards\Utils;
 
+use ZenBoards\Classes\Config;
+
 if (! defined('ABSPATH')) {
     exit;
 }
@@ -20,5 +22,10 @@ class Helper
     public static function is_valid_site_url(string $url): bool
     {
         return str_starts_with($url, get_option('siteurl'));
+    }
+
+    public static function config( string $key, mixed $default = null): mixed
+    {
+        return Config::get($key, $default);
     }
 }

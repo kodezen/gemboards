@@ -204,7 +204,7 @@ class Card extends AbstractAjaxHandler
             wp_send_json_error([
                 'message' => 'Failed to retrieve card: ' . $e->getMessage()
             ]);
-        }
+            }
     }
 
     public function archive_card($request)
