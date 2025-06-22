@@ -182,7 +182,7 @@ const boardSlice = createSlice({
                     if (parseInt(column.id) === parseInt(columnId)) {
                         return {
                             ...column,
-                            cards: [...(column.cards ?? []), newCard],
+                            cards: [...(column.cards ?? []), {...newCard, title: newCard.post_title}],
                         };
                     }
                     return column;

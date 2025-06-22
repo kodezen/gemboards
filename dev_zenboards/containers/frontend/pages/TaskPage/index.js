@@ -216,9 +216,9 @@ const TaskPage = () => {
    },[columns])
     */
 
-  // useEffect(() => {
-  //   setColumns(boards?.data?.columns ?? []);
-  // }, [boards?.data]);
+  useEffect(() => {
+    setColumns(boards?.data[0]?.columns ?? []);
+  }, [boards?.data[0]?.columns]);
 
   const onSubmit = (values, { resetForm, setSubmitting }) => {
     // setSubmitting(true);
@@ -365,6 +365,26 @@ const TaskPage = () => {
                       {__('Add Another State', 'zenboards')}
                     </Text>
                   </Box>
+                  {openColumnInput && (
+                    <Field.Root
+                      bg="white"
+                    >
+                      <Field.Label>Name</Field.Label>
+                      <Input
+                        placeholder="To Do"
+                        name="card_title"
+                        bg="#FFF"
+                        isRequired
+                        onChange={(e) => {
+                          setFieldValue('column_title', e.target.value);
+                          setFieldValue('column_slug', e.target.value.toLowerCase().replace(/\s+/g, '-'));
+                          // handleSubmit();
+                        }}
+                        onBlur={handleSubmit}
+                      />
+                    </Field.Root>
+                  )}
+
                 </Box>
               </Box>
             )

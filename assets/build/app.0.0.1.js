@@ -2308,6 +2308,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
 /* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/box/box.js");
 /* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/typography/text.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/field/field.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/input/input.js");
 /* harmony import */ var _dnd_kit_core__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @dnd-kit/core */ "./node_modules/@dnd-kit/core/dist/core.esm.js");
 /* harmony import */ var _dnd_kit_sortable__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @dnd-kit/sortable */ "./node_modules/@dnd-kit/sortable/dist/sortable.esm.js");
 /* harmony import */ var _ZComponents_Card_ColumnCard__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @ZComponents/Card/ColumnCard */ "./dev_zenboards/components/Card/ColumnCard.js");
@@ -2527,10 +2529,10 @@ const TaskPage = () => {
    },[columns])
     */
 
-  // useEffect(() => {
-  //   setColumns(boards?.data?.columns ?? []);
-  // }, [boards?.data]);
-
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    var _boards$data$0$column2;
+    setColumns((_boards$data$0$column2 = boards?.data[0]?.columns) !== null && _boards$data$0$column2 !== void 0 ? _boards$data$0$column2 : []);
+  }, [boards?.data[0]?.columns]);
   const onSubmit = (values, {
     resetForm,
     setSubmitting
@@ -2630,7 +2632,7 @@ const TaskPage = () => {
                 })
               }) : null
             })]
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_16__.Box, {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_16__.Box, {
             cursor: "pointer",
             display: "flex",
             gap: "8px",
@@ -2644,7 +2646,7 @@ const TaskPage = () => {
             p: "2px",
             width: "200px",
             onClick: () => setOpenColumnInput(true),
-            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_16__.Box, {
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_16__.Box, {
               cursor: "pointer",
               display: "flex",
               gap: "8px",
@@ -2682,7 +2684,23 @@ const TaskPage = () => {
                 color: "var(--zenboards-text-color)",
                 children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Add Another State', 'zenboards')
               })]
-            })
+            }), openColumnInput && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_18__.FieldRoot, {
+              bg: "white",
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_18__.FieldLabel, {
+                children: "Name"
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_19__.Input, {
+                placeholder: "To Do",
+                name: "card_title",
+                bg: "#FFF",
+                isRequired: true,
+                onChange: e => {
+                  setFieldValue('column_title', e.target.value);
+                  setFieldValue('column_slug', e.target.value.toLowerCase().replace(/\s+/g, '-'));
+                  // handleSubmit();
+                },
+                onBlur: handleSubmit
+              })]
+            })]
           })]
         });
       }
@@ -2891,7 +2909,10 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_5__.createSlice)
           var _column$cards;
           return {
             ...column,
-            cards: [...((_column$cards = column.cards) !== null && _column$cards !== void 0 ? _column$cards : []), newCard]
+            cards: [...((_column$cards = column.cards) !== null && _column$cards !== void 0 ? _column$cards : []), {
+              ...newCard,
+              title: newCard.post_title
+            }]
           };
         }
         return column;
