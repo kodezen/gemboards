@@ -7,16 +7,16 @@ const TaskDetails = ({
     setIsOpen,
     card
 }) => {
-  return (
-    <Modal
-    isOpen={isOpen}
-    onClose={() => setIsOpen(false)}
-    title={__(card.title, "zenboards")}
-    size='lg'
-    >
-      
-    </Modal>
-  );
+    return (
+        <Modal
+            isOpen={isOpen}
+            onClose={() => setIsOpen(false)}
+            title={__(card.title, "zenboards")}
+            size='cover'
+        >
+
+        </Modal>
+    );
 };
 
 export default TaskDetails;

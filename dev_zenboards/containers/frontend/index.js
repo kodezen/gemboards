@@ -5,6 +5,7 @@ import { Outlet } from 'react-router-dom';
 import ZbSidebar from '@ZComponents/Sidebar';
 import Modal from '@ZComponents/Modal/Modal';
 import ZbDrawer from '@ZComponents/Drawer';
+import Notification from '@ZComponents/Notification';
 
 
 const Frontend = () => {
@@ -87,6 +88,9 @@ const Frontend = () => {
                 </Text>
                 <Input ref={initialFocusRef} placeholder="Focus First" />
             </ZbDrawer>
+
+            {/* notification */}
+            <Notification/>
         </Flex>
     );
 };

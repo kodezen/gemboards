@@ -115,10 +115,7 @@ const ColumnCard = ({
                   color: 'fg.error',
                 },
               },
-              onClick: () => {
-                e.stopPropagation();
-                dispatch(deleteCard({ columnId, cardId, boardId }))
-              },
+              onClick: () =>  dispatch(deleteCard({ columnId, cardId, boardId })),
             },
           ]}
         />
