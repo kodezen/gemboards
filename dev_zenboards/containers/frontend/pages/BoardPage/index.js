@@ -13,6 +13,7 @@ import { Formik } from 'formik';
 import { getInitialValue, initialColumnData } from './helper';
 import { createColumn } from '@ZRedux/slices/BoardSlice/columns/columns';
 import Dropdown from '@ZComponents/Dropdown';
+import Tab from '@ZComponents/Tab';
 
 import './styles.scss';
 
@@ -262,7 +263,7 @@ const BoardPage = () => {
                     borderRadius="6px"
                     width="100%"
                 >
-                    <Tabs.Root value={tabValue} onValueChange={(e) => setTabValue(e.value)} defaultValue="upcoming">
+                    {/* <Tabs.Root value={tabValue} onValueChange={(e) => setTabValue(e.value)} defaultValue="upcoming">
                         <Tabs.List>
                             {tabsData.map(tab => (
                                 <Tabs.Trigger
@@ -276,7 +277,13 @@ const BoardPage = () => {
                         </Tabs.List>
 
                         <TabContent tabValue={tabValue} />
-                    </Tabs.Root>
+                    </Tabs.Root> */}
+
+                    <Tab
+                    tabs={tabsData}
+                    // onValueChange={(e) => setTabValue(e.value)}
+                    // defaultValue="upcoming"
+                    />
 
                 </Box>
             </Box>
