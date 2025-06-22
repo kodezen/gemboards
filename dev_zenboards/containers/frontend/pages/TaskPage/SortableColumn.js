@@ -22,7 +22,7 @@ const SortableColumn = ({
   setCurrentColumnId
 }) => {
   const { values, setFieldValue, isSubmitting, handleSubmit, } = useFormikContext();
-  const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: column?.id });
+  const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: `column-${column.id}` });
   const [openTaskInput, setOpenTaskInput] = useState(false);
   const [isValueChanged, setIsValueChanged] = useState(true);
   const [editableValue, setEditableValue] = useState(column?.title ?? '');
@@ -39,7 +39,7 @@ const SortableColumn = ({
   const handleDeleteColumn = (column_id) => {
     dispatch(deleteColumn(column_id))
   };
-  
+
   return (
     <Box
       ref={setNodeRef}
@@ -93,7 +93,7 @@ const SortableColumn = ({
               <IconButton
                 variant="outline"
                 size="xs"
-                onClick={()=>{handleSubmit(); }}
+                onClick={() => { handleSubmit(); }}
                 onKeyDown={(e) => e.key === 'Enter' && handleSubmit()}
                 loading={isSubmitting}
                 disabled={isValueChanged}
@@ -145,7 +145,7 @@ const SortableColumn = ({
 
       <SortableContext
         key={`${column?.id}-${column?.cards?.length ?? 0}`} // key changes when cards are added
-        items={column?.cards?.map((card) => card?.id) ?? []}
+        items={column.cards.map(card => `card-${card.id}`)}
         strategy={verticalListSortingStrategy}
       >
         {column?.cards.map((card) => (

@@ -420,7 +420,7 @@ const SortableCard = ({
     transition,
     isDragging
   } = (0,_dnd_kit_sortable__WEBPACK_IMPORTED_MODULE_1__.useSortable)({
-    id: card.id
+    id: `card-${card.id}`
   });
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Box, {
     ref: setNodeRef,
@@ -1825,7 +1825,7 @@ const SortableColumn = ({
   setColumns,
   setCurrentColumnId
 }) => {
-  var _column$title, _column$cards$length, _column$cards$map;
+  var _column$title, _column$cards$length;
   const {
     values,
     setFieldValue,
@@ -1840,7 +1840,7 @@ const SortableColumn = ({
     transition,
     isDragging
   } = (0,_dnd_kit_sortable__WEBPACK_IMPORTED_MODULE_2__.useSortable)({
-    id: column?.id
+    id: `column-${column.id}`
   });
   const [openTaskInput, setOpenTaskInput] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
   const [isValueChanged, setIsValueChanged] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(true);
@@ -1964,7 +1964,7 @@ const SortableColumn = ({
       })]
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_dnd_kit_sortable__WEBPACK_IMPORTED_MODULE_2__.SortableContext, {
       // key changes when cards are added
-      items: (_column$cards$map = column?.cards?.map(card => card?.id)) !== null && _column$cards$map !== void 0 ? _column$cards$map : [],
+      items: column.cards.map(card => `card-${card.id}`),
       strategy: _dnd_kit_sortable__WEBPACK_IMPORTED_MODULE_2__.verticalListSortingStrategy,
       children: column?.cards.map(card => {
         var _column$cards;
@@ -2230,7 +2230,7 @@ const TaskPage = () => {
 
     // Find the card being dragged based on its unique ID
     const foundCard = columns.flatMap(col => col.cards) // Flatten all cards from all columns
-    .find(card => card?.id === id); // Look for the matching card
+    .find(card => `card-${card.id}` === active.id); // Look for the matching card
 
     // If the card exists, set it as the currently active card (for styling or tracking)
     if (foundCard) setActiveCard(foundCard);
@@ -2248,13 +2248,15 @@ const TaskPage = () => {
     if (!over || active.id === over.id) return;
 
     // Check if a column (not a card) is being dragged
-    const activeColumn = columns.find(col => col.id === active.id);
-    const overColumn = columns.find(col => col.id === over.id);
+    const isActiveColumn = active.id.startsWith('column-');
+    const isOverColumn = over.id.startsWith('column-');
 
     // If both active and over items are columns, reorder columns
-    if (activeColumn && overColumn) {
-      const oldIndex = columns.findIndex(c => c.id === active.id);
-      const newIndex = columns.findIndex(c => c.id === over.id);
+    if (isActiveColumn && isOverColumn) {
+      const activeColumnId = active.id.replace('column-', '');
+      const overColumnId = over.id.replace('column-', '');
+      const oldIndex = columns.findIndex(c => `${c.id}` === activeColumnId);
+      const newIndex = columns.findIndex(c => `${c.id}` === overColumnId);
       const newColumns = [...columns];
       const [movedColumn] = newColumns.splice(oldIndex, 1); // Remove the dragged column
       newColumns.splice(newIndex, 0, movedColumn); // Insert it at the new position
@@ -2262,51 +2264,65 @@ const TaskPage = () => {
       setColumns(newColumns); // Update state with new column order
       return;
     }
-
-    // Otherwise, we're dragging a card — prepare to move it
-    let sourceColumnIndex, destinationColumnIndex;
-    let sourceCardIndex, destinationCardIndex;
-    columns.forEach((column, colIndex) => {
-      // Look for the source column and card index
-      const cardIndex = column.cards.findIndex(c => c.id === active.id);
-      if (cardIndex > -1) {
-        sourceColumnIndex = colIndex;
-        sourceCardIndex = cardIndex;
+    if (active.id.startsWith('card-') && over.id) {
+      // Extract clean IDs
+      const activeCardId = active.id.replace('card-', '');
+      // const overId = over.id.replace(/(card|column)-/, '');
+      let overCardId = null;
+      let overColumnId = null;
+      if (over.id.startsWith('card-')) {
+        overCardId = over.id.replace('card-', '');
+      } else if (over.id.startsWith('column-')) {
+        overColumnId = over.id.replace('column-', '');
       }
 
-      // Look for the destination column and card index
-      const overCardIndex = column.cards.findIndex(c => c.id === over.id);
-      if (overCardIndex > -1 && destinationColumnIndex === undefined) {
-        destinationColumnIndex = colIndex;
-        destinationCardIndex = overCardIndex;
-      }
-      // If the card is dropped over an empty column (no target card),
-      // fallback to placing it at the start of that column
-      if (column.id === over.id && destinationColumnIndex === undefined) {
-        destinationColumnIndex = colIndex;
-        destinationCardIndex = 0;
-      }
-    });
+      // Otherwise, we're dragging a card — prepare to move it
+      let sourceColumnIndex, destinationColumnIndex;
+      let sourceCardIndex, destinationCardIndex;
+      columns.forEach((column, colIndex) => {
+        // Look for the source column and card index
+        const cardIndex = column.cards.findIndex(c => `${c.id}` === activeCardId);
+        if (cardIndex !== -1) {
+          sourceColumnIndex = colIndex;
+          sourceCardIndex = cardIndex;
+        }
 
-    // If either source or destination is not identified, exit early
-    if (sourceColumnIndex === undefined || destinationColumnIndex === undefined) return;
+        // Look for the destination column and card index
+        if (overCardId !== null) {
+          const overCardIndex = column.cards.findIndex(c => `${c.id}` === overCardId);
+          if (overCardIndex !== -1 && destinationColumnIndex === undefined) {
+            destinationColumnIndex = colIndex;
+            destinationCardIndex = overCardIndex;
+          }
+        }
 
-    // Move the card from source to destination
-    const cardToMove = columns[sourceColumnIndex].cards[sourceCardIndex];
-    const newColumns = [...columns];
-    console.log({
-      cardToMove,
-      newColumns
-    });
+        // If the card is dropped over an empty column (no target card),
+        // fallback to placing it at the start of that column
+        if (overColumnId !== null && `${column.id}` === overColumnId && destinationColumnIndex === undefined) {
+          destinationColumnIndex = colIndex;
+          destinationCardIndex = column.cards.length;
+        }
+      });
 
-    // Remove the card from its original location
-    newColumns[sourceColumnIndex].cards.splice(sourceCardIndex, 1);
+      // If either source or destination is not identified, exit early
+      if (sourceColumnIndex === undefined || destinationColumnIndex === undefined) return;
 
-    // Insert it at the new location
-    newColumns[destinationColumnIndex].cards.splice(destinationCardIndex, 0, cardToMove);
+      // Move the card from source to destination
+      const cardToMove = columns[sourceColumnIndex].cards[sourceCardIndex];
+      let newColumns = columns.map(col => ({
+        ...col,
+        cards: [...col.cards] // shallow copy of nested array
+      }));
 
-    // Update the state to reflect the new card arrangement
-    setColumns(newColumns);
+      // Remove the card from its original location
+      newColumns[sourceColumnIndex].cards.splice(sourceCardIndex, 1);
+
+      // Insert it at the new location
+      newColumns[destinationColumnIndex].cards.splice(destinationCardIndex, 0, cardToMove);
+
+      // Update the state to reflect the new card arrangement
+      setColumns(newColumns);
+    }
   };
 
   /** @todo: apply sorting ajax.
@@ -2392,7 +2408,7 @@ const TaskPage = () => {
             onDragStart: handleDragStart,
             onDragEnd: handleDragEnd,
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_dnd_kit_sortable__WEBPACK_IMPORTED_MODULE_3__.SortableContext, {
-              items: columns.map(col => col?.id),
+              items: columns.map(col => `column-${col.id}`),
               strategy: _dnd_kit_sortable__WEBPACK_IMPORTED_MODULE_3__.horizontalListSortingStrategy,
               children: columns.map(column => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_SortableColumn__WEBPACK_IMPORTED_MODULE_5__["default"], {
                 setCurrentColumnId: setCurrentColumnId,

@@ -13,7 +13,7 @@ const SortableCard = ({ card }) => {
     transform,
     transition,
     isDragging,
-  } = useSortable({ id: card.id });
+  } = useSortable({ id: `card-${card.id}` });
 
   return (
     <Box
