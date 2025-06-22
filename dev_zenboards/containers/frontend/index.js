@@ -1,9 +1,10 @@
 import React, { useRef, useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { Box, Flex, } from '@chakra-ui/react';
+import { Box, Button, Flex, Input, } from '@chakra-ui/react';
 import { Outlet } from 'react-router-dom';
-
 import ZbSidebar from '@ZComponents/Sidebar';
+import Modal from '@ZComponents/Modal/Modal';
+import ZbDrawer from '@ZComponents/Drawer';
 
 
 const Frontend = () => {
@@ -14,16 +15,13 @@ const Frontend = () => {
 
 
     const handleSave = () => {
-        console.log("Saved!");
         setOpenModal(false);
     };
 
     const handleCloseModal = () => {
-        console.log("Cancelled.");
         setOpenModal(false);
     };
     const handleCloseDrawer = () => {
-        console.log("Cancelled.");
         setOpenDrawer(false);
     };
 
