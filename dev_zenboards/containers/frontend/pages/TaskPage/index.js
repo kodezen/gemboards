@@ -16,6 +16,7 @@ import { Formik } from 'formik';
 import { getInitialValue } from './helper';
 import { createCard } from '@ZRedux/slices/BoardSlice/cards/cards';
 import { app_route } from '@ZUtils/helper';
+import TaskDetails from './TaskDetails';
 
 const BoardsColumns = [
   {
@@ -83,14 +84,14 @@ const TaskPage = () => {
   const [activeCard, setActiveCard] = useState(null);
   const [openColumnInput, setOpenColumnInput] = useState(false);
   const [currentColumnId, setCurrentColumnId] = useState(null);
-  
+
   const dispatch = useDispatch();
   const boardId = parseInt(app_route.board_id);
-  const {boardId: urlBoardId} = useParams();
+  const { boardId: urlBoardId } = useParams();
 
   const matchedBoard = boards?.data.find((item) => parseInt(item.board_id) === parseInt(urlBoardId));
   const [columns, setColumns] = useState(matchedBoard?.columns ?? []);
-  
+
   useEffect(() => {
     setIsLoading(true);
     dispatch(getBoard(urlBoardId)).then(({ payload }) => {

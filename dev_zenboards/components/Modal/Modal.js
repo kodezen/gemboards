@@ -13,19 +13,22 @@ import {
   Box,
   Text,
 } from "@chakra-ui/react";
+import {__} from '@wordpress/i18n';
+import './styles.scss';
 
 const Modal = ({
-  title = "Modal Title",
+  title = __("Modal Title", "zenboards"),
   size = "xs",
   placement = "center",
   scrollBehavior = "outside",
   motionPreset = "slide-in-bottom",
   children,
-  isOpen,
-  onClose,
+  isOpen = false,
+  onClose = () => {},
   closeOnInteractOutside = true,
   footerButtons = null,
   initialFocusEl = null,
+  ...props
 }) => {
   const recipe = useRecipe({ key: "defaultBorderStyle" });
   const defaultBorderStyles = recipe();
@@ -41,6 +44,8 @@ const Modal = ({
       motionPreset={motionPreset}
       closeOnInteractOutside={closeOnInteractOutside}
       modal={closeOnInteractOutside}
+      className="zenboards-modal"
+      {...props}
     >
       <Portal>
         {closeOnInteractOutside && <DialogBackdrop />}

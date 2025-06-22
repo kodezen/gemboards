@@ -19,7 +19,7 @@ const SortableColumn = ({
   column,
   columns,
   setColumns,
-  setCurrentColumnId
+  setCurrentColumnId,
 }) => {
   const { values, setFieldValue, isSubmitting, handleSubmit, } = useFormikContext();
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: `column-${column.id}` });
