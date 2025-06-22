@@ -2932,11 +2932,15 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_5__.createSlice)
       });
       const board = state.data.find(b => b.board_id === boardId);
       if (!board) return;
-      const column = board.columns.find(col => col.id === columnId);
-      if (!column) return;
-
-      // This is the ONLY thing being updated — no full board/columns replacement
-      column.cards = column.cards.filter(card => card.id !== cardId);
+      board.columns = board.columns.map(column => {
+        if (parseInt(column.id) === parseInt(columnId)) {
+          return {
+            ...column,
+            cards: column.cards.filter(c => c.id !== cardId)
+          };
+        }
+        return column;
+      });
     });
   }
 });

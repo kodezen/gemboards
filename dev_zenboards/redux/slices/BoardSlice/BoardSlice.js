@@ -182,7 +182,7 @@ const boardSlice = createSlice({
                     if (parseInt(column.id) === parseInt(columnId)) {
                         return {
                             ...column,
-                            cards: [...(column.cards ?? []), {...newCard, title: newCard.post_title}],
+                            cards: [...(column.cards ?? []), { ...newCard, title: newCard.post_title }],
                         };
                     }
                     return column;
@@ -195,11 +195,15 @@ const boardSlice = createSlice({
                 const board = state.data.find(b => b.board_id === boardId);
                 if (!board) return;
 
-                const column = board.columns.find(col => col.id === columnId);
-                if (!column) return;
-
-                // This is the ONLY thing being updated — no full board/columns replacement
-                column.cards = column.cards.filter(card => card.id !== cardId);
+                board.columns = board.columns.map((column) => {
+                    if (parseInt(column.id) === parseInt(columnId)) {
+                        return {
+                            ...column,
+                            cards: column.cards.filter(c => c.id !== cardId),
+                        };
+                    }
+                    return column;
+                });
             })
     },
 })
