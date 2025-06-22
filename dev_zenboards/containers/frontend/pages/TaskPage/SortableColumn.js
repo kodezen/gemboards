@@ -148,7 +148,7 @@ const SortableColumn = ({
         items={column?.cards?.map((card) => card?.id) ?? []}
         strategy={verticalListSortingStrategy}
       >
-        {(column?.cards ?? []).map((card) => (
+        {column?.cards.map((card) => (
           <SortableCard
             key={card?.id}
             card={card}

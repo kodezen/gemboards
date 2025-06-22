@@ -433,7 +433,7 @@ const SortableCard = ({
       cursor: 'grab'
     },
     children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_ZComponents_Card_ColumnCard__WEBPACK_IMPORTED_MODULE_3__["default"], {
-      title: card.post_title,
+      title: card.title,
       date_time: card.date_time,
       assignee: card.assignee
     })
@@ -1825,7 +1825,7 @@ const SortableColumn = ({
   setColumns,
   setCurrentColumnId
 }) => {
-  var _column$title, _column$cards$length, _column$cards$map, _column$cards;
+  var _column$title, _column$cards$length, _column$cards$map;
   const {
     values,
     setFieldValue,
@@ -1966,11 +1966,11 @@ const SortableColumn = ({
       // key changes when cards are added
       items: (_column$cards$map = column?.cards?.map(card => card?.id)) !== null && _column$cards$map !== void 0 ? _column$cards$map : [],
       strategy: _dnd_kit_sortable__WEBPACK_IMPORTED_MODULE_2__.verticalListSortingStrategy,
-      children: ((_column$cards = column?.cards) !== null && _column$cards !== void 0 ? _column$cards : []).map(card => {
-        var _column$cards2;
+      children: column?.cards.map(card => {
+        var _column$cards;
         return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_ZComponents_Card_SortableCard__WEBPACK_IMPORTED_MODULE_4__["default"], {
           card: card,
-          cards: (_column$cards2 = column?.cards) !== null && _column$cards2 !== void 0 ? _column$cards2 : [],
+          cards: (_column$cards = column?.cards) !== null && _column$cards !== void 0 ? _column$cards : [],
           onReorder: handleCardReorder
         }, card?.id);
       })
@@ -2071,20 +2071,18 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   getInitialValue: () => (/* binding */ getInitialValue)
 /* harmony export */ });
-const getInitialValue = (id = null, data = null, boardId = null, columns = []) => {
-  if (id && data) {
-    data = data.find(item => parseInt(item?.id) === parseInt(id));
-    return {
-      ...data,
-      sort_order: columns.length > 0 ? columns.map(col => col?.id) : []
-    }; //todo: Fix the sort order later
+const getInitialValue = (boardId = null, data = null) => {
+  if (boardId && data) {
+    data = data.find(item => parseInt(item?.id) === parseInt(boardId));
+    return data; //todo: Fix the sort order later
   }
   return {
-    title: '',
-    board_id: boardId,
-    slug: '',
-    sort_order: columns.length > 0 ? columns.map(col => col?.id) : []
-    // cards: [],
+    board_title: '',
+    board_slug: '',
+    board_type: '',
+    description: '',
+    owner_id: current_user_id,
+    columns: []
   };
 };
 
@@ -2207,14 +2205,12 @@ const TaskPage = () => {
     dispatch((0,_ZRedux_slices_BoardSlice_BoardSlice__WEBPACK_IMPORTED_MODULE_6__.getBoard)(boardId)).then(({
       payload
     }) => {
-      if (payload.id) {
-        dispatch((0,_ZRedux_slices_BoardSlice_columns_columns__WEBPACK_IMPORTED_MODULE_9__.getAllColumns)(boardId)).then(({
-          payload: columns
-        }) => {
-          setColumns(columns);
-          setIsLoading(false);
-        });
-      }
+      // if (payload.id) {
+      // dispatch(getAllColumns(boardId)).then(({ payload: columns }) => {
+      setColumns(payload.columns);
+      setIsLoading(false);
+      // })
+      // }
     });
   }, [boardId]);
   const sensors = (0,_dnd_kit_core__WEBPACK_IMPORTED_MODULE_2__.useSensors)((0,_dnd_kit_core__WEBPACK_IMPORTED_MODULE_2__.useSensor)(_dnd_kit_core__WEBPACK_IMPORTED_MODULE_2__.PointerSensor, {
@@ -2280,14 +2276,13 @@ const TaskPage = () => {
 
       // Look for the destination column and card index
       const overCardIndex = column.cards.findIndex(c => c.id === over.id);
-      if (overCardIndex > -1) {
+      if (overCardIndex > -1 && destinationColumnIndex === undefined) {
         destinationColumnIndex = colIndex;
         destinationCardIndex = overCardIndex;
       }
-
       // If the card is dropped over an empty column (no target card),
       // fallback to placing it at the start of that column
-      if (column.id === over.id) {
+      if (column.id === over.id && destinationColumnIndex === undefined) {
         destinationColumnIndex = colIndex;
         destinationCardIndex = 0;
       }
@@ -2299,6 +2294,10 @@ const TaskPage = () => {
     // Move the card from source to destination
     const cardToMove = columns[sourceColumnIndex].cards[sourceCardIndex];
     const newColumns = [...columns];
+    console.log({
+      cardToMove,
+      newColumns
+    });
 
     // Remove the card from its original location
     newColumns[sourceColumnIndex].cards.splice(sourceCardIndex, 1);
@@ -2317,9 +2316,9 @@ const TaskPage = () => {
     */
 
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
-    var _boards$columns2;
-    setColumns((_boards$columns2 = boards.columns) !== null && _boards$columns2 !== void 0 ? _boards$columns2 : []);
-  }, [boards.columns]);
+    var _boards$data$columns;
+    setColumns((_boards$data$columns = boards?.data?.columns) !== null && _boards$data$columns !== void 0 ? _boards$data$columns : []);
+  }, [boards?.data]);
   const onSubmit = (values, {
     resetForm,
     setSubmitting
@@ -2372,7 +2371,7 @@ const TaskPage = () => {
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.Fragment, {
     children: isLoading ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_ZComponents_Loader__WEBPACK_IMPORTED_MODULE_7__["default"], {}) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(formik__WEBPACK_IMPORTED_MODULE_15__.Formik, {
       enableReinitialize: true,
-      initialValues: (0,_helper__WEBPACK_IMPORTED_MODULE_10__.getInitialValue)(currentColumnId, boards.columns, boardId, columns),
+      initialValues: (0,_helper__WEBPACK_IMPORTED_MODULE_10__.getInitialValue)(boardId, boards.columns),
       onSubmit: onSubmit,
       children: ({
         handleSubmit,
@@ -2548,13 +2547,13 @@ const getAllBoards = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_5__.createAsyn
     return thunkAPI.rejectWithValue(error.message);
   }
 });
-const getBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_5__.createAsyncThunk)('contentManager/getBoard', (boardId, thunkAPI) => {
+const getBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_5__.createAsyncThunk)('contentManager/getBoard', async (boardId, thunkAPI) => {
   try {
-    return (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.makeRequest)(`get_board`, {
-      id: boardId
-    }).then(res => {
-      return res;
+    const response = await _ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.API.get(`${_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.namespace}boards/${boardId}`);
+    console.log({
+      response: response.data
     });
+    return response.data;
   } catch (error) {
     thunkAPI.dispatch((0,_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_1__.showNotification)({
       message: error,
@@ -2639,11 +2638,9 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_5__.createSlice)
     // board management
     .addCase(getAllBoards.fulfilled, (state, action) => {
       state.data = action.payload;
-    })
-    // .addCase(getBoard.fulfilled, (state, action) => {
-    //     state.data = [action.payload];
-    // })
-    .addCase(createBoard.fulfilled, (state, action) => {
+    }).addCase(getBoard.fulfilled, (state, action) => {
+      state.data = [action.payload];
+    }).addCase(createBoard.fulfilled, (state, action) => {
       state.data = [...state.data, action.payload];
     }).addCase(updateBoard.fulfilled, (state, action) => {
       state.data = state.data.map(item => {
@@ -3009,8 +3006,10 @@ const store = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.configureStore)({
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   API: () => (/* binding */ API),
 /* harmony export */   admin_url: () => (/* binding */ admin_url),
 /* harmony export */   ajax_url: () => (/* binding */ ajax_url),
+/* harmony export */   app_route: () => (/* binding */ app_route),
 /* harmony export */   current_user_can: () => (/* binding */ current_user_can),
 /* harmony export */   current_user_id: () => (/* binding */ current_user_id),
 /* harmony export */   formatCardDate: () => (/* binding */ formatCardDate),
@@ -3027,8 +3026,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   site_url: () => (/* binding */ site_url),
 /* harmony export */   zenboards_nonce: () => (/* binding */ zenboards_nonce)
 /* harmony export */ });
-/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! axios */ "./node_modules/axios/index.js");
-/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! axios */ "./node_modules/axios/lib/axios.js");
+/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! axios */ "./node_modules/axios/lib/axios.js");
+/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! axios */ "./node_modules/axios/index.js");
 
 const {
   zenboards_nonce,
@@ -3044,8 +3043,16 @@ const {
   plugin_root_url,
   rest_url,
   route_path,
-  site_url
+  site_url,
+  app_route
 } = ZenBoardsGlobal;
+const API = axios__WEBPACK_IMPORTED_MODULE_0__["default"].create({
+  baseURL: rest_url,
+  headers: {
+    'content-type': 'application/json',
+    'X-WP-Nonce': nonce
+  }
+});
 
 /**
  * Make AxiosError object.
@@ -3056,7 +3063,7 @@ const {
  * @return {AxiosError}
  */
 const makeAxiosError = (message, response, code = 'UNKNOWN') => {
-  return new axios__WEBPACK_IMPORTED_MODULE_0__.AxiosError(message, 'ERR_' + (code ? code : 'UNKNOWN'), response.config, response.request, response);
+  return new axios__WEBPACK_IMPORTED_MODULE_1__.AxiosError(message, 'ERR_' + (code ? code : 'UNKNOWN'), response.config, response.request, response);
 };
 
 /**
@@ -3111,7 +3118,7 @@ const makeRequest = async (action, payload = {}, isRaw = false) => {
       form_data.append(key, value);
     }
   });
-  const response = await axios__WEBPACK_IMPORTED_MODULE_1__["default"].post(ajax_url, form_data);
+  const response = await axios__WEBPACK_IMPORTED_MODULE_0__["default"].post(ajax_url, form_data);
   const {
     data: {
       success,

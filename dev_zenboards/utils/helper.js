@@ -15,7 +15,16 @@ export const {
 	rest_url,
 	route_path,
 	site_url,
+	app_route,
 } = ZenBoardsGlobal;
+
+export const API = axios.create({
+	baseURL: rest_url,
+	headers: {
+		'content-type': 'application/json',
+		'X-WP-Nonce': nonce,
+	},
+});
 
 /**
  * Make AxiosError object.

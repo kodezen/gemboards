@@ -1,5 +1,5 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import { makeRequest } from "@ZUtils/helper";
+import { API, makeRequest, namespace } from "@ZUtils/helper";
 import { showNotification } from "../notificationSlice/notificationSlice";
 import { __ } from "@wordpress/i18n";
 import { createColumn, deleteColumn, getAllColumns, updateColumn } from "./columns/columns";
@@ -23,12 +23,11 @@ export const getAllBoards = createAsyncThunk('contentManager/getAllBoards', (_, 
     }
 })
 
-export const getBoard = createAsyncThunk('contentManager/getBoard', (boardId, thunkAPI) => {
+export const getBoard = createAsyncThunk('contentManager/getBoard', async (boardId, thunkAPI) => {
     try {
-        return makeRequest(`get_board`, { id: boardId })
-            .then((res) => {
-                return res;
-            })
+        const response = await API.get(`${namespace}boards/${boardId}`)
+        console.log({ response: response.data });
+        return response.data;
     } catch (error) {
         thunkAPI.dispatch(
             showNotification({
@@ -135,9 +134,9 @@ const boardSlice = createSlice({
             .addCase(getAllBoards.fulfilled, (state, action) => {
                 state.data = action.payload;
             })
-            // .addCase(getBoard.fulfilled, (state, action) => {
-            //     state.data = [action.payload];
-            // })
+            .addCase(getBoard.fulfilled, (state, action) => {
+                state.data = [action.payload];
+            })
             .addCase(createBoard.fulfilled, (state, action) => {
                 state.data = [...state.data, action.payload];
             })

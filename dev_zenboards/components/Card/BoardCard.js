@@ -105,31 +105,6 @@ const BoardCard = ({
 
                     />
                 </Flex>
-
-                {/* make those button in a dropdown letter */}
-                {/* <Box onClick={(e) => e.stopPropagation()}>
-                    <Button
-                        variant="solid"
-                        bg="#B270DB"
-                        borderRadius="4px"
-                        size="xs"
-                        onClick={() => handleDelete(id)}
-                    >
-                        Delete
-                    </Button>
-                    <Button
-                        variant="solid"
-                        bg="#B270DB"
-                        borderRadius="4px"
-                        size="xs"
-                        onClick={() => {
-                            setId(id)
-                            setOpenDrawer(true)
-                        }}
-                    >
-                        Update
-                    </Button>
-                </Box> */}
             </Box>
             <Box
                 display="flex"

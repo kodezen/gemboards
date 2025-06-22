@@ -90,12 +90,12 @@ const TaskPage = () => {
   useEffect(() => {
     setIsLoading(true);
     dispatch(getBoard(boardId)).then(({ payload }) => {
-      if (payload.id) {
-        dispatch(getAllColumns(boardId)).then(({ payload: columns }) => {
-          setColumns(columns);
-          setIsLoading(false);
-        })
-      }
+      // if (payload.id) {
+      // dispatch(getAllColumns(boardId)).then(({ payload: columns }) => {
+      setColumns(payload.columns);
+      setIsLoading(false);
+      // })
+      // }
     });
   }, [boardId]);
 
@@ -160,14 +160,13 @@ const TaskPage = () => {
 
       // Look for the destination column and card index
       const overCardIndex = column.cards.findIndex((c) => c.id === over.id);
-      if (overCardIndex > -1) {
+      if (overCardIndex > -1 && destinationColumnIndex === undefined) {
         destinationColumnIndex = colIndex;
         destinationCardIndex = overCardIndex;
       }
-
       // If the card is dropped over an empty column (no target card),
       // fallback to placing it at the start of that column
-      if (column.id === over.id) {
+      if (column.id === over.id && destinationColumnIndex === undefined) {
         destinationColumnIndex = colIndex;
         destinationCardIndex = 0;
       }
@@ -179,6 +178,8 @@ const TaskPage = () => {
     // Move the card from source to destination
     const cardToMove = columns[sourceColumnIndex].cards[sourceCardIndex];
     const newColumns = [...columns];
+
+    console.log({ cardToMove, newColumns });
 
     // Remove the card from its original location
     newColumns[sourceColumnIndex].cards.splice(sourceCardIndex, 1);
@@ -197,8 +198,8 @@ const TaskPage = () => {
     */
 
   useEffect(() => {
-    setColumns(boards.columns ?? []);
-  }, [boards.columns]);
+    setColumns(boards?.data?.columns ?? []);
+  }, [boards?.data]);
 
   const onSubmit = (values, { resetForm, setSubmitting }) => {
     setSubmitting(true);
@@ -250,7 +251,7 @@ const TaskPage = () => {
 
         <Formik
           enableReinitialize={true}
-          initialValues={getInitialValue(currentColumnId, boards.columns, boardId, columns)}
+          initialValues={getInitialValue(boardId, boards.columns)}
           onSubmit={onSubmit}
         >
           {({ handleSubmit, setFieldValue }) => {
