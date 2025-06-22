@@ -3,7 +3,7 @@ import { API, makeRequest, namespace } from "@ZUtils/helper";
 import { showNotification } from "../notificationSlice/notificationSlice";
 import { __ } from "@wordpress/i18n";
 import { createColumn, deleteColumn, getAllColumns, updateColumn } from "./columns/columns";
-import { createCard, deleteCard } from "./cards/cards";
+import { archiveCard, createCard, deleteCard } from "./cards/cards";
 
 export const getAllBoards = createAsyncThunk('contentManager/getAllBoards', (_, thunkAPI) => {
     try {
@@ -189,6 +189,22 @@ const boardSlice = createSlice({
                 });
             })
             .addCase(deleteCard.fulfilled, (state, action) => {
+                const { res, cardId, columnId, boardId } = action.payload;
+
+                const board = state.data.find(b => b.board_id === boardId);
+                if (!board) return;
+
+                board.columns = board.columns.map((column) => {
+                    if (parseInt(column.id) === parseInt(columnId)) {
+                        return {
+                            ...column,
+                            cards: column.cards.filter(c => c.id !== cardId),
+                        };
+                    }
+                    return column;
+                });
+            })
+            .addCase(archiveCard.fulfilled, (state, action) => {
                 const { res, cardId, columnId, boardId } = action.payload;
 
                 const board = state.data.find(b => b.board_id === boardId);

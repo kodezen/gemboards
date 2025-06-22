@@ -498,7 +498,11 @@ const ColumnCard = ({
           styles: {
             fontWeight: '600'
           },
-          onClick: () => {}
+          onClick: () => dispatch((0,_ZRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_5__.archiveCard)({
+            columnId,
+            cardId,
+            boardId
+          }))
         }, {
           label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Delete", "zenboards"),
           value: "delete",
@@ -511,20 +515,11 @@ const ColumnCard = ({
               color: 'fg.error'
             }
           },
-          onClick: () => {
-            console.log('clicked');
-            dispatch((0,_ZRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_5__.deleteCard)({
-              columnId,
-              cardId,
-              boardId
-            })).then(({
-              payload
-            }) => {
-              console.log({
-                payload
-              });
-            });
-          }
+          onClick: () => dispatch((0,_ZRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_5__.deleteCard)({
+            columnId,
+            cardId,
+            boardId
+          }))
         }]
       })]
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Box, {
@@ -2941,6 +2936,24 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_5__.createSlice)
         }
         return column;
       });
+    }).addCase(_cards_cards__WEBPACK_IMPORTED_MODULE_4__.archiveCard.fulfilled, (state, action) => {
+      const {
+        res,
+        cardId,
+        columnId,
+        boardId
+      } = action.payload;
+      const board = state.data.find(b => b.board_id === boardId);
+      if (!board) return;
+      board.columns = board.columns.map(column => {
+        if (parseInt(column.id) === parseInt(columnId)) {
+          return {
+            ...column,
+            cards: column.cards.filter(c => c.id !== cardId)
+          };
+        }
+        return column;
+      });
     });
   }
 });
@@ -2957,6 +2970,7 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_5__.createSlice)
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   archiveCard: () => (/* binding */ archiveCard),
 /* harmony export */   createCard: () => (/* binding */ createCard),
 /* harmony export */   deleteCard: () => (/* binding */ deleteCard)
 /* harmony export */ });
@@ -3023,6 +3037,36 @@ const deleteCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncT
     }).then(res => {
       thunkAPI.dispatch((0,_ZRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_2__.showNotification)({
         message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Card deleted successfully', 'zenboards'),
+        isShow: true,
+        type: 'success'
+      }));
+      return {
+        res,
+        cardId,
+        columnId,
+        boardId
+      };
+    });
+  } catch (error) {
+    thunkAPI.dispatch((0,_ZRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_2__.showNotification)({
+      message: error,
+      isShow: true,
+      type: 'error'
+    }));
+    return thunkAPI.rejectWithValue(error.message);
+  }
+});
+const archiveCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('contentManager/archiveCard', ({
+  columnId,
+  cardId,
+  boardId
+}, thunkAPI) => {
+  try {
+    return (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.makeRequest)('archive_card', {
+      card_id: cardId
+    }).then(res => {
+      thunkAPI.dispatch((0,_ZRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_2__.showNotification)({
+        message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Card archived successfully', 'zenboards'),
         isShow: true,
         type: 'success'
       }));

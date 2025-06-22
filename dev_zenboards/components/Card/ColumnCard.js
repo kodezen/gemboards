@@ -6,7 +6,7 @@ import { app_route, formatCardDate } from '@ZUtils/helper';
 import ZMenu from '@ZComponents/Menu';
 import { ArchiveIcon, CopyIcon, PencilIcon, ShareIcon, ShuffleIcon, TrashIcon } from '../../../assets/StaticIcons';
 import { useDispatch } from 'react-redux';
-import { deleteCard } from '@ZRedux/slices/BoardSlice/cards/cards';
+import {  archiveCard, deleteCard } from '@ZRedux/slices/BoardSlice/cards/cards';
 
 const ColumnCard = ({
   title = __('New Card', 'zenboards'),
@@ -98,7 +98,7 @@ const ColumnCard = ({
               styles: {
                 fontWeight: '600',
               },
-              onClick: () => { },
+              onClick: () => dispatch(archiveCard({ columnId, cardId, boardId })) ,
             },
             {
               label: __("Delete", "zenboards"),
@@ -112,13 +112,7 @@ const ColumnCard = ({
                   color: 'fg.error',
                 },
               },
-              onClick: () => {
-                console.log('clicked');
-                
-                dispatch(deleteCard({ columnId, cardId, boardId })).then(({payload}) => {
-                  console.log({payload});
-                })
-              },
+              onClick: () => dispatch(deleteCard({ columnId, cardId, boardId })) ,
             },
           ]}
         />
