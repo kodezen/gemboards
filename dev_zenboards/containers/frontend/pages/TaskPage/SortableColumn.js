@@ -13,7 +13,7 @@ import ZMenu from '@ZComponents/Menu';
 import { useDispatch } from 'react-redux';
 import { deleteColumn } from '@ZRedux/slices/BoardSlice/columns/columns';
 import { generateSlug } from '@ZUtils/helper';
-import { CheckMarkIcon, CrossIcon } from '../../../../../assets/StaticIcons';
+import { CheckMarkIcon, CrossIcon, TrashIcon } from '../../../../../assets/StaticIcons';
 
 const SortableColumn = ({
   column,
@@ -112,6 +112,7 @@ const SortableColumn = ({
               {
                 label: __('Delete', 'zenboards'),
                 value: 'delete',
+                icon: <TrashIcon />,
                 styles: {
                   color: 'fg.error',
                   fontWeight: '600',
@@ -152,6 +153,7 @@ const SortableColumn = ({
           <SortableCard
             key={card?.id}
             card={card}
+            columnId={column?.id}
             cards={column?.cards ?? []}
             onReorder={handleCardReorder}
           />
@@ -187,6 +189,8 @@ const SortableColumn = ({
             }}
             onBlur={(e) => {
               setFieldValue('card_title', e.target.value)
+              setFieldValue('card_slug', generateSlug(e.target.value));
+              setFieldValue('column_id', column?.id);
             }} />
           <Box
             display="flex"

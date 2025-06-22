@@ -15,6 +15,7 @@ import { createColumn, getAllColumns, updateColumn } from '@ZRedux/slices/BoardS
 import { Formik } from 'formik';
 import { getInitialValue } from './helper';
 import { createCard } from '@ZRedux/slices/BoardSlice/cards/cards';
+import { app_route } from '@ZUtils/helper';
 
 const BoardsColumns = [
   {
@@ -79,23 +80,19 @@ const BoardsColumns = [
 const TaskPage = () => {
   const boards = useSelector((state) => state.boards);
   const [isLoading, setIsLoading] = useState(false);
-  const [columns, setColumns] = useState(boards?.columns ?? []);
+  const [columns, setColumns] = useState(boards?.data[0]?.columns ?? []);
   const [activeCard, setActiveCard] = useState(null);
   const [openColumnInput, setOpenColumnInput] = useState(false);
   const [currentColumnId, setCurrentColumnId] = useState(null);
 
-  const { boardId } = useParams();
   const dispatch = useDispatch();
+  const boardId = parseInt(app_route.board_id);
 
   useEffect(() => {
     setIsLoading(true);
     dispatch(getBoard(boardId)).then(({ payload }) => {
-      // if (payload.id) {
-      // dispatch(getAllColumns(boardId)).then(({ payload: columns }) => {
       setColumns(payload.columns);
       setIsLoading(false);
-      // })
-      // }
     });
   }, [boardId]);
 
@@ -219,19 +216,20 @@ const TaskPage = () => {
    },[columns])
     */
 
-  useEffect(() => {
-    setColumns(boards?.data?.columns ?? []);
-  }, [boards?.data]);
+  // useEffect(() => {
+  //   setColumns(boards?.data?.columns ?? []);
+  // }, [boards?.data]);
 
   const onSubmit = (values, { resetForm, setSubmitting }) => {
-    setSubmitting(true);
-    // console.log({ values });
+    // setSubmitting(true);
+    console.log({ values });
 
     if (values.card_title) {
       const cardData = {
-        column_id: values.id,
+        column_id: values.column_id,
         board_id: values.board_id,
         title: values.card_title,
+        slug: values.card_slug,
 
         // todo: change later when the ajax is fixed
         sprint_id: 1,
@@ -273,10 +271,11 @@ const TaskPage = () => {
 
         <Formik
           enableReinitialize={true}
-          initialValues={getInitialValue(boardId, boards.columns)}
+          initialValues={getInitialValue(boardId, boards.data)}
           onSubmit={onSubmit}
         >
-          {({ handleSubmit, setFieldValue }) => {
+          {({ handleSubmit, setFieldValue, values }) => {
+            console.log({initialValues: values});
             return (
               <Box
                 px="2"
@@ -366,26 +365,6 @@ const TaskPage = () => {
                       {__('Add Another State', 'zenboards')}
                     </Text>
                   </Box>
-                  {openColumnInput && (
-                    <Field.Root
-                      bg="white"
-                    >
-                      <Field.Label>Name</Field.Label>
-                      <Input
-                        placeholder="To Do"
-                        name="title"
-                        bg="#FFF"
-                        isRequired
-                        onChange={(e) => {
-                          setFieldValue('title', e.target.value);
-                          setFieldValue('slug', e.target.value.toLowerCase().replace(/\s+/g, '-'));
-                          // handleSubmit();
-                        }}
-                        onBlur={handleSubmit}
-                      />
-                    </Field.Root>
-                  )}
-
                 </Box>
               </Box>
             )

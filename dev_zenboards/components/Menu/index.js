@@ -2,12 +2,14 @@ import { Button, Menu, Portal } from "@chakra-ui/react"
 import { ThreeDotIcon } from "../../../assets/StaticIcons"
 
 const ZMenu = ({
-    items = []
+    items = [],
+    btnStyles = {},
+    positioning = {}
 }) => {
     return (
-        <Menu.Root>
+        <Menu.Root positioning={positioning}>
             <Menu.Trigger asChild cursor="pointer">
-                <Button variant="subtle" size="xs" padding="0px" border="none" outline="none">
+                <Button {...btnStyles} variant="subtle" size="xs" padding="0px" border="none" outline="none">
                     <ThreeDotIcon />
                 </Button>
             </Menu.Trigger>
@@ -20,7 +22,8 @@ const ZMenu = ({
                             onClick={item.onClick}
                             cursor="pointer"
                             {...item.styles}
-                            >
+                        >
+                            {item.icon}
                             {item.label}
                         </Menu.Item>)}
                     </Menu.Content>

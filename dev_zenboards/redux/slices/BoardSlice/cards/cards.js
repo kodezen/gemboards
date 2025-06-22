@@ -46,3 +46,28 @@ export const createCard = createAsyncThunk('contentManager/createCard', (cardDat
         return thunkAPI.rejectWithValue(error.message);
     }
 })
+
+export const deleteCard = createAsyncThunk('contentManager/deleteCard', ({columnId, cardId, boardId}, thunkAPI) => {
+    try {
+        return makeRequest('delete_card', {card_id: cardId})
+            .then((res) => {
+                thunkAPI.dispatch(
+                    showNotification({
+                        message: __('Card deleted successfully', 'zenboards'),
+                        isShow: true,
+                        type: 'success',
+                    })
+                );
+                return {res, cardId,  columnId,  boardId};
+            })
+    } catch (error) {
+        thunkAPI.dispatch(
+            showNotification({
+                message: error,
+                isShow: true,
+                type: 'error',
+            })
+        );
+        return thunkAPI.rejectWithValue(error.message);
+    }
+})

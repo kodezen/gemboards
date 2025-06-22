@@ -3,7 +3,7 @@ import { API, makeRequest, namespace } from "@ZUtils/helper";
 import { showNotification } from "../notificationSlice/notificationSlice";
 import { __ } from "@wordpress/i18n";
 import { createColumn, deleteColumn, getAllColumns, updateColumn } from "./columns/columns";
-import { createCard } from "./cards/cards";
+import { createCard, deleteCard } from "./cards/cards";
 
 export const getAllBoards = createAsyncThunk('contentManager/getAllBoards', (_, thunkAPI) => {
     try {
@@ -173,9 +173,12 @@ const boardSlice = createSlice({
 
             // card management
             .addCase(createCard.fulfilled, (state, action) => {
-                const { columnId, res: newCard } = action.payload;
+                const { columnId, res: newCard, boardId } = action.payload;
 
-                state.columns = state.columns.map((column) => {
+                const foundBoard = state.data.find(b => b.board_id === boardId);
+                if (!foundBoard) return;
+
+                foundBoard.columns = foundBoard.columns.map((column) => {
                     if (parseInt(column.id) === parseInt(columnId)) {
                         return {
                             ...column,
@@ -184,7 +187,20 @@ const boardSlice = createSlice({
                     }
                     return column;
                 });
-            });
+            })
+            .addCase(deleteCard.fulfilled, (state, action) => {
+                const { res, cardId, columnId, boardId } = action.payload;
+                console.log({ res, cardId, columnId, boardId });
+
+                const board = state.data.find(b => b.board_id === boardId);
+                if (!board) return;
+
+                const column = board.columns.find(col => col.id === columnId);
+                if (!column) return;
+
+                // This is the ONLY thing being updated — no full board/columns replacement
+                column.cards = column.cards.filter(card => card.id !== cardId);
+            })
     },
 })
 

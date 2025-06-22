@@ -1,7 +1,6 @@
 export const getInitialValue = (boardId = null, data = null,) => {
     if (boardId && data) {
-
-        data = data.find((item) => parseInt(item?.id) === parseInt(boardId));
+        data = data.find((item) => parseInt(item?.board_id) === parseInt(boardId));
         return data; //todo: Fix the sort order later
     }
     return {
