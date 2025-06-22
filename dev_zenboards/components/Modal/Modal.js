@@ -18,7 +18,7 @@ import './styles.scss';
 
 const Modal = ({
   title = __("Modal Title", "zenboards"),
-  size = "xs",
+  size = "md",
   placement = "center",
   scrollBehavior = "outside",
   motionPreset = "slide-in-bottom",
@@ -32,12 +32,33 @@ const Modal = ({
 }) => {
   const recipe = useRecipe({ key: "defaultBorderStyle" });
   const defaultBorderStyles = recipe();
+
+const SIZE_WIDTH_MAP = {
+  sm: "768px",
+  md: "1242px",
+  lg: "1440px",
+  full: "100%",
+};
+
+const isCssUnit = (value) => {
+  if (typeof value !== "string") return false;
+  const cssUnitPattern = /^-?\d+(\.\d+)?(px|%|rem|em|vh|vw)$/;
+  return cssUnitPattern.test(value);
+};
+
+const getResolvedWidth = (sizeKey) => {
+  if (!sizeKey) return "auto";
+  if (isCssUnit(sizeKey)) return sizeKey;
+  return SIZE_WIDTH_MAP[sizeKey] || "auto";
+};
+
+const customWidth = getResolvedWidth(size);
+
   return (
     <Dialog.Root
       lazyMount={true}
       open={isOpen}
       onOpenChange={(e) => onClose(e.open)}
-      size={size}
       placement={placement}
       initialFocusEl={initialFocusEl}
       scrollBehavior={scrollBehavior}
@@ -50,7 +71,7 @@ const Modal = ({
       <Portal>
         {closeOnInteractOutside && <DialogBackdrop />}
         <DialogPositioner>
-          <DialogContent>
+          <DialogContent maxWidth={customWidth}>
             <DialogHeader
               borderBottomWidth="1px"
               borderColor={defaultBorderStyles.borderColor}

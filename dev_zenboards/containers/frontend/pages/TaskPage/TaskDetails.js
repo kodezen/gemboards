@@ -12,7 +12,6 @@ const TaskDetails = ({
             isOpen={isOpen}
             onClose={() => setIsOpen(false)}
             title={__(card.title, "zenboards")}
-            size='cover'
         >
 
         </Modal>

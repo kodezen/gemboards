@@ -27,8 +27,8 @@
      ```
 
 4. **size** (`string`)  
-   - **Description**: Controls the modal size (`xs`, `sm`, `md`, `lg`, `xl`, `full`).  
-   - **Default**: `"xs"`  
+   - **Description**: Controls the modal size (`sm`, `md`, `lg`, `full`).  
+   - **Default**: `"md"`  
    - **Example**:  
      ```jsx
      size="md"
