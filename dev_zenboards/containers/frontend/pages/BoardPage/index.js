@@ -55,7 +55,7 @@ const BoardPage = () => {
     const navigate = useNavigate();
 
     useEffect(() => {
-        if (!boards.data || !boards.data.length) {
+        if (!boards.data || !boards.data.length ) {
             setDataFetchingStatus(true);
             dispatch(getAllBoards()).then(({ payload }) => {
                 setDataFetchingStatus(false);

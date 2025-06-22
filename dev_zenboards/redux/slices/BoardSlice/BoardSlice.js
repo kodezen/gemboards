@@ -134,7 +134,7 @@ const boardSlice = createSlice({
             .addCase(getAllBoards.fulfilled, (state, action) => {
                 state.data = action.payload;
             })
-            .addCase(getBoard.fulfilled, (state, action) => {
+            .addCase(getBoard.fulfilled, (state, action) => { // @remove: after complete all APIs remove this reducer 
                 state.data = [action.payload];
             })
             .addCase(createBoard.fulfilled, (state, action) => {
@@ -190,7 +190,6 @@ const boardSlice = createSlice({
             })
             .addCase(deleteCard.fulfilled, (state, action) => {
                 const { res, cardId, columnId, boardId } = action.payload;
-                console.log({ res, cardId, columnId, boardId });
 
                 const board = state.data.find(b => b.board_id === boardId);
                 if (!board) return;

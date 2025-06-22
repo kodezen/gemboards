@@ -80,21 +80,24 @@ const BoardsColumns = [
 const TaskPage = () => {
   const boards = useSelector((state) => state.boards);
   const [isLoading, setIsLoading] = useState(false);
-  const [columns, setColumns] = useState(boards?.data[0]?.columns ?? []);
   const [activeCard, setActiveCard] = useState(null);
   const [openColumnInput, setOpenColumnInput] = useState(false);
   const [currentColumnId, setCurrentColumnId] = useState(null);
-
+  
   const dispatch = useDispatch();
   const boardId = parseInt(app_route.board_id);
+  const {boardId: urlBoardId} = useParams();
 
+  const matchedBoard = boards?.data.find((item) => parseInt(item.board_id) === parseInt(urlBoardId));
+  const [columns, setColumns] = useState(matchedBoard?.columns ?? []);
+  
   useEffect(() => {
     setIsLoading(true);
-    dispatch(getBoard(boardId)).then(({ payload }) => {
+    dispatch(getBoard(urlBoardId)).then(({ payload }) => {
       setColumns(payload.columns);
       setIsLoading(false);
     });
-  }, [boardId]);
+  }, [urlBoardId]);
 
   const sensors = useSensors(
     useSensor(PointerSensor, {
@@ -217,8 +220,8 @@ const TaskPage = () => {
     */
 
   useEffect(() => {
-    setColumns(boards?.data[0]?.columns ?? []);
-  }, [boards?.data[0]?.columns]);
+    setColumns(matchedBoard?.columns ?? []);
+  }, [matchedBoard?.columns]);
 
   const onSubmit = (values, { resetForm, setSubmitting }) => {
     // setSubmitting(true);
@@ -275,7 +278,7 @@ const TaskPage = () => {
           onSubmit={onSubmit}
         >
           {({ handleSubmit, setFieldValue, values }) => {
-            console.log({initialValues: values});
+            // console.log({initialValues: values});
             return (
               <Box
                 px="2"
