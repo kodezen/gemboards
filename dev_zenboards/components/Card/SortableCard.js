@@ -5,7 +5,7 @@ import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import ColumnCard from '@ZComponents/Card/ColumnCard';
 
-const SortableCard = ({ card }) => {
+const SortableCard = ({ card, columnId }) => {
   const {
     attributes,
     listeners,
@@ -13,7 +13,7 @@ const SortableCard = ({ card }) => {
     transform,
     transition,
     isDragging,
-  } = useSortable({ id: card.id });
+  } = useSortable({ id: `card-${card.id}` });
 
   return (
     <Box
@@ -31,6 +31,8 @@ const SortableCard = ({ card }) => {
         title={card.title}
         date_time={card.date_time}
         assignee={card.assignee}
+        columnId={columnId}
+        cardId={card.id}
       />
     </Box>
   );

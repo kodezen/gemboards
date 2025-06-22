@@ -1,11 +1,9 @@
 import React, { useRef, useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { Box, Button, Flex, Input, Text, } from '@chakra-ui/react';
-import { Routes, Route } from 'react-router-dom';
+import { Box, Flex, } from '@chakra-ui/react';
+import { Outlet } from 'react-router-dom';
+
 import ZbSidebar from '@ZComponents/Sidebar';
-import TaskPage from './pages/TaskPage';
-import Modal from '@ZComponents/Modal/Modal';
-import ZbDrawer from '@ZComponents/Drawer';
 
 
 const Frontend = () => {
@@ -41,11 +39,8 @@ const Frontend = () => {
                 </Button>
                 <ZbSidebar />
             </Box>
-            <Box flex="1" p={6} bg="gray.50" overflowY="auto">
-                <h1 style={{ fontSize: '24px', fontWeight: 'bold' }}>{__('Welcome to the Board Page', 'zenboards')}</h1>
-                <Routes>
-                    <Route path="/board-page" element={<TaskPage />} />
-                </Routes>
+            <Box flex="1" p={6} bg="gray.50" overflowX="auto">
+                <Outlet />
             </Box>
             
             <Modal

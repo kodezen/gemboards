@@ -43,6 +43,9 @@ class Columns extends AbstractAjaxHandler
             'get_columns' => [
                 'callback' => [$this, 'get_columns'],
                 'capability' => 'manage_options',
+                'fields' => [
+                    'board_id' => 'integer', // Optional, can be used to filter columns by board
+                ]
             ],
             'delete_column' => [
                 'callback' => [$this, 'delete_column'],
@@ -144,7 +147,13 @@ class Columns extends AbstractAjaxHandler
 
     public function get_columns($request)
     {
+        $board_id = $request['board_id'] ?? 0;
+
         $column = new DB(Helper::BOARD_COLUMN_TABLE_NAME);
+
+        if($board_id) {
+            $column->where('board_id', $board_id);
+        }
 
         try {
             $columns = $column->get()
