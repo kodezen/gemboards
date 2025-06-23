@@ -13,7 +13,7 @@ import { Formik } from 'formik';
 import {
     activeOptions,
     ascendingOptions,
-    getInitialValue,
+    getBoardsInitialValue,
     initialColumnData,
     tabsData
 } from './helper';
@@ -33,7 +33,7 @@ const BoardPage = () => {
     const navigate = useNavigate();
 
     useEffect(() => {
-        if (!boards.data || !boards.data.length) {
+        if (!boards.data || (boards.data && boards.data.length <= 1)) {
             setDataFetchingStatus(true);
             dispatch(getAllBoards()).then(({ payload }) => {
                 setDataFetchingStatus(false);
@@ -78,7 +78,7 @@ const BoardPage = () => {
         >
             <Formik
                 enableReinitialize={true}
-                initialValues={getInitialValue(id, boards.data)}
+                initialValues={getBoardsInitialValue(id, boards.data)}
                 onSubmit={onSubmit}
             >
                 <Box
@@ -196,15 +196,15 @@ const BoardPage = () => {
                         ) : boards.data.map(item => (
                             <GridItem colSpan={1}>
                                 <BoardCard
-                                    key={item.id}
+                                    key={item.board_id}
                                     setId={setId}
                                     setOpenDrawer={setOpenDrawer}
-                                    id={item.id}
-                                    title={item.title}
+                                    id={item.board_id}
+                                    title={item.board_title}
                                     status={item.board_status}
                                     tag={item.board_type}
                                     onClick={() => {
-                                        navigate(`/boards/${item.id}`)
+                                        navigate(`/boards/${item.board_id}`)
                                     }}
                                 />
                             </GridItem>

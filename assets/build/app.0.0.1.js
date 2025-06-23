@@ -1694,12 +1694,12 @@ const AddBoardDrawerInner = () => {
         children: ["Name ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.FieldRequiredIndicator, {})]
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Input, {
         placeholder: "Development Team",
-        name: "title",
+        name: "board_title",
         defaultValue: values?.title,
         isRequired: true,
         onBlur: e => {
-          setFieldValue('title', e.target.value);
-          setFieldValue('slug', e.target.value.toLowerCase().replace(/\s+/g, '-'));
+          setFieldValue('board_title', e.target.value);
+          setFieldValue('board_slug', e.target.value.toLowerCase().replace(/\s+/g, '-'));
         }
       })]
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_ZComponents_Dropdown__WEBPACK_IMPORTED_MODULE_0__["default"], {
@@ -1863,7 +1863,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   activeOptions: () => (/* binding */ activeOptions),
 /* harmony export */   ascendingOptions: () => (/* binding */ ascendingOptions),
-/* harmony export */   getInitialValue: () => (/* binding */ getInitialValue),
+/* harmony export */   getBoardsInitialValue: () => (/* binding */ getBoardsInitialValue),
 /* harmony export */   initialColumnData: () => (/* binding */ initialColumnData),
 /* harmony export */   tabsData: () => (/* binding */ tabsData)
 /* harmony export */ });
@@ -1872,17 +1872,19 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
 
 
-const getInitialValue = (id = null, data = null) => {
+const getBoardsInitialValue = (id = null, data = null) => {
   if (id && data) {
-    const item = data.find(item => item.id === id);
+    const item = data.find(item => parseInt(item.board_id) === parseInt(id));
     return item;
   }
   return {
-    title: '',
-    slug: '',
+    board_title: '',
+    board_slug: '',
     board_type: '',
     description: '',
-    owner_id: _ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.current_user_id
+    owner_id: _ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.current_user_id,
+    board_assignee: [],
+    member_count: 0
   };
 };
 const initialColumnData = () => {
@@ -1994,7 +1996,7 @@ const BoardPage = () => {
   const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_13__.useDispatch)();
   const navigate = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_14__.useNavigate)();
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
-    if (!boards.data || !boards.data.length) {
+    if (!boards.data || boards.data && boards.data.length <= 1) {
       setDataFetchingStatus(true);
       dispatch((0,_ZRedux_slices_BoardSlice_BoardSlice__WEBPACK_IMPORTED_MODULE_5__.getAllBoards)()).then(({
         payload
@@ -2041,7 +2043,7 @@ const BoardPage = () => {
     maxW: "1072px",
     children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(formik__WEBPACK_IMPORTED_MODULE_16__.Formik, {
       enableReinitialize: true,
-      initialValues: (0,_helper__WEBPACK_IMPORTED_MODULE_8__.getInitialValue)(id, boards.data),
+      initialValues: (0,_helper__WEBPACK_IMPORTED_MODULE_8__.getBoardsInitialValue)(id, boards.data),
       onSubmit: onSubmit,
       children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_15__.Box, {
         display: "flex",
@@ -2161,14 +2163,14 @@ const BoardPage = () => {
             children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_ZComponents_Card_BoardCard__WEBPACK_IMPORTED_MODULE_3__["default"], {
               setId: setId,
               setOpenDrawer: setOpenDrawer,
-              id: item.id,
-              title: item.title,
+              id: item.board_id,
+              title: item.board_title,
               status: item.board_status,
               tag: item.board_type,
               onClick: () => {
-                navigate(`/boards/${item.id}`);
+                navigate(`/boards/${item.board_id}`);
               }
-            }, item.id)
+            }, item.board_id)
           }))
         })]
       })
@@ -2560,11 +2562,11 @@ const TaskDetails = ({
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   getInitialValue: () => (/* binding */ getInitialValue)
+/* harmony export */   getBoardInitialValue: () => (/* binding */ getBoardInitialValue)
 /* harmony export */ });
 /* harmony import */ var _ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @ZUtils/helper */ "./dev_zenboards/utils/helper.js");
 
-const getInitialValue = (boardId = null, data = null) => {
+const getBoardInitialValue = (boardId = null, data = null) => {
   if (boardId && data) {
     data = data.find(item => parseInt(item?.board_id) === parseInt(boardId));
     return data; //todo: Fix the sort order later
@@ -2693,7 +2695,7 @@ const TaskPage = () => {
   const [openColumnInput, setOpenColumnInput] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
   const [currentColumnId, setCurrentColumnId] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null);
   const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_15__.useDispatch)();
-  const boardId = parseInt(_ZUtils_helper__WEBPACK_IMPORTED_MODULE_12__.app_route.board_id);
+  // const boardId = parseInt(app_route.board_id);
   const {
     boardId: urlBoardId
   } = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_16__.useParams)();
@@ -2839,17 +2841,20 @@ const TaskPage = () => {
       values
     });
     if (values.card_title) {
+      // const currentColumn = values.columns.find((column) => column.id === values.column_id);
+      // const lastCardId = Math.max(0, ...currentColumn.cards.map(card => card.id));
+      const tempId = `temp-${Date.now()}`;
       const cardData = {
         column_id: values.column_id,
         board_id: values.board_id,
         title: values.card_title,
         slug: values.card_slug,
+        id: tempId,
         // todo: change later when the ajax is fixed
         sprint_id: 1,
         sort_order: 11,
         due_date: '10th Dec 2025'
       };
-      // console.log({cardData});
       dispatch((0,_ZRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_11__.createCard)(cardData)).then(({
         payload
       }) => {
@@ -2884,14 +2889,13 @@ const TaskPage = () => {
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.Fragment, {
     children: isLoading ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(_ZComponents_Loader__WEBPACK_IMPORTED_MODULE_7__["default"], {}) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(formik__WEBPACK_IMPORTED_MODULE_17__.Formik, {
       enableReinitialize: true,
-      initialValues: (0,_helper__WEBPACK_IMPORTED_MODULE_10__.getInitialValue)(boardId, boards.data),
+      initialValues: (0,_helper__WEBPACK_IMPORTED_MODULE_10__.getBoardInitialValue)(urlBoardId, boards.data),
       onSubmit: onSubmit,
       children: ({
         handleSubmit,
         setFieldValue,
         values
       }) => {
-        // console.log({initialValues: values});
         return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_18__.Box, {
           px: "2",
           padding: "12px",
@@ -3150,8 +3154,12 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_5__.createSlice)
     .addCase(getAllBoards.fulfilled, (state, action) => {
       state.data = action.payload;
     }).addCase(getBoard.fulfilled, (state, action) => {
+      if (!state.data.length) {
+        state.data = [action.payload];
+        return;
+      }
       state.data = state.data.map(item => {
-        if (parseInt(item.id) === parseInt(action.payload.board_id)) {
+        if (parseInt(item.board_id) === parseInt(action.payload.board_id)) {
           return {
             ...item,
             ...action.payload
@@ -3195,23 +3203,75 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_5__.createSlice)
     })
 
     // card management
-    .addCase(_cards_cards__WEBPACK_IMPORTED_MODULE_4__.createCard.fulfilled, (state, action) => {
-      const {
-        columnId,
-        res: newCard,
-        boardId
-      } = action.payload;
-      const foundBoard = state.data.find(b => b.board_id === boardId);
+    /**
+     * create card instantly without waiting for the ajax response
+     */.addCase(_cards_cards__WEBPACK_IMPORTED_MODULE_4__.createCard.pending, (state, action) => {
+      const cardData = action.meta.arg;
+      const newCard = (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.getInitialCardData)(cardData); // Local format of the card
+
+      const foundBoard = state.data.find(b => b.board_id === cardData.board_id);
       if (!foundBoard) return;
+
+      // Add the new card to the specific column
       foundBoard.columns = foundBoard.columns.map(column => {
-        if (parseInt(column.id) === parseInt(columnId)) {
+        if (parseInt(column.id) === parseInt(cardData.column_id)) {
           var _column$cards;
           return {
             ...column,
-            cards: [...((_column$cards = column.cards) !== null && _column$cards !== void 0 ? _column$cards : []), {
-              ...newCard,
-              title: newCard.post_title
-            }]
+            cards: [...((_column$cards = column.cards) !== null && _column$cards !== void 0 ? _column$cards : []), newCard]
+          };
+        }
+        return column;
+      });
+    })
+
+    /**
+     * update card when the ajax response will be fulfilled
+     */.addCase(_cards_cards__WEBPACK_IMPORTED_MODULE_4__.createCard.fulfilled, (state, action) => {
+      const {
+        columnId,
+        res: newCard,
+        boardId,
+        cardData
+      } = action.payload;
+      const foundBoard = state.data.find(b => b.board_id === boardId);
+      if (!foundBoard) return;
+
+      // Replace the temporary card (matched by id) with the real card
+      foundBoard.columns = foundBoard.columns.map(column => {
+        if (parseInt(column.id) === parseInt(columnId)) {
+          return {
+            ...column,
+            cards: column.cards.map(card => {
+              if (card.id === cardData.id) {
+                return {
+                  ...newCard,
+                  title: newCard.post_title,
+                  id: newCard.id
+                }; // Ensure title and id is mapped
+              }
+              return card;
+            })
+          };
+        }
+        return column;
+      });
+    })
+
+    /**
+     * remove card when the ajax response will be rejected. just makes a fallback
+     */.addCase(_cards_cards__WEBPACK_IMPORTED_MODULE_4__.createCard.rejected, (state, action) => {
+      const cardData = action.meta.arg;
+      const tempId = cardData.id;
+      const foundBoard = state.data.find(b => b.board_id === cardData.board_id);
+      if (!foundBoard) return;
+
+      // Remove the temporary card from the column
+      foundBoard.columns = foundBoard.columns.map(column => {
+        if (parseInt(column.id) === parseInt(cardData.column_id)) {
+          return {
+            ...column,
+            cards: column.cards.filter(card => card.id !== tempId)
           };
         }
         return column;
@@ -3301,27 +3361,32 @@ __webpack_require__.r(__webpack_exports__);
 //     }
 // })
 
-const createCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('contentManager/createCard', (cardData, thunkAPI) => {
+const createCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('contentManager/createCard', async (cardData, thunkAPI) => {
   try {
-    return (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.makeRequest)('create_card', cardData).then(res => {
-      thunkAPI.dispatch((0,_ZRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_2__.showNotification)({
-        message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Card created successfully', 'zenboards'),
-        isShow: true,
-        type: 'success'
-      }));
-      return {
-        res,
-        columnId: cardData.column_id,
-        boardId: cardData.board_id
-      };
-    });
+    const res = await (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.makeRequest)('create_card', cardData);
+    thunkAPI.dispatch((0,_ZRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_2__.showNotification)({
+      message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Card created successfully', 'zenboards'),
+      isShow: true,
+      type: 'success'
+    }));
+    return {
+      res,
+      columnId: cardData.column_id,
+      boardId: cardData.board_id,
+      cardData
+    };
   } catch (error) {
     thunkAPI.dispatch((0,_ZRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_2__.showNotification)({
-      message: error,
+      message: error?.message || 'Failed to create card',
       isShow: true,
       type: 'error'
     }));
-    return thunkAPI.rejectWithValue(error.message);
+    return thunkAPI.rejectWithValue({
+      error: error.message,
+      columnId: cardData.column_id,
+      boardId: cardData.board_id,
+      cardData
+    });
   }
 });
 const deleteCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('contentManager/deleteCard', ({
@@ -3637,6 +3702,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   current_user_id: () => (/* binding */ current_user_id),
 /* harmony export */   formatCardDate: () => (/* binding */ formatCardDate),
 /* harmony export */   generateSlug: () => (/* binding */ generateSlug),
+/* harmony export */   getInitialCardData: () => (/* binding */ getInitialCardData),
 /* harmony export */   is_admin: () => (/* binding */ is_admin),
 /* harmony export */   is_rtl: () => (/* binding */ is_rtl),
 /* harmony export */   makeRequest: () => (/* binding */ makeRequest),
@@ -3784,6 +3850,19 @@ const formatCardDate = (start, end, time) => {
   } catch {
     return "";
   }
+};
+const getInitialCardData = data => {
+  return {
+    id: data.id,
+    title: data.title,
+    date_time: {
+      startDate: "",
+      endDate: "",
+      time: ""
+    },
+    assignee: [],
+    sort_order: data.sort_order
+  };
 };
 
 /***/ }),

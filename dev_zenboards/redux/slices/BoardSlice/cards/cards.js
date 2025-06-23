@@ -22,30 +22,43 @@ import { showNotification } from "@ZRedux/slices/notificationSlice/notificationS
 //     }
 // })
 
-export const createCard = createAsyncThunk('contentManager/createCard', (cardData, thunkAPI) => {
+export const createCard = createAsyncThunk( 'contentManager/createCard', async (cardData, thunkAPI) => {
     try {
-        return makeRequest('create_card', cardData)
-            .then((res) => {
-                thunkAPI.dispatch(
-                    showNotification({
-                        message: __('Card created successfully', 'zenboards'),
-                        isShow: true,
-                        type: 'success',
-                    })
-                );
-                return {res, columnId: cardData.column_id, boardId: cardData.board_id};
-            })
+      const res = await makeRequest('create_card', cardData);
+
+      thunkAPI.dispatch(
+        showNotification({
+          message: __('Card created successfully', 'zenboards'),
+          isShow: true,
+          type: 'success',
+        })
+      );
+
+      return {
+        res,
+        columnId: cardData.column_id,
+        boardId: cardData.board_id,
+        cardData,
+      };
     } catch (error) {
-        thunkAPI.dispatch(
-            showNotification({
-                message: error,
-                isShow: true,
-                type: 'error',
-            })
-        );
-        return thunkAPI.rejectWithValue(error.message);
+      thunkAPI.dispatch(
+        showNotification({
+          message: error?.message || 'Failed to create card',
+          isShow: true,
+          type: 'error',
+        })
+      );
+
+      return thunkAPI.rejectWithValue({
+        error: error.message,
+        columnId: cardData.column_id,
+        boardId: cardData.board_id,
+        cardData,
+      });
     }
-})
+  }
+);
+
 
 export const deleteCard = createAsyncThunk('contentManager/deleteCard', ({columnId, cardId, boardId}, thunkAPI) => {
     try {

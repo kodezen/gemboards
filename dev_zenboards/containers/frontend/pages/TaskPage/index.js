@@ -13,7 +13,7 @@ import Loader from '@ZComponents/Loader';
 import './styles.scss';
 import { createColumn, getAllColumns, updateColumn } from '@ZRedux/slices/BoardSlice/columns/columns';
 import { Formik } from 'formik';
-import { getInitialValue } from './helper';
+import { getBoardInitialValue } from './helper';
 import { createCard } from '@ZRedux/slices/BoardSlice/cards/cards';
 import { app_route } from '@ZUtils/helper';
 import TaskDetails from './TaskDetails';
@@ -86,7 +86,7 @@ const TaskPage = () => {
   const [currentColumnId, setCurrentColumnId] = useState(null);
 
   const dispatch = useDispatch();
-  const boardId = parseInt(app_route.board_id);
+  // const boardId = parseInt(app_route.board_id);
   const { boardId: urlBoardId } = useParams();
 
   const matchedBoard = boards?.data.find((item) => parseInt(item.board_id) === parseInt(urlBoardId));
@@ -229,18 +229,22 @@ const TaskPage = () => {
     console.log({ values });
 
     if (values.card_title) {
+      // const currentColumn = values.columns.find((column) => column.id === values.column_id);
+      // const lastCardId = Math.max(0, ...currentColumn.cards.map(card => card.id));
+      const tempId = `temp-${Date.now()}`
+
       const cardData = {
         column_id: values.column_id,
         board_id: values.board_id,
         title: values.card_title,
         slug: values.card_slug,
+        id: tempId,
 
         // todo: change later when the ajax is fixed
         sprint_id: 1,
         sort_order: 11,
         due_date: '10th Dec 2025'
       }
-      // console.log({cardData});
       dispatch(createCard(cardData)).then(({ payload }) => {
         // console.log({ payload });
       }).finally(() => {
@@ -267,6 +271,7 @@ const TaskPage = () => {
       setSubmitting(false);
       resetForm();
     });
+ 
   }
 
   return (
@@ -275,11 +280,10 @@ const TaskPage = () => {
 
         <Formik
           enableReinitialize={true}
-          initialValues={getInitialValue(boardId, boards.data)}
+          initialValues={getBoardInitialValue(urlBoardId, boards.data)}
           onSubmit={onSubmit}
         >
           {({ handleSubmit, setFieldValue, values }) => {
-            // console.log({initialValues: values});
             return (
               <Box
                 px="2"

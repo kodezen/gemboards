@@ -1,17 +1,19 @@
 import { current_user_id } from "@ZUtils/helper";
 import { __ } from '@wordpress/i18n';
 
-export const getInitialValue = (id = null, data = null) => {
+export const getBoardsInitialValue = (id = null, data = null) => {
     if (id && data) {
-        const item = data.find(item => item.id === id);
+        const item = data.find(item => parseInt(item.board_id) === parseInt(id));
         return item;
     }
     return {
-        title: '',
-        slug: '',
+        board_title: '',
+        board_slug: '',
         board_type: '',
         description: '',
         owner_id: current_user_id,
+        board_assignee: [],
+        member_count: 0,
     };
 }
 

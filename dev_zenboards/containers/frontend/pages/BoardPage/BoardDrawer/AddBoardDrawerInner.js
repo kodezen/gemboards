@@ -16,12 +16,12 @@ const AddBoardDrawerInner = () => {
                 <Field.Label>Name <Field.RequiredIndicator /></Field.Label>
                 <Input
                     placeholder="Development Team"
-                    name="title"
+                    name="board_title"
                     defaultValue={values?.title}
                     isRequired
                     onBlur={(e) => {
-                        setFieldValue('title', e.target.value);
-                        setFieldValue('slug', e.target.value.toLowerCase().replace(/\s+/g, '-'));
+                        setFieldValue('board_title', e.target.value);
+                        setFieldValue('board_slug', e.target.value.toLowerCase().replace(/\s+/g, '-'));
                     }}
                 />
             </Field.Root>
