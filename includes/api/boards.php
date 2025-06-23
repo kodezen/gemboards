@@ -14,7 +14,6 @@ use ZenBoards\Utils\Helper;
 
 class Boards extends WP_REST_Controller
 {
-
     public static function init()
     {
         $self = new self();
@@ -67,7 +66,7 @@ class Boards extends WP_REST_Controller
         $prefix       = $wpdb->prefix;
         $boards_table = $prefix . Helper::BOARDS_TABLE_NAME;
 
-        $boards = $wpdb->get_results("SELECT * FROM $boards_table ORDER BY id DESC");
+        $boards = $wpdb->get_results("SELECT * FROM $boards_table ORDER BY DESC");
 
         $items = [];
 
@@ -95,9 +94,9 @@ class Boards extends WP_REST_Controller
             }
 
             $items[] = [
-                'id'           => $board_id,
-                'title'        => (string) $board->title,
-                'slug'         => (string) ($board->slug ?? ''),
+                'board_id'           => $board_id,
+                'board_title'        => (string) $board->title,
+                'board_slug'         => (string) ($board->slug ?? ''),
                 'board_type'   => (string) ($board->board_type ?? 'default'),
                 'created_at'   => [
                     'date'          => $created->format('Y-m-d H:i:s.u'),
@@ -106,7 +105,7 @@ class Boards extends WP_REST_Controller
                 ],
                 'owner_id'     => $owner_id,
                 'member_count' => count($assignees),
-                'assignee'     => $assignees,
+                'board_assignee'     => $assignees,
             ];
         }
 

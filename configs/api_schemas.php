@@ -113,15 +113,15 @@ return [
         'items'   => [
             'type'       => 'object',
             'properties' => [
-                'id' => [
+                'board_id' => [
                     'type'        => 'integer',
                     'description' => __('Board ID', 'zenboards'),
                 ],
-                'title' => [
+                'board_title' => [
                     'type'        => 'string',
                     'description' => __('Board title', 'zenboards'),
                 ],
-                'slug' => [
+                'board_slug' => [
                     'type'        => 'string',
                     'description' => __('Board slug', 'zenboards'),
                 ],
@@ -155,7 +155,7 @@ return [
                     'type'        => 'integer',
                     'description' => __('Total number of assignees', 'zenboards'),
                 ],
-                'assignee' => [
+                'board_assignee' => [
                     'type'        => 'array',
                     'description' => __('Board assignees', 'zenboards'),
                     'items'       => [
