@@ -1,9 +1,48 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import Modal from '@ZComponents/Modal/Modal';
 import { Avatar, AvatarGroup, Box, Button, Flex, Text, Textarea } from '@chakra-ui/react';
 import RightActions from './RightActions';
 import { CalenderIcon, EyeIcon, LeftBarIcon, LinkIcon, MenuIcon, ServerIcon, UserRoundMinus } from '../../../../../../assets/StaticIcons';
+import AvatarGroupList from '@ZComponents/AvatarGroup';
+
+const cardData = {
+    id: 1,
+    title: "Task title",
+    description: "The teacher jumps the ball randomly. The man draws a poem loudly. The cat draws the game silently. A dog plays a book happily. A woman runs a poem angrily. The teacher runs the ball boldly. A woman jumps the game randomly. The man sings a book silently.",
+    date_time: {
+        startDate: "",
+        endDate: "",
+        time: ""
+    },
+    assignee:[
+        {
+            id: 1,
+            name: "John Doe",
+            avatar: "https://cdn.myanimelist.net/r/84x124/images/characters/9/131317.webp?s=d4b03c7291407bde303bc0758047f6bd"
+        },
+        {
+            id: 2,
+            name: "John Doe",
+            avatar: "https://cdn.myanimelist.net/r/84x124/images/characters/9/131317.webp?s=d4b03c7291407bde303bc0758047f6bd"
+        },
+        {
+            id: 3,
+            name: "John Doe",
+            avatar: "https://cdn.myanimelist.net/r/84x124/images/characters/9/131317.webp?s=d4b03c7291407bde303bc0758047f6bd"
+        },
+        {
+            id: 4,
+            name: "John Doe",
+            avatar: "https://cdn.myanimelist.net/r/84x124/images/characters/9/131317.webp?s=d4b03c7291407bde303bc0758047f6bd"
+        },
+        {
+            id: 5,
+            name: "John Doe",
+            avatar: "https://cdn.myanimelist.net/r/84x124/images/characters/9/131317.webp?s=d4b03c7291407bde303bc0758047f6bd"
+        },
+    ]
+}
 
 const TaskModal = ({
     isOpen,
@@ -11,6 +50,7 @@ const TaskModal = ({
     card
 }) => {
     const [isEditingDesc, setIsEditingDesc] = useState(false);
+
     console.log({ card });
     return (
         <Modal
@@ -50,7 +90,7 @@ const TaskModal = ({
                             >
                                 {__("Members", "zenboards")}
                             </Text>
-                            <DemoAvatars />
+                            <AvatarGroupList avatars={cardData.assignee} />
                         </Flex>
 
                         <Flex
@@ -136,6 +176,7 @@ const TaskModal = ({
                             <Textarea
                                 placeholder="Add more detailed description..."
                                 name='task_description'
+                                defaultValue={cardData.description}
                                 onBlur={(e) => {
                                     console.log({ e });
                                     setIsEditingDesc(false)
@@ -143,7 +184,7 @@ const TaskModal = ({
                             />
                         ) : (
                             <Text fontSize="14px" color="#454F59" fontWeight="400" width="100%">
-                                {__("Thumbnail Content : How to Easily Reset Your Password on Academy LMS?", "zenboards")}
+                                {__(cardData.description, "zenboards")}
                             </Text>)}
                     </Flex>
                 </Flex>
@@ -190,30 +231,3 @@ const TaskModal = ({
 };
 
 export default TaskModal;
-
-
-
-
-const DemoAvatars = () => {
-    return (
-        <AvatarGroup gap="0" spaceX="-3" size="xs">
-            <Avatar.Root>
-                <Avatar.Fallback name="Uchiha Sasuke" />
-                <Avatar.Image src="https://cdn.myanimelist.net/r/84x124/images/characters/9/131317.webp?s=d4b03c7291407bde303bc0758047f6bd" />
-            </Avatar.Root>
-
-            <Avatar.Root>
-                <Avatar.Fallback name="Baki Ani" />
-                <Avatar.Image src="https://cdn.myanimelist.net/r/84x124/images/characters/7/284129.webp?s=a8998bf668767de58b33740886ca571c" />
-            </Avatar.Root>
-
-            <Avatar.Root>
-                <Avatar.Fallback name="Uchiha Chan" />
-                <Avatar.Image src="https://cdn.myanimelist.net/r/84x124/images/characters/9/105421.webp?s=269ff1b2bb9abe3ac1bc443d3a76e863" />
-            </Avatar.Root>
-            <Avatar.Root variant="solid">
-                <Avatar.Fallback>+3</Avatar.Fallback>
-            </Avatar.Root>
-        </AvatarGroup>
-    )
-}
