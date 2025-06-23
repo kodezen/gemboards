@@ -21,7 +21,6 @@ class Config
         if (!isset(self::$loaded[$file])) {
             $path = ZENBOARDS_ROOT_DIR_PATH . 'configs/' . $file . '.php';
 
-            ray($path, file_exists($path));
             if (!file_exists($path)) {
                 return $default;
             }
