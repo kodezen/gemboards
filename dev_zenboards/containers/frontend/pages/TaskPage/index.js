@@ -11,72 +11,11 @@ import { getBoard } from '@ZRedux/slices/BoardSlice/BoardSlice';
 import Loader from '@ZComponents/Loader';
 
 import './styles.scss';
-import { createColumn, getAllColumns, updateColumn } from '@ZRedux/slices/BoardSlice/columns/columns';
+import { createColumn, updateColumn } from '@ZRedux/slices/BoardSlice/columns/columns';
 import { Formik } from 'formik';
-import { getInitialValue } from './helper';
+import { getBoardInitialValue } from './helper';
 import { createCard } from '@ZRedux/slices/BoardSlice/cards/cards';
-import { app_route } from '@ZUtils/helper';
-import TaskDetails from './TaskDetails';
-
-const BoardsColumns = [
-  {
-    id: 1,
-    title: __("To Do", "zenboards"),
-    cards: [
-      {
-        id: 'card_1',
-        title: __("Task 1", "zenboards"),
-        date_time: {
-          startDate: "2021-01-01",
-          endDate: "2021-01-05",
-          time: "23:40",
-        },
-        assignee: __("John Doe", "zenboards"),
-      },
-      {
-        id: 'card_2',
-        title: __("Task 2", "zenboards"),
-        date_time: {
-          startDate: "2021-01-03",
-          endDate: "2021-01-07",
-          time: "16:20",
-        },
-        assignee: __("John Doe", "zenboards"),
-      },
-      {
-        id: 'card_3',
-        title: __("Task 3", "zenboards"),
-        date_time: {
-          startDate: "2021-01-02",
-          endDate: "2021-01-08",
-          time: "22:40",
-        },
-        assignee: __("John Doe", "zenboards"),
-      },
-    ],
-  },
-  {
-    id: 2,
-    title: __("In Progress", "zenboards"),
-    cards: [
-      {
-        id: 'card_4',
-        title: __("Task 1", "zenboards"),
-        date_time: {
-          startDate: "2021-01-04",
-          endDate: "2021-01-10",
-          time: "16:55",
-        },
-        assignee: __("John Doe", "zenboards"),
-      },
-    ],
-  },
-  {
-    id: 3,
-    title: __("Done", "zenboards"),
-    cards: [],
-  },
-];
+import { generateSlug } from '@ZUtils/helper';
 
 const TaskPage = () => {
   const boards = useSelector((state) => state.boards);
@@ -86,7 +25,7 @@ const TaskPage = () => {
   const [currentColumnId, setCurrentColumnId] = useState(null);
 
   const dispatch = useDispatch();
-  const boardId = parseInt(app_route.board_id);
+  // const boardId = parseInt(app_route.board_id);
   const { boardId: urlBoardId } = useParams();
 
   const matchedBoard = boards?.data.find((item) => parseInt(item.board_id) === parseInt(urlBoardId));
@@ -225,22 +164,23 @@ const TaskPage = () => {
   }, [matchedBoard?.columns]);
 
   const onSubmit = (values, { resetForm, setSubmitting }) => {
-    // setSubmitting(true);
     console.log({ values });
 
     if (values.card_title) {
+      const tempId = `temp-${Date.now()}`
+
       const cardData = {
         column_id: values.column_id,
         board_id: values.board_id,
         title: values.card_title,
         slug: values.card_slug,
+        id: tempId,
 
         // todo: change later when the ajax is fixed
         sprint_id: 1,
         sort_order: 11,
         due_date: '10th Dec 2025'
       }
-      // console.log({cardData});
       dispatch(createCard(cardData)).then(({ payload }) => {
         // console.log({ payload });
       }).finally(() => {
@@ -251,7 +191,14 @@ const TaskPage = () => {
     }
 
     if (values.id) {
-      dispatch(updateColumn(values)).then(({ payload }) => {
+      const updatedColumnData = {
+        id: values.id,
+        board_id: values.board_id,
+        column_title: values.column_title,
+        column_slug: values.column_slug,
+        sort_order: 10
+      }
+      dispatch(updateColumn(updatedColumnData)).then(({ payload }) => {
         // console.log({payload});
       }).finally(() => {
         setSubmitting(false);
@@ -260,13 +207,22 @@ const TaskPage = () => {
       return;
     }
 
-    dispatch(createColumn(values)).then(({ payload }) => {
+    const columnData = {
+      id: `temp-${Date.now()}`,
+      board_id: values.board_id,
+      column_title: values.column_title,
+      column_slug: values.column_slug,
+      sort_order: 10
+    }
+
+    dispatch(createColumn(columnData)).then(({ payload }) => {
       setColumns([...columns, payload]);
     }).finally(() => {
       setOpenColumnInput(false);
       setSubmitting(false);
       resetForm();
     });
+
   }
 
   return (
@@ -275,11 +231,10 @@ const TaskPage = () => {
 
         <Formik
           enableReinitialize={true}
-          initialValues={getInitialValue(boardId, boards.data)}
+          initialValues={getBoardInitialValue(urlBoardId, boards.data)}
           onSubmit={onSubmit}
         >
           {({ handleSubmit, setFieldValue, values }) => {
-            // console.log({initialValues: values});
             return (
               <Box
                 px="2"
@@ -381,10 +336,14 @@ const TaskPage = () => {
                         isRequired
                         onChange={(e) => {
                           setFieldValue('column_title', e.target.value);
-                          setFieldValue('column_slug', e.target.value.toLowerCase().replace(/\s+/g, '-'));
-                          // handleSubmit();
+                          setFieldValue('column_slug', generateSlug(e.target.value));
                         }}
                         onBlur={handleSubmit}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter') {
+                            handleSubmit();
+                          }
+                        }}
                       />
                     </Field.Root>
                   )}

@@ -1,8 +1,8 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import { API, makeRequest, namespace } from "@ZUtils/helper";
+import { API, getColumnData, getInitialCardData, makeRequest, namespace } from "@ZUtils/helper";
 import { showNotification } from "../notificationSlice/notificationSlice";
 import { __ } from "@wordpress/i18n";
-import { createColumn, deleteColumn, getAllColumns, updateColumn } from "./columns/columns";
+import { createColumn, deleteColumn, updateColumn } from "./columns/columns";
 import { archiveCard, createCard, deleteCard } from "./cards/cards";
 
 export const getAllBoards = createAsyncThunk('contentManager/getAllBoards', async (_, thunkAPI) => {
@@ -76,7 +76,7 @@ export const createBoard = createAsyncThunk('contentManager/createBoard', (board
                         })
                     );
                 }
-                return res;
+                return { ...res, board_title: res.title, board_slug: res.slug, board_id: res.id };
             })
     } catch (error) {
         thunkAPI.dispatch(
@@ -133,8 +133,12 @@ const boardSlice = createSlice({
                 state.data = action.payload;
             })
             .addCase(getBoard.fulfilled, (state, action) => {
+                if (!state.data.length) {
+                    state.data = [action.payload];
+                    return;
+                }
                 state.data = state.data.map((item) => {
-                    if (parseInt(item.id) === parseInt(action.payload.board_id)) {
+                    if (parseInt(item.board_id) === parseInt(action.payload.board_id)) {
                         return { ...item, ...action.payload };
                     }
                     return item;
@@ -156,41 +160,147 @@ const boardSlice = createSlice({
             })
 
             // column management
-            .addCase(getAllColumns.fulfilled, (state, action) => {
-                state.columns = action.payload;
+            /**
+             * create column instantly without waiting for the ajax response
+            */
+            .addCase(createColumn.pending, (state, action) => {
+                const columnData = action.meta.arg;
+                const newColumnData = getColumnData(columnData);
+
+                const foundBoard = state.data.find((item) => item.board_id === columnData.board_id);
+                if (!foundBoard) return;
+
+                // Optimistically add the new column with a temporary ID
+                foundBoard.columns = [...foundBoard.columns, newColumnData];
             })
+
+            /**
+             * replace temporary column with actual column data after successful creation
+             */
             .addCase(createColumn.fulfilled, (state, action) => {
-                state.columns = [...state.columns, action.payload];
+                const { res, tempId } = action.payload;
+
+                const foundBoard = state.data.find((item) => item.board_id === res.board_id);
+                if (!foundBoard) return;
+
+                // Replace the optimistically added column with the server response
+                foundBoard.columns = foundBoard.columns.map((column) => {
+                    if (column.id === tempId) {
+                        return { ...column, ...{ ...res, id: res.id } };
+                    }
+                    return column;
+                });
             })
+
+            /**
+             * remove temporary column if creation failed
+             */
+            .addCase(createColumn.rejected, (state, action) => {
+                const columnData = action.meta.arg;
+                const newColumnData = getColumnData(columnData);
+
+                const foundBoard = state.data.find((item) => item.board_id === columnData.board_id);
+                if (!foundBoard) return;
+
+                // Rollback: remove the column that was added optimistically
+                foundBoard.columns = foundBoard.columns.filter((column) => column.id !== newColumnData.id);
+            })
+
+
             .addCase(updateColumn.fulfilled, (state, action) => {
-                state.columns = state.columns.map((item) => {
-                    if (parseInt(item.id) === parseInt(action.payload.id)) {
-                        return { ...item, ...action.payload };
+                const { board_id, res } = action.payload;
+
+                const foundBoard = state.data.find((item) => item.board_id === board_id);
+                if (!foundBoard) return;
+
+                foundBoard.columns = foundBoard.columns.map((item) => {
+                    if (parseInt(item.id) === parseInt(res.id)) {
+                        return { ...item, ...res };
                     }
                     return item;
                 });
             })
             .addCase(deleteColumn.fulfilled, (state, action) => {
-                state.columns = state.columns.filter((item) => item.id !== action.payload);
+                const { board_id, column_id } = action.payload;
+
+                const foundBoard = state.data.find((item) => item.board_id === board_id);
+                if (!foundBoard) return;
+
+                foundBoard.columns = foundBoard.columns.filter((item) => item.id !== column_id);
             })
 
             // card management
-            .addCase(createCard.fulfilled, (state, action) => {
-                const { columnId, res: newCard, boardId } = action.payload;
+            /**
+             * create card instantly without waiting for the ajax response
+             */
+            .addCase(createCard.pending, (state, action) => {
+                const cardData = action.meta.arg;
+                const newCard = getInitialCardData(cardData); // Local format of the card
 
-                const foundBoard = state.data.find(b => b.board_id === boardId);
+                const foundBoard = state.data.find(b => b.board_id === cardData.board_id);
                 if (!foundBoard) return;
 
+                // Add the new card to the specific column
                 foundBoard.columns = foundBoard.columns.map((column) => {
-                    if (parseInt(column.id) === parseInt(columnId)) {
+                    if (parseInt(column.id) === parseInt(cardData.column_id)) {
                         return {
                             ...column,
-                            cards: [...(column.cards ?? []), { ...newCard, title: newCard.post_title }],
+                            cards: [...(column.cards ?? []), newCard],
                         };
                     }
                     return column;
                 });
             })
+
+            /**
+             * update card when the ajax response will be fulfilled
+             */
+            .addCase(createCard.fulfilled, (state, action) => {
+                const { columnId, res: newCard, boardId, cardData } = action.payload;
+
+                const foundBoard = state.data.find(b => b.board_id === boardId);
+                if (!foundBoard) return;
+
+                // Replace the temporary card (matched by id) with the real card
+                foundBoard.columns = foundBoard.columns.map((column) => {
+                    if (parseInt(column.id) === parseInt(columnId)) {
+                        return {
+                            ...column,
+                            cards: column.cards.map((card) => {
+                                if (card.id === cardData.id) {
+                                    return { ...newCard, title: newCard.post_title, id: newCard.id }; // Ensure title and id is mapped
+                                }
+                                return card;
+                            }),
+                        };
+                    }
+                    return column;
+                });
+            })
+
+            /**
+             * remove card when the ajax response will be rejected. just makes a fallback
+             */
+            .addCase(createCard.rejected, (state, action) => {
+                const cardData = action.meta.arg;
+                const tempId = cardData.id;
+
+                const foundBoard = state.data.find(b => b.board_id === cardData.board_id);
+                if (!foundBoard) return;
+
+                // Remove the temporary card from the column
+                foundBoard.columns = foundBoard.columns.map((column) => {
+                    if (parseInt(column.id) === parseInt(cardData.column_id)) {
+                        return {
+                            ...column,
+                            cards: column.cards.filter(card => card.id !== tempId),
+                        };
+                    }
+                    return column;
+                });
+            })
+
+
             .addCase(deleteCard.fulfilled, (state, action) => {
                 const { res, cardId, columnId, boardId } = action.payload;
 

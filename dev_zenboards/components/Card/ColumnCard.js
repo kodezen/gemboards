@@ -143,8 +143,6 @@ const ColumnCard = ({
 
 export default ColumnCard;
 
-
-
 const DemoAvatars = () => {
   return (
     <AvatarGroup gap="0" spaceX="-3" size="xs">

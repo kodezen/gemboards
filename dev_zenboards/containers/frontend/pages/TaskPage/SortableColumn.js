@@ -37,7 +37,7 @@ const SortableColumn = ({
   };
 
   const handleDeleteColumn = (column_id) => {
-    dispatch(deleteColumn(column_id))
+    dispatch(deleteColumn({ column_id, board_id: values.board_id }));
   };
 
   return (
@@ -143,23 +143,23 @@ const SortableColumn = ({
           </Box>
         </Box>
       </Box>
-
-      <SortableContext
-        key={`${column?.id}-${column?.cards?.length ?? 0}`} // key changes when cards are added
-        items={column.cards.map(card => `card-${card.id}`)}
-        strategy={verticalListSortingStrategy}
-      >
-        {column?.cards.map((card) => (
-          <SortableCard
-            key={card?.id}
-            card={card}
-            columnId={column?.id}
-            cards={column?.cards ?? []}
-            onReorder={handleCardReorder}
-          />
-        ))}
-      </SortableContext>
-
+      {column?.cards &&
+        <SortableContext
+          key={`${column?.id}-${column?.cards?.length ?? 0}`} // key changes when cards are added
+          items={column?.cards?.map(card => `card-${card?.id}`)}
+          strategy={verticalListSortingStrategy}
+        >
+          {column?.cards?.length > 0 && column?.cards?.map((card) => (
+            <SortableCard
+              key={card?.id}
+              card={card}
+              columnId={column?.id}
+              cards={column?.cards ?? []}
+              onReorder={handleCardReorder}
+            />
+          ))}
+        </SortableContext>
+      }
 
       <Box
         display="flex"
