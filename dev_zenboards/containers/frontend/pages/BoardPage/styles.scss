@@ -1,9 +1,0 @@
-.zenboards-tab-trigger{
-    &--active{
-        color: var(--zenboards-primary-color);
-        font-weight: 600;
-        &::before{
-            background: var(--zenboards-primary-color);
-        }
-    }
-}

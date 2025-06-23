@@ -1,49 +1,50 @@
 import React from "react";
-import {
-    Tabs,
-    TabList,
-    TabPanels,
-    Tab  as ChakraTab,
-    TabPanel,
-} from "@chakra-ui/react";
+import { Tabs } from "@chakra-ui/react";
+
+import './styles.scss';
 
 const Tab = ({
-    tabs,
-    defaultIndex = 0,
+    tabs = [],
+    defaultValue = "",
     tabValue,
     onValueChange = () => { },
-    defaultValue= '',
 }) => {
+
     return (
-        <Tabs
-            defaultIndex={defaultIndex}
-            isFitted
-            variant="enclosed"
+        <Tabs.Root
             defaultValue={defaultValue}
             value={tabValue}
             onValueChange={onValueChange}
         >
-            <TabList>
+            <Tabs.List>
                 {tabs.map((tab) => (
-                    <ChakraTab
+                    <Tabs.Trigger
                         key={tab.value}
+                        value={tab.value}
                         className={`zenboards-tab-trigger${tabValue === tab.value ? '--active' : ''}`}
                     >
                         {tab.label}
-                    </ChakraTab>
+                    </Tabs.Trigger>
                 ))}
-            </TabList>
+            </Tabs.List>
 
-            <TabPanels>
-                {tabs.map((tab) => (
-                    <TabPanel
-                        key={tab.value}
-                    >
-                        {tab.content}
-                    </TabPanel>
-                ))}
-            </TabPanels>
-        </Tabs>
+            {tabs.map((tab) => (
+                <Tabs.Content
+                    key={tab.value}
+                    value={tab.value}
+                    display="flex"
+                    flexDirection="column"
+                    alignItems="center"
+                    justifyContent="center"
+                    minH="244px"
+                    w="100%"
+                    p="16px"
+                    flexShrink={0}
+                >
+                    {tab.content}
+                </Tabs.Content>
+            ))}
+        </Tabs.Root>
     );
 };
 

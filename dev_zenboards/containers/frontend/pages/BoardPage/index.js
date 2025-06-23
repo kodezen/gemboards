@@ -15,26 +15,28 @@ import { createColumn } from '@ZRedux/slices/BoardSlice/columns/columns';
 import Dropdown from '@ZComponents/Dropdown';
 import Tab from '@ZComponents/Tab';
 
-import './styles.scss';
-
-const tabsData = [
+ const tabsData = [
     {
-        value: "upcoming",
-        label: __('Upcoming', 'zenboards'),
+      value: "upcoming",
+      label: __("Upcoming", "zenboards"),
+      content: <div>Upcoming Tasks</div>,
     },
     {
-        value: "overdue",
-        label: __('Overdue', 'zenboards'),
+      value: "overdue",
+      label: __("Overdue", "zenboards"),
+      content: <div>Overdue Tasks</div>,
     },
     {
-        value: "completed",
-        label: __('Completed', 'zenboards'),
+      value: "completed",
+      label: __("Completed", "zenboards"),
+      content: <div>Completed Tasks</div>,
     },
     {
-        value: "others",
-        label: __('Others', 'zenboards'),
-    }
-];
+      value: "others",
+      label: __("Others", "zenboards"),
+      content: <div>Other Tasks</div>,
+    },
+  ];
 
 const activeOptions = [
     { label: "Active", value: "Active" },
@@ -281,8 +283,9 @@ const BoardPage = () => {
 
                     <Tab
                     tabs={tabsData}
-                    // onValueChange={(e) => setTabValue(e.value)}
-                    // defaultValue="upcoming"
+                    defaultValue="upcoming"
+                    tabValue={tabValue}
+                    onValueChange={(e) => setTabValue(e.value)}
                     />
 
                 </Box>
