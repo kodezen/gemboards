@@ -5,12 +5,11 @@ import { __ } from "@wordpress/i18n";
 import { createColumn, deleteColumn, getAllColumns, updateColumn } from "./columns/columns";
 import { archiveCard, createCard, deleteCard } from "./cards/cards";
 
-export const getAllBoards = createAsyncThunk('contentManager/getAllBoards', (_, thunkAPI) => {
+export const getAllBoards = createAsyncThunk('contentManager/getAllBoards', async (_, thunkAPI) => {
     try {
-        return makeRequest('get_boards')
-            .then((res) => {
-                return res;
-            })
+        const response = await API.get(`${namespace}boards`)
+        return response.data;
+
     } catch (error) {
         thunkAPI.dispatch(
             showNotification({
@@ -26,7 +25,6 @@ export const getAllBoards = createAsyncThunk('contentManager/getAllBoards', (_, 
 export const getBoard = createAsyncThunk('contentManager/getBoard', async (boardId, thunkAPI) => {
     try {
         const response = await API.get(`${namespace}boards/${boardId}`)
-        console.log({ response: response.data });
         return response.data;
     } catch (error) {
         thunkAPI.dispatch(
@@ -134,8 +132,13 @@ const boardSlice = createSlice({
             .addCase(getAllBoards.fulfilled, (state, action) => {
                 state.data = action.payload;
             })
-            .addCase(getBoard.fulfilled, (state, action) => { // @remove: after complete all APIs remove this reducer 
-                state.data = [action.payload];
+            .addCase(getBoard.fulfilled, (state, action) => {
+                state.data = state.data.map((item) => {
+                    if (parseInt(item.id) === parseInt(action.payload.board_id)) {
+                        return { ...item, ...action.payload };
+                    }
+                    return item;
+                })
             })
             .addCase(createBoard.fulfilled, (state, action) => {
                 state.data = [...state.data, action.payload];
