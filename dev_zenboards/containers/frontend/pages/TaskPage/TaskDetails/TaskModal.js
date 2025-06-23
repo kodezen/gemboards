@@ -7,6 +7,7 @@ import { CalenderIcon, EyeIcon, LeftBarIcon, LinkIcon, MenuIcon, ServerIcon, Use
 import AvatarGroupList from '@ZComponents/AvatarGroup';
 import { formatDateTimeRange } from '@ZUtils/helper';
 import Tab from '@ZComponents/Tab';
+import RenderTabContent from './RenderTabContent';
 
 const cardData = {
     id: 1,
@@ -47,11 +48,68 @@ const cardData = {
     comments: [
         {
             id: 1,
-            content: "Comment 1",
+            content: "This needs to be updated before next release.",
             date_time: "2021-01-02 22:40",
-            author: "John Doe"
+            author: "John Doe",
+            avatar: "https://cdn.myanimelist.net/r/84x124/images/characters/9/131317.webp?s=d4b03c7291407bde303bc0758047f6bd"
+        },
+        {
+            id: 2,
+            content: "Looks good to me. Approved ✅",
+            date_time: "2021-01-04 14:10",
+            author: "Jane Smith",
+            avatar: "https://cdn.myanimelist.net/r/84x124/images/characters/10/354743.webp?s=0dd11cdabebee0d6c5ce7ab387398e90"
+        },
+        {
+            id: 3,
+            content: "Let’s fix the styling before merging.",
+            date_time: "2021-01-06 09:30",
+            author: "Alice Johnson",
+            avatar: "https://cdn.myanimelist.net/r/84x124/images/characters/7/384567.webp?s=fa5a830e6cf853b1aab424c50f517792"
+        },
+        {
+            id: 4,
+            content: "Great work overall! Just a minor typo found.",
+            date_time: "2021-01-07 17:55",
+            author: "Mark Lee",
+            avatar: "https://cdn.myanimelist.net/r/84x124/images/characters/12/422825.webp?s=af30e02d81f02165d942b7a257aa3bc0"
         }
-    ]
+    ],
+    activity: [
+        {
+            id: 1,
+            content: "Created the initial draft for the homepage.",
+            date_time: "2021-01-02 22:40",
+            author: "John Doe",
+            avatar: "https://cdn.myanimelist.net/r/84x124/images/characters/9/131317.webp?s=d4b03c7291407bde303bc0758047f6bd"
+        },
+        {
+            id: 2,
+            content: "Updated button styles on the login form.",
+            date_time: "2021-01-03 11:20",
+            author: "Jane Smith",
+            avatar: "https://cdn.myanimelist.net/r/84x124/images/characters/10/354743.webp?s=0dd11cdabebee0d6c5ce7ab387398e90"
+        },
+        {
+            id: 3,
+            content: "Fixed a bug in the user settings page.",
+            date_time: "2021-01-05 16:40",
+            author: "Alice Johnson",
+            avatar: "https://cdn.myanimelist.net/r/84x124/images/characters/7/384567.webp?s=fa5a830e6cf853b1aab424c50f517792"
+        },
+        {
+            id: 4,
+            content: "Merged the profile update branch into main.",
+            date_time: "2021-01-08 10:05",
+            author: "Mark Lee",
+            avatar: "https://cdn.myanimelist.net/r/84x124/images/characters/12/422825.webp?s=af30e02d81f02165d942b7a257aa3bc0"
+        }
+    ],
+    attachments: {
+        images: [],
+        files: [],
+        links: []
+    }
 }
 
 
@@ -64,19 +122,12 @@ const tabsData = [
     {
         label: "Comments",
         value: "comments",
-        content: [
-            {
-                id: 1,
-                content: "Comment 1",
-                date_time: "2021-01-02 22:40",
-                author: "John Doe"
-            }
-        ]
+        content: <RenderTabContent data={cardData.comments} />
     },
     {
         label: "Activity",
         value: "activity",
-        content: <div>Activity</div>
+        content: <RenderTabContent data={cardData.activity} />
     },
 ]
 
@@ -88,7 +139,6 @@ const TaskModal = ({
     const [isEditingDesc, setIsEditingDesc] = useState(false);
     const [tabValue, setTabValue] = useState('all');
 
-    console.log({ card, tabValue });
     return (
         <Modal
             isOpen={isOpen}
@@ -106,7 +156,7 @@ const TaskModal = ({
                     flexDirection="column"
                     gap="24px"
                     width="900px"
-                    onClick={(e)=> e.stopPropagation()}
+                    onClick={(e) => e.stopPropagation()}
                 >
                     {/* Render left content */}
 
@@ -231,10 +281,7 @@ const TaskModal = ({
                         tabs={tabsData}
                         defaultValue="all"
                         tabValue={tabValue}
-                        onValueChange={({value}) => {
-                            console.log(value);
-                            setTabValue(value)
-                        }}
+                        onValueChange={({ value }) => setTabValue(value)}
                     />
                 </Flex>
 
@@ -258,7 +305,7 @@ const TaskModal = ({
                         {
                             icon: <LinkIcon />,
                             label: "Attachment",
-                            action: () => { }
+                            action: () => { } // @todo: onclick here will be open a modal to upload attachment
                         },
                         {
                             icon: <MenuIcon />,
