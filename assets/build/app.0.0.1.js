@@ -1583,7 +1583,7 @@ const ZbSidebar = () => {
                 bg: "transparent",
                 boxShadow: "none",
                 p: 0,
-                children: boards?.data.map((subItem, subIndex) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.MenuItem, {
+                children: boards?.data?.filter(board => board.board_type === item.value).map((subItem, subIndex) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.MenuItem, {
                   as: "div",
                   style: {
                     marginLeft: 24,
@@ -1616,7 +1616,7 @@ const ZbSidebar = () => {
             children: [item.icon && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(item.icon, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Text, {
               fontSize: "sm",
               color: "gray.600",
-              children: item.title
+              children: item.board_title
             })]
           })
         }, item.title))

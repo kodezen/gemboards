@@ -19,7 +19,7 @@ import {
 
 const ZbSidebar = () => {
   const boards = useSelector((state) => state.boards);
-  console.log({boards});
+  console.log({ boards });
   const [expandedBoards, setExpandedBoards] = useState(["Kanban board"]);
   const navigate = useNavigate();
 
@@ -114,26 +114,28 @@ const ZbSidebar = () => {
                   </Menu.Trigger>
                   <Menu.Positioner style={{ position: 'static', margin: 0, transform: 'none' }}>
                     <Menu.Content bg="transparent" boxShadow="none" p={0}>
-                      {boards?.data.map((subItem, subIndex) => (
-                        <Menu.Item
-                          key={subIndex}
-                          as="div"
-                          style={{
-                            marginLeft: 24,
-                            marginTop: 5,
-                            borderRadius: 8,
-                            width: 195,
-                            padding: '8px 12px',
-                            background: subItem.isActive ? '#E9F2FF' : 'transparent',
-                            color: subItem.isActive ? '#2563eb' : '#4B5563',
-                            fontWeight: subItem.isActive ? 500 : 400,
-                            fontSize: 14,
-                          }}
-                          _hover={{ bg: "gray.50" }}
-                        >
-                          {subItem.board_title}
-                        </Menu.Item>
-                      ))}
+                      {boards?.data
+                        ?.filter(board => board.board_type === item.value)
+                        .map((subItem, subIndex) => (
+                          <Menu.Item
+                            key={subIndex}
+                            as="div"
+                            style={{
+                              marginLeft: 24,
+                              marginTop: 5,
+                              borderRadius: 8,
+                              width: 195,
+                              padding: '8px 12px',
+                              background: subItem.isActive ? '#E9F2FF' : 'transparent',
+                              color: subItem.isActive ? '#2563eb' : '#4B5563',
+                              fontWeight: subItem.isActive ? 500 : 400,
+                              fontSize: 14,
+                            }}
+                            _hover={{ bg: "gray.50" }}
+                          >
+                            {subItem.board_title}
+                          </Menu.Item>
+                        ))}
                     </Menu.Content>
                   </Menu.Positioner>
                 </Menu.Root>
@@ -149,7 +151,7 @@ const ZbSidebar = () => {
                 >
                   {item.icon && <item.icon />}
                   <Text fontSize="sm" color="gray.600">
-                    {item.title}
+                    {item.board_title}
                   </Text>
                 </Flex>
               )}
