@@ -66,7 +66,7 @@ class Boards extends WP_REST_Controller
         $prefix       = $wpdb->prefix;
         $boards_table = $prefix . Helper::BOARDS_TABLE_NAME;
 
-        $boards = $wpdb->get_results("SELECT * FROM $boards_table ORDER BY DESC");
+        $boards = $wpdb->get_results("SELECT * FROM $boards_table ORDER BY id DESC");
 
         $items = [];
 
