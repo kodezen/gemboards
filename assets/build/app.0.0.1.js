@@ -1461,6 +1461,7 @@ const ZbSidebar = () => {
     boards
   });
   const [expandedBoards, setExpandedBoards] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(["Kanban board"]);
+  const [activeBoardId, setActiveBoardId] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null);
   const navigate = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_4__.useNavigate)();
   const toggleBoard = boardTitle => {
     setExpandedBoards(prev => prev.includes(boardTitle) ? prev.filter(title => title !== boardTitle) : [...prev, boardTitle]);
@@ -1584,21 +1585,26 @@ const ZbSidebar = () => {
                 boxShadow: "none",
                 p: 0,
                 children: boards?.data?.filter(board => board.board_type === item.value).map((subItem, subIndex) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.MenuItem, {
-                  as: "div",
+                  as: "Box",
+                  onClick: () => {
+                    setActiveBoardId(subItem.board_id);
+                    navigate(`/boards/${subItem.board_id}`);
+                  },
                   style: {
                     marginLeft: 24,
                     marginTop: 5,
                     borderRadius: 8,
                     width: 195,
-                    padding: '8px 12px',
-                    background: subItem.isActive ? '#E9F2FF' : 'transparent',
-                    color: subItem.isActive ? '#2563eb' : '#4B5563',
-                    fontWeight: subItem.isActive ? 500 : 400,
+                    background: activeBoardId === subItem.board_id ? '#E9F2FF' : 'transparent',
+                    color: activeBoardId === subItem.board_id ? '#2563eb' : '#4B5563',
+                    fontWeight: activeBoardId === subItem.board_id ? 500 : 400,
                     fontSize: 14
                   },
                   _hover: {
-                    bg: "gray.50"
+                    bg: "blue.50",
+                    color: "blue.600"
                   },
+                  cursor: "pointer",
                   children: subItem.board_title
                 }, subIndex))
               })

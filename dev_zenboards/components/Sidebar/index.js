@@ -21,6 +21,7 @@ const ZbSidebar = () => {
   const boards = useSelector((state) => state.boards);
   console.log({ boards });
   const [expandedBoards, setExpandedBoards] = useState(["Kanban board"]);
+  const [activeBoardId, setActiveBoardId] = useState(null);
   const navigate = useNavigate();
 
   const toggleBoard = (boardTitle) => {
@@ -30,8 +31,6 @@ const ZbSidebar = () => {
         : [...prev, boardTitle]
     )
   }
-
-
 
   return (
     <Box w="64" divideY={1} borderRight="1px" borderColor="gray.200" h="100vh" bg="white">
@@ -119,19 +118,23 @@ const ZbSidebar = () => {
                         .map((subItem, subIndex) => (
                           <Menu.Item
                             key={subIndex}
-                            as="div"
+                            as="Box"
+                            onClick={() => {
+                              setActiveBoardId(subItem.board_id);
+                              navigate(`/boards/${subItem.board_id}`)
+                            }}
                             style={{
                               marginLeft: 24,
                               marginTop: 5,
                               borderRadius: 8,
                               width: 195,
-                              padding: '8px 12px',
-                              background: subItem.isActive ? '#E9F2FF' : 'transparent',
-                              color: subItem.isActive ? '#2563eb' : '#4B5563',
-                              fontWeight: subItem.isActive ? 500 : 400,
+                              background: activeBoardId === subItem.board_id ? '#E9F2FF' : 'transparent',
+                              color: activeBoardId === subItem.board_id ? '#2563eb' : '#4B5563',
+                              fontWeight: activeBoardId === subItem.board_id ? 500 : 400,
                               fontSize: 14,
                             }}
-                            _hover={{ bg: "gray.50" }}
+                             _hover={{ bg: "blue.50", color: "blue.600" }}
+                              cursor="pointer"
                           >
                             {subItem.board_title}
                           </Menu.Item>
