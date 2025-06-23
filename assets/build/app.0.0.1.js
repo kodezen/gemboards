@@ -3048,11 +3048,10 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-const getAllBoards = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_5__.createAsyncThunk)('contentManager/getAllBoards', (_, thunkAPI) => {
+const getAllBoards = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_5__.createAsyncThunk)('contentManager/getAllBoards', async (_, thunkAPI) => {
   try {
-    return (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.makeRequest)('get_boards').then(res => {
-      return res;
-    });
+    const response = await _ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.API.get(`${_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.namespace}boards`);
+    return response.data;
   } catch (error) {
     thunkAPI.dispatch((0,_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_1__.showNotification)({
       message: error,
@@ -3065,9 +3064,6 @@ const getAllBoards = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_5__.createAsyn
 const getBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_5__.createAsyncThunk)('contentManager/getBoard', async (boardId, thunkAPI) => {
   try {
     const response = await _ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.API.get(`${_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.namespace}boards/${boardId}`);
-    console.log({
-      response: response.data
-    });
     return response.data;
   } catch (error) {
     thunkAPI.dispatch((0,_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_1__.showNotification)({
@@ -3154,8 +3150,15 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_5__.createSlice)
     .addCase(getAllBoards.fulfilled, (state, action) => {
       state.data = action.payload;
     }).addCase(getBoard.fulfilled, (state, action) => {
-      // @remove: after complete all APIs remove this reducer 
-      state.data = [action.payload];
+      state.data = state.data.map(item => {
+        if (parseInt(item.id) === parseInt(action.payload.board_id)) {
+          return {
+            ...item,
+            ...action.payload
+          };
+        }
+        return item;
+      });
     }).addCase(createBoard.fulfilled, (state, action) => {
       state.data = [...state.data, action.payload];
     }).addCase(updateBoard.fulfilled, (state, action) => {
