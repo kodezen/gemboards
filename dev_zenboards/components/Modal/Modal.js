@@ -14,7 +14,6 @@ import {
   Text,
 } from "@chakra-ui/react";
 import {__} from '@wordpress/i18n';
-import './styles.scss';
 
 const Modal = ({
   title = __("Modal Title", "zenboards"),
