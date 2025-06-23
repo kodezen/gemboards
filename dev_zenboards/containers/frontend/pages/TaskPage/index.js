@@ -15,6 +15,7 @@ import { createColumn, updateColumn } from '@ZRedux/slices/BoardSlice/columns/co
 import { Formik } from 'formik';
 import { getBoardInitialValue } from './helper';
 import { createCard } from '@ZRedux/slices/BoardSlice/cards/cards';
+import { generateSlug } from '@ZUtils/helper';
 
 const TaskPage = () => {
   const boards = useSelector((state) => state.boards);
@@ -190,8 +191,14 @@ const TaskPage = () => {
     }
 
     if (values.id) {
-      setSubmitting(true)
-      dispatch(updateColumn(values)).then(({ payload }) => {
+      const updatedColumnData = {
+        id: values.id,
+        board_id: values.board_id,
+        column_title: values.column_title,
+        column_slug: values.column_slug,
+        sort_order: 10
+      }
+      dispatch(updateColumn(updatedColumnData)).then(({ payload }) => {
         // console.log({payload});
       }).finally(() => {
         setSubmitting(false);
@@ -200,8 +207,15 @@ const TaskPage = () => {
       return;
     }
 
-    setSubmitting(true);
-    dispatch(createColumn(values)).then(({ payload }) => {
+    const columnData = {
+      id: `temp-${Date.now()}`,
+      board_id: values.board_id,
+      column_title: values.column_title,
+      column_slug: values.column_slug,
+      sort_order: 10
+    }
+
+    dispatch(createColumn(columnData)).then(({ payload }) => {
       setColumns([...columns, payload]);
     }).finally(() => {
       setOpenColumnInput(false);
@@ -322,10 +336,14 @@ const TaskPage = () => {
                         isRequired
                         onChange={(e) => {
                           setFieldValue('column_title', e.target.value);
-                          setFieldValue('column_slug', e.target.value.toLowerCase().replace(/\s+/g, '-'));
-                          // handleSubmit();
+                          setFieldValue('column_slug', generateSlug(e.target.value));
                         }}
                         onBlur={handleSubmit}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter') {
+                            handleSubmit();
+                          }
+                        }}
                       />
                     </Field.Root>
                   )}

@@ -213,3 +213,12 @@ export const getInitialCardData = (data) => {
 		sort_order: data.sort_order,
 	};
 };
+
+export const getColumnData = (data) => {
+	return {
+		id: data.id,
+		title: data.column_title,
+		slug: data.column_slug,
+		sort_order: data.sort_order,
+	};
+}
