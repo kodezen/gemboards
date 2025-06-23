@@ -1,21 +1,23 @@
 import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import Modal from '@ZComponents/Modal/Modal';
-import { Avatar, AvatarGroup, Box, Button, Flex, Text, Textarea } from '@chakra-ui/react';
+import { Box, Button, Flex, Text, Textarea } from '@chakra-ui/react';
 import RightActions from './RightActions';
 import { CalenderIcon, EyeIcon, LeftBarIcon, LinkIcon, MenuIcon, ServerIcon, UserRoundMinus } from '../../../../../../assets/StaticIcons';
 import AvatarGroupList from '@ZComponents/AvatarGroup';
+import { formatDateTimeRange } from '@ZUtils/helper';
+import Tab from '@ZComponents/Tab';
 
 const cardData = {
     id: 1,
     title: "Task title",
     description: "The teacher jumps the ball randomly. The man draws a poem loudly. The cat draws the game silently. A dog plays a book happily. A woman runs a poem angrily. The teacher runs the ball boldly. A woman jumps the game randomly. The man sings a book silently.",
     date_time: {
-        startDate: "",
-        endDate: "",
-        time: ""
+        startDate: "2021-01-02",
+        endDate: "2021-01-08",
+        time: "22:40",
     },
-    assignee:[
+    assignee: [
         {
             id: 1,
             name: "John Doe",
@@ -41,8 +43,42 @@ const cardData = {
             name: "John Doe",
             avatar: "https://cdn.myanimelist.net/r/84x124/images/characters/9/131317.webp?s=d4b03c7291407bde303bc0758047f6bd"
         },
+    ],
+    comments: [
+        {
+            id: 1,
+            content: "Comment 1",
+            date_time: "2021-01-02 22:40",
+            author: "John Doe"
+        }
     ]
 }
+
+
+const tabsData = [
+    {
+        label: "All",
+        value: "all",
+        content: <div>All</div>
+    },
+    {
+        label: "Comments",
+        value: "comments",
+        content: [
+            {
+                id: 1,
+                content: "Comment 1",
+                date_time: "2021-01-02 22:40",
+                author: "John Doe"
+            }
+        ]
+    },
+    {
+        label: "Activity",
+        value: "activity",
+        content: <div>Activity</div>
+    },
+]
 
 const TaskModal = ({
     isOpen,
@@ -50,8 +86,9 @@ const TaskModal = ({
     card
 }) => {
     const [isEditingDesc, setIsEditingDesc] = useState(false);
+    const [tabValue, setTabValue] = useState('all');
 
-    console.log({ card });
+    console.log({ card, tabValue });
     return (
         <Modal
             isOpen={isOpen}
@@ -69,6 +106,7 @@ const TaskModal = ({
                     flexDirection="column"
                     gap="24px"
                     width="900px"
+                    onClick={(e)=> e.stopPropagation()}
                 >
                     {/* Render left content */}
 
@@ -151,7 +189,7 @@ const TaskModal = ({
                                 fontSize="14px"
                                 fontWeight="600"
                             >
-                                {__("Jun 4, 2025 - Jun 10, 2025, 11:45 PM", "zenboards")}
+                                {__(formatDateTimeRange(cardData.date_time), "zenboards")}
                             </Text>
                         </Box>
                     </Flex>
@@ -187,6 +225,17 @@ const TaskModal = ({
                                 {__(cardData.description, "zenboards")}
                             </Text>)}
                     </Flex>
+
+                    {/* Section 4 */}
+                    <Tab
+                        tabs={tabsData}
+                        defaultValue="all"
+                        tabValue={tabValue}
+                        onValueChange={({value}) => {
+                            console.log(value);
+                            setTabValue(value)
+                        }}
+                    />
                 </Flex>
 
                 <Flex

@@ -1,5 +1,5 @@
 import React from "react";
-import { Tabs } from "@chakra-ui/react";
+import { Box, Tabs } from "@chakra-ui/react";
 
 import './styles.scss';
 
@@ -11,40 +11,42 @@ const Tab = ({
 }) => {
 
     return (
-        <Tabs.Root
-            defaultValue={defaultValue}
-            value={tabValue}
-            onValueChange={onValueChange}
-        >
-            <Tabs.List>
+        <Box onClick={(e) => e.stopPropagation()}>
+            <Tabs.Root
+                defaultValue={defaultValue}
+                value={tabValue}
+                onValueChange={onValueChange}
+            >
+                <Tabs.List>
+                    {tabs.map((tab) => (
+                        <Tabs.Trigger
+                            key={tab.value}
+                            value={tab.value}
+                            className={`zenboards-tab-trigger${tabValue === tab.value ? '--active' : ''}`}
+                        >
+                            {tab.label}
+                        </Tabs.Trigger>
+                    ))}
+                </Tabs.List>
+
                 {tabs.map((tab) => (
-                    <Tabs.Trigger
+                    <Tabs.Content
                         key={tab.value}
                         value={tab.value}
-                        className={`zenboards-tab-trigger${tabValue === tab.value ? '--active' : ''}`}
+                        display="flex"
+                        flexDirection="column"
+                        alignItems="center"
+                        justifyContent="center"
+                        minH="244px"
+                        w="100%"
+                        p="16px"
+                        flexShrink={0}
                     >
-                        {tab.label}
-                    </Tabs.Trigger>
+                        {tab.content}
+                    </Tabs.Content>
                 ))}
-            </Tabs.List>
-
-            {tabs.map((tab) => (
-                <Tabs.Content
-                    key={tab.value}
-                    value={tab.value}
-                    display="flex"
-                    flexDirection="column"
-                    alignItems="center"
-                    justifyContent="center"
-                    minH="244px"
-                    w="100%"
-                    p="16px"
-                    flexShrink={0}
-                >
-                    {tab.content}
-                </Tabs.Content>
-            ))}
-        </Tabs.Root>
+            </Tabs.Root>
+        </Box>
     );
 };
 
