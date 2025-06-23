@@ -38,25 +38,6 @@ export const initialColumnData = () => {
     ]
 }
 
-export const tabsData = [
-    {
-        value: "upcoming",
-        label: __('Upcoming', 'zenboards'),
-    },
-    {
-        value: "overdue",
-        label: __('Overdue', 'zenboards'),
-    },
-    {
-        value: "completed",
-        label: __('Completed', 'zenboards'),
-    },
-    {
-        value: "others",
-        label: __('Others', 'zenboards'),
-    }
-];
-
 export const activeOptions = [
     { label: "Active", value: "Active" },
     { label: "Inactive", value: "inactive" },

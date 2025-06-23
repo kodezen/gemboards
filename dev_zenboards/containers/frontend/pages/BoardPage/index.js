@@ -1,8 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { Box, Button, Grid, GridItem, Input, InputGroup, Tabs, Text } from '@chakra-ui/react';
-import {GridIcon, MenuIcon, SearchIcon } from '../../../../../assets/StaticIcons';
-import {  GridIcon, MenuIcon, SearchIcon } from '../../../../../assets/StaticIcons';
+import { GridIcon, MenuIcon, SearchIcon } from '../../../../../assets/StaticIcons';
 import BoardCard from '@ZComponents/Card/BoardCard';
 import { useDispatch, useSelector } from 'react-redux';
 import { createBoard, getAllBoards, updateBoard } from '@ZRedux/slices/BoardSlice/BoardSlice';
@@ -15,44 +14,32 @@ import {
     ascendingOptions,
     getBoardsInitialValue,
     initialColumnData,
-    tabsData
 } from './helper';
 import { createColumn } from '@ZRedux/slices/BoardSlice/columns/columns';
 import Dropdown from '@ZComponents/Dropdown';
-
-import './styles.scss';
 import Tab from '@ZComponents/Tab';
 
- const tabsData = [
+const tabsData = [
     {
-      value: "upcoming",
-      label: __("Upcoming", "zenboards"),
-      content: <div>Upcoming Tasks</div>,
+        value: "upcoming",
+        label: __("Upcoming", "zenboards"),
+        content: <div>Upcoming Tasks</div>,
     },
     {
-      value: "overdue",
-      label: __("Overdue", "zenboards"),
-      content: <div>Overdue Tasks</div>,
+        value: "overdue",
+        label: __("Overdue", "zenboards"),
+        content: <div>Overdue Tasks</div>,
     },
     {
-      value: "completed",
-      label: __("Completed", "zenboards"),
-      content: <div>Completed Tasks</div>,
+        value: "completed",
+        label: __("Completed", "zenboards"),
+        content: <div>Completed Tasks</div>,
     },
     {
-      value: "others",
-      label: __("Others", "zenboards"),
-      content: <div>Other Tasks</div>,
+        value: "others",
+        label: __("Others", "zenboards"),
+        content: <div>Other Tasks</div>,
     },
-  ];
-
-const activeOptions = [
-    { label: "Active", value: "Active" },
-    { label: "Inactive", value: "inactive" },
-];
-const ascendingOptions = [
-    { label: "Ascending", value: "Ascending" },
-    { label: "Deascending", value: "deascending" },
 ];
 
 const BoardPage = () => {
