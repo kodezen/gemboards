@@ -6,14 +6,15 @@ import { app_route, formatCardDate } from '@ZUtils/helper';
 import ZMenu from '@ZComponents/Menu';
 import { ArchiveIcon, CopyIcon, PencilIcon, ShareIcon, ShuffleIcon, TrashIcon } from '../../../assets/StaticIcons';
 import { useDispatch } from 'react-redux';
-import {  archiveCard, deleteCard } from '@ZRedux/slices/BoardSlice/cards/cards';
+import { archiveCard, deleteCard } from '@ZRedux/slices/BoardSlice/cards/cards';
 
 const ColumnCard = ({
   title = __('New Card', 'zenboards'),
   date_time = __('01/01/2021', 'zenboards'),
   assignee = __('John Doe', 'zenboards'),
   columnId,
-  cardId
+  cardId,
+  setIsOpenModal
 }) => {
   const dispatch = useDispatch();
   const boardId = parseInt(app_route.board_id);
@@ -28,7 +29,6 @@ const ColumnCard = ({
       display="flex"
       flexDirection="column"
       boxShadow="0px 0px 1px 0px rgba(20, 26, 36, 0.20), 0px 1px 2px 0px rgba(20, 26, 36, 0.10)"
-
     >
       <Flex
         padding="16px"
@@ -36,6 +36,9 @@ const ColumnCard = ({
         justifyContent="space-between"
         borderBottom="1px solid"
         borderColor="gray.200"
+        onClick={() => {
+          setIsOpenModal(true);
+        }}
       >
         <Text
           fontSize="16px"
@@ -98,7 +101,7 @@ const ColumnCard = ({
               styles: {
                 fontWeight: '600',
               },
-              onClick: () => dispatch(archiveCard({ columnId, cardId, boardId })) ,
+              onClick: () => dispatch(archiveCard({ columnId, cardId, boardId })),
             },
             {
               label: __("Delete", "zenboards"),
@@ -112,7 +115,7 @@ const ColumnCard = ({
                   color: 'fg.error',
                 },
               },
-              onClick: () => dispatch(deleteCard({ columnId, cardId, boardId })) ,
+              onClick: () =>  dispatch(deleteCard({ columnId, cardId, boardId })),
             },
           ]}
         />
@@ -139,8 +142,6 @@ const ColumnCard = ({
 };
 
 export default ColumnCard;
-
-
 
 const DemoAvatars = () => {
   return (

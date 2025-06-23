@@ -173,3 +173,17 @@ export const formatCardDate = (start, end, time) => {
 		return "";
 	}
 };
+
+export const getInitialCardData = (data) => {
+	return {
+		id:  data.id,
+		title: data.title,
+		date_time: {
+			startDate: "",
+			endDate: "",
+			time: "",
+		},
+		assignee: [],
+		sort_order: data.sort_order,
+	};
+};

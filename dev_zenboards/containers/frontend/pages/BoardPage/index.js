@@ -1,17 +1,26 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { Box, Button, Grid, GridItem, Input, InputGroup, Tabs, Text } from '@chakra-ui/react';
+import {GridIcon, MenuIcon, SearchIcon } from '../../../../../assets/StaticIcons';
 import {  GridIcon, MenuIcon, SearchIcon } from '../../../../../assets/StaticIcons';
 import BoardCard from '@ZComponents/Card/BoardCard';
 import { useDispatch, useSelector } from 'react-redux';
 import { createBoard, getAllBoards, updateBoard } from '@ZRedux/slices/BoardSlice/BoardSlice';
 import { useNavigate } from 'react-router-dom';
 import Loader from '@ZComponents/Loader';
-import BoardDrawer from './BoardDrawer';
+import BoardDrawer from './BoardDrawer/BoardDrawer';
 import { Formik } from 'formik';
-import { getInitialValue, initialColumnData } from './helper';
+import {
+    activeOptions,
+    ascendingOptions,
+    getBoardsInitialValue,
+    initialColumnData,
+    tabsData
+} from './helper';
 import { createColumn } from '@ZRedux/slices/BoardSlice/columns/columns';
 import Dropdown from '@ZComponents/Dropdown';
+
+import './styles.scss';
 import Tab from '@ZComponents/Tab';
 
  const tabsData = [
@@ -57,14 +66,13 @@ const BoardPage = () => {
     const navigate = useNavigate();
 
     useEffect(() => {
-        if (!boards.data || !boards.data.length ) {
+        if (!boards.data || (boards.data && boards.data.length <= 1)) {
             setDataFetchingStatus(true);
             dispatch(getAllBoards()).then(({ payload }) => {
                 setDataFetchingStatus(false);
             })
         }
     }, [])
-
     const onSubmit = async (values, { setSubmitting, resetForm }) => {
         setSubmitting(true);
         delete values.description;
@@ -91,7 +99,6 @@ const BoardPage = () => {
         }
     };
 
-
     return (
         <Box
             display="flex"
@@ -102,10 +109,9 @@ const BoardPage = () => {
             gap="40px"
             maxW="1072px"
         >
-
             <Formik
                 enableReinitialize={true}
-                initialValues={getInitialValue(id, boards.data)}
+                initialValues={getBoardsInitialValue(id, boards.data)}
                 onSubmit={onSubmit}
             >
                 <Box
@@ -158,7 +164,6 @@ const BoardPage = () => {
                                 setOpenDrawer={setOpenDrawer}
                             />
                         </Box>
-
                     </Box>
                     <Box
                         display="flex"
@@ -179,7 +184,6 @@ const BoardPage = () => {
                                 fontWeight="400"
                                 color="gray.800"
                             >{__('Filter by', 'zenboards')}</Text>
-
                             <Dropdown
                                 placeholder='Select'
                                 options={activeOptions}
@@ -191,7 +195,6 @@ const BoardPage = () => {
                                 isMulti={false}
                             />
                         </Box>
-
                         <Box
                             display="flex"
                             flexDirection="row"
@@ -208,11 +211,11 @@ const BoardPage = () => {
                     </Box>
                     <Grid
                         templateColumns={{
-                            base: "repeat(1, 1fr)", 
-                            sm: "repeat(2, 1fr)",    
-                            md: "repeat(2, 1fr)",    
-                            lg: "repeat(2, 1fr)",     
-                            xl: "repeat(3, 1fr)" 
+                            base: "repeat(1, 1fr)",
+                            sm: "repeat(2, 1fr)",
+                            md: "repeat(2, 1fr)",
+                            lg: "repeat(2, 1fr)",
+                            xl: "repeat(3, 1fr)"
                         }}
                         gap="16px"
                         padding="16px"
@@ -221,21 +224,20 @@ const BoardPage = () => {
                         boxShadow="var(--zenboards-box-shadow)"
                         w="100%"
                     >
-
                         {dataFetchingStatus ? (
                             <Loader />
                         ) : boards.data.map(item => (
                             <GridItem colSpan={1}>
                                 <BoardCard
-                                    key={item.id}
+                                    key={item.board_id}
                                     setId={setId}
                                     setOpenDrawer={setOpenDrawer}
-                                    id={item.id}
-                                    title={item.title}
+                                    id={item.board_id}
+                                    title={item.board_title}
                                     status={item.board_status}
                                     tag={item.board_type}
                                     onClick={() => {
-                                        navigate(`/boards/${item.id}`)
+                                        navigate(`/boards/${item.board_id}`)
                                     }}
                                 />
                             </GridItem>
@@ -244,8 +246,6 @@ const BoardPage = () => {
                     </Grid>
                 </Box>
             </Formik >
-
-
             <Box
                 display="flex"
                 flexDirection="column"
@@ -255,7 +255,6 @@ const BoardPage = () => {
             >
                 {/* Render my tasks here */}
                 <Text fontSize="24px" fontWeight="600">{__('My Tasks', 'zenboards')}</Text>
-
                 <Box
                     display="flex"
                     flexDirection="column"

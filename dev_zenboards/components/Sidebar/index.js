@@ -8,6 +8,7 @@ import {
 import { useState } from "react"
 import { useNavigate } from "react-router-dom"
 import { Menu } from "@chakra-ui/react"
+import { useSelector } from "react-redux"
 
 const Grid3x3Icon = () => (
   <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="4" height="4" x="3" y="3" /><rect width="4" height="4" x="17" y="3" /><rect width="4" height="4" x="3" y="17" /><rect width="4" height="4" x="17" y="17" /><rect width="4" height="4" x="10" y="10" /></svg>
@@ -66,6 +67,7 @@ const boardItems = [
 ]
 
 const ZbSidebar = () => {
+  const boards = useSelector((state) => state.boards);
   const [expandedBoards, setExpandedBoards] = useState(["Kanban board"]);
   const navigate = useNavigate();
 
@@ -158,7 +160,7 @@ const ZbSidebar = () => {
                   </Menu.Trigger>
                   <Menu.Positioner style={{ position: 'static', margin: 0 , transform: 'none' }}>
                     <Menu.Content bg="transparent" boxShadow="none" p={0}>
-                      {item.subItems?.map((subItem, subIndex) => (
+                      {boards?.data.map((subItem, subIndex) => (
                         <Menu.Item
                           key={subIndex}
                           as="div"

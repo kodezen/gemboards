@@ -9,7 +9,15 @@ const ZMenu = ({
     return (
         <Menu.Root positioning={positioning}>
             <Menu.Trigger asChild cursor="pointer">
-                <Button {...btnStyles} variant="subtle" size="xs" padding="0px" border="none" outline="none">
+                <Button 
+                {...btnStyles} 
+                variant="subtle" 
+                size="xs" 
+                padding="0px" 
+                border="none" 
+                outline="none"                     
+                onClick={(e) => e.stopPropagation()}
+                >
                     <ThreeDotIcon />
                 </Button>
             </Menu.Trigger>
@@ -19,7 +27,11 @@ const ZMenu = ({
                         {items.map((item, index) => <Menu.Item
                             key={index}
                             value={item.value}
-                            onClick={item.onClick}
+                            onClick={(e) =>{
+                                e.stopPropagation()
+                                item.onClick()
+                            }}
+                            // onClick={item.onClick}
                             cursor="pointer"
                             {...item.styles}
                         >

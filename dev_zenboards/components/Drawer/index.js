@@ -10,13 +10,13 @@ import {
 import './styles.scss';
 
 const ZbDrawer = ({
-  isOpen,
-  onClose,
-  closeOnInteractOutside = true,
   title = "Drawer Title",
-  children,
   size = "xs",
   placement = "end",
+  isOpen,
+  onClose,
+  children,
+  closeOnInteractOutside = true,
   showCloseButton = true,
   initialFocusEl = null,
   footerButtons = null,

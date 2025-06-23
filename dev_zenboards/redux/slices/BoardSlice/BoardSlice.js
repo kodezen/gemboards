@@ -1,16 +1,15 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import { API, makeRequest, namespace } from "@ZUtils/helper";
+import { API, getInitialCardData, makeRequest, namespace } from "@ZUtils/helper";
 import { showNotification } from "../notificationSlice/notificationSlice";
 import { __ } from "@wordpress/i18n";
 import { createColumn, deleteColumn, getAllColumns, updateColumn } from "./columns/columns";
 import { archiveCard, createCard, deleteCard } from "./cards/cards";
 
-export const getAllBoards = createAsyncThunk('contentManager/getAllBoards', (_, thunkAPI) => {
+export const getAllBoards = createAsyncThunk('contentManager/getAllBoards', async (_, thunkAPI) => {
     try {
-        return makeRequest('get_boards')
-            .then((res) => {
-                return res;
-            })
+        const response = await API.get(`${namespace}boards`)
+        return response.data;
+
     } catch (error) {
         thunkAPI.dispatch(
             showNotification({
@@ -26,7 +25,6 @@ export const getAllBoards = createAsyncThunk('contentManager/getAllBoards', (_, 
 export const getBoard = createAsyncThunk('contentManager/getBoard', async (boardId, thunkAPI) => {
     try {
         const response = await API.get(`${namespace}boards/${boardId}`)
-        console.log({ response: response.data });
         return response.data;
     } catch (error) {
         thunkAPI.dispatch(
@@ -134,8 +132,17 @@ const boardSlice = createSlice({
             .addCase(getAllBoards.fulfilled, (state, action) => {
                 state.data = action.payload;
             })
-            .addCase(getBoard.fulfilled, (state, action) => { // @remove: after complete all APIs remove this reducer 
-                state.data = [action.payload];
+            .addCase(getBoard.fulfilled, (state, action) => {
+                if (!state.data.length) {
+                    state.data = [action.payload];
+                    return;
+                }
+                state.data = state.data.map((item) => {
+                    if (parseInt(item.board_id) === parseInt(action.payload.board_id)) {
+                        return { ...item, ...action.payload };
+                    }
+                    return item;
+                })
             })
             .addCase(createBoard.fulfilled, (state, action) => {
                 state.data = [...state.data, action.payload];
@@ -172,22 +179,77 @@ const boardSlice = createSlice({
             })
 
             // card management
-            .addCase(createCard.fulfilled, (state, action) => {
-                const { columnId, res: newCard, boardId } = action.payload;
+            /**
+             * create card instantly without waiting for the ajax response
+             */
+            .addCase(createCard.pending, (state, action) => {
+                const cardData = action.meta.arg;
+                const newCard = getInitialCardData(cardData); // Local format of the card
 
-                const foundBoard = state.data.find(b => b.board_id === boardId);
+                const foundBoard = state.data.find(b => b.board_id === cardData.board_id);
                 if (!foundBoard) return;
 
+                // Add the new card to the specific column
                 foundBoard.columns = foundBoard.columns.map((column) => {
-                    if (parseInt(column.id) === parseInt(columnId)) {
+                    if (parseInt(column.id) === parseInt(cardData.column_id)) {
                         return {
                             ...column,
-                            cards: [...(column.cards ?? []), { ...newCard, title: newCard.post_title }],
+                            cards: [...(column.cards ?? []), newCard],
                         };
                     }
                     return column;
                 });
             })
+
+            /**
+             * update card when the ajax response will be fulfilled
+             */
+            .addCase(createCard.fulfilled, (state, action) => {
+                const { columnId, res: newCard, boardId, cardData } = action.payload;
+
+                const foundBoard = state.data.find(b => b.board_id === boardId);
+                if (!foundBoard) return;                
+
+                // Replace the temporary card (matched by id) with the real card
+                foundBoard.columns = foundBoard.columns.map((column) => {
+                    if (parseInt(column.id) === parseInt(columnId)) {
+                        return {
+                            ...column,
+                            cards: column.cards.map((card) => {
+                                if (card.id === cardData.id) {                                    
+                                    return { ...newCard, title: newCard.post_title, id: newCard.id }; // Ensure title and id is mapped
+                                }
+                                return card;
+                            }),
+                        };
+                    }
+                    return column;
+                });
+            })
+
+            /**
+             * remove card when the ajax response will be rejected. just makes a fallback
+             */
+            .addCase(createCard.rejected, (state, action) => {
+                const cardData = action.meta.arg;
+                const tempId = cardData.id;
+
+                const foundBoard = state.data.find(b => b.board_id === cardData.board_id);
+                if (!foundBoard) return;
+
+                // Remove the temporary card from the column
+                foundBoard.columns = foundBoard.columns.map((column) => {
+                    if (parseInt(column.id) === parseInt(cardData.column_id)) {
+                        return {
+                            ...column,
+                            cards: column.cards.filter(card => card.id !== tempId),
+                        };
+                    }
+                    return column;
+                });
+            })
+
+
             .addCase(deleteCard.fulfilled, (state, action) => {
                 const { res, cardId, columnId, boardId } = action.payload;
 

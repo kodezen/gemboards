@@ -19,9 +19,9 @@ const SortableColumn = ({
   column,
   columns,
   setColumns,
-  setCurrentColumnId
+  setCurrentColumnId,
 }) => {
-  const { values, setFieldValue, isSubmitting, handleSubmit, } = useFormikContext();
+  const { values, setFieldValue, isSubmitting, handleSubmit,} = useFormikContext();
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: `column-${column.id}` });
   const [openTaskInput, setOpenTaskInput] = useState(false);
   const [isValueChanged, setIsValueChanged] = useState(true);
