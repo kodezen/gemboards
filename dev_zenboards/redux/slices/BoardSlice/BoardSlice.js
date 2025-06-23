@@ -76,7 +76,7 @@ export const createBoard = createAsyncThunk('contentManager/createBoard', (board
                         })
                     );
                 }
-                return res;
+                return {...res, board_title: res.title, board_slug: res.slug};
             })
     } catch (error) {
         thunkAPI.dispatch(

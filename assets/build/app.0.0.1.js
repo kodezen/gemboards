@@ -1894,7 +1894,7 @@ const AddBoardDrawerInner = () => {
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Input, {
         placeholder: "Development Team",
         name: "board_title",
-        defaultValue: values?.title,
+        defaultValue: values?.board_title,
         isRequired: true,
         onBlur: e => {
           setFieldValue('board_title', e.target.value);
@@ -3592,7 +3592,11 @@ const createBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_5__.createAsync
           type: 'success'
         }));
       }
-      return res;
+      return {
+        ...res,
+        board_title: res.title,
+        board_slug: res.slug
+      };
     });
   } catch (error) {
     thunkAPI.dispatch((0,_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_1__.showNotification)({
