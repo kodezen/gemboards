@@ -1442,9 +1442,6 @@ const boardItems = [{
 }];
 const ZbSidebar = () => {
   const boards = (0,react_redux__WEBPACK_IMPORTED_MODULE_2__.useSelector)(state => state.boards);
-  console.log("from sidebar", {
-    boards
-  });
   const [expandedBoards, setExpandedBoards] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(["Kanban board"]);
   const navigate = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_3__.useNavigate)();
   const toggleBoard = boardTitle => {
@@ -1879,10 +1876,16 @@ const TabContent = ({
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   activeOptions: () => (/* binding */ activeOptions),
+/* harmony export */   ascendingOptions: () => (/* binding */ ascendingOptions),
 /* harmony export */   getInitialValue: () => (/* binding */ getInitialValue),
-/* harmony export */   initialColumnData: () => (/* binding */ initialColumnData)
+/* harmony export */   initialColumnData: () => (/* binding */ initialColumnData),
+/* harmony export */   tabsData: () => (/* binding */ tabsData)
 /* harmony export */ });
 /* harmony import */ var _ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @ZUtils/helper */ "./dev_zenboards/utils/helper.js");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
+
 
 const getInitialValue = (id = null, data = null) => {
   if (id && data) {
@@ -1912,6 +1915,33 @@ const initialColumnData = () => {
     sort_order: []
   }];
 };
+const tabsData = [{
+  value: "upcoming",
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Upcoming', 'zenboards')
+}, {
+  value: "overdue",
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Overdue', 'zenboards')
+}, {
+  value: "completed",
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Completed', 'zenboards')
+}, {
+  value: "others",
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Others', 'zenboards')
+}];
+const activeOptions = [{
+  label: "Active",
+  value: "Active"
+}, {
+  label: "Inactive",
+  value: "inactive"
+}];
+const ascendingOptions = [{
+  label: "Ascending",
+  value: "Ascending"
+}, {
+  label: "Deascending",
+  value: "deascending"
+}];
 
 /***/ }),
 
@@ -1970,33 +2000,6 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-const tabsData = [{
-  value: "upcoming",
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Upcoming', 'zenboards')
-}, {
-  value: "overdue",
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Overdue', 'zenboards')
-}, {
-  value: "completed",
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Completed', 'zenboards')
-}, {
-  value: "others",
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Others', 'zenboards')
-}];
-const activeOptions = [{
-  label: "Active",
-  value: "Active"
-}, {
-  label: "Inactive",
-  value: "inactive"
-}];
-const ascendingOptions = [{
-  label: "Ascending",
-  value: "Ascending"
-}, {
-  label: "Deascending",
-  value: "deascending"
-}];
 const BoardPage = () => {
   const boards = (0,react_redux__WEBPACK_IMPORTED_MODULE_13__.useSelector)(state => state.boards);
   const [tabValue, setTabValue] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('upcoming');
@@ -2130,11 +2133,11 @@ const BoardPage = () => {
               children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Filter by', 'zenboards')
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_ZComponents_Dropdown__WEBPACK_IMPORTED_MODULE_10__["default"], {
               placeholder: "Select",
-              options: activeOptions,
+              options: _helper__WEBPACK_IMPORTED_MODULE_8__.activeOptions,
               isMulti: false
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_ZComponents_Dropdown__WEBPACK_IMPORTED_MODULE_10__["default"], {
               placeholder: "Select",
-              options: ascendingOptions,
+              options: _helper__WEBPACK_IMPORTED_MODULE_8__.ascendingOptions,
               isMulti: false
             })]
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_15__.Box, {
@@ -2206,7 +2209,7 @@ const BoardPage = () => {
           onValueChange: e => setTabValue(e.value),
           defaultValue: "upcoming",
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_23__.TabsList, {
-            children: tabsData.map(tab => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_23__.TabsTrigger, {
+            children: _helper__WEBPACK_IMPORTED_MODULE_8__.tabsData.map(tab => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_23__.TabsTrigger, {
               value: tab.value,
               className: `zenboards-tab-trigger${tabValue === tab.value ? '--active' : ''}`,
               children: tab.label

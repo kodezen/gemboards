@@ -10,39 +10,17 @@ import { useNavigate } from 'react-router-dom';
 import Loader from '@ZComponents/Loader';
 import BoardDrawer from './BoardDrawer';
 import { Formik } from 'formik';
-import { getInitialValue, initialColumnData } from './helper';
+import {
+    activeOptions,
+    ascendingOptions,
+    getInitialValue,
+    initialColumnData,
+    tabsData
+} from './helper';
 import { createColumn } from '@ZRedux/slices/BoardSlice/columns/columns';
 import Dropdown from '@ZComponents/Dropdown';
 
 import './styles.scss';
-
-const tabsData = [
-    {
-        value: "upcoming",
-        label: __('Upcoming', 'zenboards'),
-    },
-    {
-        value: "overdue",
-        label: __('Overdue', 'zenboards'),
-    },
-    {
-        value: "completed",
-        label: __('Completed', 'zenboards'),
-    },
-    {
-        value: "others",
-        label: __('Others', 'zenboards'),
-    }
-];
-
-const activeOptions = [
-    { label: "Active", value: "Active" },
-    { label: "Inactive", value: "inactive" },
-];
-const ascendingOptions = [
-    { label: "Ascending", value: "Ascending" },
-    { label: "Deascending", value: "deascending" },
-];
 
 const BoardPage = () => {
     const boards = useSelector((state) => state.boards);
@@ -55,14 +33,13 @@ const BoardPage = () => {
     const navigate = useNavigate();
 
     useEffect(() => {
-        if (!boards.data || !boards.data.length ) {
+        if (!boards.data || !boards.data.length) {
             setDataFetchingStatus(true);
             dispatch(getAllBoards()).then(({ payload }) => {
                 setDataFetchingStatus(false);
             })
         }
     }, [])
-
     const onSubmit = async (values, { setSubmitting, resetForm }) => {
         setSubmitting(true);
         delete values.description; // Remove description for test purpose
@@ -89,7 +66,6 @@ const BoardPage = () => {
         }
     };
 
-
     return (
         <Box
             display="flex"
@@ -100,7 +76,6 @@ const BoardPage = () => {
             gap="40px"
             maxW="1072px"
         >
-
             <Formik
                 enableReinitialize={true}
                 initialValues={getInitialValue(id, boards.data)}
@@ -156,7 +131,6 @@ const BoardPage = () => {
                                 setOpenDrawer={setOpenDrawer}
                             />
                         </Box>
-
                     </Box>
                     <Box
                         display="flex"
@@ -177,7 +151,6 @@ const BoardPage = () => {
                                 fontWeight="400"
                                 color="gray.800"
                             >{__('Filter by', 'zenboards')}</Text>
-
                             <Dropdown
                                 placeholder='Select'
                                 options={activeOptions}
@@ -189,7 +162,6 @@ const BoardPage = () => {
                                 isMulti={false}
                             />
                         </Box>
-
                         <Box
                             display="flex"
                             flexDirection="row"
@@ -206,11 +178,11 @@ const BoardPage = () => {
                     </Box>
                     <Grid
                         templateColumns={{
-                            base: "repeat(1, 1fr)", 
-                            sm: "repeat(2, 1fr)",    
-                            md: "repeat(2, 1fr)",    
-                            lg: "repeat(2, 1fr)",     
-                            xl: "repeat(3, 1fr)" 
+                            base: "repeat(1, 1fr)",
+                            sm: "repeat(2, 1fr)",
+                            md: "repeat(2, 1fr)",
+                            lg: "repeat(2, 1fr)",
+                            xl: "repeat(3, 1fr)"
                         }}
                         gap="16px"
                         padding="16px"
@@ -219,7 +191,6 @@ const BoardPage = () => {
                         boxShadow="var(--zenboards-box-shadow)"
                         w="100%"
                     >
-
                         {dataFetchingStatus ? (
                             <Loader />
                         ) : boards.data.map(item => (
@@ -242,8 +213,6 @@ const BoardPage = () => {
                     </Grid>
                 </Box>
             </Formik >
-
-
             <Box
                 display="flex"
                 flexDirection="column"
@@ -253,7 +222,6 @@ const BoardPage = () => {
             >
                 {/* Render my tasks here */}
                 <Text fontSize="24px" fontWeight="600">{__('My Tasks', 'zenboards')}</Text>
-
                 <Box
                     display="flex"
                     flexDirection="column"
