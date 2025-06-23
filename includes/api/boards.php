@@ -27,12 +27,26 @@ class Boards extends WP_REST_Controller
     {
         register_rest_route(
             $this->namespace,
+            '/' . $this->rest_base,
+            [
+                [
+                    'methods'             => WP_REST_Server::READABLE,
+                    'callback'            => [$this, 'get_items'],
+                    'permission_callback' => [$this, 'can_view_boards'],
+                    'args'                => [],
+                    'schema'              => [$this, 'get_collection_schema'],
+                ],
+            ]
+        );
+
+        register_rest_route(
+            $this->namespace,
             '/' . $this->rest_base . '/(?P<id>\d+)',
             [
                 [
                     'methods'             => WP_REST_Server::READABLE,
                     'callback'            => [$this, 'get_item'],
-                    'permission_callback' => '__return_true',
+                    'permission_callback' => [$this, 'can_view_boards'],
                     'args' => [
                         'id' => [
                             'type'        => 'integer',
@@ -44,6 +58,62 @@ class Boards extends WP_REST_Controller
                 ],
             ]
         );
+    }
+
+    public function get_items($request)
+    {
+        global $wpdb;
+
+        $prefix       = $wpdb->prefix;
+        $boards_table = $prefix . Helper::BOARDS_TABLE_NAME;
+
+        $boards = $wpdb->get_results("SELECT * FROM $boards_table ORDER BY id DESC");
+
+        $items = [];
+
+        foreach ($boards as $board) {
+            $board_id  = (int) $board->id;
+            $owner_id  = (int) $board->owner_id;
+            $created   = new \DateTime($board->created_at, new \DateTimeZone('UTC'));
+
+            // Get users who have this board in their meta
+            $user_ids = get_users([
+                'fields'    => 'ID',
+                'meta_key'  => Helper::USER_BOARD_IDS_META_KEY,
+            ]);
+
+            $assignees = [];
+            foreach ($user_ids as $user_id) {
+                $meta = maybe_unserialize(get_user_meta($user_id, Helper::USER_BOARD_IDS_META_KEY, true));
+                if (is_array($meta) && in_array($board_id, $meta)) {
+                    $assignees[] = [
+                        'id'         => $user_id,
+                        'name'       => get_the_author_meta('display_name', $user_id),
+                        'avatar_url' => get_avatar_url($user_id, ['size' => 96]),
+                    ];
+                }
+            }
+
+            $items[] = [
+                'id'           => $board_id,
+                'title'        => (string) $board->title,
+                'slug'         => (string) ($board->slug ?? ''),
+                'board_type'   => (string) ($board->board_type ?? 'default'),
+                'created_at'   => [
+                    'date'          => $created->format('Y-m-d H:i:s.u'),
+                    'timezone_type' => 3,
+                    'timezone'      => 'UTC',
+                ],
+                'owner_id'     => $owner_id,
+                'member_count' => count($assignees),
+                'assignee'     => $assignees,
+            ];
+        }
+
+        $schema = $this->get_collection_schema();
+        $items  = array_map(fn($item) => $this->cast_with_schema($item, $schema['items']), $items);
+
+        return rest_ensure_response($items);
     }
 
     public function get_item($request)
@@ -114,7 +184,7 @@ class Boards extends WP_REST_Controller
                         ];
                     }
                 }
-               
+
                 $card_data[] = [
                     'id'         => (int) $card->id,
                     'title'      => __($task_title, 'zenboards'),
@@ -135,11 +205,61 @@ class Boards extends WP_REST_Controller
             ];
         }
 
+        $schema = $this->get_item_schema();
+        $response = $this->cast_with_schema($response, $schema);
+
         return rest_ensure_response($response);
     }
 
     public function get_item_schema()
     {
         return Helper::config('api_schemas.board');
+    }
+
+    public function get_collection_schema()
+    {
+        return Helper::config('api_schemas.boards');
+    }
+
+    public function can_view_boards($request)
+    {
+        return true;
+        // return current_user_can('administration') ?: new WP_Error(
+        //     'zenboards_forbidden',
+        //     __('You are not allowed to view boards.', 'zenboards'),
+        //     ['status' => 403]
+        // );
+    }
+
+    protected function cast_with_schema($data, $schema)
+    {
+        if (!isset($schema['type'])) {
+            return $data;
+        }
+
+        switch ($schema['type']) {
+            case 'object':
+                $result = [];
+                $props = $schema['properties'] ?? [];
+                foreach ($props as $key => $subschema) {
+                    if (isset($data[$key])) {
+                        $result[$key] = $this->cast_with_schema($data[$key], $subschema);
+                    }
+                }
+                return $result;
+
+            case 'array':
+                $items_schema = $schema['items'] ?? [];
+                return array_map(fn($item) => $this->cast_with_schema($item, $items_schema), $data);
+
+            case 'integer':
+                return (int) $data;
+
+            case 'string':
+                return is_array($data) ? '' : (string) $data;
+
+            default:
+                return $data;
+        }
     }
 }

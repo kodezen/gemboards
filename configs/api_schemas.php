@@ -21,6 +21,11 @@ return [
                 'type'        => 'string',
                 'context'     => ['view', 'edit'],
             ],
+            'board_slug' => [
+                'description' => __('The slug of the board.', 'zenboards'),
+                'type'        => 'string',
+                'context'     => ['view', 'edit'],
+            ],
             'columns' => [
                 'description' => __('List of columns for this board.', 'zenboards'),
                 'type'        => 'array',
@@ -45,12 +50,16 @@ return [
                                 'required'   => ['id', 'title', 'date_time', 'assignee'],
                                 'properties' => [
                                     'id' => [
-                                        'description' => __('Id Of the card', 'zenboards'),
+                                        'description' => __('ID of the card.', 'zenboards'),
                                         'type'        => 'integer',
                                     ],
                                     'title' => [
                                         'description' => __('Card title (task title).', 'zenboards'),
                                         'type'        => 'string',
+                                    ],
+                                    'sort_order' => [
+                                        'description' => __('Card position in the column.', 'zenboards'),
+                                        'type'        => 'integer',
                                     ],
                                     'date_time' => [
                                         'description' => __('Card schedule information.', 'zenboards'),
@@ -73,10 +82,96 @@ return [
                                         ],
                                     ],
                                     'assignee' => [
-                                        'description' => __('Assigned user display name.', 'zenboards'),
-                                        'type'        => 'string',
+                                        'description' => __('List of assigned users.', 'zenboards'),
+                                        'type'        => 'array',
+                                        'items'       => [
+                                            'type'       => 'object',
+                                            'properties' => [
+                                                'id' => [
+                                                    'type'        => 'integer',
+                                                    'description' => __('User ID.', 'zenboards'),
+                                                ],
+                                                'name' => [
+                                                    'type'        => 'string',
+                                                    'description' => __('User display name.', 'zenboards'),
+                                                ],
+                                            ],
+                                        ],
                                     ],
                                 ],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+        ],
+    ],
+    'boards' => [
+        '$schema' => 'http://json-schema.org/draft-04/schema#',
+        'title'   => 'zenboard_board_collection',
+        'type'    => 'array',
+        'items'   => [
+            'type'       => 'object',
+            'properties' => [
+                'id' => [
+                    'type'        => 'integer',
+                    'description' => __('Board ID', 'zenboards'),
+                ],
+                'title' => [
+                    'type'        => 'string',
+                    'description' => __('Board title', 'zenboards'),
+                ],
+                'slug' => [
+                    'type'        => 'string',
+                    'description' => __('Board slug', 'zenboards'),
+                ],
+                'board_type' => [
+                    'type'        => 'string',
+                    'description' => __('Board type', 'zenboards'),
+                ],
+                'created_at' => [
+                    'type'        => 'object',
+                    'properties'  => [
+                        'date' => [
+                            'type'        => 'string',
+                            'format'      => 'date-time',
+                            'description' => __('Creation datetime', 'zenboards'),
+                        ],
+                        'timezone_type' => [
+                            'type'        => 'integer',
+                            'description' => __('Timezone type', 'zenboards'),
+                        ],
+                        'timezone' => [
+                            'type'        => 'string',
+                            'description' => __('Timezone name', 'zenboards'),
+                        ],
+                    ],
+                ],
+                'owner_id' => [
+                    'type'        => 'integer',
+                    'description' => __('Owner user ID', 'zenboards'),
+                ],
+                'member_count' => [
+                    'type'        => 'integer',
+                    'description' => __('Total number of assignees', 'zenboards'),
+                ],
+                'assignee' => [
+                    'type'        => 'array',
+                    'description' => __('Board assignees', 'zenboards'),
+                    'items'       => [
+                        'type'       => 'object',
+                        'properties' => [
+                            'id' => [
+                                'type'        => 'integer',
+                                'description' => __('User ID', 'zenboards'),
+                            ],
+                            'name' => [
+                                'type'        => 'string',
+                                'description' => __('User name', 'zenboards'),
+                            ],
+                            'avatar_url' => [
+                                'type'        => 'string',
+                                'description' => __('User avatar URL', 'zenboards'),
                             ],
                         ],
                     ],
