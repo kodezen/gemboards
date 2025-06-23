@@ -2,8 +2,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { Box, Button, Grid, GridItem, Input, InputGroup, Tabs, Text } from '@chakra-ui/react';
 import {GridIcon, MenuIcon, SearchIcon } from '../../../../../assets/StaticIcons';
+import {  GridIcon, MenuIcon, SearchIcon } from '../../../../../assets/StaticIcons';
 import BoardCard from '@ZComponents/Card/BoardCard';
-import TabContent from './TabContent';
 import { useDispatch, useSelector } from 'react-redux';
 import { createBoard, getAllBoards, updateBoard } from '@ZRedux/slices/BoardSlice/BoardSlice';
 import { useNavigate } from 'react-router-dom';
@@ -21,6 +21,39 @@ import { createColumn } from '@ZRedux/slices/BoardSlice/columns/columns';
 import Dropdown from '@ZComponents/Dropdown';
 
 import './styles.scss';
+import Tab from '@ZComponents/Tab';
+
+ const tabsData = [
+    {
+      value: "upcoming",
+      label: __("Upcoming", "zenboards"),
+      content: <div>Upcoming Tasks</div>,
+    },
+    {
+      value: "overdue",
+      label: __("Overdue", "zenboards"),
+      content: <div>Overdue Tasks</div>,
+    },
+    {
+      value: "completed",
+      label: __("Completed", "zenboards"),
+      content: <div>Completed Tasks</div>,
+    },
+    {
+      value: "others",
+      label: __("Others", "zenboards"),
+      content: <div>Other Tasks</div>,
+    },
+  ];
+
+const activeOptions = [
+    { label: "Active", value: "Active" },
+    { label: "Inactive", value: "inactive" },
+];
+const ascendingOptions = [
+    { label: "Ascending", value: "Ascending" },
+    { label: "Deascending", value: "deascending" },
+];
 
 const BoardPage = () => {
     const boards = useSelector((state) => state.boards);
@@ -42,7 +75,7 @@ const BoardPage = () => {
     }, [])
     const onSubmit = async (values, { setSubmitting, resetForm }) => {
         setSubmitting(true);
-        delete values.description; // Remove description for test purpose
+        delete values.description;
 
         try {
             if (!values.id) {
@@ -230,22 +263,12 @@ const BoardPage = () => {
                     borderRadius="6px"
                     width="100%"
                 >
-                    <Tabs.Root value={tabValue} onValueChange={(e) => setTabValue(e.value)} defaultValue="upcoming">
-                        <Tabs.List>
-                            {tabsData.map(tab => (
-                                <Tabs.Trigger
-                                    key={tab.value}
-                                    value={tab.value}
-                                    className={`zenboards-tab-trigger${tabValue === tab.value ? '--active' : ''}`}
-                                >
-                                    {tab.label}
-                                </Tabs.Trigger>
-                            ))}
-                        </Tabs.List>
-
-                        <TabContent tabValue={tabValue} />
-                    </Tabs.Root>
-
+                    <Tab
+                        tabs={tabsData}
+                        defaultValue="upcoming"
+                        tabValue={tabValue}
+                        onValueChange={(e) => setTabValue(e.value)}
+                    />
                 </Box>
             </Box>
         </Box >
