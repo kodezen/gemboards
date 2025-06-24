@@ -164,50 +164,44 @@ const TaskPage = () => {
   }, [matchedBoard?.columns]);
 
   const onSubmit = (values, { resetForm, setSubmitting }) => {
-    console.log({ values });
+    // console.log({ values });
 
     if (values.card_title) {
-      const tempId = `temp-${Date.now()}`
-
       const cardData = {
         column_id: values.column_id,
         board_id: values.board_id,
         title: values.card_title,
         slug: values.card_slug,
-        id: tempId,
+        id: `temp-${Date.now()}`,
 
         // todo: change later when the ajax is fixed
         sprint_id: 1,
         sort_order: 11,
         due_date: '10th Dec 2025'
       }
-      dispatch(createCard(cardData)).then(({ payload }) => {
-        // console.log({ payload });
-      }).finally(() => {
+      dispatch(createCard(cardData)).finally(() => {
         setSubmitting(false);
         resetForm();
       })
       return;
     }
 
-    if (values.id) {
+    if (values.column_id) {
       const updatedColumnData = {
-        id: values.id,
+        id: values.column_id,
         board_id: values.board_id,
         column_title: values.column_title,
         column_slug: values.column_slug,
         sort_order: 10
       }
-      dispatch(updateColumn(updatedColumnData)).then(({ payload }) => {
-        // console.log({payload});
-      }).finally(() => {
+      dispatch(updateColumn(updatedColumnData)).finally(() => {
         setSubmitting(false);
         resetForm();
       })
       return;
     }
 
-    const columnData = {
+    const newColumnData = {
       id: `temp-${Date.now()}`,
       board_id: values.board_id,
       column_title: values.column_title,
@@ -215,7 +209,7 @@ const TaskPage = () => {
       sort_order: 10
     }
 
-    dispatch(createColumn(columnData)).then(({ payload }) => {
+    dispatch(createColumn(newColumnData)).then(({ payload }) => {
       setColumns([...columns, payload]);
     }).finally(() => {
       setOpenColumnInput(false);

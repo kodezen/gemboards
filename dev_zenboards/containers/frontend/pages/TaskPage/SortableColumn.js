@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Box, Button, Editable, EditableInput, EditablePreview, IconButton, Input, Text, useEditable, Wrap } from '@chakra-ui/react';
+import { Box, Button, Editable, EditableInput, EditablePreview, IconButton, Input, Text, useEditable, useEditableContext, Wrap } from '@chakra-ui/react';
 import { __ } from '@wordpress/i18n';
 import {
   SortableContext,
@@ -25,7 +25,7 @@ const SortableColumn = ({
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: `column-${column.id}` });
   const [openTaskInput, setOpenTaskInput] = useState(false);
   const [isValueChanged, setIsValueChanged] = useState(true);
-  const [editableValue, setEditableValue] = useState(column?.title ?? '');
+  const [editableValue, setEditableValue] = useState(column?.title ?? column?.res?.title);
 
   const dispatch = useDispatch();
 
@@ -70,18 +70,18 @@ const SortableColumn = ({
         <Editable.Root
           value={editableValue}
           onValueChange={(e) => {
-            setCurrentColumnId(column?.id);
             setEditableValue(e.value);
             setIsValueChanged(false);
-            setFieldValue('title', e.value);
-            setFieldValue('slug', generateSlug(e.value));
+            setFieldValue('column_id', column?.id ?? column.res.id);
+            setFieldValue('column_title', e.value);
+            setFieldValue('column_slug', generateSlug(e.value));
           }}
           placeholder="Click to edit"
           fontSize="14px"
           fontWeight="600"
           color="var(--zenboards-text-color)"
         >
-          <Editable.Preview />
+          <EditablePreview/>
           <Editable.Input width="70%" outline="1px solid var(--zenboards-primary-color)" />
           <Editable.Control>
             <Editable.CancelTrigger asChild>
