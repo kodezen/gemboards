@@ -16,6 +16,7 @@ import { generateSlug } from '@ZUtils/helper';
 import { CheckMarkIcon, CrossIcon, TrashIcon } from '../../../../../assets/StaticIcons';
 
 const SortableColumn = ({
+  index : columnIndex,
   column,
   columns,
   setColumns,
@@ -149,11 +150,13 @@ const SortableColumn = ({
           items={column?.cards?.map(card => `card-${card?.id}`)}
           strategy={verticalListSortingStrategy}
         >
-          {column?.cards?.length > 0 && column?.cards?.map((card) => (
+          {column?.cards?.length > 0 && column?.cards?.map((card, cardIndex) => (
             <SortableCard
               key={card?.id}
               card={card}
               columnId={column?.id}
+              columnIndex={columnIndex}
+              cardIndex={cardIndex}
               cards={column?.cards ?? []}
               onReorder={handleCardReorder}
             />

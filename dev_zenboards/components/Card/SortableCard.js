@@ -6,7 +6,7 @@ import { CSS } from '@dnd-kit/utilities';
 import ColumnCard from '@ZComponents/Card/ColumnCard';
 import TaskModal from '@ZContainers/frontend/pages/TaskPage/TaskDetails/TaskModal';
 
-const SortableCard = ({ card, columnId }) => {
+const SortableCard = ({ card, columnId, cardIndex, columnIndex }) => {
   const {
     attributes,
     listeners,
@@ -31,6 +31,8 @@ const SortableCard = ({ card, columnId }) => {
       }}
     >
       <ColumnCard
+        cardIndex={cardIndex}
+        columnIndex={columnIndex}
         title={card.title}
         date_time={card.date_time}
         assignee={card.assignee}
@@ -39,6 +41,8 @@ const SortableCard = ({ card, columnId }) => {
         setIsOpenModal={setIsOpenModal}
       />
       <TaskModal
+        cardIndex={cardIndex}
+        columnIndex={columnIndex}
         isOpen={isOpenModal}
         setIsOpen={setIsOpenModal}
         card={card}
