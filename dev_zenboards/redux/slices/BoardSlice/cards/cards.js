@@ -1,5 +1,5 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import { API, makeRequest, rest_url } from "@ZUtils/helper";
+import { API, makeRequest, namespace, rest_url } from "@ZUtils/helper";
 import { __ } from "@wordpress/i18n";
 import { showNotification } from "@ZRedux/slices/notificationSlice/notificationSlice";
 import axios from "axios";
@@ -44,7 +44,7 @@ export const createCard = createAsyncThunk( 'contentManager/createCard', async (
 export const updateCard = createAsyncThunk( 'contentManager/updateCard', async (cardData, thunkAPI) => {
     try {
       // const res = axios.post(`${rest_url}wp/v2/zenboards_task/${cardData.task_id}`, cardData);
-      const res = API.post(`wp/v2/zenboards_task/${cardData.task_id}`, cardData);
+      const res = API.post(`${namespace}zenboards_task/${cardData.task_id}`, cardData);
       // const res = API.get(`wp/v2/zenboards_task/${cardData.task_id}`);
 
       thunkAPI.dispatch(
