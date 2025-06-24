@@ -4,11 +4,16 @@ import { Box,  Flex, } from '@chakra-ui/react';
 import { Outlet } from 'react-router-dom';
 import ZbSidebar from '@ZComponents/Sidebar';
 import Notification from '@ZComponents/Notification';
+import Topbar from '@ZComponents/TobBar';
 
 
 const Frontend = () => {
     return (
+        <>
+            <Topbar />
+       
         <Flex height="100vh" overflow="hidden">
+           
             <Box width="260px" borderRight="1px solid #E2E8F0" bg="white">
                 <ZbSidebar />
             </Box>
@@ -17,6 +22,7 @@ const Frontend = () => {
             </Box>
             <Notification/>
         </Flex>
+         </>
     );
 };
 
