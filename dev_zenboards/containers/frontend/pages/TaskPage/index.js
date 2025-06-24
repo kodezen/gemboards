@@ -164,19 +164,41 @@ const TaskPage = () => {
   }, [matchedBoard?.columns]);
 
   const onSubmit = (values, { resetForm, setSubmitting }) => {
-    console.log({ values });
 
     if (values.task_id) {
-      let updatedTask;
+      let taskFromValues, taskFromRedux;
       for (const column of values.columns) {
         const foundCard = column.cards.find(card => card.task_id === values.task_id);
         if (foundCard) {
-          updatedTask = foundCard;
+          taskFromValues = foundCard;
           break;
         }
       }
-      console.log({ updatedTask });
-      dispatch(updateCard(updatedTask)).finally(() => {
+
+      for (const column of columns) {
+        const foundCard = column.cards.find(card => card.task_id === values.task_id);
+        if (foundCard) {
+          taskFromRedux = foundCard;
+          break;
+        }
+      }
+
+      // Compare and get updated fields
+      const updatedTask = {};
+      if (taskFromValues && taskFromRedux) {
+        for (const key in taskFromValues) {
+          const valueFromValues = taskFromValues[key];
+          const valueFromRedux = taskFromRedux[key];
+
+          // Handle object/array comparison deeply if needed
+          const isEqual = JSON.stringify(valueFromValues) === JSON.stringify(valueFromRedux);
+          if (!isEqual) {
+            updatedTask[key] = valueFromValues;
+          }
+        }
+      }
+
+      dispatch(updateCard({ ...updatedTask, post_ID: values.task_id })).finally(() => {
         setSubmitting(false);
       })
       return;

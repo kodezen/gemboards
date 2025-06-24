@@ -305,7 +305,7 @@ const TaskModal = ({
                                 </Text>
                             </Flex>
                             {(!isEditingDesc && cardData.description) && <Button boxShadow="0px 0px 0px 1px var(--gray-muted, #CBD1D7) inset" borderRadius="4px" color="#454F59" bg="#F1F2F4" onClick={() => setIsEditingDesc(true)}>{__("Edit", "zenboards")}</Button>}
-                            {(isEditingDesc || !cardData.description) && <Button borderRadius="4px" color="#FFFFFF" bg="var(--zenboards-primary-color)" onClick={() => setIsEditingDesc(true)}>{__("Save", "zenboards")}</Button>}
+                            {(isEditingDesc || !cardData.description) && <Button borderRadius="4px" color="#FFFFFF" bg="var(--zenboards-primary-color)" onClick={() => {setIsEditingDesc(false); handleSubmit();}}>{__("Save", "zenboards")}</Button>}
                         </Flex>
                         {(isEditingDesc || !cardData.description) ? (
                             <Textarea
@@ -313,7 +313,8 @@ const TaskModal = ({
                                 name='task_description'
                                 defaultValue={cardData.description}
                                 onBlur={(e) => {
-                                    console.log({ e });
+                                    setFieldValue(`columns[${columnIndex}].cards[${cardIndex}].description`, e.target.value);
+                                    setFieldValue('task_id', cardData.task_id);
                                     setIsEditingDesc(false)
                                 }}
                             />

@@ -335,7 +335,6 @@ const boardSlice = createSlice({
             })
             .addCase(updateCard.fulfilled, (state, action) => {
                 const { data, cardData } = action.payload;
-                console.log({data});
 
                 const board = state.data.find(b => b.board_id === cardData.board_id);
                 if (!board) return;

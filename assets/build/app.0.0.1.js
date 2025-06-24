@@ -3579,7 +3579,10 @@ const TaskModal = ({
               borderRadius: "4px",
               color: "#FFFFFF",
               bg: "var(--zenboards-primary-color)",
-              onClick: () => setIsEditingDesc(true),
+              onClick: () => {
+                setIsEditingDesc(false);
+                handleSubmit();
+              },
               children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Save", "zenboards")
             })]
           }), isEditingDesc || !cardData.description ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_17__.Textarea, {
@@ -3588,8 +3591,10 @@ const TaskModal = ({
             defaultValue: cardData.description,
             onBlur: e => {
               console.log({
-                e
+                value: e.target.value
               });
+              setFieldValue(`columns[${columnIndex}].cards[${cardIndex}].description`, e.target.value);
+              setFieldValue('task_id', cardData.task_id);
               setIsEditingDesc(false);
             }
           }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.Text, {
@@ -3882,18 +3887,40 @@ const TaskPage = () => {
       values
     });
     if (values.task_id) {
-      let updatedTask;
+      let taskFromValues, taskFromRedux;
       for (const column of values.columns) {
         const foundCard = column.cards.find(card => card.task_id === values.task_id);
         if (foundCard) {
-          updatedTask = foundCard;
+          taskFromValues = foundCard;
           break;
         }
       }
-      console.log({
-        updatedTask
-      });
-      dispatch((0,_ZRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_11__.updateCard)(updatedTask)).finally(() => {
+      for (const column of columns) {
+        const foundCard = column.cards.find(card => card.task_id === values.task_id);
+        if (foundCard) {
+          taskFromRedux = foundCard;
+          break;
+        }
+      }
+
+      // Compare and get updated fields
+      const updatedTask = {};
+      if (taskFromValues && taskFromRedux) {
+        for (const key in taskFromValues) {
+          const valueFromValues = taskFromValues[key];
+          const valueFromRedux = taskFromRedux[key];
+
+          // Handle object/array comparison deeply if needed
+          const isEqual = JSON.stringify(valueFromValues) === JSON.stringify(valueFromRedux);
+          if (!isEqual) {
+            updatedTask[key] = valueFromValues;
+          }
+        }
+      }
+      dispatch((0,_ZRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_11__.updateCard)({
+        ...updatedTask,
+        post_ID: values.task_id
+      })).finally(() => {
         setSubmitting(false);
       });
       return;
@@ -4527,7 +4554,7 @@ const createCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncT
 });
 const updateCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('contentManager/updateCard', async (cardData, thunkAPI) => {
   try {
-    const res = _ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.API.post(`${_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.namespace}zenboards_task/${parseInt(cardData.task_id)}`, cardData);
+    const res = _ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.API.post(`${_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.namespace}zenboards_task/${parseInt(cardData.post_ID)}`, cardData);
     thunkAPI.dispatch((0,_ZRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_2__.showNotification)({
       message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Card updated successfully', 'zenboards'),
       isShow: true,
