@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { Box, Button, Grid, GridItem, Input, InputGroup, Tabs, Text } from '@chakra-ui/react';
-import {GridIcon, MenuIcon, SearchIcon } from '../../../../../assets/StaticIcons';
+import { GridIcon, MenuIcon, SearchIcon } from '../../../../../assets/StaticIcons';
 import BoardCard from '@ZComponents/Card/BoardCard';
 import TabContent from './TabContent';
 import { useDispatch, useSelector } from 'react-redux';
@@ -21,6 +21,7 @@ import { createColumn } from '@ZRedux/slices/BoardSlice/columns/columns';
 import Dropdown from '@ZComponents/Dropdown';
 
 import './styles.scss';
+import SubTopBar from '@ZComponents/SubTopBar';
 
 const BoardPage = () => {
     const boards = useSelector((state) => state.boards);
@@ -85,11 +86,10 @@ const BoardPage = () => {
                     display="flex"
                     flexDirection="column"
                     alignItems="center"
-                    gap="24px"
+                    gap="16px"
                     width="100%"
                 >
                     {/* Render recent boards here */}
-
                     <Box
                         display="flex"
                         flexDirection="row"
@@ -97,40 +97,39 @@ const BoardPage = () => {
                         justifyContent="space-between"
                         w="100%"
                     >
-                        <Text fontSize="24px" fontWeight="600">{__('Recently Opens', 'zenboards')}</Text>
-                        <Box
-                            display="flex"
-                            flexDirection="row"
-                            alignItems="center"
-                            gap="12px"
-                        >
-                            <InputGroup flex="1" startElement={<SearchIcon />} >
-                                <Input placeholder="Search board..." />
-                            </InputGroup>
-
-                            <Button
-                                onClick={() => setOpenDrawer(true)}
-                                bg="var(--zenboards-primary-color)"
-                                variant="solid">
-                                <Box
-                                    as="svg"
-                                    viewBox="0 0 24 24"
-                                    boxSize="32px"
-                                    fill="#ffffff"
-                                    xmlns="http://www.w3.org/2000/svg"
-                                    color="#ffffff"
-                                >
-                                    <path d="M6 12H18" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                                    <path d="M12 18V6" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                                </Box>
-                                {__('Add new board', 'zenboards')}
-                            </Button>
-
-                            <BoardDrawer
-                                openDrawer={openDrawer}
-                                setOpenDrawer={setOpenDrawer}
-                            />
-                        </Box>
+                        <SubTopBar heading={__('Recently Opens', 'zenboards')}>
+                            <Box
+                                display="flex"
+                                flexDirection="row"
+                                alignItems="center"
+                                gap="12px"
+                            >
+                                <InputGroup flex="1" startElement={<SearchIcon />} >
+                                    <Input placeholder="Search board..." />
+                                </InputGroup>
+                                <Button
+                                    onClick={() => setOpenDrawer(true)}
+                                    bg="var(--zenboards-primary-color)"
+                                    variant="solid">
+                                    <Box
+                                        as="svg"
+                                        viewBox="0 0 24 24"
+                                        boxSize="32px"
+                                        fill="#ffffff"
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        color="#ffffff"
+                                    >
+                                        <path d="M6 12H18" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                        <path d="M12 18V6" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                    </Box>
+                                    {__('Add new board', 'zenboards')}
+                                </Button>
+                            </Box>
+                        </SubTopBar>
+                        <BoardDrawer
+                            openDrawer={openDrawer}
+                            setOpenDrawer={setOpenDrawer}
+                        />
                     </Box>
                     <Box
                         display="flex"

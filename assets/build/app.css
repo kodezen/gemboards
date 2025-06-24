@@ -1,32 +1,4 @@
-/*!****************************************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/components/Drawer/styles.scss ***!
-  \****************************************************************************************************************************************************************************************************************************************************************************************************/
 
-/*!**********************************************************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/containers/frontend/pages/BoardPage/styles.scss ***!
-  \**********************************************************************************************************************************************************************************************************************************************************************************************************************/
-.zenboards-tab-trigger--active {
-  color: var(--zenboards-primary-color);
-  font-weight: 600;
-}
-.zenboards-tab-trigger--active::before {
-  background: var(--zenboards-primary-color);
-}
-/*!*********************************************************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/containers/frontend/pages/TaskPage/styles.scss ***!
-  \*********************************************************************************************************************************************************************************************************************************************************************************************************************/
+.zenboards-tab-trigger--active{color:var(--zenboards-primary-color);font-weight:600}.zenboards-tab-trigger--active:before{background:var(--zenboards-primary-color)}
 
-/*!*******************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/app.scss ***!
-  \*******************************************************************************************************************************************************************************************************************************************************************************/
-body {
-  background: #f2f2f2;
-}
-
-:root {
-  --zenboards-primary-color: #388BFF;
-  --zenboards-text-color: #161A1D;
-  --zenboards-box-shadow: 0px 0px 1px 0px rgba(20, 26, 36, 0.20), 0px 1px 2px 0px rgba(20, 26, 36, 0.10);
-}
-
-/*# sourceMappingURL=app.css.map*/
+body{background:#f2f2f2}:root{--zenboards-primary-color:#388bff;--zenboards-text-color:#161a1d;--zenboards-box-shadow:0px 0px 1px 0px rgba(20,26,36,.2),0px 1px 2px 0px rgba(20,26,36,.1)}
