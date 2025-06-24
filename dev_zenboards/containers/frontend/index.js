@@ -9,7 +9,7 @@ import Dashboard from './pages/Dashboard';
 
 const Frontend = () => {
     const location = useLocation();
-    console.log({location});
+
     return (
         <Flex height="100vh" overflow="hidden">
             <Box width="260px" borderRight="1px solid #E2E8F0" bg="white">

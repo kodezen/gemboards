@@ -17,30 +17,6 @@ import {
 } from './helper';
 import { createColumn } from '@ZRedux/slices/BoardSlice/columns/columns';
 import Dropdown from '@ZComponents/Dropdown';
-import Tab from '@ZComponents/Tab';
-
-const tabsData = [
-    {
-        value: "upcoming",
-        label: __("Upcoming", "zenboards"),
-        content: <div>Upcoming Tasks</div>,
-    },
-    {
-        value: "overdue",
-        label: __("Overdue", "zenboards"),
-        content: <div>Overdue Tasks</div>,
-    },
-    {
-        value: "completed",
-        label: __("Completed", "zenboards"),
-        content: <div>Completed Tasks</div>,
-    },
-    {
-        value: "others",
-        label: __("Others", "zenboards"),
-        content: <div>Other Tasks</div>,
-    },
-];
 
 const BoardPage = () => {
     const boards = useSelector((state) => state.boards);
@@ -65,7 +41,7 @@ const BoardPage = () => {
         delete values.description;
 
         try {
-            if (!values.id) {
+            if (!values.board_id) {
                 const { payload } = await dispatch(createBoard(values));
 
                 if (payload?.id) {
@@ -108,7 +84,7 @@ const BoardPage = () => {
                     gap="24px"
                     width="100%"
                 >
-                    {/* Render recent boards here */}
+                    {/* Render all boards here */}
 
                     <Box
                         display="flex"
@@ -117,7 +93,7 @@ const BoardPage = () => {
                         justifyContent="space-between"
                         w="100%"
                     >
-                        <Text fontSize="24px" fontWeight="600">{__('Recently Opens', 'zenboards')}</Text>
+                        <Text fontSize="24px" fontWeight="600">{__('All boards', 'zenboards')}</Text>
                         <Box
                             display="flex"
                             flexDirection="row"
@@ -233,31 +209,6 @@ const BoardPage = () => {
                     </Grid>
                 </Box>
             </Formik >
-            <Box
-                display="flex"
-                flexDirection="column"
-                alignItems="start"
-                gap="16px"
-                width="100%"
-            >
-                {/* Render my tasks here */}
-                <Text fontSize="24px" fontWeight="600">{__('My Tasks', 'zenboards')}</Text>
-                <Box
-                    display="flex"
-                    flexDirection="column"
-                    bg="#FFF"
-                    boxShadow="var(--zenboards-box-shadow)"
-                    borderRadius="6px"
-                    width="100%"
-                >
-                    <Tab
-                        tabs={tabsData}
-                        defaultValue="upcoming"
-                        tabValue={tabValue}
-                        onValueChange={(e) => setTabValue(e.value)}
-                    />
-                </Box>
-            </Box>
         </Box >
     );
 };
