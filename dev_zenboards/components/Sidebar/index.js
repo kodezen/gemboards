@@ -15,22 +15,11 @@ import {
   PlusIcon
 } from "./helper"
 
-
-
 const ZbSidebar = () => {
   const boards = useSelector((state) => state.boards);
-  console.log({ boards });
+  const navigate = useNavigate();
   const [expandedBoards, setExpandedBoards] = useState(["Kanban board"]);
   const [activeBoardId, setActiveBoardId] = useState(null);
-  const navigate = useNavigate();
-
-  const toggleBoard = (boardTitle) => {
-    setExpandedBoards((prev) =>
-      prev.includes(boardTitle)
-        ? prev.filter((title) => title !== boardTitle)
-        : [...prev, boardTitle]
-    )
-  }
 
   return (
     <Box w="64" divideY={1} borderRight="1px" borderColor="gray.200" h="100vh" bg="white">
@@ -66,7 +55,6 @@ const ZbSidebar = () => {
               <Text fontSize={item.isActive ? "md" : "sm"} color={item.isActive ? "blue.600" : "gray.600"}>
                 {item.title}
               </Text>
-
             </Flex>
           ))}
         </Box>
