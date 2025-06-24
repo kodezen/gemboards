@@ -6,7 +6,7 @@ import {
   VStack,
 } from "@chakra-ui/react"
 import { useState } from "react"
-import { useNavigate } from "react-router-dom"
+import { useLocation, useNavigate } from "react-router-dom"
 import { Menu } from "@chakra-ui/react"
 import { useSelector } from "react-redux"
 
@@ -46,30 +46,17 @@ const PlusIcon =
   </svg>
 const mainItems = [
   { title: "Dashboard", icon: Grid3x3Icon, url: "/", },
-  { title: "Boards", icon: BarChart3Icon, url: "/boards", isActive: true },
+  { title: "Boards", icon: BarChart3Icon, url: "/boards", },
   { title: "Report", icon: ClockIcon, url: "/reports" },
   { title: "Settings", icon: SettingsIcon, url: "/settings" },
-]
-
-const boardItems = [
-  {
-    title: "Kanban board",
-    icon: BarChart3Icon,
-    hasSubmenu: true,
-    subItems: [{ title: "Development Team", isActive: true }],
-  },
-  {
-    title: "Scrum board",
-    icon: CalendarIcon,
-    hasSubmenu: true,
-    subItems: [{ title: "Sprint 1" }, { title: "Sprint 2" }],
-  },
 ]
 
 const ZbSidebar = () => {
   const boards = useSelector((state) => state.boards);
   const [expandedBoards, setExpandedBoards] = useState(["Kanban board"]);
+
   const navigate = useNavigate();
+  const location = useLocation();
 
   const toggleBoard = (boardTitle) => {
     setExpandedBoards((prev) =>
@@ -79,6 +66,23 @@ const ZbSidebar = () => {
     )
   }
 
+  const boardItems = [
+    {
+      title: "Kanban board",
+      icon: BarChart3Icon,
+      hasSubmenu: true,
+      subItems: boards.data.filter(item => item.board_type === 'kanaban').map((item) => ({ title: item.board_title, id: item.board_id })),
+    },
+    {
+      title: "Scrum board",
+      icon: CalendarIcon,
+      hasSubmenu: true,
+      subItems: boards.data.filter(item => item.board_type === 'scrum').map((item) => ({ title: item.board_title , id: item.board_id})),
+    },
+  ]
+
+  const activeRoutePath = `/${location.pathname.split('/')[1]}`;
+
   return (
     <Box w="64" divideY={1} borderRight="1px" borderColor="gray.200" h="100vh" bg="white">
       <Box py={3}>
@@ -86,36 +90,40 @@ const ZbSidebar = () => {
           MAIN
         </Text>
         <Box as="ul" align="stretch" spacing={1} px={3} mb={4}>
-          {mainItems.map((item) => (
-            <Flex
-              textDecoration="none"
-              onClick={() => navigate(item.url)}
-              justify="space-between"
-              align="center"
-              px={3}
-              py={2}
-              cursor="pointer"
-              _hover={{ bg: "gray.50" }}
-              borderRadius="lg"
-              as="li"
-              key={item.title}
-              justifyContent="flex-start"
-              size="sm"
-              fontWeight={item.isActive ? "medium" : "normal"}
-              variant="ghost"
-              bg={item.isActive ? "#E9F2FF" : "transparent"}
-              color={item.isActive ? "blue.600" : "gray.600"}
-              hover={{ bg: "blue.50", color: "blue.600" }}
-              gap={3}
-              mb={1}
-            >
-              {item.icon && <item.icon />}
-              <Text fontSize={item.isActive ? "md" : "sm"} color={item.isActive ? "blue.600" : "gray.600"}>
-                {item.title}
-              </Text>
+          {mainItems.map((item) => {
+            if (activeRoutePath === item.url) item.isActive = true;
+            else item.isActive = false;
+            return (
+              <Flex
+                textDecoration="none"
+                onClick={() => navigate(item.url)}
+                justify="space-between"
+                align="center"
+                px={3}
+                py={2}
+                cursor="pointer"
+                _hover={{ bg: "gray.50" }}
+                borderRadius="lg"
+                as="li"
+                key={item.title}
+                justifyContent="flex-start"
+                size="sm"
+                fontWeight={item.isActive ? "medium" : "normal"}
+                variant="ghost"
+                bg={item.isActive ? "#E9F2FF" : "transparent"}
+                color={item.isActive ? "blue.600" : "gray.600"}
+                hover={{ bg: "blue.50", color: "blue.600" }}
+                gap={3}
+                mb={1}
+              >
+                {item.icon && <item.icon />}
+                <Text fontSize={item.isActive ? "md" : "sm"} color={item.isActive ? "blue.600" : "gray.600"}>
+                  {item.title}
+                </Text>
 
-            </Flex>
-          ))}
+              </Flex>
+            )
+          })}
         </Box>
       </Box>
       <Box >
@@ -158,9 +166,9 @@ const ZbSidebar = () => {
                       </Box>
                     </Flex>
                   </Menu.Trigger>
-                  <Menu.Positioner style={{ position: 'static', margin: 0 , transform: 'none' }}>
+                  <Menu.Positioner style={{ position: 'static', margin: 0, transform: 'none' }}>
                     <Menu.Content bg="transparent" boxShadow="none" p={0}>
-                      {boards?.data.map((subItem, subIndex) => (
+                      {item.subItems.map((subItem, subIndex) => (
                         <Menu.Item
                           key={subIndex}
                           as="div"
@@ -168,7 +176,7 @@ const ZbSidebar = () => {
                             marginLeft: 24,
                             marginTop: 5,
                             borderRadius: 8,
-                            width:195,
+                            width: 195,
                             padding: '8px 12px',
                             background: subItem.isActive ? '#E9F2FF' : 'transparent',
                             color: subItem.isActive ? '#2563eb' : '#4B5563',

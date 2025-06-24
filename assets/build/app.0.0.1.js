@@ -1523,8 +1523,7 @@ const mainItems = [{
 }, {
   title: "Boards",
   icon: BarChart3Icon,
-  url: "/boards",
-  isActive: true
+  url: "/boards"
 }, {
   title: "Report",
   icon: ClockIcon,
@@ -1534,31 +1533,32 @@ const mainItems = [{
   icon: SettingsIcon,
   url: "/settings"
 }];
-const boardItems = [{
-  title: "Kanban board",
-  icon: BarChart3Icon,
-  hasSubmenu: true,
-  subItems: [{
-    title: "Development Team",
-    isActive: true
-  }]
-}, {
-  title: "Scrum board",
-  icon: CalendarIcon,
-  hasSubmenu: true,
-  subItems: [{
-    title: "Sprint 1"
-  }, {
-    title: "Sprint 2"
-  }]
-}];
 const ZbSidebar = () => {
   const boards = (0,react_redux__WEBPACK_IMPORTED_MODULE_2__.useSelector)(state => state.boards);
   const [expandedBoards, setExpandedBoards] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(["Kanban board"]);
   const navigate = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_3__.useNavigate)();
+  const location = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_3__.useLocation)();
   const toggleBoard = boardTitle => {
     setExpandedBoards(prev => prev.includes(boardTitle) ? prev.filter(title => title !== boardTitle) : [...prev, boardTitle]);
   };
+  const boardItems = [{
+    title: "Kanban board",
+    icon: BarChart3Icon,
+    hasSubmenu: true,
+    subItems: boards.data.filter(item => item.board_type === 'kanaban').map(item => ({
+      title: item.board_title,
+      id: item.board_id
+    }))
+  }, {
+    title: "Scrum board",
+    icon: CalendarIcon,
+    hasSubmenu: true,
+    subItems: boards.data.filter(item => item.board_type === 'scrum').map(item => ({
+      title: item.board_title,
+      id: item.board_id
+    }))
+  }];
+  const activeRoutePath = `/${location.pathname.split('/')[1]}`;
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Box, {
     w: "64",
     divideY: 1,
@@ -1582,37 +1582,40 @@ const ZbSidebar = () => {
         spacing: 1,
         px: 3,
         mb: 4,
-        children: mainItems.map(item => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Flex, {
-          textDecoration: "none",
-          onClick: () => navigate(item.url),
-          justify: "space-between",
-          align: "center",
-          px: 3,
-          py: 2,
-          cursor: "pointer",
-          _hover: {
-            bg: "gray.50"
-          },
-          borderRadius: "lg",
-          as: "li",
-          justifyContent: "flex-start",
-          size: "sm",
-          fontWeight: item.isActive ? "medium" : "normal",
-          variant: "ghost",
-          bg: item.isActive ? "#E9F2FF" : "transparent",
-          color: item.isActive ? "blue.600" : "gray.600",
-          hover: {
-            bg: "blue.50",
-            color: "blue.600"
-          },
-          gap: 3,
-          mb: 1,
-          children: [item.icon && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(item.icon, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Text, {
-            fontSize: item.isActive ? "md" : "sm",
+        children: mainItems.map(item => {
+          if (activeRoutePath === item.url) item.isActive = true;else item.isActive = false;
+          return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Flex, {
+            textDecoration: "none",
+            onClick: () => navigate(item.url),
+            justify: "space-between",
+            align: "center",
+            px: 3,
+            py: 2,
+            cursor: "pointer",
+            _hover: {
+              bg: "gray.50"
+            },
+            borderRadius: "lg",
+            as: "li",
+            justifyContent: "flex-start",
+            size: "sm",
+            fontWeight: item.isActive ? "medium" : "normal",
+            variant: "ghost",
+            bg: item.isActive ? "#E9F2FF" : "transparent",
             color: item.isActive ? "blue.600" : "gray.600",
-            children: item.title
-          })]
-        }, item.title))
+            hover: {
+              bg: "blue.50",
+              color: "blue.600"
+            },
+            gap: 3,
+            mb: 1,
+            children: [item.icon && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(item.icon, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Text, {
+              fontSize: item.isActive ? "md" : "sm",
+              color: item.isActive ? "blue.600" : "gray.600",
+              children: item.title
+            })]
+          }, item.title);
+        })
       })]
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Box, {
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Flex, {
@@ -1677,7 +1680,7 @@ const ZbSidebar = () => {
                 bg: "transparent",
                 boxShadow: "none",
                 p: 0,
-                children: boards?.data.map((subItem, subIndex) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.MenuItem, {
+                children: item.subItems.map((subItem, subIndex) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.MenuItem, {
                   as: "div",
                   style: {
                     marginLeft: 24,
