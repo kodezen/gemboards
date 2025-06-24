@@ -174,7 +174,9 @@ export const formatCardDate = (start, end, time) => {
 	}
 };
 
-export const formatDateTimeRange = ({ startDate, endDate, time }) => {
+export const formatDateTimeRange = (params) => {
+	if (!params) return;
+	const { startDate, endDate, time } = params;
 	const formatDate = (dateStr) => {
 		const [year, month, day] = dateStr.split("-").map(Number);
 		const date = new Date(year, month - 1, day);

@@ -243,7 +243,7 @@ const TaskModal = ({
                             borderRadius="4px"
                             width="fit-content"
                         >
-                            {areAllKeysFilled(cardData.date_time) ? (
+                            {areAllKeysFilled(cardData?.date_time ?? {}) ? (
                                 <>
                                     <CalenderIcon />
                                     <Text
@@ -251,7 +251,7 @@ const TaskModal = ({
                                         fontSize="14px"
                                         fontWeight="600"
                                     >
-                                        {__(formatDateTimeRange(cardData.date_time), "zenboards")}
+                                        {__(formatDateTimeRange(cardData?.date_time ?? null), "zenboards")}
                                     </Text>
                                 </>
                             ) : (
