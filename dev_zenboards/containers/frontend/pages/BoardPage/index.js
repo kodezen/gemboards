@@ -72,7 +72,7 @@ const BoardPage = () => {
                     const columnData = initialColumnData();
                     await Promise.all(
                         columnData.map((column) =>
-                            dispatch(createColumn({ ...column, board_id: payload.id }))
+                            dispatch(createColumn({ ...column, board_id: payload.board_id }))
                         )
                     );
                 }

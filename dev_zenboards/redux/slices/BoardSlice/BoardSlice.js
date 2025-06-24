@@ -76,7 +76,7 @@ export const createBoard = createAsyncThunk('contentManager/createBoard', (board
                         })
                     );
                 }
-                return { ...res, board_title: res.title, board_slug: res.slug, board_id: res.id };
+                return { ...res, board_title: res.title, board_slug: res.slug, board_id: res.id, columns: [] };
             })
     } catch (error) {
         thunkAPI.dispatch(
@@ -156,7 +156,7 @@ const boardSlice = createSlice({
                 });
             })
             .addCase(deleteBoard.fulfilled, (state, action) => {
-                state.data = state.data.filter((item) => item.id !== action.payload);
+                state.data = state.data.filter((item) => item.board_id !== action.payload);
             })
 
             // column management

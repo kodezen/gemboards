@@ -20,19 +20,22 @@ export const getBoardsInitialValue = (id = null, data = null) => {
 export const initialColumnData = () => {
 
     return [
-        {
-            title: 'To Do',
-            slug: 'to-do',
+        {   
+            id: `temp-${Date.now()}`,
+            column_title: 'To Do',
+            column_slug: 'to-do',
             sort_order: [],
         },
         {
-            title: 'In Progress',
-            slug: 'in-progress',
+            id: `temp-${Date.now()}`,
+            column_title: 'In Progress',
+            column_slug: 'in-progress',
             sort_order: [],
         },
-        {
-            title: 'Done',
-            slug: 'done',
+        {   
+            id: `temp-${Date.now()}`,
+            column_title: 'Done',
+            column_slug: 'done',
             sort_order: [],
         },
     ]

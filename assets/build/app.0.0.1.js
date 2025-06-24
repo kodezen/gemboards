@@ -2028,16 +2028,19 @@ const getBoardsInitialValue = (id = null, data = null) => {
 };
 const initialColumnData = () => {
   return [{
-    title: 'To Do',
-    slug: 'to-do',
+    id: `temp-${Date.now()}`,
+    column_title: 'To Do',
+    column_slug: 'to-do',
     sort_order: []
   }, {
-    title: 'In Progress',
-    slug: 'in-progress',
+    id: `temp-${Date.now()}`,
+    column_title: 'In Progress',
+    column_slug: 'in-progress',
     sort_order: []
   }, {
-    title: 'Done',
-    slug: 'done',
+    id: `temp-${Date.now()}`,
+    column_title: 'Done',
+    column_slug: 'done',
     sort_order: []
   }];
 };
@@ -2168,7 +2171,7 @@ const BoardPage = () => {
           const columnData = (0,_helper__WEBPACK_IMPORTED_MODULE_7__.initialColumnData)();
           await Promise.all(columnData.map(column => dispatch((0,_ZRedux_slices_BoardSlice_columns_columns__WEBPACK_IMPORTED_MODULE_8__.createColumn)({
             ...column,
-            board_id: payload.id
+            board_id: payload.board_id
           }))));
         }
       } else {
@@ -3617,7 +3620,8 @@ const createBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_5__.createAsync
         ...res,
         board_title: res.title,
         board_slug: res.slug,
-        board_id: res.id
+        board_id: res.id,
+        columns: []
       };
     });
   } catch (error) {
@@ -3689,7 +3693,7 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_5__.createSlice)
         return item;
       });
     }).addCase(deleteBoard.fulfilled, (state, action) => {
-      state.data = state.data.filter(item => item.id !== action.payload);
+      state.data = state.data.filter(item => item.board_id !== action.payload);
     })
 
     // column management
