@@ -97,9 +97,9 @@ const CheckMarkIcon = () => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_
 });
 const CrossIcon = () => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("svg", {
   xmlns: "http://www.w3.org/2000/svg",
-  fill: "#000000",
-  width: "800px",
-  height: "800px",
+  fill: "#ffffff",
+  width: "30px",
+  height: "30px",
   viewBox: "0 0 1024 1024",
   children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("path", {
     d: "M697.4 759.2l61.8-61.8L573.8 512l185.4-185.4-61.8-61.8L512 450.2 326.6 264.8l-61.8 61.8L450.2 512 264.8 697.4l61.8 61.8L512 573.8z"
@@ -1098,13 +1098,15 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
 /* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/dist/react-redux.mjs");
-/* harmony import */ var react_dom__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! react-dom */ "react-dom");
-/* harmony import */ var react_dom__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(react_dom__WEBPACK_IMPORTED_MODULE_2__);
-/* harmony import */ var _ZRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @ZRedux/slices/notificationSlice/notificationSlice */ "./dev_zenboards/redux/slices/notificationSlice/notificationSlice.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/button/button.js");
+/* harmony import */ var react_dom__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react-dom */ "react-dom");
+/* harmony import */ var react_dom__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(react_dom__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _ZRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @ZRedux/slices/notificationSlice/notificationSlice */ "./dev_zenboards/redux/slices/notificationSlice/notificationSlice.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/box/box.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/flex/flex.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/typography/text.js");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__);
 /* harmony import */ var _assets_StaticIcons__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../assets/StaticIcons */ "./assets/StaticIcons/index.js");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__);
@@ -1116,26 +1118,50 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-const iconType = type => {
+const getNotificationStyles = type => {
   switch (type) {
     case 'success':
-      return 'notify-success';
-    case 'warning':
-      return 'notify-warning';
-    case 'error':
-      return 'notify-error';
+      return {
+        bg: '#00AD6B',
+        color: '#fff',
+        iconBg: '#F0FAF6',
+        iconBorder: '#91dcbf'
+      };
     case 'info':
+      return {
+        bg: '#7B68EE',
+        color: '#fff',
+        iconBg: '#F2F0FD',
+        iconBorder: '#C6BEF8'
+      };
+    case 'warning':
+      return {
+        bg: '#FDB022',
+        color: '#fff',
+        iconBg: '#FFF7E9',
+        iconBorder: '#FEDDA0'
+      };
+    case 'error':
+      return {
+        bg: '#FF4D4D',
+        color: '#fff',
+        iconBg: '#FFEDED',
+        iconBorder: '#FFB2B2'
+      };
     default:
-      return 'notify-information';
+      return {
+        bg: '#FFF',
+        color: '#000',
+        iconBg: 'gray.100',
+        iconBorder: 'gray.300'
+      };
   }
 };
 const Notification = () => {
   const notificationRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(null);
-  const targetElement = document.querySelector('#ZenBoardsAppElement');
-  // document.querySelector( '#zenboardsFrontendDashWrap' ) ||
-  // document.querySelector( '#zenboards-admin' );
   const notification = (0,react_redux__WEBPACK_IMPORTED_MODULE_6__.useSelector)(state => state.notification);
   const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_6__.useDispatch)();
+  const targetElement = document.querySelector('#ZenBoardsAppElement');
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     if (notification.isShow && targetElement) {
       notificationRef.current.style.position = 'fixed';
@@ -1154,40 +1180,76 @@ const Notification = () => {
   }, [notification.isShow]);
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     if (notification.isShow) {
-      const timeout_id = setTimeout(() => {
+      const timeoutId = setTimeout(() => {
         closeHandler();
       }, 6000);
-      return () => clearTimeout(timeout_id);
+      return () => clearTimeout(timeoutId);
     }
   }, [notification.isShow]);
   const closeHandler = () => {
-    dispatch((0,_ZRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_3__.showNotification)({
+    dispatch((0,_ZRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_2__.showNotification)({
       message: '',
       isShow: false,
       type: ''
     }));
   };
+  const {
+    bg,
+    color,
+    iconBg,
+    iconBorder
+  } = getNotificationStyles(notification.type);
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.Fragment, {
-    children: notification?.isShow && (0,react_dom__WEBPACK_IMPORTED_MODULE_2__.createPortal)(/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("div", {
-      className: `zenboards-notification ${notification.type && `zenboards-notification--${notification.type}`}`,
+    children: notification?.isShow && (0,react_dom__WEBPACK_IMPORTED_MODULE_1__.createPortal)(/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Box, {
       ref: notificationRef,
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("div", {
-        className: "zenboards-notification__message",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("span", {
-          className: 'zenboards-icon zenboards-icon--' + iconType(notification.type),
-          style: {
-            fontSize: '20px'
-          },
-          "aria-hidden": true
-        }), notification.isHtml ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("div", {
+      bg: bg,
+      color: color,
+      minW: "300px",
+      boxShadow: "0px 12px 72px -8px rgba(16, 24, 40, 0.25)",
+      borderRadius: "4px",
+      zIndex: "99999999",
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "space-between",
+      p: "10px 16px",
+      gap: "20px",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Flex, {
+        align: "center",
+        gap: "10px",
+        fontSize: "14px",
+        fontWeight: "400",
+        lineHeight: "21px",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Box, {
+          w: "26px",
+          h: "26px",
+          borderRadius: "full",
+          border: "1px solid",
+          borderColor: iconBorder,
+          bg: iconBg,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          fontSize: "20px",
+          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("span", {
+            className: 'zenboards-icon zenboards-icon--' + notification.type,
+            "aria-hidden": true
+          })
+        }), notification.isHtml ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Box, {
           dangerouslySetInnerHTML: {
             __html: notification.message
           }
-        }) : notification.message]
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Button, {
-        bg: "transparent",
+        }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Text, {
+          children: notification.message
+        })]
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Box, {
+        as: "button",
         onClick: closeHandler,
-        "aria-label": (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Close notification', 'zenboards'),
+        bg: "transparent",
+        border: "none",
+        color: "white",
+        fontSize: "16px",
+        cursor: "pointer",
+        ml: "8px",
         children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_assets_StaticIcons__WEBPACK_IMPORTED_MODULE_4__.CrossIcon, {})
       })]
     }), document.body)
