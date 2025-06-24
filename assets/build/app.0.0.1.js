@@ -4527,7 +4527,7 @@ const createCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncT
 const updateCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('contentManager/updateCard', async (cardData, thunkAPI) => {
   try {
     // const res = axios.post(`${rest_url}wp/v2/zenboards_task/${cardData.task_id}`, cardData);
-    const res = _ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.API.post(`${_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.namespace}zenboards_task/${cardData.task_id}`, cardData);
+    const res = _ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.API.post(`${_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.namespace}zenboards_task/${parseInt(cardData.task_id)}`, cardData);
     // const res = API.get(`wp/v2/zenboards_task/${cardData.task_id}`);
 
     thunkAPI.dispatch((0,_ZRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_2__.showNotification)({

@@ -44,7 +44,7 @@ export const createCard = createAsyncThunk( 'contentManager/createCard', async (
 export const updateCard = createAsyncThunk( 'contentManager/updateCard', async (cardData, thunkAPI) => {
     try {
       // const res = axios.post(`${rest_url}wp/v2/zenboards_task/${cardData.task_id}`, cardData);
-      const res = API.post(`${namespace}zenboards_task/${cardData.task_id}`, cardData);
+      const res = API.post(`${namespace}zenboards_task/${parseInt(cardData.task_id)}`, cardData);
       // const res = API.get(`wp/v2/zenboards_task/${cardData.task_id}`);
 
       thunkAPI.dispatch(

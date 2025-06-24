@@ -28,8 +28,14 @@ class Database {
 		$post_type = ZENBOARDS_PLUGIN_SLUG . '_task';
 		register_post_type($post_type, [
 			'label' => 'Task',
-			'public' => true,
-			'supports' => ['title', 'editor', 'author'],
+			'public'                => true,
+			'publicly_queryable'    => false,
+			'show_ui'               => false,
+			'show_in_menu'          => false,
+			'show_in_admin_bar'     => false,
+			'show_in_nav_menus'     => false,
+			'hierarchical'          => false,
+			'supports' => array( 'title', 'editor', 'author', 'excerpt', 'custom-fields', 'comments' ),
 			'show_in_rest'          => true,
 			'rest_base'             => $post_type,
 			'rest_namespace'        => ZENBOARDS_PLUGIN_SLUG . '/v1',
