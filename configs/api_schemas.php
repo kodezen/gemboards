@@ -38,6 +38,10 @@ return [
                             'description' => __('Column ID.', 'zenboards'),
                             'type'        => 'integer',
                         ],
+                        'board_id' => [
+                            'description' => __('Unique identifier for the board.', 'zenboards'),
+                            'type'        => 'integer',
+                        ],
                         'title' => [
                             'description' => __('Column title.', 'zenboards'),
                             'type'        => 'string',
@@ -55,6 +59,14 @@ return [
                                     ],
                                     'task_id' => [
                                         'description' => __('ID of the task.', 'zenboards'),
+                                        'type'        => 'integer',
+                                    ],
+                                    'column_id' => [
+                                        'description' => __('Column ID.', 'zenboards'),
+                                        'type'        => 'integer',
+                                    ],
+                                    'board_id' => [
+                                        'description' => __('Unique identifier for the board.', 'zenboards'),
                                         'type'        => 'integer',
                                     ],
                                     'title' => [

@@ -203,6 +203,8 @@ class Boards extends WP_REST_Controller
 
                 $card_data[] = [
                     'id'         => (int) $card->id,
+                    'column_id'  => (int) $column->id,
+                    'board_id'   => (int) $board_id,
                     'task_id'    => $task_id,
                     'title'      => __($task_title, 'zenboards'),
                     'description' => $task_description,
@@ -221,9 +223,11 @@ class Boards extends WP_REST_Controller
 
             $response['columns'][] = [
                 'id'    => (int) $column->id,
+                'board_id' => (int) $board_id,
                 'title' => __($column->title, 'zenboards'),
                 'cards' => $card_data,
             ];
+
         }
 
         $schema = $this->get_item_schema();
