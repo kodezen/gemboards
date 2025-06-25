@@ -3,7 +3,6 @@ import { __ } from '@wordpress/i18n';
 import { Box, Button, Grid, GridItem, Input, InputGroup, Tabs, Text } from '@chakra-ui/react';
 import { GridIcon, MenuIcon, SearchIcon } from '../../../../../assets/StaticIcons';
 import BoardCard from '@ZComponents/Card/BoardCard';
-import TabContent from './TabContent';
 import { useDispatch, useSelector } from 'react-redux';
 import { createBoard, getAllBoards, updateBoard } from '@ZRedux/slices/BoardSlice/BoardSlice';
 import { useNavigate } from 'react-router-dom';
@@ -15,13 +14,9 @@ import {
     ascendingOptions,
     getBoardsInitialValue,
     initialColumnData,
-    tabsData
 } from './helper';
 import { createColumn } from '@ZRedux/slices/BoardSlice/columns/columns';
 import Dropdown from '@ZComponents/Dropdown';
-
-import './styles.scss';
-import SubTopBar from '@ZComponents/SubTopBar';
 
 const BoardPage = () => {
     const boards = useSelector((state) => state.boards);
@@ -43,17 +38,17 @@ const BoardPage = () => {
     }, [])
     const onSubmit = async (values, { setSubmitting, resetForm }) => {
         setSubmitting(true);
-        delete values.description; // Remove description for test purpose
+        delete values.description;
 
         try {
-            if (!values.id) {
+            if (!values.board_id) {
                 const { payload } = await dispatch(createBoard(values));
 
                 if (payload?.id) {
                     const columnData = initialColumnData();
                     await Promise.all(
                         columnData.map((column) =>
-                            dispatch(createColumn({ ...column, board_id: payload.id }))
+                            dispatch(createColumn({ ...column, board_id: payload.board_id }))
                         )
                     );
                 }
@@ -86,10 +81,11 @@ const BoardPage = () => {
                     display="flex"
                     flexDirection="column"
                     alignItems="center"
-                    gap="16px"
+                    gap="24px"
                     width="100%"
                 >
-                    {/* Render recent boards here */}
+                    {/* Render all boards here */}
+
                     <Box
                         display="flex"
                         flexDirection="row"
@@ -97,39 +93,40 @@ const BoardPage = () => {
                         justifyContent="space-between"
                         w="100%"
                     >
-                        <SubTopBar heading={__('Recently Opens', 'zenboards')}>
-                            <Box
-                                display="flex"
-                                flexDirection="row"
-                                alignItems="center"
-                                gap="12px"
-                            >
-                                <InputGroup flex="1" startElement={<SearchIcon />} >
-                                    <Input placeholder="Search board..." />
-                                </InputGroup>
-                                <Button
-                                    onClick={() => setOpenDrawer(true)}
-                                    bg="var(--zenboards-primary-color)"
-                                    variant="solid">
-                                    <Box
-                                        as="svg"
-                                        viewBox="0 0 24 24"
-                                        boxSize="32px"
-                                        fill="#ffffff"
-                                        xmlns="http://www.w3.org/2000/svg"
-                                        color="#ffffff"
-                                    >
-                                        <path d="M6 12H18" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                                        <path d="M12 18V6" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                                    </Box>
-                                    {__('Add new board', 'zenboards')}
-                                </Button>
-                            </Box>
-                        </SubTopBar>
-                        <BoardDrawer
-                            openDrawer={openDrawer}
-                            setOpenDrawer={setOpenDrawer}
-                        />
+                        <Text fontSize="24px" fontWeight="600">{__('All boards', 'zenboards')}</Text>
+                        <Box
+                            display="flex"
+                            flexDirection="row"
+                            alignItems="center"
+                            gap="12px"
+                        >
+                            <InputGroup flex="1" startElement={<SearchIcon />} >
+                                <Input placeholder="Search board..." />
+                            </InputGroup>
+
+                            <Button
+                                onClick={() => setOpenDrawer(true)}
+                                bg="var(--zenboards-primary-color)"
+                                variant="solid">
+                                <Box
+                                    as="svg"
+                                    viewBox="0 0 24 24"
+                                    boxSize="32px"
+                                    fill="#ffffff"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    color="#ffffff"
+                                >
+                                    <path d="M6 12H18" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                    <path d="M12 18V6" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                </Box>
+                                {__('Add new board', 'zenboards')}
+                            </Button>
+
+                            <BoardDrawer
+                                openDrawer={openDrawer}
+                                setOpenDrawer={setOpenDrawer}
+                            />
+                        </Box>
                     </Box>
                     <Box
                         display="flex"
@@ -212,41 +209,6 @@ const BoardPage = () => {
                     </Grid>
                 </Box>
             </Formik >
-            <Box
-                display="flex"
-                flexDirection="column"
-                alignItems="start"
-                gap="16px"
-                width="100%"
-            >
-                {/* Render my tasks here */}
-                <Text fontSize="24px" fontWeight="600">{__('My Tasks', 'zenboards')}</Text>
-                <Box
-                    display="flex"
-                    flexDirection="column"
-                    bg="#FFF"
-                    boxShadow="var(--zenboards-box-shadow)"
-                    borderRadius="6px"
-                    width="100%"
-                >
-                    <Tabs.Root value={tabValue} onValueChange={(e) => setTabValue(e.value)} defaultValue="upcoming">
-                        <Tabs.List>
-                            {tabsData.map(tab => (
-                                <Tabs.Trigger
-                                    key={tab.value}
-                                    value={tab.value}
-                                    className={`zenboards-tab-trigger${tabValue === tab.value ? '--active' : ''}`}
-                                >
-                                    {tab.label}
-                                </Tabs.Trigger>
-                            ))}
-                        </Tabs.List>
-
-                        <TabContent tabValue={tabValue} />
-                    </Tabs.Root>
-
-                </Box>
-            </Box>
         </Box >
     );
 };

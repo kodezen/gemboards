@@ -7,6 +7,8 @@ import Layout from './layout';
 
 
 const Frontend = () => {
+    const location = useLocation();
+
     return (
         <>
             <Layout>

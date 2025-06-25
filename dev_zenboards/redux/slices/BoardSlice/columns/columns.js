@@ -3,24 +3,24 @@ import { makeRequest } from "@ZUtils/helper";
 import { __ } from "@wordpress/i18n";
 import { showNotification } from "@ZRedux/slices/notificationSlice/notificationSlice";
 
-export const getAllColumns = createAsyncThunk('contentManager/getAllColumns', (boardId, thunkAPI) => {
-    try {
-        const params = boardId ? { board_id: boardId } : {};
-        return makeRequest('get_columns', params)
-            .then((res) => {
-                return res;
-            })
-    } catch (error) {
-        thunkAPI.dispatch(
-            showNotification({
-                message: error,
-                isShow: true,
-                type: 'error',
-            })
-        );
-        return thunkAPI.rejectWithValue(error.message);
-    }
-})
+// export const getAllColumns = createAsyncThunk('contentManager/getAllColumns', (boardId, thunkAPI) => {
+//     try {
+//         const params = boardId ? { board_id: boardId } : {};
+//         return makeRequest('get_columns', params)
+//             .then((res) => {
+//                 return res;
+//             })
+//     } catch (error) {
+//         thunkAPI.dispatch(
+//             showNotification({
+//                 message: error,
+//                 isShow: true,
+//                 type: 'error',
+//             })
+//         );
+//         return thunkAPI.rejectWithValue(error.message);
+//     }
+// })
 
 export const createColumn = createAsyncThunk('contentManager/createColumn', (columnData, thunkAPI) => {
     try {
@@ -33,7 +33,7 @@ export const createColumn = createAsyncThunk('contentManager/createColumn', (col
                         type: 'success',
                     })
                 );
-                return res;
+                return {res, tempId: columnData.id};
             })
     } catch (error) {
         thunkAPI.dispatch(
@@ -58,7 +58,7 @@ export const updateColumn = createAsyncThunk('contentManager/updateColumn', (col
                         type: 'success',
                     })
                 );
-                return res;
+                return {res, board_id: columnData.board_id};
             })
     } catch (error) {
         thunkAPI.dispatch(
@@ -72,9 +72,9 @@ export const updateColumn = createAsyncThunk('contentManager/updateColumn', (col
     }
 })
 
-export const deleteColumn = createAsyncThunk('contentManager/deleteColumn', (id, thunkAPI) => {
+export const deleteColumn = createAsyncThunk('contentManager/deleteColumn', ({column_id, board_id}, thunkAPI) => {
     try {
-        return makeRequest('delete_column', {column_id: id})
+        return makeRequest('delete_column', {column_id})
             .then((res) => {
                 thunkAPI.dispatch(
                     showNotification({
@@ -83,7 +83,7 @@ export const deleteColumn = createAsyncThunk('contentManager/deleteColumn', (id,
                         type: 'success',
                     })
                 );
-                return id;
+                return {column_id, board_id};
             })
     } catch (error) {
         thunkAPI.dispatch(
