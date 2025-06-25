@@ -4639,7 +4639,10 @@ const TaskPage = () => {
                     size: "xs",
                     bg: "var(--zenboards-text-color)",
                     color: "#FFF",
-                    onClick: () => setOpenColumnInput(false),
+                    onClick: e => {
+                      e.stopPropagation();
+                      setOpenColumnInput(false);
+                    },
                     "aria-label": "Close",
                     children: "Close"
                   })]
