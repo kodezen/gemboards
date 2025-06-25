@@ -1,26 +1,8 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import { makeRequest } from "@ZUtils/helper";
+import { API, makeRequest, namespace, rest_url } from "@ZUtils/helper";
 import { __ } from "@wordpress/i18n";
 import { showNotification } from "@ZRedux/slices/notificationSlice/notificationSlice";
-
-// export const getAllColumns = createAsyncThunk('contentManager/getAllColumns', (boardId, thunkAPI) => {
-//     try {
-//         const params = boardId ? { board_id: boardId } : {};
-//         return makeRequest('get_columns', params)
-//             .then((res) => {
-//                 return res;
-//             })
-//     } catch (error) {
-//         thunkAPI.dispatch(
-//             showNotification({
-//                 message: error,
-//                 isShow: true,
-//                 type: 'error',
-//             })
-//         );
-//         return thunkAPI.rejectWithValue(error.message);
-//     }
-// })
+import axios from "axios";
 
 export const createCard = createAsyncThunk( 'contentManager/createCard', async (cardData, thunkAPI) => {
     try {
@@ -38,6 +20,41 @@ export const createCard = createAsyncThunk( 'contentManager/createCard', async (
         res,
         columnId: cardData.column_id,
         boardId: cardData.board_id,
+        cardData,
+      };
+    } catch (error) {
+      thunkAPI.dispatch(
+        showNotification({
+          message: error?.message || 'Failed to create card',
+          isShow: true,
+          type: 'error',
+        })
+      );
+
+      return thunkAPI.rejectWithValue({
+        error: error.message,
+        columnId: cardData.column_id,
+        boardId: cardData.board_id,
+        cardData,
+      });
+    }
+  }
+);
+
+export const updateCard = createAsyncThunk( 'contentManager/updateCard', async (cardData, thunkAPI) => {
+    try {
+      const res = API.post(`${namespace}zenboards_task/${parseInt(cardData.post_ID)}`, cardData);
+
+      thunkAPI.dispatch(
+        showNotification({
+          message: __('Card updated successfully', 'zenboards'),
+          isShow: true,
+          type: 'success',
+        })
+      );
+
+      return {
+        data: res.data,
         cardData,
       };
     } catch (error) {

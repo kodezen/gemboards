@@ -11,72 +11,11 @@ import { getBoard } from '@ZRedux/slices/BoardSlice/BoardSlice';
 import Loader from '@ZComponents/Loader';
 
 import './styles.scss';
-import { createColumn, getAllColumns, updateColumn } from '@ZRedux/slices/BoardSlice/columns/columns';
+import { createColumn, updateColumn } from '@ZRedux/slices/BoardSlice/columns/columns';
 import { Formik } from 'formik';
 import { getBoardInitialValue } from './helper';
-import { createCard } from '@ZRedux/slices/BoardSlice/cards/cards';
-import { app_route } from '@ZUtils/helper';
-import TaskDetails from './TaskDetails';
-
-const BoardsColumns = [
-  {
-    id: 1,
-    title: __("To Do", "zenboards"),
-    cards: [
-      {
-        id: 'card_1',
-        title: __("Task 1", "zenboards"),
-        date_time: {
-          startDate: "2021-01-01",
-          endDate: "2021-01-05",
-          time: "23:40",
-        },
-        assignee: __("John Doe", "zenboards"),
-      },
-      {
-        id: 'card_2',
-        title: __("Task 2", "zenboards"),
-        date_time: {
-          startDate: "2021-01-03",
-          endDate: "2021-01-07",
-          time: "16:20",
-        },
-        assignee: __("John Doe", "zenboards"),
-      },
-      {
-        id: 'card_3',
-        title: __("Task 3", "zenboards"),
-        date_time: {
-          startDate: "2021-01-02",
-          endDate: "2021-01-08",
-          time: "22:40",
-        },
-        assignee: __("John Doe", "zenboards"),
-      },
-    ],
-  },
-  {
-    id: 2,
-    title: __("In Progress", "zenboards"),
-    cards: [
-      {
-        id: 'card_4',
-        title: __("Task 1", "zenboards"),
-        date_time: {
-          startDate: "2021-01-04",
-          endDate: "2021-01-10",
-          time: "16:55",
-        },
-        assignee: __("John Doe", "zenboards"),
-      },
-    ],
-  },
-  {
-    id: 3,
-    title: __("Done", "zenboards"),
-    cards: [],
-  },
-];
+import { createCard, updateCard } from '@ZRedux/slices/BoardSlice/cards/cards';
+import { generateSlug } from '@ZUtils/helper';
 
 const TaskPage = () => {
   const boards = useSelector((state) => state.boards);
@@ -225,53 +164,97 @@ const TaskPage = () => {
   }, [matchedBoard?.columns]);
 
   const onSubmit = (values, { resetForm, setSubmitting }) => {
-    // setSubmitting(true);
-    console.log({ values });
+
+    if (values.task_id) {
+      let taskFromValues, taskFromRedux;
+      for (const column of values.columns) {
+        const foundCard = column.cards.find(card => card.task_id === values.task_id);
+        if (foundCard) {
+          taskFromValues = foundCard;
+          break;
+        }
+      }
+
+      for (const column of columns) {
+        const foundCard = column.cards.find(card => card.task_id === values.task_id);
+        if (foundCard) {
+          taskFromRedux = foundCard;
+          break;
+        }
+      }
+
+      // Compare and get updated fields
+      const updatedTask = {};
+      if (taskFromValues && taskFromRedux) {
+        for (const key in taskFromValues) {
+          const valueFromValues = taskFromValues[key];
+          const valueFromRedux = taskFromRedux[key];
+
+          // Handle object/array comparison deeply if needed
+          const isEqual = JSON.stringify(valueFromValues) === JSON.stringify(valueFromRedux);
+          if (!isEqual) {
+            updatedTask[key] = valueFromValues;
+          }
+        }
+      }
+
+      dispatch(updateCard({ ...updatedTask, post_ID: values.task_id })).finally(() => {
+        setSubmitting(false);
+      })
+      return;
+    }
 
     if (values.card_title) {
-      // const currentColumn = values.columns.find((column) => column.id === values.column_id);
-      // const lastCardId = Math.max(0, ...currentColumn.cards.map(card => card.id));
-      const tempId = `temp-${Date.now()}`
-
       const cardData = {
         column_id: values.column_id,
         board_id: values.board_id,
         title: values.card_title,
         slug: values.card_slug,
-        id: tempId,
+        id: `temp-${Date.now()}`,
 
         // todo: change later when the ajax is fixed
         sprint_id: 1,
         sort_order: 11,
         due_date: '10th Dec 2025'
       }
-      dispatch(createCard(cardData)).then(({ payload }) => {
-        // console.log({ payload });
-      }).finally(() => {
+      dispatch(createCard(cardData)).finally(() => {
         setSubmitting(false);
         resetForm();
       })
       return;
     }
 
-    if (values.id) {
-      dispatch(updateColumn(values)).then(({ payload }) => {
-        // console.log({payload});
-      }).finally(() => {
+    if (values.column_id) {
+      const updatedColumnData = {
+        id: values.column_id,
+        board_id: values.board_id,
+        column_title: values.column_title,
+        column_slug: values.column_slug,
+        sort_order: 10
+      }
+      dispatch(updateColumn(updatedColumnData)).finally(() => {
         setSubmitting(false);
         resetForm();
       })
       return;
     }
 
-    dispatch(createColumn(values)).then(({ payload }) => {
+    const newColumnData = {
+      id: `temp-${Date.now()}`,
+      board_id: values.board_id,
+      column_title: values.column_title,
+      column_slug: values.column_slug,
+      sort_order: 10
+    }
+
+    dispatch(createColumn(newColumnData)).then(({ payload }) => {
       setColumns([...columns, payload]);
     }).finally(() => {
       setOpenColumnInput(false);
       setSubmitting(false);
       resetForm();
     });
- 
+
   }
 
   return (
@@ -302,9 +285,10 @@ const TaskPage = () => {
                   onDragEnd={handleDragEnd}
                 >
                   <SortableContext items={columns.map(col => `column-${col.id}`)} strategy={horizontalListSortingStrategy}>
-                    {columns.map((column) => (
+                    {columns.map((column, index) => (
                       <SortableColumn
                         key={column?.id}
+                        index={index}
                         setCurrentColumnId={setCurrentColumnId}
                         column={column}
                         setColumns={setColumns}
@@ -385,10 +369,14 @@ const TaskPage = () => {
                         isRequired
                         onChange={(e) => {
                           setFieldValue('column_title', e.target.value);
-                          setFieldValue('column_slug', e.target.value.toLowerCase().replace(/\s+/g, '-'));
-                          // handleSubmit();
+                          setFieldValue('column_slug', generateSlug(e.target.value));
                         }}
                         onBlur={handleSubmit}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter') {
+                            handleSubmit();
+                          }
+                        }}
                       />
                     </Field.Root>
                   )}

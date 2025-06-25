@@ -3,7 +3,6 @@ import { __ } from '@wordpress/i18n';
 import { Box, Button, Grid, GridItem, Input, InputGroup, Tabs, Text } from '@chakra-ui/react';
 import { GridIcon, MenuIcon, SearchIcon } from '../../../../../assets/StaticIcons';
 import BoardCard from '@ZComponents/Card/BoardCard';
-import TabContent from './TabContent';
 import { useDispatch, useSelector } from 'react-redux';
 import { createBoard, getAllBoards, updateBoard } from '@ZRedux/slices/BoardSlice/BoardSlice';
 import { useNavigate } from 'react-router-dom';
@@ -15,7 +14,6 @@ import {
     ascendingOptions,
     getBoardsInitialValue,
     initialColumnData,
-    tabsData
 } from './helper';
 import { createColumn } from '@ZRedux/slices/BoardSlice/columns/columns';
 import Dropdown from '@ZComponents/Dropdown';
@@ -43,17 +41,17 @@ const BoardPage = () => {
     }, [])
     const onSubmit = async (values, { setSubmitting, resetForm }) => {
         setSubmitting(true);
-        delete values.description; // Remove description for test purpose
+        delete values.description;
 
         try {
-            if (!values.id) {
+            if (!values.board_id) {
                 const { payload } = await dispatch(createBoard(values));
 
                 if (payload?.id) {
                     const columnData = initialColumnData();
                     await Promise.all(
                         columnData.map((column) =>
-                            dispatch(createColumn({ ...column, board_id: payload.id }))
+                            dispatch(createColumn({ ...column, board_id: payload.board_id }))
                         )
                     );
                 }
@@ -89,7 +87,8 @@ const BoardPage = () => {
                     gap="16px"
                     width="100%"
                 >
-                    {/* Render recent boards here */}
+                    {/* Render all boards here */}
+
                     <Box
                         display="flex"
                         flexDirection="row"
@@ -212,41 +211,6 @@ const BoardPage = () => {
                     </Grid>
                 </Box>
             </Formik >
-            <Box
-                display="flex"
-                flexDirection="column"
-                alignItems="start"
-                gap="16px"
-                width="100%"
-            >
-                {/* Render my tasks here */}
-                <Text fontSize="24px" fontWeight="600">{__('My Tasks', 'zenboards')}</Text>
-                <Box
-                    display="flex"
-                    flexDirection="column"
-                    bg="#FFF"
-                    boxShadow="var(--zenboards-box-shadow)"
-                    borderRadius="6px"
-                    width="100%"
-                >
-                    <Tabs.Root value={tabValue} onValueChange={(e) => setTabValue(e.value)} defaultValue="upcoming">
-                        <Tabs.List>
-                            {tabsData.map(tab => (
-                                <Tabs.Trigger
-                                    key={tab.value}
-                                    value={tab.value}
-                                    className={`zenboards-tab-trigger${tabValue === tab.value ? '--active' : ''}`}
-                                >
-                                    {tab.label}
-                                </Tabs.Trigger>
-                            ))}
-                        </Tabs.List>
-
-                        <TabContent tabValue={tabValue} />
-                    </Tabs.Root>
-
-                </Box>
-            </Box>
         </Box >
     );
 };
