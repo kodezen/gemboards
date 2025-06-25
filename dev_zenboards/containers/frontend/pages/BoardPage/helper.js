@@ -20,26 +20,42 @@ export const getBoardsInitialValue = (id = null, data = null) => {
 export const initialColumnData = () => {
 
     return [
-        {   
-            id: `temp-${Date.now()}`,
-            column_title: 'To Do',
-            column_slug: 'to-do',
+        {
+            title: 'To Do',
+            slug: 'to-do',
             sort_order: [],
         },
         {
-            id: `temp-${Date.now()}`,
-            column_title: 'In Progress',
-            column_slug: 'in-progress',
+            title: 'In Progress',
+            slug: 'in-progress',
             sort_order: [],
         },
-        {   
-            id: `temp-${Date.now()}`,
-            column_title: 'Done',
-            column_slug: 'done',
+        {
+            title: 'Done',
+            slug: 'done',
             sort_order: [],
         },
     ]
 }
+
+export const tabsData = [
+    {
+        value: "upcoming",
+        label: __('Upcoming', 'zenboards'),
+    },
+    {
+        value: "overdue",
+        label: __('Overdue', 'zenboards'),
+    },
+    {
+        value: "completed",
+        label: __('Completed', 'zenboards'),
+    },
+    {
+        value: "others",
+        label: __('Others', 'zenboards'),
+    }
+];
 
 export const activeOptions = [
     { label: "Active", value: "Active" },

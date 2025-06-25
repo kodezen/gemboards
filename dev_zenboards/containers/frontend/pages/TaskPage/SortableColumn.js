@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Box, Button, Editable, EditableInput, EditablePreview, IconButton, Input, Text, useEditable, useEditableContext, Wrap } from '@chakra-ui/react';
+import { Box, Button, Editable, EditableInput, EditablePreview, IconButton, Input, Text, useEditable, Wrap } from '@chakra-ui/react';
 import { __ } from '@wordpress/i18n';
 import {
   SortableContext,
@@ -16,17 +16,16 @@ import { generateSlug } from '@ZUtils/helper';
 import { CheckMarkIcon, CrossIcon, TrashIcon } from '../../../../../assets/StaticIcons';
 
 const SortableColumn = ({
-  index : columnIndex,
   column,
   columns,
   setColumns,
   setCurrentColumnId,
 }) => {
-  const { values, setFieldValue, isSubmitting, handleSubmit, } = useFormikContext();
+  const { values, setFieldValue, isSubmitting, handleSubmit,} = useFormikContext();
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: `column-${column.id}` });
   const [openTaskInput, setOpenTaskInput] = useState(false);
   const [isValueChanged, setIsValueChanged] = useState(true);
-  const [editableValue, setEditableValue] = useState(column?.title ?? column?.res?.title);
+  const [editableValue, setEditableValue] = useState(column?.title ?? '');
 
   const dispatch = useDispatch();
 
@@ -38,7 +37,7 @@ const SortableColumn = ({
   };
 
   const handleDeleteColumn = (column_id) => {
-    dispatch(deleteColumn({ column_id, board_id: values.board_id }));
+    dispatch(deleteColumn(column_id))
   };
 
   return (
@@ -71,18 +70,18 @@ const SortableColumn = ({
         <Editable.Root
           value={editableValue}
           onValueChange={(e) => {
+            setCurrentColumnId(column?.id);
             setEditableValue(e.value);
             setIsValueChanged(false);
-            setFieldValue('column_id', column?.id ?? column.res.id);
-            setFieldValue('column_title', e.value);
-            setFieldValue('column_slug', generateSlug(e.value));
+            setFieldValue('title', e.value);
+            setFieldValue('slug', generateSlug(e.value));
           }}
           placeholder="Click to edit"
           fontSize="14px"
           fontWeight="600"
           color="var(--zenboards-text-color)"
         >
-          <EditablePreview/>
+          <Editable.Preview />
           <Editable.Input width="70%" outline="1px solid var(--zenboards-primary-color)" />
           <Editable.Control>
             <Editable.CancelTrigger asChild>
@@ -144,25 +143,23 @@ const SortableColumn = ({
           </Box>
         </Box>
       </Box>
-      {column?.cards &&
-        <SortableContext
-          key={`${column?.id}-${column?.cards?.length ?? 0}`} // key changes when cards are added
-          items={column?.cards?.map(card => `card-${card?.id}`)}
-          strategy={verticalListSortingStrategy}
-        >
-          {column?.cards?.length > 0 && column?.cards?.map((card, cardIndex) => (
-            <SortableCard
-              key={card?.id}
-              card={card}
-              columnId={column?.id}
-              columnIndex={columnIndex}
-              cardIndex={cardIndex}
-              cards={column?.cards ?? []}
-              onReorder={handleCardReorder}
-            />
-          ))}
-        </SortableContext>
-      }
+
+      <SortableContext
+        key={`${column?.id}-${column?.cards?.length ?? 0}`} // key changes when cards are added
+        items={column.cards.map(card => `card-${card.id}`)}
+        strategy={verticalListSortingStrategy}
+      >
+        {column?.cards.map((card) => (
+          <SortableCard
+            key={card?.id}
+            card={card}
+            columnId={column?.id}
+            cards={column?.cards ?? []}
+            onReorder={handleCardReorder}
+          />
+        ))}
+      </SortableContext>
+
 
       <Box
         display="flex"

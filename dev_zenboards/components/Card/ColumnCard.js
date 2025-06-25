@@ -14,9 +14,7 @@ const ColumnCard = ({
   assignee = __('John Doe', 'zenboards'),
   columnId,
   cardId,
-  setIsOpenModal,
-  cardIndex,
-  columnIndex,
+  setIsOpenModal
 }) => {
   const dispatch = useDispatch();
   const boardId = parseInt(app_route.board_id);
@@ -144,6 +142,8 @@ const ColumnCard = ({
 };
 
 export default ColumnCard;
+
+
 
 const DemoAvatars = () => {
   return (

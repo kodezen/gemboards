@@ -28,30 +28,9 @@ class Database {
 		$post_type = ZENBOARDS_PLUGIN_SLUG . '_task';
 		register_post_type($post_type, [
 			'label' => 'Task',
-			'public'                => true,
-			'publicly_queryable'    => false,
-			'show_ui'               => false,
-			'show_in_menu'          => false,
-			'show_in_admin_bar'     => false,
-			'show_in_nav_menus'     => false,
-			'hierarchical'          => false,
-			'supports' => array( 'title', 'editor', 'author', 'excerpt', 'custom-fields', 'comments' ),
-			'show_in_rest'          => true,
-			'rest_base'             => $post_type,
-			'rest_namespace'        => ZENBOARDS_PLUGIN_SLUG . '/v1',
-			'rest_controller_class' => 'WP_REST_Posts_Controller',
-			'capability_type'           => 'post',
-			'capabilities'              => array(
-				'edit_post'             => 'edit_zenboards_task',
-				'read_post'             => 'read_zenboards_task',
-				'delete_post'           => 'delete_zenboards_task',
-				'delete_posts'          => 'delete_zenboards_tasks',
-				'edit_posts'            => 'edit_zenboards_tasks',
-				'edit_others_posts'     => 'edit_others_zenboards_tasks',
-				'publish_posts'         => 'publish_zenboards_tasks',
-				'read_private_posts'    => 'read_private_zenboards_tasks',
-				'create_posts'          => 'edit_zenboards_tasks',
-			),
+			'public' => true,
+			'supports' => ['title', 'editor', 'author'],
+			'show_in_rest' => true
 		]);
 	}
 
