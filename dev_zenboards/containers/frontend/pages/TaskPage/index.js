@@ -264,7 +264,7 @@ const TaskPage = () => {
     });
 
   }
-
+  console.log('columns', openColumnInput);
   return (
     <>
       {isLoading ? <Loader /> : (
@@ -382,7 +382,6 @@ const TaskPage = () => {
                             setFieldValue('column_title', e.target.value);
                             setFieldValue('column_slug', generateSlug(e.target.value));
                           }}
-                          onBlur={handleSubmit}
                           onKeyDown={(e) => {
                             if (e.key === 'Enter') {
                               handleSubmit();
@@ -398,10 +397,17 @@ const TaskPage = () => {
                           <Button variant="solid" size="xs" bg="var(--zenboards-primary-color)" color="#FFF" onClick={handleSubmit}>
                             Add list
                           </Button>
-                          <Button variant="solid" size="xs" bg="var(--zenboards-text-color)" color="#FFF" onClick={() => openColumnInput(false)}
-                            aria-label="Close">
-                            close
+                          <Button
+                            variant="solid"
+                            size="xs"
+                            bg="var(--zenboards-text-color)"
+                            color="#FFF"
+                            onClick={() => setOpenColumnInput(false)}
+                            aria-label="Close"
+                          >
+                            Close
                           </Button>
+
                         </Flex>
                       </Box>
                     )}

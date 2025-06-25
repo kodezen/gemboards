@@ -4496,6 +4496,7 @@ const TaskPage = () => {
       resetForm();
     });
   };
+  console.log('columns', openColumnInput);
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.Fragment, {
     children: isLoading ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(_ZComponents_Loader__WEBPACK_IMPORTED_MODULE_7__["default"], {}) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(formik__WEBPACK_IMPORTED_MODULE_17__.Formik, {
       enableReinitialize: true,
@@ -4609,7 +4610,6 @@ const TaskPage = () => {
                     setFieldValue('column_title', e.target.value);
                     setFieldValue('column_slug', (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_12__.generateSlug)(e.target.value));
                   },
-                  onBlur: handleSubmit,
                   onKeyDown: e => {
                     if (e.key === 'Enter') {
                       handleSubmit();
@@ -4639,9 +4639,9 @@ const TaskPage = () => {
                     size: "xs",
                     bg: "var(--zenboards-text-color)",
                     color: "#FFF",
-                    onClick: () => openColumnInput(false),
+                    onClick: () => setOpenColumnInput(false),
                     "aria-label": "Close",
-                    children: "close"
+                    children: "Close"
                   })]
                 })]
               })]
