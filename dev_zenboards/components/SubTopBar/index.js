@@ -1,9 +1,38 @@
+// import React from 'react';
+// import './styles.scss';
+
+// const SubTopBar = ({ heading, status = false, children}) => {
+//     return (
+// 		<React.Fragment>
+// 			<div className="zenboards-sub-top-header">
+// 				<div className="zenboards-sub-top-header__title">
+// 					{ heading }{ ' ' }
+// 					{ status && (
+// 						<span
+// 							className={ `zenboards-status zenboards-status--${ status }` }
+// 						>
+// 							{ statusData[ status ] }
+// 						</span>
+// 					) }
+// 				</div>
+// 				<div className="zenboards-sub-top-header__content">
+// 					{ children }
+// 				</div>
+// 			</div>
+// 		</React.Fragment>
+// 	);
+// };
+
+// export default SubTopBar;
+
+
 import React from 'react';
-import { Flex, Text } from '@chakra-ui/react';
+import { Box, Flex, Text } from '@chakra-ui/react';
 
 const SubTopBar = ({ heading, children }) => {
 	return (
 		<Flex
+			// maxW="calc(1280px - 30px)"
 			w="100%"
 			mx="auto"
 			px="5px"
