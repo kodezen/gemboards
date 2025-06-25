@@ -8,6 +8,7 @@ import {
 } from "@chakra-ui/react";
 
 import './styles.scss';
+import { useEffect } from "react";
 
 const ZbDrawer = ({
   title = "Drawer Title",
@@ -20,9 +21,26 @@ const ZbDrawer = ({
   showCloseButton = true,
   initialFocusEl = null,
   footerButtons = null,
+  shrinkPageOnOpen = false,
 }) => {
   const recipe = useRecipe({ key: "defaultBorderStyle" });
   const defaultBorderStyles = recipe();
+
+  useEffect(() => {
+    if (!shrinkPageOnOpen) return;
+
+    const className = `zenboards-drawer-open-${placement}`;
+    
+    if (isOpen) {
+      document.body.classList.add(className);
+    } else {
+      document.body.classList.remove(className);
+    }
+
+    return () => {
+      document.body.classList.remove(className);
+    };
+  }, [isOpen, shrinkPageOnOpen, placement]);
 
   return (
     <Drawer.Root
@@ -32,12 +50,13 @@ const ZbDrawer = ({
       placement={placement}
       initialFocusEl={initialFocusEl}
       closeOnInteractOutside={closeOnInteractOutside}
-      modal={closeOnInteractOutside}
+      modal={closeOnInteractOutside && !shrinkPageOnOpen}
     >
       <Portal>
-        {closeOnInteractOutside && <Drawer.Backdrop />}
+        {(closeOnInteractOutside || !shrinkPageOnOpen)  && <Drawer.Backdrop />}
         <Drawer.Positioner
-          style={!closeOnInteractOutside ? { pointerEvents: "none" } : ''}
+          right={placement === "end" ? 0 : 'unset'}
+          style={(!closeOnInteractOutside || shrinkPageOnOpen) ? { pointerEvents: "auto", insetInlineStart: "unset", width: '320px'} : {}}
         >
           <Drawer.Content>
             <Drawer.Header
@@ -64,7 +83,7 @@ const ZbDrawer = ({
                 )
               }
             </Drawer.Header>
-            <Drawer.Body>{children}</Drawer.Body>
+            <Drawer.Body> {children}</Drawer.Body>
             {footerButtons && (
               <Box
                 display="flex"

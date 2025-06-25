@@ -1,0 +1,9 @@
+body.zenboards-drawer-open-end {
+  margin-right: 300px; // Adjust based on drawer size
+  transition: margin 0.3s ease;
+}
+
+body.zenboards-drawer-open-start {
+  margin-left: 300px;
+  transition: margin 0.3s ease;
+}

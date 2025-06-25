@@ -16,8 +16,6 @@
      onClose={(open) => setIsOpen(open)}
      ```
 
-## Optional Props
-
 3. **title** (`string`)  
    - **Description**: Title text shown in the drawer header.  
    - **Default**: `"Drawer Title"`  
@@ -26,7 +24,9 @@
      title="Edit Profile"
      ```
 
-4. **children** (`ReactNode`)  
+## Optional Props
+
+1. **children** (`ReactNode`)  
    - **Description**: Main content of the drawer placed inside the Drawer.Body.  
    - **Example**:  
      ```jsx
@@ -35,7 +35,7 @@
      </ZbDrawer>
      ```
 
-5. **size** (`string`)  
+2. **size** (`string`)  
    - **Description**: Width size of the drawer. Options include `"xs"`, `"sm"`, `"md"`, `"lg"`, etc.  
    - **Default**: `"xs"`  
    - **Example**:  
@@ -43,7 +43,7 @@
      size="md"
      ```
 
-6. **placement** (`string`)  
+3. **placement** (`string`)  
    - **Description**: Position of the drawer. Common values are `"start"`, `"end"`, `"top"`, or `"bottom"`.  
    - **Default**: `"end"`  
    - **Example**:  
@@ -51,7 +51,7 @@
      placement="start"
      ```
 
-7. **showCloseButton** (`boolean`)  
+4. **showCloseButton** (`boolean`)  
    - **Description**: Toggles the visibility of the close (X) button at the top-right corner.  
    - **Default**: `true`  
    - **Example**:  
@@ -59,7 +59,7 @@
      showCloseButton={false}
      ```
 
-8. **initialFocusEl** (`HTMLElement` or `null`)  
+5. **initialFocusEl** (`HTMLElement` or `null`)  
    - **Description**: A DOM element to focus on when the drawer opens.  
    - **Default**: `null`  
    - **Example**:  
@@ -67,7 +67,7 @@
      initialFocusEl={() => emailRef.current}
      ```
 
-9. **footerButtons** (`ReactNode` or `null`)  
+6. **footerButtons** (`ReactNode` or `null`)  
    - **Description**: Custom footer buttons shown at the bottom of the drawer.  
    - **Default**: `null`  
    - **Example**:  
