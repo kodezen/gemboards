@@ -10,13 +10,13 @@ import { useDispatch, useSelector } from 'react-redux';
 import { getBoard } from '@ZRedux/slices/BoardSlice/BoardSlice';
 import Loader from '@ZComponents/Loader';
 
-import './styles.scss';
-import { createColumn, updateColumn } from '@ZRedux/slices/BoardSlice/columns/columns';
+import { createColumn, getAllColumns, updateColumn } from '@ZRedux/slices/BoardSlice/columns/columns';
 import { Formik } from 'formik';
 import { getBoardInitialValue } from './helper';
 import { createCard, updateCard } from '@ZRedux/slices/BoardSlice/cards/cards';
 import { generateSlug } from '@ZUtils/helper';
 import TaskDrawer from './TaskDrawer/TaskDrawer';
+import './styles.scss';
 
 const TaskPage = () => {
   const boards = useSelector((state) => state.boards);
@@ -166,97 +166,53 @@ const TaskPage = () => {
   }, [matchedBoard?.columns]);
 
   const onSubmit = (values, { resetForm, setSubmitting }) => {
-
-    if (values.task_id) {
-      let taskFromValues, taskFromRedux;
-      for (const column of values.columns) {
-        const foundCard = column.cards.find(card => card.task_id === values.task_id);
-        if (foundCard) {
-          taskFromValues = foundCard;
-          break;
-        }
-      }
-
-      for (const column of columns) {
-        const foundCard = column.cards.find(card => card.task_id === values.task_id);
-        if (foundCard) {
-          taskFromRedux = foundCard;
-          break;
-        }
-      }
-
-      // Compare and get updated fields
-      const updatedTask = {};
-      if (taskFromValues && taskFromRedux) {
-        for (const key in taskFromValues) {
-          const valueFromValues = taskFromValues[key];
-          const valueFromRedux = taskFromRedux[key];
-
-          // Handle object/array comparison deeply if needed
-          const isEqual = JSON.stringify(valueFromValues) === JSON.stringify(valueFromRedux);
-          if (!isEqual) {
-            updatedTask[key] = valueFromValues;
-          }
-        }
-      }
-
-      dispatch(updateCard({ ...updatedTask, post_ID: values.task_id })).finally(() => {
-        setSubmitting(false);
-      })
-      return;
-    }
+    // setSubmitting(true);
+    console.log({ values });
 
     if (values.card_title) {
+      // const currentColumn = values.columns.find((column) => column.id === values.column_id);
+      // const lastCardId = Math.max(0, ...currentColumn.cards.map(card => card.id));
+      const tempId = `temp-${Date.now()}`
+
       const cardData = {
         column_id: values.column_id,
         board_id: values.board_id,
         title: values.card_title,
         slug: values.card_slug,
-        id: `temp-${Date.now()}`,
+        id: tempId,
 
         // todo: change later when the ajax is fixed
         sprint_id: 1,
         sort_order: 11,
         due_date: '10th Dec 2025'
       }
-      dispatch(createCard(cardData)).finally(() => {
+      dispatch(createCard(cardData)).then(({ payload }) => {
+        // console.log({ payload });
+      }).finally(() => {
         setSubmitting(false);
         resetForm();
       })
       return;
     }
 
-    if (values.column_id) {
-      const updatedColumnData = {
-        id: values.column_id,
-        board_id: values.board_id,
-        column_title: values.column_title,
-        column_slug: values.column_slug,
-        sort_order: 10
-      }
-      dispatch(updateColumn(updatedColumnData)).finally(() => {
+    if (values.id) {
+      dispatch(updateColumn(values)).then(({ payload }) => {
+        // console.log({payload});
+      }).finally(() => {
         setSubmitting(false);
         resetForm();
       })
       return;
     }
 
-    const newColumnData = {
-      id: `temp-${Date.now()}`,
-      board_id: values.board_id,
-      column_title: values.column_title,
-      column_slug: values.column_slug,
-      sort_order: 10
-    }
-
-    dispatch(createColumn(newColumnData)).then(({ payload }) => {
+    dispatch(createColumn(values)).then(({ payload }) => {
       setColumns([...columns, payload]);
     }).finally(() => {
       setOpenColumnInput(false);
       setSubmitting(false);
       resetForm();
     });
-
+ 
   }
 
   return (

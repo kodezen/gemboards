@@ -174,37 +174,9 @@ export const formatCardDate = (start, end, time) => {
 	}
 };
 
-export const formatDateTimeRange = (params) => {
-	if (!params) return;
-	const { startDate, endDate, time } = params;
-	const formatDate = (dateStr) => {
-		const [year, month, day] = dateStr.split("-").map(Number);
-		const date = new Date(year, month - 1, day);
-		const options = { month: "short", day: "numeric", year: "numeric" };
-		return date.toLocaleDateString("en-US", options);
-	};
-
-	const formatTime = (timeStr) => {
-		const [hour, minute] = timeStr.split(":").map(Number);
-		const date = new Date();
-		date.setHours(hour, minute);
-		return date.toLocaleTimeString("en-US", {
-			hour: "numeric",
-			minute: "2-digit",
-			hour12: true,
-		});
-	};
-
-	const formattedStart = formatDate(startDate);
-	const formattedEnd = formatDate(endDate);
-	const formattedTime = formatTime(time);
-
-	return `${formattedStart} - ${formattedEnd}, ${formattedTime}`;
-}
-
 export const getInitialCardData = (data) => {
 	return {
-		id: data.id,
+		id:  data.id,
 		title: data.title,
 		date_time: {
 			startDate: "",
@@ -215,12 +187,3 @@ export const getInitialCardData = (data) => {
 		sort_order: data.sort_order,
 	};
 };
-
-export const getColumnData = (data) => {
-	return {
-		id: data.id,
-		title: data.column_title,
-		slug: data.column_slug,
-		sort_order: data.sort_order,
-	};
-}

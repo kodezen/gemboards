@@ -19,9 +19,9 @@ class Columns extends AbstractAjaxHandler
                 'capability' => 'manage_options',
                 'fields' => [
                     'id' => 'integer',
-                    'column_title' => 'string',
+                    'title' => 'string',
                     'board_id' => 'integer',
-                    'column_slug' => 'string',
+                    'slug' => 'string',
                     'sort_order' => 'integer',
                 ]
             ],
@@ -60,9 +60,9 @@ class Columns extends AbstractAjaxHandler
     public function create_column($request)
     {
         $id = $request['id'] ?? 0;
-        $title = $request['column_title'];
+        $title = $request['title'];
         $board_id = $request['board_id'] ?? 0;
-        $slug = $request['column_slug'] ?? '';
+        $slug = $request['slug'] ?? '';
         $sort_order = $request['sort_order'] ?? 0;
 
         if (empty($title) || empty($board_id) || empty($slug)) {

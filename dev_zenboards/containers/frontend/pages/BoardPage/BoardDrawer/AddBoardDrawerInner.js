@@ -17,7 +17,7 @@ const AddBoardDrawerInner = () => {
                 <Input
                     placeholder="Development Team"
                     name="board_title"
-                    defaultValue={values?.board_title}
+                    defaultValue={values?.title}
                     isRequired
                     onBlur={(e) => {
                         setFieldValue('board_title', e.target.value);

@@ -38,10 +38,6 @@ return [
                             'description' => __('Column ID.', 'zenboards'),
                             'type'        => 'integer',
                         ],
-                        'board_id' => [
-                            'description' => __('Unique identifier for the board.', 'zenboards'),
-                            'type'        => 'integer',
-                        ],
                         'title' => [
                             'description' => __('Column title.', 'zenboards'),
                             'type'        => 'string',
@@ -55,18 +51,6 @@ return [
                                 'properties' => [
                                     'id' => [
                                         'description' => __('ID of the card.', 'zenboards'),
-                                        'type'        => 'integer',
-                                    ],
-                                    'task_id' => [
-                                        'description' => __('ID of the task.', 'zenboards'),
-                                        'type'        => 'integer',
-                                    ],
-                                    'column_id' => [
-                                        'description' => __('Column ID.', 'zenboards'),
-                                        'type'        => 'integer',
-                                    ],
-                                    'board_id' => [
-                                        'description' => __('Unique identifier for the board.', 'zenboards'),
                                         'type'        => 'integer',
                                     ],
                                     'title' => [
@@ -112,44 +96,6 @@ return [
                                                     'description' => __('User display name.', 'zenboards'),
                                                 ],
                                             ],
-                                        ],
-                                    ],
-                                    'description' => [
-                                        'type' => 'string',
-                                        'description' => __('Full description of the task.', 'zenboards'),
-                                    ],
-                                    'comments' => [
-                                        'type' => 'array',
-                                        'items' => [
-                                            'type' => 'object',
-                                            'properties' => [
-                                                'id' => ['type' => 'integer'],
-                                                'content' => ['type' => 'string'],
-                                                'date_time' => ['type' => 'string'],
-                                                'author' => ['type' => 'string'],
-                                                'avatar' => ['type' => 'string'],
-                                            ],
-                                        ],
-                                    ],
-                                    'activity' => [
-                                        'type' => 'array',
-                                        'items' => [
-                                            'type' => 'object',
-                                            'properties' => [
-                                                'id' => ['type' => 'integer'],
-                                                'content' => ['type' => 'string'],
-                                                'date_time' => ['type' => 'string'],
-                                                'author' => ['type' => 'string'],
-                                                'avatar' => ['type' => 'string'],
-                                            ],
-                                        ],
-                                    ],
-                                    'attachments' => [
-                                        'type' => 'object',
-                                        'properties' => [
-                                            'images' => ['type' => 'array', 'items' => ['type' => 'string']],
-                                            'files' => ['type' => 'array', 'items' => ['type' => 'string']],
-                                            'links' => ['type' => 'array', 'items' => ['type' => 'string']],
                                         ],
                                     ],
                                 ],

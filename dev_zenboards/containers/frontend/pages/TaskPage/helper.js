@@ -14,7 +14,3 @@ export const getBoardInitialValue = (boardId = null, data = null) => {
         columns: [],
     }
 }
-
-export function areAllKeysFilled(obj) {
-  return Object.values(obj).every(value => typeof value === 'string' && value.trim() !== '');
-}

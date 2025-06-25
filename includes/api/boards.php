@@ -66,7 +66,7 @@ class Boards extends WP_REST_Controller
         $prefix       = $wpdb->prefix;
         $boards_table = $prefix . Helper::BOARDS_TABLE_NAME;
 
-        $boards = $wpdb->get_results("SELECT * FROM $boards_table ORDER BY id ASC");
+        $boards = $wpdb->get_results("SELECT * FROM $boards_table ORDER BY id DESC");
 
         $items = [];
 
@@ -155,59 +155,38 @@ class Boards extends WP_REST_Controller
             $card_data = [];
 
             foreach ($cards as $card) {
-                $task_id = (int) $card->task_id;
+                $task_id = $card->task_id;
 
-                if (!get_post($task_id)) {
-                    continue;
-                }
+                $task_title = get_the_title($task_id);
+                $start_date = get_post_meta($task_id, 'start_date', true);
+                $end_date   = get_post_meta($task_id, 'end_date', true);
+                $time       = get_post_meta($task_id, 'time', true);
 
-                $task_title       = get_the_title($task_id);
-                $task_description = apply_filters('the_content', get_post_field('post_content', $task_id));
-                $start_date       = get_post_meta($task_id, 'start_date', true);
-                $end_date         = get_post_meta($task_id, 'end_date', true);
-                $time             = get_post_meta($task_id, 'time', true);
+                $assignee_id = $wpdb->get_var(
+                    $wpdb->prepare("SELECT user_id FROM $assignees_table WHERE card_id = %d LIMIT 1", $card->id)
+                );
 
                 $assignees = $wpdb->get_results(
                     $wpdb->prepare("SELECT user_id FROM $assignees_table WHERE card_id = %d", $card->id)
                 );
 
-                $assignee_list = array_map(function ($assignee) {
+                $assignee_list = [];
+
+                foreach ($assignees as $assignee) {
                     $user_id = (int) $assignee->user_id;
-                    return [
-                        'id'     => $user_id,
-                        'name'   => get_the_author_meta('display_name', $user_id),
-                        'avatar' => get_avatar_url($user_id, ['size' => 96]),
-                    ];
-                }, $assignees);
+                    $display_name = get_the_author_meta('display_name', $user_id);
 
-                $comments = get_comments(['post_id' => $task_id, 'status' => 'approve']);
-                $comment_data = array_map(function ($comment) {
-                    return [
-                        'id'        => (int) $comment->comment_ID,
-                        'content'   => $comment->comment_content,
-                        'date_time' => get_comment_date('Y-m-d H:i', $comment),
-                        'author'    => $comment->comment_author,
-                        'avatar'    => get_avatar_url($comment->user_id, ['size' => 96]),
-                    ];
-                }, $comments);
-
-                // You can replace this with your real activity fetching logic
-                $activity_data = []; // Example: from custom DB or meta
-
-                // Attachments placeholder
-                $attachments = [
-                    'images' => [],
-                    'files' => [],
-                    'links' => []
-                ];
+                    if ($display_name) {
+                        $assignee_list[] = [
+                            'id'   => $user_id,
+                            'name' => $display_name,
+                        ];
+                    }
+                }
 
                 $card_data[] = [
                     'id'         => (int) $card->id,
-                    'column_id'  => (int) $column->id,
-                    'board_id'   => (int) $board_id,
-                    'task_id'    => $task_id,
                     'title'      => __($task_title, 'zenboards'),
-                    'description' => $task_description,
                     'sort_order' => (int) $card->sort_order,
                     'date_time'  => [
                         'startDate' => $start_date,
@@ -215,19 +194,14 @@ class Boards extends WP_REST_Controller
                         'time'      => $time,
                     ],
                     'assignee'   => $assignee_list,
-                    'comments'   => $comment_data,
-                    'activity'   => $activity_data,
-                    'attachments' => $attachments,
                 ];
             }
 
             $response['columns'][] = [
                 'id'    => (int) $column->id,
-                'board_id' => (int) $board_id,
                 'title' => __($column->title, 'zenboards'),
                 'cards' => $card_data,
             ];
-
         }
 
         $schema = $this->get_item_schema();
