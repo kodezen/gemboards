@@ -19,6 +19,7 @@ class Card extends AbstractAjaxHandler
                 'capability' => 'manage_options',
                 'fields' => [
                     'id'         => 'integer',
+                    'title'      => 'string',
                     'column_id'  => 'integer',
                     'board_id'   => 'integer',
                     'sprint_id'  => 'integer',
@@ -68,31 +69,44 @@ class Card extends AbstractAjaxHandler
 
     public function create_card($request)
     {
-        $id = $request['id'] ?? 0; // Optional ID for updates
-        $column_id = $request['column_id'] ?? 0;
-        $board_id = $request['board_id'] ?? 0;
+        $id         = $request['id'] ?? 0; // Optional ID for updates
+        $column_id  = $request['column_id'] ?? 0;
+        $title      = $request['title'] ?? '';
+        $board_id   = $request['board_id'] ?? 0;
         $sort_order = $request['sort_order'] ?? 0;
-        $sprint_id = $request['sprint_id'] ?? 0; // Optional sprint ID
-        $due_date = $request['due_date'] ?? '';
+        $sprint_id  = $request['sprint_id'] ?? 0; // Optional sprint ID
+        $due_date   = $request['due_date'] ?? '';
 
-        if (empty($column_id) || empty($board_id) || empty($sort_order)) {
+        if (empty($title) || empty($column_id) || empty($board_id) || empty($sort_order)) {
             wp_send_json_error([
-                'message' => 'All fields are required.'
+                'message' => 'Title, Column Id, Board Id and Sort Order fields are required.'
             ]);
         }
+
+        $task = new DB('posts');
+
+        $task_id = $task->insert([
+            'post_title' => $title,
+            'post_type' => Helper::BOARD_TASK_POST_TYPE,
+            'post_status' => 'publish',
+            'post_author' => get_current_user_id(),
+        ]);
 
         $card = new DB(Helper::BOARD_CARD_TABLE_NAME);
 
         try {
-            return ($card->updateOrCreate(
+            $card_data = $card->updateOrCreate(
                 ['id' => $id],
                 [
-                    'column_id' => $column_id,
-                    'board_id' => $board_id,
+                    'task_id'    => $task_id,
+                    'column_id'  => $column_id,
+                    'board_id'   => $board_id,
                     'sort_order' => $sort_order,
-                    'due_date' => $due_date,
+                    'due_date'   => $due_date,
                 ]
-            )->withSchema(CardSchema::class)->toArray()) ?? [];
+            )->withSchema(CardSchema::class)->toArray() ?? [];
+
+            wp_send_json_success(array_merge($card_data, array_diff_key(get_post($task_id, ARRAY_A), ['ID' => null])));
         } catch (\Exception $e) {
             wp_send_json_error([
                 'message' => 'Failed to create card: ' . $e->getMessage()
@@ -190,7 +204,7 @@ class Card extends AbstractAjaxHandler
             wp_send_json_error([
                 'message' => 'Failed to retrieve card: ' . $e->getMessage()
             ]);
-        }
+            }
     }
 
     public function archive_card($request)

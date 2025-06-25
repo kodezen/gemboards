@@ -19,9 +19,9 @@ class Columns extends AbstractAjaxHandler
                 'capability' => 'manage_options',
                 'fields' => [
                     'id' => 'integer',
-                    'title' => 'string',
+                    'column_title' => 'string',
                     'board_id' => 'integer',
-                    'slug' => 'string',
+                    'column_slug' => 'string',
                     'sort_order' => 'integer',
                 ]
             ],
@@ -43,6 +43,9 @@ class Columns extends AbstractAjaxHandler
             'get_columns' => [
                 'callback' => [$this, 'get_columns'],
                 'capability' => 'manage_options',
+                'fields' => [
+                    'board_id' => 'integer', // Optional, can be used to filter columns by board
+                ]
             ],
             'delete_column' => [
                 'callback' => [$this, 'delete_column'],
@@ -57,9 +60,9 @@ class Columns extends AbstractAjaxHandler
     public function create_column($request)
     {
         $id = $request['id'] ?? 0;
-        $title = $request['title'];
+        $title = $request['column_title'];
         $board_id = $request['board_id'] ?? 0;
-        $slug = $request['slug'] ?? '';
+        $slug = $request['column_slug'] ?? '';
         $sort_order = $request['sort_order'] ?? 0;
 
         if (empty($title) || empty($board_id) || empty($slug)) {
@@ -144,7 +147,13 @@ class Columns extends AbstractAjaxHandler
 
     public function get_columns($request)
     {
+        $board_id = $request['board_id'] ?? 0;
+
         $column = new DB(Helper::BOARD_COLUMN_TABLE_NAME);
+
+        if($board_id) {
+            $column->where('board_id', $board_id);
+        }
 
         try {
             $columns = $column->get()

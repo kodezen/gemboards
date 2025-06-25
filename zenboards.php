@@ -12,6 +12,7 @@
  * Domain Path:		/languages/
  */
 
+use ZenBoards\API;
 use ZenBoards\Classes\Exception\ZenboardsException;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -90,6 +91,7 @@ final class ZenBoards {
 		ZenBoards\Frontend::init();
 		ZenBoards\Assets::init();
         ZenBoards\Ajax::init();
+        API::init();
         ZenBoards\Database::init();
 	}
 

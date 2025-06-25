@@ -1,11 +1,12 @@
 
-import React from 'react';
+import React, { useState } from 'react';
 import { Box } from '@chakra-ui/react';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import ColumnCard from '@ZComponents/Card/ColumnCard';
+import TaskModal from '@ZContainers/frontend/pages/TaskPage/TaskDetails/TaskModal';
 
-const SortableCard = ({ card }) => {
+const SortableCard = ({ card, columnId, cardIndex, columnIndex }) => {
   const {
     attributes,
     listeners,
@@ -13,7 +14,9 @@ const SortableCard = ({ card }) => {
     transform,
     transition,
     isDragging,
-  } = useSortable({ id: card.id });
+  } = useSortable({ id: `card-${card.id}` });
+
+  const [isOpenModal, setIsOpenModal] = useState(false);
 
   return (
     <Box
@@ -28,9 +31,21 @@ const SortableCard = ({ card }) => {
       }}
     >
       <ColumnCard
+        cardIndex={cardIndex}
+        columnIndex={columnIndex}
         title={card.title}
         date_time={card.date_time}
         assignee={card.assignee}
+        columnId={columnId}
+        cardId={card.id}
+        setIsOpenModal={setIsOpenModal}
+      />
+      <TaskModal
+        cardIndex={cardIndex}
+        columnIndex={columnIndex}
+        isOpen={isOpenModal}
+        setIsOpen={setIsOpenModal}
+        card={card}
       />
     </Box>
   );
