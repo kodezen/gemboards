@@ -1,6 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { Box, Button, Field, Input, Text } from '@chakra-ui/react';
+import {
+  Box, Button, Flex, Field, Input, Text, IconButton,
+  Menu,
+  MenuButton,
+  MenuList,
+  MenuItem,
+} from '@chakra-ui/react';
 import { DndContext, DragOverlay, PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
 import { horizontalListSortingStrategy, SortableContext } from '@dnd-kit/sortable';
 import ColumnCard from '@ZComponents/Card/ColumnCard';
@@ -361,12 +367,9 @@ const TaskPage = () => {
                       </Text>
                     </Box>
                     {openColumnInput && (
-                      <Field.Root
-                        bg="white"
-                      >
-                        <Field.Label>Name</Field.Label>
-                        <Input
-                          placeholder="To Do"
+                      <Box bg="#F6F7F8" p="3" borderRadius="md" w="256px">
+                         <Input
+                          placeholder="Enter list Name"
                           name="card_title"
                           bg="#FFF"
                           isRequired
@@ -381,7 +384,16 @@ const TaskPage = () => {
                             }
                           }}
                         />
-                      </Field.Root>
+                        <Flex gap="2" align="center">
+                          <Button variant="solid" size="xs" bg="var(--zenboards-primary-color)" color="#FFF" onClick={handleSubmit}>
+                            Add list
+                          </Button>
+                           <Button variant="solid" size="xs" bg="var(--zenboards-text-color)" color="#FFF"  onClick={() => setInputValue("")}
+                            aria-label="Close">
+                            Add list
+                          </Button>
+                        </Flex>
+                      </Box>
                     )}
                   </Box>
 
@@ -395,7 +407,7 @@ const TaskPage = () => {
                   </Button>
 
                 </Box>
-                
+
                 {/* Task Drawer */}
                 <TaskDrawer
                   open={isOpenTaskDrawer}
