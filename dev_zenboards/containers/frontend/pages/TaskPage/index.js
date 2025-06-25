@@ -334,41 +334,46 @@ const TaskPage = () => {
                     width="200px"
                     onClick={() => setOpenColumnInput(true)}
                   >
-                    <Box
-                      cursor="pointer"
-                      display="flex"
-                      gap="8px"
-                      alignItems="center"
-                      justifyContent="center"
-                      bg="#F6F7F8"
-                      borderRadius="4px"
-                      border="1px solid"
-                      borderColor="gray.200"
-                      p="2px"
-                      width="100%"
-                    >
-                      <Box
-                        as="svg"
-                        viewBox="0 0 24 24"
-                        boxSize="32px"
-                        fill="currentColor"
-                        xmlns="http://www.w3.org/2000/svg"
-                        color="var(--zenboards-text-color)"
-                      >
-                        <path d="M6 12H18" stroke="#13191B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                        <path d="M12 18V6" stroke="#13191B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                      </Box>
-                      <Text
-                        fontSize="14px"
-                        fontWeight="600"
-                        color="var(--zenboards-text-color)"
-                      >
-                        {__('Add Another State', 'zenboards')}
-                      </Text>
-                    </Box>
+
+                    {
+                      !openColumnInput && (
+                        <Box
+                          cursor="pointer"
+                          display="flex"
+                          gap="8px"
+                          alignItems="center"
+                          justifyContent="center"
+                          bg="#F6F7F8"
+                          borderRadius="4px"
+                          border="1px solid"
+                          borderColor="gray.200"
+                          p="2px"
+                          width="100%"
+                        >
+                          <Box
+                            as="svg"
+                            viewBox="0 0 24 24"
+                            boxSize="32px"
+                            fill="currentColor"
+                            xmlns="http://www.w3.org/2000/svg"
+                            color="var(--zenboards-text-color)"
+                          >
+                            <path d="M6 12H18" stroke="#13191B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M12 18V6" stroke="#13191B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                          </Box>
+                          <Text
+                            fontSize="14px"
+                            fontWeight="600"
+                            color="var(--zenboards-text-color)"
+                          >
+                            {__('Add Another State', 'zenboards')}
+                          </Text>
+                        </Box>
+                      )
+                    }
                     {openColumnInput && (
                       <Box bg="#F6F7F8" p="3" borderRadius="md" w="200px">
-                         <Input
+                        <Input
                           placeholder="Enter list Name"
                           name="card_title"
                           bg="#FFF"
@@ -383,12 +388,17 @@ const TaskPage = () => {
                               handleSubmit();
                             }
                           }}
+                          mb="2"
+                          color="black"
+                          borderColor="gray.600"
+                          _placeholder={{ color: "gray.400" }}
+                          _focus={{ borderColor: "blue.400" }}
                         />
                         <Flex gap="2" align="center">
                           <Button variant="solid" size="xs" bg="var(--zenboards-primary-color)" color="#FFF" onClick={handleSubmit}>
                             Add list
                           </Button>
-                           <Button variant="solid" size="xs" bg="var(--zenboards-text-color)" color="#FFF"  onClick={() => setInputValue("")}
+                          <Button variant="solid" size="xs" bg="var(--zenboards-text-color)" color="#FFF" onClick={() => openColumnInput(false)}
                             aria-label="Close">
                             close
                           </Button>
@@ -396,6 +406,7 @@ const TaskPage = () => {
                       </Box>
                     )}
                   </Box>
+
 
                   {/* Need to remove after completing the top bar */}
                   <Button

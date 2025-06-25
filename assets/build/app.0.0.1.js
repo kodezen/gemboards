@@ -4557,7 +4557,7 @@ const TaskPage = () => {
               p: "2px",
               width: "200px",
               onClick: () => setOpenColumnInput(true),
-              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_18__.Box, {
+              children: [!openColumnInput && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_18__.Box, {
                 cursor: "pointer",
                 display: "flex",
                 gap: "8px",
@@ -4614,6 +4614,15 @@ const TaskPage = () => {
                     if (e.key === 'Enter') {
                       handleSubmit();
                     }
+                  },
+                  mb: "2",
+                  color: "black",
+                  borderColor: "gray.600",
+                  _placeholder: {
+                    color: "gray.400"
+                  },
+                  _focus: {
+                    borderColor: "blue.400"
                   }
                 }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_21__.Flex, {
                   gap: "2",
@@ -4630,7 +4639,7 @@ const TaskPage = () => {
                     size: "xs",
                     bg: "var(--zenboards-text-color)",
                     color: "#FFF",
-                    onClick: () => setInputValue(""),
+                    onClick: () => openColumnInput(false),
                     "aria-label": "Close",
                     children: "close"
                   })]
