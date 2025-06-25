@@ -16,7 +16,6 @@ const Frontend = () => {
                 <ZbSidebar />
             </Box>
             <Box flex="1" p={6} bg="gray.50" overflowX="auto">
-                {location.pathname === '/' && <Dashboard/>}
                 <Outlet />
             </Box>
             <Notification/>

@@ -10,6 +10,7 @@ import BoardPage from '@ZContainers/frontend/pages/BoardPage';
 import TaskPage from '@ZContainers/frontend/pages/TaskPage';
 
 import './app.scss';
+import Dashboard from '@ZContainers/frontend/pages/Dashboard';
 
 const basePathName = () => {
   const pathSegments = window.location.pathname.split('/');
@@ -26,6 +27,10 @@ const routes = createBrowserRouter(
       path: '/',
       element: <Frontend />,
       children: [
+        {
+          path: '/',
+          element: <Dashboard />,
+        },
         {
           path: 'boards',
           element: <BoardPage />,
