@@ -367,7 +367,7 @@ const TaskPage = () => {
                       </Text>
                     </Box>
                     {openColumnInput && (
-                      <Box bg="#F6F7F8" p="3" borderRadius="md" w="256px">
+                      <Box bg="#F6F7F8" p="3" borderRadius="md" w="200px">
                          <Input
                           placeholder="Enter list Name"
                           name="card_title"
@@ -390,7 +390,7 @@ const TaskPage = () => {
                           </Button>
                            <Button variant="solid" size="xs" bg="var(--zenboards-text-color)" color="#FFF"  onClick={() => setInputValue("")}
                             aria-label="Close">
-                            Add list
+                            close
                           </Button>
                         </Flex>
                       </Box>

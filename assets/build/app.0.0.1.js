@@ -4599,7 +4599,7 @@ const TaskPage = () => {
                 bg: "#F6F7F8",
                 p: "3",
                 borderRadius: "md",
-                w: "256px",
+                w: "200px",
                 children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_20__.Input, {
                   placeholder: "Enter list Name",
                   name: "card_title",
@@ -4632,7 +4632,7 @@ const TaskPage = () => {
                     color: "#FFF",
                     onClick: () => setInputValue(""),
                     "aria-label": "Close",
-                    children: "Add list"
+                    children: "close"
                   })]
                 })]
               })]
