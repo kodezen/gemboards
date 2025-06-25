@@ -18,7 +18,6 @@ import {
 const ZbSidebar = () => {
   const boards = useSelector((state) => state.boards);
   const navigate = useNavigate();
-  const [expandedBoards, setExpandedBoards] = useState(["Kanban board"]);
   const [activeBoardId, setActiveBoardId] = useState(null);
 
   return (
