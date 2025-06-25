@@ -4593,7 +4593,7 @@ const TaskPage = () => {
                   fontSize: "14px",
                   fontWeight: "600",
                   color: "var(--zenboards-text-color)",
-                  children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Add Another State', 'zenboards')
+                  children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Add Another List', 'zenboards')
                 })]
               }), openColumnInput && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_18__.Box, {
                 bg: "#F6F7F8",

@@ -366,7 +366,7 @@ const TaskPage = () => {
                             fontWeight="600"
                             color="var(--zenboards-text-color)"
                           >
-                            {__('Add Another State', 'zenboards')}
+                            {__('Add Another List', 'zenboards')}
                           </Text>
                         </Box>
                       )
