@@ -3,11 +3,9 @@ import {
   Flex,
   Text,
   IconButton,
-  VStack,
 } from "@chakra-ui/react"
 import { useState } from "react"
 import { useLocation, useNavigate } from "react-router-dom"
-import { Menu } from "@chakra-ui/react"
 import { useSelector } from "react-redux"
 
 const Grid3x3Icon = () => (
