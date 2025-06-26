@@ -54,6 +54,7 @@ const mainItems = [
 const ZbSidebar = ({ toggleOpen }) => {
   const boards = useSelector((state) => state.boards);
   const [expandedBoards, setExpandedBoards] = useState(["Kanban board"]);
+  const [activeBoardId, setActiveBoardId] = useState(null);
 
   const navigate = useNavigate();
   const location = useLocation();
@@ -80,7 +81,7 @@ const ZbSidebar = ({ toggleOpen }) => {
       subItems: boards.data.filter(item => item.board_type === 'scrum').map((item) => ({ title: item.board_title, id: item.board_id })),
     },
   ]
-
+ console.log('bordIteams', boardItems)
   const activeRoutePath = `/${location.pathname.split('/')[1]}`;
 
   return (
@@ -131,90 +132,67 @@ const ZbSidebar = ({ toggleOpen }) => {
             </Box>
           </Box>
           <Box >
-            <Flex justify="space-between" align="center" mt={4}>
-              <Text fontSize="xs" fontWeight="medium" color="gray.500" ml='25px' letterSpacing="wider">
-                BOARD
-              </Text>
-              <IconButton
-                aria-label="Add board"
-                icon={PlusIcon}
-                variant="ghost"
-                size="sm"
-                color="gray.400"
-              >{PlusIcon}</IconButton>
-            </Flex>
-            <Box as="ul" align="stretch" spacing={1} px={3}>
-              {boardItems.map((item) => (
-                <Box as="li" key={item.title}>
-                  {item.hasSubmenu ? (
-                    <Menu.Root>
-                      <Menu.Trigger asChild>
-                        <Flex
-                          align="center"
-                          px={3}
-                          py={2}
-                          cursor="pointer"
-                          _hover={{ bg: "gray.50" }}
-                          borderRadius="lg"
-                          gap={3}
-                          justify="space-between"
-                        >
-                          <Flex align="center" gap={3}>
-                            {item.icon && <item.icon />}
-                            <Text fontSize="sm" color="gray.600">
-                              {item.title}
-                            </Text>
-                          </Flex>
-                          <Box>
-                            <ChevronDownIcon />
-                          </Box>
-                        </Flex>
-                      </Menu.Trigger>
-                      <Menu.Positioner style={{ position: 'static', margin: 0, transform: 'none' }}>
-                        <Menu.Content bg="transparent" boxShadow="none" p={0}>
-                          {item.subItems.map((subItem, subIndex) => (
-                            <Menu.Item
-                              key={subIndex}
-                              as="div"
-                              style={{
-                                marginLeft: 24,
-                                marginTop: 5,
-                                borderRadius: 8,
-                                width: 195,
-                                padding: '8px 12px',
-                                background: subItem.isActive ? '#E9F2FF' : 'transparent',
-                                color: subItem.isActive ? '#2563eb' : '#4B5563',
-                                fontWeight: subItem.isActive ? 500 : 400,
-                                fontSize: 14,
-                              }}
-                              _hover={{ bg: "gray.50" }}
-                            >
-                              {subItem.title}
-                            </Menu.Item>
-                          ))}
-                        </Menu.Content>
-                      </Menu.Positioner>
-                    </Menu.Root>
-                  ) : (
-                    <Flex
-                      align="center"
-                      px={3}
-                      py={2}
-                      cursor="pointer"
-                      _hover={{ bg: "gray.50" }}
-                      borderRadius="lg"
-                      gap={3}
-                    >
-                      {item.icon && <item.icon />}
-                      <Text fontSize="sm" color="gray.600">
-                        {item.title}
-                      </Text>
-                    </Flex>
-                  )}
+        <Flex justify="space-between" align="center" mt={4}>
+          <Text fontSize="xs" fontWeight="medium" color="gray.500" ml='25px' letterSpacing="wider">
+            BOARD
+          </Text>
+          <IconButton
+            aria-label="Add board"
+            icon={PlusIcon}
+            variant="ghost"
+            size="sm"
+            color="gray.400"
+          >{PlusIcon}</IconButton>
+        </Flex>
+        <Box as="ul" align="stretch" spacing={1} px={3}>
+          {boardItems.map((item) => (
+            <>
+              <Flex
+                as="li"
+                onClick={() => item.hasSubmenu && toggleBoard(item.title)}
+                justify="space-between"
+                align="center"
+                px={3}
+                py={2}
+                cursor="pointer"
+                _hover={{ bg: "gray.50" }}
+                borderRadius="lg"
+              >
+                <Flex align="center" gap={3}>
+                  {item.icon && <item.icon />}
+                  <Text fontSize="sm" color="gray.600">
+                    {item.title}
+                  </Text>
+                </Flex>
+                {item.hasSubmenu &&
+                  (expandedBoards.includes(item.title) ? <ChevronDownIcon /> : <ChevronDownIcon />)}
+              </Flex>
+              {item.hasSubmenu && expandedBoards.includes(item.title) && item.subItems?.map((subItem, subIndex) => (
+                <Box
+                  as={"li"}
+                  key={subIndex}
+                 onClick={() => {
+                              setActiveBoardId(subItem.id);
+                              navigate(`/boards/${subItem.id}`)
+                            }}
+                  ml={6}
+                  mt="5px"
+                  px={3}
+                  py={2}
+                  fontSize="sm"
+                 fontWeight= {activeBoardId ? 500 : 400}
+                  bg={activeBoardId? "blue.50" : "transparent"}
+                  color={activeBoardId ? "blue.600" : "gray.600"}
+                  borderRadius="lg"
+                  _hover={{ bg: "gray.50" }}
+                >
+                  {subItem.title}
                 </Box>
               ))}
-            </Box>
-          </Box>
+            </>
+          ))}
+        </Box>
+      </Box>
         </>
       ) : (
         <>
