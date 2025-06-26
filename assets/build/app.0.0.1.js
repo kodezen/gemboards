@@ -394,7 +394,7 @@ const BoardCard = ({
     borderRadius: "4px",
     boxShadow: "var(--zenboards-box-shadow)",
     onClick: onClick,
-    width: "336px",
+    width: "324px",
     cursor: "pointer",
     border: "1px solid #CBD1D7",
     children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Box, {
@@ -2263,14 +2263,14 @@ const Layout = ({
       overflow: "hidden",
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Box, {
         width: toggleOpen ? '64' : '14',
-        borderRight: "1px solid #E2E8F0",
+        borderRight: "1px solid gray.300",
+        borderRadius: "4px",
         bg: "white",
         children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_ZComponents_Sidebar__WEBPACK_IMPORTED_MODULE_0__["default"], {
           toggleOpen: toggleOpen
         })
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Box, {
         flex: "1",
-        p: 6,
         bg: "gray.50",
         overflowX: "auto",
         children: children
@@ -2601,6 +2601,7 @@ const BoardPage = () => {
     margin: "0px auto auto auto",
     gap: "40px",
     maxW: "1072px",
+    p: "16px",
     children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(formik__WEBPACK_IMPORTED_MODULE_14__.Formik, {
       enableReinitialize: true,
       initialValues: (0,_helper__WEBPACK_IMPORTED_MODULE_7__.getBoardsInitialValue)(id, boards.data),
@@ -3087,6 +3088,7 @@ const Dashboard = () => {
     margin: "0px auto auto auto",
     gap: "40px",
     maxW: "1072px",
+    p: "16px",
     children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(formik__WEBPACK_IMPORTED_MODULE_15__.Formik, {
       enableReinitialize: true,
       initialValues: (0,_helper__WEBPACK_IMPORTED_MODULE_7__.getBoardsInitialValue)(id, boards.data),
