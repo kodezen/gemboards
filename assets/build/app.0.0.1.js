@@ -1587,7 +1587,6 @@ const ZbSidebar = ({
       id: item.board_id
     }))
   }];
-  console.log('bordIteams', boardItems);
   const activeRoutePath = `/${location.pathname.split('/')[1]}`;
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Box, {
     w: toggleOpen ? '64' : '14',
@@ -1697,7 +1696,8 @@ const ZbSidebar = ({
               }), item.hasSubmenu && (expandedBoards.includes(item.title) ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(ChevronDownIcon, {}) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(ChevronDownIcon, {}))]
             }), item.hasSubmenu && expandedBoards.includes(item.title) && item.subItems?.map((subItem, subIndex) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Box, {
               as: "li",
-              onClick: () => {
+              onClick: e => {
+                e.stopPropagation();
                 setActiveBoardId(subItem.id);
                 navigate(`/boards/${subItem.id}`);
               },
@@ -1706,9 +1706,9 @@ const ZbSidebar = ({
               px: 3,
               py: 2,
               fontSize: "sm",
-              fontWeight: activeBoardId ? 500 : 400,
-              bg: activeBoardId ? "blue.50" : "transparent",
-              color: activeBoardId ? "blue.600" : "gray.600",
+              fontWeight: activeBoardId === subItem.id ? 500 : 400,
+              bg: activeBoardId === subItem.id ? "blue.50" : "transparent",
+              color: activeBoardId === subItem.id ? "blue.600" : "gray.600",
               borderRadius: "lg",
               _hover: {
                 bg: "gray.50"

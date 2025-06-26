@@ -81,7 +81,6 @@ const ZbSidebar = ({ toggleOpen }) => {
       subItems: boards.data.filter(item => item.board_type === 'scrum').map((item) => ({ title: item.board_title, id: item.board_id })),
     },
   ]
- console.log('bordIteams', boardItems)
   const activeRoutePath = `/${location.pathname.split('/')[1]}`;
 
   return (
@@ -132,67 +131,68 @@ const ZbSidebar = ({ toggleOpen }) => {
             </Box>
           </Box>
           <Box >
-        <Flex justify="space-between" align="center" mt={4}>
-          <Text fontSize="xs" fontWeight="medium" color="gray.500" ml='25px' letterSpacing="wider">
-            BOARD
-          </Text>
-          <IconButton
-            aria-label="Add board"
-            icon={PlusIcon}
-            variant="ghost"
-            size="sm"
-            color="gray.400"
-          >{PlusIcon}</IconButton>
-        </Flex>
-        <Box as="ul" align="stretch" spacing={1} px={3}>
-          {boardItems.map((item) => (
-            <>
-              <Flex
-                as="li"
-                onClick={() => item.hasSubmenu && toggleBoard(item.title)}
-                justify="space-between"
-                align="center"
-                px={3}
-                py={2}
-                cursor="pointer"
-                _hover={{ bg: "gray.50" }}
-                borderRadius="lg"
-              >
-                <Flex align="center" gap={3}>
-                  {item.icon && <item.icon />}
-                  <Text fontSize="sm" color="gray.600">
-                    {item.title}
-                  </Text>
-                </Flex>
-                {item.hasSubmenu &&
-                  (expandedBoards.includes(item.title) ? <ChevronDownIcon /> : <ChevronDownIcon />)}
-              </Flex>
-              {item.hasSubmenu && expandedBoards.includes(item.title) && item.subItems?.map((subItem, subIndex) => (
-                <Box
-                  as={"li"}
-                  key={subIndex}
-                 onClick={() => {
-                              setActiveBoardId(subItem.id);
-                              navigate(`/boards/${subItem.id}`)
-                            }}
-                  ml={6}
-                  mt="5px"
-                  px={3}
-                  py={2}
-                  fontSize="sm"
-                 fontWeight= {activeBoardId ? 500 : 400}
-                  bg={activeBoardId? "blue.50" : "transparent"}
-                  color={activeBoardId ? "blue.600" : "gray.600"}
-                  borderRadius="lg"
-                  _hover={{ bg: "gray.50" }}
-                >
-                  {subItem.title}
-                </Box>
+            <Flex justify="space-between" align="center" mt={4}>
+              <Text fontSize="xs" fontWeight="medium" color="gray.500" ml='25px' letterSpacing="wider">
+                BOARD
+              </Text>
+              <IconButton
+                aria-label="Add board"
+                icon={PlusIcon}
+                variant="ghost"
+                size="sm"
+                color="gray.400"
+              >{PlusIcon}</IconButton>
+            </Flex>
+            <Box as="ul" align="stretch" spacing={1} px={3}>
+              {boardItems.map((item) => (
+                <>
+                  <Flex
+                    as="li"
+                    onClick={() => item.hasSubmenu && toggleBoard(item.title)}
+                    justify="space-between"
+                    align="center"
+                    px={3}
+                    py={2}
+                    cursor="pointer"
+                    _hover={{ bg: "gray.50" }}
+                    borderRadius="lg"
+                  >
+                    <Flex align="center" gap={3}>
+                      {item.icon && <item.icon />}
+                      <Text fontSize="sm" color="gray.600">
+                        {item.title}
+                      </Text>
+                    </Flex>
+                    {item.hasSubmenu &&
+                      (expandedBoards.includes(item.title) ? <ChevronDownIcon /> : <ChevronDownIcon />)}
+                  </Flex>
+                  {item.hasSubmenu && expandedBoards.includes(item.title) && item.subItems?.map((subItem, subIndex) => (
+                    <Box
+                      as={"li"}
+                      key={subIndex}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setActiveBoardId(subItem.id);
+                        navigate(`/boards/${subItem.id}`);
+                      }}
+                      ml={6}
+                      mt="5px"
+                      px={3}
+                      py={2}
+                      fontSize="sm"
+                      fontWeight={activeBoardId === subItem.id ? 500 : 400}
+                      bg={activeBoardId === subItem.id ? "blue.50" : "transparent"}
+                      color={activeBoardId === subItem.id ? "blue.600" : "gray.600"}
+                      borderRadius="lg"
+                      _hover={{ bg: "gray.50" }}
+                    >
+                      {subItem.title}
+                    </Box>
+                  ))}
+                </>
               ))}
-            </>
-          ))}
-        </Box>
-      </Box>
+            </Box>
+          </Box>
         </>
       ) : (
         <>
@@ -206,7 +206,7 @@ const ZbSidebar = ({ toggleOpen }) => {
                 else item.isActive = false;
                 return (
                   <Flex
-                  key={item.title}
+                    key={item.title}
                     // textDecoration="none"
                     onClick={() => navigate(item.url)}
                     // justify="space-between"
