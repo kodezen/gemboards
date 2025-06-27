@@ -14,7 +14,8 @@ const BoardCard = ({
     memberCount = 10,
     id = 0,
     setId = () => { },
-    setOpenDrawer = () => { }
+    setOpenDrawer = () => { },
+    width = '336px',
 }) => {
     const dispatch = useDispatch();
 
@@ -30,7 +31,7 @@ const BoardCard = ({
             borderRadius="4px"
             boxShadow='var(--zenboards-box-shadow)'
             onClick={onClick}
-            width="336px"
+            width={width}
             cursor="pointer"
             border="1px solid #CBD1D7"
         >

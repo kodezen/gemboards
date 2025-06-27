@@ -381,7 +381,8 @@ const BoardCard = ({
   memberCount = 10,
   id = 0,
   setId = () => {},
-  setOpenDrawer = () => {}
+  setOpenDrawer = () => {},
+  width = '336px'
 }) => {
   const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_5__.useDispatch)();
   const handleDelete = ID => {
@@ -394,7 +395,7 @@ const BoardCard = ({
     borderRadius: "4px",
     boxShadow: "var(--zenboards-box-shadow)",
     onClick: onClick,
-    width: "336px",
+    width: width,
     cursor: "pointer",
     border: "1px solid #CBD1D7",
     children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Box, {
@@ -2522,6 +2523,7 @@ const BoardPage = () => {
   const [openDrawer, setOpenDrawer] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
   const [dataFetchingStatus, setDataFetchingStatus] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
   const [id, setId] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null);
+  const [layout, setLayout] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('grid');
   const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_11__.useDispatch)();
   const navigate = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_12__.useNavigate)();
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
@@ -2560,6 +2562,13 @@ const BoardPage = () => {
       setOpenDrawer(false);
       setSubmitting(false);
     }
+  };
+  const templateColumns = layout === 'flex' ? "repeat(1, 1fr)" : {
+    base: "repeat(1, 1fr)",
+    sm: "repeat(2, 1fr)",
+    md: "repeat(2, 1fr)",
+    lg: "repeat(2, 1fr)",
+    xl: "repeat(3, 1fr)"
   };
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.Box, {
     display: "flex",
@@ -2661,25 +2670,21 @@ const BoardPage = () => {
             alignItems: "center",
             gap: "8px",
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_18__.Button, {
-              bg: "#E0E4E8",
+              onClick: () => setLayout('grid'),
+              bg: layout === "grid" ? '#E0E4E8' : '#FFF',
               variant: "outline",
               borderRadius: "4px",
               children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_assets_StaticIcons__WEBPACK_IMPORTED_MODULE_2__.GridIcon, {})
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_18__.Button, {
-              bg: "#FFF",
+              onClick: () => setLayout('flex'),
+              bg: layout === "flex" ? '#E0E4E8' : '#FFF',
               variant: "outline",
               borderRadius: "4px",
               children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_assets_StaticIcons__WEBPACK_IMPORTED_MODULE_2__.MenuIcon, {})
             })]
           })]
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_19__.Grid, {
-          templateColumns: {
-            base: "repeat(1, 1fr)",
-            sm: "repeat(2, 1fr)",
-            md: "repeat(2, 1fr)",
-            lg: "repeat(2, 1fr)",
-            xl: "repeat(3, 1fr)"
-          },
+          templateColumns: templateColumns,
           gap: "16px",
           padding: "16px",
           borderRadius: "6px",
@@ -2697,7 +2702,8 @@ const BoardPage = () => {
               tag: item.board_type,
               onClick: () => {
                 navigate(`/boards/${item.board_id}`);
-              }
+              },
+              width: layout === 'grid' ? '336px' : '100%'
             }, item.board_id)
           }))
         })]

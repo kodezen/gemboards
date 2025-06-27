@@ -24,6 +24,7 @@ const BoardPage = () => {
     const [openDrawer, setOpenDrawer] = useState(false);
     const [dataFetchingStatus, setDataFetchingStatus] = useState(false);
     const [id, setId] = useState(null);
+    const [layout, setLayout] = useState('grid');
 
     const dispatch = useDispatch();
     const navigate = useNavigate();
@@ -61,7 +62,15 @@ const BoardPage = () => {
             setSubmitting(false);
         }
     };
-
+    const templateColumns = layout === 'flex'
+  ? "repeat(1, 1fr)"
+  : {
+      base: "repeat(1, 1fr)",
+      sm: "repeat(2, 1fr)",
+      md: "repeat(2, 1fr)",
+      lg: "repeat(2, 1fr)",
+      xl: "repeat(3, 1fr)"
+    };
     return (
         <Box
             display="flex"
@@ -164,22 +173,17 @@ const BoardPage = () => {
                             alignItems="center"
                             gap="8px"
                         >
-                            <Button bg="#E0E4E8" variant="outline" borderRadius="4px">
+                            <Button onClick={()=>setLayout('grid')} bg=
+                            {layout === "grid" ? '#E0E4E8' : '#FFF'} variant="outline" borderRadius="4px">
                                 <GridIcon />
                             </Button>
-                            <Button bg="#FFF" variant="outline" borderRadius="4px">
+                            <Button onClick={()=>setLayout('flex')} bg={layout === "flex" ? '#E0E4E8' : '#FFF'} variant="outline" borderRadius="4px">
                                 <MenuIcon />
                             </Button>
                         </Box>
                     </Box>
                     <Grid
-                        templateColumns={{
-                            base: "repeat(1, 1fr)",
-                            sm: "repeat(2, 1fr)",
-                            md: "repeat(2, 1fr)",
-                            lg: "repeat(2, 1fr)",
-                            xl: "repeat(3, 1fr)"
-                        }}
+                        templateColumns={templateColumns}
                         gap="16px"
                         padding="16px"
                         borderRadius="6px"
@@ -202,6 +206,7 @@ const BoardPage = () => {
                                     onClick={() => {
                                         navigate(`/boards/${item.board_id}`)
                                     }}
+                                    width={layout === 'grid' ? '336px' : '100%'}
                                 />
                             </GridItem>
                         ))}
