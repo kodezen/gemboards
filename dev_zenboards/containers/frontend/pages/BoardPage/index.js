@@ -71,7 +71,6 @@ const BoardPage = () => {
       lg: "repeat(2, 1fr)",
       xl: "repeat(3, 1fr)"
     };
-  console.log('layout', layout);
     return (
         <Box
             display="flex"

@@ -2570,7 +2570,6 @@ const BoardPage = () => {
     lg: "repeat(2, 1fr)",
     xl: "repeat(3, 1fr)"
   };
-  console.log('layout', layout);
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.Box, {
     display: "flex",
     flexDirection: "column",
