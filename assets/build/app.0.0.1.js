@@ -1560,7 +1560,9 @@ const mainItems = [{
   icon: SettingsIcon,
   url: "/settings"
 }];
-const ZbSidebar = () => {
+const ZbSidebar = ({
+  toggleOpen
+}) => {
   const boards = (0,react_redux__WEBPACK_IMPORTED_MODULE_2__.useSelector)(state => state.boards);
   const [expandedBoards, setExpandedBoards] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(["Kanban board"]);
   const navigate = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_3__.useNavigate)();
@@ -1586,166 +1588,218 @@ const ZbSidebar = () => {
     }))
   }];
   const activeRoutePath = `/${location.pathname.split('/')[1]}`;
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Box, {
-    w: "64",
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Box, {
+    w: toggleOpen ? '64' : '14',
     divideY: 1,
     borderRight: "1px",
     borderColor: "gray.200",
     h: "100vh",
     bg: "white",
-    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Box, {
-      py: 3,
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Text, {
-        fontSize: "12px",
-        my: '6px',
-        fontWeight: "medium",
-        color: "gray.500",
-        ml: "25px",
-        letterSpacing: "wider",
-        children: "MAIN"
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Box, {
-        as: "ul",
-        align: "stretch",
-        spacing: 1,
-        px: 3,
-        mb: 4,
-        children: mainItems.map(item => {
-          if (activeRoutePath === item.url) item.isActive = true;else item.isActive = false;
-          return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Flex, {
-            textDecoration: "none",
-            onClick: () => navigate(item.url),
-            justify: "space-between",
-            align: "center",
-            px: 3,
-            py: 2,
-            cursor: "pointer",
-            _hover: {
-              bg: "gray.50"
-            },
-            borderRadius: "lg",
-            as: "li",
-            justifyContent: "flex-start",
-            size: "sm",
-            fontWeight: item.isActive ? "medium" : "normal",
-            variant: "ghost",
-            bg: item.isActive ? "#E9F2FF" : "transparent",
-            color: item.isActive ? "blue.600" : "gray.600",
-            hover: {
-              bg: "blue.50",
-              color: "blue.600"
-            },
-            gap: 3,
-            mb: 1,
-            children: [item.icon && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(item.icon, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Text, {
-              fontSize: item.isActive ? "md" : "sm",
-              color: item.isActive ? "blue.600" : "gray.600",
-              children: item.title
-            })]
-          }, item.title);
-        })
-      })]
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Box, {
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Flex, {
-        justify: "space-between",
-        align: "center",
-        mt: 4,
+    children: toggleOpen ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.Fragment, {
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Box, {
+        py: 3,
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Text, {
-          fontSize: "xs",
+          fontSize: "12px",
+          my: '6px',
           fontWeight: "medium",
           color: "gray.500",
           ml: "25px",
           letterSpacing: "wider",
-          children: "BOARD"
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.IconButton, {
-          "aria-label": "Add board",
-          icon: PlusIcon,
-          variant: "ghost",
-          size: "sm",
-          color: "gray.400",
-          children: PlusIcon
-        })]
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Box, {
-        as: "ul",
-        align: "stretch",
-        spacing: 1,
-        px: 3,
-        children: boardItems.map(item => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Box, {
-          as: "li",
-          children: item.hasSubmenu ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.MenuRoot, {
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.MenuTrigger, {
-              asChild: true,
-              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Flex, {
-                align: "center",
-                px: 3,
-                py: 2,
-                cursor: "pointer",
-                _hover: {
-                  bg: "gray.50"
-                },
-                borderRadius: "lg",
-                gap: 3,
-                justify: "space-between",
-                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Flex, {
-                  align: "center",
-                  gap: 3,
-                  children: [item.icon && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(item.icon, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Text, {
-                    fontSize: "sm",
-                    color: "gray.600",
-                    children: item.title
-                  })]
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Box, {
-                  children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(ChevronDownIcon, {})
-                })]
-              })
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.MenuPositioner, {
-              style: {
-                position: 'static',
-                margin: 0,
-                transform: 'none'
+          children: "MAIN"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Box, {
+          as: "ul",
+          align: "stretch",
+          spacing: 1,
+          px: 3,
+          mb: 4,
+          children: mainItems.map(item => {
+            if (activeRoutePath === item.url) item.isActive = true;else item.isActive = false;
+            return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Flex, {
+              textDecoration: "none",
+              onClick: () => navigate(item.url),
+              justify: "space-between",
+              align: "center",
+              px: 3,
+              py: 2,
+              cursor: "pointer",
+              _hover: {
+                bg: "gray.50"
               },
-              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.MenuContent, {
-                bg: "transparent",
-                boxShadow: "none",
-                p: 0,
-                children: item.subItems.map((subItem, subIndex) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.MenuItem, {
-                  as: "div",
-                  style: {
-                    marginLeft: 24,
-                    marginTop: 5,
-                    borderRadius: 8,
-                    width: 195,
-                    padding: '8px 12px',
-                    background: subItem.isActive ? '#E9F2FF' : 'transparent',
-                    color: subItem.isActive ? '#2563eb' : '#4B5563',
-                    fontWeight: subItem.isActive ? 500 : 400,
-                    fontSize: 14
-                  },
+              borderRadius: "lg",
+              as: "li",
+              justifyContent: "flex-start",
+              size: "sm",
+              fontWeight: item.isActive ? "medium" : "normal",
+              variant: "ghost",
+              bg: item.isActive ? "#E9F2FF" : "transparent",
+              color: item.isActive ? "blue.600" : "gray.600",
+              hover: {
+                bg: "blue.50",
+                color: "blue.600"
+              },
+              gap: 3,
+              mb: 1,
+              children: [item.icon && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(item.icon, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Text, {
+                fontSize: item.isActive ? "md" : "sm",
+                color: item.isActive ? "blue.600" : "gray.600",
+                children: item.title
+              })]
+            }, item.title);
+          })
+        })]
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Box, {
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Flex, {
+          justify: "space-between",
+          align: "center",
+          mt: 4,
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Text, {
+            fontSize: "xs",
+            fontWeight: "medium",
+            color: "gray.500",
+            ml: "25px",
+            letterSpacing: "wider",
+            children: "BOARD"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.IconButton, {
+            "aria-label": "Add board",
+            icon: PlusIcon,
+            variant: "ghost",
+            size: "sm",
+            color: "gray.400",
+            children: PlusIcon
+          })]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Box, {
+          as: "ul",
+          align: "stretch",
+          spacing: 1,
+          px: 3,
+          children: boardItems.map(item => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Box, {
+            as: "li",
+            children: item.hasSubmenu ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.MenuRoot, {
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.MenuTrigger, {
+                asChild: true,
+                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Flex, {
+                  align: "center",
+                  px: 3,
+                  py: 2,
+                  cursor: "pointer",
                   _hover: {
                     bg: "gray.50"
                   },
-                  children: subItem.title
-                }, subIndex))
-              })
-            })]
-          }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Flex, {
-            align: "center",
-            px: 3,
-            py: 2,
-            cursor: "pointer",
-            _hover: {
-              bg: "gray.50"
-            },
-            borderRadius: "lg",
-            gap: 3,
-            children: [item.icon && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(item.icon, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Text, {
-              fontSize: "sm",
-              color: "gray.600",
-              children: item.title
-            })]
-          })
-        }, item.title))
+                  borderRadius: "lg",
+                  gap: 3,
+                  justify: "space-between",
+                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Flex, {
+                    align: "center",
+                    gap: 3,
+                    children: [item.icon && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(item.icon, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Text, {
+                      fontSize: "sm",
+                      color: "gray.600",
+                      children: item.title
+                    })]
+                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Box, {
+                    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(ChevronDownIcon, {})
+                  })]
+                })
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.MenuPositioner, {
+                style: {
+                  position: 'static',
+                  margin: 0,
+                  transform: 'none'
+                },
+                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.MenuContent, {
+                  bg: "transparent",
+                  boxShadow: "none",
+                  p: 0,
+                  children: item.subItems.map((subItem, subIndex) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.MenuItem, {
+                    as: "div",
+                    style: {
+                      marginLeft: 24,
+                      marginTop: 5,
+                      borderRadius: 8,
+                      width: 195,
+                      padding: '8px 12px',
+                      background: subItem.isActive ? '#E9F2FF' : 'transparent',
+                      color: subItem.isActive ? '#2563eb' : '#4B5563',
+                      fontWeight: subItem.isActive ? 500 : 400,
+                      fontSize: 14
+                    },
+                    _hover: {
+                      bg: "gray.50"
+                    },
+                    children: subItem.title
+                  }, subIndex))
+                })
+              })]
+            }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Flex, {
+              align: "center",
+              px: 3,
+              py: 2,
+              cursor: "pointer",
+              _hover: {
+                bg: "gray.50"
+              },
+              borderRadius: "lg",
+              gap: 3,
+              children: [item.icon && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(item.icon, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Text, {
+                fontSize: "sm",
+                color: "gray.600",
+                children: item.title
+              })]
+            })
+          }, item.title))
+        })]
       })]
-    })]
+    }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.Fragment, {
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Box, {
+        py: "12px",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Text, {
+          fontSize: "12px",
+          my: '6px',
+          fontWeight: "medium",
+          color: "gray.600",
+          textAlign: "center",
+          children: "MAIN"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Box, {
+          as: "ul",
+          align: "stretch",
+          spacing: "4px",
+          px: "8px",
+          mb: "16px",
+          children: mainItems.map(item => {
+            if (activeRoutePath === item.url) item.isActive = true;else item.isActive = false;
+            return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Flex, {
+              // textDecoration="none"
+              onClick: () => navigate(item.url)
+              // justify="space-between"
+              ,
+              align: "center",
+              px: "8px",
+              py: "5px",
+              cursor: "pointer",
+              _hover: {
+                bg: "gray.100"
+              },
+              borderRadius: "lg",
+              as: "li"
+              // justifyContent="flex-start"
+              ,
+              size: "sm",
+              fontWeight: item.isActive ? "medium" : "normal",
+              variant: "ghost",
+              bg: item.isActive ? "#E9F2FF" : "transparent",
+              color: item.isActive ? "blue.600" : "gray.600",
+              hover: {
+                bg: "blue.50",
+                color: "blue.600"
+              },
+              gap: 3,
+              mb: 1,
+              children: item.icon && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(item.icon, {})
+            }, item.title);
+          })
+        })]
+      })
+    })
   });
 };
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (ZbSidebar);
@@ -1850,10 +1904,11 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-const Topbar = props => {
-  const {
-    onMenuToggle
-  } = props;
+const Topbar = ({
+  onMenuToggle,
+  setToggleOpen,
+  toggleOpen
+}) => {
   const [searchQuery, setSearchQuery] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('');
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Box, {
     bg: 'white',
@@ -1872,6 +1927,8 @@ const Topbar = props => {
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Box, {
             width: '16px',
             height: '16px',
+            cursor: 'pointer',
+            onClick: () => setToggleOpen(!toggleOpen),
             children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("svg", {
               xmlns: "http://www.w3.org/2000/svg",
               width: "16",
@@ -2196,15 +2253,21 @@ __webpack_require__.r(__webpack_exports__);
 const Layout = ({
   children
 }) => {
+  const [toggleOpen, setToggleOpen] = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(true);
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.Fragment, {
-    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_ZComponents_TobBar__WEBPACK_IMPORTED_MODULE_1__["default"], {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_ZComponents_TobBar__WEBPACK_IMPORTED_MODULE_1__["default"], {
+      setToggleOpen: setToggleOpen,
+      toggleOpen: toggleOpen
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
       height: "100vh",
       overflow: "hidden",
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Box, {
-        width: "260px",
+        width: toggleOpen ? '64' : '14',
         borderRight: "1px solid #E2E8F0",
         bg: "white",
-        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_ZComponents_Sidebar__WEBPACK_IMPORTED_MODULE_0__["default"], {})
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_ZComponents_Sidebar__WEBPACK_IMPORTED_MODULE_0__["default"], {
+          toggleOpen: toggleOpen
+        })
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Box, {
         flex: "1",
         p: 6,

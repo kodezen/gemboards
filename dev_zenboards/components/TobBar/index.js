@@ -13,16 +13,15 @@ import {
 
 } from '@chakra-ui/react';
 
-const Topbar = (props) => {
-    const { onMenuToggle } = props;
-
+const Topbar = ({ onMenuToggle, setToggleOpen, toggleOpen }) => {
     const [searchQuery, setSearchQuery] = useState('');
+
     return (
         <Box bg={'white'} borderBottom={'1px solid #e1dede'} position="sticky" top="0" zIndex="50"  >
             <Container maxW="full">
                 <Flex justify="space-between" align="center" h="16">
                     <HStack spacing="4">
-                        <Box width={'16px'} height={'16px'}>
+                        <Box width={'16px'} height={'16px'} cursor={'pointer'} onClick={() => setToggleOpen(!toggleOpen)}>
                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
                                 <path d="M13.3333 11.3333C13.7015 11.3333 14 11.6317 14 11.9999C14 12.3681 13.7015 12.6666 13.3333 12.6666H2.66667C2.29848 12.6666 2 12.3681 2 11.9999C2 11.6317 2.29848 11.3333 2.66667 11.3333H13.3333ZM13.3333 7.33325C13.7015 7.33325 14 7.63173 14 7.99992C14 8.36811 13.7015 8.66659 13.3333 8.66659H2.66667C2.29848 8.66659 2 8.36811 2 7.99992C2 7.63173 2.29848 7.33325 2.66667 7.33325H13.3333ZM13.3333 3.33325C13.7015 3.33325 14 3.63173 14 3.99992C14 4.36811 13.7015 4.66659 13.3333 4.66659H2.66667C2.29848 4.66659 2 4.36811 2 3.99992C2 3.63173 2.29848 3.33325 2.66667 3.33325H13.3333Z" fill="#141A24" />
                             </svg>
