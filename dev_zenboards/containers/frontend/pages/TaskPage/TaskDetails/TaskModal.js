@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import Modal from '@ZComponents/Modal/Modal';
-import { Box, Button, Flex, Input, Text, Textarea } from '@chakra-ui/react';
+import { Avatar, Box, Button, Flex, Input, Text, Textarea } from '@chakra-ui/react';
 import RightActions from './RightActions';
 import { CalenderIcon, EyeIcon, LeftBarIcon, LinkIcon, MenuIcon, ServerIcon, UserRoundMinus } from '../../../../../../assets/StaticIcons';
 import AvatarGroupList from '@ZComponents/AvatarGroup';
@@ -10,11 +10,8 @@ import Tab from '@ZComponents/Tab';
 import RenderTabContent from './RenderTabContent';
 import { areAllKeysFilled } from '../helper';
 import { useFormikContext } from 'formik';
-// import DateTimePicker from 'react-datetime-picker';
-
-// import 'react-datetime-picker/dist/DateTimePicker.css';
-// import 'react-calendar/dist/Calendar.css';
-// import 'react-clock/dist/Clock.css';
+import Select from 'react-select';
+import CustomMemberDropdown from './CustomMemberDropdown';
 
 // const cardData = {
 //     id: 1,
@@ -130,6 +127,7 @@ const TaskModal = ({
     const { setFieldValue, values, handleSubmit } = useFormikContext();
     const [isEditingDesc, setIsEditingDesc] = useState(false);
     const [tabValue, setTabValue] = useState('all');
+    const [isOpenAddMembers, setOpenAddMembers] = useState(false);
 
     const tabsData = [
         {
@@ -146,6 +144,24 @@ const TaskModal = ({
             label: "Activity",
             value: "activity",
             content: <RenderTabContent data={cardData?.activity ?? []} />
+        },
+    ]
+
+    const boardMembers = [
+        {
+            id: 1,
+            name: "John Doe",
+            avatar: "https://cdn.myanimelist.net/r/84x124/images/characters/9/131317.webp?s=d4b03c7291407bde303bc0758047f6bd"
+        },
+        {
+            id: 2,
+            name: "John Smith",
+            avatar: "https://cdn.myanimelist.net/r/84x124/images/characters/9/131317.webp?s=d4b03c7291407bde303bc0758047f6bd"
+        },
+        {
+            id: 3,
+            name: "John Clay",
+            avatar: "https://cdn.myanimelist.net/r/84x124/images/characters/9/131317.webp?s=d4b03c7291407bde303bc0758047f6bd"
         },
     ]
 
@@ -188,7 +204,17 @@ const TaskModal = ({
                             >
                                 {__("Members", "zenboards")}
                             </Text>
-                            <AvatarGroupList avatars={cardData?.assignee ?? []} />
+                            {cardData?.assignee?.length > 0 ? (
+                                <AvatarGroupList avatars={cardData?.assignee} onClick={() => setOpenAddMembers(true)} />
+                            ) : (
+                                <Button
+                                    onClick={() => setOpenAddMembers(true)}
+                                    variant="solid"
+                                    bg="var(--zenboards-primary-color)"
+                                    size="xs"
+                                    color="#FFF"
+                                >+ Add</Button>
+                            )}
                         </Flex>
 
                         <Flex
@@ -305,7 +331,7 @@ const TaskModal = ({
                                 </Text>
                             </Flex>
                             {(!isEditingDesc && cardData.description) && <Button boxShadow="0px 0px 0px 1px var(--gray-muted, #CBD1D7) inset" borderRadius="4px" color="#454F59" bg="#F1F2F4" onClick={() => setIsEditingDesc(true)}>{__("Edit", "zenboards")}</Button>}
-                            {(isEditingDesc || !cardData.description) && <Button borderRadius="4px" color="#FFFFFF" bg="var(--zenboards-primary-color)" onClick={() => {setIsEditingDesc(false); handleSubmit();}}>{__("Save", "zenboards")}</Button>}
+                            {(isEditingDesc || !cardData.description) && <Button borderRadius="4px" color="#FFFFFF" bg="var(--zenboards-primary-color)" onClick={() => { setIsEditingDesc(false); handleSubmit(); }}>{__("Save", "zenboards")}</Button>}
                         </Flex>
                         {(isEditingDesc || !cardData.description) ? (
                             <Textarea
@@ -371,6 +397,9 @@ const TaskModal = ({
 
             </Flex>
 
+            {isOpenAddMembers && (
+                <CustomMemberDropdown members={boardMembers} setIsOpen={setOpenAddMembers}/>
+            )}
         </Modal>
     );
 };

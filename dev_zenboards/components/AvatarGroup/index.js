@@ -5,6 +5,7 @@ const AvatarGroupList = ({
     maxDisplay = 3,
     size = "xs",
     spacing = "-3",
+    onClick = () => {},
     ...rest
 }) => {
     const visibleAvatars = avatars.slice(0, maxDisplay);
@@ -21,7 +22,7 @@ const AvatarGroupList = ({
                 )
             })}
             {remainingCount > 0 && (
-                <Avatar.Root variant="solid">
+                <Avatar.Root variant="solid" onClick={onClick}>
                     <Avatar.Fallback>+{remainingCount}</Avatar.Fallback>
                 </Avatar.Root>
             )}
