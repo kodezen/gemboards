@@ -392,6 +392,11 @@ const TaskModal = ({
                             label: "Custom Fields",
                             action: () => { }
                         },
+                        {
+                            icon: <UserRoundMinus />,
+                            label: "Move Card",
+                            action: () => { }
+                        },
                     ]} />
                 </Flex>
 
