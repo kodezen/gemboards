@@ -5,7 +5,7 @@ import { AvatarFallback, AvatarImage, AvatarRoot, Flex, Text } from '@chakra-ui/
 const RenderTabContent = ({ data }) => {
     return (
         <Flex flexDirection="column" gap="12px" width="100%" alignItems="flex-start">
-            {data.map((item) => (
+            {data?.map((item) => (
                 <Flex gap="8px" width="100%" alignItems="center">
                     <AvatarRoot size="xs" key={item.id}>
                         <AvatarFallback name={item.author} />

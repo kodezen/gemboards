@@ -206,7 +206,7 @@ const TaskPage = () => {
         }
       }
 
-      dispatch(updateCard({ ...updatedTask, post_ID: values.task_id })).finally(() => {
+      dispatch(updateCard({ ...updatedTask, id: values.task_id })).finally(() => {
         setSubmitting(false);
       })
       return;
@@ -264,7 +264,7 @@ const TaskPage = () => {
     });
 
   }
-  console.log('columns', openColumnInput);
+  
   return (
     <>
       {isLoading ? <Loader /> : (

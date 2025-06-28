@@ -16,5 +16,8 @@ export const getBoardInitialValue = (boardId = null, data = null) => {
 }
 
 export function areAllKeysFilled(obj) {
-  return Object.values(obj).every(value => typeof value === 'string' && value.trim() !== '');
+  if (!obj || typeof obj !== 'object') return false;
+  return ['startDate', 'endDate', 'time'].every(
+    (key) => obj[key] !== undefined && obj[key] !== null && obj[key] !== ''
+  );
 }

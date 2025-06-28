@@ -3550,7 +3550,7 @@ const RenderTabContent = ({
     gap: "12px",
     width: "100%",
     alignItems: "flex-start",
-    children: data.map(item => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Flex, {
+    children: data?.map(item => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Flex, {
       gap: "8px",
       width: "100%",
       alignItems: "center",
@@ -3808,7 +3808,7 @@ const TaskModal = ({
   cardIndex,
   columnIndex
 }) => {
-  var _cardData$date_time, _cardData$date_time2;
+  var _cardData$comments, _cardData$activity, _cardData$assignee, _cardData$date_time, _cardData$description;
   const {
     setFieldValue,
     values,
@@ -3826,13 +3826,13 @@ const TaskModal = ({
     label: "Comments",
     value: "comments",
     content: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_RenderTabContent__WEBPACK_IMPORTED_MODULE_8__["default"], {
-      data: cardData.comments
+      data: (_cardData$comments = cardData?.comments) !== null && _cardData$comments !== void 0 ? _cardData$comments : []
     })
   }, {
     label: "Activity",
     value: "activity",
     content: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_RenderTabContent__WEBPACK_IMPORTED_MODULE_8__["default"], {
-      data: cardData.activity
+      data: (_cardData$activity = cardData?.activity) !== null && _cardData$activity !== void 0 ? _cardData$activity : []
     })
   }];
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_ZComponents_Modal_Modal__WEBPACK_IMPORTED_MODULE_2__["default"], {
@@ -3864,7 +3864,7 @@ const TaskModal = ({
               fontWeight: "600",
               children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Members", "zenboards")
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_ZComponents_AvatarGroup__WEBPACK_IMPORTED_MODULE_5__["default"], {
-              avatars: cardData.assignee
+              avatars: (_cardData$assignee = cardData?.assignee) !== null && _cardData$assignee !== void 0 ? _cardData$assignee : []
             })]
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.Flex, {
             flexDirection: "column",
@@ -3905,12 +3905,12 @@ const TaskModal = ({
             bg: "#E0E4E8",
             borderRadius: "4px",
             width: "fit-content",
-            children: (0,_helper__WEBPACK_IMPORTED_MODULE_9__.areAllKeysFilled)((_cardData$date_time = cardData?.date_time) !== null && _cardData$date_time !== void 0 ? _cardData$date_time : {}) ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.Fragment, {
+            children: (0,_helper__WEBPACK_IMPORTED_MODULE_9__.areAllKeysFilled)(cardData?.date_time) ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.Fragment, {
               children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_assets_StaticIcons__WEBPACK_IMPORTED_MODULE_4__.CalenderIcon, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.Text, {
                 color: "#161A1D",
                 fontSize: "14px",
                 fontWeight: "600",
-                children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)((0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_6__.formatDateTimeRange)((_cardData$date_time2 = cardData?.date_time) !== null && _cardData$date_time2 !== void 0 ? _cardData$date_time2 : null), "zenboards")
+                children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)((0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_6__.formatDateTimeRange)((_cardData$date_time = cardData?.date_time) !== null && _cardData$date_time !== void 0 ? _cardData$date_time : null), "zenboards")
               })]
             }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.Flex, {
               gap: "8px",
@@ -3984,6 +3984,7 @@ const TaskModal = ({
             defaultValue: cardData.description,
             onBlur: e => {
               setFieldValue(`columns[${columnIndex}].cards[${cardIndex}].description`, e.target.value);
+              setFieldValue(`columns[${columnIndex}].cards[${cardIndex}].content.raw`, e.target.value);
               setFieldValue('task_id', cardData.task_id);
               setIsEditingDesc(false);
             }
@@ -3992,7 +3993,7 @@ const TaskModal = ({
             color: "#454F59",
             fontWeight: "400",
             width: "100%",
-            children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)(cardData.description, "zenboards")
+            children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)((_cardData$description = cardData?.description) !== null && _cardData$description !== void 0 ? _cardData$description : '', "zenboards")
           })]
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_ZComponents_Tab__WEBPACK_IMPORTED_MODULE_7__["default"], {
           tabs: tabsData,
@@ -4230,7 +4231,8 @@ const getBoardInitialValue = (boardId = null, data = null) => {
   };
 };
 function areAllKeysFilled(obj) {
-  return Object.values(obj).every(value => typeof value === 'string' && value.trim() !== '');
+  if (!obj || typeof obj !== 'object') return false;
+  return ['startDate', 'endDate', 'time'].every(key => obj[key] !== undefined && obj[key] !== null && obj[key] !== '');
 }
 
 /***/ }),
@@ -4474,7 +4476,7 @@ const TaskPage = () => {
       }
       dispatch((0,_ZRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_11__.updateCard)({
         ...updatedTask,
-        post_ID: values.task_id
+        id: values.task_id
       })).finally(() => {
         setSubmitting(false);
       });
@@ -4529,7 +4531,6 @@ const TaskPage = () => {
       resetForm();
     });
   };
-  console.log('columns', openColumnInput);
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.Fragment, {
     children: isLoading ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(_ZComponents_Loader__WEBPACK_IMPORTED_MODULE_7__["default"], {}) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(formik__WEBPACK_IMPORTED_MODULE_17__.Formik, {
       enableReinitialize: true,
@@ -5075,7 +5076,7 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_5__.createSlice)
           return {
             ...column,
             cards: column.cards.map(item => {
-              if (item.id === cardData.id) {
+              if (item.task_id === cardData.id) {
                 return {
                   ...item,
                   ...data
@@ -5148,7 +5149,7 @@ const createCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncT
 });
 const updateCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('contentManager/updateCard', async (cardData, thunkAPI) => {
   try {
-    const res = _ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.API.post(`${_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.namespace}zenboards_task/${parseInt(cardData.post_ID)}`, cardData);
+    const res = _ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.API.put(`${_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.namespace}zenboards_task/${parseInt(cardData.id)}`, cardData);
     thunkAPI.dispatch((0,_ZRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_2__.showNotification)({
       message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Card updated successfully', 'zenboards'),
       isShow: true,

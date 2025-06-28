@@ -344,7 +344,7 @@ const boardSlice = createSlice({
                         return {
                             ...column,
                             cards: column.cards.map(item => {
-                                if (item.id === cardData.id) {
+                                if (item.task_id === cardData.id) {
                                     return { ...item, ...data };
                                 }
                                 return item;

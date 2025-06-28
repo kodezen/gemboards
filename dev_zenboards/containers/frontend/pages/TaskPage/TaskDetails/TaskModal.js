@@ -140,12 +140,12 @@ const TaskModal = ({
         {
             label: "Comments",
             value: "comments",
-            content: <RenderTabContent data={cardData.comments} />
+            content: <RenderTabContent data={cardData?.comments ?? []} />
         },
         {
             label: "Activity",
             value: "activity",
-            content: <RenderTabContent data={cardData.activity} />
+            content: <RenderTabContent data={cardData?.activity ?? []} />
         },
     ]
 
@@ -188,7 +188,7 @@ const TaskModal = ({
                             >
                                 {__("Members", "zenboards")}
                             </Text>
-                            <AvatarGroupList avatars={cardData.assignee} />
+                            <AvatarGroupList avatars={cardData?.assignee ?? []} />
                         </Flex>
 
                         <Flex
@@ -243,7 +243,7 @@ const TaskModal = ({
                             borderRadius="4px"
                             width="fit-content"
                         >
-                            {areAllKeysFilled(cardData?.date_time ?? {}) ? (
+                            {areAllKeysFilled(cardData?.date_time) ? (
                                 <>
                                     <CalenderIcon />
                                     <Text
@@ -314,13 +314,14 @@ const TaskModal = ({
                                 defaultValue={cardData.description}
                                 onBlur={(e) => {
                                     setFieldValue(`columns[${columnIndex}].cards[${cardIndex}].description`, e.target.value);
+                                    setFieldValue(`columns[${columnIndex}].cards[${cardIndex}].content.raw`, e.target.value);
                                     setFieldValue('task_id', cardData.task_id);
                                     setIsEditingDesc(false)
                                 }}
                             />
                         ) : (
                             <Text fontSize="14px" color="#454F59" fontWeight="400" width="100%">
-                                {__(cardData.description, "zenboards")}
+                                {__(cardData?.description ?? '', "zenboards")}
                             </Text>)}
                     </Flex>
 
