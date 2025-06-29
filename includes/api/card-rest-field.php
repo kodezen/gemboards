@@ -31,11 +31,11 @@ class CardRestField
 
     public static function get_card_data(array $post)
     {
-        $db = new (Helper::BOARD_CARD_TABLE_NAME);
+        $db = new DB(Helper::BOARD_CARD_TABLE_NAME);
 
         return $db->where('task_id', $post['id'])
-                  ->withSchema(CardSchema::class)
-                  ->first() ?? (object)[];
+                  ->first()
+                  ->withSchema(CardSchema::class) ?? [];
     }
 
     public static function update_card_data($value, $post)
