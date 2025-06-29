@@ -316,7 +316,7 @@ const TaskModal = ({
                                 name='task_description'
                                 defaultValue={cardData.description}
                                 onBlur={(e) => {
-                                    setFieldValue(`columns[${columnIndex}].cards[${cardIndex}].content.raw`, e.target.value);
+                                    setFieldValue(`columns[${columnIndex}].cards[${cardIndex}].content`, e.target.value);
                                     setFieldValue('task_id', cardData.task_id);
                                     setIsEditingDesc(false)
                                 }}
