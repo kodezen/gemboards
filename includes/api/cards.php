@@ -14,3 +14,4 @@ class Cards
         add_action('rest_api_init', [CardRestField::class, 'register']);
     }
 }
+   
