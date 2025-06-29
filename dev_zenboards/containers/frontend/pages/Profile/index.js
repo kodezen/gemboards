@@ -22,6 +22,7 @@ import {
     MenuItem,
     Menu,
 } from '@chakra-ui/react';
+import TasksTab from './TasksTab';
 
 const CalendarIcon = () => (
     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2" /><line x1="16" y1="2" x2="16" y2="6" /><line x1="8" y1="2" x2="8" y2="6" /><line x1="3" y1="10" x2="21" y2="10" /></svg>
@@ -95,8 +96,9 @@ const Profile = () => {
                                         >
                                             {menu.icon && <menu.icon />}
                                             <Menu.Item
+                                                cursor="pointer"
                                                 isActive={activeSection === menu.value}
-                                            // onClick={() => setActiveSection(menu.value)}
+                                                onClick={() => setActiveSection(menu.value)}
                                             >
                                                 {menu.label}
                                             </Menu.Item>
@@ -106,18 +108,26 @@ const Profile = () => {
                             </VStack>
                         </Box>
                     </Box>
+                    <Box flex={1} bg="white" borderRadius="lg" p={6} shadow="sm">
+                        {
+                            activeSection === 'tasks' && (
+                                <TasksTab />
+                            )
 
-                    {/* Main Content Area */}
-                    {/* <Box flex={1} bg="white" borderRadius="lg" p={6} shadow="sm">
-            {activeSection === 'task' && renderTaskSection()}
-            {activeSection === 'preferences' && renderNotificationSection()}
-            {activeSection === 'activities' && (
-              <Box>
-                <Heading size="md" mb={4} color="gray.800">Activities</Heading>
-                <Text color="gray.500">No recent activities</Text>
-              </Box>
-            )}
-          </Box> */}
+                        }
+                        {
+                            activeSection === 'preferences' && (
+                                'No recent preferences'
+                            )
+
+                        }
+                        {activeSection === 'activities' && (
+                            <Box>
+                                <Heading size="md" mb={4} color="gray.800">Activities</Heading>
+                                <Text color="gray.500">No recent activities</Text>
+                            </Box>
+                        )}
+                    </Box>
                 </Flex>
             </Box>
         </Box>
