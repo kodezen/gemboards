@@ -28,6 +28,7 @@ class CardManager
         $sprint_id  = intval($_POST['sprint_id'] ?? get_post_meta($post_id, 'sprint_id', true));
         $sort_order = intval($_POST['sort_order'] ?? 0);
         $archived   = intval($_POST['archived'] ?? 0);
+        $started_date   = sanitize_text_field($_POST['started_date'] ?? null);
         $due_date   = sanitize_text_field($_POST['due_date'] ?? null);
 
         $exists = $wpdb->get_var($wpdb->prepare("SELECT id FROM $table WHERE task_id = %d", $post_id));
@@ -39,6 +40,7 @@ class CardManager
                 'sprint_id'  => $sprint_id,
                 'sort_order' => $sort_order,
                 'archived'   => $archived,
+                'started_date' => $started_date,
                 'due_date'   => $due_date,
             ], ['task_id' => $post_id]);
         } else {
@@ -49,6 +51,7 @@ class CardManager
                 'sprint_id'  => $sprint_id,
                 'sort_order' => $sort_order,
                 'archived'   => $archived,
+                'started_date' => $started_date,
                 'due_date'   => $due_date,
             ]);
         }

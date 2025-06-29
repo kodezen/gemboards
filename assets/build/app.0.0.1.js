@@ -3576,7 +3576,7 @@ const CustomDateDropdown = ({
     setEndDate(end);
   };
   const handleSave = () => {
-    setFieldValue(`columns[${columnIndex}].cards[${cardIndex}].card_data.start_date`, (0,_helper__WEBPACK_IMPORTED_MODULE_5__.combineDateTimeToISO)({
+    setFieldValue(`columns[${columnIndex}].cards[${cardIndex}].card_data.started_date`, (0,_helper__WEBPACK_IMPORTED_MODULE_5__.combineDateTimeToISO)({
       dateParam: (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_4__.formatDateForTaskDetails)(startDate),
       time: (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_4__.formatTimeAMPM)(startDate)
     }));

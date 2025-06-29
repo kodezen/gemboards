@@ -10,6 +10,7 @@ class CardSchema {
 		'sprint_id'  => 'int',
 		'sort_order' => 'int',
         'archived'   => 'bool',
+		'started_date' => 'date', // returns 'Y-m-d' string
 		'due_date'   => 'date', // returns 'Y-m-d' string
 	];
 }
