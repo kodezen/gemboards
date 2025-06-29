@@ -5334,14 +5334,15 @@ __webpack_require__.r(__webpack_exports__);
 
 const createCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('contentManager/createCard', async (cardData, thunkAPI) => {
   try {
-    const res = await (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.makeRequest)('create_card', cardData);
+    // const res = await makeRequest('create_card', cardData);
+    const res = _ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.API.post(`${_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.namespace}zenboards_task`, cardData);
     thunkAPI.dispatch((0,_ZRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_2__.showNotification)({
       message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Card created successfully', 'zenboards'),
       isShow: true,
       type: 'success'
     }));
     return {
-      res,
+      res: res.data,
       columnId: cardData.column_id,
       boardId: cardData.board_id,
       cardData

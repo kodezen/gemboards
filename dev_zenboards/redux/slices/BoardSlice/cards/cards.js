@@ -6,7 +6,8 @@ import axios from "axios";
 
 export const createCard = createAsyncThunk( 'contentManager/createCard', async (cardData, thunkAPI) => {
     try {
-      const res = await makeRequest('create_card', cardData);
+      // const res = await makeRequest('create_card', cardData);
+      const res = API.post(`${namespace}zenboards_task`, cardData);
 
       thunkAPI.dispatch(
         showNotification({
@@ -17,7 +18,7 @@ export const createCard = createAsyncThunk( 'contentManager/createCard', async (
       );
 
       return {
-        res,
+        res: res.data,
         columnId: cardData.column_id,
         boardId: cardData.board_id,
         cardData,
