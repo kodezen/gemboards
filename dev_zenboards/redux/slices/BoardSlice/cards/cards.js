@@ -5,10 +5,11 @@ import { showNotification } from "@ZRedux/slices/notificationSlice/notificationS
 import axios from "axios";
 
 export const createCard = createAsyncThunk('contentManager/createCard', async (cardData, thunkAPI) => {
-  const { id, ...restCardData } = cardData;
+  const { id, title, slug, ...restCardData } = cardData;
   try {
     // const res = await makeRequest('create_card', cardData);
-    const res = API.post(`${namespace}zenboards_task`, restCardData);
+    const res = API.post(`${namespace}zenboards_task`, { card_data: { ...restCardData }, title, slug, content: '', excerpt: '' });
+    console.log({res});
 
     thunkAPI.dispatch(
       showNotification({

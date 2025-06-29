@@ -5406,7 +5406,7 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_5__.createSlice)
               if (card.id === cardData.id) {
                 return {
                   ...newCard,
-                  title: newCard.post_title,
+                  title: newCard.title.raw,
                   id: newCard.id
                 }; // Ensure title and id is mapped
               }
@@ -5530,11 +5530,24 @@ __webpack_require__.r(__webpack_exports__);
 const createCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('contentManager/createCard', async (cardData, thunkAPI) => {
   const {
     id,
+    title,
+    slug,
     ...restCardData
   } = cardData;
   try {
     // const res = await makeRequest('create_card', cardData);
-    const res = _ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.API.post(`${_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.namespace}zenboards_task`, restCardData);
+    const res = _ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.API.post(`${_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.namespace}zenboards_task`, {
+      card_data: {
+        ...restCardData
+      },
+      title,
+      slug,
+      content: '',
+      excerpt: ''
+    });
+    console.log({
+      res
+    });
     thunkAPI.dispatch((0,_ZRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_2__.showNotification)({
       message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Card created successfully', 'zenboards'),
       isShow: true,

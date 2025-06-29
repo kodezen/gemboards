@@ -20,19 +20,20 @@ class CardRestField
                 'type' => 'object',
                 'context' => ['view', 'edit'],
                 'properties' => [
+                    'task_id'     => ['type' => 'integer'],
                     'board_id'     => ['type' => 'integer'],
                     'column_id'    => ['type' => 'integer'],
                     'sprint_id'    => ['type' => 'integer'],
                     'sort_order'   => ['type' => 'integer'],
                     'archived'     => ['type' => 'boolean'],
-                    'started_date' => ['type' => 'string', 'format' => 'date'],
+                    // 'started_date' => ['type' => 'string', 'format' => 'date'],
                     'due_date'     => ['type' => 'string', 'format' => 'date'],
                 ],
             ],
         ]);
 
         // Hook into post save for REST create/update to handle card_data
-        add_action('rest_after_insert_post', [self::class, 'save_card_data'], 10, 3);
+        add_action('rest_after_insert_zenboards_task', [self::class, 'save_card_data'], 10, 3);
     }
 
     public static function get_card_data(array $post)
@@ -64,7 +65,7 @@ class CardRestField
         $sprint_id    = intval($card_data['sprint_id'] ?? 0);
         $sort_order   = intval($card_data['sort_order'] ?? 0);
         $archived     = intval($card_data['archived'] ?? 0);
-        $started_date = sanitize_text_field($card_data['started_date'] ?? null);
+        // $started_date = sanitize_text_field($card_data['started_date'] ?? null);
         $due_date     = sanitize_text_field($card_data['due_date'] ?? null);
 
         $data = [
@@ -74,7 +75,7 @@ class CardRestField
             'sprint_id'    => $sprint_id,
             'sort_order'   => $sort_order,
             'archived'     => $archived,
-            'started_date' => $started_date,
+            // 'started_date' => $started_date,
             'due_date'     => $due_date,
         ];
 

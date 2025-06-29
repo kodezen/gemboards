@@ -268,7 +268,7 @@ const boardSlice = createSlice({
                             ...column,
                             cards: column.cards.map((card) => {
                                 if (card.id === cardData.id) {
-                                    return { ...newCard, title: newCard.post_title, id: newCard.id }; // Ensure title and id is mapped
+                                    return { ...newCard, title: newCard.title.raw, id: newCard.id }; // Ensure title and id is mapped
                                 }
                                 return card;
                             }),
