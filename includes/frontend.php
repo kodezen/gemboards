@@ -16,10 +16,11 @@ class Frontend {
         if (is_admin()) {
             return $show;
         }
-    
-        if (get_query_var('zenboards_app_route') === 'workspace') {
-            return false;
-        }
+
+        $route = get_query_var( 'zenboards_app_route' );
+		if (! empty( $route )) { 
+			return false;
+		}
     
         return $show;
     }
