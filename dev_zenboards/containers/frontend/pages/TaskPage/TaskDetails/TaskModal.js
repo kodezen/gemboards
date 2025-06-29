@@ -133,17 +133,17 @@ const TaskModal = ({
         {
             label: "All",
             value: "all",
-            content: <div>All</div>
+            content: <RenderTabContent data={[...cardData?.comments ?? [], ...cardData?.activity ?? []]} isComment={false} isActivity={false}/>
         },
         {
             label: "Comments",
             value: "comments",
-            content: <RenderTabContent data={cardData?.comments ?? []} />
+            content: <RenderTabContent data={cardData?.comments ?? []} isComment={true}/>
         },
         {
             label: "Activity",
             value: "activity",
-            content: <RenderTabContent data={cardData?.activity ?? []} />
+            content: <RenderTabContent data={cardData?.activity ?? []} isActivity={true}/>
         },
     ]
 
