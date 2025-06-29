@@ -3453,12 +3453,11 @@ const SortableColumn = ({
           bg: "#FFF",
           name: "card_title",
           placeholder: "Enter task name",
-          onChange: () => {
+          onChange: e => {
+            const value = e.target.value;
             setCurrentColumnId(column?.id);
-          },
-          onBlur: e => {
-            setFieldValue('card_title', e.target.value);
-            setFieldValue('card_slug', (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_7__.generateSlug)(e.target.value));
+            setFieldValue('card_title', value);
+            setFieldValue('card_slug', (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_7__.generateSlug)(value));
             setFieldValue('column_id', column?.id);
           }
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.Box, {
@@ -3471,7 +3470,7 @@ const SortableColumn = ({
             bg: "var(--zenboards-primary-color)",
             color: "#FFF",
             loading: isSubmitting,
-            disabled: isSubmitting,
+            disabled: isSubmitting || !values?.card_title,
             onClick: handleSubmit,
             children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Save', 'zenboards')
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_16__.Button, {
@@ -3576,11 +3575,11 @@ const CustomDateDropdown = ({
     setEndDate(end);
   };
   const handleSave = () => {
-    setFieldValue(`columns[${columnIndex}].cards[${cardIndex}].card_data.started_date`, (0,_helper__WEBPACK_IMPORTED_MODULE_5__.combineDateTimeToISO)({
+    setFieldValue(`columns[${columnIndex}].cards[${cardIndex}].started_date`, (0,_helper__WEBPACK_IMPORTED_MODULE_5__.combineDateTimeToISO)({
       dateParam: (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_4__.formatDateForTaskDetails)(startDate),
       time: (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_4__.formatTimeAMPM)(startDate)
     }));
-    setFieldValue(`columns[${columnIndex}].cards[${cardIndex}].card_data.due_date`, (0,_helper__WEBPACK_IMPORTED_MODULE_5__.combineDateTimeToISO)({
+    setFieldValue(`columns[${columnIndex}].cards[${cardIndex}].due_date`, (0,_helper__WEBPACK_IMPORTED_MODULE_5__.combineDateTimeToISO)({
       dateParam: (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_4__.formatDateForTaskDetails)(endDate),
       time: (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_4__.formatTimeAMPM)(endDate)
     }));
@@ -4343,10 +4342,9 @@ const TaskModal = ({
             placeholder: "Add more detailed description...",
             name: "task_description",
             defaultValue: cardData.description,
-            onBlur: e => {
-              setFieldValue(`columns[${columnIndex}].cards[${cardIndex}].content`, e.target.value);
+            onChange: e => {
+              setFieldValue(`columns[${columnIndex}].cards[${cardIndex}].description`, e.target.value);
               setFieldValue('task_id', cardData.task_id);
-              setIsEditingDesc(false);
             }
           }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_15__.Text, {
             fontSize: "14px",
@@ -4620,14 +4618,15 @@ const TaskDrawer = ({
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   areAllKeysFilled: () => (/* binding */ areAllKeysFilled),
-/* harmony export */   getBoardInitialValue: () => (/* binding */ getBoardInitialValue)
+/* harmony export */   getBoardInitialValue: () => (/* binding */ getBoardInitialValue),
+/* harmony export */   getUpdatedValues: () => (/* binding */ getUpdatedValues)
 /* harmony export */ });
 /* harmony import */ var _ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @ZUtils/helper */ "./dev_zenboards/utils/helper.js");
 
 const getBoardInitialValue = (boardId = null, data = null) => {
   if (boardId && data) {
-    data = data.find(item => parseInt(item?.board_id) === parseInt(boardId));
-    return data; //todo: Fix the sort order later
+    const board = data.find(item => parseInt(item?.board_id) === parseInt(boardId));
+    return board ? JSON.parse(JSON.stringify(board)) : null;
   }
   return {
     board_title: '',
@@ -4642,6 +4641,39 @@ function areAllKeysFilled(obj) {
   if (!obj || typeof obj !== 'object') return false;
   return ['startDate', 'endDate', 'time'].every(key => obj[key] !== undefined && obj[key] !== null && obj[key] !== '');
 }
+const getUpdatedValues = (values, columns) => {
+  let taskFromValues, taskFromRedux;
+  for (const column of values.columns) {
+    const foundCard = column.cards.find(card => card.task_id === values.task_id);
+    if (foundCard) {
+      taskFromValues = foundCard;
+      break;
+    }
+  }
+  for (const column of columns) {
+    const foundCard = column.cards.find(card => card.task_id === values.task_id);
+    if (foundCard) {
+      taskFromRedux = foundCard;
+      break;
+    }
+  }
+
+  // Compare and get updated fields
+  const updatedTask = {};
+  if (taskFromValues && taskFromRedux) {
+    for (const key in taskFromValues) {
+      const valueFromValues = taskFromValues[key];
+      const valueFromRedux = taskFromRedux[key];
+
+      // Handle object/array comparison deeply if needed
+      const isEqual = JSON.stringify(valueFromValues) === JSON.stringify(valueFromRedux);
+      if (!isEqual) {
+        updatedTask[key] = valueFromValues;
+      }
+    }
+  }
+  return updatedTask;
+};
 
 /***/ }),
 
@@ -4849,39 +4881,41 @@ const TaskPage = () => {
   }, [matchedBoard?.columns]);
   const onSubmit = (values, {
     resetForm,
-    setSubmitting
+    setSubmitting,
+    setValues
   }) => {
     if (values.task_id) {
-      let taskFromValues, taskFromRedux;
+      var _taskFromValues$due_d, _taskFromValues$sort_, _taskFromValues$sprin, _taskFromValues$archi;
+      let taskFromValues;
       for (const column of values.columns) {
         const foundCard = column.cards.find(card => card.task_id === values.task_id);
+        console.log({
+          foundCard
+        });
         if (foundCard) {
+          console.log('çard: ', {
+            foundCard
+          });
           taskFromValues = foundCard;
           break;
         }
       }
-      for (const column of columns) {
-        const foundCard = column.cards.find(card => card.task_id === values.task_id);
-        if (foundCard) {
-          taskFromRedux = foundCard;
-          break;
-        }
-      }
 
-      // Compare and get updated fields
-      const updatedTask = {};
-      if (taskFromValues && taskFromRedux) {
-        for (const key in taskFromValues) {
-          const valueFromValues = taskFromValues[key];
-          const valueFromRedux = taskFromRedux[key];
-
-          // Handle object/array comparison deeply if needed
-          const isEqual = JSON.stringify(valueFromValues) === JSON.stringify(valueFromRedux);
-          if (!isEqual) {
-            updatedTask[key] = valueFromValues;
-          }
-        }
-      }
+      //@todo: update the payload
+      const updatedTask = {
+        card_data: {
+          board_id: taskFromValues.board_id,
+          column_id: taskFromValues.column_id,
+          due_date: (_taskFromValues$due_d = taskFromValues?.due_date) !== null && _taskFromValues$due_d !== void 0 ? _taskFromValues$due_d : "",
+          sort_order: (_taskFromValues$sort_ = taskFromValues?.sort_order) !== null && _taskFromValues$sort_ !== void 0 ? _taskFromValues$sort_ : 0,
+          sprint_id: (_taskFromValues$sprin = taskFromValues?.sprint_id) !== null && _taskFromValues$sprin !== void 0 ? _taskFromValues$sprin : 0,
+          archived: (_taskFromValues$archi = taskFromValues?.archived) !== null && _taskFromValues$archi !== void 0 ? _taskFromValues$archi : false
+        },
+        id: taskFromValues.task_id,
+        title: taskFromValues.title,
+        content: taskFromValues.description,
+        excerpt: ""
+      };
       dispatch((0,_ZRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_11__.updateCard)({
         ...updatedTask,
         id: values.task_id
@@ -4904,7 +4938,6 @@ const TaskPage = () => {
       };
       dispatch((0,_ZRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_11__.createCard)(cardData)).finally(() => {
         setSubmitting(false);
-        resetForm();
       });
       return;
     }
@@ -4922,22 +4955,25 @@ const TaskPage = () => {
       });
       return;
     }
-    const newColumnData = {
-      id: `temp-${Date.now()}`,
-      board_id: values.board_id,
-      column_title: values.column_title,
-      column_slug: values.column_slug,
-      sort_order: 10
-    };
-    dispatch((0,_ZRedux_slices_BoardSlice_columns_columns__WEBPACK_IMPORTED_MODULE_9__.createColumn)(newColumnData)).then(({
-      payload
-    }) => {
-      setColumns([...columns, payload]);
-    }).finally(() => {
-      setOpenColumnInput(false);
-      setSubmitting(false);
-      resetForm();
-    });
+    if (values.column_title) {
+      const newColumnData = {
+        id: `temp-${Date.now()}`,
+        board_id: values.board_id,
+        column_title: values.column_title,
+        column_slug: values.column_slug,
+        sort_order: 10
+      };
+      dispatch((0,_ZRedux_slices_BoardSlice_columns_columns__WEBPACK_IMPORTED_MODULE_9__.createColumn)(newColumnData)).then(({
+        payload
+      }) => {
+        setColumns([...columns, payload.res]);
+      }).finally(() => {
+        setOpenColumnInput(false);
+        setSubmitting(false);
+        resetForm();
+      });
+      return;
+    }
   };
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.Fragment, {
     children: isLoading ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(_ZComponents_Loader__WEBPACK_IMPORTED_MODULE_7__["default"], {}) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(formik__WEBPACK_IMPORTED_MODULE_17__.Formik, {
@@ -5314,13 +5350,7 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_5__.createSlice)
       // Replace the optimistically added column with the server response
       foundBoard.columns = foundBoard.columns.map(column => {
         if (column.id === tempId) {
-          return {
-            ...column,
-            ...{
-              ...res,
-              id: res.id
-            }
-          };
+          return res;
         }
         return column;
       });
@@ -5404,11 +5434,7 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_5__.createSlice)
             ...column,
             cards: column.cards.map(card => {
               if (card.id === cardData.id) {
-                return {
-                  ...newCard,
-                  title: newCard.title.raw,
-                  id: newCard.id
-                }; // Ensure title and id is mapped
+                return newCard; // Ensure title and id is mapped
               }
               return card;
             })
@@ -5477,14 +5503,14 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_5__.createSlice)
         data,
         cardData
       } = action.payload;
-      const board = state.data.find(b => b.board_id === cardData.board_id);
+      const board = state.data.find(b => b.board_id === cardData.card_data.board_id);
       if (!board) return;
       board.columns = board.columns.map(column => {
-        if (parseInt(column.id) === parseInt(cardData.column_id)) {
+        if (parseInt(column.id) === parseInt(cardData.card_data.column_id)) {
           return {
             ...column,
             cards: column.cards.map(item => {
-              if (item.task_id === cardData.id) {
+              if (item.task_id === data.task_id) {
                 return {
                   ...item,
                   ...data
@@ -5526,7 +5552,6 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-
 const createCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('contentManager/createCard', async (cardData, thunkAPI) => {
   const {
     id,
@@ -5535,8 +5560,7 @@ const createCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncT
     ...restCardData
   } = cardData;
   try {
-    // const res = await makeRequest('create_card', cardData);
-    const res = _ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.API.post(`${_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.namespace}zenboards_task`, {
+    const res = await _ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.API.post(`${_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.namespace}zenboards_task`, {
       card_data: {
         ...restCardData
       },
@@ -5545,16 +5569,18 @@ const createCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncT
       content: '',
       excerpt: ''
     });
-    console.log({
-      res
-    });
     thunkAPI.dispatch((0,_ZRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_2__.showNotification)({
       message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Card created successfully', 'zenboards'),
       isShow: true,
       type: 'success'
     }));
     return {
-      res: res.data,
+      res: {
+        ...res.data.card_data,
+        title: res.data.title.raw,
+        slug: res.data.slug,
+        description: res.data.content.raw
+      },
       columnId: cardData.column_id,
       boardId: cardData.board_id,
       cardData
@@ -5575,14 +5601,19 @@ const createCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncT
 });
 const updateCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('contentManager/updateCard', async (cardData, thunkAPI) => {
   try {
-    const res = _ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.API.put(`${_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.namespace}zenboards_task/${parseInt(cardData.id)}`, cardData);
+    const res = await _ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.API.put(`${_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.namespace}zenboards_task/${parseInt(cardData.id)}`, cardData);
     thunkAPI.dispatch((0,_ZRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_2__.showNotification)({
       message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Card updated successfully', 'zenboards'),
       isShow: true,
       type: 'success'
     }));
     return {
-      data: res.data,
+      data: {
+        ...res.data.card_data,
+        title: res.data.title.raw,
+        slug: res.data.slug,
+        description: res.data.content.raw
+      },
       cardData
     };
   } catch (error) {

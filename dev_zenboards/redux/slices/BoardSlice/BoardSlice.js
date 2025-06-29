@@ -186,7 +186,7 @@ const boardSlice = createSlice({
                 // Replace the optimistically added column with the server response
                 foundBoard.columns = foundBoard.columns.map((column) => {
                     if (column.id === tempId) {
-                        return { ...column, ...{ ...res, id: res.id } };
+                        return res;
                     }
                     return column;
                 });
@@ -268,7 +268,7 @@ const boardSlice = createSlice({
                             ...column,
                             cards: column.cards.map((card) => {
                                 if (card.id === cardData.id) {
-                                    return { ...newCard, title: newCard.title.raw, id: newCard.id }; // Ensure title and id is mapped
+                                    return newCard; // Ensure title and id is mapped
                                 }
                                 return card;
                             }),
@@ -336,15 +336,15 @@ const boardSlice = createSlice({
             .addCase(updateCard.fulfilled, (state, action) => {
                 const { data, cardData } = action.payload;
 
-                const board = state.data.find(b => b.board_id === cardData.board_id);
+                const board = state.data.find(b => b.board_id === cardData.card_data.board_id);
                 if (!board) return;
 
                 board.columns = board.columns.map((column) => {
-                    if (parseInt(column.id) === parseInt(cardData.column_id)) {
+                    if (parseInt(column.id) === parseInt(cardData.card_data.column_id)) {
                         return {
                             ...column,
                             cards: column.cards.map(item => {
-                                if (item.task_id === cardData.id) {
+                                if (item.task_id === data.task_id) {
                                     return { ...item, ...data };
                                 }
                                 return item;

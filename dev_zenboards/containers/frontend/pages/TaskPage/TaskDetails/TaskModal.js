@@ -315,10 +315,9 @@ const TaskModal = ({
                                 placeholder="Add more detailed description..."
                                 name='task_description'
                                 defaultValue={cardData.description}
-                                onBlur={(e) => {
-                                    setFieldValue(`columns[${columnIndex}].cards[${cardIndex}].content`, e.target.value);
+                                onChange={(e) => {
+                                    setFieldValue(`columns[${columnIndex}].cards[${cardIndex}].description`, e.target.value);
                                     setFieldValue('task_id', cardData.task_id);
-                                    setIsEditingDesc(false)
                                 }}
                             />
                         ) : (

@@ -19,7 +19,7 @@ import Loader from '@ZComponents/Loader';
 import './styles.scss';
 import { createColumn, updateColumn } from '@ZRedux/slices/BoardSlice/columns/columns';
 import { Formik } from 'formik';
-import { getBoardInitialValue } from './helper';
+import { getBoardInitialValue, getUpdatedValues } from './helper';
 import { createCard, updateCard } from '@ZRedux/slices/BoardSlice/cards/cards';
 import { generateSlug } from '@ZUtils/helper';
 import TaskDrawer from './TaskDrawer/TaskDrawer';
@@ -171,39 +171,34 @@ const TaskPage = () => {
     setColumns(matchedBoard?.columns ?? []);
   }, [matchedBoard?.columns]);
 
-  const onSubmit = (values, { resetForm, setSubmitting }) => {
+  const onSubmit = (values, { resetForm, setSubmitting, setValues }) => {
 
     if (values.task_id) {
-      let taskFromValues, taskFromRedux;
+      let taskFromValues;
       for (const column of values.columns) {
         const foundCard = column.cards.find(card => card.task_id === values.task_id);
+        console.log({foundCard});
         if (foundCard) {
+          console.log('çard: ',{foundCard});
           taskFromValues = foundCard;
           break;
         }
       }
 
-      for (const column of columns) {
-        const foundCard = column.cards.find(card => card.task_id === values.task_id);
-        if (foundCard) {
-          taskFromRedux = foundCard;
-          break;
-        }
-      }
-
-      // Compare and get updated fields
-      const updatedTask = {};
-      if (taskFromValues && taskFromRedux) {
-        for (const key in taskFromValues) {
-          const valueFromValues = taskFromValues[key];
-          const valueFromRedux = taskFromRedux[key];
-
-          // Handle object/array comparison deeply if needed
-          const isEqual = JSON.stringify(valueFromValues) === JSON.stringify(valueFromRedux);
-          if (!isEqual) {
-            updatedTask[key] = valueFromValues;
-          }
-        }
+      //@todo: update the payload
+      const updatedTask = {
+        card_data: {
+          board_id: taskFromValues.board_id,
+          column_id: taskFromValues.column_id,
+          due_date: taskFromValues?.due_date ?? "",
+          sort_order: taskFromValues?.sort_order ?? 0,
+          sprint_id: taskFromValues?.sprint_id ?? 0,
+          archived: taskFromValues?.archived ?? false,
+        },
+        id: taskFromValues.task_id,
+        title: taskFromValues.title,
+        content: taskFromValues.description,
+        excerpt: "",
       }
 
       dispatch(updateCard({ ...updatedTask, id: values.task_id })).finally(() => {
@@ -225,9 +220,9 @@ const TaskPage = () => {
         sort_order: 11,
         due_date: '10th Dec 2025'
       }
-      dispatch(createCard(cardData)).finally(() => {
+      dispatch(createCard(cardData))
+      .finally(() => {
         setSubmitting(false);
-        resetForm();
       })
       return;
     }
@@ -247,24 +242,27 @@ const TaskPage = () => {
       return;
     }
 
-    const newColumnData = {
-      id: `temp-${Date.now()}`,
-      board_id: values.board_id,
-      column_title: values.column_title,
-      column_slug: values.column_slug,
-      sort_order: 10
+    if (values.column_title) {
+      const newColumnData = {
+        id: `temp-${Date.now()}`,
+        board_id: values.board_id,
+        column_title: values.column_title,
+        column_slug: values.column_slug,
+        sort_order: 10
+      }
+
+      dispatch(createColumn(newColumnData)).then(({ payload }) => {
+        setColumns([...columns, payload.res]);
+      }).finally(() => {
+        setOpenColumnInput(false);
+        setSubmitting(false);
+        resetForm();
+      });
+      return;
     }
 
-    dispatch(createColumn(newColumnData)).then(({ payload }) => {
-      setColumns([...columns, payload]);
-    }).finally(() => {
-      setOpenColumnInput(false);
-      setSubmitting(false);
-      resetForm();
-    });
-
   }
-  
+
   return (
     <>
       {isLoading ? <Loader /> : (
@@ -402,7 +400,7 @@ const TaskPage = () => {
                             size="xs"
                             bg="var(--zenboards-text-color)"
                             color="#FFF"
-                           onClick={(e) => { e.stopPropagation(); setOpenColumnInput(false); }}
+                            onClick={(e) => { e.stopPropagation(); setOpenColumnInput(false); }}
                             aria-label="Close"
                           >
                             Close

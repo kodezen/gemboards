@@ -20,8 +20,8 @@ const CustomDateDropdown = ({ setIsOpen, columnIndex, cardIndex, cardData }) => 
     };
 
     const handleSave = () => {
-        setFieldValue(`columns[${columnIndex}].cards[${cardIndex}].card_data.started_date`, combineDateTimeToISO({dateParam: formatDateForTaskDetails(startDate), time: formatTimeAMPM(startDate)}));
-        setFieldValue(`columns[${columnIndex}].cards[${cardIndex}].card_data.due_date`, combineDateTimeToISO({dateParam: formatDateForTaskDetails(endDate), time: formatTimeAMPM(endDate)}));
+        setFieldValue(`columns[${columnIndex}].cards[${cardIndex}].started_date`, combineDateTimeToISO({dateParam: formatDateForTaskDetails(startDate), time: formatTimeAMPM(startDate)}));
+        setFieldValue(`columns[${columnIndex}].cards[${cardIndex}].due_date`, combineDateTimeToISO({dateParam: formatDateForTaskDetails(endDate), time: formatTimeAMPM(endDate)}));
         setFieldValue('task_id', cardData.task_id);
         handleSubmit();
         setIsOpen(false);

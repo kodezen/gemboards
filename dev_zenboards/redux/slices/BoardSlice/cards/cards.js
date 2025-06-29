@@ -2,14 +2,11 @@ import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import { API, makeRequest, namespace, rest_url } from "@ZUtils/helper";
 import { __ } from "@wordpress/i18n";
 import { showNotification } from "@ZRedux/slices/notificationSlice/notificationSlice";
-import axios from "axios";
 
 export const createCard = createAsyncThunk('contentManager/createCard', async (cardData, thunkAPI) => {
   const { id, title, slug, ...restCardData } = cardData;
   try {
-    // const res = await makeRequest('create_card', cardData);
-    const res = API.post(`${namespace}zenboards_task`, { card_data: { ...restCardData }, title, slug, content: '', excerpt: '' });
-    console.log({res});
+    const res = await API.post(`${namespace}zenboards_task`, { card_data: { ...restCardData }, title, slug, content: '', excerpt: '' });
 
     thunkAPI.dispatch(
       showNotification({
@@ -20,7 +17,7 @@ export const createCard = createAsyncThunk('contentManager/createCard', async (c
     );
 
     return {
-      res: res.data,
+      res: {...res.data.card_data, title: res.data.title.raw, slug: res.data.slug, description: res.data.content.raw},
       columnId: cardData.column_id,
       boardId: cardData.board_id,
       cardData,
@@ -41,12 +38,11 @@ export const createCard = createAsyncThunk('contentManager/createCard', async (c
       cardData,
     });
   }
-}
-);
+});
 
 export const updateCard = createAsyncThunk('contentManager/updateCard', async (cardData, thunkAPI) => {
   try {
-    const res = API.put(`${namespace}zenboards_task/${parseInt(cardData.id)}`, cardData);
+    const res = await API.put(`${namespace}zenboards_task/${parseInt(cardData.id)}`, cardData);
 
     thunkAPI.dispatch(
       showNotification({
@@ -57,7 +53,7 @@ export const updateCard = createAsyncThunk('contentManager/updateCard', async (c
     );
 
     return {
-      data: res.data,
+      data: {...res.data.card_data, title: res.data.title.raw, slug: res.data.slug, description: res.data.content.raw},
       cardData,
     };
   } catch (error) {
