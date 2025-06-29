@@ -12,6 +12,7 @@ import { areAllKeysFilled } from '../helper';
 import { useFormikContext } from 'formik';
 import Select from 'react-select';
 import CustomMemberDropdown from './CustomMemberDropdown';
+import CustomDateDropdown from './CustomDateSelector';
 
 // const cardData = {
 //     id: 1,
@@ -128,22 +129,23 @@ const TaskModal = ({
     const [isEditingDesc, setIsEditingDesc] = useState(false);
     const [tabValue, setTabValue] = useState('all');
     const [isOpenAddMembers, setOpenAddMembers] = useState(false);
+    const [isOpenAddDate, setOpenAddDate] = useState(false);
 
     const tabsData = [
         {
             label: "All",
             value: "all",
-            content: <RenderTabContent data={[...cardData?.comments ?? [], ...cardData?.activity ?? []]} isComment={false} isActivity={false}/>
+            content: <RenderTabContent data={[...cardData?.comments ?? [], ...cardData?.activity ?? []]} isComment={false} isActivity={false} />
         },
         {
             label: "Comments",
             value: "comments",
-            content: <RenderTabContent data={cardData?.comments ?? []} isComment={true}/>
+            content: <RenderTabContent data={cardData?.comments ?? []} isComment={true} />
         },
         {
             label: "Activity",
             value: "activity",
-            content: <RenderTabContent data={cardData?.activity ?? []} isActivity={true}/>
+            content: <RenderTabContent data={cardData?.activity ?? []} isActivity={true} />
         },
     ]
 
@@ -260,61 +262,80 @@ const TaskModal = ({
                         >
                             {__("Date", "zenboards")}
                         </Text>
-                        <Box
-                            display="flex"
-                            alignItems="center"
-                            gap="8px"
-                            padding="4px 14px"
-                            bg="#E0E4E8"
-                            borderRadius="4px"
-                            width="fit-content"
-                        >
-                            {areAllKeysFilled(cardData?.date_time) ? (
-                                <>
-                                    <CalenderIcon />
-                                    <Text
-                                        color="#161A1D"
-                                        fontSize="14px"
-                                        fontWeight="600"
-                                    >
-                                        {__(formatDateTimeRange(cardData?.date_time ?? null), "zenboards")}
-                                    </Text>
+                        {!areAllKeysFilled(cardData?.date_time) ? (
+                            <Button
+                                onClick={() => setOpenAddDate(true)}
+                                variant="subtle"
+                                width="fit-content"
+                                size="xs"
+                            >+ Set Dates</Button>
+                        ) : (
+                            <Box
+                                display="flex"
+                                alignItems="center"
+                                gap="8px"
+                                padding="4px 14px"
+                                bg="#E0E4E8"
+                                borderRadius="4px"
+                                width="fit-content"
+                            >
+                                {areAllKeysFilled(cardData?.date_time) && (
+                                    <>
+                                        <CalenderIcon />
+                                        <Text
+                                            color="#161A1D"
+                                            fontSize="14px"
+                                            fontWeight="600"
+                                        >
+                                            {__(formatDateTimeRange(cardData?.date_time ?? null), "zenboards")}
+                                        </Text>
+                                    </>
+                                )}
+
+
+                                {/* : ( */}
+                                {/* <>
+                                    <Button
+                                        onClick={() => setOpenAddDate(true)}
+                                        variant="subtle"
+                                        size="xs"
+                                    >+ Set Dates</Button>
                                 </>
-                            ) : (
-                                <Flex gap="8px" >
-                                    <Input
-                                        width="146px"
-                                        height="36px"
-                                        border="1px solid var(--zenboards-primary-color)"
-                                        borderRadius="4px"
-                                        name="date_time.endDate"
-                                        type="date"
-                                        min={new Date().toISOString().split('T')[0]} // disable old dates
-                                        onBlur={(e) => {
-                                            const startDate = new Date().toISOString().split('T')[0];
-                                            setFieldValue(`columns[${columnIndex}].cards[${cardIndex}].date_time.startDate`, startDate);
-                                            setFieldValue(`columns[${columnIndex}].cards[${cardIndex}].date_time.endDate`, e.target.value);
-                                            setFieldValue('task_id', cardData.task_id);
-                                            handleSubmit();
-                                        }}
-                                    />
-                                    <Input
-                                        width="146px"
-                                        height="36px"
-                                        border="1px solid var(--zenboards-primary-color)"
-                                        borderRadius="4px"
-                                        className="academy-flex--meeting-time"
-                                        name="date_time.time"
-                                        type="time"
-                                        onBlur={(e) => {
-                                            setFieldValue(`columns[${columnIndex}].cards[${cardIndex}].date_time.time`, e.target.value);
-                                            setFieldValue('task_id', cardData.task_id);
-                                            handleSubmit();
-                                        }}
-                                    />
-                                </Flex>
-                            )}
-                        </Box>
+                                 <Flex gap="8px" >
+                                     <Input
+                                         width="146px"
+                                         height="36px"
+                                         border="1px solid var(--zenboards-primary-color)"
+                                         borderRadius="4px"
+                                         name="date_time.endDate"
+                                         type="date"
+                                         min={new Date().toISOString().split('T')[0]} // disable old dates
+                                         onBlur={(e) => {
+                                             const startDate = new Date().toISOString().split('T')[0];
+                                             setFieldValue(`columns[${columnIndex}].cards[${cardIndex}].date_time.startDate`, startDate);
+                                             setFieldValue(`columns[${columnIndex}].cards[${cardIndex}].date_time.endDate`, e.target.value);
+                                             setFieldValue('task_id', cardData.task_id);
+                                             handleSubmit();
+                                         }}
+                                     />
+                                     <Input
+                                         width="146px"
+                                         height="36px"
+                                         border="1px solid var(--zenboards-primary-color)"
+                                         borderRadius="4px"
+                                         className="academy-flex--meeting-time"
+                                         name="date_time.time"
+                                         type="time"
+                                         onBlur={(e) => {
+                                             setFieldValue(`columns[${columnIndex}].cards[${cardIndex}].date_time.time`, e.target.value);
+                                             setFieldValue('task_id', cardData.task_id);
+                                             handleSubmit();
+                                         }}
+                                     />
+                                     </Flex> */}
+                                {/* )} */}
+                            </Box>
+                        )}
                     </Flex>
 
                     {/* Section 3 */}
@@ -403,7 +424,10 @@ const TaskModal = ({
             </Flex>
 
             {isOpenAddMembers && (
-                <CustomMemberDropdown members={boardMembers} setIsOpen={setOpenAddMembers}/>
+                <CustomMemberDropdown members={boardMembers} setIsOpen={setOpenAddMembers} />
+            )}
+            {isOpenAddDate && (
+                <CustomDateDropdown setIsOpen={setOpenAddDate} />
             )}
         </Modal>
     );
