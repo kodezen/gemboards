@@ -58,6 +58,11 @@ const RenderTabContent = ({ data = [], isComment, isActivity }) => {
   return (
     <Flex flexDirection="column" gap={isActivity ? "12px" : "16px"} width="100%" alignItems="flex-start">
       {shouldRenderInput && <RenderInput />}
+      
+      {isActivity && <Text fontSize="14px" fontWeight="600">{__(`Activity history`, "zenboards")}</Text>}
+      {isComment && <Text fontSize="14px" fontWeight="600">{__(`Comment ${data?.length}`, "zenboards")}</Text>}
+      {!isComment && !isActivity && <Text fontSize="14px" fontWeight="600">{__(`All activities`, "zenboards")}</Text>}
+      
       {data.map((item) => (
         <RenderItem key={item.id} item={item} />
       ))}
