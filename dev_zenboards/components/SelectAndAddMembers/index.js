@@ -18,7 +18,7 @@ const SelectAndAddMembers = ({
             case 'board-card':
                 return '350px'
             case 'column-card':
-                return '300px';
+                return '42px';
             case 'task-modal':
                 return '156px';
             default:
@@ -30,12 +30,13 @@ const SelectAndAddMembers = ({
         <Flex
             flexDirection="column"
             gap="8px"
-            width="236px"
+            width="230px"
             borderRadius="8px"
             padding="12px"
             borderWidth="1px"
             position="absolute"
             top={renderSwitch()}
+            left={suffix === 'column-card' ? '-9px' : 'unset'}
             zIndex="9999"
             bg="#FFF"
             boxShadow="0px 0px 1px 0px rgba(20, 26, 36, 0.30), 0px 2px 4px 0px rgba(20, 26, 36, 0.10)"

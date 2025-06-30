@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { Box, Flex, Text } from '@chakra-ui/react';
 import { Avatar, AvatarGroup } from "@chakra-ui/react"
@@ -7,6 +7,7 @@ import ZMenu from '@ZComponents/Menu';
 import { ArchiveIcon, CopyIcon, PencilIcon, ShareIcon, ShuffleIcon, TrashIcon } from '../../../assets/StaticIcons';
 import { useDispatch } from 'react-redux';
 import { archiveCard, deleteCard } from '@ZRedux/slices/BoardSlice/cards/cards';
+import SelectAndAddMembers from '@ZComponents/SelectAndAddMembers';
 
 const ColumnCard = ({
   title = __('New Card', 'zenboards'),
@@ -17,7 +18,10 @@ const ColumnCard = ({
   setIsOpenModal,
   cardIndex,
   columnIndex,
+  openCardId,
+  setOpenCardId
 }) => {
+
   const dispatch = useDispatch();
   const boardId = parseInt(app_route.board_id);
 
@@ -39,6 +43,7 @@ const ColumnCard = ({
         borderBottom="1px solid"
         borderColor="gray.200"
         onClick={() => {
+          setIsOpen(!isOpen);
           setIsOpenModal(true);
         }}
       >
@@ -128,20 +133,31 @@ const ColumnCard = ({
         justifyContent="space-between"
         padding="8px"
       >
+        <Box position="relative">
+          <AvatarGroup gap="0" spaceX="-3" size="xs" onClick={(e) => e.stopPropagation()}>
+            {assignee.length > 0 ? assignee.map((member) => (
+              <Avatar.Root key={member.id}>
+                <Avatar.Fallback name={member.name} />
+                <Avatar.Image src={member.avatar} />
+              </Avatar.Root>
+            )) : (
+              <Avatar.Root onClick={() => {
+                setOpenCardId(prev => prev === cardId ? null : cardId);
+              }}>
+                <Avatar.Fallback name="+" />
+                <Avatar.Image src="" />
+              </Avatar.Root>
+            )}
+          </AvatarGroup>
 
-        <AvatarGroup gap="0" spaceX="-3" size="xs">
-          {assignee.length > 0 ? assignee.map((member, index) => (
-            <Avatar.Root key={member.id}>
-              <Avatar.Fallback name={member.name} />
-              <Avatar.Image src={member.avatar} />
-            </Avatar.Root>
-          )) : (
-            <Avatar.Root>
-              <Avatar.Fallback name="+" />
-              <Avatar.Image src="" />
-            </Avatar.Root>
+          {openCardId === cardId && (
+            <SelectAndAddMembers
+              setIsOpen={setOpenCardId}
+              suffix="column-card"
+            />
           )}
-        </AvatarGroup>
+
+        </Box>
 
         <Text
           fontSize="12px"
@@ -150,6 +166,8 @@ const ColumnCard = ({
         >
           {formatCardDate(date_time.startDate, date_time.endDate, date_time.time)}
         </Text>
+
+
       </Box>
     </Box>
   );

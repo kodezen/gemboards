@@ -21,6 +21,8 @@ const SortableColumn = ({
   columns,
   setColumns,
   setCurrentColumnId,
+  openCardId,
+  setOpenCardId,
 }) => {
   const { values, setFieldValue, isSubmitting, handleSubmit } = useFormikContext();
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: `column-${column.id}` });
@@ -159,6 +161,8 @@ const SortableColumn = ({
               cardIndex={cardIndex}
               cards={column?.cards ?? []}
               onReorder={handleCardReorder}
+              openCardId={openCardId}
+              setOpenCardId={setOpenCardId}
             />
           ))}
         </SortableContext>

@@ -32,6 +32,7 @@ const TaskPage = () => {
   const [openColumnInput, setOpenColumnInput] = useState(false);
   const [isOpenTaskDrawer, setIsOpenTaskDrawer] = useState(false);
   const [currentColumnId, setCurrentColumnId] = useState(null);
+  const [openCardId, setOpenCardId] = useState(null);
 
   const dispatch = useDispatch();
   // const boardId = parseInt(app_route.board_id);
@@ -39,6 +40,7 @@ const TaskPage = () => {
 
   const matchedBoard = boards?.data.find((item) => parseInt(item.board_id) === parseInt(urlBoardId));
   const [columns, setColumns] = useState(matchedBoard?.columns ?? []);
+
 
   useEffect(() => {
     setIsLoading(true);
@@ -303,6 +305,8 @@ const TaskPage = () => {
                           column={column}
                           setColumns={setColumns}
                           columns={columns}
+                          openCardId={openCardId}
+                          setOpenCardId={setOpenCardId}
                         />
                       ))}
                     </SortableContext>
