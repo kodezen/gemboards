@@ -4,6 +4,7 @@ import { showNotification } from "../notificationSlice/notificationSlice";
 import { __ } from "@wordpress/i18n";
 import { createColumn, deleteColumn, updateColumn } from "./columns/columns";
 import { archiveCard, createCard, deleteCard, updateCard } from "./cards/cards";
+import { addMemberToBoard } from "./boardMember/boardMember";
 
 export const getAllBoards = createAsyncThunk('contentManager/getAllBoards', async (_, thunkAPI) => {
     try {
@@ -351,6 +352,26 @@ const boardSlice = createSlice({
                         };
                     }
                     return column;
+                });
+            })
+
+            /**
+             * Member management
+             */
+            .addCase(addMemberToBoard.fulfilled, (state, action) => {
+                const {res, board_id} = action.payload;
+                
+                const board = state.data.find(b => b.board_id === board_id);
+                if (!board) return;
+
+                state.data = state.data.map((item) => {
+                    if (item.board_id === board_id) {
+                        return {
+                            ...item,
+                            board_assignee: [...(item?.board_assignee ?? []), res],
+                        };
+                    }
+                    return item;
                 });
             })
     },

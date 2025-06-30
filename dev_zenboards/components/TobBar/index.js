@@ -15,6 +15,7 @@ import {
 import { useDispatch } from 'react-redux';
 import { getUser } from '@ZRedux/slices/userSlice/userSlice';
 import CustomSearchShow from './CustomSearchShow';
+import { useLocation } from 'react-router-dom';
 
 const Topbar = ({ onMenuToggle, setToggleOpen, toggleOpen }) => {
     const [searchQuery, setSearchQuery] = useState('');
@@ -22,9 +23,12 @@ const Topbar = ({ onMenuToggle, setToggleOpen, toggleOpen }) => {
     const [loading, setLoading] = useState(false);
 
     const dispatch = useDispatch();
+    const location = useLocation();
 
+    const shouldShowSearchable = /^\/boards\/\S+$/.test(location.pathname);
+;
     useEffect(()=>{
-        if(searchQuery){
+        if(searchQuery && shouldShowSearchable){
             setIsOpen(true);
             setLoading(true);
             dispatch(getUser({ email: searchQuery })).finally(() => setLoading(false));
@@ -219,7 +223,7 @@ const Topbar = ({ onMenuToggle, setToggleOpen, toggleOpen }) => {
                 </Flex>
             </Container>
 
-            {isOpen && <CustomSearchShow setIsOpen={setIsOpen} loading={loading} />}
+            {isOpen && shouldShowSearchable && <CustomSearchShow setIsOpen={setIsOpen} loading={loading} />}
         </Box>
     );
 };

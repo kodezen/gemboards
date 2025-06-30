@@ -1,11 +1,15 @@
 import React from 'react';
 import { __ } from '@wordpress/i18n';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { AvatarFallback, AvatarImage, AvatarRoot, Button, Flex, Spinner, Text } from '@chakra-ui/react';
 import { CrossIcon } from '../../../assets/StaticIcons';
+import { addMemberToBoard } from '@ZRedux/slices/BoardSlice/boardMember/boardMember';
 
 const CustomSearchShow = ({ isOpen, setIsOpen, loading }) => {
     const users = useSelector((state) => state.users);
+    const {data} = useSelector((state) => state.boards);
+
+    const dispatch = useDispatch();
 
     return (
 
@@ -30,7 +34,15 @@ const CustomSearchShow = ({ isOpen, setIsOpen, loading }) => {
                                 </AvatarRoot>
                                 <Text fontSize="14px" fontWeight="500">{user.name}</Text>
                             </Flex>
-                            <Button size="xs" variant="solid" bg="var(--zenboards-primary-color)">
+                            <Button size="xs" variant="solid" bg="var(--zenboards-primary-color)"
+                            onClick={() => {
+                                dispatch(addMemberToBoard({
+                                    board_id: data[0]?.board_id,
+                                    user_id: user.ID,
+                                }));
+                                setIsOpen(false);
+                            }}
+                            >
                                 Add
                             </Button>
                         </Flex>

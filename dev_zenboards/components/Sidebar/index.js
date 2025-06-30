@@ -45,8 +45,8 @@ const PlusIcon =
 const mainItems = [
   { title: "Dashboard", icon: Grid3x3Icon, url: "/", },
   { title: "Boards", icon: BarChart3Icon, url: "/boards", },
-  { title: "Report", icon: ClockIcon, url: "/reports" },
-  { title: "Settings", icon: SettingsIcon, url: "/settings" },
+  // { title: "Report", icon: ClockIcon, url: "/reports" },
+  // { title: "Settings", icon: SettingsIcon, url: "/settings" },
 ]
 
 const ZbSidebar = ({ toggleOpen }) => {
