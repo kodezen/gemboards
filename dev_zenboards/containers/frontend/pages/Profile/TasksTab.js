@@ -7,7 +7,6 @@ const tabs = [
     label: 'Upcoming',
     value: 'upcoming',
     content: <><Box
-      bg="gray.50"
       borderRadius="lg"
       p={12}
       textAlign="center"
@@ -30,7 +29,7 @@ const tabs = [
           <Text fontSize="2xl">📋</Text>
         </Box>
       </Box>
-      <Heading size="md" mb={2} color="gray.800" fontWeight="semibold">
+      <Heading size="md" mb={2} fontWeight="semibold">
         No upcoming task
       </Heading>
       <Text color="gray.500" fontSize="sm">
@@ -78,9 +77,16 @@ const TasksTab = () => {
           Design Team
         </Button>
       </Flex>
-      <Tab
-        tabs={tabs}
-      />
+      <Box
+        bg="white"
+        borderRadius="lg"
+        p={6}
+        shadow="sm">
+        <Tab
+
+          tabs={tabs}
+        />
+      </Box>
     </Box>
   );
 };
