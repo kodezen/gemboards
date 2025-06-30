@@ -2,7 +2,6 @@ import { useState } from 'react'
 import {
     Box,
     Flex,
-    Heading,
     Text,
     Avatar,
     Badge,
@@ -18,11 +17,23 @@ import Activities from './ActivitiesMenu';
 
 
 const Profile = () => {
-    const [activeSection, setActiveSection] = useState('tasks');
+    const [selectedMenu, setSelectedMenu] = useState('tasks');
+
+    const renderMenuSidebars = (menu) => {
+        switch (menu) {
+            case 'tasks':
+                return <Tasks />;
+            case 'preferences':
+                return <Preferences />;
+            case 'activities':
+                return <Activities />;
+            default:
+                return <Tasks/>;
+        }
+    };
 
     return (
         <Box minHeight="100vh" mx="auto" maxWidth="1072px">
-            {/* Profile Header */}
             <Box bg="gray.50">
                 <Box bg="white" borderBottomWidth={1} borderColor="gray.200">
                     <Box maxWidth="100%" mx="auto" px={6} py={4}>
@@ -50,7 +61,6 @@ const Profile = () => {
                     </Box>
                 </Box>
             </Box>
-            {/* Menu and sidebar */}
             <Box
                 width="100%"
             >
@@ -68,9 +78,9 @@ const Profile = () => {
                                             <Menu.Item
                                                 cursor="pointer"
                                                 _hover={{ bg: "gray.100" }}
-                                                bg={activeSection === menu.value ? "gray.100" : "transparent"}
-                                                isActive={activeSection === menu.value}
-                                                onClick={() => setActiveSection(menu.value)}
+                                                bg={selectedMenu === menu.value ? "gray.100" : "transparent"}
+                                                isActive={selectedMenu === menu.value}
+                                                onClick={() => setSelectedMenu(menu.value)}
                                             >
                                                 {menu.icon && <menu.icon />}
                                                 {menu.label}
@@ -82,9 +92,7 @@ const Profile = () => {
                         </Box>
                     </Box>
                     <Box width="70%">
-                        {activeSection === 'tasks' && <Tasks />}
-                        {activeSection === 'preferences' && <Preferences />}
-                        {activeSection === 'activities' && <Activities/>}
+                       {renderMenuSidebars(selectedMenu)}
                     </Box>
                 </Flex>
             </Box>

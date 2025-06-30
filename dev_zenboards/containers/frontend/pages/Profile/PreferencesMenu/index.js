@@ -1,28 +1,12 @@
 import React, { useState } from 'react';
 import {
     Box,
-    Heading,
     Text,
     Switch,
 } from '@chakra-ui/react';
 import './styles.scss';
 
 const Preferences = () => {
-    const [notifications, setNotifications] = useState({
-        watchCreated: true,
-        watchCommenting: true,
-        removedFromTask: true,
-        taskArchived: true,
-        watchCreated2: true,
-        watchCreated3: true
-    })
-
-    const handleNotificationToggle = (key) => {
-        setNotifications(prev => ({
-            ...prev,
-            [key]: !prev[key]
-        }))
-    }
     return (
         <>
             <Box>
@@ -45,10 +29,8 @@ const Preferences = () => {
                             alignItems="flex-start"
                             justifyContent="space-between" >
                             <Switch.HiddenInput />
-
                             <Switch.Label>Watch created tasks</Switch.Label>
                             <Switch.Control />
-
                         </Switch.Root>
                         <Text fontSize="sm" color="gray.500">
                             Subscribe for notifications for cards you create
@@ -61,10 +43,8 @@ const Preferences = () => {
                             alignItems="flex-start"
                             justifyContent="space-between" >
                             <Switch.HiddenInput />
-
                             <Switch.Label>Watch on commenting</Switch.Label>
                             <Switch.Control />
-
                         </Switch.Root>
                         <Text fontSize="sm" color="gray.500">
                             Subscribe for notifications for a task if you comment or reply on it
@@ -77,10 +57,8 @@ const Preferences = () => {
                             alignItems="flex-start"
                             justifyContent="space-between" >
                             <Switch.HiddenInput />
-
                             <Switch.Label>Removed from a task</Switch.Label>
                             <Switch.Control />
-
                         </Switch.Root>
                         <Text fontSize="sm" color="gray.500">
                             You are removed from a task.
@@ -93,10 +71,8 @@ const Preferences = () => {
                             alignItems="flex-start"
                             justifyContent="space-between" >
                             <Switch.HiddenInput />
-
                             <Switch.Label>Task Archived</Switch.Label>
                             <Switch.Control />
-
                         </Switch.Root>
                         <Text fontSize="sm" color="gray.500">
                             Tasks you are watching are archived.
@@ -128,10 +104,8 @@ const Preferences = () => {
                             alignItems="flex-start"
                             justifyContent="space-between" >
                             <Switch.HiddenInput />
-
                             <Switch.Label>Watch created tasks</Switch.Label>
                             <Switch.Control />
-
                         </Switch.Root>
                         <Text fontSize="sm" color="gray.500">
                             Subscribe for notifications for cards you create
@@ -144,10 +118,8 @@ const Preferences = () => {
                             alignItems="flex-start"
                             justifyContent="space-between" >
                             <Switch.HiddenInput />
-
                             <Switch.Label>Watch created tasks</Switch.Label>
                             <Switch.Control />
-
                         </Switch.Root>
                         <Text fontSize="sm" color="gray.500">
                             Subscribe for notifications for cards you create

@@ -3324,20 +3324,6 @@ __webpack_require__.r(__webpack_exports__);
 
 
 const Preferences = () => {
-  const [notifications, setNotifications] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({
-    watchCreated: true,
-    watchCommenting: true,
-    removedFromTask: true,
-    taskArchived: true,
-    watchCreated2: true,
-    watchCreated3: true
-  });
-  const handleNotificationToggle = key => {
-    setNotifications(prev => ({
-      ...prev,
-      [key]: !prev[key]
-    }));
-  };
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.Fragment, {
     children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Box, {
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Text, {
@@ -3829,7 +3815,19 @@ __webpack_require__.r(__webpack_exports__);
 
 
 const Profile = () => {
-  const [activeSection, setActiveSection] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('tasks');
+  const [selectedMenu, setSelectedMenu] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('tasks');
+  const renderMenuSidebars = menu => {
+    switch (menu) {
+      case 'tasks':
+        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_TasksMenu__WEBPACK_IMPORTED_MODULE_1__["default"], {});
+      case 'preferences':
+        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_PreferencesMenu__WEBPACK_IMPORTED_MODULE_3__["default"], {});
+      case 'activities':
+        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_ActivitiesMenu__WEBPACK_IMPORTED_MODULE_4__["default"], {});
+      default:
+        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_TasksMenu__WEBPACK_IMPORTED_MODULE_1__["default"], {});
+    }
+  };
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Box, {
     minHeight: "100vh",
     mx: "auto",
@@ -3918,18 +3916,18 @@ const Profile = () => {
                     _hover: {
                       bg: "gray.100"
                     },
-                    bg: activeSection === menu.value ? "gray.100" : "transparent",
-                    isActive: activeSection === menu.value,
-                    onClick: () => setActiveSection(menu.value),
+                    bg: selectedMenu === menu.value ? "gray.100" : "transparent",
+                    isActive: selectedMenu === menu.value,
+                    onClick: () => setSelectedMenu(menu.value),
                     children: [menu.icon && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(menu.icon, {}), menu.label]
                   })
                 }, menu.value))
               })
             })]
           })
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Box, {
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Box, {
           width: "70%",
-          children: [activeSection === 'tasks' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_TasksMenu__WEBPACK_IMPORTED_MODULE_1__["default"], {}), activeSection === 'preferences' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_PreferencesMenu__WEBPACK_IMPORTED_MODULE_3__["default"], {}), activeSection === 'activities' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_ActivitiesMenu__WEBPACK_IMPORTED_MODULE_4__["default"], {})]
+          children: renderMenuSidebars(selectedMenu)
         })]
       })
     })]
