@@ -11,7 +11,7 @@ import { archiveCard, deleteCard } from '@ZRedux/slices/BoardSlice/cards/cards';
 const ColumnCard = ({
   title = __('New Card', 'zenboards'),
   date_time = __('01/01/2021', 'zenboards'),
-  assignee = __('John Doe', 'zenboards'),
+  assignee = [],
   columnId,
   cardId,
   setIsOpenModal,
@@ -117,7 +117,7 @@ const ColumnCard = ({
                   color: 'fg.error',
                 },
               },
-              onClick: () =>  dispatch(deleteCard({ columnId, cardId, boardId })),
+              onClick: () => dispatch(deleteCard({ columnId, cardId, boardId })),
             },
           ]}
         />
@@ -128,8 +128,20 @@ const ColumnCard = ({
         justifyContent="space-between"
         padding="8px"
       >
-        {/* TODO: add assignee avatars of assigned people */}
-        <DemoAvatars />
+
+        <AvatarGroup gap="0" spaceX="-3" size="xs">
+          {assignee.length > 0 ? assignee.map((member, index) => (
+            <Avatar.Root key={member.id}>
+              <Avatar.Fallback name={member.name} />
+              <Avatar.Image src={member.avatar} />
+            </Avatar.Root>
+          )) : (
+            <Avatar.Root>
+              <Avatar.Fallback name="+" />
+              <Avatar.Image src="" />
+            </Avatar.Root>
+          )}
+        </AvatarGroup>
 
         <Text
           fontSize="12px"
@@ -144,27 +156,3 @@ const ColumnCard = ({
 };
 
 export default ColumnCard;
-
-const DemoAvatars = () => {
-  return (
-    <AvatarGroup gap="0" spaceX="-3" size="xs">
-      <Avatar.Root>
-        <Avatar.Fallback name="Uchiha Sasuke" />
-        <Avatar.Image src="https://cdn.myanimelist.net/r/84x124/images/characters/9/131317.webp?s=d4b03c7291407bde303bc0758047f6bd" />
-      </Avatar.Root>
-
-      <Avatar.Root>
-        <Avatar.Fallback name="Baki Ani" />
-        <Avatar.Image src="https://cdn.myanimelist.net/r/84x124/images/characters/7/284129.webp?s=a8998bf668767de58b33740886ca571c" />
-      </Avatar.Root>
-
-      <Avatar.Root>
-        <Avatar.Fallback name="Uchiha Chan" />
-        <Avatar.Image src="https://cdn.myanimelist.net/r/84x124/images/characters/9/105421.webp?s=269ff1b2bb9abe3ac1bc443d3a76e863" />
-      </Avatar.Root>
-      <Avatar.Root variant="solid">
-        <Avatar.Fallback>+3</Avatar.Fallback>
-      </Avatar.Root>
-    </AvatarGroup>
-  )
-}

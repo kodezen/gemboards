@@ -10,9 +10,9 @@ import Tab from '@ZComponents/Tab';
 import RenderTabContent from './RenderTabContent';
 import { areAllKeysFilled } from '../helper';
 import { useFormikContext } from 'formik';
-import CustomMemberDropdown from './CustomMemberDropdown';
 import CustomDateDropdown from './CustomDateSelector';
 import { useSelector } from 'react-redux';
+import SelectAndAddMembers from '@ZComponents/SelectAndAddMembers';
 
 // const cardData = {
 //     id: 1,
@@ -150,23 +150,9 @@ const TaskModal = ({
         },
     ]
 
-    // const boardMembers = [
-    //     {
-    //         id: 1,
-    //         name: "John Doe",
-    //         avatar: "https://cdn.myanimelist.net/r/84x124/images/characters/9/131317.webp?s=d4b03c7291407bde303bc0758047f6bd"
-    //     },
-    //     {
-    //         id: 2,
-    //         name: "John Smith",
-    //         avatar: "https://cdn.myanimelist.net/r/84x124/images/characters/9/131317.webp?s=d4b03c7291407bde303bc0758047f6bd"
-    //     },
-    //     {
-    //         id: 3,
-    //         name: "John Clay",
-    //         avatar: "https://cdn.myanimelist.net/r/84x124/images/characters/9/131317.webp?s=d4b03c7291407bde303bc0758047f6bd"
-    //     },
-    // ]
+    const handleAddMember = (member) => {
+        
+    }
 
     return (
         <Modal
@@ -380,7 +366,7 @@ const TaskModal = ({
             </Flex>
 
             {isOpenAddMembers && (
-                <CustomMemberDropdown members={boards?.data[0]?.board_assignee} setIsOpen={setOpenAddMembers} />
+                <SelectAndAddMembers members={boards?.data[0]?.board_assignee} setIsOpen={setOpenAddMembers} suffix='task-modal'/>
             )}
             {isOpenAddDate && (
                 <CustomDateDropdown setIsOpen={setOpenAddDate}  columnIndex={columnIndex} cardIndex={cardIndex} cardData={cardData}/>

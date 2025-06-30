@@ -203,6 +203,8 @@ const BoardPage = () => {
                                     onClick={() => {
                                         navigate(`/boards/${item.board_id}`)
                                     }}
+                                    memberCount={item.member_count}
+                                    members={item?.board_assignee ?? []}
                                 />
                             </GridItem>
                         ))}

@@ -1,25 +1,53 @@
-import React from 'react';
+import React, { use, useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { Avatar, AvatarGroup, Box, Button, Flex, Tag, Text } from '@chakra-ui/react';
 import { useDispatch } from 'react-redux';
 import { deleteBoard } from '@ZRedux/slices/BoardSlice/BoardSlice';
 import ZMenu from '@ZComponents/Menu';
+import SelectAndAddMembers from '@ZComponents/SelectAndAddMembers';
+import { getUser } from '@ZRedux/slices/userSlice/userSlice';
+import { addMemberToBoard } from '@ZRedux/slices/BoardSlice/boardMember/boardMember';
 
 const BoardCard = ({
     tag = __('Kanaban', 'zenboards'),
     title = __('Design Team', 'zenboards'),
     description = __('Lorem ipsum dolor', 'zenboards'),
-    onClick = () => { },
     memberLimit = 100,
     memberCount = 10,
+    members = [],
     id = 0,
     setId = () => { },
+    onClick = () => { },
     setOpenDrawer = () => { }
 }) => {
+    const [isOpen, setIsOpen] = useState(false);
+    const [searchQuery, setSearchQuery] = useState(false);
+    const [loading, setLoading] = useState(false);
+    const [fetchedMembers, setFetchedMembers] = useState([]);
+
     const dispatch = useDispatch();
 
     const handleDelete = (ID) => {
         dispatch(deleteBoard(ID))
+    }
+
+    useEffect(() => {
+        if (searchQuery) {
+            setLoading(true);
+            dispatch(getUser({ email: searchQuery }))
+                .then(({ payload }) => {
+                    if (payload?.ID || payload?.id) {   
+                        setFetchedMembers([payload]);
+                    }
+                })
+                .finally(() => setLoading(false));
+        }
+    }, [searchQuery])
+
+    const handleAddMember = (member) => {
+        if (member?.ID || member?.id) {
+            dispatch(addMemberToBoard({ board_id: id, user_id: member?.ID || member?.id }));
+        }
     }
 
     return (
@@ -60,9 +88,9 @@ const BoardCard = ({
                     >{description}</Text>
                 </Box>
                 <Flex
-                gap="8px"
-                alignItems="center"
-                onClick={(e) => e.stopPropagation()}
+                    gap="8px"
+                    alignItems="center"
+                    onClick={(e) => e.stopPropagation()}
                 >
                     <Tag.Root
                         bg="#B270DB"
@@ -115,37 +143,34 @@ const BoardCard = ({
                 padding="8px 16px"
                 borderTop="1px solid #CBD1D7"
             >
-                {/* Replace with actual avatars */}
-                <DemoAvatars />
+                <AvatarGroup gap="0" spaceX="-3" size="xs" onClick={(e) => e.stopPropagation()}>
+                    {members.length > 0 ? members.map((member, index) => (
+                        <Avatar.Root key={member.id}>
+                            <Avatar.Fallback name={member.name} />
+                            <Avatar.Image src={member.avatar} />
+                        </Avatar.Root>
+                    )) : (
+                        <Avatar.Root onClick={() => setIsOpen(true)}>
+                            <Avatar.Fallback name="+" />
+                            <Avatar.Image src="" />
+                        </Avatar.Root>
+                    )}
+                </AvatarGroup>
 
                 <Text fontSize="16px" fontWeight="500" color="gray.800">{memberCount} / {memberLimit}</Text>
             </Box>
+            {isOpen && <SelectAndAddMembers
+                isOpen={isOpen}
+                setIsOpen={setIsOpen}
+                suffix='board-card'
+                setSearchQuery={setSearchQuery}
+                loading={loading}
+                members={fetchedMembers}
+                addAction={handleAddMember}
+            />}
+
         </Box>
     );
 };
 
 export default BoardCard;
-
-const DemoAvatars = () => {
-    return (
-        <AvatarGroup gap="0" spaceX="-3" size="xs">
-            <Avatar.Root>
-                <Avatar.Fallback name="Uchiha Sasuke" />
-                <Avatar.Image src="https://cdn.myanimelist.net/r/84x124/images/characters/9/131317.webp?s=d4b03c7291407bde303bc0758047f6bd" />
-            </Avatar.Root>
-
-            <Avatar.Root>
-                <Avatar.Fallback name="Baki Ani" />
-                <Avatar.Image src="https://cdn.myanimelist.net/r/84x124/images/characters/7/284129.webp?s=a8998bf668767de58b33740886ca571c" />
-            </Avatar.Root>
-
-            <Avatar.Root>
-                <Avatar.Fallback name="Uchiha Chan" />
-                <Avatar.Image src="https://cdn.myanimelist.net/r/84x124/images/characters/9/105421.webp?s=269ff1b2bb9abe3ac1bc443d3a76e863" />
-            </Avatar.Root>
-            <Avatar.Root variant="solid">
-                <Avatar.Fallback>+3</Avatar.Fallback>
-            </Avatar.Root>
-        </AvatarGroup>
-    )
-}

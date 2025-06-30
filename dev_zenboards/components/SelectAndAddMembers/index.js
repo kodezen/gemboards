@@ -1,13 +1,31 @@
 import React from 'react';
 import { __ } from '@wordpress/i18n';
-import { AvatarFallback, AvatarImage, AvatarRoot, Box, Button, Flex, Input, Text } from '@chakra-ui/react';
-import { CrossIcon } from '../../../../../../assets/StaticIcons';
+import { AvatarFallback, AvatarImage, AvatarRoot, Box, Button, Flex, Input, Spinner, Text } from '@chakra-ui/react';
+import { CrossIcon } from '../../../assets/StaticIcons';
 
-const CustomMemberDropdown = ({
+const SelectAndAddMembers = ({
     members = [],
-    isOpen,
-    setIsOpen
+    isOpen = false,
+    loading = false,
+    setIsOpen,
+    addAction = () => { },
+    setSearchQuery = () => { },
+    suffix = 'board-card',
 }) => {
+
+    const renderSwitch = () => {
+        switch (suffix) {
+            case 'board-card':
+                return '350px'
+            case 'column-card':
+                return '300px';
+            case 'task-modal':
+                return '156px';
+            default:
+                return '350px';
+        }
+    }
+
     return (
         <Flex
             flexDirection="column"
@@ -17,10 +35,11 @@ const CustomMemberDropdown = ({
             padding="12px"
             borderWidth="1px"
             position="absolute"
-            top="156px"
+            top={renderSwitch()}
             zIndex="9999"
             bg="#FFF"
             boxShadow="0px 0px 1px 0px rgba(20, 26, 36, 0.30), 0px 2px 4px 0px rgba(20, 26, 36, 0.10)"
+            onClick={(e) => e.stopPropagation()}
         >
 
             <Flex justifyContent="space-between" alignItems="center">
@@ -36,6 +55,7 @@ const CustomMemberDropdown = ({
                 display="flex"
                 alignItems="center"
                 borderRadius="md"
+                onClick={(e) => e.stopPropagation()}
             >
                 <Box ml={3}>
                     <svg
@@ -55,7 +75,7 @@ const CustomMemberDropdown = ({
                 </Box>
                 <Input
                     // value={searchQuery}
-                    // onChange={(e) => setSearchQuery(e.target.value)}
+                    onChange={(e) => setSearchQuery(e.target.value)}
                     width="100%"
                     placeholder="Search members"
                     bg="white"
@@ -68,10 +88,12 @@ const CustomMemberDropdown = ({
 
             <Text fontSize="14px" fontWeight="600">{__("Board Members", "zenboards")}</Text>
 
-            <Flex flexDirection="column" gap="4px" maxHeight="236px" overflowY="auto">
-                {
-                    members?.map((member) => (
-                        <Flex gap="8px" width="100%" alignItems="center" cursor="pointer" _hover={{ bg: "gray.100" }} padding="4px" borderRadius="4px">
+            {loading ? <Spinner /> :
+                <Flex flexDirection="column" gap="4px" maxHeight="236px" overflowY="auto" onClick={(e) => e.stopPropagation()}>
+                    {members.length > 0 ? members?.map((member) => (
+                        <Flex gap="8px" width="100%" alignItems="center" cursor="pointer" _hover={{ bg: "gray.100" }} padding="4px" borderRadius="4px"
+                            onClick={() => addAction(member)}
+                        >
                             <AvatarRoot size="xs" key={member.id}>
                                 <AvatarFallback name={member.name} />
                                 <AvatarImage src={member.avatar} />
@@ -84,11 +106,15 @@ const CustomMemberDropdown = ({
                                 {__(member.name, "zenboards")}
                             </Text>
                         </Flex>
-                    ))
-                }
-            </Flex>
+                    )) : (
+                        <Text fontSize="14px" fontWeight="500" color="#161A1D">
+                            {__("No members found", "zenboards")}
+                        </Text>
+                    )}
+                </Flex>
+            }
         </Flex>
     );
 };
 
-export default CustomMemberDropdown;
+export default SelectAndAddMembers;
