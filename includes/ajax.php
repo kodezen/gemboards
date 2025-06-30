@@ -5,6 +5,7 @@ namespace ZenBoards;
 use ZenBoards\Ajax\Board;
 use ZenBoards\Ajax\BoardMembers;
 use ZenBoards\Ajax\Card;
+use ZenBoards\Ajax\CardMembers;
 use ZenBoards\Ajax\Columns;
 use ZenBoards\Classes\Orm\DB;
 use ZenBoards\Models\Board as ModelsBoard;
@@ -26,5 +27,6 @@ class Ajax {
         ( new Card() )->dispatch_actions();
         ( new Columns() )->dispatch_actions();
         ( new BoardMembers() )->dispatch_actions();
+        ( new CardMembers() )->dispatch_actions();
     }
 }

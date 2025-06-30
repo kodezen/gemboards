@@ -8,6 +8,7 @@ import { ArchiveIcon, CopyIcon, PencilIcon, ShareIcon, ShuffleIcon, TrashIcon } 
 import { useDispatch, useSelector } from 'react-redux';
 import { archiveCard, deleteCard } from '@ZRedux/slices/BoardSlice/cards/cards';
 import SelectAndAddMembers from '@ZComponents/SelectAndAddMembers';
+import { addMemberToCard } from '@ZRedux/slices/BoardSlice/cardMember/cardMember';
 
 const ColumnCard = ({
   title = __('New Card', 'zenboards'),
@@ -29,7 +30,7 @@ const ColumnCard = ({
   const currentBoardMembers = boards?.data.find((item) => parseInt(item.board_id) === boardId)?.board_assignee;
 
   const handleAssigneeMemberToCard = (member) => {
-      console.log({member});
+    dispatch(addMemberToCard({ board_id: boardId, column_id: columnId, card_id: cardId, user_id: member?.ID || member?.id }));
   }
 
   return (

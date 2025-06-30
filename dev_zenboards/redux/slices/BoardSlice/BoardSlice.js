@@ -5,6 +5,7 @@ import { __ } from "@wordpress/i18n";
 import { createColumn, deleteColumn, updateColumn } from "./columns/columns";
 import { archiveCard, createCard, deleteCard, updateCard } from "./cards/cards";
 import { addMemberToBoard, getMemberListOfBoard } from "./boardMember/boardMember";
+import { addMemberToCard } from "./cardMember/cardMember";
 
 export const getAllBoards = createAsyncThunk('contentManager/getAllBoards', async (_, thunkAPI) => {
     try {
@@ -356,11 +357,11 @@ const boardSlice = createSlice({
             })
 
             /**
-             * Member management
+             * Board Member management
              */
             .addCase(addMemberToBoard.fulfilled, (state, action) => {
-                const {res, board_id} = action.payload;
-                
+                const { res, board_id } = action.payload;
+
                 const board = state.data.find(b => b.board_id === board_id);
                 if (!board) return;
 
@@ -375,8 +376,8 @@ const boardSlice = createSlice({
                 });
             })
             .addCase(getMemberListOfBoard.fulfilled, (state, action) => {
-                const {res, board_id} = action.payload;
-                
+                const { res, board_id } = action.payload;
+
                 const board = state.data.find(b => parseInt(b.board_id) === parseInt(board_id));
                 if (!board) return;
 
@@ -388,6 +389,34 @@ const boardSlice = createSlice({
                         };
                     }
                     return item;
+                });
+            })
+
+            /**
+             * Card Member management
+             */
+            .addCase(addMemberToCard.fulfilled, (state, action) => {
+                const { res, board_id, column_id, card_id } = action.payload;
+
+                const board = state.data.find(b => b.board_id === board_id);
+                if (!board) return;
+
+                board.columns = board.columns.map((column) => {
+                    if (parseInt(column.id) === parseInt(column_id)) {
+                        return {
+                            ...column,
+                            cards: column.cards.map(item => {
+                                if (parseInt(item.id) === parseInt(card_id)) {
+                                    return {
+                                        ...item,
+                                        assignee: [...(item?.assignee ?? []), res],
+                                    };
+                                }
+                                return item;
+                            }),
+                        };
+                    }
+                    return column;
                 });
             })
 
