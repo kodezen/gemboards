@@ -121,7 +121,6 @@ const boardSlice = createSlice({
     name: 'boards',
     initialState: {
         data: [],
-        columns: [],
     },
     reducers: {
 

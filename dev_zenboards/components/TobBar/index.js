@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
     Box,
     Flex,
@@ -12,9 +12,19 @@ import {
 
 
 } from '@chakra-ui/react';
+import { useDispatch } from 'react-redux';
+import { getUser } from '@ZRedux/slices/userSlice/userSlice';
 
 const Topbar = ({ onMenuToggle, setToggleOpen, toggleOpen }) => {
     const [searchQuery, setSearchQuery] = useState('');
+
+    const dispatch = useDispatch();
+
+    useEffect(()=>{
+        if(searchQuery){
+            dispatch(getUser({ email: searchQuery }))
+        }
+    },[searchQuery])
 
     return (
         <Box bg={'white'} borderBottom={'1px solid #e1dede'} position="sticky" top="0" zIndex="50"  >
