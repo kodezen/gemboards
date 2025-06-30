@@ -26,8 +26,8 @@ const Preferences = () => {
     return (
         <>
             <Box>
-                <Heading size="md" mb={2} color="gray.800">Task Notification</Heading>
-                <Text fontSize="sm" color="gray.600" mb={8}>
+                <Text fontWeight="semibold" fontSize="md" mb={2} color="gray.800">Task Notification</Text>
+                <Text fontSize="sm" color="gray.600" mb='10px'>
                     Subscribe for notifications for cards you create
                 </Text>
 
@@ -107,7 +107,7 @@ const Preferences = () => {
             </Box>
             <Box>
                 <Box mt='8px' mb='4px'>
-                    <Heading size="md" mb={2} color="gray.800">Task Notification</Heading>
+                    <Text fontWeight="semibold" fontSize="md" mb={2}  color="gray.800">Task Notification</Text>
                     <Text fontSize="sm" color="gray.600" mt='4px'>
                         Subscribe for notifications for cards you create
                     </Text>

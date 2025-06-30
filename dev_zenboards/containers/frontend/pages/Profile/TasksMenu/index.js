@@ -1,4 +1,4 @@
-import { Box, Button, Flex, Heading, Text } from '@chakra-ui/react';
+import { Box, Button, Flex, Text } from '@chakra-ui/react';
 import Tab from '@ZComponents/Tab';
 import React, { useState } from 'react';
 import { tabs } from './helper';
@@ -10,7 +10,7 @@ const Tasks = () => {
     <Box>
       <Flex justify="space-between" align="flex-start" mb={4}>
         <Box>
-          <Heading size="md" mb={2} color="gray.800">Task</Heading>
+          <Text fontWeight="semibold" size="md" mb={2} color="gray.800">Task</Text>
           <Text fontSize="sm" color="gray.600">
             View, manage, and organize tasks by status to stay on top of your workflow.
           </Text>

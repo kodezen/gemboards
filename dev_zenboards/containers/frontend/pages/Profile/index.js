@@ -14,6 +14,7 @@ import {
 import Tasks from './TasksMenu';
 import { sidebarMenus } from './helper';
 import Preferences from './PreferencesMenu';
+import Activities from './ActivitiesMenu';
 
 
 const Profile = () => {
@@ -51,7 +52,7 @@ const Profile = () => {
             </Box>
             {/* Menu and sidebar */}
             <Box
-            width="100%"
+                width="100%"
             >
                 <Flex mt={6} gap={6}>
                     <Box w="30%" bg="white" borderRadius="lg" p={6} h="fit-content" shadow="sm">
@@ -63,10 +64,11 @@ const Profile = () => {
                                         <Flex
                                             key={menu.value}
                                             align="center"
-                                        > 
+                                        >
                                             <Menu.Item
                                                 cursor="pointer"
                                                 _hover={{ bg: "gray.100" }}
+                                                bg={activeSection === menu.value ? "gray.100" : "transparent"}
                                                 isActive={activeSection === menu.value}
                                                 onClick={() => setActiveSection(menu.value)}
                                             >
@@ -80,14 +82,9 @@ const Profile = () => {
                         </Box>
                     </Box>
                     <Box width="70%">
-                        {activeSection === 'tasks' &&  <Tasks/>}
-                        {activeSection === 'preferences' && <Preferences/>}
-                        {activeSection === 'activities' && (
-                            <Box>
-                                <Heading size="md" mb={4} color="gray.800">Activities</Heading>
-                                <Text color="gray.500">No recent activities</Text>
-                            </Box>
-                        )}
+                        {activeSection === 'tasks' && <Tasks />}
+                        {activeSection === 'preferences' && <Preferences />}
+                        {activeSection === 'activities' && <Activities/>}
                     </Box>
                 </Flex>
             </Box>
