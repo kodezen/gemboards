@@ -23,6 +23,7 @@ import { getBoardInitialValue, getUpdatedValues } from './helper';
 import { createCard, updateCard } from '@ZRedux/slices/BoardSlice/cards/cards';
 import { generateSlug } from '@ZUtils/helper';
 import TaskDrawer from './TaskDrawer/TaskDrawer';
+import { getMemberListOfBoard } from '@ZRedux/slices/BoardSlice/boardMember/boardMember';
 
 const TaskPage = () => {
   const boards = useSelector((state) => state.boards);
@@ -43,7 +44,9 @@ const TaskPage = () => {
     setIsLoading(true);
     dispatch(getBoard(urlBoardId)).then(({ payload }) => {
       setColumns(payload.columns);
-      setIsLoading(false);
+      dispatch(getMemberListOfBoard(urlBoardId)).then(() => {
+        setIsLoading(false);
+      });
     });
   }, [urlBoardId]);
 
@@ -177,9 +180,9 @@ const TaskPage = () => {
       let taskFromValues;
       for (const column of values.columns) {
         const foundCard = column.cards.find(card => card.task_id === values.task_id);
-        console.log({foundCard});
+        console.log({ foundCard });
         if (foundCard) {
-          console.log('çard: ',{foundCard});
+          console.log('çard: ', { foundCard });
           taskFromValues = foundCard;
           break;
         }
@@ -221,9 +224,9 @@ const TaskPage = () => {
         due_date: '10th Dec 2025'
       }
       dispatch(createCard(cardData))
-      .finally(() => {
-        setSubmitting(false);
-      })
+        .finally(() => {
+          setSubmitting(false);
+        })
       return;
     }
 

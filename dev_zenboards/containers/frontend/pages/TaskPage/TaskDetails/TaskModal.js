@@ -12,6 +12,7 @@ import { areAllKeysFilled } from '../helper';
 import { useFormikContext } from 'formik';
 import CustomMemberDropdown from './CustomMemberDropdown';
 import CustomDateDropdown from './CustomDateSelector';
+import { useSelector } from 'react-redux';
 
 // const cardData = {
 //     id: 1,
@@ -124,6 +125,7 @@ const TaskModal = ({
     cardIndex,
     columnIndex
 }) => {
+    const boards = useSelector((state) => state.boards);
     const { setFieldValue, values, handleSubmit } = useFormikContext();
     const [isEditingDesc, setIsEditingDesc] = useState(false);
     const [tabValue, setTabValue] = useState('all');
@@ -148,23 +150,23 @@ const TaskModal = ({
         },
     ]
 
-    const boardMembers = [
-        {
-            id: 1,
-            name: "John Doe",
-            avatar: "https://cdn.myanimelist.net/r/84x124/images/characters/9/131317.webp?s=d4b03c7291407bde303bc0758047f6bd"
-        },
-        {
-            id: 2,
-            name: "John Smith",
-            avatar: "https://cdn.myanimelist.net/r/84x124/images/characters/9/131317.webp?s=d4b03c7291407bde303bc0758047f6bd"
-        },
-        {
-            id: 3,
-            name: "John Clay",
-            avatar: "https://cdn.myanimelist.net/r/84x124/images/characters/9/131317.webp?s=d4b03c7291407bde303bc0758047f6bd"
-        },
-    ]
+    // const boardMembers = [
+    //     {
+    //         id: 1,
+    //         name: "John Doe",
+    //         avatar: "https://cdn.myanimelist.net/r/84x124/images/characters/9/131317.webp?s=d4b03c7291407bde303bc0758047f6bd"
+    //     },
+    //     {
+    //         id: 2,
+    //         name: "John Smith",
+    //         avatar: "https://cdn.myanimelist.net/r/84x124/images/characters/9/131317.webp?s=d4b03c7291407bde303bc0758047f6bd"
+    //     },
+    //     {
+    //         id: 3,
+    //         name: "John Clay",
+    //         avatar: "https://cdn.myanimelist.net/r/84x124/images/characters/9/131317.webp?s=d4b03c7291407bde303bc0758047f6bd"
+    //     },
+    // ]
 
     return (
         <Modal
@@ -378,7 +380,7 @@ const TaskModal = ({
             </Flex>
 
             {isOpenAddMembers && (
-                <CustomMemberDropdown members={boardMembers} setIsOpen={setOpenAddMembers} />
+                <CustomMemberDropdown members={boards?.data[0]?.board_assignee} setIsOpen={setOpenAddMembers} />
             )}
             {isOpenAddDate && (
                 <CustomDateDropdown setIsOpen={setOpenAddDate}  columnIndex={columnIndex} cardIndex={cardIndex} cardData={cardData}/>

@@ -4,7 +4,7 @@ import { showNotification } from "../notificationSlice/notificationSlice";
 import { __ } from "@wordpress/i18n";
 import { createColumn, deleteColumn, updateColumn } from "./columns/columns";
 import { archiveCard, createCard, deleteCard, updateCard } from "./cards/cards";
-import { addMemberToBoard } from "./boardMember/boardMember";
+import { addMemberToBoard, getMemberListOfBoard } from "./boardMember/boardMember";
 
 export const getAllBoards = createAsyncThunk('contentManager/getAllBoards', async (_, thunkAPI) => {
     try {
@@ -365,7 +365,7 @@ const boardSlice = createSlice({
                 if (!board) return;
 
                 state.data = state.data.map((item) => {
-                    if (item.board_id === board_id) {
+                    if (parseInt(item.board_id) === parseInt(board_id)) {
                         return {
                             ...item,
                             board_assignee: [...(item?.board_assignee ?? []), res],
@@ -374,6 +374,23 @@ const boardSlice = createSlice({
                     return item;
                 });
             })
+            .addCase(getMemberListOfBoard.fulfilled, (state, action) => {
+                const {res, board_id} = action.payload;
+                
+                const board = state.data.find(b => parseInt(b.board_id) === parseInt(board_id));
+                if (!board) return;
+
+                state.data = state.data.map((item) => {
+                    if (parseInt(item.board_id) === parseInt(board_id)) {
+                        return {
+                            ...item,
+                            board_assignee: [...(item?.board_assignee ?? []), res],
+                        };
+                    }
+                    return item;
+                });
+            })
+
     },
 })
 

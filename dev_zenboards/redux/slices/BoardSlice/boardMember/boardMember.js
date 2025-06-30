@@ -10,13 +10,31 @@ export const addMemberToBoard = createAsyncThunk('contentManager/addMemberToBoar
                 if (res?.success) {
                     thunkAPI.dispatch(
                         showNotification({
-                            message: __('Board updated successfully', 'zenboards'),
+                            message: __('Member added to board successfully', 'zenboards'),
                             isShow: true,
                             type: 'success',
                         })
                     );
                 }
                 return {res, board_id: memberData.board_id};
+            })
+    } catch (error) {
+        thunkAPI.dispatch(
+            showNotification({
+                message: error,
+                isShow: true,
+                type: 'error',
+            })
+        );
+        return thunkAPI.rejectWithValue(error.message);
+    }
+});
+
+export const getMemberListOfBoard = createAsyncThunk('contentManager/getMemberListOfBoard', async (board_id, thunkAPI) => {
+    try {
+        return makeRequest('get_board_members', {board_id})
+            .then((res) => {
+                return {res, board_id};
             })
     } catch (error) {
         thunkAPI.dispatch(
