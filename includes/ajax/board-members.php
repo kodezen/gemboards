@@ -113,10 +113,16 @@ class BoardMembers extends AbstractAjaxHandler
         $board_ids[] = $board_id;
         update_user_meta($user_id, Helper::USER_BOARD_IDS_META_KEY, $board_ids);
 
-        wp_send_json_success([
-            'message' => 'Member added successfully.',
-            'status' => 200
-        ]);
+        $user = get_userdata($user_id);
+       
+        $member = [
+            'id'         => $user->ID,
+            'name'       => $user->display_name,
+            'email'      => $user->user_email,
+            'avatar'     => get_avatar_url($user->ID),
+        ];
+
+        wp_send_json_success($member);
     }
 
     public function get_board_members($request)
@@ -135,11 +141,11 @@ class BoardMembers extends AbstractAjaxHandler
             'fields' => 'all'
         ]);
 
-        $members  = [];
+        $members = [];
         foreach ($users as $user) {
             $board_ids = maybe_unserialize(get_user_meta($user->ID, Helper::USER_BOARD_IDS_META_KEY, true));
             if (is_array($board_ids) && in_array($board_id, $board_ids)) {
-            $members = [
+            $members[] = [
                 'id'        => $user->ID,
                 'name'      => $user->display_name,
                 'email'     => $user->user_email,

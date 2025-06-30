@@ -384,7 +384,7 @@ const boardSlice = createSlice({
                     if (parseInt(item.board_id) === parseInt(board_id)) {
                         return {
                             ...item,
-                            board_assignee: [...(item?.board_assignee ?? []), res],
+                            board_assignee: [...(item?.board_assignee ?? []), ...res],
                         };
                     }
                     return item;

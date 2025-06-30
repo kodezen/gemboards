@@ -5713,7 +5713,7 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_6__.createSlice)
           var _item$board_assignee2;
           return {
             ...item,
-            board_assignee: [...((_item$board_assignee2 = item?.board_assignee) !== null && _item$board_assignee2 !== void 0 ? _item$board_assignee2 : []), res]
+            board_assignee: [...((_item$board_assignee2 = item?.board_assignee) !== null && _item$board_assignee2 !== void 0 ? _item$board_assignee2 : []), ...res]
           };
         }
         return item;
