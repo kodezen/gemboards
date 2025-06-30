@@ -5,7 +5,7 @@ import { Avatar, AvatarGroup } from "@chakra-ui/react"
 import { app_route, formatCardDate } from '@ZUtils/helper';
 import ZMenu from '@ZComponents/Menu';
 import { ArchiveIcon, CopyIcon, PencilIcon, ShareIcon, ShuffleIcon, TrashIcon } from '../../../assets/StaticIcons';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { archiveCard, deleteCard } from '@ZRedux/slices/BoardSlice/cards/cards';
 import SelectAndAddMembers from '@ZComponents/SelectAndAddMembers';
 
@@ -21,9 +21,16 @@ const ColumnCard = ({
   openCardId,
   setOpenCardId
 }) => {
+  const boards = useSelector((state) => state.boards);
 
   const dispatch = useDispatch();
   const boardId = parseInt(app_route.board_id);
+
+  const currentBoardMembers = boards?.data.find((item) => parseInt(item.board_id) === boardId)?.board_assignee;
+
+  const handleAssigneeMemberToCard = (member) => {
+      console.log({member});
+  }
 
   return (
     <Box
@@ -43,7 +50,6 @@ const ColumnCard = ({
         borderBottom="1px solid"
         borderColor="gray.200"
         onClick={() => {
-          setIsOpen(!isOpen);
           setIsOpenModal(true);
         }}
       >
@@ -154,6 +160,8 @@ const ColumnCard = ({
             <SelectAndAddMembers
               setIsOpen={setOpenCardId}
               suffix="column-card"
+              members={currentBoardMembers}
+              addAction={handleAssigneeMemberToCard}
             />
           )}
 

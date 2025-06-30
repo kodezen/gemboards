@@ -592,8 +592,15 @@ const ColumnCard = ({
   openCardId,
   setOpenCardId
 }) => {
+  const boards = (0,react_redux__WEBPACK_IMPORTED_MODULE_8__.useSelector)(state => state.boards);
   const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_8__.useDispatch)();
   const boardId = parseInt(_ZUtils_helper__WEBPACK_IMPORTED_MODULE_2__.app_route.board_id);
+  const currentBoardMembers = boards?.data.find(item => parseInt(item.board_id) === boardId)?.board_assignee;
+  const handleAssigneeMemberToCard = member => {
+    console.log({
+      member
+    });
+  };
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Box, {
     cursor: "pointer",
     bg: "#ffffff",
@@ -610,7 +617,6 @@ const ColumnCard = ({
       borderBottom: "1px solid",
       borderColor: "gray.200",
       onClick: () => {
-        setIsOpen(!isOpen);
         setIsOpenModal(true);
       },
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.Text, {
@@ -723,7 +729,9 @@ const ColumnCard = ({
           })
         }), openCardId === cardId && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_SelectAndAddMembers__WEBPACK_IMPORTED_MODULE_6__["default"], {
           setIsOpen: setOpenCardId,
-          suffix: "column-card"
+          suffix: "column-card",
+          members: currentBoardMembers,
+          addAction: handleAssigneeMemberToCard
         })]
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.Text, {
         fontSize: "12px",
