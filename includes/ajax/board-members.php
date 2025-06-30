@@ -132,22 +132,27 @@ class BoardMembers extends AbstractAjaxHandler
 
         $users = get_users([
             'meta_key' => Helper::USER_BOARD_IDS_META_KEY,
-            'fields' => 'ID'
+            'fields' => 'all'
         ]);
 
-        $user_ids = [];
-        foreach ($users as $user_id) {
-            $board_ids = maybe_unserialize(get_user_meta($user_id, Helper::USER_BOARD_IDS_META_KEY, true));
+        $members  = [];
+        foreach ($users as $user) {
+            $board_ids = maybe_unserialize(get_user_meta($user->ID, Helper::USER_BOARD_IDS_META_KEY, true));
             if (is_array($board_ids) && in_array($board_id, $board_ids)) {
-            $user_ids[] = $user_id;
+            $members = [
+                'id'        => $user->ID,
+                'name'      => $user->display_name,
+                'email'     => $user->user_email,
+                'avatar'    => get_avatar_url($user->ID),
+            ];
             }
         }
 
-        if (empty($user_ids)) {
+        if (empty($members )) {
             wp_send_json_success([]);
         }
 
-        wp_send_json_success($user_ids);
+        wp_send_json_success($members );
     }
 
     public function remove_member($request)
