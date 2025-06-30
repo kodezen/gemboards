@@ -14,15 +14,20 @@ import {
 } from '@chakra-ui/react';
 import { useDispatch } from 'react-redux';
 import { getUser } from '@ZRedux/slices/userSlice/userSlice';
+import CustomSearchShow from './CustomSearchShow';
 
 const Topbar = ({ onMenuToggle, setToggleOpen, toggleOpen }) => {
     const [searchQuery, setSearchQuery] = useState('');
+    const [isOpen, setIsOpen] = useState(false);
+    const [loading, setLoading] = useState(false);
 
     const dispatch = useDispatch();
 
     useEffect(()=>{
         if(searchQuery){
-            dispatch(getUser({ email: searchQuery }))
+            setIsOpen(true);
+            setLoading(true);
+            dispatch(getUser({ email: searchQuery })).finally(() => setLoading(false));
         }
     },[searchQuery])
 
@@ -213,6 +218,8 @@ const Topbar = ({ onMenuToggle, setToggleOpen, toggleOpen }) => {
                     </HStack>
                 </Flex>
             </Container>
+
+            {isOpen && <CustomSearchShow setIsOpen={setIsOpen} loading={loading} />}
         </Box>
     );
 };
