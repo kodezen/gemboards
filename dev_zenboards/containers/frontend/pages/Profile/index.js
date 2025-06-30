@@ -14,6 +14,7 @@ import Tasks from './TasksMenu';
 import { sidebarMenus } from './helper';
 import Preferences from './PreferencesMenu';
 import Activities from './ActivitiesMenu';
+import AvatarGroupList from '@ZComponents/AvatarGroup';
 
 
 const Profile = () => {
@@ -28,7 +29,7 @@ const Profile = () => {
             case 'activities':
                 return <Activities />;
             default:
-                return <Tasks/>;
+                return <Tasks />;
         }
     };
 
@@ -39,10 +40,14 @@ const Profile = () => {
                     <Box maxWidth="100%" mx="auto" px={6} py={4}>
                         <Flex justifyContent="space-between" alignContent="center">
                             <HStack spacing={4}>
-                                <Avatar.Root>
-                                    <Avatar.Fallback name="Saiful Islam" />
-                                    <Avatar.Image src="https://i.ibb.co/Y7XN13WQ/Screenshot-2022-08-23-at-11-25-52-PM.png" />
-                                </Avatar.Root>
+                                <AvatarGroupList
+                                    avatars={
+                                        {
+                                            name: "Saiful Islam",
+                                            image: "https://i.ibb.co/Y7XN13WQ/Screenshot-2022-08-23-at-11-25-52-PM.png", 
+                                        }
+                                    }
+                                />
                                 <Box>
                                     <HStack spacing={2} mb={1}>
                                         <Text fontWeight="semibold" fontSize="md" color="gray.800">Saiful Islam</Text>
@@ -92,7 +97,7 @@ const Profile = () => {
                         </Box>
                     </Box>
                     <Box width="70%">
-                       {renderMenuSidebars(selectedMenu)}
+                        {renderMenuSidebars(selectedMenu)}
                     </Box>
                 </Flex>
             </Box>
