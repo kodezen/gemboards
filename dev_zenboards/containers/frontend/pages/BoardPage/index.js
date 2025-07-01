@@ -71,6 +71,7 @@ const BoardPage = () => {
             margin="0px auto auto auto"
             gap="40px"
             maxW="1072px"
+            p="16px"
         >
             <Formik
                 enableReinitialize={true}
@@ -202,6 +203,8 @@ const BoardPage = () => {
                                     onClick={() => {
                                         navigate(`/boards/${item.board_id}`)
                                     }}
+                                    memberCount={item.member_count}
+                                    members={item?.board_assignee ?? []}
                                 />
                             </GridItem>
                         ))}

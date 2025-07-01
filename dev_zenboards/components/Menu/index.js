@@ -1,5 +1,6 @@
 import { Button, Menu, Portal } from "@chakra-ui/react"
 import { ThreeDotIcon } from "../../../assets/StaticIcons"
+import { __ } from '@wordpress/i18n';
 
 const ZMenu = ({
     items = [],
@@ -36,7 +37,7 @@ const ZMenu = ({
                             {...item.styles}
                         >
                             {item.icon}
-                            {item.label}
+                            {__(item.label, 'zenboards')}
                         </Menu.Item>)}
                     </Menu.Content>
                 </Menu.Positioner>

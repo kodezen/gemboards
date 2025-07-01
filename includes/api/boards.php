@@ -2,6 +2,8 @@
 
 namespace ZenBoards\API;
 
+use ZenBoards\WpOrm\DB;
+
 if (! defined('ABSPATH')) {
     exit;
 }
@@ -117,27 +119,21 @@ class Boards extends WP_REST_Controller
 
     public function get_item($request)
     {
-        global $wpdb;
-
         $board_id = (int) $request->get_param('id');
-        $prefix   = $wpdb->prefix;
 
-        $boards_table    = $prefix . Helper::BOARDS_TABLE_NAME;
-        $columns_table   = $prefix . Helper::BOARD_COLUMN_TABLE_NAME;
-        $cards_table     = $prefix . Helper::BOARD_CARD_TABLE_NAME;
-        $assignees_table = $prefix . Helper::BOARD_CARD_ASSIGNEES_TABLE_NAME;
-
-        $board = $wpdb->get_row(
-            $wpdb->prepare("SELECT id, title FROM $boards_table WHERE id = %d", $board_id)
-        );
+        $board = (new DB(Helper::BOARDS_TABLE_NAME))
+            ->select(['id', 'title', 'board_type', 'slug'])
+            ->where('id', $board_id)
+            ->first();
 
         if (! $board) {
             return new \WP_Error('not_found', __('Board not found', 'zenboards'), ['status' => 404]);
         }
 
-        $columns = $wpdb->get_results(
-            $wpdb->prepare("SELECT id, title FROM $columns_table WHERE board_id = %d ORDER BY sort_order ASC", $board_id)
-        );
+        $columns = (new DB(Helper::BOARD_COLUMN_TABLE_NAME))
+            ->where('board_id', $board_id)
+            ->orderBy('sort_order', 'ASC')
+            ->get();
 
         $response = [
             'board_id'    => (int) $board->id,
@@ -148,9 +144,10 @@ class Boards extends WP_REST_Controller
         ];
 
         foreach ($columns as $column) {
-            $cards = $wpdb->get_results(
-                $wpdb->prepare("SELECT * FROM $cards_table WHERE column_id = %d ORDER BY sort_order ASC", $column->id)
-            );
+            $cards = (new DB(Helper::BOARD_CARD_TABLE_NAME))
+                ->where('column_id', $column->id)
+                ->orderBy('sort_order', 'ASC')
+                ->get();
 
             $card_data = [];
 
@@ -167,18 +164,18 @@ class Boards extends WP_REST_Controller
                 $end_date         = get_post_meta($task_id, 'end_date', true);
                 $time             = get_post_meta($task_id, 'time', true);
 
-                $assignees = $wpdb->get_results(
-                    $wpdb->prepare("SELECT user_id FROM $assignees_table WHERE card_id = %d", $card->id)
-                );
+                $user_ids = (new DB(Helper::BOARD_CARD_ASSIGNEES_TABLE_NAME))
+                    ->where('card_id', $card->id)
+                    ->get()
+                    ->pluck('user_id');
 
-                $assignee_list = array_map(function ($assignee) {
-                    $user_id = (int) $assignee->user_id;
+                $assignee_list = array_map(function ($user_id) {
                     return [
-                        'id'     => $user_id,
+                        'id'     => (int) $user_id,
                         'name'   => get_the_author_meta('display_name', $user_id),
                         'avatar' => get_avatar_url($user_id, ['size' => 96]),
                     ];
-                }, $assignees);
+                }, $user_ids);
 
                 $comments = get_comments(['post_id' => $task_id, 'status' => 'approve']);
                 $comment_data = array_map(function ($comment) {
@@ -191,10 +188,8 @@ class Boards extends WP_REST_Controller
                     ];
                 }, $comments);
 
-                // You can replace this with your real activity fetching logic
-                $activity_data = []; // Example: from custom DB or meta
+                $activity_data = [];
 
-                // Attachments placeholder
                 $attachments = [
                     'images' => [],
                     'files' => [],
@@ -202,35 +197,34 @@ class Boards extends WP_REST_Controller
                 ];
 
                 $card_data[] = [
-                    'id'         => (int) $card->id,
-                    'column_id'  => (int) $column->id,
-                    'board_id'   => (int) $board_id,
-                    'task_id'    => $task_id,
-                    'title'      => __($task_title, 'zenboards'),
+                    'id'          => (int) $card->id,
+                    'column_id'   => (int) $column->id,
+                    'board_id'    => (int) $board_id,
+                    'task_id'     => $task_id,
+                    'title'       => __($task_title, 'zenboards'),
                     'description' => $task_description,
-                    'sort_order' => (int) $card->sort_order,
-                    'date_time'  => [
+                    'sort_order'  => (int) $card->sort_order,
+                    'date_time'   => [
                         'startDate' => $start_date,
                         'endDate'   => $end_date,
                         'time'      => $time,
                     ],
-                    'assignee'   => $assignee_list,
-                    'comments'   => $comment_data,
-                    'activity'   => $activity_data,
+                    'assignee'    => $assignee_list,
+                    'comments'    => $comment_data,
+                    'activity'    => $activity_data,
                     'attachments' => $attachments,
                 ];
             }
 
             $response['columns'][] = [
-                'id'    => (int) $column->id,
+                'id'       => (int) $column->id,
                 'board_id' => (int) $board_id,
-                'title' => __($column->title, 'zenboards'),
-                'cards' => $card_data,
+                'title'    => __($column->title, 'zenboards'),
+                'cards'    => $card_data,
             ];
-
         }
 
-        $schema = $this->get_item_schema();
+        $schema   = $this->get_item_schema();
         $response = $this->cast_with_schema($response, $schema);
 
         return rest_ensure_response($response);

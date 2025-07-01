@@ -1,6 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { Box, Button, Field, Input, Text } from '@chakra-ui/react';
+import {
+  Box, Button, Flex, Field, Input, Text, IconButton,
+  Menu,
+  MenuButton,
+  MenuList,
+  MenuItem,
+} from '@chakra-ui/react';
 import { DndContext, DragOverlay, PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
 import { horizontalListSortingStrategy, SortableContext } from '@dnd-kit/sortable';
 import ColumnCard from '@ZComponents/Card/ColumnCard';
@@ -13,10 +19,11 @@ import Loader from '@ZComponents/Loader';
 import './styles.scss';
 import { createColumn, updateColumn } from '@ZRedux/slices/BoardSlice/columns/columns';
 import { Formik } from 'formik';
-import { getBoardInitialValue } from './helper';
+import { getBoardInitialValue, getUpdatedValues } from './helper';
 import { createCard, updateCard } from '@ZRedux/slices/BoardSlice/cards/cards';
 import { generateSlug } from '@ZUtils/helper';
 import TaskDrawer from './TaskDrawer/TaskDrawer';
+import { getMemberListOfBoard } from '@ZRedux/slices/BoardSlice/boardMember/boardMember';
 
 const TaskPage = () => {
   const boards = useSelector((state) => state.boards);
@@ -25,6 +32,7 @@ const TaskPage = () => {
   const [openColumnInput, setOpenColumnInput] = useState(false);
   const [isOpenTaskDrawer, setIsOpenTaskDrawer] = useState(false);
   const [currentColumnId, setCurrentColumnId] = useState(null);
+  const [openCardId, setOpenCardId] = useState(null);
 
   const dispatch = useDispatch();
   // const boardId = parseInt(app_route.board_id);
@@ -33,11 +41,14 @@ const TaskPage = () => {
   const matchedBoard = boards?.data.find((item) => parseInt(item.board_id) === parseInt(urlBoardId));
   const [columns, setColumns] = useState(matchedBoard?.columns ?? []);
 
+
   useEffect(() => {
     setIsLoading(true);
     dispatch(getBoard(urlBoardId)).then(({ payload }) => {
       setColumns(payload.columns);
-      setIsLoading(false);
+      dispatch(getMemberListOfBoard(urlBoardId)).then(() => {
+        setIsLoading(false);
+      });
     });
   }, [urlBoardId]);
 
@@ -110,6 +121,7 @@ const TaskPage = () => {
       let sourceCardIndex, destinationCardIndex;
 
       columns.forEach((column, colIndex) => {
+
         // Look for the source column and card index
         const cardIndex = column.cards.findIndex((c) => `${c.id}` === activeCardId);
         if (cardIndex !== -1) {
@@ -165,42 +177,36 @@ const TaskPage = () => {
     setColumns(matchedBoard?.columns ?? []);
   }, [matchedBoard?.columns]);
 
-  const onSubmit = (values, { resetForm, setSubmitting }) => {
+  const onSubmit = (values, { resetForm, setSubmitting, setValues }) => {
 
     if (values.task_id) {
-      let taskFromValues, taskFromRedux;
+      let taskFromValues;
       for (const column of values.columns) {
         const foundCard = column.cards.find(card => card.task_id === values.task_id);
+        console.log({ foundCard });
         if (foundCard) {
           taskFromValues = foundCard;
           break;
         }
       }
 
-      for (const column of columns) {
-        const foundCard = column.cards.find(card => card.task_id === values.task_id);
-        if (foundCard) {
-          taskFromRedux = foundCard;
-          break;
-        }
+      //@todo: update the payload
+      const updatedTask = {
+        card_data: {
+          board_id: taskFromValues.board_id,
+          column_id: taskFromValues.column_id,
+          due_date: taskFromValues?.due_date ?? "",
+          sort_order: taskFromValues?.sort_order ?? 0,
+          sprint_id: taskFromValues?.sprint_id ?? 0,
+          archived: taskFromValues?.archived ?? false,
+        },
+        id: taskFromValues.task_id,
+        title: taskFromValues.title,
+        content: taskFromValues.description,
+        excerpt: "",
       }
 
-      // Compare and get updated fields
-      const updatedTask = {};
-      if (taskFromValues && taskFromRedux) {
-        for (const key in taskFromValues) {
-          const valueFromValues = taskFromValues[key];
-          const valueFromRedux = taskFromRedux[key];
-
-          // Handle object/array comparison deeply if needed
-          const isEqual = JSON.stringify(valueFromValues) === JSON.stringify(valueFromRedux);
-          if (!isEqual) {
-            updatedTask[key] = valueFromValues;
-          }
-        }
-      }
-
-      dispatch(updateCard({ ...updatedTask, post_ID: values.task_id })).finally(() => {
+      dispatch(updateCard({ ...updatedTask, id: values.task_id })).finally(() => {
         setSubmitting(false);
       })
       return;
@@ -219,10 +225,10 @@ const TaskPage = () => {
         sort_order: 11,
         due_date: '10th Dec 2025'
       }
-      dispatch(createCard(cardData)).finally(() => {
-        setSubmitting(false);
-        resetForm();
-      })
+      dispatch(createCard(cardData))
+        .finally(() => {
+          setSubmitting(false);
+        })
       return;
     }
 
@@ -241,21 +247,24 @@ const TaskPage = () => {
       return;
     }
 
-    const newColumnData = {
-      id: `temp-${Date.now()}`,
-      board_id: values.board_id,
-      column_title: values.column_title,
-      column_slug: values.column_slug,
-      sort_order: 10
-    }
+    if (values.column_title) {
+      const newColumnData = {
+        id: `temp-${Date.now()}`,
+        board_id: values.board_id,
+        column_title: values.column_title,
+        column_slug: values.column_slug,
+        sort_order: 10
+      }
 
-    dispatch(createColumn(newColumnData)).then(({ payload }) => {
-      setColumns([...columns, payload]);
-    }).finally(() => {
-      setOpenColumnInput(false);
-      setSubmitting(false);
-      resetForm();
-    });
+      dispatch(createColumn(newColumnData)).then(({ payload }) => {
+        setColumns([...columns, {...payload.res, cards: []}]);
+      }).finally(() => {
+        setOpenColumnInput(false);
+        setSubmitting(false);
+        resetForm();
+      });
+      return;
+    }
 
   }
 
@@ -296,6 +305,8 @@ const TaskPage = () => {
                           column={column}
                           setColumns={setColumns}
                           columns={columns}
+                          openCardId={openCardId}
+                          setOpenCardId={setOpenCardId}
                         />
                       ))}
                     </SortableContext>
@@ -328,45 +339,47 @@ const TaskPage = () => {
                     width="200px"
                     onClick={() => setOpenColumnInput(true)}
                   >
-                    <Box
-                      cursor="pointer"
-                      display="flex"
-                      gap="8px"
-                      alignItems="center"
-                      justifyContent="center"
-                      bg="#F6F7F8"
-                      borderRadius="4px"
-                      border="1px solid"
-                      borderColor="gray.200"
-                      p="2px"
-                      width="100%"
-                    >
-                      <Box
-                        as="svg"
-                        viewBox="0 0 24 24"
-                        boxSize="32px"
-                        fill="currentColor"
-                        xmlns="http://www.w3.org/2000/svg"
-                        color="var(--zenboards-text-color)"
-                      >
-                        <path d="M6 12H18" stroke="#13191B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                        <path d="M12 18V6" stroke="#13191B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                      </Box>
-                      <Text
-                        fontSize="14px"
-                        fontWeight="600"
-                        color="var(--zenboards-text-color)"
-                      >
-                        {__('Add Another State', 'zenboards')}
-                      </Text>
-                    </Box>
+
+                    {
+                      !openColumnInput && (
+                        <Box
+                          cursor="pointer"
+                          display="flex"
+                          gap="8px"
+                          alignItems="center"
+                          justifyContent="center"
+                          bg="#F6F7F8"
+                          borderRadius="4px"
+                          border="1px solid"
+                          borderColor="gray.200"
+                          p="2px"
+                          width="100%"
+                        >
+                          <Box
+                            as="svg"
+                            viewBox="0 0 24 24"
+                            boxSize="32px"
+                            fill="currentColor"
+                            xmlns="http://www.w3.org/2000/svg"
+                            color="var(--zenboards-text-color)"
+                          >
+                            <path d="M6 12H18" stroke="#13191B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M12 18V6" stroke="#13191B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                          </Box>
+                          <Text
+                            fontSize="14px"
+                            fontWeight="600"
+                            color="var(--zenboards-text-color)"
+                          >
+                            {__('Add Another List', 'zenboards')}
+                          </Text>
+                        </Box>
+                      )
+                    }
                     {openColumnInput && (
-                      <Field.Root
-                        bg="white"
-                      >
-                        <Field.Label>Name</Field.Label>
+                      <Box bg="#F6F7F8" p="3" borderRadius="md" w="200px">
                         <Input
-                          placeholder="To Do"
+                          placeholder="Enter list Name"
                           name="card_title"
                           bg="#FFF"
                           isRequired
@@ -374,16 +387,37 @@ const TaskPage = () => {
                             setFieldValue('column_title', e.target.value);
                             setFieldValue('column_slug', generateSlug(e.target.value));
                           }}
-                          onBlur={handleSubmit}
                           onKeyDown={(e) => {
                             if (e.key === 'Enter') {
                               handleSubmit();
                             }
                           }}
+                          mb="2"
+                          color="black"
+                          borderColor="gray.600"
+                          _placeholder={{ color: "gray.400" }}
+                          _focus={{ borderColor: "blue.400" }}
                         />
-                      </Field.Root>
+                        <Flex gap="2" align="center">
+                          <Button variant="solid" size="xs" bg="var(--zenboards-primary-color)" color="#FFF" onClick={handleSubmit}>
+                            {__('Add List', 'zenboards')}
+                          </Button>
+                          <Button
+                            variant="solid"
+                            size="xs"
+                            bg="var(--zenboards-text-color)"
+                            color="#FFF"
+                            onClick={(e) => { e.stopPropagation(); setOpenColumnInput(false); }}
+                            aria-label="Close"
+                          >
+                            {__('Cancel', 'zenboards')}
+                          </Button>
+
+                        </Flex>
+                      </Box>
                     )}
                   </Box>
+
 
                   {/* Need to remove after completing the top bar */}
                   <Button
@@ -395,7 +429,7 @@ const TaskPage = () => {
                   </Button>
 
                 </Box>
-                
+
                 {/* Task Drawer */}
                 <TaskDrawer
                   open={isOpenTaskDrawer}

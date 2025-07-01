@@ -8,11 +8,11 @@ const Layout = ({children}) => {
     return (
         <>
             <Topbar setToggleOpen={setToggleOpen} toggleOpen={toggleOpen}/>
-            <Flex height="100vh" overflow="hidden">
-                <Box width={toggleOpen ? '64' : '14'} borderRight="1px solid #E2E8F0" bg="white">
+            <Flex height="calc(100vh - 66px)" overflow="hidden">
+                <Box width={toggleOpen ? '64' : '14'} borderRight="1px solid gray.300" borderRadius="4px"  bg="white">
                     <ZbSidebar toggleOpen={toggleOpen}/>
                 </Box>
-                <Box flex="1" p={6} bg="gray.50" overflowX="auto">
+                <Box flex="1" bg="gray.50" overflowX="auto">
                     {children}
                 </Box>
             </Flex>

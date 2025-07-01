@@ -35,7 +35,54 @@ class BoardMembers extends AbstractAjaxHandler
                     'user_id' => 'integer',
                 ]
             ],
+             'get_user' => [ //@TODO: Remove this after implementing API to get all users
+                'callback'    => [$this, 'get_user'],
+                'capability'  => 'manage_options',
+                'fields'      => [
+                    'email' => 'string',
+                ],
+            ],
         ];
+    }
+
+    public function get_user($request) //@TODO: Remove this after implementing API to get all users
+    {
+        $email = $request['email'];
+        
+        if (!$email) {
+            wp_send_json_error("Email is required", 400);
+        }
+
+        $args = [
+            'role__not_in' => ['Administrator'],
+            'number'       => -1,
+        ];
+
+        $users = get_users($args);
+
+        $matched_user = null;
+
+        foreach ($users as $user) {
+            if (strtolower($user->user_email) === strtolower($email)) {
+                $matched_user = $user;
+                break;
+            }
+        }
+
+        if (!$matched_user) {
+            wp_send_json_error("User not found", 404);
+        }
+
+        $user_data = [
+            'ID'       => $matched_user->ID,
+            'username' => $matched_user->user_login,
+            'email'    => $matched_user->user_email,
+            'name'     => $matched_user->display_name,
+            'role'     => $matched_user->roles,
+            'avatar'   => get_avatar_url($matched_user->ID),
+        ];
+
+        wp_send_json_success($user_data);
     }
 
     public function add_member($request)
@@ -64,10 +111,16 @@ class BoardMembers extends AbstractAjaxHandler
         $board_ids[] = $board_id;
         update_user_meta($user_id, Helper::USER_BOARD_IDS_META_KEY, $board_ids);
 
-        wp_send_json_success([
-            'message' => 'Member added successfully.',
-            'status' => 200
-        ]);
+        $user = get_userdata($user_id);
+       
+        $member = [
+            'id'         => $user->ID,
+            'name'       => $user->display_name,
+            'email'      => $user->user_email,
+            'avatar'     => get_avatar_url($user->ID),
+        ];
+
+        wp_send_json_success($member);
     }
 
     public function get_board_members($request)
@@ -83,28 +136,33 @@ class BoardMembers extends AbstractAjaxHandler
 
         $users = get_users([
             'meta_key' => Helper::USER_BOARD_IDS_META_KEY,
-            'fields' => 'ID'
+            'fields' => 'all'
         ]);
 
-        $user_ids = [];
-        foreach ($users as $user_id) {
-            $board_ids = maybe_unserialize(get_user_meta($user_id, Helper::USER_BOARD_IDS_META_KEY, true));
+        $members = [];
+        foreach ($users as $user) {
+            $board_ids = maybe_unserialize(get_user_meta($user->ID, Helper::USER_BOARD_IDS_META_KEY, true));
             if (is_array($board_ids) && in_array($board_id, $board_ids)) {
-            $user_ids[] = $user_id;
+            $members[] = [
+                'id'        => $user->ID,
+                'name'      => $user->display_name,
+                'email'     => $user->user_email,
+                'avatar'    => get_avatar_url($user->ID),
+            ];
             }
         }
 
-        if (empty($user_ids)) {
+        if (empty($members )) {
             wp_send_json_success([]);
         }
 
-        wp_send_json_success($user_ids);
+        wp_send_json_success($members );
     }
 
     public function remove_member($request)
     {
-        $board_id = $request['board_id'] ?? 0;
-        $user_id = $request['user_id'] ?? 0;
+        $board_id = (int) $request['board_id'] ?? 0;
+        $user_id = (int) $request['user_id'] ?? 0;
 
         if (empty($board_id) || empty($user_id)) {
             wp_send_json_error([
@@ -127,7 +185,8 @@ class BoardMembers extends AbstractAjaxHandler
 
         wp_send_json_success([
             'message' => 'Member removed successfully.',
-            'status' => 200
+            'status' => 200,
+            'user_id' => $user_id
         ]);
     }
 }

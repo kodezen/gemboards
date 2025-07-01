@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { __ } from '@wordpress/i18n';
 import {
     Box,
     Flex,
@@ -9,14 +10,30 @@ import {
     Container,
     Image,
     Portal
-
-
 } from '@chakra-ui/react';
-import { useNavigate } from 'react-router-dom';
+import { useDispatch } from 'react-redux';
+import { getUser } from '@ZRedux/slices/userSlice/userSlice';
+import CustomSearchShow from './CustomSearchShow';
+import { useLocation, useNavigate } from 'react-router-dom';
 
 const Topbar = ({ onMenuToggle, setToggleOpen, toggleOpen }) => {
     const [searchQuery, setSearchQuery] = useState('');
+    const [isOpen, setIsOpen] = useState(false);
+    const [loading, setLoading] = useState(false);
+
+    const dispatch = useDispatch();
     const navigate = useNavigate();
+    const location = useLocation();
+
+    const shouldShowSearchable = /^\/boards\/\S+$/.test(location.pathname);
+;
+    useEffect(()=>{
+        if(searchQuery && shouldShowSearchable){
+            setIsOpen(true);
+            setLoading(true);
+            dispatch(getUser({ email: searchQuery })).finally(() => setLoading(false));
+        }
+    },[searchQuery])
 
     return (
         <Box bg={'white'} borderBottom={'1px solid #e1dede'} position="sticky" top="0" zIndex="50"  >
@@ -208,6 +225,8 @@ const Topbar = ({ onMenuToggle, setToggleOpen, toggleOpen }) => {
                     </HStack>
                 </Flex>
             </Container>
+
+            {isOpen && shouldShowSearchable && <CustomSearchShow setIsOpen={setIsOpen} loading={loading} />}
         </Box>
     );
 };

@@ -224,3 +224,26 @@ export const getColumnData = (data) => {
 		sort_order: data.sort_order,
 	};
 }
+
+export function formatDateForTaskDetails(date) {
+  if (!date) return '';
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0'); // Months are 0-based
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
+export function formatTimeAMPM(date) {
+  if (!date) return '';
+
+  let hours = date.getHours();
+  let minutes = date.getMinutes();
+
+  const ampm = hours >= 12 ? 'PM' : 'AM';
+
+  hours = hours % 12;
+  hours = hours === 0 ? 12 : hours; // 0 should be 12
+  minutes = String(minutes).padStart(2, '0');
+
+  return `${hours}:${minutes} ${ampm}`;
+}
