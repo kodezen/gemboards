@@ -57,6 +57,21 @@ class Card extends AbstractAjaxHandler
                     'card_id' => 'integer',
                 ]
             ],
+            'assign_card_users' => [
+                'callback' => [$this, 'assign_card_users'],
+                'capability' => 'manage_options',
+                'fields' => [
+                    'card_id' => 'integer',
+                    'user_ids' => 'array',
+                ]
+            ],
+            'get_card_assignees' => [
+                'callback' => [$this, 'get_card_assignees'],
+                'capability' => 'manage_options',
+                'fields' => [
+                    'card_id' => 'integer',
+                ]
+            ],
             'delete_card' => [
                 'callback' => [$this, 'delete_card'],
                 'capability' => 'manage_options',
@@ -204,7 +219,7 @@ class Card extends AbstractAjaxHandler
             wp_send_json_error([
                 'message' => 'Failed to retrieve card: ' . $e->getMessage()
             ]);
-            }
+        }
     }
 
     public function archive_card($request)
@@ -233,6 +248,51 @@ class Card extends AbstractAjaxHandler
             wp_send_json_error([
                 'message' => 'Failed to archive card: ' . $e->getMessage()
             ]);
+        }
+    }
+
+    public function assign_card_users($request)
+    {
+        $card_id = $request['card_id'] ?? 0;
+        $user_ids = $request['user_ids'] ?? [];
+
+        if (empty($card_id) || !is_array($user_ids)) {
+            wp_send_json_error(['message' => 'Card ID and user_ids array are required.']);
+        }
+
+        $assignees = new DB(Helper::BOARD_CARD_ASSIGNEES_TABLE_NAME);
+
+        try {
+            $assignees->where('card_id', $card_id)->delete();
+
+            foreach ($user_ids as $user_id) {
+                $assignees->insert([
+                    'card_id' => $card_id,
+                    'user_id' => $user_id,
+                ]);
+            }
+
+            wp_send_json_success(['message' => 'Assignees updated successfully.']);
+        } catch (\Exception $e) {
+            wp_send_json_error(['message' => 'Failed to assign users: ' . $e->getMessage()]);
+        }
+    }
+
+    public function get_card_assignees($request)
+    {
+        $card_id = $request['card_id'] ?? 0;
+
+        if (empty($card_id)) {
+            wp_send_json_error(['message' => 'Card ID is required.']);
+        }
+
+        $assignees = new DB(Helper::BOARD_CARD_ASSIGNEES_TABLE_NAME);
+
+        try {
+            $users = $assignees->where('card_id', $card_id)->pluck('user_id');
+            wp_send_json_success(['user_ids' => $users]);
+        } catch (\Exception $e) {
+            wp_send_json_error(['message' => 'Failed to fetch assignees: ' . $e->getMessage()]);
         }
     }
 
