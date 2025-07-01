@@ -21,7 +21,7 @@ const BoardDrawer = ({
                     <Button
                         variant="outline"
                         onClick={() => setOpenDrawer(false)}>
-                        Cancel
+                        {__("Cancel", "zenboards")}
                     </Button>
                     <Button
                         bg="var(--zenboards-primary-color)"
@@ -30,7 +30,7 @@ const BoardDrawer = ({
                         disabled={isSubmitting}
                         variant={isSubmitting ? 'disabled' : 'solid'}
                     >
-                        Add Board
+                        {__("Add Board", "zenboards")}
                     </Button>
                 </>
             }

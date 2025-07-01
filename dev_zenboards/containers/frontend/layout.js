@@ -8,7 +8,7 @@ const Layout = ({children}) => {
     return (
         <>
             <Topbar setToggleOpen={setToggleOpen} toggleOpen={toggleOpen}/>
-            <Flex height="100vh" overflow="hidden">
+            <Flex height="calc(100vh - 66px)" overflow="hidden">
                 <Box width={toggleOpen ? '64' : '14'} borderRight="1px solid gray.300" borderRadius="4px"  bg="white">
                     <ZbSidebar toggleOpen={toggleOpen}/>
                 </Box>

@@ -4,6 +4,7 @@ import {
   Text,
   IconButton,
 } from "@chakra-ui/react"
+import { __ } from '@wordpress/i18n';
 import { useState } from "react"
 import { useLocation, useNavigate } from "react-router-dom"
 import { useSelector } from "react-redux"
@@ -45,8 +46,8 @@ const PlusIcon =
 const mainItems = [
   { title: "Dashboard", icon: Grid3x3Icon, url: "/", },
   { title: "Boards", icon: BarChart3Icon, url: "/boards", },
-  { title: "Report", icon: ClockIcon, url: "/reports" },
-  { title: "Settings", icon: SettingsIcon, url: "/settings" },
+  // { title: "Report", icon: ClockIcon, url: "/reports" },
+  // { title: "Settings", icon: SettingsIcon, url: "/settings" },
 ]
 
 const ZbSidebar = ({ toggleOpen }) => {
@@ -120,7 +121,7 @@ const ZbSidebar = ({ toggleOpen }) => {
                   >
                     {item.icon && <item.icon />}
                     <Text fontSize={item.isActive ? "md" : "sm"} color={item.isActive ? "blue.600" : "gray.600"}>
-                      {item.title}
+                      {__(item.title, "zenboards")}
                     </Text>
 
                   </Flex>
@@ -158,7 +159,7 @@ const ZbSidebar = ({ toggleOpen }) => {
                     <Flex align="center" gap={3}>
                       {item.icon && <item.icon />}
                       <Text fontSize="sm" color="gray.600">
-                        {item.title}
+                        {__(item.title, "zenboards")}
                       </Text>
                     </Flex>
                     {item.hasSubmenu &&
@@ -184,7 +185,7 @@ const ZbSidebar = ({ toggleOpen }) => {
                       borderRadius="lg"
                       _hover={{ bg: "gray.50" }}
                     >
-                      {subItem.title}
+                      {__(subItem.title, "zenboards")}
                     </Box>
                   ))}
                 </>
@@ -196,7 +197,7 @@ const ZbSidebar = ({ toggleOpen }) => {
         <>
           <Box py="12px">
             <Text fontSize="12px" my={'6px'} fontWeight="medium" color="gray.600" textAlign="center">
-              MAIN
+              {__("MAIN", "zenboards")}
             </Text>
             <Box as="ul" align="stretch" spacing="4px" px="8px" mb="16px">
               {mainItems.map((item) => {

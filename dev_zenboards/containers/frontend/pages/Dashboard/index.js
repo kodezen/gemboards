@@ -49,6 +49,7 @@ const Dashboard = () => {
     const [openDrawer, setOpenDrawer] = useState(false);
     const [dataFetchingStatus, setDataFetchingStatus] = useState(false);
     const [id, setId] = useState(null);
+    const [isOpenCardId, setIsOpenCardId] = useState(null);
 
     const dispatch = useDispatch();
     const navigate = useNavigate();
@@ -228,6 +229,10 @@ const Dashboard = () => {
                                     onClick={() => {
                                         navigate(`/boards/${item.board_id}`)
                                     }}
+                                    members={item.board_assignee}
+                                    memberCount={item.member_count}
+                                    isOpen={isOpenCardId}
+                                    setIsOpen={setIsOpenCardId}
                                 />
                             </GridItem>
                         ))}

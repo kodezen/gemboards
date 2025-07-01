@@ -5,8 +5,9 @@ import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import ColumnCard from '@ZComponents/Card/ColumnCard';
 import TaskModal from '@ZContainers/frontend/pages/TaskPage/TaskDetails/TaskModal';
+import { useDndMonitor } from '@dnd-kit/core';
 
-const SortableCard = ({ card, columnId, cardIndex, columnIndex }) => {
+const SortableCard = ({ card, columnId, cardIndex, columnIndex, openCardId, setOpenCardId }) => {
   const {
     attributes,
     listeners,
@@ -17,6 +18,13 @@ const SortableCard = ({ card, columnId, cardIndex, columnIndex }) => {
   } = useSortable({ id: `card-${card.id}` });
 
   const [isOpenModal, setIsOpenModal] = useState(false);
+  const [isSorting, setIsSorting] = useState(false);
+
+  useDndMonitor({
+    onDragStart: () => setIsSorting(true),
+    onDragEnd: () => setIsSorting(false),
+    onDragCancel: () => setIsSorting(false),
+  })
 
   return (
     <Box
@@ -39,6 +47,9 @@ const SortableCard = ({ card, columnId, cardIndex, columnIndex }) => {
         columnId={columnId}
         cardId={card.id}
         setIsOpenModal={setIsOpenModal}
+        openCardId={openCardId}
+        setOpenCardId={setOpenCardId}
+        disableAssigneeEdit={isSorting}
       />
       <TaskModal
         cardIndex={cardIndex}

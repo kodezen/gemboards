@@ -22,19 +22,19 @@ export const initialColumnData = () => {
     return [
         {   
             id: `temp-${Date.now()}`,
-            column_title: 'To Do',
+            column_title: __('To Do', 'zenboards'),
             column_slug: 'to-do',
             sort_order: [],
         },
         {
             id: `temp-${Date.now()}`,
-            column_title: 'In Progress',
+            column_title: __('In Progress', 'zenboards'),
             column_slug: 'in-progress',
             sort_order: [],
         },
         {   
             id: `temp-${Date.now()}`,
-            column_title: 'Done',
+            column_title: __('Done', 'zenboards'),
             column_slug: 'done',
             sort_order: [],
         },
@@ -42,10 +42,11 @@ export const initialColumnData = () => {
 }
 
 export const activeOptions = [
-    { label: "Active", value: "Active" },
-    { label: "Inactive", value: "inactive" },
+    { label: __("Active", "zenboards"), value: "Active" },
+    { label: __("Inactive", "zenboards"), value: "inactive" },
 ];
 export const ascendingOptions = [
-    { label: "Ascending", value: "Ascending" },
-    { label: "Deascending", value: "deascending" },
+    { label: __("Ascending", "zenboards"), value: "Ascending" },
+    { label: __("Deascending", "zenboards"), value: "deascending" },
 ];
+

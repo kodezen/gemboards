@@ -19,10 +19,11 @@ import Loader from '@ZComponents/Loader';
 import './styles.scss';
 import { createColumn, updateColumn } from '@ZRedux/slices/BoardSlice/columns/columns';
 import { Formik } from 'formik';
-import { getBoardInitialValue } from './helper';
+import { getBoardInitialValue, getUpdatedValues } from './helper';
 import { createCard, updateCard } from '@ZRedux/slices/BoardSlice/cards/cards';
 import { generateSlug } from '@ZUtils/helper';
 import TaskDrawer from './TaskDrawer/TaskDrawer';
+import { getMemberListOfBoard } from '@ZRedux/slices/BoardSlice/boardMember/boardMember';
 
 const TaskPage = () => {
   const boards = useSelector((state) => state.boards);
@@ -31,6 +32,7 @@ const TaskPage = () => {
   const [openColumnInput, setOpenColumnInput] = useState(false);
   const [isOpenTaskDrawer, setIsOpenTaskDrawer] = useState(false);
   const [currentColumnId, setCurrentColumnId] = useState(null);
+  const [openCardId, setOpenCardId] = useState(null);
 
   const dispatch = useDispatch();
   // const boardId = parseInt(app_route.board_id);
@@ -39,11 +41,14 @@ const TaskPage = () => {
   const matchedBoard = boards?.data.find((item) => parseInt(item.board_id) === parseInt(urlBoardId));
   const [columns, setColumns] = useState(matchedBoard?.columns ?? []);
 
+
   useEffect(() => {
     setIsLoading(true);
     dispatch(getBoard(urlBoardId)).then(({ payload }) => {
       setColumns(payload.columns);
-      setIsLoading(false);
+      dispatch(getMemberListOfBoard(urlBoardId)).then(() => {
+        setIsLoading(false);
+      });
     });
   }, [urlBoardId]);
 
@@ -116,6 +121,7 @@ const TaskPage = () => {
       let sourceCardIndex, destinationCardIndex;
 
       columns.forEach((column, colIndex) => {
+
         // Look for the source column and card index
         const cardIndex = column.cards.findIndex((c) => `${c.id}` === activeCardId);
         if (cardIndex !== -1) {
@@ -171,42 +177,36 @@ const TaskPage = () => {
     setColumns(matchedBoard?.columns ?? []);
   }, [matchedBoard?.columns]);
 
-  const onSubmit = (values, { resetForm, setSubmitting }) => {
+  const onSubmit = (values, { resetForm, setSubmitting, setValues }) => {
 
     if (values.task_id) {
-      let taskFromValues, taskFromRedux;
+      let taskFromValues;
       for (const column of values.columns) {
         const foundCard = column.cards.find(card => card.task_id === values.task_id);
+        console.log({ foundCard });
         if (foundCard) {
           taskFromValues = foundCard;
           break;
         }
       }
 
-      for (const column of columns) {
-        const foundCard = column.cards.find(card => card.task_id === values.task_id);
-        if (foundCard) {
-          taskFromRedux = foundCard;
-          break;
-        }
+      //@todo: update the payload
+      const updatedTask = {
+        card_data: {
+          board_id: taskFromValues.board_id,
+          column_id: taskFromValues.column_id,
+          due_date: taskFromValues?.due_date ?? "",
+          sort_order: taskFromValues?.sort_order ?? 0,
+          sprint_id: taskFromValues?.sprint_id ?? 0,
+          archived: taskFromValues?.archived ?? false,
+        },
+        id: taskFromValues.task_id,
+        title: taskFromValues.title,
+        content: taskFromValues.description,
+        excerpt: "",
       }
 
-      // Compare and get updated fields
-      const updatedTask = {};
-      if (taskFromValues && taskFromRedux) {
-        for (const key in taskFromValues) {
-          const valueFromValues = taskFromValues[key];
-          const valueFromRedux = taskFromRedux[key];
-
-          // Handle object/array comparison deeply if needed
-          const isEqual = JSON.stringify(valueFromValues) === JSON.stringify(valueFromRedux);
-          if (!isEqual) {
-            updatedTask[key] = valueFromValues;
-          }
-        }
-      }
-
-      dispatch(updateCard({ ...updatedTask, post_ID: values.task_id })).finally(() => {
+      dispatch(updateCard({ ...updatedTask, id: values.task_id })).finally(() => {
         setSubmitting(false);
       })
       return;
@@ -225,10 +225,10 @@ const TaskPage = () => {
         sort_order: 11,
         due_date: '10th Dec 2025'
       }
-      dispatch(createCard(cardData)).finally(() => {
-        setSubmitting(false);
-        resetForm();
-      })
+      dispatch(createCard(cardData))
+        .finally(() => {
+          setSubmitting(false);
+        })
       return;
     }
 
@@ -247,24 +247,27 @@ const TaskPage = () => {
       return;
     }
 
-    const newColumnData = {
-      id: `temp-${Date.now()}`,
-      board_id: values.board_id,
-      column_title: values.column_title,
-      column_slug: values.column_slug,
-      sort_order: 10
+    if (values.column_title) {
+      const newColumnData = {
+        id: `temp-${Date.now()}`,
+        board_id: values.board_id,
+        column_title: values.column_title,
+        column_slug: values.column_slug,
+        sort_order: 10
+      }
+
+      dispatch(createColumn(newColumnData)).then(({ payload }) => {
+        setColumns([...columns, {...payload.res, cards: []}]);
+      }).finally(() => {
+        setOpenColumnInput(false);
+        setSubmitting(false);
+        resetForm();
+      });
+      return;
     }
 
-    dispatch(createColumn(newColumnData)).then(({ payload }) => {
-      setColumns([...columns, payload]);
-    }).finally(() => {
-      setOpenColumnInput(false);
-      setSubmitting(false);
-      resetForm();
-    });
-
   }
-  console.log('columns', openColumnInput);
+
   return (
     <>
       {isLoading ? <Loader /> : (
@@ -302,6 +305,8 @@ const TaskPage = () => {
                           column={column}
                           setColumns={setColumns}
                           columns={columns}
+                          openCardId={openCardId}
+                          setOpenCardId={setOpenCardId}
                         />
                       ))}
                     </SortableContext>
@@ -395,17 +400,17 @@ const TaskPage = () => {
                         />
                         <Flex gap="2" align="center">
                           <Button variant="solid" size="xs" bg="var(--zenboards-primary-color)" color="#FFF" onClick={handleSubmit}>
-                            Add list
+                            {__('Add List', 'zenboards')}
                           </Button>
                           <Button
                             variant="solid"
                             size="xs"
                             bg="var(--zenboards-text-color)"
                             color="#FFF"
-                           onClick={(e) => { e.stopPropagation(); setOpenColumnInput(false); }}
+                            onClick={(e) => { e.stopPropagation(); setOpenColumnInput(false); }}
                             aria-label="Close"
                           >
-                            Close
+                            {__('Cancel', 'zenboards')}
                           </Button>
 
                         </Flex>

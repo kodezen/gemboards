@@ -96,11 +96,15 @@ const Notification = () => {
 							{notification.isHtml ? (
 								<div
 									dangerouslySetInnerHTML={{
-										__html: notification.message,
+										__html: __(
+											notification.message,
+											'zenboards'),
 									}}
 								/>
 							) : (
-								notification.message
+								__(
+									notification.message,
+									'zenboards')
 							)}
 						</div>
 						<Button

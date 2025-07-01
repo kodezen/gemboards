@@ -16,13 +16,15 @@ import { generateSlug } from '@ZUtils/helper';
 import { CheckMarkIcon, CrossIcon, TrashIcon } from '../../../../../assets/StaticIcons';
 
 const SortableColumn = ({
-  index : columnIndex,
+  index: columnIndex,
   column,
   columns,
   setColumns,
   setCurrentColumnId,
+  openCardId,
+  setOpenCardId,
 }) => {
-  const { values, setFieldValue, isSubmitting, handleSubmit, } = useFormikContext();
+  const { values, setFieldValue, isSubmitting, handleSubmit } = useFormikContext();
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: `column-${column.id}` });
   const [openTaskInput, setOpenTaskInput] = useState(false);
   const [isValueChanged, setIsValueChanged] = useState(true);
@@ -82,7 +84,7 @@ const SortableColumn = ({
           fontWeight="600"
           color="var(--zenboards-text-color)"
         >
-          <EditablePreview/>
+          <EditablePreview />
           <Editable.Input width="70%" outline="1px solid var(--zenboards-primary-color)" />
           <Editable.Control>
             <Editable.CancelTrigger asChild>
@@ -159,6 +161,8 @@ const SortableColumn = ({
               cardIndex={cardIndex}
               cards={column?.cards ?? []}
               onReorder={handleCardReorder}
+              openCardId={openCardId}
+              setOpenCardId={setOpenCardId}
             />
           ))}
         </SortableContext>
@@ -187,20 +191,21 @@ const SortableColumn = ({
             bg="#FFF"
             name='card_title'
             placeholder="Enter task name"
-            onChange={() => {
+            onChange={(e) => {
+              const value = e.target.value;
+
               setCurrentColumnId(column?.id);
-            }}
-            onBlur={(e) => {
-              setFieldValue('card_title', e.target.value)
-              setFieldValue('card_slug', generateSlug(e.target.value));
+              setFieldValue('card_title', value);
+              setFieldValue('card_slug', generateSlug(value));
               setFieldValue('column_id', column?.id);
-            }} />
+            }}
+          />
           <Box
             display="flex"
             alignItems="center"
             gap="8px"
           >
-            <Button variant="solid" size="xs" bg="var(--zenboards-primary-color)" color="#FFF" loading={isSubmitting} disabled={isSubmitting} onClick={handleSubmit}>{__('Save', 'zenboards')}</Button>
+            <Button variant="solid" size="xs" bg="var(--zenboards-primary-color)" color="#FFF" loading={isSubmitting} disabled={isSubmitting || !values?.card_title} onClick={handleSubmit}>{__('Save', 'zenboards')}</Button>
             <Button variant="solid" size="xs" onClick={(e) => { e.stopPropagation(); setOpenTaskInput(false); }}>{__('Close', 'zenboards')}</Button>
           </Box>
         </Box> :
