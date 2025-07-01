@@ -11,8 +11,10 @@ import RenderTabContent from './RenderTabContent';
 import { areAllKeysFilled } from '../helper';
 import { useFormikContext } from 'formik';
 import CustomDateDropdown from './CustomDateSelector';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import SelectAndAddMembers from '@ZComponents/SelectAndAddMembers';
+import { addMemberToCard } from '@ZRedux/slices/BoardSlice/cardMember/cardMember';
+import { useParams } from 'react-router-dom';
 
 // const cardData = {
 //     id: 1,
@@ -132,6 +134,9 @@ const TaskModal = ({
     const [isOpenAddMembers, setOpenAddMembers] = useState(false);
     const [isOpenAddDate, setOpenAddDate] = useState(false);
 
+    const dispatch = useDispatch();
+    const { boardId: urlBoardId } = useParams();
+
     const tabsData = [
         {
             label: "All",
@@ -151,7 +156,12 @@ const TaskModal = ({
     ]
 
     const handleAddMember = (member) => {
-        
+        const memberData = { board_id: cardData.board_id, column_id: cardData?.column_id, card_id: cardData.id, user_ids: [member?.ID || member?.id] };
+        dispatch(addMemberToCard(memberData));
+    }
+
+    const handleRemoveMember = (member) => {
+        console.log({member});
     }
 
     return (
@@ -194,7 +204,9 @@ const TaskModal = ({
                                 {__("Members", "zenboards")}
                             </Text>
                             {cardData?.assignee?.length > 0 ? (
-                                <AvatarGroupList avatars={cardData?.assignee} onClick={() => setOpenAddMembers(true)} />
+                                <Flex>
+                                    <AvatarGroupList avatars={cardData?.assignee} onClick={() => setOpenAddMembers(true)} />
+                                </Flex>
                             ) : (
                                 <Button
                                     onClick={() => setOpenAddMembers(true)}
@@ -366,10 +378,17 @@ const TaskModal = ({
             </Flex>
 
             {isOpenAddMembers && (
-                <SelectAndAddMembers members={boards?.data[0]?.board_assignee} setIsOpen={setOpenAddMembers} suffix='task-modal'/>
+                <SelectAndAddMembers
+                    members={boards?.data[0]?.board_assignee}
+                    assignees={cardData?.assignee}
+                    setIsOpen={setOpenAddMembers}
+                    suffix='task-modal'
+                    addAction={handleAddMember}
+                    removeAction={handleRemoveMember}
+                />
             )}
             {isOpenAddDate && (
-                <CustomDateDropdown setIsOpen={setOpenAddDate}  columnIndex={columnIndex} cardIndex={cardIndex} cardData={cardData}/>
+                <CustomDateDropdown setIsOpen={setOpenAddDate} columnIndex={columnIndex} cardIndex={cardIndex} cardData={cardData} />
             )}
         </Modal>
     );

@@ -21,10 +21,14 @@ const AvatarGroupList = ({
                     </Avatar.Root>
                 )
             })}
-            {remainingCount > 0 && (
-                <Avatar.Root variant="solid" onClick={onClick}>
+            {remainingCount > 0 ? (
+                <Avatar.Root variant="subtle" onClick={onClick} cursor="pointer">
                     <Avatar.Fallback>+{remainingCount}</Avatar.Fallback>
                 </Avatar.Root>
+            ) : (
+               <Avatar.Root variant="subtle" onClick={onClick} cursor="pointer">
+                    <Avatar.Fallback>+</Avatar.Fallback>
+                </Avatar.Root> 
             )}
         </AvatarGroup>
     )

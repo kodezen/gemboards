@@ -253,8 +253,8 @@ class Card extends AbstractAjaxHandler
 
     public function assign_card_users($request)
     {
-        $card_id = $request['card_id'] ?? 0;
-        $user_ids = $request['user_ids'] ?? [];
+        $card_id = (int) $request['card_id'] ?? 0;
+        $user_ids = json_decode($request['user_ids']) ?? [];
 
         if (empty($card_id) || !is_array($user_ids)) {
             wp_send_json_error(['message' => 'Card ID and user_ids array are required.']);
@@ -263,7 +263,7 @@ class Card extends AbstractAjaxHandler
         $assignees = new DB(Helper::BOARD_CARD_ASSIGNEES_TABLE_NAME);
 
         try {
-            $assignees->where('card_id', $card_id)->delete();
+            // $assignees->where('card_id', $card_id)->delete();
 
             foreach ($user_ids as $user_id) {
                 $assignees->insert([
@@ -272,7 +272,20 @@ class Card extends AbstractAjaxHandler
                 ]);
             }
 
-            wp_send_json_success(['message' => 'Assignees updated successfully.']);
+            $assigned_users = array_map(function ($user_id) {
+                $user = get_userdata($user_id);
+                if (!$user) return null;
+
+                return [
+                    'id'     => $user->ID,
+                    'name'   => $user->display_name,
+                    'avatar' => get_avatar_url($user->ID),
+                ];
+            }, $user_ids);
+
+            $assigned_users = array_filter($assigned_users);
+
+            wp_send_json_success(array_values($assigned_users));
         } catch (\Exception $e) {
             wp_send_json_error(['message' => 'Failed to assign users: ' . $e->getMessage()]);
         }

@@ -5,13 +5,20 @@ import { CrossIcon } from '../../../assets/StaticIcons';
 
 const SelectAndAddMembers = ({
     members = [],
+    assignees = [],
     isOpen = false,
     loading = false,
     setIsOpen,
     addAction = () => { },
+    removeAction = () => { },
     setSearchQuery = () => { },
     suffix = 'board-card',
 }) => {
+
+    const isAssigned = (memberId) => {
+        return assignees.some(assignee => assignee.id === memberId);
+    };
+
 
     const renderSwitch = () => {
         switch (suffix) {
@@ -87,33 +94,62 @@ const SelectAndAddMembers = ({
                 />
             </Box>
 
-            <Text fontSize="14px" fontWeight="600">{__("Board Members", "zenboards")}</Text>
+            <Flex flexDirection="column" gap="8px">
+                <Text fontSize="14px" fontWeight="600">{__("Board Members", "zenboards")}</Text>
 
-            {loading ? <Spinner /> :
-                <Flex flexDirection="column" gap="4px" maxHeight="236px" overflowY="auto" onClick={(e) => e.stopPropagation()}>
-                    {members.length > 0 ? members?.map((member) => (
-                        <Flex gap="8px" width="100%" alignItems="center" cursor="pointer" _hover={{ bg: "gray.100" }} padding="4px" borderRadius="4px"
-                            onClick={() => addAction(member)}
-                        >
-                            <AvatarRoot size="xs" key={member.id}>
-                                <AvatarFallback name={member.name} />
-                                <AvatarImage src={member.avatar} />
-                            </AvatarRoot>
-                            <Text
-                                fontSize="14px"
-                                fontWeight="600"
-                                color="#161A1D"
-                            >
-                                {__(member.name, "zenboards")}
+                {loading ? <Spinner /> :
+                    <Flex flexDirection="column" gap="4px" maxHeight="236px" overflowY="auto" onClick={(e) => e.stopPropagation()}>
+                        {members.length > 0 ? members?.map((member) => (
+                            <Flex width="100%" justifyContent="space-between" alignItems="center" cursor="pointer" _hover={{ bg: "gray.100" }} padding="4px" borderRadius="4px">
+                                <Flex gap="8px"onClick={() => addAction(member)} alignItems="center" width="100%">
+                                    <AvatarRoot size="xs" key={member.id}>
+                                        <AvatarFallback name={member.name} />
+                                        <AvatarImage src={member.avatar} />
+                                    </AvatarRoot>
+                                    <Text
+                                        fontSize="14px"
+                                        fontWeight="600"
+                                        color="#161A1D"
+                                    >
+                                        {__(member.name, "zenboards")}
+                                    </Text>
+                                </Flex>
+                                {isAssigned(member.id) && <Button _hover={{ bg: "gray.200" }} variant="ghost" padding="2px" size="xs" onClick={() => removeAction(member)}>
+                                    <CrossIcon />
+                                </Button>}
+                            </Flex>
+                        )) : (
+                            <Text fontSize="14px" fontWeight="500" color="#161A1D">
+                                {__("No members found", "zenboards")}
                             </Text>
-                        </Flex>
-                    )) : (
-                        <Text fontSize="14px" fontWeight="500" color="#161A1D">
-                            {__("No members found", "zenboards")}
-                        </Text>
-                    )}
+                        )}
+                    </Flex>
+                }
+            </Flex>
+            {/* {assignees.length > 0 &&
+                <Flex flexDirection="column" gap="8px">
+                    <Text fontSize="14px" fontWeight="600">{__("Board Members", "zenboards")}</Text>
+                    <Flex flexDirection="column" gap="4px" maxHeight="236px" overflowY="auto" onClick={(e) => e.stopPropagation()}>
+                        {assignees?.map((assign) => (
+                            <Flex gap="8px" width="100%" alignItems="center" cursor="pointer" _hover={{ bg: "gray.100" }} padding="4px" borderRadius="4px"
+                                onClick={() => addAction(assign)}
+                            >
+                                <AvatarRoot size="xs" key={assign.id}>
+                                    <AvatarFallback name={assign.name} />
+                                    <AvatarImage src={assign?.avatar} />
+                                </AvatarRoot>
+                                <Text
+                                    fontSize="14px"
+                                    fontWeight="600"
+                                    color="#161A1D"
+                                >
+                                    {__(assign.name, "zenboards")}
+                                </Text>
+                            </Flex>
+                        ))}
+                    </Flex>
                 </Flex>
-            }
+            } */}
         </Flex>
     );
 };

@@ -187,7 +187,7 @@ const boardSlice = createSlice({
                 // Replace the optimistically added column with the server response
                 foundBoard.columns = foundBoard.columns.map((column) => {
                     if (column.id === tempId) {
-                        return {...res, cards: []};
+                        return { ...res, cards: [] };
                     }
                     return column;
                 });
@@ -394,31 +394,34 @@ const boardSlice = createSlice({
 
             /**
              * Card Member management
+             * @flexible full immutability
              */
             .addCase(addMemberToCard.fulfilled, (state, action) => {
                 const { res, board_id, column_id, card_id } = action.payload;
 
-                const board = state.data.find(b => b.board_id === board_id);
-                if (!board) return;
+                state.data = state.data.map(board => {
+                    if (parseInt(board.board_id) !== parseInt(board_id)) return board;
 
-                board.columns = board.columns.map((column) => {
-                    if (parseInt(column.id) === parseInt(column_id)) {
-                        return {
-                            ...column,
-                            cards: column.cards.map(item => {
-                                if (parseInt(item.id) === parseInt(card_id)) {
+                    return {
+                        ...board,
+                        columns: board.columns.map(column => {
+                            if (parseInt(column.id) !== parseInt(column_id)) return column;
+
+                            return {
+                                ...column,
+                                cards: column.cards.map(card => {
+                                    if (parseInt(card.id) !== parseInt(card_id)) return card;
+
                                     return {
-                                        ...item,
-                                        assignee: [...(item?.assignee ?? []), res],
+                                        ...card,
+                                        assignee: [...(card?.assignee ?? []), ...res],
                                     };
-                                }
-                                return item;
-                            }),
-                        };
-                    }
-                    return column;
+                                }),
+                            };
+                        }),
+                    };
                 });
-            })
+            });
 
     },
 })

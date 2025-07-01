@@ -5,7 +5,7 @@ import { showNotification } from "@ZRedux/slices/notificationSlice/notificationS
 
 export const addMemberToCard = createAsyncThunk('zenBoards/addMemberToCard', async (memberData, thunkAPI) => {
     try {
-        return makeRequest('assign_card', memberData)
+        return makeRequest('assign_card_users', memberData)
             .then((res) => {
                 if (res?.success) {
                     thunkAPI.dispatch(
