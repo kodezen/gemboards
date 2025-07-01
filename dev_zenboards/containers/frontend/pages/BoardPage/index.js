@@ -7,14 +7,14 @@ import { useDispatch, useSelector } from 'react-redux';
 import { createBoard, getAllBoards, updateBoard } from '@ZRedux/slices/BoardSlice/BoardSlice';
 import { useNavigate } from 'react-router-dom';
 import Loader from '@ZComponents/Loader';
-import BoardDrawer from '../../BoardPage/BoardDrawer/BoardDrawer';
+import BoardDrawer from '../BoardPage/BoardDrawer/BoardDrawer';
 import { Formik } from 'formik';
 import {
     activeOptions,
     ascendingOptions,
     getBoardsInitialValue,
     initialColumnData,
-} from '../../helper';
+} from './helper';
 import { createColumn } from '@ZRedux/slices/BoardSlice/columns/columns';
 import Dropdown from '@ZComponents/Dropdown';
 
@@ -71,6 +71,7 @@ const BoardPage = () => {
       lg: "repeat(2, 1fr)",
       xl: "repeat(3, 1fr)"
     };
+ 
     return (
         <Box
             display="flex"
