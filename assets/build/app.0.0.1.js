@@ -2615,7 +2615,7 @@ const Layout = ({
       setToggleOpen: setToggleOpen,
       toggleOpen: toggleOpen
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
-      height: "100vh",
+      height: "calc(100vh - 66px)",
       overflow: "hidden",
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Box, {
         width: toggleOpen ? '64' : '14',
