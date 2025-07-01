@@ -95,7 +95,7 @@ const SelectAndAddMembers = ({
             </Box>
 
             <Flex flexDirection="column" gap="8px">
-                <Text fontSize="14px" fontWeight="600">{__("Board Members", "zenboards")}</Text>
+                <Text fontSize="14px" fontWeight="600">{__("Members", "zenboards")}</Text>
 
                 {loading ? <Spinner /> :
                     <Flex flexDirection="column" gap="4px" maxHeight="236px" overflowY="auto" onClick={(e) => e.stopPropagation()}>

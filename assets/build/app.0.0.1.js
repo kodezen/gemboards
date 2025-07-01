@@ -1548,7 +1548,7 @@ const SelectAndAddMembers = ({
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Text, {
         fontSize: "14px",
         fontWeight: "600",
-        children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Board Members", "zenboards")
+        children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Members", "zenboards")
       }), loading ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Spinner, {}) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
         flexDirection: "column",
         gap: "4px",
@@ -4493,9 +4493,13 @@ const TaskModal = ({
     dispatch((0,_ZRedux_slices_BoardSlice_cardMember_cardMember__WEBPACK_IMPORTED_MODULE_12__.addMemberToCard)(memberData));
   };
   const handleRemoveMember = member => {
-    console.log({
-      member
-    });
+    const memberData = {
+      board_id: cardData.board_id,
+      column_id: cardData?.column_id,
+      card_id: cardData.id,
+      user_id: member?.ID || member?.id
+    };
+    dispatch((0,_ZRedux_slices_BoardSlice_cardMember_cardMember__WEBPACK_IMPORTED_MODULE_12__.removeMemberFromCard)(memberData));
   };
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)(_ZComponents_Modal_Modal__WEBPACK_IMPORTED_MODULE_2__["default"], {
     isOpen: isOpen,
@@ -4525,11 +4529,9 @@ const TaskModal = ({
               fontSize: "14px",
               fontWeight: "600",
               children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Members", "zenboards")
-            }), cardData?.assignee?.length > 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_17__.Flex, {
-              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_ZComponents_AvatarGroup__WEBPACK_IMPORTED_MODULE_5__["default"], {
-                avatars: cardData?.assignee,
-                onClick: () => setOpenAddMembers(true)
-              })
+            }), cardData?.assignee?.length > 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_ZComponents_AvatarGroup__WEBPACK_IMPORTED_MODULE_5__["default"], {
+              avatars: cardData?.assignee,
+              onClick: () => setOpenAddMembers(true)
             }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_19__.Button, {
               onClick: () => setOpenAddMembers(true),
               variant: "solid",
@@ -5866,7 +5868,7 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_7__.createSlice)
     })
 
     /**
-     * Card Member management
+     * add Card Member management
      * @flexible full immutability
      */.addCase(_cardMember_cardMember__WEBPACK_IMPORTED_MODULE_6__.addMemberToCard.fulfilled, (state, action) => {
       const {
@@ -5889,6 +5891,37 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_7__.createSlice)
                 return {
                   ...card,
                   assignee: [...((_card$assignee = card?.assignee) !== null && _card$assignee !== void 0 ? _card$assignee : []), ...res]
+                };
+              })
+            };
+          })
+        };
+      });
+    })
+
+    /**
+      * remove Card Member management
+      * @flexible full immutability
+      */.addCase(_cardMember_cardMember__WEBPACK_IMPORTED_MODULE_6__.removeMemberFromCard.fulfilled, (state, action) => {
+      const {
+        res,
+        board_id,
+        column_id,
+        card_id
+      } = action.payload;
+      state.data = state.data.map(board => {
+        if (parseInt(board.board_id) !== parseInt(board_id)) return board;
+        return {
+          ...board,
+          columns: board.columns.map(column => {
+            if (parseInt(column.id) !== parseInt(column_id)) return column;
+            return {
+              ...column,
+              cards: column.cards.map(card => {
+                if (parseInt(card.id) !== parseInt(card_id)) return card;
+                return {
+                  ...card,
+                  assignee: card.assignee.filter(assignee => assignee.id !== res.user_id)
                 };
               })
             };
@@ -5978,7 +6011,8 @@ const getMemberListOfBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.cr
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   addMemberToCard: () => (/* binding */ addMemberToCard)
+/* harmony export */   addMemberToCard: () => (/* binding */ addMemberToCard),
+/* harmony export */   removeMemberFromCard: () => (/* binding */ removeMemberFromCard)
 /* harmony export */ });
 /* harmony import */ var _reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @reduxjs/toolkit */ "./node_modules/@reduxjs/toolkit/dist/redux-toolkit.modern.mjs");
 /* harmony import */ var _ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @ZUtils/helper */ "./dev_zenboards/utils/helper.js");
@@ -5992,6 +6026,32 @@ __webpack_require__.r(__webpack_exports__);
 const addMemberToCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('zenBoards/addMemberToCard', async (memberData, thunkAPI) => {
   try {
     return (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.makeRequest)('assign_card_users', memberData).then(res => {
+      if (res?.success) {
+        thunkAPI.dispatch((0,_ZRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_2__.showNotification)({
+          message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Member added to card successfully', 'zenboards'),
+          isShow: true,
+          type: 'success'
+        }));
+      }
+      return {
+        res,
+        board_id: memberData.board_id,
+        column_id: memberData.column_id,
+        card_id: memberData.card_id
+      };
+    });
+  } catch (error) {
+    thunkAPI.dispatch((0,_ZRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_2__.showNotification)({
+      message: error,
+      isShow: true,
+      type: 'error'
+    }));
+    return thunkAPI.rejectWithValue(error.message);
+  }
+});
+const removeMemberFromCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('zenBoards/removeMemberFromCard', async (memberData, thunkAPI) => {
+  try {
+    return (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.makeRequest)('remove_card_users', memberData).then(res => {
       if (res?.success) {
         thunkAPI.dispatch((0,_ZRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_2__.showNotification)({
           message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Member added to card successfully', 'zenboards'),

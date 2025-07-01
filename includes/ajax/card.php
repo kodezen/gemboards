@@ -65,6 +65,14 @@ class Card extends AbstractAjaxHandler
                     'user_ids' => 'array',
                 ]
             ],
+            'remove_card_users' => [
+                'callback' => [$this, 'remove_card_users'],
+                'capability' => 'manage_options',
+                'fields' => [
+                    'card_id' => 'integer',
+                    'user_id' => 'integer',
+                ]
+            ],
             'get_card_assignees' => [
                 'callback' => [$this, 'get_card_assignees'],
                 'capability' => 'manage_options',
@@ -286,6 +294,29 @@ class Card extends AbstractAjaxHandler
             $assigned_users = array_filter($assigned_users);
 
             wp_send_json_success(array_values($assigned_users));
+        } catch (\Exception $e) {
+            wp_send_json_error(['message' => 'Failed to assign users: ' . $e->getMessage()]);
+        }
+    }
+
+    public function remove_card_users($request)
+    {
+        $card_id = (int) $request['card_id'] ?? 0;
+        $user_id = (int) $request['user_id'] ?? 0;
+
+        if (empty($card_id) || empty($user_id)) {
+            wp_send_json_error(['message' => 'Card ID and user_id integer are required.']);
+        }
+
+        $assignees = new DB(Helper::BOARD_CARD_ASSIGNEES_TABLE_NAME);
+
+        try {
+            $assignees->where('card_id', $card_id)->where('user_id', $user_id)->delete();
+
+            wp_send_json_success([
+                'message' => 'Users removed successfully.',
+                'user_id' => $user_id
+            ]);
         } catch (\Exception $e) {
             wp_send_json_error(['message' => 'Failed to assign users: ' . $e->getMessage()]);
         }

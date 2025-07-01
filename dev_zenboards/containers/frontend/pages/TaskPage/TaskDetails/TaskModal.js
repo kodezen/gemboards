@@ -13,7 +13,7 @@ import { useFormikContext } from 'formik';
 import CustomDateDropdown from './CustomDateSelector';
 import { useDispatch, useSelector } from 'react-redux';
 import SelectAndAddMembers from '@ZComponents/SelectAndAddMembers';
-import { addMemberToCard } from '@ZRedux/slices/BoardSlice/cardMember/cardMember';
+import { addMemberToCard, removeMemberFromCard } from '@ZRedux/slices/BoardSlice/cardMember/cardMember';
 import { useParams } from 'react-router-dom';
 
 // const cardData = {
@@ -161,7 +161,8 @@ const TaskModal = ({
     }
 
     const handleRemoveMember = (member) => {
-        console.log({member});
+        const memberData = { board_id: cardData.board_id, column_id: cardData?.column_id, card_id: cardData.id, user_id: member?.ID || member?.id };
+        dispatch(removeMemberFromCard(memberData));
     }
 
     return (
@@ -204,9 +205,7 @@ const TaskModal = ({
                                 {__("Members", "zenboards")}
                             </Text>
                             {cardData?.assignee?.length > 0 ? (
-                                <Flex>
-                                    <AvatarGroupList avatars={cardData?.assignee} onClick={() => setOpenAddMembers(true)} />
-                                </Flex>
+                                <AvatarGroupList avatars={cardData?.assignee} onClick={() => setOpenAddMembers(true)} />
                             ) : (
                                 <Button
                                     onClick={() => setOpenAddMembers(true)}

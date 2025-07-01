@@ -5,7 +5,7 @@ import { __ } from "@wordpress/i18n";
 import { createColumn, deleteColumn, updateColumn } from "./columns/columns";
 import { archiveCard, createCard, deleteCard, updateCard } from "./cards/cards";
 import { addMemberToBoard, getMemberListOfBoard } from "./boardMember/boardMember";
-import { addMemberToCard } from "./cardMember/cardMember";
+import { addMemberToCard, removeMemberFromCard } from "./cardMember/cardMember";
 
 export const getAllBoards = createAsyncThunk('zenBoards/getAllBoards', async (_, thunkAPI) => {
     try {
@@ -393,7 +393,7 @@ const boardSlice = createSlice({
             })
 
             /**
-             * Card Member management
+             * add Card Member management
              * @flexible full immutability
              */
             .addCase(addMemberToCard.fulfilled, (state, action) => {
@@ -415,6 +415,37 @@ const boardSlice = createSlice({
                                     return {
                                         ...card,
                                         assignee: [...(card?.assignee ?? []), ...res],
+                                    };
+                                }),
+                            };
+                        }),
+                    };
+                });
+            })
+
+            /**
+              * remove Card Member management
+              * @flexible full immutability
+              */
+            .addCase(removeMemberFromCard.fulfilled, (state, action) => {
+                const { res, board_id, column_id, card_id } = action.payload;
+
+                state.data = state.data.map(board => {
+                    if (parseInt(board.board_id) !== parseInt(board_id)) return board;
+
+                    return {
+                        ...board,
+                        columns: board.columns.map(column => {
+                            if (parseInt(column.id) !== parseInt(column_id)) return column;
+
+                            return {
+                                ...column,
+                                cards: column.cards.map(card => {
+                                    if (parseInt(card.id) !== parseInt(card_id)) return card;
+
+                                    return {
+                                        ...card,
+                                        assignee: card.assignee.filter(assignee => assignee.id !== res.user_id),
                                     };
                                 }),
                             };
