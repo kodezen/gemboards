@@ -2,7 +2,7 @@
 
 namespace ZenBoards\API;
 
-use ZenBoards\Orm\DB;
+use ZenBoards\WpOrm\DB;
 
 if (! defined('ABSPATH')) {
     exit;

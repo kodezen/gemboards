@@ -9,7 +9,7 @@ use ZenBoards\Ajax\CardMembers;
 use ZenBoards\Ajax\Columns;
 use ZenBoards\Classes\Orm\DB;
 use ZenBoards\Models\Board as ModelsBoard;
-use ZenBoards\Orm\DB as OrmDB;
+use ZenBoards\WpOrm\DB as OrmDB;
 
 if( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.

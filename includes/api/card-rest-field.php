@@ -4,7 +4,7 @@ namespace ZenBoards\API;
 
 use WP_Post;
 use WP_REST_Request;
-use ZenBoards\Orm\DB;
+use ZenBoards\WpOrm\DB;
 use ZenBoards\Utils\Helper;
 use ZenBoards\Schemas\CardSchema;
 
