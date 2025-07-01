@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Box, Text } from '@chakra-ui/react';
+import React, { useEffect, useState } from 'react';
+import { Box, Button, Editable, EditableInput, EditablePreview, IconButton, Input, Text, useEditable, useEditableContext, Wrap } from '@chakra-ui/react';
 import { __ } from '@wordpress/i18n';
 import {
   SortableContext,
@@ -8,9 +8,29 @@ import {
 } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import SortableCard from '@ZComponents/Card/SortableCard';
+import { useFormikContext } from 'formik';
+import ZMenu from '@ZComponents/Menu';
+import { useDispatch } from 'react-redux';
+import { deleteColumn } from '@ZRedux/slices/BoardSlice/columns/columns';
+import { generateSlug } from '@ZUtils/helper';
+import { CheckMarkIcon, CrossIcon, TrashIcon } from '../../../../../assets/StaticIcons';
 
-const SortableColumn = ({ column, columns, setColumns }) => {
-  const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: column.id });
+const SortableColumn = ({
+  index: columnIndex,
+  column,
+  columns,
+  setColumns,
+  setCurrentColumnId,
+  openCardId,
+  setOpenCardId,
+}) => {
+  const { values, setFieldValue, isSubmitting, handleSubmit } = useFormikContext();
+  const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: `column-${column.id}` });
+  const [openTaskInput, setOpenTaskInput] = useState(false);
+  const [isValueChanged, setIsValueChanged] = useState(true);
+  const [editableValue, setEditableValue] = useState(column?.title ?? column?.res?.title);
+
+  const dispatch = useDispatch();
 
   const handleCardReorder = (newCards) => {
     const updatedColumns = columns.map((col) =>
@@ -19,11 +39,13 @@ const SortableColumn = ({ column, columns, setColumns }) => {
     setColumns(updatedColumns);
   };
 
+  const handleDeleteColumn = (column_id) => {
+    dispatch(deleteColumn({ column_id, board_id: values.board_id }));
+  };
+
   return (
     <Box
       ref={setNodeRef}
-      {...attributes}
-      {...listeners}
       style={{
         transform: CSS.Transform.toString(transform),
         transition,
@@ -38,32 +60,75 @@ const SortableColumn = ({ column, columns, setColumns }) => {
       gap="8px"
       width="256px"
       bg="#F6F7F8"
-      cursor="grab"
     >
       <Box
+        {...attributes}
+        {...listeners}
         display="flex"
         justifyContent="space-between"
         alignItems="center"
+        cursor="grab"
       >
-        <Text
+
+        <Editable.Root
+          value={editableValue}
+          onValueChange={(e) => {
+            setEditableValue(e.value);
+            setIsValueChanged(false);
+            setFieldValue('column_id', column?.id ?? column.res.id);
+            setFieldValue('column_title', e.value);
+            setFieldValue('column_slug', generateSlug(e.value));
+          }}
+          placeholder="Click to edit"
           fontSize="14px"
           fontWeight="600"
           color="var(--zenboards-text-color)"
         >
-          {column.title}
-        </Text>
-        <Box display="flex" gap="8px" alignItems="center">
-          <Box
-            cursor="pointer"
-            as="svg"
-            viewBox="0 0 32.055 32.055"
-            boxSize="10px"
-            fill="currentColor"
-            color="var(--zenboards-text-color)"
-          >
-            <path d="M3.968,12.061C1.775,12.061,0,13.835,0,16.027c0,2.192,1.773,3.967,3.968,3.967c2.189,0,3.966-1.772,3.966-3.967C7.934,13.835,6.157,12.061,3.968,12.061z M16.233,12.061c-2.188,0-3.968,1.773-3.968,3.965c0,2.192,1.778,3.967,3.968,3.967s3.97-1.772,3.97-3.967C20.201,13.835,18.423,12.061,16.233,12.061z M28.09,12.061c-2.192,0-3.969,1.774-3.969,3.967c0,2.19,1.774,3.965,3.969,3.965c2.188,0,3.965-1.772,3.965-3.965S30.278,12.061,28.09,12.061z" />
+          <EditablePreview />
+          <Editable.Input width="70%" outline="1px solid var(--zenboards-primary-color)" />
+          <Editable.Control>
+            <Editable.CancelTrigger asChild>
+              <IconButton variant="outline" size="xs">
+                <CrossIcon />
+              </IconButton>
+            </Editable.CancelTrigger>
+            <Editable.SubmitTrigger asChild>
+              <IconButton
+                variant="outline"
+                size="xs"
+                onClick={() => { handleSubmit(); }}
+                onKeyDown={(e) => e.key === 'Enter' && handleSubmit()}
+                loading={isSubmitting}
+                disabled={isValueChanged}
+              >
+                <CheckMarkIcon />
+              </IconButton>
+            </Editable.SubmitTrigger>
+          </Editable.Control>
+        </Editable.Root>
 
-          </Box>
+
+        <Box display="flex" gap="8px" alignItems="center">
+
+          <ZMenu
+            items={[
+              {
+                label: __('Delete', 'zenboards'),
+                value: 'delete',
+                icon: <TrashIcon />,
+                styles: {
+                  color: 'fg.error',
+                  fontWeight: '600',
+                  _hover: {
+                    bg: 'bg.error',
+                    color: 'fg.error',
+                  },
+                },
+                onClick: () => handleDeleteColumn(column?.id),
+              },
+            ]}
+          />
+
           <Box
             cursor="pointer"
             as="svg"
@@ -72,53 +137,100 @@ const SortableColumn = ({ column, columns, setColumns }) => {
             fill="currentColor"
             xmlns="http://www.w3.org/2000/svg"
             color="var(--zenboards-text-color)"
+            onClick={(e) => {
+              setOpenTaskInput(true);
+            }}
           >
             <path d="M6 12H18" stroke="#13191B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
             <path d="M12 18V6" stroke="#13191B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
           </Box>
         </Box>
       </Box>
+      {column?.cards &&
+        <SortableContext
+          key={`${column?.id}-${column?.cards?.length ?? 0}`} // key changes when cards are added
+          items={column?.cards?.map(card => `card-${card?.id}`)}
+          strategy={verticalListSortingStrategy}
+        >
+          {column?.cards?.length > 0 && column?.cards?.map((card, cardIndex) => (
+            <SortableCard
+              key={card?.id}
+              card={card}
+              columnId={column?.id}
+              columnIndex={columnIndex}
+              cardIndex={cardIndex}
+              cards={column?.cards ?? []}
+              onReorder={handleCardReorder}
+              openCardId={openCardId}
+              setOpenCardId={setOpenCardId}
+            />
+          ))}
+        </SortableContext>
+      }
 
-      <SortableContext
-        items={column.cards.map((card) => card.id)}
-        strategy={verticalListSortingStrategy}
-      >
-        {column.cards.map((card) => (
-          <SortableCard
-            key={card.id}
-            card={card}
-            cards={column.cards}
-            onReorder={handleCardReorder}
-          />
-        ))}
-      </SortableContext>
       <Box
         display="flex"
         gap="8px"
         alignItems="center"
-        minW="36px"
-        minH="36px"
+        width="100%"
         cursor="pointer"
+        bg="transparent"
+        onClick={(e) => {
+          setOpenTaskInput(true);
+        }}
       >
-        <Box
-          cursor="pointer"
-          as="svg"
-          viewBox="0 0 24 24"
-          boxSize="32px"
-          fill="currentColor"
-          xmlns="http://www.w3.org/2000/svg"
-          color="var(--zenboards-text-color)"
+        {openTaskInput ? <Box
+          display="flex"
+          flexDirection="column"
+          width="100%"
+          gap="8px"
+          alignItems="start"
         >
-          <path d="M6 12H18" stroke="#13191B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-          <path d="M12 18V6" stroke="#13191B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-        </Box>
-        <Text
-          fontSize="14px"
-          fontWeight="600"
-          color="var(--zenboards-text-color)"
-        >
-          {__('Add Task', 'zenboards')}
-        </Text>
+          <Input
+            width="100%"
+            bg="#FFF"
+            name='card_title'
+            placeholder="Enter task name"
+            onChange={(e) => {
+              const value = e.target.value;
+
+              setCurrentColumnId(column?.id);
+              setFieldValue('card_title', value);
+              setFieldValue('card_slug', generateSlug(value));
+              setFieldValue('column_id', column?.id);
+            }}
+          />
+          <Box
+            display="flex"
+            alignItems="center"
+            gap="8px"
+          >
+            <Button variant="solid" size="xs" bg="var(--zenboards-primary-color)" color="#FFF" loading={isSubmitting} disabled={isSubmitting || !values?.card_title} onClick={handleSubmit}>{__('Save', 'zenboards')}</Button>
+            <Button variant="solid" size="xs" onClick={(e) => { e.stopPropagation(); setOpenTaskInput(false); }}>{__('Close', 'zenboards')}</Button>
+          </Box>
+        </Box> :
+          <>
+            <Box
+              cursor="pointer"
+              as="svg"
+              viewBox="0 0 24 24"
+              boxSize="32px"
+              fill="currentColor"
+              xmlns="http://www.w3.org/2000/svg"
+              color="var(--zenboards-text-color)"
+            >
+              <path d="M6 12H18" stroke="#13191B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M12 18V6" stroke="#13191B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </Box>
+            <Text
+              fontSize="14px"
+              fontWeight="600"
+              color="var(--zenboards-text-color)"
+            >
+              {__('Add Task', 'zenboards')}
+            </Text>
+          </>
+        }
       </Box>
     </Box>
   );

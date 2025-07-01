@@ -19,9 +19,9 @@ class Board extends AbstractAjaxHandler
                 'capability' => 'manage_options',
                 'fields' => [
                     'id' => 'integer',
-                    'title' => 'string',
+                    'board_title' => 'string',
+                    'board_slug' => 'string',
                     'board_type' => 'string',
-                    'slug' => 'string',
                     'owner_id' => 'integer',
                 ]
             ],
@@ -56,9 +56,9 @@ class Board extends AbstractAjaxHandler
     public function create_board($request)
     {
         $id = $request['id'] ?? 0;
-        $title = $request['title'];
+        $title = $request['board_title'];
         $board_type = $request['board_type'] ?? '';
-        $slug = $request['slug'] ?? '';
+        $slug = $request['board_slug'] ?? '';
         $owner_id = $request['owner_id'] ?? get_current_user_id();
 
         if (empty($title) || empty($board_type) || empty($slug) || empty($owner_id)) {
