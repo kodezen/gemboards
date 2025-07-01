@@ -17,6 +17,8 @@ import {
 } from './helper';
 import { createColumn } from '@ZRedux/slices/BoardSlice/columns/columns';
 import Dropdown from '@ZComponents/Dropdown';
+import { addMemberToBoard } from '@ZRedux/slices/BoardSlice/boardMember/boardMember';
+import { current_user_id } from '@ZUtils/helper';
 
 const BoardPage = () => {
     const boards = useSelector((state) => state.boards);
@@ -52,6 +54,7 @@ const BoardPage = () => {
                         )
                     );
                 }
+                dispatch(addMemberToBoard({ board_id: payload.board_id, user_id: parseInt(current_user_id) }))
             } else {
                 await dispatch(updateBoard(values));
             }

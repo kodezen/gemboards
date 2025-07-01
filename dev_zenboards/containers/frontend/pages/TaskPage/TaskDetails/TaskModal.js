@@ -3,9 +3,9 @@ import { __ } from '@wordpress/i18n';
 import Modal from '@ZComponents/Modal/Modal';
 import { Avatar, Box, Button, Flex, Input, Text, Textarea } from '@chakra-ui/react';
 import RightActions from './RightActions';
-import { CalenderIcon, EyeIcon, LeftBarIcon, LinkIcon, MenuIcon, ServerIcon, UserRoundMinus } from '../../../../../../assets/StaticIcons';
+import { CalenderIcon, EyeIcon, LeftBarIcon, LinkIcon, MenuIcon, ServerIcon, UserRoundMinus, UserRoundPlus } from '../../../../../../assets/StaticIcons';
 import AvatarGroupList from '@ZComponents/AvatarGroup';
-import { formatDateTimeRange } from '@ZUtils/helper';
+import { current_user_id, formatDateTimeRange } from '@ZUtils/helper';
 import Tab from '@ZComponents/Tab';
 import RenderTabContent from './RenderTabContent';
 import { areAllKeysFilled } from '../helper';
@@ -70,10 +70,15 @@ const TaskModal = ({
         } else setFilteredMembers(currentBoardMembers);
     }, [searchQuery, currentBoardMembers]);
 
+    const isCurrentUserInThisTask = cardData?.assignee?.find((member) => member?.id === parseInt(current_user_id));
+
     return (
         <Modal
             isOpen={isOpen}
-            onClose={() => setIsOpen(false)}
+            onClose={() => {
+                setIsOpen(false);
+                setOpenAddMembers(false);
+            }}
             title={__(cardData.title, "zenboards")}
             size='md'
         >
@@ -245,38 +250,47 @@ const TaskModal = ({
                     width="200px"
                 >
                     {/* Render right content */}
-                    <RightActions items={[
-                        {
-                            icon: <UserRoundMinus />,
-                            label: __("Leave", "zenboards"),
-                            action: () => { }
-                        },
-                        {
-                            icon: <CalenderIcon />,
-                            label: __("Set Date", "zenboards"),
-                            action: () => { }
-                        },
-                        {
-                            icon: <LinkIcon />,
-                            label: __("Attachment", "zenboards"),
-                            action: () => { } // @todo: onclick here will be open a modal to upload attachment
-                        },
-                        {
-                            icon: <MenuIcon />,
-                            label: __("Checklist", "zenboards"),
-                            action: () => { }
-                        },
-                        {
-                            icon: <ServerIcon />,
-                            label: __("Custom Fields", "zenboards"),
-                            action: () => { }
-                        },
-                        {
-                            icon: <UserRoundMinus />,
-                            label: __("Move Card", "zenboards"),
-                            action: () => { }
-                        },
-                    ]} />
+                    <RightActions
+                        items={[
+                            ...(isCurrentUserInThisTask
+                                ? [{
+                                    icon: <UserRoundMinus />,
+                                    label: __("Leave", "zenboards"),
+                                    action: () => handleRemoveMember({id: parseInt(current_user_id)}),
+                                }]
+                                : []),
+                            {
+                                icon: <UserRoundPlus />,
+                                label: __("Add Members", "zenboards"),
+                                action: () => { setOpenAddMembers(true); },
+                            },
+                            {
+                                icon: <CalenderIcon />,
+                                label: __("Set Date", "zenboards"),
+                                action: () => { },
+                            },
+                            {
+                                icon: <LinkIcon />,
+                                label: __("Attachment", "zenboards"),
+                                action: () => { }, // @todo: open modal to upload attachment
+                            },
+                            {
+                                icon: <MenuIcon />,
+                                label: __("Checklist", "zenboards"),
+                                action: () => { },
+                            },
+                            {
+                                icon: <ServerIcon />,
+                                label: __("Custom Fields", "zenboards"),
+                                action: () => { },
+                            },
+                            {
+                                icon: <UserRoundMinus />,
+                                label: __("Move Card", "zenboards"),
+                                action: () => { },
+                            },
+                        ]}
+                    />
                 </Flex>
 
             </Flex>

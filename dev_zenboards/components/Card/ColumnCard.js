@@ -34,7 +34,7 @@ const ColumnCard = ({
   const currentBoardMembers = boards?.data.find((item) => parseInt(item.board_id) === boardId)?.board_assignee;
 
   const handleAssigneeMemberToCard = (member) => {
-    dispatch(addMemberToCard({ board_id: boardId, column_id: columnId, card_id: cardId, user_id: member?.ID || member?.id }));
+    dispatch(addMemberToCard({ board_id: boardId, column_id: columnId, card_id: cardId, user_ids: [member?.ID || member?.id] }));
   }
 
   const handleRemoveMember = (member) => {
@@ -69,6 +69,7 @@ const ColumnCard = ({
         borderBottom="1px solid"
         borderColor="gray.200"
         onClick={() => {
+          setOpenCardId(null);
           setIsOpenModal(true);
         }}
       >
