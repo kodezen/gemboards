@@ -50,6 +50,7 @@ const Dashboard = () => {
     const [dataFetchingStatus, setDataFetchingStatus] = useState(false);
     const [id, setId] = useState(null);
     const [isOpenCardId, setIsOpenCardId] = useState(null);
+     const [layout, setLayout] = useState('grid');
 
     const dispatch = useDispatch();
     const navigate = useNavigate();
@@ -87,7 +88,15 @@ const Dashboard = () => {
             setSubmitting(false);
         }
     };
-
+  const templateColumns = layout === 'flex'
+  ? "repeat(1, 1fr)"
+  : {
+      base: "repeat(1, 1fr)",
+      sm: "repeat(2, 1fr)",
+      md: "repeat(2, 1fr)",
+      lg: "repeat(2, 1fr)",
+      xl: "repeat(3, 1fr)"
+    };
     return (
         <Box
             display="flex"
@@ -191,22 +200,17 @@ const Dashboard = () => {
                             alignItems="center"
                             gap="8px"
                         >
-                            <Button bg="#E0E4E8" variant="outline" borderRadius="4px">
+                           <Button onClick={()=>setLayout('grid')} bg=
+                            {layout === "grid" ? '#E0E4E8' : '#FFF'} variant="outline" borderRadius="4px">
                                 <GridIcon />
                             </Button>
-                            <Button bg="#FFF" variant="outline" borderRadius="4px">
+                            <Button onClick={()=>setLayout('flex')} bg={layout === "flex" ? '#E0E4E8' : '#FFF'} variant="outline" borderRadius="4px">
                                 <MenuIcon />
                             </Button>
                         </Box>
                     </Box>
                     <Grid
-                        templateColumns={{
-                            base: "repeat(1, 1fr)",
-                            sm: "repeat(2, 1fr)",
-                            md: "repeat(2, 1fr)",
-                            lg: "repeat(2, 1fr)",
-                            xl: "repeat(3, 1fr)"
-                        }}
+                        templateColumns={templateColumns}
                         gap="16px"
                         padding="16px"
                         borderRadius="6px"
@@ -220,6 +224,7 @@ const Dashboard = () => {
                             <GridItem colSpan={1}>
                                 <BoardCard
                                     key={item.board_id}
+                                    width={layout === 'grid' ? '325px' : '100%'}
                                     setId={setId}
                                     setOpenDrawer={setOpenDrawer}
                                     id={item.board_id}

@@ -7,7 +7,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { createBoard, getAllBoards, updateBoard } from '@ZRedux/slices/BoardSlice/BoardSlice';
 import { useNavigate } from 'react-router-dom';
 import Loader from '@ZComponents/Loader';
-import BoardDrawer from './BoardDrawer/BoardDrawer';
+import BoardDrawer from '../BoardPage/BoardDrawer/BoardDrawer';
 import { Formik } from 'formik';
 import {
     activeOptions,
@@ -25,6 +25,7 @@ const BoardPage = () => {
     const [openDrawer, setOpenDrawer] = useState(false);
     const [dataFetchingStatus, setDataFetchingStatus] = useState(false);
     const [id, setId] = useState(null);
+    const [layout, setLayout] = useState('grid');
     const [isOpenCardId, setIsOpenCardId] = useState(null);
 
     const dispatch = useDispatch();
@@ -64,7 +65,16 @@ const BoardPage = () => {
             setSubmitting(false);
         }
     };
-
+    const templateColumns = layout === 'flex'
+  ? "repeat(1, 1fr)"
+  : {
+      base: "repeat(1, 1fr)",
+      sm: "repeat(2, 1fr)",
+      md: "repeat(2, 1fr)",
+      lg: "repeat(2, 1fr)",
+      xl: "repeat(3, 1fr)"
+    };
+ 
     return (
         <Box
             display="flex"
@@ -168,22 +178,17 @@ const BoardPage = () => {
                             alignItems="center"
                             gap="8px"
                         >
-                            <Button bg="#E0E4E8" variant="outline" borderRadius="4px">
+                            <Button onClick={()=>setLayout('grid')} bg=
+                            {layout === "grid" ? '#E0E4E8' : '#FFF'} variant="outline" borderRadius="4px">
                                 <GridIcon />
                             </Button>
-                            <Button bg="#FFF" variant="outline" borderRadius="4px">
+                            <Button onClick={()=>setLayout('flex')} bg={layout === "flex" ? '#E0E4E8' : '#FFF'} variant="outline" borderRadius="4px">
                                 <MenuIcon />
                             </Button>
                         </Box>
                     </Box>
                     <Grid
-                        templateColumns={{
-                            base: "repeat(1, 1fr)",
-                            sm: "repeat(2, 1fr)",
-                            md: "repeat(2, 1fr)",
-                            lg: "repeat(2, 1fr)",
-                            xl: "repeat(3, 1fr)"
-                        }}
+                        templateColumns={templateColumns}
                         gap="16px"
                         padding="16px"
                         borderRadius="6px"
@@ -206,6 +211,7 @@ const BoardPage = () => {
                                     onClick={() => {
                                         navigate(`/boards/${item.board_id}`)
                                     }}
+                                    width={layout === 'grid' ? '325px' : '100%'}
                                     memberCount={item.member_count}
                                     members={item?.board_assignee ?? []}
                                     isOpen={isOpenCardId}

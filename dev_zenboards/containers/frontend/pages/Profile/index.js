@@ -9,6 +9,7 @@ import {
     VStack,
     HStack,
     Menu,
+    Avatar,
 } from '@chakra-ui/react';
 import Tasks from './TasksMenu';
 import { sidebarMenus } from './helper';
@@ -50,14 +51,14 @@ const Profile = () => {
                             justifyContent="space-between"
                             alignContent="center">
                             <HStack spacing={4}>
-                                <AvatarGroupList
-                                    avatars={
-                                        {
-                                            name: __("Saiful Islam", 'zenboards'),
-                                            image: __("https://i.ibb.co/Y7XN13WQ/Screenshot-2022-08-23-at-11-25-52-PM.png", 'zenboards'),
-                                        }
-                                    }
-                                />
+                                <Avatar.Root>
+                                    <Avatar.Fallback
+                                        name="Saiful Islam"
+                                    />
+                                    <Avatar.Image
+                                        src="https://i.ibb.co/Y7XN13WQ/Screenshot-2022-08-23-at-11-25-52-PM.png"
+                                        />
+                                </Avatar.Root>
                                 <Box>
                                     <HStack
                                         spacing={2}
