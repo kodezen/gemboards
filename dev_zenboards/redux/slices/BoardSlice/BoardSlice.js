@@ -7,7 +7,7 @@ import { archiveCard, createCard, deleteCard, updateCard } from "./cards/cards";
 import { addMemberToBoard, getMemberListOfBoard } from "./boardMember/boardMember";
 import { addMemberToCard } from "./cardMember/cardMember";
 
-export const getAllBoards = createAsyncThunk('contentManager/getAllBoards', async (_, thunkAPI) => {
+export const getAllBoards = createAsyncThunk('zenBoards/getAllBoards', async (_, thunkAPI) => {
     try {
         const response = await API.get(`${namespace}boards`)
         return response.data;
@@ -24,7 +24,7 @@ export const getAllBoards = createAsyncThunk('contentManager/getAllBoards', asyn
     }
 })
 
-export const getBoard = createAsyncThunk('contentManager/getBoard', async (boardId, thunkAPI) => {
+export const getBoard = createAsyncThunk('zenBoards/getBoard', async (boardId, thunkAPI) => {
     try {
         const response = await API.get(`${namespace}boards/${boardId}`)
         return response.data;
@@ -40,7 +40,7 @@ export const getBoard = createAsyncThunk('contentManager/getBoard', async (board
     }
 })
 
-export const deleteBoard = createAsyncThunk('contentManager/deleteBoard', (id, thunkAPI) => {
+export const deleteBoard = createAsyncThunk('zenBoards/deleteBoard', (id, thunkAPI) => {
     try {
         return makeRequest('delete_board', { id })
             .then((res) => {
@@ -65,7 +65,7 @@ export const deleteBoard = createAsyncThunk('contentManager/deleteBoard', (id, t
     }
 })
 
-export const createBoard = createAsyncThunk('contentManager/createBoard', (boardData, thunkAPI) => {
+export const createBoard = createAsyncThunk('zenBoards/createBoard', (boardData, thunkAPI) => {
     try {
         return makeRequest('create_board', boardData)
             .then((res) => {
@@ -92,7 +92,7 @@ export const createBoard = createAsyncThunk('contentManager/createBoard', (board
     }
 })
 
-export const updateBoard = createAsyncThunk('contentManager/updateBoard', (boardData, thunkAPI) => {
+export const updateBoard = createAsyncThunk('zenBoards/updateBoard', (boardData, thunkAPI) => {
     try {
         return makeRequest('create_board', boardData)
             .then((res) => {
@@ -187,7 +187,7 @@ const boardSlice = createSlice({
                 // Replace the optimistically added column with the server response
                 foundBoard.columns = foundBoard.columns.map((column) => {
                     if (column.id === tempId) {
-                        return res;
+                        return {...res, cards: []};
                     }
                     return column;
                 });

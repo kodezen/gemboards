@@ -20,7 +20,8 @@ const ColumnCard = ({
   cardIndex,
   columnIndex,
   openCardId,
-  setOpenCardId
+  setOpenCardId,
+  disableAssigneeEdit = false,
 }) => {
   const boards = useSelector((state) => state.boards);
 
@@ -32,6 +33,10 @@ const ColumnCard = ({
   const handleAssigneeMemberToCard = (member) => {
     dispatch(addMemberToCard({ board_id: boardId, column_id: columnId, card_id: cardId, user_id: member?.ID || member?.id }));
   }
+
+  const shouldRender = openCardId === cardId && !disableAssigneeEdit;
+
+  // console.log("disableAssigneeEdit: ", disableAssigneeEdit, "openCardId: ", openCardId, "cardId: ", cardId, "shouldRender: ", shouldRender);
 
   return (
     <Box
@@ -140,7 +145,7 @@ const ColumnCard = ({
         justifyContent="space-between"
         padding="8px"
       >
-        <Box position="relative">
+        <Box position={shouldRender ? "relative" : ''}>
           <AvatarGroup gap="0" spaceX="-3" size="xs" onClick={(e) => e.stopPropagation()}>
             {assignee.length > 0 ? assignee.map((member) => (
               <Avatar.Root key={member.id}>
@@ -157,8 +162,9 @@ const ColumnCard = ({
             )}
           </AvatarGroup>
 
-          {openCardId === cardId && (
+          {shouldRender && (
             <SelectAndAddMembers
+              key={`card-${cardId}-${disableAssigneeEdit ? 'disabled' : 'enabled'}`}
               setIsOpen={setOpenCardId}
               suffix="column-card"
               members={currentBoardMembers}

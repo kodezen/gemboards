@@ -592,7 +592,8 @@ const ColumnCard = ({
   cardIndex,
   columnIndex,
   openCardId,
-  setOpenCardId
+  setOpenCardId,
+  disableAssigneeEdit = false
 }) => {
   const boards = (0,react_redux__WEBPACK_IMPORTED_MODULE_9__.useSelector)(state => state.boards);
   const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_9__.useDispatch)();
@@ -606,6 +607,10 @@ const ColumnCard = ({
       user_id: member?.ID || member?.id
     }));
   };
+  const shouldRender = openCardId === cardId && !disableAssigneeEdit;
+
+  // console.log("disableAssigneeEdit: ", disableAssigneeEdit, "openCardId: ", openCardId, "cardId: ", cardId, "shouldRender: ", shouldRender);
+
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Box, {
     cursor: "pointer",
     bg: "#ffffff",
@@ -710,7 +715,7 @@ const ColumnCard = ({
       justifyContent: "space-between",
       padding: "8px",
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Box, {
-        position: "relative",
+        position: shouldRender ? "relative" : '',
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.AvatarGroup, {
           gap: "0",
           spaceX: "-3",
@@ -732,12 +737,12 @@ const ColumnCard = ({
               src: ""
             })]
           })
-        }), openCardId === cardId && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_ZComponents_SelectAndAddMembers__WEBPACK_IMPORTED_MODULE_6__["default"], {
+        }), shouldRender && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_ZComponents_SelectAndAddMembers__WEBPACK_IMPORTED_MODULE_6__["default"], {
           setIsOpen: setOpenCardId,
           suffix: "column-card",
           members: currentBoardMembers,
           addAction: handleAssigneeMemberToCard
-        })]
+        }, `card-${cardId}-${disableAssigneeEdit ? 'disabled' : 'enabled'}`)]
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.Text, {
         fontSize: "12px",
         fontWeight: "500",
@@ -764,13 +769,15 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/box/box.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/box/box.js");
 /* harmony import */ var _dnd_kit_sortable__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @dnd-kit/sortable */ "./node_modules/@dnd-kit/sortable/dist/sortable.esm.js");
 /* harmony import */ var _dnd_kit_utilities__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @dnd-kit/utilities */ "./node_modules/@dnd-kit/utilities/dist/utilities.esm.js");
 /* harmony import */ var _ZComponents_Card_ColumnCard__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @ZComponents/Card/ColumnCard */ "./dev_zenboards/components/Card/ColumnCard.js");
 /* harmony import */ var _ZContainers_frontend_pages_TaskPage_TaskDetails_TaskModal__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @ZContainers/frontend/pages/TaskPage/TaskDetails/TaskModal */ "./dev_zenboards/containers/frontend/pages/TaskPage/TaskDetails/TaskModal.js");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__);
+/* harmony import */ var _dnd_kit_core__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @dnd-kit/core */ "./node_modules/@dnd-kit/core/dist/core.esm.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__);
+
 
 
 
@@ -797,7 +804,13 @@ const SortableCard = ({
     id: `card-${card.id}`
   });
   const [isOpenModal, setIsOpenModal] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Box, {
+  const [isSorting, setIsSorting] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
+  (0,_dnd_kit_core__WEBPACK_IMPORTED_MODULE_5__.useDndMonitor)({
+    onDragStart: () => setIsSorting(true),
+    onDragEnd: () => setIsSorting(false),
+    onDragCancel: () => setIsSorting(false)
+  });
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Box, {
     ref: setNodeRef,
     ...attributes,
     ...listeners,
@@ -807,7 +820,7 @@ const SortableCard = ({
       opacity: isDragging ? 0.5 : 1,
       cursor: 'grab'
     },
-    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_ZComponents_Card_ColumnCard__WEBPACK_IMPORTED_MODULE_3__["default"], {
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_Card_ColumnCard__WEBPACK_IMPORTED_MODULE_3__["default"], {
       cardIndex: cardIndex,
       columnIndex: columnIndex,
       title: card.title,
@@ -817,8 +830,9 @@ const SortableCard = ({
       cardId: card.id,
       setIsOpenModal: setIsOpenModal,
       openCardId: openCardId,
-      setOpenCardId: setOpenCardId
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_ZContainers_frontend_pages_TaskPage_TaskDetails_TaskModal__WEBPACK_IMPORTED_MODULE_4__["default"], {
+      setOpenCardId: setOpenCardId,
+      disableAssigneeEdit: isSorting
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZContainers_frontend_pages_TaskPage_TaskDetails_TaskModal__WEBPACK_IMPORTED_MODULE_4__["default"], {
       cardIndex: cardIndex,
       columnIndex: columnIndex,
       isOpen: isOpenModal,
@@ -5117,9 +5131,6 @@ const TaskPage = () => {
           foundCard
         });
         if (foundCard) {
-          console.log('çard: ', {
-            foundCard
-          });
           taskFromValues = foundCard;
           break;
         }
@@ -5190,7 +5201,10 @@ const TaskPage = () => {
       dispatch((0,_ZRedux_slices_BoardSlice_columns_columns__WEBPACK_IMPORTED_MODULE_9__.createColumn)(newColumnData)).then(({
         payload
       }) => {
-        setColumns([...columns, payload.res]);
+        setColumns([...columns, {
+          ...payload.res,
+          cards: []
+        }]);
       }).finally(() => {
         setOpenColumnInput(false);
         setSubmitting(false);
@@ -5417,7 +5431,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-const getAllBoards = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_7__.createAsyncThunk)('contentManager/getAllBoards', async (_, thunkAPI) => {
+const getAllBoards = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_7__.createAsyncThunk)('zenBoards/getAllBoards', async (_, thunkAPI) => {
   try {
     const response = await _ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.API.get(`${_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.namespace}boards`);
     return response.data;
@@ -5430,7 +5444,7 @@ const getAllBoards = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_7__.createAsyn
     return thunkAPI.rejectWithValue(error.message);
   }
 });
-const getBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_7__.createAsyncThunk)('contentManager/getBoard', async (boardId, thunkAPI) => {
+const getBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_7__.createAsyncThunk)('zenBoards/getBoard', async (boardId, thunkAPI) => {
   try {
     const response = await _ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.API.get(`${_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.namespace}boards/${boardId}`);
     return response.data;
@@ -5443,7 +5457,7 @@ const getBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_7__.createAsyncThu
     return thunkAPI.rejectWithValue(error.message);
   }
 });
-const deleteBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_7__.createAsyncThunk)('contentManager/deleteBoard', (id, thunkAPI) => {
+const deleteBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_7__.createAsyncThunk)('zenBoards/deleteBoard', (id, thunkAPI) => {
   try {
     return (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.makeRequest)('delete_board', {
       id
@@ -5464,7 +5478,7 @@ const deleteBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_7__.createAsync
     return thunkAPI.rejectWithValue(error.message);
   }
 });
-const createBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_7__.createAsyncThunk)('contentManager/createBoard', (boardData, thunkAPI) => {
+const createBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_7__.createAsyncThunk)('zenBoards/createBoard', (boardData, thunkAPI) => {
   try {
     return (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.makeRequest)('create_board', boardData).then(res => {
       if (res?.success) {
@@ -5491,7 +5505,7 @@ const createBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_7__.createAsync
     return thunkAPI.rejectWithValue(error.message);
   }
 });
-const updateBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_7__.createAsyncThunk)('contentManager/updateBoard', (boardData, thunkAPI) => {
+const updateBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_7__.createAsyncThunk)('zenBoards/updateBoard', (boardData, thunkAPI) => {
   try {
     return (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.makeRequest)('create_board', boardData).then(res => {
       if (res?.success) {
@@ -5579,7 +5593,10 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_7__.createSlice)
       // Replace the optimistically added column with the server response
       foundBoard.columns = foundBoard.columns.map(column => {
         if (column.id === tempId) {
-          return res;
+          return {
+            ...res,
+            cards: []
+          };
         }
         return column;
       });
@@ -5848,7 +5865,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-const addMemberToBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('contentManager/addMemberToBoard', async (memberData, thunkAPI) => {
+const addMemberToBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('zenBoards/addMemberToBoard', async (memberData, thunkAPI) => {
   try {
     return (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.makeRequest)('add_member', memberData).then(res => {
       if (res?.success) {
@@ -5872,7 +5889,7 @@ const addMemberToBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.create
     return thunkAPI.rejectWithValue(error.message);
   }
 });
-const getMemberListOfBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('contentManager/getMemberListOfBoard', async (board_id, thunkAPI) => {
+const getMemberListOfBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('zenBoards/getMemberListOfBoard', async (board_id, thunkAPI) => {
   try {
     return (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.makeRequest)('get_board_members', {
       board_id
@@ -5914,7 +5931,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-const addMemberToCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('contentManager/addMemberToCard', async (memberData, thunkAPI) => {
+const addMemberToCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('zenBoards/addMemberToCard', async (memberData, thunkAPI) => {
   try {
     return (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.makeRequest)('assign_card', memberData).then(res => {
       if (res?.success) {
@@ -5966,7 +5983,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-const createCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('contentManager/createCard', async (cardData, thunkAPI) => {
+const createCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('zenBoards/createCard', async (cardData, thunkAPI) => {
   const {
     id,
     title,
@@ -6013,7 +6030,7 @@ const createCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncT
     });
   }
 });
-const updateCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('contentManager/updateCard', async (cardData, thunkAPI) => {
+const updateCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('zenBoards/updateCard', async (cardData, thunkAPI) => {
   try {
     const res = await _ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.API.put(`${_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.namespace}zenboards_task/${parseInt(cardData.id)}`, cardData);
     thunkAPI.dispatch((0,_ZRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_2__.showNotification)({
@@ -6044,7 +6061,7 @@ const updateCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncT
     });
   }
 });
-const deleteCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('contentManager/deleteCard', ({
+const deleteCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('zenBoards/deleteCard', ({
   columnId,
   cardId,
   boardId
@@ -6074,7 +6091,7 @@ const deleteCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncT
     return thunkAPI.rejectWithValue(error.message);
   }
 });
-const archiveCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('contentManager/archiveCard', ({
+const archiveCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('zenBoards/archiveCard', ({
   columnId,
   cardId,
   boardId
@@ -6130,7 +6147,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-// export const getAllColumns = createAsyncThunk('contentManager/getAllColumns', (boardId, thunkAPI) => {
+// export const getAllColumns = createAsyncThunk('zenBoards/getAllColumns', (boardId, thunkAPI) => {
 //     try {
 //         const params = boardId ? { board_id: boardId } : {};
 //         return makeRequest('get_columns', params)
@@ -6149,7 +6166,7 @@ __webpack_require__.r(__webpack_exports__);
 //     }
 // })
 
-const createColumn = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('contentManager/createColumn', (columnData, thunkAPI) => {
+const createColumn = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('zenBoards/createColumn', (columnData, thunkAPI) => {
   try {
     return (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.makeRequest)('create_column', columnData).then(res => {
       thunkAPI.dispatch((0,_ZRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_2__.showNotification)({
@@ -6171,7 +6188,7 @@ const createColumn = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyn
     return thunkAPI.rejectWithValue(error.message);
   }
 });
-const updateColumn = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('contentManager/updateColumn', (columnData, thunkAPI) => {
+const updateColumn = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('zenBoards/updateColumn', (columnData, thunkAPI) => {
   try {
     return (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.makeRequest)('create_column', columnData).then(res => {
       thunkAPI.dispatch((0,_ZRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_2__.showNotification)({
@@ -6193,7 +6210,7 @@ const updateColumn = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyn
     return thunkAPI.rejectWithValue(error.message);
   }
 });
-const deleteColumn = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('contentManager/deleteColumn', ({
+const deleteColumn = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('zenBoards/deleteColumn', ({
   column_id,
   board_id
 }, thunkAPI) => {

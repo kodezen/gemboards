@@ -33,7 +33,7 @@ The `SelectAndAddMembers` component is a reusable dropdown UI used for searching
 The component appears absolutely positioned with a variable `top` offset depending on the `suffix` value:
 
 - `board-card` → `350px`
-- `column-card` → `244px`
+- `column-card` → `42px`
 - `task-modal` → `156px`
 - `default` → `350px`
 

@@ -3,7 +3,7 @@ import { makeRequest } from "@ZUtils/helper";
 import { __ } from "@wordpress/i18n";
 import { showNotification } from "@ZRedux/slices/notificationSlice/notificationSlice";
 
-// export const getAllColumns = createAsyncThunk('contentManager/getAllColumns', (boardId, thunkAPI) => {
+// export const getAllColumns = createAsyncThunk('zenBoards/getAllColumns', (boardId, thunkAPI) => {
 //     try {
 //         const params = boardId ? { board_id: boardId } : {};
 //         return makeRequest('get_columns', params)
@@ -22,7 +22,7 @@ import { showNotification } from "@ZRedux/slices/notificationSlice/notificationS
 //     }
 // })
 
-export const createColumn = createAsyncThunk('contentManager/createColumn', (columnData, thunkAPI) => {
+export const createColumn = createAsyncThunk('zenBoards/createColumn', (columnData, thunkAPI) => {
     try {
         return makeRequest('create_column', columnData)
             .then((res) => {
@@ -47,7 +47,7 @@ export const createColumn = createAsyncThunk('contentManager/createColumn', (col
     }
 })
 
-export const updateColumn = createAsyncThunk('contentManager/updateColumn', (columnData, thunkAPI) => {
+export const updateColumn = createAsyncThunk('zenBoards/updateColumn', (columnData, thunkAPI) => {
     try {
         return makeRequest('create_column', columnData)
             .then((res) => {
@@ -72,7 +72,7 @@ export const updateColumn = createAsyncThunk('contentManager/updateColumn', (col
     }
 })
 
-export const deleteColumn = createAsyncThunk('contentManager/deleteColumn', ({column_id, board_id}, thunkAPI) => {
+export const deleteColumn = createAsyncThunk('zenBoards/deleteColumn', ({column_id, board_id}, thunkAPI) => {
     try {
         return makeRequest('delete_column', {column_id})
             .then((res) => {

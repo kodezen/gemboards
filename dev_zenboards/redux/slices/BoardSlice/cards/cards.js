@@ -3,7 +3,7 @@ import { API, makeRequest, namespace, rest_url } from "@ZUtils/helper";
 import { __ } from "@wordpress/i18n";
 import { showNotification } from "@ZRedux/slices/notificationSlice/notificationSlice";
 
-export const createCard = createAsyncThunk('contentManager/createCard', async (cardData, thunkAPI) => {
+export const createCard = createAsyncThunk('zenBoards/createCard', async (cardData, thunkAPI) => {
   const { id, title, slug, ...restCardData } = cardData;
   try {
     const res = await API.post(`${namespace}zenboards_task`, { card_data: { ...restCardData }, title, slug, content: '', excerpt: '' });
@@ -40,7 +40,7 @@ export const createCard = createAsyncThunk('contentManager/createCard', async (c
   }
 });
 
-export const updateCard = createAsyncThunk('contentManager/updateCard', async (cardData, thunkAPI) => {
+export const updateCard = createAsyncThunk('zenBoards/updateCard', async (cardData, thunkAPI) => {
   try {
     const res = await API.put(`${namespace}zenboards_task/${parseInt(cardData.id)}`, cardData);
 
@@ -76,7 +76,7 @@ export const updateCard = createAsyncThunk('contentManager/updateCard', async (c
 );
 
 
-export const deleteCard = createAsyncThunk('contentManager/deleteCard', ({ columnId, cardId, boardId }, thunkAPI) => {
+export const deleteCard = createAsyncThunk('zenBoards/deleteCard', ({ columnId, cardId, boardId }, thunkAPI) => {
   try {
     return makeRequest('delete_card', { card_id: cardId })
       .then((res) => {
@@ -101,7 +101,7 @@ export const deleteCard = createAsyncThunk('contentManager/deleteCard', ({ colum
   }
 })
 
-export const archiveCard = createAsyncThunk('contentManager/archiveCard', ({ columnId, cardId, boardId }, thunkAPI) => {
+export const archiveCard = createAsyncThunk('zenBoards/archiveCard', ({ columnId, cardId, boardId }, thunkAPI) => {
   try {
     return makeRequest('archive_card', { card_id: cardId })
       .then((res) => {

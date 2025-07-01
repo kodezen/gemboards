@@ -3,7 +3,7 @@ import { API, makeRequest, namespace, rest_url } from "@ZUtils/helper";
 import { __ } from "@wordpress/i18n";
 import { showNotification } from "@ZRedux/slices/notificationSlice/notificationSlice";
 
-export const addMemberToBoard = createAsyncThunk('contentManager/addMemberToBoard', async (memberData, thunkAPI) => {
+export const addMemberToBoard = createAsyncThunk('zenBoards/addMemberToBoard', async (memberData, thunkAPI) => {
     try {
         return makeRequest('add_member', memberData)
             .then((res) => {
@@ -30,7 +30,7 @@ export const addMemberToBoard = createAsyncThunk('contentManager/addMemberToBoar
     }
 });
 
-export const getMemberListOfBoard = createAsyncThunk('contentManager/getMemberListOfBoard', async (board_id, thunkAPI) => {
+export const getMemberListOfBoard = createAsyncThunk('zenBoards/getMemberListOfBoard', async (board_id, thunkAPI) => {
     try {
         return makeRequest('get_board_members', {board_id})
             .then((res) => {

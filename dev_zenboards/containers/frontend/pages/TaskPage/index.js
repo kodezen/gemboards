@@ -121,6 +121,7 @@ const TaskPage = () => {
       let sourceCardIndex, destinationCardIndex;
 
       columns.forEach((column, colIndex) => {
+
         // Look for the source column and card index
         const cardIndex = column.cards.findIndex((c) => `${c.id}` === activeCardId);
         if (cardIndex !== -1) {
@@ -184,7 +185,6 @@ const TaskPage = () => {
         const foundCard = column.cards.find(card => card.task_id === values.task_id);
         console.log({ foundCard });
         if (foundCard) {
-          console.log('çard: ', { foundCard });
           taskFromValues = foundCard;
           break;
         }
@@ -257,7 +257,7 @@ const TaskPage = () => {
       }
 
       dispatch(createColumn(newColumnData)).then(({ payload }) => {
-        setColumns([...columns, payload.res]);
+        setColumns([...columns, {...payload.res, cards: []}]);
       }).finally(() => {
         setOpenColumnInput(false);
         setSubmitting(false);

@@ -3,7 +3,7 @@ import { API, makeRequest, namespace, rest_url } from "@ZUtils/helper";
 import { __ } from "@wordpress/i18n";
 import { showNotification } from "@ZRedux/slices/notificationSlice/notificationSlice";
 
-export const addMemberToCard = createAsyncThunk('contentManager/addMemberToCard', async (memberData, thunkAPI) => {
+export const addMemberToCard = createAsyncThunk('zenBoards/addMemberToCard', async (memberData, thunkAPI) => {
     try {
         return makeRequest('assign_card', memberData)
             .then((res) => {
