@@ -24,6 +24,7 @@ import { createCard, updateCard } from '@ZRedux/slices/BoardSlice/cards/cards';
 import { generateSlug } from '@ZUtils/helper';
 import TaskDrawer from './TaskDrawer/TaskDrawer';
 import { getMemberListOfBoard } from '@ZRedux/slices/BoardSlice/boardMember/boardMember';
+import SubTopBar from '@ZComponents/SubTopBar';
 
 const TaskPage = () => {
   const boards = useSelector((state) => state.boards);
@@ -39,6 +40,7 @@ const TaskPage = () => {
   const { boardId: urlBoardId } = useParams();
 
   const matchedBoard = boards?.data.find((item) => parseInt(item.board_id) === parseInt(urlBoardId));
+  console.log({matchedBoard});
   const [columns, setColumns] = useState(matchedBoard?.columns ?? []);
 
 
@@ -60,33 +62,25 @@ const TaskPage = () => {
     })
   );
 
-  // Triggered when a drag action starts
   const handleDragStart = (event) => {
     const { active } = event;
     const { id } = active;
 
-    // Find the card being dragged based on its unique ID
     const foundCard = columns
-      .flatMap((col) => col.cards) // Flatten all cards from all columns
-      .find((card) => `card-${card.id}` === active.id); // Look for the matching card
+      .flatMap((col) => col.cards)
+      .find((card) => `card-${card.id}` === active.id);
 
-    // If the card exists, set it as the currently active card (for styling or tracking)
     if (foundCard) setActiveCard(foundCard);
   };
 
-  // Triggered when a drag action ends (either a card or a column is dropped)
   const handleDragEnd = (event) => {
     const { active, over } = event;
-    setActiveCard(null); // Clear the active card (drag state cleanup)
-
-    // If nothing is hovered or dragged item is dropped in same position, do nothing
+    setActiveCard(null);
     if (!over || active.id === over.id) return;
 
-    // Check if a column (not a card) is being dragged
     const isActiveColumn = active.id.startsWith('column-');
     const isOverColumn = over.id.startsWith('column-');
 
-    // If both active and over items are columns, reorder columns
     if (isActiveColumn && isOverColumn) {
       const activeColumnId = active.id.replace('column-', '');
       const overColumnId = over.id.replace('column-', '');
@@ -95,17 +89,15 @@ const TaskPage = () => {
       const newIndex = columns.findIndex(c => `${c.id}` === overColumnId);
 
       const newColumns = [...columns];
-      const [movedColumn] = newColumns.splice(oldIndex, 1); // Remove the dragged column
-      newColumns.splice(newIndex, 0, movedColumn); // Insert it at the new position
+      const [movedColumn] = newColumns.splice(oldIndex, 1);
+      newColumns.splice(newIndex, 0, movedColumn);
 
-      setColumns(newColumns); // Update state with new column order
+      setColumns(newColumns);
       return;
     }
 
     if (active.id.startsWith('card-') && over.id) {
-      // Extract clean IDs
       const activeCardId = active.id.replace('card-', '');
-      // const overId = over.id.replace(/(card|column)-/, '');
       let overCardId = null;
       let overColumnId = null;
 
@@ -115,21 +107,17 @@ const TaskPage = () => {
         overColumnId = over.id.replace('column-', '');
       }
 
-
-      // Otherwise, we're dragging a card — prepare to move it
       let sourceColumnIndex, destinationColumnIndex;
       let sourceCardIndex, destinationCardIndex;
 
       columns.forEach((column, colIndex) => {
 
-        // Look for the source column and card index
         const cardIndex = column.cards.findIndex((c) => `${c.id}` === activeCardId);
         if (cardIndex !== -1) {
           sourceColumnIndex = colIndex;
           sourceCardIndex = cardIndex;
         }
 
-        // Look for the destination column and card index
         if (overCardId !== null) {
           const overCardIndex = column.cards.findIndex((c) => `${c.id}` === overCardId);
           if (overCardIndex !== -1 && destinationColumnIndex === undefined) {
@@ -138,31 +126,24 @@ const TaskPage = () => {
           }
         }
 
-        // If the card is dropped over an empty column (no target card),
-        // fallback to placing it at the start of that column
         if (overColumnId !== null && `${column.id}` === overColumnId && destinationColumnIndex === undefined) {
           destinationColumnIndex = colIndex;
           destinationCardIndex = column.cards.length;
         }
       });
 
-      // If either source or destination is not identified, exit early
       if (sourceColumnIndex === undefined || destinationColumnIndex === undefined) return;
 
-      // Move the card from source to destination
       const cardToMove = columns[sourceColumnIndex].cards[sourceCardIndex];
       let newColumns = columns.map(col => ({
         ...col,
-        cards: [...col.cards]  // shallow copy of nested array
+        cards: [...col.cards]
       }));
 
-      // Remove the card from its original location
       newColumns[sourceColumnIndex].cards.splice(sourceCardIndex, 1);
 
-      // Insert it at the new location
       newColumns[destinationColumnIndex].cards.splice(destinationCardIndex, 0, cardToMove);
 
-      // Update the state to reflect the new card arrangement
       setColumns(newColumns);
     }
   };
@@ -280,6 +261,16 @@ const TaskPage = () => {
           {({ handleSubmit, setFieldValue, values }) => {
             return (
               <>
+              <SubTopBar
+              heading={matchedBoard?.board_title}
+              >
+                  <Button
+                    variant="outline"
+                    onClick={() => setIsOpenTaskDrawer(true)}
+                  >
+                    {__('Filter', 'zenboards')}
+                  </Button>
+              </SubTopBar>
                 <Box
                   px="2"
                   padding="12px"
@@ -417,17 +408,6 @@ const TaskPage = () => {
                       </Box>
                     )}
                   </Box>
-
-
-                  {/* Need to remove after completing the top bar */}
-                  <Button
-                    variant="solid"
-                    bg="var(--zenboards-primary-color)"
-                    onClick={() => setIsOpenTaskDrawer(true)}
-                  >
-                    {__('Open Filter Drawer', 'zenboards')}
-                  </Button>
-
                 </Box>
 
                 {/* Task Drawer */}
