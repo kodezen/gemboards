@@ -7,6 +7,7 @@ import ZMenu from '@ZComponents/Menu';
 import SelectAndAddMembers from '@ZComponents/SelectAndAddMembers';
 import { getUser } from '@ZRedux/slices/userSlice/userSlice';
 import { addMemberToBoard } from '@ZRedux/slices/BoardSlice/boardMember/boardMember';
+import AvatarGroupList from '@ZComponents/AvatarGroup';
 
 const BoardCard = ({
     tag = __('Kanaban', 'zenboards'),
@@ -36,7 +37,7 @@ const BoardCard = ({
             setLoading(true);
             dispatch(getUser({ email: searchQuery }))
                 .then(({ payload }) => {
-                    if (payload?.ID || payload?.id) {   
+                    if (payload?.ID || payload?.id) {
                         setFetchedMembers([payload]);
                     }
                 })
@@ -143,20 +144,9 @@ const BoardCard = ({
                 padding="8px 16px"
                 borderTop="1px solid #CBD1D7"
             >
-                <AvatarGroup gap="0" spaceX="-3" size="xs" onClick={(e) => e.stopPropagation()}>
-                    {members.length > 0 ? members.map((member, index) => (
-                        <Avatar.Root key={member.id}>
-                            <Avatar.Fallback name={member.name} />
-                            <Avatar.Image src={member.avatar} />
-                        </Avatar.Root>
-                    )) : (
-                        <Avatar.Root onClick={() => setIsOpen(true)}>
-                            <Avatar.Fallback name="+" />
-                            <Avatar.Image src="" />
-                        </Avatar.Root>
-                    )}
-                </AvatarGroup>
-
+                <span onClick={(e) => e.stopPropagation()}>
+                    <AvatarGroupList avatars={members} onClick={() => setIsOpen(true)} />
+                </span>
                 <Text fontSize="16px" fontWeight="500" color="gray.800">{memberCount} / {memberLimit}</Text>
             </Box>
             {isOpen && <SelectAndAddMembers

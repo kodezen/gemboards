@@ -4,7 +4,7 @@ import { showNotification } from "../notificationSlice/notificationSlice";
 import { __ } from "@wordpress/i18n";
 import { createColumn, deleteColumn, updateColumn } from "./columns/columns";
 import { archiveCard, createCard, deleteCard, updateCard } from "./cards/cards";
-import { addMemberToBoard, getMemberListOfBoard } from "./boardMember/boardMember";
+import { addMemberToBoard, getMemberListOfBoard, removeMemberFromBoard } from "./boardMember/boardMember";
 import { addMemberToCard, removeMemberFromCard } from "./cardMember/cardMember";
 
 export const getAllBoards = createAsyncThunk('zenBoards/getAllBoards', async (_, thunkAPI) => {
@@ -375,6 +375,24 @@ const boardSlice = createSlice({
                     return item;
                 });
             })
+
+            .addCase(removeMemberFromBoard.fulfilled, (state, action) => {
+                const { res, board_id } = action.payload;
+
+                const board = state.data.find(b => b.board_id === board_id);
+                if (!board) return;
+
+                state.data = state.data.map((item) => {
+                    if (parseInt(item.board_id) === parseInt(board_id)) {
+                        return {
+                            ...item,
+                            board_assignee: item.board_assignee.filter(item => item.id !== res.user_id),
+                        };
+                    }
+                    return item;
+                });
+            })
+
             .addCase(getMemberListOfBoard.fulfilled, (state, action) => {
                 const { res, board_id } = action.payload;
 

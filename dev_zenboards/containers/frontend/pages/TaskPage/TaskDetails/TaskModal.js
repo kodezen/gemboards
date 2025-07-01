@@ -14,7 +14,6 @@ import CustomDateDropdown from './CustomDateSelector';
 import { useDispatch, useSelector } from 'react-redux';
 import SelectAndAddMembers from '@ZComponents/SelectAndAddMembers';
 import { addMemberToCard, removeMemberFromCard } from '@ZRedux/slices/BoardSlice/cardMember/cardMember';
-import { useParams } from 'react-router-dom';
 
 // const cardData = {
 //     id: 1,
@@ -133,9 +132,12 @@ const TaskModal = ({
     const [tabValue, setTabValue] = useState('all');
     const [isOpenAddMembers, setOpenAddMembers] = useState(false);
     const [isOpenAddDate, setOpenAddDate] = useState(false);
+    const [searchQuery, setSearchQuery] = useState(false);
+    const [filteredMembers, setFilteredMembers] = useState([]);
 
     const dispatch = useDispatch();
-    const { boardId: urlBoardId } = useParams();
+
+    const currentBoardMembers = boards?.data.find((item) => parseInt(item.board_id) === cardData?.board_id)?.board_assignee;
 
     const tabsData = [
         {
@@ -164,6 +166,13 @@ const TaskModal = ({
         const memberData = { board_id: cardData.board_id, column_id: cardData?.column_id, card_id: cardData.id, user_id: member?.ID || member?.id };
         dispatch(removeMemberFromCard(memberData));
     }
+
+    useEffect(() => {
+        if (searchQuery) {
+            const filteredMembers = currentBoardMembers.filter((member) => member?.name.toLowerCase().includes(searchQuery.toLowerCase()));
+            setFilteredMembers(filteredMembers);
+        } else setFilteredMembers(currentBoardMembers);
+    }, [searchQuery, currentBoardMembers]);
 
     return (
         <Modal
@@ -378,7 +387,8 @@ const TaskModal = ({
 
             {isOpenAddMembers && (
                 <SelectAndAddMembers
-                    members={boards?.data[0]?.board_assignee}
+                    members={filteredMembers}
+                    setSearchQuery={setSearchQuery}
                     assignees={cardData?.assignee}
                     setIsOpen={setOpenAddMembers}
                     suffix='task-modal'

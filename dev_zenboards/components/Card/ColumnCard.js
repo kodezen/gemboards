@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { Box, Flex, Text } from '@chakra-ui/react';
 import { Avatar, AvatarGroup } from "@chakra-ui/react"
@@ -8,7 +8,8 @@ import { ArchiveIcon, CopyIcon, PencilIcon, ShareIcon, ShuffleIcon, TrashIcon } 
 import { useDispatch, useSelector } from 'react-redux';
 import { archiveCard, deleteCard } from '@ZRedux/slices/BoardSlice/cards/cards';
 import SelectAndAddMembers from '@ZComponents/SelectAndAddMembers';
-import { addMemberToCard } from '@ZRedux/slices/BoardSlice/cardMember/cardMember';
+import { addMemberToCard, removeMemberFromCard } from '@ZRedux/slices/BoardSlice/cardMember/cardMember';
+import AvatarGroupList from '@ZComponents/AvatarGroup';
 
 const ColumnCard = ({
   title = __('New Card', 'zenboards'),
@@ -24,6 +25,8 @@ const ColumnCard = ({
   disableAssigneeEdit = false,
 }) => {
   const boards = useSelector((state) => state.boards);
+  const [searchQuery, setSearchQuery] = useState(false);
+  const [filteredMembers, setFilteredMembers] = useState([]);
 
   const dispatch = useDispatch();
   const boardId = parseInt(app_route.board_id);
@@ -34,9 +37,19 @@ const ColumnCard = ({
     dispatch(addMemberToCard({ board_id: boardId, column_id: columnId, card_id: cardId, user_id: member?.ID || member?.id }));
   }
 
+  const handleRemoveMember = (member) => {
+    const memberData = { board_id: boardId, column_id: columnId, card_id: cardId, user_id: member?.ID || member?.id };
+    dispatch(removeMemberFromCard(memberData));
+  }
+
   const shouldRender = openCardId === cardId && !disableAssigneeEdit;
 
-  // console.log("disableAssigneeEdit: ", disableAssigneeEdit, "openCardId: ", openCardId, "cardId: ", cardId, "shouldRender: ", shouldRender);
+  useEffect(() => {
+    if (searchQuery) {
+      const filteredMembers = currentBoardMembers.filter((member) => member?.name.toLowerCase().includes(searchQuery.toLowerCase()));
+      setFilteredMembers(filteredMembers);
+    } else setFilteredMembers(currentBoardMembers);
+  }, [searchQuery, currentBoardMembers]);
 
   return (
     <Box
@@ -146,29 +159,18 @@ const ColumnCard = ({
         padding="8px"
       >
         <Box position={shouldRender ? "relative" : ''}>
-          <AvatarGroup gap="0" spaceX="-3" size="xs" onClick={(e) => e.stopPropagation()}>
-            {assignee.length > 0 ? assignee.map((member) => (
-              <Avatar.Root key={member.id}>
-                <Avatar.Fallback name={member.name} />
-                <Avatar.Image src={member.avatar} />
-              </Avatar.Root>
-            )) : (
-              <Avatar.Root onClick={() => {
-                setOpenCardId(prev => prev === cardId ? null : cardId);
-              }}>
-                <Avatar.Fallback name="+" />
-                <Avatar.Image src="" />
-              </Avatar.Root>
-            )}
-          </AvatarGroup>
+          <AvatarGroupList avatars={assignee} onClick={() => setOpenCardId(prev => prev === cardId ? null : cardId)} />
 
           {shouldRender && (
             <SelectAndAddMembers
               key={`card-${cardId}-${disableAssigneeEdit ? 'disabled' : 'enabled'}`}
               setIsOpen={setOpenCardId}
               suffix="column-card"
-              members={currentBoardMembers}
+              members={filteredMembers}
+              assignees={assignee}
               addAction={handleAssigneeMemberToCard}
+              removeAction={handleRemoveMember}
+              setSearchQuery={setSearchQuery}
             />
           )}
 

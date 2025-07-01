@@ -163,8 +163,8 @@ class BoardMembers extends AbstractAjaxHandler
 
     public function remove_member($request)
     {
-        $board_id = $request['board_id'] ?? 0;
-        $user_id = $request['user_id'] ?? 0;
+        $board_id = (int) $request['board_id'] ?? 0;
+        $user_id = (int) $request['user_id'] ?? 0;
 
         if (empty($board_id) || empty($user_id)) {
             wp_send_json_error([
@@ -187,7 +187,8 @@ class BoardMembers extends AbstractAjaxHandler
 
         wp_send_json_success([
             'message' => 'Member removed successfully.',
-            'status' => 200
+            'status' => 200,
+            'user_id' => $user_id
         ]);
     }
 }
