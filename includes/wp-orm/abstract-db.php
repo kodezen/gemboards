@@ -1,8 +1,8 @@
 <?php
 
-namespace ZenBoards\Orm;
+namespace ZenBoards\WpOrm;
 
-use ZenBoards\Classes\Exception\ZenboardsException;
+use ZenBoards\WpOrm\Exception\Exceptions;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -37,12 +37,12 @@ abstract class AbstractDb {
 	/**
 	 * Constructor.
 	 *
-	 * @throws ZenboardsException
+	 * @throws Exceptions
 	 */
 	public function __construct() {
 		global $wpdb;
 		if ( ! $wpdb ) {
-			throw new ZenboardsException( 'Global $wpdb is not available.' );
+			throw new Exceptions( 'Global $wpdb is not available.' );
 		}
 		$this->wpdb           = $wpdb;
 		$this->prefix         = $wpdb->prefix;

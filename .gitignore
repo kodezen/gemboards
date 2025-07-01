@@ -2,6 +2,7 @@
 node_modules/
 vendor/
 library/vendor/
+includes/wp-orm/readme.md
 !library/deps
 !assets/scss/vendor
 assets/js/*.txt
