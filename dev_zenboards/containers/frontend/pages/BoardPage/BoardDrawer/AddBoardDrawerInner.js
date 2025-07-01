@@ -1,4 +1,5 @@
 import { Field, Input, Textarea, HStack, Flex } from "@chakra-ui/react";
+import { __ } from '@wordpress/i18n';
 import Dropdown from "@ZComponents/Dropdown";
 import { useFormikContext } from "formik";
 
@@ -13,7 +14,7 @@ const AddBoardDrawerInner = () => {
     return (
         <Flex flexDirection="column" gap="12px" width="full">
             <Field.Root required>
-                <Field.Label>Name <Field.RequiredIndicator /></Field.Label>
+                <Field.Label>{__('Name', 'zenboards')} <Field.RequiredIndicator /></Field.Label>
                 <Input
                     placeholder="Development Team"
                     name="board_title"
@@ -37,7 +38,7 @@ const AddBoardDrawerInner = () => {
             />
             <Field.Root>
                 <Field.Label>
-                    Description <span style={{ fontWeight: 'normal', fontSize: '0.875rem' }}>(optional)</span>
+                   {__('Description', 'zenboards')} <span style={{ fontWeight: 'normal', fontSize: '0.875rem' }}>(optional)</span>
                 </Field.Label>
                 <Textarea
                     placeholder="Add More details description..."

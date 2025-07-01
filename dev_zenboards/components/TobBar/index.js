@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { __ } from '@wordpress/i18n';
 import {
     Box,
     Flex,
@@ -9,8 +10,6 @@ import {
     Container,
     Image,
     Portal
-
-
 } from '@chakra-ui/react';
 import { useDispatch } from 'react-redux';
 import { getUser } from '@ZRedux/slices/userSlice/userSlice';

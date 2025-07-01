@@ -15,110 +15,6 @@ import { useDispatch, useSelector } from 'react-redux';
 import SelectAndAddMembers from '@ZComponents/SelectAndAddMembers';
 import { addMemberToCard, removeMemberFromCard } from '@ZRedux/slices/BoardSlice/cardMember/cardMember';
 
-// const cardData = {
-//     id: 1,
-//     title: "Task title",
-//     description: "The teacher jumps the ball randomly. The man draws a poem loudly. The cat draws the game silently. A dog plays a book happily. A woman runs a poem angrily. The teacher runs the ball boldly. A woman jumps the game randomly. The man sings a book silently.",
-//     date_time: {
-//         startDate: "2021-01-02",
-//         endDate: "2021-01-08",
-//         time: "22:40",
-//     },
-//     assignee: [
-//         {
-//             id: 1,
-//             name: "John Doe",
-//             avatar: "https://cdn.myanimelist.net/r/84x124/images/characters/9/131317.webp?s=d4b03c7291407bde303bc0758047f6bd"
-//         },
-//         {
-//             id: 2,
-//             name: "John Doe",
-//             avatar: "https://cdn.myanimelist.net/r/84x124/images/characters/9/131317.webp?s=d4b03c7291407bde303bc0758047f6bd"
-//         },
-//         {
-//             id: 3,
-//             name: "John Doe",
-//             avatar: "https://cdn.myanimelist.net/r/84x124/images/characters/9/131317.webp?s=d4b03c7291407bde303bc0758047f6bd"
-//         },
-//         {
-//             id: 4,
-//             name: "John Doe",
-//             avatar: "https://cdn.myanimelist.net/r/84x124/images/characters/9/131317.webp?s=d4b03c7291407bde303bc0758047f6bd"
-//         },
-//         {
-//             id: 5,
-//             name: "John Doe",
-//             avatar: "https://cdn.myanimelist.net/r/84x124/images/characters/9/131317.webp?s=d4b03c7291407bde303bc0758047f6bd"
-//         },
-//     ],
-//     comments: [
-//         {
-//             id: 1,
-//             content: "This needs to be updated before next release.",
-//             date_time: "2021-01-02 22:40",
-//             author: "John Doe",
-//             avatar: "https://cdn.myanimelist.net/r/84x124/images/characters/9/131317.webp?s=d4b03c7291407bde303bc0758047f6bd"
-//         },
-//         {
-//             id: 2,
-//             content: "Looks good to me. Approved ✅",
-//             date_time: "2021-01-04 14:10",
-//             author: "Jane Smith",
-//             avatar: "https://cdn.myanimelist.net/r/84x124/images/characters/10/354743.webp?s=0dd11cdabebee0d6c5ce7ab387398e90"
-//         },
-//         {
-//             id: 3,
-//             content: "Let’s fix the styling before merging.",
-//             date_time: "2021-01-06 09:30",
-//             author: "Alice Johnson",
-//             avatar: "https://cdn.myanimelist.net/r/84x124/images/characters/7/384567.webp?s=fa5a830e6cf853b1aab424c50f517792"
-//         },
-//         {
-//             id: 4,
-//             content: "Great work overall! Just a minor typo found.",
-//             date_time: "2021-01-07 17:55",
-//             author: "Mark Lee",
-//             avatar: "https://cdn.myanimelist.net/r/84x124/images/characters/12/422825.webp?s=af30e02d81f02165d942b7a257aa3bc0"
-//         }
-//     ],
-//     activity: [
-//         {
-//             id: 1,
-//             content: "Created the initial draft for the homepage.",
-//             date_time: "2021-01-02 22:40",
-//             author: "John Doe",
-//             avatar: "https://cdn.myanimelist.net/r/84x124/images/characters/9/131317.webp?s=d4b03c7291407bde303bc0758047f6bd"
-//         },
-//         {
-//             id: 2,
-//             content: "Updated button styles on the login form.",
-//             date_time: "2021-01-03 11:20",
-//             author: "Jane Smith",
-//             avatar: "https://cdn.myanimelist.net/r/84x124/images/characters/10/354743.webp?s=0dd11cdabebee0d6c5ce7ab387398e90"
-//         },
-//         {
-//             id: 3,
-//             content: "Fixed a bug in the user settings page.",
-//             date_time: "2021-01-05 16:40",
-//             author: "Alice Johnson",
-//             avatar: "https://cdn.myanimelist.net/r/84x124/images/characters/7/384567.webp?s=fa5a830e6cf853b1aab424c50f517792"
-//         },
-//         {
-//             id: 4,
-//             content: "Merged the profile update branch into main.",
-//             date_time: "2021-01-08 10:05",
-//             author: "Mark Lee",
-//             avatar: "https://cdn.myanimelist.net/r/84x124/images/characters/12/422825.webp?s=af30e02d81f02165d942b7a257aa3bc0"
-//         }
-//     ],
-//     attachments: {
-//         images: [],
-//         files: [],
-//         links: []
-//     }
-// }
-
-
 const TaskModal = ({
     isOpen,
     setIsOpen,
@@ -141,17 +37,17 @@ const TaskModal = ({
 
     const tabsData = [
         {
-            label: "All",
+            label: __("All", "zenboards"),
             value: "all",
             content: <RenderTabContent data={[...cardData?.comments ?? [], ...cardData?.activity ?? []]} isComment={false} isActivity={false} />
         },
         {
-            label: "Comments",
+            label: __("Comments", "zenboards"),
             value: "comments",
             content: <RenderTabContent data={cardData?.comments ?? []} isComment={true} />
         },
         {
-            label: "Activity",
+            label: __("Activity", "zenboards"),
             value: "activity",
             content: <RenderTabContent data={cardData?.activity ?? []} isActivity={true} />
         },
@@ -222,7 +118,7 @@ const TaskModal = ({
                                     bg="var(--zenboards-primary-color)"
                                     size="xs"
                                     color="#FFF"
-                                >+ Add</Button>
+                                >{__("+ Add", "zenboards")}</Button>
                             )}
                         </Flex>
 
@@ -275,7 +171,7 @@ const TaskModal = ({
                                 variant="subtle"
                                 width="fit-content"
                                 size="xs"
-                            >+ Set Dates</Button>
+                            >{__("+ Set Date", "zenboards")}</Button>
                         ) : (
                             <Box
                                 display="flex"
@@ -352,32 +248,32 @@ const TaskModal = ({
                     <RightActions items={[
                         {
                             icon: <UserRoundMinus />,
-                            label: "Leave",
+                            label: __("Leave", "zenboards"),
                             action: () => { }
                         },
                         {
                             icon: <CalenderIcon />,
-                            label: "Set Dates",
+                            label: __("Set Date", "zenboards"),
                             action: () => { }
                         },
                         {
                             icon: <LinkIcon />,
-                            label: "Attachment",
+                            label: __("Attachment", "zenboards"),
                             action: () => { } // @todo: onclick here will be open a modal to upload attachment
                         },
                         {
                             icon: <MenuIcon />,
-                            label: "Checklist",
+                            label: __("Checklist", "zenboards"),
                             action: () => { }
                         },
                         {
                             icon: <ServerIcon />,
-                            label: "Custom Fields",
+                            label: __("Custom Fields", "zenboards"),
                             action: () => { }
                         },
                         {
                             icon: <UserRoundMinus />,
-                            label: "Move Card",
+                            label: __("Move Card", "zenboards"),
                             action: () => { }
                         },
                     ]} />

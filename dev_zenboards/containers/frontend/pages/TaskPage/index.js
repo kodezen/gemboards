@@ -400,7 +400,7 @@ const TaskPage = () => {
                         />
                         <Flex gap="2" align="center">
                           <Button variant="solid" size="xs" bg="var(--zenboards-primary-color)" color="#FFF" onClick={handleSubmit}>
-                            Add list
+                            {__('Add List', 'zenboards')}
                           </Button>
                           <Button
                             variant="solid"
@@ -410,7 +410,7 @@ const TaskPage = () => {
                             onClick={(e) => { e.stopPropagation(); setOpenColumnInput(false); }}
                             aria-label="Close"
                           >
-                            Close
+                            {__('Cancel', 'zenboards')}
                           </Button>
 
                         </Flex>

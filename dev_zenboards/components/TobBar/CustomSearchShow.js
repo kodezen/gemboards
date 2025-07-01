@@ -43,7 +43,7 @@ const CustomSearchShow = ({ isOpen, setIsOpen, loading }) => {
                                 setIsOpen(false);
                             }}
                             >
-                                Add
+                                {__("Add", "zenboards")}
                             </Button>
                         </Flex>
                     )) : (

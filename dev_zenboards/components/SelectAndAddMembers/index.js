@@ -126,30 +126,6 @@ const SelectAndAddMembers = ({
                     </Flex>
                 }
             </Flex>
-            {/* {assignees.length > 0 &&
-                <Flex flexDirection="column" gap="8px">
-                    <Text fontSize="14px" fontWeight="600">{__("Board Members", "zenboards")}</Text>
-                    <Flex flexDirection="column" gap="4px" maxHeight="236px" overflowY="auto" onClick={(e) => e.stopPropagation()}>
-                        {assignees?.map((assign) => (
-                            <Flex gap="8px" width="100%" alignItems="center" cursor="pointer" _hover={{ bg: "gray.100" }} padding="4px" borderRadius="4px"
-                                onClick={() => addAction(assign)}
-                            >
-                                <AvatarRoot size="xs" key={assign.id}>
-                                    <AvatarFallback name={assign.name} />
-                                    <AvatarImage src={assign?.avatar} />
-                                </AvatarRoot>
-                                <Text
-                                    fontSize="14px"
-                                    fontWeight="600"
-                                    color="#161A1D"
-                                >
-                                    {__(assign.name, "zenboards")}
-                                </Text>
-                            </Flex>
-                        ))}
-                    </Flex>
-                </Flex>
-            } */}
         </Flex>
     );
 };
