@@ -2,17 +2,30 @@ import { Box, Button, Flex, Text } from '@chakra-ui/react';
 import Tab from '@ZComponents/Tab';
 import React, { useState } from 'react';
 import { tabs } from './helper';
+import { __ } from '@wordpress/i18n';
 
 
 const Tasks = () => {
   const [tabValue, setTabValue] = useState('upcoming');
   return (
     <Box>
-      <Flex justify="space-between" align="flex-start" mb={4}>
+      <Flex
+        justify="space-between"
+        align="flex-start"
+        mb={4}
+      >
         <Box>
-          <Text fontWeight="semibold" size="md" mb={2} color="gray.800">Task</Text>
-          <Text fontSize="sm" color="gray.600">
-            View, manage, and organize tasks by status to stay on top of your workflow.
+          <Text
+            fontWeight="semibold"
+            size="md" mb={2}
+            color="gray.800"
+          >
+            {__("Task", 'zenboards')}
+          </Text>
+          <Text
+          fontSize="sm"
+          color="gray.600">
+            {__("View, manage, and organize tasks by status to stay on top of your workflow.", 'zenboards')}
           </Text>
         </Box>
         <Button
@@ -24,7 +37,7 @@ const Tasks = () => {
           _hover={{ bg: 'gray.50' }}
           rightIcon={<Text fontSize="xs">▼</Text>}
         >
-          Design Team
+          {__("Design Team", 'zenboards')}
         </Button>
       </Flex>
       <Box

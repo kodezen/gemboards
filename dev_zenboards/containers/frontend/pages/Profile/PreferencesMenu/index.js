@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React from 'react';
+import { __ } from '@wordpress/i18n';
 import {
     Box,
     Text,
@@ -10,11 +11,20 @@ const Preferences = () => {
     return (
         <>
             <Box>
-                <Text fontWeight="semibold" fontSize="md" mb={2} color="gray.800">Task Notification</Text>
-                <Text fontSize="sm" color="gray.600" mb='10px'>
-                    Subscribe for notifications for cards you create
+                <Text
+                    fontWeight="semibold"
+                    fontSize="md"
+                    mb={2}
+                    color="gray.800"
+                >
+                     {__("Task Notification", 'zenboards')}
                 </Text>
-
+                <Text
+                    fontSize="sm"
+                    color="gray.600"
+                    mb='10px'>
+                     {__("Subscribe for notifications for cards you create", 'zenboards')}
+                </Text>
                 <Box
                     bg='white'
                     flex={1}
@@ -29,63 +39,101 @@ const Preferences = () => {
                             alignItems="flex-start"
                             justifyContent="space-between" >
                             <Switch.HiddenInput />
-                            <Switch.Label>Watch created tasks</Switch.Label>
+                            <Switch.Label>
+                                 {__("Watch created tasks", 'zenboards')}
+                            </Switch.Label>
                             <Switch.Control />
                         </Switch.Root>
-                        <Text fontSize="sm" color="gray.500">
-                            Subscribe for notifications for cards you create
+                        <Text
+                            fontSize="sm"
+                            color="gray.500"
+                        >
+                             {__("Subscribe for notifications for cards you create", 'zenboards')}
                         </Text>
                     </Box>
-                    <Box mt='24px'>
+                    <Box
+                        mt='24px'>
                         <Switch.Root
                             width='100%'
                             display="flex"
                             alignItems="flex-start"
                             justifyContent="space-between" >
                             <Switch.HiddenInput />
-                            <Switch.Label>Watch on commenting</Switch.Label>
+                            <Switch.Label>
+                                 {__("Watch on commenting", 'zenboards')}
+                            </Switch.Label>
                             <Switch.Control />
                         </Switch.Root>
-                        <Text fontSize="sm" color="gray.500">
-                            Subscribe for notifications for a task if you comment or reply on it
+                        <Text
+                            fontSize="sm"
+                            color="gray.500"
+                        >
+                             {__("Subscribe for notifications for cards you create", 'zenboards')}
                         </Text>
                     </Box>
-                    <Box mt='24px'>
+                    <Box
+                        mt='24px'
+                    >
                         <Switch.Root
                             width='100%'
                             display="flex"
                             alignItems="flex-start"
                             justifyContent="space-between" >
                             <Switch.HiddenInput />
-                            <Switch.Label>Removed from a task</Switch.Label>
+                            <Switch.Label>
+                                 {__(" Removed from a task", 'zenboards')}
+                            </Switch.Label>
                             <Switch.Control />
                         </Switch.Root>
-                        <Text fontSize="sm" color="gray.500">
-                            You are removed from a task.
+                        <Text
+                            fontSize="sm"
+                            color="gray.500"
+                        >
+                             {__("You are removed from a task.", 'zenboards')}
                         </Text>
                     </Box>
-                    <Box mt='24px'>
+                    <Box
+                        mt='24px'
+                    >
                         <Switch.Root
                             width='100%'
                             display="flex"
                             alignItems="flex-start"
                             justifyContent="space-between" >
                             <Switch.HiddenInput />
-                            <Switch.Label>Task Archived</Switch.Label>
+                            <Switch.Label>
+                                 {__("Task Archived", 'zenboards')}
+                            </Switch.Label>
                             <Switch.Control />
                         </Switch.Root>
-                        <Text fontSize="sm" color="gray.500">
-                            Tasks you are watching are archived.
+                        <Text
+                            fontSize="sm"
+                            color="gray.500"
+                        >
+                             {__("Tasks you are watching are archived.", 'zenboards')}
                         </Text>
                     </Box>
                 </Box>
-
             </Box>
             <Box>
-                <Box mt='8px' mb='4px'>
-                    <Text fontWeight="semibold" fontSize="md" mb={2}  color="gray.800">Task Notification</Text>
-                    <Text fontSize="sm" color="gray.600" mt='4px'>
-                        Subscribe for notifications for cards you create
+                <Box
+                    mt='8px'
+                    mb='4px'
+                >
+                    <Text
+                        fontWeight="semibold"
+                        fontSize="md"
+                        mb={2}
+                        color="gray.800"
+                    >
+                         {__("Task Notification", 'zenboards')}
+                    </Text>
+                    <Text
+                        fontSize="sm"
+                        color="gray.600"
+                        mt='4px'
+                    >
+                         {__("Subscribe for notifications for cards you create", 'zenboards')}
                     </Text>
                 </Box>
 
@@ -104,11 +152,16 @@ const Preferences = () => {
                             alignItems="flex-start"
                             justifyContent="space-between" >
                             <Switch.HiddenInput />
-                            <Switch.Label>Watch created tasks</Switch.Label>
+                            <Switch.Label>
+                                 {__("Watch created tasks", 'zenboards')}
+                            </Switch.Label>
                             <Switch.Control />
                         </Switch.Root>
-                        <Text fontSize="sm" color="gray.500">
-                            Subscribe for notifications for cards you create
+                        <Text
+                            fontSize="sm"
+                            color="gray.500"
+                        >
+                             {__("Subscribe for notifications for cards you create", 'zenboards')}
                         </Text>
                     </Box>
                     <Box mt='24px'>
@@ -118,19 +171,21 @@ const Preferences = () => {
                             alignItems="flex-start"
                             justifyContent="space-between" >
                             <Switch.HiddenInput />
-                            <Switch.Label>Watch created tasks</Switch.Label>
+                            <Switch.Label>
+                                  {__("Watch created tasks", 'zenboards')}
+                            </Switch.Label>
                             <Switch.Control />
                         </Switch.Root>
-                        <Text fontSize="sm" color="gray.500">
-                            Subscribe for notifications for cards you create
+                        <Text
+                        fontSize="sm"
+                        color="gray.500"
+                        >
+                         {__("Subscribe for notifications for cards you create", 'zenboards')}
                         </Text>
                     </Box>
                 </Box>
-
             </Box>
         </>
-
     );
 };
-
 export default Preferences;

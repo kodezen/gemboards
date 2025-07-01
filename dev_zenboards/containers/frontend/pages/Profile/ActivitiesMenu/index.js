@@ -1,4 +1,5 @@
 import { Box, Text } from '@chakra-ui/react';
+import { __ } from '@wordpress/i18n';
 import React from 'react';
 
 const Activities = () => {
@@ -11,7 +12,7 @@ const Activities = () => {
                 mb={4}
                 color="gray.800"
             >
-                Activities
+                {__("Activities", 'zenboards')}
             </Text>
             <Box
                 bg='white'
@@ -20,7 +21,11 @@ const Activities = () => {
                 gap='24px'
                 p={6}
             >
-                <Text color="gray.500">No recent activities</Text>
+                <Text
+                color="gray.500"
+                >
+                {__("No recent activities", 'zenboards')}
+                </Text>
             </Box>
         </Box>
     );

@@ -1,3 +1,4 @@
+import { __ } from '@wordpress/i18n';
 
 const TasksIcon = () => (
     <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -7,17 +8,17 @@ const TasksIcon = () => (
 
 export const sidebarMenus = [
     {
-        label: "Tasks",
-        value: 'tasks',
+        label: __( "Tasks", 'zenboards' ),
+        value: "tasks",
         icon: TasksIcon,
     },
     {
-        label: "Activities",
+        label: __( "Activities", 'zenboards' ),
         value: "activities",
         icon: TasksIcon,
     },
     {
-        label: "Preferences",
+        label: __( "Preferences", 'zenboards' ),
         value: "preferences",
         icon: TasksIcon,
     },

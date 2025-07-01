@@ -1,9 +1,9 @@
-import { useState } from 'react'
+import { useState } from 'react';
+import { __ } from '@wordpress/i18n';
 import {
     Box,
     Flex,
     Text,
-    Avatar,
     Badge,
     Button,
     VStack,
@@ -36,31 +36,63 @@ const Profile = () => {
     return (
         <Box minHeight="100vh" mx="auto" maxWidth="1072px">
             <Box bg="gray.50">
-                <Box bg="white" borderBottomWidth={1} borderColor="gray.200">
-                    <Box maxWidth="100%" mx="auto" px={6} py={4}>
-                        <Flex justifyContent="space-between" alignContent="center">
+                <Box
+                    bg="white"
+                    borderBottomWidth={1}
+                    borderColor="gray.200"
+                >
+                    <Box
+                        maxWidth="100%"
+                        mx="auto"
+                        px={6}
+                        py={4}>
+                        <Flex
+                            justifyContent="space-between"
+                            alignContent="center">
                             <HStack spacing={4}>
                                 <AvatarGroupList
                                     avatars={
                                         {
-                                            name: "Saiful Islam",
-                                            image: "https://i.ibb.co/Y7XN13WQ/Screenshot-2022-08-23-at-11-25-52-PM.png", 
+                                            name: __("Saiful Islam", 'zenboards'),
+                                            image: __("https://i.ibb.co/Y7XN13WQ/Screenshot-2022-08-23-at-11-25-52-PM.png", 'zenboards'),
                                         }
                                     }
                                 />
                                 <Box>
-                                    <HStack spacing={2} mb={1}>
-                                        <Text fontWeight="semibold" fontSize="md" color="gray.800">Saiful Islam</Text>
-                                        <Badge bg="#DFD8FD" fontSize="xs" px={2} py={0.5} borderRadius="sm">
-                                            Admin
+                                    <HStack
+                                        spacing={2}
+                                        mb={1}>
+                                        <Text
+                                            fontWeight="semibold"
+                                            fontSize="md"
+                                            color="gray.800"
+                                        >
+                                            {__("Saiful Islam", 'zenboards')}
+                                        </Text>
+                                        <Badge
+                                            bg="#DFD8FD"
+                                            fontSize="xs"
+                                            px={2}
+                                            py={0.5}
+                                            borderRadius="sm">
+                                            {__("Admin", 'zenboards')}
                                         </Badge>
                                     </HStack>
-                                    <Text fontSize="sm" color="gray.600">isaiful.islam508@gmail.com</Text>
+                                    <Text
+                                        fontSize="sm"
+                                        color="gray.600"
+                                    >
+                                        {__("isaiful.islam508@gmail.com", 'zenboards')}
+                                    </Text>
                                 </Box>
 
                             </HStack>
-                            <Button variant="outline" size="sm" fontSize="xs">
-                                View WordPress Profile
+                            <Button
+                                variant="outline"
+                                size="sm"
+                                fontSize="xs"
+                            >
+                                {__(" View WordPress Profile ", 'zenboards')}
                             </Button>
                         </Flex>
                     </Box>
