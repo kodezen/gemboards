@@ -110,6 +110,24 @@ class Collection implements \IteratorAggregate, \Countable {
 		return new static(array_filter($this->items, $callback));
 	}
 
+    /**
+     * Pluck a single column from each item in the collection.
+     *
+     * @param string $key
+     * @return array
+     */
+    public function pluck(string $key): array {
+        return array_map(function ($item) use ($key) {
+            if ($item instanceof Model) {
+                return $item->$key ?? null;
+            }
+            if (is_array($item)) {
+                return $item[$key] ?? null;
+            }
+            return null;
+        }, $this->items);
+    }
+
 	/**
 	 * Get all items as array.
 	 *
