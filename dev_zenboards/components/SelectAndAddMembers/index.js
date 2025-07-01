@@ -28,6 +28,8 @@ const SelectAndAddMembers = ({
                 return '42px';
             case 'task-modal':
                 return '156px';
+            case 'task-modal-right':
+                return '126px';
             default:
                 return '350px';
         }
@@ -43,7 +45,8 @@ const SelectAndAddMembers = ({
             borderWidth="1px"
             position="absolute"
             top={renderSwitch()}
-            left={suffix === 'column-card' ? '-9px' : 'unset'}
+            left={suffix === 'column-card' ? '-9px' : ''}
+            right={suffix === 'task-modal-right' ? '70px' : ''}
             zIndex="9999"
             bg="#FFF"
             boxShadow="0px 0px 1px 0px rgba(20, 26, 36, 0.30), 0px 2px 4px 0px rgba(20, 26, 36, 0.10)"

@@ -1492,6 +1492,8 @@ const SelectAndAddMembers = ({
         return '42px';
       case 'task-modal':
         return '156px';
+      case 'task-modal-right':
+        return '126px';
       default:
         return '350px';
     }
@@ -1505,7 +1507,8 @@ const SelectAndAddMembers = ({
     borderWidth: "1px",
     position: "absolute",
     top: renderSwitch(),
-    left: suffix === 'column-card' ? '-9px' : 'unset',
+    left: suffix === 'column-card' ? '-9px' : '',
+    right: suffix === 'task-modal-right' ? '70px' : '',
     zIndex: "9999",
     bg: "#FFF",
     boxShadow: "0px 0px 1px 0px rgba(20, 26, 36, 0.30), 0px 2px 4px 0px rgba(20, 26, 36, 0.10)",
@@ -5103,7 +5106,9 @@ const TaskModal = ({
   const [isEditingDesc, setIsEditingDesc] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
   const [tabValue, setTabValue] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('all');
   const [isOpenAddMembers, setOpenAddMembers] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
+  const [isOpenAddMembersFromRight, setOpenAddMembersFromRight] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
   const [isOpenAddDate, setOpenAddDate] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
+  const [isOpenAddDateFromRight, setOpenAddDateFromRight] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
   const [searchQuery, setSearchQuery] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
   const [filteredMembers, setFilteredMembers] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]);
   const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_14__.useDispatch)();
@@ -5189,9 +5194,15 @@ const TaskModal = ({
               children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Members", "zenboards")
             }), cardData?.assignee?.length > 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_ZComponents_AvatarGroup__WEBPACK_IMPORTED_MODULE_5__["default"], {
               avatars: cardData?.assignee,
-              onClick: () => setOpenAddMembers(true)
+              onClick: () => {
+                setOpenAddMembers(true);
+                setOpenAddMembersFromRight(false);
+              }
             }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_18__.Button, {
-              onClick: () => setOpenAddMembers(true),
+              onClick: () => {
+                setOpenAddMembers(true);
+                setOpenAddMembersFromRight(false);
+              },
               variant: "solid",
               bg: "var(--zenboards-primary-color)",
               size: "xs",
@@ -5230,7 +5241,10 @@ const TaskModal = ({
             fontWeight: "600",
             children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Date", "zenboards")
           }), !(0,_helper__WEBPACK_IMPORTED_MODULE_9__.areAllKeysFilled)(cardData?.date_time) ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_18__.Button, {
-            onClick: () => setOpenAddDate(true),
+            onClick: () => {
+              setOpenAddDate(true);
+              setOpenAddDateFromRight(false);
+            },
             variant: "subtle",
             width: "fit-content",
             size: "xs",
@@ -5322,12 +5336,16 @@ const TaskModal = ({
             icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_assets_StaticIcons__WEBPACK_IMPORTED_MODULE_4__.UserRoundPlus, {}),
             label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Add Members", "zenboards"),
             action: () => {
-              setOpenAddMembers(true);
+              setOpenAddMembersFromRight(true);
+              setOpenAddMembers(false);
             }
           }, {
             icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_assets_StaticIcons__WEBPACK_IMPORTED_MODULE_4__.CalenderIcon, {}),
             label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Set Date", "zenboards"),
-            action: () => {}
+            action: () => {
+              setOpenAddDate(false);
+              setOpenAddDateFromRight(true);
+            }
           }, {
             icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_assets_StaticIcons__WEBPACK_IMPORTED_MODULE_4__.LinkIcon, {}),
             label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Attachment", "zenboards"),
@@ -5347,16 +5365,16 @@ const TaskModal = ({
           }]
         })
       })]
-    }), isOpenAddMembers && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_ZComponents_SelectAndAddMembers__WEBPACK_IMPORTED_MODULE_11__["default"], {
+    }), (isOpenAddMembers || isOpenAddMembersFromRight) && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_ZComponents_SelectAndAddMembers__WEBPACK_IMPORTED_MODULE_11__["default"], {
       members: filteredMembers,
       setSearchQuery: setSearchQuery,
       assignees: cardData?.assignee,
-      setIsOpen: setOpenAddMembers,
-      suffix: "task-modal",
+      setIsOpen: isOpenAddMembers ? setOpenAddMembers : setOpenAddMembersFromRight,
+      suffix: isOpenAddMembers ? 'task-modal' : 'task-modal-right',
       addAction: handleAddMember,
       removeAction: handleRemoveMember
-    }), isOpenAddDate && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_CustomDateSelector__WEBPACK_IMPORTED_MODULE_10__["default"], {
-      setIsOpen: setOpenAddDate,
+    }), (isOpenAddDate || isOpenAddDateFromRight) && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_CustomDateSelector__WEBPACK_IMPORTED_MODULE_10__["default"], {
+      setIsOpen: isOpenAddDate ? setOpenAddDate : setOpenAddDateFromRight,
       columnIndex: columnIndex,
       cardIndex: cardIndex,
       cardData: cardData

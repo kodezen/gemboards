@@ -27,7 +27,9 @@ const TaskModal = ({
     const [isEditingDesc, setIsEditingDesc] = useState(false);
     const [tabValue, setTabValue] = useState('all');
     const [isOpenAddMembers, setOpenAddMembers] = useState(false);
+    const [isOpenAddMembersFromRight, setOpenAddMembersFromRight] = useState(false);
     const [isOpenAddDate, setOpenAddDate] = useState(false);
+    const [isOpenAddDateFromRight, setOpenAddDateFromRight] = useState(false);
     const [searchQuery, setSearchQuery] = useState(false);
     const [filteredMembers, setFilteredMembers] = useState([]);
 
@@ -115,10 +117,10 @@ const TaskModal = ({
                                 {__("Members", "zenboards")}
                             </Text>
                             {cardData?.assignee?.length > 0 ? (
-                                <AvatarGroupList avatars={cardData?.assignee} onClick={() => setOpenAddMembers(true)} />
+                                <AvatarGroupList avatars={cardData?.assignee} onClick={() => { setOpenAddMembers(true); setOpenAddMembersFromRight(false) }} />
                             ) : (
                                 <Button
-                                    onClick={() => setOpenAddMembers(true)}
+                                    onClick={() => { setOpenAddMembers(true); setOpenAddMembersFromRight(false) }}
                                     variant="solid"
                                     bg="var(--zenboards-primary-color)"
                                     size="xs"
@@ -172,7 +174,7 @@ const TaskModal = ({
                         </Text>
                         {!areAllKeysFilled(cardData?.date_time) ? (
                             <Button
-                                onClick={() => setOpenAddDate(true)}
+                                onClick={() => { setOpenAddDate(true); setOpenAddDateFromRight(false) }}
                                 variant="subtle"
                                 width="fit-content"
                                 size="xs"
@@ -256,18 +258,18 @@ const TaskModal = ({
                                 ? [{
                                     icon: <UserRoundMinus />,
                                     label: __("Leave", "zenboards"),
-                                    action: () => handleRemoveMember({id: parseInt(current_user_id)}),
+                                    action: () => handleRemoveMember({ id: parseInt(current_user_id) }),
                                 }]
                                 : []),
                             {
                                 icon: <UserRoundPlus />,
                                 label: __("Add Members", "zenboards"),
-                                action: () => { setOpenAddMembers(true); },
+                                action: () => { setOpenAddMembersFromRight(true); setOpenAddMembers(false) },
                             },
                             {
                                 icon: <CalenderIcon />,
                                 label: __("Set Date", "zenboards"),
-                                action: () => { },
+                                action: () => { setOpenAddDate(false); setOpenAddDateFromRight(true) },
                             },
                             {
                                 icon: <LinkIcon />,
@@ -295,20 +297,27 @@ const TaskModal = ({
 
             </Flex>
 
-            {isOpenAddMembers && (
+            {(isOpenAddMembers || isOpenAddMembersFromRight) && (
                 <SelectAndAddMembers
                     members={filteredMembers}
                     setSearchQuery={setSearchQuery}
                     assignees={cardData?.assignee}
-                    setIsOpen={setOpenAddMembers}
-                    suffix='task-modal'
+                    setIsOpen={isOpenAddMembers ? setOpenAddMembers : setOpenAddMembersFromRight}
+                    suffix={isOpenAddMembers ? 'task-modal' : 'task-modal-right'}
                     addAction={handleAddMember}
                     removeAction={handleRemoveMember}
                 />
             )}
-            {isOpenAddDate && (
-                <CustomDateDropdown setIsOpen={setOpenAddDate} columnIndex={columnIndex} cardIndex={cardIndex} cardData={cardData} />
+
+            {(isOpenAddDate || isOpenAddDateFromRight) && (
+                <CustomDateDropdown
+                    setIsOpen={isOpenAddDate ? setOpenAddDate : setOpenAddDateFromRight}
+                    columnIndex={columnIndex}
+                    cardIndex={cardIndex}
+                    cardData={cardData}
+                />
             )}
+
         </Modal>
     );
 };
