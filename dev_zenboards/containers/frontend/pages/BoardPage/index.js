@@ -208,7 +208,7 @@ const BoardPage = () => {
                                     onClick={() => {
                                         navigate(`/boards/${item.board_id}`)
                                     }}
-                                    width={layout === 'grid' ? '336px' : '100%'}
+                                    width={layout === 'grid' ? '325px' : '100%'}
                                     memberCount={item.member_count}
                                     members={item?.board_assignee ?? []}
                                     isOpen={isOpenCardId}

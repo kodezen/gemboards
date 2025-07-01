@@ -224,7 +224,7 @@ const Dashboard = () => {
                             <GridItem colSpan={1}>
                                 <BoardCard
                                     key={item.board_id}
-                                    width={layout === 'grid' ? '336px' : '100%'}
+                                    width={layout === 'grid' ? '325px' : '100%'}
                                     setId={setId}
                                     setOpenDrawer={setOpenDrawer}
                                     id={item.board_id}

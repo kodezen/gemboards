@@ -606,7 +606,7 @@ const ColumnCard = ({
       board_id: boardId,
       column_id: columnId,
       card_id: cardId,
-      user_id: member?.ID || member?.id
+      user_ids: [member?.ID || member?.id]
     }));
   };
   const handleRemoveMember = member => {
@@ -3116,7 +3116,7 @@ const BoardPage = () => {
                 onClick: () => {
                   navigate(`/boards/${item.board_id}`);
                 },
-                width: layout === 'grid' ? '336px' : '100%',
+                width: layout === 'grid' ? '325px' : '100%',
                 memberCount: item.member_count,
                 members: (_item$board_assignee = item?.board_assignee) !== null && _item$board_assignee !== void 0 ? _item$board_assignee : [],
                 isOpen: isOpenCardId,
@@ -3605,7 +3605,7 @@ const Dashboard = () => {
           children: dataFetchingStatus ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_ZComponents_Loader__WEBPACK_IMPORTED_MODULE_5__["default"], {}) : boards.data.slice(0, 3).map(item => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_21__.GridItem, {
             colSpan: 1,
             children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_ZComponents_Card_BoardCard__WEBPACK_IMPORTED_MODULE_3__["default"], {
-              width: layout === 'grid' ? '336px' : '100%',
+              width: layout === 'grid' ? '325px' : '100%',
               setId: setId,
               setOpenDrawer: setOpenDrawer,
               id: item.board_id,
