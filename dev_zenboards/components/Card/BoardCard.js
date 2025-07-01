@@ -1,6 +1,6 @@
-import React, { use, useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { Avatar, AvatarGroup, Box, Button, Flex, Tag, Text } from '@chakra-ui/react';
+import { Box, Flex, Tag, Text } from '@chakra-ui/react';
 import { useDispatch } from 'react-redux';
 import { deleteBoard } from '@ZRedux/slices/BoardSlice/BoardSlice';
 import ZMenu from '@ZComponents/Menu';
@@ -17,15 +17,16 @@ const BoardCard = ({
     memberCount = 10,
     members = [],
     id = 0,
+    isOpen = false,
     setId = () => { },
     onClick = () => { },
-    setOpenDrawer = () => { }
+    setOpenDrawer = () => { },
+    setIsOpen = () => { },
 }) => {
-    const [isOpen, setIsOpen] = useState(false);
     const [searchQuery, setSearchQuery] = useState(false);
     const [loading, setLoading] = useState(false);
     const [fetchedMembers, setFetchedMembers] = useState([]);
-
+    
     const dispatch = useDispatch();
 
     const handleDelete = (ID) => {
@@ -145,17 +146,18 @@ const BoardCard = ({
                 borderTop="1px solid #CBD1D7"
             >
                 <span onClick={(e) => e.stopPropagation()}>
-                    <AvatarGroupList avatars={members} onClick={() => setIsOpen(true)} />
+                    <AvatarGroupList avatars={members} onClick={() => setIsOpen(id)} />
                 </span>
                 <Text fontSize="16px" fontWeight="500" color="gray.800">{memberCount} / {memberLimit}</Text>
             </Box>
-            {isOpen && <SelectAndAddMembers
+            {isOpen === id && <SelectAndAddMembers
                 isOpen={isOpen}
                 setIsOpen={setIsOpen}
                 suffix='board-card'
                 setSearchQuery={setSearchQuery}
                 loading={loading}
                 members={fetchedMembers}
+                assignees={members}
                 addAction={handleAddMember}
             />}
 

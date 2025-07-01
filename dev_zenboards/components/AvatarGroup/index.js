@@ -1,21 +1,16 @@
 import React from "react";
 import { Avatar, AvatarGroup } from "@chakra-ui/react";
 const AvatarGroupList = ({
-    avatars,
+    avatars = [],
     maxDisplay = 3,
     size = "xs",
     spacing = "-3",
     onClick = () => {},
     ...rest
 }) => {
-  const avatarList = Array.isArray(avatars)
-    ? avatars
-    : avatars
-    ? [avatars]
-    : [];
-
-  const visibleAvatars = avatarList.slice(0, maxDisplay);
-  const remainingCount = avatarList.length - maxDisplay;
+    
+  const visibleAvatars = avatars.slice(0, maxDisplay);
+  const remainingCount = avatars.length - maxDisplay;
 
     return (
         <AvatarGroup gap="0" spaceX={spacing} size={size} {...rest}>
