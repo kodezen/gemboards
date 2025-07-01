@@ -8,9 +8,10 @@ import store from '@ZRedux/store';
 import Frontend from '@ZContainers/frontend';
 import BoardPage from '@ZContainers/frontend/pages/BoardPage';
 import TaskPage from '@ZContainers/frontend/pages/TaskPage';
+import Profile from '@ZContainers/frontend/pages/Profile';
+import Dashboard from '@ZContainers/frontend/pages/Dashboard';
 
 import './app.scss';
-import Dashboard from '@ZContainers/frontend/pages/Dashboard';
 
 const basePathName = () => {
   const pathSegments = window.location.pathname.split('/');
@@ -38,6 +39,10 @@ const routes = createBrowserRouter(
         {
           path: 'boards/:boardId',
           element: <TaskPage />,
+        },
+        {
+          path: 'profile',
+          element: <Profile />,
         },
       ],
     },
