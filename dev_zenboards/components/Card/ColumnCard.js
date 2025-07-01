@@ -1,25 +1,55 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { Box, Flex, Text } from '@chakra-ui/react';
 import { Avatar, AvatarGroup } from "@chakra-ui/react"
 import { app_route, formatCardDate } from '@ZUtils/helper';
 import ZMenu from '@ZComponents/Menu';
 import { ArchiveIcon, CopyIcon, PencilIcon, ShareIcon, ShuffleIcon, TrashIcon } from '../../../assets/StaticIcons';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { archiveCard, deleteCard } from '@ZRedux/slices/BoardSlice/cards/cards';
+import SelectAndAddMembers from '@ZComponents/SelectAndAddMembers';
+import { addMemberToCard, removeMemberFromCard } from '@ZRedux/slices/BoardSlice/cardMember/cardMember';
+import AvatarGroupList from '@ZComponents/AvatarGroup';
 
 const ColumnCard = ({
   title = __('New Card', 'zenboards'),
   date_time = __('01/01/2021', 'zenboards'),
-  assignee = __('John Doe', 'zenboards'),
+  assignee = [],
   columnId,
   cardId,
   setIsOpenModal,
   cardIndex,
   columnIndex,
+  openCardId,
+  setOpenCardId,
+  disableAssigneeEdit = false,
 }) => {
+  const boards = useSelector((state) => state.boards);
+  const [searchQuery, setSearchQuery] = useState(false);
+  const [filteredMembers, setFilteredMembers] = useState([]);
+
   const dispatch = useDispatch();
   const boardId = parseInt(app_route.board_id);
+
+  const currentBoardMembers = boards?.data.find((item) => parseInt(item.board_id) === boardId)?.board_assignee;
+
+  const handleAssigneeMemberToCard = (member) => {
+    dispatch(addMemberToCard({ board_id: boardId, column_id: columnId, card_id: cardId, user_id: member?.ID || member?.id }));
+  }
+
+  const handleRemoveMember = (member) => {
+    const memberData = { board_id: boardId, column_id: columnId, card_id: cardId, user_id: member?.ID || member?.id };
+    dispatch(removeMemberFromCard(memberData));
+  }
+
+  const shouldRender = openCardId === cardId && !disableAssigneeEdit;
+
+  useEffect(() => {
+    if (searchQuery) {
+      const filteredMembers = currentBoardMembers.filter((member) => member?.name.toLowerCase().includes(searchQuery.toLowerCase()));
+      setFilteredMembers(filteredMembers);
+    } else setFilteredMembers(currentBoardMembers);
+  }, [searchQuery, currentBoardMembers]);
 
   return (
     <Box
@@ -117,7 +147,7 @@ const ColumnCard = ({
                   color: 'fg.error',
                 },
               },
-              onClick: () =>  dispatch(deleteCard({ columnId, cardId, boardId })),
+              onClick: () => dispatch(deleteCard({ columnId, cardId, boardId })),
             },
           ]}
         />
@@ -128,8 +158,23 @@ const ColumnCard = ({
         justifyContent="space-between"
         padding="8px"
       >
-        {/* TODO: add assignee avatars of assigned people */}
-        <DemoAvatars />
+        <Box position={shouldRender ? "relative" : ''}>
+          <AvatarGroupList avatars={assignee} onClick={() => setOpenCardId(prev => prev === cardId ? null : cardId)} />
+
+          {shouldRender && (
+            <SelectAndAddMembers
+              key={`card-${cardId}-${disableAssigneeEdit ? 'disabled' : 'enabled'}`}
+              setIsOpen={setOpenCardId}
+              suffix="column-card"
+              members={filteredMembers}
+              assignees={assignee}
+              addAction={handleAssigneeMemberToCard}
+              removeAction={handleRemoveMember}
+              setSearchQuery={setSearchQuery}
+            />
+          )}
+
+        </Box>
 
         <Text
           fontSize="12px"
@@ -138,33 +183,11 @@ const ColumnCard = ({
         >
           {formatCardDate(date_time.startDate, date_time.endDate, date_time.time)}
         </Text>
+
+
       </Box>
     </Box>
   );
 };
 
 export default ColumnCard;
-
-const DemoAvatars = () => {
-  return (
-    <AvatarGroup gap="0" spaceX="-3" size="xs">
-      <Avatar.Root>
-        <Avatar.Fallback name="Uchiha Sasuke" />
-        <Avatar.Image src="https://cdn.myanimelist.net/r/84x124/images/characters/9/131317.webp?s=d4b03c7291407bde303bc0758047f6bd" />
-      </Avatar.Root>
-
-      <Avatar.Root>
-        <Avatar.Fallback name="Baki Ani" />
-        <Avatar.Image src="https://cdn.myanimelist.net/r/84x124/images/characters/7/284129.webp?s=a8998bf668767de58b33740886ca571c" />
-      </Avatar.Root>
-
-      <Avatar.Root>
-        <Avatar.Fallback name="Uchiha Chan" />
-        <Avatar.Image src="https://cdn.myanimelist.net/r/84x124/images/characters/9/105421.webp?s=269ff1b2bb9abe3ac1bc443d3a76e863" />
-      </Avatar.Root>
-      <Avatar.Root variant="solid">
-        <Avatar.Fallback>+3</Avatar.Fallback>
-      </Avatar.Root>
-    </AvatarGroup>
-  )
-}

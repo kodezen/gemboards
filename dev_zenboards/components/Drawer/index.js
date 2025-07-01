@@ -6,9 +6,10 @@ import {
   Text,
   useRecipe,
 } from "@chakra-ui/react";
+import { __ } from '@wordpress/i18n';
+import { useEffect } from "react";
 
 import './styles.scss';
-import { useEffect } from "react";
 
 const ZbDrawer = ({
   title = "Drawer Title",
@@ -67,7 +68,7 @@ const ZbDrawer = ({
                 fontWeight="semibold"
                 lineHeight="28px"
               >
-                {title}
+                {__(title, 'zenboards')}
               </Text>
               {
                 showCloseButton && (

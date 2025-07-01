@@ -20,11 +20,11 @@ import Dropdown from '@ZComponents/Dropdown';
 
 const BoardPage = () => {
     const boards = useSelector((state) => state.boards);
-    const [tabValue, setTabValue] = useState('upcoming');
     const [openDrawer, setOpenDrawer] = useState(false);
     const [dataFetchingStatus, setDataFetchingStatus] = useState(false);
     const [id, setId] = useState(null);
     const [layout, setLayout] = useState('grid');
+    const [isOpenCardId, setIsOpenCardId] = useState(null);
 
     const dispatch = useDispatch();
     const navigate = useNavigate();
@@ -208,6 +208,10 @@ const BoardPage = () => {
                                         navigate(`/boards/${item.board_id}`)
                                     }}
                                     width={layout === 'grid' ? '336px' : '100%'}
+                                    memberCount={item.member_count}
+                                    members={item?.board_assignee ?? []}
+                                    isOpen={isOpenCardId}
+                                    setIsOpen={setIsOpenCardId}
                                 />
                             </GridItem>
                         ))}

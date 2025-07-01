@@ -70,6 +70,12 @@ class RewriteRules {
             'index.php?zenboards_app_route=team&team_id=$matches[1]',
             'top'
         );
+        // === Profile ===
+        add_rewrite_rule(
+            '^workspace/profile/?$',
+            'index.php?zenboards_app_route=profile',
+            'top'
+        );
 	}
 
 	public function set_query_vars( $vars ) {

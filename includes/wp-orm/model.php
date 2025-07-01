@@ -1,8 +1,8 @@
 <?php
 
-namespace ZenBoards\Orm;
+namespace ZenBoards\WpOrm;
 
-use ZenBoards\Classes\Exception\ZenboardsException;
+use ZenBoards\WpOrm\Exception\Exceptions;
 
 if (! defined('ABSPATH')) {
 	exit;
@@ -63,11 +63,11 @@ class Model {
 	 *
 	 * @param string $schemaClass
 	 * @return self
-	 * @throws ZenboardsException
+	 * @throws Exceptions
 	 */
 	public function withSchema(string $schemaClass): self {
 		if (!class_exists($schemaClass) || !property_exists($schemaClass, 'casts')) {
-			throw new ZenboardsException("Invalid schema class {$schemaClass}");
+			throw new Exceptions("Invalid schema class {$schemaClass}");
 		}
 		$this->castSchema = $schemaClass;
 		$this->schemaMap = null;
@@ -79,12 +79,12 @@ class Model {
 	 *
 	 * @param array<string, string> $map
 	 * @return self
-	 * @throws ZenboardsException
+	 * @throws Exceptions
 	 */
 	public function withSchemaMap(array $map): self {
 		foreach ($map as $prefix => $schemaClass) {
 			if (!class_exists($schemaClass) || !property_exists($schemaClass, 'casts')) {
-				throw new ZenboardsException("Invalid schema class for prefix '{$prefix}'");
+				throw new Exceptions("Invalid schema class for prefix '{$prefix}'");
 			}
 		}
 		$this->castSchema = null;
@@ -163,7 +163,7 @@ class Model {
 	 *
 	 * @param string $key
 	 * @return mixed|null
-	 * @throws ZenboardsException
+	 * @throws Exceptions
 	 */
 	public function __get(string $key) {
 		if (array_key_exists($key, $this->attributes)) {
@@ -175,7 +175,7 @@ class Model {
 				try {
 					$this->relations[$key] = $this->$key();
 				} catch (\Exception $e) {
-					throw new ZenboardsException("Failed to load relation {$key}: " . $e->getMessage());
+					throw new Exceptions("Failed to load relation {$key}: " . $e->getMessage());
 				}
 			}
 			return $this->relations[$key];

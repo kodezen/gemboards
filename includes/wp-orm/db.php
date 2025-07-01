@@ -1,8 +1,8 @@
 <?php
 
-namespace ZenBoards\Orm;
+namespace ZenBoards\WpOrm;
 
-use ZenBoards\Classes\Exception\ZenboardsException;
+use ZenBoards\WpOrm\Exception\Exceptions;
 
 if (! defined('ABSPATH')) {
     exit;
@@ -50,7 +50,7 @@ class DB extends AbstractDb
      * @param string|null $table Table name without prefix.
      * @param string|null $alias Optional alias.
      *
-     * @throws ZenboardsException
+     * @throws Exceptions
      */
     public function __construct(?string $table = null, ?string $alias = null)
     {
@@ -65,12 +65,12 @@ class DB extends AbstractDb
      *
      * @param string $modelClass
      * @return $this
-     * @throws ZenboardsException
+     * @throws Exceptions
      */
     public function setModelClass(string $modelClass): self
     {
         if (! class_exists($modelClass)) {
-            throw new ZenboardsException("Model class {$modelClass} does not exist.");
+            throw new Exceptions("Model class {$modelClass} does not exist.");
         }
         $this->modelClass = $modelClass;
         return $this;
@@ -83,7 +83,7 @@ class DB extends AbstractDb
      * @param string|null $alias Alias.
      *
      * @return $this
-     * @throws ZenboardsException
+     * @throws Exceptions
      */
     public function from(string $table, ?string $alias = null): self
     {
@@ -101,7 +101,7 @@ class DB extends AbstractDb
      * @param array $columns
      *
      * @return $this
-     * @throws ZenboardsException
+     * @throws Exceptions
      */
     public function select(array $columns): self
     {
@@ -125,14 +125,14 @@ class DB extends AbstractDb
      * @param string      $type
      *
      * @return $this
-     * @throws ZenboardsException
+     * @throws Exceptions
      */
     public function join(string $table, ?string $alias, string $on, string $type = 'INNER'): self
     {
         $allowedTypes = ['INNER', 'LEFT', 'RIGHT', 'FULL OUTER', 'CROSS'];
         $type         = strtoupper($type);
         if (! in_array($type, $allowedTypes, true)) {
-            throw new ZenboardsException("Invalid JOIN type: {$type}");
+            throw new Exceptions("Invalid JOIN type: {$type}");
         }
 
         $tableSql = $this->table($this->sanitizeTable($table));
@@ -141,7 +141,7 @@ class DB extends AbstractDb
         }
 
         if (! preg_match('/^\s*([a-zA-Z_][\w.]+)\s*(=|!=|<|>|<=|>=)\s*([a-zA-Z_][\w.]+)\s*$/', $on)) {
-            throw new ZenboardsException('Unsafe ON clause.');
+            throw new Exceptions('Unsafe ON clause.');
         }
 
         $this->joins[] = "{$type} JOIN {$tableSql} ON {$on}";
@@ -178,7 +178,7 @@ class DB extends AbstractDb
      * @param string|null $placeholder
      *
      * @return $this
-     * @throws ZenboardsException
+     * @throws Exceptions
      */
     public function where(string $column, string $operator = '=', $value = null, ?string $placeholder = null): self
     {
@@ -294,7 +294,7 @@ class DB extends AbstractDb
     {
         $direction = strtoupper($direction);
         if (! in_array($direction, ['ASC', 'DESC'], true)) {
-            throw new ZenboardsException("Invalid direction: {$direction}");
+            throw new Exceptions("Invalid direction: {$direction}");
         }
         $column = $this->sanitizeColumn($column);
         $this->orderBy[] = "{$column} {$direction}";
@@ -459,7 +459,7 @@ class DB extends AbstractDb
         }
 
         if (! $model) {
-            throw new ZenboardsException("Record not found for primary key: {$value}");
+            throw new Exceptions("Record not found for primary key: {$value}");
         }
 
         return $model;
@@ -485,7 +485,7 @@ class DB extends AbstractDb
         if (! $model) {
             $id = $this->insert($attributes);
             if (! $id) {
-                throw new ZenboardsException('Failed to create record.');
+                throw new Exceptions('Failed to create record.');
             }
             $class = $this->modelClass;
             $primaryKey = array_key_first($attributes) ?? 'id';
@@ -509,7 +509,7 @@ class DB extends AbstractDb
             $data = array_merge($search, $update);
             $id = $this->insert($data);
             if (! $id) {
-                throw new ZenboardsException('Failed to create record.');
+                throw new Exceptions('Failed to create record.');
             }
             $class = $this->modelClass;
             return new $class(array_merge($data, [$primaryKey => $id]));
@@ -519,7 +519,7 @@ class DB extends AbstractDb
         $updated = $this->where($keyToUse, '=', $model->{$keyToUse})->update($update);
 
         if (! $updated) {
-            throw new ZenboardsException('Failed to update record.');
+            throw new Exceptions('Failed to update record.');
         }
 
         return $this->where($keyToUse, '=', $model->{$keyToUse})->first();
@@ -528,7 +528,7 @@ class DB extends AbstractDb
     public function insert(array $data): ?int
     {
         if (empty($this->from)) {
-            throw new ZenboardsException('Missing FROM clause.');
+            throw new Exceptions('Missing FROM clause.');
         }
 
         $inserted = $this->wpdb->insert($this->from, $data);
@@ -545,7 +545,7 @@ class DB extends AbstractDb
     public function update(array $data): bool
     {
         if (empty($this->from)) {
-            throw new ZenboardsException('Missing FROM clause.');
+            throw new Exceptions('Missing FROM clause.');
         }
 
         $setParts    = [];
@@ -575,7 +575,7 @@ class DB extends AbstractDb
     public function delete(): bool
     {
         if (empty($this->from)) {
-            throw new ZenboardsException('Missing FROM clause.');
+            throw new Exceptions('Missing FROM clause.');
         }
 
         $sql = "DELETE FROM {$this->from}";
@@ -675,7 +675,7 @@ class DB extends AbstractDb
     protected function sanitizeTable(string $table): string
     {
         if (! preg_match('/^[a-zA-Z_][a-zA-Z0-9_]*$/', $table)) {
-            throw new ZenboardsException("Invalid table name: {$table}");
+            throw new Exceptions("Invalid table name: {$table}");
         }
         return $table;
     }
@@ -683,7 +683,7 @@ class DB extends AbstractDb
     protected function sanitizeAlias(string $alias): string
     {
         if (! preg_match('/^[a-zA-Z_][a-zA-Z0-9_]*$/', $alias)) {
-            throw new ZenboardsException("Invalid alias: {$alias}");
+            throw new Exceptions("Invalid alias: {$alias}");
         }
         return $alias;
     }
@@ -693,7 +693,7 @@ class DB extends AbstractDb
         if (preg_match('/^([a-zA-Z_][a-zA-Z0-9_]*\.)?[a-zA-Z_][a-zA-Z0-9_]*$/', $column)) {
             return $column;
         }
-        throw new ZenboardsException("Invalid column name: {$column}");
+        throw new Exceptions("Invalid column name: {$column}");
     }
 
     protected function getPlaceholder($value, ?string $placeholder = null): string
@@ -702,7 +702,7 @@ class DB extends AbstractDb
             if (in_array($placeholder, ['%d', '%f', '%s'], true)) {
                 return $placeholder;
             }
-            throw new ZenboardsException("Invalid placeholder: {$placeholder}");
+            throw new Exceptions("Invalid placeholder: {$placeholder}");
         }
         if (is_int($value)) {
             return '%d';
@@ -716,7 +716,7 @@ class DB extends AbstractDb
     protected function debug(): void
     {
         if ($this->wpdb->last_error && defined('WP_DEBUG') && WP_DEBUG && current_user_can('manage_options')) {
-            throw new ZenboardsException('Database error: ' . $this->wpdb->last_error);
+            throw new Exceptions('Database error: ' . $this->wpdb->last_error);
         }
     }
 
@@ -732,12 +732,12 @@ class DB extends AbstractDb
      * @param string|null $localKey          Local primary key.
      *
      * @return Model|null
-     * @throws ZenboardsException
+     * @throws Exceptions
      */
     public function hasOne(string $relatedModelClass, ?string $foreignKey = null, ?string $localKey = 'ID'): ?Model
     {
         if (! class_exists($relatedModelClass)) {
-            throw new ZenboardsException("Related model {$relatedModelClass} does not exist.");
+            throw new Exceptions("Related model {$relatedModelClass} does not exist.");
         }
 
         $foreignKey = $foreignKey ?? strtolower((new \ReflectionClass($this))->getShortName()) . '_id';
@@ -756,12 +756,12 @@ class DB extends AbstractDb
      * @param string|null $localKey          Local primary key.
      *
      * @return Collection<Model>
-     * @throws ZenboardsException
+     * @throws Exceptions
      */
     public function hasMany(string $relatedModelClass, ?string $foreignKey = null, ?string $localKey = 'ID'): Collection
     {
         if (! class_exists($relatedModelClass)) {
-            throw new ZenboardsException("Related model {$relatedModelClass} does not exist.");
+            throw new Exceptions("Related model {$relatedModelClass} does not exist.");
         }
 
         $foreignKey = $foreignKey ?? strtolower((new \ReflectionClass($this))->getShortName()) . '_id';
@@ -780,12 +780,12 @@ class DB extends AbstractDb
      * @param string|null $ownerKey          Primary key on related model.
      *
      * @return Model|null
-     * @throws ZenboardsException
+     * @throws Exceptions
      */
     public function belongsTo(string $relatedModelClass, ?string $foreignKey = null, ?string $ownerKey = 'ID'): ?Model
     {
         if (! class_exists($relatedModelClass)) {
-            throw new ZenboardsException("Related model {$relatedModelClass} does not exist.");
+            throw new Exceptions("Related model {$relatedModelClass} does not exist.");
         }
 
         $foreignKey = $foreignKey ?? strtolower((new \ReflectionClass($relatedModelClass))->getShortName()) . '_id';
@@ -807,7 +807,7 @@ class DB extends AbstractDb
      * @param string|null $relatedKey        Primary key on related model.
      *
      * @return Collection<Model>
-     * @throws ZenboardsException
+     * @throws Exceptions
      */
     public function belongsToMany(
         string $relatedModelClass,
@@ -818,7 +818,7 @@ class DB extends AbstractDb
         ?string $relatedKey = 'ID'
     ): Collection {
         if (! class_exists($relatedModelClass)) {
-            throw new ZenboardsException("Related model {$relatedModelClass} does not exist.");
+            throw new Exceptions("Related model {$relatedModelClass} does not exist.");
         }
 
         $foreignPivotKey = $foreignPivotKey ?? strtolower((new \ReflectionClass($this))->getShortName()) . '_id';
@@ -860,7 +860,7 @@ class DB extends AbstractDb
      * @param array $models Array of Model instances.
      *
      * @return void
-     * @throws ZenboardsException
+     * @throws Exceptions
      */
     protected function loadEagerRelations(array &$models): void
     {
@@ -872,7 +872,7 @@ class DB extends AbstractDb
             $firstModel = reset($models);
 
             if (! method_exists($firstModel, $relationName)) {
-                throw new ZenboardsException("Relation {$relationName} does not exist on model.");
+                throw new Exceptions("Relation {$relationName} does not exist on model.");
             }
 
             $relatedModels = [];

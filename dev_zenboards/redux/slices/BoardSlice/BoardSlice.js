@@ -4,8 +4,10 @@ import { showNotification } from "../notificationSlice/notificationSlice";
 import { __ } from "@wordpress/i18n";
 import { createColumn, deleteColumn, updateColumn } from "./columns/columns";
 import { archiveCard, createCard, deleteCard, updateCard } from "./cards/cards";
+import { addMemberToBoard, getMemberListOfBoard, removeMemberFromBoard } from "./boardMember/boardMember";
+import { addMemberToCard, removeMemberFromCard } from "./cardMember/cardMember";
 
-export const getAllBoards = createAsyncThunk('contentManager/getAllBoards', async (_, thunkAPI) => {
+export const getAllBoards = createAsyncThunk('zenBoards/getAllBoards', async (_, thunkAPI) => {
     try {
         const response = await API.get(`${namespace}boards`)
         return response.data;
@@ -22,7 +24,7 @@ export const getAllBoards = createAsyncThunk('contentManager/getAllBoards', asyn
     }
 })
 
-export const getBoard = createAsyncThunk('contentManager/getBoard', async (boardId, thunkAPI) => {
+export const getBoard = createAsyncThunk('zenBoards/getBoard', async (boardId, thunkAPI) => {
     try {
         const response = await API.get(`${namespace}boards/${boardId}`)
         return response.data;
@@ -38,7 +40,7 @@ export const getBoard = createAsyncThunk('contentManager/getBoard', async (board
     }
 })
 
-export const deleteBoard = createAsyncThunk('contentManager/deleteBoard', (id, thunkAPI) => {
+export const deleteBoard = createAsyncThunk('zenBoards/deleteBoard', (id, thunkAPI) => {
     try {
         return makeRequest('delete_board', { id })
             .then((res) => {
@@ -63,7 +65,7 @@ export const deleteBoard = createAsyncThunk('contentManager/deleteBoard', (id, t
     }
 })
 
-export const createBoard = createAsyncThunk('contentManager/createBoard', (boardData, thunkAPI) => {
+export const createBoard = createAsyncThunk('zenBoards/createBoard', (boardData, thunkAPI) => {
     try {
         return makeRequest('create_board', boardData)
             .then((res) => {
@@ -90,7 +92,7 @@ export const createBoard = createAsyncThunk('contentManager/createBoard', (board
     }
 })
 
-export const updateBoard = createAsyncThunk('contentManager/updateBoard', (boardData, thunkAPI) => {
+export const updateBoard = createAsyncThunk('zenBoards/updateBoard', (boardData, thunkAPI) => {
     try {
         return makeRequest('create_board', boardData)
             .then((res) => {
@@ -121,7 +123,6 @@ const boardSlice = createSlice({
     name: 'boards',
     initialState: {
         data: [],
-        columns: [],
     },
     reducers: {
 
@@ -186,7 +187,7 @@ const boardSlice = createSlice({
                 // Replace the optimistically added column with the server response
                 foundBoard.columns = foundBoard.columns.map((column) => {
                     if (column.id === tempId) {
-                        return { ...column, ...{ ...res, id: res.id } };
+                        return { ...res, cards: [] };
                     }
                     return column;
                 });
@@ -268,7 +269,7 @@ const boardSlice = createSlice({
                             ...column,
                             cards: column.cards.map((card) => {
                                 if (card.id === cardData.id) {
-                                    return { ...newCard, title: newCard.post_title, id: newCard.id }; // Ensure title and id is mapped
+                                    return newCard; // Ensure title and id is mapped
                                 }
                                 return card;
                             }),
@@ -336,15 +337,15 @@ const boardSlice = createSlice({
             .addCase(updateCard.fulfilled, (state, action) => {
                 const { data, cardData } = action.payload;
 
-                const board = state.data.find(b => b.board_id === cardData.board_id);
+                const board = state.data.find(b => b.board_id === cardData.card_data.board_id);
                 if (!board) return;
 
                 board.columns = board.columns.map((column) => {
-                    if (parseInt(column.id) === parseInt(cardData.column_id)) {
+                    if (parseInt(column.id) === parseInt(cardData.card_data.column_id)) {
                         return {
                             ...column,
                             cards: column.cards.map(item => {
-                                if (item.id === cardData.id) {
+                                if (item.task_id === data.task_id) {
                                     return { ...item, ...data };
                                 }
                                 return item;
@@ -354,6 +355,123 @@ const boardSlice = createSlice({
                     return column;
                 });
             })
+
+            /**
+             * Board Member management
+             */
+            .addCase(addMemberToBoard.fulfilled, (state, action) => {
+                const { res, board_id } = action.payload;
+
+                const board = state.data.find(b => b.board_id === board_id);
+                if (!board) return;
+
+                state.data = state.data.map((item) => {
+                    if (parseInt(item.board_id) === parseInt(board_id)) {
+                        return {
+                            ...item,
+                            board_assignee: [...(item?.board_assignee ?? []), res],
+                        };
+                    }
+                    return item;
+                });
+            })
+
+            .addCase(removeMemberFromBoard.fulfilled, (state, action) => {
+                const { res, board_id } = action.payload;
+
+                const board = state.data.find(b => b.board_id === board_id);
+                if (!board) return;
+
+                state.data = state.data.map((item) => {
+                    if (parseInt(item.board_id) === parseInt(board_id)) {
+                        return {
+                            ...item,
+                            board_assignee: item.board_assignee.filter(item => item.id !== res.user_id),
+                        };
+                    }
+                    return item;
+                });
+            })
+
+            .addCase(getMemberListOfBoard.fulfilled, (state, action) => {
+                const { res, board_id } = action.payload;
+
+                const board = state.data.find(b => parseInt(b.board_id) === parseInt(board_id));
+                if (!board) return;
+
+                state.data = state.data.map((item) => {
+                    if (parseInt(item.board_id) === parseInt(board_id)) {
+                        return {
+                            ...item,
+                            board_assignee: [...(item?.board_assignee ?? []), ...res],
+                        };
+                    }
+                    return item;
+                });
+            })
+
+            /**
+             * add Card Member management
+             * @flexible full immutability
+             */
+            .addCase(addMemberToCard.fulfilled, (state, action) => {
+                const { res, board_id, column_id, card_id } = action.payload;
+
+                state.data = state.data.map(board => {
+                    if (parseInt(board.board_id) !== parseInt(board_id)) return board;
+
+                    return {
+                        ...board,
+                        columns: board.columns.map(column => {
+                            if (parseInt(column.id) !== parseInt(column_id)) return column;
+
+                            return {
+                                ...column,
+                                cards: column.cards.map(card => {
+                                    if (parseInt(card.id) !== parseInt(card_id)) return card;
+
+                                    return {
+                                        ...card,
+                                        assignee: [...(card?.assignee ?? []), ...res],
+                                    };
+                                }),
+                            };
+                        }),
+                    };
+                });
+            })
+
+            /**
+              * remove Card Member management
+              * @flexible full immutability
+              */
+            .addCase(removeMemberFromCard.fulfilled, (state, action) => {
+                const { res, board_id, column_id, card_id } = action.payload;
+
+                state.data = state.data.map(board => {
+                    if (parseInt(board.board_id) !== parseInt(board_id)) return board;
+
+                    return {
+                        ...board,
+                        columns: board.columns.map(column => {
+                            if (parseInt(column.id) !== parseInt(column_id)) return column;
+
+                            return {
+                                ...column,
+                                cards: column.cards.map(card => {
+                                    if (parseInt(card.id) !== parseInt(card_id)) return card;
+
+                                    return {
+                                        ...card,
+                                        assignee: card.assignee.filter(assignee => assignee.id !== res.user_id),
+                                    };
+                                }),
+                            };
+                        }),
+                    };
+                });
+            });
+
     },
 })
 

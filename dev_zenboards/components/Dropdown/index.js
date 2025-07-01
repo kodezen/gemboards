@@ -1,4 +1,5 @@
 import React, { cloneElement } from "react";
+import { __ } from '@wordpress/i18n';
 import {
   Button,
   Popover,
@@ -82,14 +83,14 @@ const Dropdown = ({
     <Popover.Root cursor="pointer" size={popoverSize} placement={popoverPlacement}>
       <Popover.Trigger asChild>
         <Button variant="outline" size={size}>
-          {popoverTriggerLabel}
+          {__(popoverTriggerLabel, "zenboards")}
         </Button>
       </Popover.Trigger>
 
       <Portal>
         <Popover.Positioner>
           <Popover.Content minWidth={width}>
-            {label && <Popover.Header>{label}</Popover.Header>}
+            {label && <Popover.Header>{__(label, "zenboards")}</Popover.Header>}
             <Popover.Body>{selectElement}</Popover.Body>
           </Popover.Content>
         </Popover.Positioner>
