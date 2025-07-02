@@ -2931,17 +2931,17 @@ const initialColumnData = () => {
     id: `temp-${Date.now()}`,
     column_title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('To Do', 'zenboards'),
     column_slug: 'to-do',
-    sort_order: []
+    sort_order: 1
   }, {
     id: `temp-${Date.now()}`,
     column_title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('In Progress', 'zenboards'),
     column_slug: 'in-progress',
-    sort_order: []
+    sort_order: 2
   }, {
     id: `temp-${Date.now()}`,
     column_title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Done', 'zenboards'),
     column_slug: 'done',
-    sort_order: []
+    sort_order: 3
   }];
 };
 const activeOptions = [{
@@ -3431,17 +3431,17 @@ const initialColumnData = () => {
     id: `temp-${Date.now()}`,
     column_title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('To Do', 'zenboards'),
     column_slug: 'to-do',
-    sort_order: []
+    sort_order: 1
   }, {
     id: `temp-${Date.now()}`,
     column_title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('In Progress', 'zenboards'),
     column_slug: 'in-progress',
-    sort_order: []
+    sort_order: 2
   }, {
     id: `temp-${Date.now()}`,
     column_title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Done', 'zenboards'),
     column_slug: 'done',
-    sort_order: []
+    sort_order: 3
   }];
 };
 const activeOptions = [{
@@ -5989,6 +5989,7 @@ const TaskPage = () => {
   const [OpenMemberDrawer, setOpenMemberDrawer] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
   const [currentColumnId, setCurrentColumnId] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null);
   const [openCardId, setOpenCardId] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null);
+  const prevColumnOrderRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)([]);
   const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_20__.useDispatch)();
   // const boardId = parseInt(app_route.board_id);
   const {
@@ -6031,6 +6032,10 @@ const TaskPage = () => {
     if (!over || active.id === over.id) return;
     const isActiveColumn = active.id.startsWith('column-');
     const isOverColumn = over.id.startsWith('column-');
+
+    /**
+     * Column Sorting
+     */
     if (isActiveColumn && isOverColumn) {
       const activeColumnId = active.id.replace('column-', '');
       const overColumnId = over.id.replace('column-', '');
@@ -6039,9 +6044,27 @@ const TaskPage = () => {
       const newColumns = [...columns];
       const [movedColumn] = newColumns.splice(oldIndex, 1);
       newColumns.splice(newIndex, 0, movedColumn);
-      setColumns(newColumns);
+      const sortedColumns = newColumns.map((col, index) => ({
+        ...col,
+        sort_order: index + 1
+      }));
+      sortedColumns.forEach((col, index) => {
+        const prevSortOrder = columns.find(c => c.id === col.id)?.sort_order;
+        if (prevSortOrder !== col.sort_order) {
+          dispatch((0,_ZRedux_slices_BoardSlice_columns_columns__WEBPACK_IMPORTED_MODULE_7__.sortColumn)({
+            column_id: col.id,
+            sort_order: col.sort_order,
+            board_id: parseInt(urlBoardId)
+          }));
+        }
+      });
+      setColumns(sortedColumns);
       return;
     }
+
+    /**
+     * Card Sorting
+     */
     if (active.id.startsWith('card-') && over.id) {
       const activeCardId = active.id.replace('card-', '');
       let overCardId = null;
@@ -6092,6 +6115,23 @@ const TaskPage = () => {
   //   }));
 
   // }, [columns])
+
+  // useEffect(() => {
+  //   const currentOrder = columns.map(col => col.sort_order); // or some unique key
+  //   const prevOrder = prevColumnOrderRef.current;
+
+  //   // Check if order changed by comparing currentOrder with prevOrder
+  //   const isOrderChanged = currentOrder.length !== prevOrder.length ||
+  //     currentOrder.some((sort_order, index) => sort_order !== prevOrder[index]);
+
+  //   if (isOrderChanged) {
+  //     console.log("Columns order changed!", currentOrder);
+  //     dispatch(sortColumn({}))
+
+  //     // Update the ref to current order
+  //     prevColumnOrderRef.current = currentOrder;
+  //   }
+  // }, [columns]);
 
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     var _matchedBoard$columns2;
@@ -7254,6 +7294,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   createColumn: () => (/* binding */ createColumn),
 /* harmony export */   deleteColumn: () => (/* binding */ deleteColumn),
+/* harmony export */   sortColumn: () => (/* binding */ sortColumn),
 /* harmony export */   updateColumn: () => (/* binding */ updateColumn)
 /* harmony export */ });
 /* harmony import */ var _reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @reduxjs/toolkit */ "./node_modules/@reduxjs/toolkit/dist/redux-toolkit.modern.mjs");
@@ -7264,26 +7305,6 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-
-
-// export const getAllColumns = createAsyncThunk('zenBoards/getAllColumns', (boardId, thunkAPI) => {
-//     try {
-//         const params = boardId ? { board_id: boardId } : {};
-//         return makeRequest('get_columns', params)
-//             .then((res) => {
-//                 return res;
-//             })
-//     } catch (error) {
-//         thunkAPI.dispatch(
-//             showNotification({
-//                 message: error,
-//                 isShow: true,
-//                 type: 'error',
-//             })
-//         );
-//         return thunkAPI.rejectWithValue(error.message);
-//     }
-// })
 
 const createColumn = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('zenBoards/createColumn', (columnData, thunkAPI) => {
   try {
@@ -7345,6 +7366,36 @@ const deleteColumn = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyn
       return {
         column_id,
         board_id
+      };
+    });
+  } catch (error) {
+    thunkAPI.dispatch((0,_ZRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_2__.showNotification)({
+      message: error,
+      isShow: true,
+      type: 'error'
+    }));
+    return thunkAPI.rejectWithValue(error.message);
+  }
+});
+const sortColumn = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('zenBoards/sortColumn', ({
+  column_id,
+  sort_order,
+  board_id
+}, thunkAPI) => {
+  try {
+    return (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.makeRequest)('sort_column_order', {
+      column_id,
+      sort_order
+    }).then(res => {
+      thunkAPI.dispatch((0,_ZRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_2__.showNotification)({
+        message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Column sorted successfully', 'zenboards'),
+        isShow: true,
+        type: 'success'
+      }));
+      return {
+        column_id,
+        board_id,
+        sort_order
       };
     });
   } catch (error) {

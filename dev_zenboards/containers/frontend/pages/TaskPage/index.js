@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { Box, Button, Flex, Input, Text} from '@chakra-ui/react';
+import { Box, Button, Flex, Input, Text } from '@chakra-ui/react';
 import { useParams } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { Formik } from 'formik';
@@ -9,7 +9,7 @@ import { FilterIcon, MenuIcon } from '../../../../../assets/StaticIcons';
 import { DndContext, DragOverlay, PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
 import { horizontalListSortingStrategy, SortableContext } from '@dnd-kit/sortable';
 import { getBoard } from '@ZRedux/slices/BoardSlice/BoardSlice';
-import { createColumn, updateColumn } from '@ZRedux/slices/BoardSlice/columns/columns';
+import { createColumn, sortColumn, updateColumn } from '@ZRedux/slices/BoardSlice/columns/columns';
 import { createCard, updateCard } from '@ZRedux/slices/BoardSlice/cards/cards';
 import { generateSlug } from '@ZUtils/helper';
 import { getMemberListOfBoard } from '@ZRedux/slices/BoardSlice/boardMember/boardMember';
@@ -32,6 +32,8 @@ const TaskPage = () => {
   const [OpenMemberDrawer, setOpenMemberDrawer] = useState(false);
   const [currentColumnId, setCurrentColumnId] = useState(null);
   const [openCardId, setOpenCardId] = useState(null);
+
+  const prevColumnOrderRef = useRef([]);
 
   const dispatch = useDispatch();
   // const boardId = parseInt(app_route.board_id);
@@ -77,6 +79,9 @@ const TaskPage = () => {
     const isActiveColumn = active.id.startsWith('column-');
     const isOverColumn = over.id.startsWith('column-');
 
+    /**
+     * Column Sorting
+     */
     if (isActiveColumn && isOverColumn) {
       const activeColumnId = active.id.replace('column-', '');
       const overColumnId = over.id.replace('column-', '');
@@ -88,10 +93,30 @@ const TaskPage = () => {
       const [movedColumn] = newColumns.splice(oldIndex, 1);
       newColumns.splice(newIndex, 0, movedColumn);
 
-      setColumns(newColumns);
+      const sortedColumns = newColumns.map((col, index) => ({
+        ...col,
+        sort_order: index + 1,
+      }));
+
+      sortedColumns.forEach((col, index) => {
+        const prevSortOrder = columns.find(c => c.id === col.id)?.sort_order;
+
+        if (prevSortOrder !== col.sort_order) {
+          dispatch(sortColumn({
+            column_id: col.id,
+            sort_order: col.sort_order,
+            board_id: parseInt(urlBoardId)
+          }));
+        }
+      });
+
+      setColumns(sortedColumns);
       return;
     }
 
+    /**
+     * Card Sorting
+     */
     if (active.id.startsWith('card-') && over.id) {
       const activeCardId = active.id.replace('card-', '');
       let overCardId = null;
@@ -153,6 +178,23 @@ const TaskPage = () => {
   //   }));
 
   // }, [columns])
+
+  // useEffect(() => {
+  //   const currentOrder = columns.map(col => col.sort_order); // or some unique key
+  //   const prevOrder = prevColumnOrderRef.current;
+
+  //   // Check if order changed by comparing currentOrder with prevOrder
+  //   const isOrderChanged = currentOrder.length !== prevOrder.length ||
+  //     currentOrder.some((sort_order, index) => sort_order !== prevOrder[index]);
+
+  //   if (isOrderChanged) {
+  //     console.log("Columns order changed!", currentOrder);
+  //     dispatch(sortColumn({}))
+
+  //     // Update the ref to current order
+  //     prevColumnOrderRef.current = currentOrder;
+  //   }
+  // }, [columns]);
 
 
   useEffect(() => {
@@ -278,7 +320,7 @@ const TaskPage = () => {
                     <Flex gap="8px">
                       <AvatarGroupList avatars={matchedBoard?.board_assignee} onClick={() => setOpenMemberDrawer(true)} />
                       {/* Member Drawer */}
-                      <MembersDrawer open={OpenMemberDrawer} onClose={() => setOpenMemberDrawer(false)}/>
+                      <MembersDrawer open={OpenMemberDrawer} onClose={() => setOpenMemberDrawer(false)} />
 
                       <Button mb="4px" variant="outline" onClick={() => setIsOpenTaskDrawer(true)}>
                         <FilterIcon />
