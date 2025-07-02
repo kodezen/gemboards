@@ -27,11 +27,29 @@ const ZbDrawer = ({
   const recipe = useRecipe({ key: "defaultBorderStyle" });
   const defaultBorderStyles = recipe();
 
+  const renderSwitch = () => {
+    switch (size) {
+      case "xs":
+        return "-xs";
+      case "sm":
+        return "-sm";
+      case "md":
+        return "-md";
+      case "lg":
+        return "-lg";
+      case "xl":
+        return "-xl";
+      case "full":
+        return "-full";
+      default:
+        return "xs";
+    }
+  }
   useEffect(() => {
     if (!shrinkPageOnOpen) return;
 
-    const className = `zenboards-drawer-open-${placement}`;
-    
+    const className = `zenboards-drawer-open--${placement + renderSwitch()}`;
+
     if (isOpen) {
       document.body.classList.add(className);
     } else {

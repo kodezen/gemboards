@@ -62,7 +62,7 @@ class Card extends AbstractAjaxHandler
                 'capability' => 'manage_options',
                 'fields' => [
                     'card_id' => 'integer',
-                    'user_ids' => 'array',
+                    'user_id' => 'integer',
                 ]
             ],
             'remove_card_users' => [
@@ -262,10 +262,11 @@ class Card extends AbstractAjaxHandler
     public function assign_card_users($request)
     {
         $card_id = (int) $request['card_id'] ?? 0;
-        $user_ids = json_decode($request['user_ids']) ?? [];
+        // $user_ids = json_decode($request['user_ids']) ?? [];
+        $user_id = (int) $request['user_id'] ?? 0;
 
-        if (empty($card_id) || !is_array($user_ids)) {
-            wp_send_json_error(['message' => 'Card ID and user_ids array are required.']);
+        if (empty($card_id) || !is_array($user_id)) {
+            wp_send_json_error(['message' => 'Card ID and user_id integer are required.']);
         }
 
         $assignees = new DB(Helper::BOARD_CARD_ASSIGNEES_TABLE_NAME);
@@ -273,27 +274,19 @@ class Card extends AbstractAjaxHandler
         try {
             // $assignees->where('card_id', $card_id)->delete();
 
-            foreach ($user_ids as $user_id) {
-                $assignees->insert([
-                    'card_id' => $card_id,
-                    'user_id' => $user_id,
-                ]);
-            }
+            $assignees->insert([
+                'card_id' => $card_id,
+                'user_id' => $user_id,
+            ]);
 
-            $assigned_users = array_map(function ($user_id) {
-                $user = get_userdata($user_id);
-                if (!$user) return null;
+            $user = get_userdata($user_id);
+            $assigned_user = [
+                'id'     => $user->ID,
+                'name'   => $user->display_name,
+                'avatar' => get_avatar_url($user->ID),
+            ];
 
-                return [
-                    'id'     => $user->ID,
-                    'name'   => $user->display_name,
-                    'avatar' => get_avatar_url($user->ID),
-                ];
-            }, $user_ids);
-
-            $assigned_users = array_filter($assigned_users);
-
-            wp_send_json_success(array_values($assigned_users));
+            wp_send_json_success(array_values($assigned_user));
         } catch (\Exception $e) {
             wp_send_json_error(['message' => 'Failed to assign users: ' . $e->getMessage()]);
         }
