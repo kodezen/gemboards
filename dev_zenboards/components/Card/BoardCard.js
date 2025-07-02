@@ -8,6 +8,7 @@ import SelectAndAddMembers from '@ZComponents/SelectAndAddMembers';
 import { getUser } from '@ZRedux/slices/userSlice/userSlice';
 import { addMemberToBoard } from '@ZRedux/slices/BoardSlice/boardMember/boardMember';
 import AvatarGroupList from '@ZComponents/AvatarGroup';
+import { API, rest_url } from '@ZUtils/helper';
 
 const BoardCard = ({
     tag = __('Kanaban', 'zenboards'),
@@ -27,7 +28,8 @@ const BoardCard = ({
     const [searchQuery, setSearchQuery] = useState(false);
     const [loading, setLoading] = useState(false);
     const [fetchedMembers, setFetchedMembers] = useState([]);
-    
+    const [totalWPUsers, setTotalWPUsers] = useState([]);
+
     const dispatch = useDispatch();
 
     const handleDelete = (ID) => {
@@ -37,15 +39,28 @@ const BoardCard = ({
     useEffect(() => {
         if (searchQuery) {
             setLoading(true);
-            dispatch(getUser({ email: searchQuery }))
-                .then(({ payload }) => {
-                    if (payload?.ID || payload?.id) {
-                        setFetchedMembers([payload]);
-                    }
-                })
-                .finally(() => setLoading(false));
+            const filteredUsers = totalWPUsers.filter((user) => user.name.toLowerCase().includes(searchQuery.toLowerCase()));
+            setFetchedMembers(filteredUsers);
+            setLoading(false);
         }
     }, [searchQuery])
+
+    useEffect(() => {
+        const loadData = async () => {
+            try {
+                const response = await API.get(`${rest_url}wp/v2/users`);
+                const filteredUsers = response.data.map((user) => ({
+                    id: user.id,
+                    name: user.name,
+                    avatar: user.avatar_urls['96']
+                }));
+                setTotalWPUsers(filteredUsers);
+            } catch (error) {
+                console.error("Failed to load users:", error);
+            }
+        };
+        loadData();
+    }, []);
 
     const handleAddMember = (member) => {
         if (member?.ID || member?.id) {
@@ -157,7 +172,7 @@ const BoardCard = ({
                 suffix='board-card'
                 setSearchQuery={setSearchQuery}
                 loading={loading}
-                members={fetchedMembers}
+                members={!searchQuery ? totalWPUsers : fetchedMembers}
                 assignees={members}
                 addAction={handleAddMember}
             />}
