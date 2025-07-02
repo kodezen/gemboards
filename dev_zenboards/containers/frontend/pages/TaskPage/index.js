@@ -1,33 +1,27 @@
 import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import {
-  Box, Button, Flex, Field, Input, Text, IconButton,
-  Menu,
-  MenuButton,
-  MenuList,
-  MenuItem,
-} from '@chakra-ui/react';
-import { DndContext, DragOverlay, PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
-import { horizontalListSortingStrategy, SortableContext } from '@dnd-kit/sortable';
-import ColumnCard from '@ZComponents/Card/ColumnCard';
-import SortableColumn from './SortableColumn';
+import { Box, Button, Flex, Input, Text} from '@chakra-ui/react';
 import { useParams } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
-import { getBoard } from '@ZRedux/slices/BoardSlice/BoardSlice';
-import Loader from '@ZComponents/Loader';
-
-import { createColumn, updateColumn } from '@ZRedux/slices/BoardSlice/columns/columns';
 import { Formik } from 'formik';
-import { getBoardInitialValue, getUpdatedValues } from './helper';
+import { getBoardInitialValue, } from './helper';
+import { FilterIcon, MenuIcon } from '../../../../../assets/StaticIcons';
+import { DndContext, DragOverlay, PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
+import { horizontalListSortingStrategy, SortableContext } from '@dnd-kit/sortable';
+import { getBoard } from '@ZRedux/slices/BoardSlice/BoardSlice';
+import { createColumn, updateColumn } from '@ZRedux/slices/BoardSlice/columns/columns';
 import { createCard, updateCard } from '@ZRedux/slices/BoardSlice/cards/cards';
 import { generateSlug } from '@ZUtils/helper';
-import TaskDrawer from './TaskDrawer/TaskDrawer';
 import { getMemberListOfBoard } from '@ZRedux/slices/BoardSlice/boardMember/boardMember';
+import ColumnCard from '@ZComponents/Card/ColumnCard';
+import SortableColumn from './SortableColumn';
+import Loader from '@ZComponents/Loader';
+import TaskDrawer from './TaskDrawer/TaskDrawer';
 import SubTopBar from '@ZComponents/SubTopBar';
 import AvatarGroupList from '@ZComponents/AvatarGroup';
-import './styles.scss';
 import MembersDrawer from './MemberDrawer';
-import { FilterIcon, MenuIcon } from '../../../../../assets/StaticIcons';
+
+import './styles.scss';
 
 const TaskPage = () => {
   const boards = useSelector((state) => state.boards);
@@ -45,7 +39,6 @@ const TaskPage = () => {
 
   const matchedBoard = boards?.data.find((item) => parseInt(item.board_id) === parseInt(urlBoardId));
   const [columns, setColumns] = useState(matchedBoard?.columns ?? []);
-
 
   useEffect(() => {
     setIsLoading(true);
@@ -167,7 +160,6 @@ const TaskPage = () => {
   }, [matchedBoard?.columns]);
 
   const onSubmit = (values, { resetForm, setSubmitting, setValues }) => {
-
     if (values.task_id) {
       let taskFromValues;
       for (const column of values.columns) {
@@ -269,9 +261,7 @@ const TaskPage = () => {
           {({ handleSubmit, setFieldValue, values }) => {
             return (
               <>
-                <SubTopBar
-                  heading={matchedBoard?.board_title}
-                >
+                <SubTopBar heading={matchedBoard?.board_title}>
                   <Flex width="100%" justifyContent="space-between">
                     <Flex alignItems="center" gap="12px">
                       <Flex fontSize="14px" fontWeight="400" align="center" gap="2px">
@@ -288,7 +278,7 @@ const TaskPage = () => {
                     <Flex gap="8px">
                       <AvatarGroupList avatars={matchedBoard?.board_assignee} onClick={() => setOpenMemberDrawer(true)} />
                       {/* Member Drawer */}
-                      <MembersDrawer open={OpenMemberDrawer} onClose={() => setOpenMemberDrawer(false)} />
+                      <MembersDrawer open={OpenMemberDrawer} onClose={() => setOpenMemberDrawer(false)}/>
 
                       <Button mb="4px" variant="outline" onClick={() => setIsOpenTaskDrawer(true)}>
                         <FilterIcon />
@@ -297,17 +287,8 @@ const TaskPage = () => {
                     </Flex>
                   </Flex>
                 </SubTopBar>
-                <Box
-                  px="2"
-                  padding="12px"
-                  display="flex"
-                  gap="12px"
-                  alignItems="flex-start"
-                  bg="#ffffff"
-                  minH="calc(100vh - 8vh)"
-                  overflowX="auto"
-                  w="fit-content"
-                >
+
+                <Box px="2" padding="12px" display="flex" gap="12px" alignItems="flex-start" bg="#ffffff" minH="calc(100vh - 8vh)" overflowX="auto" w="fit-content">
                   <DndContext
                     sensors={sensors}
                     onDragStart={handleDragStart}
@@ -341,52 +322,16 @@ const TaskPage = () => {
                       ) : null}
                     </DragOverlay>
                   </DndContext>
-                  <Box
-                    cursor="pointer"
-                    display="flex"
-                    gap="8px"
-                    flexDirection="column"
-                    alignItems="center"
-                    justifyContent="center"
-                    borderRadius="4px"
-                    bg="#F6F7F8"
-                    border="1px solid"
-                    borderColor="gray.200"
-                    p="2px"
-                    width="200px"
-                    onClick={() => setOpenColumnInput(true)}
-                  >
+                  <Box cursor="pointer" display="flex" gap="8px" flexDirection="column" alignItems="center" justifyContent="center" borderRadius="4px" bg="#F6F7F8" border="1px solid" borderColor="gray.200" p="2px" width="200px" onClick={() => setOpenColumnInput(true)}>
 
                     {
                       !openColumnInput && (
-                        <Box
-                          cursor="pointer"
-                          display="flex"
-                          gap="8px"
-                          alignItems="center"
-                          justifyContent="center"
-                          bg="#F6F7F8"
-                          borderRadius="4px"
-                          borderColor="gray.200"
-                          p="2px"
-                          width="100%"
-                        >
-                          <Box
-                            as="svg"
-                            viewBox="0 0 24 24"
-                            boxSize="32px"
-                            fill="currentColor"
-                            xmlns="http://www.w3.org/2000/svg"
-                            color="var(--zenboards-text-color)"
-                          >
+                        <Box cursor="pointer" display="flex" gap="8px" alignItems="center" justifyContent="center" bg="#F6F7F8" borderRadius="4px" borderColor="gray.200" p="2px" width="100%">
+                          <Box as="svg" viewBox="0 0 24 24" boxSize="32px" fill="currentColor" xmlns="http://www.w3.org/2000/svg" color="var(--zenboards-text-color)">
                             <path d="M6 12H18" stroke="#13191B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
                             <path d="M12 18V6" stroke="#13191B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
                           </Box>
-                          <Text
-                            fontSize="14px"
-                            fontWeight="600"
-                            color="var(--zenboards-text-color)"
-                          >
+                          <Text fontSize="14px" fontWeight="600" color="var(--zenboards-text-color)">
                             {__('Add Another List', 'zenboards')}
                           </Text>
                         </Box>
@@ -394,11 +339,7 @@ const TaskPage = () => {
                     }
                     {openColumnInput && (
                       <Box bg="#F6F7F8" p="3" borderRadius="md" w="200px">
-                        <Input
-                          placeholder="Enter list Name"
-                          name="card_title"
-                          bg="#FFF"
-                          isRequired
+                        <Input placeholder="Enter list Name" name="card_title" bg="#FFF" isRequired mb="2" color="black" borderColor="gray.600" _placeholder={{ color: "gray.400" }} _focus={{ borderColor: "blue.400" }}
                           onChange={(e) => {
                             setFieldValue('column_title', e.target.value);
                             setFieldValue('column_slug', generateSlug(e.target.value));
@@ -408,23 +349,13 @@ const TaskPage = () => {
                               handleSubmit();
                             }
                           }}
-                          mb="2"
-                          color="black"
-                          borderColor="gray.600"
-                          _placeholder={{ color: "gray.400" }}
-                          _focus={{ borderColor: "blue.400" }}
                         />
                         <Flex gap="2" align="center">
                           <Button variant="solid" size="xs" bg="var(--zenboards-primary-color)" color="#FFF" onClick={handleSubmit}>
                             {__('Add List', 'zenboards')}
                           </Button>
-                          <Button
-                            variant="solid"
-                            size="xs"
-                            bg="var(--zenboards-text-color)"
-                            color="#FFF"
+                          <Button variant="solid" size="xs" bg="var(--zenboards-text-color)" color="#FFF" aria-label="Close"
                             onClick={(e) => { e.stopPropagation(); setOpenColumnInput(false); }}
-                            aria-label="Close"
                           >
                             {__('Cancel', 'zenboards')}
                           </Button>

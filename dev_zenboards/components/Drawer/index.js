@@ -42,9 +42,10 @@ const ZbDrawer = ({
       case "full":
         return "-full";
       default:
-        return "xs";
+        return "-xs";
     }
   }
+  
   useEffect(() => {
     if (!shrinkPageOnOpen) return;
 
@@ -66,6 +67,7 @@ const ZbDrawer = ({
       open={isOpen}
       onOpenChange={(e) => onClose(e.open)}
       size={size}
+      
       placement={placement}
       initialFocusEl={initialFocusEl}
       closeOnInteractOutside={closeOnInteractOutside}
