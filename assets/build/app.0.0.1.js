@@ -1898,24 +1898,23 @@ const ZbSidebar = ({
   const toggleBoard = boardTitle => {
     setExpandedBoards(prev => prev.includes(boardTitle) ? prev.filter(title => title !== boardTitle) : [...prev, boardTitle]);
   };
-  const boardItems = [{
-    title: "Kanban board",
-    icon: BarChart3Icon,
-    hasSubmenu: true,
-    subItems: boards.data.filter(item => item.board_type === 'kanaban').map(item => ({
-      title: item.board_title,
-      id: item.board_id
-    }))
-  }, {
-    title: "Scrum board",
-    icon: CalendarIcon,
-    hasSubmenu: true,
-    subItems: boards.data.filter(item => item.board_type === 'scrum').map(item => ({
-      title: item.board_title,
-      id: item.board_id
-    }))
-  }];
+
+  // const boardItems = [
+  //   {
+  //     title: "Kanban board",
+  //     icon: BarChart3Icon,
+  //     hasSubmenu: true,
+  //     subItems: boards.data.filter(item => item.board_type === 'kanaban').map((item) => ({ title: item.board_title, id: item.board_id })),
+  //   },
+  //   {
+  //     title: "Scrum board",
+  //     icon: CalendarIcon,
+  //     hasSubmenu: true,
+  //     subItems: boards.data.filter(item => item.board_type === 'scrum').map((item) => ({ title: item.board_title, id: item.board_id })),
+  //   },
+  // ]
   const activeRoutePath = `/${location.pathname.split('/')[1]}`;
+  const activeRoutePathForBoards = `/${location.pathname.split('/')[2]}`;
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Box, {
     w: toggleOpen ? '64' : '14',
     divideY: 1,
@@ -2000,50 +1999,27 @@ const ZbSidebar = ({
           align: "stretch",
           spacing: 1,
           px: 3,
-          children: boardItems.map(item => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.Fragment, {
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Flex, {
-              as: "li",
-              onClick: () => item.hasSubmenu && toggleBoard(item.title),
-              justify: "space-between",
-              align: "center",
-              px: 3,
-              py: 2,
-              cursor: "pointer",
-              _hover: {
-                bg: "gray.50"
-              },
-              borderRadius: "lg",
-              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Flex, {
-                align: "center",
-                gap: 3,
-                children: [item.icon && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(item.icon, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Text, {
-                  fontSize: "sm",
-                  color: "gray.600",
-                  children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)(item.title, "zenboards")
-                })]
-              }), item.hasSubmenu && (expandedBoards.includes(item.title) ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(ChevronDownIcon, {}) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(ChevronDownIcon, {}))]
-            }), item.hasSubmenu && expandedBoards.includes(item.title) && item.subItems?.map((subItem, subIndex) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Box, {
-              as: "li",
-              onClick: e => {
-                e.stopPropagation();
-                setActiveBoardId(subItem.id);
-                navigate(`/boards/${subItem.id}`);
-              },
-              ml: 6,
-              mt: "5px",
-              px: 3,
-              py: 2,
-              fontSize: "sm",
-              fontWeight: activeBoardId === subItem.id ? 500 : 400,
-              bg: activeBoardId === subItem.id ? "blue.50" : "transparent",
-              color: activeBoardId === subItem.id ? "blue.600" : "gray.600",
-              borderRadius: "lg",
-              _hover: {
-                bg: "gray.50"
-              },
-              children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)(subItem.title, "zenboards")
-            }, subIndex))]
-          }))
+          children: boards.data.map(item => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Box, {
+            as: "li",
+            onClick: e => {
+              e.stopPropagation();
+              setActiveBoardId(item.board_id);
+              navigate(`/boards/${item.board_id}`);
+            },
+            mt: "5px",
+            px: 3,
+            py: 2,
+            fontSize: "sm",
+            cursor: "pointer",
+            fontWeight: activeRoutePathForBoards.includes(String(item.board_id)) ? 500 : 400,
+            bg: activeRoutePathForBoards.includes(String(item.board_id)) ? "blue.50" : "transparent",
+            color: activeRoutePathForBoards.includes(String(item.board_id)) ? "blue.600" : "gray.600",
+            borderRadius: "lg",
+            _hover: {
+              bg: "gray.50"
+            },
+            children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)(item.board_title, "zenboards")
+          }, item.board_id))
         })]
       })]
     }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.Fragment, {
@@ -2116,9 +2092,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/box/box.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/typography/text.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/flex/flex.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/flex/flex.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/box/box.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/typography/text.js");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__);
 
@@ -2128,15 +2104,16 @@ const SubTopBar = ({
   heading,
   children
 }) => {
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Box, {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Flex, {
     w: "100%",
     bg: "white",
     p: "4",
     flexDirection: "column",
-    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Box, {
+    borderBottomWidth: "1px",
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Box, {
       align: "center",
       gap: "2.5",
-      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Text, {
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Text, {
         fontSize: "20px",
         fontWeight: "600",
         lineHeight: "30px",
@@ -2144,7 +2121,7 @@ const SubTopBar = ({
         p: "0",
         children: heading
       })
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Flex, {
       align: "center",
       gap: "4",
       children: children
