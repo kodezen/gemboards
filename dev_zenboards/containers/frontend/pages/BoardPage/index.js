@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { Box, Button, Grid, GridItem, Input, InputGroup, Tabs, Text } from '@chakra-ui/react';
+import { Box, Button, Grid, GridItem, Input, InputGroup, Tabs, Text, VStack } from '@chakra-ui/react';
 import { GridIcon, MenuIcon, SearchIcon } from '../../../../../assets/StaticIcons';
 import BoardCard from '@ZComponents/Card/BoardCard';
 import { useDispatch, useSelector } from 'react-redux';
@@ -20,11 +20,14 @@ import Dropdown from '@ZComponents/Dropdown';
 
 const BoardPage = () => {
     const boards = useSelector((state) => state.boards);
+    console.log({ boards });
     const [openDrawer, setOpenDrawer] = useState(false);
     const [dataFetchingStatus, setDataFetchingStatus] = useState(false);
     const [id, setId] = useState(null);
     const [layout, setLayout] = useState('grid');
     const [isOpenCardId, setIsOpenCardId] = useState(null);
+    const [searchTerm, setSearchTerm] = useState('');
+    const [filteredBoards, setFilteredBoards] = useState([]);
 
     const dispatch = useDispatch();
     const navigate = useNavigate();
@@ -36,7 +39,19 @@ const BoardPage = () => {
                 setDataFetchingStatus(false);
             })
         }
-    }, [])
+    }, []);
+
+    useEffect(() => {
+        if (boards.data) {
+            const filtered = boards?.data.filter(board =>
+                board?.board_title.toLowerCase().includes(searchTerm.toLowerCase())
+            );
+            setFilteredBoards(filtered);
+            console.log({ filteredBoards });
+        }
+    }, [searchTerm, boards?.data]);
+
+    console.log({ searchTerm });
     const onSubmit = async (values, { setSubmitting, resetForm }) => {
         setSubmitting(true);
         delete values.description;
@@ -63,15 +78,15 @@ const BoardPage = () => {
         }
     };
     const templateColumns = layout === 'flex'
-  ? "repeat(1, 1fr)"
-  : {
-      base: "repeat(1, 1fr)",
-      sm: "repeat(2, 1fr)",
-      md: "repeat(2, 1fr)",
-      lg: "repeat(2, 1fr)",
-      xl: "repeat(3, 1fr)"
-    };
- 
+        ? "repeat(1, 1fr)"
+        : {
+            base: "repeat(1, 1fr)",
+            sm: "repeat(2, 1fr)",
+            md: "repeat(2, 1fr)",
+            lg: "repeat(2, 1fr)",
+            xl: "repeat(3, 1fr)"
+        };
+
     return (
         <Box
             display="flex"
@@ -112,7 +127,14 @@ const BoardPage = () => {
                             gap="12px"
                         >
                             <InputGroup flex="1" startElement={<SearchIcon />} >
-                                <Input placeholder="Search board..." />
+                                <Input
+                                    placeholder="Search board..."
+                                    value={searchTerm}
+                                    onChange={(e) => {
+                                        setSearchTerm(e.currentTarget.value)
+                                    }}
+                                />
+
                             </InputGroup>
 
                             <Button
@@ -175,11 +197,11 @@ const BoardPage = () => {
                             alignItems="center"
                             gap="8px"
                         >
-                            <Button onClick={()=>setLayout('grid')} bg=
-                            {layout === "grid" ? '#E0E4E8' : '#FFF'} variant="outline" borderRadius="4px">
+                            <Button onClick={() => setLayout('grid')} bg=
+                                {layout === "grid" ? '#E0E4E8' : '#FFF'} variant="outline" borderRadius="4px">
                                 <GridIcon />
                             </Button>
-                            <Button onClick={()=>setLayout('flex')} bg={layout === "flex" ? '#E0E4E8' : '#FFF'} variant="outline" borderRadius="4px">
+                            <Button onClick={() => setLayout('flex')} bg={layout === "flex" ? '#E0E4E8' : '#FFF'} variant="outline" borderRadius="4px">
                                 <MenuIcon />
                             </Button>
                         </Box>
@@ -193,7 +215,7 @@ const BoardPage = () => {
                         boxShadow="var(--zenboards-box-shadow)"
                         w="100%"
                     >
-                        {dataFetchingStatus ? (
+                        {/* {dataFetchingStatus ? (
                             <Loader />
                         ) : boards.data.map(item => (
                             <GridItem colSpan={1}>
@@ -215,8 +237,71 @@ const BoardPage = () => {
                                     setIsOpen={setIsOpenCardId}
                                 />
                             </GridItem>
-                        ))}
+                        ))} */}
 
+                        {dataFetchingStatus ? (
+                            <Loader />
+                        ) : (
+                            <>
+                                {(searchTerm && filteredBoards.length === 0) ? (
+                                    <Box
+                                        border="1px"
+                                        borderColor="gray.200"
+                                        borderRadius="md"
+                                        p={8}
+                                        textAlign="center"
+                                        bg="white"
+                                    >
+                                        <VStack spacing={4}>
+                                            <Box boxSize={10} color="gray.400">
+                                                <svg
+                                                    xmlns="http://www.w3.org/2000/svg"
+                                                    fill="none"
+                                                    viewBox="0 0 24 24"
+                                                    stroke="currentColor"
+                                                    strokeWidth="2"
+                                                    width="100%"
+                                                    height="100%"
+                                                >
+                                                    <path
+                                                        strokeLinecap="round"
+                                                        strokeLinejoin="round"
+                                                        d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"
+                                                    />
+                                                </svg>
+                                            </Box>
+                                            <Text fontSize="lg" fontWeight="semibold" color="gray.700">
+                                                No results found
+                                            </Text>
+                                            <Text fontSize="sm" color="gray.500">
+                                                Adjust your search and try again.
+                                            </Text>
+                                        </VStack>
+                                    </Box>
+                                ) : (
+                                    (searchTerm ? filteredBoards : boards.data).map(item => (
+                                        <GridItem colSpan={1} key={item.board_id}>
+                                            <BoardCard
+                                                setId={setId}
+                                                setOpenDrawer={setOpenDrawer}
+                                                id={item.board_id}
+                                                title={item.board_title}
+                                                status={item.board_status}
+                                                tag={item.board_type}
+                                                onClick={() => {
+                                                    navigate(`/boards/${item.board_id}`)
+                                                }}
+                                                width={layout === 'grid' ? '325px' : '100%'}
+                                                memberCount={item.member_count}
+                                                members={item?.board_assignee ?? []}
+                                                isOpen={isOpenCardId}
+                                                setIsOpen={setIsOpenCardId}
+                                            />
+                                        </GridItem>
+                                    ))
+                                )}
+                            </>
+                        )}
                     </Grid>
                 </Box>
             </Formik >
