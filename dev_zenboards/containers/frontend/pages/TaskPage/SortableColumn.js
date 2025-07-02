@@ -51,7 +51,6 @@ const SortableColumn = ({
         transition,
         opacity: isDragging ? 0.5 : 1,
       }}
-      border="1px solid"
       borderColor="gray.200"
       borderRadius="md"
       p="12px"
