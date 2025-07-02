@@ -85,13 +85,13 @@ const Profile = () => {
                                 </Box>
 
                             </HStack>
-                            <Button
+                            {/* <Button
                                 variant="outline"
                                 size="sm"
                                 fontSize="xs"
                             >
                                 {__("View WordPress Profile ", 'zenboards')}
-                            </Button>
+                            </Button> */}
                         </Flex>
                     </Box>
                 </Box>

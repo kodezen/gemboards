@@ -41,7 +41,7 @@ const routes = createBrowserRouter(
           element: <TaskPage />,
         },
         {
-          path: 'profile/:id',
+          path: 'profile',
           element: <Profile />,
         },
       ],

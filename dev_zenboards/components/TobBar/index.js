@@ -165,7 +165,7 @@ const Topbar = ({ onMenuToggle, setToggleOpen, toggleOpen }) => {
                                         boxShadow="sm"
                                         width={'177px'}>
                                         <Menu.Item
-                                            onClick={() => navigate(`/profile/${current_user_id}`)}
+                                            onClick={() => navigate(`/profile`)}
                                             value="profile">
                                             <Avatar.Root width="1.2rem" height="1.2rem">
                                                 <Avatar.Fallback name="Jhon Wick" fontSize="10px" />
