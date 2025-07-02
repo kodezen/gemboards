@@ -56,7 +56,7 @@ const TaskModal = ({
     ]
 
     const handleAddMember = (member) => {
-        const memberData = { board_id: cardData.board_id, column_id: cardData?.column_id, card_id: cardData.id, user_ids: [member?.ID || member?.id] };
+        const memberData = { board_id: cardData.board_id, column_id: cardData?.column_id, card_id: cardData.id, user_id: member?.ID || member?.id };
         dispatch(addMemberToCard(memberData));
     }
 
@@ -117,7 +117,7 @@ const TaskModal = ({
                                 {__("Members", "zenboards")}
                             </Text>
                             {cardData?.assignee?.length > 0 ? (
-                                <AvatarGroupList avatars={cardData?.assignee} onClick={() => { setOpenAddMembers(true); setOpenAddMembersFromRight(false) }} />
+                                <AvatarGroupList avatars={cardData?.assignee} onClick={() => { setOpenAddMembers(true); setOpenAddMembersFromRight(false) }} isAssignable={true}/>
                             ) : (
                                 <Button
                                     onClick={() => { setOpenAddMembers(true); setOpenAddMembersFromRight(false) }}

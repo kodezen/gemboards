@@ -258,7 +258,7 @@ class Card extends AbstractAjaxHandler
         // $user_ids = json_decode($request['user_ids']) ?? [];
         $user_id = (int) $request['user_id'] ?? 0;
 
-        if (empty($card_id) || !is_array($user_id)) {
+        if (empty($card_id) || empty($user_id)) {
             wp_send_json_error(['message' => 'Card ID and user_id integer are required.']);
         }
 
@@ -279,7 +279,7 @@ class Card extends AbstractAjaxHandler
                 'avatar' => get_avatar_url($user->ID),
             ];
 
-            wp_send_json_success(array_values($assigned_user));
+            wp_send_json_success($assigned_user);
         } catch (\Exception $e) {
             wp_send_json_error(['message' => 'Failed to assign users: ' . $e->getMessage()]);
         }

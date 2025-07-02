@@ -162,7 +162,7 @@ const BoardCard = ({
                 borderTop="1px solid #CBD1D7"
             >
                 <span onClick={(e) => e.stopPropagation()}>
-                    <AvatarGroupList avatars={members} onClick={() => setIsOpen(id)} />
+                    <AvatarGroupList avatars={members} onClick={() => setIsOpen(id)} isAssignable={true}/>
                 </span>
                 <Text fontSize="16px" fontWeight="500" color="gray.800">{memberCount} / {memberLimit}</Text>
             </Box>

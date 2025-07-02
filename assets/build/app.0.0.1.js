@@ -362,6 +362,7 @@ const AvatarGroupList = ({
   size = "xs",
   spacing = "-3",
   onClick = () => {},
+  isAssignable = false,
   ...rest
 }) => {
   const visibleAvatars = avatars.slice(0, maxDisplay);
@@ -390,7 +391,7 @@ const AvatarGroupList = ({
       children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.AvatarFallback, {
         children: ["+", remainingCount]
       })
-    }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.AvatarRoot, {
+    }) : isAssignable && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.AvatarRoot, {
       variant: "subtle",
       onClick: onClick,
       cursor: "pointer",
@@ -584,7 +585,8 @@ const BoardCard = ({
         onClick: e => e.stopPropagation(),
         children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_ZComponents_AvatarGroup__WEBPACK_IMPORTED_MODULE_7__["default"], {
           avatars: members,
-          onClick: () => setIsOpen(id)
+          onClick: () => setIsOpen(id),
+          isAssignable: true
         })
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.Text, {
         fontSize: "16px",
@@ -796,20 +798,8 @@ const ColumnCard = ({
       alignItems: "center",
       justifyContent: "space-between",
       padding: "8px",
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.Box, {
-        position: shouldRender ? "relative" : '',
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_ZComponents_AvatarGroup__WEBPACK_IMPORTED_MODULE_8__["default"], {
-          avatars: assignee,
-          onClick: () => setOpenCardId(prev => prev === cardId ? null : cardId)
-        }), shouldRender && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_ZComponents_SelectAndAddMembers__WEBPACK_IMPORTED_MODULE_6__["default"], {
-          setIsOpen: setOpenCardId,
-          suffix: "column-card",
-          members: filteredMembers,
-          assignees: assignee,
-          addAction: handleAssigneeMemberToCard,
-          removeAction: handleRemoveMember,
-          setSearchQuery: setSearchQuery
-        }, `card-${cardId}-${disableAssigneeEdit ? 'disabled' : 'enabled'}`)]
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_ZComponents_AvatarGroup__WEBPACK_IMPORTED_MODULE_8__["default"], {
+        avatars: assignee
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.Text, {
         fontSize: "12px",
         fontWeight: "500",
@@ -1551,6 +1541,7 @@ const SelectAndAddMembers = ({
   const isAssigned = memberId => {
     return assignees.some(assignee => assignee.id === memberId);
   };
+  const isHaveAssigned = members.some(member => assignees.some(assignee => assignee.id === member.id));
   const renderSwitch = () => {
     switch (suffix) {
       case 'board-card':
@@ -1565,6 +1556,7 @@ const SelectAndAddMembers = ({
         return '350px';
     }
   };
+  const headingLabel = ['task-modal', 'task-modal-right'].includes(suffix) && isHaveAssigned ? (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Card Members", "zenboards") : ['task-modal', 'task-modal-right'].includes(suffix) ? (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Board Members", "zenboards") : suffix === 'column-card' && isHaveAssigned ? (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Card Members", "zenboards") : (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Select Users", "zenboards");
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
     flexDirection: "column",
     gap: "8px",
@@ -1636,7 +1628,7 @@ const SelectAndAddMembers = ({
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Text, {
         fontSize: "14px",
         fontWeight: "600",
-        children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Members", "zenboards")
+        children: headingLabel
       }), loading ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Spinner, {}) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
         flexDirection: "column",
         gap: "4px",
@@ -5407,7 +5399,7 @@ const TaskModal = ({
       board_id: cardData.board_id,
       column_id: cardData?.column_id,
       card_id: cardData.id,
-      user_ids: [member?.ID || member?.id]
+      user_id: member?.ID || member?.id
     };
     dispatch((0,_ZRedux_slices_BoardSlice_cardMember_cardMember__WEBPACK_IMPORTED_MODULE_12__.addMemberToCard)(memberData));
   };
@@ -5463,7 +5455,8 @@ const TaskModal = ({
               onClick: () => {
                 setOpenAddMembers(true);
                 setOpenAddMembersFromRight(false);
-              }
+              },
+              isAssignable: true
             }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_18__.Button, {
               onClick: () => {
                 setOpenAddMembers(true);
@@ -6875,7 +6868,7 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_7__.createSlice)
                 if (parseInt(card.id) !== parseInt(card_id)) return card;
                 return {
                   ...card,
-                  assignee: [...((_card$assignee = card?.assignee) !== null && _card$assignee !== void 0 ? _card$assignee : []), ...res]
+                  assignee: [...((_card$assignee = card?.assignee) !== null && _card$assignee !== void 0 ? _card$assignee : []), res]
                 };
               })
             };

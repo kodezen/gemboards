@@ -432,7 +432,7 @@ const boardSlice = createSlice({
 
                                     return {
                                         ...card,
-                                        assignee: [...(card?.assignee ?? []), ...res],
+                                        assignee: [...(card?.assignee ?? []), res],
                                     };
                                 }),
                             };
