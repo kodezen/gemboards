@@ -12,7 +12,10 @@ import { __ } from '@wordpress/i18n';
 import ZbDrawer from '@ZComponents/Drawer';
 import Dropdown from '@ZComponents/Dropdown';
 import { SearchIcon } from '../../../../../../assets/StaticIcons';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { useDispatch } from 'react-redux';
+import { getAllWpUsers } from '@ZRedux/slices/BoardSlice/BoardSlice';
+import AddMemberDropdown from './AddMemberDropdown';
 
 const members = [
     {
@@ -46,9 +49,40 @@ const roleOptions = [
 const MembersDrawer = ({
     open,
     onClose,
-
+    boardId
 }) => {
+    const [totalWPUsers, setTotalWPUsers] = useState([]);
+    const [filteredMembers, setFilteredMembers] = useState([]);
     const [search, setSearch] = useState("");
+    const [loading, setLoading] = useState(false);
+    const [isOpen, setIsOpen] = useState(false);
+
+    const dispatch = useDispatch();
+
+    useEffect(() => {
+        if (search) {
+            setLoading(true);
+            setIsOpen(true);
+            const filteredUsers = totalWPUsers.filter((user) => user.name.toLowerCase().includes(search.toLowerCase()));
+            setFilteredMembers(filteredUsers);
+            setLoading(false);
+        } else setIsOpen(false);
+    }, [search])
+
+    useEffect(() => {
+        const loadData = () => {
+            dispatch(getAllWpUsers()).then(({ payload }) => {
+                const filteredUsers = payload.map((user) => ({
+                    id: user.id,
+                    name: user.name,
+                    avatar: user.avatar_urls['96']
+                }));
+                setTotalWPUsers(filteredUsers);
+            })
+        };
+        loadData();
+    }, []);
+
     return (
         <ZbDrawer
             isOpen={open}
@@ -61,7 +95,7 @@ const MembersDrawer = ({
             <Flex flexDirection="column" gap="12px" width="100%">
                 <Flex flexDirection="column" gap="4px">
                     <Text fontWeight="bold">
-                        {__('Add Members:', 'zenboards')}
+                        {__('Add Members', 'zenboards')}
                     </Text>
                     <Text fontSize="sm">
                         {__(' This will search among the users of this WordPress site.', 'zenboards')}
@@ -69,13 +103,13 @@ const MembersDrawer = ({
                 </Flex>
                 <Flex gap="8px">
                     <Input
-                        placeholder="Type name or email"
+                        placeholder="Type name"
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
                     />
                     <Button
                         bg="var(--zenboards-primary-color)">
-                        {__('Add Members:', 'zenboards')}
+                        {__('Add Members', 'zenboards')}
                     </Button>
                 </Flex>
                 <Switch.Root
@@ -135,6 +169,9 @@ const MembersDrawer = ({
                     </Flex>
                 ))}
             </Flex>
+
+            {isOpen && <AddMemberDropdown setIsOpen={setIsOpen} isLoading={loading} members={filteredMembers} boardId={boardId}/>}
+
         </ZbDrawer>
     );
 };

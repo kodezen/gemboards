@@ -1,11 +1,27 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import { API, getColumnData, getInitialCardData, makeRequest, namespace } from "@ZUtils/helper";
+import { API, getColumnData, getInitialCardData, makeRequest, namespace, rest_url } from "@ZUtils/helper";
 import { showNotification } from "../notificationSlice/notificationSlice";
 import { __ } from "@wordpress/i18n";
 import { createColumn, deleteColumn, updateColumn } from "./columns/columns";
 import { archiveCard, createCard, deleteCard, updateCard } from "./cards/cards";
 import { addMemberToBoard, getMemberListOfBoard, removeMemberFromBoard } from "./boardMember/boardMember";
 import { addMemberToCard, removeMemberFromCard } from "./cardMember/cardMember";
+
+export const getAllWpUsers = createAsyncThunk('zenBoards/getAllWpUsers', async (_, thunkAPI) => {
+    try {
+        const response = await API.get(`${rest_url}wp/v2/users`);
+        return response.data;
+    } catch (error) {
+        thunkAPI.dispatch(
+            showNotification({
+                message: error,
+                isShow: true,
+                type: 'error',
+            })
+        );
+        return thunkAPI.rejectWithValue(error.message);
+    }
+})
 
 export const getAllBoards = createAsyncThunk('zenBoards/getAllBoards', async (_, thunkAPI) => {
     try {

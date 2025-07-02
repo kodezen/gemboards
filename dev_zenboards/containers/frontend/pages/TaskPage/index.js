@@ -169,34 +169,6 @@ const TaskPage = () => {
     }
   };
 
-  /** @todo: apply sorting ajax.
-   * **/
-  // useEffect(() => {
-  //   const newOrder = columns.map((card, index) => ({
-  //     card_id: card.id,
-  //     sort_order: index + 1,
-  //   }));
-
-  // }, [columns])
-
-  // useEffect(() => {
-  //   const currentOrder = columns.map(col => col.sort_order); // or some unique key
-  //   const prevOrder = prevColumnOrderRef.current;
-
-  //   // Check if order changed by comparing currentOrder with prevOrder
-  //   const isOrderChanged = currentOrder.length !== prevOrder.length ||
-  //     currentOrder.some((sort_order, index) => sort_order !== prevOrder[index]);
-
-  //   if (isOrderChanged) {
-  //     console.log("Columns order changed!", currentOrder);
-  //     dispatch(sortColumn({}))
-
-  //     // Update the ref to current order
-  //     prevColumnOrderRef.current = currentOrder;
-  //   }
-  // }, [columns]);
-
-
   useEffect(() => {
     setColumns(matchedBoard?.columns ?? []);
   }, [matchedBoard?.columns]);
@@ -320,7 +292,7 @@ const TaskPage = () => {
                     <Flex gap="8px">
                       <AvatarGroupList avatars={matchedBoard?.board_assignee} onClick={() => setOpenMemberDrawer(true)} />
                       {/* Member Drawer */}
-                      <MembersDrawer open={OpenMemberDrawer} onClose={() => setOpenMemberDrawer(false)} />
+                      <MembersDrawer open={OpenMemberDrawer} onClose={() => setOpenMemberDrawer(false)} boardId={urlBoardId}/>
 
                       <Button mb="4px" variant="outline" onClick={() => setIsOpenTaskDrawer(true)}>
                         <FilterIcon />

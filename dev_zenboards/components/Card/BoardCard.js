@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { Box, Flex, Tag, Text } from '@chakra-ui/react';
 import { useDispatch } from 'react-redux';
-import { deleteBoard } from '@ZRedux/slices/BoardSlice/BoardSlice';
+import { deleteBoard, getAllWpUsers } from '@ZRedux/slices/BoardSlice/BoardSlice';
 import ZMenu from '@ZComponents/Menu';
 import SelectAndAddMembers from '@ZComponents/SelectAndAddMembers';
 import { getUser } from '@ZRedux/slices/userSlice/userSlice';
@@ -46,18 +46,15 @@ const BoardCard = ({
     }, [searchQuery])
 
     useEffect(() => {
-        const loadData = async () => {
-            try {
-                const response = await API.get(`${rest_url}wp/v2/users`);
-                const filteredUsers = response.data.map((user) => ({
+        const loadData = () => {
+            dispatch(getAllWpUsers()).then(({ payload }) => {
+                const filteredUsers = payload.map((user) => ({
                     id: user.id,
                     name: user.name,
                     avatar: user.avatar_urls['96']
                 }));
                 setTotalWPUsers(filteredUsers);
-            } catch (error) {
-                console.error("Failed to load users:", error);
-            }
+            })
         };
         loadData();
     }, []);
@@ -162,7 +159,7 @@ const BoardCard = ({
                 borderTop="1px solid #CBD1D7"
             >
                 <span onClick={(e) => e.stopPropagation()}>
-                    <AvatarGroupList avatars={members} onClick={() => setIsOpen(id)} isAssignable={true}/>
+                    <AvatarGroupList avatars={members} onClick={() => setIsOpen(id)} isAssignable={true} />
                 </span>
                 <Text fontSize="16px" fontWeight="500" color="gray.800">{memberCount} / {memberLimit}</Text>
             </Box>
