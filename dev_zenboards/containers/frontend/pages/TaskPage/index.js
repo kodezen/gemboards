@@ -16,7 +16,6 @@ import { useDispatch, useSelector } from 'react-redux';
 import { getBoard } from '@ZRedux/slices/BoardSlice/BoardSlice';
 import Loader from '@ZComponents/Loader';
 
-import './styles.scss';
 import { createColumn, updateColumn } from '@ZRedux/slices/BoardSlice/columns/columns';
 import { Formik } from 'formik';
 import { getBoardInitialValue, getUpdatedValues } from './helper';
@@ -25,6 +24,9 @@ import { generateSlug } from '@ZUtils/helper';
 import TaskDrawer from './TaskDrawer/TaskDrawer';
 import { getMemberListOfBoard } from '@ZRedux/slices/BoardSlice/boardMember/boardMember';
 import SubTopBar from '@ZComponents/SubTopBar';
+import AvatarGroupList from '@ZComponents/AvatarGroup';
+import './styles.scss';
+import MembersDrawer from './MemberDrawer';
 
 const TaskPage = () => {
   const boards = useSelector((state) => state.boards);
@@ -32,6 +34,7 @@ const TaskPage = () => {
   const [activeCard, setActiveCard] = useState(null);
   const [openColumnInput, setOpenColumnInput] = useState(false);
   const [isOpenTaskDrawer, setIsOpenTaskDrawer] = useState(false);
+  const [OpenMemberDrawer, setOpenMemberDrawer] = useState(false);
   const [currentColumnId, setCurrentColumnId] = useState(null);
   const [openCardId, setOpenCardId] = useState(null);
 
@@ -294,17 +297,27 @@ const TaskPage = () => {
                         Board
                       </Flex>
                     </Flex>
-                    <Button
-                      mb="4px"
-                      variant="outline"
-                      onClick={() => setIsOpenTaskDrawer(true)}
-                    >
-                      <svg width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M9.83334 11.3333C10.2015 11.3333 10.5 11.6318 10.5 12C10.5 12.3682 10.2015 12.6667 9.83334 12.6667H7.16668C6.79849 12.6667 6.50001 12.3682 6.50001 12C6.50001 11.6318 6.79849 11.3333 7.16668 11.3333H9.83334ZM11.8333 7.33334C12.2015 7.33334 12.5 7.63182 12.5 8.00001C12.5 8.3682 12.2015 8.66668 11.8333 8.66668H5.16668C4.79849 8.66668 4.50001 8.3682 4.50001 8.00001C4.50001 7.63182 4.79849 7.33334 5.16668 7.33334H11.8333ZM14.5 3.33334C14.8682 3.33334 15.1667 3.63182 15.1667 4.00001C15.1667 4.3682 14.8682 4.66668 14.5 4.66668H2.50001C2.13182 4.66668 1.83334 4.3682 1.83334 4.00001C1.83334 3.63182 2.13182 3.33334 2.50001 3.33334H14.5Z" fill="#141A24" />
-                      </svg>
+                    <Flex gap="8px">
+                      <AvatarGroupList
+                           onClick={() => setOpenMemberDrawer(true)}
+                      />
+                      {/* Member Drawer */}
+                      <MembersDrawer
+                        open={OpenMemberDrawer}
+                        onClose={() => setOpenMemberDrawer(false)}
+                      />
+                      <Button
+                        mb="4px"
+                        variant="outline"
+                        onClick={() => setIsOpenTaskDrawer(true)}
+                      >
+                        <svg width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M9.83334 11.3333C10.2015 11.3333 10.5 11.6318 10.5 12C10.5 12.3682 10.2015 12.6667 9.83334 12.6667H7.16668C6.79849 12.6667 6.50001 12.3682 6.50001 12C6.50001 11.6318 6.79849 11.3333 7.16668 11.3333H9.83334ZM11.8333 7.33334C12.2015 7.33334 12.5 7.63182 12.5 8.00001C12.5 8.3682 12.2015 8.66668 11.8333 8.66668H5.16668C4.79849 8.66668 4.50001 8.3682 4.50001 8.00001C4.50001 7.63182 4.79849 7.33334 5.16668 7.33334H11.8333ZM14.5 3.33334C14.8682 3.33334 15.1667 3.63182 15.1667 4.00001C15.1667 4.3682 14.8682 4.66668 14.5 4.66668H2.50001C2.13182 4.66668 1.83334 4.3682 1.83334 4.00001C1.83334 3.63182 2.13182 3.33334 2.50001 3.33334H14.5Z" fill="#141A24" />
+                        </svg>
 
-                      {__('Filter', 'zenboards')}
-                    </Button>
+                        {__('Filter', 'zenboards')}
+                      </Button>
+                    </Flex>
                   </Flex>
                 </SubTopBar>
                 <Box
