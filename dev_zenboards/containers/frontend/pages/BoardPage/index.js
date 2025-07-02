@@ -28,7 +28,6 @@ import Dropdown from '@ZComponents/Dropdown';
 
 const BoardPage = () => {
     const boards = useSelector((state) => state.boards);
-    console.log({ boards });
     const [openDrawer, setOpenDrawer] = useState(false);
     const [dataFetchingStatus, setDataFetchingStatus] = useState(false);
     const [id, setId] = useState(null);
