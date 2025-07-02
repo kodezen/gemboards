@@ -57,7 +57,7 @@ const ZbDrawer = ({
         {(closeOnInteractOutside || !shrinkPageOnOpen)  && <Drawer.Backdrop />}
         <Drawer.Positioner
           right={placement === "end" ? 0 : 'unset'}
-          style={(!closeOnInteractOutside || shrinkPageOnOpen) ? { pointerEvents: "auto", insetInlineStart: "unset", width: '320px'} : {}}
+          style={(!closeOnInteractOutside || shrinkPageOnOpen) ? { pointerEvents: "auto", insetInlineStart: "unset"} : {}}
         >
           <Drawer.Content>
             <Drawer.Header
