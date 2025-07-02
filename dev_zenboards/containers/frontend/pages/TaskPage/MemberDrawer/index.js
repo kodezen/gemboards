@@ -1,32 +1,41 @@
 import {
     Avatar,
-    Box, Button, Flex, Input, Switch, Text
+    Box,
+    Button,
+    Flex,
+    Input,
+    Switch,
+    Text,
+    InputGroup
 } from '@chakra-ui/react';
 import { __ } from '@wordpress/i18n';
 import ZbDrawer from '@ZComponents/Drawer';
 import Dropdown from '@ZComponents/Dropdown';
+import { SearchIcon } from '../../../../../../assets/StaticIcons';
 import React, { useState } from 'react';
 
 const members = [
     {
-        name: "AJDM Jakiur Rahman",
-        email: "ajdmjakiurrahman1234@gmail.com",
-        avatar: "", // put avatar url if available
+        name: "Tushar Imran",
+        email: "tushar_imran@gmail.com",
+        avatar: "",
+        role : "manager"
     },
     {
-        name: "Ahmed Tamjid",
-        email: "tamjidhu539@gmail.com",
+        name: "Sajal Ahmed",
+        email: "sajal_ahmed@gmail.com",
         avatar: "",
+        role : 'manager'
     },
     {
         name: "Fahim Hasan",
         email: "hasan.fahim@gmail.com",
-        avatar: "https://i.pravatar.cc/40?img=3",
+        avatar: "",
     },
 ];
 
 
- const roleOptions = [
+const roleOptions = [
     { label: __("Member", "zenboards"), value: "member" },
     { label: __("Manager", "zenboards"), value: "manager" },
     { label: __("Editor", "zenboards"), value: "Editor" },
@@ -48,10 +57,10 @@ const MembersDrawer = ({
             closeOnInteractOutside={false}
         >
             <Text fontWeight="bold" mb={1}>
-                Add Members:
+                {__('Add Members:', 'zenboards')}
             </Text>
             <Text fontSize="sm" mb={3}>
-                This will search among the users of this WordPress site.
+                {__(' This will search among the users of this WordPress site.', 'zenboards')}
             </Text>
             <Flex gap={2} mb={3}>
                 <Input
@@ -59,7 +68,10 @@ const MembersDrawer = ({
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                 />
-                <Button colorScheme="blue">Add Member</Button>
+                <Button
+                    bg="var(--zenboards-primary-color)">
+                    {__('Add Members:', 'zenboards')}
+                </Button>
             </Flex>
             <Switch.Root
                 width='100%'
@@ -74,17 +86,14 @@ const MembersDrawer = ({
             </Switch.Root>
 
             <Flex justify="space-between" align="center" mb={2}>
-                <Text fontWeight="bold">Board Members:</Text>
+                <Text fontWeight="bold">
+                    {__('Boards Members :', 'zenboards')}
+                </Text>
                 {/* <InfoIcon color="gray.500" /> */}
             </Flex>
-
-            {/* <InputGroup mb={4}>
-                <InputLeftElement pointerEvents="none">
-                    <SearchIcon color="gray.400" />
-                </InputLeftElement>
-                <Input placeholder="Search members" />
-            </InputGroup> */}
-
+            <InputGroup flex="1" startElement={<SearchIcon />}>
+                <Input mb='8px' width="40%" placeholder="Search members" />
+            </InputGroup>
             {members.map((member, index) => (
                 <Flex
                     key={index}
@@ -115,6 +124,8 @@ const MembersDrawer = ({
                         placeholder='Select'
                         options={roleOptions}
                         isMulti={false}
+                        defaultValue={member?.role}
+
                     />
                 </Flex>
             ))}
