@@ -3,9 +3,8 @@ import { __ } from '@wordpress/i18n';
 import {
     Box,
     Text,
-    Switch,
 } from '@chakra-ui/react';
-import './styles.scss';
+import Checkbox from '@ZComponents/Checkbox';
 
 const Preferences = () => {
     return (
@@ -17,13 +16,13 @@ const Preferences = () => {
                     mb={2}
                     color="gray.800"
                 >
-                     {__("Task Notification", 'zenboards')}
+                    {__("Task Notification", 'zenboards')}
                 </Text>
                 <Text
                     fontSize="sm"
                     color="gray.600"
                     mb='10px'>
-                     {__("Subscribe for notifications for cards you create", 'zenboards')}
+                    {__("Subscribe for notifications for cards you create", 'zenboards')}
                 </Text>
                 <Box
                     bg='white'
@@ -33,84 +32,52 @@ const Preferences = () => {
                     p={6}
                 >
                     <Box>
-                        <Switch.Root
-                            width='100%'
-                            display="flex"
-                            alignItems="flex-start"
-                            justifyContent="space-between" >
-                            <Switch.HiddenInput />
-                            <Switch.Label>
-                                 {__("Watch created tasks", 'zenboards')}
-                            </Switch.Label>
-                            <Switch.Control />
-                        </Switch.Root>
+                        <Checkbox
+                            label={__('Watch created tasks', 'zenboards')}
+                        />
                         <Text
                             fontSize="sm"
                             color="gray.500"
                         >
-                             {__("Subscribe for notifications for cards you create", 'zenboards')}
+                            {__("Subscribe for notifications for cards you create", 'zenboards')}
                         </Text>
                     </Box>
                     <Box
                         mt='24px'>
-                        <Switch.Root
-                            width='100%'
-                            display="flex"
-                            alignItems="flex-start"
-                            justifyContent="space-between" >
-                            <Switch.HiddenInput />
-                            <Switch.Label>
-                                 {__("Watch on commenting", 'zenboards')}
-                            </Switch.Label>
-                            <Switch.Control />
-                        </Switch.Root>
+                        <Checkbox
+                            label={__('Watch on commenting', 'zenboards')}
+                        />
                         <Text
                             fontSize="sm"
                             color="gray.500"
                         >
-                             {__("Subscribe for notifications for cards you create", 'zenboards')}
+                            {__("Subscribe for notifications for cards you create", 'zenboards')}
                         </Text>
                     </Box>
                     <Box
                         mt='24px'
                     >
-                        <Switch.Root
-                            width='100%'
-                            display="flex"
-                            alignItems="flex-start"
-                            justifyContent="space-between" >
-                            <Switch.HiddenInput />
-                            <Switch.Label>
-                                 {__(" Removed from a task", 'zenboards')}
-                            </Switch.Label>
-                            <Switch.Control />
-                        </Switch.Root>
+                        <Checkbox
+                            label={__('Removed from a task', 'zenboards')}
+                        />
                         <Text
                             fontSize="sm"
                             color="gray.500"
                         >
-                             {__("You are removed from a task.", 'zenboards')}
+                            {__("You are removed from a task.", 'zenboards')}
                         </Text>
                     </Box>
                     <Box
                         mt='24px'
                     >
-                        <Switch.Root
-                            width='100%'
-                            display="flex"
-                            alignItems="flex-start"
-                            justifyContent="space-between" >
-                            <Switch.HiddenInput />
-                            <Switch.Label>
-                                 {__("Task Archived", 'zenboards')}
-                            </Switch.Label>
-                            <Switch.Control />
-                        </Switch.Root>
+                        <Checkbox
+                            label={__('Task Archived', 'zenboards')}
+                        />
                         <Text
                             fontSize="sm"
                             color="gray.500"
                         >
-                             {__("Tasks you are watching are archived.", 'zenboards')}
+                            {__("Tasks you are watching are archived.", 'zenboards')}
                         </Text>
                     </Box>
                 </Box>
@@ -126,14 +93,14 @@ const Preferences = () => {
                         mb={2}
                         color="gray.800"
                     >
-                         {__("Task Notification", 'zenboards')}
+                        {__("Task Notification", 'zenboards')}
                     </Text>
                     <Text
                         fontSize="sm"
                         color="gray.600"
                         mt='4px'
                     >
-                         {__("Subscribe for notifications for cards you create", 'zenboards')}
+                        {__("Subscribe for notifications for cards you create", 'zenboards')}
                     </Text>
                 </Box>
 
@@ -146,41 +113,25 @@ const Preferences = () => {
                     mt='8px'
                 >
                     <Box>
-                        <Switch.Root
-                            width='100%'
-                            display="flex"
-                            alignItems="flex-start"
-                            justifyContent="space-between" >
-                            <Switch.HiddenInput />
-                            <Switch.Label>
-                                 {__("Watch created tasks", 'zenboards')}
-                            </Switch.Label>
-                            <Switch.Control />
-                        </Switch.Root>
+                        <Checkbox
+                            label={__('Watch created tasks', 'zenboards')}
+                        />
                         <Text
                             fontSize="sm"
                             color="gray.500"
                         >
-                             {__("Subscribe for notifications for cards you create", 'zenboards')}
+                            {__("Subscribe for notifications for cards you create", 'zenboards')}
                         </Text>
                     </Box>
                     <Box mt='24px'>
-                        <Switch.Root
-                            width='100%'
-                            display="flex"
-                            alignItems="flex-start"
-                            justifyContent="space-between" >
-                            <Switch.HiddenInput />
-                            <Switch.Label>
-                                  {__("Watch created tasks", 'zenboards')}
-                            </Switch.Label>
-                            <Switch.Control />
-                        </Switch.Root>
+                        <Checkbox
+                            label={__('Watch created tasks', 'zenboards')}
+                        />
                         <Text
-                        fontSize="sm"
-                        color="gray.500"
+                            fontSize="sm"
+                            color="gray.500"
                         >
-                         {__("Subscribe for notifications for cards you create", 'zenboards')}
+                            {__("Subscribe for notifications for cards you create", 'zenboards')}
                         </Text>
                     </Box>
                 </Box>
