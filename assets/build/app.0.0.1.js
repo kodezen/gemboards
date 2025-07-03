@@ -4686,8 +4686,10 @@ const MembersDrawer = ({
   assignedMember
 }) => {
   const [totalWPUsers, setTotalWPUsers] = (0,react__WEBPACK_IMPORTED_MODULE_4__.useState)([]);
-  const [filteredMembers, setFilteredMembers] = (0,react__WEBPACK_IMPORTED_MODULE_4__.useState)([]);
+  const [filteredAddMembers, setFilteredAddMembers] = (0,react__WEBPACK_IMPORTED_MODULE_4__.useState)([]);
+  const [filteredAssignedMembers, setFilteredAssignedMembers] = (0,react__WEBPACK_IMPORTED_MODULE_4__.useState)([]);
   const [search, setSearch] = (0,react__WEBPACK_IMPORTED_MODULE_4__.useState)("");
+  const [searchAssignedMember, setSearchAssignedMember] = (0,react__WEBPACK_IMPORTED_MODULE_4__.useState)("");
   const [loading, setLoading] = (0,react__WEBPACK_IMPORTED_MODULE_4__.useState)(false);
   const [isOpen, setIsOpen] = (0,react__WEBPACK_IMPORTED_MODULE_4__.useState)(false);
   const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_9__.useDispatch)();
@@ -4696,7 +4698,7 @@ const MembersDrawer = ({
       setLoading(true);
       setIsOpen(true);
       const filteredUsers = totalWPUsers.filter(user => user.name.toLowerCase().includes(search.toLowerCase()));
-      setFilteredMembers(filteredUsers);
+      setFilteredAddMembers(filteredUsers);
       setLoading(false);
     } else setIsOpen(false);
   }, [search]);
@@ -4715,6 +4717,11 @@ const MembersDrawer = ({
     };
     loadData();
   }, []);
+  (0,react__WEBPACK_IMPORTED_MODULE_4__.useEffect)(() => {
+    if (assignedMember?.length > 0) {
+      setFilteredAssignedMembers(assignedMember?.filter(member => member?.name.toLowerCase().includes(searchAssignedMember.toLowerCase())));
+    }
+  }, [searchAssignedMember, assignedMember]);
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_ZComponents_Drawer__WEBPACK_IMPORTED_MODULE_1__["default"], {
     isOpen: open,
     onClose: onClose,
@@ -4766,10 +4773,14 @@ const MembersDrawer = ({
           width: "40%",
           children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.Input, {
             width: "100%",
-            placeholder: "Search members"
+            placeholder: "Search members",
+            value: searchAssignedMember,
+            onChange: e => {
+              setSearchAssignedMember(e.currentTarget.value);
+            }
           })
         })]
-      }), assignedMember?.map(member => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Flex, {
+      }), (searchAssignedMember ? filteredAssignedMembers : assignedMember)?.map(member => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Flex, {
         align: "center",
         justify: "space-between",
         p: 3,
@@ -4813,7 +4824,7 @@ const MembersDrawer = ({
     }), isOpen && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_AddMemberDropdown__WEBPACK_IMPORTED_MODULE_6__["default"], {
       setIsOpen: setIsOpen,
       isLoading: loading,
-      members: filteredMembers,
+      members: filteredAddMembers,
       boardId: boardId
     })]
   });

@@ -34,8 +34,10 @@ const MembersDrawer = ({
     assignedMember
 }) => {
     const [totalWPUsers, setTotalWPUsers] = useState([]);
-    const [filteredMembers, setFilteredMembers] = useState([]);
+    const [filteredAddMembers, setFilteredAddMembers] = useState([]);
+    const [filteredAssignedMembers, setFilteredAssignedMembers] = useState([]);
     const [search, setSearch] = useState("");
+    const [searchAssignedMember, setSearchAssignedMember] = useState("");
     const [loading, setLoading] = useState(false);
     const [isOpen, setIsOpen] = useState(false);
 
@@ -46,7 +48,7 @@ const MembersDrawer = ({
             setLoading(true);
             setIsOpen(true);
             const filteredUsers = totalWPUsers.filter((user) => user.name.toLowerCase().includes(search.toLowerCase()));
-            setFilteredMembers(filteredUsers);
+            setFilteredAddMembers(filteredUsers);
             setLoading(false);
         } else setIsOpen(false);
     }, [search])
@@ -64,6 +66,13 @@ const MembersDrawer = ({
         };
         loadData();
     }, []);
+    useEffect(() => {
+        if (assignedMember?.length > 0) {
+            setFilteredAssignedMembers(assignedMember?.filter(member =>
+                member?.name.toLowerCase().includes(searchAssignedMember.toLowerCase())
+            ));
+        }
+    }, [searchAssignedMember, assignedMember]);
 
     return (
         <ZbDrawer
@@ -111,56 +120,62 @@ const MembersDrawer = ({
                         {__('Boards Members :', 'zenboards')}
                     </Text>
                     <InputGroup startElement={<SearchIcon />} width="40%">
-                        <Input width="100%" placeholder="Search members" />
-                    </InputGroup>
-                </Flex>
-
-                {    assignedMember?.map((member) => (
-                    <Flex
-                        key={member.id}
-                        align="center"
-                        justify="space-between"
-                        p={3}
-                        borderWidth="1px"
-                        borderRadius="md"
-                        mb={3}
-                    >
-                        <Flex align="center" gap={3}>
-                            <Avatar.Root>
-                                <Avatar.Fallback
-                                    name={member.name}
-                                />
-                                <Avatar.Image
-                                    src={member.avatar}
-                                />
-                            </Avatar.Root>
-                            <Box>
-                                <Text fontWeight="medium">{member.name}</Text>
-                                <Text fontSize="sm" color="gray.500">
-                                    {member.email || 'email@example.com'}
-                                </Text>
-                            </Box>
-                        </Flex>
-                        <Dropdown
-                            placeholder='Select'
-                            options={roleOptions}
-                            isMulti={false}
-                            defaultValue={member?.role}
-                            onChange={(selectedOption) => {
-                                if (selectedOption === 'remove_from_board') {
-                                    dispatch(removeMemberFromBoard({
-                                        board_id: boardId,
-                                        user_id: member.id
-                                    }));
-                                }
+                        <Input
+                            width="100%"
+                            placeholder="Search members"
+                            value={searchAssignedMember}
+                            onChange={(e) => {
+                                setSearchAssignedMember(e.currentTarget.value)
                             }}
 
                         />
-                    </Flex>
-                ))}
+                    </InputGroup>
+                </Flex>
+
+                {
+                    (searchAssignedMember ? filteredAssignedMembers : assignedMember)?.map((member) => (
+                        <Flex
+                            key={member.id}
+                            align="center"
+                            justify="space-between"
+                            p={3}
+                            borderWidth="1px"
+                            borderRadius="md"
+                            mb={3}
+                        >
+                            <Flex align="center" gap={3}>
+                                <Avatar.Root>
+                                    <Avatar.Fallback name={member.name} />
+                                    <Avatar.Image src={member.avatar} />
+                                </Avatar.Root>
+                                <Box>
+                                    <Text fontWeight="medium">{member.name}</Text>
+                                    <Text fontSize="sm" color="gray.500">
+                                        {member.email || 'email@example.com'}
+                                    </Text>
+                                </Box>
+                            </Flex>
+                            <Dropdown
+                                placeholder='Select'
+                                options={roleOptions}
+                                isMulti={false}
+                                defaultValue={member?.role}
+                                onChange={(selectedOption) => {
+                                    if (selectedOption === 'remove_from_board') {
+                                        dispatch(removeMemberFromBoard({
+                                            board_id: boardId,
+                                            user_id: member.id
+                                        }));
+                                    }
+                                }}
+                            />
+                        </Flex>
+                    ))
+                }
+
             </Flex>
 
-            {isOpen && <AddMemberDropdown setIsOpen={setIsOpen} isLoading={loading} members={filteredMembers} boardId={boardId} />}
+            {isOpen && <AddMemberDropdown setIsOpen={setIsOpen} isLoading={loading} members={filteredAddMembers} boardId={boardId} />}
 
         </ZbDrawer>
     );
