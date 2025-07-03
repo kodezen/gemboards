@@ -97,6 +97,7 @@ const MoveCardDropdown = ({
                     onChange={() => {
                         if (!values?.move_task?.board_id) setFieldValue('move_task.board_id', currentBoard?.board_id);
                         setFieldValue('move_task.card_id', cardData?.id);
+                        setFieldValue('move_task.current_column_id', currentColumn?.id);
                     }}
                 />
             </Flex>

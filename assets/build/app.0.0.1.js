@@ -5431,6 +5431,7 @@ const MoveCardDropdown = ({
         onChange: () => {
           if (!values?.move_task?.board_id) setFieldValue('move_task.board_id', currentBoard?.board_id);
           setFieldValue('move_task.card_id', cardData?.id);
+          setFieldValue('move_task.current_column_id', currentColumn?.id);
         }
       })]
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Flex, {
@@ -6528,13 +6529,34 @@ const TaskPage = () => {
     setValues
   }) => {
     if (values.move_task) {
+      //@todo: Complete this logic
+
       console.log(values.move_task);
-      if (parseInt(values.move_task.board_id) === parseInt(urlBoardId)) {
+      const currentColumn = columns.find(column => column.id === parseInt(values.move_task.current_column_id));
+      const moveableCard = currentColumn.cards.find(card => card.id === parseInt(values.move_task.card_id));
+      if (parseInt(values.move_task.board_id) === parseInt(urlBoardId) && parseInt(currentColumn.id) === parseInt(values.move_task.current_column_id)) {
+        const targetPosition = parseInt(values.move_task.position);
+
+        // Step 1: Remove the moveable card from the list
+        let otherCards = currentColumn.cards.filter(card => card.id !== moveableCard.id);
+
+        // Step 2: Insert the moveable card at the target index (position - 1)
+        otherCards.splice(targetPosition - 1, 0, moveableCard);
+
+        // Step 3: Assign new sort_order values
+        const cards = otherCards.map((card, index) => ({
+          card_id: card.id,
+          sort_order: index + 1
+        }));
         dispatch((0,_ZRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_8__.moveCard)({
           column_id: parseInt(values.move_task.column_id),
-          card_id: parseInt(values.move_task.card_id),
+          card_id: moveableCard.id,
           board_id: parseInt(urlBoardId)
-        })).finally(() => {
+        })).then(() => dispatch((0,_ZRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_8__.sortCardOrder)({
+          column_id: parseInt(currentColumn.id),
+          cards,
+          board_id: parseInt(urlBoardId)
+        }))).finally(() => {
           resetForm();
           setSubmitting(false);
         });
