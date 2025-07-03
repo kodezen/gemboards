@@ -893,19 +893,25 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/switch/switch.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/checkbox/checkbox.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/switch/switch.js");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__);
 
 
-const Checkbox = ({
-  label = '',
+const SwitchAndCheckBox = ({
+  label = "",
   isChecked,
   onChange,
-  colorPalette = 'blue',
+  colorPalette = "blue",
+  isCheckbox = false,
   ...props
 }) => {
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_1__.SwitchRoot, {
+  const ComponentRoot = isCheckbox ? _chakra_ui_react__WEBPACK_IMPORTED_MODULE_1__.CheckboxRoot : _chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.SwitchRoot;
+  const ComponentHiddenInput = isCheckbox ? _chakra_ui_react__WEBPACK_IMPORTED_MODULE_1__.CheckboxHiddenInput : _chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.SwitchHiddenInput;
+  const ComponentControl = isCheckbox ? _chakra_ui_react__WEBPACK_IMPORTED_MODULE_1__.CheckboxControl : _chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.SwitchControl;
+  const ComponentLabel = isCheckbox ? _chakra_ui_react__WEBPACK_IMPORTED_MODULE_1__.CheckboxLabel : _chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.SwitchLabel;
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(ComponentRoot, {
     width: "100%",
     display: "flex",
     alignItems: "flex-start",
@@ -914,12 +920,12 @@ const Checkbox = ({
     onCheckedChange: onChange,
     colorPalette: colorPalette,
     ...props,
-    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_1__.SwitchHiddenInput, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_1__.SwitchLabel, {
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(ComponentHiddenInput, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(ComponentLabel, {
       children: label
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_1__.SwitchControl, {})]
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(ComponentControl, {})]
   });
 };
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (Checkbox);
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (SwitchAndCheckBox);
 
 /***/ }),
 
