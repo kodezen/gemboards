@@ -28,7 +28,7 @@ const Tasks = () => {
             {__("View, manage, and organize tasks by status to stay on top of your workflow.", 'zenboards')}
           </Text>
         </Box>
-        <Button
+        {/* <Button
           size="sm"
           variant="outline"
           borderColor="gray.300"
@@ -38,7 +38,7 @@ const Tasks = () => {
           rightIcon={<Text fontSize="xs">▼</Text>}
         >
           {__("Design Team", 'zenboards')}
-        </Button>
+        </Button> */}
       </Flex>
       <Box
         bg="white"
