@@ -23,7 +23,7 @@ const roleOptions = [
     { label: __("Make Member", "zenboards"), value: "member" },
     { label: __("Make Manager", "zenboards"), value: "manager" },
     { label: __("Make Editor", "zenboards"), value: "Editor" },
-    { label: __("Remove From Board", "zenboards"), value: "remove_from_board" },
+    { label: __("Remove From Board", "zenboards"), value: "remove_from_board" , isDanger: true, },
 ];
 
 
