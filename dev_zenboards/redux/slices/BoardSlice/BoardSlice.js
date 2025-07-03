@@ -367,7 +367,7 @@ const boardSlice = createSlice({
                 const board = state.data.find(b => parseInt(b.board_id) === parseInt(board_id));
                 if (!board) return;
 
-                board.board_assignee = [...(board.board_assignee ?? []), res];
+                board.board_assignee = [res, ...(board.board_assignee ?? [])];
             })
 
             .addCase(removeMemberFromBoard.fulfilled, (state, action) => {

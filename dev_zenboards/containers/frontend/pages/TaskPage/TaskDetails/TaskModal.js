@@ -14,6 +14,7 @@ import CustomDateDropdown from './CustomDateSelector';
 import { useDispatch, useSelector } from 'react-redux';
 import SelectAndAddMembers from '@ZComponents/SelectAndAddMembers';
 import { addMemberToCard, removeMemberFromCard } from '@ZRedux/slices/BoardSlice/cardMember/cardMember';
+import MoveCardDropdown from './MoveCardDropdown';
 
 const TaskModal = ({
     isOpen,
@@ -24,18 +25,20 @@ const TaskModal = ({
 }) => {
     const boards = useSelector((state) => state.boards);
     const { setFieldValue, values, handleSubmit } = useFormikContext();
-    const [isEditingDesc, setIsEditingDesc] = useState(false);
-    const [tabValue, setTabValue] = useState('all');
-    const [isOpenAddMembers, setOpenAddMembers] = useState(false);
-    const [isOpenAddMembersFromRight, setOpenAddMembersFromRight] = useState(false);
-    const [isOpenAddDate, setOpenAddDate] = useState(false);
-    const [isOpenAddDateFromRight, setOpenAddDateFromRight] = useState(false);
-    const [searchQuery, setSearchQuery] = useState(false);
     const [filteredMembers, setFilteredMembers] = useState([]);
+    const [tabValue, setTabValue] = useState('all');
+    const [isOpenAddMembersFromRight, setOpenAddMembersFromRight] = useState(false);
+    const [isOpenAddDateFromRight, setOpenAddDateFromRight] = useState(false);
+    const [isOpenAddMembers, setOpenAddMembers] = useState(false);
+    const [isOpenMoveCard, setIsOpenMoveCard] = useState(false);
+    const [isEditingDesc, setIsEditingDesc] = useState(false);
+    const [isOpenAddDate, setOpenAddDate] = useState(false);
+    const [searchQuery, setSearchQuery] = useState(false);
 
     const dispatch = useDispatch();
 
-    const currentBoardMembers = boards?.data.find((item) => parseInt(item.board_id) === cardData?.board_id)?.board_assignee;
+    const currentBoard = boards?.data.find((item) => parseInt(item.board_id) === cardData?.board_id);
+    const currentBoardMembers = currentBoard?.board_assignee;
 
     const tabsData = [
         {
@@ -117,7 +120,7 @@ const TaskModal = ({
                                 {__("Members", "zenboards")}
                             </Text>
                             {cardData?.assignee?.length > 0 ? (
-                                <AvatarGroupList avatars={cardData?.assignee} onClick={() => { setOpenAddMembers(true); setOpenAddMembersFromRight(false) }} isAssignable={true}/>
+                                <AvatarGroupList avatars={cardData?.assignee} onClick={() => { setOpenAddMembers(true); setOpenAddMembersFromRight(false) }} isAssignable={true} />
                             ) : (
                                 <Button
                                     onClick={() => { setOpenAddMembers(true); setOpenAddMembersFromRight(false) }}
@@ -161,15 +164,8 @@ const TaskModal = ({
                     </Flex>
 
                     {/* Section 2 */}
-                    <Flex
-                        flexDirection="column"
-                        gap="8px"
-                    >
-                        <Text
-                            color="#161A1D"
-                            fontSize="14px"
-                            fontWeight="600"
-                        >
+                    <Flex flexDirection="column" gap="8px">
+                        <Text color="#161A1D" fontSize="14px" fontWeight="600">
                             {__("Date", "zenboards")}
                         </Text>
                         {!areAllKeysFilled(cardData?.date_time) ? (
@@ -180,23 +176,11 @@ const TaskModal = ({
                                 size="xs"
                             >{__("+ Set Date", "zenboards")}</Button>
                         ) : (
-                            <Box
-                                display="flex"
-                                alignItems="center"
-                                gap="8px"
-                                padding="4px 14px"
-                                bg="#E0E4E8"
-                                borderRadius="4px"
-                                width="fit-content"
-                            >
+                            <Box display="flex" alignItems="center" gap="8px" padding="4px 14px" bg="#E0E4E8" borderRadius="4px" width="fit-content">
                                 {areAllKeysFilled(cardData?.date_time) && (
                                     <>
                                         <CalenderIcon />
-                                        <Text
-                                            color="#161A1D"
-                                            fontSize="14px"
-                                            fontWeight="600"
-                                        >
+                                        <Text color="#161A1D" fontSize="14px" fontWeight="600">
                                             {__(formatDateTimeRange(cardData?.date_time ?? null), "zenboards")}
                                         </Text>
                                     </>
@@ -210,11 +194,7 @@ const TaskModal = ({
                         <Flex alignItems="center" justifyContent="space-between">
                             <Flex gap="8px" alignItems="center">
                                 <LeftBarIcon />
-                                <Text
-                                    color="#161A1D"
-                                    fontSize="14px"
-                                    fontWeight="600"
-                                >
+                                <Text color="#161A1D" fontSize="14px" fontWeight="600">
                                     {__("Description", "zenboards")}
                                 </Text>
                             </Flex>
@@ -246,11 +226,7 @@ const TaskModal = ({
                     />
                 </Flex>
 
-                <Flex
-                    flexDirection="column"
-                    gap="12px"
-                    width="200px"
-                >
+                <Flex flexDirection="column" gap="12px" width="200px" position="relative">
                     {/* Render right content */}
                     <RightActions
                         items={[
@@ -289,10 +265,18 @@ const TaskModal = ({
                             {
                                 icon: <UserRoundMinus />,
                                 label: __("Move Card", "zenboards"),
-                                action: () => { },
+                                action: () => { setIsOpenMoveCard(true); },
                             },
                         ]}
                     />
+
+                    {isOpenMoveCard && <MoveCardDropdown
+                        currentBoard={currentBoard}
+                        setIsOpen={setIsOpenMoveCard}
+                        allBoards={boards?.data}
+                        cardData={cardData}
+                    />}
+
                 </Flex>
 
             </Flex>
