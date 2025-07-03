@@ -10,7 +10,7 @@ import { DndContext, DragOverlay, PointerSensor, useSensor, useSensors } from '@
 import { horizontalListSortingStrategy, SortableContext } from '@dnd-kit/sortable';
 import { getBoard } from '@ZRedux/slices/BoardSlice/BoardSlice';
 import { createColumn, sortColumn, updateColumn } from '@ZRedux/slices/BoardSlice/columns/columns';
-import { createCard, updateCard } from '@ZRedux/slices/BoardSlice/cards/cards';
+import { createCard, moveCard, sortCardOrder, updateCard } from '@ZRedux/slices/BoardSlice/cards/cards';
 import { generateSlug } from '@ZUtils/helper';
 import { getMemberListOfBoard } from '@ZRedux/slices/BoardSlice/boardMember/boardMember';
 import ColumnCard from '@ZComponents/Card/ColumnCard';
@@ -71,16 +71,24 @@ const TaskPage = () => {
     if (foundCard) setActiveCard(foundCard);
   };
 
+  /**
+   * Handles the drag-and-drop end event for both columns and cards.
+   * This function supports reordering columns and moving cards across columns or within the same column.
+   */
   const handleDragEnd = (event) => {
     const { active, over } = event;
     setActiveCard(null);
+
+    // Exit early if no valid drop target or dragging item onto itself
     if (!over || active.id === over.id) return;
 
     const isActiveColumn = active.id.startsWith('column-');
     const isOverColumn = over.id.startsWith('column-');
 
     /**
-     * Column Sorting
+     * -----------------------------
+     * Column Sorting Logic
+     * -----------------------------
      */
     if (isActiveColumn && isOverColumn) {
       const activeColumnId = active.id.replace('column-', '');
@@ -93,14 +101,15 @@ const TaskPage = () => {
       const [movedColumn] = newColumns.splice(oldIndex, 1);
       newColumns.splice(newIndex, 0, movedColumn);
 
+      // Update sort order of columns after rearranging
       const sortedColumns = newColumns.map((col, index) => ({
         ...col,
         sort_order: index + 1,
       }));
 
-      sortedColumns.forEach((col, index) => {
+      // Dispatch update only if sort order changed
+      sortedColumns.forEach((col) => {
         const prevSortOrder = columns.find(c => c.id === col.id)?.sort_order;
-
         if (prevSortOrder !== col.sort_order) {
           dispatch(sortColumn({
             column_id: col.id,
@@ -110,18 +119,22 @@ const TaskPage = () => {
         }
       });
 
+      // Update column state with sorted columns
       setColumns(sortedColumns);
       return;
     }
 
     /**
-     * Card Sorting
+     * -----------------------------
+     * Card Sorting Logic
+     * -----------------------------
      */
     if (active.id.startsWith('card-') && over.id) {
       const activeCardId = active.id.replace('card-', '');
       let overCardId = null;
       let overColumnId = null;
 
+      // Determine if the card is dropped on another card or on an empty column
       if (over.id.startsWith('card-')) {
         overCardId = over.id.replace('card-', '');
       } else if (over.id.startsWith('column-')) {
@@ -131,8 +144,8 @@ const TaskPage = () => {
       let sourceColumnIndex, destinationColumnIndex;
       let sourceCardIndex, destinationCardIndex;
 
+      // Identify source and destination positions for the card
       columns.forEach((column, colIndex) => {
-
         const cardIndex = column.cards.findIndex((c) => `${c.id}` === activeCardId);
         if (cardIndex !== -1) {
           sourceColumnIndex = colIndex;
@@ -149,22 +162,48 @@ const TaskPage = () => {
 
         if (overColumnId !== null && `${column.id}` === overColumnId && destinationColumnIndex === undefined) {
           destinationColumnIndex = colIndex;
-          destinationCardIndex = column.cards.length;
+          destinationCardIndex = column.cards.length; // Insert at end
         }
       });
 
+      // Ensure valid source and destination
       if (sourceColumnIndex === undefined || destinationColumnIndex === undefined) return;
 
       const cardToMove = columns[sourceColumnIndex].cards[sourceCardIndex];
+
+      // Dispatch card move to backend
+      dispatch(moveCard({
+        column_id: columns[destinationColumnIndex].id,
+        card_id: cardToMove.id,
+        board_id: parseInt(urlBoardId)
+      }));
+
+      // Deep clone columns to avoid mutating state directly
       let newColumns = columns.map(col => ({
         ...col,
         cards: [...col.cards]
       }));
 
+      // Remove card from source
       newColumns[sourceColumnIndex].cards.splice(sourceCardIndex, 1);
 
+      // Insert card into destination
       newColumns[destinationColumnIndex].cards.splice(destinationCardIndex, 0, cardToMove);
 
+      // Generate updated sort order for destination column cards
+      const updatableColumnData = newColumns[destinationColumnIndex].cards.map((card, index) => ({
+        card_id: card.id,
+        sort_order: index + 1
+      }));
+
+      // Dispatch updated card sort order
+      dispatch(sortCardOrder({
+        column_id: newColumns[destinationColumnIndex].id,
+        cards: updatableColumnData,
+        board_id: parseInt(urlBoardId)
+      }));
+
+      // Update state with new column/card arrangement
       setColumns(newColumns);
     }
   };
@@ -290,9 +329,9 @@ const TaskPage = () => {
                       </Flex>
                     </Flex>
                     <Flex gap="8px">
-                      <AvatarGroupList avatars={matchedBoard?.board_assignee} onClick={() => setOpenMemberDrawer(true)} />
+                      <AvatarGroupList avatars={matchedBoard?.board_assignee} onClick={() => setOpenMemberDrawer(true)} isAssignable={true} />
                       {/* Member Drawer */}
-                      <MembersDrawer open={OpenMemberDrawer} onClose={() => setOpenMemberDrawer(false)} boardId={urlBoardId}/>
+                      <MembersDrawer open={OpenMemberDrawer} onClose={() => setOpenMemberDrawer(false)} boardId={urlBoardId} />
 
                       <Button mb="4px" variant="outline" onClick={() => setIsOpenTaskDrawer(true)}>
                         <FilterIcon />

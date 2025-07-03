@@ -4940,20 +4940,25 @@ const SortableColumn = ({
         color: "var(--zenboards-text-color)",
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.EditablePreview, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.EditableInput, {
           width: "70%",
+          minHeight: "unset",
           outline: "1px solid var(--zenboards-primary-color)"
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.EditableControl, {
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.EditableCancelTrigger, {
             asChild: true,
             children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_14__.IconButton, {
               variant: "outline",
-              size: "xs",
+              padding: "4px",
+              height: "unset",
+              minWidth: "unset",
               children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_assets_StaticIcons__WEBPACK_IMPORTED_MODULE_8__.CrossIcon, {})
             })
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.EditableSubmitTrigger, {
             asChild: true,
             children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_14__.IconButton, {
               variant: "outline",
-              size: "xs",
+              padding: "4px",
+              height: "unset",
+              minWidth: "unset",
               onClick: () => {
                 handleSubmit();
               },
@@ -6196,18 +6201,27 @@ const TaskPage = () => {
     const foundCard = columns.flatMap(col => col.cards).find(card => `card-${card.id}` === active.id);
     if (foundCard) setActiveCard(foundCard);
   };
+
+  /**
+   * Handles the drag-and-drop end event for both columns and cards.
+   * This function supports reordering columns and moving cards across columns or within the same column.
+   */
   const handleDragEnd = event => {
     const {
       active,
       over
     } = event;
     setActiveCard(null);
+
+    // Exit early if no valid drop target or dragging item onto itself
     if (!over || active.id === over.id) return;
     const isActiveColumn = active.id.startsWith('column-');
     const isOverColumn = over.id.startsWith('column-');
 
     /**
-     * Column Sorting
+     * -----------------------------
+     * Column Sorting Logic
+     * -----------------------------
      */
     if (isActiveColumn && isOverColumn) {
       const activeColumnId = active.id.replace('column-', '');
@@ -6217,11 +6231,15 @@ const TaskPage = () => {
       const newColumns = [...columns];
       const [movedColumn] = newColumns.splice(oldIndex, 1);
       newColumns.splice(newIndex, 0, movedColumn);
+
+      // Update sort order of columns after rearranging
       const sortedColumns = newColumns.map((col, index) => ({
         ...col,
         sort_order: index + 1
       }));
-      sortedColumns.forEach((col, index) => {
+
+      // Dispatch update only if sort order changed
+      sortedColumns.forEach(col => {
         const prevSortOrder = columns.find(c => c.id === col.id)?.sort_order;
         if (prevSortOrder !== col.sort_order) {
           dispatch((0,_ZRedux_slices_BoardSlice_columns_columns__WEBPACK_IMPORTED_MODULE_7__.sortColumn)({
@@ -6231,17 +6249,23 @@ const TaskPage = () => {
           }));
         }
       });
+
+      // Update column state with sorted columns
       setColumns(sortedColumns);
       return;
     }
 
     /**
-     * Card Sorting
+     * -----------------------------
+     * Card Sorting Logic
+     * -----------------------------
      */
     if (active.id.startsWith('card-') && over.id) {
       const activeCardId = active.id.replace('card-', '');
       let overCardId = null;
       let overColumnId = null;
+
+      // Determine if the card is dropped on another card or on an empty column
       if (over.id.startsWith('card-')) {
         overCardId = over.id.replace('card-', '');
       } else if (over.id.startsWith('column-')) {
@@ -6249,6 +6273,8 @@ const TaskPage = () => {
       }
       let sourceColumnIndex, destinationColumnIndex;
       let sourceCardIndex, destinationCardIndex;
+
+      // Identify source and destination positions for the card
       columns.forEach((column, colIndex) => {
         const cardIndex = column.cards.findIndex(c => `${c.id}` === activeCardId);
         if (cardIndex !== -1) {
@@ -6264,17 +6290,47 @@ const TaskPage = () => {
         }
         if (overColumnId !== null && `${column.id}` === overColumnId && destinationColumnIndex === undefined) {
           destinationColumnIndex = colIndex;
-          destinationCardIndex = column.cards.length;
+          destinationCardIndex = column.cards.length; // Insert at end
         }
       });
+
+      // Ensure valid source and destination
       if (sourceColumnIndex === undefined || destinationColumnIndex === undefined) return;
       const cardToMove = columns[sourceColumnIndex].cards[sourceCardIndex];
+
+      // Dispatch card move to backend
+      dispatch((0,_ZRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_8__.moveCard)({
+        column_id: columns[destinationColumnIndex].id,
+        card_id: cardToMove.id,
+        board_id: parseInt(urlBoardId)
+      }));
+
+      // Deep clone columns to avoid mutating state directly
       let newColumns = columns.map(col => ({
         ...col,
         cards: [...col.cards]
       }));
+
+      // Remove card from source
       newColumns[sourceColumnIndex].cards.splice(sourceCardIndex, 1);
+
+      // Insert card into destination
       newColumns[destinationColumnIndex].cards.splice(destinationCardIndex, 0, cardToMove);
+
+      // Generate updated sort order for destination column cards
+      const updatableColumnData = newColumns[destinationColumnIndex].cards.map((card, index) => ({
+        card_id: card.id,
+        sort_order: index + 1
+      }));
+
+      // Dispatch updated card sort order
+      dispatch((0,_ZRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_8__.sortCardOrder)({
+        column_id: newColumns[destinationColumnIndex].id,
+        cards: updatableColumnData,
+        board_id: parseInt(urlBoardId)
+      }));
+
+      // Update state with new column/card arrangement
       setColumns(newColumns);
     }
   };
@@ -6424,7 +6480,8 @@ const TaskPage = () => {
                 gap: "8px",
                 children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_19__.jsx)(_ZComponents_AvatarGroup__WEBPACK_IMPORTED_MODULE_16__["default"], {
                   avatars: matchedBoard?.board_assignee,
-                  onClick: () => setOpenMemberDrawer(true)
+                  onClick: () => setOpenMemberDrawer(true),
+                  isAssignable: true
                 }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_19__.jsx)(_MemberDrawer__WEBPACK_IMPORTED_MODULE_17__["default"], {
                   open: OpenMemberDrawer,
                   onClose: () => setOpenMemberDrawer(false),
@@ -7291,6 +7348,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   archiveCard: () => (/* binding */ archiveCard),
 /* harmony export */   createCard: () => (/* binding */ createCard),
 /* harmony export */   deleteCard: () => (/* binding */ deleteCard),
+/* harmony export */   moveCard: () => (/* binding */ moveCard),
+/* harmony export */   sortCardOrder: () => (/* binding */ sortCardOrder),
 /* harmony export */   updateCard: () => (/* binding */ updateCard)
 /* harmony export */ });
 /* harmony import */ var _reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @reduxjs/toolkit */ "./node_modules/@reduxjs/toolkit/dist/redux-toolkit.modern.mjs");
@@ -7429,6 +7488,62 @@ const archiveCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsync
         cardId,
         columnId,
         boardId
+      };
+    });
+  } catch (error) {
+    thunkAPI.dispatch((0,_ZRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_2__.showNotification)({
+      message: error,
+      isShow: true,
+      type: 'error'
+    }));
+    return thunkAPI.rejectWithValue(error.message);
+  }
+});
+const moveCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('zenBoards/moveCard', ({
+  column_id,
+  card_id,
+  board_id
+}, thunkAPI) => {
+  try {
+    return (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.makeRequest)('move_card', {
+      card_id,
+      column_id
+    }).then(res => {
+      thunkAPI.dispatch((0,_ZRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_2__.showNotification)({
+        message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Card moved successfully', 'zenboards'),
+        isShow: true,
+        type: 'success'
+      }));
+      return {
+        res,
+        card_id,
+        column_id,
+        board_id
+      };
+    });
+  } catch (error) {
+    thunkAPI.dispatch((0,_ZRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_2__.showNotification)({
+      message: error,
+      isShow: true,
+      type: 'error'
+    }));
+    return thunkAPI.rejectWithValue(error.message);
+  }
+});
+const sortCardOrder = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('zenBoards/sortCardOrder', ({
+  column_id,
+  cards,
+  board_id
+}, thunkAPI) => {
+  try {
+    return (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.makeRequest)('sort_cards', {
+      cards
+    }).then(res => {
+      return {
+        res,
+        cards,
+        column_id,
+        board_id
       };
     });
   } catch (error) {
