@@ -18,27 +18,28 @@ import {
 import { createColumn } from '@ZRedux/slices/BoardSlice/columns/columns';
 import Dropdown from '@ZComponents/Dropdown';
 import Tab from '@ZComponents/Tab';
+import UpcomingTab from './UpcomingTab';
 
 const tabsData = [
     {
         value: "upcoming",
         label: __("Upcoming", "zenboards"),
-        content: <div>Upcoming Tasks</div>,
+        content: <UpcomingTab/>,
     },
     {
         value: "overdue",
         label: __("Overdue", "zenboards"),
-        content: <div>Overdue Tasks</div>,
+        content: <UpcomingTab/>,
     },
     {
         value: "completed",
         label: __("Completed", "zenboards"),
-        content: <div>Completed Tasks</div>,
+        content: <UpcomingTab/>,
     },
     {
         value: "others",
         label: __("Others", "zenboards"),
-        content: <div>Other Tasks</div>,
+        content: <UpcomingTab/>,
     },
 ];
 
