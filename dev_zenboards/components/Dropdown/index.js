@@ -2,9 +2,26 @@ import React, { cloneElement } from "react";
 import { __ } from '@wordpress/i18n';
 import {
   Button,
-  Popover,
+  PopoverBody,
+  PopoverContent,
+  PopoverHeader,
+  PopoverPositioner,
+  PopoverRoot,
+  PopoverTrigger,
   Portal,
-  Select,
+  SelectClearTrigger,
+  SelectContent,
+  SelectControl,
+  SelectHiddenSelect,
+  SelectIndicator,
+  SelectIndicatorGroup,
+  SelectItem,
+  SelectItemIndicator,
+  SelectLabel,
+  SelectPositioner,
+  SelectRoot,
+  SelectTrigger,
+  SelectValueText,
   createListCollection,
 } from "@chakra-ui/react";
 import { useFormikContext } from "formik";
@@ -29,7 +46,19 @@ const Dropdown = ({
   ...rest
 }) => {
   const { setFieldValue, values } = useFormikContext();
-  const collection = createListCollection({ items: options });;
+
+  const collection = React.useMemo(() => createListCollection({
+    items: options.map(opt => ({
+      ...opt,
+      value: String(opt.value),
+    })),
+  }), [options]);
+
+  React.useEffect(() => {
+    if (_defaultValue && name && !values?.[name]) {
+      setFieldValue(name, _defaultValue);
+    }
+  }, [_defaultValue]);
 
   const handleChange = (param) => {
     if (!isMulti) {
@@ -41,8 +70,18 @@ const Dropdown = ({
     }
   };
 
+  const default_value = isMulti
+    ? _defaultValue?.map?.(String) || []
+    : _defaultValue !== undefined && _defaultValue !== null
+      ? [String(_defaultValue)]
+      : undefined;
+
+  const isCollectionReady = default_value && collection.items.some(item => default_value?.includes(item.value));
+
+  if (!isCollectionReady && default_value && default_value.length > 0) return null;
+
   const selectElement = (
-    <Select.Root
+    <SelectRoot
       collection={collection}
       size={size}
       width={width}
@@ -51,27 +90,27 @@ const Dropdown = ({
       bg="white"
       cursor="pointer"
       onValueChange={handleChange}
-      defaultValue={_defaultValue}
+      defaultValue={default_value}
       required={isRequired}
       {...rest}
     >
-      <Select.HiddenSelect />
-      {label && <Select.Label>{label}</Select.Label>}
+      <SelectHiddenSelect />
+      {label && <SelectLabel>{label}</SelectLabel>}
 
-      <Select.Control>
-        <Select.Trigger>
-          <Select.ValueText placeholder={placeholder} />
-        </Select.Trigger>
-        <Select.IndicatorGroup>
-          <Select.Indicator />
-          {showClear && <Select.ClearTrigger />}
-        </Select.IndicatorGroup>
-      </Select.Control>
+      <SelectControl>
+        <SelectTrigger>
+          <SelectValueText placeholder={placeholder} />
+        </SelectTrigger>
+        <SelectIndicatorGroup>
+          <SelectIndicator />
+          {showClear && <SelectClearTrigger />}
+        </SelectIndicatorGroup>
+      </SelectControl>
 
-      <Select.Positioner>
-        <Select.Content>
+      <SelectPositioner>
+        <SelectContent>
           {collection.items.map((item) => (
-            <Select.Item
+            <SelectItem
               item={item}
               key={item.value}
               color={item.isDanger ? "red.500" : "gray.800"}
@@ -80,34 +119,34 @@ const Dropdown = ({
               }}
             >
               {item.label}
-              <Select.ItemIndicator />
-            </Select.Item>
+              <SelectItemIndicator />
+            </SelectItem>
           ))}
-        </Select.Content>
-      </Select.Positioner>
-    </Select.Root>
+        </SelectContent>
+      </SelectPositioner>
+    </SelectRoot>
   );
 
   if (!popover) {
     return selectElement;
   }
   return (
-    <Popover.Root cursor="pointer" size={popoverSize} placement={popoverPlacement}>
-      <Popover.Trigger asChild>
+    <PopoverRoot cursor="pointer" size={popoverSize} placement={popoverPlacement}>
+      <PopoverTrigger asChild>
         <Button variant="outline" size={size}>
           {__(popoverTriggerLabel, "zenboards")}
         </Button>
-      </Popover.Trigger>
+      </PopoverTrigger>
 
       <Portal>
-        <Popover.Positioner>
-          <Popover.Content minWidth={width}>
-            {label && <Popover.Header>{__(label, "zenboards")}</Popover.Header>}
-            <Popover.Body>{selectElement}</Popover.Body>
-          </Popover.Content>
-        </Popover.Positioner>
+        <PopoverPositioner>
+          <PopoverContent minWidth={width}>
+            {label && <PopoverHeader>{__(label, "zenboards")}</PopoverHeader>}
+            <PopoverBody>{selectElement}</PopoverBody>
+          </PopoverContent>
+        </PopoverPositioner>
       </Portal>
-    </Popover.Root>
+    </PopoverRoot>
   );
 };
 

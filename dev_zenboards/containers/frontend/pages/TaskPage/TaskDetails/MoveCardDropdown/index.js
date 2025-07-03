@@ -1,8 +1,9 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { Button, Flex, Text } from '@chakra-ui/react';
 import { CrossIcon } from '../../../../../../../assets/StaticIcons';
 import Dropdown from '@ZComponents/Dropdown';
+import { useFormikContext } from 'formik';
 
 const MoveCardDropdown = ({
     currentBoard = {},
@@ -10,6 +11,9 @@ const MoveCardDropdown = ({
     allBoards = [],
     cardData = {},
 }) => {
+    const { handleSubmit, setFieldValue, values } = useFormikContext();
+    const [isChanged, setIsChanged] = useState(false);
+
     const boardsOptions = allBoards.map((board) => ({
         value: board.board_id,
         label: board.board_title,
@@ -23,17 +27,24 @@ const MoveCardDropdown = ({
     const currentColumn = currentBoard?.columns?.find((column) => column.id === cardData.column_id);
 
     const positionOptions = currentColumn?.cards?.map((card, index) => ({
-        value: card.id,
-        label: index + 1,
+        value: card.sort_order,
+        label: card.sort_order,
     }));
 
-    // const currentPosition = currentColumn?.cards?.findIndex((card) => card.id === cardData.id);
+    useEffect(() => {
+        if (
+            values?.move_task?.board_id === String(currentBoard?.board_id) &&
+            values?.move_task?.column_id === String(currentColumn?.id) &&
+            values?.move_task?.position === String(cardData.sort_order)
+        ) setIsChanged(false);
+        else setIsChanged(true);
+    }, [values])
 
     return (
         <Flex
             width="380px"
             position="absolute"
-            bottom="-236px"
+            bottom="-76%"
             right="-60px"
             borderWidth="1px"
             flexDirection="column"
@@ -53,9 +64,10 @@ const MoveCardDropdown = ({
             </Flex>
 
             <Dropdown
+                name='move_task.board_id'
                 width='100%'
                 placeholder={__("Select a board", "zenboards")}
-                defaultValue={__(currentBoard?.board_title, "zenboards")}
+                _defaultValue={String(currentBoard?.board_id)}
                 isMulti={false}
                 label={__("Board", "zenboards")}
                 options={boardsOptions}
@@ -63,25 +75,39 @@ const MoveCardDropdown = ({
 
             <Flex gap="8px" width="100%">
                 <Dropdown
+                    name='move_task.column_id'
                     width='70%'
                     placeholder={__("Select stage", "zenboards")}
-                    defaultValue={__(currentColumn?.title, "zenboards")}
+                    _defaultValue={String(currentColumn?.id)}
                     isMulti={false}
                     label={__("Stage", "zenboards")}
                     options={stageOptions}
+                    onChange={() => {
+                        if (!values?.move_task?.board_id) setFieldValue('move_task.board_id', currentBoard?.board_id);
+                    }}
                 />
                 <Dropdown
+                    name='move_task.position'
                     width='30%'
                     placeholder={__("Select Position", "zenboards")}
-                    defaultValue={__(currentBoard?.board_title, "zenboards")}
+                    _defaultValue={String(cardData?.sort_order)}
                     isMulti={false}
                     label={__("Position", "zenboards")}
                     options={positionOptions}
+                    onChange={() => {
+                        if (!values?.move_task?.board_id) setFieldValue('move_task.board_id', currentBoard?.board_id);
+                        setFieldValue('move_task.card_id', cardData?.id);
+                    }}
                 />
             </Flex>
 
             <Flex gap="8px" width="100%" justifyContent="flex-end">
-
+                <Button size="xs" variant="subtle" onClick={() => setIsOpen(false)}>
+                    {__("Cancel", "zenboards")}
+                </Button>
+                <Button size="xs" variant="solid" bg="var(--zenboards-primary-color)" color="#fff" onClick={handleSubmit} disabled={!isChanged}>
+                    {__("Move", "zenboards")}
+                </Button>
             </Flex>
         </Flex>
     );

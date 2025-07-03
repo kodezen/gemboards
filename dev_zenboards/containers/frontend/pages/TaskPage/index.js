@@ -213,6 +213,22 @@ const TaskPage = () => {
   }, [matchedBoard?.columns]);
 
   const onSubmit = (values, { resetForm, setSubmitting, setValues }) => {
+
+    if (values.move_task) {
+      console.log(values.move_task);
+      if (parseInt(values.move_task.board_id) === parseInt(urlBoardId)) {
+        dispatch(moveCard({
+          column_id: parseInt(values.move_task.column_id),
+          card_id: parseInt(values.move_task.card_id),
+          board_id: parseInt(urlBoardId)
+        })).finally(() => {
+          resetForm();
+          setSubmitting(false);
+        });
+      }
+      return;
+    }
+
     if (values.task_id) {
       let taskFromValues;
       for (const column of values.columns) {
@@ -247,6 +263,9 @@ const TaskPage = () => {
     }
 
     if (values.card_title) {
+      const currentColumn = columns.find((column) => column.id === values.column_id);
+      const lastSortOrder = currentColumn?.cards?.length + 1 ?? 1;
+
       const cardData = {
         column_id: values.column_id,
         board_id: values.board_id,
@@ -256,7 +275,7 @@ const TaskPage = () => {
 
         // todo: change later when the ajax is fixed
         sprint_id: 1,
-        sort_order: 11,
+        sort_order: lastSortOrder,
         due_date: '10th Dec 2025'
       }
       dispatch(createCard(cardData))
@@ -329,10 +348,10 @@ const TaskPage = () => {
                     </Flex>
                     <Flex gap="8px">
                       <AvatarGroupList
-                      avatars={matchedBoard?.board_assignee}
-                      onClick={() => setOpenMemberDrawer(true)} 
-                      isAssignable={true}
-                        />
+                        avatars={matchedBoard?.board_assignee}
+                        onClick={() => setOpenMemberDrawer(true)}
+                        isAssignable={true}
+                      />
                       {/* Member Drawer */}
                       <MembersDrawer assignedMember={matchedBoard?.board_assignee} open={OpenMemberDrawer} onClose={() => setOpenMemberDrawer(false)} boardId={urlBoardId} />
 
