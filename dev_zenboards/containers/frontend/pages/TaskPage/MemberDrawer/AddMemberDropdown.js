@@ -59,7 +59,7 @@ const AddMemberDropdown = ({
                                         alignItems="center"
                                         width="100%"
                                         onClick={() => {
-                                            dispatch(addMemberToBoard({ board_id: member.board_id, user_id: member.id }));
+                                            dispatch(addMemberToBoard({ board_id: boardId, user_id: member.id }));
                                         }}
                                     >
                                         <AvatarRoot size="xs">

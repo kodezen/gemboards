@@ -4586,7 +4586,7 @@ const AddMemberDropdown = ({
             width: "100%",
             onClick: () => {
               dispatch((0,_ZRedux_slices_BoardSlice_boardMember_boardMember__WEBPACK_IMPORTED_MODULE_3__.addMemberToBoard)({
-                board_id: member.board_id,
+                board_id: boardId,
                 user_id: member.id
               }));
             },
@@ -6356,9 +6356,6 @@ const TaskPage = () => {
       let taskFromValues;
       for (const column of values.columns) {
         const foundCard = column.cards.find(card => card.task_id === values.task_id);
-        console.log({
-          foundCard
-        });
         if (foundCard) {
           taskFromValues = foundCard;
           break;
@@ -7002,17 +6999,11 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_7__.createSlice)
         columnId,
         boardId
       } = action.payload;
-      const board = state.data.find(b => b.board_id === boardId);
+      const board = state.data.find(b => parseInt(b.board_id) === parseInt(boardId));
       if (!board) return;
-      board.columns = board.columns.map(column => {
-        if (parseInt(column.id) === parseInt(columnId)) {
-          return {
-            ...column,
-            cards: column.cards.filter(c => c.id !== cardId)
-          };
-        }
-        return column;
-      });
+      const column = board.columns.find(c => parseInt(c.id) === parseInt(columnId));
+      if (!column) return;
+      column.cards = column.cards.filter(card => card.id !== cardId);
     }).addCase(_cards_cards__WEBPACK_IMPORTED_MODULE_4__.archiveCard.fulfilled, (state, action) => {
       const {
         res,
@@ -7020,132 +7011,76 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_7__.createSlice)
         columnId,
         boardId
       } = action.payload;
-      const board = state.data.find(b => b.board_id === boardId);
+      const board = state.data.find(b => parseInt(b.board_id) === parseInt(boardId));
       if (!board) return;
-      board.columns = board.columns.map(column => {
-        if (parseInt(column.id) === parseInt(columnId)) {
-          return {
-            ...column,
-            cards: column.cards.filter(c => c.id !== cardId)
-          };
-        }
-        return column;
-      });
+      const column = board.columns.find(c => parseInt(c.id) === parseInt(columnId));
+      if (!column) return;
+      column.cards = column.cards.filter(card => card.id !== cardId);
     }).addCase(_cards_cards__WEBPACK_IMPORTED_MODULE_4__.updateCard.fulfilled, (state, action) => {
       const {
         data,
         cardData
       } = action.payload;
-      const board = state.data.find(b => b.board_id === cardData.card_data.board_id);
+      const board = state.data.find(b => parseInt(b.board_id) === parseInt(cardData.card_data.board_id));
       if (!board) return;
-      board.columns = board.columns.map(column => {
-        if (parseInt(column.id) === parseInt(cardData.card_data.column_id)) {
-          return {
-            ...column,
-            cards: column.cards.map(item => {
-              if (item.task_id === data.task_id) {
-                return {
-                  ...item,
-                  ...data
-                };
-              }
-              return item;
-            })
-          };
-        }
-        return column;
-      });
+      const column = board.columns.find(c => parseInt(c.id) === parseInt(cardData.card_data.column_id));
+      if (!column) return;
+      const card = column.cards.find(c => c.task_id === data.task_id);
+      if (!card) return;
+      Object.assign(card, data); // shallow merge of updated fields
     })
 
     /**
      * Board Member management
      */.addCase(_boardMember_boardMember__WEBPACK_IMPORTED_MODULE_5__.addMemberToBoard.fulfilled, (state, action) => {
-      const {
-        res,
-        board_id
-      } = action.payload;
-      const board = state.data.find(b => b.board_id === board_id);
-      if (!board) return;
-      state.data = state.data.map(item => {
-        if (parseInt(item.board_id) === parseInt(board_id)) {
-          var _item$board_assignee;
-          return {
-            ...item,
-            board_assignee: [...((_item$board_assignee = item?.board_assignee) !== null && _item$board_assignee !== void 0 ? _item$board_assignee : []), res]
-          };
-        }
-        return item;
-      });
-    }).addCase(_boardMember_boardMember__WEBPACK_IMPORTED_MODULE_5__.removeMemberFromBoard.fulfilled, (state, action) => {
-      const {
-        res,
-        board_id
-      } = action.payload;
-      const board = state.data.find(b => b.board_id === board_id);
-      if (!board) return;
-      state.data = state.data.map(item => {
-        if (parseInt(item.board_id) === parseInt(board_id)) {
-          return {
-            ...item,
-            board_assignee: item.board_assignee.filter(item => item.id !== res.user_id)
-          };
-        }
-        return item;
-      });
-    }).addCase(_boardMember_boardMember__WEBPACK_IMPORTED_MODULE_5__.getMemberListOfBoard.fulfilled, (state, action) => {
+      var _board$board_assignee;
       const {
         res,
         board_id
       } = action.payload;
       const board = state.data.find(b => parseInt(b.board_id) === parseInt(board_id));
       if (!board) return;
-      state.data = state.data.map(item => {
-        if (parseInt(item.board_id) === parseInt(board_id)) {
-          var _item$board_assignee2;
-          return {
-            ...item,
-            board_assignee: [...((_item$board_assignee2 = item?.board_assignee) !== null && _item$board_assignee2 !== void 0 ? _item$board_assignee2 : []), ...res]
-          };
-        }
-        return item;
-      });
+      board.board_assignee = [...((_board$board_assignee = board.board_assignee) !== null && _board$board_assignee !== void 0 ? _board$board_assignee : []), res];
+    }).addCase(_boardMember_boardMember__WEBPACK_IMPORTED_MODULE_5__.removeMemberFromBoard.fulfilled, (state, action) => {
+      const {
+        res,
+        board_id
+      } = action.payload;
+      const board = state.data.find(b => parseInt(b.board_id) === parseInt(board_id));
+      if (!board) return;
+      board.board_assignee = board.board_assignee.filter(item => item.id !== res.user_id);
+    }).addCase(_boardMember_boardMember__WEBPACK_IMPORTED_MODULE_5__.getMemberListOfBoard.fulfilled, (state, action) => {
+      var _board$board_assignee2;
+      const {
+        res,
+        board_id
+      } = action.payload;
+      const board = state.data.find(b => parseInt(b.board_id) === parseInt(board_id));
+      if (!board) return;
+      board.board_assignee = [...((_board$board_assignee2 = board.board_assignee) !== null && _board$board_assignee2 !== void 0 ? _board$board_assignee2 : []), ...res];
     })
 
     /**
      * add Card Member management
-     * @flexible full immutability
      */.addCase(_cardMember_cardMember__WEBPACK_IMPORTED_MODULE_6__.addMemberToCard.fulfilled, (state, action) => {
+      var _card$assignee;
       const {
         res,
         board_id,
         column_id,
         card_id
       } = action.payload;
-      state.data = state.data.map(board => {
-        if (parseInt(board.board_id) !== parseInt(board_id)) return board;
-        return {
-          ...board,
-          columns: board.columns.map(column => {
-            if (parseInt(column.id) !== parseInt(column_id)) return column;
-            return {
-              ...column,
-              cards: column.cards.map(card => {
-                var _card$assignee;
-                if (parseInt(card.id) !== parseInt(card_id)) return card;
-                return {
-                  ...card,
-                  assignee: [...((_card$assignee = card?.assignee) !== null && _card$assignee !== void 0 ? _card$assignee : []), res]
-                };
-              })
-            };
-          })
-        };
-      });
+      const board = state.data.find(b => parseInt(b.board_id) === parseInt(board_id));
+      if (!board) return;
+      const column = board.columns.find(c => parseInt(c.id) === parseInt(column_id));
+      if (!column) return;
+      const card = column.cards.find(c => parseInt(c.id) === parseInt(card_id));
+      if (!card) return;
+      card.assignee = [...((_card$assignee = card?.assignee) !== null && _card$assignee !== void 0 ? _card$assignee : []), res];
     })
 
     /**
       * remove Card Member management
-      * @flexible full immutability
       */.addCase(_cardMember_cardMember__WEBPACK_IMPORTED_MODULE_6__.removeMemberFromCard.fulfilled, (state, action) => {
       const {
         res,
@@ -7153,25 +7088,13 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_7__.createSlice)
         column_id,
         card_id
       } = action.payload;
-      state.data = state.data.map(board => {
-        if (parseInt(board.board_id) !== parseInt(board_id)) return board;
-        return {
-          ...board,
-          columns: board.columns.map(column => {
-            if (parseInt(column.id) !== parseInt(column_id)) return column;
-            return {
-              ...column,
-              cards: column.cards.map(card => {
-                if (parseInt(card.id) !== parseInt(card_id)) return card;
-                return {
-                  ...card,
-                  assignee: card.assignee.filter(assignee => assignee.id !== res.user_id)
-                };
-              })
-            };
-          })
-        };
-      });
+      const board = state.data.find(b => parseInt(b.board_id) === parseInt(board_id));
+      if (!board) return;
+      const column = board.columns.find(c => parseInt(c.id) === parseInt(column_id));
+      if (!column) return;
+      const card = column.cards.find(c => parseInt(c.id) === parseInt(card_id));
+      if (!card) return;
+      card.assignee = card.assignee.filter(assignee => assignee.id !== res.user_id);
     });
   }
 });

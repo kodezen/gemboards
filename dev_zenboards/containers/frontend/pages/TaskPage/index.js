@@ -217,7 +217,7 @@ const TaskPage = () => {
       let taskFromValues;
       for (const column of values.columns) {
         const foundCard = column.cards.find(card => card.task_id === values.task_id);
-        console.log({ foundCard });
+
         if (foundCard) {
           taskFromValues = foundCard;
           break;
