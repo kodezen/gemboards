@@ -31,10 +31,20 @@ const Dropdown = ({
   const { setFieldValue, values } = useFormikContext();
   const collection = createListCollection({ items: options });;
 
+  // const handleChange = (param) => {
+  //   if (!isMulti) setFieldValue(name, param.value[0]);
+  //   else setFieldValue(name, param.value);
+  // }
+
   const handleChange = (param) => {
-    if (!isMulti) setFieldValue(name, param.value[0]);
-    else setFieldValue(name, param.value);
+  if (!isMulti) {
+    setFieldValue(name, param.value[0]);
+    onChange(param.value[0]); // Call parent's onChange
+  } else {
+    setFieldValue(name, param.value);
+    onChange(param.value); // Call parent's onChange with multiple values
   }
+};
 
   const selectElement = (
     <Select.Root

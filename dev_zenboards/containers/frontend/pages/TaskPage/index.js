@@ -329,7 +329,11 @@ const TaskPage = () => {
                       </Flex>
                     </Flex>
                     <Flex gap="8px">
-                      <AvatarGroupList avatars={matchedBoard?.board_assignee} onClick={() => setOpenMemberDrawer(true)} isAssignable={true} />
+                      <AvatarGroupList
+                      avatars={matchedBoard?.board_assignee}
+                      onClick={() => setOpenMemberDrawer(true)} 
+                      isAssignable={true}
+                        />
                       {/* Member Drawer */}
                       <MembersDrawer open={OpenMemberDrawer} onClose={() => setOpenMemberDrawer(false)} boardId={urlBoardId} />
 
