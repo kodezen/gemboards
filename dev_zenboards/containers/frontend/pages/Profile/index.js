@@ -16,6 +16,7 @@ import { sidebarMenus } from './helper';
 import Preferences from './PreferencesMenu';
 import Activities from './ActivitiesMenu';
 import AvatarGroupList from '@ZComponents/AvatarGroup';
+import ZbAvatar from '@ZComponents/Avatar';
 
 
 const Profile = () => {
@@ -51,14 +52,10 @@ const Profile = () => {
                             justifyContent="space-between"
                             alignContent="center">
                             <HStack spacing={4}>
-                                <Avatar.Root>
-                                    <Avatar.Fallback
-                                        name="Saiful Islam"
-                                    />
-                                    <Avatar.Image
-                                        src="https://i.ibb.co/Y7XN13WQ/Screenshot-2022-08-23-at-11-25-52-PM.png"
-                                        />
-                                </Avatar.Root>
+                                <ZbAvatar
+                                    name="Saiful Islam"
+                                    src="https://i.ibb.co/Y7XN13WQ/Screenshot-2022-08-23-at-11-25-52-PM.png"
+                                />
                                 <Box>
                                     <HStack
                                         spacing={2}
