@@ -1,10 +1,10 @@
 
 import { Switch } from '@chakra-ui/react';
-import './styles.scss'
 const Checkbox = ({
     label = '',
     isChecked,
     onChange,
+    colorPalette = 'blue',
     ...props
 }) => {
     return (
@@ -15,6 +15,7 @@ const Checkbox = ({
             justifyContent="space-between"
             checked={isChecked}
             onCheckedChange={onChange}
+            colorPalette={colorPalette}
             {...props}
         >
             <Switch.HiddenInput />
