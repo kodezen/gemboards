@@ -7,9 +7,7 @@ use ZenBoards\Ajax\BoardMembers;
 use ZenBoards\Ajax\Card;
 use ZenBoards\Ajax\CardMembers;
 use ZenBoards\Ajax\Columns;
-use ZenBoards\Classes\Orm\DB;
-use ZenBoards\Models\Board as ModelsBoard;
-use ZenBoards\WpOrm\DB as OrmDB;
+use ZenBoards\Ajax\Tasks;
 
 if( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.
@@ -28,5 +26,6 @@ class Ajax {
         ( new Columns() )->dispatch_actions();
         ( new BoardMembers() )->dispatch_actions();
         ( new CardMembers() )->dispatch_actions();
+        ( new Tasks() )->dispatch_actions();
     }
 }
