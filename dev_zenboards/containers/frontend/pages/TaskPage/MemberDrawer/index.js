@@ -16,26 +16,7 @@ import React, { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { getAllWpUsers } from '@ZRedux/slices/BoardSlice/BoardSlice';
 import AddMemberDropdown from './AddMemberDropdown';
-
-const members = [
-    {
-        name: "Tushar Imran",
-        email: "tushar_imran@gmail.com",
-        avatar: "",
-        role: "manager"
-    },
-    {
-        name: "Sajal Ahmed",
-        email: "sajal_ahmed@gmail.com",
-        avatar: "",
-        role: 'manager'
-    },
-    {
-        name: "Fahim Hasan",
-        email: "hasan.fahim@gmail.com",
-        avatar: "",
-    },
-];
+import { removeMemberFromBoard } from '@ZRedux/slices/BoardSlice/boardMember/boardMember';
 
 
 const roleOptions = [
@@ -133,9 +114,9 @@ const MembersDrawer = ({
                     </InputGroup>
                 </Flex>
 
-                {members.map((member, index) => (
+                {totalWPUsers.map((member) => (
                     <Flex
-                        key={index}
+                        key={member.id}
                         align="center"
                         justify="space-between"
                         p={3}
@@ -155,7 +136,7 @@ const MembersDrawer = ({
                             <Box>
                                 <Text fontWeight="medium">{member.name}</Text>
                                 <Text fontSize="sm" color="gray.500">
-                                    {member.email}
+                                    {member.email || 'email@example.com'}
                                 </Text>
                             </Box>
                         </Flex>
@@ -164,13 +145,21 @@ const MembersDrawer = ({
                             options={roleOptions}
                             isMulti={false}
                             defaultValue={member?.role}
+                            onChange={(selectedOption) => {
+                                if (selectedOption === 'remove_from_board') {
+                                    dispatch(removeMemberFromBoard({
+                                        board_id: boardId,
+                                        user_id: member.id
+                                    }));
+                                }
+                            }}
 
                         />
                     </Flex>
                 ))}
             </Flex>
 
-            {isOpen && <AddMemberDropdown setIsOpen={setIsOpen} isLoading={loading} members={filteredMembers} boardId={boardId}/>}
+            {isOpen && <AddMemberDropdown setIsOpen={setIsOpen} isLoading={loading} members={filteredMembers} boardId={boardId} />}
 
         </ZbDrawer>
     );
