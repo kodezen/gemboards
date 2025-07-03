@@ -301,7 +301,6 @@ const TaskPage = () => {
     }
 
   }
-
   return (
     <>
       {isLoading ? <Loader /> : (
@@ -335,7 +334,7 @@ const TaskPage = () => {
                       isAssignable={true}
                         />
                       {/* Member Drawer */}
-                      <MembersDrawer open={OpenMemberDrawer} onClose={() => setOpenMemberDrawer(false)} boardId={urlBoardId} />
+                      <MembersDrawer assignedMember={matchedBoard?.board_assignee} open={OpenMemberDrawer} onClose={() => setOpenMemberDrawer(false)} boardId={urlBoardId} />
 
                       <Button mb="4px" variant="outline" onClick={() => setIsOpenTaskDrawer(true)}>
                         <FilterIcon />

@@ -30,7 +30,8 @@ const roleOptions = [
 const MembersDrawer = ({
     open,
     onClose,
-    boardId
+    boardId,
+    assignedMember
 }) => {
     const [totalWPUsers, setTotalWPUsers] = useState([]);
     const [filteredMembers, setFilteredMembers] = useState([]);
@@ -114,7 +115,7 @@ const MembersDrawer = ({
                     </InputGroup>
                 </Flex>
 
-                {totalWPUsers.map((member) => (
+                {    assignedMember?.map((member) => (
                     <Flex
                         key={member.id}
                         align="center"
