@@ -1,4 +1,5 @@
 import { current_user_id } from "@ZUtils/helper";
+import { __ } from '@wordpress/i18n';
 
 export const getBoardsInitialValue = (id = null, data = null) => {
     if (id && data) {
