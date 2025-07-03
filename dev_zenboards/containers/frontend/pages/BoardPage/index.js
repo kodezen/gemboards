@@ -19,12 +19,12 @@ import { Formik } from 'formik';
 import {
     activeOptions,
     ascendingOptions,
-    BoardsEmptyState,
     getBoardsInitialValue,
     initialColumnData,
 } from './helper';
 import { createColumn } from '@ZRedux/slices/BoardSlice/columns/columns';
 import Dropdown from '@ZComponents/Dropdown';
+import EmptyState from '@ZComponents/EmptyState';
 
 const BoardPage = () => {
     const boards = useSelector((state) => state.boards);
@@ -35,7 +35,6 @@ const BoardPage = () => {
     const [isOpenCardId, setIsOpenCardId] = useState(null);
     const [searchTerm, setSearchTerm] = useState('');
     const [filteredBoards, setFilteredBoards] = useState([]);
-
     const dispatch = useDispatch();
     const navigate = useNavigate();
 
@@ -222,7 +221,10 @@ const BoardPage = () => {
                         ) : (
                             <>
                                 {searchTerm && filteredBoards.length === 0 ? (
-                                    <BoardsEmptyState/>
+                                    <EmptyState
+                                    label={__('No boards found', 'zenboards')}
+                                    message= {__('Try adjusting your search or create a new board', 'zenboards')}
+                                    />
                                 ) : (
                                     <Grid
                                         templateColumns={templateColumns}
