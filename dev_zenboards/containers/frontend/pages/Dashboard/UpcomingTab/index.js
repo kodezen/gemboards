@@ -1,6 +1,6 @@
 import React from 'react';
 import { Box } from '@chakra-ui/react';
-import TaskCard from '@ZComponents/TaskCard';
+import TaskCard from '@ZComponents/Card/TaskCard';
 
 const task_schema = [
     {
