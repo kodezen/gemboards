@@ -65,58 +65,80 @@ const MoveCardDropdown = ({
                 </Button>
             </Flex>
 
-            {/* <Dropdown
-                name='move_task.board_id'
-                width='100%'
-                placeholder={__("Select a board", "zenboards")}
-                _defaultValue={String(currentBoard?.board_id)}
-                isMulti={false}
-                label={__("Board", "zenboards")}
-                options={boardsOptions}
-            /> */}
-
             <Select
+                name='move_task.board_id'
                 options={boardsOptions}
-                placeholder={__('Priority', 'zencommunity')}
+                placeholder={__('Select a board', 'zenboards')}
                 className="zenboards-select"
                 classNamePrefix="zenboards-select"
-                menuIsOpen={true}
                 components={{
                     Option: CustomOption,
                     SingleValue: CustomSingleValue,
                     Placeholder: PriorityPlaceholder
                 }}
-            // onChange={option => )}
+                defaultValue={{
+                    value: currentBoard?.board_id,
+                    label: currentBoard?.board_title,
+                }}
+                onChange={(e) => {
+                    setFieldValue('move_task.board_id', e?.value);
+                }}
             />
 
 
             <Flex gap="8px" width="100%">
-                <Dropdown
-                    name='move_task.column_id'
-                    width='70%'
-                    placeholder={__("Select stage", "zenboards")}
-                    _defaultValue={String(currentColumn?.id)}
-                    isMulti={false}
-                    label={__("Stage", "zenboards")}
-                    options={stageOptions}
-                    onChange={() => {
-                        if (!values?.move_task?.board_id) setFieldValue('move_task.board_id', currentBoard?.board_id);
-                    }}
-                />
-                <Dropdown
-                    name='move_task.position'
-                    width='30%'
-                    placeholder={__("Select Position", "zenboards")}
-                    _defaultValue={String(cardData?.sort_order)}
-                    isMulti={false}
-                    label={__("Position", "zenboards")}
-                    options={positionOptions}
-                    onChange={() => {
-                        if (!values?.move_task?.board_id) setFieldValue('move_task.board_id', currentBoard?.board_id);
-                        setFieldValue('move_task.card_id', cardData?.id);
-                        setFieldValue('move_task.current_column_id', currentColumn?.id);
-                    }}
-                />
+                <Flex flexDirection="column" width="70%" gap="4px">
+                    <Text fontSize="14px" fontWeight="600" color="gray.700">
+                        {__("Stage", "zenboards")}
+                    </Text>
+                    <Select
+                        name='move_task.column_id'
+                        options={stageOptions}
+                        placeholder={__('Select stage', 'zenboards')}
+                        className="zenboards-select zenboards-select--width-full"
+                        classNamePrefix="zenboards-select"
+                        components={{
+                            Option: CustomOption,
+                            SingleValue: CustomSingleValue,
+                            Placeholder: PriorityPlaceholder
+                        }}
+                        onChange={(e) => {
+                            if (!values?.move_task?.board_id) setFieldValue('move_task.board_id', currentBoard?.board_id);
+                            setFieldValue('move_task.column_id', e?.value);
+                        }}
+                        defaultValue={{
+                            value: currentColumn?.id,
+                            label: currentColumn?.title,
+                        }}
+                    />
+                </Flex>
+                <Flex flexDirection="column" width="30%" gap="4px">
+                    <Text fontSize="14px" fontWeight="600" color="gray.700">
+                        {__("Position", "zenboards")}
+                    </Text>
+                    <Select
+                        name='move_task.position'
+                        options={positionOptions}
+                        placeholder={__('Select Position', 'zenboards')}
+                        className="zenboards-select zenboards-select--width-full"
+                        classNamePrefix="zenboards-select"
+                        components={{
+                            Option: CustomOption,
+                            SingleValue: CustomSingleValue,
+                            Placeholder: PriorityPlaceholder
+                        }}
+                        onChange={(e) => {
+                            if (!values?.move_task?.board_id) setFieldValue('move_task.board_id', currentBoard?.board_id);
+                            setFieldValue('move_task.position', e?.value);
+                            setFieldValue('move_task.card_id', cardData?.id);
+                            setFieldValue('move_task.current_column_id', currentColumn?.id);
+                        }}
+                        defaultValue={{
+                            value: cardData?.sort_order,
+                            label: cardData?.sort_order,
+                        }}
+                    />
+                </Flex>
             </Flex>
 
             <Flex gap="8px" width="100%" justifyContent="flex-end">

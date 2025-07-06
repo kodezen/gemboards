@@ -23,7 +23,7 @@ export const CustomSingleValue = (props) => (
 export const PriorityPlaceholder = (props) => (
     <components.Placeholder {...props}>
         <Flex alignItems="center" gap="8px">
-            <CiFlag1 />
+            {/* <CiFlag1 /> */}
             <span>{props.children}</span>
         </Flex>
     </components.Placeholder>
