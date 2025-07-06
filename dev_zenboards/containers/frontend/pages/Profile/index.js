@@ -15,15 +15,10 @@ import Tasks from './TasksMenu';
 import { sidebarMenus } from './helper';
 import Preferences from './PreferencesMenu';
 import Activities from './ActivitiesMenu';
-import AvatarGroupList from '@ZComponents/AvatarGroup';
-import { useDispatch } from 'react-redux';
-import { getDashboardTasks } from '@ZRedux/slices/tasksSlice/tasksSlice';
 
 
 const Profile = () => {
     const [selectedMenu, setSelectedMenu] = useState('tasks');
-
-    const dispatch = useDispatch();
 
     const renderMenuSidebars = (menu) => {
         switch (menu) {
@@ -38,9 +33,6 @@ const Profile = () => {
         }
     };
 
-    useEffect(()=>{
-        dispatch(getDashboardTasks());
-    },[])
 
     return (
         <Box minHeight="100vh" mx="auto" maxWidth="1072px">

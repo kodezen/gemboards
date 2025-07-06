@@ -1,12 +1,48 @@
 import { Box, Button, Flex, Text } from '@chakra-ui/react';
 import Tab from '@ZComponents/Tab';
-import React, { useState } from 'react';
-import { tabs } from './helper';
+import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
+import { useDispatch, useSelector } from 'react-redux';
+import { getDashboardTasks } from '@ZRedux/slices/tasksSlice/tasksSlice';
+import UpcomingTab from './UpcomingTab';
+import OverDueTab from './OverDueTab';
+import CompletedTab from './CompletedTab';
+import OthersTab from './OthersTab';
 
 
 const Tasks = () => {
+  const tasks = useSelector((state) => state.tasks);
+  // console.log({tasks});
   const [tabValue, setTabValue] = useState('upcoming');
+  const dispatch = useDispatch();
+
+  useEffect(() => {
+    dispatch(getDashboardTasks());
+  }, []);
+
+  const tabs = [
+    {
+      label: __('Upcoming', 'zenboards'),
+      value: 'upcoming',
+      content: <UpcomingTab />
+    },
+    {
+      label: __("Over Due", 'zenboards'),
+      value: 'over_due',
+      content: <OverDueTab />
+    },
+    {
+      label: __('Completed', 'zenboards'),
+      value: 'completed',
+      content: <CompletedTab />
+    },
+    {
+      label: __("Others", 'zenboards'),
+      value: 'others',
+      content: <OthersTab />
+    }
+  ]
+
   return (
     <Box>
       <Flex
@@ -23,8 +59,8 @@ const Tasks = () => {
             {__("Task", 'zenboards')}
           </Text>
           <Text
-          fontSize="sm"
-          color="gray.600">
+            fontSize="sm"
+            color="gray.600">
             {__("View, manage, and organize tasks by status to stay on top of your workflow.", 'zenboards')}
           </Text>
         </Box>

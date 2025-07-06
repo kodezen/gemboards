@@ -31,7 +31,10 @@ const tasksSlice = createSlice({
     },
     extraReducers: (builder) => {
         builder
-            // add business logics
+            // tasks management
+            .addCase(getDashboardTasks.fulfilled, (state, action) => {
+                state.data = action.payload;
+            })
     }
 });
 
