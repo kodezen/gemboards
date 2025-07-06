@@ -4184,19 +4184,31 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/typography/text.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/box/box.js");
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__);
+/* harmony import */ var _ZComponents_EmptyState__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @ZComponents/EmptyState */ "./dev_zenboards/components/EmptyState/index.js");
+/* harmony import */ var _ZComponents_Card_TaskCard__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @ZComponents/Card/TaskCard */ "./dev_zenboards/components/Card/TaskCard.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__);
 
 
 
 
-const CompletedTab = () => {
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Text, {
-    color: "gray.500",
-    children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("No completed tasks", 'zenboards')
+
+
+const CompletedTab = ({
+  tasks
+}) => {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Box, {
+    p: 12,
+    textAlign: "center",
+    children: tasks?.length === 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_ZComponents_EmptyState__WEBPACK_IMPORTED_MODULE_2__["default"], {
+      label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('No Completed tasks found', 'zenboards'),
+      message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('First add task and try again', 'zenboards')
+    }) : tasks?.map(task => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_ZComponents_Card_TaskCard__WEBPACK_IMPORTED_MODULE_3__["default"], {
+      ...task
+    }, task.id))
   });
 };
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (CompletedTab);
@@ -4218,17 +4230,29 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/typography/text.js");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__);
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/box/box.js");
+/* harmony import */ var _ZComponents_Card_TaskCard__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @ZComponents/Card/TaskCard */ "./dev_zenboards/components/Card/TaskCard.js");
+/* harmony import */ var _ZComponents_EmptyState__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @ZComponents/EmptyState */ "./dev_zenboards/components/EmptyState/index.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__);
 
 
 
 
-const OthersTab = () => {
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Text, {
-    color: "gray.500",
-    children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)("No others tasks", 'zenboards')
+
+
+const OthersTab = ({
+  tasks
+}) => {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Box, {
+    p: 12,
+    textAlign: "center",
+    children: tasks?.length === 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_ZComponents_EmptyState__WEBPACK_IMPORTED_MODULE_3__["default"], {
+      label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('No others tasks found', 'zenboards'),
+      message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('First add task and try again', 'zenboards')
+    }) : tasks?.map(task => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_ZComponents_Card_TaskCard__WEBPACK_IMPORTED_MODULE_2__["default"], {
+      ...task
+    }, task.id))
   });
 };
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (OthersTab);
@@ -4246,21 +4270,33 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/typography/text.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/box/box.js");
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "react");
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__);
+/* harmony import */ var _ZComponents_Card_TaskCard__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @ZComponents/Card/TaskCard */ "./dev_zenboards/components/Card/TaskCard.js");
+/* harmony import */ var _ZComponents_EmptyState__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @ZComponents/EmptyState */ "./dev_zenboards/components/EmptyState/index.js");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_3__);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__);
 
 
 
 
-const OverDueTab = () => {
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Text, {
-    color: "gray.500",
-    children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)("No overdue tasks", 'zenboards')
+
+
+const OverDueTab = ({
+  tasks
+}) => {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Box, {
+    p: 12,
+    textAlign: "center",
+    children: tasks?.length === 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_ZComponents_EmptyState__WEBPACK_IMPORTED_MODULE_2__["default"], {
+      label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('No Over due tasks found', 'zenboards'),
+      message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('First add task and try again', 'zenboards')
+    }) : tasks?.map(task => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_ZComponents_Card_TaskCard__WEBPACK_IMPORTED_MODULE_1__["default"], {
+      ...task
+    }, task.id))
   });
 };
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (OverDueTab);
@@ -4280,11 +4316,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/box/box.js");
-/* harmony import */ var _ZComponents_Card_TaskCard__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @ZComponents/Card/TaskCard */ "./dev_zenboards/components/Card/TaskCard.js");
-/* harmony import */ var _ZComponents_EmptyState__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @ZComponents/EmptyState */ "./dev_zenboards/components/EmptyState/index.js");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__);
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/box/box.js");
+/* harmony import */ var _ZComponents_Card_TaskCard__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @ZComponents/Card/TaskCard */ "./dev_zenboards/components/Card/TaskCard.js");
+/* harmony import */ var _ZComponents_EmptyState__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @ZComponents/EmptyState */ "./dev_zenboards/components/EmptyState/index.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__);
+
 
 
 
@@ -4293,16 +4332,13 @@ __webpack_require__.r(__webpack_exports__);
 const UpcomingTab = ({
   tasks
 }) => {
-  console.log({
-    tasks
-  });
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Box, {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Box, {
     p: 12,
     textAlign: "center",
-    children: tasks?.length === 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_ZComponents_EmptyState__WEBPACK_IMPORTED_MODULE_2__["default"], {
-      label: "No tasks",
-      message: "First add task"
-    }) : tasks?.map(task => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_ZComponents_Card_TaskCard__WEBPACK_IMPORTED_MODULE_1__["default"], {
+    children: tasks?.length === 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_ZComponents_EmptyState__WEBPACK_IMPORTED_MODULE_3__["default"], {
+      label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('No Upcoming tasks found', 'zenboards'),
+      message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('First add task and try again', 'zenboards')
+    }) : tasks?.map(task => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_ZComponents_Card_TaskCard__WEBPACK_IMPORTED_MODULE_2__["default"], {
       ...task
     }, task.id))
   });
@@ -4351,9 +4387,6 @@ __webpack_require__.r(__webpack_exports__);
 
 const Tasks = () => {
   const tasks = (0,react_redux__WEBPACK_IMPORTED_MODULE_9__.useSelector)(state => state.tasks);
-  console.log({
-    tasks
-  });
   const [tabValue, setTabValue] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)('upcoming');
   const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_9__.useDispatch)();
   (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(() => {
@@ -4368,15 +4401,21 @@ const Tasks = () => {
   }, {
     label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)("Over Due", 'zenboards'),
     value: 'over_due',
-    content: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_OverDueTab__WEBPACK_IMPORTED_MODULE_5__["default"], {})
+    content: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_OverDueTab__WEBPACK_IMPORTED_MODULE_5__["default"], {
+      tasks: tasks?.data?.overdue
+    })
   }, {
     label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Completed', 'zenboards'),
     value: 'completed',
-    content: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_CompletedTab__WEBPACK_IMPORTED_MODULE_6__["default"], {})
+    content: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_CompletedTab__WEBPACK_IMPORTED_MODULE_6__["default"], {
+      tasks: tasks?.data?.completed
+    })
   }, {
     label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)("Others", 'zenboards'),
     value: 'others',
-    content: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_OthersTab__WEBPACK_IMPORTED_MODULE_7__["default"], {})
+    content: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_OthersTab__WEBPACK_IMPORTED_MODULE_7__["default"], {
+      tasks: tasks?.data?.no_due_date
+    })
   }];
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Box, {
     children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.Flex, {

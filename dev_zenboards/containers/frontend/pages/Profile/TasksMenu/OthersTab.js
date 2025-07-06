@@ -1,13 +1,33 @@
 import { __ } from '@wordpress/i18n';
 import React from 'react';
-import { Text } from '@chakra-ui/react';
+import { Box} from '@chakra-ui/react';
+import TaskCard from '@ZComponents/Card/TaskCard';
+import EmptyState from '@ZComponents/EmptyState';
 
-const OthersTab = () => {
+const OthersTab = ({tasks}) => {
     return (
-        <Text
-            color="gray.500">
-        {__("No others tasks", 'zenboards')}    
-        </Text>
+       <Box
+            p={12}
+            textAlign="center"
+        >
+            {
+                tasks?.length === 0 ? (
+                    <EmptyState
+                        label={__('No others tasks found', 'zenboards')}
+                        message={__('First add task and try again', 'zenboards')}
+                    />
+                ) : (
+                    tasks?.map((task) => (
+                        <TaskCard
+                            key={task.id}
+                            {...task}
+                        />
+                    )
+                    )
+                )
+            }
+
+        </Box>
     );
 };
 

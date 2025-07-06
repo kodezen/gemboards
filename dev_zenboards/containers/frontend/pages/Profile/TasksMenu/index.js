@@ -1,4 +1,4 @@
-import { Box, Button, Flex, Text } from '@chakra-ui/react';
+import { Box, Flex, Text } from '@chakra-ui/react';
 import Tab from '@ZComponents/Tab';
 import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
@@ -12,7 +12,6 @@ import OthersTab from './OthersTab';
 
 const Tasks = () => {
   const tasks = useSelector((state) => state.tasks);
-  console.log({tasks});
   const [tabValue, setTabValue] = useState('upcoming');
   const dispatch = useDispatch();
 
@@ -29,19 +28,19 @@ const Tasks = () => {
     {
       label: __("Over Due", 'zenboards'),
       value: 'over_due',
-      content: <OverDueTab />
+      content: <OverDueTab tasks={tasks?.data?.overdue}/>
     },
     {
       label: __('Completed', 'zenboards'),
       value: 'completed',
-      content: <CompletedTab />
+      content: <CompletedTab tasks={tasks?.data?.completed} />
     },
     {
       label: __("Others", 'zenboards'),
       value: 'others',
-      content: <OthersTab />
+      content: <OthersTab tasks={tasks?.data?.no_due_date}/>
     }
-  ]
+  ];
 
   return (
     <Box>
