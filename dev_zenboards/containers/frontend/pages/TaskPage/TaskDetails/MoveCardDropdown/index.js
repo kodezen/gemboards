@@ -4,6 +4,8 @@ import { Button, Flex, Text } from '@chakra-ui/react';
 import { CrossIcon } from '../../../../../../../assets/StaticIcons';
 import Dropdown from '@ZComponents/Dropdown';
 import { useFormikContext } from 'formik';
+import Select from 'react-select';
+import { CustomOption, CustomSingleValue, PriorityPlaceholder } from '@ZComponents/ZenSelect';
 
 const MoveCardDropdown = ({
     currentBoard = {},
@@ -63,7 +65,7 @@ const MoveCardDropdown = ({
                 </Button>
             </Flex>
 
-            <Dropdown
+            {/* <Dropdown
                 name='move_task.board_id'
                 width='100%'
                 placeholder={__("Select a board", "zenboards")}
@@ -71,7 +73,22 @@ const MoveCardDropdown = ({
                 isMulti={false}
                 label={__("Board", "zenboards")}
                 options={boardsOptions}
+            /> */}
+
+            <Select
+                options={boardsOptions}
+                placeholder={__('Priority', 'zencommunity')}
+                className="zenboards-select"
+                classNamePrefix="zenboards-select"
+                menuIsOpen={true}
+                components={{
+                    Option: CustomOption,
+                    SingleValue: CustomSingleValue,
+                    Placeholder: PriorityPlaceholder
+                }}
+            // onChange={option => )}
             />
+
 
             <Flex gap="8px" width="100%">
                 <Dropdown

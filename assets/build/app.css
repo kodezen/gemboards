@@ -818,6 +818,58 @@ body {
   --zenboards-box-shadow: 0px 0px 1px 0px rgba(20, 26, 36, 0.20), 0px 1px 2px 0px rgba(20, 26, 36, 0.10);
 }
 
+.zenboards-select--width-full {
+  width: 100%;
+}
+.zenboards-select .zenboards-select {
+  font-size: 14px;
+}
+.zenboards-select .zenboards-select__control {
+  border: 1px solid #CBD1D7;
+  background: #FFF;
+  border-radius: 5px;
+  box-shadow: none;
+}
+.zenboards-select .zenboards-select__control .zenboards-select__input-container .zenboards-select__input {
+  box-shadow: none;
+  height: 100%;
+  min-height: unset;
+}
+.zenboards-select .zenboards-select__menu {
+  background: #fff;
+  width: 100%;
+}
+.zenboards-select .zenboards-select__option {
+  color: #141A24;
+  white-space: nowrap;
+  width: 100%;
+}
+.zenboards-select .zenboards-select__option:hover, .zenboards-select .zenboards-select__option:active {
+  background: var(--zenboards-primary-color) !important;
+  -webkit-tap-highlight-color: none !important;
+}
+.zenboards-select .zenboards-select__option--is-focused {
+  background: var(--zenboards-primary-color) !important;
+  color: #fff !important;
+  width: 100%;
+}
+.zenboards-select .zenboards-select__option--is-selected {
+  background: var(--zenboards-primary-color) !important;
+  color: #fff !important;
+}
+.zenboards-select .zenboards-select__multi-value {
+  background: var(--zenboards-primary-color) !important;
+}
+.zenboards-select .zenboards-select__multi-value__label {
+  color: #fff !important;
+}
+.zenboards-select .zenboards-select__multi-value__remove {
+  color: #E2483D;
+}
+.zenboards-select .zenboards-select__single-value {
+  color: #141A24;
+}
+
 .zenboards-notification {
   display: flex;
   align-items: center;
