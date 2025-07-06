@@ -10,7 +10,7 @@ const TaskCard = ({
 }) => {
     return (
         <Box
-            className="task-card"
+            className="zenbaords-task-card "
             mb="16px"
             p="12px"
             bg="white"

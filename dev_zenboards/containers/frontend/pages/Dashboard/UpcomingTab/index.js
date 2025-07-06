@@ -40,7 +40,7 @@ const task_schema = [
 const UpcomingTab = () => {
     return (
         <Box
-        className="task-card-list"
+        className="zenboards-task-card-list"
         width="100%"
         borderWidth="1px"
         borderRadius="4px">
