@@ -12,11 +12,11 @@ export const sidebarMenus = [
         value: "tasks",
         icon: TasksIcon,
     },
-    {
-        label: __( "Activities", 'zenboards' ),
-        value: "activities",
-        icon: TasksIcon,
-    },
+    // {
+    //     label: __( "Activities", 'zenboards' ),
+    //     value: "activities",
+    //     icon: TasksIcon,
+    // },
     // {
     //     label: __( "Preferences", 'zenboards' ),
     //     value: "preferences",

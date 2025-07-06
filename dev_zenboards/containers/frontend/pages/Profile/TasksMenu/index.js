@@ -12,7 +12,7 @@ import OthersTab from './OthersTab';
 
 const Tasks = () => {
   const tasks = useSelector((state) => state.tasks);
-  // console.log({tasks});
+  console.log({tasks});
   const [tabValue, setTabValue] = useState('upcoming');
   const dispatch = useDispatch();
 
@@ -24,7 +24,7 @@ const Tasks = () => {
     {
       label: __('Upcoming', 'zenboards'),
       value: 'upcoming',
-      content: <UpcomingTab />
+      content: <UpcomingTab tasks={tasks?.data?.upcoming} />
     },
     {
       label: __("Over Due", 'zenboards'),
