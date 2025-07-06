@@ -181,15 +181,14 @@ class Card extends AbstractAjaxHandler
             wp_send_json_error(['message' => 'Invalid card data.']);
         }
 
-        $cardTable = new DB(Helper::BOARD_CARD_TABLE_NAME);
-
         try {
             foreach ($cards as $card) {
                 if (!isset($card['card_id'], $card['sort_order'])) {
                     continue;
                 }
 
-                $cardTable->where('id', (int) $card['card_id'])
+                (new DB(Helper::BOARD_CARD_TABLE_NAME))
+                    ->where('id', (int) $card['card_id'])
                     ->update(['sort_order' => (int) $card['sort_order']]);
             }
 
