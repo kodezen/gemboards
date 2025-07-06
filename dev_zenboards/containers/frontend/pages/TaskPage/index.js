@@ -218,10 +218,9 @@ const TaskPage = () => {
 
       console.log(values.move_task);
 
-      
       const currentColumn = columns.find(column => column.id === parseInt(values.move_task.current_column_id));
       const moveableCard = currentColumn.cards.find(card => card.id === parseInt(values.move_task.card_id));
-      
+
       const isCurrentBoard = parseInt(values.move_task.board_id) === parseInt(urlBoardId);
       const isCurrentColumn = parseInt(currentColumn.id) === parseInt(values.move_task.current_column_id);
 
@@ -229,34 +228,47 @@ const TaskPage = () => {
 
         const targetPosition = parseInt(values.move_task.position);
 
-        // Step 1: Remove the moveable card from the list
+        // Step 1: Remove the card from its current position
         let otherCards = currentColumn.cards.filter(card => card.id !== moveableCard.id);
 
         // Step 2: Insert the moveable card at the target index (position - 1)
         otherCards.splice(targetPosition - 1, 0, moveableCard);
 
-        // Step 3: Assign new sort_order values
+        // Step 3: recalculate sort_order
         const cards = otherCards.map((card, index) => ({
           card_id: card.id,
           sort_order: index + 1
         }));
 
-        // dispatch(moveCard({
-        //   column_id: parseInt(currentColumn.id),
-        //   card_id: moveableCard.id,
-        //   board_id: parseInt(urlBoardId)
-        // })).then(() => 
-          
-          dispatch(sortCardOrder({
+        // Sync with backend and update state
+        dispatch(sortCardOrder({
           column_id: parseInt(currentColumn.id),
           cards,
           board_id: parseInt(urlBoardId)
-        // }))).finally(() => {
-        })).finally(() => {
+        })).then(({ meta: { arg } }) => {
+          const newColumn = columns.find(column => column.id === parseInt(arg.column_id));
+
+          const newCard = newColumn.cards.map(card => {
+            const matchedCard = arg.cards.find(cardArg => cardArg.card_id === card.id);
+            return card.id === matchedCard.card_id ? { ...card, sort_order: matchedCard.sort_order } : card;
+          });
+          const sortedCards = newCard.sort((a, b) => a.sort_order - b.sort_order);
+
+          const newColumns = columns.map(column =>
+            column.id === parseInt(arg.column_id)
+              ? { ...column, cards: sortedCards }
+              : column
+          );
+
+          setColumns(newColumns);
+        }).finally(() => {
           resetForm();
           setSubmitting(false);
         });
+        return;
       }
+
+      
       return;
     }
 
@@ -271,7 +283,6 @@ const TaskPage = () => {
         }
       }
 
-      //@todo: update the payload
       const updatedTask = {
         card_data: {
           board_id: taskFromValues.board_id,

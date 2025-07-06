@@ -149,13 +149,13 @@ const SortableColumn = ({
       </Box>
       {column?.cards &&
         <SortableContext
-          key={`${column?.id}-${column?.cards?.length ?? 0}`} // key changes when cards are added
+          key={`${column?.sort_order}-${column?.cards?.length ?? 0}`} // key changes when cards are added
           items={column?.cards?.map(card => `card-${card?.id}`)}
           strategy={verticalListSortingStrategy}
         >
           {column?.cards?.length > 0 && column?.cards?.map((card, cardIndex) => (
             <SortableCard
-              key={card?.id}
+              key={card?.sort_order}
               card={card}
               columnId={column?.id}
               columnIndex={columnIndex}

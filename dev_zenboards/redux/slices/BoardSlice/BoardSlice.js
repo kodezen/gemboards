@@ -3,7 +3,7 @@ import { API, getColumnData, getInitialCardData, makeRequest, namespace, rest_ur
 import { showNotification } from "../notificationSlice/notificationSlice";
 import { __ } from "@wordpress/i18n";
 import { createColumn, deleteColumn, updateColumn } from "./columns/columns";
-import { archiveCard, createCard, deleteCard, sortCardOrder, updateCard } from "./cards/cards";
+import { archiveCard, createCard, deleteCard, updateCard } from "./cards/cards";
 import { addMemberToBoard, getMemberListOfBoard, removeMemberFromBoard } from "./boardMember/boardMember";
 import { addMemberToCard, removeMemberFromCard } from "./cardMember/cardMember";
 
@@ -422,30 +422,6 @@ const boardSlice = createSlice({
                 if (!card) return;
 
                 card.assignee = card.assignee.filter(assignee => assignee.id !== res.user_id);
-            })
-
-            /**
-             * Sort card into between columns, position and boards 
-             */
-            .addCase(sortCardOrder.fulfilled, (state, action) => {
-                const { res, board_id, column_id, cards } = action.payload;
-
-                const board = state.data.find(b => parseInt(b.board_id) === parseInt(board_id));
-                if (!board) return;
-
-                const column = board.columns.find(c => parseInt(c.id) === parseInt(column_id));
-                if (!column) return;
-
-                column.cards = column.cards.map(card => {
-                    const matchedCard = cards.find(c => c.card_id === card.id);
-                    if (card.id === matchedCard.card_id) {
-                        return {
-                            ...card,
-                            sort_order: matchedCard.sort_order
-                        };
-                    }
-                    return card;
-                });
             })
     },
 })

@@ -5124,9 +5124,9 @@ const SortableColumn = ({
           onReorder: handleCardReorder,
           openCardId: openCardId,
           setOpenCardId: setOpenCardId
-        }, card?.id);
+        }, card?.sort_order);
       })
-    }, `${column?.id}-${(_column$cards$length = column?.cards?.length) !== null && _column$cards$length !== void 0 ? _column$cards$length : 0}`), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.Box, {
+    }, `${column?.sort_order}-${(_column$cards$length = column?.cards?.length) !== null && _column$cards$length !== void 0 ? _column$cards$length : 0}`), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.Box, {
       display: "flex",
       gap: "8px",
       alignItems: "center",
@@ -6656,33 +6656,47 @@ const TaskPage = () => {
       if (isCurrentBoard && isCurrentColumn) {
         const targetPosition = parseInt(values.move_task.position);
 
-        // Step 1: Remove the moveable card from the list
+        // Step 1: Remove the card from its current position
         let otherCards = currentColumn.cards.filter(card => card.id !== moveableCard.id);
 
         // Step 2: Insert the moveable card at the target index (position - 1)
         otherCards.splice(targetPosition - 1, 0, moveableCard);
 
-        // Step 3: Assign new sort_order values
+        // Step 3: recalculate sort_order
         const cards = otherCards.map((card, index) => ({
           card_id: card.id,
           sort_order: index + 1
         }));
 
-        // dispatch(moveCard({
-        //   column_id: parseInt(currentColumn.id),
-        //   card_id: moveableCard.id,
-        //   board_id: parseInt(urlBoardId)
-        // })).then(() => 
-
+        // Sync with backend and update state
         dispatch((0,_ZRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_8__.sortCardOrder)({
           column_id: parseInt(currentColumn.id),
           cards,
           board_id: parseInt(urlBoardId)
-          // }))).finally(() => {
-        })).finally(() => {
+        })).then(({
+          meta: {
+            arg
+          }
+        }) => {
+          const newColumn = columns.find(column => column.id === parseInt(arg.column_id));
+          const newCard = newColumn.cards.map(card => {
+            const matchedCard = arg.cards.find(cardArg => cardArg.card_id === card.id);
+            return card.id === matchedCard.card_id ? {
+              ...card,
+              sort_order: matchedCard.sort_order
+            } : card;
+          });
+          const sortedCards = newCard.sort((a, b) => a.sort_order - b.sort_order);
+          const newColumns = columns.map(column => column.id === parseInt(arg.column_id) ? {
+            ...column,
+            cards: sortedCards
+          } : column);
+          setColumns(newColumns);
+        }).finally(() => {
           resetForm();
           setSubmitting(false);
         });
+        return;
       }
       return;
     }
@@ -6696,8 +6710,6 @@ const TaskPage = () => {
           break;
         }
       }
-
-      //@todo: update the payload
       const updatedTask = {
         card_data: {
           board_id: taskFromValues.board_id,
@@ -7433,31 +7445,6 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_7__.createSlice)
       const card = column.cards.find(c => parseInt(c.id) === parseInt(card_id));
       if (!card) return;
       card.assignee = card.assignee.filter(assignee => assignee.id !== res.user_id);
-    })
-
-    /**
-     * Sort card into between columns, position and boards 
-     */.addCase(_cards_cards__WEBPACK_IMPORTED_MODULE_4__.sortCardOrder.fulfilled, (state, action) => {
-      const {
-        res,
-        board_id,
-        column_id,
-        cards
-      } = action.payload;
-      const board = state.data.find(b => parseInt(b.board_id) === parseInt(board_id));
-      if (!board) return;
-      const column = board.columns.find(c => parseInt(c.id) === parseInt(column_id));
-      if (!column) return;
-      column.cards = column.cards.map(card => {
-        const matchedCard = cards.find(c => c.card_id === card.id);
-        if (card.id === matchedCard.card_id) {
-          return {
-            ...card,
-            sort_order: matchedCard.sort_order
-          };
-        }
-        return card;
-      });
     });
   }
 });
