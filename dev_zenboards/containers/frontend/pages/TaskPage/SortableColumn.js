@@ -84,17 +84,19 @@ const SortableColumn = ({
           color="var(--zenboards-text-color)"
         >
           <EditablePreview />
-          <Editable.Input width="70%" outline="1px solid var(--zenboards-primary-color)" />
+          <Editable.Input width="70%" minHeight="unset" outline="1px solid var(--zenboards-primary-color)" />
           <Editable.Control>
             <Editable.CancelTrigger asChild>
-              <IconButton variant="outline" size="xs">
+              <IconButton variant="outline" padding="4px" height="unset" minWidth="unset">
                 <CrossIcon />
               </IconButton>
             </Editable.CancelTrigger>
             <Editable.SubmitTrigger asChild>
               <IconButton
                 variant="outline"
-                size="xs"
+                padding="4px"
+                height="unset" 
+                minWidth="unset"
                 onClick={() => { handleSubmit(); }}
                 onKeyDown={(e) => e.key === 'Enter' && handleSubmit()}
                 loading={isSubmitting}

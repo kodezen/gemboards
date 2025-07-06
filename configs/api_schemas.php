@@ -42,6 +42,10 @@ return [
                             'description' => __('Unique identifier for the board.', 'zenboards'),
                             'type'        => 'integer',
                         ],
+                        'sort_order' => [
+                            'description' => __('Column position in the board.', 'zenboards'),
+                            'type'        => 'integer',
+                        ],
                         'title' => [
                             'description' => __('Column title.', 'zenboards'),
                             'type'        => 'string',

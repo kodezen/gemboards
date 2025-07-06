@@ -217,10 +217,11 @@ class Boards extends WP_REST_Controller
             }
 
             $response['columns'][] = [
-                'id'       => (int) $column->id,
-                'board_id' => (int) $board_id,
-                'title'    => __($column->title, 'zenboards'),
-                'cards'    => $card_data,
+                'id'         => (int) $column->id,
+                'sort_order' => (int) $column->sort_order,
+                'board_id'   => (int) $board_id,
+                'title'      => __($column->title, 'zenboards'),
+                'cards'      => $card_data,
             ];
         }
 
