@@ -7437,21 +7437,27 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_7__.createSlice)
 
     /**
      * Sort card into between columns, position and boards 
-     */.addCase(sortCardOrder.fulfilled, (state, action) => {
+     */.addCase(_cards_cards__WEBPACK_IMPORTED_MODULE_4__.sortCardOrder.fulfilled, (state, action) => {
       const {
         res,
         board_id,
         column_id,
-        card_id
+        cards
       } = action.payload;
       const board = state.data.find(b => parseInt(b.board_id) === parseInt(board_id));
       if (!board) return;
       const column = board.columns.find(c => parseInt(c.id) === parseInt(column_id));
       if (!column) return;
-      column.cards = column.cards.map(card => card.id === card_id ? {
-        ...card,
-        position: res
-      } : card);
+      column.cards = column.cards.map(card => {
+        const matchedCard = cards.find(c => c.card_id === card.id);
+        if (card.id === matchedCard.card_id) {
+          return {
+            ...card,
+            sort_order: matchedCard.sort_order
+          };
+        }
+        return card;
+      });
     });
   }
 });
