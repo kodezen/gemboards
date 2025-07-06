@@ -423,6 +423,21 @@ const boardSlice = createSlice({
 
                 card.assignee = card.assignee.filter(assignee => assignee.id !== res.user_id);
             })
+
+            /**
+             * Sort card into between columns, position and boards 
+             */
+            .addCase(sortCardOrder.fulfilled, (state, action) => {
+                const { res, board_id, column_id, card_id } = action.payload;
+
+                const board = state.data.find(b => parseInt(b.board_id) === parseInt(board_id));
+                if (!board) return;
+
+                const column = board.columns.find(c => parseInt(c.id) === parseInt(column_id));
+                if (!column) return;
+
+                column.cards = column.cards.map(card => card.id === card_id ? { ...card, position: res } : card);
+            })
     },
 })
 

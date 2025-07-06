@@ -6651,7 +6651,9 @@ const TaskPage = () => {
       console.log(values.move_task);
       const currentColumn = columns.find(column => column.id === parseInt(values.move_task.current_column_id));
       const moveableCard = currentColumn.cards.find(card => card.id === parseInt(values.move_task.card_id));
-      if (parseInt(values.move_task.board_id) === parseInt(urlBoardId) && parseInt(currentColumn.id) === parseInt(values.move_task.current_column_id)) {
+      const isCurrentBoard = parseInt(values.move_task.board_id) === parseInt(urlBoardId);
+      const isCurrentColumn = parseInt(currentColumn.id) === parseInt(values.move_task.current_column_id);
+      if (isCurrentBoard && isCurrentColumn) {
         const targetPosition = parseInt(values.move_task.position);
 
         // Step 1: Remove the moveable card from the list
@@ -6665,15 +6667,19 @@ const TaskPage = () => {
           card_id: card.id,
           sort_order: index + 1
         }));
-        dispatch((0,_ZRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_8__.moveCard)({
-          column_id: parseInt(values.move_task.column_id),
-          card_id: moveableCard.id,
-          board_id: parseInt(urlBoardId)
-        })).then(() => dispatch((0,_ZRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_8__.sortCardOrder)({
+
+        // dispatch(moveCard({
+        //   column_id: parseInt(currentColumn.id),
+        //   card_id: moveableCard.id,
+        //   board_id: parseInt(urlBoardId)
+        // })).then(() => 
+
+        dispatch((0,_ZRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_8__.sortCardOrder)({
           column_id: parseInt(currentColumn.id),
           cards,
           board_id: parseInt(urlBoardId)
-        }))).finally(() => {
+          // }))).finally(() => {
+        })).finally(() => {
           resetForm();
           setSubmitting(false);
         });
@@ -7427,6 +7433,25 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_7__.createSlice)
       const card = column.cards.find(c => parseInt(c.id) === parseInt(card_id));
       if (!card) return;
       card.assignee = card.assignee.filter(assignee => assignee.id !== res.user_id);
+    })
+
+    /**
+     * Sort card into between columns, position and boards 
+     */.addCase(sortCardOrder.fulfilled, (state, action) => {
+      const {
+        res,
+        board_id,
+        column_id,
+        card_id
+      } = action.payload;
+      const board = state.data.find(b => parseInt(b.board_id) === parseInt(board_id));
+      if (!board) return;
+      const column = board.columns.find(c => parseInt(c.id) === parseInt(column_id));
+      if (!column) return;
+      column.cards = column.cards.map(card => card.id === card_id ? {
+        ...card,
+        position: res
+      } : card);
     });
   }
 });

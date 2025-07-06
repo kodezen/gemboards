@@ -218,10 +218,14 @@ const TaskPage = () => {
 
       console.log(values.move_task);
 
+      
       const currentColumn = columns.find(column => column.id === parseInt(values.move_task.current_column_id));
       const moveableCard = currentColumn.cards.find(card => card.id === parseInt(values.move_task.card_id));
+      
+      const isCurrentBoard = parseInt(values.move_task.board_id) === parseInt(urlBoardId);
+      const isCurrentColumn = parseInt(currentColumn.id) === parseInt(values.move_task.current_column_id);
 
-      if (parseInt(values.move_task.board_id) === parseInt(urlBoardId) && parseInt(currentColumn.id) === parseInt(values.move_task.current_column_id)) {
+      if (isCurrentBoard && isCurrentColumn) {
 
         const targetPosition = parseInt(values.move_task.position);
 
@@ -237,15 +241,18 @@ const TaskPage = () => {
           sort_order: index + 1
         }));
 
-        dispatch(moveCard({
-          column_id: parseInt(values.move_task.column_id),
-          card_id: moveableCard.id,
-          board_id: parseInt(urlBoardId)
-        })).then(() => dispatch(sortCardOrder({
+        // dispatch(moveCard({
+        //   column_id: parseInt(currentColumn.id),
+        //   card_id: moveableCard.id,
+        //   board_id: parseInt(urlBoardId)
+        // })).then(() => 
+          
+          dispatch(sortCardOrder({
           column_id: parseInt(currentColumn.id),
           cards,
           board_id: parseInt(urlBoardId)
-        }))).finally(() => {
+        // }))).finally(() => {
+        })).finally(() => {
           resetForm();
           setSubmitting(false);
         });
