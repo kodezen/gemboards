@@ -104,6 +104,8 @@ const MoveCardDropdown = ({
                         }}
                         onChange={(e) => {
                             if (!values?.move_task?.board_id) setFieldValue('move_task.board_id', currentBoard?.board_id);
+                            setFieldValue('move_task.current_card_id', cardData?.id);
+                            setFieldValue('move_task.current_column_id', currentColumn?.id);
                             setFieldValue('move_task.column_id', e?.value);
                         }}
                         defaultValue={{
@@ -130,7 +132,7 @@ const MoveCardDropdown = ({
                         onChange={(e) => {
                             if (!values?.move_task?.board_id) setFieldValue('move_task.board_id', currentBoard?.board_id);
                             setFieldValue('move_task.position', e?.value);
-                            setFieldValue('move_task.card_id', cardData?.id);
+                            setFieldValue('move_task.current_card_id', cardData?.id);
                             setFieldValue('move_task.current_column_id', currentColumn?.id);
                         }}
                         defaultValue={{

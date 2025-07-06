@@ -219,10 +219,83 @@ const TaskPage = () => {
       console.log(values.move_task);
 
       const currentColumn = columns.find(column => column.id === parseInt(values.move_task.current_column_id));
-      const moveableCard = currentColumn.cards.find(card => card.id === parseInt(values.move_task.card_id));
+      const destinationColumn = columns.find(column => column.id === parseInt(values.move_task.column_id));
+      const moveableCard = currentColumn.cards.find(card => card.id === parseInt(values.move_task.current_card_id));
 
       const isCurrentBoard = parseInt(values.move_task.board_id) === parseInt(urlBoardId);
       const isCurrentColumn = parseInt(currentColumn.id) === parseInt(values.move_task.current_column_id);
+
+      if (isCurrentBoard && destinationColumn) { //@todo fix logics of frontend update the sort order
+        // Dispatch card move to backend
+        dispatch(moveCard({
+          column_id: destinationColumn.id,
+          card_id: moveableCard.id,
+          board_id: parseInt(urlBoardId)
+        })).then(() => {
+          const newColumns = columns.map(column => {
+            if (column.id === destinationColumn.id) {
+              return {
+                ...column,
+                cards: [...column.cards, moveableCard]
+              };
+            } 
+            if (column.id === currentColumn.id) {
+              return {
+                ...column,
+                cards: column.cards.filter(card => card.id !== moveableCard.id)
+              }
+            }
+            return column;
+          });
+
+          const matchedColumnToSort = newColumns.find(column => column.id === destinationColumn.id);
+
+          const sortableCards = matchedColumnToSort.cards.map((card, index) => ({
+            card_id: card.id,
+            sort_order: index + 1
+          }));
+
+          // Sync with backend and update state
+          dispatch(sortCardOrder({
+            column_id: destinationColumn.id,
+            cards: sortableCards,
+            board_id: parseInt(urlBoardId)
+          })).then(({ meta: { arg } }) => {
+            const updatedColumn = newColumns.find(column => column.id === parseInt(arg.column_id));
+
+            if (updatedColumn.cards.length !== 0) {
+
+              const newCard = updatedColumn.cards.map(card => {
+                const matchedCard = arg.cards.find(cardArg => cardArg.card_id === card.id);
+                return card.id === matchedCard.card_id ? { ...card, sort_order: matchedCard.sort_order } : card;
+              });
+              const sortedCards = newCard.sort((a, b) => a.sort_order - b.sort_order);
+              
+              const newColumnsToSet = newColumns.map(column =>
+                column.id === parseInt(arg.column_id)
+                ? { ...column, cards: sortedCards }
+                : column
+              );
+
+              setColumns(newColumnsToSet);
+            } else {
+              const newCard = { ...moveableCard, sort_order: 1 };
+              const newColumnsToSet = columns.map(column =>
+                column.id === parseInt(arg.column_id)
+                  ? { ...column, cards: [newCard] }
+                  : column
+              );
+
+              setColumns(newColumnsToSet);
+            }
+          })
+        }).finally(() => {
+          resetForm();
+          setSubmitting(false);
+        });
+
+        return;
+      }
 
       if (isCurrentBoard && isCurrentColumn) {
 
@@ -268,7 +341,6 @@ const TaskPage = () => {
         return;
       }
 
-      
       return;
     }
 
