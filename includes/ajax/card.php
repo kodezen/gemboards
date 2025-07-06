@@ -35,13 +35,13 @@ class Card extends AbstractAjaxHandler
                     'column_id' => 'integer',
                 ]
             ],
-            'sort_card_order' => [
-                'callback' => [$this, 'sort_card_order'],
+            'sort_cards' => [
+                'callback' => [$this, 'sort_cards'],
                 'capability' => 'manage_options',
+                'methods' => 'POST',
                 'fields' => [
-                    'card_id' => 'integer',
-                    'sort_order' => 'integer',
-                ]
+                    'cards' => ['type' => 'array'], // Each item: ['card_id' => int, 'sort_order' => int]
+                ],
             ],
             'get_card' => [
                 'callback' => [$this, 'get_card'],
@@ -62,7 +62,7 @@ class Card extends AbstractAjaxHandler
                 'capability' => 'manage_options',
                 'fields' => [
                     'card_id' => 'integer',
-                    'user_ids' => 'array',
+                    'user_id' => 'integer',
                 ]
             ],
             'remove_card_users' => [
@@ -172,40 +172,33 @@ class Card extends AbstractAjaxHandler
             ]);
         }
     }
-
-    public function sort_card_order($request)
+    
+    public function sort_cards($request)
     {
-        $card_id = $request['card_id'] ?? 0;
-        $sort_order = $request['sort_order'] ?? 0;
+        $cards = $request['cards'] ?? [];
 
-        if (empty($card_id) || empty($sort_order)) {
-            wp_send_json_error([
-                'message' => 'Card ID and Sort Order are required.'
-            ]);
+        if (empty($cards) || !is_array($cards)) {
+            wp_send_json_error(['message' => 'Invalid card data.']);
         }
 
-        $card = new DB(Helper::BOARD_CARD_TABLE_NAME);
+        $cardTable = new DB(Helper::BOARD_CARD_TABLE_NAME);
 
         try {
-            $updated = $card->where('id', $card_id)
-                ->update(['sort_order' => $sort_order]);
+            foreach ($cards as $card) {
+                if (!isset($card['card_id'], $card['sort_order'])) {
+                    continue;
+                }
+
+                $cardTable->where('id', (int) $card['card_id'])
+                    ->update(['sort_order' => (int) $card['sort_order']]);
+            }
         } catch (\Exception $e) {
             wp_send_json_error([
-                'message' => 'Failed to sort card order: ' . $e->getMessage()
-            ]);
-            return;
-        }
-        if ($updated) {
-            wp_send_json_success(
-                $card->findOrFail($card_id)
-                    ->withSchema(CardSchema::class)
-                    ->toArray() ?? []
-            );
-        } else {
-            wp_send_json_error([
-                'message' => 'Failed to sort card order.'
+                'message' => 'Failed to sort cards: ' . $e->getMessage()
             ]);
         }
+
+        wp_send_json_success(['message' => 'Cards sorted successfully.']);
     }
 
     public function get_card($request)
@@ -262,10 +255,11 @@ class Card extends AbstractAjaxHandler
     public function assign_card_users($request)
     {
         $card_id = (int) $request['card_id'] ?? 0;
-        $user_ids = json_decode($request['user_ids']) ?? [];
+        // $user_ids = json_decode($request['user_ids']) ?? [];
+        $user_id = (int) $request['user_id'] ?? 0;
 
-        if (empty($card_id) || !is_array($user_ids)) {
-            wp_send_json_error(['message' => 'Card ID and user_ids array are required.']);
+        if (empty($card_id) || empty($user_id)) {
+            wp_send_json_error(['message' => 'Card ID and user_id integer are required.']);
         }
 
         $assignees = new DB(Helper::BOARD_CARD_ASSIGNEES_TABLE_NAME);
@@ -273,27 +267,19 @@ class Card extends AbstractAjaxHandler
         try {
             // $assignees->where('card_id', $card_id)->delete();
 
-            foreach ($user_ids as $user_id) {
-                $assignees->insert([
-                    'card_id' => $card_id,
-                    'user_id' => $user_id,
-                ]);
-            }
+            $assignees->insert([
+                'card_id' => $card_id,
+                'user_id' => $user_id,
+            ]);
 
-            $assigned_users = array_map(function ($user_id) {
-                $user = get_userdata($user_id);
-                if (!$user) return null;
+            $user = get_userdata($user_id);
+            $assigned_user = [
+                'id'     => $user->ID,
+                'name'   => $user->display_name,
+                'avatar' => get_avatar_url($user->ID),
+            ];
 
-                return [
-                    'id'     => $user->ID,
-                    'name'   => $user->display_name,
-                    'avatar' => get_avatar_url($user->ID),
-                ];
-            }, $user_ids);
-
-            $assigned_users = array_filter($assigned_users);
-
-            wp_send_json_success(array_values($assigned_users));
+            wp_send_json_success($assigned_user);
         } catch (\Exception $e) {
             wp_send_json_error(['message' => 'Failed to assign users: ' . $e->getMessage()]);
         }

@@ -1,11 +1,27 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import { API, getColumnData, getInitialCardData, makeRequest, namespace } from "@ZUtils/helper";
+import { API, getColumnData, getInitialCardData, makeRequest, namespace, rest_url } from "@ZUtils/helper";
 import { showNotification } from "../notificationSlice/notificationSlice";
 import { __ } from "@wordpress/i18n";
 import { createColumn, deleteColumn, updateColumn } from "./columns/columns";
 import { archiveCard, createCard, deleteCard, updateCard } from "./cards/cards";
 import { addMemberToBoard, getMemberListOfBoard, removeMemberFromBoard } from "./boardMember/boardMember";
 import { addMemberToCard, removeMemberFromCard } from "./cardMember/cardMember";
+
+export const getAllWpUsers = createAsyncThunk('zenBoards/getAllWpUsers', async (_, thunkAPI) => {
+    try {
+        const response = await API.get(`${rest_url}wp/v2/users`);
+        return response.data;
+    } catch (error) {
+        thunkAPI.dispatch(
+            showNotification({
+                message: error,
+                isShow: true,
+                type: 'error',
+            })
+        );
+        return thunkAPI.rejectWithValue(error.message);
+    }
+})
 
 export const getAllBoards = createAsyncThunk('zenBoards/getAllBoards', async (_, thunkAPI) => {
     try {
@@ -305,56 +321,42 @@ const boardSlice = createSlice({
             .addCase(deleteCard.fulfilled, (state, action) => {
                 const { res, cardId, columnId, boardId } = action.payload;
 
-                const board = state.data.find(b => b.board_id === boardId);
+                const board = state.data.find(b => parseInt(b.board_id) === parseInt(boardId));
                 if (!board) return;
 
-                board.columns = board.columns.map((column) => {
-                    if (parseInt(column.id) === parseInt(columnId)) {
-                        return {
-                            ...column,
-                            cards: column.cards.filter(c => c.id !== cardId),
-                        };
-                    }
-                    return column;
-                });
+                const column = board.columns.find(c => parseInt(c.id) === parseInt(columnId));
+                if (!column) return;
+
+                column.cards = column.cards.filter(card => card.id !== cardId);
             })
+
             .addCase(archiveCard.fulfilled, (state, action) => {
                 const { res, cardId, columnId, boardId } = action.payload;
 
-                const board = state.data.find(b => b.board_id === boardId);
+                const board = state.data.find(b => parseInt(b.board_id) === parseInt(boardId));
                 if (!board) return;
 
-                board.columns = board.columns.map((column) => {
-                    if (parseInt(column.id) === parseInt(columnId)) {
-                        return {
-                            ...column,
-                            cards: column.cards.filter(c => c.id !== cardId),
-                        };
-                    }
-                    return column;
-                });
+                const column = board.columns.find(c => parseInt(c.id) === parseInt(columnId));
+                if (!column) return;
+
+                column.cards = column.cards.filter(card => card.id !== cardId);
             })
+
             .addCase(updateCard.fulfilled, (state, action) => {
                 const { data, cardData } = action.payload;
 
-                const board = state.data.find(b => b.board_id === cardData.card_data.board_id);
+                const board = state.data.find(b => parseInt(b.board_id) === parseInt(cardData.card_data.board_id));
                 if (!board) return;
 
-                board.columns = board.columns.map((column) => {
-                    if (parseInt(column.id) === parseInt(cardData.card_data.column_id)) {
-                        return {
-                            ...column,
-                            cards: column.cards.map(item => {
-                                if (item.task_id === data.task_id) {
-                                    return { ...item, ...data };
-                                }
-                                return item;
-                            }),
-                        };
-                    }
-                    return column;
-                });
+                const column = board.columns.find(c => parseInt(c.id) === parseInt(cardData.card_data.column_id));
+                if (!column) return;
+
+                const card = column.cards.find(c => c.task_id === data.task_id);
+                if (!card) return;
+
+                Object.assign(card, data); // shallow merge of updated fields
             })
+
 
             /**
              * Board Member management
@@ -362,35 +364,19 @@ const boardSlice = createSlice({
             .addCase(addMemberToBoard.fulfilled, (state, action) => {
                 const { res, board_id } = action.payload;
 
-                const board = state.data.find(b => b.board_id === board_id);
+                const board = state.data.find(b => parseInt(b.board_id) === parseInt(board_id));
                 if (!board) return;
 
-                state.data = state.data.map((item) => {
-                    if (parseInt(item.board_id) === parseInt(board_id)) {
-                        return {
-                            ...item,
-                            board_assignee: [...(item?.board_assignee ?? []), res],
-                        };
-                    }
-                    return item;
-                });
+                board.board_assignee = [res, ...(board.board_assignee ?? [])];
             })
 
             .addCase(removeMemberFromBoard.fulfilled, (state, action) => {
                 const { res, board_id } = action.payload;
 
-                const board = state.data.find(b => b.board_id === board_id);
+                const board = state.data.find(b => parseInt(b.board_id) === parseInt(board_id));
                 if (!board) return;
 
-                state.data = state.data.map((item) => {
-                    if (parseInt(item.board_id) === parseInt(board_id)) {
-                        return {
-                            ...item,
-                            board_assignee: item.board_assignee.filter(item => item.id !== res.user_id),
-                        };
-                    }
-                    return item;
-                });
+                board.board_assignee = board.board_assignee.filter(item => item.id !== res.user_id);
             })
 
             .addCase(getMemberListOfBoard.fulfilled, (state, action) => {
@@ -399,81 +385,45 @@ const boardSlice = createSlice({
                 const board = state.data.find(b => parseInt(b.board_id) === parseInt(board_id));
                 if (!board) return;
 
-                state.data = state.data.map((item) => {
-                    if (parseInt(item.board_id) === parseInt(board_id)) {
-                        return {
-                            ...item,
-                            board_assignee: [...(item?.board_assignee ?? []), ...res],
-                        };
-                    }
-                    return item;
-                });
+                board.board_assignee = [...(board.board_assignee ?? []), ...res];
             })
 
             /**
              * add Card Member management
-             * @flexible full immutability
              */
             .addCase(addMemberToCard.fulfilled, (state, action) => {
                 const { res, board_id, column_id, card_id } = action.payload;
 
-                state.data = state.data.map(board => {
-                    if (parseInt(board.board_id) !== parseInt(board_id)) return board;
+                const board = state.data.find(b => parseInt(b.board_id) === parseInt(board_id));
+                if (!board) return;
 
-                    return {
-                        ...board,
-                        columns: board.columns.map(column => {
-                            if (parseInt(column.id) !== parseInt(column_id)) return column;
+                const column = board.columns.find(c => parseInt(c.id) === parseInt(column_id));
+                if (!column) return;
 
-                            return {
-                                ...column,
-                                cards: column.cards.map(card => {
-                                    if (parseInt(card.id) !== parseInt(card_id)) return card;
+                const card = column.cards.find(c => parseInt(c.id) === parseInt(card_id));
+                if (!card) return;
 
-                                    return {
-                                        ...card,
-                                        assignee: [...(card?.assignee ?? []), ...res],
-                                    };
-                                }),
-                            };
-                        }),
-                    };
-                });
+                card.assignee = [...(card?.assignee ?? []), res];
             })
 
             /**
               * remove Card Member management
-              * @flexible full immutability
               */
             .addCase(removeMemberFromCard.fulfilled, (state, action) => {
                 const { res, board_id, column_id, card_id } = action.payload;
 
-                state.data = state.data.map(board => {
-                    if (parseInt(board.board_id) !== parseInt(board_id)) return board;
+                const board = state.data.find(b => parseInt(b.board_id) === parseInt(board_id));
+                if (!board) return;
 
-                    return {
-                        ...board,
-                        columns: board.columns.map(column => {
-                            if (parseInt(column.id) !== parseInt(column_id)) return column;
+                const column = board.columns.find(c => parseInt(c.id) === parseInt(column_id));
+                if (!column) return;
 
-                            return {
-                                ...column,
-                                cards: column.cards.map(card => {
-                                    if (parseInt(card.id) !== parseInt(card_id)) return card;
+                const card = column.cards.find(c => parseInt(c.id) === parseInt(card_id));
+                if (!card) return;
 
-                                    return {
-                                        ...card,
-                                        assignee: card.assignee.filter(assignee => assignee.id !== res.user_id),
-                                    };
-                                }),
-                            };
-                        }),
-                    };
-                });
-            });
-
+                card.assignee = card.assignee.filter(assignee => assignee.id !== res.user_id);
+            })
     },
 })
-
 
 export default boardSlice.reducer;

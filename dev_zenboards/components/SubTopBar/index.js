@@ -4,11 +4,12 @@ import { Text, Flex, Box } from '@chakra-ui/react';
 
 const SubTopBar = ({ heading, children }) => {
     return (
-        <Box
+        <Flex
             w="100%"
             bg="white"
             p="4"
             flexDirection="column"
+            borderBottomWidth="1px"
         >
             <Box align="center" gap="2.5">
                 <Text
@@ -24,7 +25,7 @@ const SubTopBar = ({ heading, children }) => {
             <Flex align="center" gap="4">
                 {children}
             </Flex>
-        </Box>
+        </Flex>
     );
 };
 

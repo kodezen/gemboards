@@ -34,7 +34,7 @@ export const removeMemberFromBoard = createAsyncThunk('zenBoards/removeMemberFro
     try {
         return makeRequest('remove_member', memberData)
             .then((res) => {
-                if (res?.success) {
+                if (res?.status === 200) {
                     thunkAPI.dispatch(
                         showNotification({
                             message: __('Member removed to board successfully', 'zenboards'),

@@ -19,6 +19,8 @@ const SelectAndAddMembers = ({
         return assignees.some(assignee => assignee.id === memberId);
     };
 
+    const isHaveAssigned = members.some(member => assignees.some(assignee => assignee.id === member.id));
+
 
     const renderSwitch = () => {
         switch (suffix) {
@@ -28,10 +30,21 @@ const SelectAndAddMembers = ({
                 return '42px';
             case 'task-modal':
                 return '156px';
+            case 'task-modal-right':
+                return '126px';
             default:
                 return '350px';
         }
     }
+
+    const headingLabel =
+        (['task-modal', 'task-modal-right'].includes(suffix) && isHaveAssigned)
+            ? __("Card Members", "zenboards")
+            : (['task-modal', 'task-modal-right'].includes(suffix))
+                ? __("Board Members", "zenboards")
+                : (suffix === 'column-card' && isHaveAssigned)
+                    ? __("Card Members", "zenboards")
+                    : __("Select Users", "zenboards");
 
     return (
         <Flex
@@ -43,7 +56,8 @@ const SelectAndAddMembers = ({
             borderWidth="1px"
             position="absolute"
             top={renderSwitch()}
-            left={suffix === 'column-card' ? '-9px' : 'unset'}
+            left={suffix === 'column-card' ? '-9px' : ''}
+            right={suffix === 'task-modal-right' ? '70px' : ''}
             zIndex="9999"
             bg="#FFF"
             boxShadow="0px 0px 1px 0px rgba(20, 26, 36, 0.30), 0px 2px 4px 0px rgba(20, 26, 36, 0.10)"
@@ -95,13 +109,13 @@ const SelectAndAddMembers = ({
             </Box>
 
             <Flex flexDirection="column" gap="8px">
-                <Text fontSize="14px" fontWeight="600">{__("Members", "zenboards")}</Text>
+                <Text fontSize="14px" fontWeight="600">{headingLabel}</Text>
 
                 {loading ? <Spinner /> :
                     <Flex flexDirection="column" gap="4px" maxHeight="236px" overflowY="auto" onClick={(e) => e.stopPropagation()}>
                         {members.length > 0 ? members?.map((member) => (
                             <Flex width="100%" justifyContent="space-between" alignItems="center" cursor="pointer" _hover={{ bg: "gray.100" }} padding="4px" borderRadius="4px">
-                                <Flex gap="8px"onClick={() => addAction(member)} alignItems="center" width="100%">
+                                <Flex gap="8px" onClick={() => addAction(member)} alignItems="center" width="100%">
                                     <AvatarRoot size="xs" key={member.id}>
                                         <AvatarFallback name={member.name} />
                                         <AvatarImage src={member.avatar} />

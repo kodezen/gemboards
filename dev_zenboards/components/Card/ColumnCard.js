@@ -69,6 +69,7 @@ const ColumnCard = ({
         borderBottom="1px solid"
         borderColor="gray.200"
         onClick={() => {
+          setOpenCardId(null);
           setIsOpenModal(true);
         }}
       >
@@ -158,7 +159,8 @@ const ColumnCard = ({
         justifyContent="space-between"
         padding="8px"
       >
-        <Box position={shouldRender ? "relative" : ''}>
+        <AvatarGroupList avatars={assignee} />
+        {/* <Box position={shouldRender ? "relative" : ''}>
           <AvatarGroupList avatars={assignee} onClick={() => setOpenCardId(prev => prev === cardId ? null : cardId)} />
 
           {shouldRender && (
@@ -174,7 +176,7 @@ const ColumnCard = ({
             />
           )}
 
-        </Box>
+        </Box> */}
 
         <Text
           fontSize="12px"

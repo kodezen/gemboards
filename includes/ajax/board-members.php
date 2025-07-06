@@ -50,11 +50,10 @@ class BoardMembers extends AbstractAjaxHandler
         $email = $request['email'];
         
         if (!$email) {
-            wp_send_json_error("Email is required", 400);
+            wp_send_json_error("Email is required");
         }
 
         $args = [
-            'role__not_in' => ['Administrator'],
             'number'       => -1,
         ];
 
@@ -70,7 +69,7 @@ class BoardMembers extends AbstractAjaxHandler
         }
 
         if (!$matched_user) {
-            wp_send_json_error("User not found", 404);
+            wp_send_json_error("User not found");
         }
 
         $user_data = [

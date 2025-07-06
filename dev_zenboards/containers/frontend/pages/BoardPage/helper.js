@@ -20,23 +20,23 @@ export const getBoardsInitialValue = (id = null, data = null) => {
 export const initialColumnData = () => {
 
     return [
-        {   
+        {
             id: `temp-${Date.now()}`,
             column_title: __('To Do', 'zenboards'),
             column_slug: 'to-do',
-            sort_order: [],
+            sort_order: 1,
         },
         {
             id: `temp-${Date.now()}`,
             column_title: __('In Progress', 'zenboards'),
             column_slug: 'in-progress',
-            sort_order: [],
+            sort_order: 2,
         },
-        {   
+        {
             id: `temp-${Date.now()}`,
             column_title: __('Done', 'zenboards'),
             column_slug: 'done',
-            sort_order: [],
+            sort_order: 3,
         },
     ]
 }
@@ -46,6 +46,6 @@ export const activeOptions = [
     { label: __("Inactive", "zenboards"), value: "inactive" },
 ];
 export const ascendingOptions = [
-    { label: __("Ascending", "zenboards"), value: "Ascending" },
-    { label: __("Deascending", "zenboards"), value: "deascending" },
+    { label: __("Ascending", "zenboards"), value: "asc" },
+    { label: __("Deascending", "zenboards"), value: "desc" },
 ];

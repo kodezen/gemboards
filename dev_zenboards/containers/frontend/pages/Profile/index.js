@@ -15,7 +15,7 @@ import Tasks from './TasksMenu';
 import { sidebarMenus } from './helper';
 import Preferences from './PreferencesMenu';
 import Activities from './ActivitiesMenu';
-
+import { is_admin } from '@ZUtils/helper';
 
 const Profile = () => {
     const [selectedMenu, setSelectedMenu] = useState('tasks');
@@ -52,12 +52,8 @@ const Profile = () => {
                             alignContent="center">
                             <HStack spacing={4}>
                                 <Avatar.Root>
-                                    <Avatar.Fallback
-                                        name="Saiful Islam"
-                                    />
-                                    <Avatar.Image
-                                        src="https://i.ibb.co/Y7XN13WQ/Screenshot-2022-08-23-at-11-25-52-PM.png"
-                                        />
+                                    <Avatar.Fallback name="Jhon Wick" />
+                                    <Avatar.Image src="https://shorturl.at/8dfzr" />
                                 </Avatar.Root>
                                 <Box>
                                     <HStack
@@ -68,33 +64,35 @@ const Profile = () => {
                                             fontSize="md"
                                             color="gray.800"
                                         >
-                                            {__("Saiful Islam", 'zenboards')}
+                                            {__("Jhon Wick", 'zenboards')}
                                         </Text>
-                                        <Badge
-                                            bg="#DFD8FD"
-                                            fontSize="xs"
-                                            px={2}
-                                            py={0.5}
-                                            borderRadius="sm">
-                                            {__("Admin", 'zenboards')}
-                                        </Badge>
+                                        {is_admin && (
+                                            <Badge
+                                                bg="#DFD8FD"
+                                                fontSize="xs"
+                                                px={2}
+                                                py={0.5}
+                                                borderRadius="sm">
+                                                {__("Admin", 'zenboards')}
+                                            </Badge>
+                                        )}
                                     </HStack>
                                     <Text
                                         fontSize="sm"
                                         color="gray.600"
                                     >
-                                        {__("isaiful.islam508@gmail.com", 'zenboards')}
+                                        {__("jhon.wick@example.com", 'zenboards')}
                                     </Text>
                                 </Box>
 
                             </HStack>
-                            <Button
+                            {/* <Button
                                 variant="outline"
                                 size="sm"
                                 fontSize="xs"
                             >
-                                {__(" View WordPress Profile ", 'zenboards')}
-                            </Button>
+                                {__("View WordPress Profile ", 'zenboards')}
+                            </Button> */}
                         </Flex>
                     </Box>
                 </Box>

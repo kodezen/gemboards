@@ -9,13 +9,15 @@ use ZenBoards\Ajax\CardMembers;
 use ZenBoards\Ajax\Columns;
 use ZenBoards\Ajax\Tasks;
 
-if( ! defined( 'ABSPATH' ) ) {
+if (!defined('ABSPATH')) {
     exit; // Exit if accessed directly.
 }
 
-class Ajax {
+class Ajax
+{
 
-    public static function init(): void {
+    public static function init(): void
+    {
         $self = new self();
         $self->dispatch_hooks();
     }
