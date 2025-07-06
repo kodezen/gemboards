@@ -1,7 +1,7 @@
 import React from 'react';
 import { Box } from '@chakra-ui/react';
 import TaskCard from '@ZComponents/Card/TaskCard';
-
+import './styles.scss';
 const task_schema = [
     {
         id: 1,
@@ -39,7 +39,11 @@ const task_schema = [
 
 const UpcomingTab = () => {
     return (
-        <Box width="100%" p="16px">
+        <Box
+        className="task-card-list"
+        width="100%"
+        borderWidth="1px"
+        borderRadius="4px">
             {task_schema.map((task) => (
                 <TaskCard key={task.id} {...task} />
             ))}

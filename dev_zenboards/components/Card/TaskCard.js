@@ -10,8 +10,7 @@ const TaskCard = ({
 }) => {
     return (
         <Box
-            borderWidth="1px"
-            borderRadius="4px"
+            className="task-card"
             mb="16px"
             p="12px"
             bg="white"
