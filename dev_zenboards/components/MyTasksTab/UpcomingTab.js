@@ -7,8 +7,10 @@ import EmptyState from '@ZComponents/EmptyState';
 const UpcomingTab = ({ tasks }) => {
     return (
         <Box
-            p={12}
-            textAlign="center"
+            className="zenboards-task-card-list"
+            width="100%"
+            borderWidth="1px"
+            borderRadius="4px"
         >
             {
                 tasks?.length === 0 ? (
@@ -26,9 +28,7 @@ const UpcomingTab = ({ tasks }) => {
                     )
                 )
             }
-
         </Box>
     );
 };
-
 export default UpcomingTab;

@@ -1,14 +1,16 @@
 import React from 'react';
-import { Box} from '@chakra-ui/react';
+import { Box } from '@chakra-ui/react';
 import { __ } from '@wordpress/i18n';
 import EmptyState from '@ZComponents/EmptyState';
 import TaskCard from '@ZComponents/Card/TaskCard';
 
-const CompletedTab = ({tasks}) => {
+const CompletedTab = ({ tasks }) => {
     return (
-       <Box
-            p={12}
-            textAlign="center"
+        <Box
+            className="zenboards-task-card-list"
+            width="100%"
+            borderWidth="1px"
+            borderRadius="4px"
         >
             {
                 tasks?.length === 0 ? (
@@ -26,9 +28,7 @@ const CompletedTab = ({tasks}) => {
                     )
                 )
             }
-
         </Box>
     );
 };
-
 export default CompletedTab;

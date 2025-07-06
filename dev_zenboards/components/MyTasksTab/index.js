@@ -7,6 +7,7 @@ import UpcomingTab from '@ZComponents/MyTasksTab/UpcomingTab';
 import { getDashboardTasks } from '@ZRedux/slices/tasksSlice/tasksSlice';
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+import './styles.scss'
 
 const MyTasksTab = () => {
     const tasks = useSelector((state) => state.tasks);
@@ -50,5 +51,4 @@ const MyTasksTab = () => {
         </div>
     );
 };
-
 export default MyTasksTab;

@@ -3,11 +3,14 @@ import { __ } from '@wordpress/i18n';
 import TaskCard from '@ZComponents/Card/TaskCard';
 import EmptyState from '@ZComponents/EmptyState';
 import React from 'react';
-const OverDueTab = ({tasks}) => {
+
+const OverDueTab = ({ tasks }) => {
     return (
-         <Box
-            p={12}
-            textAlign="center"
+        <Box
+            className="zenboards-task-card-list"
+            width="100%"
+            borderWidth="1px"
+            borderRadius="4px"
         >
             {
                 tasks?.length === 0 ? (
@@ -25,9 +28,7 @@ const OverDueTab = ({tasks}) => {
                     )
                 )
             }
-
         </Box>
     );
 };
-
 export default OverDueTab;
