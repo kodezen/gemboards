@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import {
     Box,
@@ -11,13 +11,14 @@ import {
     Menu,
     Avatar,
 } from '@chakra-ui/react';
-import Tasks from './TasksMenu';
-import { sidebarMenus } from './helper';
-import Preferences from './PreferencesMenu';
-import Activities from './ActivitiesMenu';
+import Tasks from '../TasksMenu';
+import { sidebarMenus } from '../helper';
+import Preferences from '../PreferencesMenu';
+import Activities from '../ActivitiesMenu';
 import AvatarGroupList from '@ZComponents/AvatarGroup';
 import ZbAvatar from '@ZComponents/Avatar';
 
+import { is_admin } from '@ZUtils/helper';
 
 const Profile = () => {
     const [selectedMenu, setSelectedMenu] = useState('tasks');
@@ -34,6 +35,7 @@ const Profile = () => {
                 return <Tasks />;
         }
     };
+
 
     return (
         <Box minHeight="100vh" mx="auto" maxWidth="1072px">
@@ -65,33 +67,35 @@ const Profile = () => {
                                             fontSize="md"
                                             color="gray.800"
                                         >
-                                            {__("Saiful Islam", 'zenboards')}
+                                            {__("Jhon Wick", 'zenboards')}
                                         </Text>
-                                        <Badge
-                                            bg="#DFD8FD"
-                                            fontSize="xs"
-                                            px={2}
-                                            py={0.5}
-                                            borderRadius="sm">
-                                            {__("Admin", 'zenboards')}
-                                        </Badge>
+                                        {is_admin && (
+                                            <Badge
+                                                bg="#DFD8FD"
+                                                fontSize="xs"
+                                                px={2}
+                                                py={0.5}
+                                                borderRadius="sm">
+                                                {__("Admin", 'zenboards')}
+                                            </Badge>
+                                        )}
                                     </HStack>
                                     <Text
                                         fontSize="sm"
                                         color="gray.600"
                                     >
-                                        {__("isaiful.islam508@gmail.com", 'zenboards')}
+                                        {__("jhon.wick@example.com", 'zenboards')}
                                     </Text>
                                 </Box>
 
                             </HStack>
-                            <Button
+                            {/* <Button
                                 variant="outline"
                                 size="sm"
                                 fontSize="xs"
                             >
-                                {__(" View WordPress Profile ", 'zenboards')}
-                            </Button>
+                                {__("View WordPress Profile ", 'zenboards')}
+                            </Button> */}
                         </Flex>
                     </Box>
                 </Box>

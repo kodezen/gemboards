@@ -125,3 +125,46 @@ export const archiveCard = createAsyncThunk('zenBoards/archiveCard', ({ columnId
     return thunkAPI.rejectWithValue(error.message);
   }
 })
+
+export const moveCard = createAsyncThunk('zenBoards/moveCard', ({ column_id, card_id, board_id }, thunkAPI) => {
+  try {
+    return makeRequest('move_card', { card_id, column_id })
+      .then((res) => {
+        thunkAPI.dispatch(
+          showNotification({
+            message: __('Card moved successfully', 'zenboards'),
+            isShow: true,
+            type: 'success',
+          })
+        );
+        return { res, card_id, column_id, board_id};
+      })
+  } catch (error) {
+    thunkAPI.dispatch(
+      showNotification({
+        message: error,
+        isShow: true,
+        type: 'error',
+      })
+    );
+    return thunkAPI.rejectWithValue(error.message);
+  }
+})
+
+export const sortCardOrder = createAsyncThunk('zenBoards/sortCardOrder', ({ column_id, cards, board_id }, thunkAPI) => {
+  try {
+    return makeRequest('sort_cards', {cards})
+      .then((res) => {
+        return { res, cards, column_id, board_id};
+      })
+  } catch (error) {
+    thunkAPI.dispatch(
+      showNotification({
+        message: error,
+        isShow: true,
+        type: 'error',
+      })
+    );
+    return thunkAPI.rejectWithValue(error.message);
+  }
+})

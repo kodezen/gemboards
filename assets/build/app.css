@@ -1,13 +1,29 @@
 /*!****************************************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/components/Drawer/styles.scss ***!
   \****************************************************************************************************************************************************************************************************************************************************************************************************/
-body.zenboards-drawer-open-end {
+body.zenboards-drawer-open--end-xs {
   margin-right: 300px;
   transition: margin 0.3s ease;
 }
+body.zenboards-drawer-open--end-sm {
+  margin-right: 430px;
+  transition: margin 0.3s ease;
+}
+body.zenboards-drawer-open--end-md {
+  margin-right: 495px;
+  transition: margin 0.3s ease;
+}
 
-body.zenboards-drawer-open-start {
+body.zenboards-drawer-open--start-xs {
   margin-left: 300px;
+  transition: margin 0.3s ease;
+}
+body.zenboards-drawer-open--start-sm {
+  margin-right: 430px;
+  transition: margin 0.3s ease;
+}
+body.zenboards-drawer-open--start-md {
+  margin-right: 495px;
   transition: margin 0.3s ease;
 }
 /*!*************************************************************************************************************************************************************************************************************************************************************************************************!*\
@@ -783,6 +799,24 @@ h2.react-datepicker__current-month {
   !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/containers/frontend/pages/TaskPage/styles.scss ***!
   \*********************************************************************************************************************************************************************************************************************************************************************************************************************/
 
+/*!********************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/components/MyTasksTab/styles.scss ***!
+  \********************************************************************************************************************************************************************************************************************************************************************************************************/
+.zenboards-task-card-list .zenbaords-task-card {
+  border-bottom: 1px solid #e2e8f0;
+  padding: 16px;
+  background: white;
+  margin-bottom: 16px;
+}
+.zenboards-task-card-list .zenbaords-task-card:last-child {
+  border-bottom: none;
+}
+/*!************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/containers/frontend/pages/Profile/PreferencesMenu/styles.scss ***!
+  \************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.css-1u5nqpo:is(:checked, [data-checked], [aria-checked=true], [data-state=checked]) {
+  background-color: #388BFF;
+}
 /*!*******************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/app.scss ***!
   \*******************************************************************************************************************************************************************************************************************************************************************************/
@@ -794,6 +828,58 @@ body {
   --zenboards-primary-color: #388BFF;
   --zenboards-text-color: #161A1D;
   --zenboards-box-shadow: 0px 0px 1px 0px rgba(20, 26, 36, 0.20), 0px 1px 2px 0px rgba(20, 26, 36, 0.10);
+}
+
+.zenboards-select--width-full {
+  width: 100%;
+}
+.zenboards-select .zenboards-select {
+  font-size: 14px;
+}
+.zenboards-select .zenboards-select__control {
+  border: 1px solid #CBD1D7;
+  background: #FFF;
+  border-radius: 5px;
+  box-shadow: none;
+}
+.zenboards-select .zenboards-select__control .zenboards-select__input-container .zenboards-select__input {
+  box-shadow: none;
+  height: 100%;
+  min-height: unset;
+}
+.zenboards-select .zenboards-select__menu {
+  background: #fff;
+  width: 100%;
+}
+.zenboards-select .zenboards-select__option {
+  color: #141A24;
+  white-space: nowrap;
+  width: 100%;
+}
+.zenboards-select .zenboards-select__option:hover, .zenboards-select .zenboards-select__option:active {
+  background: var(--zenboards-primary-color) !important;
+  -webkit-tap-highlight-color: none !important;
+}
+.zenboards-select .zenboards-select__option--is-focused {
+  background: var(--zenboards-primary-color) !important;
+  color: #fff !important;
+  width: 100%;
+}
+.zenboards-select .zenboards-select__option--is-selected {
+  background: var(--zenboards-primary-color) !important;
+  color: #fff !important;
+}
+.zenboards-select .zenboards-select__multi-value {
+  background: var(--zenboards-primary-color) !important;
+}
+.zenboards-select .zenboards-select__multi-value__label {
+  color: #fff !important;
+}
+.zenboards-select .zenboards-select__multi-value__remove {
+  color: #E2483D;
+}
+.zenboards-select .zenboards-select__single-value {
+  color: #141A24;
 }
 
 .zenboards-notification {

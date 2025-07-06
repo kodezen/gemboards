@@ -2,12 +2,13 @@ import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { Box, Flex, Tag, Text } from '@chakra-ui/react';
 import { useDispatch } from 'react-redux';
-import { deleteBoard } from '@ZRedux/slices/BoardSlice/BoardSlice';
+import { deleteBoard, getAllWpUsers } from '@ZRedux/slices/BoardSlice/BoardSlice';
 import ZMenu from '@ZComponents/Menu';
 import SelectAndAddMembers from '@ZComponents/SelectAndAddMembers';
 import { getUser } from '@ZRedux/slices/userSlice/userSlice';
 import { addMemberToBoard } from '@ZRedux/slices/BoardSlice/boardMember/boardMember';
 import AvatarGroupList from '@ZComponents/AvatarGroup';
+import { API, rest_url } from '@ZUtils/helper';
 
 const BoardCard = ({
     tag = __('Kanaban', 'zenboards'),
@@ -27,7 +28,8 @@ const BoardCard = ({
     const [searchQuery, setSearchQuery] = useState(false);
     const [loading, setLoading] = useState(false);
     const [fetchedMembers, setFetchedMembers] = useState([]);
-    
+    const [totalWPUsers, setTotalWPUsers] = useState([]);
+
     const dispatch = useDispatch();
 
     const handleDelete = (ID) => {
@@ -37,15 +39,25 @@ const BoardCard = ({
     useEffect(() => {
         if (searchQuery) {
             setLoading(true);
-            dispatch(getUser({ email: searchQuery }))
-                .then(({ payload }) => {
-                    if (payload?.ID || payload?.id) {
-                        setFetchedMembers([payload]);
-                    }
-                })
-                .finally(() => setLoading(false));
+            const filteredUsers = totalWPUsers.filter((user) => user.name.toLowerCase().includes(searchQuery.toLowerCase()));
+            setFetchedMembers(filteredUsers);
+            setLoading(false);
         }
     }, [searchQuery])
+
+    useEffect(() => {
+        const loadData = () => {
+            dispatch(getAllWpUsers()).then(({ payload }) => {
+                const filteredUsers = payload.map((user) => ({
+                    id: user.id,
+                    name: user.name,
+                    avatar: user.avatar_urls['96']
+                }));
+                setTotalWPUsers(filteredUsers);
+            })
+        };
+        loadData();
+    }, []);
 
     const handleAddMember = (member) => {
         if (member?.ID || member?.id) {
@@ -147,7 +159,7 @@ const BoardCard = ({
                 borderTop="1px solid #CBD1D7"
             >
                 <span onClick={(e) => e.stopPropagation()}>
-                    <AvatarGroupList avatars={members} onClick={() => setIsOpen(id)} />
+                    <AvatarGroupList avatars={members} onClick={() => setIsOpen(id)} isAssignable={true} />
                 </span>
                 <Text fontSize="16px" fontWeight="500" color="gray.800">{memberCount} / {memberLimit}</Text>
             </Box>
@@ -157,7 +169,7 @@ const BoardCard = ({
                 suffix='board-card'
                 setSearchQuery={setSearchQuery}
                 loading={loading}
-                members={fetchedMembers}
+                members={!searchQuery ? totalWPUsers : fetchedMembers}
                 assignees={members}
                 addAction={handleAddMember}
             />}

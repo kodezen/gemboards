@@ -24,19 +24,19 @@ export const initialColumnData = () => {
             id: `temp-${Date.now()}`,
             column_title: __('To Do', 'zenboards'),
             column_slug: 'to-do',
-            sort_order: [],
+            sort_order: 1,
         },
         {
             id: `temp-${Date.now()}`,
             column_title: __('In Progress', 'zenboards'),
             column_slug: 'in-progress',
-            sort_order: [],
+            sort_order: 2,
         },
         {   
             id: `temp-${Date.now()}`,
             column_title: __('Done', 'zenboards'),
             column_slug: 'done',
-            sort_order: [],
+            sort_order: 3,
         },
     ]
 }

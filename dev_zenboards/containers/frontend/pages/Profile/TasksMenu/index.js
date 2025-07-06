@@ -1,12 +1,10 @@
-import { Box, Button, Flex, Text } from '@chakra-ui/react';
-import Tab from '@ZComponents/Tab';
-import React, { useState } from 'react';
-import { tabs } from './helper';
+import { Box, Flex, Text } from '@chakra-ui/react';
 import { __ } from '@wordpress/i18n';
+import MyTasksTab from '@ZComponents/MyTasksTab';
 
 
 const Tasks = () => {
-  const [tabValue, setTabValue] = useState('upcoming');
+
   return (
     <Box>
       <Flex
@@ -23,12 +21,12 @@ const Tasks = () => {
             {__("Task", 'zenboards')}
           </Text>
           <Text
-          fontSize="sm"
-          color="gray.600">
+            fontSize="sm"
+            color="gray.600">
             {__("View, manage, and organize tasks by status to stay on top of your workflow.", 'zenboards')}
           </Text>
         </Box>
-        <Button
+        {/* <Button
           size="sm"
           variant="outline"
           borderColor="gray.300"
@@ -38,7 +36,7 @@ const Tasks = () => {
           rightIcon={<Text fontSize="xs">▼</Text>}
         >
           {__("Design Team", 'zenboards')}
-        </Button>
+        </Button> */}
       </Flex>
       <Box
         bg="white"
@@ -49,12 +47,7 @@ const Tasks = () => {
         boxShadow="var(--zenboards-box-shadow)"
         borderRadius="6px"
         width="100%">
-        <Tab
-          defaultValue="upcoming"
-          tabValue={tabValue}
-          tabs={tabs}
-          onValueChange={(e) => setTabValue(e.value)}
-        />
+        <MyTasksTab/>
       </Box>
     </Box>
   );

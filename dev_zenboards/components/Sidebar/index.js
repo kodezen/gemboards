@@ -66,26 +66,26 @@ const ZbSidebar = ({ toggleOpen }) => {
     )
   }
 
-  const boardItems = [
-    {
-      title: "Kanban board",
-      icon: BarChart3Icon,
-      hasSubmenu: true,
-      subItems: boards.data.filter(item => item.board_type === 'kanaban').map((item) => ({ title: item.board_title, id: item.board_id })),
-    },
-    {
-      title: "Scrum board",
-      icon: CalendarIcon,
-      hasSubmenu: true,
-      subItems: boards.data.filter(item => item.board_type === 'scrum').map((item) => ({ title: item.board_title, id: item.board_id })),
-    },
-  ]
+  // const boardItems = [
+  //   {
+  //     title: "Kanban board",
+  //     icon: BarChart3Icon,
+  //     hasSubmenu: true,
+  //     subItems: boards.data.filter(item => item.board_type === 'kanaban').map((item) => ({ title: item.board_title, id: item.board_id })),
+  //   },
+  //   {
+  //     title: "Scrum board",
+  //     icon: CalendarIcon,
+  //     hasSubmenu: true,
+  //     subItems: boards.data.filter(item => item.board_type === 'scrum').map((item) => ({ title: item.board_title, id: item.board_id })),
+  //   },
+  // ]
   const activeRoutePath = `/${location.pathname.split('/')[1]}`;
+  const activeRoutePathForBoards = `/${location.pathname.split('/')[2]}`;
 
   return (
     <Box w={toggleOpen ? '64' : '14'} divideY={1} borderRight="1px" borderColor="gray.200" h="100vh" bg="white">
       {toggleOpen ? (
-
         <>
           <Box py={3}>
             <Text fontSize="12px" my={'6px'} fontWeight="medium" color="gray.500" ml='25px' letterSpacing="wider">
@@ -143,7 +143,7 @@ const ZbSidebar = ({ toggleOpen }) => {
               >{PlusIcon}</IconButton>
             </Flex>
             <Box as="ul" align="stretch" spacing={1} px={3}>
-              {boardItems.map((item) => (
+              {/* {boardItems.map((item) => (
                 <>
                   <Flex
                     as="li"
@@ -189,7 +189,32 @@ const ZbSidebar = ({ toggleOpen }) => {
                     </Box>
                   ))}
                 </>
+              ))} */}
+
+              {boards.data.map((item,) => (
+                <Box
+                  as={"li"}
+                  key={item.board_id}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setActiveBoardId(item.board_id);
+                    navigate(`/boards/${item.board_id}`);
+                  }}
+                  mt="5px"
+                  px={3}
+                  py={2}
+                  fontSize="sm"
+                  cursor="pointer"
+                  fontWeight={activeRoutePathForBoards.includes(String(item.board_id)) ? 500 : 400}
+                  bg={activeRoutePathForBoards.includes(String(item.board_id)) ? "blue.50" : "transparent"}
+                  color={activeRoutePathForBoards.includes(String(item.board_id)) ? "blue.600" : "gray.600"}
+                  borderRadius="lg"
+                  _hover={{ bg: "gray.50" }}
+                >
+                  {__(item.board_title, "zenboards")}
+                </Box>
               ))}
+
             </Box>
           </Box>
         </>

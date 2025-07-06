@@ -6,6 +6,7 @@ const AvatarGroupList = ({
     size = "xs",
     spacing = "-3",
     onClick = () => {},
+    isAssignable = false,
     ...rest
 }) => {
     
@@ -26,7 +27,7 @@ const AvatarGroupList = ({
                 <Avatar.Root variant="subtle" onClick={onClick} cursor="pointer">
                     <Avatar.Fallback>+{remainingCount}</Avatar.Fallback>
                 </Avatar.Root>
-            ) : (
+            ) : isAssignable && (
                <Avatar.Root variant="subtle" onClick={onClick} cursor="pointer">
                     <Avatar.Fallback>+</Avatar.Fallback>
                 </Avatar.Root> 
