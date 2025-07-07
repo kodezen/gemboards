@@ -222,7 +222,11 @@ const TaskPage = () => {
    */
   const onSubmit = (values, { resetForm, setSubmitting }) => {
 
-    // --- Card Move Logic ---
+    /**
+     * -----------------------------
+     * Card Move Logic
+     * -----------------------------
+     */
     if (values.move_task) { //@todo: Complete this logic with board
 
       // Find current and destination columns based on submitted IDs
@@ -236,7 +240,11 @@ const TaskPage = () => {
       const isCurrentBoard = parseInt(values.move_task.board_id) === parseInt(urlBoardId);
       const isCurrentColumn = parseInt(currentColumn.id) === parseInt(values.move_task.current_column_id);
 
-      // --- Case 1: Move card across columns (same board) ---
+      /**
+       * ______________________________________________
+       * Case 1: Move card across columns (same board)
+       * ----------------------------------------------
+       */
       if (isCurrentBoard && destinationColumn) {
         // Send move action to backend
         dispatch(moveCard({
@@ -245,7 +253,11 @@ const TaskPage = () => {
           board_id: parseInt(urlBoardId)
         })).then(() => {
 
-          // --- Locally update columns: remove card from old column, add to new ---
+          /**
+           * _______________________________________________________________
+           * Locally update columns: remove card from old column, add to new
+           * ---------------------------------------------------------------
+           */
           const newColumns = columns.map(column => {
             if (column.id === destinationColumn.id) {
               // Add card to destination column
@@ -270,7 +282,11 @@ const TaskPage = () => {
           const matchedColumnToSort = newColumns.find(column => column.id === destinationColumn.id);
           const targetPosition = parseInt(values?.move_task.position);
 
-          // --- Resort cards in destination column ---
+          /**
+           * __________________________________
+           * Resort cards in destination column
+           * ----------------------------------
+           */
           // Remove moved card if present, to avoid duplicates
           let otherCards = matchedColumnToSort.cards.filter(card => card.id !== moveableCard.id);
           // Insert card at the specified position (adjust for 0-based index)
@@ -322,7 +338,11 @@ const TaskPage = () => {
         return;
       }
 
-      // --- Case 2: Move card within the same column (change order only) ---
+      /**
+       * ____________________________________________________________
+       * CASE 2: Move card within the same column (change order only)
+       * ____________________________________________________________
+       */
       if (isCurrentBoard && isCurrentColumn) {
         const targetPosition = parseInt(values?.move_task.position);
 
@@ -363,7 +383,11 @@ const TaskPage = () => {
       return;
     }
 
-    // --- Update Existing Task/card ---
+    /**
+     * __________________________
+     * Update Existing Task/card
+     * __________________________
+     */
     if (values.task_id) {
       let taskFromValues;
       // Find the task to update by ID
@@ -396,7 +420,11 @@ const TaskPage = () => {
       return;
     }
 
-    // --- Create New Card (task) ---
+    /**
+     * __________________________
+     * Create New Card (task)
+     * __________________________
+     */
     if (values.card_title) {
       // Find the column to add card to (for sort order)
       const currentColumn = columns.find((column) => column.id === values.column_id);
@@ -422,14 +450,18 @@ const TaskPage = () => {
       return;
     }
 
-    // --- Update Existing Column ---
+    /** 
+     * __________________________
+     * Update Existing Column
+     * __________________________
+    */
     if (values.column_id) {
       const updatedColumnData = {
         id: values.column_id,
         board_id: values.board_id,
         column_title: values.column_title,
         column_slug: values.column_slug,
-        sort_order: values.sort_order 
+        sort_order: values.sort_order
       }
       // Update column via backend
       dispatch(updateColumn(updatedColumnData)).finally(() => {
@@ -439,14 +471,18 @@ const TaskPage = () => {
       return;
     }
 
-    // --- Create New Column ---
+    /**
+     * __________________________
+     * Create New Column
+     * __________________________
+     */
     if (values.column_title) {
       const newColumnData = {
         id: `temp-${Date.now()}`, // Temporary ID for frontend rendering
         board_id: values.board_id,
         column_title: values.column_title,
         column_slug: values.column_slug,
-        sort_order: columns.length + 1 
+        sort_order: columns.length + 1
       }
       // Create the new column in backend, append to UI on success
       dispatch(createColumn(newColumnData)).then(({ payload }) => {
@@ -459,7 +495,6 @@ const TaskPage = () => {
       return;
     }
   }
-
 
   return (
     <>

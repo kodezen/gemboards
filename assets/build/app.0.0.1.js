@@ -6670,7 +6670,11 @@ const TaskPage = () => {
     resetForm,
     setSubmitting
   }) => {
-    // --- Card Move Logic ---
+    /**
+     * -----------------------------
+     * Card Move Logic
+     * -----------------------------
+     */
     if (values.move_task) {
       //@todo: Complete this logic with board
 
@@ -6685,7 +6689,11 @@ const TaskPage = () => {
       const isCurrentBoard = parseInt(values.move_task.board_id) === parseInt(urlBoardId);
       const isCurrentColumn = parseInt(currentColumn.id) === parseInt(values.move_task.current_column_id);
 
-      // --- Case 1: Move card across columns (same board) ---
+      /**
+       * ______________________________________________
+       * Case 1: Move card across columns (same board)
+       * ----------------------------------------------
+       */
       if (isCurrentBoard && destinationColumn) {
         // Send move action to backend
         dispatch((0,_ZRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_8__.moveCard)({
@@ -6693,7 +6701,11 @@ const TaskPage = () => {
           card_id: moveableCard.id,
           board_id: parseInt(urlBoardId)
         })).then(() => {
-          // --- Locally update columns: remove card from old column, add to new ---
+          /**
+           * _______________________________________________________________
+           * Locally update columns: remove card from old column, add to new
+           * ---------------------------------------------------------------
+           */
           const newColumns = columns.map(column => {
             if (column.id === destinationColumn.id) {
               // Add card to destination column
@@ -6717,7 +6729,11 @@ const TaskPage = () => {
           const matchedColumnToSort = newColumns.find(column => column.id === destinationColumn.id);
           const targetPosition = parseInt(values?.move_task.position);
 
-          // --- Resort cards in destination column ---
+          /**
+           * __________________________________
+           * Resort cards in destination column
+           * ----------------------------------
+           */
           // Remove moved card if present, to avoid duplicates
           let otherCards = matchedColumnToSort.cards.filter(card => card.id !== moveableCard.id);
           // Insert card at the specified position (adjust for 0-based index)
@@ -6777,7 +6793,11 @@ const TaskPage = () => {
         return;
       }
 
-      // --- Case 2: Move card within the same column (change order only) ---
+      /**
+       * ____________________________________________________________
+       * CASE 2: Move card within the same column (change order only)
+       * ____________________________________________________________
+       */
       if (isCurrentBoard && isCurrentColumn) {
         const targetPosition = parseInt(values?.move_task.position);
 
@@ -6824,7 +6844,11 @@ const TaskPage = () => {
       return;
     }
 
-    // --- Update Existing Task/card ---
+    /**
+     * __________________________
+     * Update Existing Task/card
+     * __________________________
+     */
     if (values.task_id) {
       var _taskFromValues$due_d, _taskFromValues$sort_, _taskFromValues$sprin, _taskFromValues$archi;
       let taskFromValues;
@@ -6861,7 +6885,11 @@ const TaskPage = () => {
       return;
     }
 
-    // --- Create New Card (task) ---
+    /**
+     * __________________________
+     * Create New Card (task)
+     * __________________________
+     */
     if (values.card_title) {
       var _ref;
       // Find the column to add card to (for sort order)
@@ -6888,7 +6916,11 @@ const TaskPage = () => {
       return;
     }
 
-    // --- Update Existing Column ---
+    /** 
+     * __________________________
+     * Update Existing Column
+     * __________________________
+    */
     if (values.column_id) {
       const updatedColumnData = {
         id: values.column_id,
@@ -6905,7 +6937,11 @@ const TaskPage = () => {
       return;
     }
 
-    // --- Create New Column ---
+    /**
+     * __________________________
+     * Create New Column
+     * __________________________
+     */
     if (values.column_title) {
       const newColumnData = {
         id: `temp-${Date.now()}`,
