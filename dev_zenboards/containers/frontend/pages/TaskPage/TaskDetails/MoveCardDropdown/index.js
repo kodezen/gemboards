@@ -90,7 +90,7 @@ const MoveCardDropdown = ({
                 </Button>
             </Flex>
 
-            <Select
+            {/* <Select
                 name='move_task.board_id'
                 options={boardsOptions}
                 placeholder={__('Select a board', 'zenboards')}
@@ -108,7 +108,7 @@ const MoveCardDropdown = ({
                 onChange={(e) => {
                     setFieldValue('move_task.board_id', e?.value);
                 }}
-            />
+            /> */}
 
 
             <Flex gap="8px" width="100%">

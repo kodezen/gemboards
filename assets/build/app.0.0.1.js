@@ -5022,12 +5022,13 @@ const SortableColumn = ({
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.EditableRoot, {
         value: editableValue,
         onValueChange: e => {
-          var _column$id;
+          var _column$id, _column$sort_order;
           setEditableValue(e.value);
           setIsValueChanged(false);
           setFieldValue('column_id', (_column$id = column?.id) !== null && _column$id !== void 0 ? _column$id : column.res.id);
           setFieldValue('column_title', e.value);
           setFieldValue('column_slug', (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_7__.generateSlug)(e.value));
+          setFieldValue('sort_order', (_column$sort_order = column?.sort_order) !== null && _column$sort_order !== void 0 ? _column$sort_order : column.res.sort_order);
         },
         placeholder: "Click to edit",
         fontSize: "14px",
@@ -5499,24 +5500,6 @@ const MoveCardDropdown = ({
         },
         children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_assets_StaticIcons__WEBPACK_IMPORTED_MODULE_2__.CrossIcon, {})
       })]
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(react_select__WEBPACK_IMPORTED_MODULE_9__["default"], {
-      name: "move_task.board_id",
-      options: boardsOptions,
-      placeholder: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Select a board', 'zenboards'),
-      className: "zenboards-select",
-      classNamePrefix: "zenboards-select",
-      components: {
-        Option: _ZComponents_ZenSelect__WEBPACK_IMPORTED_MODULE_3__.CustomOption,
-        SingleValue: _ZComponents_ZenSelect__WEBPACK_IMPORTED_MODULE_3__.CustomSingleValue,
-        Placeholder: _ZComponents_ZenSelect__WEBPACK_IMPORTED_MODULE_3__.PriorityPlaceholder
-      },
-      defaultValue: {
-        value: currentBoard?.board_id,
-        label: currentBoard?.board_title
-      },
-      onChange: e => {
-        setFieldValue('move_task.board_id', e?.value);
-      }
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Flex, {
       gap: "8px",
       width: "100%",
@@ -6675,38 +6658,55 @@ const TaskPage = () => {
     var _matchedBoard$columns2;
     setColumns((_matchedBoard$columns2 = matchedBoard?.columns) !== null && _matchedBoard$columns2 !== void 0 ? _matchedBoard$columns2 : []);
   }, [matchedBoard?.columns]);
+
+  /**
+   * Handles all card, column, and board form actions.
+   * Supports moving cards, updating/creating tasks, columns, and cards.
+   *
+   * @param {Object} values - Form values/data.
+   * @param {Object} helpers - Formik helpers; contains resetForm, setSubmitting, etc.
+   */
   const onSubmit = (values, {
     resetForm,
-    setSubmitting,
-    setValues
+    setSubmitting
   }) => {
+    // --- Card Move Logic ---
     if (values.move_task) {
-      //@todo: Complete this logic
+      //@todo: Complete this logic with board
 
-      console.log(values.move_task);
+      // Find current and destination columns based on submitted IDs
       const currentColumn = columns.find(column => column.id === parseInt(values.move_task.current_column_id));
       const destinationColumn = columns.find(column => column.id === parseInt(values.move_task.column_id));
+
+      // Identify the card to be moved
       const moveableCard = currentColumn.cards.find(card => card.id === parseInt(values.move_task.current_card_id));
+
+      // Check if move is within the currently viewed board and/or column
       const isCurrentBoard = parseInt(values.move_task.board_id) === parseInt(urlBoardId);
       const isCurrentColumn = parseInt(currentColumn.id) === parseInt(values.move_task.current_column_id);
-      if (isCurrentBoard && destinationColumn) {
-        //@todo fix logics of frontend update the sort order
-        console.log('entered form between stage');
 
-        // Dispatch card move to backend
+      // --- Case 1: Move card across columns (same board) ---
+      if (isCurrentBoard && destinationColumn) {
+        // Send move action to backend
         dispatch((0,_ZRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_8__.moveCard)({
           column_id: destinationColumn.id,
           card_id: moveableCard.id,
           board_id: parseInt(urlBoardId)
         })).then(() => {
+          // --- Locally update columns: remove card from old column, add to new ---
           const newColumns = columns.map(column => {
             if (column.id === destinationColumn.id) {
+              // Add card to destination column
               return {
                 ...column,
-                cards: [...column.cards, moveableCard]
+                cards: [...column.cards, {
+                  ...moveableCard,
+                  column_id: destinationColumn.id
+                }]
               };
             }
             if (column.id === currentColumn.id) {
+              // Remove card from source column
               return {
                 ...column,
                 cards: column.cards.filter(card => card.id !== moveableCard.id)
@@ -6715,12 +6715,21 @@ const TaskPage = () => {
             return column;
           });
           const matchedColumnToSort = newColumns.find(column => column.id === destinationColumn.id);
-          const sortableCards = matchedColumnToSort.cards.map((card, index) => ({
+          const targetPosition = parseInt(values?.move_task.position);
+
+          // --- Resort cards in destination column ---
+          // Remove moved card if present, to avoid duplicates
+          let otherCards = matchedColumnToSort.cards.filter(card => card.id !== moveableCard.id);
+          // Insert card at the specified position (adjust for 0-based index)
+          otherCards.splice(targetPosition - 1, 0, moveableCard);
+
+          // Update sort_order based on new positions
+          const sortableCards = otherCards.map((card, index) => ({
             card_id: card.id,
             sort_order: index + 1
           }));
 
-          // Sync with backend and update state
+          // Sync new order with backend, then update local state
           dispatch((0,_ZRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_8__.sortCardOrder)({
             column_id: destinationColumn.id,
             cards: sortableCards,
@@ -6732,6 +6741,7 @@ const TaskPage = () => {
           }) => {
             const updatedColumn = newColumns.find(column => column.id === parseInt(arg.column_id));
             if (updatedColumn.cards.length !== 0) {
+              // Update sort_order on frontend to match backend
               const newCard = updatedColumn.cards.map(card => {
                 const matchedCard = arg.cards.find(cardArg => cardArg.card_id === card.id);
                 return card.id === matchedCard.card_id ? {
@@ -6739,6 +6749,7 @@ const TaskPage = () => {
                   sort_order: matchedCard.sort_order
                 } : card;
               });
+              // Ensure cards array is sorted by sort_order
               const sortedCards = newCard.sort((a, b) => a.sort_order - b.sort_order);
               const newColumnsToSet = newColumns.map(column => column.id === parseInt(arg.column_id) ? {
                 ...column,
@@ -6746,6 +6757,7 @@ const TaskPage = () => {
               } : column);
               setColumns(newColumnsToSet);
             } else {
+              // Column was previously empty, add this card with sort_order: 1
               const newCard = {
                 ...moveableCard,
                 sort_order: 1
@@ -6758,28 +6770,28 @@ const TaskPage = () => {
             }
           });
         }).finally(() => {
+          // Reset form UI, finish submitting
           resetForm();
           setSubmitting(false);
         });
         return;
       }
+
+      // --- Case 2: Move card within the same column (change order only) ---
       if (isCurrentBoard && isCurrentColumn) {
-        console.log('entered in stage');
-        const targetPosition = parseInt(values.move_task.position);
+        const targetPosition = parseInt(values?.move_task.position);
 
-        // Step 1: Remove the card from its current position
+        // Remove moved card and insert at new index
         let otherCards = currentColumn.cards.filter(card => card.id !== moveableCard.id);
-
-        // Step 2: Insert the moveable card at the target index (position - 1)
         otherCards.splice(targetPosition - 1, 0, moveableCard);
 
-        // Step 3: recalculate sort_order
+        // Reassign sort_order to each card
         const cards = otherCards.map((card, index) => ({
           card_id: card.id,
           sort_order: index + 1
         }));
 
-        // Sync with backend and update state
+        // Dispatch sort order update to backend, update state on success
         dispatch((0,_ZRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_8__.sortCardOrder)({
           column_id: parseInt(currentColumn.id),
           cards,
@@ -6811,9 +6823,12 @@ const TaskPage = () => {
       }
       return;
     }
+
+    // --- Update Existing Task/card ---
     if (values.task_id) {
       var _taskFromValues$due_d, _taskFromValues$sort_, _taskFromValues$sprin, _taskFromValues$archi;
       let taskFromValues;
+      // Find the task to update by ID
       for (const column of values.columns) {
         const foundCard = column.cards.find(card => card.task_id === values.task_id);
         if (foundCard) {
@@ -6821,6 +6836,7 @@ const TaskPage = () => {
           break;
         }
       }
+      // Build update payload
       const updatedTask = {
         card_data: {
           board_id: taskFromValues.board_id,
@@ -6835,6 +6851,7 @@ const TaskPage = () => {
         content: taskFromValues.description,
         excerpt: ""
       };
+      // Update card via backend
       dispatch((0,_ZRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_8__.updateCard)({
         ...updatedTask,
         id: values.task_id
@@ -6843,48 +6860,62 @@ const TaskPage = () => {
       });
       return;
     }
+
+    // --- Create New Card (task) ---
     if (values.card_title) {
       var _ref;
+      // Find the column to add card to (for sort order)
       const currentColumn = columns.find(column => column.id === values.column_id);
       const lastSortOrder = (_ref = currentColumn?.cards?.length + 1) !== null && _ref !== void 0 ? _ref : 1;
+
+      // Build new card object w/ temp ID
       const cardData = {
         column_id: values.column_id,
         board_id: values.board_id,
         title: values.card_title,
         slug: values.card_slug,
         id: `temp-${Date.now()}`,
-        // todo: change later when the ajax is fixed
+        // Temporary local ID before backend assigns one
+        // TODO: Update sprint_id and due_date handling for future improvements
         sprint_id: 1,
         sort_order: lastSortOrder,
         due_date: '10th Dec 2025'
       };
+      // Create card via backend
       dispatch((0,_ZRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_8__.createCard)(cardData)).finally(() => {
         setSubmitting(false);
       });
       return;
     }
+
+    // --- Update Existing Column ---
     if (values.column_id) {
       const updatedColumnData = {
         id: values.column_id,
         board_id: values.board_id,
         column_title: values.column_title,
         column_slug: values.column_slug,
-        sort_order: 10
+        sort_order: values.sort_order
       };
+      // Update column via backend
       dispatch((0,_ZRedux_slices_BoardSlice_columns_columns__WEBPACK_IMPORTED_MODULE_7__.updateColumn)(updatedColumnData)).finally(() => {
         setSubmitting(false);
         resetForm();
       });
       return;
     }
+
+    // --- Create New Column ---
     if (values.column_title) {
       const newColumnData = {
         id: `temp-${Date.now()}`,
+        // Temporary ID for frontend rendering
         board_id: values.board_id,
         column_title: values.column_title,
         column_slug: values.column_slug,
-        sort_order: 10
+        sort_order: columns.length + 1
       };
+      // Create the new column in backend, append to UI on success
       dispatch((0,_ZRedux_slices_BoardSlice_columns_columns__WEBPACK_IMPORTED_MODULE_7__.createColumn)(newColumnData)).then(({
         payload
       }) => {

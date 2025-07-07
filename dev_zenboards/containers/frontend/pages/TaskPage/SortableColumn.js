@@ -77,6 +77,7 @@ const SortableColumn = ({
             setFieldValue('column_id', column?.id ?? column.res.id);
             setFieldValue('column_title', e.value);
             setFieldValue('column_slug', generateSlug(e.value));
+            setFieldValue('sort_order', column?.sort_order ?? column.res.sort_order);
           }}
           placeholder="Click to edit"
           fontSize="14px"
