@@ -226,6 +226,8 @@ const TaskPage = () => {
       const isCurrentColumn = parseInt(currentColumn.id) === parseInt(values.move_task.current_column_id);
 
       if (isCurrentBoard && destinationColumn) { //@todo fix logics of frontend update the sort order
+        console.log('entered form between stage');
+        
         // Dispatch card move to backend
         dispatch(moveCard({
           column_id: destinationColumn.id,
@@ -298,7 +300,7 @@ const TaskPage = () => {
       }
 
       if (isCurrentBoard && isCurrentColumn) {
-
+        console.log('entered in stage');
         const targetPosition = parseInt(values.move_task.position);
 
         // Step 1: Remove the card from its current position

@@ -837,7 +837,8 @@ body {
 }
 .zenboards-select .zenboards-select__menu {
   background: #fff;
-  width: 100%;
+  min-width: -moz-min-content;
+  min-width: min-content;
 }
 .zenboards-select .zenboards-select__option {
   color: #141A24;

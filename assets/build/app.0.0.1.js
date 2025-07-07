@@ -5396,17 +5396,15 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/flex/flex.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/typography/text.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/button/button.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/flex/flex.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/typography/text.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/button/button.js");
 /* harmony import */ var _assets_StaticIcons__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../../../assets/StaticIcons */ "./assets/StaticIcons/index.js");
-/* harmony import */ var _ZComponents_Dropdown__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @ZComponents/Dropdown */ "./dev_zenboards/components/Dropdown/index.js");
-/* harmony import */ var formik__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! formik */ "./node_modules/formik/dist/formik.esm.js");
-/* harmony import */ var react_select__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! react-select */ "./node_modules/react-select/dist/react-select.esm.js");
-/* harmony import */ var _ZComponents_ZenSelect__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @ZComponents/ZenSelect */ "./dev_zenboards/components/ZenSelect/index.js");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__);
-
+/* harmony import */ var formik__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! formik */ "./node_modules/formik/dist/formik.esm.js");
+/* harmony import */ var react_select__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! react-select */ "./node_modules/react-select/dist/react-select.esm.js");
+/* harmony import */ var _ZComponents_ZenSelect__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @ZComponents/ZenSelect */ "./dev_zenboards/components/ZenSelect/index.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__);
 
 
 
@@ -5424,8 +5422,10 @@ const MoveCardDropdown = ({
   const {
     handleSubmit,
     setFieldValue,
-    values
-  } = (0,formik__WEBPACK_IMPORTED_MODULE_6__.useFormikContext)();
+    values,
+    resetForm
+  } = (0,formik__WEBPACK_IMPORTED_MODULE_5__.useFormikContext)();
+  const [positionOptions, setPositionOptions] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]);
   const [isChanged, setIsChanged] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
   const boardsOptions = allBoards.map(board => ({
     value: board.board_id,
@@ -5436,14 +5436,41 @@ const MoveCardDropdown = ({
     label: column.title
   }));
   const currentColumn = currentBoard?.columns?.find(column => column.id === cardData.column_id);
-  const positionOptions = currentColumn?.cards?.map((card, index) => ({
-    value: card.sort_order,
-    label: card.sort_order
-  }));
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
-    if (values?.move_task?.board_id === String(currentBoard?.board_id) && values?.move_task?.column_id === String(currentColumn?.id) && values?.move_task?.position === String(cardData.sort_order)) setIsChanged(false);else setIsChanged(true);
-  }, [values]);
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Flex, {
+    const boardId = Number(values?.move_task?.board_id);
+    const currentBoardId = Number(currentBoard?.board_id);
+    const columnId = Number(values?.move_task?.column_id);
+    const currentColumnId = Number(currentColumn?.id);
+    const position = Number(values?.move_task?.position);
+    const cardSortOrder = Number(cardData.sort_order);
+    const initialColumnId = Number(values?.move_task?.initial_column_id);
+    if (boardId === currentBoardId && columnId === currentColumnId && position === cardSortOrder) {
+      setIsChanged(false);
+    } else {
+      setIsChanged(true);
+    }
+    if (values?.move_task?.current_column_id && values?.move_task?.current_card_id && values?.move_task?.column_id) {
+      var _newColumn$cards$leng;
+      const newColumn = currentBoard?.columns?.find(col => Number(col.id) === columnId);
+      const newIndex = (_newColumn$cards$leng = newColumn?.cards?.length) !== null && _newColumn$cards$leng !== void 0 ? _newColumn$cards$leng : 0;
+      let options = [];
+      for (let i = 1; i <= newIndex + 1; i++) {
+        options.push({
+          value: i,
+          label: i
+        });
+      }
+      setPositionOptions(options);
+    } else if (initialColumnId === currentColumnId) {
+      var _currentColumn$cards$;
+      const currentColumnPositionOptions = (_currentColumn$cards$ = currentColumn?.cards?.map((_, index) => ({
+        value: index + 1,
+        label: index + 1
+      }))) !== null && _currentColumn$cards$ !== void 0 ? _currentColumn$cards$ : [];
+      setPositionOptions(currentColumnPositionOptions);
+    }
+  }, [values, currentBoard, currentColumn, cardData.sort_order]);
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Flex, {
     width: "380px",
     position: "absolute",
     bottom: "-76%",
@@ -5455,30 +5482,33 @@ const MoveCardDropdown = ({
     bg: "white",
     borderRadius: "8px",
     boxShadow: "0px 1px 2px rgba(0, 0, 0, 0.1), 0px 1px 1px rgba(0, 0, 0, 0.06)",
-    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Flex, {
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Flex, {
       width: "100%",
       justifyContent: "space-between",
       alignItems: "center",
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Text, {
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Text, {
         fontSize: "1rem",
         fontWeight: "600",
         children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Move Task", "zenboards")
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Button, {
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Button, {
         variant: "ghost",
         size: "sm",
-        onClick: () => setIsOpen(false),
-        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_assets_StaticIcons__WEBPACK_IMPORTED_MODULE_2__.CrossIcon, {})
+        onClick: () => {
+          setIsOpen(false);
+          resetForm();
+        },
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_assets_StaticIcons__WEBPACK_IMPORTED_MODULE_2__.CrossIcon, {})
       })]
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(react_select__WEBPACK_IMPORTED_MODULE_10__["default"], {
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(react_select__WEBPACK_IMPORTED_MODULE_9__["default"], {
       name: "move_task.board_id",
       options: boardsOptions,
       placeholder: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Select a board', 'zenboards'),
       className: "zenboards-select",
       classNamePrefix: "zenboards-select",
       components: {
-        Option: _ZComponents_ZenSelect__WEBPACK_IMPORTED_MODULE_4__.CustomOption,
-        SingleValue: _ZComponents_ZenSelect__WEBPACK_IMPORTED_MODULE_4__.CustomSingleValue,
-        Placeholder: _ZComponents_ZenSelect__WEBPACK_IMPORTED_MODULE_4__.PriorityPlaceholder
+        Option: _ZComponents_ZenSelect__WEBPACK_IMPORTED_MODULE_3__.CustomOption,
+        SingleValue: _ZComponents_ZenSelect__WEBPACK_IMPORTED_MODULE_3__.CustomSingleValue,
+        Placeholder: _ZComponents_ZenSelect__WEBPACK_IMPORTED_MODULE_3__.PriorityPlaceholder
       },
       defaultValue: {
         value: currentBoard?.board_id,
@@ -5487,28 +5517,28 @@ const MoveCardDropdown = ({
       onChange: e => {
         setFieldValue('move_task.board_id', e?.value);
       }
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Flex, {
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Flex, {
       gap: "8px",
       width: "100%",
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Flex, {
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Flex, {
         flexDirection: "column",
         width: "70%",
         gap: "4px",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Text, {
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Text, {
           fontSize: "14px",
           fontWeight: "600",
           color: "gray.700",
           children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Stage", "zenboards")
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(react_select__WEBPACK_IMPORTED_MODULE_10__["default"], {
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(react_select__WEBPACK_IMPORTED_MODULE_9__["default"], {
           name: "move_task.column_id",
           options: stageOptions,
           placeholder: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Select stage', 'zenboards'),
           className: "zenboards-select zenboards-select--width-full",
           classNamePrefix: "zenboards-select",
           components: {
-            Option: _ZComponents_ZenSelect__WEBPACK_IMPORTED_MODULE_4__.CustomOption,
-            SingleValue: _ZComponents_ZenSelect__WEBPACK_IMPORTED_MODULE_4__.CustomSingleValue,
-            Placeholder: _ZComponents_ZenSelect__WEBPACK_IMPORTED_MODULE_4__.PriorityPlaceholder
+            Option: _ZComponents_ZenSelect__WEBPACK_IMPORTED_MODULE_3__.CustomOption,
+            SingleValue: _ZComponents_ZenSelect__WEBPACK_IMPORTED_MODULE_3__.CustomSingleValue,
+            Placeholder: _ZComponents_ZenSelect__WEBPACK_IMPORTED_MODULE_3__.PriorityPlaceholder
           },
           onChange: e => {
             if (!values?.move_task?.board_id) setFieldValue('move_task.board_id', currentBoard?.board_id);
@@ -5521,25 +5551,25 @@ const MoveCardDropdown = ({
             label: currentColumn?.title
           }
         })]
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Flex, {
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Flex, {
         flexDirection: "column",
         width: "30%",
         gap: "4px",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Text, {
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Text, {
           fontSize: "14px",
           fontWeight: "600",
           color: "gray.700",
           children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Position", "zenboards")
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(react_select__WEBPACK_IMPORTED_MODULE_10__["default"], {
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(react_select__WEBPACK_IMPORTED_MODULE_9__["default"], {
           name: "move_task.position",
           options: positionOptions,
           placeholder: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Select Position', 'zenboards'),
           className: "zenboards-select zenboards-select--width-full",
           classNamePrefix: "zenboards-select",
           components: {
-            Option: _ZComponents_ZenSelect__WEBPACK_IMPORTED_MODULE_4__.CustomOption,
-            SingleValue: _ZComponents_ZenSelect__WEBPACK_IMPORTED_MODULE_4__.CustomSingleValue,
-            Placeholder: _ZComponents_ZenSelect__WEBPACK_IMPORTED_MODULE_4__.PriorityPlaceholder
+            Option: _ZComponents_ZenSelect__WEBPACK_IMPORTED_MODULE_3__.CustomOption,
+            SingleValue: _ZComponents_ZenSelect__WEBPACK_IMPORTED_MODULE_3__.CustomSingleValue,
+            Placeholder: _ZComponents_ZenSelect__WEBPACK_IMPORTED_MODULE_3__.PriorityPlaceholder
           },
           onChange: e => {
             if (!values?.move_task?.board_id) setFieldValue('move_task.board_id', currentBoard?.board_id);
@@ -5547,22 +5577,25 @@ const MoveCardDropdown = ({
             setFieldValue('move_task.current_card_id', cardData?.id);
             setFieldValue('move_task.current_column_id', currentColumn?.id);
           },
-          defaultValue: {
-            value: cardData?.sort_order,
-            label: cardData?.sort_order
-          }
+          onMenuOpen: () => {
+            setFieldValue('move_task.initial_column_id', currentColumn?.id);
+          },
+          defaultValue: currentColumn?.cards ? {
+            value: currentColumn.cards.findIndex(c => c.id === cardData.id) + 1,
+            label: currentColumn.cards.findIndex(c => c.id === cardData.id) + 1
+          } : null
         })]
       })]
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Flex, {
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Flex, {
       gap: "8px",
       width: "100%",
       justifyContent: "flex-end",
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Button, {
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Button, {
         size: "xs",
         variant: "subtle",
         onClick: () => setIsOpen(false),
         children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Cancel", "zenboards")
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Button, {
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Button, {
         size: "xs",
         variant: "solid",
         bg: "var(--zenboards-primary-color)",
@@ -6658,6 +6691,8 @@ const TaskPage = () => {
       const isCurrentColumn = parseInt(currentColumn.id) === parseInt(values.move_task.current_column_id);
       if (isCurrentBoard && destinationColumn) {
         //@todo fix logics of frontend update the sort order
+        console.log('entered form between stage');
+
         // Dispatch card move to backend
         dispatch((0,_ZRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_8__.moveCard)({
           column_id: destinationColumn.id,
@@ -6729,6 +6764,7 @@ const TaskPage = () => {
         return;
       }
       if (isCurrentBoard && isCurrentColumn) {
+        console.log('entered in stage');
         const targetPosition = parseInt(values.move_task.position);
 
         // Step 1: Remove the card from its current position
