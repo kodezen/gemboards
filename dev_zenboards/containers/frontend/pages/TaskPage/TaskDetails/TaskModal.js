@@ -132,7 +132,7 @@ const TaskModal = ({
                             )}
                         </Flex>
 
-                        <Flex
+                        {/* <Flex
                             flexDirection="column"
                             gap="8px"
                             alignItems="start"
@@ -160,7 +160,7 @@ const TaskModal = ({
                                     {__("Watching", "zenboards")}
                                 </Text>
                             </Button>
-                        </Flex>
+                        </Flex> */}
                     </Flex>
 
                     {/* Section 2 */}

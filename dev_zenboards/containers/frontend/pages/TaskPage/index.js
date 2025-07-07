@@ -304,13 +304,16 @@ const TaskPage = () => {
             cards: sortableCards,
             board_id: parseInt(urlBoardId)
           })).then(({ meta: { arg } }) => {
+
             const updatedColumn = newColumns.find(column => column.id === parseInt(arg.column_id));
             if (updatedColumn.cards.length !== 0) {
+
               // Update sort_order on frontend to match backend
               const newCard = updatedColumn.cards.map(card => {
                 const matchedCard = arg.cards.find(cardArg => cardArg.card_id === card.id);
                 return card.id === matchedCard.card_id ? { ...card, sort_order: matchedCard.sort_order } : card;
               });
+
               // Ensure cards array is sorted by sort_order
               const sortedCards = newCard.sort((a, b) => a.sort_order - b.sort_order);
               const newColumnsToSet = newColumns.map(column =>
@@ -320,6 +323,7 @@ const TaskPage = () => {
               );
               setColumns(newColumnsToSet);
             } else {
+              
               // Column was previously empty, add this card with sort_order: 1
               const newCard = { ...moveableCard, sort_order: 1 };
               const newColumnsToSet = columns.map(column =>

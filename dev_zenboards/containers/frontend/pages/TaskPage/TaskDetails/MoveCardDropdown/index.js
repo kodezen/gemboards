@@ -5,6 +5,7 @@ import { CrossIcon } from '../../../../../../../assets/StaticIcons';
 import { move, useFormikContext } from 'formik';
 import Select from 'react-select';
 import { CustomOption, CustomSingleValue, PriorityPlaceholder } from '@ZComponents/ZenSelect';
+import { current_user_id } from '@ZUtils/helper';
 
 const MoveCardDropdown = ({
     currentBoard = {},
@@ -12,7 +13,7 @@ const MoveCardDropdown = ({
     allBoards = [],
     cardData = {},
 }) => {
-    const { handleSubmit, setFieldValue, values, resetForm } = useFormikContext();
+    const { handleSubmit, setFieldValue, values, resetForm, isSubmitting } = useFormikContext();
     const [positionOptions, setPositionOptions] = useState([]);
     const [isChanged, setIsChanged] = useState(false);
 
@@ -67,11 +68,13 @@ const MoveCardDropdown = ({
         }
     }, [values, currentBoard, currentColumn, cardData.sort_order]);
 
+    const isAssignedMe = cardData?.assignee?.find(item => item.id === current_user_id);
+
     return (
         <Flex
             width="380px"
             position="absolute"
-            bottom="-76%"
+            bottom={isAssignedMe ? "-55%" : "-64%"}
             right="-60px"
             borderWidth="1px"
             flexDirection="column"
@@ -85,7 +88,7 @@ const MoveCardDropdown = ({
                 <Text fontSize="1rem" fontWeight="600">
                     {__("Move Task", "zenboards")}
                 </Text>
-                <Button variant="ghost" size="sm" onClick={() => {setIsOpen(false); resetForm();}}>
+                <Button variant="ghost" size="sm" onClick={() => { setIsOpen(false); resetForm(); }}>
                     <CrossIcon />
                 </Button>
             </Flex>
