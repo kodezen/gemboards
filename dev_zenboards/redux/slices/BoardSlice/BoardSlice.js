@@ -141,7 +141,9 @@ const boardSlice = createSlice({
         data: [],
     },
     reducers: {
-
+        openBoardDrawer : (state, action) => {
+            state.isDrawerOpen = action.payload;
+        }
     },
     extraReducers: (builder) => {
         builder
@@ -425,5 +427,5 @@ const boardSlice = createSlice({
             })
     },
 })
-
+export const  {openBoardDrawer} = boardSlice.actions;
 export default boardSlice.reducer;

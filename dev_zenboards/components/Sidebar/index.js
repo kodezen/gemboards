@@ -7,7 +7,8 @@ import {
 import { __ } from '@wordpress/i18n';
 import { useState } from "react"
 import { useLocation, useNavigate } from "react-router-dom"
-import { useSelector } from "react-redux"
+import { useDispatch, useSelector } from "react-redux"
+import { openBoardDrawer } from "@ZRedux/slices/BoardSlice/BoardSlice";
 
 const Grid3x3Icon = () => (
   <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="4" height="4" x="3" y="3" /><rect width="4" height="4" x="17" y="3" /><rect width="4" height="4" x="3" y="17" /><rect width="4" height="4" x="17" y="17" /><rect width="4" height="4" x="10" y="10" /></svg>
@@ -82,6 +83,7 @@ const ZbSidebar = ({ toggleOpen }) => {
   // ]
   const activeRoutePath = `/${location.pathname.split('/')[1]}`;
   const activeRoutePathForBoards = `/${location.pathname.split('/')[2]}`;
+  const dispatch = useDispatch();
 
   return (
     <Box w={toggleOpen ? '64' : '14'} divideY={1} borderRight="1px" borderColor="gray.200" h="100vh" bg="white">
@@ -140,7 +142,11 @@ const ZbSidebar = ({ toggleOpen }) => {
                 variant="ghost"
                 size="sm"
                 color="gray.400"
-              >{PlusIcon}</IconButton>
+                onClick={() => {
+                  dispatch(openBoardDrawer(true));
+                }}
+              >{PlusIcon}
+              </IconButton>
             </Flex>
             <Box as="ul" align="stretch" spacing={1} px={3}>
               {/* {boardItems.map((item) => (

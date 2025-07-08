@@ -156,7 +156,7 @@ const BoardPage = () => {
                                 </Button>
 
                                 <BoardDrawer
-                                    openDrawer={openDrawer}
+                                    openDrawer={openDrawer || boards?.isDrawerOpen}
                                     setOpenDrawer={setOpenDrawer}
                                 />
                             </Box>
