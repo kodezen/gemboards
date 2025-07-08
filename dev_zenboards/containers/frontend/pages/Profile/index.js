@@ -1,24 +1,21 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import {
     Box,
     Flex,
     Text,
     Badge,
-    Button,
     VStack,
     HStack,
     Menu,
-    Avatar,
 } from '@chakra-ui/react';
-import Tasks from '../TasksMenu';
-import { sidebarMenus } from '../helper';
-import Preferences from '../PreferencesMenu';
-import Activities from '../ActivitiesMenu';
-import AvatarGroupList from '@ZComponents/AvatarGroup';
+import Tasks from './TasksMenu';
+import { sidebarMenus } from './helper';
+import Preferences from './PreferencesMenu';
+import Activities from './ActivitiesMenu';
 import ZbAvatar from '@ZComponents/Avatar';
-
 import { is_admin } from '@ZUtils/helper';
+
 
 const Profile = () => {
     const [selectedMenu, setSelectedMenu] = useState('tasks');
