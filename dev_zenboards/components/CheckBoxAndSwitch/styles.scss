@@ -1,0 +1,4 @@
+.zenboards-checkbox-switch__control:is(:checked, [data-checked], [aria-checked=true], [data-state=checked]) {
+    background: var(--zenboards-primary-color);
+    border: 0;
+}

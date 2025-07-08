@@ -1,10 +1,10 @@
 import { Switch, Checkbox } from "@chakra-ui/react";
+import './styles.scss';
 
-const SwitchAndCheckBox = ({
+const CheckBoxAndSwitch = ({
   label = "",
   isChecked,
   onChange,
-  colorPalette = "blue",
   isCheckbox = false,
   ...props
 }) => {
@@ -21,14 +21,15 @@ const SwitchAndCheckBox = ({
       justifyContent="space-between"
       checked={isChecked}
       onCheckedChange={onChange}
-      colorPalette={colorPalette}
       {...props}
     >
       <ComponentHiddenInput />
       <ComponentLabel>{label}</ComponentLabel>
-      <ComponentControl />
+      <ComponentControl
+        className="zenboards-checkbox-switch__control"
+      />
     </ComponentRoot>
   );
 };
 
-export default SwitchAndCheckBox;
+export default CheckBoxAndSwitch;

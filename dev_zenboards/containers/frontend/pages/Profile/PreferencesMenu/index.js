@@ -4,7 +4,7 @@ import {
     Box,
     Text,
 } from '@chakra-ui/react';
-import SwitchAndCheckBox from '@ZComponents/Checkbox';
+import CheckBoxAndSwitch from '@ZComponents/CheckBoxAndSwitch';
 
 const Preferences = () => {
     return (
@@ -32,7 +32,7 @@ const Preferences = () => {
                     p={6}
                 >
                     <Box>
-                        <SwitchAndCheckBox
+                        <CheckBoxAndSwitch
                             label={__('Watch created tasks', 'zenboards')}
                         />
                         <Text
@@ -44,7 +44,7 @@ const Preferences = () => {
                     </Box>
                     <Box
                         mt='24px'>
-                        <SwitchAndCheckBox
+                        <CheckBoxAndSwitch
                             label={__('Watch on commenting', 'zenboards')}
                         />
                         <Text
@@ -57,7 +57,7 @@ const Preferences = () => {
                     <Box
                         mt='24px'
                     >
-                        <SwitchAndCheckBox
+                        <CheckBoxAndSwitch
                             label={__('Removed from a task', 'zenboards')}
                         />
                         <Text
@@ -70,7 +70,7 @@ const Preferences = () => {
                     <Box
                         mt='24px'
                     >
-                        <SwitchAndCheckBox
+                        <CheckBoxAndSwitch
                             label={__('Task Archived', 'zenboards')}
                         />
                         <Text
@@ -113,7 +113,7 @@ const Preferences = () => {
                     mt='8px'
                 >
                     <Box>
-                        <SwitchAndCheckBox
+                        <CheckBoxAndSwitch
                             label={__('Watch created tasks', 'zenboards')}
                         />
                         <Text
@@ -124,7 +124,7 @@ const Preferences = () => {
                         </Text>
                     </Box>
                     <Box mt='24px'>
-                        <SwitchAndCheckBox
+                        <CheckBoxAndSwitch
                             label={__('Watch created tasks', 'zenboards')}
                         />
                         <Text
