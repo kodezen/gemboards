@@ -4,10 +4,10 @@ import { Box, Button, Grid, GridItem, Input, InputGroup, Tabs, Text } from '@cha
 import { GridIcon, MenuIcon, SearchIcon } from '../../../../../assets/StaticIcons';
 import BoardCard from '@ZComponents/Card/BoardCard';
 import { useDispatch, useSelector } from 'react-redux';
-import { createBoard, getAllBoards, updateBoard } from '@ZRedux/slices/BoardSlice/BoardSlice';
+import { createBoard, getAllBoards, openBoardDrawer, updateBoard } from '@ZRedux/slices/BoardSlice/BoardSlice';
 import { useNavigate } from 'react-router-dom';
 import Loader from '@ZComponents/Loader';
-import BoardDrawer from './DashboardDrawer/BoardDrawer';
+import BoardDrawer from '../BoardPage/BoardDrawer/BoardDrawer';
 import { Formik } from 'formik';
 import {
     activeOptions,
@@ -160,9 +160,12 @@ const Dashboard = () => {
                                 </InputGroup>
 
                                 <Button
-                                    onClick={() => setOpenDrawer(true)}
+                                    onClick={() => {
+                                        dispatch(openBoardDrawer(true));
+                                        }}
                                     bg="var(--zenboards-primary-color)"
-                                    variant="solid">
+                                    variant="solid"
+                                >
                                     <Box
                                         as="svg"
                                         viewBox="0 0 24 24"
@@ -177,10 +180,10 @@ const Dashboard = () => {
                                     {__('Add new board', 'zenboards')}
                                 </Button>
 
-                                <BoardDrawer
+                                {/* <BoardDrawer
                                     openDrawer={openDrawer}
                                     setOpenDrawer={setOpenDrawer}
-                                />
+                                /> */}
                             </Box>
                         </Box>
                         <Box

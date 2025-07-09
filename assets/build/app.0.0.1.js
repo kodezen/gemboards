@@ -2964,6 +2964,9 @@ const BoardDrawer = ({
     isSubmitting
   } = (0,formik__WEBPACK_IMPORTED_MODULE_6__.useFormikContext)();
   const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_7__.useDispatch)();
+  console.log({
+    openDrawer
+  });
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_ZComponents_Drawer__WEBPACK_IMPORTED_MODULE_2__["default"], {
     title: "Add new board",
     isOpen: openDrawer,
@@ -3124,6 +3127,7 @@ const BoardPage = () => {
   const [isOpenCardId, setIsOpenCardId] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null);
   const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_13__.useDispatch)();
   const navigate = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_14__.useNavigate)();
+  console.log(boards?.isDrawerOpen);
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     if (!boards.data || boards.data && boards.data.length <= 1) {
       setDataFetchingStatus(true);
@@ -3345,153 +3349,6 @@ const BoardPage = () => {
 
 /***/ }),
 
-/***/ "./dev_zenboards/containers/frontend/pages/Dashboard/DashboardDrawer/AddBoardDrawerInner.js":
-/*!**************************************************************************************************!*\
-  !*** ./dev_zenboards/containers/frontend/pages/Dashboard/DashboardDrawer/AddBoardDrawerInner.js ***!
-  \**************************************************************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/flex/flex.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/field/field.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/input/input.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/textarea/textarea.js");
-/* harmony import */ var _ZComponents_Dropdown__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @ZComponents/Dropdown */ "./dev_zenboards/components/Dropdown/index.js");
-/* harmony import */ var formik__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! formik */ "./node_modules/formik/dist/formik.esm.js");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__);
-
-
-
-
-const options = [{
-  value: 'kanaban',
-  label: 'Kanaban Board'
-}, {
-  value: 'scrum',
-  label: 'Scrum Board'
-}, {
-  value: 'another',
-  label: 'Another Board'
-}];
-const AddBoardDrawerInner = () => {
-  const {
-    setFieldValue,
-    values
-  } = (0,formik__WEBPACK_IMPORTED_MODULE_2__.useFormikContext)();
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Flex, {
-    flexDirection: "column",
-    gap: "12px",
-    width: "full",
-    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.FieldRoot, {
-      required: true,
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.FieldLabel, {
-        children: ["Name ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.FieldRequiredIndicator, {})]
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Input, {
-        placeholder: "Development Team",
-        name: "board_title",
-        defaultValue: values?.board_title,
-        isRequired: true,
-        onBlur: e => {
-          setFieldValue('board_title', e.target.value);
-          setFieldValue('board_slug', e.target.value.toLowerCase().replace(/\s+/g, '-'));
-        }
-      })]
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_ZComponents_Dropdown__WEBPACK_IMPORTED_MODULE_0__["default"], {
-      name: "board_type",
-      label: "Type",
-      placeholder: "Select Board",
-      options: options,
-      width: "100%",
-      isMulti: false,
-      isRequired: true,
-      _defaultValue: values.board_type
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.FieldRoot, {
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.FieldLabel, {
-        children: ["Description ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("span", {
-          style: {
-            fontWeight: 'normal',
-            fontSize: '0.875rem'
-          },
-          children: "(optional)"
-        })]
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Textarea, {
-        placeholder: "Add More details description...",
-        name: "description",
-        onBlur: e => setFieldValue('description', e.target.value)
-      })]
-    })]
-  });
-};
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (AddBoardDrawerInner);
-
-/***/ }),
-
-/***/ "./dev_zenboards/containers/frontend/pages/Dashboard/DashboardDrawer/BoardDrawer.js":
-/*!******************************************************************************************!*\
-  !*** ./dev_zenboards/containers/frontend/pages/Dashboard/DashboardDrawer/BoardDrawer.js ***!
-  \******************************************************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _ZComponents_Drawer__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @ZComponents/Drawer */ "./dev_zenboards/components/Drawer/index.js");
-/* harmony import */ var _AddBoardDrawerInner__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./AddBoardDrawerInner */ "./dev_zenboards/containers/frontend/pages/Dashboard/DashboardDrawer/AddBoardDrawerInner.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/button/button.js");
-/* harmony import */ var formik__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! formik */ "./node_modules/formik/dist/formik.esm.js");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__);
-
-
-
-
-
-
-
-const BoardDrawer = ({
-  openDrawer,
-  setOpenDrawer
-}) => {
-  const {
-    handleSubmit,
-    isSubmitting
-  } = (0,formik__WEBPACK_IMPORTED_MODULE_5__.useFormikContext)();
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_ZComponents_Drawer__WEBPACK_IMPORTED_MODULE_2__["default"], {
-    title: "Add new board",
-    isOpen: openDrawer,
-    onClose: () => setOpenDrawer(false),
-    footerButtons: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.Fragment, {
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Button, {
-        variant: "outline",
-        onClick: () => setOpenDrawer(false),
-        children: "Cancel"
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Button, {
-        bg: "var(--zenboards-primary-color)",
-        onClick: handleSubmit,
-        loading: isSubmitting,
-        disabled: isSubmitting,
-        variant: isSubmitting ? 'disabled' : 'solid',
-        children: "Add Board"
-      })]
-    }),
-    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_AddBoardDrawerInner__WEBPACK_IMPORTED_MODULE_3__["default"], {})
-  });
-};
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (BoardDrawer);
-
-/***/ }),
-
 /***/ "./dev_zenboards/containers/frontend/pages/Dashboard/helper.js":
 /*!*********************************************************************!*\
   !*** ./dev_zenboards/containers/frontend/pages/Dashboard/helper.js ***!
@@ -3589,7 +3446,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _ZRedux_slices_BoardSlice_BoardSlice__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @ZRedux/slices/BoardSlice/BoardSlice */ "./dev_zenboards/redux/slices/BoardSlice/BoardSlice.js");
 /* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! react-router-dom */ "./node_modules/react-router/dist/development/chunk-QMGIS6GS.mjs");
 /* harmony import */ var _ZComponents_Loader__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @ZComponents/Loader */ "./dev_zenboards/components/Loader/index.js");
-/* harmony import */ var _DashboardDrawer_BoardDrawer__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./DashboardDrawer/BoardDrawer */ "./dev_zenboards/containers/frontend/pages/Dashboard/DashboardDrawer/BoardDrawer.js");
+/* harmony import */ var _BoardPage_BoardDrawer_BoardDrawer__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../BoardPage/BoardDrawer/BoardDrawer */ "./dev_zenboards/containers/frontend/pages/BoardPage/BoardDrawer/BoardDrawer.js");
 /* harmony import */ var formik__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! formik */ "./node_modules/formik/dist/formik.esm.js");
 /* harmony import */ var _helper__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./helper */ "./dev_zenboards/containers/frontend/pages/Dashboard/helper.js");
 /* harmony import */ var _ZRedux_slices_BoardSlice_columns_columns__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @ZRedux/slices/BoardSlice/columns/columns */ "./dev_zenboards/redux/slices/BoardSlice/columns/columns.js");
@@ -3750,7 +3607,10 @@ const Dashboard = () => {
                   placeholder: "Search board..."
                 })
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_19__.Button, {
-                onClick: () => setOpenDrawer(true),
+                onClick: () => {
+                  // setOpenDrawer(true);
+                  dispatch((0,_ZRedux_slices_BoardSlice_BoardSlice__WEBPACK_IMPORTED_MODULE_4__.openBoardDrawer)(true));
+                },
                 bg: "var(--zenboards-primary-color)",
                 variant: "solid",
                 children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_14__.Box, {
@@ -3774,7 +3634,7 @@ const Dashboard = () => {
                     "stroke-linejoin": "round"
                   })]
                 }), (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Add new board', 'zenboards')]
-              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_DashboardDrawer_BoardDrawer__WEBPACK_IMPORTED_MODULE_6__["default"], {
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_BoardPage_BoardDrawer_BoardDrawer__WEBPACK_IMPORTED_MODULE_6__["default"], {
                 openDrawer: openDrawer,
                 setOpenDrawer: setOpenDrawer
               })]

@@ -13,6 +13,7 @@ const BoardDrawer = ({
 }) => {
     const { handleSubmit, isSubmitting } = useFormikContext()
     const dispatch = useDispatch();
+    console.log({openDrawer});
     return (
         <ZbDrawer
             title="Add new board"
