@@ -1,9 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import Modal from '@ZComponents/Modal/Modal';
-import { Avatar, Box, Button, Flex, Input, Text, Textarea } from '@chakra-ui/react';
+import {  Box, Button, Flex, Text, Textarea } from '@chakra-ui/react';
 import RightActions from './RightActions';
-import { CalenderIcon, EyeIcon, LeftBarIcon, LinkIcon, MenuIcon, ServerIcon, UserRoundMinus, UserRoundPlus } from '../../../../../../assets/StaticIcons';
 import AvatarGroupList from '@ZComponents/AvatarGroup';
 import { current_user_id, formatDateTimeRange } from '@ZUtils/helper';
 import Tab from '@ZComponents/Tab';
@@ -15,6 +14,12 @@ import { useDispatch, useSelector } from 'react-redux';
 import SelectAndAddMembers from '@ZComponents/SelectAndAddMembers';
 import { addMemberToCard, removeMemberFromCard } from '@ZRedux/slices/BoardSlice/cardMember/cardMember';
 import MoveCardDropdown from './MoveCardDropdown';
+//icons
+import { LuUserRoundMinus, LuUserPlus, LuServer, LuText, LuEye } from "react-icons/lu";
+import { BsListTask } from "react-icons/bs";
+import { FaRegCalendarAlt } from "react-icons/fa";
+import { FiLink } from "react-icons/fi";
+import { GoPlus } from "react-icons/go";
 
 const TaskModal = ({
     isOpen,
@@ -128,7 +133,7 @@ const TaskModal = ({
                                     bg="var(--zenboards-primary-color)"
                                     size="xs"
                                     color="#FFF"
-                                >{__("+ Add", "zenboards")}</Button>
+                                ><GoPlus/> {__("Add", "zenboards")}</Button>
                             )}
                         </Flex>
 
@@ -150,8 +155,9 @@ const TaskModal = ({
                                 display="flex"
                                 alignItems="center"
                                 gap="8px"
+                                color="#000000"
                             >
-                                <EyeIcon />
+                                <LuEye />
                                 <Text
                                     color="#454F59"
                                     fontSize="14px"
@@ -174,12 +180,12 @@ const TaskModal = ({
                                 variant="subtle"
                                 width="fit-content"
                                 size="xs"
-                            >{__("+ Set Date", "zenboards")}</Button>
+                            ><GoPlus/> {__("Set Date", "zenboards")}</Button>
                         ) : (
                             <Box display="flex" alignItems="center" gap="8px" padding="4px 14px" bg="#E0E4E8" borderRadius="4px" width="fit-content">
                                 {areAllKeysFilled(cardData?.date_time) && (
                                     <>
-                                        <CalenderIcon />
+                                        <FaRegCalendarAlt />
                                         <Text color="#161A1D" fontSize="14px" fontWeight="600">
                                             {__(formatDateTimeRange(cardData?.date_time ?? null), "zenboards")}
                                         </Text>
@@ -193,7 +199,7 @@ const TaskModal = ({
                     <Flex flexDirection="column" gap="8px">
                         <Flex alignItems="center" justifyContent="space-between">
                             <Flex gap="8px" alignItems="center">
-                                <LeftBarIcon />
+                                <LuText />
                                 <Text color="#161A1D" fontSize="14px" fontWeight="600">
                                     {__("Description", "zenboards")}
                                 </Text>
@@ -232,38 +238,38 @@ const TaskModal = ({
                         items={[
                             ...(isCurrentUserInThisTask
                                 ? [{
-                                    icon: <UserRoundMinus />,
+                                    icon: <LuUserRoundMinus />,
                                     label: __("Leave", "zenboards"),
                                     action: () => handleRemoveMember({ id: parseInt(current_user_id) }),
                                 }]
                                 : []),
                             {
-                                icon: <UserRoundPlus />,
+                                icon: <LuUserPlus />,
                                 label: __("Add Members", "zenboards"),
                                 action: () => { setOpenAddMembersFromRight(true); setOpenAddMembers(false) },
                             },
                             {
-                                icon: <CalenderIcon />,
+                                icon: <FaRegCalendarAlt />,
                                 label: __("Set Date", "zenboards"),
                                 action: () => { setOpenAddDate(false); setOpenAddDateFromRight(true) },
                             },
                             {
-                                icon: <LinkIcon />,
+                                icon: <FiLink />,
                                 label: __("Attachment", "zenboards"),
                                 action: () => { }, // @todo: open modal to upload attachment
                             },
                             {
-                                icon: <MenuIcon />,
+                                icon: <BsListTask />,
                                 label: __("Checklist", "zenboards"),
                                 action: () => { },
                             },
                             {
-                                icon: <ServerIcon />,
+                                icon: <LuServer />,
                                 label: __("Custom Fields", "zenboards"),
                                 action: () => { },
                             },
                             {
-                                icon: <UserRoundMinus />,
+                                icon: <LuUserRoundMinus />,
                                 label: __("Move Card", "zenboards"),
                                 action: () => { setIsOpenMoveCard(true); },
                             },

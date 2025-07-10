@@ -1,6 +1,6 @@
 import React from 'react';
 import { __ } from '@wordpress/i18n';
-import { Button, Text } from '@chakra-ui/react';
+import { Box, Button, Text } from '@chakra-ui/react';
 
 const RightActions = ({
     items = []
@@ -23,7 +23,9 @@ const RightActions = ({
                     boxShadow="0px 0px 0px 1px var(--gray-muted, #CBD1D7) inset"
                     onClick={item?.action}
                 >
-                    {item.icon}
+                   <Box color="#000000">
+                     {item.icon}
+                   </Box>
                     <Text
                         color="#454F59"
                         fontSize="14px"
