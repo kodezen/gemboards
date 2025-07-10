@@ -8,14 +8,14 @@ export const sidebarMenus = [
         value: "tasks",
         icon: FiFileText,
     },
-    {
-        label: __( "Activities", 'zenboards' ),
-        value: "activities",
-        icon: LuFileChartLine,
-    },
-    {
-        label: __( "Preferences", 'zenboards' ),
-        value: "preferences",
-        icon: LuSettings2,
-    },
+    // {
+    //     label: __( "Activities", 'zenboards' ),
+    //     value: "activities",
+    //     icon: LuFileChartLine,
+    // },
+    // {
+    //     label: __( "Preferences", 'zenboards' ),
+    //     value: "preferences",
+    //     icon: LuSettings2,
+    // },
 ]

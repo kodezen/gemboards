@@ -3641,7 +3641,6 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var react_icons_fi__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react-icons/fi */ "./node_modules/react-icons/fi/index.mjs");
-/* harmony import */ var react_icons_lu__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! react-icons/lu */ "./node_modules/react-icons/lu/index.mjs");
 
 
 
@@ -3649,15 +3648,18 @@ const sidebarMenus = [{
   label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)("Tasks", 'zenboards'),
   value: "tasks",
   icon: react_icons_fi__WEBPACK_IMPORTED_MODULE_1__.FiFileText
-}, {
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)("Activities", 'zenboards'),
-  value: "activities",
-  icon: react_icons_lu__WEBPACK_IMPORTED_MODULE_2__.LuFileChartLine
-}, {
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)("Preferences", 'zenboards'),
-  value: "preferences",
-  icon: react_icons_lu__WEBPACK_IMPORTED_MODULE_2__.LuSettings2
-}];
+}
+// {
+//     label: __( "Activities", 'zenboards' ),
+//     value: "activities",
+//     icon: LuFileChartLine,
+// },
+// {
+//     label: __( "Preferences", 'zenboards' ),
+//     value: "preferences",
+//     icon: LuSettings2,
+// },
+];
 
 /***/ }),
 
