@@ -11,12 +11,13 @@ import {
 import { __ } from '@wordpress/i18n';
 import ZbDrawer from '@ZComponents/Drawer';
 import Dropdown from '@ZComponents/Dropdown';
-import { SearchIcon } from '../../../../../../assets/StaticIcons';
 import React, { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { getAllWpUsers } from '@ZRedux/slices/BoardSlice/BoardSlice';
 import AddMemberDropdown from './AddMemberDropdown';
 import { removeMemberFromBoard } from '@ZRedux/slices/BoardSlice/boardMember/boardMember';
+//icons
+import { CiSearch } from "react-icons/ci";
 
 
 const roleOptions = [
@@ -119,7 +120,7 @@ const MembersDrawer = ({
                     <Text fontWeight="bold">
                         {__('Boards Members :', 'zenboards')}
                     </Text>
-                    <InputGroup startElement={<SearchIcon />} width="40%">
+                    <InputGroup startElement={<CiSearch />} width="40%">
                         <Input
                             width="100%"
                             placeholder="Search members"

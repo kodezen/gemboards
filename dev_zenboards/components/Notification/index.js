@@ -4,7 +4,7 @@ import { useSelector, useDispatch } from 'react-redux';
 import { createPortal } from 'react-dom';
 import { showNotification } from '@ZRedux/slices/notificationSlice/notificationSlice';
 import { Button } from '@chakra-ui/react';
-import { CrossIcon } from '../../../assets/StaticIcons';
+import { RiCloseLargeLine } from "react-icons/ri";
 
 const iconType = (type) => {
 	switch (type) {
@@ -115,7 +115,7 @@ const Notification = () => {
 								'zenboards'
 							)}
 						>
-							<CrossIcon />
+							<RiCloseLargeLine />
 						</Button>
 					</div>,
 					document.body

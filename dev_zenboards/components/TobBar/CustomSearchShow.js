@@ -2,8 +2,8 @@ import React from 'react';
 import { __ } from '@wordpress/i18n';
 import { useDispatch, useSelector } from 'react-redux';
 import { AvatarFallback, AvatarImage, AvatarRoot, Button, Flex, Spinner, Text } from '@chakra-ui/react';
-import { CrossIcon } from '../../../assets/StaticIcons';
 import { addMemberToBoard } from '@ZRedux/slices/BoardSlice/boardMember/boardMember';
+import { RiCloseLargeLine } from "react-icons/ri";
 
 const CustomSearchShow = ({ isOpen, setIsOpen, loading }) => {
     const users = useSelector((state) => state.users);
@@ -19,7 +19,7 @@ const CustomSearchShow = ({ isOpen, setIsOpen, loading }) => {
             <Flex gap="12px" alignItems="center" justifyContent="space-between" width="100%">
                 <Text fontSize="14px" fontWeight="600">{__("Add Members", "zenboards")}</Text>
                 <Button variant="ghost" padding="2px" size="xs" onClick={() => setIsOpen(false)}>
-                    <CrossIcon />
+                    <RiCloseLargeLine />
                 </Button>
             </Flex>
 

@@ -1,9 +1,9 @@
 import React from 'react';
 import { __ } from '@wordpress/i18n';
 import { AvatarFallback, AvatarImage, AvatarRoot, Button, Flex, Spinner, Tag, Text } from '@chakra-ui/react';
-import { CrossIcon } from '../../../../../../assets/StaticIcons';
 import { useDispatch, useSelector } from 'react-redux';
 import { addMemberToBoard } from '@ZRedux/slices/BoardSlice/boardMember/boardMember';
+import { RiCloseLargeLine } from "react-icons/ri";
 
 const AddMemberDropdown = ({
     setIsOpen,
@@ -39,7 +39,7 @@ const AddMemberDropdown = ({
                     <Flex justifyContent="space-between" alignItems="center" width="100%">
                         <Text fontSize="14px" fontWeight="600">{__("Found Users", "zenboards")}</Text>
                         <Button variant="ghost" padding="4px" size="xs" onClick={() => setIsOpen(false)}>
-                            <CrossIcon />
+                            <RiCloseLargeLine />
                         </Button>
                     </Flex>
                     <Flex flexDirection="column" gap="8px" width="100%">

@@ -13,7 +13,10 @@ import ZMenu from '@ZComponents/Menu';
 import { useDispatch } from 'react-redux';
 import { deleteColumn } from '@ZRedux/slices/BoardSlice/columns/columns';
 import { generateSlug } from '@ZUtils/helper';
-import { CheckMarkIcon, CrossIcon, TrashIcon } from '../../../../../assets/StaticIcons';
+//icons
+import { RiCloseLargeLine } from "react-icons/ri";
+import { LuArchive } from "react-icons/lu";
+import { IoMdCheckmark } from "react-icons/io";
 
 const SortableColumn = ({
   index: columnIndex,
@@ -88,7 +91,7 @@ const SortableColumn = ({
           <Editable.Control>
             <Editable.CancelTrigger asChild>
               <IconButton variant="outline" padding="4px" height="unset" minWidth="unset">
-                <CrossIcon />
+                <RiCloseLargeLine />
               </IconButton>
             </Editable.CancelTrigger>
             <Editable.SubmitTrigger asChild>
@@ -102,7 +105,7 @@ const SortableColumn = ({
                 loading={isSubmitting}
                 disabled={isValueChanged}
               >
-                <CheckMarkIcon />
+                <IoMdCheckmark />
               </IconButton>
             </Editable.SubmitTrigger>
           </Editable.Control>
@@ -116,7 +119,7 @@ const SortableColumn = ({
               {
                 label: __('Delete', 'zenboards'),
                 value: 'delete',
-                icon: <TrashIcon />,
+                icon: <LuArchive />,
                 styles: {
                   color: 'fg.error',
                   fontWeight: '600',

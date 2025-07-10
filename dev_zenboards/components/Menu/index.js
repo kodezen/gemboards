@@ -1,5 +1,5 @@
 import { Button, Menu, Portal } from "@chakra-ui/react"
-import { ThreeDotIcon } from "../../../assets/StaticIcons"
+import { BsThreeDots } from "react-icons/bs";
 import { __ } from '@wordpress/i18n';
 
 const ZMenu = ({
@@ -19,7 +19,7 @@ const ZMenu = ({
                 outline="none"                     
                 onClick={(e) => e.stopPropagation()}
                 >
-                    <ThreeDotIcon />
+                    <BsThreeDots />
                 </Button>
             </Menu.Trigger>
             <Portal>

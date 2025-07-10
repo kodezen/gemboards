@@ -1,11 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { Button, Flex, Text } from '@chakra-ui/react';
-import { CrossIcon } from '../../../../../../../assets/StaticIcons';
 import Dropdown from '@ZComponents/Dropdown';
 import { useFormikContext } from 'formik';
 import Select from 'react-select';
 import { CustomOption, CustomSingleValue, PriorityPlaceholder } from '@ZComponents/ZenSelect';
+//icons
+import { RiCloseLargeLine } from "react-icons/ri";
+
 
 const MoveCardDropdown = ({
     currentBoard = {},
@@ -61,7 +63,7 @@ const MoveCardDropdown = ({
                     {__("Move Task", "zenboards")}
                 </Text>
                 <Button variant="ghost" size="sm" onClick={() => setIsOpen(false)}>
-                    <CrossIcon />
+                    <RiCloseLargeLine />
                 </Button>
             </Flex>
 

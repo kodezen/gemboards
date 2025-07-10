@@ -1,7 +1,7 @@
 import React from 'react';
 import { __ } from '@wordpress/i18n';
 import { AvatarFallback, AvatarImage, AvatarRoot, Box, Button, Flex, Input, Spinner, Text } from '@chakra-ui/react';
-import { CrossIcon } from '../../../assets/StaticIcons';
+import { RiCloseLargeLine } from "react-icons/ri";
 
 const SelectAndAddMembers = ({
     members = [],
@@ -67,7 +67,7 @@ const SelectAndAddMembers = ({
             <Flex justifyContent="space-between" alignItems="center">
                 <Text fontSize="14px" fontWeight="600">{__("Select Members", "zenboards")}</Text>
                 <Button variant="ghost" padding="2px" size="xs" onClick={() => setIsOpen(false)}>
-                    <CrossIcon />
+                    <RiCloseLargeLine />
                 </Button>
             </Flex>
             <Box
@@ -129,7 +129,7 @@ const SelectAndAddMembers = ({
                                     </Text>
                                 </Flex>
                                 {isAssigned(member.id) && <Button _hover={{ bg: "gray.200" }} variant="ghost" padding="2px" size="xs" onClick={() => removeAction(member)}>
-                                    <CrossIcon />
+                                    <RiCloseLargeLine />
                                 </Button>}
                             </Flex>
                         )) : (

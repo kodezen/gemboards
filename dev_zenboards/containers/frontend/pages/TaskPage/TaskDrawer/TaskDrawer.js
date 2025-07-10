@@ -2,8 +2,9 @@ import React from 'react';
 import { __ } from '@wordpress/i18n';
 import ZbDrawer from '@ZComponents/Drawer';
 import { AvatarFallback, AvatarImage, AvatarRoot, CheckboxControl, CheckboxHiddenInput, CheckboxLabel, CheckboxRoot, Flex, Input, InputGroup, Text } from '@chakra-ui/react';
-import { SearchIcon } from '../../../../../../assets/StaticIcons';
 import Dropdown from '@ZComponents/Dropdown';
+//icons
+import { CiSearch } from "react-icons/ci";
 
 const checkboxItems = [
     {
@@ -51,7 +52,7 @@ const TaskDrawer = ({
             closeOnInteractOutside={false}
         >
             <Flex flexDirection="column" alignItems="center" width="100%" gap="24px" marginTop="24px">
-                <InputGroup flex="1" startElement={<SearchIcon />}>
+                <InputGroup flex="1" startElement={<CiSearch />}>
                     <Input placeholder="Search cards, members, and more..." />
                 </InputGroup>
 
