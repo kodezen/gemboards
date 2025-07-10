@@ -20,6 +20,10 @@ import TaskDrawer from './TaskDrawer/TaskDrawer';
 import SubTopBar from '@ZComponents/SubTopBar';
 import AvatarGroupList from '@ZComponents/AvatarGroup';
 import MembersDrawer from './MemberDrawer';
+//icons
+import { LuStretchHorizontal } from "react-icons/lu";
+import { BsListTask } from "react-icons/bs";
+import { IoFilter } from "react-icons/io5";
 
 import './styles.scss';
 
@@ -360,13 +364,11 @@ const TaskPage = () => {
                   <Flex width="100%" justifyContent="space-between">
                     <Flex alignItems="center" gap="12px">
                       <Flex fontSize="14px" fontWeight="400" align="center" gap="2px">
-                        <MenuIcon />
+                        <BsListTask />
                         {__("List", "zenboards")}
                       </Flex>
                       <Flex fontSize="14px" fontWeight="400" align="center" gap="2px">
-                        <svg width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                          <path d="M14.5 10.6667C14.5 10.2985 14.2015 10 13.8334 10H3.16669C2.7985 10 2.50002 10.2985 2.50002 10.6667V12C2.50002 12.3682 2.7985 12.6667 3.16669 12.6667H13.8334C14.2015 12.6667 14.5 12.3682 14.5 12V10.6667ZM14.5 4C14.5 3.63181 14.2015 3.33333 13.8334 3.33333H3.16669C2.7985 3.33333 2.50002 3.63181 2.50002 4V5.33333C2.50002 5.70152 2.7985 6 3.16669 6H13.8334C14.2015 6 14.5 5.70152 14.5 5.33333V4ZM15.8334 12C15.8334 13.1046 14.9379 14 13.8334 14H3.16669C2.06212 14 1.16669 13.1046 1.16669 12V10.6667C1.16669 9.5621 2.06212 8.66667 3.16669 8.66667H13.8334C14.9379 8.66667 15.8334 9.5621 15.8334 10.6667V12ZM15.8334 5.33333C15.8334 6.4379 14.9379 7.33333 13.8334 7.33333H3.16669C2.06212 7.33333 1.16669 6.4379 1.16669 5.33333V4C1.16669 2.89543 2.06212 2 3.16669 2H13.8334C14.9379 2 15.8334 2.89543 15.8334 4V5.33333Z" fill="#738496" />
-                        </svg>
+                        <LuStretchHorizontal/>
                         {__("Board", "zenboards")}
                       </Flex>
                     </Flex>
@@ -380,7 +382,7 @@ const TaskPage = () => {
                       <MembersDrawer assignedMember={matchedBoard?.board_assignee} open={OpenMemberDrawer} onClose={() => setOpenMemberDrawer(false)} boardId={urlBoardId} />
 
                       <Button mb="4px" variant="outline" onClick={() => setIsOpenTaskDrawer(true)}>
-                        <FilterIcon />
+                        <IoFilter />
                         {__('Filter', 'zenboards')}
                       </Button>
                     </Flex>
