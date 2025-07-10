@@ -4,12 +4,18 @@ import { Box, Flex, Text } from '@chakra-ui/react';
 import { Avatar, AvatarGroup } from "@chakra-ui/react"
 import { app_route, formatCardDate } from '@ZUtils/helper';
 import ZMenu from '@ZComponents/Menu';
-import { ArchiveIcon, CopyIcon, PencilIcon, ShareIcon, ShuffleIcon, TrashIcon } from '../../../assets/StaticIcons';
 import { useDispatch, useSelector } from 'react-redux';
 import { archiveCard, deleteCard } from '@ZRedux/slices/BoardSlice/cards/cards';
 import SelectAndAddMembers from '@ZComponents/SelectAndAddMembers';
 import { addMemberToCard, removeMemberFromCard } from '@ZRedux/slices/BoardSlice/cardMember/cardMember';
 import AvatarGroupList from '@ZComponents/AvatarGroup';
+
+//icons
+import { MdOutlineEdit } from "react-icons/md";
+import { HiOutlineDuplicate } from "react-icons/hi";
+import { IoShareOutline, IoShuffle} from "react-icons/io5";
+import { LuArchive } from "react-icons/lu";
+import { FaRegTrashCan } from "react-icons/fa6";
 
 const ColumnCard = ({
   title = __('New Card', 'zenboards'),
@@ -94,7 +100,7 @@ const ColumnCard = ({
             {
               label: __("Edit", "zenboards"),
               value: "edit",
-              icon: <PencilIcon />,
+              icon: <MdOutlineEdit />,
               styles: {
                 fontWeight: '600',
               },
@@ -103,7 +109,7 @@ const ColumnCard = ({
             {
               label: __("Duplicate", "zenboards"),
               value: "duplicate",
-              icon: <CopyIcon />,
+              icon: <HiOutlineDuplicate />,
               styles: {
                 fontWeight: '600',
               },
@@ -112,7 +118,7 @@ const ColumnCard = ({
             {
               label: __("Share", "zenboards"),
               value: "share",
-              icon: <ShareIcon />,
+              icon: <IoShareOutline />,
               styles: {
                 fontWeight: '600',
               },
@@ -121,7 +127,7 @@ const ColumnCard = ({
             {
               label: __("Move", "zenboards"),
               value: "move",
-              icon: <ShuffleIcon />,
+              icon: <IoShuffle />,
               styles: {
                 fontWeight: '600',
               },
@@ -130,7 +136,7 @@ const ColumnCard = ({
             {
               label: __("Archive", "zenboards"),
               value: "archive",
-              icon: <ArchiveIcon />,
+              icon: <LuArchive />,
               styles: {
                 fontWeight: '600',
               },
@@ -139,7 +145,7 @@ const ColumnCard = ({
             {
               label: __("Delete", "zenboards"),
               value: "delete",
-              icon: <TrashIcon />,
+              icon: <FaRegTrashCan />,
               styles: {
                 color: 'fg.error',
                 fontWeight: '600',
