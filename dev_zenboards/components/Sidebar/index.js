@@ -20,8 +20,8 @@ import { DiScrum } from "react-icons/di";
 const mainItems = [
   { title: "Dashboard", icon: RxDashboard, url: "/", },
   { title: "Boards", icon: LuStretchHorizontal, url: "/boards", },
-  { title: "Report", icon: FiPieChart, url: "/reports" },
-  { title: "Settings", icon: IoSettingsOutline, url: "/settings" },
+  // { title: "Report", icon: FiPieChart, url: "/reports" },
+  // { title: "Settings", icon: IoSettingsOutline, url: "/settings" },
 ]
 
 const ZbSidebar = ({ toggleOpen }) => {
