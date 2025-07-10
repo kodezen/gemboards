@@ -1,7 +1,6 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { Box, Button, Grid, GridItem, Input, InputGroup, Tabs, Text } from '@chakra-ui/react';
-import { GridIcon, MenuIcon, SearchIcon } from '../../../../../assets/StaticIcons';
+import { Box, Button, Grid, GridItem, Input, InputGroup,Text } from '@chakra-ui/react';
 import BoardCard from '@ZComponents/Card/BoardCard';
 import { useDispatch, useSelector } from 'react-redux';
 import { createBoard, getAllBoards, updateBoard } from '@ZRedux/slices/BoardSlice/BoardSlice';
@@ -19,6 +18,10 @@ import { createColumn } from '@ZRedux/slices/BoardSlice/columns/columns';
 import Dropdown from '@ZComponents/Dropdown';
 import { addMemberToBoard } from '@ZRedux/slices/BoardSlice/boardMember/boardMember';
 import { current_user_id } from '@ZUtils/helper';
+//icons
+import { CiSearch } from "react-icons/ci";
+import { LuGrid2X2 } from "react-icons/lu";
+import { BsListTask } from "react-icons/bs";
 
 const BoardPage = () => {
     const boards = useSelector((state) => state.boards);
@@ -133,7 +136,7 @@ const BoardPage = () => {
                                 alignItems="center"
                                 gap="12px"
                             >
-                                <InputGroup flex="1" startElement={<SearchIcon />} >
+                                <InputGroup flex="1" startElement={<CiSearch />} >
                                     <Input placeholder="Search board..." />
                                 </InputGroup>
 
@@ -201,10 +204,10 @@ const BoardPage = () => {
                             >
                                 <Button onClick={() => setLayout('grid')} bg=
                                     {layout === "grid" ? '#E0E4E8' : '#FFF'} variant="outline" borderRadius="4px">
-                                    <GridIcon />
+                                    <LuGrid2X2 />
                                 </Button>
                                 <Button onClick={() => setLayout('flex')} bg={layout === "flex" ? '#E0E4E8' : '#FFF'} variant="outline" borderRadius="4px">
-                                    <MenuIcon />
+                                    <BsListTask />
                                 </Button>
                             </Box>
                         </Box>
