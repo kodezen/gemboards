@@ -16,6 +16,8 @@ class Helper
     const BOARD_CARD_ASSIGNEES_TABLE_NAME = ZENBOARDS_PLUGIN_SLUG . '_card_assignees';
     const BOARD_COLUMN_TABLE_NAME = ZENBOARDS_PLUGIN_SLUG . '_columns';
     const BOARD_SPRINTS_TABLE_NAME = ZENBOARDS_PLUGIN_SLUG . '_sprints';
+    const BOARD_COMMENTS_TABLE_NAME = ZENBOARDS_PLUGIN_SLUG . '_task_comments';
+    const BOARD_ATTACHMENTs_TABLE_NAME = ZENBOARDS_PLUGIN_SLUG . '_task_attachments';
     const USER_BOARD_IDS_META_KEY = 'zenboards_user_board_ids';
     const BOARD_TASK_POST_TYPE = 'zenboards_task';
 

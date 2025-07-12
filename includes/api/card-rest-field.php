@@ -12,7 +12,6 @@ class CardRestField
 {
     public static function register()
     {
-        // Register "card_data" field for REST API GET only
         register_rest_field('zenboards_task', 'card_data', [
             'get_callback' => [self::class, 'get_card_data'],
             'schema' => [
@@ -26,13 +25,11 @@ class CardRestField
                     'sprint_id'    => ['type' => 'integer'],
                     'sort_order'   => ['type' => 'integer'],
                     'archived'     => ['type' => 'boolean'],
-                    // 'started_date' => ['type' => 'string', 'format' => 'date'],
                     'due_date'     => ['type' => 'string', 'format' => 'date'],
                 ],
             ],
         ]);
 
-        // Hook into post save for REST create/update to handle card_data
         add_action('rest_after_insert_zenboards_task', [self::class, 'save_card_data'], 10, 3);
     }
 

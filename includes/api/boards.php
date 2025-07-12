@@ -2,6 +2,7 @@
 
 namespace ZenBoards\API;
 
+use PHPUnit\TextUI\Help;
 use ZenBoards\WpOrm\DB;
 
 if (! defined('ABSPATH')) {
@@ -164,6 +165,36 @@ class Boards extends WP_REST_Controller
                 $end_date         = get_post_meta($task_id, 'end_date', true);
                 $time             = get_post_meta($task_id, 'time', true);
 
+                $comments = (new DB(Helper::BOARD_COMMENTS_TABLE_NAME))
+                    ->where('task_id', $task_id)
+                    ->orderBy('created_at', 'ASC')
+                    ->get()
+                    ->map(function ($row) {
+                        return [
+                            'id'      => (int) $row->id,
+                            'user_id' => (int) $row->user_id,
+                            'content' => $row->comment,
+                            'date'    => $row->created_at,
+                            'avatar'  => get_avatar_url($row->user_id),
+                            'name'    => get_the_author_meta('display_name', $row->user_id),
+                        ];
+                    });
+
+                $attachments = (new DB(Helper::BOARD_ATTACHMENTs_TABLE_NAME))
+                    ->where('task_id', $task_id)
+                    ->orderBy('created_at', 'DESC')
+                    ->get()
+                    ->map(function ($file) {
+                        return [
+                            'id'        => (int) $file->id,
+                            'file_url'  => $file->file_url,
+                            'file_name' => $file->file_name,
+                            'file_type' => $file->file_type,
+                            'file_size' => (int) $file->file_size,
+                            'date'      => $file->created_at,
+                        ];
+                    });
+
                 $user_ids = (new DB(Helper::BOARD_CARD_ASSIGNEES_TABLE_NAME))
                     ->where('card_id', $card->id)
                     ->get()
@@ -177,16 +208,16 @@ class Boards extends WP_REST_Controller
                     ];
                 }, $user_ids);
 
-                $comments = get_comments(['post_id' => $task_id, 'status' => 'approve']);
-                $comment_data = array_map(function ($comment) {
-                    return [
-                        'id'        => (int) $comment->comment_ID,
-                        'content'   => $comment->comment_content,
-                        'date_time' => get_comment_date('Y-m-d H:i', $comment),
-                        'author'    => $comment->comment_author,
-                        'avatar'    => get_avatar_url($comment->user_id, ['size' => 96]),
-                    ];
-                }, $comments);
+                // $comments = get_comments(['post_id' => $task_id, 'status' => 'approve']);
+                // $comment_data = array_map(function ($comment) {
+                //     return [
+                //         'id'        => (int) $comment->comment_ID,
+                //         'content'   => $comment->comment_content,
+                //         'date_time' => get_comment_date('Y-m-d H:i', $comment),
+                //         'author'    => $comment->comment_author,
+                //         'avatar'    => get_avatar_url($comment->user_id, ['size' => 96]),
+                //     ];
+                // }, $comments);
 
                 $activity_data = [];
 
@@ -210,7 +241,8 @@ class Boards extends WP_REST_Controller
                         'time'      => $time,
                     ],
                     'assignee'    => $assignee_list,
-                    'comments'    => $comment_data,
+                    // 'comment_data'    => $comment_data,
+                    'comments'    => $comments,
                     'activity'    => $activity_data,
                     'attachments' => $attachments,
                 ];
