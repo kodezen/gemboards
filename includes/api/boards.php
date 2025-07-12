@@ -161,9 +161,24 @@ class Boards extends WP_REST_Controller
 
                 $task_title       = get_the_title($task_id);
                 $task_description = apply_filters('the_content', get_post_field('post_content', $task_id));
+                $priority = get_the_terms($task_id, ZENBOARDS_PLUGIN_SLUG . '_priority') ?: [];
+                $labels   = get_the_terms($task_id, ZENBOARDS_PLUGIN_SLUG . '_label') ?: [];
                 $start_date       = get_post_meta($task_id, 'start_date', true);
                 $end_date         = get_post_meta($task_id, 'end_date', true);
                 $time             = get_post_meta($task_id, 'time', true);
+
+                $normalize_terms = function ($terms) {
+                    return array_map(function ($term) {
+                        return [
+                            'id'    => (int) $term->term_id,
+                            'name'  => $term->name,
+                            'slug'  => $term->slug,
+                        ];
+                    }, $terms);
+                };
+
+                $priority_data = $normalize_terms($priority);
+                $labels_data   = $normalize_terms($labels);
 
                 $comments = (new DB(Helper::BOARD_COMMENTS_TABLE_NAME))
                     ->where('task_id', $task_id)
@@ -180,7 +195,7 @@ class Boards extends WP_REST_Controller
                         ];
                     });
 
-                $attachments = (new DB(Helper::BOARD_ATTACHMENTs_TABLE_NAME))
+                $attachments = (new DB(Helper::BOARD_ATTACHMENTS_TABLE_NAME))
                     ->where('task_id', $task_id)
                     ->orderBy('created_at', 'DESC')
                     ->get()
@@ -208,6 +223,19 @@ class Boards extends WP_REST_Controller
                     ];
                 }, $user_ids);
 
+                $checklist = (new DB(Helper::BOARD_CHECKLISTS_TABLE_NAME))
+                    ->where('task_id', $task_id)
+                    ->orderBy('sort_order', 'ASC')
+                    ->get()
+                    ->map(function ($item) {
+                        return [
+                            'id' => $item->id,
+                            'label' => $item->label,
+                            'is_checked' => (bool) $item->is_checked,
+                            'sort_order' => (int) $item->sort_order,
+                        ];
+                    });
+
                 // $comments = get_comments(['post_id' => $task_id, 'status' => 'approve']);
                 // $comment_data = array_map(function ($comment) {
                 //     return [
@@ -220,12 +248,6 @@ class Boards extends WP_REST_Controller
                 // }, $comments);
 
                 $activity_data = [];
-
-                $attachments = [
-                    'images' => [],
-                    'files' => [],
-                    'links' => []
-                ];
 
                 $card_data[] = [
                     'id'          => (int) $card->id,
@@ -244,7 +266,10 @@ class Boards extends WP_REST_Controller
                     // 'comment_data'    => $comment_data,
                     'comments'    => $comments,
                     'activity'    => $activity_data,
+                    'priority'    => $priority_data,
+                    'labels'      => $labels_data,
                     'attachments' => $attachments,
+                    'checklist'   => $checklist,
                 ];
             }
 

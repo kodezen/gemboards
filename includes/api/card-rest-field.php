@@ -26,6 +26,14 @@ class CardRestField
                     'sort_order'   => ['type' => 'integer'],
                     'archived'     => ['type' => 'boolean'],
                     'due_date'     => ['type' => 'string', 'format' => 'date'],
+                    'priority' => [
+                        'type' => 'array',
+                        'items' => ['type' => 'object'],
+                    ],
+                    'labels' => [
+                        'type' => 'array',
+                        'items' => ['type' => 'object'],
+                    ],
                 ],
             ],
         ]);
@@ -35,12 +43,38 @@ class CardRestField
 
     public static function get_card_data(array $post)
     {
+        $task_id = $post['id'];
+
         $db = new DB(Helper::BOARD_CARD_TABLE_NAME);
+        $row = $db->where('task_id', $task_id)->first();
 
-        $row = $db->where('task_id', $post['id'])->first();
+        if (! $row) {
+            return (object)[];
+        }
 
-        return $row ? $row->withSchema(CardSchema::class)->toArray() : (object)[];
+        $card_data = $row->withSchema(CardSchema::class)->toArray();
+
+        // Fetch taxonomies
+        $priority = get_the_terms($task_id, ZENBOARDS_PLUGIN_SLUG . '_priority') ?: [];
+        $labels = get_the_terms($task_id, ZENBOARDS_PLUGIN_SLUG . '_label') ?: [];
+
+        // Normalize taxonomy output
+        $normalize_terms = function ($terms) {
+            return array_map(function ($term) {
+                return [
+                    'id'    => (int) $term->term_id,
+                    'name'  => $term->name,
+                    'slug'  => $term->slug,
+                ];
+            }, $terms);
+        };
+
+        $card_data['priority']    = $normalize_terms($priority);
+        $card_data['labels']      = $normalize_terms($labels);
+
+        return $card_data;
     }
+
 
     public static function save_card_data(WP_Post $post, WP_REST_Request $request, bool $creating)
     {

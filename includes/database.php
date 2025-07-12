@@ -24,6 +24,7 @@ class Database {
 		Database\CreateCardAssigneesTable::up( $prefix, $charset_collate );
         Database\CreateTaskCommentsTable::up( $prefix, $charset_collate );
         Database\CreateTaskAttachmentsTable::up( $prefix, $charset_collate );
+        Database\CreateTaskChecklistTable::up( $prefix, $charset_collate );
 	}
 
 	public function register_post_type() {

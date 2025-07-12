@@ -10,7 +10,7 @@ use ZenBoards\Utils\Helper;
 
 class CreateTaskAttachmentsTable {
 	public static function up( $prefix, $charset_collate ) {
-		$table_name = $prefix . 'zenboard_task_attachments';
+		$table_name = $prefix . Helper::BOARD_ATTACHMENTS_TABLE_NAME;
 		$sql        = "CREATE TABLE IF NOT EXISTS $table_name (
 			id INT AUTO_INCREMENT PRIMARY KEY,
 			task_id INT NOT NULL,
