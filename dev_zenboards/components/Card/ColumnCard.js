@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { Box, Flex, Text } from '@chakra-ui/react';
+import { Box, Button, Flex, Text } from '@chakra-ui/react';
 import { Avatar, AvatarGroup } from "@chakra-ui/react"
 import { app_route, formatCardDate } from '@ZUtils/helper';
 import ZMenu from '@ZComponents/Menu';
@@ -9,13 +9,18 @@ import { archiveCard, deleteCard } from '@ZRedux/slices/BoardSlice/cards/cards';
 import SelectAndAddMembers from '@ZComponents/SelectAndAddMembers';
 import { addMemberToCard, removeMemberFromCard } from '@ZRedux/slices/BoardSlice/cardMember/cardMember';
 import AvatarGroupList from '@ZComponents/AvatarGroup';
+import { areAllKeysFilled } from '@ZContainers/frontend/pages/TaskPage/helper';
 
 //icons
 import { MdOutlineEdit } from "react-icons/md";
 import { HiOutlineDuplicate } from "react-icons/hi";
-import { IoShareOutline, IoShuffle} from "react-icons/io5";
+import { IoShareOutline, IoShuffle } from "react-icons/io5";
 import { LuArchive } from "react-icons/lu";
 import { FaRegTrashCan } from "react-icons/fa6";
+import { FaRegCalendarAlt } from "react-icons/fa";
+import CustomDateDropdown from '@ZContainers/frontend/pages/TaskPage/TaskDetails/CustomDateSelector';
+
+const cardData = [{}]
 
 const ColumnCard = ({
   title = __('New Card', 'zenboards'),
@@ -33,6 +38,8 @@ const ColumnCard = ({
   const boards = useSelector((state) => state.boards);
   const [searchQuery, setSearchQuery] = useState(false);
   const [filteredMembers, setFilteredMembers] = useState([]);
+  const [isOpenAddDate, setOpenAddDate] = useState(false);
+   const [isOpenAddDateFromRight, setOpenAddDateFromRight] = useState(false);
 
   const dispatch = useDispatch();
   const boardId = parseInt(app_route.board_id);
@@ -184,14 +191,43 @@ const ColumnCard = ({
 
         </Box> */}
 
-        <Text
+        {/* <Text
           fontSize="12px"
           fontWeight="500"
           color="#758191"
         >
           {formatCardDate(date_time.startDate, date_time.endDate, date_time.time)}
-        </Text>
+        </Text> */}
 
+        <Flex flexDirection="column" gap="8px">
+          {!areAllKeysFilled(cardData?.date_time) ? (
+            <Button
+              onClick={() => { setOpenAddDate(true); setOpenAddDateFromRight(false) }}
+              variant="subtle"
+              width="fit-content"
+              size="xs"
+            ><FaRegCalendarAlt /> {__("Set Date", "zenboards")}</Button>
+          ) : (
+            <Box display="flex" alignItems="center" gap="8px" padding="4px 14px" bg="#E0E4E8" borderRadius="4px" width="fit-content">
+              {areAllKeysFilled(cardData?.date_time) && (
+                <>
+                  <FaRegCalendarAlt />
+                  <Text color="#161A1D" fontSize="14px" fontWeight="600">
+                    {__(formatDateTimeRange(cardData?.date_time ?? null), "zenboards")}
+                  </Text>
+                </>
+              )}
+            </Box>
+          )}
+        </Flex>
+         {(isOpenAddDate || isOpenAddDateFromRight) && (
+                <CustomDateDropdown
+                    setIsOpen={isOpenAddDate ? setOpenAddDate : setOpenAddDateFromRight}
+                    columnIndex={columnIndex || ''}
+                    cardIndex={cardIndex || ''}
+                    cardData={cardData}
+                />
+            )}
 
       </Box>
     </Box>

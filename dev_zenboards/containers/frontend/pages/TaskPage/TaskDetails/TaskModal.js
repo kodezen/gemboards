@@ -180,7 +180,7 @@ const TaskModal = ({
                                 variant="subtle"
                                 width="fit-content"
                                 size="xs"
-                            ><GoPlus/> {__("Set Date", "zenboards")}</Button>
+                            ><FaRegCalendarAlt/> {__("Set Date", "zenboards")}</Button>
                         ) : (
                             <Box display="flex" alignItems="center" gap="8px" padding="4px 14px" bg="#E0E4E8" borderRadius="4px" width="fit-content">
                                 {areAllKeysFilled(cardData?.date_time) && (
