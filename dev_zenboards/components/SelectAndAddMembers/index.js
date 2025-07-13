@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { __ } from '@wordpress/i18n';
 import { AvatarFallback, AvatarImage, AvatarRoot, Box, Button, Flex, Input, Spinner, Text } from '@chakra-ui/react';
 //icons
@@ -16,6 +16,13 @@ const SelectAndAddMembers = ({
     setSearchQuery = () => { },
     suffix = 'board-card',
 }) => {
+    const containerRef = useRef(null);
+
+    useEffect(() => {
+        const clickOutSideHandler = (e) => !containerRef.current?.contains(e.target) && setIsOpen(false);
+        document.addEventListener('mousedown', clickOutSideHandler);
+        return () => document.removeEventListener('mousedown', clickOutSideHandler);
+    }, []);
 
     const isAssigned = (memberId) => {
         return assignees.some(assignee => assignee.id === memberId);
@@ -64,6 +71,7 @@ const SelectAndAddMembers = ({
             bg="#FFF"
             boxShadow="0px 0px 1px 0px rgba(20, 26, 36, 0.30), 0px 2px 4px 0px rgba(20, 26, 36, 0.10)"
             onClick={(e) => e.stopPropagation()}
+            ref={containerRef}
         >
 
             <Flex justifyContent="space-between" alignItems="center">
