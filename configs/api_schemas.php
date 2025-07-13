@@ -148,14 +148,53 @@ return [
                                             ],
                                         ],
                                     ],
-                                    'attachments' => [
-                                        'type' => 'object',
-                                        'properties' => [
-                                            'images' => ['type' => 'array', 'items' => ['type' => 'string']],
-                                            'files' => ['type' => 'array', 'items' => ['type' => 'string']],
-                                            'links' => ['type' => 'array', 'items' => ['type' => 'string']],
-                                        ],
+                                    'priority' => [
+                                        'type' => 'array',
+                                        'items' => [
+                                            'type' => 'object',
+                                            'properties' => [
+                                                'id' => ['type' => 'integer'],
+                                                'name' => ['type' => 'string'],
+                                                'slug' => ['type' => 'string'],
+                                            ]
                                     ],
+                                    'labels' => [
+                                        'type' => 'array',
+                                        'items' => [
+                                            'type' => 'object',
+                                            'properties' => [
+                                                'id' => ['type' => 'integer'],
+                                                'name' => ['type' => 'string'],
+                                                'slug' => ['type' => 'string'],
+                                            ]
+                                        ]
+                                    ],
+                                    'attachments' => [
+                                        'type' => 'array',
+                                        'items' => [
+                                            'type' => 'object',
+                                            'properties' => [
+                                                'id' => ['type' => 'integer'],
+                                                'file_url' => ['type' => 'string'],
+                                                'file_name' => ['type' => 'string'],
+                                                'file_type' => ['type' => 'string'],
+                                                'file_size' => ['type' => 'integer'],
+                                                'date' => ['type' => 'string'],
+                                            ]
+                                        ]
+                                    ],
+                                    'checklist' => [
+                                        'type' => 'array',
+                                        'items' => [
+                                            'type' => 'object',
+                                            'properties' => [
+                                                'id' => ['type' => 'integer'],
+                                                'label' => ['type' => 'string'],
+                                                'is_checked' => ['type' => 'boolean'],
+                                                'sort_order' => ['type' => 'integer'],
+                                            ]
+                                        ]
+                                    ]
                                 ],
                             ],
                         ],

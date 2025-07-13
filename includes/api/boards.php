@@ -307,11 +307,16 @@ class Boards extends WP_REST_Controller
         //     ['status' => 403]
         // );
     }
-
+   
     protected function cast_with_schema($data, $schema)
     {
         if (!isset($schema['type'])) {
             return $data;
+        }
+
+        // Convert Collection to array before processing
+        if ($data instanceof \ZenBoards\WpOrm\Collection) {
+            $data = $data->toArray();
         }
 
         switch ($schema['type']) {
