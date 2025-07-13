@@ -358,7 +358,9 @@ const TaskPage = () => {
         >
           {({ handleSubmit, setFieldValue, values }) => {
             return (
-              <>
+              <Box
+                background="#FFFFFF"
+              >
                 <SubTopBar heading={matchedBoard?.board_title}>
                   <Flex width="100%" justifyContent="space-between">
                     <Flex alignItems="center" gap="12px">
@@ -471,7 +473,7 @@ const TaskPage = () => {
                   open={isOpenTaskDrawer}
                   onClose={() => setIsOpenTaskDrawer(false)}
                 />
-              </>
+              </Box>
             )
           }}
         </Formik>
