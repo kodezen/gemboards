@@ -157,6 +157,7 @@ return [
                                                 'name' => ['type' => 'string'],
                                                 'slug' => ['type' => 'string'],
                                             ]
+                                        ]
                                     ],
                                     'labels' => [
                                         'type' => 'array',
