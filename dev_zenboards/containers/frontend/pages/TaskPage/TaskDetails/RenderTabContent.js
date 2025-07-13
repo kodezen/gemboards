@@ -9,6 +9,8 @@ import {
   Text,
   Textarea
 } from '@chakra-ui/react';
+import { useDispatch } from 'react-redux';
+import { useFormikContext } from 'formik';
 
 const RenderItem = ({ item }) => (
   <Flex gap="8px" width="100%" alignItems="center" key={item.id}>
@@ -32,16 +34,25 @@ const RenderItem = ({ item }) => (
   </Flex>
 );
 
-const RenderInput = () => (
+const RenderInput = ({ setFieldValue, handleSubmit, cardData }) => (
   <Flex gap="8px" width="100%" alignItems="start">
     <AvatarRoot size="xs">
       <AvatarFallback name="John Wick" />
       <AvatarImage src="https://shorturl.at/8dfzr" />
     </AvatarRoot>
     <Flex flexDirection="column" gap="8px" alignItems="flex-end" width="100%">
-      <Textarea placeholder="write a comment..." name="comment" />
+      <Textarea
+        placeholder="write a comment..."
+        name="comment"
+        onBlur={(e) => {
+          setFieldValue("comment", e.target.value);
+          setFieldValue("task_id", cardData?.task_id);
+          setFieldValue("column_id", cardData?.column_id);
+          setFieldValue("board_id", cardData?.board_id);
+        }}
+      />
       <Flex gap="8px" alignItems="center">
-        <Button size="xs" variant="solid" bg="var(--zenboards-primary-color)">
+        <Button size="xs" variant="solid" bg="var(--zenboards-primary-color)" onClick={handleSubmit}>
           {__("Comment", "zenboards")}
         </Button>
         <Button size="xs" variant="outline">
@@ -52,17 +63,24 @@ const RenderInput = () => (
   </Flex>
 );
 
-const RenderTabContent = ({ data = [], isComment, isActivity }) => {
+const RenderTabContent = ({
+  data = [],
+  isComment,
+  isActivity,
+  cardData
+}) => {
+  const { setFieldValue, handleSubmit } = useFormikContext();
+
   const shouldRenderInput = isComment || (!isComment && !isActivity);
 
   return (
     <Flex flexDirection="column" gap={isActivity ? "12px" : "16px"} width="100%" alignItems="flex-start">
-      {shouldRenderInput && <RenderInput />}
-      
+      {shouldRenderInput && <RenderInput cardData={cardData} setFieldValue={setFieldValue} handleSubmit={handleSubmit} />}
+
       {isActivity && <Text fontSize="14px" fontWeight="600">{__(`Activity history`, "zenboards")}</Text>}
       {isComment && <Text fontSize="14px" fontWeight="600">{__(`Comment ${data?.length}`, "zenboards")}</Text>}
       {!isComment && !isActivity && <Text fontSize="14px" fontWeight="600">{__(`All activities`, "zenboards")}</Text>}
-      
+
       {data.map((item) => (
         <RenderItem key={item.id} item={item} />
       ))}

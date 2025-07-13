@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import Modal from '@ZComponents/Modal/Modal';
-import { Avatar, Box, Button, Flex, Input, Text, Textarea } from '@chakra-ui/react';
+import { Box, Button, Flex, Text, Textarea } from '@chakra-ui/react';
 import RightActions from './RightActions';
-import { CalenderIcon, EyeIcon, LeftBarIcon, LinkIcon, MenuIcon, ServerIcon, UserRoundMinus, UserRoundPlus } from '../../../../../../assets/StaticIcons';
+import { CalenderIcon, LeftBarIcon, LinkIcon, MenuIcon, ServerIcon, UserRoundMinus, UserRoundPlus } from '../../../../../../assets/StaticIcons';
 import AvatarGroupList from '@ZComponents/AvatarGroup';
 import { current_user_id, formatDateTimeRange } from '@ZUtils/helper';
 import Tab from '@ZComponents/Tab';
@@ -49,13 +49,13 @@ const TaskModal = ({
         {
             label: __("Comments", "zenboards"),
             value: "comments",
-            content: <RenderTabContent data={cardData?.comments ?? []} isComment={true} />
+            content: <RenderTabContent data={cardData?.comments ?? []} isComment={true} cardData={cardData}/>
         },
-        {
-            label: __("Activity", "zenboards"),
-            value: "activity",
-            content: <RenderTabContent data={cardData?.activity ?? []} isActivity={true} />
-        },
+        // {
+        //     label: __("Activity", "zenboards"),
+        //     value: "activity",
+        //     content: <RenderTabContent data={cardData?.activity ?? []} isActivity={true} />
+        // },
     ]
 
     const handleAddMember = (member) => {
