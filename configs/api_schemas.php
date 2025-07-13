@@ -128,10 +128,11 @@ return [
                                             'type' => 'object',
                                             'properties' => [
                                                 'id' => ['type' => 'integer'],
+                                                'user_id' => ['type' => 'integer'],
                                                 'content' => ['type' => 'string'],
-                                                'date_time' => ['type' => 'string'],
-                                                'author' => ['type' => 'string'],
+                                                'date' => ['type' => 'datetime'],
                                                 'avatar' => ['type' => 'string'],
+                                                'name' => ['type' => 'string'],
                                             ],
                                         ],
                                     ],

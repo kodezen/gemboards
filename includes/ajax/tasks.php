@@ -143,6 +143,7 @@ class Tasks extends AbstractAjaxHandler
             wp_send_json_success([
                 'id'      => $id,
                 'user_id' => $user_id,
+                'task_id' => $task_id,
                 'name'    => get_the_author_meta('display_name', $user_id),
                 'avatar'  => get_avatar_url($user_id),
                 'content' => $comment,

@@ -182,7 +182,7 @@ class Boards extends WP_REST_Controller
 
                 $comments = (new DB(Helper::BOARD_COMMENTS_TABLE_NAME))
                     ->where('task_id', $task_id)
-                    ->orderBy('created_at', 'ASC')
+                    ->orderBy('created_at', 'DESC')
                     ->get()
                     ->map(function ($row) {
                         return [
@@ -307,7 +307,7 @@ class Boards extends WP_REST_Controller
         //     ['status' => 403]
         // );
     }
-   
+
     protected function cast_with_schema($data, $schema)
     {
         if (!isset($schema['type'])) {
