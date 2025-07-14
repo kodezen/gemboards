@@ -247,7 +247,7 @@ const TaskModal = ({
                                 />
                             </Box>
                         ) : (
-                            <Text fontSize="14px" color="#454F59" fontWeight="400" width="100%">
+                            <Text fontSize="14px" color="#454F59" fontWeight="400" width="100%" onClick={() => setIsEditingDesc(true)}>
                                 {__(cardData?.description ?? '', "zenboards")}
                             </Text>)}
                     </Flex>
