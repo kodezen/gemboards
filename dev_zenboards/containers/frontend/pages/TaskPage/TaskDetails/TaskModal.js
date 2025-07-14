@@ -5,7 +5,7 @@ import { Avatar, Box, Button, Flex, Input, Text, Textarea } from '@chakra-ui/rea
 import RightActions from './RightActions';
 import { CalenderIcon, EyeIcon, LeftBarIcon, LinkIcon, MenuIcon, ServerIcon, UserRoundMinus, UserRoundPlus } from '../../../../../../assets/StaticIcons';
 import AvatarGroupList from '@ZComponents/AvatarGroup';
-import { current_user_id, formatDateTimeRange } from '@ZUtils/helper';
+import { ajax_url, current_user_id, formatDateTimeRange, zenboards_nonce } from '@ZUtils/helper';
 import Tab from '@ZComponents/Tab';
 import RenderTabContent from './RenderTabContent';
 import { areAllKeysFilled } from '../helper';
@@ -15,6 +15,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import SelectAndAddMembers from '@ZComponents/SelectAndAddMembers';
 import { addMemberToCard, removeMemberFromCard } from '@ZRedux/slices/BoardSlice/cardMember/cardMember';
 import MoveCardDropdown from './MoveCardDropdown';
+import axios from 'axios';
 
 const TaskModal = ({
     isOpen,
@@ -76,6 +77,20 @@ const TaskModal = ({
     }, [searchQuery, currentBoardMembers]);
 
     const isCurrentUserInThisTask = cardData?.assignee?.find((member) => member?.id === parseInt(current_user_id));
+
+    // Drag and Drop upload and Control + V upload all files
+    const uploadFile = async (file) => {
+        console.log({file})
+        const formData = new FormData();
+        formData.append('action', `zenboards/upload_task_attachment`);
+        // formData.append('zen_action', `upload_task_attachment`);
+        formData.append('task_id', cardData.task_id);
+        formData.append('file', file);
+        formData.append('security', zenboards_nonce);
+
+        const response = await axios.post(ajax_url, formData);
+        console.log({response})
+    };
 
     return (
         <Modal
@@ -202,15 +217,35 @@ const TaskModal = ({
                             {(isEditingDesc || !cardData.description) && <Button borderRadius="4px" color="#FFFFFF" bg="var(--zenboards-primary-color)" onClick={() => { setIsEditingDesc(false); handleSubmit(); }}>{__("Save", "zenboards")}</Button>}
                         </Flex>
                         {(isEditingDesc || !cardData.description) ? (
-                            <Textarea
-                                placeholder="Add more detailed description..."
-                                name='task_description'
-                                defaultValue={cardData.description}
-                                onChange={(e) => {
-                                    setFieldValue(`columns[${columnIndex}].cards[${cardIndex}].description`, e.target.value);
-                                    setFieldValue('task_id', cardData.task_id);
+                            <Box
+                                id="dropZone"
+                                onDragOver={(e) => e.preventDefault()}
+                                onDrop={(e) => {
+                                    e.preventDefault();
+                                    const files = Array.from(e.dataTransfer.files);
+                                    files.forEach(uploadFile);
                                 }}
-                            />
+                                onPaste={e => {
+                                    const items = e.clipboardData.items;
+                                    for (const item of items) {
+                                        if (item.kind === 'file') {
+                                            const file = item.getAsFile();
+                                            console.log({file})
+                                            if (file) uploadFile(file);
+                                        }
+                                    }
+                                }}
+                            >
+                                <Textarea
+                                    placeholder="Add more detailed description..."
+                                    name='task_description'
+                                    defaultValue={cardData.description}
+                                    onChange={(e) => {
+                                        setFieldValue(`columns[${columnIndex}].cards[${cardIndex}].description`, e.target.value);
+                                        setFieldValue('task_id', cardData.task_id);
+                                    }}
+                                />
+                            </Box>
                         ) : (
                             <Text fontSize="14px" color="#454F59" fontWeight="400" width="100%">
                                 {__(cardData?.description ?? '', "zenboards")}
