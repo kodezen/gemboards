@@ -20,8 +20,6 @@ import SubTopBar from '@ZComponents/SubTopBar';
 import AvatarGroupList from '@ZComponents/AvatarGroup';
 import MembersDrawer from './MemberDrawer';
 //icons
-import { LuStretchHorizontal } from "react-icons/lu";
-import { BsListTask } from "react-icons/bs";
 import { IoFilter } from "react-icons/io5";
 
 import './styles.scss';
@@ -363,16 +361,6 @@ const TaskPage = () => {
               >
                 <SubTopBar heading={matchedBoard?.board_title}>
                   <Flex width="100%" justifyContent="space-between">
-                    <Flex alignItems="center" gap="12px">
-                      <Flex fontSize="14px" fontWeight="400" align="center" gap="2px">
-                        <BsListTask />
-                        {__("List", "zenboards")}
-                      </Flex>
-                      <Flex fontSize="14px" fontWeight="400" align="center" gap="2px">
-                        <LuStretchHorizontal/>
-                        {__("Board", "zenboards")}
-                      </Flex>
-                    </Flex>
                     <Flex gap="8px">
                       <AvatarGroupList
                         avatars={matchedBoard?.board_assignee}

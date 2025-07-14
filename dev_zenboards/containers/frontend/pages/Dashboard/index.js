@@ -173,11 +173,10 @@ const Dashboard = () => {
                                     <GoPlus/>
                                     {__('Add new board', 'zenboards')}
                                 </Button>
-
-                                {/* <BoardDrawer
-                                    openDrawer={openDrawer}
+                                 <BoardDrawer
+                                    openDrawer={openDrawer || boards?.isDrawerOpen}
                                     setOpenDrawer={setOpenDrawer}
-                                /> */}
+                                /> 
                             </Box>
                         </Box>
                         <Box
