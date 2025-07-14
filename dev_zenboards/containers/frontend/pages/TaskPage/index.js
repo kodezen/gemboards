@@ -14,11 +14,11 @@ import { generateSlug } from '@ZUtils/helper';
 import { getMemberListOfBoard } from '@ZRedux/slices/BoardSlice/boardMember/boardMember';
 import ColumnCard from '@ZComponents/Card/ColumnCard';
 import SortableColumn from './SortableColumn';
-import Loader from '@ZComponents/Loader';
 import TaskDrawer from './TaskDrawer/TaskDrawer';
 import SubTopBar from '@ZComponents/SubTopBar';
 import AvatarGroupList from '@ZComponents/AvatarGroup';
 import MembersDrawer from './MemberDrawer';
+import TaskSkeleton from '@ZComponents/Skeletons/TasksSkeleton';
 //icons
 import { IoFilter } from "react-icons/io5";
 
@@ -347,7 +347,7 @@ const TaskPage = () => {
   }
   return (
     <>
-      {isLoading ? <Loader /> : (
+      {isLoading ? <TaskSkeleton /> : (
 
         <Formik
           enableReinitialize={true}

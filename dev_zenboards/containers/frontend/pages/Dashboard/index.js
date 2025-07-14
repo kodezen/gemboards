@@ -5,7 +5,6 @@ import BoardCard from '@ZComponents/Card/BoardCard';
 import { useDispatch, useSelector } from 'react-redux';
 import { createBoard, getAllBoards, openBoardDrawer, updateBoard } from '@ZRedux/slices/BoardSlice/BoardSlice';
 import { useNavigate } from 'react-router-dom';
-import Loader from '@ZComponents/Loader';
 import BoardDrawer from '../BoardPage/BoardDrawer/BoardDrawer';
 import { Formik } from 'formik';
 import {
@@ -17,6 +16,7 @@ import {
 import { createColumn } from '@ZRedux/slices/BoardSlice/columns/columns';
 import Dropdown from '@ZComponents/Dropdown';
 import Tab from '@ZComponents/Tab';
+import BoardsSkeleton from '@ZComponents/Skeletons/BoardSkeleton';
 //icons
 import { CiSearch } from "react-icons/ci";
 import { LuGrid2X2 } from "react-icons/lu";
@@ -236,7 +236,7 @@ const Dashboard = () => {
                             w="100%"
                         >
                             {dataFetchingStatus ? (
-                                <Loader />
+                                <BoardsSkeleton/>
                             ) : boards.data.slice(0, 3).map(item => (
                                 <GridItem colSpan={1}>
                                     <BoardCard
