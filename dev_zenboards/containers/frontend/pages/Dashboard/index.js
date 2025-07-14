@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { Box, Button, Grid, GridItem, Input, InputGroup, Text } from '@chakra-ui/react';
+import { Box, Button, Grid, GridItem, Input, InputGroup, Text, useRecipe, Flex } from '@chakra-ui/react';
 import BoardCard from '@ZComponents/Card/BoardCard';
 import { useDispatch, useSelector } from 'react-redux';
 import { createBoard, getAllBoards, openBoardDrawer, updateBoard } from '@ZRedux/slices/BoardSlice/BoardSlice';
@@ -55,6 +55,8 @@ const Dashboard = () => {
     const [id, setId] = useState(null);
     const [isOpenCardId, setIsOpenCardId] = useState(null);
     const [layout, setLayout] = useState('grid');
+    const recipe = useRecipe({ key: "defaultBorderStyle" });
+    const defaultBorderStyles = recipe();
 
     const dispatch = useDispatch();
     const navigate = useNavigate();
@@ -235,6 +237,21 @@ const Dashboard = () => {
                             boxShadow="var(--zenboards-box-shadow)"
                             w="100%"
                         >
+                            {(boards.data && boards.data.length == 0 && !dataFetchingStatus) && (
+                                <Box
+                                    h="150px"
+                                    css={defaultBorderStyles}
+                                    cursor="pointer"
+                                    onClick={() => setOpenDrawer(true)}
+                                >
+                                    <Box h="100%" flexDirection="column" color="var(--zenboards-primary-color)">
+                                        <Flex alignItems="center" justifyContent="center" h="100%">
+                                            <GoPlus />
+                                            <Text fontWeight="600">Add new board</Text>
+                                        </Flex>
+                                    </Box>
+                                </Box>
+                            )}
                             {dataFetchingStatus ? (
                                 <BoardsSkeleton/>
                             ) : boards.data.slice(0, 3).map(item => (

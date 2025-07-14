@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { Box, Button, Grid, GridItem, Input, InputGroup,Text } from '@chakra-ui/react';
+import { Box, Button, Flex, Grid, GridItem, Input, InputGroup, Text, useRecipe } from '@chakra-ui/react';
 import BoardCard from '@ZComponents/Card/BoardCard';
 import { useDispatch, useSelector } from 'react-redux';
 import { createBoard, getAllBoards, updateBoard } from '@ZRedux/slices/BoardSlice/BoardSlice';
@@ -31,6 +31,8 @@ const BoardPage = () => {
     const [id, setId] = useState(null);
     const [layout, setLayout] = useState('grid');
     const [isOpenCardId, setIsOpenCardId] = useState(null);
+    const recipe = useRecipe({ key: "defaultBorderStyle" });
+    const defaultBorderStyles = recipe();
 
     const dispatch = useDispatch();
     const navigate = useNavigate();
@@ -100,7 +102,7 @@ const BoardPage = () => {
                     const filteredBoards = React.useMemo(() => {
                         const boardArray = Array.isArray(boards.data) ? [...boards.data] : [];
 
-                        if (!values.filter?.sort_by_asc_desc) return boardArray; 
+                        if (!values.filter?.sort_by_asc_desc) return boardArray;
 
                         return boardArray.sort((a, b) => {
                             const nameA = String(a.board_name || '').toLowerCase();
@@ -145,7 +147,7 @@ const BoardPage = () => {
                                     onClick={() => setOpenDrawer(true)}
                                     bg="var(--zenboards-primary-color)"
                                     variant="solid">
-                                    <GoPlus/>
+                                    <GoPlus />
                                     {__('Add new board', 'zenboards')}
                                 </Button>
 
@@ -211,6 +213,21 @@ const BoardPage = () => {
                             boxShadow="var(--zenboards-box-shadow)"
                             w="100%"
                         >
+                            {(boards.data && boards.data.length == 0 && !dataFetchingStatus) && (
+                                <Box
+                                    h="150px"
+                                    css={defaultBorderStyles}
+                                    cursor="pointer"
+                                    onClick={() => setOpenDrawer(true)}
+                                >
+                                    <Box h="100%" flexDirection="column" color="var(--zenboards-primary-color)">
+                                        <Flex alignItems="center" justifyContent="center" h="100%">
+                                            <GoPlus />
+                                            <Text fontWeight="600">Add new board</Text>
+                                        </Flex>
+                                    </Box>
+                                </Box>
+                            )}
                             {dataFetchingStatus ? (
                                 <BoardsSkeleton />
                             ) : filteredBoards.map(item => (
