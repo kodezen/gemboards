@@ -402,7 +402,11 @@ const TaskPage = () => {
       };
 
       dispatch(addTaskComment(newCommentData)).finally(() => {
-        resetForm();
+        resetForm({
+          values: {
+            comment: ''
+          }
+        });
         setSubmitting(false);
       })
       return;

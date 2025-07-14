@@ -44,7 +44,7 @@ const TaskModal = ({
         {
             label: __("All", "zenboards"),
             value: "all",
-            content: <RenderTabContent data={[...cardData?.comments ?? [], ...cardData?.activity ?? []]} isComment={false} isActivity={false} />
+            content: <RenderTabContent data={[...cardData?.comments ?? [], ...cardData?.activity ?? []]} isComment={false} isActivity={false} cardData={cardData}/>
         },
         {
             label: __("Comments", "zenboards"),

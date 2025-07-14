@@ -65,14 +65,13 @@ const Modal = ({
       closeOnInteractOutside={closeOnInteractOutside}
       modal={closeOnInteractOutside}
       className="zenboards-modal"
-      zIndex="9999"
       {...props}
     >
       <div>
         <Portal>
           {closeOnInteractOutside && <DialogBackdrop />}
           <DialogPositioner>
-            <DialogContent maxWidth={customWidth}>
+            <DialogContent maxWidth={customWidth} maxH="800px" zIndex="9999">
               <DialogHeader
                 borderBottomWidth="1px"
                 borderColor={defaultBorderStyles.borderColor}
