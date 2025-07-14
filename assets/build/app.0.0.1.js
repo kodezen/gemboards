@@ -526,11 +526,16 @@ const ColumnCard = ({
             })]
           })
         })
-      }), (isOpenAddDate || isOpenAddDateFromRight) && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_ZContainers_frontend_pages_TaskPage_TaskDetails_CustomDateSelector__WEBPACK_IMPORTED_MODULE_9__["default"], {
-        setIsOpen: isOpenAddDate ? setOpenAddDate : setOpenAddDateFromRight,
-        columnIndex: columnIndex || '',
-        cardIndex: cardIndex || '',
-        cardData: cardData
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.Box, {
+        position: "absolute",
+        top: "108px",
+        left: "340px",
+        children: (isOpenAddDate || isOpenAddDateFromRight) && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_ZContainers_frontend_pages_TaskPage_TaskDetails_CustomDateSelector__WEBPACK_IMPORTED_MODULE_9__["default"], {
+          setIsOpen: isOpenAddDate ? setOpenAddDate : setOpenAddDateFromRight,
+          columnIndex: columnIndex || '',
+          cardIndex: cardIndex || '',
+          cardData: cardData
+        })
       })]
     })]
   });

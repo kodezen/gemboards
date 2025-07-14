@@ -377,7 +377,7 @@ const TaskPage = () => {
                       <AvatarGroupList
                         avatars={matchedBoard?.board_assignee}
                         onClick={() => setOpenMemberDrawer(true)}
-                        isAssignable={true}
+                         isAssignable={true}
                       />
                       {/* Member Drawer */}
                       <MembersDrawer assignedMember={matchedBoard?.board_assignee} open={OpenMemberDrawer} onClose={() => setOpenMemberDrawer(false)} boardId={urlBoardId} />

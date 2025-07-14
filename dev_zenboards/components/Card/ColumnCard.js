@@ -39,7 +39,7 @@ const ColumnCard = ({
   const [searchQuery, setSearchQuery] = useState(false);
   const [filteredMembers, setFilteredMembers] = useState([]);
   const [isOpenAddDate, setOpenAddDate] = useState(false);
-   const [isOpenAddDateFromRight, setOpenAddDateFromRight] = useState(false);
+  const [isOpenAddDateFromRight, setOpenAddDateFromRight] = useState(false);
 
   const dispatch = useDispatch();
   const boardId = parseInt(app_route.board_id);
@@ -220,14 +220,20 @@ const ColumnCard = ({
             </Box>
           )}
         </Flex>
-         {(isOpenAddDate || isOpenAddDateFromRight) && (
-                <CustomDateDropdown
-                    setIsOpen={isOpenAddDate ? setOpenAddDate : setOpenAddDateFromRight}
-                    columnIndex={columnIndex || ''}
-                    cardIndex={cardIndex || ''}
-                    cardData={cardData}
-                />
-            )}
+        <Box  
+        position="absolute"
+        top="108px"
+        left="340px"
+        >
+          {(isOpenAddDate || isOpenAddDateFromRight) && (
+            <CustomDateDropdown
+              setIsOpen={isOpenAddDate ? setOpenAddDate : setOpenAddDateFromRight}
+              columnIndex={columnIndex || ''}
+              cardIndex={cardIndex || ''}
+              cardData={cardData}
+            />
+          )}
+        </Box>
 
       </Box>
     </Box>
