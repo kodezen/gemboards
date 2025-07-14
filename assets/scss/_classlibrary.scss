@@ -21,7 +21,8 @@
         &__menu {
             background: #fff;
             // width: min-content;
-            width: 100%;
+            // width: 100%;
+            min-width: min-content;
         }
 
         // &__placeholder {
