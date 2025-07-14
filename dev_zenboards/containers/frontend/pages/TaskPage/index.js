@@ -22,6 +22,7 @@ import AvatarGroupList from '@ZComponents/AvatarGroup';
 import MembersDrawer from './MemberDrawer';
 
 import './styles.scss';
+import { addTaskComment } from '@ZRedux/slices/BoardSlice/comments/comments';
 
 const TaskPage = () => {
   const boards = useSelector((state) => state.boards);
@@ -323,7 +324,7 @@ const TaskPage = () => {
               );
               setColumns(newColumnsToSet);
             } else {
-              
+
               // Column was previously empty, add this card with sort_order: 1
               const newCard = { ...moveableCard, sort_order: 1 };
               const newColumnsToSet = columns.map(column =>
@@ -384,6 +385,30 @@ const TaskPage = () => {
         });
         return;
       }
+      return;
+    }
+
+    /**
+     * __________________________
+     * Add new Comment into Task/Card
+     * __________________________
+     */
+    if (values.task_id && values.comment) {
+      const newCommentData = {
+        task_id: values.task_id,
+        comment: values.comment,
+        column_id: values.column_id,
+        board_id: values.board_id
+      };
+
+      dispatch(addTaskComment(newCommentData)).finally(() => {
+        resetForm({
+          values: {
+            comment: ''
+          }
+        });
+        setSubmitting(false);
+      })
       return;
     }
 

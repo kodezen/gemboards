@@ -13,7 +13,7 @@ import {
   Box,
   Text,
 } from "@chakra-ui/react";
-import {__} from '@wordpress/i18n';
+import { __ } from '@wordpress/i18n';
 
 const Modal = ({
   title = __("Modal Title", "zenboards"),
@@ -23,7 +23,7 @@ const Modal = ({
   motionPreset = "slide-in-bottom",
   children,
   isOpen = false,
-  onClose = () => {},
+  onClose = () => { },
   closeOnInteractOutside = true,
   footerButtons = null,
   initialFocusEl = null,
@@ -32,26 +32,26 @@ const Modal = ({
   const recipe = useRecipe({ key: "defaultBorderStyle" });
   const defaultBorderStyles = recipe();
 
-const SIZE_WIDTH_MAP = {
-  sm: "768px",
-  md: "1242px",
-  lg: "1440px",
-  full: "100%",
-};
+  const SIZE_WIDTH_MAP = {
+    sm: "768px",
+    md: "1242px",
+    lg: "1440px",
+    full: "100%",
+  };
 
-const isCssUnit = (value) => {
-  if (typeof value !== "string") return false;
-  const cssUnitPattern = /^-?\d+(\.\d+)?(px|%|rem|em|vh|vw)$/;
-  return cssUnitPattern.test(value);
-};
+  const isCssUnit = (value) => {
+    if (typeof value !== "string") return false;
+    const cssUnitPattern = /^-?\d+(\.\d+)?(px|%|rem|em|vh|vw)$/;
+    return cssUnitPattern.test(value);
+  };
 
-const getResolvedWidth = (sizeKey) => {
-  if (!sizeKey) return "auto";
-  if (isCssUnit(sizeKey)) return sizeKey;
-  return SIZE_WIDTH_MAP[sizeKey] || "auto";
-};
+  const getResolvedWidth = (sizeKey) => {
+    if (!sizeKey) return "auto";
+    if (isCssUnit(sizeKey)) return sizeKey;
+    return SIZE_WIDTH_MAP[sizeKey] || "auto";
+  };
 
-const customWidth = getResolvedWidth(size);
+  const customWidth = getResolvedWidth(size);
 
   return (
     <Dialog.Root
@@ -67,48 +67,50 @@ const customWidth = getResolvedWidth(size);
       className="zenboards-modal"
       {...props}
     >
-      <Portal>
-        {closeOnInteractOutside && <DialogBackdrop />}
-        <DialogPositioner>
-          <DialogContent maxWidth={customWidth}>
-            <DialogHeader
-              borderBottomWidth="1px"
-              borderColor={defaultBorderStyles.borderColor}
-            >
-              <DialogTitle
+      <div>
+        <Portal>
+          {closeOnInteractOutside && <DialogBackdrop />}
+          <DialogPositioner>
+            <DialogContent maxWidth={customWidth} maxH="800px" zIndex="9999">
+              <DialogHeader
+                borderBottomWidth="1px"
+                borderColor={defaultBorderStyles.borderColor}
               >
-                <Text
-                  fontSize="sm"
-                  fontWeight="semibold"
-                  lineHeight="28px"
+                <DialogTitle
                 >
-                  {title}
-                </Text>
-              </DialogTitle>
-              <DialogCloseTrigger asChild>
-                <CloseButton
-                  size="sm"
-                  position="absolute"
-                  top="1rem"
-                  right="1rem"
-                  css={defaultBorderStyles}
-                />
-              </DialogCloseTrigger>
-            </DialogHeader>
-            <DialogBody>{children}</DialogBody>
+                  <Text
+                    fontSize="sm"
+                    fontWeight="semibold"
+                    lineHeight="28px"
+                  >
+                    {title}
+                  </Text>
+                </DialogTitle>
+                <DialogCloseTrigger asChild>
+                  <CloseButton
+                    size="sm"
+                    position="absolute"
+                    top="1rem"
+                    right="1rem"
+                    css={defaultBorderStyles}
+                  />
+                </DialogCloseTrigger>
+              </DialogHeader>
+              <DialogBody>{children}</DialogBody>
 
-            {footerButtons && (
-              <Box
-                display="flex"
-                gap={4}
-                justifyContent="flex-end"
-                p={4}>
-                {footerButtons}
-              </Box>
-            )}
-          </DialogContent>
-        </DialogPositioner>
-      </Portal>
+              {footerButtons && (
+                <Box
+                  display="flex"
+                  gap={4}
+                  justifyContent="flex-end"
+                  p={4}>
+                  {footerButtons}
+                </Box>
+              )}
+            </DialogContent>
+          </DialogPositioner>
+        </Portal>
+      </div>
     </Dialog.Root>
   );
 };

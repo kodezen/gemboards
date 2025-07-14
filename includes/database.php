@@ -22,6 +22,9 @@ class Database {
 		Database\CreateColumnsTable::up( $prefix, $charset_collate );
 		Database\CreateCardsTable::up( $prefix, $charset_collate );
 		Database\CreateCardAssigneesTable::up( $prefix, $charset_collate );
+        Database\CreateTaskCommentsTable::up( $prefix, $charset_collate );
+        Database\CreateTaskAttachmentsTable::up( $prefix, $charset_collate );
+        Database\CreateTaskChecklistTable::up( $prefix, $charset_collate );
 	}
 
 	public function register_post_type() {
@@ -57,14 +60,14 @@ class Database {
 
 	public function register_taxonomy(){
 		$post_type = ZENBOARDS_PLUGIN_SLUG . '_task';
-		
+
 		register_taxonomy( ZENBOARDS_PLUGIN_SLUG . '_priority', $post_type, [
 			'label' => 'Priority',
 			'public' => true,
 			'hierarchical' => false,
 			'show_in_rest' => true
 		]);
-	
+
 		register_taxonomy( ZENBOARDS_PLUGIN_SLUG . '_label', $post_type, [
 			'label' => 'Labels',
 			'public' => true,

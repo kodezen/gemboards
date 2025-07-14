@@ -6,6 +6,7 @@ import { createColumn, deleteColumn, updateColumn } from "./columns/columns";
 import { archiveCard, createCard, deleteCard, updateCard } from "./cards/cards";
 import { addMemberToBoard, getMemberListOfBoard, removeMemberFromBoard } from "./boardMember/boardMember";
 import { addMemberToCard, removeMemberFromCard } from "./cardMember/cardMember";
+import { addTaskComment } from "./comments/comments";
 
 export const getAllWpUsers = createAsyncThunk('zenBoards/getAllWpUsers', async (_, thunkAPI) => {
     try {
@@ -422,6 +423,24 @@ const boardSlice = createSlice({
                 if (!card) return;
 
                 card.assignee = card.assignee.filter(assignee => assignee.id !== res.user_id);
+            })
+
+            /**
+             * comment management
+             */
+            .addCase(addTaskComment.fulfilled, (state, action) => {
+                const { res, board_id, column_id, task_id } = action.payload;
+
+                const board = state.data.find(b => parseInt(b.board_id) === parseInt(board_id));
+                if (!board) return;
+
+                const column = board.columns.find(c => parseInt(c.id) === parseInt(column_id));
+                if (!column) return;
+
+                const card = column.cards.find(c => parseInt(c.task_id) === parseInt(task_id));
+                if (!card) return;
+
+                card.comments = [...card.comments, res];
             })
     },
 })
