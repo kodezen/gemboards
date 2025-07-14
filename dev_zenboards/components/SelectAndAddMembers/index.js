@@ -4,6 +4,7 @@ import { AvatarFallback, AvatarImage, AvatarRoot, Box, Button, Flex, Input, Spin
 //icons
 import { RiCloseLargeLine } from "react-icons/ri";
 import { CiSearch } from "react-icons/ci";
+import { useClickOutside } from '@ZHooks/index';
 
 const SelectAndAddMembers = ({
     members = [],
@@ -17,12 +18,7 @@ const SelectAndAddMembers = ({
     suffix = 'board-card',
 }) => {
     const containerRef = useRef(null);
-
-    useEffect(() => {
-        const clickOutSideHandler = (e) => !containerRef.current?.contains(e.target) && setIsOpen(false);
-        document.addEventListener('mousedown', clickOutSideHandler);
-        return () => document.removeEventListener('mousedown', clickOutSideHandler);
-    }, []);
+    useClickOutside(containerRef, () => setIsOpen(false));
 
     const isAssigned = (memberId) => {
         return assignees.some(assignee => assignee.id === memberId);
