@@ -17,6 +17,7 @@ import { generateSlug } from '@ZUtils/helper';
 import { RiCloseLargeLine } from "react-icons/ri";
 import { LuArchive } from "react-icons/lu";
 import { IoMdCheckmark } from "react-icons/io";
+import { GoPlus } from "react-icons/go";
 
 const SortableColumn = ({
   index: columnIndex,
@@ -132,22 +133,7 @@ const SortableColumn = ({
               },
             ]}
           />
-
-          <Box
-            cursor="pointer"
-            as="svg"
-            viewBox="0 0 24 24"
-            boxSize="24px"
-            fill="currentColor"
-            xmlns="http://www.w3.org/2000/svg"
-            color="var(--zenboards-text-color)"
-            onClick={(e) => {
-              setOpenTaskInput(true);
-            }}
-          >
-            <path d="M6 12H18" stroke="#13191B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-            <path d="M12 18V6" stroke="#13191B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-          </Box>
+            <GoPlus cursor="pointer" onClick={(e) => setOpenTaskInput(true)}/>
         </Box>
       </Box>
       {column?.cards &&
@@ -214,18 +200,7 @@ const SortableColumn = ({
           </Box>
         </Box> :
           <>
-            <Box
-              cursor="pointer"
-              as="svg"
-              viewBox="0 0 24 24"
-              boxSize="32px"
-              fill="currentColor"
-              xmlns="http://www.w3.org/2000/svg"
-              color="var(--zenboards-text-color)"
-            >
-              <path d="M6 12H18" stroke="#13191B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-              <path d="M12 18V6" stroke="#13191B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-            </Box>
+            <GoPlus/>
             <Text
               fontSize="14px"
               fontWeight="600"

@@ -21,6 +21,7 @@ import MembersDrawer from './MemberDrawer';
 import TaskSkeleton from '@ZComponents/Skeletons/TasksSkeleton';
 //icons
 import { IoFilter } from "react-icons/io5";
+import { GoPlus } from 'react-icons/go';
 
 import './styles.scss';
 
@@ -417,10 +418,7 @@ const TaskPage = () => {
                     {
                       !openColumnInput && (
                         <Box cursor="pointer" display="flex" gap="8px" alignItems="center" justifyContent="center" bg="#F6F7F8" borderRadius="4px" borderColor="gray.200" p="2px" width="100%">
-                          <Box as="svg" viewBox="0 0 24 24" boxSize="32px" fill="currentColor" xmlns="http://www.w3.org/2000/svg" color="var(--zenboards-text-color)">
-                            <path d="M6 12H18" stroke="#13191B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                            <path d="M12 18V6" stroke="#13191B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                          </Box>
+                          <GoPlus/>
                           <Text fontSize="14px" fontWeight="600" color="var(--zenboards-text-color)">
                             {__('Add Another List', 'zenboards')}
                           </Text>
