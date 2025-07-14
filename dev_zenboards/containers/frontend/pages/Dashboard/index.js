@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { Box, Button, Grid, GridItem, Input, InputGroup, Tabs, Text } from '@chakra-ui/react';
+import { Box, Button, Grid, GridItem, Input, InputGroup,Text } from '@chakra-ui/react';
 import { GridIcon, MenuIcon, SearchIcon } from '../../../../../assets/StaticIcons';
 import BoardCard from '@ZComponents/Card/BoardCard';
 import { useDispatch, useSelector } from 'react-redux';
@@ -17,35 +17,11 @@ import {
 } from './helper';
 import { createColumn } from '@ZRedux/slices/BoardSlice/columns/columns';
 import Dropdown from '@ZComponents/Dropdown';
-import Tab from '@ZComponents/Tab';
-
-const tabsData = [
-    {
-        value: "upcoming",
-        label: __("Upcoming", "zenboards"),
-        content: <div>Upcoming Tasks</div>,
-    },
-    {
-        value: "overdue",
-        label: __("Overdue", "zenboards"),
-        content: <div>Overdue Tasks</div>,
-    },
-    {
-        value: "completed",
-        label: __("Completed", "zenboards"),
-        content: <div>Completed Tasks</div>,
-    },
-    {
-        value: "others",
-        label: __("Others", "zenboards"),
-        content: <div>Other Tasks</div>,
-    },
-];
+import MyTasksTab from '@ZComponents/MyTasksTab';
 
 
 const Dashboard = () => {
     const boards = useSelector((state) => state.boards);
-    const [tabValue, setTabValue] = useState('upcoming');
     const [openDrawer, setOpenDrawer] = useState(false);
     const [dataFetchingStatus, setDataFetchingStatus] = useState(false);
     const [id, setId] = useState(null);
@@ -284,12 +260,7 @@ const Dashboard = () => {
                     borderRadius="6px"
                     width="100%"
                 >
-                    <Tab
-                        tabs={tabsData}
-                        defaultValue="upcoming"
-                        tabValue={tabValue}
-                        onValueChange={(e) => setTabValue(e.value)}
-                    />
+                    <MyTasksTab/>
                 </Box>
             </Box>
         </Box >

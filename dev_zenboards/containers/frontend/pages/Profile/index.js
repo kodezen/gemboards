@@ -5,17 +5,17 @@ import {
     Flex,
     Text,
     Badge,
-    Button,
     VStack,
     HStack,
     Menu,
-    Avatar,
 } from '@chakra-ui/react';
 import Tasks from './TasksMenu';
 import { sidebarMenus } from './helper';
 import Preferences from './PreferencesMenu';
 import Activities from './ActivitiesMenu';
+import ZbAvatar from '@ZComponents/Avatar';
 import { is_admin } from '@ZUtils/helper';
+
 
 const Profile = () => {
     const [selectedMenu, setSelectedMenu] = useState('tasks');
@@ -32,6 +32,7 @@ const Profile = () => {
                 return <Tasks />;
         }
     };
+
 
     return (
         <Box minHeight="100vh" mx="auto" maxWidth="1072px">
@@ -50,10 +51,10 @@ const Profile = () => {
                             justifyContent="space-between"
                             alignContent="center">
                             <HStack spacing={4}>
-                                <Avatar.Root>
-                                    <Avatar.Fallback name="Jhon Wick" />
-                                    <Avatar.Image src="https://shorturl.at/8dfzr" />
-                                </Avatar.Root>
+                                <ZbAvatar
+                                    name="Saiful Islam"
+                                    src="https://i.ibb.co/Y7XN13WQ/Screenshot-2022-08-23-at-11-25-52-PM.png"
+                                />
                                 <Box>
                                     <HStack
                                         spacing={2}

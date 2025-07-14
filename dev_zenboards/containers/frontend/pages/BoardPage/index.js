@@ -1,6 +1,14 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { Box, Button, Grid, GridItem, Input, InputGroup, Tabs, Text } from '@chakra-ui/react';
+import {
+    Box,
+    Button,
+    Grid,
+    GridItem,
+    Input,
+    InputGroup,
+    Text
+} from '@chakra-ui/react';
 import { GridIcon, MenuIcon, SearchIcon } from '../../../../../assets/StaticIcons';
 import BoardCard from '@ZComponents/Card/BoardCard';
 import { useDispatch, useSelector } from 'react-redux';
@@ -17,6 +25,7 @@ import {
 } from './helper';
 import { createColumn } from '@ZRedux/slices/BoardSlice/columns/columns';
 import Dropdown from '@ZComponents/Dropdown';
+import EmptyState from '@ZComponents/EmptyState';
 import { addMemberToBoard } from '@ZRedux/slices/BoardSlice/boardMember/boardMember';
 import { current_user_id } from '@ZUtils/helper';
 
@@ -27,7 +36,8 @@ const BoardPage = () => {
     const [id, setId] = useState(null);
     const [layout, setLayout] = useState('grid');
     const [isOpenCardId, setIsOpenCardId] = useState(null);
-
+    const [searchTerm, setSearchTerm] = useState('');
+    const [filteredBoards, setFilteredBoards] = useState([]);
     const dispatch = useDispatch();
     const navigate = useNavigate();
 
@@ -38,7 +48,16 @@ const BoardPage = () => {
                 setDataFetchingStatus(false);
             })
         }
-    }, [])
+    }, []);
+
+    useEffect(() => {
+        if (boards.data.length > 0) {
+            setFilteredBoards(boards?.data.filter(board =>
+                board?.board_title.toLowerCase().includes(searchTerm.toLowerCase())
+            ));
+        }
+    }, [searchTerm, boards?.data]);
+
     const onSubmit = async (values, { setSubmitting, resetForm }) => {
         setSubmitting(true);
         delete values.description;
@@ -96,7 +115,7 @@ const BoardPage = () => {
                     const filteredBoards = React.useMemo(() => {
                         const boardArray = Array.isArray(boards.data) ? [...boards.data] : [];
 
-                        if (!values.filter?.sort_by_asc_desc) return boardArray; 
+                        if (!values.filter?.sort_by_asc_desc) return boardArray;
 
                         return boardArray.sort((a, b) => {
                             const nameA = String(a.board_name || '').toLowerCase();
@@ -110,31 +129,32 @@ const BoardPage = () => {
                         });
                     }, [boards.data, values.filter?.sort_by_asc_desc]);
 
-                    return (<Box
-                        display="flex"
-                        flexDirection="column"
-                        alignItems="center"
-                        gap="24px"
-                        width="100%"
-                    >
-                        {/* Render all boards here */}
-
+                    return (
                         <Box
                             display="flex"
-                            flexDirection="row"
+                            flexDirection="column"
                             alignItems="center"
-                            justifyContent="space-between"
-                            w="100%"
+                            gap="24px"
+                            width="100%"
                         >
-                            <Text fontSize="24px" fontWeight="600">{__('All boards', 'zenboards')}</Text>
+                            {/* Render all boards here */}
+
                             <Box
                                 display="flex"
                                 flexDirection="row"
                                 alignItems="center"
-                                gap="12px"
+                                justifyContent="space-between"
+                                w="100%"
                             >
                                 <InputGroup flex="1" startElement={<SearchIcon />} >
-                                    <Input placeholder="Search board..." />
+                                    <Input
+                                        placeholder="Search board..."
+                                        value={searchTerm}
+                                        onChange={(e) => {
+                                            setSearchTerm(e.currentTarget.value)
+                                        }}
+                                    />
+
                                 </InputGroup>
 
                                 <Button
@@ -159,15 +179,8 @@ const BoardPage = () => {
                                     openDrawer={openDrawer}
                                     setOpenDrawer={setOpenDrawer}
                                 />
+                                {/* </Box> */}
                             </Box>
-                        </Box>
-                        <Box
-                            display="flex"
-                            flexDirection="row"
-                            alignItems="center"
-                            justifyContent="space-between"
-                            w="100%"
-                        >
                             <Box
                                 display="flex"
                                 flexDirection="row"
@@ -181,13 +194,11 @@ const BoardPage = () => {
                                     color="gray.800"
                                 >{__('Filter by', 'zenboards')}</Text>
                                 <Dropdown
-                                    name='filter.sort_by_act_inact'
                                     placeholder='Select'
                                     options={activeOptions}
                                     isMulti={false}
                                 />
                                 <Dropdown
-                                    name='filter.sort_by_asc_desc'
                                     placeholder='Select'
                                     options={ascendingOptions}
                                     isMulti={false}
@@ -207,43 +218,55 @@ const BoardPage = () => {
                                     <MenuIcon />
                                 </Button>
                             </Box>
+                            {/* </Box> */}
+                            <Box
+                                padding="16px"
+                                borderRadius="6px"
+                                bg="#FFF"
+                                boxShadow="var(--zenboards-box-shadow)"
+                                w="100%"
+                            >
+                                {dataFetchingStatus ? (
+                                    <Loader />
+                                ) : (
+                                    <>
+                                        {searchTerm && filteredBoards.length === 0 ? (
+                                            <EmptyState
+                                                label={__('No boards found', 'zenboards')}
+                                                message={__('Try adjusting your search or create a new board', 'zenboards')}
+                                            />
+                                        ) : (
+                                            <Grid
+                                                templateColumns={templateColumns}
+                                                gap="16px"
+                                            >
+                                                {(searchTerm ? filteredBoards : boards?.data).map(item => (
+                                                    <GridItem colSpan={1} key={item.board_id}>
+                                                        <BoardCard
+                                                            setId={setId}
+                                                            setOpenDrawer={setOpenDrawer}
+                                                            id={item.board_id}
+                                                            title={item.board_title}
+                                                            status={item.board_status}
+                                                            tag={item.board_type}
+                                                            onClick={() => {
+                                                                navigate(`/boards/${item.board_id}`)
+                                                            }}
+                                                            width={layout === 'grid' ? '325px' : '100%'}
+                                                            memberCount={item.member_count}
+                                                            members={item?.board_assignee ?? []}
+                                                            isOpen={isOpenCardId}
+                                                            setIsOpen={setIsOpenCardId}
+                                                        />
+                                                    </GridItem>
+                                                ))}
+                                            </Grid>
+                                        )}
+                                    </>
+                                )}
+                            </Box>
                         </Box>
-                        <Grid
-                            templateColumns={templateColumns}
-                            gap="16px"
-                            padding="16px"
-                            borderRadius="6px"
-                            bg="#FFF"
-                            boxShadow="var(--zenboards-box-shadow)"
-                            w="100%"
-                        >
-                            {dataFetchingStatus ? (
-                                <Loader />
-                            ) : filteredBoards.map(item => (
-                                <GridItem colSpan={1}>
-                                    <BoardCard
-                                        key={item.board_id}
-                                        setId={setId}
-                                        setOpenDrawer={setOpenDrawer}
-                                        id={item.board_id}
-                                        title={item.board_title}
-                                        status={item.board_status}
-                                        tag={item.board_type}
-                                        onClick={() => {
-                                            navigate(`/boards/${item.board_id}`)
-                                        }}
-                                        width={layout === 'grid' ? '325px' : '100%'}
-                                        memberCount={item.member_count}
-                                        members={item?.board_assignee ?? []}
-                                        isOpen={isOpenCardId}
-                                        setIsOpen={setIsOpenCardId}
-                                    />
-                                </GridItem>
-                            ))}
-
-                        </Grid>
-                    </Box>)
-                }}
+                        )}}
             </Formik >
         </Box >
     );

@@ -4,6 +4,7 @@ import logger from 'redux-logger';
 import notificationReducer from './slices/notificationSlice/notificationSlice';
 import boardReducer from './slices/BoardSlice/BoardSlice';
 import userReducer from './slices/userSlice/userSlice';
+import tasksReducer from './slices/tasksSlice/tasksSlice';
 
 let middleware = [];
 if ( process.env.NODE_ENV !== 'production' ) {
@@ -13,6 +14,7 @@ if ( process.env.NODE_ENV !== 'production' ) {
 const store = configureStore( {
 	reducer: {
 		users: userReducer,
+		tasks: tasksReducer,
 		boards: boardReducer,
 		notification: notificationReducer,
 	},

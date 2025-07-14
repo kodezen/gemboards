@@ -337,6 +337,44 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./dev_zenboards/components/Avatar/index.js":
+/*!**************************************************!*\
+  !*** ./dev_zenboards/components/Avatar/index.js ***!
+  \**************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/avatar/avatar.js");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__);
+
+
+
+const ZbAvatar = ({
+  name,
+  src,
+  ...props
+}) => {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.AvatarRoot, {
+    ...props,
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.AvatarFallback, {
+      name: name
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.AvatarImage, {
+      src: src,
+      alt: name
+    })]
+  });
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (ZbAvatar);
+
+/***/ }),
+
 /***/ "./dev_zenboards/components/AvatarGroup/index.js":
 /*!*******************************************************!*\
   !*** ./dev_zenboards/components/AvatarGroup/index.js ***!
@@ -901,6 +939,147 @@ const SortableCard = ({
 
 /***/ }),
 
+/***/ "./dev_zenboards/components/Card/TaskCard.js":
+/*!***************************************************!*\
+  !*** ./dev_zenboards/components/Card/TaskCard.js ***!
+  \***************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/box/box.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/stack/h-stack.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/typography/text.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/badge/badge.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/spacer/spacer.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/avatar/avatar.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__);
+
+
+const TaskCard = ({
+  board_name,
+  column_title,
+  card_title,
+  priority,
+  due_date,
+  assignee
+}) => {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_1__.Box, {
+    className: "zenbaords-task-card ",
+    mb: "16px",
+    p: "12px",
+    bg: "white",
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.HStack, {
+      spacing: "4px",
+      mb: "4px",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Text, {
+        fontSize: "sm",
+        color: "gray.600",
+        children: board_name
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Badge, {
+        color: "green",
+        fontSize: "0.7em",
+        children: column_title
+      })]
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Text, {
+      fontWeight: "bold",
+      fontSize: "md",
+      children: card_title
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.HStack, {
+      mt: "2px",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Badge, {
+        color: priority === "High" ? "red" : "gray",
+        variant: "solid",
+        fontSize: "0.7em",
+        bg: "white",
+        children: ["\u25CF ", priority]
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Text, {
+        fontSize: "sm",
+        color: "gray.500",
+        children: ["Due Date: ", due_date === "N/A" ? "N/A" : due_date]
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Spacer, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.HStack, {
+        spacing: "-10px",
+        children: assignee.map(user => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.AvatarRoot, {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.AvatarFallback, {
+            name: user.name
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.AvatarImage, {
+            src: user.avatar
+          })]
+        }, user.id))
+      })]
+    })]
+  });
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (TaskCard);
+
+/***/ }),
+
+/***/ "./dev_zenboards/components/CheckBoxAndSwitch/index.js":
+/*!*************************************************************!*\
+  !*** ./dev_zenboards/components/CheckBoxAndSwitch/index.js ***!
+  \*************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/checkbox/checkbox.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/switch/switch.js");
+/* harmony import */ var _styles_scss__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./styles.scss */ "./dev_zenboards/components/CheckBoxAndSwitch/styles.scss");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__);
+
+
+
+const CheckBoxAndSwitch = ({
+  label = "",
+  isChecked,
+  onChange,
+  isCheckbox = false,
+  ...props
+}) => {
+  const ComponentRoot = isCheckbox ? _chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.CheckboxRoot : _chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.SwitchRoot;
+  const ComponentHiddenInput = isCheckbox ? _chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.CheckboxHiddenInput : _chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.SwitchHiddenInput;
+  const ComponentControl = isCheckbox ? _chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.CheckboxControl : _chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.SwitchControl;
+  const ComponentLabel = isCheckbox ? _chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.CheckboxLabel : _chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.SwitchLabel;
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(ComponentRoot, {
+    width: "100%",
+    display: "flex",
+    alignItems: "flex-start",
+    justifyContent: "space-between",
+    checked: isChecked,
+    onCheckedChange: onChange,
+    ...props,
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(ComponentHiddenInput, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(ComponentLabel, {
+      children: label
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(ComponentControl, {
+      className: "zenboards-checkbox-switch__control"
+    })]
+  });
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (CheckBoxAndSwitch);
+
+/***/ }),
+
+/***/ "./dev_zenboards/components/CheckBoxAndSwitch/styles.scss":
+/*!****************************************************************!*\
+  !*** ./dev_zenboards/components/CheckBoxAndSwitch/styles.scss ***!
+  \****************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ }),
+
 /***/ "./dev_zenboards/components/Drawer/index.js":
 /*!**************************************************!*\
   !*** ./dev_zenboards/components/Drawer/index.js ***!
@@ -1185,6 +1364,72 @@ const Dropdown = ({
 
 /***/ }),
 
+/***/ "./dev_zenboards/components/EmptyState/index.js":
+/*!******************************************************!*\
+  !*** ./dev_zenboards/components/EmptyState/index.js ***!
+  \******************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/flex/flex.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/box/box.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/typography/text.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__);
+
+
+const EmptyState = ({
+  label,
+  message
+}) => {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_1__.Flex, {
+    flexDirection: "column",
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: "md",
+    p: "24px",
+    textAlign: "center",
+    bg: "white",
+    minH: "200px",
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Box, {
+      boxSize: 10,
+      color: "gray.400",
+      mb: 4,
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("svg", {
+        xmlns: "http://www.w3.org/2000/svg",
+        fill: "none",
+        viewBox: "0 0 24 24",
+        stroke: "currentColor",
+        strokeWidth: "2",
+        width: "100%",
+        height: "100%",
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("path", {
+          strokeLinecap: "round",
+          strokeLinejoin: "round",
+          d: "M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"
+        })
+      })
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Text, {
+      fontSize: "lg",
+      fontWeight: "semibold",
+      color: "gray.700",
+      mb: 2,
+      children: label
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Text, {
+      fontSize: "sm",
+      color: "gray.500",
+      children: message
+    })]
+  });
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (EmptyState);
+
+/***/ }),
+
 /***/ "./dev_zenboards/components/Loader/index.js":
 /*!**************************************************!*\
   !*** ./dev_zenboards/components/Loader/index.js ***!
@@ -1401,6 +1646,284 @@ const Modal = ({
   });
 };
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (Modal);
+
+/***/ }),
+
+/***/ "./dev_zenboards/components/MyTasksTab/CompletedTab.js":
+/*!*************************************************************!*\
+  !*** ./dev_zenboards/components/MyTasksTab/CompletedTab.js ***!
+  \*************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/box/box.js");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _ZComponents_EmptyState__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @ZComponents/EmptyState */ "./dev_zenboards/components/EmptyState/index.js");
+/* harmony import */ var _ZComponents_Card_TaskCard__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @ZComponents/Card/TaskCard */ "./dev_zenboards/components/Card/TaskCard.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__);
+
+
+
+
+
+
+const CompletedTab = ({
+  tasks
+}) => {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Box, {
+    className: "zenboards-task-card-list",
+    width: "100%",
+    borderWidth: "1px",
+    borderRadius: "4px",
+    children: tasks?.length === 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_ZComponents_EmptyState__WEBPACK_IMPORTED_MODULE_2__["default"], {
+      label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('No Completed tasks found', 'zenboards'),
+      message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('First add task and try again', 'zenboards')
+    }) : tasks?.map(task => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_ZComponents_Card_TaskCard__WEBPACK_IMPORTED_MODULE_3__["default"], {
+      ...task
+    }, task.id))
+  });
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (CompletedTab);
+
+/***/ }),
+
+/***/ "./dev_zenboards/components/MyTasksTab/OthersTab.js":
+/*!**********************************************************!*\
+  !*** ./dev_zenboards/components/MyTasksTab/OthersTab.js ***!
+  \**********************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/box/box.js");
+/* harmony import */ var _ZComponents_Card_TaskCard__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @ZComponents/Card/TaskCard */ "./dev_zenboards/components/Card/TaskCard.js");
+/* harmony import */ var _ZComponents_EmptyState__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @ZComponents/EmptyState */ "./dev_zenboards/components/EmptyState/index.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__);
+
+
+
+
+
+
+const OthersTab = ({
+  tasks
+}) => {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Box, {
+    className: "zenboards-task-card-list",
+    width: "100%",
+    borderWidth: "1px",
+    borderRadius: "4px",
+    children: tasks?.length === 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_ZComponents_EmptyState__WEBPACK_IMPORTED_MODULE_3__["default"], {
+      label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('No others tasks found', 'zenboards'),
+      message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('First add task and try again', 'zenboards')
+    }) : tasks?.map(task => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_ZComponents_Card_TaskCard__WEBPACK_IMPORTED_MODULE_2__["default"], {
+      ...task
+    }, task.id))
+  });
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (OthersTab);
+
+/***/ }),
+
+/***/ "./dev_zenboards/components/MyTasksTab/OverDueTab.js":
+/*!***********************************************************!*\
+  !*** ./dev_zenboards/components/MyTasksTab/OverDueTab.js ***!
+  \***********************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/box/box.js");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _ZComponents_Card_TaskCard__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @ZComponents/Card/TaskCard */ "./dev_zenboards/components/Card/TaskCard.js");
+/* harmony import */ var _ZComponents_EmptyState__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @ZComponents/EmptyState */ "./dev_zenboards/components/EmptyState/index.js");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_3__);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__);
+
+
+
+
+
+
+const OverDueTab = ({
+  tasks
+}) => {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Box, {
+    className: "zenboards-task-card-list",
+    width: "100%",
+    borderWidth: "1px",
+    borderRadius: "4px",
+    children: tasks?.length === 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_ZComponents_EmptyState__WEBPACK_IMPORTED_MODULE_2__["default"], {
+      label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('No Over due tasks found', 'zenboards'),
+      message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('First add task and try again', 'zenboards')
+    }) : tasks?.map(task => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_ZComponents_Card_TaskCard__WEBPACK_IMPORTED_MODULE_1__["default"], {
+      ...task
+    }, task.id))
+  });
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (OverDueTab);
+
+/***/ }),
+
+/***/ "./dev_zenboards/components/MyTasksTab/UpcomingTab.js":
+/*!************************************************************!*\
+  !*** ./dev_zenboards/components/MyTasksTab/UpcomingTab.js ***!
+  \************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/box/box.js");
+/* harmony import */ var _ZComponents_Card_TaskCard__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @ZComponents/Card/TaskCard */ "./dev_zenboards/components/Card/TaskCard.js");
+/* harmony import */ var _ZComponents_EmptyState__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @ZComponents/EmptyState */ "./dev_zenboards/components/EmptyState/index.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__);
+
+
+
+
+
+
+const UpcomingTab = ({
+  tasks
+}) => {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Box, {
+    className: "zenboards-task-card-list",
+    width: "100%",
+    borderWidth: "1px",
+    borderRadius: "4px",
+    children: tasks?.length === 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_ZComponents_EmptyState__WEBPACK_IMPORTED_MODULE_3__["default"], {
+      label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('No Upcoming tasks found', 'zenboards'),
+      message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('First add task and try again', 'zenboards')
+    }) : tasks?.map(task => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_ZComponents_Card_TaskCard__WEBPACK_IMPORTED_MODULE_2__["default"], {
+      ...task
+    }, task.id))
+  });
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (UpcomingTab);
+
+/***/ }),
+
+/***/ "./dev_zenboards/components/MyTasksTab/index.js":
+/*!******************************************************!*\
+  !*** ./dev_zenboards/components/MyTasksTab/index.js ***!
+  \******************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _ZComponents_Tab__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @ZComponents/Tab */ "./dev_zenboards/components/Tab/index.js");
+/* harmony import */ var _ZComponents_MyTasksTab_CompletedTab__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @ZComponents/MyTasksTab/CompletedTab */ "./dev_zenboards/components/MyTasksTab/CompletedTab.js");
+/* harmony import */ var _ZComponents_MyTasksTab_OthersTab__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @ZComponents/MyTasksTab/OthersTab */ "./dev_zenboards/components/MyTasksTab/OthersTab.js");
+/* harmony import */ var _ZComponents_MyTasksTab_OverDueTab__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @ZComponents/MyTasksTab/OverDueTab */ "./dev_zenboards/components/MyTasksTab/OverDueTab.js");
+/* harmony import */ var _ZComponents_MyTasksTab_UpcomingTab__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @ZComponents/MyTasksTab/UpcomingTab */ "./dev_zenboards/components/MyTasksTab/UpcomingTab.js");
+/* harmony import */ var _ZRedux_slices_tasksSlice_tasksSlice__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @ZRedux/slices/tasksSlice/tasksSlice */ "./dev_zenboards/redux/slices/tasksSlice/tasksSlice.js");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_7___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_7__);
+/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/dist/react-redux.mjs");
+/* harmony import */ var _styles_scss__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./styles.scss */ "./dev_zenboards/components/MyTasksTab/styles.scss");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__);
+
+
+
+
+
+
+
+
+
+
+
+const MyTasksTab = () => {
+  const tasks = (0,react_redux__WEBPACK_IMPORTED_MODULE_10__.useSelector)(state => state.tasks);
+  const [tabValue, setTabValue] = (0,react__WEBPACK_IMPORTED_MODULE_7__.useState)('upcoming');
+  const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_10__.useDispatch)();
+  (0,react__WEBPACK_IMPORTED_MODULE_7__.useEffect)(() => {
+    dispatch((0,_ZRedux_slices_tasksSlice_tasksSlice__WEBPACK_IMPORTED_MODULE_6__.getDashboardTasks)());
+  }, []);
+  const tabs = [{
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Upcoming', 'zenboards'),
+    value: 'upcoming',
+    content: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_ZComponents_MyTasksTab_UpcomingTab__WEBPACK_IMPORTED_MODULE_5__["default"], {
+      tasks: tasks?.data?.upcoming
+    })
+  }, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)("Over Due", 'zenboards'),
+    value: 'over_due',
+    content: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_ZComponents_MyTasksTab_OverDueTab__WEBPACK_IMPORTED_MODULE_4__["default"], {
+      tasks: tasks?.data?.overdue
+    })
+  }, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Completed', 'zenboards'),
+    value: 'completed',
+    content: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_ZComponents_MyTasksTab_CompletedTab__WEBPACK_IMPORTED_MODULE_2__["default"], {
+      tasks: tasks?.data?.completed
+    })
+  }, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)("Others", 'zenboards'),
+    value: 'others',
+    content: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_ZComponents_MyTasksTab_OthersTab__WEBPACK_IMPORTED_MODULE_3__["default"], {
+      tasks: tasks?.data?.no_due_date
+    })
+  }];
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)("div", {
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_ZComponents_Tab__WEBPACK_IMPORTED_MODULE_1__["default"], {
+      defaultValue: "upcoming",
+      tabValue: tabValue,
+      tabs: tabs,
+      onValueChange: e => setTabValue(e.value)
+    })
+  });
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (MyTasksTab);
+
+/***/ }),
+
+/***/ "./dev_zenboards/components/MyTasksTab/styles.scss":
+/*!*********************************************************!*\
+  !*** ./dev_zenboards/components/MyTasksTab/styles.scss ***!
+  \*********************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
 
 /***/ }),
 
@@ -1725,7 +2248,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! react-router-dom */ "./node_modules/react-router/dist/development/chunk-DQRVZFIR.mjs");
+/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! react-router-dom */ "./node_modules/react-router/dist/development/chunk-QMGIS6GS.mjs");
 /* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/dist/react-redux.mjs");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__);
@@ -2377,7 +2900,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/dist/react-redux.mjs");
 /* harmony import */ var _ZRedux_slices_userSlice_userSlice__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @ZRedux/slices/userSlice/userSlice */ "./dev_zenboards/redux/slices/userSlice/userSlice.js");
 /* harmony import */ var _CustomSearchShow__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./CustomSearchShow */ "./dev_zenboards/components/TobBar/CustomSearchShow.js");
-/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! react-router-dom */ "./node_modules/react-router/dist/development/chunk-DQRVZFIR.mjs");
+/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! react-router-dom */ "./node_modules/react-router/dist/development/chunk-QMGIS6GS.mjs");
 /* harmony import */ var _ZUtils_helper__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @ZUtils/helper */ "./dev_zenboards/utils/helper.js");
 /* harmony import */ var _assets_StaticIcons__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../assets/StaticIcons */ "./assets/StaticIcons/index.js");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
@@ -2735,7 +3258,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! react-router-dom */ "./node_modules/react-router/dist/development/chunk-DQRVZFIR.mjs");
+/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! react-router-dom */ "./node_modules/react-router/dist/development/chunk-QMGIS6GS.mjs");
 /* harmony import */ var _ZComponents_Notification__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @ZComponents/Notification */ "./dev_zenboards/components/Notification/index.js");
 /* harmony import */ var _layout__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./layout */ "./dev_zenboards/containers/frontend/layout.js");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
@@ -3062,28 +3585,30 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/box/box.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/typography/text.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/box/box.js");
 /* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/input/input-group.js");
 /* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/input/input.js");
 /* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/button/button.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/grid/grid.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/grid/grid-item.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/typography/text.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/grid/grid.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/grid/grid-item.js");
 /* harmony import */ var _assets_StaticIcons__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../assets/StaticIcons */ "./assets/StaticIcons/index.js");
 /* harmony import */ var _ZComponents_Card_BoardCard__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @ZComponents/Card/BoardCard */ "./dev_zenboards/components/Card/BoardCard.js");
-/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/dist/react-redux.mjs");
+/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/dist/react-redux.mjs");
 /* harmony import */ var _ZRedux_slices_BoardSlice_BoardSlice__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @ZRedux/slices/BoardSlice/BoardSlice */ "./dev_zenboards/redux/slices/BoardSlice/BoardSlice.js");
-/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! react-router-dom */ "./node_modules/react-router/dist/development/chunk-DQRVZFIR.mjs");
+/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! react-router-dom */ "./node_modules/react-router/dist/development/chunk-QMGIS6GS.mjs");
 /* harmony import */ var _ZComponents_Loader__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @ZComponents/Loader */ "./dev_zenboards/components/Loader/index.js");
 /* harmony import */ var _BoardPage_BoardDrawer_BoardDrawer__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../BoardPage/BoardDrawer/BoardDrawer */ "./dev_zenboards/containers/frontend/pages/BoardPage/BoardDrawer/BoardDrawer.js");
-/* harmony import */ var formik__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! formik */ "./node_modules/formik/dist/formik.esm.js");
+/* harmony import */ var formik__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! formik */ "./node_modules/formik/dist/formik.esm.js");
 /* harmony import */ var _helper__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./helper */ "./dev_zenboards/containers/frontend/pages/BoardPage/helper.js");
 /* harmony import */ var _ZRedux_slices_BoardSlice_columns_columns__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @ZRedux/slices/BoardSlice/columns/columns */ "./dev_zenboards/redux/slices/BoardSlice/columns/columns.js");
 /* harmony import */ var _ZComponents_Dropdown__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @ZComponents/Dropdown */ "./dev_zenboards/components/Dropdown/index.js");
-/* harmony import */ var _ZRedux_slices_BoardSlice_boardMember_boardMember__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @ZRedux/slices/BoardSlice/boardMember/boardMember */ "./dev_zenboards/redux/slices/BoardSlice/boardMember/boardMember.js");
-/* harmony import */ var _ZUtils_helper__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @ZUtils/helper */ "./dev_zenboards/utils/helper.js");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__);
+/* harmony import */ var _ZComponents_EmptyState__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @ZComponents/EmptyState */ "./dev_zenboards/components/EmptyState/index.js");
+/* harmony import */ var _ZRedux_slices_BoardSlice_boardMember_boardMember__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @ZRedux/slices/BoardSlice/boardMember/boardMember */ "./dev_zenboards/redux/slices/BoardSlice/boardMember/boardMember.js");
+/* harmony import */ var _ZUtils_helper__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @ZUtils/helper */ "./dev_zenboards/utils/helper.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__);
+
 
 
 
@@ -3102,14 +3627,16 @@ __webpack_require__.r(__webpack_exports__);
 
 
 const BoardPage = () => {
-  const boards = (0,react_redux__WEBPACK_IMPORTED_MODULE_13__.useSelector)(state => state.boards);
+  const boards = (0,react_redux__WEBPACK_IMPORTED_MODULE_14__.useSelector)(state => state.boards);
   const [openDrawer, setOpenDrawer] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
   const [dataFetchingStatus, setDataFetchingStatus] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
   const [id, setId] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null);
   const [layout, setLayout] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('grid');
   const [isOpenCardId, setIsOpenCardId] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null);
-  const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_13__.useDispatch)();
-  const navigate = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_14__.useNavigate)();
+  const [searchTerm, setSearchTerm] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('');
+  const [filteredBoards, setFilteredBoards] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]);
+  const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_14__.useDispatch)();
+  const navigate = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_15__.useNavigate)();
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     if (!boards.data || boards.data && boards.data.length <= 1) {
       setDataFetchingStatus(true);
@@ -3120,6 +3647,11 @@ const BoardPage = () => {
       });
     }
   }, []);
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    if (boards.data.length > 0) {
+      setFilteredBoards(boards?.data.filter(board => board?.board_title.toLowerCase().includes(searchTerm.toLowerCase())));
+    }
+  }, [searchTerm, boards?.data]);
   const onSubmit = async (values, {
     setSubmitting,
     resetForm
@@ -3138,9 +3670,9 @@ const BoardPage = () => {
             board_id: payload.board_id
           }))));
         }
-        dispatch((0,_ZRedux_slices_BoardSlice_boardMember_boardMember__WEBPACK_IMPORTED_MODULE_10__.addMemberToBoard)({
+        dispatch((0,_ZRedux_slices_BoardSlice_boardMember_boardMember__WEBPACK_IMPORTED_MODULE_11__.addMemberToBoard)({
           board_id: payload.board_id,
-          user_id: parseInt(_ZUtils_helper__WEBPACK_IMPORTED_MODULE_11__.current_user_id)
+          user_id: parseInt(_ZUtils_helper__WEBPACK_IMPORTED_MODULE_12__.current_user_id)
         }));
       } else {
         await dispatch((0,_ZRedux_slices_BoardSlice_BoardSlice__WEBPACK_IMPORTED_MODULE_4__.updateBoard)(values));
@@ -3158,7 +3690,7 @@ const BoardPage = () => {
     lg: "repeat(2, 1fr)",
     xl: "repeat(3, 1fr)"
   };
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_15__.Box, {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_16__.Box, {
     display: "flex",
     flexDirection: "column",
     alignItems: "center",
@@ -3167,7 +3699,7 @@ const BoardPage = () => {
     gap: "40px",
     maxW: "1072px",
     p: "16px",
-    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(formik__WEBPACK_IMPORTED_MODULE_16__.Formik, {
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(formik__WEBPACK_IMPORTED_MODULE_17__.Formik, {
       enableReinitialize: true,
       initialValues: (0,_helper__WEBPACK_IMPORTED_MODULE_7__.getBoardsInitialValue)(id, boards.data),
       onSubmit: onSubmit,
@@ -3188,138 +3720,130 @@ const BoardPage = () => {
             }
           });
         }, [boards.data, values.filter?.sort_by_asc_desc]);
-        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_15__.Box, {
+        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_16__.Box, {
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
           gap: "24px",
           width: "100%",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_15__.Box, {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_16__.Box, {
             display: "flex",
             flexDirection: "row",
             alignItems: "center",
             justifyContent: "space-between",
             w: "100%",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_17__.Text, {
-              fontSize: "24px",
-              fontWeight: "600",
-              children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('All boards', 'zenboards')
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_15__.Box, {
-              display: "flex",
-              flexDirection: "row",
-              alignItems: "center",
-              gap: "12px",
-              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_18__.InputGroup, {
-                flex: "1",
-                startElement: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_assets_StaticIcons__WEBPACK_IMPORTED_MODULE_2__.SearchIcon, {}),
-                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_19__.Input, {
-                  placeholder: "Search board..."
-                })
-              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_20__.Button, {
-                onClick: () => setOpenDrawer(true),
-                bg: "var(--zenboards-primary-color)",
-                variant: "solid",
-                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_15__.Box, {
-                  as: "svg",
-                  viewBox: "0 0 24 24",
-                  boxSize: "32px",
-                  fill: "#ffffff",
-                  xmlns: "http://www.w3.org/2000/svg",
-                  color: "#ffffff",
-                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)("path", {
-                    d: "M6 12H18",
-                    stroke: "#fff",
-                    "stroke-width": "1.5",
-                    "stroke-linecap": "round",
-                    "stroke-linejoin": "round"
-                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)("path", {
-                    d: "M12 18V6",
-                    stroke: "#fff",
-                    "stroke-width": "1.5",
-                    "stroke-linecap": "round",
-                    "stroke-linejoin": "round"
-                  })]
-                }), (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Add new board', 'zenboards')]
-              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_BoardPage_BoardDrawer_BoardDrawer__WEBPACK_IMPORTED_MODULE_6__["default"], {
-                openDrawer: openDrawer,
-                setOpenDrawer: setOpenDrawer
-              })]
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_18__.InputGroup, {
+              flex: "1",
+              startElement: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_assets_StaticIcons__WEBPACK_IMPORTED_MODULE_2__.SearchIcon, {}),
+              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_19__.Input, {
+                placeholder: "Search board...",
+                value: searchTerm,
+                onChange: e => {
+                  setSearchTerm(e.currentTarget.value);
+                }
+              })
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_20__.Button, {
+              onClick: () => setOpenDrawer(true),
+              bg: "var(--zenboards-primary-color)",
+              variant: "solid",
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_16__.Box, {
+                as: "svg",
+                viewBox: "0 0 24 24",
+                boxSize: "32px",
+                fill: "#ffffff",
+                xmlns: "http://www.w3.org/2000/svg",
+                color: "#ffffff",
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)("path", {
+                  d: "M6 12H18",
+                  stroke: "#fff",
+                  "stroke-width": "1.5",
+                  "stroke-linecap": "round",
+                  "stroke-linejoin": "round"
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)("path", {
+                  d: "M12 18V6",
+                  stroke: "#fff",
+                  "stroke-width": "1.5",
+                  "stroke-linecap": "round",
+                  "stroke-linejoin": "round"
+                })]
+              }), (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Add new board', 'zenboards')]
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_BoardPage_BoardDrawer_BoardDrawer__WEBPACK_IMPORTED_MODULE_6__["default"], {
+              openDrawer: openDrawer,
+              setOpenDrawer: setOpenDrawer
             })]
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_15__.Box, {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_16__.Box, {
             display: "flex",
             flexDirection: "row",
             alignItems: "center",
-            justifyContent: "space-between",
-            w: "100%",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_15__.Box, {
-              display: "flex",
-              flexDirection: "row",
-              alignItems: "center",
-              gap: "8px",
-              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_17__.Text, {
-                fontSize: "16px",
-                fontWeight: "400",
-                color: "gray.800",
-                children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Filter by', 'zenboards')
-              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_ZComponents_Dropdown__WEBPACK_IMPORTED_MODULE_9__["default"], {
-                name: "filter.sort_by_act_inact",
-                placeholder: "Select",
-                options: _helper__WEBPACK_IMPORTED_MODULE_7__.activeOptions,
-                isMulti: false
-              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_ZComponents_Dropdown__WEBPACK_IMPORTED_MODULE_9__["default"], {
-                name: "filter.sort_by_asc_desc",
-                placeholder: "Select",
-                options: _helper__WEBPACK_IMPORTED_MODULE_7__.ascendingOptions,
-                isMulti: false
-              })]
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_15__.Box, {
-              display: "flex",
-              flexDirection: "row",
-              alignItems: "center",
-              gap: "8px",
-              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_20__.Button, {
-                onClick: () => setLayout('grid'),
-                bg: layout === "grid" ? '#E0E4E8' : '#FFF',
-                variant: "outline",
-                borderRadius: "4px",
-                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_assets_StaticIcons__WEBPACK_IMPORTED_MODULE_2__.GridIcon, {})
-              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_20__.Button, {
-                onClick: () => setLayout('flex'),
-                bg: layout === "flex" ? '#E0E4E8' : '#FFF',
-                variant: "outline",
-                borderRadius: "4px",
-                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_assets_StaticIcons__WEBPACK_IMPORTED_MODULE_2__.MenuIcon, {})
-              })]
+            gap: "8px",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_21__.Text, {
+              fontSize: "16px",
+              fontWeight: "400",
+              color: "gray.800",
+              children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Filter by', 'zenboards')
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_ZComponents_Dropdown__WEBPACK_IMPORTED_MODULE_9__["default"], {
+              placeholder: "Select",
+              options: _helper__WEBPACK_IMPORTED_MODULE_7__.activeOptions,
+              isMulti: false
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_ZComponents_Dropdown__WEBPACK_IMPORTED_MODULE_9__["default"], {
+              placeholder: "Select",
+              options: _helper__WEBPACK_IMPORTED_MODULE_7__.ascendingOptions,
+              isMulti: false
             })]
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_21__.Grid, {
-            templateColumns: templateColumns,
-            gap: "16px",
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_16__.Box, {
+            display: "flex",
+            flexDirection: "row",
+            alignItems: "center",
+            gap: "8px",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_20__.Button, {
+              onClick: () => setLayout('grid'),
+              bg: layout === "grid" ? '#E0E4E8' : '#FFF',
+              variant: "outline",
+              borderRadius: "4px",
+              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_assets_StaticIcons__WEBPACK_IMPORTED_MODULE_2__.GridIcon, {})
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_20__.Button, {
+              onClick: () => setLayout('flex'),
+              bg: layout === "flex" ? '#E0E4E8' : '#FFF',
+              variant: "outline",
+              borderRadius: "4px",
+              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_assets_StaticIcons__WEBPACK_IMPORTED_MODULE_2__.MenuIcon, {})
+            })]
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_16__.Box, {
             padding: "16px",
             borderRadius: "6px",
             bg: "#FFF",
             boxShadow: "var(--zenboards-box-shadow)",
             w: "100%",
-            children: dataFetchingStatus ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_ZComponents_Loader__WEBPACK_IMPORTED_MODULE_5__["default"], {}) : filteredBoards.map(item => {
-              var _item$board_assignee;
-              return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_22__.GridItem, {
-                colSpan: 1,
-                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_ZComponents_Card_BoardCard__WEBPACK_IMPORTED_MODULE_3__["default"], {
-                  setId: setId,
-                  setOpenDrawer: setOpenDrawer,
-                  id: item.board_id,
-                  title: item.board_title,
-                  status: item.board_status,
-                  tag: item.board_type,
-                  onClick: () => {
-                    navigate(`/boards/${item.board_id}`);
-                  },
-                  width: layout === 'grid' ? '325px' : '100%',
-                  memberCount: item.member_count,
-                  members: (_item$board_assignee = item?.board_assignee) !== null && _item$board_assignee !== void 0 ? _item$board_assignee : [],
-                  isOpen: isOpenCardId,
-                  setIsOpen: setIsOpenCardId
-                }, item.board_id)
-              });
+            children: dataFetchingStatus ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_ZComponents_Loader__WEBPACK_IMPORTED_MODULE_5__["default"], {}) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.Fragment, {
+              children: searchTerm && filteredBoards.length === 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_ZComponents_EmptyState__WEBPACK_IMPORTED_MODULE_10__["default"], {
+                label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('No boards found', 'zenboards'),
+                message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Try adjusting your search or create a new board', 'zenboards')
+              }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_22__.Grid, {
+                templateColumns: templateColumns,
+                gap: "16px",
+                children: (searchTerm ? filteredBoards : boards?.data).map(item => {
+                  var _item$board_assignee;
+                  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_23__.GridItem, {
+                    colSpan: 1,
+                    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_ZComponents_Card_BoardCard__WEBPACK_IMPORTED_MODULE_3__["default"], {
+                      setId: setId,
+                      setOpenDrawer: setOpenDrawer,
+                      id: item.board_id,
+                      title: item.board_title,
+                      status: item.board_status,
+                      tag: item.board_type,
+                      onClick: () => {
+                        navigate(`/boards/${item.board_id}`);
+                      },
+                      width: layout === 'grid' ? '325px' : '100%',
+                      memberCount: item.member_count,
+                      members: (_item$board_assignee = item?.board_assignee) !== null && _item$board_assignee !== void 0 ? _item$board_assignee : [],
+                      isOpen: isOpenCardId,
+                      setIsOpen: setIsOpenCardId
+                    })
+                  }, item.board_id);
+                })
+              })
             })
           })]
         });
@@ -3573,14 +4097,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _ZComponents_Card_BoardCard__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @ZComponents/Card/BoardCard */ "./dev_zenboards/components/Card/BoardCard.js");
 /* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/dist/react-redux.mjs");
 /* harmony import */ var _ZRedux_slices_BoardSlice_BoardSlice__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @ZRedux/slices/BoardSlice/BoardSlice */ "./dev_zenboards/redux/slices/BoardSlice/BoardSlice.js");
-/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! react-router-dom */ "./node_modules/react-router/dist/development/chunk-DQRVZFIR.mjs");
+/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! react-router-dom */ "./node_modules/react-router/dist/development/chunk-QMGIS6GS.mjs");
 /* harmony import */ var _ZComponents_Loader__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @ZComponents/Loader */ "./dev_zenboards/components/Loader/index.js");
 /* harmony import */ var _DashboardDrawer_BoardDrawer__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./DashboardDrawer/BoardDrawer */ "./dev_zenboards/containers/frontend/pages/Dashboard/DashboardDrawer/BoardDrawer.js");
 /* harmony import */ var formik__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! formik */ "./node_modules/formik/dist/formik.esm.js");
 /* harmony import */ var _helper__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./helper */ "./dev_zenboards/containers/frontend/pages/Dashboard/helper.js");
 /* harmony import */ var _ZRedux_slices_BoardSlice_columns_columns__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @ZRedux/slices/BoardSlice/columns/columns */ "./dev_zenboards/redux/slices/BoardSlice/columns/columns.js");
 /* harmony import */ var _ZComponents_Dropdown__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @ZComponents/Dropdown */ "./dev_zenboards/components/Dropdown/index.js");
-/* harmony import */ var _ZComponents_Tab__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @ZComponents/Tab */ "./dev_zenboards/components/Tab/index.js");
+/* harmony import */ var _ZComponents_MyTasksTab__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @ZComponents/MyTasksTab */ "./dev_zenboards/components/MyTasksTab/index.js");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__);
 
@@ -3599,34 +4123,8 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-const tabsData = [{
-  value: "upcoming",
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Upcoming", "zenboards"),
-  content: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)("div", {
-    children: "Upcoming Tasks"
-  })
-}, {
-  value: "overdue",
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Overdue", "zenboards"),
-  content: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)("div", {
-    children: "Overdue Tasks"
-  })
-}, {
-  value: "completed",
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Completed", "zenboards"),
-  content: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)("div", {
-    children: "Completed Tasks"
-  })
-}, {
-  value: "others",
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Others", "zenboards"),
-  content: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)("div", {
-    children: "Other Tasks"
-  })
-}];
 const Dashboard = () => {
   const boards = (0,react_redux__WEBPACK_IMPORTED_MODULE_12__.useSelector)(state => state.boards);
-  const [tabValue, setTabValue] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('upcoming');
   const [openDrawer, setOpenDrawer] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
   const [dataFetchingStatus, setDataFetchingStatus] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
   const [id, setId] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null);
@@ -3858,12 +4356,7 @@ const Dashboard = () => {
         boxShadow: "var(--zenboards-box-shadow)",
         borderRadius: "6px",
         width: "100%",
-        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_ZComponents_Tab__WEBPACK_IMPORTED_MODULE_10__["default"], {
-          tabs: tabsData,
-          defaultValue: "upcoming",
-          tabValue: tabValue,
-          onValueChange: e => setTabValue(e.value)
-        })
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_ZComponents_MyTasksTab__WEBPACK_IMPORTED_MODULE_10__["default"], {})
       })]
     })]
   });
@@ -3937,8 +4430,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
 /* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/box/box.js");
 /* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/typography/text.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/switch/switch.js");
-/* harmony import */ var _styles_scss__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./styles.scss */ "./dev_zenboards/containers/frontend/pages/Profile/PreferencesMenu/styles.scss");
+/* harmony import */ var _ZComponents_CheckBoxAndSwitch__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @ZComponents/CheckBoxAndSwitch */ "./dev_zenboards/components/CheckBoxAndSwitch/index.js");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__);
 
@@ -3967,14 +4459,8 @@ const Preferences = () => {
         gap: "24px",
         p: 6,
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Box, {
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.SwitchRoot, {
-            width: "100%",
-            display: "flex",
-            alignItems: "flex-start",
-            justifyContent: "space-between",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.SwitchHiddenInput, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.SwitchLabel, {
-              children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Watch created tasks", 'zenboards')
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.SwitchControl, {})]
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_ZComponents_CheckBoxAndSwitch__WEBPACK_IMPORTED_MODULE_2__["default"], {
+            label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Watch created tasks', 'zenboards')
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Text, {
             fontSize: "sm",
             color: "gray.500",
@@ -3982,14 +4468,8 @@ const Preferences = () => {
           })]
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Box, {
           mt: "24px",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.SwitchRoot, {
-            width: "100%",
-            display: "flex",
-            alignItems: "flex-start",
-            justifyContent: "space-between",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.SwitchHiddenInput, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.SwitchLabel, {
-              children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Watch on commenting", 'zenboards')
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.SwitchControl, {})]
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_ZComponents_CheckBoxAndSwitch__WEBPACK_IMPORTED_MODULE_2__["default"], {
+            label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Watch on commenting', 'zenboards')
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Text, {
             fontSize: "sm",
             color: "gray.500",
@@ -3997,14 +4477,8 @@ const Preferences = () => {
           })]
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Box, {
           mt: "24px",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.SwitchRoot, {
-            width: "100%",
-            display: "flex",
-            alignItems: "flex-start",
-            justifyContent: "space-between",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.SwitchHiddenInput, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.SwitchLabel, {
-              children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)(" Removed from a task", 'zenboards')
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.SwitchControl, {})]
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_ZComponents_CheckBoxAndSwitch__WEBPACK_IMPORTED_MODULE_2__["default"], {
+            label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Removed from a task', 'zenboards')
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Text, {
             fontSize: "sm",
             color: "gray.500",
@@ -4012,14 +4486,8 @@ const Preferences = () => {
           })]
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Box, {
           mt: "24px",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.SwitchRoot, {
-            width: "100%",
-            display: "flex",
-            alignItems: "flex-start",
-            justifyContent: "space-between",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.SwitchHiddenInput, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.SwitchLabel, {
-              children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Task Archived", 'zenboards')
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.SwitchControl, {})]
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_ZComponents_CheckBoxAndSwitch__WEBPACK_IMPORTED_MODULE_2__["default"], {
+            label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Task Archived', 'zenboards')
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Text, {
             fontSize: "sm",
             color: "gray.500",
@@ -4051,14 +4519,8 @@ const Preferences = () => {
         p: 6,
         mt: "8px",
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Box, {
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.SwitchRoot, {
-            width: "100%",
-            display: "flex",
-            alignItems: "flex-start",
-            justifyContent: "space-between",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.SwitchHiddenInput, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.SwitchLabel, {
-              children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Watch created tasks", 'zenboards')
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.SwitchControl, {})]
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_ZComponents_CheckBoxAndSwitch__WEBPACK_IMPORTED_MODULE_2__["default"], {
+            label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Watch created tasks', 'zenboards')
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Text, {
             fontSize: "sm",
             color: "gray.500",
@@ -4066,14 +4528,8 @@ const Preferences = () => {
           })]
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Box, {
           mt: "24px",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.SwitchRoot, {
-            width: "100%",
-            display: "flex",
-            alignItems: "flex-start",
-            justifyContent: "space-between",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.SwitchHiddenInput, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.SwitchLabel, {
-              children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Watch created tasks", 'zenboards')
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.SwitchControl, {})]
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_ZComponents_CheckBoxAndSwitch__WEBPACK_IMPORTED_MODULE_2__["default"], {
+            label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Watch created tasks', 'zenboards')
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Text, {
             fontSize: "sm",
             color: "gray.500",
@@ -4088,209 +4544,6 @@ const Preferences = () => {
 
 /***/ }),
 
-/***/ "./dev_zenboards/containers/frontend/pages/Profile/PreferencesMenu/styles.scss":
-/*!*************************************************************************************!*\
-  !*** ./dev_zenboards/containers/frontend/pages/Profile/PreferencesMenu/styles.scss ***!
-  \*************************************************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-// extracted by mini-css-extract-plugin
-
-
-/***/ }),
-
-/***/ "./dev_zenboards/containers/frontend/pages/Profile/TasksMenu/CompletedTab.js":
-/*!***********************************************************************************!*\
-  !*** ./dev_zenboards/containers/frontend/pages/Profile/TasksMenu/CompletedTab.js ***!
-  \***********************************************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/typography/text.js");
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__);
-
-
-
-
-const CompletedTab = () => {
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Text, {
-    color: "gray.500",
-    children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("No completed tasks", 'zenboards')
-  });
-};
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (CompletedTab);
-
-/***/ }),
-
-/***/ "./dev_zenboards/containers/frontend/pages/Profile/TasksMenu/OthersTab.js":
-/*!********************************************************************************!*\
-  !*** ./dev_zenboards/containers/frontend/pages/Profile/TasksMenu/OthersTab.js ***!
-  \********************************************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "react");
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/typography/text.js");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__);
-
-
-
-
-const OthersTab = () => {
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Text, {
-    color: "gray.500",
-    children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)("No others tasks", 'zenboards')
-  });
-};
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (OthersTab);
-
-/***/ }),
-
-/***/ "./dev_zenboards/containers/frontend/pages/Profile/TasksMenu/OverDueTab.js":
-/*!*********************************************************************************!*\
-  !*** ./dev_zenboards/containers/frontend/pages/Profile/TasksMenu/OverDueTab.js ***!
-  \*********************************************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/typography/text.js");
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "react");
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__);
-
-
-
-
-const OverDueTab = () => {
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Text, {
-    color: "gray.500",
-    children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)("No overdue tasks", 'zenboards')
-  });
-};
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (OverDueTab);
-
-/***/ }),
-
-/***/ "./dev_zenboards/containers/frontend/pages/Profile/TasksMenu/UpcomingTab.js":
-/*!**********************************************************************************!*\
-  !*** ./dev_zenboards/containers/frontend/pages/Profile/TasksMenu/UpcomingTab.js ***!
-  \**********************************************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/box/box.js");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__);
-
-
-
-const UpcomingTab = () => {
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Box, {
-    p: 12,
-    textAlign: "center",
-    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Box, {
-      mb: 4,
-      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("svg", {
-        width: "398",
-        height: "156",
-        viewBox: "0 0 398 156",
-        fill: "none",
-        xmlns: "http://www.w3.org/2000/svg",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("path", {
-          d: "M192.724 39.7239C193.245 39.2032 194.089 39.2032 194.609 39.7239C195.13 40.2446 195.13 41.0887 194.609 41.6094L192.219 44L194.609 46.3906C195.13 46.9113 195.13 47.7553 194.609 48.276C194.089 48.7967 193.245 48.7967 192.724 48.276L190.333 45.8854L187.943 48.276C187.422 48.7967 186.578 48.7967 186.057 48.276C185.537 47.7553 185.537 46.9113 186.057 46.3906L188.448 44L186.057 41.6094C185.537 41.0887 185.537 40.2446 186.057 39.7239C186.578 39.2032 187.422 39.2032 187.943 39.7239L190.333 42.1146L192.724 39.7239ZM187 34.6666V29.3333C187 28.2724 187.422 27.2553 188.172 26.5052C188.922 25.755 189.939 25.3333 191 25.3333H203C203.354 25.3333 203.693 25.4739 203.943 25.7239L210.609 32.3906C210.859 32.6407 211 32.9797 211 33.3333V50.6666C211 51.7275 210.578 52.7446 209.828 53.4948C209.078 54.2449 208.061 54.6666 207 54.6666H188.333C187.597 54.6666 187 54.0697 187 53.3333C187 52.5969 187.597 52 188.333 52H207C207.354 52 207.693 51.8594 207.943 51.6094C208.193 51.3593 208.333 51.0203 208.333 50.6666V36H204.333C203.272 36 202.255 35.5782 201.505 34.8281C200.755 34.078 200.333 33.0608 200.333 32V28H191C190.646 28 190.307 28.1406 190.057 28.3906C189.807 28.6407 189.667 28.9797 189.667 29.3333V34.6666C189.667 35.403 189.07 36 188.333 36C187.597 36 187 35.403 187 34.6666ZM203 32C203 32.3536 203.141 32.6926 203.391 32.9427C203.641 33.1927 203.98 33.3333 204.333 33.3333H207.781L203 28.5521V32Z",
-          fill: "#141A24"
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("path", {
-          d: "M139.874 78.3636V90H137.999L132.516 82.0739H132.42V90H130.312V78.3636H132.198L137.675 86.2955H137.778V78.3636H139.874ZM145.887 90.1705C145.035 90.1705 144.296 89.983 143.671 89.608C143.046 89.233 142.561 88.7083 142.217 88.0341C141.876 87.3598 141.705 86.572 141.705 85.6705C141.705 84.7689 141.876 83.9792 142.217 83.3011C142.561 82.6231 143.046 82.0966 143.671 81.7216C144.296 81.3466 145.035 81.1591 145.887 81.1591C146.739 81.1591 147.478 81.3466 148.103 81.7216C148.728 82.0966 149.211 82.6231 149.552 83.3011C149.897 83.9792 150.069 84.7689 150.069 85.6705C150.069 86.572 149.897 87.3598 149.552 88.0341C149.211 88.7083 148.728 89.233 148.103 89.608C147.478 89.983 146.739 90.1705 145.887 90.1705ZM145.898 88.5227C146.361 88.5227 146.747 88.3958 147.058 88.142C147.368 87.8845 147.599 87.5398 147.751 87.108C147.906 86.6761 147.984 86.1951 147.984 85.6648C147.984 85.1307 147.906 84.6477 147.751 84.2159C147.599 83.7803 147.368 83.4337 147.058 83.1761C146.747 82.9186 146.361 82.7898 145.898 82.7898C145.425 82.7898 145.031 82.9186 144.717 83.1761C144.406 83.4337 144.173 83.7803 144.018 84.2159C143.866 84.6477 143.79 85.1307 143.79 85.6648C143.79 86.1951 143.866 86.6761 144.018 87.108C144.173 87.5398 144.406 87.8845 144.717 88.142C145.031 88.3958 145.425 88.5227 145.898 88.5227ZM161.346 86.3295V81.2727H163.403V90H161.408V88.4489H161.317C161.121 88.9375 160.797 89.3371 160.346 89.6477C159.899 89.9583 159.348 90.1136 158.692 90.1136C158.121 90.1136 157.615 89.9867 157.175 89.733C156.74 89.4754 156.399 89.1023 156.153 88.6136C155.906 88.1212 155.783 87.5265 155.783 86.8295V81.2727H157.84V86.5114C157.84 87.0644 157.992 87.5038 158.295 87.8295C158.598 88.1553 158.996 88.3182 159.488 88.3182C159.791 88.3182 160.085 88.2443 160.369 88.0966C160.653 87.9489 160.886 87.7292 161.067 87.4375C161.253 87.142 161.346 86.7727 161.346 86.3295ZM165.518 93.2727V81.2727H167.54V82.7159H167.66C167.766 82.5038 167.915 82.2784 168.109 82.0398C168.302 81.7973 168.563 81.5909 168.893 81.4205C169.222 81.2462 169.643 81.1591 170.154 81.1591C170.828 81.1591 171.436 81.3314 171.978 81.6761C172.523 82.017 172.955 82.5227 173.273 83.1932C173.595 83.8598 173.756 84.678 173.756 85.6477C173.756 86.6061 173.599 87.4205 173.285 88.0909C172.97 88.7614 172.542 89.2727 172.001 89.625C171.459 89.9773 170.845 90.1534 170.16 90.1534C169.66 90.1534 169.245 90.0701 168.915 89.9034C168.586 89.7367 168.321 89.536 168.12 89.3011C167.923 89.0625 167.77 88.8371 167.66 88.625H167.575V93.2727H165.518ZM167.535 85.6364C167.535 86.2008 167.614 86.6951 167.773 87.1193C167.936 87.5436 168.169 87.875 168.472 88.1136C168.779 88.3485 169.15 88.4659 169.586 88.4659C170.04 88.4659 170.421 88.3447 170.728 88.1023C171.035 87.8561 171.266 87.5208 171.421 87.0966C171.58 86.6686 171.66 86.1818 171.66 85.6364C171.66 85.0947 171.582 84.6136 171.427 84.1932C171.272 83.7727 171.04 83.4432 170.734 83.2045C170.427 82.9659 170.044 82.8466 169.586 82.8466C169.147 82.8466 168.773 82.9621 168.467 83.1932C168.16 83.4242 167.927 83.7481 167.768 84.1648C167.612 84.5814 167.535 85.072 167.535 85.6364ZM179.325 90.1705C178.453 90.1705 177.705 89.9792 177.08 89.5966C176.459 89.214 175.98 88.6856 175.643 88.0114C175.309 87.3333 175.143 86.553 175.143 85.6705C175.143 84.7841 175.313 84.0019 175.654 83.3239C175.995 82.642 176.476 82.1117 177.097 81.733C177.722 81.3504 178.461 81.1591 179.313 81.1591C180.022 81.1591 180.648 81.2898 181.194 81.5511C181.743 81.8087 182.181 82.1742 182.506 82.6477C182.832 83.1174 183.018 83.6667 183.063 84.2955H181.097C181.018 83.875 180.828 83.5246 180.529 83.2443C180.234 82.9602 179.838 82.8182 179.342 82.8182C178.921 82.8182 178.552 82.9318 178.234 83.1591C177.915 83.3826 177.667 83.7045 177.489 84.125C177.315 84.5455 177.228 85.0492 177.228 85.6364C177.228 86.2311 177.315 86.7424 177.489 87.1705C177.664 87.5947 177.908 87.9223 178.222 88.1534C178.54 88.3807 178.914 88.4943 179.342 88.4943C179.645 88.4943 179.915 88.4375 180.154 88.3239C180.397 88.2064 180.599 88.0379 180.762 87.8182C180.925 87.5985 181.037 87.3314 181.097 87.017H183.063C183.014 87.6345 182.832 88.1818 182.518 88.6591C182.203 89.1326 181.775 89.5038 181.234 89.7727C180.692 90.0379 180.056 90.1705 179.325 90.1705ZM188.559 90.1705C187.707 90.1705 186.968 89.983 186.343 89.608C185.718 89.233 185.233 88.7083 184.888 88.0341C184.548 87.3598 184.377 86.572 184.377 85.6705C184.377 84.7689 184.548 83.9792 184.888 83.3011C185.233 82.6231 185.718 82.0966 186.343 81.7216C186.968 81.3466 187.707 81.1591 188.559 81.1591C189.411 81.1591 190.15 81.3466 190.775 81.7216C191.4 82.0966 191.883 82.6231 192.224 83.3011C192.568 83.9792 192.741 84.7689 192.741 85.6705C192.741 86.572 192.568 87.3598 192.224 88.0341C191.883 88.7083 191.4 89.233 190.775 89.608C190.15 89.983 189.411 90.1705 188.559 90.1705ZM188.57 88.5227C189.032 88.5227 189.419 88.3958 189.729 88.142C190.04 87.8845 190.271 87.5398 190.423 87.108C190.578 86.6761 190.656 86.1951 190.656 85.6648C190.656 85.1307 190.578 84.6477 190.423 84.2159C190.271 83.7803 190.04 83.4337 189.729 83.1761C189.419 82.9186 189.032 82.7898 188.57 82.7898C188.097 82.7898 187.703 82.9186 187.388 83.1761C187.078 83.4337 186.845 83.7803 186.69 84.2159C186.538 84.6477 186.462 85.1307 186.462 85.6648C186.462 86.1951 186.538 86.6761 186.69 87.108C186.845 87.5398 187.078 87.8845 187.388 88.142C187.703 88.3958 188.097 88.5227 188.57 88.5227ZM194.487 90V81.2727H196.452V82.7557H196.555C196.737 82.2557 197.038 81.8655 197.458 81.5852C197.879 81.3011 198.38 81.1591 198.964 81.1591C199.555 81.1591 200.053 81.303 200.458 81.5909C200.867 81.875 201.155 82.2633 201.322 82.7557H201.413C201.606 82.2708 201.932 81.8845 202.39 81.5966C202.852 81.3049 203.399 81.1591 204.032 81.1591C204.835 81.1591 205.49 81.4129 205.998 81.9205C206.505 82.428 206.759 83.1686 206.759 84.142V90H204.697V84.4602C204.697 83.9186 204.553 83.5227 204.265 83.2727C203.977 83.0189 203.625 82.892 203.208 82.892C202.712 82.892 202.324 83.0473 202.043 83.358C201.767 83.6648 201.629 84.0644 201.629 84.5568V90H199.612V84.375C199.612 83.9242 199.475 83.5644 199.202 83.2955C198.933 83.0265 198.581 82.892 198.146 82.892C197.85 82.892 197.581 82.9678 197.339 83.1193C197.096 83.267 196.903 83.4773 196.759 83.75C196.615 84.0189 196.543 84.3333 196.543 84.6932V90H194.487ZM208.846 90V81.2727H210.903V90H208.846ZM209.88 80.0341C209.554 80.0341 209.274 79.9261 209.039 79.7102C208.804 79.4905 208.687 79.2273 208.687 78.9205C208.687 78.6098 208.804 78.3466 209.039 78.1307C209.274 77.911 209.554 77.8011 209.88 77.8011C210.21 77.8011 210.49 77.911 210.721 78.1307C210.956 78.3466 211.073 78.6098 211.073 78.9205C211.073 79.2273 210.956 79.4905 210.721 79.7102C210.49 79.9261 210.21 80.0341 209.88 80.0341ZM215.075 84.8864V90H213.018V81.2727H214.984V82.7557H215.086C215.287 82.267 215.607 81.8788 216.046 81.5909C216.489 81.303 217.037 81.1591 217.688 81.1591C218.29 81.1591 218.815 81.2879 219.262 81.5455C219.713 81.803 220.061 82.1761 220.308 82.6648C220.558 83.1534 220.681 83.7462 220.677 84.4432V90H218.62V84.7614C218.62 84.178 218.469 83.7216 218.165 83.392C217.866 83.0625 217.451 82.8977 216.921 82.8977C216.561 82.8977 216.241 82.9773 215.961 83.1364C215.684 83.2917 215.467 83.517 215.308 83.8125C215.152 84.108 215.075 84.4659 215.075 84.8864ZM226.563 93.4545C225.825 93.4545 225.19 93.3542 224.66 93.1534C224.129 92.9564 223.703 92.6913 223.381 92.358C223.059 92.0246 222.836 91.6553 222.711 91.25L224.563 90.8011C224.647 90.9716 224.768 91.1402 224.927 91.3068C225.086 91.4773 225.3 91.6174 225.569 91.7273C225.842 91.8409 226.184 91.8977 226.597 91.8977C227.181 91.8977 227.664 91.7557 228.046 91.4716C228.429 91.1913 228.62 90.7292 228.62 90.0852V88.4318H228.518C228.412 88.6439 228.256 88.8617 228.052 89.0852C227.851 89.3087 227.584 89.4962 227.251 89.6477C226.921 89.7992 226.506 89.875 226.006 89.875C225.336 89.875 224.728 89.7178 224.183 89.4034C223.641 89.0852 223.209 88.6117 222.887 87.983C222.569 87.3504 222.41 86.5587 222.41 85.608C222.41 84.6496 222.569 83.8409 222.887 83.1818C223.209 82.5189 223.643 82.017 224.188 81.6761C224.734 81.3314 225.342 81.1591 226.012 81.1591C226.523 81.1591 226.944 81.2462 227.273 81.4205C227.607 81.5909 227.872 81.7973 228.069 82.0398C228.266 82.2784 228.415 82.5038 228.518 82.7159H228.631V81.2727H230.66V90.142C230.66 90.8883 230.482 91.5057 230.126 91.9943C229.77 92.483 229.283 92.8485 228.665 93.0909C228.048 93.3333 227.347 93.4545 226.563 93.4545ZM226.58 88.2614C227.016 88.2614 227.387 88.1553 227.694 87.9432C228.001 87.7311 228.234 87.4261 228.393 87.0284C228.552 86.6307 228.631 86.1534 228.631 85.5966C228.631 85.0473 228.552 84.5663 228.393 84.1534C228.237 83.7405 228.006 83.4205 227.7 83.1932C227.397 82.9621 227.023 82.8466 226.58 82.8466C226.122 82.8466 225.739 82.9659 225.433 83.2045C225.126 83.4432 224.895 83.7708 224.739 84.1875C224.584 84.6004 224.506 85.0701 224.506 85.5966C224.506 86.1307 224.584 86.5985 224.739 87C224.898 87.3977 225.131 87.7083 225.438 87.9318C225.749 88.1515 226.129 88.2614 226.58 88.2614ZM241.094 81.2727V82.8636H236.077V81.2727H241.094ZM237.316 79.1818H239.373V87.375C239.373 87.6515 239.415 87.8636 239.498 88.0114C239.585 88.1553 239.699 88.2538 239.839 88.3068C239.979 88.3598 240.134 88.3864 240.305 88.3864C240.433 88.3864 240.551 88.3769 240.657 88.358C240.767 88.339 240.85 88.322 240.907 88.3068L241.254 89.9148C241.144 89.9527 240.987 89.9943 240.782 90.0398C240.581 90.0852 240.335 90.1117 240.043 90.1193C239.528 90.1345 239.064 90.0568 238.651 89.8864C238.238 89.7121 237.911 89.4432 237.668 89.0795C237.43 88.7159 237.312 88.2614 237.316 87.7159V79.1818ZM245.326 90.1761C244.773 90.1761 244.275 90.0777 243.832 89.8807C243.392 89.6799 243.044 89.3845 242.786 88.9943C242.532 88.6042 242.406 88.1231 242.406 87.5511C242.406 87.0587 242.496 86.6515 242.678 86.3295C242.86 86.0076 243.108 85.75 243.423 85.5568C243.737 85.3636 244.091 85.2178 244.485 85.1193C244.883 85.017 245.294 84.9432 245.718 84.8977C246.229 84.8447 246.644 84.7973 246.962 84.7557C247.281 84.7102 247.512 84.642 247.656 84.5511C247.803 84.4564 247.877 84.3106 247.877 84.1136V84.0795C247.877 83.6515 247.75 83.3201 247.496 83.0852C247.243 82.8504 246.877 82.733 246.4 82.733C245.896 82.733 245.496 82.8428 245.201 83.0625C244.909 83.2822 244.712 83.5417 244.61 83.8409L242.69 83.5682C242.841 83.0379 243.091 82.5947 243.44 82.2386C243.788 81.8788 244.214 81.6098 244.718 81.4318C245.222 81.25 245.779 81.1591 246.388 81.1591C246.809 81.1591 247.228 81.2083 247.644 81.3068C248.061 81.4053 248.442 81.5682 248.786 81.7955C249.131 82.0189 249.407 82.3239 249.616 82.7102C249.828 83.0966 249.934 83.5795 249.934 84.1591V90H247.957V88.8011H247.888C247.763 89.0436 247.587 89.2708 247.36 89.483C247.137 89.6913 246.854 89.8598 246.513 89.9886C246.176 90.1136 245.781 90.1761 245.326 90.1761ZM245.86 88.6648C246.273 88.6648 246.631 88.5833 246.934 88.4205C247.237 88.2538 247.47 88.0341 247.633 87.7614C247.799 87.4886 247.883 87.1913 247.883 86.8693V85.8409C247.818 85.8939 247.709 85.9432 247.553 85.9886C247.402 86.0341 247.231 86.0739 247.042 86.108C246.853 86.142 246.665 86.1723 246.479 86.1989C246.294 86.2254 246.133 86.2481 245.996 86.267C245.69 86.3087 245.415 86.3769 245.173 86.4716C244.93 86.5663 244.739 86.6989 244.599 86.8693C244.459 87.036 244.388 87.2519 244.388 87.517C244.388 87.8958 244.527 88.1818 244.803 88.375C245.08 88.5682 245.432 88.6648 245.86 88.6648ZM258.9 83.5795L257.025 83.7841C256.972 83.5947 256.879 83.4167 256.746 83.25C256.618 83.0833 256.443 82.9489 256.224 82.8466C256.004 82.7443 255.735 82.6932 255.417 82.6932C254.989 82.6932 254.629 82.786 254.337 82.9716C254.049 83.1572 253.907 83.3977 253.911 83.6932C253.907 83.947 254 84.1534 254.19 84.3125C254.383 84.4716 254.701 84.6023 255.144 84.7045L256.633 85.0227C257.459 85.2008 258.072 85.483 258.474 85.8693C258.879 86.2557 259.084 86.7614 259.087 87.3864C259.084 87.9356 258.923 88.4205 258.604 88.8409C258.29 89.2576 257.853 89.5833 257.292 89.8182C256.731 90.053 256.087 90.1705 255.36 90.1705C254.292 90.1705 253.432 89.947 252.781 89.5C252.129 89.0492 251.741 88.4223 251.616 87.6193L253.621 87.4261C253.712 87.8201 253.906 88.1174 254.201 88.3182C254.496 88.5189 254.881 88.6193 255.354 88.6193C255.843 88.6193 256.235 88.5189 256.531 88.3182C256.83 88.1174 256.979 87.8693 256.979 87.5739C256.979 87.3239 256.883 87.1174 256.69 86.9545C256.5 86.7917 256.205 86.6667 255.803 86.5795L254.315 86.267C253.478 86.0928 252.858 85.7992 252.457 85.3864C252.055 84.9697 251.856 84.4432 251.86 83.8068C251.856 83.2689 252.002 82.803 252.298 82.4091C252.597 82.0114 253.012 81.7045 253.542 81.4886C254.076 81.2689 254.692 81.1591 255.388 81.1591C256.411 81.1591 257.216 81.3769 257.803 81.8125C258.394 82.2481 258.76 82.8371 258.9 83.5795ZM262.658 87.2614L262.653 84.7784H262.982L266.119 81.2727H268.522L264.664 85.5682H264.238L262.658 87.2614ZM260.783 90V78.3636H262.84V90H260.783ZM266.261 90L263.42 86.0284L264.806 84.5795L268.721 90H266.261Z",
-          fill: "#141A24"
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("path", {
-          d: "M38.4338 116.818V127H37.2406L31.6923 119.006H31.5929V127H30.3599V116.818H31.5531L37.1213 124.832H37.2207V116.818H38.4338ZM43.8441 127.159C43.1547 127.159 42.5498 126.995 42.0295 126.667C41.5124 126.339 41.1081 125.88 40.8164 125.29C40.5281 124.7 40.3839 124.01 40.3839 123.222C40.3839 122.426 40.5281 121.732 40.8164 121.138C41.1081 120.545 41.5124 120.085 42.0295 119.756C42.5498 119.428 43.1547 119.264 43.8441 119.264C44.5335 119.264 45.1367 119.428 45.6538 119.756C46.1741 120.085 46.5785 120.545 46.8668 121.138C47.1585 121.732 47.3043 122.426 47.3043 123.222C47.3043 124.01 47.1585 124.7 46.8668 125.29C46.5785 125.88 46.1741 126.339 45.6538 126.667C45.1367 126.995 44.5335 127.159 43.8441 127.159ZM43.8441 126.105C44.3678 126.105 44.7987 125.971 45.1367 125.702C45.4748 125.434 45.725 125.081 45.8874 124.643C46.0498 124.206 46.131 123.732 46.131 123.222C46.131 122.711 46.0498 122.236 45.8874 121.795C45.725 121.354 45.4748 120.998 45.1367 120.726C44.7987 120.454 44.3678 120.318 43.8441 120.318C43.3204 120.318 42.8896 120.454 42.5515 120.726C42.2134 120.998 41.9632 121.354 41.8008 121.795C41.6384 122.236 41.5572 122.711 41.5572 123.222C41.5572 123.732 41.6384 124.206 41.8008 124.643C41.9632 125.081 42.2134 125.434 42.5515 125.702C42.8896 125.971 43.3204 126.105 43.8441 126.105ZM57.8453 123.878V119.364H59.0186V127H57.8453V125.707H57.7658C57.5868 126.095 57.3084 126.425 56.9306 126.697C56.5527 126.965 56.0755 127.099 55.4988 127.099C55.0215 127.099 54.5972 126.995 54.226 126.786C53.8548 126.574 53.5632 126.256 53.351 125.832C53.1389 125.404 53.0328 124.866 53.0328 124.216V119.364H54.2061V124.136C54.2061 124.693 54.3619 125.137 54.6735 125.469C54.9883 125.8 55.3894 125.966 55.8766 125.966C56.1683 125.966 56.4649 125.891 56.7665 125.742C57.0714 125.593 57.3266 125.364 57.5321 125.056C57.7409 124.748 57.8453 124.355 57.8453 123.878ZM61.1676 129.864V119.364H62.3011V120.577H62.4403C62.5265 120.444 62.6458 120.275 62.7983 120.07C62.9541 119.861 63.1761 119.675 63.4645 119.513C63.7562 119.347 64.1506 119.264 64.6477 119.264C65.2907 119.264 65.8575 119.425 66.348 119.746C66.8385 120.068 67.2214 120.524 67.4964 121.114C67.7715 121.704 67.9091 122.4 67.9091 123.202C67.9091 124.01 67.7715 124.711 67.4964 125.305C67.2214 125.895 66.8402 126.352 66.353 126.677C65.8658 126.998 65.304 127.159 64.6676 127.159C64.1771 127.159 63.7843 127.078 63.4893 126.915C63.1944 126.75 62.9673 126.562 62.8082 126.354C62.6491 126.142 62.5265 125.966 62.4403 125.827H62.3409V129.864H61.1676ZM62.321 123.182C62.321 123.759 62.4055 124.267 62.5746 124.708C62.7436 125.146 62.9905 125.489 63.3153 125.737C63.6402 125.982 64.0379 126.105 64.5085 126.105C64.9991 126.105 65.4084 125.976 65.7365 125.717C66.0679 125.455 66.3165 125.104 66.4822 124.663C66.6513 124.219 66.7358 123.725 66.7358 123.182C66.7358 122.645 66.6529 122.161 66.4872 121.73C66.3248 121.296 66.0779 120.953 65.7464 120.701C65.4183 120.446 65.0057 120.318 64.5085 120.318C64.0313 120.318 63.6302 120.439 63.3054 120.681C62.9806 120.92 62.7353 121.254 62.5696 121.685C62.4039 122.113 62.321 122.612 62.321 123.182ZM72.8011 127.159C72.0852 127.159 71.4688 126.99 70.9517 126.652C70.4347 126.314 70.0369 125.848 69.7585 125.255C69.4801 124.662 69.3409 123.984 69.3409 123.222C69.3409 122.446 69.4834 121.762 69.7685 121.168C70.0568 120.572 70.4579 120.106 70.9716 119.771C71.4886 119.433 72.0919 119.264 72.7812 119.264C73.3182 119.264 73.8021 119.364 74.233 119.562C74.6638 119.761 75.0168 120.04 75.2919 120.398C75.567 120.756 75.7377 121.173 75.804 121.651H74.6307C74.5412 121.303 74.3423 120.994 74.0341 120.726C73.7292 120.454 73.3182 120.318 72.8011 120.318C72.3438 120.318 71.9427 120.437 71.598 120.676C71.2566 120.911 70.9898 121.245 70.7976 121.675C70.6087 122.103 70.5142 122.605 70.5142 123.182C70.5142 123.772 70.607 124.286 70.7926 124.723C70.9815 125.161 71.2467 125.5 71.5881 125.742C71.9328 125.984 72.3371 126.105 72.8011 126.105C73.1061 126.105 73.3828 126.052 73.6314 125.946C73.88 125.84 74.0904 125.688 74.2628 125.489C74.4351 125.29 74.5578 125.051 74.6307 124.773H75.804C75.7377 125.223 75.5736 125.629 75.3118 125.991C75.0533 126.349 74.7102 126.634 74.2827 126.846C73.8584 127.055 73.3646 127.159 72.8011 127.159ZM80.6214 127.159C79.9321 127.159 79.3272 126.995 78.8068 126.667C78.2898 126.339 77.8854 125.88 77.5938 125.29C77.3054 124.7 77.1612 124.01 77.1612 123.222C77.1612 122.426 77.3054 121.732 77.5938 121.138C77.8854 120.545 78.2898 120.085 78.8068 119.756C79.3272 119.428 79.9321 119.264 80.6214 119.264C81.3108 119.264 81.9141 119.428 82.4311 119.756C82.9515 120.085 83.3558 120.545 83.6442 121.138C83.9358 121.732 84.0817 122.426 84.0817 123.222C84.0817 124.01 83.9358 124.7 83.6442 125.29C83.3558 125.88 82.9515 126.339 82.4311 126.667C81.9141 126.995 81.3108 127.159 80.6214 127.159ZM80.6214 126.105C81.1451 126.105 81.576 125.971 81.9141 125.702C82.2521 125.434 82.5024 125.081 82.6648 124.643C82.8272 124.206 82.9084 123.732 82.9084 123.222C82.9084 122.711 82.8272 122.236 82.6648 121.795C82.5024 121.354 82.2521 120.998 81.9141 120.726C81.576 120.454 81.1451 120.318 80.6214 120.318C80.0978 120.318 79.6669 120.454 79.3288 120.726C78.9908 120.998 78.7405 121.354 78.5781 121.795C78.4157 122.236 78.3345 122.711 78.3345 123.222C78.3345 123.732 78.4157 124.206 78.5781 124.643C78.7405 125.081 78.9908 125.434 79.3288 125.702C79.6669 125.971 80.0978 126.105 80.6214 126.105ZM85.8727 127V119.364H87.0062V120.557H87.1056C87.2647 120.149 87.5216 119.833 87.8762 119.607C88.2309 119.379 88.6568 119.264 89.1539 119.264C89.6577 119.264 90.077 119.379 90.4118 119.607C90.7498 119.833 91.0133 120.149 91.2022 120.557H91.2818C91.4773 120.162 91.7707 119.849 92.1618 119.617C92.5529 119.382 93.0218 119.264 93.5687 119.264C94.2515 119.264 94.81 119.478 95.2441 119.906C95.6783 120.33 95.8954 120.991 95.8954 121.889V127H94.7221V121.889C94.7221 121.326 94.568 120.923 94.2598 120.681C93.9515 120.439 93.5886 120.318 93.171 120.318C92.6341 120.318 92.2181 120.481 91.9231 120.805C91.6281 121.127 91.4806 121.535 91.4806 122.028V127H90.2875V121.77C90.2875 121.336 90.1466 120.986 89.8649 120.721C89.5832 120.452 89.2202 120.318 88.7761 120.318C88.4712 120.318 88.1861 120.399 87.921 120.562C87.6592 120.724 87.447 120.95 87.2846 121.238C87.1255 121.523 87.046 121.853 87.046 122.227V127H85.8727ZM98.0407 127V119.364H99.214V127H98.0407ZM98.6373 118.091C98.4086 118.091 98.2114 118.013 98.0456 117.857C97.8832 117.701 97.802 117.514 97.802 117.295C97.802 117.077 97.8832 116.889 98.0456 116.734C98.2114 116.578 98.4086 116.5 98.6373 116.5C98.8659 116.5 99.0615 116.578 99.2239 116.734C99.3896 116.889 99.4725 117.077 99.4725 117.295C99.4725 117.514 99.3896 117.701 99.2239 117.857C99.0615 118.013 98.8659 118.091 98.6373 118.091ZM102.536 122.406V127H101.363V119.364H102.496V120.557H102.596C102.775 120.169 103.047 119.857 103.411 119.622C103.776 119.384 104.246 119.264 104.823 119.264C105.34 119.264 105.793 119.37 106.18 119.582C106.568 119.791 106.87 120.109 107.085 120.537C107.301 120.961 107.408 121.498 107.408 122.148V127H106.235V122.227C106.235 121.627 106.079 121.16 105.768 120.825C105.456 120.487 105.029 120.318 104.485 120.318C104.111 120.318 103.776 120.399 103.481 120.562C103.189 120.724 102.959 120.961 102.79 121.273C102.621 121.584 102.536 121.962 102.536 122.406ZM112.635 130.023C112.068 130.023 111.581 129.95 111.173 129.804C110.765 129.661 110.426 129.473 110.154 129.237C109.885 129.005 109.672 128.757 109.513 128.491L110.447 127.835C110.553 127.974 110.688 128.134 110.85 128.312C111.012 128.495 111.234 128.652 111.516 128.785C111.801 128.921 112.174 128.989 112.635 128.989C113.251 128.989 113.76 128.839 114.161 128.541C114.562 128.243 114.763 127.776 114.763 127.139V125.588H114.663C114.577 125.727 114.454 125.9 114.295 126.105C114.14 126.307 113.914 126.488 113.619 126.647C113.327 126.803 112.933 126.881 112.436 126.881C111.819 126.881 111.266 126.735 110.775 126.443C110.288 126.152 109.902 125.727 109.617 125.17C109.335 124.614 109.194 123.937 109.194 123.142C109.194 122.36 109.332 121.679 109.607 121.099C109.882 120.515 110.265 120.065 110.756 119.746C111.246 119.425 111.813 119.264 112.456 119.264C112.953 119.264 113.347 119.347 113.639 119.513C113.934 119.675 114.159 119.861 114.315 120.07C114.474 120.275 114.597 120.444 114.683 120.577H114.802V119.364H115.936V127.219C115.936 127.875 115.787 128.409 115.488 128.82C115.193 129.234 114.796 129.537 114.295 129.729C113.798 129.925 113.245 130.023 112.635 130.023ZM112.595 125.827C113.066 125.827 113.463 125.719 113.788 125.504C114.113 125.288 114.36 124.978 114.529 124.574C114.698 124.17 114.782 123.686 114.782 123.122C114.782 122.572 114.7 122.086 114.534 121.665C114.368 121.245 114.123 120.915 113.798 120.676C113.473 120.437 113.072 120.318 112.595 120.318C112.098 120.318 111.684 120.444 111.352 120.696C111.024 120.948 110.777 121.286 110.611 121.71C110.449 122.134 110.368 122.605 110.368 123.122C110.368 123.652 110.451 124.121 110.616 124.529C110.785 124.933 111.034 125.252 111.362 125.484C111.693 125.712 112.104 125.827 112.595 125.827ZM125.342 119.364V120.358H121.385V119.364H125.342ZM122.538 117.534H123.711V124.812C123.711 125.144 123.76 125.393 123.856 125.558C123.955 125.721 124.081 125.83 124.233 125.886C124.389 125.939 124.553 125.966 124.726 125.966C124.855 125.966 124.961 125.959 125.044 125.946C125.127 125.929 125.193 125.916 125.243 125.906L125.481 126.96C125.402 126.99 125.291 127.02 125.148 127.05C125.006 127.083 124.825 127.099 124.606 127.099C124.275 127.099 123.95 127.028 123.632 126.886C123.317 126.743 123.055 126.526 122.846 126.234C122.641 125.943 122.538 125.575 122.538 125.131V117.534ZM129.354 127.179C128.87 127.179 128.431 127.088 128.037 126.906C127.642 126.72 127.329 126.453 127.097 126.105C126.865 125.754 126.749 125.33 126.749 124.832C126.749 124.395 126.835 124.04 127.008 123.768C127.18 123.493 127.41 123.278 127.699 123.122C127.987 122.966 128.305 122.85 128.653 122.774C129.005 122.695 129.358 122.632 129.712 122.585C130.176 122.526 130.552 122.481 130.841 122.451C131.132 122.418 131.345 122.363 131.477 122.287C131.613 122.211 131.681 122.078 131.681 121.889V121.849C131.681 121.359 131.547 120.978 131.278 120.706C131.013 120.434 130.61 120.298 130.07 120.298C129.51 120.298 129.071 120.421 128.753 120.666C128.434 120.911 128.211 121.173 128.081 121.452L126.968 121.054C127.167 120.59 127.432 120.229 127.763 119.97C128.098 119.708 128.463 119.526 128.857 119.423C129.255 119.317 129.646 119.264 130.03 119.264C130.276 119.264 130.557 119.294 130.876 119.354C131.197 119.41 131.507 119.528 131.805 119.707C132.107 119.886 132.357 120.156 132.556 120.517C132.755 120.878 132.854 121.362 132.854 121.969V127H131.681V125.966H131.621C131.542 126.132 131.409 126.309 131.224 126.498C131.038 126.687 130.791 126.848 130.483 126.98C130.175 127.113 129.798 127.179 129.354 127.179ZM129.533 126.125C129.997 126.125 130.388 126.034 130.706 125.852C131.028 125.669 131.27 125.434 131.432 125.146C131.598 124.857 131.681 124.554 131.681 124.236V123.162C131.631 123.222 131.522 123.276 131.353 123.326C131.187 123.372 130.995 123.414 130.776 123.45C130.561 123.483 130.35 123.513 130.145 123.54C129.943 123.563 129.778 123.583 129.653 123.599C129.348 123.639 129.063 123.704 128.797 123.793C128.536 123.879 128.323 124.01 128.161 124.186C128.002 124.358 127.922 124.594 127.922 124.892C127.922 125.3 128.073 125.608 128.375 125.817C128.68 126.022 129.066 126.125 129.533 126.125ZM140.405 121.074L139.351 121.372C139.285 121.196 139.187 121.026 139.058 120.86C138.932 120.691 138.759 120.552 138.54 120.442C138.322 120.333 138.042 120.278 137.7 120.278C137.233 120.278 136.844 120.386 136.532 120.602C136.224 120.814 136.07 121.084 136.07 121.412C136.07 121.704 136.176 121.934 136.388 122.103C136.6 122.272 136.931 122.413 137.382 122.526L138.516 122.804C139.198 122.97 139.707 123.223 140.042 123.565C140.377 123.903 140.544 124.339 140.544 124.872C140.544 125.31 140.418 125.701 140.166 126.045C139.918 126.39 139.57 126.662 139.122 126.861C138.675 127.06 138.154 127.159 137.561 127.159C136.782 127.159 136.138 126.99 135.627 126.652C135.117 126.314 134.794 125.82 134.658 125.17L135.771 124.892C135.877 125.303 136.078 125.611 136.373 125.817C136.671 126.022 137.061 126.125 137.541 126.125C138.088 126.125 138.522 126.009 138.844 125.777C139.169 125.542 139.331 125.26 139.331 124.932C139.331 124.667 139.238 124.445 139.053 124.266C138.867 124.083 138.582 123.947 138.197 123.858L136.925 123.56C136.225 123.394 135.712 123.137 135.384 122.789C135.059 122.438 134.896 121.999 134.896 121.472C134.896 121.041 135.017 120.66 135.259 120.328C135.504 119.997 135.838 119.737 136.259 119.548C136.683 119.359 137.163 119.264 137.7 119.264C138.456 119.264 139.049 119.43 139.48 119.761C139.914 120.093 140.223 120.53 140.405 121.074ZM143.404 124.216L143.384 122.764H143.623L146.964 119.364H148.415L144.856 122.963H144.756L143.404 124.216ZM142.31 127V116.818H143.483V127H142.31ZM147.162 127L144.18 123.222L145.015 122.406L148.654 127H147.162ZM155.335 121.074L154.281 121.372C154.214 121.196 154.116 121.026 153.987 120.86C153.861 120.691 153.689 120.552 153.47 120.442C153.251 120.333 152.971 120.278 152.63 120.278C152.163 120.278 151.773 120.386 151.462 120.602C151.153 120.814 150.999 121.084 150.999 121.412C150.999 121.704 151.105 121.934 151.317 122.103C151.53 122.272 151.861 122.413 152.312 122.526L153.445 122.804C154.128 122.97 154.637 123.223 154.972 123.565C155.306 123.903 155.474 124.339 155.474 124.872C155.474 125.31 155.348 125.701 155.096 126.045C154.847 126.39 154.499 126.662 154.052 126.861C153.604 127.06 153.084 127.159 152.491 127.159C151.712 127.159 151.067 126.99 150.557 126.652C150.046 126.314 149.723 125.82 149.587 125.17L150.701 124.892C150.807 125.303 151.008 125.611 151.303 125.817C151.601 126.022 151.99 126.125 152.471 126.125C153.018 126.125 153.452 126.009 153.773 125.777C154.098 125.542 154.261 125.26 154.261 124.932C154.261 124.667 154.168 124.445 153.982 124.266C153.797 124.083 153.512 123.947 153.127 123.858L151.854 123.56C151.155 123.394 150.641 123.137 150.313 122.789C149.988 122.438 149.826 121.999 149.826 121.472C149.826 121.041 149.947 120.66 150.189 120.328C150.434 119.997 150.767 119.737 151.188 119.548C151.612 119.359 152.093 119.264 152.63 119.264C153.386 119.264 153.979 119.43 154.41 119.761C154.844 120.093 155.152 120.53 155.335 121.074ZM164.578 119.364V120.358H160.461V119.364H164.578ZM161.694 127V118.31C161.694 117.872 161.797 117.508 162.003 117.216C162.208 116.924 162.475 116.705 162.803 116.56C163.131 116.414 163.478 116.341 163.842 116.341C164.131 116.341 164.366 116.364 164.548 116.411C164.73 116.457 164.866 116.5 164.956 116.54L164.618 117.554C164.558 117.534 164.475 117.509 164.369 117.479C164.266 117.45 164.131 117.435 163.961 117.435C163.574 117.435 163.294 117.532 163.121 117.728C162.952 117.924 162.868 118.21 162.868 118.588V127H161.694ZM169.01 127.159C168.321 127.159 167.716 126.995 167.195 126.667C166.678 126.339 166.274 125.88 165.982 125.29C165.694 124.7 165.55 124.01 165.55 123.222C165.55 122.426 165.694 121.732 165.982 121.138C166.274 120.545 166.678 120.085 167.195 119.756C167.716 119.428 168.321 119.264 169.01 119.264C169.7 119.264 170.303 119.428 170.82 119.756C171.34 120.085 171.744 120.545 172.033 121.138C172.325 121.732 172.47 122.426 172.47 123.222C172.47 124.01 172.325 124.7 172.033 125.29C171.744 125.88 171.34 126.339 170.82 126.667C170.303 126.995 169.7 127.159 169.01 127.159ZM169.01 126.105C169.534 126.105 169.965 125.971 170.303 125.702C170.641 125.434 170.891 125.081 171.053 124.643C171.216 124.206 171.297 123.732 171.297 123.222C171.297 122.711 171.216 122.236 171.053 121.795C170.891 121.354 170.641 120.998 170.303 120.726C169.965 120.454 169.534 120.318 169.01 120.318C168.486 120.318 168.056 120.454 167.718 120.726C167.379 120.998 167.129 121.354 166.967 121.795C166.804 122.236 166.723 122.711 166.723 123.222C166.723 123.732 166.804 124.206 166.967 124.643C167.129 125.081 167.379 125.434 167.718 125.702C168.056 125.971 168.486 126.105 169.01 126.105ZM179.074 123.878V119.364H180.247V127H179.074V125.707H178.994C178.815 126.095 178.537 126.425 178.159 126.697C177.781 126.965 177.304 127.099 176.727 127.099C176.25 127.099 175.826 126.995 175.455 126.786C175.083 126.574 174.792 126.256 174.58 125.832C174.367 125.404 174.261 124.866 174.261 124.216V119.364H175.435V124.136C175.435 124.693 175.59 125.137 175.902 125.469C176.217 125.8 176.618 125.966 177.105 125.966C177.397 125.966 177.693 125.891 177.995 125.742C178.3 125.593 178.555 125.364 178.761 125.056C178.969 124.748 179.074 124.355 179.074 123.878ZM183.569 122.406V127H182.396V119.364H183.53V120.557H183.629C183.808 120.169 184.08 119.857 184.444 119.622C184.809 119.384 185.28 119.264 185.856 119.264C186.373 119.264 186.826 119.37 187.214 119.582C187.601 119.791 187.903 120.109 188.118 120.537C188.334 120.961 188.442 121.498 188.442 122.148V127H187.268V122.227C187.268 121.627 187.113 121.16 186.801 120.825C186.489 120.487 186.062 120.318 185.518 120.318C185.144 120.318 184.809 120.399 184.514 120.562C184.222 120.724 183.992 120.961 183.823 121.273C183.654 121.584 183.569 121.962 183.569 122.406ZM193.469 127.159C192.833 127.159 192.271 126.998 191.784 126.677C191.297 126.352 190.915 125.895 190.64 125.305C190.365 124.711 190.228 124.01 190.228 123.202C190.228 122.4 190.365 121.704 190.64 121.114C190.915 120.524 191.298 120.068 191.789 119.746C192.279 119.425 192.846 119.264 193.489 119.264C193.986 119.264 194.379 119.347 194.667 119.513C194.959 119.675 195.181 119.861 195.333 120.07C195.489 120.275 195.61 120.444 195.696 120.577H195.796V116.818H196.969V127H195.836V125.827H195.696C195.61 125.966 195.488 126.142 195.328 126.354C195.169 126.562 194.942 126.75 194.647 126.915C194.352 127.078 193.96 127.159 193.469 127.159ZM193.628 126.105C194.099 126.105 194.497 125.982 194.821 125.737C195.146 125.489 195.393 125.146 195.562 124.708C195.731 124.267 195.816 123.759 195.816 123.182C195.816 122.612 195.733 122.113 195.567 121.685C195.401 121.254 195.156 120.92 194.831 120.681C194.507 120.439 194.105 120.318 193.628 120.318C193.131 120.318 192.717 120.446 192.385 120.701C192.057 120.953 191.81 121.296 191.645 121.73C191.482 122.161 191.401 122.645 191.401 123.182C191.401 123.725 191.484 124.219 191.65 124.663C191.819 125.104 192.067 125.455 192.395 125.717C192.727 125.976 193.138 126.105 193.628 126.105ZM200.136 127.08C199.891 127.08 199.68 126.992 199.505 126.816C199.329 126.64 199.241 126.43 199.241 126.185C199.241 125.939 199.329 125.729 199.505 125.553C199.68 125.378 199.891 125.29 200.136 125.29C200.381 125.29 200.592 125.378 200.767 125.553C200.943 125.729 201.031 125.939 201.031 126.185C201.031 126.347 200.989 126.496 200.907 126.632C200.827 126.768 200.719 126.877 200.583 126.96C200.451 127.04 200.302 127.08 200.136 127.08ZM206.358 116.818H207.77L210.594 121.571H210.713L213.537 116.818H214.949L211.27 122.804V127H210.037V122.804L206.358 116.818ZM218.407 127.159C217.717 127.159 217.112 126.995 216.592 126.667C216.075 126.339 215.671 125.88 215.379 125.29C215.091 124.7 214.946 124.01 214.946 123.222C214.946 122.426 215.091 121.732 215.379 121.138C215.671 120.545 216.075 120.085 216.592 119.756C217.112 119.428 217.717 119.264 218.407 119.264C219.096 119.264 219.699 119.428 220.216 119.756C220.737 120.085 221.141 120.545 221.429 121.138C221.721 121.732 221.867 122.426 221.867 123.222C221.867 124.01 221.721 124.7 221.429 125.29C221.141 125.88 220.737 126.339 220.216 126.667C219.699 126.995 219.096 127.159 218.407 127.159ZM218.407 126.105C218.93 126.105 219.361 125.971 219.699 125.702C220.037 125.434 220.288 125.081 220.45 124.643C220.612 124.206 220.694 123.732 220.694 123.222C220.694 122.711 220.612 122.236 220.45 121.795C220.288 121.354 220.037 120.998 219.699 120.726C219.361 120.454 218.93 120.318 218.407 120.318C217.883 120.318 217.452 120.454 217.114 120.726C216.776 120.998 216.526 121.354 216.363 121.795C216.201 122.236 216.12 122.711 216.12 123.222C216.12 123.732 216.201 124.206 216.363 124.643C216.526 125.081 216.776 125.434 217.114 125.702C217.452 125.971 217.883 126.105 218.407 126.105ZM228.47 123.878V119.364H229.644V127H228.47V125.707H228.391C228.212 126.095 227.933 126.425 227.556 126.697C227.178 126.965 226.7 127.099 226.124 127.099C225.646 127.099 225.222 126.995 224.851 126.786C224.48 126.574 224.188 126.256 223.976 125.832C223.764 125.404 223.658 124.866 223.658 124.216V119.364H224.831V124.136C224.831 124.693 224.987 125.137 225.298 125.469C225.613 125.8 226.014 125.966 226.502 125.966C226.793 125.966 227.09 125.891 227.392 125.742C227.696 125.593 227.952 125.364 228.157 125.056C228.366 124.748 228.47 124.355 228.47 123.878ZM238.832 127.159C238.116 127.159 237.5 126.99 236.983 126.652C236.466 126.314 236.068 125.848 235.79 125.255C235.511 124.662 235.372 123.984 235.372 123.222C235.372 122.446 235.515 121.762 235.8 121.168C236.088 120.572 236.489 120.106 237.003 119.771C237.52 119.433 238.123 119.264 238.812 119.264C239.349 119.264 239.833 119.364 240.264 119.562C240.695 119.761 241.048 120.04 241.323 120.398C241.598 120.756 241.769 121.173 241.835 121.651H240.662C240.572 121.303 240.374 120.994 240.065 120.726C239.76 120.454 239.349 120.318 238.832 120.318C238.375 120.318 237.974 120.437 237.629 120.676C237.288 120.911 237.021 121.245 236.829 121.675C236.64 122.103 236.545 122.605 236.545 123.182C236.545 123.772 236.638 124.286 236.824 124.723C237.013 125.161 237.278 125.5 237.619 125.742C237.964 125.984 238.368 126.105 238.832 126.105C239.137 126.105 239.414 126.052 239.663 125.946C239.911 125.84 240.122 125.688 240.294 125.489C240.466 125.29 240.589 125.051 240.662 124.773H241.835C241.769 125.223 241.605 125.629 241.343 125.991C241.085 126.349 240.741 126.634 240.314 126.846C239.89 127.055 239.396 127.159 238.832 127.159ZM245.798 127.179C245.314 127.179 244.875 127.088 244.48 126.906C244.086 126.72 243.772 126.453 243.54 126.105C243.308 125.754 243.192 125.33 243.192 124.832C243.192 124.395 243.279 124.04 243.451 123.768C243.623 123.493 243.854 123.278 244.142 123.122C244.43 122.966 244.749 122.85 245.097 122.774C245.448 122.695 245.801 122.632 246.156 122.585C246.62 122.526 246.996 122.481 247.284 122.451C247.576 122.418 247.788 122.363 247.92 122.287C248.056 122.211 248.124 122.078 248.124 121.889V121.849C248.124 121.359 247.99 120.978 247.722 120.706C247.456 120.434 247.054 120.298 246.513 120.298C245.953 120.298 245.514 120.421 245.196 120.666C244.878 120.911 244.654 121.173 244.525 121.452L243.411 121.054C243.61 120.59 243.875 120.229 244.207 119.97C244.541 119.708 244.906 119.526 245.3 119.423C245.698 119.317 246.089 119.264 246.474 119.264C246.719 119.264 247.001 119.294 247.319 119.354C247.64 119.41 247.95 119.528 248.249 119.707C248.55 119.886 248.8 120.156 248.999 120.517C249.198 120.878 249.298 121.362 249.298 121.969V127H248.124V125.966H248.065C247.985 126.132 247.853 126.309 247.667 126.498C247.481 126.687 247.234 126.848 246.926 126.98C246.618 127.113 246.242 127.179 245.798 127.179ZM245.977 126.125C246.441 126.125 246.832 126.034 247.15 125.852C247.471 125.669 247.713 125.434 247.876 125.146C248.041 124.857 248.124 124.554 248.124 124.236V123.162C248.075 123.222 247.965 123.276 247.796 123.326C247.63 123.372 247.438 123.414 247.219 123.45C247.004 123.483 246.794 123.513 246.588 123.54C246.386 123.563 246.222 123.583 246.096 123.599C245.791 123.639 245.506 123.704 245.241 123.793C244.979 123.879 244.767 124.01 244.604 124.186C244.445 124.358 244.366 124.594 244.366 124.892C244.366 125.3 244.517 125.608 244.818 125.817C245.123 126.022 245.509 126.125 245.977 126.125ZM252.612 122.406V127H251.439V119.364H252.573V120.557H252.672C252.851 120.169 253.123 119.857 253.487 119.622C253.852 119.384 254.323 119.264 254.899 119.264C255.416 119.264 255.869 119.37 256.257 119.582C256.644 119.791 256.946 120.109 257.161 120.537C257.377 120.961 257.485 121.498 257.485 122.148V127H256.311V122.227C256.311 121.627 256.155 121.16 255.844 120.825C255.532 120.487 255.105 120.318 254.561 120.318C254.187 120.318 253.852 120.399 253.557 120.562C253.265 120.724 253.035 120.961 252.866 121.273C252.697 121.584 252.612 121.962 252.612 122.406ZM268.975 121.074L267.921 121.372C267.855 121.196 267.757 121.026 267.628 120.86C267.502 120.691 267.33 120.552 267.111 120.442C266.892 120.333 266.612 120.278 266.271 120.278C265.803 120.278 265.414 120.386 265.102 120.602C264.794 120.814 264.64 121.084 264.64 121.412C264.64 121.704 264.746 121.934 264.958 122.103C265.17 122.272 265.502 122.413 265.952 122.526L267.086 122.804C267.769 122.97 268.277 123.223 268.612 123.565C268.947 123.903 269.114 124.339 269.114 124.872C269.114 125.31 268.988 125.701 268.737 126.045C268.488 126.39 268.14 126.662 267.692 126.861C267.245 127.06 266.725 127.159 266.131 127.159C265.353 127.159 264.708 126.99 264.197 126.652C263.687 126.314 263.364 125.82 263.228 125.17L264.342 124.892C264.448 125.303 264.648 125.611 264.943 125.817C265.241 126.022 265.631 126.125 266.112 126.125C266.658 126.125 267.093 126.009 267.414 125.777C267.739 125.542 267.901 125.26 267.901 124.932C267.901 124.667 267.808 124.445 267.623 124.266C267.437 124.083 267.152 123.947 266.768 123.858L265.495 123.56C264.796 123.394 264.282 123.137 263.954 122.789C263.629 122.438 263.467 121.999 263.467 121.472C263.467 121.041 263.588 120.66 263.83 120.328C264.075 119.997 264.408 119.737 264.829 119.548C265.253 119.359 265.734 119.264 266.271 119.264C267.026 119.264 267.62 119.43 268.05 119.761C268.485 120.093 268.793 120.53 268.975 121.074ZM274.202 119.364V120.358H270.244V119.364H274.202ZM271.398 117.534H272.571V124.812C272.571 125.144 272.619 125.393 272.715 125.558C272.814 125.721 272.94 125.83 273.093 125.886C273.249 125.939 273.413 125.966 273.585 125.966C273.714 125.966 273.82 125.959 273.903 125.946C273.986 125.929 274.052 125.916 274.102 125.906L274.341 126.96C274.261 126.99 274.15 127.02 274.008 127.05C273.865 127.083 273.684 127.099 273.466 127.099C273.134 127.099 272.809 127.028 272.491 126.886C272.176 126.743 271.915 126.526 271.706 126.234C271.5 125.943 271.398 125.575 271.398 125.131V117.534ZM278.214 127.179C277.73 127.179 277.291 127.088 276.896 126.906C276.502 126.72 276.189 126.453 275.956 126.105C275.724 125.754 275.608 125.33 275.608 124.832C275.608 124.395 275.695 124.04 275.867 123.768C276.039 123.493 276.27 123.278 276.558 123.122C276.846 122.966 277.165 122.85 277.513 122.774C277.864 122.695 278.217 122.632 278.572 122.585C279.036 122.526 279.412 122.481 279.7 122.451C279.992 122.418 280.204 122.363 280.336 122.287C280.472 122.211 280.54 122.078 280.54 121.889V121.849C280.54 121.359 280.406 120.978 280.138 120.706C279.872 120.434 279.47 120.298 278.93 120.298C278.369 120.298 277.93 120.421 277.612 120.666C277.294 120.911 277.07 121.173 276.941 121.452L275.827 121.054C276.026 120.59 276.291 120.229 276.623 119.97C276.957 119.708 277.322 119.526 277.716 119.423C278.114 119.317 278.505 119.264 278.89 119.264C279.135 119.264 279.417 119.294 279.735 119.354C280.056 119.41 280.366 119.528 280.665 119.707C280.966 119.886 281.216 120.156 281.415 120.517C281.614 120.878 281.714 121.362 281.714 121.969V127H280.54V125.966H280.481C280.401 126.132 280.269 126.309 280.083 126.498C279.897 126.687 279.65 126.848 279.342 126.98C279.034 127.113 278.658 127.179 278.214 127.179ZM278.393 126.125C278.857 126.125 279.248 126.034 279.566 125.852C279.887 125.669 280.129 125.434 280.292 125.146C280.457 124.857 280.54 124.554 280.54 124.236V123.162C280.491 123.222 280.381 123.276 280.212 123.326C280.046 123.372 279.854 123.414 279.635 123.45C279.42 123.483 279.21 123.513 279.004 123.54C278.802 123.563 278.638 123.583 278.512 123.599C278.207 123.639 277.922 123.704 277.657 123.793C277.395 123.879 277.183 124.01 277.02 124.186C276.861 124.358 276.782 124.594 276.782 124.892C276.782 125.3 276.933 125.608 277.234 125.817C277.539 126.022 277.925 126.125 278.393 126.125ZM283.855 127V119.364H284.989V120.517H285.068C285.207 120.139 285.459 119.833 285.824 119.597C286.188 119.362 286.599 119.244 287.057 119.244C287.143 119.244 287.251 119.246 287.38 119.249C287.509 119.253 287.607 119.258 287.673 119.264V120.457C287.634 120.447 287.542 120.433 287.4 120.413C287.261 120.389 287.113 120.378 286.957 120.378C286.586 120.378 286.255 120.456 285.963 120.612C285.675 120.764 285.446 120.976 285.277 121.248C285.111 121.516 285.028 121.823 285.028 122.168V127H283.855ZM292.864 119.364V120.358H288.906V119.364H292.864ZM290.06 117.534H291.233V124.812C291.233 125.144 291.281 125.393 291.377 125.558C291.477 125.721 291.603 125.83 291.755 125.886C291.911 125.939 292.075 125.966 292.247 125.966C292.376 125.966 292.482 125.959 292.565 125.946C292.648 125.929 292.714 125.916 292.764 125.906L293.003 126.96C292.923 126.99 292.812 127.02 292.67 127.05C292.527 127.083 292.347 127.099 292.128 127.099C291.796 127.099 291.472 127.028 291.153 126.886C290.839 126.743 290.577 126.526 290.368 126.234C290.162 125.943 290.06 125.575 290.06 125.131V117.534ZM300.813 127.179C300.329 127.179 299.89 127.088 299.496 126.906C299.101 126.72 298.788 126.453 298.556 126.105C298.324 125.754 298.208 125.33 298.208 124.832C298.208 124.395 298.294 124.04 298.467 123.768C298.639 123.493 298.869 123.278 299.158 123.122C299.446 122.966 299.764 122.85 300.112 122.774C300.464 122.695 300.817 122.632 301.171 122.585C301.635 122.526 302.011 122.481 302.3 122.451C302.591 122.418 302.804 122.363 302.936 122.287C303.072 122.211 303.14 122.078 303.14 121.889V121.849C303.14 121.359 303.006 120.978 302.737 120.706C302.472 120.434 302.069 120.298 301.529 120.298C300.969 120.298 300.53 120.421 300.212 120.666C299.893 120.911 299.67 121.173 299.54 121.452L298.427 121.054C298.626 120.59 298.891 120.229 299.222 119.97C299.557 119.708 299.922 119.526 300.316 119.423C300.714 119.317 301.105 119.264 301.489 119.264C301.735 119.264 302.016 119.294 302.335 119.354C302.656 119.41 302.966 119.528 303.264 119.707C303.566 119.886 303.816 120.156 304.015 120.517C304.214 120.878 304.313 121.362 304.313 121.969V127H303.14V125.966H303.08C303.001 126.132 302.868 126.309 302.683 126.498C302.497 126.687 302.25 126.848 301.942 126.98C301.634 127.113 301.257 127.179 300.813 127.179ZM300.992 126.125C301.456 126.125 301.847 126.034 302.165 125.852C302.487 125.669 302.729 125.434 302.891 125.146C303.057 124.857 303.14 124.554 303.14 124.236V123.162C303.09 123.222 302.981 123.276 302.812 123.326C302.646 123.372 302.454 123.414 302.235 123.45C302.02 123.483 301.809 123.513 301.604 123.54C301.402 123.563 301.237 123.583 301.112 123.599C300.807 123.639 300.522 123.704 300.256 123.793C299.995 123.879 299.782 124.01 299.62 124.186C299.461 124.358 299.381 124.594 299.381 124.892C299.381 125.3 299.532 125.608 299.834 125.817C300.139 126.022 300.525 126.125 300.992 126.125ZM311.566 122.406V127H310.392V119.364H311.526V120.557H311.625C311.804 120.169 312.076 119.857 312.441 119.622C312.805 119.384 313.276 119.264 313.852 119.264C314.369 119.264 314.822 119.37 315.21 119.582C315.597 119.791 315.899 120.109 316.115 120.537C316.33 120.961 316.438 121.498 316.438 122.148V127H315.264V122.227C315.264 121.627 315.109 121.16 314.797 120.825C314.485 120.487 314.058 120.318 313.514 120.318C313.14 120.318 312.805 120.399 312.51 120.562C312.218 120.724 311.988 120.961 311.819 121.273C311.65 121.584 311.566 121.962 311.566 122.406ZM321.783 127.159C321.048 127.159 320.413 126.997 319.879 126.672C319.349 126.344 318.94 125.886 318.651 125.3C318.366 124.71 318.224 124.024 318.224 123.241C318.224 122.459 318.366 121.77 318.651 121.173C318.94 120.573 319.341 120.106 319.854 119.771C320.371 119.433 320.975 119.264 321.664 119.264C322.062 119.264 322.455 119.33 322.842 119.463C323.23 119.596 323.583 119.811 323.901 120.109C324.219 120.404 324.473 120.795 324.662 121.283C324.851 121.77 324.945 122.37 324.945 123.082V123.58H319.059V122.565H323.752C323.752 122.134 323.666 121.75 323.494 121.412C323.325 121.074 323.083 120.807 322.768 120.612C322.456 120.416 322.088 120.318 321.664 120.318C321.197 120.318 320.792 120.434 320.451 120.666C320.113 120.895 319.853 121.193 319.67 121.561C319.488 121.929 319.397 122.323 319.397 122.744V123.42C319.397 123.997 319.496 124.486 319.695 124.887C319.897 125.285 320.178 125.588 320.536 125.797C320.893 126.002 321.309 126.105 321.783 126.105C322.092 126.105 322.37 126.062 322.619 125.976C322.871 125.886 323.088 125.754 323.27 125.578C323.452 125.399 323.593 125.177 323.692 124.912L324.826 125.23C324.707 125.615 324.506 125.953 324.224 126.244C323.943 126.533 323.595 126.758 323.18 126.92C322.766 127.08 322.3 127.159 321.783 127.159ZM328.46 127L326.134 119.364H327.366L329.017 125.21H329.097L330.727 119.364H331.98L333.591 125.19H333.67L335.321 119.364H336.554L334.227 127H333.074L331.403 121.134H331.284L329.614 127H328.46ZM345.364 119.364V120.358H341.406V119.364H345.364ZM342.56 117.534H343.733V124.812C343.733 125.144 343.781 125.393 343.877 125.558C343.977 125.721 344.103 125.83 344.255 125.886C344.411 125.939 344.575 125.966 344.747 125.966C344.876 125.966 344.982 125.959 345.065 125.946C345.148 125.929 345.214 125.916 345.264 125.906L345.503 126.96C345.423 126.99 345.312 127.02 345.17 127.05C345.027 127.083 344.847 127.099 344.628 127.099C344.296 127.099 343.972 127.028 343.653 126.886C343.339 126.743 343.077 126.526 342.868 126.234C342.662 125.943 342.56 125.575 342.56 125.131V117.534ZM349.376 127.179C348.892 127.179 348.453 127.088 348.058 126.906C347.664 126.72 347.351 126.453 347.119 126.105C346.887 125.754 346.771 125.33 346.771 124.832C346.771 124.395 346.857 124.04 347.029 123.768C347.201 123.493 347.432 123.278 347.72 123.122C348.009 122.966 348.327 122.85 348.675 122.774C349.026 122.695 349.379 122.632 349.734 122.585C350.198 122.526 350.574 122.481 350.862 122.451C351.154 122.418 351.366 122.363 351.499 122.287C351.634 122.211 351.702 122.078 351.702 121.889V121.849C351.702 121.359 351.568 120.978 351.3 120.706C351.035 120.434 350.632 120.298 350.092 120.298C349.531 120.298 349.092 120.421 348.774 120.666C348.456 120.911 348.232 121.173 348.103 121.452L346.989 121.054C347.188 120.59 347.453 120.229 347.785 119.97C348.12 119.708 348.484 119.526 348.879 119.423C349.276 119.317 349.667 119.264 350.052 119.264C350.297 119.264 350.579 119.294 350.897 119.354C351.219 119.41 351.528 119.528 351.827 119.707C352.128 119.886 352.379 120.156 352.577 120.517C352.776 120.878 352.876 121.362 352.876 121.969V127H351.702V125.966H351.643C351.563 126.132 351.431 126.309 351.245 126.498C351.059 126.687 350.813 126.848 350.504 126.98C350.196 127.113 349.82 127.179 349.376 127.179ZM349.555 126.125C350.019 126.125 350.41 126.034 350.728 125.852C351.049 125.669 351.291 125.434 351.454 125.146C351.62 124.857 351.702 124.554 351.702 124.236V123.162C351.653 123.222 351.543 123.276 351.374 123.326C351.209 123.372 351.016 123.414 350.798 123.45C350.582 123.483 350.372 123.513 350.166 123.54C349.964 123.563 349.8 123.583 349.674 123.599C349.369 123.639 349.084 123.704 348.819 123.793C348.557 123.879 348.345 124.01 348.183 124.186C348.023 124.358 347.944 124.594 347.944 124.892C347.944 125.3 348.095 125.608 348.396 125.817C348.701 126.022 349.087 126.125 349.555 126.125ZM360.426 121.074L359.372 121.372C359.306 121.196 359.208 121.026 359.079 120.86C358.953 120.691 358.781 120.552 358.562 120.442C358.343 120.333 358.063 120.278 357.722 120.278C357.254 120.278 356.865 120.386 356.553 120.602C356.245 120.814 356.091 121.084 356.091 121.412C356.091 121.704 356.197 121.934 356.409 122.103C356.621 122.272 356.953 122.413 357.404 122.526L358.537 122.804C359.22 122.97 359.729 123.223 360.063 123.565C360.398 123.903 360.566 124.339 360.566 124.872C360.566 125.31 360.44 125.701 360.188 126.045C359.939 126.39 359.591 126.662 359.144 126.861C358.696 127.06 358.176 127.159 357.583 127.159C356.804 127.159 356.159 126.99 355.649 126.652C355.138 126.314 354.815 125.82 354.679 125.17L355.793 124.892C355.899 125.303 356.099 125.611 356.394 125.817C356.693 126.022 357.082 126.125 357.563 126.125C358.11 126.125 358.544 126.009 358.865 125.777C359.19 125.542 359.352 125.26 359.352 124.932C359.352 124.667 359.26 124.445 359.074 124.266C358.888 124.083 358.603 123.947 358.219 123.858L356.946 123.56C356.247 123.394 355.733 123.137 355.405 122.789C355.08 122.438 354.918 121.999 354.918 121.472C354.918 121.041 355.039 120.66 355.281 120.328C355.526 119.997 355.859 119.737 356.28 119.548C356.704 119.359 357.185 119.264 357.722 119.264C358.477 119.264 359.071 119.43 359.502 119.761C359.936 120.093 360.244 120.53 360.426 121.074ZM363.425 124.216L363.406 122.764H363.644L366.985 119.364H368.437L364.877 122.963H364.778L363.425 124.216ZM362.332 127V116.818H363.505V127H362.332ZM367.184 127L364.201 123.222L365.036 122.406L368.675 127H367.184Z",
-          fill: "#738496"
-        })]
-      })
-    })
-  });
-};
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (UpcomingTab);
-
-/***/ }),
-
-/***/ "./dev_zenboards/containers/frontend/pages/Profile/TasksMenu/helper.js":
-/*!*****************************************************************************!*\
-  !*** ./dev_zenboards/containers/frontend/pages/Profile/TasksMenu/helper.js ***!
-  \*****************************************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   tabs: () => (/* binding */ tabs)
-/* harmony export */ });
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _UpcomingTab__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./UpcomingTab */ "./dev_zenboards/containers/frontend/pages/Profile/TasksMenu/UpcomingTab.js");
-/* harmony import */ var _OverDueTab__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./OverDueTab */ "./dev_zenboards/containers/frontend/pages/Profile/TasksMenu/OverDueTab.js");
-/* harmony import */ var _CompletedTab__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./CompletedTab */ "./dev_zenboards/containers/frontend/pages/Profile/TasksMenu/CompletedTab.js");
-/* harmony import */ var _OthersTab__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./OthersTab */ "./dev_zenboards/containers/frontend/pages/Profile/TasksMenu/OthersTab.js");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__);
-
-
-
-
-
-
-const tabs = [{
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Upcoming', 'zenboards'),
-  value: 'upcoming',
-  content: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_UpcomingTab__WEBPACK_IMPORTED_MODULE_1__["default"], {})
-}, {
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)("Over Due", 'zenboards'),
-  value: 'over_due',
-  content: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_OverDueTab__WEBPACK_IMPORTED_MODULE_2__["default"], {})
-}, {
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Completed', 'zenboards'),
-  value: 'completed',
-  content: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_CompletedTab__WEBPACK_IMPORTED_MODULE_3__["default"], {})
-}, {
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)("Others", 'zenboards'),
-  value: 'others',
-  content: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_OthersTab__WEBPACK_IMPORTED_MODULE_4__["default"], {})
-}];
-
-/***/ }),
-
 /***/ "./dev_zenboards/containers/frontend/pages/Profile/TasksMenu/index.js":
 /*!****************************************************************************!*\
   !*** ./dev_zenboards/containers/frontend/pages/Profile/TasksMenu/index.js ***!
@@ -4302,44 +4555,38 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/box/box.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/flex/flex.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/typography/text.js");
-/* harmony import */ var _ZComponents_Tab__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @ZComponents/Tab */ "./dev_zenboards/components/Tab/index.js");
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "react");
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _helper__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./helper */ "./dev_zenboards/containers/frontend/pages/Profile/TasksMenu/helper.js");
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__);
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__);
-
-
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/box/box.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/flex/flex.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/typography/text.js");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _ZComponents_MyTasksTab__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @ZComponents/MyTasksTab */ "./dev_zenboards/components/MyTasksTab/index.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__);
 
 
 
 
 const Tasks = () => {
-  const [tabValue, setTabValue] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)('upcoming');
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Box, {
-    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Flex, {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Box, {
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
       justify: "space-between",
       align: "flex-start",
       mb: 4,
-      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Box, {
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Text, {
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Box, {
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Text, {
           fontWeight: "semibold",
           size: "md",
           mb: 2,
           color: "gray.800",
-          children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)("Task", 'zenboards')
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Text, {
+          children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)("Task", 'zenboards')
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Text, {
           fontSize: "sm",
           color: "gray.600",
-          children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)("View, manage, and organize tasks by status to stay on top of your workflow.", 'zenboards')
+          children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)("View, manage, and organize tasks by status to stay on top of your workflow.", 'zenboards')
         })]
       })
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Box, {
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Box, {
       bg: "white",
       p: 6,
       shadow: "sm",
@@ -4348,12 +4595,7 @@ const Tasks = () => {
       boxShadow: "var(--zenboards-box-shadow)",
       borderRadius: "6px",
       width: "100%",
-      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_ZComponents_Tab__WEBPACK_IMPORTED_MODULE_0__["default"], {
-        defaultValue: "upcoming",
-        tabValue: tabValue,
-        tabs: _helper__WEBPACK_IMPORTED_MODULE_2__.tabs,
-        onValueChange: e => setTabValue(e.value)
-      })
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_ZComponents_MyTasksTab__WEBPACK_IMPORTED_MODULE_1__["default"], {})
     })]
   });
 };
@@ -4423,10 +4665,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/box/box.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/flex/flex.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/stack/h-stack.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/avatar/avatar.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/box/box.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/flex/flex.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/stack/h-stack.js");
 /* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/typography/text.js");
 /* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/badge/badge.js");
 /* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/stack/v-stack.js");
@@ -4435,9 +4676,11 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _helper__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./helper */ "./dev_zenboards/containers/frontend/pages/Profile/helper.js");
 /* harmony import */ var _PreferencesMenu__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./PreferencesMenu */ "./dev_zenboards/containers/frontend/pages/Profile/PreferencesMenu/index.js");
 /* harmony import */ var _ActivitiesMenu__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./ActivitiesMenu */ "./dev_zenboards/containers/frontend/pages/Profile/ActivitiesMenu/index.js");
-/* harmony import */ var _ZUtils_helper__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @ZUtils/helper */ "./dev_zenboards/utils/helper.js");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__);
+/* harmony import */ var _ZComponents_Avatar__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @ZComponents/Avatar */ "./dev_zenboards/components/Avatar/index.js");
+/* harmony import */ var _ZUtils_helper__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @ZUtils/helper */ "./dev_zenboards/utils/helper.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__);
+
 
 
 
@@ -4452,51 +4695,48 @@ const Profile = () => {
   const renderMenuSidebars = menu => {
     switch (menu) {
       case 'tasks':
-        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_TasksMenu__WEBPACK_IMPORTED_MODULE_2__["default"], {});
+        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_TasksMenu__WEBPACK_IMPORTED_MODULE_2__["default"], {});
       case 'preferences':
-        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_PreferencesMenu__WEBPACK_IMPORTED_MODULE_4__["default"], {});
+        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_PreferencesMenu__WEBPACK_IMPORTED_MODULE_4__["default"], {});
       case 'activities':
-        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ActivitiesMenu__WEBPACK_IMPORTED_MODULE_5__["default"], {});
+        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_ActivitiesMenu__WEBPACK_IMPORTED_MODULE_5__["default"], {});
       default:
-        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_TasksMenu__WEBPACK_IMPORTED_MODULE_2__["default"], {});
+        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_TasksMenu__WEBPACK_IMPORTED_MODULE_2__["default"], {});
     }
   };
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Box, {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Box, {
     minHeight: "100vh",
     mx: "auto",
     maxWidth: "1072px",
-    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Box, {
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Box, {
       bg: "gray.50",
-      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Box, {
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Box, {
         bg: "white",
         borderBottomWidth: 1,
         borderColor: "gray.200",
-        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Box, {
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Box, {
           maxWidth: "100%",
           mx: "auto",
           px: 6,
           py: 4,
-          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Flex, {
+          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Flex, {
             justifyContent: "space-between",
             alignContent: "center",
-            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.HStack, {
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.HStack, {
               spacing: 4,
-              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.AvatarRoot, {
-                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.AvatarFallback, {
-                  name: "Jhon Wick"
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.AvatarImage, {
-                  src: "https://shorturl.at/8dfzr"
-                })]
-              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Box, {
-                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.HStack, {
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_ZComponents_Avatar__WEBPACK_IMPORTED_MODULE_6__["default"], {
+                name: "Saiful Islam",
+                src: "https://i.ibb.co/Y7XN13WQ/Screenshot-2022-08-23-at-11-25-52-PM.png"
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Box, {
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.HStack, {
                   spacing: 2,
                   mb: 1,
-                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.Text, {
+                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.Text, {
                     fontWeight: "semibold",
                     fontSize: "md",
                     color: "gray.800",
                     children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Jhon Wick", 'zenboards')
-                  }), _ZUtils_helper__WEBPACK_IMPORTED_MODULE_6__.is_admin && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.Badge, {
+                  }), _ZUtils_helper__WEBPACK_IMPORTED_MODULE_7__.is_admin && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.Badge, {
                     bg: "#DFD8FD",
                     fontSize: "xs",
                     px: 2,
@@ -4504,7 +4744,7 @@ const Profile = () => {
                     borderRadius: "sm",
                     children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Admin", 'zenboards')
                   })]
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.Text, {
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.Text, {
                   fontSize: "sm",
                   color: "gray.600",
                   children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("jhon.wick@example.com", 'zenboards')
@@ -4514,32 +4754,32 @@ const Profile = () => {
           })
         })
       })
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Box, {
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Box, {
       width: "100%",
-      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Flex, {
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Flex, {
         mt: 6,
         gap: 6,
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Box, {
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Box, {
           w: "30%",
           bg: "white",
           borderRadius: "lg",
           p: 6,
           h: "fit-content",
           shadow: "sm",
-          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Box, {
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.Text, {
+          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Box, {
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.Text, {
               fontSize: "sm",
               fontWeight: "medium",
               color: "gray.500",
               mb: 3,
               children: "Menu"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_14__.VStack, {
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_14__.VStack, {
               spacing: 1,
               align: "stretch",
-              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_15__.MenuRoot, {
-                children: _helper__WEBPACK_IMPORTED_MODULE_3__.sidebarMenus.map(menu => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Flex, {
+              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_15__.MenuRoot, {
+                children: _helper__WEBPACK_IMPORTED_MODULE_3__.sidebarMenus.map(menu => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Flex, {
                   align: "center",
-                  children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_15__.MenuItem, {
+                  children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_15__.MenuItem, {
                     cursor: "pointer",
                     _hover: {
                       bg: "gray.100"
@@ -4547,13 +4787,13 @@ const Profile = () => {
                     bg: selectedMenu === menu.value ? "gray.100" : "transparent",
                     isActive: selectedMenu === menu.value,
                     onClick: () => setSelectedMenu(menu.value),
-                    children: [menu.icon && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(menu.icon, {}), menu.label]
+                    children: [menu.icon && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(menu.icon, {}), menu.label]
                   })
                 }, menu.value))
               })
             })]
           })
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Box, {
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Box, {
           width: "70%",
           children: renderMenuSidebars(selectedMenu)
         })]
@@ -6413,7 +6653,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/box/box.js");
 /* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/typography/text.js");
 /* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/input/input.js");
-/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! react-router-dom */ "./node_modules/react-router/dist/development/chunk-DQRVZFIR.mjs");
+/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! react-router-dom */ "./node_modules/react-router/dist/development/chunk-QMGIS6GS.mjs");
 /* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/dist/react-redux.mjs");
 /* harmony import */ var formik__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! formik */ "./node_modules/formik/dist/formik.esm.js");
 /* harmony import */ var _helper__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./helper */ "./dev_zenboards/containers/frontend/pages/TaskPage/helper.js");
@@ -8224,6 +8464,61 @@ const {
 
 /***/ }),
 
+/***/ "./dev_zenboards/redux/slices/tasksSlice/tasksSlice.js":
+/*!*************************************************************!*\
+  !*** ./dev_zenboards/redux/slices/tasksSlice/tasksSlice.js ***!
+  \*************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__),
+/* harmony export */   getDashboardTasks: () => (/* binding */ getDashboardTasks)
+/* harmony export */ });
+/* harmony import */ var _reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @reduxjs/toolkit */ "./node_modules/@reduxjs/toolkit/dist/redux-toolkit.modern.mjs");
+/* harmony import */ var _ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @ZUtils/helper */ "./dev_zenboards/utils/helper.js");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _ZRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @ZRedux/slices/notificationSlice/notificationSlice */ "./dev_zenboards/redux/slices/notificationSlice/notificationSlice.js");
+
+
+
+
+const getDashboardTasks = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('zenBoards/getDashboardTasks', (_, thunkAPI) => {
+  try {
+    return (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.makeRequest)('get_dashboard_tasks', {
+      user_id: _ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.current_user_id
+    }).then(res => {
+      return res;
+    });
+  } catch (error) {
+    thunkAPI.dispatch((0,_ZRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_2__.showNotification)({
+      message: error,
+      isShow: true,
+      type: 'error'
+    }));
+    return thunkAPI.rejectWithValue(error.message);
+  }
+});
+const tasksSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createSlice)({
+  name: 'tasks',
+  initialState: {
+    data: []
+  },
+  reducers: {},
+  extraReducers: builder => {
+    builder
+    // tasks management
+    .addCase(getDashboardTasks.fulfilled, (state, action) => {
+      state.data = action.payload;
+    });
+  }
+});
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (tasksSlice.reducer);
+
+/***/ }),
+
 /***/ "./dev_zenboards/redux/slices/userSlice/userSlice.js":
 /*!***********************************************************!*\
   !*** ./dev_zenboards/redux/slices/userSlice/userSlice.js ***!
@@ -8288,12 +8583,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
-/* harmony import */ var _reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @reduxjs/toolkit */ "./node_modules/@reduxjs/toolkit/dist/redux-toolkit.modern.mjs");
+/* harmony import */ var _reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @reduxjs/toolkit */ "./node_modules/@reduxjs/toolkit/dist/redux-toolkit.modern.mjs");
 /* harmony import */ var redux_logger__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! redux-logger */ "./node_modules/redux-logger/dist/redux-logger.js");
 /* harmony import */ var redux_logger__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(redux_logger__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var _slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./slices/notificationSlice/notificationSlice */ "./dev_zenboards/redux/slices/notificationSlice/notificationSlice.js");
 /* harmony import */ var _slices_BoardSlice_BoardSlice__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./slices/BoardSlice/BoardSlice */ "./dev_zenboards/redux/slices/BoardSlice/BoardSlice.js");
 /* harmony import */ var _slices_userSlice_userSlice__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./slices/userSlice/userSlice */ "./dev_zenboards/redux/slices/userSlice/userSlice.js");
+/* harmony import */ var _slices_tasksSlice_tasksSlice__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./slices/tasksSlice/tasksSlice */ "./dev_zenboards/redux/slices/tasksSlice/tasksSlice.js");
+
 
 
 
@@ -8303,9 +8600,10 @@ let middleware = [];
 if (true) {
   middleware = [(redux_logger__WEBPACK_IMPORTED_MODULE_0___default())];
 }
-const store = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_4__.configureStore)({
+const store = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_5__.configureStore)({
   reducer: {
     users: _slices_userSlice_userSlice__WEBPACK_IMPORTED_MODULE_3__["default"],
+    tasks: _slices_tasksSlice_tasksSlice__WEBPACK_IMPORTED_MODULE_4__["default"],
     boards: _slices_BoardSlice_BoardSlice__WEBPACK_IMPORTED_MODULE_2__["default"],
     notification: _slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_1__["default"]
   },
@@ -15052,8 +15350,8 @@ function _objectWithoutProperties(e, t) {
     r,
     i = (0,_objectWithoutPropertiesLoose_js__WEBPACK_IMPORTED_MODULE_0__["default"])(e, t);
   if (Object.getOwnPropertySymbols) {
-    var s = Object.getOwnPropertySymbols(e);
-    for (r = 0; r < s.length; r++) o = s[r], t.includes(o) || {}.propertyIsEnumerable.call(e, o) && (i[o] = e[o]);
+    var n = Object.getOwnPropertySymbols(e);
+    for (r = 0; r < n.length; r++) o = n[r], -1 === t.indexOf(o) && {}.propertyIsEnumerable.call(e, o) && (i[o] = e[o]);
   }
   return i;
 }
@@ -15076,7 +15374,7 @@ function _objectWithoutPropertiesLoose(r, e) {
   if (null == r) return {};
   var t = {};
   for (var n in r) if ({}.hasOwnProperty.call(r, n)) {
-    if (e.includes(n)) continue;
+    if (-1 !== e.indexOf(n)) continue;
     t[n] = r[n];
   }
   return t;
@@ -17965,6 +18263,36 @@ const SelectLabel = withContext(
 const SelectContext = _ark_ui_react_select__WEBPACK_IMPORTED_MODULE_18__.SelectContext;
 const SelectHiddenSelect = _ark_ui_react_select__WEBPACK_IMPORTED_MODULE_19__.SelectHiddenSelect;
 const SelectItemContext = _ark_ui_react_select__WEBPACK_IMPORTED_MODULE_20__.SelectItemContext;
+
+
+
+
+/***/ }),
+
+/***/ "./node_modules/@chakra-ui/react/dist/esm/components/spacer/spacer.js":
+/*!****************************************************************************!*\
+  !*** ./node_modules/@chakra-ui/react/dist/esm/components/spacer/spacer.js ***!
+  \****************************************************************************/
+/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   Spacer: () => (/* binding */ Spacer)
+/* harmony export */ });
+/* harmony import */ var _styled_system_factory_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../styled-system/factory.js */ "./node_modules/@chakra-ui/react/dist/esm/styled-system/factory.js");
+
+"use client";
+
+
+const Spacer = (0,_styled_system_factory_js__WEBPACK_IMPORTED_MODULE_0__.chakra)("div", {
+  base: {
+    flex: 1,
+    justifySelf: "stretch",
+    alignSelf: "stretch"
+  }
+});
+Spacer.displayName = "Spacer";
 
 
 
@@ -26601,7 +26929,8 @@ const drawerSlotRecipe = (0,_styled_system_config_js__WEBPACK_IMPORTED_MODULE_0_
     placement: {
       start: {
         positioner: {
-          justifyContent: "flex-start"
+          justifyContent: "flex-start",
+          alignItems: "stretch"
         },
         content: {
           _open: {
@@ -26620,7 +26949,8 @@ const drawerSlotRecipe = (0,_styled_system_config_js__WEBPACK_IMPORTED_MODULE_0_
       },
       end: {
         positioner: {
-          justifyContent: "flex-end"
+          justifyContent: "flex-end",
+          alignItems: "stretch"
         },
         content: {
           _open: {
@@ -26639,6 +26969,7 @@ const drawerSlotRecipe = (0,_styled_system_config_js__WEBPACK_IMPORTED_MODULE_0_
       },
       top: {
         positioner: {
+          justifyContent: "stretch",
           alignItems: "flex-start"
         },
         content: {
@@ -26649,6 +26980,7 @@ const drawerSlotRecipe = (0,_styled_system_config_js__WEBPACK_IMPORTED_MODULE_0_
       },
       bottom: {
         positioner: {
+          justifyContent: "stretch",
           alignItems: "flex-end"
         },
         content: {
@@ -33901,10 +34233,12 @@ function walkObject(target, predicate, options = {}) {
   return inner(target);
 }
 function mapObject(obj, fn) {
-  if (Array.isArray(obj)) return obj.map((value) => fn(value));
+  if (Array.isArray(obj))
+    return obj.map((value) => {
+      return isNotNullish(value) ? fn(value) : value;
+    });
   if (!(0,_is_js__WEBPACK_IMPORTED_MODULE_0__.isObject)(obj)) {
-    if (obj !== null && obj !== void 0) return fn(obj);
-    else return obj;
+    return isNotNullish(obj) ? fn(obj) : obj;
   }
   return walkObject(obj, (value) => fn(value));
 }
@@ -50825,7 +51159,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var redux__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! redux */ "./node_modules/redux/dist/redux.mjs");
 /* harmony import */ var immer__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! immer */ "./node_modules/immer/dist/immer.mjs");
-/* harmony import */ var reselect__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! reselect */ "./node_modules/@reduxjs/toolkit/node_modules/reselect/dist/reselect.mjs");
+/* harmony import */ var reselect__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! reselect */ "./node_modules/reselect/dist/reselect.mjs");
 /* harmony import */ var redux_thunk__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! redux-thunk */ "./node_modules/redux-thunk/dist/redux-thunk.mjs");
 // src/index.ts
 
@@ -53062,761 +53396,6 @@ function formatProdErrorMessage(code) {
 
 /***/ }),
 
-/***/ "./node_modules/@reduxjs/toolkit/node_modules/reselect/dist/reselect.mjs":
-/*!*******************************************************************************!*\
-  !*** ./node_modules/@reduxjs/toolkit/node_modules/reselect/dist/reselect.mjs ***!
-  \*******************************************************************************/
-/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   createSelector: () => (/* binding */ createSelector),
-/* harmony export */   createSelectorCreator: () => (/* binding */ createSelectorCreator),
-/* harmony export */   createStructuredSelector: () => (/* binding */ createStructuredSelector),
-/* harmony export */   lruMemoize: () => (/* binding */ lruMemoize),
-/* harmony export */   referenceEqualityCheck: () => (/* binding */ referenceEqualityCheck),
-/* harmony export */   setGlobalDevModeChecks: () => (/* binding */ setGlobalDevModeChecks),
-/* harmony export */   unstable_autotrackMemoize: () => (/* binding */ autotrackMemoize),
-/* harmony export */   weakMapMemoize: () => (/* binding */ weakMapMemoize)
-/* harmony export */ });
-// src/devModeChecks/identityFunctionCheck.ts
-var runIdentityFunctionCheck = (resultFunc, inputSelectorsResults, outputSelectorResult) => {
-  if (inputSelectorsResults.length === 1 && inputSelectorsResults[0] === outputSelectorResult) {
-    let isInputSameAsOutput = false;
-    try {
-      const emptyObject = {};
-      if (resultFunc(emptyObject) === emptyObject)
-        isInputSameAsOutput = true;
-    } catch {
-    }
-    if (isInputSameAsOutput) {
-      let stack = void 0;
-      try {
-        throw new Error();
-      } catch (e) {
-        ;
-        ({ stack } = e);
-      }
-      console.warn(
-        "The result function returned its own inputs without modification. e.g\n`createSelector([state => state.todos], todos => todos)`\nThis could lead to inefficient memoization and unnecessary re-renders.\nEnsure transformation logic is in the result function, and extraction logic is in the input selectors.",
-        { stack }
-      );
-    }
-  }
-};
-
-// src/devModeChecks/inputStabilityCheck.ts
-var runInputStabilityCheck = (inputSelectorResultsObject, options, inputSelectorArgs) => {
-  const { memoize, memoizeOptions } = options;
-  const { inputSelectorResults, inputSelectorResultsCopy } = inputSelectorResultsObject;
-  const createAnEmptyObject = memoize(() => ({}), ...memoizeOptions);
-  const areInputSelectorResultsEqual = createAnEmptyObject.apply(null, inputSelectorResults) === createAnEmptyObject.apply(null, inputSelectorResultsCopy);
-  if (!areInputSelectorResultsEqual) {
-    let stack = void 0;
-    try {
-      throw new Error();
-    } catch (e) {
-      ;
-      ({ stack } = e);
-    }
-    console.warn(
-      "An input selector returned a different result when passed same arguments.\nThis means your output selector will likely run more frequently than intended.\nAvoid returning a new reference inside your input selector, e.g.\n`createSelector([state => state.todos.map(todo => todo.id)], todoIds => todoIds.length)`",
-      {
-        arguments: inputSelectorArgs,
-        firstInputs: inputSelectorResults,
-        secondInputs: inputSelectorResultsCopy,
-        stack
-      }
-    );
-  }
-};
-
-// src/devModeChecks/setGlobalDevModeChecks.ts
-var globalDevModeChecks = {
-  inputStabilityCheck: "once",
-  identityFunctionCheck: "once"
-};
-var setGlobalDevModeChecks = (devModeChecks) => {
-  Object.assign(globalDevModeChecks, devModeChecks);
-};
-
-// src/utils.ts
-var NOT_FOUND = /* @__PURE__ */ Symbol("NOT_FOUND");
-function assertIsFunction(func, errorMessage = `expected a function, instead received ${typeof func}`) {
-  if (typeof func !== "function") {
-    throw new TypeError(errorMessage);
-  }
-}
-function assertIsObject(object, errorMessage = `expected an object, instead received ${typeof object}`) {
-  if (typeof object !== "object") {
-    throw new TypeError(errorMessage);
-  }
-}
-function assertIsArrayOfFunctions(array, errorMessage = `expected all items to be functions, instead received the following types: `) {
-  if (!array.every((item) => typeof item === "function")) {
-    const itemTypes = array.map(
-      (item) => typeof item === "function" ? `function ${item.name || "unnamed"}()` : typeof item
-    ).join(", ");
-    throw new TypeError(`${errorMessage}[${itemTypes}]`);
-  }
-}
-var ensureIsArray = (item) => {
-  return Array.isArray(item) ? item : [item];
-};
-function getDependencies(createSelectorArgs) {
-  const dependencies = Array.isArray(createSelectorArgs[0]) ? createSelectorArgs[0] : createSelectorArgs;
-  assertIsArrayOfFunctions(
-    dependencies,
-    `createSelector expects all input-selectors to be functions, but received the following types: `
-  );
-  return dependencies;
-}
-function collectInputSelectorResults(dependencies, inputSelectorArgs) {
-  const inputSelectorResults = [];
-  const { length } = dependencies;
-  for (let i = 0; i < length; i++) {
-    inputSelectorResults.push(dependencies[i].apply(null, inputSelectorArgs));
-  }
-  return inputSelectorResults;
-}
-var getDevModeChecksExecutionInfo = (firstRun, devModeChecks) => {
-  const { identityFunctionCheck, inputStabilityCheck } = {
-    ...globalDevModeChecks,
-    ...devModeChecks
-  };
-  return {
-    identityFunctionCheck: {
-      shouldRun: identityFunctionCheck === "always" || identityFunctionCheck === "once" && firstRun,
-      run: runIdentityFunctionCheck
-    },
-    inputStabilityCheck: {
-      shouldRun: inputStabilityCheck === "always" || inputStabilityCheck === "once" && firstRun,
-      run: runInputStabilityCheck
-    }
-  };
-};
-
-// src/autotrackMemoize/autotracking.ts
-var $REVISION = 0;
-var CURRENT_TRACKER = null;
-var Cell = class {
-  revision = $REVISION;
-  _value;
-  _lastValue;
-  _isEqual = tripleEq;
-  constructor(initialValue, isEqual = tripleEq) {
-    this._value = this._lastValue = initialValue;
-    this._isEqual = isEqual;
-  }
-  // Whenever a storage value is read, it'll add itself to the current tracker if
-  // one exists, entangling its state with that cache.
-  get value() {
-    CURRENT_TRACKER?.add(this);
-    return this._value;
-  }
-  // Whenever a storage value is updated, we bump the global revision clock,
-  // assign the revision for this storage to the new value, _and_ we schedule a
-  // rerender. This is important, and it's what makes autotracking  _pull_
-  // based. We don't actively tell the caches which depend on the storage that
-  // anything has happened. Instead, we recompute the caches when needed.
-  set value(newValue) {
-    if (this.value === newValue)
-      return;
-    this._value = newValue;
-    this.revision = ++$REVISION;
-  }
-};
-function tripleEq(a, b) {
-  return a === b;
-}
-var TrackingCache = class {
-  _cachedValue;
-  _cachedRevision = -1;
-  _deps = [];
-  hits = 0;
-  fn;
-  constructor(fn) {
-    this.fn = fn;
-  }
-  clear() {
-    this._cachedValue = void 0;
-    this._cachedRevision = -1;
-    this._deps = [];
-    this.hits = 0;
-  }
-  get value() {
-    if (this.revision > this._cachedRevision) {
-      const { fn } = this;
-      const currentTracker = /* @__PURE__ */ new Set();
-      const prevTracker = CURRENT_TRACKER;
-      CURRENT_TRACKER = currentTracker;
-      this._cachedValue = fn();
-      CURRENT_TRACKER = prevTracker;
-      this.hits++;
-      this._deps = Array.from(currentTracker);
-      this._cachedRevision = this.revision;
-    }
-    CURRENT_TRACKER?.add(this);
-    return this._cachedValue;
-  }
-  get revision() {
-    return Math.max(...this._deps.map((d) => d.revision), 0);
-  }
-};
-function getValue(cell) {
-  if (!(cell instanceof Cell)) {
-    console.warn("Not a valid cell! ", cell);
-  }
-  return cell.value;
-}
-function setValue(storage, value) {
-  if (!(storage instanceof Cell)) {
-    throw new TypeError(
-      "setValue must be passed a tracked store created with `createStorage`."
-    );
-  }
-  storage.value = storage._lastValue = value;
-}
-function createCell(initialValue, isEqual = tripleEq) {
-  return new Cell(initialValue, isEqual);
-}
-function createCache(fn) {
-  assertIsFunction(
-    fn,
-    "the first parameter to `createCache` must be a function"
-  );
-  return new TrackingCache(fn);
-}
-
-// src/autotrackMemoize/tracking.ts
-var neverEq = (a, b) => false;
-function createTag() {
-  return createCell(null, neverEq);
-}
-function dirtyTag(tag, value) {
-  setValue(tag, value);
-}
-var consumeCollection = (node) => {
-  let tag = node.collectionTag;
-  if (tag === null) {
-    tag = node.collectionTag = createTag();
-  }
-  getValue(tag);
-};
-var dirtyCollection = (node) => {
-  const tag = node.collectionTag;
-  if (tag !== null) {
-    dirtyTag(tag, null);
-  }
-};
-
-// src/autotrackMemoize/proxy.ts
-var REDUX_PROXY_LABEL = Symbol();
-var nextId = 0;
-var proto = Object.getPrototypeOf({});
-var ObjectTreeNode = class {
-  constructor(value) {
-    this.value = value;
-    this.value = value;
-    this.tag.value = value;
-  }
-  proxy = new Proxy(this, objectProxyHandler);
-  tag = createTag();
-  tags = {};
-  children = {};
-  collectionTag = null;
-  id = nextId++;
-};
-var objectProxyHandler = {
-  get(node, key) {
-    function calculateResult() {
-      const { value } = node;
-      const childValue = Reflect.get(value, key);
-      if (typeof key === "symbol") {
-        return childValue;
-      }
-      if (key in proto) {
-        return childValue;
-      }
-      if (typeof childValue === "object" && childValue !== null) {
-        let childNode = node.children[key];
-        if (childNode === void 0) {
-          childNode = node.children[key] = createNode(childValue);
-        }
-        if (childNode.tag) {
-          getValue(childNode.tag);
-        }
-        return childNode.proxy;
-      } else {
-        let tag = node.tags[key];
-        if (tag === void 0) {
-          tag = node.tags[key] = createTag();
-          tag.value = childValue;
-        }
-        getValue(tag);
-        return childValue;
-      }
-    }
-    const res = calculateResult();
-    return res;
-  },
-  ownKeys(node) {
-    consumeCollection(node);
-    return Reflect.ownKeys(node.value);
-  },
-  getOwnPropertyDescriptor(node, prop) {
-    return Reflect.getOwnPropertyDescriptor(node.value, prop);
-  },
-  has(node, prop) {
-    return Reflect.has(node.value, prop);
-  }
-};
-var ArrayTreeNode = class {
-  constructor(value) {
-    this.value = value;
-    this.value = value;
-    this.tag.value = value;
-  }
-  proxy = new Proxy([this], arrayProxyHandler);
-  tag = createTag();
-  tags = {};
-  children = {};
-  collectionTag = null;
-  id = nextId++;
-};
-var arrayProxyHandler = {
-  get([node], key) {
-    if (key === "length") {
-      consumeCollection(node);
-    }
-    return objectProxyHandler.get(node, key);
-  },
-  ownKeys([node]) {
-    return objectProxyHandler.ownKeys(node);
-  },
-  getOwnPropertyDescriptor([node], prop) {
-    return objectProxyHandler.getOwnPropertyDescriptor(node, prop);
-  },
-  has([node], prop) {
-    return objectProxyHandler.has(node, prop);
-  }
-};
-function createNode(value) {
-  if (Array.isArray(value)) {
-    return new ArrayTreeNode(value);
-  }
-  return new ObjectTreeNode(value);
-}
-function updateNode(node, newValue) {
-  const { value, tags, children } = node;
-  node.value = newValue;
-  if (Array.isArray(value) && Array.isArray(newValue) && value.length !== newValue.length) {
-    dirtyCollection(node);
-  } else {
-    if (value !== newValue) {
-      let oldKeysSize = 0;
-      let newKeysSize = 0;
-      let anyKeysAdded = false;
-      for (const _key in value) {
-        oldKeysSize++;
-      }
-      for (const key in newValue) {
-        newKeysSize++;
-        if (!(key in value)) {
-          anyKeysAdded = true;
-          break;
-        }
-      }
-      const isDifferent = anyKeysAdded || oldKeysSize !== newKeysSize;
-      if (isDifferent) {
-        dirtyCollection(node);
-      }
-    }
-  }
-  for (const key in tags) {
-    const childValue = value[key];
-    const newChildValue = newValue[key];
-    if (childValue !== newChildValue) {
-      dirtyCollection(node);
-      dirtyTag(tags[key], newChildValue);
-    }
-    if (typeof newChildValue === "object" && newChildValue !== null) {
-      delete tags[key];
-    }
-  }
-  for (const key in children) {
-    const childNode = children[key];
-    const newChildValue = newValue[key];
-    const childValue = childNode.value;
-    if (childValue === newChildValue) {
-      continue;
-    } else if (typeof newChildValue === "object" && newChildValue !== null) {
-      updateNode(childNode, newChildValue);
-    } else {
-      deleteNode(childNode);
-      delete children[key];
-    }
-  }
-}
-function deleteNode(node) {
-  if (node.tag) {
-    dirtyTag(node.tag, null);
-  }
-  dirtyCollection(node);
-  for (const key in node.tags) {
-    dirtyTag(node.tags[key], null);
-  }
-  for (const key in node.children) {
-    deleteNode(node.children[key]);
-  }
-}
-
-// src/lruMemoize.ts
-function createSingletonCache(equals) {
-  let entry;
-  return {
-    get(key) {
-      if (entry && equals(entry.key, key)) {
-        return entry.value;
-      }
-      return NOT_FOUND;
-    },
-    put(key, value) {
-      entry = { key, value };
-    },
-    getEntries() {
-      return entry ? [entry] : [];
-    },
-    clear() {
-      entry = void 0;
-    }
-  };
-}
-function createLruCache(maxSize, equals) {
-  let entries = [];
-  function get(key) {
-    const cacheIndex = entries.findIndex((entry) => equals(key, entry.key));
-    if (cacheIndex > -1) {
-      const entry = entries[cacheIndex];
-      if (cacheIndex > 0) {
-        entries.splice(cacheIndex, 1);
-        entries.unshift(entry);
-      }
-      return entry.value;
-    }
-    return NOT_FOUND;
-  }
-  function put(key, value) {
-    if (get(key) === NOT_FOUND) {
-      entries.unshift({ key, value });
-      if (entries.length > maxSize) {
-        entries.pop();
-      }
-    }
-  }
-  function getEntries() {
-    return entries;
-  }
-  function clear() {
-    entries = [];
-  }
-  return { get, put, getEntries, clear };
-}
-var referenceEqualityCheck = (a, b) => a === b;
-function createCacheKeyComparator(equalityCheck) {
-  return function areArgumentsShallowlyEqual(prev, next) {
-    if (prev === null || next === null || prev.length !== next.length) {
-      return false;
-    }
-    const { length } = prev;
-    for (let i = 0; i < length; i++) {
-      if (!equalityCheck(prev[i], next[i])) {
-        return false;
-      }
-    }
-    return true;
-  };
-}
-function lruMemoize(func, equalityCheckOrOptions) {
-  const providedOptions = typeof equalityCheckOrOptions === "object" ? equalityCheckOrOptions : { equalityCheck: equalityCheckOrOptions };
-  const {
-    equalityCheck = referenceEqualityCheck,
-    maxSize = 1,
-    resultEqualityCheck
-  } = providedOptions;
-  const comparator = createCacheKeyComparator(equalityCheck);
-  let resultsCount = 0;
-  const cache = maxSize <= 1 ? createSingletonCache(comparator) : createLruCache(maxSize, comparator);
-  function memoized() {
-    let value = cache.get(arguments);
-    if (value === NOT_FOUND) {
-      value = func.apply(null, arguments);
-      resultsCount++;
-      if (resultEqualityCheck) {
-        const entries = cache.getEntries();
-        const matchingEntry = entries.find(
-          (entry) => resultEqualityCheck(entry.value, value)
-        );
-        if (matchingEntry) {
-          value = matchingEntry.value;
-          resultsCount !== 0 && resultsCount--;
-        }
-      }
-      cache.put(arguments, value);
-    }
-    return value;
-  }
-  memoized.clearCache = () => {
-    cache.clear();
-    memoized.resetResultsCount();
-  };
-  memoized.resultsCount = () => resultsCount;
-  memoized.resetResultsCount = () => {
-    resultsCount = 0;
-  };
-  return memoized;
-}
-
-// src/autotrackMemoize/autotrackMemoize.ts
-function autotrackMemoize(func) {
-  const node = createNode(
-    []
-  );
-  let lastArgs = null;
-  const shallowEqual = createCacheKeyComparator(referenceEqualityCheck);
-  const cache = createCache(() => {
-    const res = func.apply(null, node.proxy);
-    return res;
-  });
-  function memoized() {
-    if (!shallowEqual(lastArgs, arguments)) {
-      updateNode(node, arguments);
-      lastArgs = arguments;
-    }
-    return cache.value;
-  }
-  memoized.clearCache = () => {
-    return cache.clear();
-  };
-  return memoized;
-}
-
-// src/weakMapMemoize.ts
-var StrongRef = class {
-  constructor(value) {
-    this.value = value;
-  }
-  deref() {
-    return this.value;
-  }
-};
-var Ref = typeof WeakRef !== "undefined" ? WeakRef : StrongRef;
-var UNTERMINATED = 0;
-var TERMINATED = 1;
-function createCacheNode() {
-  return {
-    s: UNTERMINATED,
-    v: void 0,
-    o: null,
-    p: null
-  };
-}
-function weakMapMemoize(func, options = {}) {
-  let fnNode = createCacheNode();
-  const { resultEqualityCheck } = options;
-  let lastResult;
-  let resultsCount = 0;
-  function memoized() {
-    let cacheNode = fnNode;
-    const { length } = arguments;
-    for (let i = 0, l = length; i < l; i++) {
-      const arg = arguments[i];
-      if (typeof arg === "function" || typeof arg === "object" && arg !== null) {
-        let objectCache = cacheNode.o;
-        if (objectCache === null) {
-          cacheNode.o = objectCache = /* @__PURE__ */ new WeakMap();
-        }
-        const objectNode = objectCache.get(arg);
-        if (objectNode === void 0) {
-          cacheNode = createCacheNode();
-          objectCache.set(arg, cacheNode);
-        } else {
-          cacheNode = objectNode;
-        }
-      } else {
-        let primitiveCache = cacheNode.p;
-        if (primitiveCache === null) {
-          cacheNode.p = primitiveCache = /* @__PURE__ */ new Map();
-        }
-        const primitiveNode = primitiveCache.get(arg);
-        if (primitiveNode === void 0) {
-          cacheNode = createCacheNode();
-          primitiveCache.set(arg, cacheNode);
-        } else {
-          cacheNode = primitiveNode;
-        }
-      }
-    }
-    const terminatedNode = cacheNode;
-    let result;
-    if (cacheNode.s === TERMINATED) {
-      result = cacheNode.v;
-    } else {
-      result = func.apply(null, arguments);
-      resultsCount++;
-      if (resultEqualityCheck) {
-        const lastResultValue = lastResult?.deref?.() ?? lastResult;
-        if (lastResultValue != null && resultEqualityCheck(lastResultValue, result)) {
-          result = lastResultValue;
-          resultsCount !== 0 && resultsCount--;
-        }
-        const needsWeakRef = typeof result === "object" && result !== null || typeof result === "function";
-        lastResult = needsWeakRef ? new Ref(result) : result;
-      }
-    }
-    terminatedNode.s = TERMINATED;
-    terminatedNode.v = result;
-    return result;
-  }
-  memoized.clearCache = () => {
-    fnNode = createCacheNode();
-    memoized.resetResultsCount();
-  };
-  memoized.resultsCount = () => resultsCount;
-  memoized.resetResultsCount = () => {
-    resultsCount = 0;
-  };
-  return memoized;
-}
-
-// src/createSelectorCreator.ts
-function createSelectorCreator(memoizeOrOptions, ...memoizeOptionsFromArgs) {
-  const createSelectorCreatorOptions = typeof memoizeOrOptions === "function" ? {
-    memoize: memoizeOrOptions,
-    memoizeOptions: memoizeOptionsFromArgs
-  } : memoizeOrOptions;
-  const createSelector2 = (...createSelectorArgs) => {
-    let recomputations = 0;
-    let dependencyRecomputations = 0;
-    let lastResult;
-    let directlyPassedOptions = {};
-    let resultFunc = createSelectorArgs.pop();
-    if (typeof resultFunc === "object") {
-      directlyPassedOptions = resultFunc;
-      resultFunc = createSelectorArgs.pop();
-    }
-    assertIsFunction(
-      resultFunc,
-      `createSelector expects an output function after the inputs, but received: [${typeof resultFunc}]`
-    );
-    const combinedOptions = {
-      ...createSelectorCreatorOptions,
-      ...directlyPassedOptions
-    };
-    const {
-      memoize,
-      memoizeOptions = [],
-      argsMemoize = weakMapMemoize,
-      argsMemoizeOptions = [],
-      devModeChecks = {}
-    } = combinedOptions;
-    const finalMemoizeOptions = ensureIsArray(memoizeOptions);
-    const finalArgsMemoizeOptions = ensureIsArray(argsMemoizeOptions);
-    const dependencies = getDependencies(createSelectorArgs);
-    const memoizedResultFunc = memoize(function recomputationWrapper() {
-      recomputations++;
-      return resultFunc.apply(
-        null,
-        arguments
-      );
-    }, ...finalMemoizeOptions);
-    let firstRun = true;
-    const selector = argsMemoize(function dependenciesChecker() {
-      dependencyRecomputations++;
-      const inputSelectorResults = collectInputSelectorResults(
-        dependencies,
-        arguments
-      );
-      lastResult = memoizedResultFunc.apply(null, inputSelectorResults);
-      if (true) {
-        const { identityFunctionCheck, inputStabilityCheck } = getDevModeChecksExecutionInfo(firstRun, devModeChecks);
-        if (identityFunctionCheck.shouldRun) {
-          identityFunctionCheck.run(
-            resultFunc,
-            inputSelectorResults,
-            lastResult
-          );
-        }
-        if (inputStabilityCheck.shouldRun) {
-          const inputSelectorResultsCopy = collectInputSelectorResults(
-            dependencies,
-            arguments
-          );
-          inputStabilityCheck.run(
-            { inputSelectorResults, inputSelectorResultsCopy },
-            { memoize, memoizeOptions: finalMemoizeOptions },
-            arguments
-          );
-        }
-        if (firstRun)
-          firstRun = false;
-      }
-      return lastResult;
-    }, ...finalArgsMemoizeOptions);
-    return Object.assign(selector, {
-      resultFunc,
-      memoizedResultFunc,
-      dependencies,
-      dependencyRecomputations: () => dependencyRecomputations,
-      resetDependencyRecomputations: () => {
-        dependencyRecomputations = 0;
-      },
-      lastResult: () => lastResult,
-      recomputations: () => recomputations,
-      resetRecomputations: () => {
-        recomputations = 0;
-      },
-      memoize,
-      argsMemoize
-    });
-  };
-  Object.assign(createSelector2, {
-    withTypes: () => createSelector2
-  });
-  return createSelector2;
-}
-var createSelector = /* @__PURE__ */ createSelectorCreator(weakMapMemoize);
-
-// src/createStructuredSelector.ts
-var createStructuredSelector = Object.assign(
-  (inputSelectorsObject, selectorCreator = createSelector) => {
-    assertIsObject(
-      inputSelectorsObject,
-      `createStructuredSelector expects first argument to be an object where each property is a selector, instead received a ${typeof inputSelectorsObject}`
-    );
-    const inputSelectorKeys = Object.keys(inputSelectorsObject);
-    const dependencies = inputSelectorKeys.map(
-      (key) => inputSelectorsObject[key]
-    );
-    const structuredSelector = selectorCreator(
-      dependencies,
-      (...inputSelectorResults) => {
-        return inputSelectorResults.reduce((composition, value, index) => {
-          composition[inputSelectorKeys[index]] = value;
-          return composition;
-        }, {});
-      }
-    );
-    return structuredSelector;
-  },
-  { withTypes: () => createStructuredSelector }
-);
-
-//# sourceMappingURL=reselect.mjs.map
-
-/***/ }),
-
 /***/ "./node_modules/@zag-js/accordion/dist/index.mjs":
 /*!*******************************************************!*\
   !*** ./node_modules/@zag-js/accordion/dist/index.mjs ***!
@@ -54179,6 +53758,7 @@ var createAnatomy = (name, parts = []) => ({
     throw new Error("createAnatomy().parts(...) should only be called once. Did you mean to use .extendWith(...) ?");
   },
   extendWith: (...values) => createAnatomy(name, [...parts, ...values]),
+  omit: (...values) => createAnatomy(name, parts.filter((part) => !values.includes(part))),
   rename: (newName) => createAnatomy(newName, parts),
   keys: () => parts,
   build: () => [...new Set(parts)].reduce(
@@ -55910,6 +55490,145 @@ var GridCollection = class extends ListCollection {
 function isGridCollection(v) {
   return v instanceof GridCollection;
 }
+var Selection = class _Selection extends Set {
+  constructor(values = []) {
+    super(values);
+    __publicField(this, "selectionMode", "single");
+    __publicField(this, "deselectable", true);
+    __publicField(this, "copy", () => {
+      const clone = new _Selection([...this]);
+      return this.sync(clone);
+    });
+    __publicField(this, "sync", (other) => {
+      other.selectionMode = this.selectionMode;
+      other.deselectable = this.deselectable;
+      return other;
+    });
+    __publicField(this, "isEmpty", () => {
+      return this.size === 0;
+    });
+    __publicField(this, "isSelected", (value) => {
+      if (this.selectionMode === "none" || value == null) {
+        return false;
+      }
+      return this.has(value);
+    });
+    __publicField(this, "canSelect", (collection, value) => {
+      return this.selectionMode !== "none" || !collection.getItemDisabled(collection.find(value));
+    });
+    __publicField(this, "firstSelectedValue", (collection) => {
+      let firstValue = null;
+      for (let value of this) {
+        if (!firstValue || collection.compareValue(value, firstValue) < 0) {
+          firstValue = value;
+        }
+      }
+      return firstValue;
+    });
+    __publicField(this, "lastSelectedValue", (collection) => {
+      let lastValue = null;
+      for (let value of this) {
+        if (!lastValue || collection.compareValue(value, lastValue) > 0) {
+          lastValue = value;
+        }
+      }
+      return lastValue;
+    });
+    __publicField(this, "extendSelection", (collection, anchorValue, targetValue) => {
+      if (this.selectionMode === "none") {
+        return this;
+      }
+      if (this.selectionMode === "single") {
+        return this.replaceSelection(collection, targetValue);
+      }
+      const selection = this.copy();
+      const lastSelected = Array.from(this).pop();
+      for (let key of collection.getValueRange(anchorValue, lastSelected ?? targetValue)) {
+        selection.delete(key);
+      }
+      for (let key of collection.getValueRange(targetValue, anchorValue)) {
+        if (this.canSelect(collection, key)) {
+          selection.add(key);
+        }
+      }
+      return selection;
+    });
+    __publicField(this, "toggleSelection", (collection, value) => {
+      if (this.selectionMode === "none") {
+        return this;
+      }
+      if (this.selectionMode === "single" && !this.isSelected(value)) {
+        return this.replaceSelection(collection, value);
+      }
+      const selection = this.copy();
+      if (selection.has(value)) {
+        selection.delete(value);
+      } else if (selection.canSelect(collection, value)) {
+        selection.add(value);
+      }
+      return selection;
+    });
+    __publicField(this, "replaceSelection", (collection, value) => {
+      if (this.selectionMode === "none") {
+        return this;
+      }
+      if (value == null) {
+        return this;
+      }
+      if (!this.canSelect(collection, value)) {
+        return this;
+      }
+      const selection = new _Selection([value]);
+      return this.sync(selection);
+    });
+    __publicField(this, "setSelection", (values) => {
+      if (this.selectionMode === "none") {
+        return this;
+      }
+      let selection = new _Selection();
+      for (let value of values) {
+        if (value != null) {
+          selection.add(value);
+          if (this.selectionMode === "single") {
+            break;
+          }
+        }
+      }
+      return this.sync(selection);
+    });
+    __publicField(this, "clearSelection", () => {
+      const selection = this.copy();
+      if (selection.deselectable && selection.size > 0) {
+        selection.clear();
+      }
+      return selection;
+    });
+    __publicField(this, "select", (collection, value, forceToggle) => {
+      if (this.selectionMode === "none") {
+        return this;
+      }
+      if (this.selectionMode === "single") {
+        if (this.isSelected(value) && this.deselectable) {
+          return this.toggleSelection(collection, value);
+        } else {
+          return this.replaceSelection(collection, value);
+        }
+      } else if (this.selectionMode === "multiple" || forceToggle) {
+        return this.toggleSelection(collection, value);
+      } else {
+        return this.replaceSelection(collection, value);
+      }
+    });
+    __publicField(this, "deselect", (value) => {
+      const selection = this.copy();
+      selection.delete(value);
+      return selection;
+    });
+    __publicField(this, "isEqual", (other) => {
+      return (0,_zag_js_utils__WEBPACK_IMPORTED_MODULE_0__.isEqual)(Array.from(this), Array.from(other));
+    });
+  }
+};
 
 // src/tree-visit.ts
 function access(node, indexPath, options) {
@@ -55952,6 +55671,16 @@ function find(node, options) {
   });
   return found;
 }
+function findAll(node, options) {
+  const found = [];
+  visit(node, {
+    onEnter: (child, indexPath) => {
+      if (options.predicate(child, indexPath)) found.push(child);
+    },
+    getChildren: options.getChildren
+  });
+  return found;
+}
 function findIndexPath(node, options) {
   let found;
   visit(node, {
@@ -55984,6 +55713,55 @@ function flatMap(node, options) {
       return result;
     }
   });
+}
+function filter(node, options) {
+  const { predicate, create, getChildren } = options;
+  const filterRecursive = (node2, indexPath) => {
+    const children = getChildren(node2, indexPath);
+    const filteredChildren = [];
+    children.forEach((child, index) => {
+      const childIndexPath = [...indexPath, index];
+      const filteredChild = filterRecursive(child, childIndexPath);
+      if (filteredChild) filteredChildren.push(filteredChild);
+    });
+    const isRoot = indexPath.length === 0;
+    const nodeMatches = predicate(node2, indexPath);
+    const hasFilteredChildren = filteredChildren.length > 0;
+    if (isRoot || nodeMatches || hasFilteredChildren) {
+      return create(node2, filteredChildren, indexPath);
+    }
+    return null;
+  };
+  return filterRecursive(node, []) || create(node, [], []);
+}
+function flatten(rootNode, options) {
+  const nodes = [];
+  let idx = 0;
+  const idxMap = /* @__PURE__ */ new Map();
+  const parentMap = /* @__PURE__ */ new Map();
+  visit(rootNode, {
+    getChildren: options.getChildren,
+    onEnter: (node, indexPath) => {
+      if (!idxMap.has(node)) {
+        idxMap.set(node, idx++);
+      }
+      const children = options.getChildren(node, indexPath);
+      children.forEach((child) => {
+        if (!parentMap.has(child)) {
+          parentMap.set(child, node);
+        }
+        if (!idxMap.has(child)) {
+          idxMap.set(child, idx++);
+        }
+      });
+      const _children = children.length > 0 ? children.map((child) => idxMap.get(child)) : void 0;
+      const parent = parentMap.get(node);
+      const _parent = parent ? idxMap.get(parent) : void 0;
+      const _index = idxMap.get(node);
+      nodes.push({ ...node, _children, _parent, _index });
+    }
+  });
+  return nodes;
 }
 function insertOperation(index, nodes) {
   return { type: "insert", index, nodes };
@@ -56193,19 +55971,23 @@ var TreeCollection = class _TreeCollection {
       return (0,_zag_js_utils__WEBPACK_IMPORTED_MODULE_0__.isEqual)(this.rootNode, other.rootNode);
     });
     __publicField(this, "getNodeChildren", (node) => {
-      return this.options.nodeToChildren?.(node) ?? fallback2.nodeToChildren(node) ?? [];
+      return this.options.nodeToChildren?.(node) ?? fallbackMethods.nodeToChildren(node) ?? [];
     });
-    __publicField(this, "_indexPath", (valueOrIndexPath) => {
+    __publicField(this, "resolveIndexPath", (valueOrIndexPath) => {
       return typeof valueOrIndexPath === "string" ? this.getIndexPath(valueOrIndexPath) : valueOrIndexPath;
     });
+    __publicField(this, "resolveNode", (valueOrIndexPath) => {
+      const indexPath = this.resolveIndexPath(valueOrIndexPath);
+      return indexPath ? this.at(indexPath) : void 0;
+    });
     __publicField(this, "getNodeChildrenCount", (node) => {
-      return this.options.nodeToChildrenCount?.(node) ?? fallback2.nodeToChildrenCount(node);
+      return this.options.nodeToChildrenCount?.(node) ?? fallbackMethods.nodeToChildrenCount(node);
     });
     __publicField(this, "getNodeValue", (node) => {
-      return this.options.nodeToValue?.(node) ?? fallback2.nodeToValue(node);
+      return this.options.nodeToValue?.(node) ?? fallbackMethods.nodeToValue(node);
     });
     __publicField(this, "getNodeDisabled", (node) => {
-      return this.options.isNodeDisabled?.(node) ?? fallback2.isNodeDisabled(node);
+      return this.options.isNodeDisabled?.(node) ?? fallbackMethods.isNodeDisabled(node);
     });
     __publicField(this, "stringify", (value) => {
       const node = this.findNode(value);
@@ -56213,7 +55995,7 @@ var TreeCollection = class _TreeCollection {
       return this.stringifyNode(node);
     });
     __publicField(this, "stringifyNode", (node) => {
-      return this.options.nodeToString?.(node) ?? fallback2.nodeToString(node);
+      return this.options.nodeToString?.(node) ?? fallbackMethods.nodeToString(node);
     });
     __publicField(this, "getFirstNode", (rootNode = this.rootNode) => {
       let firstChild;
@@ -56233,10 +56015,9 @@ var TreeCollection = class _TreeCollection {
       visit(rootNode, {
         getChildren: this.getNodeChildren,
         onEnter: (node, indexPath) => {
-          const nodeValue = this.getNodeValue(node);
-          if (opts.skip?.({ value: nodeValue, node, indexPath })) return "skip";
-          if (indexPath.length > 1) return "skip";
-          if (!this.getNodeDisabled(node)) {
+          if (this.isSameNode(node, rootNode)) return;
+          if (opts.skip?.({ value: this.getNodeValue(node), node, indexPath })) return "skip";
+          if (indexPath.length > 0 && !this.getNodeDisabled(node)) {
             lastChild = node;
           }
         }
@@ -56252,6 +56033,13 @@ var TreeCollection = class _TreeCollection {
       return find(rootNode, {
         getChildren: this.getNodeChildren,
         predicate: (node) => this.getNodeValue(node) === value
+      });
+    });
+    __publicField(this, "findNodes", (values, rootNode = this.rootNode) => {
+      const v = new Set(values.filter((v2) => v2 != null));
+      return findAll(rootNode, {
+        getChildren: this.getNodeChildren,
+        predicate: (node) => v.has(this.getNodeValue(node))
       });
     });
     __publicField(this, "sort", (values) => {
@@ -56289,8 +56077,11 @@ var TreeCollection = class _TreeCollection {
       });
       return indexPath?.length ?? 0;
     });
+    __publicField(this, "isSameNode", (node, other) => {
+      return this.getNodeValue(node) === this.getNodeValue(other);
+    });
     __publicField(this, "isRootNode", (node) => {
-      return this.getNodeValue(node) === this.getNodeValue(this.rootNode);
+      return this.isSameNode(node, this.rootNode);
     });
     __publicField(this, "contains", (parentIndexPath, valueIndexPath) => {
       if (!parentIndexPath || !valueIndexPath) return false;
@@ -56344,9 +56135,10 @@ var TreeCollection = class _TreeCollection {
       return found ? previousNode : void 0;
     });
     __publicField(this, "getParentNodes", (valueOrIndexPath) => {
-      const indexPath = this._indexPath(valueOrIndexPath);
+      const indexPath = this.resolveIndexPath(valueOrIndexPath)?.slice();
+      if (!indexPath) return [];
       const result = [];
-      while (indexPath && indexPath.length > 0) {
+      while (indexPath.length > 0) {
         indexPath.pop();
         const parentNode = this.at(indexPath);
         if (parentNode && !this.isRootNode(parentNode)) {
@@ -56355,11 +56147,29 @@ var TreeCollection = class _TreeCollection {
       }
       return result;
     });
+    __publicField(this, "getDescendantNodes", (valueOrIndexPath, options) => {
+      const parentNode = this.resolveNode(valueOrIndexPath);
+      if (!parentNode) return [];
+      const result = [];
+      visit(parentNode, {
+        getChildren: this.getNodeChildren,
+        onEnter: (node, nodeIndexPath) => {
+          if (nodeIndexPath.length === 0) return;
+          if (!options?.withBranch && this.isBranchNode(node)) return;
+          result.push(node);
+        }
+      });
+      return result;
+    });
+    __publicField(this, "getDescendantValues", (valueOrIndexPath, options) => {
+      const children = this.getDescendantNodes(valueOrIndexPath, options);
+      return children.map((child) => this.getNodeValue(child));
+    });
     __publicField(this, "getParentIndexPath", (indexPath) => {
       return indexPath.slice(0, -1);
     });
     __publicField(this, "getParentNode", (valueOrIndexPath) => {
-      const indexPath = this._indexPath(valueOrIndexPath);
+      const indexPath = this.resolveIndexPath(valueOrIndexPath);
       return indexPath ? this.at(this.getParentIndexPath(indexPath)) : void 0;
     });
     __publicField(this, "visit", (opts) => {
@@ -56378,7 +56188,7 @@ var TreeCollection = class _TreeCollection {
       const parentNode = this.getParentNode(indexPath);
       if (!parentNode) return;
       const siblings = this.getNodeChildren(parentNode);
-      let idx = siblings.findIndex((sibling) => this.getValue(indexPath) === this.getNodeValue(sibling));
+      let idx = indexPath[indexPath.length - 1];
       while (--idx >= 0) {
         const sibling = siblings[idx];
         if (!this.getNodeDisabled(sibling)) return sibling;
@@ -56389,7 +56199,7 @@ var TreeCollection = class _TreeCollection {
       const parentNode = this.getParentNode(indexPath);
       if (!parentNode) return;
       const siblings = this.getNodeChildren(parentNode);
-      let idx = siblings.findIndex((sibling) => this.getValue(indexPath) === this.getNodeValue(sibling));
+      let idx = indexPath[indexPath.length - 1];
       while (++idx < siblings.length) {
         const sibling = siblings[idx];
         if (!this.getNodeDisabled(sibling)) return sibling;
@@ -56419,6 +56229,7 @@ var TreeCollection = class _TreeCollection {
       visit(rootNode, {
         getChildren: this.getNodeChildren,
         onEnter: (node, indexPath) => {
+          if (indexPath.length === 0) return;
           const nodeValue = this.getNodeValue(node);
           if (opts.skip?.({ value: nodeValue, node, indexPath })) return "skip";
           if (this.isBranchNode(node) && this.isSameDepth(indexPath, opts.depth)) {
@@ -56426,27 +56237,13 @@ var TreeCollection = class _TreeCollection {
           }
         }
       });
-      return values.slice(1);
+      return values;
     });
     __publicField(this, "flatten", (rootNode = this.rootNode) => {
-      const nodes = flatMap(rootNode, {
-        getChildren: this.getNodeChildren,
-        transform: (node, indexPath) => {
-          const children = this.getNodeChildren(node).map((child) => this.getNodeValue(child));
-          return [
-            (0,_zag_js_utils__WEBPACK_IMPORTED_MODULE_0__.compact)({
-              label: this.stringifyNode(node),
-              value: this.getNodeValue(node),
-              indexPath,
-              children: children.length > 0 ? children : void 0
-            })
-          ];
-        }
-      });
-      return nodes.slice(1);
+      return flatten(rootNode, { getChildren: this.getNodeChildren });
     });
     __publicField(this, "_create", (node, children) => {
-      return (0,_zag_js_utils__WEBPACK_IMPORTED_MODULE_0__.compact)({ ...node, children });
+      return (0,_zag_js_utils__WEBPACK_IMPORTED_MODULE_0__.compact)({ ...node, children: children.length > 0 ? children : void 0 });
     });
     __publicField(this, "_insert", (rootNode, indexPath, nodes) => {
       return this.copy(
@@ -56486,32 +56283,47 @@ var TreeCollection = class _TreeCollection {
     __publicField(this, "move", (fromIndexPaths, toIndexPath) => {
       return this._move(this.rootNode, fromIndexPaths, toIndexPath);
     });
+    __publicField(this, "filter", (predicate) => {
+      const filteredRoot = filter(this.rootNode, {
+        predicate,
+        getChildren: this.getNodeChildren,
+        create: this._create
+      });
+      return this.copy(filteredRoot);
+    });
     __publicField(this, "toJSON", () => {
       return this.getValues(this.rootNode);
     });
     this.rootNode = options.rootNode;
   }
 };
-function flattenedToTree(nodes) {
-  let rootNode = {
-    value: "ROOT"
-  };
-  nodes.map((node) => {
-    const { indexPath, label, value } = node;
-    if (!indexPath.length) {
-      Object.assign(rootNode, { label, value, children: [] });
-      return;
-    }
-    rootNode = insert2(rootNode, {
-      at: indexPath,
-      nodes: [(0,_zag_js_utils__WEBPACK_IMPORTED_MODULE_0__.compact)({ label, value })],
-      getChildren: (node2) => node2.children ?? [],
-      create: (node2, children) => {
-        return (0,_zag_js_utils__WEBPACK_IMPORTED_MODULE_0__.compact)({ ...node2, children });
-      }
-    });
+function flattenedToTree(nodes, options = fallbackMethods) {
+  if (nodes.length === 0) {
+    throw new Error("[zag-js/tree] Cannot create tree from empty flattened array");
+  }
+  const rootFlatNode = nodes.find((node) => node._parent === void 0);
+  if (!rootFlatNode) {
+    throw new Error("[zag-js/tree] No root node found in flattened data");
+  }
+  const nodeMap = /* @__PURE__ */ new Map();
+  nodes.forEach((node) => {
+    nodeMap.set(node._index, node);
   });
-  return new TreeCollection({ rootNode });
+  const buildNode = (idx) => {
+    const flatNode = nodeMap.get(idx);
+    if (!flatNode) return {};
+    const { _children, _parent, _index, ...cleanNode } = flatNode;
+    const children = [];
+    _children?.forEach((childIndex) => {
+      children.push(buildNode(childIndex));
+    });
+    return {
+      ...cleanNode,
+      ...children.length > 0 && { children }
+    };
+  };
+  const rootNode = buildNode(rootFlatNode._index);
+  return new TreeCollection({ ...options, rootNode });
 }
 function filePathToTree(paths) {
   const rootNode = {
@@ -56522,11 +56334,11 @@ function filePathToTree(paths) {
   paths.forEach((path) => {
     const parts = path.split("/");
     let currentNode = rootNode;
-    parts.forEach((part) => {
+    parts.forEach((part, index) => {
       let childNode = currentNode.children?.find((child) => child.label === part);
       if (!childNode) {
         childNode = {
-          value: parts.slice(0, parts.indexOf(part) + 1).join("/"),
+          value: parts.slice(0, index + 1).join("/"),
           label: part
         };
         currentNode.children || (currentNode.children = []);
@@ -56537,7 +56349,7 @@ function filePathToTree(paths) {
   });
   return new TreeCollection({ rootNode });
 }
-var fallback2 = {
+var fallbackMethods = {
   nodeToValue(node) {
     if (typeof node === "string") return node;
     if ((0,_zag_js_utils__WEBPACK_IMPORTED_MODULE_0__.isObject)(node) && (0,_zag_js_utils__WEBPACK_IMPORTED_MODULE_0__.hasProp)(node, "value")) return node.value;
@@ -56546,7 +56358,7 @@ var fallback2 = {
   nodeToString(node) {
     if (typeof node === "string") return node;
     if ((0,_zag_js_utils__WEBPACK_IMPORTED_MODULE_0__.isObject)(node) && (0,_zag_js_utils__WEBPACK_IMPORTED_MODULE_0__.hasProp)(node, "label")) return node.label;
-    return fallback2.nodeToValue(node);
+    return fallbackMethods.nodeToValue(node);
   },
   isNodeDisabled(node) {
     if ((0,_zag_js_utils__WEBPACK_IMPORTED_MODULE_0__.isObject)(node) && (0,_zag_js_utils__WEBPACK_IMPORTED_MODULE_0__.hasProp)(node, "disabled")) return !!node.disabled;
@@ -56557,145 +56369,6 @@ var fallback2 = {
   },
   nodeToChildrenCount(node) {
     if ((0,_zag_js_utils__WEBPACK_IMPORTED_MODULE_0__.isObject)(node) && (0,_zag_js_utils__WEBPACK_IMPORTED_MODULE_0__.hasProp)(node, "childrenCount")) return node.childrenCount;
-  }
-};
-var Selection = class _Selection extends Set {
-  constructor(values = []) {
-    super(values);
-    __publicField(this, "selectionMode", "single");
-    __publicField(this, "deselectable", true);
-    __publicField(this, "copy", () => {
-      const clone = new _Selection([...this]);
-      return this.sync(clone);
-    });
-    __publicField(this, "sync", (other) => {
-      other.selectionMode = this.selectionMode;
-      other.deselectable = this.deselectable;
-      return other;
-    });
-    __publicField(this, "isEmpty", () => {
-      return this.size === 0;
-    });
-    __publicField(this, "isSelected", (value) => {
-      if (this.selectionMode === "none" || value == null) {
-        return false;
-      }
-      return this.has(value);
-    });
-    __publicField(this, "canSelect", (collection, value) => {
-      return this.selectionMode !== "none" || !collection.getItemDisabled(collection.find(value));
-    });
-    __publicField(this, "firstSelectedValue", (collection) => {
-      let firstValue = null;
-      for (let value of this) {
-        if (!firstValue || collection.compareValue(value, firstValue) < 0) {
-          firstValue = value;
-        }
-      }
-      return firstValue;
-    });
-    __publicField(this, "lastSelectedValue", (collection) => {
-      let lastValue = null;
-      for (let value of this) {
-        if (!lastValue || collection.compareValue(value, lastValue) > 0) {
-          lastValue = value;
-        }
-      }
-      return lastValue;
-    });
-    __publicField(this, "extendSelection", (collection, anchorValue, targetValue) => {
-      if (this.selectionMode === "none") {
-        return this;
-      }
-      if (this.selectionMode === "single") {
-        return this.replaceSelection(collection, targetValue);
-      }
-      const selection = this.copy();
-      const lastSelected = Array.from(this).pop();
-      for (let key of collection.getValueRange(anchorValue, lastSelected ?? targetValue)) {
-        selection.delete(key);
-      }
-      for (let key of collection.getValueRange(targetValue, anchorValue)) {
-        if (this.canSelect(collection, key)) {
-          selection.add(key);
-        }
-      }
-      return selection;
-    });
-    __publicField(this, "toggleSelection", (collection, value) => {
-      if (this.selectionMode === "none") {
-        return this;
-      }
-      if (this.selectionMode === "single" && !this.isSelected(value)) {
-        return this.replaceSelection(collection, value);
-      }
-      const selection = this.copy();
-      if (selection.has(value)) {
-        selection.delete(value);
-      } else if (selection.canSelect(collection, value)) {
-        selection.add(value);
-      }
-      return selection;
-    });
-    __publicField(this, "replaceSelection", (collection, value) => {
-      if (this.selectionMode === "none") {
-        return this;
-      }
-      if (value == null) {
-        return this;
-      }
-      if (!this.canSelect(collection, value)) {
-        return this;
-      }
-      const selection = new _Selection([value]);
-      return this.sync(selection);
-    });
-    __publicField(this, "setSelection", (values) => {
-      if (this.selectionMode === "none") {
-        return this;
-      }
-      let selection = new _Selection();
-      for (let value of values) {
-        if (value != null) {
-          selection.add(value);
-          if (this.selectionMode === "single") {
-            break;
-          }
-        }
-      }
-      return this.sync(selection);
-    });
-    __publicField(this, "clearSelection", () => {
-      const selection = this.copy();
-      if (selection.deselectable && selection.size > 0) {
-        selection.clear();
-      }
-      return selection;
-    });
-    __publicField(this, "select", (collection, value, forceToggle) => {
-      if (this.selectionMode === "none") {
-        return this;
-      }
-      if (this.selectionMode === "single") {
-        if (this.isSelected(value) && this.deselectable) {
-          return this.toggleSelection(collection, value);
-        } else {
-          return this.replaceSelection(collection, value);
-        }
-      } else if (this.selectionMode === "multiple" || forceToggle) {
-        return this.toggleSelection(collection, value);
-      } else {
-        return this.replaceSelection(collection, value);
-      }
-    });
-    __publicField(this, "deselect", (value) => {
-      const selection = this.copy();
-      selection.delete(value);
-      return selection;
-    });
-    __publicField(this, "isEqual", (other) => {
-      return (0,_zag_js_utils__WEBPACK_IMPORTED_MODULE_0__.isEqual)(Array.from(this), Array.from(other));
-    });
   }
 };
 
@@ -59062,7 +58735,7 @@ function connect(service, normalize) {
     highlightedValue,
     highlightedItem: context.get("highlightedItem"),
     value: context.get("value"),
-    valueAsString: context.get("valueAsString"),
+    valueAsString: computed("valueAsString"),
     hasSelectedItems: computed("hasSelectedItems"),
     selectedItems: context.get("selectedItems"),
     collection: prop("collection"),
@@ -59223,7 +58896,8 @@ function connect(service, normalize) {
             },
             Enter(event3) {
               send({ type: "INPUT.ENTER", keypress });
-              if (open) {
+              const submittable = computed("isCustomValue") && prop("allowCustomValue");
+              if (open && !submittable) {
                 event3.preventDefault();
               }
               if (highlightedValue == null) return;
@@ -59273,6 +58947,7 @@ function connect(service, normalize) {
         onPointerDown(event2) {
           if (!interactive) return;
           if (event2.pointerType === "touch") return;
+          if (!(0,_zag_js_dom_query__WEBPACK_IMPORTED_MODULE_2__.isLeftClick)(event2)) return;
           event2.preventDefault();
           queueMicrotask(() => {
             getInputEl(scope)?.focus({ preventScroll: true });
@@ -59312,6 +58987,7 @@ function connect(service, normalize) {
         "aria-multiselectable": prop("multiple") && composite ? true : void 0,
         "data-empty": (0,_zag_js_dom_query__WEBPACK_IMPORTED_MODULE_2__.dataAttr)(collection2.size === 0),
         onPointerDown(event2) {
+          if (!(0,_zag_js_dom_query__WEBPACK_IMPORTED_MODULE_2__.isLeftClick)(event2)) return;
           event2.preventDefault();
         }
       });
@@ -59338,6 +59014,7 @@ function connect(service, normalize) {
         "aria-controls": getInputId(scope),
         hidden: !context.get("value").length,
         onPointerDown(event2) {
+          if (!(0,_zag_js_dom_query__WEBPACK_IMPORTED_MODULE_2__.isLeftClick)(event2)) return;
           event2.preventDefault();
         },
         onClick(event2) {
@@ -59484,7 +59161,6 @@ var machine = createMachine({
             return item || collection2.find(v);
           });
           context.set("selectedItems", nextItems);
-          context.set("valueAsString", collection2.stringifyItems(nextItems));
           prop("onValueChange")?.({ value, items: nextItems });
         }
       })),
@@ -59524,11 +59200,6 @@ var machine = createMachine({
         const value = prop("value") || prop("defaultValue") || [];
         const selectedItems = prop("collection").findMany(value);
         return { defaultValue: selectedItems };
-      }),
-      valueAsString: bindable(() => {
-        const value = prop("value") || prop("defaultValue") || [];
-        const valueAsString = prop("collection").stringifyMany(value);
-        return { sync: true, defaultValue: valueAsString };
       })
     };
   },
@@ -59537,7 +59208,9 @@ var machine = createMachine({
     isInteractive: ({ prop }) => !(prop("readOnly") || prop("disabled")),
     autoComplete: ({ prop }) => prop("inputBehavior") === "autocomplete",
     autoHighlight: ({ prop }) => prop("inputBehavior") === "autohighlight",
-    hasSelectedItems: ({ context }) => context.get("value").length > 0
+    hasSelectedItems: ({ context }) => context.get("value").length > 0,
+    valueAsString: ({ context, prop }) => prop("collection").stringifyItems(context.get("selectedItems")),
+    isCustomValue: ({ context, computed }) => context.get("inputValue") !== computed("valueAsString")
   },
   watch({ context, prop, track, action }) {
     track([() => context.hash("value")], () => {
@@ -60072,7 +59745,7 @@ var machine = createMachine({
       autoHighlight: ({ computed }) => computed("autoHighlight"),
       isFirstItemHighlighted: ({ prop, context }) => prop("collection").firstValue === context.get("highlightedValue"),
       isLastItemHighlighted: ({ prop, context }) => prop("collection").lastValue === context.get("highlightedValue"),
-      isCustomValue: ({ context }) => context.get("inputValue") !== context.get("valueAsString"),
+      isCustomValue: ({ computed }) => computed("isCustomValue"),
       allowCustomValue: ({ prop }) => !!prop("allowCustomValue"),
       hasHighlightedItem: ({ context }) => context.get("highlightedValue") != null,
       closeOnSelect: ({ prop }) => !!prop("closeOnSelect"),
@@ -60252,7 +59925,7 @@ var machine = createMachine({
       revertInputValue({ context, prop, computed }) {
         const selectionBehavior = prop("selectionBehavior");
         const inputValue = (0,_zag_js_utils__WEBPACK_IMPORTED_MODULE_4__.match)(selectionBehavior, {
-          replace: computed("hasSelectedItems") ? context.get("valueAsString") : "",
+          replace: computed("hasSelectedItems") ? computed("valueAsString") : "",
           preserve: context.get("inputValue"),
           clear: ""
         });
@@ -60369,14 +60042,16 @@ var machine = createMachine({
         });
       },
       syncSelectedItems(params) {
-        const { context, prop } = params;
-        const inputValue = (0,_zag_js_utils__WEBPACK_IMPORTED_MODULE_4__.match)(prop("selectionBehavior"), {
-          preserve: context.get("inputValue"),
-          replace: prop("collection").stringifyMany(context.get("value")),
-          clear: ""
+        queueMicrotask(() => {
+          const { context, prop } = params;
+          const inputValue = (0,_zag_js_utils__WEBPACK_IMPORTED_MODULE_4__.match)(prop("selectionBehavior"), {
+            preserve: context.get("inputValue"),
+            replace: prop("collection").stringifyMany(context.get("value")),
+            clear: ""
+          });
+          context.set("selectedItems", getSelectedItems(params));
+          context.set("inputValue", inputValue);
         });
-        context.set("selectedItems", getSelectedItems(params));
-        context.set("inputValue", inputValue);
       },
       syncHighlightedItem({ context, prop }) {
         const item = prop("collection").find(context.get("highlightedValue"));
@@ -60388,10 +60063,10 @@ var machine = createMachine({
     }
   }
 });
-function getInputValue({ context, prop }) {
+function getInputValue({ context, prop, computed }) {
   return (0,_zag_js_utils__WEBPACK_IMPORTED_MODULE_4__.match)(prop("selectionBehavior"), {
     preserve: context.get("inputValue"),
-    replace: context.get("valueAsString"),
+    replace: computed("valueAsString"),
     clear: ""
   });
 }
@@ -61902,7 +61577,10 @@ function observeChildren(nodeOrFn, options) {
 
 // src/navigate.ts
 function clickIfLink(el) {
-  const click = () => el.click();
+  const click = () => {
+    const win = getWindow(el);
+    el.dispatchEvent(new win.MouseEvent("click"));
+  };
   if (isFirefox()) {
     queueBeforeEvent(el, "keyup", click);
   } else {
@@ -63648,7 +63326,6 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   getFileEntries: () => (/* binding */ getFileEntries),
 /* harmony export */   getTotalFileSize: () => (/* binding */ getTotalFileSize),
 /* harmony export */   isFileEqual: () => (/* binding */ isFileEqual),
-/* harmony export */   isMSEdge: () => (/* binding */ isMSEdge),
 /* harmony export */   isValidFileSize: () => (/* binding */ isValidFileSize),
 /* harmony export */   isValidFileType: () => (/* binding */ isValidFileType)
 /* harmony export */ });
@@ -63717,30 +63394,57 @@ function dataURItoBlob(uri) {
 }
 
 // src/download-file.ts
+var BOM_REGEX = /^\s*(?:text\/\S*|application\/xml|\S*\/\S*\+xml)\s*;.*charset\s*=\s*utf-8/i;
+var MAC_REGEX = /Macintosh/;
+var APPLE_WEBKIT_REGEX = /AppleWebKit/;
+var SAFARI_REGEX = /Safari/;
+function getBlob(blobOrString, type, appendBOM) {
+  let blob = typeof blobOrString === "string" ? new Blob([blobOrString], { type }) : blobOrString;
+  if (appendBOM && BOM_REGEX.test(blob.type)) {
+    return new Blob([String.fromCharCode(65279), blob], { type: blob.type });
+  }
+  return blob;
+}
 function isMSEdge(win) {
   return Boolean(win.navigator && win.navigator.msSaveOrOpenBlob);
 }
+function isWebView(win) {
+  return win.navigator && MAC_REGEX.test(win.navigator.userAgent) && APPLE_WEBKIT_REGEX.test(win.navigator.userAgent) && !SAFARI_REGEX.test(win.navigator.userAgent);
+}
 function downloadFile(options) {
-  const { file, win, type, name } = options;
+  const { file, win = window, type, name, appendBOM, revokeTimeout = 0 } = options;
   const doc = win.document;
-  const obj = typeof file === "string" ? new Blob([file], { type }) : file;
-  const fileName = file instanceof File ? name || file.name : name;
+  const blob = getBlob(file, type, appendBOM);
+  const fileName = (file instanceof File ? name || file.name : name) || "file-download";
   if (isMSEdge(win)) {
-    win.navigator.msSaveOrOpenBlob(obj, fileName || "file-download");
+    win.navigator.msSaveOrOpenBlob(blob, fileName);
     return;
   }
-  const url = win.URL.createObjectURL(obj);
+  const isMacOSWebView = isWebView(win);
   const anchor = doc.createElement("a");
-  anchor.style.display = "none";
-  anchor.href = url;
-  anchor.rel = "noopener";
-  anchor.download = fileName || "file-download";
-  doc.documentElement.appendChild(anchor);
-  anchor.click();
+  const canUseDownload = "download" in anchor && !isMacOSWebView;
+  if (canUseDownload) {
+    const url2 = win.URL.createObjectURL(blob);
+    anchor.href = url2;
+    anchor.rel = "noopener";
+    anchor.download = fileName;
+    anchor.style.display = "none";
+    doc.body.appendChild(anchor);
+    anchor.dispatchEvent(new win.MouseEvent("click"));
+    setTimeout(() => {
+      win.URL.revokeObjectURL(url2);
+      anchor.remove();
+    }, revokeTimeout);
+    return;
+  }
+  const url = win.URL.createObjectURL(blob);
+  const popup = win.open(url, "_blank");
+  if (!popup) {
+    win.location.href = url;
+  }
   setTimeout(() => {
     win.URL.revokeObjectURL(url);
-    anchor.remove();
-  }, 0);
+  }, revokeTimeout);
 }
 
 // src/get-accept-attr.ts
@@ -64982,6 +64686,7 @@ var splitProps = (0,_zag_js_utils__WEBPACK_IMPORTED_MODULE_5__.createSplitProps)
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   createCollator: () => (/* binding */ createCollator),
 /* harmony export */   createFilter: () => (/* binding */ createFilter),
 /* harmony export */   formatBytes: () => (/* binding */ formatBytes),
 /* harmony export */   formatDate: () => (/* binding */ formatDate),
@@ -65008,6 +64713,12 @@ function i18nCache(Ins) {
     formatterCache.set(cacheKey, formatter);
     return formatter;
   };
+}
+
+// src/collator.ts
+var getCollator = i18nCache(Intl.Collator);
+function createCollator(locale = "en-US", options = {}) {
+  return getCollator(locale, options);
 }
 
 // src/filter.ts
@@ -67323,7 +67034,8 @@ function connect(service, normalize) {
         tabIndex: -1,
         "aria-controls": getInputId(scope),
         onPointerDown(event) {
-          if (isDecrementDisabled || !(0,_zag_js_dom_query__WEBPACK_IMPORTED_MODULE_1__.isLeftClick)(event)) return;
+          if (isDecrementDisabled) return;
+          if (!(0,_zag_js_dom_query__WEBPACK_IMPORTED_MODULE_1__.isLeftClick)(event)) return;
           send({ type: "TRIGGER.PRESS_DOWN", hint: "decrement", pointerType: event.pointerType });
           if (event.pointerType === "mouse") {
             event.preventDefault();
@@ -67379,6 +67091,7 @@ function connect(service, normalize) {
         role: "presentation",
         onMouseDown(event) {
           if (disabled) return;
+          if (!(0,_zag_js_dom_query__WEBPACK_IMPORTED_MODULE_1__.isLeftClick)(event)) return;
           const point = (0,_zag_js_dom_query__WEBPACK_IMPORTED_MODULE_1__.getEventPoint)(event);
           const win = (0,_zag_js_dom_query__WEBPACK_IMPORTED_MODULE_1__.getWindow)(event.currentTarget);
           const dpr = win.devicePixelRatio;
@@ -68569,6 +68282,7 @@ function connect(service, normalize) {
         "data-state": open ? "open" : "closed",
         "aria-controls": getContentId(scope),
         onPointerDown(event) {
+          if (!(0,_zag_js_dom_query__WEBPACK_IMPORTED_MODULE_2__.isLeftClick)(event)) return;
           if ((0,_zag_js_dom_query__WEBPACK_IMPORTED_MODULE_2__.isSafari)()) {
             event.currentTarget.focus();
           }
@@ -68867,11 +68581,15 @@ var machine = (0,_zag_js_core__WEBPACK_IMPORTED_MODULE_3__.createMachine)({
           element?.focus({ preventScroll: true });
         });
       },
-      invokeOnOpen({ prop }) {
-        prop("onOpenChange")?.({ open: true });
+      invokeOnOpen({ prop, flush }) {
+        flush(() => {
+          prop("onOpenChange")?.({ open: true });
+        });
       },
-      invokeOnClose({ prop }) {
-        prop("onOpenChange")?.({ open: false });
+      invokeOnClose({ prop, flush }) {
+        flush(() => {
+          prop("onOpenChange")?.({ open: false });
+        });
       },
       toggleVisibility({ event, send, prop }) {
         send({ type: prop("open") ? "CONTROLLED.OPEN" : "CONTROLLED.CLOSE", previousEvent: event });
@@ -69663,11 +69381,11 @@ var machine = (0,_zag_js_core__WEBPACK_IMPORTED_MODULE_1__.createMachine)({
     const min = props2.min ?? 0;
     const max = props2.max ?? 100;
     return {
+      orientation: "horizontal",
       ...props2,
       max,
       min,
-      defaultValue: props2.defaultValue ?? midValue(min, max),
-      orientation: "horizontal",
+      defaultValue: props2.defaultValue !== void 0 ? props2.defaultValue : midValue(min, max),
       formatOptions: {
         style: "percent",
         ...props2.formatOptions
@@ -70123,6 +69841,7 @@ function connect(service, normalize) {
         },
         onPointerDown(event) {
           if (itemState.disabled) return;
+          if (!(0,_zag_js_dom_query__WEBPACK_IMPORTED_MODULE_1__.isLeftClick)(event)) return;
           if (itemState.focused && event.pointerType === "mouse") {
             event.preventDefault();
           }
@@ -72203,7 +71922,7 @@ function connect(service, normalize) {
     selectedItems,
     hasSelectedItems: computed("hasSelectedItems"),
     value: context.get("value"),
-    valueAsString: context.get("valueAsString"),
+    valueAsString: computed("valueAsString"),
     collection: collection2,
     multiple: !!prop("multiple"),
     disabled: !!disabled,
@@ -72619,10 +72338,6 @@ var machine = (0,_zag_js_core__WEBPACK_IMPORTED_MODULE_5__.createMachine)({
         const value = prop("value") ?? prop("defaultValue") ?? [];
         const items = prop("collection").findMany(value);
         return { defaultValue: items };
-      }),
-      valueAsString: bindable(() => {
-        const value = prop("value") ?? prop("defaultValue") ?? [];
-        return { defaultValue: prop("collection").stringifyMany(value) };
       })
     };
   },
@@ -72635,7 +72350,8 @@ var machine = (0,_zag_js_core__WEBPACK_IMPORTED_MODULE_5__.createMachine)({
     hasSelectedItems: ({ context }) => context.get("value").length > 0,
     isTypingAhead: ({ refs }) => refs.get("typeahead").keysSoFar !== "",
     isDisabled: ({ prop, context }) => !!prop("disabled") || !!context.get("fieldsetDisabled"),
-    isInteractive: ({ prop }) => !(prop("disabled") || prop("readOnly"))
+    isInteractive: ({ prop }) => !(prop("disabled") || prop("readOnly")),
+    valueAsString: ({ context, prop }) => prop("collection").stringifyItems(context.get("selectedItems"))
   },
   initialState({ prop }) {
     const open = prop("open") || prop("defaultOpen");
@@ -73187,8 +72903,6 @@ var machine = (0,_zag_js_core__WEBPACK_IMPORTED_MODULE_5__.createMachine)({
         if (highlightedItem) context.set("highlightedItem", highlightedItem);
         const selectedItems = collection2.findMany(context.get("value"));
         context.set("selectedItems", selectedItems);
-        const valueAsString = collection2.stringifyItems(selectedItems);
-        context.set("valueAsString", valueAsString);
       },
       syncSelectedItems({ context, prop }) {
         const collection2 = prop("collection");
@@ -73199,7 +72913,6 @@ var machine = (0,_zag_js_core__WEBPACK_IMPORTED_MODULE_5__.createMachine)({
           return item || collection2.find(value2);
         });
         context.set("selectedItems", selectedItems);
-        context.set("valueAsString", collection2.stringifyItems(selectedItems));
       },
       syncHighlightedItem({ context, prop }) {
         const collection2 = prop("collection");
@@ -73679,6 +73392,7 @@ function connect(service, normalize2) {
         style: getThumbStyle(service, index),
         onPointerDown(event) {
           if (!interactive) return;
+          if (!(0,_zag_js_dom_query__WEBPACK_IMPORTED_MODULE_1__.isLeftClick)(event)) return;
           send({ type: "THUMB_POINTER_DOWN", index });
           event.stopPropagation();
         },
@@ -75450,6 +75164,7 @@ function connect(service, normalize) {
         onPointerDown(event) {
           if (event.defaultPrevented) return;
           if (disabled) return;
+          if (!(0,_zag_js_dom_query__WEBPACK_IMPORTED_MODULE_3__.isLeftClick)(event)) return;
           if (!prop("closeOnPointerDown")) return;
           if (id === store.id) {
             send({ type: "close", src: "trigger.pointerdown" });
@@ -75990,6 +75705,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   nextIndex: () => (/* binding */ nextIndex),
 /* harmony export */   noop: () => (/* binding */ noop),
 /* harmony export */   omit: () => (/* binding */ omit),
+/* harmony export */   partition: () => (/* binding */ partition),
 /* harmony export */   pick: () => (/* binding */ pick),
 /* harmony export */   prev: () => (/* binding */ prev),
 /* harmony export */   prevIndex: () => (/* binding */ prevIndex),
@@ -76033,10 +75749,7 @@ var diff = (a, b) => {
   const set = new Set(b);
   return a.filter((t) => !set.has(t));
 };
-var addOrRemove = (v, item) => {
-  if (has(v, item)) return remove(v, item);
-  return add(v, item);
-};
+var addOrRemove = (v, item) => has(v, item) ? remove(v, item) : add(v, item);
 function clear(v) {
   while (v.length > 0) v.pop();
   return v;
@@ -76061,14 +75774,13 @@ function prevIndex(v, idx, opts = {}) {
 function prev(v, index, opts = {}) {
   return v[prevIndex(v, index, opts)];
 }
-var chunk = (v, size) => {
-  const res = [];
+function chunk(v, size) {
   return v.reduce((rows, value, index) => {
     if (index % size === 0) rows.push([value]);
     else last(rows)?.push(value);
     return rows;
-  }, res);
-};
+  }, []);
+}
 function flatArray(arr) {
   return arr.reduce((flat, item) => {
     if (Array.isArray(item)) {
@@ -76076,6 +75788,16 @@ function flatArray(arr) {
     }
     return flat.concat(item);
   }, []);
+}
+function partition(arr, fn) {
+  return arr.reduce(
+    ([pass, fail], value) => {
+      if (fn(value)) pass.push(value);
+      else fail.push(value);
+      return [pass, fail];
+    },
+    [[], []]
+  );
 }
 
 // src/equal.ts
@@ -76378,12 +76100,12 @@ function setRafInterval(callback, interval) {
   let start = performance.now();
   let handle;
   function loop(now) {
-    handle = requestAnimationFrame(loop);
     const delta = now - start;
     if (delta >= interval) {
-      start = now - delta % interval;
+      start = interval > 0 ? now - delta % interval : now;
       callback({ startMs: start, deltaMs: delta });
     }
+    handle = requestAnimationFrame(loop);
   }
   handle = requestAnimationFrame(loop);
   return () => cancelAnimationFrame(handle);
@@ -76392,11 +76114,12 @@ function setRafTimeout(callback, delay) {
   const start = performance.now();
   let handle;
   function loop(now) {
-    handle = requestAnimationFrame(loop);
     const delta = now - start;
     if (delta >= delay) {
       callback();
+      return;
     }
+    handle = requestAnimationFrame(loop);
   }
   handle = requestAnimationFrame(loop);
   return () => cancelAnimationFrame(handle);
@@ -81268,6 +80991,255 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
 function r(e){var t,f,n="";if("string"==typeof e||"number"==typeof e)n+=e;else if("object"==typeof e)if(Array.isArray(e)){var o=e.length;for(t=0;t<o;t++)e[t]&&(f=r(e[t]))&&(n&&(n+=" "),n+=f)}else for(f in e)e[f]&&(n&&(n+=" "),n+=f);return n}function clsx(){for(var e,t,f=0,n="",o=arguments.length;f<o;f++)(e=arguments[f])&&(t=r(e))&&(n&&(n+=" "),n+=t);return n}/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (clsx);
+
+/***/ }),
+
+/***/ "./node_modules/cookie/dist/index.js":
+/*!*******************************************!*\
+  !*** ./node_modules/cookie/dist/index.js ***!
+  \*******************************************/
+/***/ ((__unused_webpack_module, exports) => {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", ({ value: true }));
+exports.parse = parse;
+exports.serialize = serialize;
+/**
+ * RegExp to match cookie-name in RFC 6265 sec 4.1.1
+ * This refers out to the obsoleted definition of token in RFC 2616 sec 2.2
+ * which has been replaced by the token definition in RFC 7230 appendix B.
+ *
+ * cookie-name       = token
+ * token             = 1*tchar
+ * tchar             = "!" / "#" / "$" / "%" / "&" / "'" /
+ *                     "*" / "+" / "-" / "." / "^" / "_" /
+ *                     "`" / "|" / "~" / DIGIT / ALPHA
+ *
+ * Note: Allowing more characters - https://github.com/jshttp/cookie/issues/191
+ * Allow same range as cookie value, except `=`, which delimits end of name.
+ */
+const cookieNameRegExp = /^[\u0021-\u003A\u003C\u003E-\u007E]+$/;
+/**
+ * RegExp to match cookie-value in RFC 6265 sec 4.1.1
+ *
+ * cookie-value      = *cookie-octet / ( DQUOTE *cookie-octet DQUOTE )
+ * cookie-octet      = %x21 / %x23-2B / %x2D-3A / %x3C-5B / %x5D-7E
+ *                     ; US-ASCII characters excluding CTLs,
+ *                     ; whitespace DQUOTE, comma, semicolon,
+ *                     ; and backslash
+ *
+ * Allowing more characters: https://github.com/jshttp/cookie/issues/191
+ * Comma, backslash, and DQUOTE are not part of the parsing algorithm.
+ */
+const cookieValueRegExp = /^[\u0021-\u003A\u003C-\u007E]*$/;
+/**
+ * RegExp to match domain-value in RFC 6265 sec 4.1.1
+ *
+ * domain-value      = <subdomain>
+ *                     ; defined in [RFC1034], Section 3.5, as
+ *                     ; enhanced by [RFC1123], Section 2.1
+ * <subdomain>       = <label> | <subdomain> "." <label>
+ * <label>           = <let-dig> [ [ <ldh-str> ] <let-dig> ]
+ *                     Labels must be 63 characters or less.
+ *                     'let-dig' not 'letter' in the first char, per RFC1123
+ * <ldh-str>         = <let-dig-hyp> | <let-dig-hyp> <ldh-str>
+ * <let-dig-hyp>     = <let-dig> | "-"
+ * <let-dig>         = <letter> | <digit>
+ * <letter>          = any one of the 52 alphabetic characters A through Z in
+ *                     upper case and a through z in lower case
+ * <digit>           = any one of the ten digits 0 through 9
+ *
+ * Keep support for leading dot: https://github.com/jshttp/cookie/issues/173
+ *
+ * > (Note that a leading %x2E ("."), if present, is ignored even though that
+ * character is not permitted, but a trailing %x2E ("."), if present, will
+ * cause the user agent to ignore the attribute.)
+ */
+const domainValueRegExp = /^([.]?[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?)([.][a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?)*$/i;
+/**
+ * RegExp to match path-value in RFC 6265 sec 4.1.1
+ *
+ * path-value        = <any CHAR except CTLs or ";">
+ * CHAR              = %x01-7F
+ *                     ; defined in RFC 5234 appendix B.1
+ */
+const pathValueRegExp = /^[\u0020-\u003A\u003D-\u007E]*$/;
+const __toString = Object.prototype.toString;
+const NullObject = /* @__PURE__ */ (() => {
+    const C = function () { };
+    C.prototype = Object.create(null);
+    return C;
+})();
+/**
+ * Parse a cookie header.
+ *
+ * Parse the given cookie header string into an object
+ * The object has the various cookies as keys(names) => values
+ */
+function parse(str, options) {
+    const obj = new NullObject();
+    const len = str.length;
+    // RFC 6265 sec 4.1.1, RFC 2616 2.2 defines a cookie name consists of one char minimum, plus '='.
+    if (len < 2)
+        return obj;
+    const dec = options?.decode || decode;
+    let index = 0;
+    do {
+        const eqIdx = str.indexOf("=", index);
+        if (eqIdx === -1)
+            break; // No more cookie pairs.
+        const colonIdx = str.indexOf(";", index);
+        const endIdx = colonIdx === -1 ? len : colonIdx;
+        if (eqIdx > endIdx) {
+            // backtrack on prior semicolon
+            index = str.lastIndexOf(";", eqIdx - 1) + 1;
+            continue;
+        }
+        const keyStartIdx = startIndex(str, index, eqIdx);
+        const keyEndIdx = endIndex(str, eqIdx, keyStartIdx);
+        const key = str.slice(keyStartIdx, keyEndIdx);
+        // only assign once
+        if (obj[key] === undefined) {
+            let valStartIdx = startIndex(str, eqIdx + 1, endIdx);
+            let valEndIdx = endIndex(str, endIdx, valStartIdx);
+            const value = dec(str.slice(valStartIdx, valEndIdx));
+            obj[key] = value;
+        }
+        index = endIdx + 1;
+    } while (index < len);
+    return obj;
+}
+function startIndex(str, index, max) {
+    do {
+        const code = str.charCodeAt(index);
+        if (code !== 0x20 /*   */ && code !== 0x09 /* \t */)
+            return index;
+    } while (++index < max);
+    return max;
+}
+function endIndex(str, index, min) {
+    while (index > min) {
+        const code = str.charCodeAt(--index);
+        if (code !== 0x20 /*   */ && code !== 0x09 /* \t */)
+            return index + 1;
+    }
+    return min;
+}
+/**
+ * Serialize data into a cookie header.
+ *
+ * Serialize a name value pair into a cookie string suitable for
+ * http headers. An optional options object specifies cookie parameters.
+ *
+ * serialize('foo', 'bar', { httpOnly: true })
+ *   => "foo=bar; httpOnly"
+ */
+function serialize(name, val, options) {
+    const enc = options?.encode || encodeURIComponent;
+    if (!cookieNameRegExp.test(name)) {
+        throw new TypeError(`argument name is invalid: ${name}`);
+    }
+    const value = enc(val);
+    if (!cookieValueRegExp.test(value)) {
+        throw new TypeError(`argument val is invalid: ${val}`);
+    }
+    let str = name + "=" + value;
+    if (!options)
+        return str;
+    if (options.maxAge !== undefined) {
+        if (!Number.isInteger(options.maxAge)) {
+            throw new TypeError(`option maxAge is invalid: ${options.maxAge}`);
+        }
+        str += "; Max-Age=" + options.maxAge;
+    }
+    if (options.domain) {
+        if (!domainValueRegExp.test(options.domain)) {
+            throw new TypeError(`option domain is invalid: ${options.domain}`);
+        }
+        str += "; Domain=" + options.domain;
+    }
+    if (options.path) {
+        if (!pathValueRegExp.test(options.path)) {
+            throw new TypeError(`option path is invalid: ${options.path}`);
+        }
+        str += "; Path=" + options.path;
+    }
+    if (options.expires) {
+        if (!isDate(options.expires) ||
+            !Number.isFinite(options.expires.valueOf())) {
+            throw new TypeError(`option expires is invalid: ${options.expires}`);
+        }
+        str += "; Expires=" + options.expires.toUTCString();
+    }
+    if (options.httpOnly) {
+        str += "; HttpOnly";
+    }
+    if (options.secure) {
+        str += "; Secure";
+    }
+    if (options.partitioned) {
+        str += "; Partitioned";
+    }
+    if (options.priority) {
+        const priority = typeof options.priority === "string"
+            ? options.priority.toLowerCase()
+            : undefined;
+        switch (priority) {
+            case "low":
+                str += "; Priority=Low";
+                break;
+            case "medium":
+                str += "; Priority=Medium";
+                break;
+            case "high":
+                str += "; Priority=High";
+                break;
+            default:
+                throw new TypeError(`option priority is invalid: ${options.priority}`);
+        }
+    }
+    if (options.sameSite) {
+        const sameSite = typeof options.sameSite === "string"
+            ? options.sameSite.toLowerCase()
+            : options.sameSite;
+        switch (sameSite) {
+            case true:
+            case "strict":
+                str += "; SameSite=Strict";
+                break;
+            case "lax":
+                str += "; SameSite=Lax";
+                break;
+            case "none":
+                str += "; SameSite=None";
+                break;
+            default:
+                throw new TypeError(`option sameSite is invalid: ${options.sameSite}`);
+        }
+    }
+    return str;
+}
+/**
+ * URL-decode string value. Optimized to skip native call when no %.
+ */
+function decode(str) {
+    if (str.indexOf("%") === -1)
+        return str;
+    try {
+        return decodeURIComponent(str);
+    }
+    catch (e) {
+        return str;
+    }
+}
+/**
+ * Determine if value is a Date.
+ */
+function isDate(val) {
+    return __toString.call(val) === "[object Date]";
+}
+//# sourceMappingURL=index.js.map
 
 /***/ }),
 
@@ -94203,7 +94175,7 @@ var deepmerge_1 = deepmerge;
 "use strict";
 
 
-var reactIs = __webpack_require__(/*! react-is */ "./node_modules/hoist-non-react-statics/node_modules/react-is/index.js");
+var reactIs = __webpack_require__(/*! react-is */ "./node_modules/react-is/index.js");
 
 /**
  * Copyright 2015, Yahoo! Inc.
@@ -94304,215 +94276,6 @@ function hoistNonReactStatics(targetComponent, sourceComponent, blacklist) {
 }
 
 module.exports = hoistNonReactStatics;
-
-
-/***/ }),
-
-/***/ "./node_modules/hoist-non-react-statics/node_modules/react-is/cjs/react-is.development.js":
-/*!************************************************************************************************!*\
-  !*** ./node_modules/hoist-non-react-statics/node_modules/react-is/cjs/react-is.development.js ***!
-  \************************************************************************************************/
-/***/ ((__unused_webpack_module, exports) => {
-
-"use strict";
-/** @license React v16.13.1
- * react-is.development.js
- *
- * Copyright (c) Facebook, Inc. and its affiliates.
- *
- * This source code is licensed under the MIT license found in the
- * LICENSE file in the root directory of this source tree.
- */
-
-
-
-
-
-if (true) {
-  (function() {
-'use strict';
-
-// The Symbol used to tag the ReactElement-like types. If there is no native Symbol
-// nor polyfill, then a plain number is used for performance.
-var hasSymbol = typeof Symbol === 'function' && Symbol.for;
-var REACT_ELEMENT_TYPE = hasSymbol ? Symbol.for('react.element') : 0xeac7;
-var REACT_PORTAL_TYPE = hasSymbol ? Symbol.for('react.portal') : 0xeaca;
-var REACT_FRAGMENT_TYPE = hasSymbol ? Symbol.for('react.fragment') : 0xeacb;
-var REACT_STRICT_MODE_TYPE = hasSymbol ? Symbol.for('react.strict_mode') : 0xeacc;
-var REACT_PROFILER_TYPE = hasSymbol ? Symbol.for('react.profiler') : 0xead2;
-var REACT_PROVIDER_TYPE = hasSymbol ? Symbol.for('react.provider') : 0xeacd;
-var REACT_CONTEXT_TYPE = hasSymbol ? Symbol.for('react.context') : 0xeace; // TODO: We don't use AsyncMode or ConcurrentMode anymore. They were temporary
-// (unstable) APIs that have been removed. Can we remove the symbols?
-
-var REACT_ASYNC_MODE_TYPE = hasSymbol ? Symbol.for('react.async_mode') : 0xeacf;
-var REACT_CONCURRENT_MODE_TYPE = hasSymbol ? Symbol.for('react.concurrent_mode') : 0xeacf;
-var REACT_FORWARD_REF_TYPE = hasSymbol ? Symbol.for('react.forward_ref') : 0xead0;
-var REACT_SUSPENSE_TYPE = hasSymbol ? Symbol.for('react.suspense') : 0xead1;
-var REACT_SUSPENSE_LIST_TYPE = hasSymbol ? Symbol.for('react.suspense_list') : 0xead8;
-var REACT_MEMO_TYPE = hasSymbol ? Symbol.for('react.memo') : 0xead3;
-var REACT_LAZY_TYPE = hasSymbol ? Symbol.for('react.lazy') : 0xead4;
-var REACT_BLOCK_TYPE = hasSymbol ? Symbol.for('react.block') : 0xead9;
-var REACT_FUNDAMENTAL_TYPE = hasSymbol ? Symbol.for('react.fundamental') : 0xead5;
-var REACT_RESPONDER_TYPE = hasSymbol ? Symbol.for('react.responder') : 0xead6;
-var REACT_SCOPE_TYPE = hasSymbol ? Symbol.for('react.scope') : 0xead7;
-
-function isValidElementType(type) {
-  return typeof type === 'string' || typeof type === 'function' || // Note: its typeof might be other than 'symbol' or 'number' if it's a polyfill.
-  type === REACT_FRAGMENT_TYPE || type === REACT_CONCURRENT_MODE_TYPE || type === REACT_PROFILER_TYPE || type === REACT_STRICT_MODE_TYPE || type === REACT_SUSPENSE_TYPE || type === REACT_SUSPENSE_LIST_TYPE || typeof type === 'object' && type !== null && (type.$$typeof === REACT_LAZY_TYPE || type.$$typeof === REACT_MEMO_TYPE || type.$$typeof === REACT_PROVIDER_TYPE || type.$$typeof === REACT_CONTEXT_TYPE || type.$$typeof === REACT_FORWARD_REF_TYPE || type.$$typeof === REACT_FUNDAMENTAL_TYPE || type.$$typeof === REACT_RESPONDER_TYPE || type.$$typeof === REACT_SCOPE_TYPE || type.$$typeof === REACT_BLOCK_TYPE);
-}
-
-function typeOf(object) {
-  if (typeof object === 'object' && object !== null) {
-    var $$typeof = object.$$typeof;
-
-    switch ($$typeof) {
-      case REACT_ELEMENT_TYPE:
-        var type = object.type;
-
-        switch (type) {
-          case REACT_ASYNC_MODE_TYPE:
-          case REACT_CONCURRENT_MODE_TYPE:
-          case REACT_FRAGMENT_TYPE:
-          case REACT_PROFILER_TYPE:
-          case REACT_STRICT_MODE_TYPE:
-          case REACT_SUSPENSE_TYPE:
-            return type;
-
-          default:
-            var $$typeofType = type && type.$$typeof;
-
-            switch ($$typeofType) {
-              case REACT_CONTEXT_TYPE:
-              case REACT_FORWARD_REF_TYPE:
-              case REACT_LAZY_TYPE:
-              case REACT_MEMO_TYPE:
-              case REACT_PROVIDER_TYPE:
-                return $$typeofType;
-
-              default:
-                return $$typeof;
-            }
-
-        }
-
-      case REACT_PORTAL_TYPE:
-        return $$typeof;
-    }
-  }
-
-  return undefined;
-} // AsyncMode is deprecated along with isAsyncMode
-
-var AsyncMode = REACT_ASYNC_MODE_TYPE;
-var ConcurrentMode = REACT_CONCURRENT_MODE_TYPE;
-var ContextConsumer = REACT_CONTEXT_TYPE;
-var ContextProvider = REACT_PROVIDER_TYPE;
-var Element = REACT_ELEMENT_TYPE;
-var ForwardRef = REACT_FORWARD_REF_TYPE;
-var Fragment = REACT_FRAGMENT_TYPE;
-var Lazy = REACT_LAZY_TYPE;
-var Memo = REACT_MEMO_TYPE;
-var Portal = REACT_PORTAL_TYPE;
-var Profiler = REACT_PROFILER_TYPE;
-var StrictMode = REACT_STRICT_MODE_TYPE;
-var Suspense = REACT_SUSPENSE_TYPE;
-var hasWarnedAboutDeprecatedIsAsyncMode = false; // AsyncMode should be deprecated
-
-function isAsyncMode(object) {
-  {
-    if (!hasWarnedAboutDeprecatedIsAsyncMode) {
-      hasWarnedAboutDeprecatedIsAsyncMode = true; // Using console['warn'] to evade Babel and ESLint
-
-      console['warn']('The ReactIs.isAsyncMode() alias has been deprecated, ' + 'and will be removed in React 17+. Update your code to use ' + 'ReactIs.isConcurrentMode() instead. It has the exact same API.');
-    }
-  }
-
-  return isConcurrentMode(object) || typeOf(object) === REACT_ASYNC_MODE_TYPE;
-}
-function isConcurrentMode(object) {
-  return typeOf(object) === REACT_CONCURRENT_MODE_TYPE;
-}
-function isContextConsumer(object) {
-  return typeOf(object) === REACT_CONTEXT_TYPE;
-}
-function isContextProvider(object) {
-  return typeOf(object) === REACT_PROVIDER_TYPE;
-}
-function isElement(object) {
-  return typeof object === 'object' && object !== null && object.$$typeof === REACT_ELEMENT_TYPE;
-}
-function isForwardRef(object) {
-  return typeOf(object) === REACT_FORWARD_REF_TYPE;
-}
-function isFragment(object) {
-  return typeOf(object) === REACT_FRAGMENT_TYPE;
-}
-function isLazy(object) {
-  return typeOf(object) === REACT_LAZY_TYPE;
-}
-function isMemo(object) {
-  return typeOf(object) === REACT_MEMO_TYPE;
-}
-function isPortal(object) {
-  return typeOf(object) === REACT_PORTAL_TYPE;
-}
-function isProfiler(object) {
-  return typeOf(object) === REACT_PROFILER_TYPE;
-}
-function isStrictMode(object) {
-  return typeOf(object) === REACT_STRICT_MODE_TYPE;
-}
-function isSuspense(object) {
-  return typeOf(object) === REACT_SUSPENSE_TYPE;
-}
-
-exports.AsyncMode = AsyncMode;
-exports.ConcurrentMode = ConcurrentMode;
-exports.ContextConsumer = ContextConsumer;
-exports.ContextProvider = ContextProvider;
-exports.Element = Element;
-exports.ForwardRef = ForwardRef;
-exports.Fragment = Fragment;
-exports.Lazy = Lazy;
-exports.Memo = Memo;
-exports.Portal = Portal;
-exports.Profiler = Profiler;
-exports.StrictMode = StrictMode;
-exports.Suspense = Suspense;
-exports.isAsyncMode = isAsyncMode;
-exports.isConcurrentMode = isConcurrentMode;
-exports.isContextConsumer = isContextConsumer;
-exports.isContextProvider = isContextProvider;
-exports.isElement = isElement;
-exports.isForwardRef = isForwardRef;
-exports.isFragment = isFragment;
-exports.isLazy = isLazy;
-exports.isMemo = isMemo;
-exports.isPortal = isPortal;
-exports.isProfiler = isProfiler;
-exports.isStrictMode = isStrictMode;
-exports.isSuspense = isSuspense;
-exports.isValidElementType = isValidElementType;
-exports.typeOf = typeOf;
-  })();
-}
-
-
-/***/ }),
-
-/***/ "./node_modules/hoist-non-react-statics/node_modules/react-is/index.js":
-/*!*****************************************************************************!*\
-  !*** ./node_modules/hoist-non-react-statics/node_modules/react-is/index.js ***!
-  \*****************************************************************************/
-/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
-
-"use strict";
-
-
-if (false) // removed by dead control flow
-{} else {
-  module.exports = __webpack_require__(/*! ./cjs/react-is.development.js */ "./node_modules/hoist-non-react-statics/node_modules/react-is/cjs/react-is.development.js");
-}
 
 
 /***/ }),
@@ -105828,6 +105591,215 @@ module.exports = function exportedEqual(a, b) {
 
 /***/ }),
 
+/***/ "./node_modules/react-is/cjs/react-is.development.js":
+/*!***********************************************************!*\
+  !*** ./node_modules/react-is/cjs/react-is.development.js ***!
+  \***********************************************************/
+/***/ ((__unused_webpack_module, exports) => {
+
+"use strict";
+/** @license React v16.13.1
+ * react-is.development.js
+ *
+ * Copyright (c) Facebook, Inc. and its affiliates.
+ *
+ * This source code is licensed under the MIT license found in the
+ * LICENSE file in the root directory of this source tree.
+ */
+
+
+
+
+
+if (true) {
+  (function() {
+'use strict';
+
+// The Symbol used to tag the ReactElement-like types. If there is no native Symbol
+// nor polyfill, then a plain number is used for performance.
+var hasSymbol = typeof Symbol === 'function' && Symbol.for;
+var REACT_ELEMENT_TYPE = hasSymbol ? Symbol.for('react.element') : 0xeac7;
+var REACT_PORTAL_TYPE = hasSymbol ? Symbol.for('react.portal') : 0xeaca;
+var REACT_FRAGMENT_TYPE = hasSymbol ? Symbol.for('react.fragment') : 0xeacb;
+var REACT_STRICT_MODE_TYPE = hasSymbol ? Symbol.for('react.strict_mode') : 0xeacc;
+var REACT_PROFILER_TYPE = hasSymbol ? Symbol.for('react.profiler') : 0xead2;
+var REACT_PROVIDER_TYPE = hasSymbol ? Symbol.for('react.provider') : 0xeacd;
+var REACT_CONTEXT_TYPE = hasSymbol ? Symbol.for('react.context') : 0xeace; // TODO: We don't use AsyncMode or ConcurrentMode anymore. They were temporary
+// (unstable) APIs that have been removed. Can we remove the symbols?
+
+var REACT_ASYNC_MODE_TYPE = hasSymbol ? Symbol.for('react.async_mode') : 0xeacf;
+var REACT_CONCURRENT_MODE_TYPE = hasSymbol ? Symbol.for('react.concurrent_mode') : 0xeacf;
+var REACT_FORWARD_REF_TYPE = hasSymbol ? Symbol.for('react.forward_ref') : 0xead0;
+var REACT_SUSPENSE_TYPE = hasSymbol ? Symbol.for('react.suspense') : 0xead1;
+var REACT_SUSPENSE_LIST_TYPE = hasSymbol ? Symbol.for('react.suspense_list') : 0xead8;
+var REACT_MEMO_TYPE = hasSymbol ? Symbol.for('react.memo') : 0xead3;
+var REACT_LAZY_TYPE = hasSymbol ? Symbol.for('react.lazy') : 0xead4;
+var REACT_BLOCK_TYPE = hasSymbol ? Symbol.for('react.block') : 0xead9;
+var REACT_FUNDAMENTAL_TYPE = hasSymbol ? Symbol.for('react.fundamental') : 0xead5;
+var REACT_RESPONDER_TYPE = hasSymbol ? Symbol.for('react.responder') : 0xead6;
+var REACT_SCOPE_TYPE = hasSymbol ? Symbol.for('react.scope') : 0xead7;
+
+function isValidElementType(type) {
+  return typeof type === 'string' || typeof type === 'function' || // Note: its typeof might be other than 'symbol' or 'number' if it's a polyfill.
+  type === REACT_FRAGMENT_TYPE || type === REACT_CONCURRENT_MODE_TYPE || type === REACT_PROFILER_TYPE || type === REACT_STRICT_MODE_TYPE || type === REACT_SUSPENSE_TYPE || type === REACT_SUSPENSE_LIST_TYPE || typeof type === 'object' && type !== null && (type.$$typeof === REACT_LAZY_TYPE || type.$$typeof === REACT_MEMO_TYPE || type.$$typeof === REACT_PROVIDER_TYPE || type.$$typeof === REACT_CONTEXT_TYPE || type.$$typeof === REACT_FORWARD_REF_TYPE || type.$$typeof === REACT_FUNDAMENTAL_TYPE || type.$$typeof === REACT_RESPONDER_TYPE || type.$$typeof === REACT_SCOPE_TYPE || type.$$typeof === REACT_BLOCK_TYPE);
+}
+
+function typeOf(object) {
+  if (typeof object === 'object' && object !== null) {
+    var $$typeof = object.$$typeof;
+
+    switch ($$typeof) {
+      case REACT_ELEMENT_TYPE:
+        var type = object.type;
+
+        switch (type) {
+          case REACT_ASYNC_MODE_TYPE:
+          case REACT_CONCURRENT_MODE_TYPE:
+          case REACT_FRAGMENT_TYPE:
+          case REACT_PROFILER_TYPE:
+          case REACT_STRICT_MODE_TYPE:
+          case REACT_SUSPENSE_TYPE:
+            return type;
+
+          default:
+            var $$typeofType = type && type.$$typeof;
+
+            switch ($$typeofType) {
+              case REACT_CONTEXT_TYPE:
+              case REACT_FORWARD_REF_TYPE:
+              case REACT_LAZY_TYPE:
+              case REACT_MEMO_TYPE:
+              case REACT_PROVIDER_TYPE:
+                return $$typeofType;
+
+              default:
+                return $$typeof;
+            }
+
+        }
+
+      case REACT_PORTAL_TYPE:
+        return $$typeof;
+    }
+  }
+
+  return undefined;
+} // AsyncMode is deprecated along with isAsyncMode
+
+var AsyncMode = REACT_ASYNC_MODE_TYPE;
+var ConcurrentMode = REACT_CONCURRENT_MODE_TYPE;
+var ContextConsumer = REACT_CONTEXT_TYPE;
+var ContextProvider = REACT_PROVIDER_TYPE;
+var Element = REACT_ELEMENT_TYPE;
+var ForwardRef = REACT_FORWARD_REF_TYPE;
+var Fragment = REACT_FRAGMENT_TYPE;
+var Lazy = REACT_LAZY_TYPE;
+var Memo = REACT_MEMO_TYPE;
+var Portal = REACT_PORTAL_TYPE;
+var Profiler = REACT_PROFILER_TYPE;
+var StrictMode = REACT_STRICT_MODE_TYPE;
+var Suspense = REACT_SUSPENSE_TYPE;
+var hasWarnedAboutDeprecatedIsAsyncMode = false; // AsyncMode should be deprecated
+
+function isAsyncMode(object) {
+  {
+    if (!hasWarnedAboutDeprecatedIsAsyncMode) {
+      hasWarnedAboutDeprecatedIsAsyncMode = true; // Using console['warn'] to evade Babel and ESLint
+
+      console['warn']('The ReactIs.isAsyncMode() alias has been deprecated, ' + 'and will be removed in React 17+. Update your code to use ' + 'ReactIs.isConcurrentMode() instead. It has the exact same API.');
+    }
+  }
+
+  return isConcurrentMode(object) || typeOf(object) === REACT_ASYNC_MODE_TYPE;
+}
+function isConcurrentMode(object) {
+  return typeOf(object) === REACT_CONCURRENT_MODE_TYPE;
+}
+function isContextConsumer(object) {
+  return typeOf(object) === REACT_CONTEXT_TYPE;
+}
+function isContextProvider(object) {
+  return typeOf(object) === REACT_PROVIDER_TYPE;
+}
+function isElement(object) {
+  return typeof object === 'object' && object !== null && object.$$typeof === REACT_ELEMENT_TYPE;
+}
+function isForwardRef(object) {
+  return typeOf(object) === REACT_FORWARD_REF_TYPE;
+}
+function isFragment(object) {
+  return typeOf(object) === REACT_FRAGMENT_TYPE;
+}
+function isLazy(object) {
+  return typeOf(object) === REACT_LAZY_TYPE;
+}
+function isMemo(object) {
+  return typeOf(object) === REACT_MEMO_TYPE;
+}
+function isPortal(object) {
+  return typeOf(object) === REACT_PORTAL_TYPE;
+}
+function isProfiler(object) {
+  return typeOf(object) === REACT_PROFILER_TYPE;
+}
+function isStrictMode(object) {
+  return typeOf(object) === REACT_STRICT_MODE_TYPE;
+}
+function isSuspense(object) {
+  return typeOf(object) === REACT_SUSPENSE_TYPE;
+}
+
+exports.AsyncMode = AsyncMode;
+exports.ConcurrentMode = ConcurrentMode;
+exports.ContextConsumer = ContextConsumer;
+exports.ContextProvider = ContextProvider;
+exports.Element = Element;
+exports.ForwardRef = ForwardRef;
+exports.Fragment = Fragment;
+exports.Lazy = Lazy;
+exports.Memo = Memo;
+exports.Portal = Portal;
+exports.Profiler = Profiler;
+exports.StrictMode = StrictMode;
+exports.Suspense = Suspense;
+exports.isAsyncMode = isAsyncMode;
+exports.isConcurrentMode = isConcurrentMode;
+exports.isContextConsumer = isContextConsumer;
+exports.isContextProvider = isContextProvider;
+exports.isElement = isElement;
+exports.isForwardRef = isForwardRef;
+exports.isFragment = isFragment;
+exports.isLazy = isLazy;
+exports.isMemo = isMemo;
+exports.isPortal = isPortal;
+exports.isProfiler = isProfiler;
+exports.isStrictMode = isStrictMode;
+exports.isSuspense = isSuspense;
+exports.isValidElementType = isValidElementType;
+exports.typeOf = typeOf;
+  })();
+}
+
+
+/***/ }),
+
+/***/ "./node_modules/react-is/index.js":
+/*!****************************************!*\
+  !*** ./node_modules/react-is/index.js ***!
+  \****************************************/
+/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
+
+"use strict";
+
+
+if (false) // removed by dead control flow
+{} else {
+  module.exports = __webpack_require__(/*! ./cjs/react-is.development.js */ "./node_modules/react-is/cjs/react-is.development.js");
+}
+
+
+/***/ }),
+
 /***/ "./node_modules/react-redux/dist/react-redux.mjs":
 /*!*******************************************************!*\
   !*** ./node_modules/react-redux/dist/react-redux.mjs ***!
@@ -106910,9 +106882,9 @@ var batch = defaultNoopBatch;
 
 /***/ }),
 
-/***/ "./node_modules/react-router/dist/development/chunk-DQRVZFIR.mjs":
+/***/ "./node_modules/react-router/dist/development/chunk-QMGIS6GS.mjs":
 /*!***********************************************************************!*\
-  !*** ./node_modules/react-router/dist/development/chunk-DQRVZFIR.mjs ***!
+  !*** ./node_modules/react-router/dist/development/chunk-QMGIS6GS.mjs ***!
   \***********************************************************************/
 /***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
 
@@ -107034,13 +107006,16 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   useScrollRestoration: () => (/* binding */ useScrollRestoration),
 /* harmony export */   useSearchParams: () => (/* binding */ useSearchParams),
 /* harmony export */   useSubmit: () => (/* binding */ useSubmit),
-/* harmony export */   useViewTransitionState: () => (/* binding */ useViewTransitionState)
+/* harmony export */   useViewTransitionState: () => (/* binding */ useViewTransitionState),
+/* harmony export */   withComponentProps: () => (/* binding */ withComponentProps),
+/* harmony export */   withErrorBoundaryProps: () => (/* binding */ withErrorBoundaryProps),
+/* harmony export */   withHydrateFallbackProps: () => (/* binding */ withHydrateFallbackProps)
 /* harmony export */ });
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
-/* harmony import */ var cookie__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! cookie */ "./node_modules/react-router/node_modules/cookie/dist/index.js");
+/* harmony import */ var cookie__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! cookie */ "./node_modules/cookie/dist/index.js");
 /* harmony import */ var set_cookie_parser__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! set-cookie-parser */ "./node_modules/set-cookie-parser/lib/set-cookie.js");
 /**
- * react-router v7.6.1
+ * react-router v7.6.3
  *
  * Copyright (c) Remix Software Inc.
  *
@@ -112961,6 +112936,38 @@ var createRoutesFromElements = createRoutesFromChildren;
 function renderMatches(matches) {
   return _renderMatches(matches);
 }
+function withComponentProps(Component4) {
+  return function WithComponentProps() {
+    const props = {
+      params: useParams(),
+      loaderData: useLoaderData(),
+      actionData: useActionData(),
+      matches: useMatches()
+    };
+    return react__WEBPACK_IMPORTED_MODULE_0__.createElement(Component4, props);
+  };
+}
+function withHydrateFallbackProps(HydrateFallback) {
+  return function WithHydrateFallbackProps() {
+    const props = {
+      params: useParams(),
+      loaderData: useLoaderData(),
+      actionData: useActionData()
+    };
+    return react__WEBPACK_IMPORTED_MODULE_0__.createElement(HydrateFallback, props);
+  };
+}
+function withErrorBoundaryProps(ErrorBoundary) {
+  return function WithErrorBoundaryProps() {
+    const props = {
+      params: useParams(),
+      loaderData: useLoaderData(),
+      actionData: useActionData(),
+      error: useRouteError()
+    };
+    return react__WEBPACK_IMPORTED_MODULE_0__.createElement(ErrorBoundary, props);
+  };
+}
 
 // lib/dom/lib.tsx
 
@@ -115725,7 +115732,7 @@ function mergeRefs(...refs) {
 var isBrowser = typeof window !== "undefined" && typeof window.document !== "undefined" && typeof window.document.createElement !== "undefined";
 try {
   if (isBrowser) {
-    window.__reactRouterVersion = "7.6.1";
+    window.__reactRouterVersion = "7.6.3";
   }
 } catch (e) {
 }
@@ -116919,37 +116926,6 @@ function createRoutesStub(routes, unstable_getContext) {
     return /* @__PURE__ */ react__WEBPACK_IMPORTED_MODULE_0__.createElement(FrameworkContext.Provider, { value: remixContextRef.current }, /* @__PURE__ */ react__WEBPACK_IMPORTED_MODULE_0__.createElement(RouterProvider, { router: routerRef.current }));
   };
 }
-function withComponentProps(Component4) {
-  return function Wrapped() {
-    return react__WEBPACK_IMPORTED_MODULE_0__.createElement(Component4, {
-      params: useParams(),
-      loaderData: useLoaderData(),
-      actionData: useActionData(),
-      matches: useMatches()
-    });
-  };
-}
-function withHydrateFallbackProps(HydrateFallback) {
-  return function Wrapped() {
-    const props = {
-      params: useParams(),
-      loaderData: useLoaderData(),
-      actionData: useActionData()
-    };
-    return react__WEBPACK_IMPORTED_MODULE_0__.createElement(HydrateFallback, props);
-  };
-}
-function withErrorBoundaryProps(ErrorBoundary) {
-  return function Wrapped() {
-    const props = {
-      params: useParams(),
-      loaderData: useLoaderData(),
-      actionData: useActionData(),
-      error: useRouteError()
-    };
-    return react__WEBPACK_IMPORTED_MODULE_0__.createElement(ErrorBoundary, props);
-  };
-}
 function processRoutes(routes, manifest, routeModules, parentId) {
   return routes.map((route) => {
     if (!route.id) {
@@ -117468,6 +117444,13 @@ function createServerHandoffString(serverHandoff) {
 // lib/server-runtime/headers.ts
 
 function getDocumentHeaders(build, context) {
+  return getDocumentHeadersImpl(context, (m) => {
+    let route = build.routes[m.route.id];
+    invariant3(route, `Route with id "${m.route.id}" not found in build`);
+    return route.module.headers;
+  });
+}
+function getDocumentHeadersImpl(context, getRouteHeadersFn) {
   let boundaryIdx = context.errors ? context.matches.findIndex((m) => context.errors[m.route.id]) : -1;
   let matches = boundaryIdx >= 0 ? context.matches.slice(0, boundaryIdx + 1) : context.matches;
   let errorHeaders;
@@ -117485,14 +117468,12 @@ function getDocumentHeaders(build, context) {
   }
   return matches.reduce((parentHeaders, match, idx) => {
     let { id } = match.route;
-    let route = build.routes[id];
-    invariant3(route, `Route with id "${id}" not found in build`);
-    let routeModule = route.module;
     let loaderHeaders = context.loaderHeaders[id] || new Headers();
     let actionHeaders = context.actionHeaders[id] || new Headers();
     let includeErrorHeaders = errorHeaders != null && idx === matches.length - 1;
     let includeErrorCookies = includeErrorHeaders && errorHeaders !== loaderHeaders && errorHeaders !== actionHeaders;
-    if (routeModule.headers == null) {
+    let headersFn = getRouteHeadersFn(match);
+    if (headersFn == null) {
       let headers2 = new Headers(parentHeaders);
       if (includeErrorCookies) {
         prependCookies(errorHeaders, headers2);
@@ -117502,12 +117483,12 @@ function getDocumentHeaders(build, context) {
       return headers2;
     }
     let headers = new Headers(
-      routeModule.headers ? typeof routeModule.headers === "function" ? routeModule.headers({
+      typeof headersFn === "function" ? headersFn({
         loaderHeaders,
         parentHeaders,
         actionHeaders,
         errorHeaders: includeErrorHeaders ? errorHeaders : void 0
-      }) : routeModule.headers : void 0
+      }) : headersFn
     );
     if (includeErrorCookies) {
       prependCookies(errorHeaders, headers);
@@ -118502,11 +118483,11 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   HydratedRouter: () => (/* binding */ HydratedRouter),
 /* harmony export */   RouterProvider: () => (/* binding */ RouterProvider2)
 /* harmony export */ });
-/* harmony import */ var _chunk_DQRVZFIR_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./chunk-DQRVZFIR.mjs */ "./node_modules/react-router/dist/development/chunk-DQRVZFIR.mjs");
+/* harmony import */ var _chunk_QMGIS6GS_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./chunk-QMGIS6GS.mjs */ "./node_modules/react-router/dist/development/chunk-QMGIS6GS.mjs");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react_dom__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react-dom */ "react-dom");
 /**
- * react-router v7.6.1
+ * react-router v7.6.3
  *
  * Copyright (c) Remix Software Inc.
  *
@@ -118521,7 +118502,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
 function RouterProvider2(props) {
-  return /* @__PURE__ */ react__WEBPACK_IMPORTED_MODULE_0__.createElement(_chunk_DQRVZFIR_mjs__WEBPACK_IMPORTED_MODULE_2__.RouterProvider, { flushSync: react_dom__WEBPACK_IMPORTED_MODULE_1__.flushSync, ...props });
+  return /* @__PURE__ */ react__WEBPACK_IMPORTED_MODULE_0__.createElement(_chunk_QMGIS6GS_mjs__WEBPACK_IMPORTED_MODULE_2__.RouterProvider, { flushSync: react_dom__WEBPACK_IMPORTED_MODULE_1__.flushSync, ...props });
 }
 
 // lib/dom-export/hydrated-router.tsx
@@ -118564,9 +118545,9 @@ function createHydratedRouter({
   let localSsrInfo = ssrInfo;
   if (!ssrInfo.stateDecodingPromise) {
     let stream = ssrInfo.context.stream;
-    (0,_chunk_DQRVZFIR_mjs__WEBPACK_IMPORTED_MODULE_2__.invariant)(stream, "No stream found for single fetch decoding");
+    (0,_chunk_QMGIS6GS_mjs__WEBPACK_IMPORTED_MODULE_2__.invariant)(stream, "No stream found for single fetch decoding");
     ssrInfo.context.stream = void 0;
-    ssrInfo.stateDecodingPromise = (0,_chunk_DQRVZFIR_mjs__WEBPACK_IMPORTED_MODULE_2__.decodeViaTurboStream)(stream, window).then((value) => {
+    ssrInfo.stateDecodingPromise = (0,_chunk_QMGIS6GS_mjs__WEBPACK_IMPORTED_MODULE_2__.decodeViaTurboStream)(stream, window).then((value) => {
       ssrInfo.context.state = value.value;
       localSsrInfo.stateDecodingPromise.value = true;
     }).catch((e) => {
@@ -118579,7 +118560,7 @@ function createHydratedRouter({
   if (!ssrInfo.stateDecodingPromise.value) {
     throw ssrInfo.stateDecodingPromise;
   }
-  let routes = (0,_chunk_DQRVZFIR_mjs__WEBPACK_IMPORTED_MODULE_2__.createClientRoutes)(
+  let routes = (0,_chunk_QMGIS6GS_mjs__WEBPACK_IMPORTED_MODULE_2__.createClientRoutes)(
     ssrInfo.manifest.routes,
     ssrInfo.routeModules,
     ssrInfo.context.state,
@@ -118597,7 +118578,7 @@ function createHydratedRouter({
       };
     }
   } else {
-    hydrationData = (0,_chunk_DQRVZFIR_mjs__WEBPACK_IMPORTED_MODULE_2__.getHydrationData)(
+    hydrationData = (0,_chunk_QMGIS6GS_mjs__WEBPACK_IMPORTED_MODULE_2__.getHydrationData)(
       ssrInfo.context.state,
       routes,
       (routeId) => ({
@@ -118610,28 +118591,28 @@ function createHydratedRouter({
       ssrInfo.context.isSpaMode
     );
     if (hydrationData && hydrationData.errors) {
-      hydrationData.errors = (0,_chunk_DQRVZFIR_mjs__WEBPACK_IMPORTED_MODULE_2__.deserializeErrors)(hydrationData.errors);
+      hydrationData.errors = (0,_chunk_QMGIS6GS_mjs__WEBPACK_IMPORTED_MODULE_2__.deserializeErrors)(hydrationData.errors);
     }
   }
-  let router2 = (0,_chunk_DQRVZFIR_mjs__WEBPACK_IMPORTED_MODULE_2__.createRouter)({
+  let router2 = (0,_chunk_QMGIS6GS_mjs__WEBPACK_IMPORTED_MODULE_2__.createRouter)({
     routes,
-    history: (0,_chunk_DQRVZFIR_mjs__WEBPACK_IMPORTED_MODULE_2__.createBrowserHistory)(),
+    history: (0,_chunk_QMGIS6GS_mjs__WEBPACK_IMPORTED_MODULE_2__.createBrowserHistory)(),
     basename: ssrInfo.context.basename,
     unstable_getContext,
     hydrationData,
-    hydrationRouteProperties: _chunk_DQRVZFIR_mjs__WEBPACK_IMPORTED_MODULE_2__.hydrationRouteProperties,
-    mapRouteProperties: _chunk_DQRVZFIR_mjs__WEBPACK_IMPORTED_MODULE_2__.mapRouteProperties,
+    hydrationRouteProperties: _chunk_QMGIS6GS_mjs__WEBPACK_IMPORTED_MODULE_2__.hydrationRouteProperties,
+    mapRouteProperties: _chunk_QMGIS6GS_mjs__WEBPACK_IMPORTED_MODULE_2__.mapRouteProperties,
     future: {
       unstable_middleware: ssrInfo.context.future.unstable_middleware
     },
-    dataStrategy: (0,_chunk_DQRVZFIR_mjs__WEBPACK_IMPORTED_MODULE_2__.getTurboStreamSingleFetchDataStrategy)(
+    dataStrategy: (0,_chunk_QMGIS6GS_mjs__WEBPACK_IMPORTED_MODULE_2__.getTurboStreamSingleFetchDataStrategy)(
       () => router2,
       ssrInfo.manifest,
       ssrInfo.routeModules,
       ssrInfo.context.ssr,
       ssrInfo.context.basename
     ),
-    patchRoutesOnNavigation: (0,_chunk_DQRVZFIR_mjs__WEBPACK_IMPORTED_MODULE_2__.getPatchRoutesOnNavigationFunction)(
+    patchRoutesOnNavigation: (0,_chunk_QMGIS6GS_mjs__WEBPACK_IMPORTED_MODULE_2__.getPatchRoutesOnNavigationFunction)(
       ssrInfo.manifest,
       ssrInfo.routeModules,
       ssrInfo.context.ssr,
@@ -118646,7 +118627,7 @@ function createHydratedRouter({
     router2.initialize();
   }
   router2.createRoutesForHMR = /* spacer so ts-ignore does not affect the right hand of the assignment */
-  _chunk_DQRVZFIR_mjs__WEBPACK_IMPORTED_MODULE_2__.createClientRoutesWithHMRRevalidationOptOut;
+  _chunk_QMGIS6GS_mjs__WEBPACK_IMPORTED_MODULE_2__.createClientRoutesWithHMRRevalidationOptOut;
   window.__reactRouterDataRouter = router2;
   return router2;
 }
@@ -118680,8 +118661,8 @@ function HydratedRouter(props) {
       });
     }
   }, [location]);
-  (0,_chunk_DQRVZFIR_mjs__WEBPACK_IMPORTED_MODULE_2__.invariant)(ssrInfo, "ssrInfo unavailable for HydratedRouter");
-  (0,_chunk_DQRVZFIR_mjs__WEBPACK_IMPORTED_MODULE_2__.useFogOFWarDiscovery)(
+  (0,_chunk_QMGIS6GS_mjs__WEBPACK_IMPORTED_MODULE_2__.invariant)(ssrInfo, "ssrInfo unavailable for HydratedRouter");
+  (0,_chunk_QMGIS6GS_mjs__WEBPACK_IMPORTED_MODULE_2__.useFogOFWarDiscovery)(
     router,
     ssrInfo.manifest,
     ssrInfo.routeModules,
@@ -118693,7 +118674,7 @@ function HydratedRouter(props) {
     // This fragment is important to ensure we match the <ServerRouter> JSX
     // structure so that useId values hydrate correctly
     /* @__PURE__ */ react__WEBPACK_IMPORTED_MODULE_0__.createElement(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, /* @__PURE__ */ react__WEBPACK_IMPORTED_MODULE_0__.createElement(
-      _chunk_DQRVZFIR_mjs__WEBPACK_IMPORTED_MODULE_2__.FrameworkContext.Provider,
+      _chunk_QMGIS6GS_mjs__WEBPACK_IMPORTED_MODULE_2__.FrameworkContext.Provider,
       {
         value: {
           manifest: ssrInfo.manifest,
@@ -118705,261 +118686,12 @@ function HydratedRouter(props) {
           routeDiscovery: ssrInfo.context.routeDiscovery
         }
       },
-      /* @__PURE__ */ react__WEBPACK_IMPORTED_MODULE_0__.createElement(_chunk_DQRVZFIR_mjs__WEBPACK_IMPORTED_MODULE_2__.RemixErrorBoundary, { location }, /* @__PURE__ */ react__WEBPACK_IMPORTED_MODULE_0__.createElement(RouterProvider2, { router }))
+      /* @__PURE__ */ react__WEBPACK_IMPORTED_MODULE_0__.createElement(_chunk_QMGIS6GS_mjs__WEBPACK_IMPORTED_MODULE_2__.RemixErrorBoundary, { location }, /* @__PURE__ */ react__WEBPACK_IMPORTED_MODULE_0__.createElement(RouterProvider2, { router }))
     ), /* @__PURE__ */ react__WEBPACK_IMPORTED_MODULE_0__.createElement(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null))
   );
 }
 
 
-
-/***/ }),
-
-/***/ "./node_modules/react-router/node_modules/cookie/dist/index.js":
-/*!*********************************************************************!*\
-  !*** ./node_modules/react-router/node_modules/cookie/dist/index.js ***!
-  \*********************************************************************/
-/***/ ((__unused_webpack_module, exports) => {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", ({ value: true }));
-exports.parse = parse;
-exports.serialize = serialize;
-/**
- * RegExp to match cookie-name in RFC 6265 sec 4.1.1
- * This refers out to the obsoleted definition of token in RFC 2616 sec 2.2
- * which has been replaced by the token definition in RFC 7230 appendix B.
- *
- * cookie-name       = token
- * token             = 1*tchar
- * tchar             = "!" / "#" / "$" / "%" / "&" / "'" /
- *                     "*" / "+" / "-" / "." / "^" / "_" /
- *                     "`" / "|" / "~" / DIGIT / ALPHA
- *
- * Note: Allowing more characters - https://github.com/jshttp/cookie/issues/191
- * Allow same range as cookie value, except `=`, which delimits end of name.
- */
-const cookieNameRegExp = /^[\u0021-\u003A\u003C\u003E-\u007E]+$/;
-/**
- * RegExp to match cookie-value in RFC 6265 sec 4.1.1
- *
- * cookie-value      = *cookie-octet / ( DQUOTE *cookie-octet DQUOTE )
- * cookie-octet      = %x21 / %x23-2B / %x2D-3A / %x3C-5B / %x5D-7E
- *                     ; US-ASCII characters excluding CTLs,
- *                     ; whitespace DQUOTE, comma, semicolon,
- *                     ; and backslash
- *
- * Allowing more characters: https://github.com/jshttp/cookie/issues/191
- * Comma, backslash, and DQUOTE are not part of the parsing algorithm.
- */
-const cookieValueRegExp = /^[\u0021-\u003A\u003C-\u007E]*$/;
-/**
- * RegExp to match domain-value in RFC 6265 sec 4.1.1
- *
- * domain-value      = <subdomain>
- *                     ; defined in [RFC1034], Section 3.5, as
- *                     ; enhanced by [RFC1123], Section 2.1
- * <subdomain>       = <label> | <subdomain> "." <label>
- * <label>           = <let-dig> [ [ <ldh-str> ] <let-dig> ]
- *                     Labels must be 63 characters or less.
- *                     'let-dig' not 'letter' in the first char, per RFC1123
- * <ldh-str>         = <let-dig-hyp> | <let-dig-hyp> <ldh-str>
- * <let-dig-hyp>     = <let-dig> | "-"
- * <let-dig>         = <letter> | <digit>
- * <letter>          = any one of the 52 alphabetic characters A through Z in
- *                     upper case and a through z in lower case
- * <digit>           = any one of the ten digits 0 through 9
- *
- * Keep support for leading dot: https://github.com/jshttp/cookie/issues/173
- *
- * > (Note that a leading %x2E ("."), if present, is ignored even though that
- * character is not permitted, but a trailing %x2E ("."), if present, will
- * cause the user agent to ignore the attribute.)
- */
-const domainValueRegExp = /^([.]?[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?)([.][a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?)*$/i;
-/**
- * RegExp to match path-value in RFC 6265 sec 4.1.1
- *
- * path-value        = <any CHAR except CTLs or ";">
- * CHAR              = %x01-7F
- *                     ; defined in RFC 5234 appendix B.1
- */
-const pathValueRegExp = /^[\u0020-\u003A\u003D-\u007E]*$/;
-const __toString = Object.prototype.toString;
-const NullObject = /* @__PURE__ */ (() => {
-    const C = function () { };
-    C.prototype = Object.create(null);
-    return C;
-})();
-/**
- * Parse a cookie header.
- *
- * Parse the given cookie header string into an object
- * The object has the various cookies as keys(names) => values
- */
-function parse(str, options) {
-    const obj = new NullObject();
-    const len = str.length;
-    // RFC 6265 sec 4.1.1, RFC 2616 2.2 defines a cookie name consists of one char minimum, plus '='.
-    if (len < 2)
-        return obj;
-    const dec = options?.decode || decode;
-    let index = 0;
-    do {
-        const eqIdx = str.indexOf("=", index);
-        if (eqIdx === -1)
-            break; // No more cookie pairs.
-        const colonIdx = str.indexOf(";", index);
-        const endIdx = colonIdx === -1 ? len : colonIdx;
-        if (eqIdx > endIdx) {
-            // backtrack on prior semicolon
-            index = str.lastIndexOf(";", eqIdx - 1) + 1;
-            continue;
-        }
-        const keyStartIdx = startIndex(str, index, eqIdx);
-        const keyEndIdx = endIndex(str, eqIdx, keyStartIdx);
-        const key = str.slice(keyStartIdx, keyEndIdx);
-        // only assign once
-        if (obj[key] === undefined) {
-            let valStartIdx = startIndex(str, eqIdx + 1, endIdx);
-            let valEndIdx = endIndex(str, endIdx, valStartIdx);
-            const value = dec(str.slice(valStartIdx, valEndIdx));
-            obj[key] = value;
-        }
-        index = endIdx + 1;
-    } while (index < len);
-    return obj;
-}
-function startIndex(str, index, max) {
-    do {
-        const code = str.charCodeAt(index);
-        if (code !== 0x20 /*   */ && code !== 0x09 /* \t */)
-            return index;
-    } while (++index < max);
-    return max;
-}
-function endIndex(str, index, min) {
-    while (index > min) {
-        const code = str.charCodeAt(--index);
-        if (code !== 0x20 /*   */ && code !== 0x09 /* \t */)
-            return index + 1;
-    }
-    return min;
-}
-/**
- * Serialize data into a cookie header.
- *
- * Serialize a name value pair into a cookie string suitable for
- * http headers. An optional options object specifies cookie parameters.
- *
- * serialize('foo', 'bar', { httpOnly: true })
- *   => "foo=bar; httpOnly"
- */
-function serialize(name, val, options) {
-    const enc = options?.encode || encodeURIComponent;
-    if (!cookieNameRegExp.test(name)) {
-        throw new TypeError(`argument name is invalid: ${name}`);
-    }
-    const value = enc(val);
-    if (!cookieValueRegExp.test(value)) {
-        throw new TypeError(`argument val is invalid: ${val}`);
-    }
-    let str = name + "=" + value;
-    if (!options)
-        return str;
-    if (options.maxAge !== undefined) {
-        if (!Number.isInteger(options.maxAge)) {
-            throw new TypeError(`option maxAge is invalid: ${options.maxAge}`);
-        }
-        str += "; Max-Age=" + options.maxAge;
-    }
-    if (options.domain) {
-        if (!domainValueRegExp.test(options.domain)) {
-            throw new TypeError(`option domain is invalid: ${options.domain}`);
-        }
-        str += "; Domain=" + options.domain;
-    }
-    if (options.path) {
-        if (!pathValueRegExp.test(options.path)) {
-            throw new TypeError(`option path is invalid: ${options.path}`);
-        }
-        str += "; Path=" + options.path;
-    }
-    if (options.expires) {
-        if (!isDate(options.expires) ||
-            !Number.isFinite(options.expires.valueOf())) {
-            throw new TypeError(`option expires is invalid: ${options.expires}`);
-        }
-        str += "; Expires=" + options.expires.toUTCString();
-    }
-    if (options.httpOnly) {
-        str += "; HttpOnly";
-    }
-    if (options.secure) {
-        str += "; Secure";
-    }
-    if (options.partitioned) {
-        str += "; Partitioned";
-    }
-    if (options.priority) {
-        const priority = typeof options.priority === "string"
-            ? options.priority.toLowerCase()
-            : undefined;
-        switch (priority) {
-            case "low":
-                str += "; Priority=Low";
-                break;
-            case "medium":
-                str += "; Priority=Medium";
-                break;
-            case "high":
-                str += "; Priority=High";
-                break;
-            default:
-                throw new TypeError(`option priority is invalid: ${options.priority}`);
-        }
-    }
-    if (options.sameSite) {
-        const sameSite = typeof options.sameSite === "string"
-            ? options.sameSite.toLowerCase()
-            : options.sameSite;
-        switch (sameSite) {
-            case true:
-            case "strict":
-                str += "; SameSite=Strict";
-                break;
-            case "lax":
-                str += "; SameSite=Lax";
-                break;
-            case "none":
-                str += "; SameSite=None";
-                break;
-            default:
-                throw new TypeError(`option sameSite is invalid: ${options.sameSite}`);
-        }
-    }
-    return str;
-}
-/**
- * URL-decode string value. Optimized to skip native call when no %.
- */
-function decode(str) {
-    if (str.indexOf("%") === -1)
-        return str;
-    try {
-        return decodeURIComponent(str);
-    }
-    catch (e) {
-        return str;
-    }
-}
-/**
- * Determine if value is a Date.
- */
-function isDate(val) {
-    return __toString.call(val) === "[object Date]";
-}
-//# sourceMappingURL=index.js.map
 
 /***/ }),
 
@@ -123747,6 +123479,761 @@ function isAction(action) {
 
 /***/ }),
 
+/***/ "./node_modules/reselect/dist/reselect.mjs":
+/*!*************************************************!*\
+  !*** ./node_modules/reselect/dist/reselect.mjs ***!
+  \*************************************************/
+/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   createSelector: () => (/* binding */ createSelector),
+/* harmony export */   createSelectorCreator: () => (/* binding */ createSelectorCreator),
+/* harmony export */   createStructuredSelector: () => (/* binding */ createStructuredSelector),
+/* harmony export */   lruMemoize: () => (/* binding */ lruMemoize),
+/* harmony export */   referenceEqualityCheck: () => (/* binding */ referenceEqualityCheck),
+/* harmony export */   setGlobalDevModeChecks: () => (/* binding */ setGlobalDevModeChecks),
+/* harmony export */   unstable_autotrackMemoize: () => (/* binding */ autotrackMemoize),
+/* harmony export */   weakMapMemoize: () => (/* binding */ weakMapMemoize)
+/* harmony export */ });
+// src/devModeChecks/identityFunctionCheck.ts
+var runIdentityFunctionCheck = (resultFunc, inputSelectorsResults, outputSelectorResult) => {
+  if (inputSelectorsResults.length === 1 && inputSelectorsResults[0] === outputSelectorResult) {
+    let isInputSameAsOutput = false;
+    try {
+      const emptyObject = {};
+      if (resultFunc(emptyObject) === emptyObject)
+        isInputSameAsOutput = true;
+    } catch {
+    }
+    if (isInputSameAsOutput) {
+      let stack = void 0;
+      try {
+        throw new Error();
+      } catch (e) {
+        ;
+        ({ stack } = e);
+      }
+      console.warn(
+        "The result function returned its own inputs without modification. e.g\n`createSelector([state => state.todos], todos => todos)`\nThis could lead to inefficient memoization and unnecessary re-renders.\nEnsure transformation logic is in the result function, and extraction logic is in the input selectors.",
+        { stack }
+      );
+    }
+  }
+};
+
+// src/devModeChecks/inputStabilityCheck.ts
+var runInputStabilityCheck = (inputSelectorResultsObject, options, inputSelectorArgs) => {
+  const { memoize, memoizeOptions } = options;
+  const { inputSelectorResults, inputSelectorResultsCopy } = inputSelectorResultsObject;
+  const createAnEmptyObject = memoize(() => ({}), ...memoizeOptions);
+  const areInputSelectorResultsEqual = createAnEmptyObject.apply(null, inputSelectorResults) === createAnEmptyObject.apply(null, inputSelectorResultsCopy);
+  if (!areInputSelectorResultsEqual) {
+    let stack = void 0;
+    try {
+      throw new Error();
+    } catch (e) {
+      ;
+      ({ stack } = e);
+    }
+    console.warn(
+      "An input selector returned a different result when passed same arguments.\nThis means your output selector will likely run more frequently than intended.\nAvoid returning a new reference inside your input selector, e.g.\n`createSelector([state => state.todos.map(todo => todo.id)], todoIds => todoIds.length)`",
+      {
+        arguments: inputSelectorArgs,
+        firstInputs: inputSelectorResults,
+        secondInputs: inputSelectorResultsCopy,
+        stack
+      }
+    );
+  }
+};
+
+// src/devModeChecks/setGlobalDevModeChecks.ts
+var globalDevModeChecks = {
+  inputStabilityCheck: "once",
+  identityFunctionCheck: "once"
+};
+var setGlobalDevModeChecks = (devModeChecks) => {
+  Object.assign(globalDevModeChecks, devModeChecks);
+};
+
+// src/utils.ts
+var NOT_FOUND = /* @__PURE__ */ Symbol("NOT_FOUND");
+function assertIsFunction(func, errorMessage = `expected a function, instead received ${typeof func}`) {
+  if (typeof func !== "function") {
+    throw new TypeError(errorMessage);
+  }
+}
+function assertIsObject(object, errorMessage = `expected an object, instead received ${typeof object}`) {
+  if (typeof object !== "object") {
+    throw new TypeError(errorMessage);
+  }
+}
+function assertIsArrayOfFunctions(array, errorMessage = `expected all items to be functions, instead received the following types: `) {
+  if (!array.every((item) => typeof item === "function")) {
+    const itemTypes = array.map(
+      (item) => typeof item === "function" ? `function ${item.name || "unnamed"}()` : typeof item
+    ).join(", ");
+    throw new TypeError(`${errorMessage}[${itemTypes}]`);
+  }
+}
+var ensureIsArray = (item) => {
+  return Array.isArray(item) ? item : [item];
+};
+function getDependencies(createSelectorArgs) {
+  const dependencies = Array.isArray(createSelectorArgs[0]) ? createSelectorArgs[0] : createSelectorArgs;
+  assertIsArrayOfFunctions(
+    dependencies,
+    `createSelector expects all input-selectors to be functions, but received the following types: `
+  );
+  return dependencies;
+}
+function collectInputSelectorResults(dependencies, inputSelectorArgs) {
+  const inputSelectorResults = [];
+  const { length } = dependencies;
+  for (let i = 0; i < length; i++) {
+    inputSelectorResults.push(dependencies[i].apply(null, inputSelectorArgs));
+  }
+  return inputSelectorResults;
+}
+var getDevModeChecksExecutionInfo = (firstRun, devModeChecks) => {
+  const { identityFunctionCheck, inputStabilityCheck } = {
+    ...globalDevModeChecks,
+    ...devModeChecks
+  };
+  return {
+    identityFunctionCheck: {
+      shouldRun: identityFunctionCheck === "always" || identityFunctionCheck === "once" && firstRun,
+      run: runIdentityFunctionCheck
+    },
+    inputStabilityCheck: {
+      shouldRun: inputStabilityCheck === "always" || inputStabilityCheck === "once" && firstRun,
+      run: runInputStabilityCheck
+    }
+  };
+};
+
+// src/autotrackMemoize/autotracking.ts
+var $REVISION = 0;
+var CURRENT_TRACKER = null;
+var Cell = class {
+  revision = $REVISION;
+  _value;
+  _lastValue;
+  _isEqual = tripleEq;
+  constructor(initialValue, isEqual = tripleEq) {
+    this._value = this._lastValue = initialValue;
+    this._isEqual = isEqual;
+  }
+  // Whenever a storage value is read, it'll add itself to the current tracker if
+  // one exists, entangling its state with that cache.
+  get value() {
+    CURRENT_TRACKER?.add(this);
+    return this._value;
+  }
+  // Whenever a storage value is updated, we bump the global revision clock,
+  // assign the revision for this storage to the new value, _and_ we schedule a
+  // rerender. This is important, and it's what makes autotracking  _pull_
+  // based. We don't actively tell the caches which depend on the storage that
+  // anything has happened. Instead, we recompute the caches when needed.
+  set value(newValue) {
+    if (this.value === newValue)
+      return;
+    this._value = newValue;
+    this.revision = ++$REVISION;
+  }
+};
+function tripleEq(a, b) {
+  return a === b;
+}
+var TrackingCache = class {
+  _cachedValue;
+  _cachedRevision = -1;
+  _deps = [];
+  hits = 0;
+  fn;
+  constructor(fn) {
+    this.fn = fn;
+  }
+  clear() {
+    this._cachedValue = void 0;
+    this._cachedRevision = -1;
+    this._deps = [];
+    this.hits = 0;
+  }
+  get value() {
+    if (this.revision > this._cachedRevision) {
+      const { fn } = this;
+      const currentTracker = /* @__PURE__ */ new Set();
+      const prevTracker = CURRENT_TRACKER;
+      CURRENT_TRACKER = currentTracker;
+      this._cachedValue = fn();
+      CURRENT_TRACKER = prevTracker;
+      this.hits++;
+      this._deps = Array.from(currentTracker);
+      this._cachedRevision = this.revision;
+    }
+    CURRENT_TRACKER?.add(this);
+    return this._cachedValue;
+  }
+  get revision() {
+    return Math.max(...this._deps.map((d) => d.revision), 0);
+  }
+};
+function getValue(cell) {
+  if (!(cell instanceof Cell)) {
+    console.warn("Not a valid cell! ", cell);
+  }
+  return cell.value;
+}
+function setValue(storage, value) {
+  if (!(storage instanceof Cell)) {
+    throw new TypeError(
+      "setValue must be passed a tracked store created with `createStorage`."
+    );
+  }
+  storage.value = storage._lastValue = value;
+}
+function createCell(initialValue, isEqual = tripleEq) {
+  return new Cell(initialValue, isEqual);
+}
+function createCache(fn) {
+  assertIsFunction(
+    fn,
+    "the first parameter to `createCache` must be a function"
+  );
+  return new TrackingCache(fn);
+}
+
+// src/autotrackMemoize/tracking.ts
+var neverEq = (a, b) => false;
+function createTag() {
+  return createCell(null, neverEq);
+}
+function dirtyTag(tag, value) {
+  setValue(tag, value);
+}
+var consumeCollection = (node) => {
+  let tag = node.collectionTag;
+  if (tag === null) {
+    tag = node.collectionTag = createTag();
+  }
+  getValue(tag);
+};
+var dirtyCollection = (node) => {
+  const tag = node.collectionTag;
+  if (tag !== null) {
+    dirtyTag(tag, null);
+  }
+};
+
+// src/autotrackMemoize/proxy.ts
+var REDUX_PROXY_LABEL = Symbol();
+var nextId = 0;
+var proto = Object.getPrototypeOf({});
+var ObjectTreeNode = class {
+  constructor(value) {
+    this.value = value;
+    this.value = value;
+    this.tag.value = value;
+  }
+  proxy = new Proxy(this, objectProxyHandler);
+  tag = createTag();
+  tags = {};
+  children = {};
+  collectionTag = null;
+  id = nextId++;
+};
+var objectProxyHandler = {
+  get(node, key) {
+    function calculateResult() {
+      const { value } = node;
+      const childValue = Reflect.get(value, key);
+      if (typeof key === "symbol") {
+        return childValue;
+      }
+      if (key in proto) {
+        return childValue;
+      }
+      if (typeof childValue === "object" && childValue !== null) {
+        let childNode = node.children[key];
+        if (childNode === void 0) {
+          childNode = node.children[key] = createNode(childValue);
+        }
+        if (childNode.tag) {
+          getValue(childNode.tag);
+        }
+        return childNode.proxy;
+      } else {
+        let tag = node.tags[key];
+        if (tag === void 0) {
+          tag = node.tags[key] = createTag();
+          tag.value = childValue;
+        }
+        getValue(tag);
+        return childValue;
+      }
+    }
+    const res = calculateResult();
+    return res;
+  },
+  ownKeys(node) {
+    consumeCollection(node);
+    return Reflect.ownKeys(node.value);
+  },
+  getOwnPropertyDescriptor(node, prop) {
+    return Reflect.getOwnPropertyDescriptor(node.value, prop);
+  },
+  has(node, prop) {
+    return Reflect.has(node.value, prop);
+  }
+};
+var ArrayTreeNode = class {
+  constructor(value) {
+    this.value = value;
+    this.value = value;
+    this.tag.value = value;
+  }
+  proxy = new Proxy([this], arrayProxyHandler);
+  tag = createTag();
+  tags = {};
+  children = {};
+  collectionTag = null;
+  id = nextId++;
+};
+var arrayProxyHandler = {
+  get([node], key) {
+    if (key === "length") {
+      consumeCollection(node);
+    }
+    return objectProxyHandler.get(node, key);
+  },
+  ownKeys([node]) {
+    return objectProxyHandler.ownKeys(node);
+  },
+  getOwnPropertyDescriptor([node], prop) {
+    return objectProxyHandler.getOwnPropertyDescriptor(node, prop);
+  },
+  has([node], prop) {
+    return objectProxyHandler.has(node, prop);
+  }
+};
+function createNode(value) {
+  if (Array.isArray(value)) {
+    return new ArrayTreeNode(value);
+  }
+  return new ObjectTreeNode(value);
+}
+function updateNode(node, newValue) {
+  const { value, tags, children } = node;
+  node.value = newValue;
+  if (Array.isArray(value) && Array.isArray(newValue) && value.length !== newValue.length) {
+    dirtyCollection(node);
+  } else {
+    if (value !== newValue) {
+      let oldKeysSize = 0;
+      let newKeysSize = 0;
+      let anyKeysAdded = false;
+      for (const _key in value) {
+        oldKeysSize++;
+      }
+      for (const key in newValue) {
+        newKeysSize++;
+        if (!(key in value)) {
+          anyKeysAdded = true;
+          break;
+        }
+      }
+      const isDifferent = anyKeysAdded || oldKeysSize !== newKeysSize;
+      if (isDifferent) {
+        dirtyCollection(node);
+      }
+    }
+  }
+  for (const key in tags) {
+    const childValue = value[key];
+    const newChildValue = newValue[key];
+    if (childValue !== newChildValue) {
+      dirtyCollection(node);
+      dirtyTag(tags[key], newChildValue);
+    }
+    if (typeof newChildValue === "object" && newChildValue !== null) {
+      delete tags[key];
+    }
+  }
+  for (const key in children) {
+    const childNode = children[key];
+    const newChildValue = newValue[key];
+    const childValue = childNode.value;
+    if (childValue === newChildValue) {
+      continue;
+    } else if (typeof newChildValue === "object" && newChildValue !== null) {
+      updateNode(childNode, newChildValue);
+    } else {
+      deleteNode(childNode);
+      delete children[key];
+    }
+  }
+}
+function deleteNode(node) {
+  if (node.tag) {
+    dirtyTag(node.tag, null);
+  }
+  dirtyCollection(node);
+  for (const key in node.tags) {
+    dirtyTag(node.tags[key], null);
+  }
+  for (const key in node.children) {
+    deleteNode(node.children[key]);
+  }
+}
+
+// src/lruMemoize.ts
+function createSingletonCache(equals) {
+  let entry;
+  return {
+    get(key) {
+      if (entry && equals(entry.key, key)) {
+        return entry.value;
+      }
+      return NOT_FOUND;
+    },
+    put(key, value) {
+      entry = { key, value };
+    },
+    getEntries() {
+      return entry ? [entry] : [];
+    },
+    clear() {
+      entry = void 0;
+    }
+  };
+}
+function createLruCache(maxSize, equals) {
+  let entries = [];
+  function get(key) {
+    const cacheIndex = entries.findIndex((entry) => equals(key, entry.key));
+    if (cacheIndex > -1) {
+      const entry = entries[cacheIndex];
+      if (cacheIndex > 0) {
+        entries.splice(cacheIndex, 1);
+        entries.unshift(entry);
+      }
+      return entry.value;
+    }
+    return NOT_FOUND;
+  }
+  function put(key, value) {
+    if (get(key) === NOT_FOUND) {
+      entries.unshift({ key, value });
+      if (entries.length > maxSize) {
+        entries.pop();
+      }
+    }
+  }
+  function getEntries() {
+    return entries;
+  }
+  function clear() {
+    entries = [];
+  }
+  return { get, put, getEntries, clear };
+}
+var referenceEqualityCheck = (a, b) => a === b;
+function createCacheKeyComparator(equalityCheck) {
+  return function areArgumentsShallowlyEqual(prev, next) {
+    if (prev === null || next === null || prev.length !== next.length) {
+      return false;
+    }
+    const { length } = prev;
+    for (let i = 0; i < length; i++) {
+      if (!equalityCheck(prev[i], next[i])) {
+        return false;
+      }
+    }
+    return true;
+  };
+}
+function lruMemoize(func, equalityCheckOrOptions) {
+  const providedOptions = typeof equalityCheckOrOptions === "object" ? equalityCheckOrOptions : { equalityCheck: equalityCheckOrOptions };
+  const {
+    equalityCheck = referenceEqualityCheck,
+    maxSize = 1,
+    resultEqualityCheck
+  } = providedOptions;
+  const comparator = createCacheKeyComparator(equalityCheck);
+  let resultsCount = 0;
+  const cache = maxSize <= 1 ? createSingletonCache(comparator) : createLruCache(maxSize, comparator);
+  function memoized() {
+    let value = cache.get(arguments);
+    if (value === NOT_FOUND) {
+      value = func.apply(null, arguments);
+      resultsCount++;
+      if (resultEqualityCheck) {
+        const entries = cache.getEntries();
+        const matchingEntry = entries.find(
+          (entry) => resultEqualityCheck(entry.value, value)
+        );
+        if (matchingEntry) {
+          value = matchingEntry.value;
+          resultsCount !== 0 && resultsCount--;
+        }
+      }
+      cache.put(arguments, value);
+    }
+    return value;
+  }
+  memoized.clearCache = () => {
+    cache.clear();
+    memoized.resetResultsCount();
+  };
+  memoized.resultsCount = () => resultsCount;
+  memoized.resetResultsCount = () => {
+    resultsCount = 0;
+  };
+  return memoized;
+}
+
+// src/autotrackMemoize/autotrackMemoize.ts
+function autotrackMemoize(func) {
+  const node = createNode(
+    []
+  );
+  let lastArgs = null;
+  const shallowEqual = createCacheKeyComparator(referenceEqualityCheck);
+  const cache = createCache(() => {
+    const res = func.apply(null, node.proxy);
+    return res;
+  });
+  function memoized() {
+    if (!shallowEqual(lastArgs, arguments)) {
+      updateNode(node, arguments);
+      lastArgs = arguments;
+    }
+    return cache.value;
+  }
+  memoized.clearCache = () => {
+    return cache.clear();
+  };
+  return memoized;
+}
+
+// src/weakMapMemoize.ts
+var StrongRef = class {
+  constructor(value) {
+    this.value = value;
+  }
+  deref() {
+    return this.value;
+  }
+};
+var Ref = typeof WeakRef !== "undefined" ? WeakRef : StrongRef;
+var UNTERMINATED = 0;
+var TERMINATED = 1;
+function createCacheNode() {
+  return {
+    s: UNTERMINATED,
+    v: void 0,
+    o: null,
+    p: null
+  };
+}
+function weakMapMemoize(func, options = {}) {
+  let fnNode = createCacheNode();
+  const { resultEqualityCheck } = options;
+  let lastResult;
+  let resultsCount = 0;
+  function memoized() {
+    let cacheNode = fnNode;
+    const { length } = arguments;
+    for (let i = 0, l = length; i < l; i++) {
+      const arg = arguments[i];
+      if (typeof arg === "function" || typeof arg === "object" && arg !== null) {
+        let objectCache = cacheNode.o;
+        if (objectCache === null) {
+          cacheNode.o = objectCache = /* @__PURE__ */ new WeakMap();
+        }
+        const objectNode = objectCache.get(arg);
+        if (objectNode === void 0) {
+          cacheNode = createCacheNode();
+          objectCache.set(arg, cacheNode);
+        } else {
+          cacheNode = objectNode;
+        }
+      } else {
+        let primitiveCache = cacheNode.p;
+        if (primitiveCache === null) {
+          cacheNode.p = primitiveCache = /* @__PURE__ */ new Map();
+        }
+        const primitiveNode = primitiveCache.get(arg);
+        if (primitiveNode === void 0) {
+          cacheNode = createCacheNode();
+          primitiveCache.set(arg, cacheNode);
+        } else {
+          cacheNode = primitiveNode;
+        }
+      }
+    }
+    const terminatedNode = cacheNode;
+    let result;
+    if (cacheNode.s === TERMINATED) {
+      result = cacheNode.v;
+    } else {
+      result = func.apply(null, arguments);
+      resultsCount++;
+      if (resultEqualityCheck) {
+        const lastResultValue = lastResult?.deref?.() ?? lastResult;
+        if (lastResultValue != null && resultEqualityCheck(lastResultValue, result)) {
+          result = lastResultValue;
+          resultsCount !== 0 && resultsCount--;
+        }
+        const needsWeakRef = typeof result === "object" && result !== null || typeof result === "function";
+        lastResult = needsWeakRef ? new Ref(result) : result;
+      }
+    }
+    terminatedNode.s = TERMINATED;
+    terminatedNode.v = result;
+    return result;
+  }
+  memoized.clearCache = () => {
+    fnNode = createCacheNode();
+    memoized.resetResultsCount();
+  };
+  memoized.resultsCount = () => resultsCount;
+  memoized.resetResultsCount = () => {
+    resultsCount = 0;
+  };
+  return memoized;
+}
+
+// src/createSelectorCreator.ts
+function createSelectorCreator(memoizeOrOptions, ...memoizeOptionsFromArgs) {
+  const createSelectorCreatorOptions = typeof memoizeOrOptions === "function" ? {
+    memoize: memoizeOrOptions,
+    memoizeOptions: memoizeOptionsFromArgs
+  } : memoizeOrOptions;
+  const createSelector2 = (...createSelectorArgs) => {
+    let recomputations = 0;
+    let dependencyRecomputations = 0;
+    let lastResult;
+    let directlyPassedOptions = {};
+    let resultFunc = createSelectorArgs.pop();
+    if (typeof resultFunc === "object") {
+      directlyPassedOptions = resultFunc;
+      resultFunc = createSelectorArgs.pop();
+    }
+    assertIsFunction(
+      resultFunc,
+      `createSelector expects an output function after the inputs, but received: [${typeof resultFunc}]`
+    );
+    const combinedOptions = {
+      ...createSelectorCreatorOptions,
+      ...directlyPassedOptions
+    };
+    const {
+      memoize,
+      memoizeOptions = [],
+      argsMemoize = weakMapMemoize,
+      argsMemoizeOptions = [],
+      devModeChecks = {}
+    } = combinedOptions;
+    const finalMemoizeOptions = ensureIsArray(memoizeOptions);
+    const finalArgsMemoizeOptions = ensureIsArray(argsMemoizeOptions);
+    const dependencies = getDependencies(createSelectorArgs);
+    const memoizedResultFunc = memoize(function recomputationWrapper() {
+      recomputations++;
+      return resultFunc.apply(
+        null,
+        arguments
+      );
+    }, ...finalMemoizeOptions);
+    let firstRun = true;
+    const selector = argsMemoize(function dependenciesChecker() {
+      dependencyRecomputations++;
+      const inputSelectorResults = collectInputSelectorResults(
+        dependencies,
+        arguments
+      );
+      lastResult = memoizedResultFunc.apply(null, inputSelectorResults);
+      if (true) {
+        const { identityFunctionCheck, inputStabilityCheck } = getDevModeChecksExecutionInfo(firstRun, devModeChecks);
+        if (identityFunctionCheck.shouldRun) {
+          identityFunctionCheck.run(
+            resultFunc,
+            inputSelectorResults,
+            lastResult
+          );
+        }
+        if (inputStabilityCheck.shouldRun) {
+          const inputSelectorResultsCopy = collectInputSelectorResults(
+            dependencies,
+            arguments
+          );
+          inputStabilityCheck.run(
+            { inputSelectorResults, inputSelectorResultsCopy },
+            { memoize, memoizeOptions: finalMemoizeOptions },
+            arguments
+          );
+        }
+        if (firstRun)
+          firstRun = false;
+      }
+      return lastResult;
+    }, ...finalArgsMemoizeOptions);
+    return Object.assign(selector, {
+      resultFunc,
+      memoizedResultFunc,
+      dependencies,
+      dependencyRecomputations: () => dependencyRecomputations,
+      resetDependencyRecomputations: () => {
+        dependencyRecomputations = 0;
+      },
+      lastResult: () => lastResult,
+      recomputations: () => recomputations,
+      resetRecomputations: () => {
+        recomputations = 0;
+      },
+      memoize,
+      argsMemoize
+    });
+  };
+  Object.assign(createSelector2, {
+    withTypes: () => createSelector2
+  });
+  return createSelector2;
+}
+var createSelector = /* @__PURE__ */ createSelectorCreator(weakMapMemoize);
+
+// src/createStructuredSelector.ts
+var createStructuredSelector = Object.assign(
+  (inputSelectorsObject, selectorCreator = createSelector) => {
+    assertIsObject(
+      inputSelectorsObject,
+      `createStructuredSelector expects first argument to be an object where each property is a selector, instead received a ${typeof inputSelectorsObject}`
+    );
+    const inputSelectorKeys = Object.keys(inputSelectorsObject);
+    const dependencies = inputSelectorKeys.map(
+      (key) => inputSelectorsObject[key]
+    );
+    const structuredSelector = selectorCreator(
+      dependencies,
+      (...inputSelectorResults) => {
+        return inputSelectorResults.reduce((composition, value, index) => {
+          composition[inputSelectorKeys[index]] = value;
+          return composition;
+        }, {});
+      }
+    );
+    return structuredSelector;
+  },
+  { withTypes: () => createStructuredSelector }
+);
+
+//# sourceMappingURL=reselect.mjs.map
+
+/***/ }),
+
 /***/ "./node_modules/set-cookie-parser/lib/set-cookie.js":
 /*!**********************************************************!*\
   !*** ./node_modules/set-cookie-parser/lib/set-cookie.js ***!
@@ -126732,7 +127219,7 @@ var __webpack_exports__ = {};
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react_dom_client__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react-dom/client */ "./node_modules/react-dom/client.js");
 /* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/dist/react-redux.mjs");
-/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! react-router-dom */ "./node_modules/react-router/dist/development/chunk-DQRVZFIR.mjs");
+/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! react-router-dom */ "./node_modules/react-router/dist/development/chunk-QMGIS6GS.mjs");
 /* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! react-router-dom */ "./node_modules/react-router/dist/development/dom-export.mjs");
 /* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/styled-system/provider.js");
 /* harmony import */ var _ZUtils_theme__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @ZUtils/theme */ "./dev_zenboards/utils/theme.js");
