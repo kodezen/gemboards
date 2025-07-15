@@ -1,9 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import Modal from '@ZComponents/Modal/Modal';
 import { Box, Button, Flex, Text, Textarea } from '@chakra-ui/react';
 import RightActions from './RightActions';
-import { CalenderIcon, LeftBarIcon, LinkIcon, MenuIcon, ServerIcon, UserRoundMinus, UserRoundPlus } from '../../../../../../assets/StaticIcons';
+import { CalenderIcon, LeftBarIcon, LinkIcon, MenuIcon, UserRoundMinus, UserRoundPlus } from '../../../../../../assets/StaticIcons';
 import AvatarGroupList from '@ZComponents/AvatarGroup';
 import { ajax_url, capitalizeFirstLetter, current_user_id, formatDateTimeRange, zenboards_nonce } from '@ZUtils/helper';
 import Tab from '@ZComponents/Tab';
@@ -18,8 +17,11 @@ import MoveCardDropdown from './MoveCardDropdown';
 import axios from 'axios';
 import ReactModal from '@ZComponents/Modal/ReactModal';
 import Select from 'react-select';
-import './styles.scss';
+import { BsBoxArrowInUpRight } from "react-icons/bs";
 import { CustomOption, CustomSingleValue, PriorityPlaceholder } from '@ZComponents/ZenSelect';
+
+import './styles.scss';
+import Labels from './Labels';
 
 const priorityOptions = [
     { value: 'low', label: __('Low', 'zenboards') },
@@ -135,7 +137,7 @@ const TaskModal = ({
                     {/* Section 1 */}
                     <Flex
                         gap="24px"
-                        alignItems="center"
+                        alignItems="start"
                         justifyContent="space-between"
                     >
                         <Flex
@@ -162,6 +164,9 @@ const TaskModal = ({
                                 >{__("+ Add", "zenboards")}</Button>
                             )}
                         </Flex>
+
+
+                        <Labels cardData={cardData} />
 
                         <Flex flexDirection="column" gap="8px" alignItems="start">
                             <Text
@@ -338,13 +343,13 @@ const TaskModal = ({
                                 label: __("Checklist", "zenboards"),
                                 action: () => { },
                             },
+                            // {
+                            //     icon: <ServerIcon />,
+                            //     label: __("Custom Fields", "zenboards"),
+                            //     action: () => { },
+                            // },
                             {
-                                icon: <ServerIcon />,
-                                label: __("Custom Fields", "zenboards"),
-                                action: () => { },
-                            },
-                            {
-                                icon: <UserRoundMinus />,
+                                icon: <BsBoxArrowInUpRight />,
                                 label: __("Move Card", "zenboards"),
                                 action: () => { setIsOpenMoveCard(true); },
                             },
