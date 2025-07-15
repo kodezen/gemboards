@@ -5739,10 +5739,17 @@ const AttachmentsModal = ({
     children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.FileUploadRoot, {
       maxW: "xl",
       alignItems: "stretch",
-      maxFiles: 10
-      // onDropAccepted={(files) => files.forEach(onFileUpload)}
-      ,
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.FileUploadHiddenInput, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.FileUploadDropzone, {
+      maxFiles: 10,
+      onFileChange: ({
+        acceptedFiles
+      }) => {
+        acceptedFiles.forEach(file => {
+          onFileUpload(file);
+        });
+      },
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.FileUploadHiddenInput, {
+        accept: "*/*"
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.FileUploadDropzone, {
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Icon, {
           size: "md",
           color: "fg.muted",
@@ -6554,7 +6561,6 @@ const TaskModal = ({
     console.log({
       response
     });
-    console.log(uploadedPreviews);
   };
   console.log({
     cardData
@@ -6727,52 +6733,45 @@ const TaskModal = ({
                       setUploadedPreviews(updatedPreviews);
                     },
                     children: "\u2715"
-                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_26__.Image, {
+                  }), /\.(jpg|jpeg|png|gif|webp)$/i.test(url) ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_26__.Image, {
                     src: url,
                     alt: `uploaded-${index}`,
                     boxSize: "80px",
                     objectFit: "cover",
                     rounded: "md",
                     border: "1px solid #ccc"
+                  }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_23__.Box, {
+                    display: "flex",
+                    flexDirection: "column",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    boxSize: "80px",
+                    border: "1px solid #ccc",
+                    borderRadius: "md",
+                    bg: "gray.100",
+                    p: 2,
+                    textAlign: "center",
+                    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_23__.Box, {
+                      fontSize: "20px",
+                      children: "\uD83D\uDCC4"
+                    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_23__.Box, {
+                      fontSize: "10px",
+                      noOfLines: 2,
+                      children: uploadedPreviews[index]?.name || 'File'
+                    })]
                   })]
                 })
               }, index))
             })]
-          }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.Fragment, {
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_21__.Text, {
+          }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.Fragment, {
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_21__.Text, {
               fontSize: "14px",
               color: "#454F59",
               fontWeight: "400",
               width: "100%",
               onClick: () => setIsEditingDesc(true),
               children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)((_cardData$description = cardData?.description) !== null && _cardData$description !== void 0 ? _cardData$description : '', "zenboards")
-            }), cardData?.attachments?.map((attachment, index) => {
-              const isImage = /\.(jpg|jpeg|png|gif|webp)$/i.test(attachment.file_name || attachment.file_url);
-              return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_23__.Box, {
-                height: "120px",
-                border: "1px solid #E2E8F0",
-                borderRadius: "8px",
-                overflow: "hidden",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                bg: "#F7FAFC",
-                mt: 2,
-                children: isImage ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_26__.Image, {
-                  src: attachment.file_url,
-                  alt: attachment.file_name || `Attachment ${index + 1}`,
-                  width: "100%",
-                  height: "100%",
-                  objectFit: "cover"
-                }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_21__.Text, {
-                  fontSize: "12px",
-                  p: 2,
-                  textAlign: "center",
-                  color: "#4A5568",
-                  children: ["\uD83D\uDCC4 ", attachment.file_name || `File ${index + 1}`]
-                })
-              }, index);
-            })]
+            })
           })]
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_23__.Box, {
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_21__.Text, {
@@ -6780,10 +6779,37 @@ const TaskModal = ({
             fontSize: "14px",
             fontWeight: "600",
             children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Attachments", "zenboards")
+          }), cardData?.attachments && cardData.attachments.length > 0 && cardData.attachments.map((attachment, index) => {
+            const isImage = /\.(jpg|jpeg|png|gif|webp)$/i.test(attachment.file_name || attachment.file_url);
+            return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_23__.Box, {
+              height: "120px",
+              width: "250px",
+              border: "1px solid #E2E8F0",
+              borderRadius: "8px",
+              overflow: "hidden",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              bg: "#F7FAFC",
+              mt: 2,
+              children: isImage ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_26__.Image, {
+                src: attachment.file_url,
+                alt: attachment.file_name || `Attachment ${index + 1}`,
+                width: "100%",
+                height: "100%",
+                objectFit: "cover"
+              }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_21__.Text, {
+                fontSize: "12px",
+                p: 2,
+                textAlign: "center",
+                color: "#4A5568",
+                children: ["\uD83D\uDCC4 ", attachment.file_name || `File ${index + 1}`]
+              })
+            }, index);
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_AttachmentsModal__WEBPACK_IMPORTED_MODULE_15__["default"], {
             isOpen: openAttachmentModal,
-            onClose: () => setOpenAttachmentModal(false)
-            // onFileUpload={uploadFile}
+            onClose: () => setOpenAttachmentModal(false),
+            onFileUpload: uploadFile
           })]
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_ZComponents_Tab__WEBPACK_IMPORTED_MODULE_7__["default"], {
           tabs: tabsData,

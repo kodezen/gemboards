@@ -5,10 +5,10 @@ import { LuUpload } from "react-icons/lu";
 
 const AttachmentsModal = ({
     isOpen = false,
-    onClose = () => {},
+    onClose = () => { },
     title = __("Attachment", "zenboards"),
     size = 'md',
-    onFileUpload = () => {},
+    onFileUpload = () => { },
 }) => {
 
     return (
@@ -19,12 +19,16 @@ const AttachmentsModal = ({
             size={size}
         >
             <FileUpload.Root
-            maxW="xl"
-            alignItems="stretch"
-            maxFiles={10}
-            // onDropAccepted={(files) => files.forEach(onFileUpload)}
+                maxW="xl"
+                alignItems="stretch"
+                maxFiles={10}
+                onFileChange={({ acceptedFiles }) => {
+                    acceptedFiles.forEach((file) => {
+                        onFileUpload(file);
+                    });
+                }}
             >
-                <FileUpload.HiddenInput />
+                <FileUpload.HiddenInput accept="*/*" />
                 <FileUpload.Dropzone>
                     <Icon size="md" color="fg.muted">
                         <LuUpload />

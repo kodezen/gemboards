@@ -97,7 +97,6 @@ const TaskModal = ({
             setUploadedPreviews(prev => [...prev, response?.data?.data?.file_url]);
         }
         console.log({ response })
-        console.log(uploadedPreviews);
     };
     console.log({ cardData });
     return (
@@ -257,7 +256,7 @@ const TaskModal = ({
                                     {uploadedPreviews.map((url, index) => (
                                         <WrapItem key={index}>
                                             <Box position="relative" width="80px" height="80px">
-                                                {/* Remove button */}
+                                                {/* Remove button // after this ui will be updated */}
                                                 <Box
                                                     position="absolute"
                                                     top="0"
@@ -276,16 +275,34 @@ const TaskModal = ({
                                                 >
                                                     ✕
                                                 </Box>
-
-                                                {/* Image */}
-                                                <Image
-                                                    src={url}
-                                                    alt={`uploaded-${index}`}
-                                                    boxSize="80px"
-                                                    objectFit="cover"
-                                                    rounded="md"
-                                                    border="1px solid #ccc"
-                                                />
+                                                {/\.(jpg|jpeg|png|gif|webp)$/i.test(url) ? (
+                                                    <Image
+                                                        src={url}
+                                                        alt={`uploaded-${index}`}
+                                                        boxSize="80px"
+                                                        objectFit="cover"
+                                                        rounded="md"
+                                                        border="1px solid #ccc"
+                                                    />
+                                                ) : (
+                                                    <Box
+                                                        display="flex"
+                                                        flexDirection="column"
+                                                        alignItems="center"
+                                                        justifyContent="center"
+                                                        boxSize="80px"
+                                                        border="1px solid #ccc"
+                                                        borderRadius="md"
+                                                        bg="gray.100"
+                                                        p={2}
+                                                        textAlign="center"
+                                                    >
+                                                        <Box fontSize="20px">📄</Box>
+                                                        <Box fontSize="10px" noOfLines={2}>
+                                                            {uploadedPreviews[index]?.name || 'File'}
+                                                        </Box>
+                                                    </Box>
+                                                )}
                                             </Box>
                                         </WrapItem>
                                     ))}
@@ -302,38 +319,6 @@ const TaskModal = ({
                                 >
                                     {__(cardData?.description ?? '', "zenboards")}
                                 </Text>
-
-                                {cardData?.attachments?.map((attachment, index) => {
-                                    const isImage = /\.(jpg|jpeg|png|gif|webp)$/i.test(attachment.file_name || attachment.file_url);
-                                    return (
-                                        <Box
-                                            key={index}
-                                            height="120px"
-                                            border="1px solid #E2E8F0"
-                                            borderRadius="8px"
-                                            overflow="hidden"
-                                            display="flex"
-                                            alignItems="center"
-                                            justifyContent="center"
-                                            bg="#F7FAFC"
-                                            mt={2}
-                                        >
-                                            {isImage ? (
-                                                <Image
-                                                    src={attachment.file_url}
-                                                    alt={attachment.file_name || `Attachment ${index + 1}`}
-                                                    width="100%"
-                                                    height="100%"
-                                                    objectFit="cover"
-                                                />
-                                            ) : (
-                                                <Text fontSize="12px" p={2} textAlign="center" color="#4A5568">
-                                                    📄 {attachment.file_name || `File ${index + 1}`}
-                                                </Text>
-                                            )}
-                                        </Box>
-                                    );
-                                })}
                             </>
                         )}
 
@@ -344,6 +329,7 @@ const TaskModal = ({
                         <Text color="#161A1D" fontSize="14px" fontWeight="600">
                             {__("Attachments", "zenboards")}
                         </Text>
+                        {/* after figma it will be updated just set as description previews */}
                         {/* <Wrap spacing="10px" mt={2}>
                             {uploadedPreviews.map((url, index) => (
                                 <WrapItem key={index}>
@@ -358,10 +344,44 @@ const TaskModal = ({
                                 </WrapItem>
                             ))}
                         </Wrap> */}
+                        {cardData?.attachments && cardData.attachments.length > 0 && (
+                            cardData.attachments.map((attachment, index) => {
+                                const isImage = /\.(jpg|jpeg|png|gif|webp)$/i.test(attachment.file_name || attachment.file_url);
+                                return (
+                                    <Box
+                                        key={index}
+                                        height="120px"
+                                        width="250px"
+                                        border="1px solid #E2E8F0"
+                                        borderRadius="8px"
+                                        overflow="hidden"
+                                        display="flex"
+                                        alignItems="center"
+                                        justifyContent="center"
+                                        bg="#F7FAFC"
+                                        mt={2}
+                                    >
+                                        {isImage ? (
+                                            <Image
+                                                src={attachment.file_url}
+                                                alt={attachment.file_name || `Attachment ${index + 1}`}
+                                                width="100%"
+                                                height="100%"
+                                                objectFit="cover"
+                                            />
+                                        ) : (
+                                            <Text fontSize="12px" p={2} textAlign="center" color="#4A5568">
+                                                📄 {attachment.file_name || `File ${index + 1}`}
+                                            </Text>
+                                        )}
+                                    </Box>
+                                );
+                            })
+                        )}
                         <AttachmentsModal
                             isOpen={openAttachmentModal}
                             onClose={() => setOpenAttachmentModal(false)}
-                        // onFileUpload={uploadFile}
+                            onFileUpload={uploadFile}
                         />
                     </Box>
 
