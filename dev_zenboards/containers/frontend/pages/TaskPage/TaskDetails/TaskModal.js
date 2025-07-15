@@ -16,6 +16,7 @@ import SelectAndAddMembers from '@ZComponents/SelectAndAddMembers';
 import { addMemberToCard, removeMemberFromCard } from '@ZRedux/slices/BoardSlice/cardMember/cardMember';
 import MoveCardDropdown from './MoveCardDropdown';
 import axios from 'axios';
+import ReactModal from '@ZComponents/Modal/ReactModal';
 
 const TaskModal = ({
     isOpen,
@@ -93,9 +94,9 @@ const TaskModal = ({
     };
 
     return (
-        <Modal
+        <ReactModal
             isOpen={isOpen}
-            onClose={() => {
+            onRequestClose={() => {
                 setIsOpen(false);
                 setOpenAddMembers(false);
             }}
@@ -258,6 +259,7 @@ const TaskModal = ({
                         defaultValue="all"
                         tabValue={tabValue}
                         onValueChange={({ value }) => setTabValue(value)}
+                        tabContentStyles={{ minH: "244px", p: "0 16px" }}
                     />
                 </Flex>
 
@@ -337,7 +339,7 @@ const TaskModal = ({
                 />
             )}
 
-        </Modal>
+        </ReactModal>
     );
 };
 

@@ -1,0 +1,271 @@
+body.ReactModal__Body--open {
+    overflow: hidden;
+}
+
+.zb-react-modal {
+    position: relative;
+    background: #fff;
+    border-radius: 6px;
+    transition: all ease 0.8s;
+    * {
+        font-family: var(--zenboards-primary-font);
+    }
+    &--small {
+        width: 600px;
+    }
+    &--medium {
+        width: 1020px;
+    }
+    &--large {
+        width: calc(100vw - 17px);
+        min-height: 100vh;
+    }
+
+    &__head {
+        display: flex;
+        gap: 10px;
+        justify-content: space-between;
+        flex-direction: row;
+        align-items: center;
+        margin: 0 24px;
+        padding: 20px 0;
+        border-bottom: 1px solid var(--zenboards-border-color);
+        &-title {
+            font-size: 18px;
+            font-weight: 500;
+            color: var(--zenboards-text-color-black);
+            margin: 0;
+        }
+        p {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-right: auto;
+            font-size: 14px;
+            font-weight: 500;
+            line-height: 20px;
+            .zb-icon--angle-right {
+                position: relative;
+                right: 0;
+                rotate: none;
+                &::before {
+                    font-size: 12px;
+                    color: #0F0E16;
+                }
+            }
+        }
+        .zb-react-modal-buttons {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            button {
+                padding: 8px;
+                width: 24px;
+                height: 24px;
+                background: #fff;
+                color: #111;
+                border: 1px solid #DEDEDE !important;
+                border-radius: 4px;
+                display: flex;
+                transition: all .3s ease;
+                justify-content: center;
+                align-items: center;
+                font-size: 16px;
+                cursor: pointer;
+                &:hover {
+                    border-color: var(--zenboards-primary-color) !important;
+                    .zb-icon {
+                        &--close {
+                            transition: all .3s ease;
+                            &::before {
+                                color: var(--zenboards-primary-color);
+                            }
+                        }
+                    }
+                }
+                .zb-icon {
+                    &--close {
+                        &::before {
+                            transition: all .3s ease;
+                            color: #BDBDBD;
+                        }
+                    }
+                }
+            }
+            .zb-btn--ai-course {
+                padding: 12px 24px;
+                font-size: 14px;
+                background: var(--zenboards-secondary-color);
+                color: var(--zenboards-primary-color);    
+                display: flex;
+                align-items: center;
+                height: 40px;
+                min-width: 180px;
+            }
+            
+            .zb-course-submit-btn {
+                display: flex;
+                gap: 12px;
+                align-items: flex-end;
+                .zb-btn--status-select {
+                    height: 40px;
+                    width: auto;
+                }
+
+                .zb-status-modal {
+                    right: 190px;
+                    width: auto;
+                    &__content {
+                        .zb-btn--status-close {
+                            width: auto;
+                            height: auto;
+                        }
+                    }
+                }
+
+                .zb-custom-select {
+                    &--submit-box {
+                        .zb-custom-select {
+                            &--container {
+                                width: 100px;
+                                min-height: 40px;
+                            }
+                            &--single-value {
+                                padding: 0;
+                            }
+                            .zb-select-single-label {
+                                margin: 0;
+                                padding: 0 12px;
+                            }
+                        }
+                    }
+                }
+
+                .zb-btn {
+                    &--preset-gray {
+                        border: 1px solid var(--zenboards-border-color);
+                    }
+                    &--submit-box {
+                        min-width: 105px;
+                        height: 40px;
+                        padding: 4px 8px;
+                    }
+                }
+            }
+        }
+    }
+
+    &__content {
+        background: #fff;
+        padding: 24px;
+        .zb-btn-close-modal {
+            position: absolute;
+            right: -12px;
+            top: -12px;
+            background: #fff;
+            border: none;
+            padding: 8px;
+            border-radius: 50%;
+            cursor: pointer;
+            &:hover {
+                .zb-icon--close {
+                    &::before {
+                        color: var(--zenboards-primary-color);
+                    }
+                }
+            }
+        }
+
+        .zb-editor {
+            padding: unset;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            margin-bottom: 10px;
+            &__title {
+                margin-bottom: 0;
+                display: flex;
+                flex-direction: column;
+                gap: 20px;
+                &-input {
+                    font-weight: 400;
+                    font-size: 14px;
+                    height: 40px;
+                    background: #FFFFFF;
+                    border: 1px solid var(--zenboards-border-color) !important;
+                    border-radius: 4px;
+                    margin: 0;
+                }
+            }
+            &-title {
+                font-weight: 500;
+                font-size: 16px;
+                line-height: 19px;
+                display: flex;
+                align-items: center;
+                letter-spacing: 0.02em;
+                color: #1C1F22;
+            }
+            .mce-tinymce {
+                .mce-toolbar-grp {
+                    border-bottom: unset !important;
+                    background: transparent !important;
+                }
+            }
+            &-tinymce-wrapper {
+                // border-radius: 10px;
+                // border: 1px solid var(--zenboards-border-color);
+                // box-sizing: border-box;
+                // overflow: hidden;
+            }
+        }
+
+        .zb-table__table {
+            overflow-x: scroll;
+        }
+    }
+
+    &__footer {
+        display: flex;
+        justify-content: flex-end;
+        gap: 12px;
+        margin: 0 24px;
+        padding: 20px 0;
+        border-top: 1px solid var(--zenboards-border-color);
+        background: #fff;
+        .zb-btn {
+            &--cancel {
+                background: transparent;
+            }
+        }
+    }
+}
+
+// modal scrollbar hide
+.zb-react-modal {
+    &__content {
+        -ms-overflow-style: none; /* for Internet Explorer, Edge */
+        scrollbar-width: none; /* for Firefox */
+        overflow-y: scroll;
+    }
+
+    &__content::-webkit-scrollbar {
+        display: none; /* for Chrome, Safari, and Opera */
+    }
+}
+
+@media all and (max-width: 480px) {
+    .zb-react-modal {
+        &--small, &--medium,  &--large {
+            width: calc(100vw - 12px);
+            padding-top: 18px;
+            .zb-react-modal__head {
+                .zb-react-modal-buttons {
+                    .zb-dropdown-menu {
+                        display: none;
+                    }
+                }
+            }
+        }
+    }
+}

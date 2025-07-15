@@ -7,6 +7,7 @@ const Tab = ({
     tabs = [],
     defaultValue = "",
     tabValue,
+    tabContentStyles = {},
     onValueChange = () => { },
 }) => {
 
@@ -37,10 +38,9 @@ const Tab = ({
                         flexDirection="column"
                         alignItems="center"
                         justifyContent="center"
-                        minH="244px"
                         w="100%"
-                        p="16px"
                         flexShrink={0}
+                        sx={tabContentStyles}
                     >
                         {tab.content}
                     </Tabs.Content>

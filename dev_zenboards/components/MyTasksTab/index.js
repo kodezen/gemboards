@@ -47,6 +47,7 @@ const MyTasksTab = () => {
                 tabValue={tabValue}
                 tabs={tabs}
                 onValueChange={(e) => setTabValue(e.value)}
+                tabContentStyles={{ minH: "244px", p: "16px" }}
             />
         </div>
     );
