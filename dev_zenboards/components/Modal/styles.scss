@@ -7,9 +7,9 @@ body.ReactModal__Body--open {
     background: #fff;
     border-radius: 6px;
     transition: all ease 0.8s;
-    * {
-        font-family: var(--zenboards-primary-font);
-    }
+    // * {
+    //     font-family: var(--zenboards-primary-font);
+    // }
     &--small {
         width: 600px;
     }

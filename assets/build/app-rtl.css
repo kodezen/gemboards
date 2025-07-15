@@ -808,9 +808,6 @@ body.ReactModal__Body--open {
   border-radius: 6px;
   transition: all ease 0.8s;
 }
-.zb-react-modal * {
-  font-family: var(--zenboards-primary-font);
-}
 .zb-react-modal--small {
   width: 600px;
 }
@@ -1020,6 +1017,12 @@ body.ReactModal__Body--open {
     display: none;
   }
 }
+/*!*********************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/containers/frontend/pages/TaskPage/TaskDetails/styles.scss ***!
+  \*********************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.zb-react-modal--task-modal .zb-react-modal__content {
+  max-height: 84vh;
+}
 /*!*********************************************************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/containers/frontend/pages/TaskPage/styles.scss ***!
   \*********************************************************************************************************************************************************************************************************************************************************************************************************************/
@@ -1053,6 +1056,7 @@ body {
 :root {
   --zenboards-primary-color: #388BFF;
   --zenboards-text-color: #161A1D;
+  --zenboards-border-color: #E5E4E6;
   --zenboards-primary-font: "Inter", sans-serif;
   --zenboards-box-shadow: 0px 0px 1px 0px rgba(20, 26, 36, 0.20), 0px 1px 2px 0px rgba(20, 26, 36, 0.10);
 }

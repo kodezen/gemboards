@@ -107,7 +107,7 @@ const RenderTabContent = ({
   const shouldRenderInput = isComment || (!isComment && !isActivity);
 
   return (
-    <Flex flexDirection="column" gap={isActivity ? "12px" : "16px"} width="100%" alignItems="flex-start" onClick={(e) => e.stopPropagation()} maxH="270px" overflowY="auto">
+    <Flex flexDirection="column" gap={isActivity ? "12px" : "16px"} width="100%" alignItems="flex-start" onClick={(e) => e.stopPropagation()}>
       {shouldRenderInput && <RenderInput cardData={cardData} setFieldValue={setFieldValue} handleSubmit={handleSubmit} setSubmitting={setSubmitting} />}
 
       {isActivity && <Text fontSize="14px" fontWeight="600">{__(`Activity history`, "zenboards")}</Text>}

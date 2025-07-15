@@ -17,6 +17,15 @@ import { addMemberToCard, removeMemberFromCard } from '@ZRedux/slices/BoardSlice
 import MoveCardDropdown from './MoveCardDropdown';
 import axios from 'axios';
 import ReactModal from '@ZComponents/Modal/ReactModal';
+import Select from 'react-select';
+import './styles.scss';
+import { CustomOption, CustomSingleValue, PriorityPlaceholder } from '@ZComponents/ZenSelect';
+
+const priorityOptions = [
+    { value: 'low', label: __('Low', 'zenboards') },
+    { value: 'medium', label: __('Medium', 'zenboards') },
+    { value: 'high', label: __('High', 'zenboards') },
+];
 
 const TaskModal = ({
     isOpen,
@@ -46,12 +55,12 @@ const TaskModal = ({
         {
             label: __("All", "zenboards"),
             value: "all",
-            content: <RenderTabContent data={[...cardData?.comments ?? [], ...cardData?.activity ?? []]} isComment={false} isActivity={false} cardData={cardData}/>
+            content: <RenderTabContent data={[...cardData?.comments ?? [], ...cardData?.activity ?? []]} isComment={false} isActivity={false} cardData={cardData} />
         },
         {
             label: __("Comments", "zenboards"),
             value: "comments",
-            content: <RenderTabContent data={cardData?.comments ?? []} isComment={true} cardData={cardData}/>
+            content: <RenderTabContent data={cardData?.comments ?? []} isComment={true} cardData={cardData} />
         },
         // {
         //     label: __("Activity", "zenboards"),
@@ -81,7 +90,7 @@ const TaskModal = ({
 
     // Drag and Drop upload and Control + V upload all files
     const uploadFile = async (file) => {
-        console.log({file})
+        console.log({ file })
         const formData = new FormData();
         formData.append('action', `zenboards/upload_task_attachment`);
         // formData.append('zen_action', `upload_task_attachment`);
@@ -90,7 +99,7 @@ const TaskModal = ({
         formData.append('security', zenboards_nonce);
 
         const response = await axios.post(ajax_url, formData);
-        console.log({response})
+        console.log({ response })
     };
 
     return (
@@ -102,6 +111,7 @@ const TaskModal = ({
             }}
             title={__(cardData.title, "zenboards")}
             size='md'
+            suffix='task-modal'
         >
             <Flex
                 gap="24px"
@@ -121,7 +131,7 @@ const TaskModal = ({
                     <Flex
                         gap="24px"
                         alignItems="center"
-                        justifyContent="start"
+                        justifyContent="space-between"
                     >
                         <Flex
                             flexDirection="column"
@@ -146,6 +156,30 @@ const TaskModal = ({
                                     color="#FFF"
                                 >{__("+ Add", "zenboards")}</Button>
                             )}
+                        </Flex>
+
+                        <Flex flexDirection="column" gap="8px" alignItems="start">
+                            <Text
+                                color="#161A1D"
+                                fontSize="14px"
+                                fontWeight="600"
+                            >
+                                {__("Priority", "zenboards")}
+                            </Text>
+                            <Select
+                                name="board_type"
+                                options={priorityOptions}
+                                placeholder={__('Priority', 'zenboards')}
+                                className="zenboards-select zenboards-select--width-full"
+                                classNamePrefix="zenboards-select"
+                                components={{
+                                    Option: CustomOption,
+                                    SingleValue: CustomSingleValue,
+                                    Placeholder: PriorityPlaceholder
+                                }}
+                                defaultValue={priorityOptions.find(opt => opt.value === values?.board_type)}
+                                onChange={(e) => setFieldValue('board_type', e.value)}
+                            />
                         </Flex>
 
                         {/* <Flex
@@ -231,7 +265,7 @@ const TaskModal = ({
                                     for (const item of items) {
                                         if (item.kind === 'file') {
                                             const file = item.getAsFile();
-                                            console.log({file})
+                                            console.log({ file })
                                             if (file) uploadFile(file);
                                         }
                                     }
