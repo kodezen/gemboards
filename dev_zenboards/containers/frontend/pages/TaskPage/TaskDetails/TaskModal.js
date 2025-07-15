@@ -349,7 +349,7 @@ const TaskModal = ({
                             //     action: () => { },
                             // },
                             {
-                                icon: <BsBoxArrowInUpRight />,
+                                icon: <BsBoxArrowInUpRight  color='#000'/>,
                                 label: __("Move Card", "zenboards"),
                                 action: () => { setIsOpenMoveCard(true); },
                             },

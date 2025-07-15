@@ -15,7 +15,7 @@ const LabelsSelector = ({
     toggleLabel = () => {},
 }) => {
     return (
-        <Flex top="60px" position="absolute" zIndex="9999" alignItems="center" flexDirection='column' gap="8px" padding="12px" bg="white" borderRadius="md" boxShadow="md" ref={dropdownRef}>
+        <Flex width="100%" top="translateY(100%)" position="absolute" zIndex="9999" alignItems="center" flexDirection='column' gap="8px" padding="12px" bg="white" borderRadius="md" boxShadow="md" ref={dropdownRef}>
             <Text color="#161A1D" fontSize="14px" fontWeight="600">
                 {__('Add Labels', 'zenboards')}
             </Text>
@@ -35,7 +35,7 @@ const LabelsSelector = ({
                             <Checkbox.Control />
                         </Checkbox.Root>
 
-                        <Box flex="1" h="8" borderRadius="md" bg={label.color} height="24px" />
+                        <Box flex="1" h="8" borderRadius="md" bg={label.bg_color} height="24px" />
                         <AiOutlineEdit cursor="pointer" />
                     </Flex>
                 ))}

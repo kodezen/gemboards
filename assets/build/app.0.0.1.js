@@ -5776,16 +5776,28 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/flex/flex.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/box/box.js");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__);
 
 
 
+
 const LabelsFormInner = ({
   isOpen,
-  setIsOpen
+  setIsOpen,
+  colors = []
 }) => {
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {});
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Flex, {
+    gap: "8px",
+    children: colors.map(color => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Box, {
+      padding: "12px",
+      borderRadius: "full",
+      bg: color.bg_color,
+      color: color.text_color
+    }, color.id))
+  });
 };
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (LabelsFormInner);
 
@@ -5832,7 +5844,8 @@ const LabelsSelector = ({
   toggleLabel = () => {}
 }) => {
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Flex, {
-    top: "60px",
+    width: "100%",
+    top: "translateY(100%)",
     position: "absolute",
     zIndex: "9999",
     alignItems: "center",
@@ -5872,7 +5885,7 @@ const LabelsSelector = ({
           flex: "1",
           h: "8",
           borderRadius: "md",
-          bg: label.color,
+          bg: label.bg_color,
           height: "24px"
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(react_icons_ai__WEBPACK_IMPORTED_MODULE_8__.AiOutlineEdit, {
           cursor: "pointer"
@@ -5927,24 +5940,124 @@ __webpack_require__.r(__webpack_exports__);
 
 const predefinedLabels = [{
   id: 1,
-  name: 'Green',
-  color: '#34D399'
+  bg_color: '#4bce97',
+  text_color: '#1B2533',
+  board_id: 12,
+  title: 'Bug'
 }, {
   id: 2,
-  name: 'Yellow',
-  color: '#FBBF24'
+  bg_color: '#f5cd47',
+  text_color: '#1B2533',
+  board_id: 12,
+  title: 'Feature'
 }, {
   id: 3,
-  name: 'Orange',
-  color: '#FB923C'
+  bg_color: '#faa53d',
+  text_color: '#1B2533',
+  board_id: 12,
+  title: 'Improvement'
 }, {
   id: 4,
-  name: 'Red',
-  color: '#F87171'
+  bg_color: '#e774bb',
+  text_color: '#1B2533',
+  board_id: 12,
+  title: 'Design'
 }, {
   id: 5,
-  name: 'Purple',
-  color: '#A78BFA'
+  bg_color: '#9f8fef',
+  text_color: '#1B2533',
+  board_id: 12,
+  title: 'Research'
+}, {
+  id: 6,
+  bg_color: '#579dff',
+  text_color: '#1B2533',
+  board_id: 12,
+  title: 'Backend'
+}, {
+  id: 7,
+  bg_color: '#60c6d2',
+  text_color: '#1B2533',
+  board_id: 12,
+  title: 'Frontend'
+}, {
+  id: 8,
+  bg_color: '#94c748',
+  text_color: '#1B2533',
+  board_id: 12,
+  title: 'QA'
+}, {
+  id: 9,
+  bg_color: '#e96868',
+  text_color: '#1B2533',
+  board_id: 12,
+  title: 'Urgent'
+}, {
+  id: 10,
+  bg_color: '#d3d3d3',
+  text_color: '#1B2533',
+  board_id: 12,
+  title: 'Low Priority'
+}, {
+  id: 11,
+  bg_color: '#6b778c',
+  text_color: '#FFFFFF',
+  board_id: 12,
+  title: 'Documentation'
+}, {
+  id: 12,
+  bg_color: '#ff8b8b',
+  text_color: '#1B2533',
+  board_id: 12,
+  title: 'Critical'
+}, {
+  id: 13,
+  bg_color: '#a382ff',
+  text_color: '#1B2533',
+  board_id: 12,
+  title: 'Innovation'
+}, {
+  id: 14,
+  bg_color: '#4dc2d1',
+  text_color: '#1B2533',
+  board_id: 12,
+  title: 'Database'
+}, {
+  id: 15,
+  bg_color: '#ffaf66',
+  text_color: '#1B2533',
+  board_id: 12,
+  title: 'API'
+}, {
+  id: 16,
+  bg_color: '#d99bff',
+  text_color: '#1B2533',
+  board_id: 12,
+  title: 'UX/UI'
+}, {
+  id: 17,
+  bg_color: '#8ed1f7',
+  text_color: '#1B2533',
+  board_id: 12,
+  title: 'Mobile'
+}, {
+  id: 18,
+  bg_color: '#5d6b8a',
+  text_color: '#FFFFFF',
+  board_id: 12,
+  title: 'Security'
+}, {
+  id: 19,
+  bg_color: '#ffd351',
+  text_color: '#1B2533',
+  board_id: 12,
+  title: 'Testing'
+}, {
+  id: 20,
+  bg_color: '#7bc86c',
+  text_color: '#1B2533',
+  board_id: 12,
+  title: 'Done'
 }];
 const Labels = ({
   cardData = {}
@@ -5957,7 +6070,7 @@ const Labels = ({
   const toggleLabel = labelId => {
     setSelectedLabels(prev => prev.some(l => l.id === labelId) ? prev.filter(l => l.id !== labelId) : [...prev, predefinedLabels.find(l => l.id === labelId)]);
   };
-  const filteredLabels = predefinedLabels.filter(label => label.name.toLowerCase().includes(searchTerm.toLowerCase()));
+  const filteredLabels = predefinedLabels.filter(label => label.title.toLowerCase().includes(searchTerm.toLowerCase()));
 
   // Close dropdown if clicked outside
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
@@ -5973,16 +6086,18 @@ const Labels = ({
     flexDirection: "column",
     justifyContent: "center",
     position: "relative",
+    width: "36%",
+    gap: "8px",
     children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Text, {
       color: "#161A1D",
       fontSize: "14px",
       fontWeight: "600",
       children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Labels', 'zenboards')
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Flex, {
-      gap: "4px",
-      mb: 3,
+      gap: "8px",
+      flexWrap: "wrap",
       children: [selectedLabels.map(label => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Box, {
-        bg: label.color,
+        bg: label.bg_color,
         color: "white",
         borderRadius: "md",
         width: "32px",
@@ -6007,7 +6122,8 @@ const Labels = ({
       dropdownRef: dropdownRef
     }), isOpenForm && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_LabelsFormInner__WEBPACK_IMPORTED_MODULE_2__["default"], {
       isOpen: isOpenForm,
-      setIsOpen: setIsOpenForm
+      setIsOpen: setIsOpenForm,
+      colors: predefinedLabels
     })]
   });
 };
@@ -6888,7 +7004,9 @@ const TaskModal = ({
           //     action: () => { },
           // },
           {
-            icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsx)(react_icons_bs__WEBPACK_IMPORTED_MODULE_27__.BsBoxArrowInUpRight, {}),
+            icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsx)(react_icons_bs__WEBPACK_IMPORTED_MODULE_27__.BsBoxArrowInUpRight, {
+              color: "#000"
+            }),
             label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Move Card", "zenboards"),
             action: () => {
               setIsOpenMoveCard(true);
