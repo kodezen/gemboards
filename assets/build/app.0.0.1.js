@@ -6417,8 +6417,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/button/button.js");
 /* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/box/box.js");
 /* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/textarea/textarea.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/image/image.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/wrap/wrap.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/wrap/wrap.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/image/image.js");
 /* harmony import */ var _RightActions__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./RightActions */ "./dev_zenboards/containers/frontend/pages/TaskPage/TaskDetails/RightActions.js");
 /* harmony import */ var _assets_StaticIcons__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../../../../assets/StaticIcons */ "./assets/StaticIcons/index.js");
 /* harmony import */ var _ZComponents_AvatarGroup__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @ZComponents/AvatarGroup */ "./dev_zenboards/components/AvatarGroup/index.js");
@@ -6548,7 +6548,7 @@ const TaskModal = ({
     formData.append('file', file);
     formData.append('security', _ZUtils_helper__WEBPACK_IMPORTED_MODULE_6__.zenboards_nonce);
     const response = await axios__WEBPACK_IMPORTED_MODULE_19__["default"].post(_ZUtils_helper__WEBPACK_IMPORTED_MODULE_6__.ajax_url, formData);
-    if (response.data?.success && response?.data?.data?.url) {
+    if (response.data?.success && response?.data?.data?.file_url) {
       setUploadedPreviews(prev => [...prev, response?.data?.data?.file_url]);
     }
     console.log({
@@ -6675,7 +6675,7 @@ const TaskModal = ({
               },
               children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Save", "zenboards")
             })]
-          }), isEditingDesc || !cardData.description ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_23__.Box, {
+          }), isEditingDesc || !cardData.description ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_23__.Box, {
             id: "dropZone",
             onDragOver: e => e.preventDefault(),
             onDrop: e => {
@@ -6695,7 +6695,7 @@ const TaskModal = ({
                 }
               }
             },
-            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_24__.Textarea, {
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_24__.Textarea, {
               placeholder: "Add more detailed description...",
               name: "task_description",
               defaultValue: cardData.description,
@@ -6703,7 +6703,41 @@ const TaskModal = ({
                 setFieldValue(`columns[${columnIndex}].cards[${cardIndex}].description`, e.target.value);
                 setFieldValue('task_id', cardData.task_id);
               }
-            })
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_25__.Wrap, {
+              spacing: "10px",
+              mt: 2,
+              children: uploadedPreviews.map((url, index) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_25__.WrapItem, {
+                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_23__.Box, {
+                  position: "relative",
+                  width: "80px",
+                  height: "80px",
+                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_23__.Box, {
+                    position: "absolute",
+                    top: "0",
+                    right: "0",
+                    bg: "blackAlpha.700",
+                    color: "white",
+                    borderRadius: "full",
+                    p: "2px",
+                    cursor: "pointer",
+                    zIndex: "1",
+                    onClick: () => {
+                      const updatedPreviews = [...uploadedPreviews];
+                      updatedPreviews.splice(index, 1);
+                      setUploadedPreviews(updatedPreviews);
+                    },
+                    children: "\u2715"
+                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_26__.Image, {
+                    src: url,
+                    alt: `uploaded-${index}`,
+                    boxSize: "80px",
+                    objectFit: "cover",
+                    rounded: "md",
+                    border: "1px solid #ccc"
+                  })]
+                })
+              }, index))
+            })]
           }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.Fragment, {
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_21__.Text, {
               fontSize: "14px",
@@ -6724,7 +6758,7 @@ const TaskModal = ({
                 justifyContent: "center",
                 bg: "#F7FAFC",
                 mt: 2,
-                children: isImage ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_25__.Image, {
+                children: isImage ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_26__.Image, {
                   src: attachment.file_url,
                   alt: attachment.file_name || `Attachment ${index + 1}`,
                   width: "100%",
@@ -6746,19 +6780,6 @@ const TaskModal = ({
             fontSize: "14px",
             fontWeight: "600",
             children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Attachments", "zenboards")
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_26__.Wrap, {
-            spacing: "10px",
-            mt: 2,
-            children: uploadedPreviews.map((url, index) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_26__.WrapItem, {
-              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_25__.Image, {
-                src: url,
-                alt: `uploaded-${index}`,
-                boxSize: "80px",
-                objectFit: "cover",
-                rounded: "md",
-                border: "1px solid #ccc"
-              })
-            }, index))
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_AttachmentsModal__WEBPACK_IMPORTED_MODULE_15__["default"], {
             isOpen: openAttachmentModal,
             onClose: () => setOpenAttachmentModal(false)

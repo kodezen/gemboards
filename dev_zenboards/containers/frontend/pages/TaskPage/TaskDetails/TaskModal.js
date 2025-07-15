@@ -93,7 +93,7 @@ const TaskModal = ({
         formData.append('security', zenboards_nonce);
 
         const response = await axios.post(ajax_url, formData);
-        if (response.data?.success && response?.data?.data?.url) {
+        if (response.data?.success && response?.data?.data?.file_url) {
             setUploadedPreviews(prev => [...prev, response?.data?.data?.file_url]);
         }
         console.log({ response })
@@ -253,6 +253,43 @@ const TaskModal = ({
                                         setFieldValue('task_id', cardData.task_id);
                                     }}
                                 />
+                                <Wrap spacing="10px" mt={2}>
+                                    {uploadedPreviews.map((url, index) => (
+                                        <WrapItem key={index}>
+                                            <Box position="relative" width="80px" height="80px">
+                                                {/* Remove button */}
+                                                <Box
+                                                    position="absolute"
+                                                    top="0"
+                                                    right="0"
+                                                    bg="blackAlpha.700"
+                                                    color="white"
+                                                    borderRadius="full"
+                                                    p="2px"
+                                                    cursor="pointer"
+                                                    zIndex="1"
+                                                    onClick={() => {
+                                                        const updatedPreviews = [...uploadedPreviews];
+                                                        updatedPreviews.splice(index, 1);
+                                                        setUploadedPreviews(updatedPreviews);
+                                                    }}
+                                                >
+                                                    ✕
+                                                </Box>
+
+                                                {/* Image */}
+                                                <Image
+                                                    src={url}
+                                                    alt={`uploaded-${index}`}
+                                                    boxSize="80px"
+                                                    objectFit="cover"
+                                                    rounded="md"
+                                                    border="1px solid #ccc"
+                                                />
+                                            </Box>
+                                        </WrapItem>
+                                    ))}
+                                </Wrap>
                             </Box>
                         ) : (
                             <>
@@ -307,7 +344,7 @@ const TaskModal = ({
                         <Text color="#161A1D" fontSize="14px" fontWeight="600">
                             {__("Attachments", "zenboards")}
                         </Text>
-                        <Wrap spacing="10px" mt={2}>
+                        {/* <Wrap spacing="10px" mt={2}>
                             {uploadedPreviews.map((url, index) => (
                                 <WrapItem key={index}>
                                     <Image
@@ -320,7 +357,7 @@ const TaskModal = ({
                                     />
                                 </WrapItem>
                             ))}
-                        </Wrap>
+                        </Wrap> */}
                         <AttachmentsModal
                             isOpen={openAttachmentModal}
                             onClose={() => setOpenAttachmentModal(false)}
