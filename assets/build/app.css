@@ -795,6 +795,234 @@ h2.react-datepicker__current-month {
   vertical-align: -0.125em;
 }
 
+/*!***************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/components/Modal/styles.scss ***!
+  \***************************************************************************************************************************************************************************************************************************************************************************************************/
+body.ReactModal__Body--open {
+  overflow: hidden;
+}
+
+.zb-react-modal {
+  position: relative;
+  background: #fff;
+  border-radius: 6px;
+  transition: all ease 0.8s;
+}
+.zb-react-modal--small {
+  width: 600px;
+}
+.zb-react-modal--medium {
+  width: 1020px;
+}
+.zb-react-modal--large {
+  width: calc(100vw - 17px);
+  min-height: 100vh;
+}
+.zb-react-modal__head {
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  flex-direction: row;
+  align-items: center;
+  margin: 0 24px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--zenboards-border-color);
+}
+.zb-react-modal__head-title {
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--zenboards-text-color-black);
+  margin: 0;
+}
+.zb-react-modal__head p {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: auto;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+.zb-react-modal__head p .zb-icon--angle-right {
+  position: relative;
+  right: 0;
+  rotate: none;
+}
+.zb-react-modal__head p .zb-icon--angle-right::before {
+  font-size: 12px;
+  color: #0F0E16;
+}
+.zb-react-modal__head .zb-react-modal-buttons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.zb-react-modal__head .zb-react-modal-buttons button {
+  padding: 8px;
+  width: 24px;
+  height: 24px;
+  background: #fff;
+  color: #111;
+  border: 1px solid #DEDEDE !important;
+  border-radius: 4px;
+  display: flex;
+  transition: all 0.3s ease;
+  justify-content: center;
+  align-items: center;
+  font-size: 16px;
+  cursor: pointer;
+}
+.zb-react-modal__head .zb-react-modal-buttons button:hover {
+  border-color: var(--zenboards-primary-color) !important;
+}
+.zb-react-modal__head .zb-react-modal-buttons button:hover .zb-icon--close {
+  transition: all 0.3s ease;
+}
+.zb-react-modal__head .zb-react-modal-buttons button:hover .zb-icon--close::before {
+  color: var(--zenboards-primary-color);
+}
+.zb-react-modal__head .zb-react-modal-buttons button .zb-icon--close::before {
+  transition: all 0.3s ease;
+  color: #BDBDBD;
+}
+.zb-react-modal__head .zb-react-modal-buttons .zb-btn--ai-course {
+  padding: 12px 24px;
+  font-size: 14px;
+  background: var(--zenboards-secondary-color);
+  color: var(--zenboards-primary-color);
+  display: flex;
+  align-items: center;
+  height: 40px;
+  min-width: 180px;
+}
+.zb-react-modal__head .zb-react-modal-buttons .zb-course-submit-btn {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+}
+.zb-react-modal__head .zb-react-modal-buttons .zb-course-submit-btn .zb-btn--status-select {
+  height: 40px;
+  width: auto;
+}
+.zb-react-modal__head .zb-react-modal-buttons .zb-course-submit-btn .zb-status-modal {
+  right: 190px;
+  width: auto;
+}
+.zb-react-modal__head .zb-react-modal-buttons .zb-course-submit-btn .zb-status-modal__content .zb-btn--status-close {
+  width: auto;
+  height: auto;
+}
+.zb-react-modal__head .zb-react-modal-buttons .zb-course-submit-btn .zb-custom-select--submit-box .zb-custom-select--container {
+  width: 100px;
+  min-height: 40px;
+}
+.zb-react-modal__head .zb-react-modal-buttons .zb-course-submit-btn .zb-custom-select--submit-box .zb-custom-select--single-value {
+  padding: 0;
+}
+.zb-react-modal__head .zb-react-modal-buttons .zb-course-submit-btn .zb-custom-select--submit-box .zb-custom-select .zb-select-single-label {
+  margin: 0;
+  padding: 0 12px;
+}
+.zb-react-modal__head .zb-react-modal-buttons .zb-course-submit-btn .zb-btn--preset-gray {
+  border: 1px solid var(--zenboards-border-color);
+}
+.zb-react-modal__head .zb-react-modal-buttons .zb-course-submit-btn .zb-btn--submit-box {
+  min-width: 105px;
+  height: 40px;
+  padding: 4px 8px;
+}
+.zb-react-modal__content {
+  background: #fff;
+  padding: 24px;
+}
+.zb-react-modal__content .zb-btn-close-modal {
+  position: absolute;
+  right: -12px;
+  top: -12px;
+  background: #fff;
+  border: none;
+  padding: 8px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.zb-react-modal__content .zb-btn-close-modal:hover .zb-icon--close::before {
+  color: var(--zenboards-primary-color);
+}
+.zb-react-modal__content .zb-editor {
+  padding: unset;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  margin-bottom: 10px;
+}
+.zb-react-modal__content .zb-editor__title {
+  margin-bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.zb-react-modal__content .zb-editor__title-input {
+  font-weight: 400;
+  font-size: 14px;
+  height: 40px;
+  background: #FFFFFF;
+  border: 1px solid var(--zenboards-border-color) !important;
+  border-radius: 4px;
+  margin: 0;
+}
+.zb-react-modal__content .zb-editor-title {
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 19px;
+  display: flex;
+  align-items: center;
+  letter-spacing: 0.02em;
+  color: #1C1F22;
+}
+.zb-react-modal__content .zb-editor .mce-tinymce .mce-toolbar-grp {
+  border-bottom: unset !important;
+  background: transparent !important;
+}
+.zb-react-modal__content .zb-table__table {
+  overflow-x: scroll;
+}
+.zb-react-modal__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin: 0 24px;
+  padding: 20px 0;
+  border-top: 1px solid var(--zenboards-border-color);
+  background: #fff;
+}
+.zb-react-modal__footer .zb-btn--cancel {
+  background: transparent;
+}
+
+.zb-react-modal__content {
+  -ms-overflow-style: none; /* for Internet Explorer, Edge */
+  scrollbar-width: none; /* for Firefox */
+  overflow-y: scroll;
+}
+.zb-react-modal__content::-webkit-scrollbar {
+  display: none; /* for Chrome, Safari, and Opera */
+}
+
+@media all and (max-width: 480px) {
+  .zb-react-modal--small, .zb-react-modal--medium, .zb-react-modal--large {
+    width: calc(100vw - 12px);
+    padding-top: 18px;
+  }
+  .zb-react-modal--small .zb-react-modal__head .zb-react-modal-buttons .zb-dropdown-menu, .zb-react-modal--medium .zb-react-modal__head .zb-react-modal-buttons .zb-dropdown-menu, .zb-react-modal--large .zb-react-modal__head .zb-react-modal-buttons .zb-dropdown-menu {
+    display: none;
+  }
+}
+/*!*********************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/containers/frontend/pages/TaskPage/TaskDetails/styles.scss ***!
+  \*********************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.zb-react-modal--task-modal .zb-react-modal__content {
+  max-height: 84vh;
+}
 /*!*********************************************************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/containers/frontend/pages/TaskPage/styles.scss ***!
   \*********************************************************************************************************************************************************************************************************************************************************************************************************************/
@@ -811,11 +1039,12 @@ h2.react-datepicker__current-month {
 .zenboards-task-card-list .zenbaords-task-card:last-child {
   border-bottom: none;
 }
-/*!************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/containers/frontend/pages/Profile/PreferencesMenu/styles.scss ***!
-  \************************************************************************************************************************************************************************************************************************************************************************************************************************************/
-.css-1u5nqpo:is(:checked, [data-checked], [aria-checked=true], [data-state=checked]) {
-  background-color: #388BFF;
+/*!***************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/components/CheckBoxAndSwitch/styles.scss ***!
+  \***************************************************************************************************************************************************************************************************************************************************************************************************************/
+.zenboards-checkbox-switch__control:is(:checked, [data-checked], [aria-checked=true], [data-state=checked]) {
+  background: var(--zenboards-primary-color);
+  border: 0;
 }
 /*!*******************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/app.scss ***!
@@ -827,6 +1056,8 @@ body {
 :root {
   --zenboards-primary-color: #388BFF;
   --zenboards-text-color: #161A1D;
+  --zenboards-border-color: #E5E4E6;
+  --zenboards-primary-font: "Inter", sans-serif;
   --zenboards-box-shadow: 0px 0px 1px 0px rgba(20, 26, 36, 0.20), 0px 1px 2px 0px rgba(20, 26, 36, 0.10);
 }
 
@@ -846,14 +1077,20 @@ body {
   box-shadow: none;
   height: 100%;
   min-height: unset;
+  font-size: 14px;
 }
 .zenboards-select .zenboards-select__menu {
   background: #fff;
   min-width: -moz-min-content;
   min-width: min-content;
+  font-size: 14px;
+}
+.zenboards-select .zenboards-select__placeholder {
+  font-size: 14px;
 }
 .zenboards-select .zenboards-select__option {
   color: #141A24;
+  font-size: 14px;
   white-space: nowrap;
   width: 100%;
 }
@@ -865,10 +1102,12 @@ body {
   background: var(--zenboards-primary-color) !important;
   color: #fff !important;
   width: 100%;
+  font-size: 14px;
 }
 .zenboards-select .zenboards-select__option--is-selected {
   background: var(--zenboards-primary-color) !important;
   color: #fff !important;
+  font-size: 14px;
 }
 .zenboards-select .zenboards-select__multi-value {
   background: var(--zenboards-primary-color) !important;
@@ -881,6 +1120,7 @@ body {
 }
 .zenboards-select .zenboards-select__single-value {
   color: #141A24;
+  font-size: 14px;
 }
 
 .zenboards-notification {

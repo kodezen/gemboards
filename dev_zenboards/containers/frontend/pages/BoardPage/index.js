@@ -146,79 +146,90 @@ const BoardPage = () => {
                                 justifyContent="space-between"
                                 w="100%"
                             >
-                                <InputGroup flex="1" startElement={<SearchIcon />} >
-                                    <Input
-                                        placeholder="Search board..."
-                                        value={searchTerm}
-                                        onChange={(e) => {
-                                            setSearchTerm(e.currentTarget.value)
-                                        }}
+                                <Text fontSize="24px" fontWeight="600">{__('All Boards', 'zenboards')}</Text>
+                                <Box
+                                    display="flex"
+                                    flexDirection="row"
+                                    alignItems="center"
+                                    gap="12px"
+                                >
+                                    <InputGroup flex="1" startElement={<SearchIcon />} >
+                                        <Input placeholder="Search board..." />
+                                    </InputGroup>
+
+                                    <Button
+                                        onClick={() => setOpenDrawer(true)}
+                                        bg="var(--zenboards-primary-color)"
+                                        variant="solid">
+                                        <Box
+                                            as="svg"
+                                            viewBox="0 0 24 24"
+                                            boxSize="32px"
+                                            fill="#ffffff"
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            color="#ffffff"
+                                        >
+                                            <path d="M6 12H18" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                            <path d="M12 18V6" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                        </Box>
+                                        {__('Add new board', 'zenboards')}
+                                    </Button>
+
+                                    <BoardDrawer
+                                        openDrawer={openDrawer}
+                                        setOpenDrawer={setOpenDrawer}
                                     />
-
-                                </InputGroup>
-
-                                <Button
-                                    onClick={() => setOpenDrawer(true)}
-                                    bg="var(--zenboards-primary-color)"
-                                    variant="solid">
-                                    <Box
-                                        as="svg"
-                                        viewBox="0 0 24 24"
-                                        boxSize="32px"
-                                        fill="#ffffff"
-                                        xmlns="http://www.w3.org/2000/svg"
-                                        color="#ffffff"
-                                    >
-                                        <path d="M6 12H18" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                                        <path d="M12 18V6" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                                    </Box>
-                                    {__('Add new board', 'zenboards')}
-                                </Button>
-
-                                <BoardDrawer
-                                    openDrawer={openDrawer}
-                                    setOpenDrawer={setOpenDrawer}
-                                />
-                                {/* </Box> */}
+                                </Box>
                             </Box>
+
                             <Box
                                 display="flex"
                                 flexDirection="row"
                                 alignItems="center"
-                                gap="8px"
+                                justifyContent="space-between"
+                                w="100%"
+                            >
+                                <Box
+                                    display="flex"
+                                    flexDirection="row"
+                                    alignItems="center"
+                                    gap="8px"
 
-                            >
-                                <Text
-                                    fontSize="16px"
-                                    fontWeight="400"
-                                    color="gray.800"
-                                >{__('Filter by', 'zenboards')}</Text>
-                                <Dropdown
-                                    placeholder='Select'
-                                    options={activeOptions}
-                                    isMulti={false}
-                                />
-                                <Dropdown
-                                    placeholder='Select'
-                                    options={ascendingOptions}
-                                    isMulti={false}
-                                />
+                                >
+                                    <Text
+                                        fontSize="16px"
+                                        fontWeight="400"
+                                        color="gray.800"
+                                    >{__('Filter by', 'zenboards')}</Text>
+                                    <Dropdown
+                                        name='filter.sort_by_act_inact'
+                                        placeholder='Select'
+                                        options={activeOptions}
+                                        isMulti={false}
+                                    />
+                                    <Dropdown
+                                        name='filter.sort_by_asc_desc'
+                                        placeholder='Select'
+                                        options={ascendingOptions}
+                                        isMulti={false}
+                                    />
+                                </Box>
+                                <Box
+                                    display="flex"
+                                    flexDirection="row"
+                                    alignItems="center"
+                                    gap="8px"
+                                >
+                                    <Button onClick={() => setLayout('grid')} bg=
+                                        {layout === "grid" ? '#E0E4E8' : '#FFF'} variant="outline" borderRadius="4px">
+                                        <GridIcon />
+                                    </Button>
+                                    <Button onClick={() => setLayout('flex')} bg={layout === "flex" ? '#E0E4E8' : '#FFF'} variant="outline" borderRadius="4px">
+                                        <MenuIcon />
+                                    </Button>
+                                </Box>
                             </Box>
-                            <Box
-                                display="flex"
-                                flexDirection="row"
-                                alignItems="center"
-                                gap="8px"
-                            >
-                                <Button onClick={() => setLayout('grid')} bg=
-                                    {layout === "grid" ? '#E0E4E8' : '#FFF'} variant="outline" borderRadius="4px">
-                                    <GridIcon />
-                                </Button>
-                                <Button onClick={() => setLayout('flex')} bg={layout === "flex" ? '#E0E4E8' : '#FFF'} variant="outline" borderRadius="4px">
-                                    <MenuIcon />
-                                </Button>
-                            </Box>
-                            {/* </Box> */}
+
                             <Box
                                 padding="16px"
                                 borderRadius="6px"
@@ -266,7 +277,8 @@ const BoardPage = () => {
                                 )}
                             </Box>
                         </Box>
-                        )}}
+                    )
+                }}
             </Formik >
         </Box >
     );

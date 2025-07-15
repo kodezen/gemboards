@@ -1,12 +1,13 @@
-import { Box, Badge, Avatar, Text, HStack, VStack, Spacer } from "@chakra-ui/react";
+import { Box, Badge, Avatar, Text, HStack, Spacer } from "@chakra-ui/react";
+import { __ } from '@wordpress/i18n';
 
 const TaskCard = ({
-    board_name,
-    column_title,
-    card_title,
-    priority,
-    due_date,
-    assignee
+    board_name = __('Board 1', 'zenboards'),
+    column_title = __('Column 1', 'zenboards'),
+    card_title = __('Card 1', 'zenboards'),
+    priority = __('Low', 'zenboards'),
+    due_date = "N/A",
+    assignee = []
 }) => {
     return (
         <Box
@@ -40,7 +41,7 @@ const TaskCard = ({
                     variant="solid"
                     fontSize="0.7em"
                     bg="white"
-                    >
+                >
                     ● {priority}
                 </Badge>
                 <Text
@@ -51,7 +52,7 @@ const TaskCard = ({
                 <Spacer />
                 <HStack
                     spacing="-10px">
-                    {assignee.map(user => (
+                    {assignee.length > 0 && assignee.map(user => (
                         <Avatar.Root key={user.id}>
                             <Avatar.Fallback
                                 name={user.name}
