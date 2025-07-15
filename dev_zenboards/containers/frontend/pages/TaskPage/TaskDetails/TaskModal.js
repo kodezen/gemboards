@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import Modal from '@ZComponents/Modal/Modal';
-import { Box, Button, Flex, Text, Textarea } from '@chakra-ui/react';
+import { Box, Button, Flex, Image, Text, Textarea, Wrap, WrapItem } from '@chakra-ui/react';
 import RightActions from './RightActions';
 import { CalenderIcon, LeftBarIcon, LinkIcon, MenuIcon, ServerIcon, UserRoundMinus, UserRoundPlus } from '../../../../../../assets/StaticIcons';
 import AvatarGroupList from '@ZComponents/AvatarGroup';
@@ -17,6 +17,7 @@ import { addMemberToCard, removeMemberFromCard } from '@ZRedux/slices/BoardSlice
 import MoveCardDropdown from './MoveCardDropdown';
 import axios from 'axios';
 import ReactModal from '@ZComponents/Modal/ReactModal';
+import AttachmentsModal from './AttachmentsModal';
 
 const TaskModal = ({
     isOpen,
@@ -36,6 +37,7 @@ const TaskModal = ({
     const [isEditingDesc, setIsEditingDesc] = useState(false);
     const [isOpenAddDate, setOpenAddDate] = useState(false);
     const [searchQuery, setSearchQuery] = useState(false);
+    const [openAttachmentModal, setOpenAttachmentModal] = useState(false);
 
     const dispatch = useDispatch();
 
@@ -78,6 +80,7 @@ const TaskModal = ({
     }, [searchQuery, currentBoardMembers]);
 
     const isCurrentUserInThisTask = cardData?.assignee?.find((member) => member?.id === parseInt(current_user_id));
+    const [uploadedPreviews, setUploadedPreviews] = useState([]);
 
     // Drag and Drop upload and Control + V upload all files
     const uploadFile = async (file) => {
@@ -90,7 +93,11 @@ const TaskModal = ({
         formData.append('security', zenboards_nonce);
 
         const response = await axios.post(ajax_url, formData);
+        if (response.data?.success && response?.data?.data?.url) {
+            setUploadedPreviews(prev => [...prev, response?.data?.data?.file_url]);
+        }
         console.log({response})
+        console.log(uploadedPreviews);
     };
 
     return (
@@ -205,6 +212,50 @@ const TaskModal = ({
                         )}
                     </Flex>
 
+                    {/* Attachments*/}
+                    <Box
+                    id="dropZone"
+                    onDragOver={(e) => e.preventDefault()}
+                    onDrop={(e) => {
+                        e.preventDefault();
+                        const files = Array.from(e.dataTransfer.files);
+                        files.forEach(uploadFile);
+                    }}
+                    onPaste={e => {
+                        const items = e.clipboardData.items;
+                        for (const item of items) {
+                            if (item.kind === 'file') {
+                                const file = item.getAsFile();
+                                console.log({file})
+                                if (file) uploadFile(file);
+                            }
+                        }
+                    }}
+                    >
+                        <Text color="#161A1D" fontSize="14px" fontWeight="600">
+                                {__("Attachments", "zenboards")}
+                        </Text>
+                      <Wrap spacing="10px" mt={2}>
+                        {uploadedPreviews.map((url, index) => (
+                            <WrapItem key={index}>
+                                <Image
+                                    src={url}
+                                    alt={`uploaded-${index}`}
+                                    boxSize="80px"
+                                    objectFit="cover"
+                                    rounded="md"
+                                    border="1px solid #ccc"
+                                />
+                            </WrapItem>
+                        ))}
+                    </Wrap>
+                        <AttachmentsModal
+                            isOpen={openAttachmentModal}
+                            onClose={()=> setOpenAttachmentModal(false)}
+                            // onFileUpload={uploadFile}
+                        />
+                    </Box>
+
                     {/* Section 3 */}
                     <Flex flexDirection="column" gap="8px">
                         <Flex alignItems="center" justifyContent="space-between">
@@ -219,23 +270,23 @@ const TaskModal = ({
                         </Flex>
                         {(isEditingDesc || !cardData.description) ? (
                             <Box
-                                id="dropZone"
-                                onDragOver={(e) => e.preventDefault()}
-                                onDrop={(e) => {
-                                    e.preventDefault();
-                                    const files = Array.from(e.dataTransfer.files);
-                                    files.forEach(uploadFile);
-                                }}
-                                onPaste={e => {
-                                    const items = e.clipboardData.items;
-                                    for (const item of items) {
-                                        if (item.kind === 'file') {
-                                            const file = item.getAsFile();
-                                            console.log({file})
-                                            if (file) uploadFile(file);
-                                        }
-                                    }
-                                }}
+                                // id="dropZone"
+                                // onDragOver={(e) => e.preventDefault()}
+                                // onDrop={(e) => {
+                                //     e.preventDefault();
+                                //     const files = Array.from(e.dataTransfer.files);
+                                //     files.forEach(uploadFile);
+                                // }}
+                                // onPaste={e => {
+                                //     const items = e.clipboardData.items;
+                                //     for (const item of items) {
+                                //         if (item.kind === 'file') {
+                                //             const file = item.getAsFile();
+                                //             console.log({file})
+                                //             if (file) uploadFile(file);
+                                //         }
+                                //     }
+                                // }}
                             >
                                 <Textarea
                                     placeholder="Add more detailed description..."
@@ -252,6 +303,7 @@ const TaskModal = ({
                                 {__(cardData?.description ?? '', "zenboards")}
                             </Text>)}
                     </Flex>
+                   
 
                     {/* Section 4 */}
                     <Tab
@@ -287,7 +339,7 @@ const TaskModal = ({
                             {
                                 icon: <LinkIcon />,
                                 label: __("Attachment", "zenboards"),
-                                action: () => { }, // @todo: open modal to upload attachment
+                                action: () => {setOpenAttachmentModal(true)}, // @todo: open modal to upload attachment
                             },
                             {
                                 icon: <MenuIcon />,

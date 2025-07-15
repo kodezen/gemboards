@@ -1,0 +1,43 @@
+import { __ } from '@wordpress/i18n';
+import Modal from '@ZComponents/Modal/Modal';
+import { Box, FileUpload, Icon } from "@chakra-ui/react";
+import { LuUpload } from "react-icons/lu";
+
+const AttachmentsModal = ({
+    isOpen = false,
+    onClose = () => { },
+    title = __("Attachment", "zenboards"),
+    size = 'sm',
+    onFileUpload = () => {},
+}) => {
+
+    return (
+        <Modal
+            isOpen={isOpen}
+            onClose={onClose}
+            title={title}
+            size={size}
+        >
+            <FileUpload.Root
+            maxW="xl"
+            alignItems="stretch"
+            maxFiles={10}
+            // onDropAccepted={(files) => files.forEach(onFileUpload)}
+            >
+                <FileUpload.HiddenInput />
+                <FileUpload.Dropzone>
+                    <Icon size="md" color="fg.muted">
+                        <LuUpload />
+                    </Icon>
+                    <FileUpload.DropzoneContent>
+                        <Box>Drag and drop files here</Box>
+                        <Box color="fg.muted">.png, .jpg up to 5MB</Box>
+                    </FileUpload.DropzoneContent>
+                </FileUpload.Dropzone>
+                <FileUpload.List />
+            </FileUpload.Root>
+        </Modal>
+    );
+};
+
+export default AttachmentsModal;
