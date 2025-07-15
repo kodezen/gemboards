@@ -233,6 +233,14 @@ export function formatDateForTaskDetails(date) {
   return `${year}-${month}-${day}`;
 }
 
+export const capitalizeFirstLetter = (string = '') => {
+	if (string.includes('-') || string.includes('_')) {
+		const newString = string.replace(/[-_]/g, ' ');
+		return newString.charAt(0).toUpperCase() + newString.slice(1);
+	}
+	return string.charAt(0).toUpperCase() + string.slice(1);
+};
+
 export function formatTimeAMPM(date) {
   if (!date) return '';
 

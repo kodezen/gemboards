@@ -5,7 +5,7 @@ import { Box, Button, Flex, Text, Textarea } from '@chakra-ui/react';
 import RightActions from './RightActions';
 import { CalenderIcon, LeftBarIcon, LinkIcon, MenuIcon, ServerIcon, UserRoundMinus, UserRoundPlus } from '../../../../../../assets/StaticIcons';
 import AvatarGroupList from '@ZComponents/AvatarGroup';
-import { ajax_url, current_user_id, formatDateTimeRange, zenboards_nonce } from '@ZUtils/helper';
+import { ajax_url, capitalizeFirstLetter, current_user_id, formatDateTimeRange, zenboards_nonce } from '@ZUtils/helper';
 import Tab from '@ZComponents/Tab';
 import RenderTabContent from './RenderTabContent';
 import { areAllKeysFilled } from '../helper';
@@ -102,6 +102,11 @@ const TaskModal = ({
         console.log({ response })
     };
 
+    const taskPriority = cardData?.priority.length > 0 ? cardData?.priority.map(p => ({
+        name: capitalizeFirstLetter(p.name),
+        value: p.slug,
+    })) : [];
+
     return (
         <ReactModal
             isOpen={isOpen}
@@ -172,13 +177,18 @@ const TaskModal = ({
                                 placeholder={__('Priority', 'zenboards')}
                                 className="zenboards-select zenboards-select--width-full"
                                 classNamePrefix="zenboards-select"
-                                components={{
-                                    Option: CustomOption,
-                                    SingleValue: CustomSingleValue,
-                                    Placeholder: PriorityPlaceholder
+                                // components={{
+                                //     Option: CustomOption,
+                                //     SingleValue: CustomSingleValue,
+                                //     Placeholder: PriorityPlaceholder
+                                // }}
+                                defaultValue={priorityOptions.find(opt => opt.value === (taskPriority.length > 0 ? taskPriority[0].value : ''))}
+                                onChange={(e) => {
+                                    setFieldValue('priority', e.value)
+                                    setFieldValue('column_id', cardData?.column_id);
+                                    setFieldValue('task_id', cardData?.task_id);
+                                    handleSubmit();
                                 }}
-                                defaultValue={priorityOptions.find(opt => opt.value === values?.board_type)}
-                                onChange={(e) => setFieldValue('board_type', e.value)}
                             />
                         </Flex>
 
