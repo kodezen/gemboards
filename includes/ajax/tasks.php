@@ -28,6 +28,21 @@ class Tasks extends AbstractAjaxHandler
                     'comment' => 'string',
                 ],
             ],
+            'edit_task_comment' => [
+                'callback'   => [$this, 'edit_task_comment'],
+                'capability' => 'manage_options',
+                'fields'     => [
+                    'comment_id' => 'integer',
+                    'comment'    => 'string',
+                ],
+            ],
+            'delete_task_comment' => [
+                'callback'   => [$this, 'delete_task_comment'],
+                'capability' => 'manage_options',
+                'fields'     => [
+                    'comment_id' => 'integer',
+                ],
+            ],
             'upload_task_attachment' => [
                 'callback'   => [$this, 'upload_task_attachment'],
                 'capability' => 'manage_options',
@@ -154,6 +169,38 @@ class Tasks extends AbstractAjaxHandler
         }
     }
 
+    public function edit_task_comment($request)
+    {
+        $user_id    = get_current_user_id();
+        $comment_id = intval($request['comment_id']);
+        $comment    = sanitize_text_field($request['comment']);
+
+        if (!$comment_id || empty($comment)) {
+            wp_send_json_error(value: ['message' => 'Comment ID and content are required.'], 400);
+        }
+
+        $db = new DB(Helper::BOARD_COMMENTS_TABLE_NAME);
+        $existing = $db->where('id', '=', $comment_id)->first();
+
+        if (! $existing || $existing->user_id != $user_id) {
+            wp_send_json_error(['message' => 'Unauthorized to edit this comment.'], 403);
+        }
+
+        $updated = (new DB(Helper::BOARD_COMMENTS_TABLE_NAME))
+            ->where('id', '=', $comment_id)
+            ->update(['comment' => $comment]);
+
+        if ($updated) {
+            wp_send_json_success([
+                'id'      => $comment_id,
+                'comment' => $comment,
+                'date'    => current_time('mysql'),
+            ]);
+        } else {
+            wp_send_json_error(['message' => 'Failed to update comment.'], 500);
+        }
+    }
+
     public function upload_task_attachment($request)
     {
         $user_id = get_current_user_id();
@@ -198,6 +245,33 @@ class Tasks extends AbstractAjaxHandler
             ]);
         } catch (\Exception $e) {
             wp_send_json_error(['message' => 'Failed to upload: ' . $e->getMessage()]);
+        }
+    }
+
+    public function delete_task_comment($request)
+    {
+        $user_id    = get_current_user_id();
+        $comment_id = intval($request['comment_id']);
+
+        if (!$comment_id) {
+            wp_send_json_error(['message' => 'Comment ID is required.'], 400);
+        }
+
+        $db = new DB(Helper::BOARD_COMMENTS_TABLE_NAME);
+        $existing = $db->where('id', '=', $comment_id)->first();
+
+        if (! $existing || $existing->user_id != $user_id) {
+            wp_send_json_error(['message' => 'Unauthorized to delete this comment.'], 403);
+        }
+
+        $deleted = (new DB(Helper::BOARD_COMMENTS_TABLE_NAME))
+            ->where('id', '=', $comment_id)
+            ->delete();
+
+        if ($deleted) {
+            wp_send_json_success(['message' => 'Comment deleted successfully.']);
+        } else {
+            wp_send_json_error(['message' => 'Failed to delete comment.'], 500);
         }
     }
 
