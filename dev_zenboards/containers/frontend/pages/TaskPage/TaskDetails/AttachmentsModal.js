@@ -7,7 +7,7 @@ const AttachmentsModal = ({
     isOpen = false,
     onClose = () => { },
     title = __("Attachment", "zenboards"),
-    size = 'md',
+    size = 'small',
     onFileUpload = () => { },
 }) => {
 

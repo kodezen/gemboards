@@ -5728,7 +5728,7 @@ const AttachmentsModal = ({
   isOpen = false,
   onClose = () => {},
   title = (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)("Attachment", "zenboards"),
-  size = 'md',
+  size = 'small',
   onFileUpload = () => {}
 }) => {
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_ZComponents_Modal_ReactModal__WEBPACK_IMPORTED_MODULE_1__["default"], {
