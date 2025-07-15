@@ -1,20 +1,20 @@
 import { __ } from '@wordpress/i18n';
-import Modal from '@ZComponents/Modal/Modal';
+import Modal from '@ZComponents/Modal/ReactModal';
 import { Box, FileUpload, Icon } from "@chakra-ui/react";
 import { LuUpload } from "react-icons/lu";
 
 const AttachmentsModal = ({
     isOpen = false,
-    onClose = () => { },
+    onClose = () => {},
     title = __("Attachment", "zenboards"),
-    size = 'sm',
+    size = 'md',
     onFileUpload = () => {},
 }) => {
 
     return (
         <Modal
             isOpen={isOpen}
-            onClose={onClose}
+            onRequestClose={onClose}
             title={title}
             size={size}
         >

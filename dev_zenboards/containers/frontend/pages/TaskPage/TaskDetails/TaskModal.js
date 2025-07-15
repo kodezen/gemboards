@@ -48,12 +48,12 @@ const TaskModal = ({
         {
             label: __("All", "zenboards"),
             value: "all",
-            content: <RenderTabContent data={[...cardData?.comments ?? [], ...cardData?.activity ?? []]} isComment={false} isActivity={false} cardData={cardData}/>
+            content: <RenderTabContent data={[...cardData?.comments ?? [], ...cardData?.activity ?? []]} isComment={false} isActivity={false} cardData={cardData} />
         },
         {
             label: __("Comments", "zenboards"),
             value: "comments",
-            content: <RenderTabContent data={cardData?.comments ?? []} isComment={true} cardData={cardData}/>
+            content: <RenderTabContent data={cardData?.comments ?? []} isComment={true} cardData={cardData} />
         },
         // {
         //     label: __("Activity", "zenboards"),
@@ -84,7 +84,7 @@ const TaskModal = ({
 
     // Drag and Drop upload and Control + V upload all files
     const uploadFile = async (file) => {
-        console.log({file})
+        console.log({ file })
         const formData = new FormData();
         formData.append('action', `zenboards/upload_task_attachment`);
         // formData.append('zen_action', `upload_task_attachment`);
@@ -96,10 +96,10 @@ const TaskModal = ({
         if (response.data?.success && response?.data?.data?.url) {
             setUploadedPreviews(prev => [...prev, response?.data?.data?.file_url]);
         }
-        console.log({response})
+        console.log({ response })
         console.log(uploadedPreviews);
     };
-
+    console.log({ cardData });
     return (
         <ReactModal
             isOpen={isOpen}
@@ -212,50 +212,6 @@ const TaskModal = ({
                         )}
                     </Flex>
 
-                    {/* Attachments*/}
-                    <Box
-                    id="dropZone"
-                    onDragOver={(e) => e.preventDefault()}
-                    onDrop={(e) => {
-                        e.preventDefault();
-                        const files = Array.from(e.dataTransfer.files);
-                        files.forEach(uploadFile);
-                    }}
-                    onPaste={e => {
-                        const items = e.clipboardData.items;
-                        for (const item of items) {
-                            if (item.kind === 'file') {
-                                const file = item.getAsFile();
-                                console.log({file})
-                                if (file) uploadFile(file);
-                            }
-                        }
-                    }}
-                    >
-                        <Text color="#161A1D" fontSize="14px" fontWeight="600">
-                                {__("Attachments", "zenboards")}
-                        </Text>
-                      <Wrap spacing="10px" mt={2}>
-                        {uploadedPreviews.map((url, index) => (
-                            <WrapItem key={index}>
-                                <Image
-                                    src={url}
-                                    alt={`uploaded-${index}`}
-                                    boxSize="80px"
-                                    objectFit="cover"
-                                    rounded="md"
-                                    border="1px solid #ccc"
-                                />
-                            </WrapItem>
-                        ))}
-                    </Wrap>
-                        <AttachmentsModal
-                            isOpen={openAttachmentModal}
-                            onClose={()=> setOpenAttachmentModal(false)}
-                            // onFileUpload={uploadFile}
-                        />
-                    </Box>
-
                     {/* Section 3 */}
                     <Flex flexDirection="column" gap="8px">
                         <Flex alignItems="center" justifyContent="space-between">
@@ -270,23 +226,23 @@ const TaskModal = ({
                         </Flex>
                         {(isEditingDesc || !cardData.description) ? (
                             <Box
-                                // id="dropZone"
-                                // onDragOver={(e) => e.preventDefault()}
-                                // onDrop={(e) => {
-                                //     e.preventDefault();
-                                //     const files = Array.from(e.dataTransfer.files);
-                                //     files.forEach(uploadFile);
-                                // }}
-                                // onPaste={e => {
-                                //     const items = e.clipboardData.items;
-                                //     for (const item of items) {
-                                //         if (item.kind === 'file') {
-                                //             const file = item.getAsFile();
-                                //             console.log({file})
-                                //             if (file) uploadFile(file);
-                                //         }
-                                //     }
-                                // }}
+                                id="dropZone"
+                                onDragOver={(e) => e.preventDefault()}
+                                onDrop={(e) => {
+                                    e.preventDefault();
+                                    const files = Array.from(e.dataTransfer.files);
+                                    files.forEach(uploadFile);
+                                }}
+                                onPaste={e => {
+                                    const items = e.clipboardData.items;
+                                    for (const item of items) {
+                                        if (item.kind === 'file') {
+                                            const file = item.getAsFile();
+                                            console.log({ file });
+                                            if (file) uploadFile(file);
+                                        }
+                                    }
+                                }}
                             >
                                 <Textarea
                                     placeholder="Add more detailed description..."
@@ -299,11 +255,79 @@ const TaskModal = ({
                                 />
                             </Box>
                         ) : (
-                            <Text fontSize="14px" color="#454F59" fontWeight="400" width="100%" onClick={() => setIsEditingDesc(true)}>
-                                {__(cardData?.description ?? '', "zenboards")}
-                            </Text>)}
+                            <>
+                                <Text
+                                    fontSize="14px"
+                                    color="#454F59"
+                                    fontWeight="400"
+                                    width="100%"
+                                    onClick={() => setIsEditingDesc(true)}
+                                >
+                                    {__(cardData?.description ?? '', "zenboards")}
+                                </Text>
+
+                                {cardData?.attachments?.map((attachment, index) => {
+                                    const isImage = /\.(jpg|jpeg|png|gif|webp)$/i.test(attachment.file_name || attachment.file_url);
+                                    return (
+                                        <Box
+                                            key={index}
+                                            height="120px"
+                                            border="1px solid #E2E8F0"
+                                            borderRadius="8px"
+                                            overflow="hidden"
+                                            display="flex"
+                                            alignItems="center"
+                                            justifyContent="center"
+                                            bg="#F7FAFC"
+                                            mt={2}
+                                        >
+                                            {isImage ? (
+                                                <Image
+                                                    src={attachment.file_url}
+                                                    alt={attachment.file_name || `Attachment ${index + 1}`}
+                                                    width="100%"
+                                                    height="100%"
+                                                    objectFit="cover"
+                                                />
+                                            ) : (
+                                                <Text fontSize="12px" p={2} textAlign="center" color="#4A5568">
+                                                    📄 {attachment.file_name || `File ${index + 1}`}
+                                                </Text>
+                                            )}
+                                        </Box>
+                                    );
+                                })}
+                            </>
+                        )}
+
                     </Flex>
-                   
+
+                    {/* Attachments*/}
+                    <Box>
+                        <Text color="#161A1D" fontSize="14px" fontWeight="600">
+                            {__("Attachments", "zenboards")}
+                        </Text>
+                        <Wrap spacing="10px" mt={2}>
+                            {uploadedPreviews.map((url, index) => (
+                                <WrapItem key={index}>
+                                    <Image
+                                        src={url}
+                                        alt={`uploaded-${index}`}
+                                        boxSize="80px"
+                                        objectFit="cover"
+                                        rounded="md"
+                                        border="1px solid #ccc"
+                                    />
+                                </WrapItem>
+                            ))}
+                        </Wrap>
+                        <AttachmentsModal
+                            isOpen={openAttachmentModal}
+                            onClose={() => setOpenAttachmentModal(false)}
+                        // onFileUpload={uploadFile}
+                        />
+                    </Box>
+
 
                     {/* Section 4 */}
                     <Tab
@@ -339,7 +363,7 @@ const TaskModal = ({
                             {
                                 icon: <LinkIcon />,
                                 label: __("Attachment", "zenboards"),
-                                action: () => {setOpenAttachmentModal(true)}, // @todo: open modal to upload attachment
+                                action: () => { setOpenAttachmentModal(true) }, // @todo: open modal to upload attachment
                             },
                             {
                                 icon: <MenuIcon />,
