@@ -1,26 +1,14 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { __ } from '@wordpress/i18n';
 import {
   Box,
   Button,
-  Checkbox,
-  IconButton,
-  Input,
-  Menu,
-  MenuButton,
-  MenuList,
-  Stack,
   Text,
-  HStack,
-  Tag,
-  TagLabel,
-  VStack,
   Flex,
-  Portal,
-  TagRoot,
 } from '@chakra-ui/react';
-import { __ } from '@wordpress/i18n';
 import { FiPlus } from "react-icons/fi";
-import { AiOutlineEdit } from "react-icons/ai";
+import LabelsFormInner from './LabelsFormInner';
+import LabelsSelector from './LabelsSelector';
 
 const predefinedLabels = [
   { id: 1, name: 'Green', color: '#34D399' },
@@ -86,38 +74,18 @@ const Labels = ({ cardData = {} }) => {
         </Button>
       </Flex>
 
-      {isOpen && (
-        <Flex top="60px" position="absolute" zIndex="9999" alignItems="center" flexDirection='column' gap="8px" padding="12px" bg="white" borderRadius="md" boxShadow="md" ref={dropdownRef}>
-          <Text color="#161A1D" fontSize="14px" fontWeight="600">
-            {__('Add Labels', 'zenboards')}
-          </Text>
+      {isOpen && <LabelsSelector
+        setIsOpen={setIsOpen}
+        setIsOpenForm={setIsOpenForm}
+        searchTerm={searchTerm}
+        filteredLabels={filteredLabels}
+        selectedLabels={selectedLabels}
+        setSearchTerm={setSearchTerm}
+        toggleLabel={toggleLabel}
+        dropdownRef={dropdownRef}
+      />}
 
-          <Input placeholder={__('Search Labels', 'zenboards')} size="sm" value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)}/>
-
-          <Flex flexDirection="column" gap="8px" maxH="200px" overflowY="auto" width="100%">
-            {filteredLabels.map((label) => (
-              <Flex alignItems="center" key={label.id} gap="8px">
-                <Checkbox.Root
-                  cursor="pointer"
-                  checked={selectedLabels.some((l) => l.id === label.id)}
-                  onCheckedChange={() => toggleLabel(label.id)}
-                  colorPalette="blue"
-                >
-                  <Checkbox.HiddenInput />
-                  <Checkbox.Control />
-                </Checkbox.Root>
-
-                <Box flex="1" h="8" borderRadius="md" bg={label.color} height="24px" />
-                <AiOutlineEdit cursor="pointer" />
-              </Flex>
-            ))}
-          </Flex>
-
-          <Button w="full" colorPalette="blue" size="sm" >
-            {__('Add New Label', 'zenboards')}
-          </Button>
-        </Flex>
-      )}
+      {isOpenForm && <LabelsFormInner isOpen={isOpenForm} setIsOpen={setIsOpenForm} />}
 
     </Flex>
   );
