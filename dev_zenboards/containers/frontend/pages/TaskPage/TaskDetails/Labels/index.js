@@ -9,6 +9,7 @@ import {
 import { FiPlus } from "react-icons/fi";
 import LabelsFormInner from './LabelsFormInner';
 import LabelsSelector from './LabelsSelector';
+import { useSelector } from 'react-redux';
 
 const predefinedLabels = [
   { id: 1, bg_color: '#4bce97', text_color: '#1B2533', board_id: 12, title: 'Bug' },
@@ -34,7 +35,10 @@ const predefinedLabels = [
 ];
 
 const Labels = ({ cardData = {} }) => {
-  const [selectedLabels, setSelectedLabels] = useState(predefinedLabels);
+  const boards = useSelector((state) => state.boards);
+  const currentBoard = boards.data.find((board) => board.board_id === cardData?.board_id);
+
+  const [selectedLabels, setSelectedLabels] = useState(currentBoard?.labels || []);
   const [isOpen, setIsOpen] = useState(false);
   const [isOpenForm, setIsOpenForm] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
@@ -84,7 +88,9 @@ const Labels = ({ cardData = {} }) => {
             onClick={() => setIsOpen(!isOpen)}
           />
         ))}
-        <Button variant="ghost" onClick={() => setIsOpen(!isOpen)} size="xs">
+        <Button variant="outline" onClick={() => {
+          setIsOpen(!isOpen)
+        }} size="xs">
           <FiPlus />
         </Button>
       </Flex>
@@ -103,7 +109,10 @@ const Labels = ({ cardData = {} }) => {
       {isOpenForm && <LabelsFormInner
         isOpen={isOpenForm}
         setIsOpen={setIsOpenForm}
-        colors={predefinedLabels}
+        setIsOpenForm={setIsOpenForm}
+        dropdownRef={dropdownRef}
+        cardData={cardData}
+        board_colors={currentBoard?.labels || []}
       />}
 
     </Flex>
