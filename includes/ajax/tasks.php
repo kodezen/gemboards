@@ -176,7 +176,7 @@ class Tasks extends AbstractAjaxHandler
         $comment    = sanitize_text_field($request['comment']);
 
         if (!$comment_id || empty($comment)) {
-            wp_send_json_error(value: ['message' => 'Comment ID and content are required.'], 400);
+            wp_send_json_error(['message' => 'Comment ID and content are required.'], 400);
         }
 
         $db = new DB(Helper::BOARD_COMMENTS_TABLE_NAME);
