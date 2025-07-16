@@ -22,6 +22,7 @@ import { CustomOption, CustomSingleValue, PriorityPlaceholder } from '@ZComponen
 
 import './styles.scss';
 import Labels from './Labels';
+import CheckListPopover from './Checklist/CheckListPopover';
 
 const priorityOptions = [
     { value: 'low', label: __('Low', 'zenboards') },
@@ -47,6 +48,7 @@ const TaskModal = ({
     const [isEditingDesc, setIsEditingDesc] = useState(false);
     const [isOpenAddDate, setOpenAddDate] = useState(false);
     const [searchQuery, setSearchQuery] = useState(false);
+    const [isOpenChecklistPopover , setOpenChecklistPopover] = useState(false);
 
     const dispatch = useDispatch();
 
@@ -301,7 +303,11 @@ const TaskModal = ({
                                 {__(cardData?.description ?? '', "zenboards")}
                             </Text>)}
                     </Flex>
-
+                    {/* check lists */}
+                    <CheckListPopover
+                        isOpen={isOpenChecklistPopover}
+                        onclose={() => setOpenChecklistPopover(false)}
+                    />
                     {/* Section 4 */}
                     <Tab
                         tabs={tabsData}
@@ -341,7 +347,7 @@ const TaskModal = ({
                             {
                                 icon: <MenuIcon />,
                                 label: __("Checklist", "zenboards"),
-                                action: () => { },
+                                action: () => {setOpenChecklistPopover(true) },
                             },
                             // {
                             //     icon: <ServerIcon />,

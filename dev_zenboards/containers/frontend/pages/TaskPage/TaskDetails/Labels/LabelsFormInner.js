@@ -19,11 +19,11 @@ const LabelsFormInner = ({
 export default LabelsFormInner;
 
 
-{
-    task_id: 12,
-    labels: [
-        { id: 1, title: 'Urgent', bg_color: '#ff0000', text_color: '#ffffff',  },
-        { id: 2, title: 'In Progress', bg_color: '#00ff00', text_color: '#000000' },
-        { id: 3, title: 'Completed', bg_color: '#0000ff', text_color: '#ffffff' }
-    ]
-}
+// {
+//     task_id: 12,
+//     labels: [
+//         { id: 1, title: 'Urgent', bg_color: '#ff0000', text_color: '#ffffff',  },
+//         { id: 2, title: 'In Progress', bg_color: '#00ff00', text_color: '#000000' },
+//         { id: 3, title: 'Completed', bg_color: '#0000ff', text_color: '#ffffff' }
+//     ]
+// }
