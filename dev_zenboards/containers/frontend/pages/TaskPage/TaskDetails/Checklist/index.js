@@ -3,25 +3,27 @@ import {
     Box,
     Flex,
     Text,
-    IconButton,
     Progress,
     Button,
     VStack,
     Spacer,
     HStack,
+    Input,
 } from "@chakra-ui/react";
 import { __ } from "@wordpress/i18n";
 import AvatarGroupList from "@ZComponents/AvatarGroup";
-import { FaRegCalendarAlt, FaRegCheckCircle} from "react-icons/fa";
+//icons
+import { FaRegCalendarAlt, FaRegCheckCircle } from "react-icons/fa";
 import { BsThreeDotsVertical } from "react-icons/bs";
 
 
 const Checklist = () => {
-
     const [subtasks, setSubtasks] = useState([
         { id: 1, label: "Sub task one", completed: false },
         { id: 2, label: "Sub task two", completed: false },
     ]);
+    const [editingId, setEditingId] = useState(null);
+    const [editedLabel, setEditedLabel] = useState("");
 
     const handleToggle = (id) => {
         setSubtasks((prev) =>
@@ -47,36 +49,86 @@ const Checklist = () => {
                 100
             );
     return (
-        <Box bg="white" p={4}  width="100%">
+        <Box bg="white" p={4} width="100%">
             {/* Heading */}
             <Flex align="center" mb={2}>
                 <Text color="#161A1D" fontSize="14px" fontWeight="600">
                     {__("Subtask Group", "zenboards")}
                 </Text>
                 <Spacer />
-                 <BsThreeDotsVertical/>
+                <BsThreeDotsVertical />
             </Flex>
             {/* Progress bar */}
-            <Progress.Root defaultValue={progress} width="100%">
+            <Progress.Root value={progress} width="100%">
                 <HStack gap="5">
                     <Progress.Track flex="1">
                         <Progress.Range />
                     </Progress.Track>
-                    <Progress.ValueText>{progress}</Progress.ValueText>
+                    <Progress.ValueText>{progress}%</Progress.ValueText>
                 </HStack>
             </Progress.Root>
-
-
             {/* Subtasks */}
-            <VStack align="start" spacing={3}>
+            <VStack mt="8px" align="start" spacing={3}>
                 {subtasks.map((task) => (
-                    <Flex key={task.id} align="center" w="100%">
-                        <FaRegCheckCircle/>
-                        <Text color="#161A1D" fontSize="14px" fontWeight="500">
-                            {task.label}
-                        </Text>
+                    <Flex
+                        key={task.id}
+                        cursor="pointer"
+                        _hover={{ bg: "gray.100" }}
+                        align="center"
+                        rounded="4px"
+                        p="4px"
+                        w="100%">
+                        <Box
+                            color={task.completed ? "green.500" : "gray.400"}
+                        >
+                            <FaRegCheckCircle
+                                cursor="pointer"
+                                onClick={() => handleToggle(task.id)}
+                            />
+                        </Box>
+                        {editingId === task.id ? (
+                            <Input
+                                autoFocus
+                                size="sm"
+                                ml={2}
+                                value={editedLabel}
+                                onChange={(e) => setEditedLabel(e.target.value)}
+                                onBlur={() => {
+                                    setSubtasks((prev) =>
+                                        prev.map((t) =>
+                                            t.id === task.id ? { ...t, label: editedLabel } : t
+                                        )
+                                    );
+                                    setEditingId(null);
+                                }}
+                                onKeyDown={(e) => {
+                                    if (e.key === "Enter") {
+                                        setSubtasks((prev) =>
+                                            prev.map((t) =>
+                                                t.id === task.id ? { ...t, label: editedLabel } : t
+                                            )
+                                        );
+                                        setEditingId(null);
+                                    }
+                                }}
+                            />
+                        ) : (
+                            <Text
+                                ml={2}
+                                color="#161A1D"
+                                fontSize="14px"
+                                fontWeight="500"
+                                cursor="pointer"
+                                onClick={() => {
+                                    setEditingId(task.id);
+                                    setEditedLabel(task.label);
+                                }}
+                            >
+                                {task.label}
+                            </Text>
+                        )}
                         <Spacer />
-                        <FaRegCalendarAlt/>
+                        <FaRegCalendarAlt />
                         <Button
                             size="sm"
                             variant="ghost"
@@ -85,11 +137,11 @@ const Checklist = () => {
                             Set Dates
                         </Button>
                         <AvatarGroupList
-                        avatars={[]}
-                        onClick={''}
-                        isAssignable={true}
-                      />
-                        <BsThreeDotsVertical/>
+                            avatars={[]}
+                            onClick={''}
+                            isAssignable={true}
+                        />
+                        <BsThreeDotsVertical />
                     </Flex>
                 ))}
             </VStack>
@@ -103,7 +155,7 @@ const Checklist = () => {
                 variant="outline"
                 colorScheme="purple"
             >
-               + Add Subtask
+                + Add Subtask
             </Button>
         </Box >
     );
