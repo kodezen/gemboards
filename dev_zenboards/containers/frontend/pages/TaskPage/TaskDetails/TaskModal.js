@@ -19,10 +19,11 @@ import ReactModal from '@ZComponents/Modal/ReactModal';
 import Select from 'react-select';
 import { BsBoxArrowInUpRight } from "react-icons/bs";
 import { CustomOption, CustomSingleValue, PriorityPlaceholder } from '@ZComponents/ZenSelect';
+import Checklist from './Checklist';
+import CheckListPopover from './Checklist/CheckListPopover';
 
 import './styles.scss';
 import Labels from './Labels';
-import CheckListPopover from './Checklist/CheckListPopover';
 
 const priorityOptions = [
     { value: 'low', label: __('Low', 'zenboards') },
@@ -304,6 +305,7 @@ const TaskModal = ({
                             </Text>)}
                     </Flex>
                     {/* check lists */}
+                    <Checklist/>
                     <CheckListPopover
                         isOpen={isOpenChecklistPopover}
                         onclose={() => setOpenChecklistPopover(false)}
