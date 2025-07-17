@@ -24,6 +24,9 @@ const Checklist = () => {
     ]);
     const [editingId, setEditingId] = useState(null);
     const [editedLabel, setEditedLabel] = useState("");
+    const [isEditingHeading, setIsEditingHeading] = useState(false);
+    const [heading, setHeading] = useState(__("Subtask Group", "zenboards"));
+
 
     const handleToggle = (id) => {
         setSubtasks((prev) =>
@@ -50,15 +53,35 @@ const Checklist = () => {
             );
     return (
         <Box bg="white" p={4} width="100%">
-            {/* Heading */}
             <Flex align="center" mb={2}>
-                <Text color="#161A1D" fontSize="14px" fontWeight="600">
-                    {__("Subtask Group", "zenboards")}
-                </Text>
+                {isEditingHeading ? (
+                    <Input
+                        autoFocus
+                        size="sm"
+                        value={heading}
+                        onChange={(e) => setHeading(e.target.value)}
+                        onBlur={() => setIsEditingHeading(false)}
+                        onKeyDown={(e) => {
+                            if (e.key === "Enter") setIsEditingHeading(false);
+                        }}
+                        fontWeight="600"
+                        fontSize="14px"
+                        color="#161A1D"
+                    />
+                ) : (
+                    <Text
+                        color="#161A1D"
+                        fontSize="14px"
+                        fontWeight="600"
+                        cursor="pointer"
+                        onClick={() => setIsEditingHeading(true)}
+                    >
+                        {heading}
+                    </Text>
+                )}
                 <Spacer />
                 <BsThreeDotsVertical />
             </Flex>
-            {/* Progress bar */}
             <Progress.Root value={progress} width="100%">
                 <HStack gap="5">
                     <Progress.Track flex="1">
@@ -67,8 +90,7 @@ const Checklist = () => {
                     <Progress.ValueText>{progress}%</Progress.ValueText>
                 </HStack>
             </Progress.Root>
-            {/* Subtasks */}
-            <VStack mt="8px" align="start" spacing={3}>
+            <VStack mt="8px" align="start">
                 {subtasks.map((task) => (
                     <Flex
                         key={task.id}
