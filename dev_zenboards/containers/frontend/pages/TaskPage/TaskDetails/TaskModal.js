@@ -49,7 +49,7 @@ const TaskModal = ({
     const [isEditingDesc, setIsEditingDesc] = useState(false);
     const [isOpenAddDate, setOpenAddDate] = useState(false);
     const [searchQuery, setSearchQuery] = useState(false);
-    const [isOpenChecklistPopover , setOpenChecklistPopover] = useState(false);
+    const [isOpenChecklistPopover, setOpenChecklistPopover] = useState(false);
 
     const dispatch = useDispatch();
 
@@ -107,7 +107,7 @@ const TaskModal = ({
         console.log({ response })
     };
 
-    const taskPriority = cardData?.priority.length > 0 ? cardData?.priority.map(p => ({
+    const taskPriority = cardData?.priority?.length > 0 ? cardData?.priority.map(p => ({
         name: capitalizeFirstLetter(p.name),
         value: p.slug,
     })) : [];
@@ -305,11 +305,7 @@ const TaskModal = ({
                             </Text>)}
                     </Flex>
                     {/* check lists */}
-                    <Checklist/>
-                    <CheckListPopover
-                        isOpen={isOpenChecklistPopover}
-                        onclose={() => setOpenChecklistPopover(false)}
-                    />
+                    <Checklist />
                     {/* Section 4 */}
                     <Tab
                         tabs={tabsData}
@@ -349,7 +345,7 @@ const TaskModal = ({
                             {
                                 icon: <MenuIcon />,
                                 label: __("Checklist", "zenboards"),
-                                action: () => {setOpenChecklistPopover(true) },
+                                action: () => { setOpenChecklistPopover(true) },
                             },
                             // {
                             //     icon: <ServerIcon />,
@@ -357,7 +353,7 @@ const TaskModal = ({
                             //     action: () => { },
                             // },
                             {
-                                icon: <BsBoxArrowInUpRight  color='#000'/>,
+                                icon: <BsBoxArrowInUpRight color='#000' />,
                                 label: __("Move Card", "zenboards"),
                                 action: () => { setIsOpenMoveCard(true); },
                             },
@@ -395,6 +391,11 @@ const TaskModal = ({
                     cardData={cardData}
                 />
             )}
+            {/* checklist pop over */}
+            <CheckListPopover
+                isOpen={isOpenChecklistPopover}
+                onClose={() => setOpenChecklistPopover(false)}
+            />
 
         </ReactModal>
     );
