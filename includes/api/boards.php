@@ -142,6 +142,7 @@ class Boards extends WP_REST_Controller
             'board_type'  => $board->board_type ?? 'default',
             'board_slug'  => $board->slug ?? '',
             'columns'     => [],
+            'labels'      => Helper::config('default_labels', []),
         ];
 
         foreach ($columns as $column) {
@@ -178,7 +179,16 @@ class Boards extends WP_REST_Controller
                 };
 
                 $priority_data = $normalize_terms($priority);
-                $labels_data   = $normalize_terms($labels);
+
+                $labels_data = array_map(function ($term) {
+                    return [
+                        'id'         => (int) $term->term_id,
+                        'title'      => $term->name,
+                        'bg_color'   => get_term_meta($term->term_id, 'bg_color', true) ?: '#cccccc',
+                        'text_color' => get_term_meta($term->term_id, 'text_color', true) ?: '#000000',
+                        'board_id'   => (int) get_term_meta($term->term_id, 'board_id', true),
+                    ];
+                }, $labels);
 
                 $comments = (new DB(Helper::BOARD_COMMENTS_TABLE_NAME))
                     ->where('task_id', $task_id)

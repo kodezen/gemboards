@@ -46,15 +46,29 @@ class Taxonomy extends AbstractAjaxHandler
         wp_send_json_success(array_map([$this, 'normalize_term'], $terms));
     }
 
-    public function get_all_labels()
+    public function get_task_labels($request)
     {
-        $terms = get_terms([
-            'taxonomy'   => ZENBOARDS_PLUGIN_SLUG . '_label',
-            'hide_empty' => false,
-        ]);
+        $task_id = intval($request['task_id']);
 
-        wp_send_json_success(array_map([$this, 'normalize_term'], $terms));
+        $terms = wp_get_object_terms($task_id, ZENBOARDS_PLUGIN_SLUG . '_label');
+
+        if (is_wp_error($terms)) {
+            wp_send_json_error(['message' => 'Failed to fetch labels.']);
+        }
+
+        $labels = array_map(function ($term) {
+            return [
+                'id'         => $term->term_id,
+                'title'      => $term->name,
+                'bg_color'   => get_term_meta($term->term_id, 'bg_color', true) ?: '#cccccc',
+                'text_color' => get_term_meta($term->term_id, 'text_color', true) ?: '#000000',
+                'board_id'   => (int) get_term_meta($term->term_id, 'board_id', true),
+            ];
+        }, $terms);
+
+        wp_send_json_success($labels);
     }
+
 
     public function set_task_priority($request)
     {
@@ -68,12 +82,43 @@ class Taxonomy extends AbstractAjaxHandler
 
     public function set_task_labels($request)
     {
-        $task_id = intval($request['task_id']);
-        $labels  = array_map('sanitize_text_field', $request['labels'] ?? []);
+        $task_id = intval($request['task_id'] ?? $request['card_id']);
+        $labels  = $request['labels'] ?? [];
 
-        wp_set_object_terms($task_id, $labels, ZENBOARDS_PLUGIN_SLUG . '_label');
+        if (!$task_id || !is_array($labels)) {
+            wp_send_json_error(['message' => 'Missing task_id or labels.'], 400);
+        }
 
-        wp_send_json_success(['message' => 'Labels assigned.']);
+        $term_ids = [];
+
+        foreach ($labels as $label) {
+            $id         = intval($label['id']);
+            $title      = sanitize_text_field($label['title']);
+            $bg_color   = sanitize_hex_color($label['bg_color']) ?: '#cccccc';
+            $text_color = sanitize_hex_color($label['text_color']) ?: '#000000';
+            $board_id   = intval($label['board_id']);
+
+            if ($id === 0) {
+                $result = wp_insert_term($title, ZENBOARDS_PLUGIN_SLUG . '_label');
+                if (is_wp_error($result)) {
+                    continue;
+                }
+                $id = $result['term_id'];
+            }
+
+            update_term_meta($id, 'bg_color', $bg_color);
+            update_term_meta($id, 'text_color', $text_color);
+            update_term_meta($id, 'board_id', $board_id);
+
+            $term_ids[] = $id;
+        }
+
+        wp_set_object_terms($task_id, $term_ids, ZENBOARDS_PLUGIN_SLUG . '_label');
+
+        wp_send_json_success([
+            'message'  => 'Labels assigned and updated.',
+            'term_ids' => $term_ids,
+        ]);
     }
 
     private function normalize_term($term)

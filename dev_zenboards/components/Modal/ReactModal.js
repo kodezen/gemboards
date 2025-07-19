@@ -6,11 +6,12 @@ import Modal from 'react-modal';
 import { suffixClassNames, contentClassNames } from './helper';
 import './styles.scss';
 import { Button } from '@chakra-ui/react';
+import { RxCross2 } from "react-icons/rx";
 
 // Need to manage common id - future will be improve here
 if (document.getElementById('ZenBoardsAppElement')) {
 	Modal.setAppElement('#ZenBoardsAppElement');
-} 
+}
 // else if (document.getElementById('academyLessonsWrap')) {
 // 	Modal.setAppElement('#academyLessonsWrap');
 // } else if (document.getElementById('academyFrontendDashWrap')) {
@@ -74,37 +75,37 @@ export default function ReactModal({
 	const modalStyle =
 		devicePreview?.expandableSize === 'large'
 			? {
-					...style,
-					content: {
-						...style.content,
-						marginTop: largeModalMarginTop,
-					},
-			  }
+				...style,
+				content: {
+					...style.content,
+					marginTop: largeModalMarginTop,
+				},
+			}
 			: style;
 
 	const showLargeTab = isLargeAvailable
 		? [
-				{
-					type: 'button',
-					label: <span>{__('Full screen', 'zenboards')}</span>,
-					icon: (
-						<span className="zb-icon zb-icon--large-screen" />
-					),
-					onClick: () => toggleIcon(0),
-				},
-		  ]
+			{
+				type: 'button',
+				label: <span>{__('Full screen', 'zenboards')}</span>,
+				icon: (
+					<span className="zb-icon zb-icon--large-screen" />
+				),
+				onClick: () => toggleIcon(0),
+			},
+		]
 		: [];
 	const showSmallTab = isSmallAvailable
 		? [
-				{
-					type: 'button',
-					label: <span>{__('Small screen', 'zenboards')}</span>,
-					icon: (
-						<span className="zb-icon zb-icon--small-screen" />
-					),
-					onClick: () => toggleIcon(2),
-				},
-		  ]
+			{
+				type: 'button',
+				label: <span>{__('Small screen', 'zenboards')}</span>,
+				icon: (
+					<span className="zb-icon zb-icon--small-screen" />
+				),
+				onClick: () => toggleIcon(2),
+			},
+		]
 		: [];
 
 	const modalClass = suffixClassNames(suffix, devicePreview?.expandableSize);
@@ -185,11 +186,11 @@ export default function ReactModal({
 								<Button
 									type="button"
 									onClick={() => onRequestClose()}
-									icon={
-										<span className="zb-icon zb-icon--close-small" />
-									}
-									className="zb-btn-close-modal"
-								/>
+									variant="ghost"
+								>
+									<RxCross2 />
+
+								</Button>
 							</div>
 						</div>
 					)}

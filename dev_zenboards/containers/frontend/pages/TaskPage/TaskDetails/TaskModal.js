@@ -1,11 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import Modal from '@ZComponents/Modal/Modal';
 import { Box, Button, Flex, Image, Text, Textarea, Wrap, WrapItem } from '@chakra-ui/react';
 import RightActions from './RightActions';
-import { CalenderIcon, LeftBarIcon, LinkIcon, MenuIcon, ServerIcon, UserRoundMinus, UserRoundPlus } from '../../../../../../assets/StaticIcons';
+import { CalenderIcon, LeftBarIcon, LinkIcon, MenuIcon, UserRoundMinus, UserRoundPlus } from '../../../../../../assets/StaticIcons';
 import AvatarGroupList from '@ZComponents/AvatarGroup';
-import { ajax_url, current_user_id, formatDateTimeRange, zenboards_nonce } from '@ZUtils/helper';
+import { ajax_url, capitalizeFirstLetter, current_user_id, formatDateTimeRange, zenboards_nonce } from '@ZUtils/helper';
 import Tab from '@ZComponents/Tab';
 import RenderTabContent from './RenderTabContent';
 import { areAllKeysFilled } from '../helper';
@@ -18,6 +17,17 @@ import MoveCardDropdown from './MoveCardDropdown';
 import axios from 'axios';
 import ReactModal from '@ZComponents/Modal/ReactModal';
 import AttachmentsModal from './AttachmentsModal';
+import Select from 'react-select';
+import { BsBoxArrowInUpRight } from "react-icons/bs";
+
+import './styles.scss';
+import Labels from './Labels';
+
+const priorityOptions = [
+    { value: 'low', label: __('Low', 'zenboards') },
+    { value: 'medium', label: __('Medium', 'zenboards') },
+    { value: 'high', label: __('High', 'zenboards') },
+];
 
 const TaskModal = ({
     isOpen,
@@ -84,10 +94,8 @@ const TaskModal = ({
 
     // Drag and Drop upload and Control + V upload all files
     const uploadFile = async (file) => {
-        console.log({ file })
         const formData = new FormData();
         formData.append('action', `zenboards/upload_task_attachment`);
-        // formData.append('zen_action', `upload_task_attachment`);
         formData.append('task_id', cardData.task_id);
         formData.append('file', file);
         formData.append('security', zenboards_nonce);
@@ -96,9 +104,13 @@ const TaskModal = ({
         if (response.data?.success && response?.data?.data?.file_url) {
             setUploadedPreviews(prev => [...prev, response?.data?.data?.file_url]);
         }
-        console.log({ response })
     };
-    console.log({ cardData });
+
+    const taskPriority = cardData?.priority.length > 0 ? cardData?.priority.map(p => ({
+        name: capitalizeFirstLetter(p.name),
+        value: p.slug,
+    })) : [];
+
     return (
         <ReactModal
             isOpen={isOpen}
@@ -108,6 +120,7 @@ const TaskModal = ({
             }}
             title={__(cardData.title, "zenboards")}
             size='md'
+            suffix='task-modal'
         >
             <Flex
                 gap="24px"
@@ -126,8 +139,8 @@ const TaskModal = ({
                     {/* Section 1 */}
                     <Flex
                         gap="24px"
-                        alignItems="center"
-                        justifyContent="start"
+                        alignItems="start"
+                        justifyContent="space-between"
                     >
                         <Flex
                             flexDirection="column"
@@ -152,6 +165,38 @@ const TaskModal = ({
                                     color="#FFF"
                                 >{__("+ Add", "zenboards")}</Button>
                             )}
+                        </Flex>
+
+
+                        <Labels cardData={cardData} />
+
+                        <Flex flexDirection="column" gap="8px" alignItems="start">
+                            <Text
+                                color="#161A1D"
+                                fontSize="14px"
+                                fontWeight="600"
+                            >
+                                {__("Priority", "zenboards")}
+                            </Text>
+                            <Select
+                                name="board_type"
+                                options={priorityOptions}
+                                placeholder={__('Priority', 'zenboards')}
+                                className="zenboards-select zenboards-select--width-full"
+                                classNamePrefix="zenboards-select"
+                                // components={{
+                                //     Option: CustomOption,
+                                //     SingleValue: CustomSingleValue,
+                                //     Placeholder: PriorityPlaceholder
+                                // }}
+                                defaultValue={priorityOptions.find(opt => opt.value === (taskPriority.length > 0 ? taskPriority[0].value : ''))}
+                                onChange={(e) => {
+                                    setFieldValue('priority', e.value)
+                                    setFieldValue('column_id', cardData?.column_id);
+                                    setFieldValue('task_id', cardData?.task_id);
+                                    handleSubmit();
+                                }}
+                            />
                         </Flex>
 
                         {/* <Flex
@@ -237,7 +282,6 @@ const TaskModal = ({
                                     for (const item of items) {
                                         if (item.kind === 'file') {
                                             const file = item.getAsFile();
-                                            console.log({ file });
                                             if (file) uploadFile(file);
                                         }
                                     }
@@ -427,13 +471,13 @@ const TaskModal = ({
                                 label: __("Checklist", "zenboards"),
                                 action: () => { },
                             },
+                            // {
+                            //     icon: <ServerIcon />,
+                            //     label: __("Custom Fields", "zenboards"),
+                            //     action: () => { },
+                            // },
                             {
-                                icon: <ServerIcon />,
-                                label: __("Custom Fields", "zenboards"),
-                                action: () => { },
-                            },
-                            {
-                                icon: <UserRoundMinus />,
+                                icon: <BsBoxArrowInUpRight  color='#000'/>,
                                 label: __("Move Card", "zenboards"),
                                 action: () => { setIsOpenMoveCard(true); },
                             },
