@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { Text, Flex, Box } from '@chakra-ui/react';
+import { Text, Flex} from '@chakra-ui/react';
 
 const SubTopBar = ({ heading, children }) => {
     return (
@@ -8,10 +8,9 @@ const SubTopBar = ({ heading, children }) => {
             w="100%"
             bg="white"
             p="4"
-            flexDirection="column"
             borderBottomWidth="1px"
         >
-            <Box align="center" gap="2.5">
+            <Flex width="100%" justifyContent="space-between">
                 <Text
                     fontSize="20px"
                     fontWeight="600"
@@ -20,10 +19,9 @@ const SubTopBar = ({ heading, children }) => {
                     p="0">
                     {heading}
                 </Text>
-            </Box>
-
-            <Flex align="center" gap="4">
-                {children}
+                <Flex align="center" gap="4">
+                    {children}
+                </Flex>
             </Flex>
         </Flex>
     );

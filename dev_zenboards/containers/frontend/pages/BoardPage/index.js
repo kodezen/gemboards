@@ -1,20 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import {
-    Box,
-    Button,
-    Grid,
-    GridItem,
-    Input,
-    InputGroup,
-    Text
-} from '@chakra-ui/react';
-import { GridIcon, MenuIcon, SearchIcon } from '../../../../../assets/StaticIcons';
+import { Box, Button, Flex, Grid, GridItem, Input, InputGroup, Text, useRecipe } from '@chakra-ui/react';
 import BoardCard from '@ZComponents/Card/BoardCard';
 import { useDispatch, useSelector } from 'react-redux';
 import { createBoard, getAllBoards, updateBoard } from '@ZRedux/slices/BoardSlice/BoardSlice';
 import { useNavigate } from 'react-router-dom';
-import Loader from '@ZComponents/Loader';
 import BoardDrawer from '../BoardPage/BoardDrawer/BoardDrawer';
 import { Formik } from 'formik';
 import {
@@ -28,6 +18,12 @@ import Dropdown from '@ZComponents/Dropdown';
 import EmptyState from '@ZComponents/EmptyState';
 import { addMemberToBoard } from '@ZRedux/slices/BoardSlice/boardMember/boardMember';
 import { current_user_id } from '@ZUtils/helper';
+import BoardsSkeleton from '@ZComponents/Skeletons/BoardSkeleton';
+//icons
+import { CiSearch } from "react-icons/ci";
+import { LuGrid2X2 } from "react-icons/lu";
+import { BsListTask } from "react-icons/bs";
+import { GoPlus } from "react-icons/go";
 
 const BoardPage = () => {
     const boards = useSelector((state) => state.boards);
@@ -36,6 +32,9 @@ const BoardPage = () => {
     const [id, setId] = useState(null);
     const [layout, setLayout] = useState('grid');
     const [isOpenCardId, setIsOpenCardId] = useState(null);
+    const recipe = useRecipe({ key: "defaultBorderStyle" });
+    const defaultBorderStyles = recipe();
+
     const [searchTerm, setSearchTerm] = useState('');
     const [filteredBoards, setFilteredBoards] = useState([]);
     const dispatch = useDispatch();
@@ -129,155 +128,144 @@ const BoardPage = () => {
                         });
                     }, [boards.data, values.filter?.sort_by_asc_desc]);
 
-                    return (
+                    return (<Box
+                        display="flex"
+                        flexDirection="column"
+                        alignItems="center"
+                        gap="24px"
+                        width="100%"
+                    >
+                        {/* Render all boards here */}
+
                         <Box
                             display="flex"
-                            flexDirection="column"
+                            flexDirection="row"
                             alignItems="center"
-                            gap="24px"
-                            width="100%"
+                            justifyContent="space-between"
+                            w="100%"
                         >
-                            {/* Render all boards here */}
-
+                            <Text fontSize="24px" fontWeight="600">{__('All boards', 'zenboards')}</Text>
                             <Box
                                 display="flex"
                                 flexDirection="row"
                                 alignItems="center"
-                                justifyContent="space-between"
-                                w="100%"
+                                gap="12px"
                             >
-                                <Text fontSize="24px" fontWeight="600">{__('All Boards', 'zenboards')}</Text>
-                                <Box
-                                    display="flex"
-                                    flexDirection="row"
-                                    alignItems="center"
-                                    gap="12px"
-                                >
-                                    <InputGroup flex="1" startElement={<SearchIcon />} >
-                                        <Input placeholder="Search board..." />
-                                    </InputGroup>
+                                <InputGroup flex="1" startElement={<CiSearch />} >
+                                    <Input placeholder="Search board..." />
+                                </InputGroup>
 
-                                    <Button
-                                        onClick={() => setOpenDrawer(true)}
-                                        bg="var(--zenboards-primary-color)"
-                                        variant="solid">
-                                        <Box
-                                            as="svg"
-                                            viewBox="0 0 24 24"
-                                            boxSize="32px"
-                                            fill="#ffffff"
-                                            xmlns="http://www.w3.org/2000/svg"
-                                            color="#ffffff"
-                                        >
-                                            <path d="M6 12H18" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                                            <path d="M12 18V6" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                                        </Box>
-                                        {__('Add new board', 'zenboards')}
-                                    </Button>
+                                <Button
+                                    onClick={() => setOpenDrawer(true)}
+                                    bg="var(--zenboards-primary-color)"
+                                    variant="solid">
+                                    <GoPlus />
+                                    {__('Add new board', 'zenboards')}
+                                </Button>
 
-                                    <BoardDrawer
-                                        openDrawer={openDrawer}
-                                        setOpenDrawer={setOpenDrawer}
-                                    />
-                                </Box>
-                            </Box>
-
-                            <Box
-                                display="flex"
-                                flexDirection="row"
-                                alignItems="center"
-                                justifyContent="space-between"
-                                w="100%"
-                            >
-                                <Box
-                                    display="flex"
-                                    flexDirection="row"
-                                    alignItems="center"
-                                    gap="8px"
-
-                                >
-                                    <Text
-                                        fontSize="16px"
-                                        fontWeight="400"
-                                        color="gray.800"
-                                    >{__('Filter by', 'zenboards')}</Text>
-                                    <Dropdown
-                                        name='filter.sort_by_act_inact'
-                                        placeholder='Select'
-                                        options={activeOptions}
-                                        isMulti={false}
-                                    />
-                                    <Dropdown
-                                        name='filter.sort_by_asc_desc'
-                                        placeholder='Select'
-                                        options={ascendingOptions}
-                                        isMulti={false}
-                                    />
-                                </Box>
-                                <Box
-                                    display="flex"
-                                    flexDirection="row"
-                                    alignItems="center"
-                                    gap="8px"
-                                >
-                                    <Button onClick={() => setLayout('grid')} bg=
-                                        {layout === "grid" ? '#E0E4E8' : '#FFF'} variant="outline" borderRadius="4px">
-                                        <GridIcon />
-                                    </Button>
-                                    <Button onClick={() => setLayout('flex')} bg={layout === "flex" ? '#E0E4E8' : '#FFF'} variant="outline" borderRadius="4px">
-                                        <MenuIcon />
-                                    </Button>
-                                </Box>
-                            </Box>
-
-                            <Box
-                                padding="16px"
-                                borderRadius="6px"
-                                bg="#FFF"
-                                boxShadow="var(--zenboards-box-shadow)"
-                                w="100%"
-                            >
-                                {dataFetchingStatus ? (
-                                    <Loader />
-                                ) : (
-                                    <>
-                                        {searchTerm && filteredBoards.length === 0 ? (
-                                            <EmptyState
-                                                label={__('No boards found', 'zenboards')}
-                                                message={__('Try adjusting your search or create a new board', 'zenboards')}
-                                            />
-                                        ) : (
-                                            <Grid
-                                                templateColumns={templateColumns}
-                                                gap="16px"
-                                            >
-                                                {(searchTerm ? filteredBoards : boards?.data).map(item => (
-                                                    <GridItem colSpan={1} key={item.board_id}>
-                                                        <BoardCard
-                                                            setId={setId}
-                                                            setOpenDrawer={setOpenDrawer}
-                                                            id={item.board_id}
-                                                            title={item.board_title}
-                                                            status={item.board_status}
-                                                            tag={item.board_type}
-                                                            onClick={() => {
-                                                                navigate(`/boards/${item.board_id}`)
-                                                            }}
-                                                            width={layout === 'grid' ? '325px' : '100%'}
-                                                            memberCount={item.member_count}
-                                                            members={item?.board_assignee ?? []}
-                                                            isOpen={isOpenCardId}
-                                                            setIsOpen={setIsOpenCardId}
-                                                        />
-                                                    </GridItem>
-                                                ))}
-                                            </Grid>
-                                        )}
-                                    </>
-                                )}
+                                <BoardDrawer
+                                    openDrawer={openDrawer || boards?.isDrawerOpen}
+                                    setOpenDrawer={setOpenDrawer}
+                                />
                             </Box>
                         </Box>
-                    )
+                        <Box
+                            display="flex"
+                            flexDirection="row"
+                            alignItems="center"
+                            justifyContent="space-between"
+                            w="100%"
+                        >
+                            <Box
+                                display="flex"
+                                flexDirection="row"
+                                alignItems="center"
+                                gap="8px"
+
+                            >
+                                <Text
+                                    fontSize="16px"
+                                    fontWeight="400"
+                                    color="gray.800"
+                                >{__('Filter by', 'zenboards')}</Text>
+                                <Dropdown
+                                    name='filter.sort_by_act_inact'
+                                    placeholder='Select'
+                                    options={activeOptions}
+                                    isMulti={false}
+                                />
+                                <Dropdown
+                                    name='filter.sort_by_asc_desc'
+                                    placeholder='Select'
+                                    options={ascendingOptions}
+                                    isMulti={false}
+                                />
+                            </Box>
+                            <Box
+                                display="flex"
+                                flexDirection="row"
+                                alignItems="center"
+                                gap="8px"
+                            >
+                                <Button onClick={() => setLayout('grid')} bg=
+                                    {layout === "grid" ? '#E0E4E8' : '#FFF'} variant="outline" borderRadius="4px">
+                                    <LuGrid2X2 />
+                                </Button>
+                                <Button onClick={() => setLayout('flex')} bg={layout === "flex" ? '#E0E4E8' : '#FFF'} variant="outline" borderRadius="4px">
+                                    <BsListTask />
+                                </Button>
+                            </Box>
+                        </Box>
+                        <Grid
+                            templateColumns={templateColumns}
+                            gap="16px"
+                            padding="16px"
+                            borderRadius="6px"
+                            bg="#FFF"
+                            boxShadow="var(--zenboards-box-shadow)"
+                            w="100%"
+                        >
+                            {(boards.data && boards.data.length == 0 && !dataFetchingStatus) && (
+                                <Box
+                                    h="150px"
+                                    css={defaultBorderStyles}
+                                    cursor="pointer"
+                                    onClick={() => setOpenDrawer(true)}
+                                >
+                                    <Box h="100%" flexDirection="column" color="var(--zenboards-primary-color)">
+                                        <Flex alignItems="center" justifyContent="center" h="100%">
+                                            <GoPlus />
+                                            <Text fontWeight="600">Add new board</Text>
+                                        </Flex>
+                                    </Box>
+                                </Box>
+                            )}
+                            {dataFetchingStatus ? (
+                                <BoardsSkeleton />
+                            ) : filteredBoards.map(item => (
+                                <GridItem colSpan={1}>
+                                    <BoardCard
+                                        key={item.board_id}
+                                        setId={setId}
+                                        setOpenDrawer={setOpenDrawer}
+                                        id={item.board_id}
+                                        title={item.board_title}
+                                        status={item.board_status}
+                                        tag={item.board_type}
+                                        onClick={() => {
+                                            navigate(`/boards/${item.board_id}`)
+                                        }}
+                                        width={layout === 'grid' ? '325px' : '100%'}
+                                        memberCount={item.member_count}
+                                        members={item?.board_assignee ?? []}
+                                        isOpen={isOpenCardId}
+                                        setIsOpen={setIsOpenCardId}
+                                    />
+                                </GridItem>
+                            ))}
+
+                        </Grid>
+                    </Box>)
                 }}
             </Formik >
         </Box >

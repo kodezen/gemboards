@@ -4,18 +4,23 @@ import ZbDrawer from '@ZComponents/Drawer';
 import AddBoardDrawerInner from './AddBoardDrawerInner';
 import { Button } from '@chakra-ui/react';
 import { useFormikContext } from 'formik';
+import { useDispatch } from 'react-redux';
+import { openBoardDrawer } from '@ZRedux/slices/BoardSlice/BoardSlice';
 
 const BoardDrawer = ({
     openDrawer,
     setOpenDrawer,
 }) => {
     const { handleSubmit, isSubmitting } = useFormikContext()
-
+    const dispatch = useDispatch();
     return (
         <ZbDrawer
             title="Add new board"
             isOpen={openDrawer}
-            onClose={() => setOpenDrawer(false)}
+            onClose={() => {
+                dispatch(openBoardDrawer(false));
+                setOpenDrawer(false)
+            }}
             footerButtons={
                 <>
                     <Button

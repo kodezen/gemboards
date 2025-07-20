@@ -1,13 +1,11 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { Box, Button, Grid, GridItem, Input, InputGroup,Text } from '@chakra-ui/react';
-import { GridIcon, MenuIcon, SearchIcon } from '../../../../../assets/StaticIcons';
+import { Box, Button, Grid, GridItem, Input, InputGroup, Text, useRecipe, Flex } from '@chakra-ui/react';
 import BoardCard from '@ZComponents/Card/BoardCard';
 import { useDispatch, useSelector } from 'react-redux';
-import { createBoard, getAllBoards, updateBoard } from '@ZRedux/slices/BoardSlice/BoardSlice';
+import { createBoard, getAllBoards, openBoardDrawer, updateBoard } from '@ZRedux/slices/BoardSlice/BoardSlice';
 import { useNavigate } from 'react-router-dom';
-import Loader from '@ZComponents/Loader';
-import BoardDrawer from './DashboardDrawer/BoardDrawer';
+import BoardDrawer from '../BoardPage/BoardDrawer/BoardDrawer';
 import { Formik } from 'formik';
 import {
     activeOptions,
@@ -17,6 +15,36 @@ import {
 } from './helper';
 import { createColumn } from '@ZRedux/slices/BoardSlice/columns/columns';
 import Dropdown from '@ZComponents/Dropdown';
+import Tab from '@ZComponents/Tab';
+import BoardsSkeleton from '@ZComponents/Skeletons/BoardSkeleton';
+//icons
+import { CiSearch } from "react-icons/ci";
+import { LuGrid2X2 } from "react-icons/lu";
+import { BsListTask } from "react-icons/bs";
+import { GoPlus } from "react-icons/go";
+
+const tabsData = [
+    {
+        value: "upcoming",
+        label: __("Upcoming", "zenboards"),
+        content: <div>Upcoming Tasks</div>,
+    },
+    {
+        value: "overdue",
+        label: __("Overdue", "zenboards"),
+        content: <div>Overdue Tasks</div>,
+    },
+    {
+        value: "completed",
+        label: __("Completed", "zenboards"),
+        content: <div>Completed Tasks</div>,
+    },
+    {
+        value: "others",
+        label: __("Others", "zenboards"),
+        content: <div>Other Tasks</div>,
+    },
+];
 import MyTasksTab from '@ZComponents/MyTasksTab';
 
 
@@ -27,6 +55,8 @@ const Dashboard = () => {
     const [id, setId] = useState(null);
     const [isOpenCardId, setIsOpenCardId] = useState(null);
     const [layout, setLayout] = useState('grid');
+    const recipe = useRecipe({ key: "defaultBorderStyle" });
+    const defaultBorderStyles = recipe();
 
     const dispatch = useDispatch();
     const navigate = useNavigate();
@@ -131,32 +161,24 @@ const Dashboard = () => {
                                 alignItems="center"
                                 gap="12px"
                             >
-                                <InputGroup flex="1" startElement={<SearchIcon />} >
+                                <InputGroup flex="1" startElement={<CiSearch />} >
                                     <Input placeholder="Search board..." />
                                 </InputGroup>
 
                                 <Button
-                                    onClick={() => setOpenDrawer(true)}
+                                    onClick={() => {
+                                        dispatch(openBoardDrawer(true));
+                                        }}
                                     bg="var(--zenboards-primary-color)"
-                                    variant="solid">
-                                    <Box
-                                        as="svg"
-                                        viewBox="0 0 24 24"
-                                        boxSize="32px"
-                                        fill="#ffffff"
-                                        xmlns="http://www.w3.org/2000/svg"
-                                        color="#ffffff"
-                                    >
-                                        <path d="M6 12H18" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                                        <path d="M12 18V6" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                                    </Box>
+                                    variant="solid"
+                                >
+                                    <GoPlus/>
                                     {__('Add new board', 'zenboards')}
                                 </Button>
-
-                                <BoardDrawer
-                                    openDrawer={openDrawer}
+                                 <BoardDrawer
+                                    openDrawer={openDrawer || boards?.isDrawerOpen}
                                     setOpenDrawer={setOpenDrawer}
-                                />
+                                /> 
                             </Box>
                         </Box>
 
@@ -200,10 +222,10 @@ const Dashboard = () => {
                             >
                                 <Button onClick={() => setLayout('grid')} bg=
                                     {layout === "grid" ? '#E0E4E8' : '#FFF'} variant="outline" borderRadius="4px">
-                                    <GridIcon />
+                                    <LuGrid2X2 />
                                 </Button>
                                 <Button onClick={() => setLayout('flex')} bg={layout === "flex" ? '#E0E4E8' : '#FFF'} variant="outline" borderRadius="4px">
-                                    <MenuIcon />
+                                    <BsListTask />
                                 </Button>
                             </Box>
                         </Box>
@@ -217,8 +239,23 @@ const Dashboard = () => {
                             boxShadow="var(--zenboards-box-shadow)"
                             w="100%"
                         >
+                            {(boards.data && boards.data.length == 0 && !dataFetchingStatus) && (
+                                <Box
+                                    h="150px"
+                                    css={defaultBorderStyles}
+                                    cursor="pointer"
+                                    onClick={() => setOpenDrawer(true)}
+                                >
+                                    <Box h="100%" flexDirection="column" color="var(--zenboards-primary-color)">
+                                        <Flex alignItems="center" justifyContent="center" h="100%">
+                                            <GoPlus />
+                                            <Text fontWeight="600">Add new board</Text>
+                                        </Flex>
+                                    </Box>
+                                </Box>
+                            )}
                             {dataFetchingStatus ? (
-                                <Loader />
+                                <BoardsSkeleton/>
                             ) : boards.data.slice(0, 3).map(item => (
                                 <GridItem colSpan={1}>
                                     <BoardCard
