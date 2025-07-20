@@ -1,75 +1,114 @@
 <?php
+
 namespace ZenBoards;
 
-if ( ! defined( 'ABSPATH' ) ) {
-	exit;
+if (! defined('ABSPATH')) {
+    exit;
 }
-class Database {
+class Database
+{
 
-	public static function init() {
-		$self = new self();
-		add_action( 'init', [ $self, 'register_post_type' ] );
-		add_action( 'init', [ $self, 'register_taxonomy' ] );
-	}
+    public static function init()
+    {
+        $self = new self();
+        add_action('init', [$self, 'register_post_type']);
+        add_action('init', [$self, 'register_taxonomy']);
+        add_action('init', [$self, 'register_taxonomy_meta']);
+    }
 
-	public static function create_initial_custom_table() {
-		require_once ABSPATH . 'wp-admin/includes/upgrade.php';
-		global $wpdb;
-		$prefix          = $wpdb->prefix;
-		$charset_collate = $wpdb->get_charset_collate();
-		Database\CreateBoardsTable::up( $prefix, $charset_collate );
-		Database\CreateSprintsTable::up( $prefix, $charset_collate );
-		Database\CreateColumnsTable::up( $prefix, $charset_collate );
-		Database\CreateCardsTable::up( $prefix, $charset_collate );
-		Database\CreateCardAssigneesTable::up( $prefix, $charset_collate );
-	}
+    public static function create_initial_custom_table()
+    {
+        require_once ABSPATH . 'wp-admin/includes/upgrade.php';
+        global $wpdb;
+        $prefix          = $wpdb->prefix;
+        $charset_collate = $wpdb->get_charset_collate();
+        Database\CreateBoardsTable::up($prefix, $charset_collate);
+        Database\CreateSprintsTable::up($prefix, $charset_collate);
+        Database\CreateColumnsTable::up($prefix, $charset_collate);
+        Database\CreateCardsTable::up($prefix, $charset_collate);
+        Database\CreateCardAssigneesTable::up($prefix, $charset_collate);
+        Database\CreateTaskCommentsTable::up($prefix, $charset_collate);
+        Database\CreateTaskAttachmentsTable::up($prefix, $charset_collate);
+        Database\CreateTaskChecklistTable::up($prefix, $charset_collate);
+    }
 
-	public function register_post_type() {
-		$post_type = ZENBOARDS_PLUGIN_SLUG . '_task';
-		register_post_type($post_type, [
-			'label' => 'Task',
-			'public'                => true,
-			'publicly_queryable'    => false,
-			'show_ui'               => false,
-			'show_in_menu'          => false,
-			'show_in_admin_bar'     => false,
-			'show_in_nav_menus'     => false,
-			'hierarchical'          => false,
-			'supports' => array( 'title', 'editor', 'author', 'excerpt', 'custom-fields', 'comments' ),
-			'show_in_rest'          => true,
-			'rest_base'             => $post_type,
-			'rest_namespace'        => ZENBOARDS_PLUGIN_SLUG . '/v1',
-			'rest_controller_class' => 'WP_REST_Posts_Controller',
-			'capability_type'           => 'post',
-			'capabilities'              => array(
-				'edit_post'             => 'edit_zenboards_task',
-				'read_post'             => 'read_zenboards_task',
-				'delete_post'           => 'delete_zenboards_task',
-				'delete_posts'          => 'delete_zenboards_tasks',
-				'edit_posts'            => 'edit_zenboards_tasks',
-				'edit_others_posts'     => 'edit_others_zenboards_tasks',
-				'publish_posts'         => 'publish_zenboards_tasks',
-				'read_private_posts'    => 'read_private_zenboards_tasks',
-				'create_posts'          => 'edit_zenboards_tasks',
-			),
-		]);
-	}
+    public function register_post_type()
+    {
+        $post_type = ZENBOARDS_PLUGIN_SLUG . '_task';
+        register_post_type($post_type, [
+            'label' => 'Task',
+            'public'                => true,
+            'publicly_queryable'    => false,
+            'show_ui'               => false,
+            'show_in_menu'          => false,
+            'show_in_admin_bar'     => false,
+            'show_in_nav_menus'     => false,
+            'hierarchical'          => false,
+            'supports' => array('title', 'editor', 'author', 'excerpt', 'custom-fields', 'comments'),
+            'show_in_rest'          => true,
+            'rest_base'             => $post_type,
+            'rest_namespace'        => ZENBOARDS_PLUGIN_SLUG . '/v1',
+            'rest_controller_class' => 'WP_REST_Posts_Controller',
+            'capability_type'           => 'post',
+            'capabilities'              => array(
+                'edit_post'             => 'edit_zenboards_task',
+                'read_post'             => 'read_zenboards_task',
+                'delete_post'           => 'delete_zenboards_task',
+                'delete_posts'          => 'delete_zenboards_tasks',
+                'edit_posts'            => 'edit_zenboards_tasks',
+                'edit_others_posts'     => 'edit_others_zenboards_tasks',
+                'publish_posts'         => 'publish_zenboards_tasks',
+                'read_private_posts'    => 'read_private_zenboards_tasks',
+                'create_posts'          => 'edit_zenboards_tasks',
+            ),
+        ]);
+    }
 
-	public function register_taxonomy(){
-		$post_type = ZENBOARDS_PLUGIN_SLUG . '_task';
-		
-		register_taxonomy( ZENBOARDS_PLUGIN_SLUG . '_priority', $post_type, [
-			'label' => 'Priority',
-			'public' => true,
-			'hierarchical' => false,
-			'show_in_rest' => true
-		]);
-	
-		register_taxonomy( ZENBOARDS_PLUGIN_SLUG . '_label', $post_type, [
-			'label' => 'Labels',
-			'public' => true,
-			'hierarchical' => false,
-			'show_in_rest' => true
-		]);
-	}
+    public function register_taxonomy()
+    {
+        $post_type = ZENBOARDS_PLUGIN_SLUG . '_task';
+
+        register_taxonomy(ZENBOARDS_PLUGIN_SLUG . '_priority', $post_type, [
+            'label' => 'Priority',
+            'public' => true,
+            'hierarchical' => false,
+            'show_in_rest' => true
+        ]);
+
+        register_taxonomy(ZENBOARDS_PLUGIN_SLUG . '_label', $post_type, [
+            'label' => 'Labels',
+            'public' => true,
+            'hierarchical' => false,
+            'show_in_rest' => true
+        ]);
+    }
+
+    public function register_taxonomy_meta()
+    {
+        $taxonomy = ZENBOARDS_PLUGIN_SLUG . '_label';
+
+        register_term_meta($taxonomy, 'bg_color', [
+            'type'         => 'string',
+            'description'  => 'Background color',
+            'single'       => true,
+            'sanitize_callback' => 'sanitize_hex_color',
+            'show_in_rest' => true,
+        ]);
+
+        register_term_meta($taxonomy, 'text_color', [
+            'type'         => 'string',
+            'description'  => 'Text color',
+            'single'       => true,
+            'sanitize_callback' => 'sanitize_hex_color',
+            'show_in_rest' => true,
+        ]);
+
+        register_term_meta($taxonomy, 'board_id', [
+            'type'         => 'integer',
+            'description'  => 'Associated board ID',
+            'single'       => true,
+            'sanitize_callback' => 'absint',
+            'show_in_rest' => true,
+        ]);
+    }
 }

@@ -22,6 +22,8 @@ import AvatarGroupList from '@ZComponents/AvatarGroup';
 import MembersDrawer from './MemberDrawer';
 
 import './styles.scss';
+import { addTaskComment } from '@ZRedux/slices/BoardSlice/comments/comments';
+import { setTaskPriority } from '@ZRedux/slices/BoardSlice/TaskDetailsActions/TaskDetailsActions';
 
 const TaskPage = () => {
   const boards = useSelector((state) => state.boards);
@@ -323,7 +325,7 @@ const TaskPage = () => {
               );
               setColumns(newColumnsToSet);
             } else {
-              
+
               // Column was previously empty, add this card with sort_order: 1
               const newCard = { ...moveableCard, sort_order: 1 };
               const newColumnsToSet = columns.map(column =>
@@ -389,10 +391,50 @@ const TaskPage = () => {
 
     /**
      * __________________________
+     * Add new Comment into Task/Card
+     * __________________________
+     */
+    if (values.task_id && values.comment) {
+      const newCommentData = {
+        task_id: values.task_id,
+        comment: values.comment,
+        column_id: values.column_id,
+        board_id: values.board_id
+      };
+
+      dispatch(addTaskComment(newCommentData)).finally(() => {
+        resetForm({
+          values: {
+            comment: ''
+          }
+        });
+        setSubmitting(false);
+      })
+      return;
+    }
+
+    /**
+     * __________________________
      * Update Existing Task/card
      * __________________________
      */
     if (values.task_id) {
+
+      // Update task priority
+      if (values.task_id && values.priority) {
+        const priorityData = {
+          task_id: values.task_id,
+          priority: values.priority,
+          board_id: values.board_id,
+          column_id: values.column_id
+        };
+        dispatch(setTaskPriority(priorityData)).finally(() => {
+          resetForm();
+          setSubmitting(false);
+        });
+        return;
+      }
+
       let taskFromValues;
       // Find the task to update by ID
       for (const column of values.columns) {
