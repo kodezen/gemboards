@@ -45,11 +45,11 @@ const tabsData = [
         content: <div>Other Tasks</div>,
     },
 ];
+import MyTasksTab from '@ZComponents/MyTasksTab';
 
 
 const Dashboard = () => {
     const boards = useSelector((state) => state.boards);
-    const [tabValue, setTabValue] = useState('upcoming');
     const [openDrawer, setOpenDrawer] = useState(false);
     const [dataFetchingStatus, setDataFetchingStatus] = useState(false);
     const [id, setId] = useState(null);
@@ -181,6 +181,7 @@ const Dashboard = () => {
                                 /> 
                             </Box>
                         </Box>
+
                         <Box
                             display="flex"
                             flexDirection="row"
@@ -228,6 +229,7 @@ const Dashboard = () => {
                                 </Button>
                             </Box>
                         </Box>
+                        
                         <Grid
                             templateColumns={templateColumns}
                             gap="16px"
@@ -297,12 +299,7 @@ const Dashboard = () => {
                     borderRadius="6px"
                     width="100%"
                 >
-                    <Tab
-                        tabs={tabsData}
-                        defaultValue="upcoming"
-                        tabValue={tabValue}
-                        onValueChange={(e) => setTabValue(e.value)}
-                    />
+                    <MyTasksTab/>
                 </Box>
             </Box>
         </Box >

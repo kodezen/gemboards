@@ -5,11 +5,10 @@ namespace ZenBoards;
 use ZenBoards\Ajax\Board;
 use ZenBoards\Ajax\BoardMembers;
 use ZenBoards\Ajax\Card;
-use ZenBoards\Ajax\CardMembers;
+use ZenBoards\Ajax\Checklist;
 use ZenBoards\Ajax\Columns;
-use ZenBoards\Classes\Orm\DB;
-use ZenBoards\Models\Board as ModelsBoard;
-use ZenBoards\WpOrm\DB as OrmDB;
+use ZenBoards\Ajax\Tasks;
+use ZenBoards\Ajax\Taxonomy;
 
 if (!defined('ABSPATH')) {
     exit; // Exit if accessed directly.
@@ -24,11 +23,13 @@ class Ajax
         $self->dispatch_hooks();
     }
 
-    private function dispatch_hooks(): void
-    {
-        (new Board())->dispatch_actions();
-        (new Card())->dispatch_actions();
-        (new Columns())->dispatch_actions();
-        (new BoardMembers())->dispatch_actions();
+    private function dispatch_hooks(): void {
+        ( new Board() )->dispatch_actions();
+        ( new Card() )->dispatch_actions();
+        ( new Columns() )->dispatch_actions();
+        ( new BoardMembers() )->dispatch_actions();
+        ( new Tasks() )->dispatch_actions();
+        ( new Taxonomy() )->dispatch_actions();
+        ( new Checklist() )->dispatch_actions();
     }
 }

@@ -1,13 +1,12 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { Button, Flex, Text } from '@chakra-ui/react';
-import Dropdown from '@ZComponents/Dropdown';
 import { useFormikContext } from 'formik';
 import Select from 'react-select';
 import { CustomOption, CustomSingleValue, PriorityPlaceholder } from '@ZComponents/ZenSelect';
 //icons
 import { RiCloseLargeLine } from "react-icons/ri";
-
+import { current_user_id } from '@ZUtils/helper';
 
 const MoveCardDropdown = ({
     currentBoard = {},
@@ -15,7 +14,8 @@ const MoveCardDropdown = ({
     allBoards = [],
     cardData = {},
 }) => {
-    const { handleSubmit, setFieldValue, values } = useFormikContext();
+    const { handleSubmit, setFieldValue, values, resetForm, isSubmitting } = useFormikContext();
+    const [positionOptions, setPositionOptions] = useState([]);
     const [isChanged, setIsChanged] = useState(false);
 
     const boardsOptions = allBoards.map((board) => ({
@@ -30,26 +30,53 @@ const MoveCardDropdown = ({
 
     const currentColumn = currentBoard?.columns?.find((column) => column.id === cardData.column_id);
 
-    const positionOptions = currentColumn?.cards?.map((card, index) => ({
-        value: card.sort_order,
-        label: card.sort_order,
-    }));
-
     useEffect(() => {
+        const boardId = Number(values?.move_task?.board_id);
+        const currentBoardId = Number(currentBoard?.board_id);
+        const columnId = Number(values?.move_task?.column_id);
+        const currentColumnId = Number(currentColumn?.id);
+        const position = Number(values?.move_task?.position);
+        const cardSortOrder = Number(cardData.sort_order);
+        const initialColumnId = Number(values?.move_task?.initial_column_id);
+
+        if (boardId === currentBoardId && columnId === currentColumnId && position === cardSortOrder) {
+            setIsChanged(false);
+        } else {
+            setIsChanged(true);
+        }
+
         if (
-            values?.move_task?.board_id === String(currentBoard?.board_id) &&
-            values?.move_task?.column_id === String(currentColumn?.id) &&
-            values?.move_task?.position === String(cardData.sort_order)
-        ) setIsChanged(false);
-        else setIsChanged(true);
-    }, [values])
+            values?.move_task?.current_column_id &&
+            values?.move_task?.current_card_id &&
+            values?.move_task?.column_id
+        ) {
+            const newColumn = currentBoard?.columns?.find(col => Number(col.id) === columnId);
+            const newIndex = newColumn?.cards?.length ?? 0;
+
+            let options = [];
+            for (let i = 1; i <= newIndex + 1; i++) {
+                options.push({ value: i, label: i });
+            }
+
+            setPositionOptions(options);
+        } else if (initialColumnId === currentColumnId) {
+            const currentColumnPositionOptions = currentColumn?.cards?.map((_, index) => ({
+                value: index + 1,
+                label: index + 1,
+            })) ?? [];
+
+            setPositionOptions(currentColumnPositionOptions);
+        }
+    }, [values, currentBoard, currentColumn, cardData.sort_order]);
+
+    const isAssignedMe = cardData?.assignee?.find(item => item.id === current_user_id);
 
     return (
         <Flex
             width="380px"
             position="absolute"
-            bottom="-76%"
-            right="-60px"
+            bottom={isAssignedMe ? "-55%" : "-64%"}
+            right="0"
             borderWidth="1px"
             flexDirection="column"
             gap="12px"
@@ -67,7 +94,7 @@ const MoveCardDropdown = ({
                 </Button>
             </Flex>
 
-            <Select
+            {/* <Select
                 name='move_task.board_id'
                 options={boardsOptions}
                 placeholder={__('Select a board', 'zenboards')}
@@ -85,7 +112,7 @@ const MoveCardDropdown = ({
                 onChange={(e) => {
                     setFieldValue('move_task.board_id', e?.value);
                 }}
-            />
+            /> */}
 
 
             <Flex gap="8px" width="100%">
@@ -106,6 +133,8 @@ const MoveCardDropdown = ({
                         }}
                         onChange={(e) => {
                             if (!values?.move_task?.board_id) setFieldValue('move_task.board_id', currentBoard?.board_id);
+                            setFieldValue('move_task.current_card_id', cardData?.id);
+                            setFieldValue('move_task.current_column_id', currentColumn?.id);
                             setFieldValue('move_task.column_id', e?.value);
                         }}
                         defaultValue={{
@@ -132,13 +161,20 @@ const MoveCardDropdown = ({
                         onChange={(e) => {
                             if (!values?.move_task?.board_id) setFieldValue('move_task.board_id', currentBoard?.board_id);
                             setFieldValue('move_task.position', e?.value);
-                            setFieldValue('move_task.card_id', cardData?.id);
+                            setFieldValue('move_task.current_card_id', cardData?.id);
                             setFieldValue('move_task.current_column_id', currentColumn?.id);
                         }}
-                        defaultValue={{
-                            value: cardData?.sort_order,
-                            label: cardData?.sort_order,
+                        onMenuOpen={() => {
+                            setFieldValue('move_task.initial_column_id', currentColumn?.id);
                         }}
+                        defaultValue={
+                            currentColumn?.cards
+                                ? {
+                                    value: currentColumn.cards.findIndex((c) => c.id === cardData.id) + 1,
+                                    label: currentColumn.cards.findIndex((c) => c.id === cardData.id) + 1,
+                                }
+                                : null
+                        }
                     />
                 </Flex>
             </Flex>

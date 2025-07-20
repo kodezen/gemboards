@@ -15,6 +15,7 @@ import {
 } from './helper';
 import { createColumn } from '@ZRedux/slices/BoardSlice/columns/columns';
 import Dropdown from '@ZComponents/Dropdown';
+import EmptyState from '@ZComponents/EmptyState';
 import { addMemberToBoard } from '@ZRedux/slices/BoardSlice/boardMember/boardMember';
 import { current_user_id } from '@ZUtils/helper';
 import BoardsSkeleton from '@ZComponents/Skeletons/BoardSkeleton';
@@ -34,6 +35,8 @@ const BoardPage = () => {
     const recipe = useRecipe({ key: "defaultBorderStyle" });
     const defaultBorderStyles = recipe();
 
+    const [searchTerm, setSearchTerm] = useState('');
+    const [filteredBoards, setFilteredBoards] = useState([]);
     const dispatch = useDispatch();
     const navigate = useNavigate();
 
@@ -44,7 +47,16 @@ const BoardPage = () => {
                 setDataFetchingStatus(false);
             })
         }
-    }, [])
+    }, []);
+
+    useEffect(() => {
+        if (boards.data.length > 0) {
+            setFilteredBoards(boards?.data.filter(board =>
+                board?.board_title.toLowerCase().includes(searchTerm.toLowerCase())
+            ));
+        }
+    }, [searchTerm, boards?.data]);
+
     const onSubmit = async (values, { setSubmitting, resetForm }) => {
         setSubmitting(true);
         delete values.description;

@@ -2,6 +2,7 @@
 
 namespace ZenBoards\API;
 
+use PHPUnit\TextUI\Help;
 use ZenBoards\WpOrm\DB;
 
 if (! defined('ABSPATH')) {
@@ -141,6 +142,7 @@ class Boards extends WP_REST_Controller
             'board_type'  => $board->board_type ?? 'default',
             'board_slug'  => $board->slug ?? '',
             'columns'     => [],
+            'labels'      => Helper::config('default_labels', []),
         ];
 
         foreach ($columns as $column) {
@@ -160,9 +162,63 @@ class Boards extends WP_REST_Controller
 
                 $task_title       = get_the_title($task_id);
                 $task_description = apply_filters('the_content', get_post_field('post_content', $task_id));
+                $priority = get_the_terms($task_id, ZENBOARDS_PLUGIN_SLUG . '_priority') ?: [];
+                $labels   = get_the_terms($task_id, ZENBOARDS_PLUGIN_SLUG . '_label') ?: [];
                 $start_date       = get_post_meta($task_id, 'start_date', true);
                 $end_date         = get_post_meta($task_id, 'end_date', true);
                 $time             = get_post_meta($task_id, 'time', true);
+
+                $normalize_terms = function ($terms) {
+                    return array_map(function ($term) {
+                        return [
+                            'id'    => (int) $term->term_id,
+                            'name'  => $term->name,
+                            'slug'  => $term->slug,
+                        ];
+                    }, $terms);
+                };
+
+                $priority_data = $normalize_terms($priority);
+
+                $labels_data = array_map(function ($term) {
+                    return [
+                        'id'         => (int) $term->term_id,
+                        'title'      => $term->name,
+                        'bg_color'   => get_term_meta($term->term_id, 'bg_color', true) ?: '#cccccc',
+                        'text_color' => get_term_meta($term->term_id, 'text_color', true) ?: '#000000',
+                        'board_id'   => (int) get_term_meta($term->term_id, 'board_id', true),
+                    ];
+                }, $labels);
+
+                $comments = (new DB(Helper::BOARD_COMMENTS_TABLE_NAME))
+                    ->where('task_id', $task_id)
+                    ->orderBy('created_at', 'DESC')
+                    ->get()
+                    ->map(function ($row) {
+                        return [
+                            'id'      => (int) $row->id,
+                            'user_id' => (int) $row->user_id,
+                            'content' => $row->comment,
+                            'date'    => $row->created_at,
+                            'avatar'  => get_avatar_url($row->user_id),
+                            'name'    => get_the_author_meta('display_name', $row->user_id),
+                        ];
+                    });
+
+                $attachments = (new DB(Helper::BOARD_ATTACHMENTS_TABLE_NAME))
+                    ->where('task_id', $task_id)
+                    ->orderBy('created_at', 'DESC')
+                    ->get()
+                    ->map(function ($file) {
+                        return [
+                            'id'        => (int) $file->id,
+                            'file_url'  => $file->file_url,
+                            'file_name' => $file->file_name,
+                            'file_type' => $file->file_type,
+                            'file_size' => (int) $file->file_size,
+                            'date'      => $file->created_at,
+                        ];
+                    });
 
                 $user_ids = (new DB(Helper::BOARD_CARD_ASSIGNEES_TABLE_NAME))
                     ->where('card_id', $card->id)
@@ -177,24 +233,31 @@ class Boards extends WP_REST_Controller
                     ];
                 }, $user_ids);
 
-                $comments = get_comments(['post_id' => $task_id, 'status' => 'approve']);
-                $comment_data = array_map(function ($comment) {
-                    return [
-                        'id'        => (int) $comment->comment_ID,
-                        'content'   => $comment->comment_content,
-                        'date_time' => get_comment_date('Y-m-d H:i', $comment),
-                        'author'    => $comment->comment_author,
-                        'avatar'    => get_avatar_url($comment->user_id, ['size' => 96]),
-                    ];
-                }, $comments);
+                $checklist = (new DB(Helper::BOARD_CHECKLISTS_TABLE_NAME))
+                    ->where('task_id', $task_id)
+                    ->orderBy('sort_order', 'ASC')
+                    ->get()
+                    ->map(function ($item) {
+                        return [
+                            'id' => $item->id,
+                            'label' => $item->label,
+                            'is_checked' => (bool) $item->is_checked,
+                            'sort_order' => (int) $item->sort_order,
+                        ];
+                    });
+
+                // $comments = get_comments(['post_id' => $task_id, 'status' => 'approve']);
+                // $comment_data = array_map(function ($comment) {
+                //     return [
+                //         'id'        => (int) $comment->comment_ID,
+                //         'content'   => $comment->comment_content,
+                //         'date_time' => get_comment_date('Y-m-d H:i', $comment),
+                //         'author'    => $comment->comment_author,
+                //         'avatar'    => get_avatar_url($comment->user_id, ['size' => 96]),
+                //     ];
+                // }, $comments);
 
                 $activity_data = [];
-
-                $attachments = [
-                    'images' => [],
-                    'files' => [],
-                    'links' => []
-                ];
 
                 $card_data[] = [
                     'id'          => (int) $card->id,
@@ -210,9 +273,13 @@ class Boards extends WP_REST_Controller
                         'time'      => $time,
                     ],
                     'assignee'    => $assignee_list,
-                    'comments'    => $comment_data,
+                    // 'comment_data'    => $comment_data,
+                    'comments'    => $comments,
                     'activity'    => $activity_data,
+                    'priority'    => $priority_data,
+                    'labels'      => $labels_data,
                     'attachments' => $attachments,
+                    'checklist'   => $checklist,
                 ];
             }
 
@@ -255,6 +322,11 @@ class Boards extends WP_REST_Controller
     {
         if (!isset($schema['type'])) {
             return $data;
+        }
+
+        // Convert Collection to array before processing
+        if ($data instanceof \ZenBoards\WpOrm\Collection) {
+            $data = $data->toArray();
         }
 
         switch ($schema['type']) {

@@ -1,6 +1,7 @@
 import { Field, Input, Textarea, HStack, Flex } from "@chakra-ui/react";
-import Dropdown from "@ZComponents/Dropdown";
+import { CustomOption, CustomSingleValue, PriorityPlaceholder } from "@ZComponents/ZenSelect";
 import { useFormikContext } from "formik";
+import Select from 'react-select';
 
 const options = [
     { value: 'kanaban', label: 'Kanaban Board' },
@@ -25,16 +26,23 @@ const AddBoardDrawerInner = () => {
                     }}
                 />
             </Field.Root>
-            <Dropdown
-                name="board_type"
-                label="Type"
-                placeholder='Select Board'
-                options={options}
-                width="100%"
-                isMulti={false}
-                isRequired={true}
-                _defaultValue={values.board_type}
-            />
+            <Field.Root required>
+                <Field.Label>{__('Type', 'zenboards')} <Field.RequiredIndicator /></Field.Label>
+                <Select
+                    name="board_type"
+                    options={options}
+                    placeholder={__('Priority', 'zenboards')}
+                    className="zenboards-select zenboards-select--width-full"
+                    classNamePrefix="zenboards-select"
+                    components={{
+                        Option: CustomOption,
+                        SingleValue: CustomSingleValue,
+                        Placeholder: PriorityPlaceholder
+                    }}
+                    defaultValue={options.find(opt => opt.value === values?.board_type)}
+                    onChange={(e) => setFieldValue('board_type', e.value)}
+                />
+            </Field.Root>
             <Field.Root>
                 <Field.Label>
                     Description <span style={{ fontWeight: 'normal', fontSize: '0.875rem' }}>(optional)</span>

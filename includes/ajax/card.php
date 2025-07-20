@@ -40,7 +40,7 @@ class Card extends AbstractAjaxHandler
                 'capability' => 'manage_options',
                 'methods' => 'POST',
                 'fields' => [
-                    'cards' => ['type' => 'array'], // Each item: ['card_id' => int, 'sort_order' => int]
+                    'cards' => 'array|string', // Each item: ['card_id' => int, 'sort_order' => int]
                 ],
             ],
             'get_card' => [
@@ -172,7 +172,7 @@ class Card extends AbstractAjaxHandler
             ]);
         }
     }
-    
+
     public function sort_cards($request)
     {
         $cards = $request['cards'] ?? [];
@@ -181,24 +181,23 @@ class Card extends AbstractAjaxHandler
             wp_send_json_error(['message' => 'Invalid card data.']);
         }
 
-        $cardTable = new DB(Helper::BOARD_CARD_TABLE_NAME);
-
         try {
             foreach ($cards as $card) {
                 if (!isset($card['card_id'], $card['sort_order'])) {
                     continue;
                 }
 
-                $cardTable->where('id', (int) $card['card_id'])
+                (new DB(Helper::BOARD_CARD_TABLE_NAME))
+                    ->where('id', (int) $card['card_id'])
                     ->update(['sort_order' => (int) $card['sort_order']]);
             }
+
+            wp_send_json_success(['message' => 'Cards sorted successfully.']);
         } catch (\Exception $e) {
             wp_send_json_error([
                 'message' => 'Failed to sort cards: ' . $e->getMessage()
             ]);
         }
-
-        wp_send_json_success(['message' => 'Cards sorted successfully.']);
     }
 
     public function get_card($request)
