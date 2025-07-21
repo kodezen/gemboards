@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { Box, Button, Flex, Text, Textarea } from '@chakra-ui/react';
+import Modal from '@ZComponents/Modal/Modal';
+import { Box, Button, Flex, Image, Text, Textarea, Wrap, WrapItem } from '@chakra-ui/react';
 import RightActions from './RightActions';
-import { CalenderIcon, LeftBarIcon, LinkIcon, MenuIcon, UserRoundMinus, UserRoundPlus } from '../../../../../../assets/StaticIcons';
 import AvatarGroupList from '@ZComponents/AvatarGroup';
 import { ajax_url, capitalizeFirstLetter, current_user_id, formatDateTimeRange, zenboards_nonce } from '@ZUtils/helper';
 import Tab from '@ZComponents/Tab';
@@ -14,13 +14,17 @@ import { useDispatch, useSelector } from 'react-redux';
 import SelectAndAddMembers from '@ZComponents/SelectAndAddMembers';
 import { addMemberToCard, removeMemberFromCard } from '@ZRedux/slices/BoardSlice/cardMember/cardMember';
 import MoveCardDropdown from './MoveCardDropdown';
+//icons
+import { LuUserRoundMinus, LuUserPlus, LuServer, LuText, LuEye } from "react-icons/lu";
+import { BsListTask } from "react-icons/bs";
+import { FaRegCalendarAlt } from "react-icons/fa";
+import { FiLink } from "react-icons/fi";
+import { GoPlus } from "react-icons/go";
 import axios from 'axios';
 import ReactModal from '@ZComponents/Modal/ReactModal';
+import AttachmentsModal from './AttachmentsModal';
 import Select from 'react-select';
 import { BsBoxArrowInUpRight } from "react-icons/bs";
-import { CustomOption, CustomSingleValue, PriorityPlaceholder } from '@ZComponents/ZenSelect';
-import Checklist from './Checklist';
-import CheckListPopover from './Checklist/CheckListPopover';
 
 import './styles.scss';
 import Labels from './Labels';
@@ -50,6 +54,7 @@ const TaskModal = ({
     const [isOpenAddDate, setOpenAddDate] = useState(false);
     const [searchQuery, setSearchQuery] = useState(false);
     const [isOpenChecklistPopover, setOpenChecklistPopover] = useState(false);
+    const [openAttachmentModal, setOpenAttachmentModal] = useState(false);
 
     const dispatch = useDispatch();
 
@@ -92,19 +97,20 @@ const TaskModal = ({
     }, [searchQuery, currentBoardMembers]);
 
     const isCurrentUserInThisTask = cardData?.assignee?.find((member) => member?.id === parseInt(current_user_id));
+    const [uploadedPreviews, setUploadedPreviews] = useState([]);
 
     // Drag and Drop upload and Control + V upload all files
     const uploadFile = async (file) => {
-        console.log({ file })
         const formData = new FormData();
         formData.append('action', `zenboards/upload_task_attachment`);
-        // formData.append('zen_action', `upload_task_attachment`);
         formData.append('task_id', cardData.task_id);
         formData.append('file', file);
         formData.append('security', zenboards_nonce);
 
         const response = await axios.post(ajax_url, formData);
-        console.log({ response })
+        if (response.data?.success && response?.data?.data?.file_url) {
+            setUploadedPreviews(prev => [...prev, response?.data?.data?.file_url]);
+        }
     };
 
     const taskPriority = cardData?.priority?.length > 0 ? cardData?.priority.map(p => ({
@@ -164,7 +170,7 @@ const TaskModal = ({
                                     bg="var(--zenboards-primary-color)"
                                     size="xs"
                                     color="#FFF"
-                                >{__("+ Add", "zenboards")}</Button>
+                                ><GoPlus/> {__("Add", "zenboards")}</Button>
                             )}
                         </Flex>
 
@@ -218,8 +224,9 @@ const TaskModal = ({
                                 display="flex"
                                 alignItems="center"
                                 gap="8px"
+                                color="#000000"
                             >
-                                <EyeIcon />
+                                <LuEye />
                                 <Text
                                     color="#454F59"
                                     fontSize="14px"
@@ -242,12 +249,12 @@ const TaskModal = ({
                                 variant="subtle"
                                 width="fit-content"
                                 size="xs"
-                            >{__("+ Set Date", "zenboards")}</Button>
+                            ><FaRegCalendarAlt/> {__("Set Date", "zenboards")}</Button>
                         ) : (
                             <Box display="flex" alignItems="center" gap="8px" padding="4px 14px" bg="#E0E4E8" borderRadius="4px" width="fit-content">
                                 {areAllKeysFilled(cardData?.date_time) && (
                                     <>
-                                        <CalenderIcon />
+                                        <FaRegCalendarAlt />
                                         <Text color="#161A1D" fontSize="14px" fontWeight="600">
                                             {__(formatDateTimeRange(cardData?.date_time ?? null), "zenboards")}
                                         </Text>
@@ -261,7 +268,7 @@ const TaskModal = ({
                     <Flex flexDirection="column" gap="8px">
                         <Flex alignItems="center" justifyContent="space-between">
                             <Flex gap="8px" alignItems="center">
-                                <LeftBarIcon />
+                                <LuText />
                                 <Text color="#161A1D" fontSize="14px" fontWeight="600">
                                     {__("Description", "zenboards")}
                                 </Text>
@@ -283,7 +290,6 @@ const TaskModal = ({
                                     for (const item of items) {
                                         if (item.kind === 'file') {
                                             const file = item.getAsFile();
-                                            console.log({ file })
                                             if (file) uploadFile(file);
                                         }
                                     }
@@ -298,11 +304,76 @@ const TaskModal = ({
                                         setFieldValue('task_id', cardData.task_id);
                                     }}
                                 />
+                                <Wrap spacing="10px" mt={2}>
+                                    {uploadedPreviews.map((url, index) => (
+                                        <WrapItem key={index}>
+                                            <Box position="relative" width="80px" height="80px">
+                                                {/* Remove button // after this ui will be updated */}
+                                                <Box
+                                                    position="absolute"
+                                                    top="0"
+                                                    right="0"
+                                                    bg="blackAlpha.700"
+                                                    color="white"
+                                                    borderRadius="full"
+                                                    p="2px"
+                                                    cursor="pointer"
+                                                    zIndex="1"
+                                                    onClick={() => {
+                                                        const updatedPreviews = [...uploadedPreviews];
+                                                        updatedPreviews.splice(index, 1);
+                                                        setUploadedPreviews(updatedPreviews);
+                                                    }}
+                                                >
+                                                    ✕
+                                                </Box>
+                                                {/\.(jpg|jpeg|png|gif|webp)$/i.test(url) ? (
+                                                    <Image
+                                                        src={url}
+                                                        alt={`uploaded-${index}`}
+                                                        boxSize="80px"
+                                                        objectFit="cover"
+                                                        rounded="md"
+                                                        border="1px solid #ccc"
+                                                    />
+                                                ) : (
+                                                    <Box
+                                                        display="flex"
+                                                        flexDirection="column"
+                                                        alignItems="center"
+                                                        justifyContent="center"
+                                                        boxSize="80px"
+                                                        border="1px solid #ccc"
+                                                        borderRadius="md"
+                                                        bg="gray.100"
+                                                        p={2}
+                                                        textAlign="center"
+                                                    >
+                                                        <Box fontSize="20px">📄</Box>
+                                                        <Box fontSize="10px" noOfLines={2}>
+                                                            {uploadedPreviews[index]?.name || 'File'}
+                                                        </Box>
+                                                    </Box>
+                                                )}
+                                            </Box>
+                                        </WrapItem>
+                                    ))}
+                                </Wrap>
                             </Box>
                         ) : (
-                            <Text fontSize="14px" color="#454F59" fontWeight="400" width="100%" onClick={() => setIsEditingDesc(true)}>
-                                {__(cardData?.description ?? '', "zenboards")}
-                            </Text>)}
+                            <>
+                                <Text
+                                    fontSize="14px"
+                                    color="#454F59"
+                                    fontWeight="400"
+                                    width="100%"
+                                    onClick={() => setIsEditingDesc(true)}
+                                >
+                                    {__(cardData?.description ?? '', "zenboards")}
+                                </Text>
+                            </>
+                        )}
+
                     </Flex>
                     {/* check lists */}
                     <Checklist cardData={cardData} />
@@ -322,28 +393,28 @@ const TaskModal = ({
                         items={[
                             ...(isCurrentUserInThisTask
                                 ? [{
-                                    icon: <UserRoundMinus />,
+                                    icon: <LuUserRoundMinus />,
                                     label: __("Leave", "zenboards"),
                                     action: () => handleRemoveMember({ id: parseInt(current_user_id) }),
                                 }]
                                 : []),
                             {
-                                icon: <UserRoundPlus />,
+                                icon: <LuUserPlus />,
                                 label: __("Add Members", "zenboards"),
                                 action: () => { setOpenAddMembersFromRight(true); setOpenAddMembers(false) },
                             },
                             {
-                                icon: <CalenderIcon />,
+                                icon: <FaRegCalendarAlt />,
                                 label: __("Set Date", "zenboards"),
                                 action: () => { setOpenAddDate(false); setOpenAddDateFromRight(true) },
                             },
                             {
-                                icon: <LinkIcon />,
+                                icon: <FiLink />,
                                 label: __("Attachment", "zenboards"),
-                                action: () => { }, // @todo: open modal to upload attachment
+                                action: () => { setOpenAttachmentModal(true) }, // @todo: open modal to upload attachment
                             },
                             {
-                                icon: <MenuIcon />,
+                                icon: <BsListTask />,
                                 label: __("Checklist", "zenboards"),
                                 action: () => { setOpenChecklistPopover(true) },
                             },
@@ -353,7 +424,12 @@ const TaskModal = ({
                             //     action: () => { },
                             // },
                             {
-                                icon: <BsBoxArrowInUpRight color='#000' />,
+                                icon: <LuServer />,
+                                label: __("Custom Fields", "zenboards"),
+                                action: () => { },
+                            },
+                            {
+                                icon: <LuUserRoundMinus />,
                                 label: __("Move Card", "zenboards"),
                                 action: () => { setIsOpenMoveCard(true); },
                             },

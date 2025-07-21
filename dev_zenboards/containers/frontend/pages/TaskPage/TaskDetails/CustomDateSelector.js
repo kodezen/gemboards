@@ -3,10 +3,11 @@ import { __ } from '@wordpress/i18n';
 import { Button, Flex, Input, Text } from '@chakra-ui/react';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
-import { CrossIcon } from '../../../../../../assets/StaticIcons';
 import { formatDateForTaskDetails, formatTimeAMPM } from '@ZUtils/helper';
 import { useFormikContext } from 'formik';
 import { combineDateTimeToISO } from './helper';
+//icons
+import { RiCloseLargeLine } from "react-icons/ri";
 
 const CustomDateDropdown = ({ setIsOpen, columnIndex, cardIndex, cardData }) => {
     const { setFieldValue, handleSubmit, values } = useFormikContext();
@@ -55,7 +56,7 @@ const CustomDateDropdown = ({ setIsOpen, columnIndex, cardIndex, cardData }) => 
             <Flex justifyContent="space-between" alignItems="center">
                 <Text fontSize="14px" fontWeight="600">{__("Select Date", "zenboards")}</Text>
                 <Button variant="ghost" padding="2px" size="xs" onClick={() => setIsOpen(false)}>
-                    <CrossIcon />
+                    <RiCloseLargeLine />
                 </Button>
             </Flex>
 
