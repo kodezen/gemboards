@@ -4,12 +4,12 @@ import { Box, Button, Flex, Input, Text } from '@chakra-ui/react';
 import { useParams } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { Formik } from 'formik';
-import { getBoardInitialValue } from './helper';
+import { getBoardInitialValue, handleAddTaskComment, handleCreateCard, handleCreateColumn, handleDragEnd, handleMoveCards, handleUpdateColumn, moveCardWithinColumn, updateTaskCard } from './helper';
 import { DndContext, DragOverlay, PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
 import { horizontalListSortingStrategy, SortableContext } from '@dnd-kit/sortable';
 import { getBoard } from '@ZRedux/slices/BoardSlice/BoardSlice';
-import { createColumn, sortColumn, updateColumn } from '@ZRedux/slices/BoardSlice/columns/columns';
-import { createCard, moveCard, sortCardOrder, updateCard } from '@ZRedux/slices/BoardSlice/cards/cards';
+import { sortColumn } from '@ZRedux/slices/BoardSlice/columns/columns';
+import { moveCard, sortCardOrder } from '@ZRedux/slices/BoardSlice/cards/cards';
 import { generateSlug } from '@ZUtils/helper';
 import { getMemberListOfBoard } from '@ZRedux/slices/BoardSlice/boardMember/boardMember';
 import ColumnCard from '@ZComponents/Card/ColumnCard';
@@ -25,7 +25,6 @@ import { GoPlus } from 'react-icons/go';
 
 import './styles.scss';
 import { addTaskComment } from '@ZRedux/slices/BoardSlice/comments/comments';
-import { setTaskPriority } from '@ZRedux/slices/BoardSlice/TaskDetailsActions/TaskDetailsActions';
 
 const TaskPage = () => {
   const boards = useSelector((state) => state.boards);
@@ -75,475 +74,75 @@ const TaskPage = () => {
     if (foundCard) setActiveCard(foundCard);
   };
 
-  /**
-   * Handles the drag-and-drop end event for both columns and cards.
-   * This function supports reordering columns and moving cards across columns or within the same column.
-   */
-  const handleDragEnd = (event) => {
-    const { active, over } = event;
-    setActiveCard(null);
-
-    // Exit early if no valid drop target or dragging item onto itself
-    if (!over || active.id === over.id) return;
-
-    const isActiveColumn = active.id.startsWith('column-');
-    const isOverColumn = over.id.startsWith('column-');
-
-    /**
-     * -----------------------------
-     * Column Sorting Logic
-     * -----------------------------
-     */
-    if (isActiveColumn && isOverColumn) {
-      const activeColumnId = active.id.replace('column-', '');
-      const overColumnId = over.id.replace('column-', '');
-
-      const oldIndex = columns.findIndex(c => `${c.id}` === activeColumnId);
-      const newIndex = columns.findIndex(c => `${c.id}` === overColumnId);
-
-      const newColumns = [...columns];
-      const [movedColumn] = newColumns.splice(oldIndex, 1);
-      newColumns.splice(newIndex, 0, movedColumn);
-
-      // Update sort order of columns after rearranging
-      const sortedColumns = newColumns.map((col, index) => ({
-        ...col,
-        sort_order: index + 1,
-      }));
-
-      // Dispatch update only if sort order changed
-      sortedColumns.forEach((col) => {
-        const prevSortOrder = columns.find(c => c.id === col.id)?.sort_order;
-        if (prevSortOrder !== col.sort_order) {
-          dispatch(sortColumn({
-            column_id: col.id,
-            sort_order: col.sort_order,
-            board_id: parseInt(urlBoardId)
-          }));
-        }
-      });
-
-      // Update column state with sorted columns
-      setColumns(sortedColumns);
-      return;
-    }
-
-    /**
-     * -----------------------------
-     * Card Sorting Logic
-     * -----------------------------
-     */
-    if (active.id.startsWith('card-') && over.id) {
-      const activeCardId = active.id.replace('card-', '');
-      let overCardId = null;
-      let overColumnId = null;
-
-      // Determine if the card is dropped on another card or on an empty column
-      if (over.id.startsWith('card-')) {
-        overCardId = over.id.replace('card-', '');
-      } else if (over.id.startsWith('column-')) {
-        overColumnId = over.id.replace('column-', '');
-      }
-
-      let sourceColumnIndex, destinationColumnIndex;
-      let sourceCardIndex, destinationCardIndex;
-
-      // Identify source and destination positions for the card
-      columns.forEach((column, colIndex) => {
-        const cardIndex = column.cards.findIndex((c) => `${c.id}` === activeCardId);
-        if (cardIndex !== -1) {
-          sourceColumnIndex = colIndex;
-          sourceCardIndex = cardIndex;
-        }
-
-        if (overCardId !== null) {
-          const overCardIndex = column.cards.findIndex((c) => `${c.id}` === overCardId);
-          if (overCardIndex !== -1 && destinationColumnIndex === undefined) {
-            destinationColumnIndex = colIndex;
-            destinationCardIndex = overCardIndex;
-          }
-        }
-
-        if (overColumnId !== null && `${column.id}` === overColumnId && destinationColumnIndex === undefined) {
-          destinationColumnIndex = colIndex;
-          destinationCardIndex = column.cards.length; // Insert at end
-        }
-      });
-
-      // Ensure valid source and destination
-      if (sourceColumnIndex === undefined || destinationColumnIndex === undefined) return;
-
-      const cardToMove = columns[sourceColumnIndex].cards[sourceCardIndex];
-
-      // Dispatch card move to backend
-      dispatch(moveCard({
-        column_id: columns[destinationColumnIndex].id,
-        card_id: cardToMove.id,
-        board_id: parseInt(urlBoardId)
-      }));
-
-      // Deep clone columns to avoid mutating state directly
-      let newColumns = columns.map(col => ({
-        ...col,
-        cards: [...col.cards]
-      }));
-
-      // Remove card from source
-      newColumns[sourceColumnIndex].cards.splice(sourceCardIndex, 1);
-
-      // Insert card into destination
-      newColumns[destinationColumnIndex].cards.splice(destinationCardIndex, 0, cardToMove);
-
-      // Generate updated sort order for destination column cards
-      const updatableColumnData = newColumns[destinationColumnIndex].cards.map((card, index) => ({
-        card_id: card.id,
-        sort_order: index + 1
-      }));
-
-      // Dispatch updated card sort order
-      dispatch(sortCardOrder({
-        column_id: newColumns[destinationColumnIndex].id,
-        cards: updatableColumnData,
-        board_id: parseInt(urlBoardId)
-      }));
-
-      // Update state with new column/card arrangement
-      setColumns(newColumns);
-    }
-  };
-
   useEffect(() => {
     setColumns(matchedBoard?.columns ?? []);
   }, [matchedBoard?.columns]);
 
-
-  /**
-   * Handles all card, column, and board form actions.
-   * Supports moving cards, updating/creating tasks, columns, and cards.
-   *
-   * @param {Object} values - Form values/data.
-   * @param {Object} helpers - Formik helpers; contains resetForm, setSubmitting, etc.
-   */
   const onSubmit = (values, { resetForm, setSubmitting }) => {
-
-    /**
-     * -----------------------------
-     * Card Move Logic
-     * -----------------------------
-     */
     if (values.move_task) { //@todo: Complete this logic with board
 
       // Find current and destination columns based on submitted IDs
       const currentColumn = columns.find(column => column.id === parseInt(values.move_task.current_column_id));
       const destinationColumn = columns.find(column => column.id === parseInt(values.move_task.column_id));
-
       // Identify the card to be moved
       const moveableCard = currentColumn.cards.find(card => card.id === parseInt(values.move_task.current_card_id));
-
       // Check if move is within the currently viewed board and/or column
       const isCurrentBoard = parseInt(values.move_task.board_id) === parseInt(urlBoardId);
       const isCurrentColumn = parseInt(currentColumn.id) === parseInt(values.move_task.current_column_id);
+      // Case 1: Move card across columns (same board)
 
-      /**
-       * ______________________________________________
-       * Case 1: Move card across columns (same board)
-       * ----------------------------------------------
-       */
       if (isCurrentBoard && destinationColumn) {
+        handleMoveCards(dispatch, setColumns, values, resetForm, setSubmitting, moveableCard, destinationColumn, currentColumn)
         // Send move action to backend
-        dispatch(moveCard({
-          column_id: destinationColumn.id,
-          card_id: moveableCard.id,
-          board_id: parseInt(urlBoardId)
-        })).then(() => {
-
-          /**
-           * _______________________________________________________________
-           * Locally update columns: remove card from old column, add to new
-           * ---------------------------------------------------------------
-           */
-          const newColumns = columns.map(column => {
-            if (column.id === destinationColumn.id) {
-              // Add card to destination column
-              return {
-                ...column,
-                cards: [...column.cards, {
-                  ...moveableCard,
-                  column_id: destinationColumn.id
-                }]
-              };
-            }
-            if (column.id === currentColumn.id) {
-              // Remove card from source column
-              return {
-                ...column,
-                cards: column.cards.filter(card => card.id !== moveableCard.id)
-              }
-            }
-            return column;
-          });
-
-          const matchedColumnToSort = newColumns.find(column => column.id === destinationColumn.id);
-          const targetPosition = parseInt(values?.move_task.position);
-
-          /**
-           * __________________________________
-           * Resort cards in destination column
-           * ----------------------------------
-           */
-          // Remove moved card if present, to avoid duplicates
-          let otherCards = matchedColumnToSort.cards.filter(card => card.id !== moveableCard.id);
-          // Insert card at the specified position (adjust for 0-based index)
-          otherCards.splice(targetPosition - 1, 0, moveableCard);
-
-          // Update sort_order based on new positions
-          const sortableCards = otherCards.map((card, index) => ({
-            card_id: card.id,
-            sort_order: index + 1
-          }));
-
-          // Sync new order with backend, then update local state
-          dispatch(sortCardOrder({
-            column_id: destinationColumn.id,
-            cards: sortableCards,
-            board_id: parseInt(urlBoardId)
-          })).then(({ meta: { arg } }) => {
-
-            const updatedColumn = newColumns.find(column => column.id === parseInt(arg.column_id));
-            if (updatedColumn.cards.length !== 0) {
-
-              // Update sort_order on frontend to match backend
-              const newCard = updatedColumn.cards.map(card => {
-                const matchedCard = arg.cards.find(cardArg => cardArg.card_id === card.id);
-                return card.id === matchedCard.card_id ? { ...card, sort_order: matchedCard.sort_order } : card;
-              });
-
-              // Ensure cards array is sorted by sort_order
-              const sortedCards = newCard.sort((a, b) => a.sort_order - b.sort_order);
-              const newColumnsToSet = newColumns.map(column =>
-                column.id === parseInt(arg.column_id)
-                  ? { ...column, cards: sortedCards }
-                  : column
-              );
-              setColumns(newColumnsToSet);
-            } else {
-
-              // Column was previously empty, add this card with sort_order: 1
-              const newCard = { ...moveableCard, sort_order: 1 };
-              const newColumnsToSet = columns.map(column =>
-                column.id === parseInt(arg.column_id)
-                  ? { ...column, cards: [newCard] }
-                  : column
-              );
-              setColumns(newColumnsToSet);
-            }
-          })
-        }).finally(() => {
-          // Reset form UI, finish submitting
-          resetForm();
-          setSubmitting(false);
-        });
         return;
       }
 
-      /**
-       * ____________________________________________________________
-       * CASE 2: Move card within the same column (change order only)
-       * ____________________________________________________________
-       */
+      // CASE 2: Move card within the same column (change order only)
       if (isCurrentBoard && isCurrentColumn) {
-        const targetPosition = parseInt(values?.move_task.position);
-
-        // Remove moved card and insert at new index
-        let otherCards = currentColumn.cards.filter(card => card.id !== moveableCard.id);
-        otherCards.splice(targetPosition - 1, 0, moveableCard);
-
-        // Reassign sort_order to each card
-        const cards = otherCards.map((card, index) => ({
-          card_id: card.id,
-          sort_order: index + 1
-        }));
-
-        // Dispatch sort order update to backend, update state on success
-        dispatch(sortCardOrder({
-          column_id: parseInt(currentColumn.id),
-          cards,
-          board_id: parseInt(urlBoardId)
-        })).then(({ meta: { arg } }) => {
-          const newColumn = columns.find(column => column.id === parseInt(arg.column_id));
-          const newCard = newColumn.cards.map(card => {
-            const matchedCard = arg.cards.find(cardArg => cardArg.card_id === card.id);
-            return card.id === matchedCard.card_id ? { ...card, sort_order: matchedCard.sort_order } : card;
-          });
-          const sortedCards = newCard.sort((a, b) => a.sort_order - b.sort_order);
-          const newColumns = columns.map(column =>
-            column.id === parseInt(arg.column_id)
-              ? { ...column, cards: sortedCards }
-              : column
-          );
-          setColumns(newColumns);
-        }).finally(() => {
-          resetForm();
-          setSubmitting(false);
-        });
+        moveCardWithinColumn(dispatch, setColumns, moveableCard, currentColumn, values, resetForm, setSubmitting)
         return;
       }
       return;
     }
 
-    /**
-     * __________________________
-     * Add new Comment into Task/Card
-     * __________________________
-     */
+    // Add new Comment into Task/Card
     if (values.task_id && values.comment) {
-      const newCommentData = {
-        task_id: values.task_id,
-        comment: values.comment,
-        column_id: values.column_id,
-        board_id: values.board_id
-      };
-
-      dispatch(addTaskComment(newCommentData)).finally(() => {
-        resetForm({
-          values: {
-            comment: ''
-          }
-        });
-        setSubmitting(false);
-      })
+      handleAddTaskComment(dispatch, values, setSubmitting, resetForm)
       return;
     }
 
-    /**
-     * __________________________
-     * Update Existing Task/card
-     * __________________________
-     */
+    //  Update Existing Task/card
     if (values.task_id) {
-
       // Update task priority
       if (values.task_id && values.priority) {
-        const priorityData = {
-          task_id: values.task_id,
-          priority: values.priority,
-          board_id: values.board_id,
-          column_id: values.column_id
-        };
-        dispatch(setTaskPriority(priorityData)).finally(() => {
-          resetForm();
-          setSubmitting(false);
-        });
+        handleUpdateTaskPriority(values, resetForm, setSubmitting)
         return;
       }
 
-      let taskFromValues;
-      // Find the task to update by ID
-      for (const column of values.columns) {
-        const foundCard = column.cards.find(card => card.task_id === values.task_id);
-        if (foundCard) {
-          taskFromValues = foundCard;
-          break;
-        }
-      }
-      // Build update payload
-      const updatedTask = {
-        card_data: {
-          board_id: taskFromValues.board_id,
-          column_id: taskFromValues.column_id,
-          due_date: taskFromValues?.due_date ?? "",
-          sort_order: taskFromValues?.sort_order ?? 0,
-          sprint_id: taskFromValues?.sprint_id ?? 0,
-          archived: taskFromValues?.archived ?? false,
-        },
-        id: taskFromValues.task_id,
-        title: taskFromValues.title,
-        content: taskFromValues.description,
-        excerpt: "",
-      }
-      // Update card via backend
-      dispatch(updateCard({ ...updatedTask, id: values.task_id })).finally(() => {
-        setSubmitting(false);
-      })
+      // update the task card
+      updateTaskCard(dispatch, values, setSubmitting)
       return;
     }
 
-    /**
-     * __________________________
-     * Create New Card (task)
-     * __________________________
-     */
+    // Create New Card (task)
     if (values.card_title) {
-      // Find the column to add card to (for sort order)
-      const currentColumn = columns.find((column) => column.id === values.column_id);
-      const lastSortOrder = currentColumn?.cards?.length + 1 ?? 1;
-
-      // Build new card object w/ temp ID
-      const cardData = {
-        column_id: values.column_id,
-        board_id: values.board_id,
-        title: values.card_title,
-        slug: values.card_slug,
-        id: `temp-${Date.now()}`, // Temporary local ID before backend assigns one
-        // TODO: Update sprint_id and due_date handling for future improvements
-        sprint_id: 1,
-        sort_order: lastSortOrder,
-        due_date: '10th Dec 2025'
-      }
-      // Create card via backend
-      dispatch(createCard(cardData))
-        .finally(() => {
-          setSubmitting(false);
-        })
+      handleCreateCard(dispatch, values, setSubmitting, columns)
       return;
     }
 
-    /** 
-     * __________________________
-     * Update Existing Column
-     * __________________________
-    */
+    // Update Existing Column
     if (values.column_id) {
-      const updatedColumnData = {
-        id: values.column_id,
-        board_id: values.board_id,
-        column_title: values.column_title,
-        column_slug: values.column_slug,
-        sort_order: values.sort_order
-      }
-      // Update column via backend
-      dispatch(updateColumn(updatedColumnData)).finally(() => {
-        setSubmitting(false);
-        resetForm();
-      })
+      handleUpdateColumn(dispatch, values, setSubmitting, resetForm)
       return;
     }
 
-    /**
-     * __________________________
-     * Create New Column
-     * __________________________
-     */
+    // Create New Column
     if (values.column_title) {
-      const newColumnData = {
-        id: `temp-${Date.now()}`, // Temporary ID for frontend rendering
-        board_id: values.board_id,
-        column_title: values.column_title,
-        column_slug: values.column_slug,
-        sort_order: columns.length + 1
-      }
-      // Create the new column in backend, append to UI on success
-      dispatch(createColumn(newColumnData)).then(({ payload }) => {
-        setColumns([...columns, { ...payload.res, cards: [] }]);
-      }).finally(() => {
-        setOpenColumnInput(false);
-        setSubmitting(false);
-        resetForm();
-      });
+      handleCreateColumn(dispatch, setOpenColumnInput, setColumns, columns, values, setSubmitting, resetForm)
       return;
     }
   }
-
+  
   return (
     <>
       {isLoading ? <TaskSkeleton /> : (
@@ -581,7 +180,7 @@ const TaskPage = () => {
                   <DndContext
                     sensors={sensors}
                     onDragStart={handleDragStart}
-                    onDragEnd={handleDragEnd}
+                    onDragEnd={(event) =>handleDragEnd(event, setActiveCard, columns, dispatch, setColumns, urlBoardId)}
                   >
                     <SortableContext items={columns.map(col => `column-${col.id}`)} strategy={horizontalListSortingStrategy}>
                       {columns.map((column, index) => (
