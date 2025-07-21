@@ -25,9 +25,12 @@ import ReactModal from '@ZComponents/Modal/ReactModal';
 import AttachmentsModal from './AttachmentsModal';
 import Select from 'react-select';
 import { BsBoxArrowInUpRight } from "react-icons/bs";
+import Labels from './Labels';
+import Checklist from './Checklist';
+import CheckListPopover from './Checklist/CheckListPopover';
 
 import './styles.scss';
-import Labels from './Labels';
+
 
 const priorityOptions = [
     { value: 'low', label: __('Low', 'zenboards') },
