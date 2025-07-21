@@ -15,8 +15,7 @@ export const addCheckListInCard = createAsyncThunk('zenBoards/addCheckListItem',
                         type: 'success',
                     })
                 );
-                console.log({res});
-                return {res, board_id: checklistData.board_id, column_id: checklistData.column_id, task_id: checklistData.task_id};
+                return {res : res.data.data , board_id: checklistData.board_id, column_id: checklistData.column_id, task_id: checklistData.task_id};
             })
     } catch (error) {
         thunkAPI.dispatch(

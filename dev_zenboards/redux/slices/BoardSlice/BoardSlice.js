@@ -7,6 +7,7 @@ import { archiveCard, createCard, deleteCard, updateCard } from "./cards/cards";
 import { addMemberToBoard, getMemberListOfBoard, removeMemberFromBoard } from "./boardMember/boardMember";
 import { addMemberToCard, removeMemberFromCard } from "./cardMember/cardMember";
 import { addTaskComment } from "./comments/comments";
+import { addCheckListInCard } from "./checkList/checkList";
 
 export const getAllWpUsers = createAsyncThunk('zenBoards/getAllWpUsers', async (_, thunkAPI) => {
     try {
@@ -442,6 +443,25 @@ const boardSlice = createSlice({
 
                 card.comments = [...card.comments, res];
             })
+            /**
+             * checklist
+             * adding checkList in to card
+             */
+           .addCase(addCheckListInCard.fulfilled, (state, action) => {
+                const { res, board_id, column_id, task_id } = action.payload;
+
+                const board = state.data.find(b => parseInt(b.board_id) === parseInt(board_id));
+                if (!board) return;
+
+                const column = board.columns.find(c => parseInt(c.id) === parseInt(column_id));
+                if (!column) return;
+
+                const card = column.cards.find(c => parseInt(c.task_id) === parseInt(task_id));
+                if (!card) return;
+
+                card.checklist = [...card.checklist, res];
+            })
+            
     },
 })
 

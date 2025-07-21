@@ -24,6 +24,7 @@ import MembersDrawer from './MemberDrawer';
 import './styles.scss';
 import { addTaskComment } from '@ZRedux/slices/BoardSlice/comments/comments';
 import { setTaskPriority } from '@ZRedux/slices/BoardSlice/TaskDetailsActions/TaskDetailsActions';
+import { addCheckListInCard } from '@ZRedux/slices/BoardSlice/checkList/checkList';
 
 const TaskPage = () => {
   const boards = useSelector((state) => state.boards);
@@ -223,6 +224,26 @@ const TaskPage = () => {
    * @param {Object} helpers - Formik helpers; contains resetForm, setSubmitting, etc.
    */
   const onSubmit = (values, { resetForm, setSubmitting }) => {
+
+    /**
+     * -----------------------------
+     * add checklists to card
+     * -----------------------------
+     */
+    if (values.task_id && values.column_id && values.board_id && values.checklist_label) {
+      const checklistData = {
+        task_id: values.task_id,
+        label: values.checklist_label,
+        board_id: values.board_id,
+        column_id: values.column_id,
+      };
+
+      dispatch(addCheckListInCard(checklistData)).finally(() => {
+        resetForm();
+        setSubmitting(false);
+      });
+      return;
+    }
 
     /**
      * -----------------------------

@@ -17,7 +17,7 @@ import { FaRegCalendarAlt, FaRegCheckCircle } from "react-icons/fa";
 import { BsThreeDotsVertical } from "react-icons/bs";
 
 
-const Checklist = () => {
+const Checklist = ({cardData}) => {
     const [subtasks, setSubtasks] = useState([
         { id: 1, label: "Sub task one", completed: false },
         { id: 2, label: "Sub task two", completed: false },

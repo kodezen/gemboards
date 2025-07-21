@@ -7,34 +7,15 @@ import {
     CloseButton,
 } from "@chakra-ui/react";
 import { __ } from "@wordpress/i18n";
-import { addCheckListInCard } from "@ZRedux/slices/BoardSlice/checkList/checkList";
 import { useFormikContext } from "formik";
-import { useState } from "react";
-import { useDispatch } from "react-redux";
-
 const CheckListPopover = ({
     isOpen,
     onClose,
     cardData
 }) => {
     if (!isOpen) return null;
-
-    const [label, setLabel] = useState("");
-    const dispatch = useDispatch();
+    const {setFieldValue, handleSubmit}= useFormikContext();
     console.log({ cardData });
-
-    const handleAddChecklistItem = () => {
-        const checklistData = {
-            task_id: cardData.task_id,
-            label: label,
-            board_id: cardData.board_id,
-            column_id: cardData.column_id,
-        };
-
-        dispatch(addCheckListInCard(checklistData));
-        setLabel("");
-        onClose();
-    };
 
     return (
         <Box
@@ -64,12 +45,16 @@ const CheckListPopover = ({
                 <Input
                     name="label"
                     placeholder={__('Enter Title Here', 'zenboards')}
-                    onChange={(e) => setLabel(e.target.value)}
+                    onChange={(e) => {
+                        setFieldValue("checklist_label", e.target.value);
+                        setFieldValue("board_id", cardData.board_id)
+                        setFieldValue("column_id", cardData.column_id)
+                        setFieldValue("task_id", cardData.task_id)
+                    }}
                 />
             </Field.Root>
-
             <Button
-                onClick={handleAddChecklistItem}
+                onClick={handleSubmit}
                 bg="var(--zenboards-primary-color)">
                 {__('Save', 'zenboards')}
             </Button>
