@@ -7,18 +7,35 @@ import {
     CloseButton,
 } from "@chakra-ui/react";
 import { __ } from "@wordpress/i18n";
+import { addCheckListInCard } from "@ZRedux/slices/BoardSlice/checkList/checkList";
 import { useFormikContext } from "formik";
+import { useState } from "react";
+import { useDispatch } from "react-redux";
 
-const CheckListPopover = ({ 
+const CheckListPopover = ({
     isOpen,
     onClose,
-    taskId
+    cardData
 }) => {
     if (!isOpen) return null;
 
-     const { setFieldValue, values, handleSubmit } = useFormikContext();
-       console.log(values);
-   
+    const [label, setLabel] = useState("");
+    const dispatch = useDispatch();
+    console.log({ cardData });
+
+    const handleAddChecklistItem = () => {
+        const checklistData = {
+            task_id: cardData.task_id,
+            label: label,
+            board_id: cardData.board_id,
+            column_id: cardData.column_id,
+        };
+
+        dispatch(addCheckListInCard(checklistData));
+        setLabel("");
+        onClose();
+    };
+
     return (
         <Box
             position="absolute"
@@ -45,22 +62,15 @@ const CheckListPopover = ({
                     {__('Title', 'zenboards')} <Field.RequiredIndicator />
                 </Field.Label>
                 <Input
-                name="label"
-                placeholder={__('Enter Title Here', 'zenboards')}
-               onChange={(e) => {
-                const value = e.target.value;
-                // setFieldValue('label', value);
-                // setFieldValue('task_id', taskId);
-            }}
+                    name="label"
+                    placeholder={__('Enter Title Here', 'zenboards')}
+                    onChange={(e) => setLabel(e.target.value)}
                 />
             </Field.Root>
 
-            <Button 
-            onClick={() => {
-                    handleSubmit();
-                    onClose();
-                }}
-            bg="var(--zenboards-primary-color)">
+            <Button
+                onClick={handleAddChecklistItem}
+                bg="var(--zenboards-primary-color)">
                 {__('Save', 'zenboards')}
             </Button>
         </Box>

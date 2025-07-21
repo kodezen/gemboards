@@ -1,0 +1,31 @@
+import { __ } from "@wordpress/i18n";
+import { createAsyncThunk } from "@reduxjs/toolkit";
+import { makeRequest } from "@ZUtils/helper";
+import { showNotification } from "@ZRedux/slices/notificationSlice/notificationSlice";
+
+export const addCheckListInCard = createAsyncThunk('zenBoards/addCheckListItem', (checklistData, thunkAPI) => {
+    
+    try {
+        return makeRequest('add_checklist_item', {task_id: checklistData.task_id, label: checklistData.label})
+            .then((res) => {
+                thunkAPI.dispatch(
+                    showNotification({
+                        message: __('Checklist added successfully', 'zenboards'),
+                        isShow: true,
+                        type: 'success',
+                    })
+                );
+                console.log({res});
+                return {res, board_id: checklistData.board_id, column_id: checklistData.column_id, task_id: checklistData.task_id};
+            })
+    } catch (error) {
+        thunkAPI.dispatch(
+            showNotification({
+                message: error,
+                isShow: true,
+                type: 'error',
+            })
+        );
+        return thunkAPI.rejectWithValue(error.message);
+    }
+})
