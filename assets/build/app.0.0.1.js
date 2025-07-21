@@ -7241,9 +7241,26 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   areAllKeysFilled: () => (/* binding */ areAllKeysFilled),
 /* harmony export */   getBoardInitialValue: () => (/* binding */ getBoardInitialValue),
-/* harmony export */   getUpdatedValues: () => (/* binding */ getUpdatedValues)
+/* harmony export */   getUpdatedValues: () => (/* binding */ getUpdatedValues),
+/* harmony export */   handleAddTaskComment: () => (/* binding */ handleAddTaskComment),
+/* harmony export */   handleCreateCard: () => (/* binding */ handleCreateCard),
+/* harmony export */   handleCreateColumn: () => (/* binding */ handleCreateColumn),
+/* harmony export */   handleDragEnd: () => (/* binding */ handleDragEnd),
+/* harmony export */   handleMoveCards: () => (/* binding */ handleMoveCards),
+/* harmony export */   handleUpdateColumn: () => (/* binding */ handleUpdateColumn),
+/* harmony export */   handleUpdateTaskPriority: () => (/* binding */ handleUpdateTaskPriority),
+/* harmony export */   moveCardWithinColumn: () => (/* binding */ moveCardWithinColumn),
+/* harmony export */   updateTaskCard: () => (/* binding */ updateTaskCard)
 /* harmony export */ });
-/* harmony import */ var _ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @ZUtils/helper */ "./dev_zenboards/utils/helper.js");
+/* harmony import */ var _ZRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @ZRedux/slices/BoardSlice/cards/cards */ "./dev_zenboards/redux/slices/BoardSlice/cards/cards.js");
+/* harmony import */ var _ZRedux_slices_BoardSlice_columns_columns__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @ZRedux/slices/BoardSlice/columns/columns */ "./dev_zenboards/redux/slices/BoardSlice/columns/columns.js");
+/* harmony import */ var _ZRedux_slices_BoardSlice_comments_comments__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @ZRedux/slices/BoardSlice/comments/comments */ "./dev_zenboards/redux/slices/BoardSlice/comments/comments.js");
+/* harmony import */ var _ZRedux_slices_BoardSlice_TaskDetailsActions_TaskDetailsActions__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @ZRedux/slices/BoardSlice/TaskDetailsActions/TaskDetailsActions */ "./dev_zenboards/redux/slices/BoardSlice/TaskDetailsActions/TaskDetailsActions.js");
+/* harmony import */ var _ZUtils_helper__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @ZUtils/helper */ "./dev_zenboards/utils/helper.js");
+
+
+
+
 
 const getBoardInitialValue = (boardId = null, data = null) => {
   if (boardId && data) {
@@ -7255,7 +7272,7 @@ const getBoardInitialValue = (boardId = null, data = null) => {
     board_slug: '',
     board_type: '',
     description: '',
-    owner_id: _ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.current_user_id,
+    owner_id: _ZUtils_helper__WEBPACK_IMPORTED_MODULE_4__.current_user_id,
     columns: []
   };
 };
@@ -7297,6 +7314,370 @@ const getUpdatedValues = (values, columns) => {
   return updatedTask;
 };
 
+// submit handler functions
+const handleAddTaskComment = (dispatch, values, setSubmitting, resetForm) => {
+  const newCommentData = {
+    task_id: values.task_id,
+    comment: values.comment,
+    column_id: values.column_id,
+    board_id: values.board_id
+  };
+  dispatch((0,_ZRedux_slices_BoardSlice_comments_comments__WEBPACK_IMPORTED_MODULE_2__.addTaskComment)(newCommentData)).finally(() => {
+    resetForm({
+      values: {
+        comment: ''
+      }
+    });
+    setSubmitting(false);
+  });
+};
+const handleMoveCards = async (dispatch, setColumns, values, resetForm, setSubmitting, moveableCard, destinationColumn, currentColumn) => {
+  try {
+    // 1. Move card in backend
+    await dispatch((0,_ZRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_0__.moveCard)({
+      column_id: destinationColumn.id,
+      card_id: moveableCard.id,
+      board_id: parseInt(urlBoardId)
+    }));
+
+    // 2. Update local state: remove from old column, add to destination
+    const newColumns = columns.map(column => {
+      if (column.id === currentColumn.id) {
+        return {
+          ...column,
+          cards: column.cards.filter(card => card.id !== moveableCard.id)
+        };
+      }
+      if (column.id === destinationColumn.id) {
+        return {
+          ...column,
+          cards: [...column.cards, {
+            ...moveableCard,
+            column_id: destinationColumn.id
+          }]
+        };
+      }
+      return column;
+    });
+
+    // 3. Resort destination column
+    const destColumn = newColumns.find(col => col.id === destinationColumn.id);
+    const updatedCards = destColumn.cards.filter(card => card.id !== moveableCard.id);
+    const targetPos = parseInt(values?.move_task.position);
+
+    // Insert the card at the target position (1-based index)
+    updatedCards.splice(targetPos - 1, 0, moveableCard);
+
+    // 4. Create payload for sorting
+    const sortedPayload = updatedCards.map((card, index) => ({
+      card_id: card.id,
+      sort_order: index + 1
+    }));
+
+    // 5. Update backend with new order
+    const {
+      meta: {
+        arg
+      }
+    } = await dispatch((0,_ZRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_0__.sortCardOrder)({
+      column_id: destinationColumn.id,
+      cards: sortedPayload,
+      board_id: parseInt(urlBoardId)
+    }));
+    const columnId = parseInt(arg.column_id);
+    const targetColumn = newColumns.find(col => col.id === columnId);
+    const isColumnEmpty = targetColumn.cards.length === 0;
+    const updatedColumnCards = isColumnEmpty ? [{
+      ...moveableCard,
+      sort_order: 1
+    }] : targetColumn.cards.map(card => {
+      const updated = arg.cards.find(c => c.card_id === card.id);
+      return updated ? {
+        ...card,
+        sort_order: updated.sort_order
+      } : card;
+    }).sort((a, b) => a.sort_order - b.sort_order);
+    const finalColumns = newColumns.map(col => col.id === columnId ? {
+      ...col,
+      cards: updatedColumnCards
+    } : col);
+
+    // 6. Set final state
+    setColumns(finalColumns);
+  } finally {
+    // Reset form and submitting state
+    resetForm();
+    setSubmitting(false);
+  }
+};
+const moveCardWithinColumn = async (dispatch, setColumns, moveableCard, currentColumn, values, resetForm, setSubmitting) => {
+  const targetPosition = parseInt(values?.move_task.position);
+
+  // Remove moved card and insert at new index
+  let otherCards = currentColumn.cards.filter(card => card.id !== moveableCard.id);
+  otherCards.splice(targetPosition - 1, 0, moveableCard);
+
+  // Reassign sort_order to each card
+  const cards = otherCards.map((card, index) => ({
+    card_id: card.id,
+    sort_order: index + 1
+  }));
+
+  // Dispatch sort order update to backend, update state on success
+  dispatch((0,_ZRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_0__.sortCardOrder)({
+    column_id: parseInt(currentColumn.id),
+    cards,
+    board_id: parseInt(urlBoardId)
+  })).then(({
+    meta: {
+      arg
+    }
+  }) => {
+    const newColumn = columns.find(column => column.id === parseInt(arg.column_id));
+    const newCard = newColumn.cards.map(card => {
+      const matchedCard = arg.cards.find(cardArg => cardArg.card_id === card.id);
+      return card.id === matchedCard.card_id ? {
+        ...card,
+        sort_order: matchedCard.sort_order
+      } : card;
+    });
+    const sortedCards = newCard.sort((a, b) => a.sort_order - b.sort_order);
+    const newColumns = columns.map(column => column.id === parseInt(arg.column_id) ? {
+      ...column,
+      cards: sortedCards
+    } : column);
+    setColumns(newColumns);
+  }).finally(() => {
+    resetForm();
+    setSubmitting(false);
+  });
+};
+const handleUpdateTaskPriority = async (dispatch, values, resetForm, setSubmitting) => {
+  const priorityData = {
+    task_id: values.task_id,
+    priority: values.priority,
+    board_id: values.board_id,
+    column_id: values.column_id
+  };
+  dispatch((0,_ZRedux_slices_BoardSlice_TaskDetailsActions_TaskDetailsActions__WEBPACK_IMPORTED_MODULE_3__.setTaskPriority)(priorityData)).finally(() => {
+    resetForm();
+    setSubmitting(false);
+  });
+};
+const updateTaskCard = (dispatch, values, setSubmitting) => {
+  var _taskFromValues$due_d, _taskFromValues$sort_, _taskFromValues$sprin, _taskFromValues$archi;
+  let taskFromValues;
+  // Find the task to update by ID
+  for (const column of values.columns) {
+    const foundCard = column.cards.find(card => card.task_id === values.task_id);
+    if (foundCard) {
+      taskFromValues = foundCard;
+      break;
+    }
+  }
+  // Build update payload
+  const updatedTask = {
+    card_data: {
+      board_id: taskFromValues.board_id,
+      column_id: taskFromValues.column_id,
+      due_date: (_taskFromValues$due_d = taskFromValues?.due_date) !== null && _taskFromValues$due_d !== void 0 ? _taskFromValues$due_d : "",
+      sort_order: (_taskFromValues$sort_ = taskFromValues?.sort_order) !== null && _taskFromValues$sort_ !== void 0 ? _taskFromValues$sort_ : 0,
+      sprint_id: (_taskFromValues$sprin = taskFromValues?.sprint_id) !== null && _taskFromValues$sprin !== void 0 ? _taskFromValues$sprin : 0,
+      archived: (_taskFromValues$archi = taskFromValues?.archived) !== null && _taskFromValues$archi !== void 0 ? _taskFromValues$archi : false
+    },
+    id: taskFromValues.task_id,
+    title: taskFromValues.title,
+    content: taskFromValues.description,
+    excerpt: ""
+  };
+  // Update card via backend
+  dispatch((0,_ZRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_0__.updateCard)({
+    ...updatedTask,
+    id: values.task_id
+  })).finally(() => {
+    setSubmitting(false);
+  });
+};
+const handleCreateCard = (dispatch, values, setSubmitting, columns) => {
+  var _ref;
+  // Find the column to add card to (for sort order)
+  const currentColumn = columns.find(column => column.id === values.column_id);
+  const lastSortOrder = (_ref = currentColumn?.cards?.length + 1) !== null && _ref !== void 0 ? _ref : 1;
+
+  // Build new card object w/ temp ID
+  const cardData = {
+    column_id: values.column_id,
+    board_id: values.board_id,
+    title: values.card_title,
+    slug: values.card_slug,
+    id: `temp-${Date.now()}`,
+    // Temporary local ID before backend assigns one
+    // TODO: Update sprint_id and due_date handling for future improvements
+    sprint_id: 1,
+    sort_order: lastSortOrder,
+    due_date: ''
+  };
+  // Create card via backend
+  dispatch((0,_ZRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_0__.createCard)(cardData)).finally(() => setSubmitting(false));
+};
+const handleUpdateColumn = (dispatch, values, setSubmitting, resetForm) => {
+  const updatedColumnData = {
+    id: values.column_id,
+    board_id: values.board_id,
+    column_title: values.column_title,
+    column_slug: values.column_slug,
+    sort_order: values.sort_order
+  };
+  // Update column via backend
+  dispatch((0,_ZRedux_slices_BoardSlice_columns_columns__WEBPACK_IMPORTED_MODULE_1__.updateColumn)(updatedColumnData)).finally(() => {
+    setSubmitting(false);
+    resetForm();
+  });
+};
+const handleCreateColumn = (dispatch, setOpenColumnInput, setColumns, columns, values, setSubmitting, resetForm) => {
+  const newColumnData = {
+    id: `temp-${Date.now()}`,
+    // Temporary ID for frontend rendering
+    board_id: values.board_id,
+    column_title: values.column_title,
+    column_slug: values.column_slug,
+    sort_order: columns.length + 1
+  };
+  // Create the new column in backend, append to UI on success
+  dispatch((0,_ZRedux_slices_BoardSlice_columns_columns__WEBPACK_IMPORTED_MODULE_1__.createColumn)(newColumnData)).then(({
+    payload
+  }) => {
+    setColumns([...columns, {
+      ...payload.res,
+      cards: []
+    }]);
+  }).finally(() => {
+    setOpenColumnInput(false);
+    setSubmitting(false);
+    resetForm();
+  });
+};
+
+// sorted end
+const handleDragEnd = (event, setActiveCard, columns, dispatch, setColumns, urlBoardId) => {
+  const {
+    active,
+    over
+  } = event;
+  setActiveCard(null);
+  if (!over || active.id === over.id) return;
+  const isActiveColumn = active.id.startsWith('column-');
+  const isOverColumn = over.id.startsWith('column-');
+
+  // Column Sorting Logic
+  if (isActiveColumn && isOverColumn) {
+    const activeColumnId = active.id.replace('column-', '');
+    const overColumnId = over.id.replace('column-', '');
+    const oldIndex = columns.findIndex(c => `${c.id}` === activeColumnId);
+    const newIndex = columns.findIndex(c => `${c.id}` === overColumnId);
+    const newColumns = [...columns];
+    const [movedColumn] = newColumns.splice(oldIndex, 1);
+    newColumns.splice(newIndex, 0, movedColumn);
+
+    // Update sort order of columns after rearranging
+    const sortedColumns = newColumns.map((col, index) => ({
+      ...col,
+      sort_order: index + 1
+    }));
+
+    // Dispatch update only if sort order changed
+    sortedColumns.forEach(col => {
+      const prevSortOrder = columns.find(c => c.id === col.id)?.sort_order;
+      if (prevSortOrder !== col.sort_order) {
+        dispatch((0,_ZRedux_slices_BoardSlice_columns_columns__WEBPACK_IMPORTED_MODULE_1__.sortColumn)({
+          column_id: col.id,
+          sort_order: col.sort_order,
+          board_id: parseInt(urlBoardId)
+        }));
+      }
+    });
+
+    // Update column state with sorted columns
+    setColumns(sortedColumns);
+    return;
+  }
+
+  // Card Sorting Logic
+  if (active.id.startsWith('card-') && over.id) {
+    const activeCardId = active.id.replace('card-', '');
+    let overCardId = null;
+    let overColumnId = null;
+
+    // Determine if the card is dropped on another card or on an empty column
+    if (over.id.startsWith('card-')) {
+      overCardId = over.id.replace('card-', '');
+    } else if (over.id.startsWith('column-')) {
+      overColumnId = over.id.replace('column-', '');
+    }
+    let sourceColumnIndex, destinationColumnIndex;
+    let sourceCardIndex, destinationCardIndex;
+
+    // Identify source and destination positions for the card
+    columns.forEach((column, colIndex) => {
+      const cardIndex = column.cards.findIndex(c => `${c.id}` === activeCardId);
+      if (cardIndex !== -1) {
+        sourceColumnIndex = colIndex;
+        sourceCardIndex = cardIndex;
+      }
+      if (overCardId !== null) {
+        const overCardIndex = column.cards.findIndex(c => `${c.id}` === overCardId);
+        if (overCardIndex !== -1 && destinationColumnIndex === undefined) {
+          destinationColumnIndex = colIndex;
+          destinationCardIndex = overCardIndex;
+        }
+      }
+      if (overColumnId !== null && `${column.id}` === overColumnId && destinationColumnIndex === undefined) {
+        destinationColumnIndex = colIndex;
+        destinationCardIndex = column.cards.length; // Insert at end
+      }
+    });
+
+    // Ensure valid source and destination
+    if (sourceColumnIndex === undefined || destinationColumnIndex === undefined) return;
+    const cardToMove = columns[sourceColumnIndex].cards[sourceCardIndex];
+
+    // Dispatch card move to backend
+    dispatch((0,_ZRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_0__.moveCard)({
+      column_id: columns[destinationColumnIndex].id,
+      card_id: cardToMove.id,
+      board_id: parseInt(urlBoardId)
+    }));
+
+    // Deep clone columns to avoid mutating state directly
+    let newColumns = columns.map(col => ({
+      ...col,
+      cards: [...col.cards]
+    }));
+
+    // Remove card from source
+    newColumns[sourceColumnIndex].cards.splice(sourceCardIndex, 1);
+
+    // Insert card into destination
+    newColumns[destinationColumnIndex].cards.splice(destinationCardIndex, 0, cardToMove);
+
+    // Generate updated sort order for destination column cards
+    const updatableColumnData = newColumns[destinationColumnIndex].cards.map((card, index) => ({
+      card_id: card.id,
+      sort_order: index + 1
+    }));
+
+    // Dispatch updated card sort order
+    dispatch((0,_ZRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_0__.sortCardOrder)({
+      column_id: newColumns[destinationColumnIndex].id,
+      cards: updatableColumnData,
+      board_id: parseInt(urlBoardId)
+    }));
+
+    // Update state with new column/card arrangement
+    setColumns(newColumns);
+  }
+};
+
 /***/ }),
 
 /***/ "./dev_zenboards/containers/frontend/pages/TaskPage/index.js":
@@ -7314,14 +7695,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/box/box.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/flex/flex.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/button/button.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/typography/text.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_30__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/input/input.js");
-/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! react-router-dom */ "./node_modules/react-router/dist/development/chunk-DQRVZFIR.mjs");
-/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/dist/react-redux.mjs");
-/* harmony import */ var formik__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! formik */ "./node_modules/formik/dist/formik.esm.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/box/box.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/flex/flex.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/button/button.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/typography/text.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/input/input.js");
+/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! react-router-dom */ "./node_modules/react-router/dist/development/chunk-DQRVZFIR.mjs");
+/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/dist/react-redux.mjs");
+/* harmony import */ var formik__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! formik */ "./node_modules/formik/dist/formik.esm.js");
 /* harmony import */ var _helper__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./helper */ "./dev_zenboards/containers/frontend/pages/TaskPage/helper.js");
 /* harmony import */ var _dnd_kit_core__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @dnd-kit/core */ "./node_modules/@dnd-kit/core/dist/core.esm.js");
 /* harmony import */ var _dnd_kit_sortable__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @dnd-kit/sortable */ "./node_modules/@dnd-kit/sortable/dist/sortable.esm.js");
@@ -7337,13 +7718,12 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _ZComponents_AvatarGroup__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! @ZComponents/AvatarGroup */ "./dev_zenboards/components/AvatarGroup/index.js");
 /* harmony import */ var _MemberDrawer__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ./MemberDrawer */ "./dev_zenboards/containers/frontend/pages/TaskPage/MemberDrawer/index.js");
 /* harmony import */ var _ZComponents_Skeletons_TasksSkeleton__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! @ZComponents/Skeletons/TasksSkeleton */ "./dev_zenboards/components/Skeletons/TasksSkeleton.js");
-/* harmony import */ var react_icons_io5__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(/*! react-icons/io5 */ "./node_modules/react-icons/io5/index.mjs");
-/* harmony import */ var react_icons_go__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(/*! react-icons/go */ "./node_modules/react-icons/go/index.mjs");
+/* harmony import */ var react_icons_io5__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(/*! react-icons/io5 */ "./node_modules/react-icons/io5/index.mjs");
+/* harmony import */ var react_icons_go__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(/*! react-icons/go */ "./node_modules/react-icons/go/index.mjs");
 /* harmony import */ var _styles_scss__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ./styles.scss */ "./dev_zenboards/containers/frontend/pages/TaskPage/styles.scss");
 /* harmony import */ var _ZRedux_slices_BoardSlice_comments_comments__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! @ZRedux/slices/BoardSlice/comments/comments */ "./dev_zenboards/redux/slices/BoardSlice/comments/comments.js");
-/* harmony import */ var _ZRedux_slices_BoardSlice_TaskDetailsActions_TaskDetailsActions__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! @ZRedux/slices/BoardSlice/TaskDetailsActions/TaskDetailsActions */ "./dev_zenboards/redux/slices/BoardSlice/TaskDetailsActions/TaskDetailsActions.js");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_20___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_20__);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_19___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_19__);
 
 
 
@@ -7371,10 +7751,9 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-
 const TaskPage = () => {
   var _matchedBoard$columns;
-  const boards = (0,react_redux__WEBPACK_IMPORTED_MODULE_21__.useSelector)(state => state.boards);
+  const boards = (0,react_redux__WEBPACK_IMPORTED_MODULE_20__.useSelector)(state => state.boards);
   const [isLoading, setIsLoading] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
   const [activeCard, setActiveCard] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null);
   const [openColumnInput, setOpenColumnInput] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
@@ -7383,11 +7762,11 @@ const TaskPage = () => {
   const [currentColumnId, setCurrentColumnId] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null);
   const [openCardId, setOpenCardId] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null);
   const prevColumnOrderRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)([]);
-  const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_21__.useDispatch)();
+  const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_20__.useDispatch)();
   // const boardId = parseInt(app_route.board_id);
   const {
     boardId: urlBoardId
-  } = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_22__.useParams)();
+  } = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_21__.useParams)();
   const matchedBoard = boards?.data.find(item => parseInt(item.board_id) === parseInt(urlBoardId));
   const [columns, setColumns] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)((_matchedBoard$columns = matchedBoard?.columns) !== null && _matchedBoard$columns !== void 0 ? _matchedBoard$columns : []);
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
@@ -7416,492 +7795,80 @@ const TaskPage = () => {
     const foundCard = columns.flatMap(col => col.cards).find(card => `card-${card.id}` === active.id);
     if (foundCard) setActiveCard(foundCard);
   };
-
-  /**
-   * Handles the drag-and-drop end event for both columns and cards.
-   * This function supports reordering columns and moving cards across columns or within the same column.
-   */
-  const handleDragEnd = event => {
-    const {
-      active,
-      over
-    } = event;
-    setActiveCard(null);
-
-    // Exit early if no valid drop target or dragging item onto itself
-    if (!over || active.id === over.id) return;
-    const isActiveColumn = active.id.startsWith('column-');
-    const isOverColumn = over.id.startsWith('column-');
-
-    /**
-     * -----------------------------
-     * Column Sorting Logic
-     * -----------------------------
-     */
-    if (isActiveColumn && isOverColumn) {
-      const activeColumnId = active.id.replace('column-', '');
-      const overColumnId = over.id.replace('column-', '');
-      const oldIndex = columns.findIndex(c => `${c.id}` === activeColumnId);
-      const newIndex = columns.findIndex(c => `${c.id}` === overColumnId);
-      const newColumns = [...columns];
-      const [movedColumn] = newColumns.splice(oldIndex, 1);
-      newColumns.splice(newIndex, 0, movedColumn);
-
-      // Update sort order of columns after rearranging
-      const sortedColumns = newColumns.map((col, index) => ({
-        ...col,
-        sort_order: index + 1
-      }));
-
-      // Dispatch update only if sort order changed
-      sortedColumns.forEach(col => {
-        const prevSortOrder = columns.find(c => c.id === col.id)?.sort_order;
-        if (prevSortOrder !== col.sort_order) {
-          dispatch((0,_ZRedux_slices_BoardSlice_columns_columns__WEBPACK_IMPORTED_MODULE_6__.sortColumn)({
-            column_id: col.id,
-            sort_order: col.sort_order,
-            board_id: parseInt(urlBoardId)
-          }));
-        }
-      });
-
-      // Update column state with sorted columns
-      setColumns(sortedColumns);
-      return;
-    }
-
-    /**
-     * -----------------------------
-     * Card Sorting Logic
-     * -----------------------------
-     */
-    if (active.id.startsWith('card-') && over.id) {
-      const activeCardId = active.id.replace('card-', '');
-      let overCardId = null;
-      let overColumnId = null;
-
-      // Determine if the card is dropped on another card or on an empty column
-      if (over.id.startsWith('card-')) {
-        overCardId = over.id.replace('card-', '');
-      } else if (over.id.startsWith('column-')) {
-        overColumnId = over.id.replace('column-', '');
-      }
-      let sourceColumnIndex, destinationColumnIndex;
-      let sourceCardIndex, destinationCardIndex;
-
-      // Identify source and destination positions for the card
-      columns.forEach((column, colIndex) => {
-        const cardIndex = column.cards.findIndex(c => `${c.id}` === activeCardId);
-        if (cardIndex !== -1) {
-          sourceColumnIndex = colIndex;
-          sourceCardIndex = cardIndex;
-        }
-        if (overCardId !== null) {
-          const overCardIndex = column.cards.findIndex(c => `${c.id}` === overCardId);
-          if (overCardIndex !== -1 && destinationColumnIndex === undefined) {
-            destinationColumnIndex = colIndex;
-            destinationCardIndex = overCardIndex;
-          }
-        }
-        if (overColumnId !== null && `${column.id}` === overColumnId && destinationColumnIndex === undefined) {
-          destinationColumnIndex = colIndex;
-          destinationCardIndex = column.cards.length; // Insert at end
-        }
-      });
-
-      // Ensure valid source and destination
-      if (sourceColumnIndex === undefined || destinationColumnIndex === undefined) return;
-      const cardToMove = columns[sourceColumnIndex].cards[sourceCardIndex];
-
-      // Dispatch card move to backend
-      dispatch((0,_ZRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_7__.moveCard)({
-        column_id: columns[destinationColumnIndex].id,
-        card_id: cardToMove.id,
-        board_id: parseInt(urlBoardId)
-      }));
-
-      // Deep clone columns to avoid mutating state directly
-      let newColumns = columns.map(col => ({
-        ...col,
-        cards: [...col.cards]
-      }));
-
-      // Remove card from source
-      newColumns[sourceColumnIndex].cards.splice(sourceCardIndex, 1);
-
-      // Insert card into destination
-      newColumns[destinationColumnIndex].cards.splice(destinationCardIndex, 0, cardToMove);
-
-      // Generate updated sort order for destination column cards
-      const updatableColumnData = newColumns[destinationColumnIndex].cards.map((card, index) => ({
-        card_id: card.id,
-        sort_order: index + 1
-      }));
-
-      // Dispatch updated card sort order
-      dispatch((0,_ZRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_7__.sortCardOrder)({
-        column_id: newColumns[destinationColumnIndex].id,
-        cards: updatableColumnData,
-        board_id: parseInt(urlBoardId)
-      }));
-
-      // Update state with new column/card arrangement
-      setColumns(newColumns);
-    }
-  };
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     var _matchedBoard$columns2;
     setColumns((_matchedBoard$columns2 = matchedBoard?.columns) !== null && _matchedBoard$columns2 !== void 0 ? _matchedBoard$columns2 : []);
   }, [matchedBoard?.columns]);
-
-  /**
-   * Handles all card, column, and board form actions.
-   * Supports moving cards, updating/creating tasks, columns, and cards.
-   *
-   * @param {Object} values - Form values/data.
-   * @param {Object} helpers - Formik helpers; contains resetForm, setSubmitting, etc.
-   */
   const onSubmit = (values, {
     resetForm,
     setSubmitting
   }) => {
-    /**
-     * -----------------------------
-     * Card Move Logic
-     * -----------------------------
-     */
     if (values.move_task) {
       //@todo: Complete this logic with board
 
       // Find current and destination columns based on submitted IDs
       const currentColumn = columns.find(column => column.id === parseInt(values.move_task.current_column_id));
       const destinationColumn = columns.find(column => column.id === parseInt(values.move_task.column_id));
-
       // Identify the card to be moved
       const moveableCard = currentColumn.cards.find(card => card.id === parseInt(values.move_task.current_card_id));
-
       // Check if move is within the currently viewed board and/or column
       const isCurrentBoard = parseInt(values.move_task.board_id) === parseInt(urlBoardId);
       const isCurrentColumn = parseInt(currentColumn.id) === parseInt(values.move_task.current_column_id);
+      // Case 1: Move card across columns (same board)
 
-      /**
-       * ______________________________________________
-       * Case 1: Move card across columns (same board)
-       * ----------------------------------------------
-       */
       if (isCurrentBoard && destinationColumn) {
+        (0,_helper__WEBPACK_IMPORTED_MODULE_2__.handleMoveCards)(dispatch, setColumns, values, resetForm, setSubmitting, moveableCard, destinationColumn, currentColumn);
         // Send move action to backend
-        dispatch((0,_ZRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_7__.moveCard)({
-          column_id: destinationColumn.id,
-          card_id: moveableCard.id,
-          board_id: parseInt(urlBoardId)
-        })).then(() => {
-          /**
-           * _______________________________________________________________
-           * Locally update columns: remove card from old column, add to new
-           * ---------------------------------------------------------------
-           */
-          const newColumns = columns.map(column => {
-            if (column.id === destinationColumn.id) {
-              // Add card to destination column
-              return {
-                ...column,
-                cards: [...column.cards, {
-                  ...moveableCard,
-                  column_id: destinationColumn.id
-                }]
-              };
-            }
-            if (column.id === currentColumn.id) {
-              // Remove card from source column
-              return {
-                ...column,
-                cards: column.cards.filter(card => card.id !== moveableCard.id)
-              };
-            }
-            return column;
-          });
-          const matchedColumnToSort = newColumns.find(column => column.id === destinationColumn.id);
-          const targetPosition = parseInt(values?.move_task.position);
-
-          /**
-           * __________________________________
-           * Resort cards in destination column
-           * ----------------------------------
-           */
-          // Remove moved card if present, to avoid duplicates
-          let otherCards = matchedColumnToSort.cards.filter(card => card.id !== moveableCard.id);
-          // Insert card at the specified position (adjust for 0-based index)
-          otherCards.splice(targetPosition - 1, 0, moveableCard);
-
-          // Update sort_order based on new positions
-          const sortableCards = otherCards.map((card, index) => ({
-            card_id: card.id,
-            sort_order: index + 1
-          }));
-
-          // Sync new order with backend, then update local state
-          dispatch((0,_ZRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_7__.sortCardOrder)({
-            column_id: destinationColumn.id,
-            cards: sortableCards,
-            board_id: parseInt(urlBoardId)
-          })).then(({
-            meta: {
-              arg
-            }
-          }) => {
-            const updatedColumn = newColumns.find(column => column.id === parseInt(arg.column_id));
-            if (updatedColumn.cards.length !== 0) {
-              // Update sort_order on frontend to match backend
-              const newCard = updatedColumn.cards.map(card => {
-                const matchedCard = arg.cards.find(cardArg => cardArg.card_id === card.id);
-                return card.id === matchedCard.card_id ? {
-                  ...card,
-                  sort_order: matchedCard.sort_order
-                } : card;
-              });
-
-              // Ensure cards array is sorted by sort_order
-              const sortedCards = newCard.sort((a, b) => a.sort_order - b.sort_order);
-              const newColumnsToSet = newColumns.map(column => column.id === parseInt(arg.column_id) ? {
-                ...column,
-                cards: sortedCards
-              } : column);
-              setColumns(newColumnsToSet);
-            } else {
-              // Column was previously empty, add this card with sort_order: 1
-              const newCard = {
-                ...moveableCard,
-                sort_order: 1
-              };
-              const newColumnsToSet = columns.map(column => column.id === parseInt(arg.column_id) ? {
-                ...column,
-                cards: [newCard]
-              } : column);
-              setColumns(newColumnsToSet);
-            }
-          });
-        }).finally(() => {
-          // Reset form UI, finish submitting
-          resetForm();
-          setSubmitting(false);
-        });
         return;
       }
 
-      /**
-       * ____________________________________________________________
-       * CASE 2: Move card within the same column (change order only)
-       * ____________________________________________________________
-       */
+      // CASE 2: Move card within the same column (change order only)
       if (isCurrentBoard && isCurrentColumn) {
-        const targetPosition = parseInt(values?.move_task.position);
-
-        // Remove moved card and insert at new index
-        let otherCards = currentColumn.cards.filter(card => card.id !== moveableCard.id);
-        otherCards.splice(targetPosition - 1, 0, moveableCard);
-
-        // Reassign sort_order to each card
-        const cards = otherCards.map((card, index) => ({
-          card_id: card.id,
-          sort_order: index + 1
-        }));
-
-        // Dispatch sort order update to backend, update state on success
-        dispatch((0,_ZRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_7__.sortCardOrder)({
-          column_id: parseInt(currentColumn.id),
-          cards,
-          board_id: parseInt(urlBoardId)
-        })).then(({
-          meta: {
-            arg
-          }
-        }) => {
-          const newColumn = columns.find(column => column.id === parseInt(arg.column_id));
-          const newCard = newColumn.cards.map(card => {
-            const matchedCard = arg.cards.find(cardArg => cardArg.card_id === card.id);
-            return card.id === matchedCard.card_id ? {
-              ...card,
-              sort_order: matchedCard.sort_order
-            } : card;
-          });
-          const sortedCards = newCard.sort((a, b) => a.sort_order - b.sort_order);
-          const newColumns = columns.map(column => column.id === parseInt(arg.column_id) ? {
-            ...column,
-            cards: sortedCards
-          } : column);
-          setColumns(newColumns);
-        }).finally(() => {
-          resetForm();
-          setSubmitting(false);
-        });
+        (0,_helper__WEBPACK_IMPORTED_MODULE_2__.moveCardWithinColumn)(dispatch, setColumns, moveableCard, currentColumn, values, resetForm, setSubmitting);
         return;
       }
       return;
     }
 
-    /**
-     * __________________________
-     * Add new Comment into Task/Card
-     * __________________________
-     */
+    // Add new Comment into Task/Card
     if (values.task_id && values.comment) {
-      const newCommentData = {
-        task_id: values.task_id,
-        comment: values.comment,
-        column_id: values.column_id,
-        board_id: values.board_id
-      };
-      dispatch((0,_ZRedux_slices_BoardSlice_comments_comments__WEBPACK_IMPORTED_MODULE_18__.addTaskComment)(newCommentData)).finally(() => {
-        resetForm({
-          values: {
-            comment: ''
-          }
-        });
-        setSubmitting(false);
-      });
+      (0,_helper__WEBPACK_IMPORTED_MODULE_2__.handleAddTaskComment)(dispatch, values, setSubmitting, resetForm);
       return;
     }
 
-    /**
-     * __________________________
-     * Update Existing Task/card
-     * __________________________
-     */
+    //  Update Existing Task/card
     if (values.task_id) {
-      var _taskFromValues$due_d, _taskFromValues$sort_, _taskFromValues$sprin, _taskFromValues$archi;
       // Update task priority
       if (values.task_id && values.priority) {
-        const priorityData = {
-          task_id: values.task_id,
-          priority: values.priority,
-          board_id: values.board_id,
-          column_id: values.column_id
-        };
-        dispatch((0,_ZRedux_slices_BoardSlice_TaskDetailsActions_TaskDetailsActions__WEBPACK_IMPORTED_MODULE_19__.setTaskPriority)(priorityData)).finally(() => {
-          resetForm();
-          setSubmitting(false);
-        });
+        handleUpdateTaskPriority(values, resetForm, setSubmitting);
         return;
       }
-      let taskFromValues;
-      // Find the task to update by ID
-      for (const column of values.columns) {
-        const foundCard = column.cards.find(card => card.task_id === values.task_id);
-        if (foundCard) {
-          taskFromValues = foundCard;
-          break;
-        }
-      }
-      // Build update payload
-      const updatedTask = {
-        card_data: {
-          board_id: taskFromValues.board_id,
-          column_id: taskFromValues.column_id,
-          due_date: (_taskFromValues$due_d = taskFromValues?.due_date) !== null && _taskFromValues$due_d !== void 0 ? _taskFromValues$due_d : "",
-          sort_order: (_taskFromValues$sort_ = taskFromValues?.sort_order) !== null && _taskFromValues$sort_ !== void 0 ? _taskFromValues$sort_ : 0,
-          sprint_id: (_taskFromValues$sprin = taskFromValues?.sprint_id) !== null && _taskFromValues$sprin !== void 0 ? _taskFromValues$sprin : 0,
-          archived: (_taskFromValues$archi = taskFromValues?.archived) !== null && _taskFromValues$archi !== void 0 ? _taskFromValues$archi : false
-        },
-        id: taskFromValues.task_id,
-        title: taskFromValues.title,
-        content: taskFromValues.description,
-        excerpt: ""
-      };
-      // Update card via backend
-      dispatch((0,_ZRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_7__.updateCard)({
-        ...updatedTask,
-        id: values.task_id
-      })).finally(() => {
-        setSubmitting(false);
-      });
+
+      // update the task card
+      (0,_helper__WEBPACK_IMPORTED_MODULE_2__.updateTaskCard)(dispatch, values, setSubmitting);
       return;
     }
 
-    /**
-     * __________________________
-     * Create New Card (task)
-     * __________________________
-     */
+    // Create New Card (task)
     if (values.card_title) {
-      var _ref;
-      // Find the column to add card to (for sort order)
-      const currentColumn = columns.find(column => column.id === values.column_id);
-      const lastSortOrder = (_ref = currentColumn?.cards?.length + 1) !== null && _ref !== void 0 ? _ref : 1;
-
-      // Build new card object w/ temp ID
-      const cardData = {
-        column_id: values.column_id,
-        board_id: values.board_id,
-        title: values.card_title,
-        slug: values.card_slug,
-        id: `temp-${Date.now()}`,
-        // Temporary local ID before backend assigns one
-        // TODO: Update sprint_id and due_date handling for future improvements
-        sprint_id: 1,
-        sort_order: lastSortOrder,
-        due_date: '10th Dec 2025'
-      };
-      // Create card via backend
-      dispatch((0,_ZRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_7__.createCard)(cardData)).finally(() => {
-        setSubmitting(false);
-      });
+      (0,_helper__WEBPACK_IMPORTED_MODULE_2__.handleCreateCard)(dispatch, values, setSubmitting, columns);
       return;
     }
 
-    /** 
-     * __________________________
-     * Update Existing Column
-     * __________________________
-    */
+    // Update Existing Column
     if (values.column_id) {
-      const updatedColumnData = {
-        id: values.column_id,
-        board_id: values.board_id,
-        column_title: values.column_title,
-        column_slug: values.column_slug,
-        sort_order: values.sort_order
-      };
-      // Update column via backend
-      dispatch((0,_ZRedux_slices_BoardSlice_columns_columns__WEBPACK_IMPORTED_MODULE_6__.updateColumn)(updatedColumnData)).finally(() => {
-        setSubmitting(false);
-        resetForm();
-      });
+      (0,_helper__WEBPACK_IMPORTED_MODULE_2__.handleUpdateColumn)(dispatch, values, setSubmitting, resetForm);
       return;
     }
 
-    /**
-     * __________________________
-     * Create New Column
-     * __________________________
-     */
+    // Create New Column
     if (values.column_title) {
-      const newColumnData = {
-        id: `temp-${Date.now()}`,
-        // Temporary ID for frontend rendering
-        board_id: values.board_id,
-        column_title: values.column_title,
-        column_slug: values.column_slug,
-        sort_order: columns.length + 1
-      };
-      // Create the new column in backend, append to UI on success
-      dispatch((0,_ZRedux_slices_BoardSlice_columns_columns__WEBPACK_IMPORTED_MODULE_6__.createColumn)(newColumnData)).then(({
-        payload
-      }) => {
-        setColumns([...columns, {
-          ...payload.res,
-          cards: []
-        }]);
-      }).finally(() => {
-        setOpenColumnInput(false);
-        setSubmitting(false);
-        resetForm();
-      });
+      (0,_helper__WEBPACK_IMPORTED_MODULE_2__.handleCreateColumn)(dispatch, setOpenColumnInput, setColumns, columns, values, setSubmitting, resetForm);
       return;
     }
   };
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_20__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_20__.Fragment, {
-    children: isLoading ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_20__.jsx)(_ZComponents_Skeletons_TasksSkeleton__WEBPACK_IMPORTED_MODULE_16__["default"], {}) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_20__.jsx)(formik__WEBPACK_IMPORTED_MODULE_23__.Formik, {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_19__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_19__.Fragment, {
+    children: isLoading ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_19__.jsx)(_ZComponents_Skeletons_TasksSkeleton__WEBPACK_IMPORTED_MODULE_16__["default"], {}) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_19__.jsx)(formik__WEBPACK_IMPORTED_MODULE_22__.Formik, {
       enableReinitialize: true,
       initialValues: (0,_helper__WEBPACK_IMPORTED_MODULE_2__.getBoardInitialValue)(urlBoardId, boards.data),
       onSubmit: onSubmit,
@@ -7910,33 +7877,33 @@ const TaskPage = () => {
         setFieldValue,
         values
       }) => {
-        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_20__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_24__.Box, {
+        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_19__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_23__.Box, {
           background: "#FFFFFF",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_20__.jsx)(_ZComponents_SubTopBar__WEBPACK_IMPORTED_MODULE_13__["default"], {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_19__.jsx)(_ZComponents_SubTopBar__WEBPACK_IMPORTED_MODULE_13__["default"], {
             heading: matchedBoard?.board_title,
-            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_20__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_25__.Flex, {
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_19__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_24__.Flex, {
               width: "100%",
               justifyContent: "space-between",
-              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_20__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_25__.Flex, {
+              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_19__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_24__.Flex, {
                 gap: "8px",
-                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_20__.jsx)(_ZComponents_AvatarGroup__WEBPACK_IMPORTED_MODULE_14__["default"], {
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_19__.jsx)(_ZComponents_AvatarGroup__WEBPACK_IMPORTED_MODULE_14__["default"], {
                   avatars: matchedBoard?.board_assignee,
                   onClick: () => setOpenMemberDrawer(true),
                   isAssignable: true
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_20__.jsx)(_MemberDrawer__WEBPACK_IMPORTED_MODULE_15__["default"], {
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_19__.jsx)(_MemberDrawer__WEBPACK_IMPORTED_MODULE_15__["default"], {
                   assignedMember: matchedBoard?.board_assignee,
                   open: OpenMemberDrawer,
                   onClose: () => setOpenMemberDrawer(false),
                   boardId: urlBoardId
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_20__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_26__.Button, {
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_19__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_25__.Button, {
                   mb: "4px",
                   variant: "outline",
                   onClick: () => setIsOpenTaskDrawer(true),
-                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_20__.jsx)(react_icons_io5__WEBPACK_IMPORTED_MODULE_27__.IoFilter, {}), (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Filter', 'zenboards')]
+                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_19__.jsx)(react_icons_io5__WEBPACK_IMPORTED_MODULE_26__.IoFilter, {}), (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Filter', 'zenboards')]
                 })]
               })
             })
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_20__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_24__.Box, {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_19__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_23__.Box, {
             px: "2",
             padding: "12px",
             display: "flex",
@@ -7946,14 +7913,14 @@ const TaskPage = () => {
             minH: "calc(100vh - 8vh)",
             overflowX: "auto",
             w: "fit-content",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_20__.jsxs)(_dnd_kit_core__WEBPACK_IMPORTED_MODULE_3__.DndContext, {
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_19__.jsxs)(_dnd_kit_core__WEBPACK_IMPORTED_MODULE_3__.DndContext, {
               sensors: sensors,
               onDragStart: handleDragStart,
-              onDragEnd: handleDragEnd,
-              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_20__.jsx)(_dnd_kit_sortable__WEBPACK_IMPORTED_MODULE_4__.SortableContext, {
+              onDragEnd: event => (0,_helper__WEBPACK_IMPORTED_MODULE_2__.handleDragEnd)(event, setActiveCard, columns, dispatch, setColumns, urlBoardId),
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_19__.jsx)(_dnd_kit_sortable__WEBPACK_IMPORTED_MODULE_4__.SortableContext, {
                 items: columns.map(col => `column-${col.id}`),
                 strategy: _dnd_kit_sortable__WEBPACK_IMPORTED_MODULE_4__.horizontalListSortingStrategy,
-                children: columns.map((column, index) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_20__.jsx)(_SortableColumn__WEBPACK_IMPORTED_MODULE_11__["default"], {
+                children: columns.map((column, index) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_19__.jsx)(_SortableColumn__WEBPACK_IMPORTED_MODULE_11__["default"], {
                   index: index,
                   setCurrentColumnId: setCurrentColumnId,
                   column: column,
@@ -7962,11 +7929,11 @@ const TaskPage = () => {
                   openCardId: openCardId,
                   setOpenCardId: setOpenCardId
                 }, column?.id))
-              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_20__.jsx)(_dnd_kit_core__WEBPACK_IMPORTED_MODULE_3__.DragOverlay, {
-                children: activeCard ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_20__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_24__.Box, {
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_19__.jsx)(_dnd_kit_core__WEBPACK_IMPORTED_MODULE_3__.DragOverlay, {
+                children: activeCard ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_19__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_23__.Box, {
                   transform: "rotate(3deg)",
                   opacity: 0.8,
-                  children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_20__.jsx)(_ZComponents_Card_ColumnCard__WEBPACK_IMPORTED_MODULE_10__["default"], {
+                  children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_19__.jsx)(_ZComponents_Card_ColumnCard__WEBPACK_IMPORTED_MODULE_10__["default"], {
                     title: activeCard.title,
                     date_time: activeCard.date_time,
                     assignee: activeCard.assignee,
@@ -7974,7 +7941,7 @@ const TaskPage = () => {
                   })
                 }) : null
               })]
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_20__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_24__.Box, {
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_19__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_23__.Box, {
               cursor: "pointer",
               display: "flex",
               gap: "8px",
@@ -7988,7 +7955,7 @@ const TaskPage = () => {
               p: "2px",
               width: "200px",
               onClick: () => setOpenColumnInput(true),
-              children: [!openColumnInput && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_20__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_24__.Box, {
+              children: [!openColumnInput && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_19__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_23__.Box, {
                 cursor: "pointer",
                 display: "flex",
                 gap: "8px",
@@ -7999,18 +7966,18 @@ const TaskPage = () => {
                 borderColor: "gray.200",
                 p: "2px",
                 width: "100%",
-                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_20__.jsx)(react_icons_go__WEBPACK_IMPORTED_MODULE_28__.GoPlus, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_20__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_29__.Text, {
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_19__.jsx)(react_icons_go__WEBPACK_IMPORTED_MODULE_27__.GoPlus, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_19__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_28__.Text, {
                   fontSize: "14px",
                   fontWeight: "600",
                   color: "var(--zenboards-text-color)",
                   children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Add Another List', 'zenboards')
                 })]
-              }), openColumnInput && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_20__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_24__.Box, {
+              }), openColumnInput && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_19__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_23__.Box, {
                 bg: "#F6F7F8",
                 p: "3",
                 borderRadius: "md",
                 w: "200px",
-                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_20__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_30__.Input, {
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_19__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_29__.Input, {
                   placeholder: "Enter list Name",
                   name: "card_title",
                   bg: "#FFF",
@@ -8033,17 +8000,17 @@ const TaskPage = () => {
                       handleSubmit();
                     }
                   }
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_20__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_25__.Flex, {
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_19__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_24__.Flex, {
                   gap: "2",
                   align: "center",
-                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_20__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_26__.Button, {
+                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_19__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_25__.Button, {
                     variant: "solid",
                     size: "xs",
                     bg: "var(--zenboards-primary-color)",
                     color: "#FFF",
                     onClick: handleSubmit,
                     children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Add List', 'zenboards')
-                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_20__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_26__.Button, {
+                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_19__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_25__.Button, {
                     variant: "solid",
                     size: "xs",
                     bg: "var(--zenboards-text-color)",
@@ -8058,7 +8025,7 @@ const TaskPage = () => {
                 })]
               })]
             })]
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_20__.jsx)(_TaskDrawer_TaskDrawer__WEBPACK_IMPORTED_MODULE_12__["default"], {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_19__.jsx)(_TaskDrawer_TaskDrawer__WEBPACK_IMPORTED_MODULE_12__["default"], {
             open: isOpenTaskDrawer,
             onClose: () => setIsOpenTaskDrawer(false)
           })]
