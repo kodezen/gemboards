@@ -4,9 +4,9 @@ import { makeRequest } from "@ZUtils/helper";
 import { showNotification } from "@ZRedux/slices/notificationSlice/notificationSlice";
 
 export const addCheckListInCard = createAsyncThunk('zenBoards/addCheckListItem', (checklistData, thunkAPI) => {
-    
+
     try {
-        return makeRequest('add_checklist_item', {task_id: checklistData.task_id, label: checklistData.label})
+        return makeRequest('add_checklist_item', { task_id: checklistData.task_id, label: checklistData.label })
             .then((res) => {
                 thunkAPI.dispatch(
                     showNotification({
@@ -15,7 +15,42 @@ export const addCheckListInCard = createAsyncThunk('zenBoards/addCheckListItem',
                         type: 'success',
                     })
                 );
-                return {res : res , board_id: checklistData.board_id, column_id: checklistData.column_id, task_id: checklistData.task_id};
+                return {
+                    res: res,
+                    board_id: checklistData.board_id,
+                    column_id: checklistData.column_id,
+                    task_id: checklistData.task_id
+                };
+            })
+    } catch (error) {
+        thunkAPI.dispatch(
+            showNotification({
+                message: error,
+                isShow: true,
+                type: 'error',
+            })
+        );
+        return thunkAPI.rejectWithValue(error.message);
+    }
+})
+export const deleteCheckListInCard = createAsyncThunk('zenBoards/deleteCheckListItem', (checklistData, thunkAPI) => {
+    try {
+        return makeRequest('delete_checklist_item', { id: checklistData?.checklist_id })
+            .then((res) => {
+                thunkAPI.dispatch(
+                    showNotification({
+                        message: __('Checklist deleted successfully', 'zenboards'),
+                        isShow: true,
+                        type: 'success',
+                    })
+                );
+                return {
+                    res: res,
+                    board_id: checklistData?.board_id,
+                    column_id: checklistData?.column_id,
+                    task_id: checklistData?.task_id,
+                    checklist_id: checklistData?.checklist_id
+                };
             })
     } catch (error) {
         thunkAPI.dispatch(

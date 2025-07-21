@@ -13,26 +13,32 @@ import {
 import { __ } from "@wordpress/i18n";
 import AvatarGroupList from "@ZComponents/AvatarGroup";
 import { FaRegCalendarAlt, FaRegCheckCircle } from "react-icons/fa";
+import { LuArchive } from "react-icons/lu";
 import { BsThreeDotsVertical } from "react-icons/bs";
 import { useFormikContext } from "formik";
+import ZMenu from "@ZComponents/Menu";
+import { deleteCheckListInCard } from "@ZRedux/slices/BoardSlice/checkList/checkList";
+import { useDispatch } from "react-redux";
 
 const Checklist = ({ cardData }) => {
     const { setFieldValue, handleSubmit, submitForm } = useFormikContext();
-    const [subtasks, setSubtasks] = useState([]);
+    const dispatch = useDispatch();
+    const [subtasks, setTasks] = useState([]);
     const [editingId, setEditingId] = useState(null);
     const [editedLabel, setEditedLabel] = useState("");
     const [isEditingHeading, setIsEditingHeading] = useState(false);
     const [isAdding, setIsAdding] = useState(false);
     const [heading, setHeading] = useState(__("Subtask Group", "zenboards"));
+    console.log({cardData});
 
     useEffect(() => {
         if (cardData?.checklist?.length) {
-            setSubtasks(cardData.checklist);
+            setTasks(cardData.checklist);
         }
     }, [cardData]);
 
     const handleToggle = (id) => {
-        setSubtasks((prev) =>
+        setTasks((prev) =>
             prev.map((task) =>
                 task.id === id ? { ...task, completed: !task.completed } : task
             )
@@ -45,6 +51,16 @@ const Checklist = ({ cardData }) => {
             : Math.round(
                 (subtasks.filter((task) => task.completed).length / subtasks.length) * 100
             );
+
+            const handleDeleteChecklist = (task) => {
+                const taskData = {
+                    checklist_id : task.id,
+                    board_id : cardData.board_id,
+                    column_id: cardData.column_id,
+                    task_id: cardData.task_id,
+                }
+                dispatch(deleteCheckListInCard(taskData));
+              };
 
     return (
         <Box bg="white" p={4} width="100%">
@@ -98,7 +114,7 @@ const Checklist = ({ cardData }) => {
                         p="4px"
                         w="100%"
                     >
-                        <Box color={task.completed ? "green.500" : "gray.400"}>
+                        <Box color={task?.is_checked ? "green.500" : "gray.400"}>
                             <FaRegCheckCircle
                                 cursor="pointer"
                                 onClick={() => handleToggle(task.id)}
@@ -113,7 +129,7 @@ const Checklist = ({ cardData }) => {
                                 value={editedLabel}
                                 onChange={(e) => setEditedLabel(e.target.value)}
                                 onBlur={() => {
-                                    setSubtasks((prev) =>
+                                    setTasks((prev) =>
                                         prev.map((t) =>
                                             t.id === task.id ? { ...t, label: editedLabel } : t
                                         )
@@ -122,7 +138,7 @@ const Checklist = ({ cardData }) => {
                                 }}
                                 onKeyDown={(e) => {
                                     if (e.key === "Enter") {
-                                        setSubtasks((prev) =>
+                                        setTasks((prev) =>
                                             prev.map((t) =>
                                                 t.id === task.id
                                                     ? { ...t, label: editedLabel }
@@ -155,7 +171,24 @@ const Checklist = ({ cardData }) => {
                             Set Dates
                         </Button>
                         <AvatarGroupList avatars={[]} onClick={''} isAssignable={true} />
-                        <BsThreeDotsVertical />
+                        <ZMenu
+                            items={[
+                                {
+                                    label: __('Delete', 'zenboards'),
+                                    value: 'delete',
+                                    icon: <LuArchive />,
+                                    styles: {
+                                        color: 'fg.error',
+                                        fontWeight: '600',
+                                        _hover: {
+                                            bg: 'bg.error',
+                                            color: 'fg.error',
+                                        },
+                                    },
+                                    onClick: () => handleDeleteChecklist(task),
+                                },
+                            ]}
+                        />
                     </Flex>
                 ))}
             </VStack>
@@ -183,7 +216,7 @@ const Checklist = ({ cardData }) => {
                                     setIsAdding(false);
                                 }, 500);
                             }
-                        }
+                            }
                             size="sm"
                             bg="var(--zenboards-primary-color)"
                         >
