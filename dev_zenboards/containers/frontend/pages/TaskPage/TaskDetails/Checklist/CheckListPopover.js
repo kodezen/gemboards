@@ -15,7 +15,6 @@ const CheckListPopover = ({
 }) => {
     if (!isOpen) return null;
     const {setFieldValue, handleSubmit}= useFormikContext();
-    console.log({ cardData });
 
     return (
         <Box
@@ -43,7 +42,7 @@ const CheckListPopover = ({
                     {__('Title', 'zenboards')} <Field.RequiredIndicator />
                 </Field.Label>
                 <Input
-                    name="label"
+                    name="checklist_label"
                     placeholder={__('Enter Title Here', 'zenboards')}
                     onChange={(e) => {
                         setFieldValue("checklist_label", e.target.value);

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
     Box,
     Flex,
@@ -12,21 +12,24 @@ import {
 } from "@chakra-ui/react";
 import { __ } from "@wordpress/i18n";
 import AvatarGroupList from "@ZComponents/AvatarGroup";
-//icons
 import { FaRegCalendarAlt, FaRegCheckCircle } from "react-icons/fa";
 import { BsThreeDotsVertical } from "react-icons/bs";
+import { useFormikContext } from "formik";
 
-
-const Checklist = ({cardData}) => {
-    const [subtasks, setSubtasks] = useState([
-        { id: 1, label: "Sub task one", completed: false },
-        { id: 2, label: "Sub task two", completed: false },
-    ]);
+const Checklist = ({ cardData }) => {
+    const { setFieldValue, handleSubmit, submitForm } = useFormikContext();
+    const [subtasks, setSubtasks] = useState([]);
     const [editingId, setEditingId] = useState(null);
     const [editedLabel, setEditedLabel] = useState("");
     const [isEditingHeading, setIsEditingHeading] = useState(false);
+    const [isAdding, setIsAdding] = useState(false);
     const [heading, setHeading] = useState(__("Subtask Group", "zenboards"));
 
+    useEffect(() => {
+        if (cardData?.checklist?.length) {
+            setSubtasks(cardData.checklist);
+        }
+    }, [cardData]);
 
     const handleToggle = (id) => {
         setSubtasks((prev) =>
@@ -36,21 +39,13 @@ const Checklist = ({cardData}) => {
         );
     };
 
-    const handleAddSubtask = () => {
-        const newId = subtasks.length + 1;
-        setSubtasks((prev) => [
-            ...prev,
-            { id: newId, label: `Sub task ${newId}`, completed: false },
-        ]);
-    };
-
     const progress =
         subtasks.length === 0
             ? 0
             : Math.round(
-                (subtasks.filter((task) => task.completed).length / subtasks.length) *
-                100
+                (subtasks.filter((task) => task.completed).length / subtasks.length) * 100
             );
+
     return (
         <Box bg="white" p={4} width="100%">
             <Flex align="center" mb={2}>
@@ -82,6 +77,7 @@ const Checklist = ({cardData}) => {
                 <Spacer />
                 <BsThreeDotsVertical />
             </Flex>
+
             <Progress.Root value={progress} width="100%">
                 <HStack gap="5">
                     <Progress.Track flex="1">
@@ -90,6 +86,7 @@ const Checklist = ({cardData}) => {
                     <Progress.ValueText>{progress}%</Progress.ValueText>
                 </HStack>
             </Progress.Root>
+
             <VStack mt="8px" align="start">
                 {subtasks.map((task) => (
                     <Flex
@@ -99,15 +96,15 @@ const Checklist = ({cardData}) => {
                         align="center"
                         rounded="4px"
                         p="4px"
-                        w="100%">
-                        <Box
-                            color={task.completed ? "green.500" : "gray.400"}
-                        >
+                        w="100%"
+                    >
+                        <Box color={task.completed ? "green.500" : "gray.400"}>
                             <FaRegCheckCircle
                                 cursor="pointer"
                                 onClick={() => handleToggle(task.id)}
                             />
                         </Box>
+
                         {editingId === task.id ? (
                             <Input
                                 autoFocus
@@ -127,7 +124,9 @@ const Checklist = ({cardData}) => {
                                     if (e.key === "Enter") {
                                         setSubtasks((prev) =>
                                             prev.map((t) =>
-                                                t.id === task.id ? { ...t, label: editedLabel } : t
+                                                t.id === task.id
+                                                    ? { ...t, label: editedLabel }
+                                                    : t
                                             )
                                         );
                                         setEditingId(null);
@@ -149,37 +148,71 @@ const Checklist = ({cardData}) => {
                                 {task.label}
                             </Text>
                         )}
+
                         <Spacer />
                         <FaRegCalendarAlt />
-                        <Button
-                            size="sm"
-                            variant="ghost"
-                            fontWeight="normal"
-                        >
+                        <Button size="sm" variant="ghost" fontWeight="normal">
                             Set Dates
                         </Button>
-                        <AvatarGroupList
-                            avatars={[]}
-                            onClick={''}
-                            isAssignable={true}
-                        />
+                        <AvatarGroupList avatars={[]} onClick={''} isAssignable={true} />
                         <BsThreeDotsVertical />
                     </Flex>
                 ))}
             </VStack>
 
-            {/* Add Subtask */}
-            <Button
-                onClick={handleAddSubtask}
-                leftIcon={''}
-                size="sm"
-                mt={4}
-                variant="outline"
-                colorScheme="purple"
-            >
-                + Add Subtask
-            </Button>
-        </Box >
+            {isAdding ? (
+                <Box w="100%">
+                    <Input
+                        name="checklist_label"
+                        placeholder="Subtask title"
+                        //   value={values.checklist_label}
+                        onChange={(e) => {
+                            setFieldValue("checklist_label", e.target.value);
+                            setFieldValue("board_id", cardData.board_id)
+                            setFieldValue("column_id", cardData.column_id)
+                            setFieldValue("task_id", cardData.task_id)
+                        }}
+                        mt={2}
+                        size="sm"
+                    />
+                    <HStack mt={2}>
+                        <Button
+                            onClick={() => {
+                                submitForm();
+                                setTimeout(() => {
+                                    setIsAdding(false);
+                                }, 500);
+                            }
+                        }
+                            size="sm"
+                            bg="var(--zenboards-primary-color)"
+                        >
+                            Save
+                        </Button>
+                        <Button
+                            onClick={() => {
+                                setFieldValue("checklist_label", "");
+                                setIsAdding(false);
+                            }}
+                            size="sm"
+                            variant="ghost"
+                        >
+                            Cancel
+                        </Button>
+                    </HStack>
+                </Box>
+            ) : (
+                <Button
+                    onClick={() => setIsAdding(true)}
+                    size="sm"
+                    mt={4}
+                    variant="outline"
+                    colorScheme="purple"
+                >
+                    + Add Subtask
+                </Button>
+            )}
+        </Box>
     );
 };
 
