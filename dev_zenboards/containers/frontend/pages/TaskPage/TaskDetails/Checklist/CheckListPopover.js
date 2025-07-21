@@ -7,9 +7,18 @@ import {
     CloseButton,
 } from "@chakra-ui/react";
 import { __ } from "@wordpress/i18n";
+import { useFormikContext } from "formik";
 
-const CheckListPopover = ({ isOpen, onClose }) => {
+const CheckListPopover = ({ 
+    isOpen,
+    onClose,
+    taskId
+}) => {
     if (!isOpen) return null;
+
+     const { setFieldValue, values, handleSubmit } = useFormikContext();
+       console.log(values);
+   
     return (
         <Box
             position="absolute"
@@ -35,10 +44,23 @@ const CheckListPopover = ({ isOpen, onClose }) => {
                 <Field.Label>
                     {__('Title', 'zenboards')} <Field.RequiredIndicator />
                 </Field.Label>
-                <Input placeholder={__('Enter Title Here', 'zenboards')} />
+                <Input
+                name="label"
+                placeholder={__('Enter Title Here', 'zenboards')}
+               onChange={(e) => {
+                const value = e.target.value;
+                // setFieldValue('label', value);
+                // setFieldValue('task_id', taskId);
+            }}
+                />
             </Field.Root>
 
-            <Button  onClick={onClose} bg="var(--zenboards-primary-color)">
+            <Button 
+            onClick={() => {
+                    handleSubmit();
+                    onClose();
+                }}
+            bg="var(--zenboards-primary-color)">
                 {__('Save', 'zenboards')}
             </Button>
         </Box>

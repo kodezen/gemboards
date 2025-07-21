@@ -395,6 +395,7 @@ const TaskModal = ({
             <CheckListPopover
                 isOpen={isOpenChecklistPopover}
                 onClose={() => setOpenChecklistPopover(false)}
+                taskId={cardData?.task_id}
             />
 
         </ReactModal>
