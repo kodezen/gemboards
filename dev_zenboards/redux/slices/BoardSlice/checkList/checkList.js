@@ -63,3 +63,38 @@ export const deleteCheckListInCard = createAsyncThunk('zenBoards/deleteCheckList
         return thunkAPI.rejectWithValue(error.message);
     }
 })
+export const toggleCheckListItem = createAsyncThunk('zenBoards/toggleCheckItem', (toggleData, thunkAPI) => {
+    try {
+        return makeRequest('toggle_checklist_item',
+            {
+                id: toggleData?.checklist_id,
+                is_checked: toggleData?.is_checked
+            })
+            .then((res) => {
+                thunkAPI.dispatch(
+                    showNotification({
+                        message: __('Checked successfully', 'zenboards'),
+                        isShow: true,
+                        type: 'success',
+                    })
+                );
+                return {
+                    res: res,
+                    board_id: toggleData?.board_id,
+                    column_id: toggleData?.column_id,
+                    task_id: toggleData?.task_id,
+                    checklist_id: toggleData?.checklist_id,
+                    is_checked : toggleData?.is_checked
+                };
+            })
+    } catch (error) {
+        thunkAPI.dispatch(
+            showNotification({
+                message: error,
+                isShow: true,
+                type: 'error',
+            })
+        );
+        return thunkAPI.rejectWithValue(error.message);
+    }
+})

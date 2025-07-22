@@ -17,7 +17,7 @@ import { LuArchive } from "react-icons/lu";
 import { BsThreeDotsVertical } from "react-icons/bs";
 import { useFormikContext } from "formik";
 import ZMenu from "@ZComponents/Menu";
-import { deleteCheckListInCard } from "@ZRedux/slices/BoardSlice/checkList/checkList";
+import { deleteCheckListInCard, toggleCheckListItem } from "@ZRedux/slices/BoardSlice/checkList/checkList";
 import { useDispatch } from "react-redux";
 
 const Checklist = ({ cardData }) => {
@@ -29,7 +29,7 @@ const Checklist = ({ cardData }) => {
     const [isEditingHeading, setIsEditingHeading] = useState(false);
     const [isAdding, setIsAdding] = useState(false);
     const [heading, setHeading] = useState(__("Subtask Group", "zenboards"));
-    console.log({cardData});
+    console.log({ cardData });
 
     useEffect(() => {
         if (cardData?.checklist?.length) {
@@ -37,12 +37,26 @@ const Checklist = ({ cardData }) => {
         }
     }, [cardData]);
 
-    const handleToggle = (id) => {
+    const handleToggle = (checklist_id) => {
         setTasks((prev) =>
             prev.map((task) =>
-                task.id === id ? { ...task, completed: !task.completed } : task
+                task.id === checklist_id ? { ...task, is_checked: !task.is_checked } : task
             )
         );
+
+        const toggledTask = subtasks.find((task) => task.id === checklist_id);
+        const newCheckedState = toggledTask.is_checked ? 0 : 1;
+        console.log({newCheckedState});
+
+        const toggleData = {
+            checklist_id: checklist_id,
+            board_id: cardData.board_id,
+            column_id: cardData.column_id,
+            task_id: cardData.task_id,
+            is_checked : newCheckedState,
+        }
+
+        dispatch(toggleCheckListItem(toggleData));
     };
 
     const progress =
@@ -52,15 +66,15 @@ const Checklist = ({ cardData }) => {
                 (subtasks.filter((task) => task.completed).length / subtasks.length) * 100
             );
 
-            const handleDeleteChecklist = (task) => {
-                const taskData = {
-                    checklist_id : task.id,
-                    board_id : cardData.board_id,
-                    column_id: cardData.column_id,
-                    task_id: cardData.task_id,
-                }
-                dispatch(deleteCheckListInCard(taskData));
-              };
+    const handleDeleteChecklist = (task) => {
+        const taskData = {
+            checklist_id: task.id,
+            board_id: cardData.board_id,
+            column_id: cardData.column_id,
+            task_id: cardData.task_id,
+        }
+        dispatch(deleteCheckListInCard(taskData));
+    };
 
     return (
         <Box bg="white" p={4} width="100%">

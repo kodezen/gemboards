@@ -7,7 +7,7 @@ import { archiveCard, createCard, deleteCard, updateCard } from "./cards/cards";
 import { addMemberToBoard, getMemberListOfBoard, removeMemberFromBoard } from "./boardMember/boardMember";
 import { addMemberToCard, removeMemberFromCard } from "./cardMember/cardMember";
 import { addTaskComment } from "./comments/comments";
-import { addCheckListInCard, deleteCheckListInCard } from "./checkList/checkList";
+import { addCheckListInCard, deleteCheckListInCard, toggleCheckListItem } from "./checkList/checkList";
 
 export const getAllWpUsers = createAsyncThunk('zenBoards/getAllWpUsers', async (_, thunkAPI) => {
     try {
@@ -479,6 +479,24 @@ const boardSlice = createSlice({
                 if (!card) return;
               
                  card.checklist = card.checklist.filter(checkList => parseInt(checkList?.id) !== parseInt(checklist_id));
+            })
+            /**
+             * checklist
+             * removed checklist from card
+             */
+           .addCase(toggleCheckListItem.fulfilled, (state, action) => {
+                const { res, board_id, column_id, task_id, checklist_id } = action.payload;
+
+                const board = state.data.find(b => parseInt(b.board_id) === parseInt(board_id));
+                if (!board) return;
+                
+                const column = board.columns.find(c => parseInt(c.id) === parseInt(column_id));
+                if (!column) return;
+                
+                const card = column.cards.find(c => parseInt(c.task_id) === parseInt(task_id));
+                if (!card) return;
+                console.log("from reducers", res);
+                // card.checklist = card.checklist.filter(checkList => parseInt(checkList?.id) !== parseInt(res.id));
             })
             
     },
