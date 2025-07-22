@@ -377,6 +377,64 @@ const TaskModal = ({
                             </>
                         )}
 
+                        {/* Attachments*/}
+                    <Box>
+                        <Text color="#161A1D" fontSize="14px" fontWeight="600">
+                            {__("Attachments", "zenboards")}
+                        </Text>
+                        {/* after figma it will be updated just set as description previews */}
+                        {/* <Wrap spacing="10px" mt={2}>
+                            {uploadedPreviews.map((url, index) => (
+                                <WrapItem key={index}>
+                                    <Image
+                                        src={url}
+                                        alt={`uploaded-${index}`}
+                                        boxSize="80px"
+                                        objectFit="cover"
+                                        rounded="md"
+                                        border="1px solid #ccc"
+                                    />
+                                </WrapItem>
+                            ))}
+                        </Wrap> */}
+                        {cardData?.attachments && cardData.attachments.length > 0 && (
+                            cardData.attachments.map((attachment, index) => {
+                                const isImage = /\.(jpg|jpeg|png|gif|webp)$/i.test(attachment.file_name || attachment.file_url);
+                                return (
+                                    <Box
+                                        key={index}
+                                        height="100px"
+                                        width="120px"
+                                        border="1px solid #E2E8F0"
+                                        borderRadius="8px"
+                                        overflow="hidden"
+                                        display="flex"
+                                        alignItems="center"
+                                        justifyContent="center"
+                                        bg="#F7FAFC"
+                                        mt={2}
+                                    >
+                                        {isImage ? (
+                                            <Image
+                                                src={attachment.file_url}
+                                                alt={attachment.file_name || `Attachment ${index + 1}`}
+                                                objectFit="cover"
+                                            />
+                                        ) : (
+                                            <Text fontSize="12px" p={2} textAlign="center" color="#4A5568">
+                                                📄 {attachment.file_name || `File ${index + 1}`}
+                                            </Text>
+                                        )}
+                                    </Box>
+                                );
+                            })
+                        )}
+                        <AttachmentsModal
+                            isOpen={openAttachmentModal}
+                            onClose={() => setOpenAttachmentModal(false)}
+                            onFileUpload={uploadFile}
+                        />
+                    </Box>
                     </Flex>
                     {/* check lists */}
                     <Checklist
