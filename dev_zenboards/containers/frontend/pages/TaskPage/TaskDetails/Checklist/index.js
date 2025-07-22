@@ -11,25 +11,26 @@ import {
     Input,
 } from "@chakra-ui/react";
 import { __ } from "@wordpress/i18n";
+import { useFormikContext } from "formik";
+import { useDispatch } from "react-redux";
+import { deleteCheckListInCard, toggleCheckListItem } from "@ZRedux/slices/BoardSlice/checkList/checkList";
+import ZMenu from "@ZComponents/Menu";
 import AvatarGroupList from "@ZComponents/AvatarGroup";
+//icons
 import { FaRegCalendarAlt, FaRegCheckCircle } from "react-icons/fa";
+import { MdOutlineEdit } from "react-icons/md";
 import { LuArchive } from "react-icons/lu";
 import { BsThreeDotsVertical } from "react-icons/bs";
-import { useFormikContext } from "formik";
-import ZMenu from "@ZComponents/Menu";
-import { deleteCheckListInCard, toggleCheckListItem } from "@ZRedux/slices/BoardSlice/checkList/checkList";
-import { useDispatch } from "react-redux";
 
-const Checklist = ({ cardData }) => {
-    const { setFieldValue, handleSubmit, submitForm } = useFormikContext();
+const Checklist = ({ cardData, addMember }) => {
+    const { setFieldValue, submitForm } = useFormikContext();
     const dispatch = useDispatch();
-    const [subtasks, setTasks] = useState([]);
+    const [tasks, setTasks] = useState([]);
     const [editingId, setEditingId] = useState(null);
     const [editedLabel, setEditedLabel] = useState("");
     const [isEditingHeading, setIsEditingHeading] = useState(false);
     const [isAdding, setIsAdding] = useState(false);
     const [heading, setHeading] = useState(__("Subtask Group", "zenboards"));
-    console.log({ cardData });
 
     useEffect(() => {
         if (cardData?.checklist?.length) {
@@ -43,27 +44,25 @@ const Checklist = ({ cardData }) => {
                 task.id === checklist_id ? { ...task, is_checked: !task.is_checked } : task
             )
         );
-
-        const toggledTask = subtasks.find((task) => task.id === checklist_id);
+        const toggledTask = tasks.find((task) => task.id === checklist_id);
         const newCheckedState = toggledTask.is_checked ? 0 : 1;
-        console.log({newCheckedState});
 
         const toggleData = {
             checklist_id: checklist_id,
             board_id: cardData.board_id,
             column_id: cardData.column_id,
             task_id: cardData.task_id,
-            is_checked : newCheckedState,
+            is_checked: newCheckedState,
         }
 
         dispatch(toggleCheckListItem(toggleData));
     };
 
     const progress =
-        subtasks.length === 0
+        tasks.length === 0
             ? 0
             : Math.round(
-                (subtasks.filter((task) => task.is_checked).length / subtasks.length) * 100
+                (tasks.filter((task) => task.is_checked).length / tasks.length) * 100
             );
 
     const handleDeleteChecklist = (task) => {
@@ -108,21 +107,25 @@ const Checklist = ({ cardData }) => {
                 <BsThreeDotsVertical />
             </Flex>
 
-            <Progress.Root value={progress} width="100%">
-                <HStack gap="5">
-                    <Progress.Track flex="1">
-                        <Progress.Range />
+            <Progress.Root
+                value={progress}
+                width="100%"
+            >
+                <HStack gap="5" >
+                    <Progress.Track rounded="4px" height="8px" flex="1">
+                        <Progress.Range bg="var(--zenboards-primary-color)" />
                     </Progress.Track>
                     <Progress.ValueText>{progress}%</Progress.ValueText>
                 </HStack>
             </Progress.Root>
 
             <VStack mt="8px" align="start">
-                {subtasks.map((task) => (
+                {tasks.map((task) => (
                     <Flex
                         key={task.id}
                         cursor="pointer"
                         _hover={{ bg: "gray.100" }}
+                        bg={task?.is_checked ? "gray.100" : ""}
                         align="center"
                         rounded="4px"
                         p="4px"
@@ -184,9 +187,24 @@ const Checklist = ({ cardData }) => {
                         <Button size="sm" variant="ghost" fontWeight="normal">
                             Set Dates
                         </Button>
-                        <AvatarGroupList avatars={[]} onClick={''} isAssignable={true} />
+                        <AvatarGroupList
+                            avatars={[]}
+                            // onClick={() => addMember(true)}
+                            isAssignable={true} />
                         <ZMenu
                             items={[
+                                {
+                                    label: __("Edit", "zenboards"),
+                                    value: "edit",
+                                    icon: <MdOutlineEdit />,
+                                    styles: {
+                                        fontWeight: '600',
+                                    },
+                                    onClick: () => {
+                                        setEditingId(task.id);
+                                        setEditedLabel(task.label);
+                                    },
+                                },
                                 {
                                     label: __('Delete', 'zenboards'),
                                     value: 'delete',

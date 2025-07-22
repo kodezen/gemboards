@@ -44,16 +44,16 @@ const CheckListPopover = ({
                 <Input
                     name="checklist_label"
                     placeholder={__('Enter Title Here', 'zenboards')}
-                    onChange={(e) => {
-                        setFieldValue("checklist_label", e.target.value);
-                        setFieldValue("board_id", cardData.board_id)
-                        setFieldValue("column_id", cardData.column_id)
-                        setFieldValue("task_id", cardData.task_id)
-                    }}
+                    // onChange={(e) => {
+                    //     setFieldValue("checklist_label", e.target.value);
+                    //     setFieldValue("board_id", cardData.board_id)
+                    //     setFieldValue("column_id", cardData.column_id)
+                    //     setFieldValue("task_id", cardData.task_id)
+                    // }}
                 />
             </Field.Root>
             <Button
-                onClick={handleSubmit}
+                // onClick={handleSubmit}
                 bg="var(--zenboards-primary-color)">
                 {__('Save', 'zenboards')}
             </Button>

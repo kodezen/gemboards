@@ -482,7 +482,7 @@ const boardSlice = createSlice({
             })
             /**
              * checklist
-             * removed checklist from card
+             * toggling checklist from card that is_checked or not
              */
             .addCase(toggleCheckListItem.fulfilled, (state, action) => {
                 const { res, board_id, column_id, task_id, checklist_id, is_checked } = action.payload;
@@ -495,7 +495,7 @@ const boardSlice = createSlice({
 
                 const card = column.cards.find(c => parseInt(c.task_id) === parseInt(task_id));
                 if (!card) return;
-                
+
                 const checklistItem = card.checklist.find(item => parseInt(item.id) === parseInt(checklist_id));
                 if (checklistItem) {
                     checklistItem.is_checked = is_checked;

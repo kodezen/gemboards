@@ -379,7 +379,10 @@ const TaskModal = ({
 
                     </Flex>
                     {/* check lists */}
-                    <Checklist cardData={cardData} />
+                    <Checklist
+                        cardData={cardData}
+                        addMember={setOpenAddMembersFromRight}
+                    />
                     {/* Section 4 */}
                     <Tab
                         tabs={tabsData}
