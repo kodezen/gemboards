@@ -5552,7 +5552,7 @@ const Checklist = ({
     };
     dispatch((0,_ZRedux_slices_BoardSlice_checkList_checkList__WEBPACK_IMPORTED_MODULE_4__.toggleCheckListItem)(toggleData));
   };
-  const progress = subtasks.length === 0 ? 0 : Math.round(subtasks.filter(task => task.completed).length / subtasks.length * 100);
+  const progress = subtasks.length === 0 ? 0 : Math.round(subtasks.filter(task => task.is_checked).length / subtasks.length * 100);
   const handleDeleteChecklist = task => {
     const taskData = {
       checklist_id: task.id,
@@ -8938,7 +8938,8 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_9__.createSlice)
         board_id,
         column_id,
         task_id,
-        checklist_id
+        checklist_id,
+        is_checked
       } = action.payload;
       const board = state.data.find(b => parseInt(b.board_id) === parseInt(board_id));
       if (!board) return;
@@ -8946,8 +8947,10 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_9__.createSlice)
       if (!column) return;
       const card = column.cards.find(c => parseInt(c.task_id) === parseInt(task_id));
       if (!card) return;
-      console.log("from reducers", res);
-      // card.checklist = card.checklist.filter(checkList => parseInt(checkList?.id) !== parseInt(res.id));
+      const checklistItem = card.checklist.find(item => parseInt(item.id) === parseInt(checklist_id));
+      if (checklistItem) {
+        checklistItem.is_checked = is_checked;
+      }
     });
   }
 });

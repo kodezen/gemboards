@@ -143,7 +143,7 @@ const boardSlice = createSlice({
         data: [],
     },
     reducers: {
-        openBoardDrawer : (state, action) => {
+        openBoardDrawer: (state, action) => {
             state.isDrawerOpen = action.payload;
         }
     },
@@ -449,7 +449,7 @@ const boardSlice = createSlice({
              * checklist
              * adding checkList in to card
              */
-           .addCase(addCheckListInCard.fulfilled, (state, action) => {
+            .addCase(addCheckListInCard.fulfilled, (state, action) => {
                 const { res, board_id, column_id, task_id } = action.payload;
 
                 const board = state.data.find(b => parseInt(b.board_id) === parseInt(board_id));
@@ -466,40 +466,44 @@ const boardSlice = createSlice({
              * checklist
              * removed checklist from card
              */
-           .addCase(deleteCheckListInCard.fulfilled, (state, action) => {
+            .addCase(deleteCheckListInCard.fulfilled, (state, action) => {
                 const { res, board_id, column_id, task_id, checklist_id } = action.payload;
 
                 const board = state.data.find(b => parseInt(b.board_id) === parseInt(board_id));
                 if (!board) return;
-                
+
                 const column = board.columns.find(c => parseInt(c.id) === parseInt(column_id));
                 if (!column) return;
-                
+
                 const card = column.cards.find(c => parseInt(c.task_id) === parseInt(task_id));
                 if (!card) return;
-              
-                 card.checklist = card.checklist.filter(checkList => parseInt(checkList?.id) !== parseInt(checklist_id));
+
+                card.checklist = card.checklist.filter(checkList => parseInt(checkList?.id) !== parseInt(checklist_id));
             })
             /**
              * checklist
              * removed checklist from card
              */
-           .addCase(toggleCheckListItem.fulfilled, (state, action) => {
-                const { res, board_id, column_id, task_id, checklist_id } = action.payload;
+            .addCase(toggleCheckListItem.fulfilled, (state, action) => {
+                const { res, board_id, column_id, task_id, checklist_id, is_checked } = action.payload;
 
                 const board = state.data.find(b => parseInt(b.board_id) === parseInt(board_id));
                 if (!board) return;
-                
+
                 const column = board.columns.find(c => parseInt(c.id) === parseInt(column_id));
                 if (!column) return;
-                
+
                 const card = column.cards.find(c => parseInt(c.task_id) === parseInt(task_id));
                 if (!card) return;
-                console.log("from reducers", res);
-                // card.checklist = card.checklist.filter(checkList => parseInt(checkList?.id) !== parseInt(res.id));
+                
+                const checklistItem = card.checklist.find(item => parseInt(item.id) === parseInt(checklist_id));
+                if (checklistItem) {
+                    checklistItem.is_checked = is_checked;
+                }
+
             })
-            
+
     },
 })
-export const  {openBoardDrawer} = boardSlice.actions;
+export const { openBoardDrawer } = boardSlice.actions;
 export default boardSlice.reducer;

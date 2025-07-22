@@ -63,7 +63,7 @@ const Checklist = ({ cardData }) => {
         subtasks.length === 0
             ? 0
             : Math.round(
-                (subtasks.filter((task) => task.completed).length / subtasks.length) * 100
+                (subtasks.filter((task) => task.is_checked).length / subtasks.length) * 100
             );
 
     const handleDeleteChecklist = (task) => {
