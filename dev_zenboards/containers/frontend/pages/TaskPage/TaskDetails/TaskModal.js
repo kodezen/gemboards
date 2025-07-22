@@ -381,7 +381,7 @@ const TaskModal = ({
                     {/* check lists */}
                     <Checklist
                         cardData={cardData}
-                        addMember={setOpenAddMembersFromRight}
+                        // addMember={}
                     />
                     {/* Section 4 */}
                     <Tab
