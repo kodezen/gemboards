@@ -24,7 +24,7 @@ const ZMenu = ({
             </Menu.Trigger>
             <Portal>
                 <Menu.Positioner>
-                    <Menu.Content>
+                    <Menu.Content zIndex="9999">
                         {items.map((item, index) => <Menu.Item
                             key={index}
                             value={item.value}

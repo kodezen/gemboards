@@ -25,9 +25,12 @@ import ReactModal from '@ZComponents/Modal/ReactModal';
 import AttachmentsModal from './AttachmentsModal';
 import Select from 'react-select';
 import { BsBoxArrowInUpRight } from "react-icons/bs";
+import Labels from './Labels';
+import Checklist from './Checklist';
+import CheckListPopover from './Checklist/CheckListPopover';
 
 import './styles.scss';
-import Labels from './Labels';
+
 
 const priorityOptions = [
     { value: 'low', label: __('Low', 'zenboards') },
@@ -53,6 +56,7 @@ const TaskModal = ({
     const [isEditingDesc, setIsEditingDesc] = useState(false);
     const [isOpenAddDate, setOpenAddDate] = useState(false);
     const [searchQuery, setSearchQuery] = useState(false);
+    const [isOpenChecklistPopover, setOpenChecklistPopover] = useState(false);
     const [openAttachmentModal, setOpenAttachmentModal] = useState(false);
 
     const dispatch = useDispatch();
@@ -112,7 +116,7 @@ const TaskModal = ({
         }
     };
 
-    const taskPriority = cardData?.priority.length > 0 ? cardData?.priority.map(p => ({
+    const taskPriority = cardData?.priority?.length > 0 ? cardData?.priority.map(p => ({
         name: capitalizeFirstLetter(p.name),
         value: p.slug,
     })) : [];
@@ -373,9 +377,7 @@ const TaskModal = ({
                             </>
                         )}
 
-                    </Flex>
-
-                    {/* Attachments*/}
+                        {/* Attachments*/}
                     <Box>
                         <Text color="#161A1D" fontSize="14px" fontWeight="600">
                             {__("Attachments", "zenboards")}
@@ -401,8 +403,8 @@ const TaskModal = ({
                                 return (
                                     <Box
                                         key={index}
-                                        height="120px"
-                                        width="250px"
+                                        height="100px"
+                                        width="120px"
                                         border="1px solid #E2E8F0"
                                         borderRadius="8px"
                                         overflow="hidden"
@@ -416,8 +418,6 @@ const TaskModal = ({
                                             <Image
                                                 src={attachment.file_url}
                                                 alt={attachment.file_name || `Attachment ${index + 1}`}
-                                                width="100%"
-                                                height="100%"
                                                 objectFit="cover"
                                             />
                                         ) : (
@@ -435,8 +435,12 @@ const TaskModal = ({
                             onFileUpload={uploadFile}
                         />
                     </Box>
-
-
+                    </Flex>
+                    {/* check lists */}
+                    <Checklist
+                        cardData={cardData}
+                        // addMember={}
+                    />
                     {/* Section 4 */}
                     <Tab
                         tabs={tabsData}
@@ -476,7 +480,7 @@ const TaskModal = ({
                             {
                                 icon: <BsListTask />,
                                 label: __("Checklist", "zenboards"),
-                                action: () => { },
+                                action: () => { setOpenChecklistPopover(true) },
                             },
                             // {
                             //     icon: <ServerIcon />,
@@ -527,6 +531,12 @@ const TaskModal = ({
                     cardData={cardData}
                 />
             )}
+            {/* checklist pop over */}
+            <CheckListPopover
+                isOpen={isOpenChecklistPopover}
+                onClose={() => setOpenChecklistPopover(false)}
+                cardData={cardData}
+            />
 
         </ReactModal>
     );
