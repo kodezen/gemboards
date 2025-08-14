@@ -398,7 +398,8 @@ class DB extends AbstractDb
     {
         $results = $this->results(
             function ($sql, $bindings) {
-                return $this->wpdb->get_results($this->wpdb->prepare($sql, ...$bindings), ARRAY_A) ?? [];
+                $safe_sql = empty( $bindings ) ? $sql : $this->wpdb->prepare($sql, ...$bindings);
+                return $this->wpdb->get_results( $safe_sql, ARRAY_A ) ?? [];
             },
             'get'
         );

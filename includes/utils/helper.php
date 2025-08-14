@@ -27,7 +27,7 @@ class Helper
         return str_starts_with($url, get_option('siteurl'));
     }
 
-    public static function config( string $key, mixed $default = null)
+    public static function config( string $key, $default = null)
     {
         return Config::get($key, $default);
     }

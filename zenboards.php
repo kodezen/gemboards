@@ -121,3 +121,15 @@ function zenboards_start() {
 
 // Plugin Start
 zenboards_start();
+
+
+
+// use ZenBoards\WpOrm\DB;
+
+// ini_set('display_errors',1);error_reporting(E_ALL);
+// add_action('init', function(){
+// 	wp_send_json((new DB('users'))
+// 	->select( [ 'ID', 'user_login' ] )
+// 	->whereIn('ID', [3,4,5])
+// 	->get()->toArray());
+// });
