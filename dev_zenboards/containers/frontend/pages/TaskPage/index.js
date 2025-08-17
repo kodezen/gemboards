@@ -8,8 +8,6 @@ import { getBoardInitialValue, handleAddTaskComment, handleCreateCard, handleCre
 import { DndContext, DragOverlay, PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
 import { horizontalListSortingStrategy, SortableContext } from '@dnd-kit/sortable';
 import { getBoard } from '@ZRedux/slices/BoardSlice/BoardSlice';
-import { sortColumn } from '@ZRedux/slices/BoardSlice/columns/columns';
-import { moveCard, sortCardOrder } from '@ZRedux/slices/BoardSlice/cards/cards';
 import { generateSlug } from '@ZUtils/helper';
 import { getMemberListOfBoard } from '@ZRedux/slices/BoardSlice/boardMember/boardMember';
 import ColumnCard from '@ZComponents/Card/ColumnCard';
@@ -19,14 +17,15 @@ import SubTopBar from '@ZComponents/SubTopBar';
 import AvatarGroupList from '@ZComponents/AvatarGroup';
 import MembersDrawer from './MemberDrawer';
 import TaskSkeleton from '@ZComponents/Skeletons/TasksSkeleton';
+import { addCheckListInCard } from '@ZRedux/slices/BoardSlice/checkList/checkList';
+import ZBTabs from '@ZComponents/Chakra/Tabs';
 //icons
 import { IoFilter } from "react-icons/io5";
 import { GoPlus } from 'react-icons/go';
+import { GiAncientColumns } from "react-icons/gi";
+import { FaList } from 'react-icons/fa6';
 
 import './styles.scss';
-import { addTaskComment } from '@ZRedux/slices/BoardSlice/comments/comments';
-import { setTaskPriority } from '@ZRedux/slices/BoardSlice/TaskDetailsActions/TaskDetailsActions';
-import { addCheckListInCard } from '@ZRedux/slices/BoardSlice/checkList/checkList';
 
 const TaskPage = () => {
   const boards = useSelector((state) => state.boards);
@@ -169,29 +168,76 @@ const TaskPage = () => {
       handleCreateColumn(dispatch, setOpenColumnInput, setColumns, columns, values, setSubmitting, resetForm)
       return;
     }
-  }
-  
+  };
+
+
+
+
+
+
   return (
     <>
-      {isLoading ? <TaskSkeleton /> : (
-
+      {isLoading ? (
+        <TaskSkeleton />
+      ) : (
         <Formik
           enableReinitialize={true}
           initialValues={getBoardInitialValue(urlBoardId, boards.data)}
           onSubmit={onSubmit}
         >
           {({ handleSubmit, setFieldValue, values }) => {
+            const tabs = [
+              {
+                value: "List",
+                label: "List",
+                icon: <FaList />,
+                content: <>
+
+                </>
+              },
+              {
+                value: "Grid",
+                label: "Grid",
+                icon: <GiAncientColumns />,
+                content: "Manage your projects"
+              },
+            ]
+
+
             return (
               <Box
                 background="#FFFFFF"
               >
+                <ZBTabs
+                  tabs={tabs}
+                  defaultValue="list"
+                  externalItem={
+                    <>
+                      <Flex gap="8px">
+                        <AvatarGroupList
+                          avatars={matchedBoard?.board_assignee}
+                          onClick={() => setOpenMemberDrawer(true)}
+                          isAssignable={true}
+                        />
+                        {/* Member Drawer */}
+                        <MembersDrawer assignedMember={matchedBoard?.board_assignee} open={OpenMemberDrawer} onClose={() => setOpenMemberDrawer(false)} boardId={urlBoardId} />
+
+                        <Button mb="4px" variant="outline" onClick={() => setIsOpenTaskDrawer(true)}>
+                          <IoFilter />
+                          {__('Filter', 'zenboards')}
+                        </Button>
+                      </Flex>
+                    </>
+                  }
+                />
+
                 <SubTopBar heading={matchedBoard?.board_title}>
                   <Flex width="100%" justifyContent="space-between">
                     <Flex gap="8px">
                       <AvatarGroupList
                         avatars={matchedBoard?.board_assignee}
                         onClick={() => setOpenMemberDrawer(true)}
-                         isAssignable={true}
+                        isAssignable={true}
                       />
                       {/* Member Drawer */}
                       <MembersDrawer assignedMember={matchedBoard?.board_assignee} open={OpenMemberDrawer} onClose={() => setOpenMemberDrawer(false)} boardId={urlBoardId} />
@@ -208,7 +254,7 @@ const TaskPage = () => {
                   <DndContext
                     sensors={sensors}
                     onDragStart={handleDragStart}
-                    onDragEnd={(event) =>handleDragEnd(event, setActiveCard, columns, dispatch, setColumns, urlBoardId)}
+                    onDragEnd={(event) => handleDragEnd(event, setActiveCard, columns, dispatch, setColumns, urlBoardId)}
                   >
                     <SortableContext items={columns.map(col => `column-${col.id}`)} strategy={horizontalListSortingStrategy}>
                       {columns.map((column, index) => (
@@ -238,18 +284,17 @@ const TaskPage = () => {
                       ) : null}
                     </DragOverlay>
                   </DndContext>
-                  <Box cursor="pointer" display="flex" gap="8px" flexDirection="column" alignItems="center" justifyContent="center" borderRadius="4px" bg="#F6F7F8" border="1px solid" borderColor="gray.200" p="2px" width="200px" onClick={() => setOpenColumnInput(true)}>
 
-                    {
-                      !openColumnInput && (
-                        <Box cursor="pointer" display="flex" gap="8px" alignItems="center" justifyContent="center" bg="#F6F7F8" borderRadius="4px" borderColor="gray.200" p="2px" width="100%">
-                          <GoPlus/>
-                          <Text fontSize="14px" fontWeight="600" color="var(--zenboards-text-color)">
-                            {__('Add Another List', 'zenboards')}
-                          </Text>
-                        </Box>
-                      )
-                    }
+                  <Box cursor="pointer" display="flex" gap="8px" flexDirection="column" alignItems="center" justifyContent="center" borderRadius="4px" bg="#F6F7F8" border="1px solid" borderColor="gray.200" p="2px" width="200px" onClick={() => setOpenColumnInput(true)}>
+                    {!openColumnInput && (
+                      <Box cursor="pointer" display="flex" gap="8px" alignItems="center" justifyContent="center" bg="#F6F7F8" borderRadius="4px" borderColor="gray.200" p="2px" width="100%">
+                        <GoPlus />
+                        <Text fontSize="14px" fontWeight="600" color="var(--zenboards-text-color)">
+                          {__('Add Another List', 'zenboards')}
+                        </Text>
+                      </Box>
+                    )}
+
                     {openColumnInput && (
                       <Box bg="#F6F7F8" p="3" borderRadius="md" w="200px">
                         <Input placeholder="Enter list Name" name="card_title" bg="#FFF" isRequired mb="2" color="black" borderColor="gray.600" _placeholder={{ color: "gray.400" }} _focus={{ borderColor: "blue.400" }}
