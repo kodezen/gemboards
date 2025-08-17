@@ -9,9 +9,9 @@ abstract class Mention {
 	protected string $type;
 	protected string $key = 'zb_mentioned';
 	protected string $content;
-	protected ?int   $id;
+	protected int   $id;
 	
-	public function __construct( string $content, ?int $id ) {
+	public function __construct( string $content, int $id ) {
 		$this->content = $content;
 		$this->id 	   = $id;
 	}
