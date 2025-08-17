@@ -16,13 +16,13 @@ abstract class Mention {
 		$this->id 	   = $id;
 	}
 
-	abstract protected function get_mentioned( array $usernames ) : ?array;
+	abstract protected function get_mentioned() : ?array;
 	abstract protected function update_mentioned( array $usernames ) : void;
 
 	protected function get_usernames_as_link( array $usernames ) : ?array {
 		if ( empty( $usernames ) ) return [];
 		$users = ( new DB( 'users' ) )
-			->select( [ 'ID', 'user_login' ] )
+			->select( [ 'ID', 'user_login', 'display_name', 'user_email' ] )
 			->whereIn( 'user_login',  $usernames )
 			->get()
 			->toArray();
@@ -30,9 +30,12 @@ abstract class Mention {
 		$data = [];
 		foreach( $users ?? [] as $user ) {
 			$data[$user['user_login']] = sprintf( 
-				'<Mention id=%d username="%s" />',
+				'<Mention id=%d username="%s" display_name="%s" user_email="%s" avatar_url="%s" />',
 				$user['ID'], 
-				$user['user_login'] 
+				$user['user_login'],
+				$user['display_name'],
+				$user['user_email'],
+				get_avatar_url( $user['user_email'], [ 'size' => 96 ] )
 			) ;
 		}
 		return $data;
@@ -44,16 +47,16 @@ abstract class Mention {
 		$links = $this->get_usernames_as_link( $mentions );
 		$usernames = array_keys( $links );
 	
-		$newly_mentioned = array_diff( $usernames, $this->get_mentioned()() );
+		$newly_mentioned = array_diff( $usernames, $this->get_mentioned() );
 		// fire this action when new  username is available, which is not mentioned yet
 		if ( ! empty( $newly_mentioned ) ) {
-			do_action( "zenboard/{$this->type}/mentioned", $id, $newly_mentioned );
+			do_action( "zenboard/{$this->type}/mentioned", $this->id, $newly_mentioned );
 		}
 
-		$removed = array_diff( $this->get_mentioned()(), $usernames );
+		$removed = array_diff( $this->get_mentioned(), $usernames );
 		// fire this action when remove user[s] fropm mention on edit
 		if ( ! empty( $removed ) ) {
-			do_action( "zenboard/{$this->type}/mention/remove", $id, $removed );
+			do_action( "zenboard/{$this->type}/mention/remove", $this->id, $removed );
 		}
 	
 		// Sort usernames by length (descending) to avoid partial matches
