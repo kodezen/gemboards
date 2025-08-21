@@ -691,7 +691,10 @@ class DB extends AbstractDb
 
     protected function sanitizeColumn(string $column): string
     {
-        if (preg_match('/^([a-zA-Z_][a-zA-Z0-9_]*\.)?[a-zA-Z_][a-zA-Z0-9_]*$/', $column)) {
+        if (
+            '*' === $column ||
+            preg_match('/^([a-zA-Z_][a-zA-Z0-9_]*\.)?[a-zA-Z_][a-zA-Z0-9_]*$/', $column)
+        ) {
             return $column;
         }
         throw new Exceptions("Invalid column name: {$column}");

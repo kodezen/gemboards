@@ -13,6 +13,7 @@ class CreateNotificationTable {
 		$table_name = $prefix . Helper::BOARDS_NOTIFICATION_TABLE;
 		$sql = "CREATE TABLE $table_name (
 				id            BIGINT AUTO_INCREMENT,
+				from_user_id  BIGINT UNSIGNED NULL,
 				board_id      BIGINT NULL,
 				task_id       BIGINT NULL,
 				object_id     BIGINT NULL,
@@ -22,7 +23,7 @@ class CreateNotificationTable {
                 meta          longtext,
 				created_at    TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
                 PRIMARY KEY (id),
-				KEY idx_ntf ( board_id, task_id, event_type(50), object_id)
+				KEY idx_ntf (from_user_id, board_id, task_id, event_type(50), object_id)
 		) $charset_collate;";
 		dbDelta( $sql );
 	}
