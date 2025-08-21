@@ -76,6 +76,13 @@ class RewriteRules {
             'index.php?zenboards_app_route=profile',
             'top'
         );
+
+        // Settings
+        add_rewrite_rule(
+            '^workspace/settings/?$',
+            'index.php?zenboards_app_route=settings',
+            'top'
+        );
 	}
 
 	public function set_query_vars( $vars ) {
