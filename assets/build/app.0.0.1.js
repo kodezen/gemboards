@@ -3079,9 +3079,9 @@ const PriorityPlaceholder = props => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_
 
 /***/ }),
 
-/***/ "./dev_zenboards/containers/frontend/Pages/settings/index.js":
+/***/ "./dev_zenboards/containers/frontend/Pages/Settings/index.js":
 /*!*******************************************************************!*\
-  !*** ./dev_zenboards/containers/frontend/Pages/settings/index.js ***!
+  !*** ./dev_zenboards/containers/frontend/Pages/Settings/index.js ***!
   \*******************************************************************/
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
@@ -3188,7 +3188,11 @@ const Settings = () => {
     label: 'UTC+10:00 — Sydney'
   }];
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Box, {
-    maxW: "900px",
+    maxW: {
+      base: '100%',
+      md: '100%',
+      lg: "900px"
+    },
     marginInline: "auto",
     fontFamily: "Inter",
     paddingBottom: "225px",
@@ -3283,6 +3287,7 @@ const Settings = () => {
               fontWeight: "500",
               lineHeight: "16px",
               borderRadius: "4px",
+              marginTop: "16px",
               children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Upload', 'zenboards')
             })]
           })]
@@ -213029,8 +213034,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _ZContainers_frontend_pages_TaskPage__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @ZContainers/frontend/pages/TaskPage */ "./dev_zenboards/containers/frontend/pages/TaskPage/index.js");
 /* harmony import */ var _ZContainers_frontend_pages_Profile__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @ZContainers/frontend/pages/Profile */ "./dev_zenboards/containers/frontend/pages/Profile/index.js");
 /* harmony import */ var _ZContainers_frontend_pages_Dashboard__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @ZContainers/frontend/pages/Dashboard */ "./dev_zenboards/containers/frontend/pages/Dashboard/index.js");
-/* harmony import */ var _app_scss__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./app.scss */ "./dev_zenboards/app.scss");
-/* harmony import */ var _ZContainers_frontend_Pages_settings__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @ZContainers/frontend/Pages/settings */ "./dev_zenboards/containers/frontend/Pages/settings/index.js");
+/* harmony import */ var _ZContainers_frontend_Pages_Settings__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @ZContainers/frontend/Pages/Settings */ "./dev_zenboards/containers/frontend/Pages/Settings/index.js");
+/* harmony import */ var _app_scss__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./app.scss */ "./dev_zenboards/app.scss");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__);
 
@@ -213069,7 +213074,7 @@ const routes = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_11__.createBrowserRo
     element: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_ZContainers_frontend_pages_Profile__WEBPACK_IMPORTED_MODULE_6__["default"], {})
   }, {
     path: 'settings',
-    element: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_ZContainers_frontend_Pages_settings__WEBPACK_IMPORTED_MODULE_9__["default"], {})
+    element: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_ZContainers_frontend_Pages_Settings__WEBPACK_IMPORTED_MODULE_8__["default"], {})
   }]
 }, {
   path: '*',

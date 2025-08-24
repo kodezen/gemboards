@@ -1,4 +1,4 @@
-import { Box, Text, Button, Input, Flex } from '@chakra-ui/react';
+import { Box, Text, Button, Input, Flex, VStack } from '@chakra-ui/react';
 import { __ } from '@wordpress/i18n';
 // import { Form, Formik } from 'formik';
 import React from 'react';
@@ -68,7 +68,7 @@ const Settings = () => {
 
 	return (
 		<Box
-			maxW="900px"
+			maxW={{base: '100%' ,md: '100%' ,lg: "900px"}}
 			marginInline="auto"
 			fontFamily="Inter"
 			paddingBottom="225px"
@@ -195,6 +195,7 @@ const Settings = () => {
 								fontWeight="500"
 								lineHeight="16px"
 								borderRadius="4px"
+								marginTop='16px'
 							>
 								{ __( 'Upload', 'zenboards' ) }
 							</Button>
