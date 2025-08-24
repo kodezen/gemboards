@@ -129,6 +129,7 @@ class Card extends AbstractAjaxHandler
                 ]
             )->withSchema(CardSchema::class)->toArray() ?? [];
 
+            do_action( 'zenboard/card/created', $card_data );
             wp_send_json_success(array_merge($card_data, array_diff_key(get_post($task_id, ARRAY_A), ['ID' => null])));
         } catch (\Exception $e) {
             wp_send_json_error([
@@ -161,6 +162,8 @@ class Card extends AbstractAjaxHandler
             return;
         }
         if ($updated) {
+            
+            do_action( 'zenboard/card/moved', $card_id, $column_id );
             wp_send_json_success(
                 $card->findOrFail($card_id)
                     ->withSchema(CardSchema::class)
@@ -192,6 +195,7 @@ class Card extends AbstractAjaxHandler
                     ->update(['sort_order' => (int) $card['sort_order']]);
             }
 
+            do_action( 'zenboard/card/sorted', $cards );
             wp_send_json_success(['message' => 'Cards sorted successfully.']);
         } catch (\Exception $e) {
             wp_send_json_error([
@@ -238,6 +242,7 @@ class Card extends AbstractAjaxHandler
             $updated = $card->where('id', $card_id)
                 ->update(['archived' => true]);
             if ($updated) {
+                do_action( 'zenboard/card/archived', $card_id );
                 wp_send_json_success($card->findOrFail($card_id)
                     ->withSchema(CardSchema::class)
                     ->toArray() ?? []);
@@ -270,7 +275,7 @@ class Card extends AbstractAjaxHandler
                 'card_id' => $card_id,
                 'user_id' => $user_id,
             ]);
-
+            do_action( 'zenboard/card/user_assigned', $card_id, $user_id );
             $user = get_userdata($user_id);
             $assigned_user = [
                 'id'     => $user->ID,
@@ -298,6 +303,7 @@ class Card extends AbstractAjaxHandler
         try {
             $assignees->where('card_id', $card_id)->where('user_id', $user_id)->delete();
 
+            do_action( 'zenboard/card/user_removed', $card_id, $user_id );
             wp_send_json_success([
                 'message' => 'Users removed successfully.',
                 'user_id' => $user_id
@@ -340,6 +346,7 @@ class Card extends AbstractAjaxHandler
         try {
             $deleted = $card->where('id', $card_id)->delete();
             if ($deleted) {
+                do_action( 'zenboard/card/deleted', $card_id );
                 wp_send_json_success(['message' => 'Card deleted successfully.']);
             } else {
                 wp_send_json_error(['message' => 'Failed to delete card.']);
