@@ -92,7 +92,7 @@ const BoardCard = ({
                     gap="4px"
                 >
                     <Text
-                        color="Var(--zenboards-text-color)"
+                        color="var(--zenboards-text-color)"
                         fontSize="20px"
                         fontWeight="500"
                     >{title}</Text>

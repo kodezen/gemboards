@@ -93,6 +93,7 @@ const ColumnCard = ({
         >
           {title}
         </Text>
+
         <ZMenu
           btnStyles={{
             bg: "transparent",
@@ -166,6 +167,7 @@ const ColumnCard = ({
           ]}
         />
       </Flex>
+
       <Box
         display="flex"
         alignItems="center"
@@ -220,6 +222,7 @@ const ColumnCard = ({
             </Box>
           )}
         </Flex>
+
         <Box  
         position="absolute"
         top="108px"
@@ -234,7 +237,6 @@ const ColumnCard = ({
             />
           )}
         </Box>
-
       </Box>
     </Box>
   );

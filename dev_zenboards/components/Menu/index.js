@@ -22,6 +22,7 @@ const ZMenu = ({
                     <BsThreeDots />
                 </Button>
             </Menu.Trigger>
+
             <Portal>
                 <Menu.Positioner>
                     <Menu.Content zIndex="9999">
@@ -46,4 +47,4 @@ const ZMenu = ({
     )
 }
 
-export default ZMenu
+export default ZMenu;
