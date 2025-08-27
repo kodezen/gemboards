@@ -3,7 +3,7 @@ import { __ } from '@wordpress/i18n';
 import { Box, Button, Flex, Text } from '@chakra-ui/react';
 import { Avatar, AvatarGroup } from "@chakra-ui/react"
 import { app_route, formatCardDate } from '@ZUtils/helper';
-import ZMenu from '@ZComponents/Menu';
+import ZMenu from '@ZComponents/Chakra/ZBMenu';
 import { useDispatch, useSelector } from 'react-redux';
 import { archiveCard, deleteCard } from '@ZRedux/slices/BoardSlice/cards/cards';
 import SelectAndAddMembers from '@ZComponents/SelectAndAddMembers';

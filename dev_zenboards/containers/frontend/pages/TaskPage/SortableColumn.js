@@ -9,7 +9,7 @@ import {
 import { CSS } from '@dnd-kit/utilities';
 import SortableCard from '@ZComponents/Card/SortableCard';
 import { useFormikContext } from 'formik';
-import ZMenu from '@ZComponents/Menu';
+import ZBMenu from '@ZComponents/Chakra/ZBMenu';
 import { useDispatch } from 'react-redux';
 import { deleteColumn } from '@ZRedux/slices/BoardSlice/columns/columns';
 import { generateSlug } from '@ZUtils/helper';
@@ -41,12 +41,12 @@ const SortableColumn = ({
   const editableBg = useMemo(() => adjustColor(baseBg, -12), [baseBg]);
   const getColumnToggleKey = (id) => `zenboard-column-toggle-${id}`;
   const tabView = localStorage.getItem("zenboard-board-type-view");
-  const isTabView = tabView === "List";
+  const isListTab = tabView === "List";
   const [toggleOn, setToggleOn] = useState(() => {
     const toggleState = localStorage.getItem(getColumnToggleKey(column.id));
     return toggleState === null ? false : toggleState === 'true';
   });
-  const showCards = !isTabView || toggleOn;
+  const showCards = !isListTab || toggleOn;
   const addTaskBtn = showCards && !openTaskInput;
 
   const handleCardReorder = (newCards) => {
@@ -118,7 +118,7 @@ const SortableColumn = ({
 
   return (
     <Flex width="100%" alignItems={`${toggleOn ? "flex-start" : "center"}`}>
-      {isTabView && (
+      {isListTab && (
         <Button
           onClick={() => setToggleOn(prev => {
             const newValue = !prev;
@@ -148,16 +148,19 @@ const SortableColumn = ({
         direction="column"
         gap="8px"
         width={`${tabView === "Grid" ? "256px" : "100%"}`}
-        bg={isTabView ? "" : baseBg}
+        bg={isListTab ? "" : baseBg}
       >
         <Box
           {...attributes}
           {...listeners}
           display="flex"
-          // justifyContent="space-between"
+          justifyContent={!isListTab && "space-between"}
           alignItems="center"
           cursor="grab"
-          bg={isTabView ? baseBg : ""}
+          padding={isListTab ? "4px" : "0px"}
+          gap={isListTab ? "6px" : "0px"}
+          borderRadius="4px"
+          bg={isListTab ? baseBg : ""}
         >
           <ZBEditableText
             value={editableValue}
@@ -173,7 +176,8 @@ const SortableColumn = ({
           />
 
           <Box display="flex" gap="8px" alignItems="center">
-            <ZMenu
+            <ZBMenu
+              btnStyles={{ bg: 'transparent', }}
               items={[
                 {
                   label: __('Delete', 'zenboards'),
@@ -196,6 +200,8 @@ const SortableColumn = ({
               <Button
                 variant="plain"
                 onClick={(e) => setOpenTaskInput(true)}
+                padding={0}
+                minWidth="auto"
               >
                 <GoPlus /> {tabView === "List" && __('Add Task', 'zenboards')}
               </Button>
@@ -231,7 +237,7 @@ const SortableColumn = ({
 
         {openTaskInput && taskInput()}
 
-        {addTaskBtn && <Button variant="plain" width={isTabView ? 'fit-content' : "auto"} onClick={(e) => setOpenTaskInput(true)}> <GoPlus /> {__('Add Task', 'zenboards')} </Button>}
+        {addTaskBtn && <Button variant="plain" minWidth="auto" width={isListTab ? 'fit-content' : "auto"} onClick={(e) => setOpenTaskInput(true)}> <GoPlus /> {__('Add Task', 'zenboards')} </Button>}
       </Flex>
     </Flex>
   );
