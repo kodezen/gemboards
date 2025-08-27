@@ -169,6 +169,7 @@ const ColumnCard = ({
             setIsOpenModal(true);
           }}>
             {columnTile}
+            {columnMenu}
           </Box>
         ),
         assignees: <AvatarGroupList assignees={assignee} size="sm" />,

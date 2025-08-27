@@ -230,13 +230,13 @@ const SortableColumn = ({
 
         {showCards && (
           <>
-            {column?.cards.length > 0 && (
+            {isListTab && column?.cards.length > 0 && (
               <ZBTable
                 data={data}
                 isBodyHide={true}
               />
             )}
-            
+
             {column?.cards && (
               <SortableContext
                 key={`${column?.sort_order}-${column?.cards?.length ?? 0}`} // key changes when cards are added
