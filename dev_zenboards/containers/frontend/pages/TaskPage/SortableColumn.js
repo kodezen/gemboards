@@ -20,6 +20,7 @@ import { RiCloseLargeLine } from "react-icons/ri";
 import { LuArchive } from "react-icons/lu";
 import { IoIosArrowDown, IoIosArrowUp, IoMdCheckmark } from "react-icons/io";
 import { GoPlus } from "react-icons/go";
+import ZBTable from '@ZComponents/Chakra/ZBTable';
 
 const SortableColumn = ({
   index: columnIndex,
@@ -116,6 +117,23 @@ const SortableColumn = ({
     setFieldValue('sort_order', column?.sort_order ?? column.res.sort_order);
   };
 
+  const data = {
+    columns: [
+      { header: "Name", accessor: "name", htmlWidth: "55%" },
+      { header: "Assignees", accessor: "assignees", htmlWidth: "15%", textAlign: "center" },
+      { header: "Date", accessor: "date", htmlWidth: "15%", textAlign: "center" },
+      { header: "Priority", accessor: "priority", htmlWidth: "15%", textAlign: "center" },
+    ],
+    rows: [
+      {
+        name: "",
+        assignees: "",
+        date: "",
+        priority: ''
+      }
+    ]
+  };
+
   return (
     <Flex width="100%" alignItems={`${toggleOn ? "flex-start" : "center"}`}>
       {isListTab && (
@@ -208,6 +226,13 @@ const SortableColumn = ({
             )}
           </Box>
         </Box>
+
+        {isListTab && column?.cards.length > 0 && (
+          <ZBTable
+            data={data}
+            isBodyHide={true}
+          />
+        )}
 
         {showCards && (
           <>

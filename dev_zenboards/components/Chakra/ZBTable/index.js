@@ -11,6 +11,8 @@ const ZBTable = ({
     textAlign = "left",
     interactive = false,
     data = { columns: [], rows: [], footers: [] },
+    isHeaderHide = false,
+    isBodyHide = false,
 }) => {
     return (
         <Table.Root
@@ -23,35 +25,39 @@ const ZBTable = ({
         >
             {caption && <Table.Caption>{caption}</Table.Caption>}
 
-            {data?.columns.some(column => column.htmlWidth) && (
+            {data?.columns?.some(column => column.htmlWidth) && (
                 <Table.ColumnGroup>
-                    {data?.columns.map((column, index) => (
+                    {data?.columns?.map((column, index) => (
                         <Table.Column key={index} htmlWidth={column.htmlWidth} />
                     ))}
                 </Table.ColumnGroup>
             )}
 
-            <Table.Header>
-                <Table.Row>
-                    {data?.columns.map((column, index) => (
-                        <Table.ColumnHeader key={index} textAlign={column.textAlign || textAlign}>
-                            {column.header}
-                        </Table.ColumnHeader>
-                    ))}
-                </Table.Row>
-            </Table.Header>
-
-            <Table.Body>
-                {data?.rows.map((row, rowIndex) => (
-                    <Table.Row key={rowIndex}>
-                        {data?.columns.map((column, colIndex) => (
-                            <Table.Cell key={colIndex} textAlign={column.textAlign || textAlign}>
-                                {row[column.accessor]}
-                            </Table.Cell>
+            {!isHeaderHide && (
+                <Table.Header>
+                    <Table.Row>
+                        {data?.columns.map((column, index) => (
+                            <Table.ColumnHeader key={index} textAlign={column.textAlign || textAlign}>
+                                {column.header}
+                            </Table.ColumnHeader>
                         ))}
                     </Table.Row>
-                ))}
-            </Table.Body>
+                </Table.Header>
+            )}
+
+            {!isBodyHide && (
+                <Table.Body>
+                    {data?.rows.map((row, rowIndex) => (
+                        <Table.Row key={rowIndex}>
+                            {data?.columns.map((column, colIndex) => (
+                                <Table.Cell key={colIndex} textAlign={column.textAlign || textAlign}>
+                                    {row[column.accessor]}
+                                </Table.Cell>
+                            ))}
+                        </Table.Row>
+                    ))}
+                </Table.Body>
+            )}
 
             {data?.footers?.length > 0 && (
                 <Table.Footer>
@@ -69,3 +75,17 @@ const ZBTable = ({
 };
 
 export default ZBTable;
+
+/***
+ * 
+ *   const data = {
+        columns: [
+            { header: "Name", accessor: "name", },
+            { header: "Number", accessor: "number" },
+        ],
+        rows: [
+            { name: "ABC", number: 30 },
+        ]
+    };
+ * 
+ * **/ 
