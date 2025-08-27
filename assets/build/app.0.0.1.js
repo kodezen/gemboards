@@ -339,27 +339,28 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/box/box.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/flex/flex.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/typography/text.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/button/button.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/box/box.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/flex/flex.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/typography/text.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/button/button.js");
 /* harmony import */ var _ZUtils_helper__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @ZUtils/helper */ "./dev_zenboards/utils/helper.js");
 /* harmony import */ var _ZComponents_Chakra_ZBMenu__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @ZComponents/Chakra/ZBMenu */ "./dev_zenboards/components/Chakra/ZBMenu/index.js");
-/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/dist/react-redux.mjs");
+/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/dist/react-redux.mjs");
 /* harmony import */ var _ZRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @ZRedux/slices/BoardSlice/cards/cards */ "./dev_zenboards/redux/slices/BoardSlice/cards/cards.js");
 /* harmony import */ var _ZComponents_SelectAndAddMembers__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @ZComponents/SelectAndAddMembers */ "./dev_zenboards/components/SelectAndAddMembers/index.js");
 /* harmony import */ var _ZRedux_slices_BoardSlice_cardMember_cardMember__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @ZRedux/slices/BoardSlice/cardMember/cardMember */ "./dev_zenboards/redux/slices/BoardSlice/cardMember/cardMember.js");
 /* harmony import */ var _ZComponents_AvatarGroup__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @ZComponents/AvatarGroup */ "./dev_zenboards/components/AvatarGroup/index.js");
 /* harmony import */ var _ZContainers_frontend_pages_TaskPage_helper__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @ZContainers/frontend/pages/TaskPage/helper */ "./dev_zenboards/containers/frontend/pages/TaskPage/helper.js");
-/* harmony import */ var react_icons_md__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! react-icons/md */ "./node_modules/react-icons/md/index.mjs");
-/* harmony import */ var react_icons_hi__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! react-icons/hi */ "./node_modules/react-icons/hi/index.mjs");
-/* harmony import */ var react_icons_io5__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! react-icons/io5 */ "./node_modules/react-icons/io5/index.mjs");
-/* harmony import */ var react_icons_lu__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! react-icons/lu */ "./node_modules/react-icons/lu/index.mjs");
-/* harmony import */ var react_icons_fa6__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! react-icons/fa6 */ "./node_modules/react-icons/fa6/index.mjs");
-/* harmony import */ var react_icons_fa__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! react-icons/fa */ "./node_modules/react-icons/fa/index.mjs");
+/* harmony import */ var react_icons_md__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! react-icons/md */ "./node_modules/react-icons/md/index.mjs");
+/* harmony import */ var react_icons_hi__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! react-icons/hi */ "./node_modules/react-icons/hi/index.mjs");
+/* harmony import */ var react_icons_io5__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! react-icons/io5 */ "./node_modules/react-icons/io5/index.mjs");
+/* harmony import */ var react_icons_lu__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! react-icons/lu */ "./node_modules/react-icons/lu/index.mjs");
+/* harmony import */ var react_icons_fa6__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! react-icons/fa6 */ "./node_modules/react-icons/fa6/index.mjs");
+/* harmony import */ var react_icons_fa__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! react-icons/fa */ "./node_modules/react-icons/fa/index.mjs");
 /* harmony import */ var _ZContainers_frontend_pages_TaskPage_TaskDetails_CustomDateSelector__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @ZContainers/frontend/pages/TaskPage/TaskDetails/CustomDateSelector */ "./dev_zenboards/containers/frontend/pages/TaskPage/TaskDetails/CustomDateSelector.js");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__);
+/* harmony import */ var _ZComponents_Chakra_ZBTable__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @ZComponents/Chakra/ZBTable */ "./dev_zenboards/components/Chakra/ZBTable/index.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__);
 
 
 
@@ -374,6 +375,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
 //icons
+
 
 
 
@@ -397,12 +399,12 @@ const ColumnCard = ({
   disableAssigneeEdit = false
 }) => {
   var _cardData$date_time;
-  const boards = (0,react_redux__WEBPACK_IMPORTED_MODULE_11__.useSelector)(state => state.boards);
+  const boards = (0,react_redux__WEBPACK_IMPORTED_MODULE_12__.useSelector)(state => state.boards);
   const [searchQuery, setSearchQuery] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
   const [filteredMembers, setFilteredMembers] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]);
   const [isOpenAddDate, setOpenAddDate] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
   const [isOpenAddDateFromRight, setOpenAddDateFromRight] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
-  const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_11__.useDispatch)();
+  const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_12__.useDispatch)();
   const boardId = parseInt(_ZUtils_helper__WEBPACK_IMPORTED_MODULE_2__.app_route.board_id);
   const currentBoardMembers = boards?.data.find(item => parseInt(item.board_id) === boardId)?.board_assignee;
   const handleAssigneeMemberToCard = member => {
@@ -429,153 +431,155 @@ const ColumnCard = ({
       setFilteredMembers(filteredMembers);
     } else setFilteredMembers(currentBoardMembers);
   }, [searchQuery, currentBoardMembers]);
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.Box, {
-    cursor: "pointer",
-    bg: "#ffffff",
-    borderRadius: "4px",
-    border: "1px solid",
-    borderColor: "#ffffff",
-    display: "flex",
-    flexDirection: "column",
-    boxShadow: "0px 0px 1px 0px rgba(20, 26, 36, 0.20), 0px 1px 2px 0px rgba(20, 26, 36, 0.10)",
-    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.Flex, {
-      padding: "16px",
-      alignItems: "center",
-      justifyContent: "space-between",
-      borderBottom: "1px solid",
-      borderColor: "gray.200",
-      onClick: () => {
-        setOpenCardId(null);
-        setIsOpenModal(true);
-      },
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_14__.Text, {
-        fontSize: "16px",
-        fontWeight: "600",
-        color: "var(--zenboards-text-color)",
-        children: title
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_ZComponents_Chakra_ZBMenu__WEBPACK_IMPORTED_MODULE_3__["default"], {
-        btnStyles: {
-          bg: "transparent",
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.Fragment, {
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.Box, {
+      cursor: "pointer",
+      bg: "#ffffff",
+      borderRadius: "4px",
+      border: "1px solid",
+      borderColor: "#ffffff",
+      display: "flex",
+      flexDirection: "column",
+      boxShadow: "0px 0px 1px 0px rgba(20, 26, 36, 0.20), 0px 1px 2px 0px rgba(20, 26, 36, 0.10)",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_14__.Flex, {
+        padding: "16px",
+        alignItems: "center",
+        justifyContent: "space-between",
+        borderBottom: "1px solid",
+        borderColor: "gray.200",
+        onClick: () => {
+          setOpenCardId(null);
+          setIsOpenModal(true);
+        },
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_15__.Text, {
+          fontSize: "16px",
+          fontWeight: "600",
           color: "var(--zenboards-text-color)",
-          _hover: {
-            bg: "gray.200",
-            color: "var(--zenboards-text-color)"
-          }
-        },
-        positioning: {
-          placement: "bottom-end"
-        },
-        items: [{
-          label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Edit", "zenboards"),
-          value: "edit",
-          icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(react_icons_md__WEBPACK_IMPORTED_MODULE_15__.MdOutlineEdit, {}),
-          styles: {
-            fontWeight: '600'
-          },
-          onClick: () => {}
-        }, {
-          label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Duplicate", "zenboards"),
-          value: "duplicate",
-          icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(react_icons_hi__WEBPACK_IMPORTED_MODULE_16__.HiOutlineDuplicate, {}),
-          styles: {
-            fontWeight: '600'
-          },
-          onClick: () => {}
-        }, {
-          label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Share", "zenboards"),
-          value: "share",
-          icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(react_icons_io5__WEBPACK_IMPORTED_MODULE_17__.IoShareOutline, {}),
-          styles: {
-            fontWeight: '600'
-          },
-          onClick: () => {}
-        }, {
-          label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Move", "zenboards"),
-          value: "move",
-          icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(react_icons_io5__WEBPACK_IMPORTED_MODULE_17__.IoShuffle, {}),
-          styles: {
-            fontWeight: '600'
-          },
-          onClick: () => {}
-        }, {
-          label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Archive", "zenboards"),
-          value: "archive",
-          icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(react_icons_lu__WEBPACK_IMPORTED_MODULE_18__.LuArchive, {}),
-          styles: {
-            fontWeight: '600'
-          },
-          onClick: () => dispatch((0,_ZRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_4__.archiveCard)({
-            columnId,
-            cardId,
-            boardId
-          }))
-        }, {
-          label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Delete", "zenboards"),
-          value: "delete",
-          icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(react_icons_fa6__WEBPACK_IMPORTED_MODULE_19__.FaRegTrashCan, {}),
-          styles: {
-            color: 'fg.error',
-            fontWeight: '600',
+          children: title
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_ZComponents_Chakra_ZBMenu__WEBPACK_IMPORTED_MODULE_3__["default"], {
+          btnStyles: {
+            bg: "transparent",
+            color: "var(--zenboards-text-color)",
             _hover: {
-              bg: 'bg.error',
-              color: 'fg.error'
+              bg: "gray.200",
+              color: "var(--zenboards-text-color)"
             }
           },
-          onClick: () => dispatch((0,_ZRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_4__.deleteCard)({
-            columnId,
-            cardId,
-            boardId
-          }))
-        }]
-      })]
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.Box, {
-      display: "flex",
-      alignItems: "center",
-      justifyContent: "space-between",
-      padding: "8px",
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_ZComponents_AvatarGroup__WEBPACK_IMPORTED_MODULE_7__["default"], {
-        avatars: assignee
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.Flex, {
-        flexDirection: "column",
-        gap: "8px",
-        children: !(0,_ZContainers_frontend_pages_TaskPage_helper__WEBPACK_IMPORTED_MODULE_8__.areAllKeysFilled)(cardData?.date_time) ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_20__.Button, {
-          onClick: () => {
-            setOpenAddDate(true);
-            setOpenAddDateFromRight(false);
+          positioning: {
+            placement: "bottom-end"
           },
-          variant: "subtle",
-          width: "fit-content",
-          size: "xs",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(react_icons_fa__WEBPACK_IMPORTED_MODULE_21__.FaRegCalendarAlt, {}), " ", (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Set Date", "zenboards")]
-        }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.Box, {
-          display: "flex",
-          alignItems: "center",
+          items: [{
+            label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Edit", "zenboards"),
+            value: "edit",
+            icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(react_icons_md__WEBPACK_IMPORTED_MODULE_16__.MdOutlineEdit, {}),
+            styles: {
+              fontWeight: '600'
+            },
+            onClick: () => {}
+          }, {
+            label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Duplicate", "zenboards"),
+            value: "duplicate",
+            icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(react_icons_hi__WEBPACK_IMPORTED_MODULE_17__.HiOutlineDuplicate, {}),
+            styles: {
+              fontWeight: '600'
+            },
+            onClick: () => {}
+          }, {
+            label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Share", "zenboards"),
+            value: "share",
+            icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(react_icons_io5__WEBPACK_IMPORTED_MODULE_18__.IoShareOutline, {}),
+            styles: {
+              fontWeight: '600'
+            },
+            onClick: () => {}
+          }, {
+            label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Move", "zenboards"),
+            value: "move",
+            icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(react_icons_io5__WEBPACK_IMPORTED_MODULE_18__.IoShuffle, {}),
+            styles: {
+              fontWeight: '600'
+            },
+            onClick: () => {}
+          }, {
+            label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Archive", "zenboards"),
+            value: "archive",
+            icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(react_icons_lu__WEBPACK_IMPORTED_MODULE_19__.LuArchive, {}),
+            styles: {
+              fontWeight: '600'
+            },
+            onClick: () => dispatch((0,_ZRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_4__.archiveCard)({
+              columnId,
+              cardId,
+              boardId
+            }))
+          }, {
+            label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Delete", "zenboards"),
+            value: "delete",
+            icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(react_icons_fa6__WEBPACK_IMPORTED_MODULE_20__.FaRegTrashCan, {}),
+            styles: {
+              color: 'fg.error',
+              fontWeight: '600',
+              _hover: {
+                bg: 'bg.error',
+                color: 'fg.error'
+              }
+            },
+            onClick: () => dispatch((0,_ZRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_4__.deleteCard)({
+              columnId,
+              cardId,
+              boardId
+            }))
+          }]
+        })]
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.Box, {
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "space-between",
+        padding: "8px",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_ZComponents_AvatarGroup__WEBPACK_IMPORTED_MODULE_7__["default"], {
+          avatars: assignee
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_14__.Flex, {
+          flexDirection: "column",
           gap: "8px",
-          padding: "4px 14px",
-          bg: "#E0E4E8",
-          borderRadius: "4px",
-          width: "fit-content",
-          children: (0,_ZContainers_frontend_pages_TaskPage_helper__WEBPACK_IMPORTED_MODULE_8__.areAllKeysFilled)(cardData?.date_time) && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.Fragment, {
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(react_icons_fa__WEBPACK_IMPORTED_MODULE_21__.FaRegCalendarAlt, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_14__.Text, {
-              color: "#161A1D",
-              fontSize: "14px",
-              fontWeight: "600",
-              children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)(formatDateTimeRange((_cardData$date_time = cardData?.date_time) !== null && _cardData$date_time !== void 0 ? _cardData$date_time : null), "zenboards")
-            })]
+          children: !(0,_ZContainers_frontend_pages_TaskPage_helper__WEBPACK_IMPORTED_MODULE_8__.areAllKeysFilled)(cardData?.date_time) ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_21__.Button, {
+            onClick: () => {
+              setOpenAddDate(true);
+              setOpenAddDateFromRight(false);
+            },
+            variant: "subtle",
+            width: "fit-content",
+            size: "xs",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(react_icons_fa__WEBPACK_IMPORTED_MODULE_22__.FaRegCalendarAlt, {}), " ", (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Set Date", "zenboards")]
+          }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.Box, {
+            display: "flex",
+            alignItems: "center",
+            gap: "8px",
+            padding: "4px 14px",
+            bg: "#E0E4E8",
+            borderRadius: "4px",
+            width: "fit-content",
+            children: (0,_ZContainers_frontend_pages_TaskPage_helper__WEBPACK_IMPORTED_MODULE_8__.areAllKeysFilled)(cardData?.date_time) && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.Fragment, {
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(react_icons_fa__WEBPACK_IMPORTED_MODULE_22__.FaRegCalendarAlt, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_15__.Text, {
+                color: "#161A1D",
+                fontSize: "14px",
+                fontWeight: "600",
+                children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)(formatDateTimeRange((_cardData$date_time = cardData?.date_time) !== null && _cardData$date_time !== void 0 ? _cardData$date_time : null), "zenboards")
+              })]
+            })
           })
-        })
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.Box, {
-        position: "absolute",
-        top: "108px",
-        left: "340px",
-        children: (isOpenAddDate || isOpenAddDateFromRight) && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_ZContainers_frontend_pages_TaskPage_TaskDetails_CustomDateSelector__WEBPACK_IMPORTED_MODULE_9__["default"], {
-          setIsOpen: isOpenAddDate ? setOpenAddDate : setOpenAddDateFromRight,
-          columnIndex: columnIndex || '',
-          cardIndex: cardIndex || '',
-          cardData: cardData
-        })
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.Box, {
+          position: "absolute",
+          top: "108px",
+          left: "340px",
+          children: (isOpenAddDate || isOpenAddDateFromRight) && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_ZContainers_frontend_pages_TaskPage_TaskDetails_CustomDateSelector__WEBPACK_IMPORTED_MODULE_9__["default"], {
+            setIsOpen: isOpenAddDate ? setOpenAddDate : setOpenAddDateFromRight,
+            columnIndex: columnIndex || '',
+            cardIndex: cardIndex || '',
+            cardData: cardData
+          })
+        })]
       })]
-    })]
+    })
   });
 };
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (ColumnCard);
@@ -1008,6 +1012,81 @@ const ZBMenu = ({
   });
 };
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (ZBMenu);
+
+/***/ }),
+
+/***/ "./dev_zenboards/components/Chakra/ZBTable/index.js":
+/*!**********************************************************!*\
+  !*** ./dev_zenboards/components/Chakra/ZBTable/index.js ***!
+  \**********************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/table/table.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__);
+
+
+
+const ZBTable = ({
+  caption,
+  size = "md",
+  variant = "line",
+  striped = false,
+  showColumnBorder = false,
+  stickyHeader = false,
+  textAlign = "left",
+  interactive = false,
+  data = {
+    columns: [],
+    rows: [],
+    footers: []
+  }
+}) => {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.TableRoot, {
+    size: size,
+    variant: variant,
+    striped: striped,
+    showColumnBorder: showColumnBorder,
+    stickyHeader: stickyHeader,
+    interactive: interactive,
+    children: [caption && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.TableCaption, {
+      children: caption
+    }), data?.columns.some(column => column.htmlWidth) && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.TableColumnGroup, {
+      children: data?.columns.map((column, index) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.TableColumn, {
+        htmlWidth: column.htmlWidth
+      }, index))
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.TableHeader, {
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.TableRow, {
+        children: data?.columns.map((column, index) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.TableColumnHeader, {
+          textAlign: column.textAlign || textAlign,
+          children: column.header
+        }, index))
+      })
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.TableBody, {
+      children: data?.rows.map((row, rowIndex) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.TableRow, {
+        children: data?.columns.map((column, colIndex) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.TableCell, {
+          textAlign: column.textAlign || textAlign,
+          children: row[column.accessor]
+        }, colIndex))
+      }, rowIndex))
+    }), data?.footers?.length > 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.TableFooter, {
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.TableRow, {
+        children: data?.footers.map((footer, index) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.TableCell, {
+          textAlign: column.textAlign || textAlign,
+          children: footer
+        }, index))
+      })
+    })]
+  });
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (ZBTable);
 
 /***/ }),
 
@@ -5262,10 +5341,10 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _ZRedux_slices_BoardSlice_columns_columns__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @ZRedux/slices/BoardSlice/columns/columns */ "./dev_zenboards/redux/slices/BoardSlice/columns/columns.js");
 /* harmony import */ var _ZUtils_helper__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @ZUtils/helper */ "./dev_zenboards/utils/helper.js");
 /* harmony import */ var _helper__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./helper */ "./dev_zenboards/containers/frontend/pages/TaskPage/helper.js");
+/* harmony import */ var _ZComponents_Chakra_ZBEditableText__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @ZComponents/Chakra/ZBEditableText */ "./dev_zenboards/components/Chakra/ZBEditableText/index.js");
 /* harmony import */ var react_icons_lu__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! react-icons/lu */ "./node_modules/react-icons/lu/index.mjs");
 /* harmony import */ var react_icons_io__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! react-icons/io */ "./node_modules/react-icons/io/index.mjs");
 /* harmony import */ var react_icons_go__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! react-icons/go */ "./node_modules/react-icons/go/index.mjs");
-/* harmony import */ var _ZComponents_Chakra_ZBEditableText__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @ZComponents/Chakra/ZBEditableText */ "./dev_zenboards/components/Chakra/ZBEditableText/index.js");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__);
 
@@ -5280,8 +5359,8 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-//icons
 
+//icons
 
 
 
@@ -21816,6 +21895,117 @@ const SwitchThumbIndicator = (0,react__WEBPACK_IMPORTED_MODULE_1__.forwardRef)(f
 });
 const SwitchContext = _ark_ui_react_switch__WEBPACK_IMPORTED_MODULE_11__.SwitchContext;
 const SwitchHiddenInput = _ark_ui_react_switch__WEBPACK_IMPORTED_MODULE_12__.SwitchHiddenInput;
+
+
+
+
+/***/ }),
+
+/***/ "./node_modules/@chakra-ui/react/dist/esm/components/table/table.js":
+/*!**************************************************************************!*\
+  !*** ./node_modules/@chakra-ui/react/dist/esm/components/table/table.js ***!
+  \**************************************************************************/
+/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   TableBody: () => (/* binding */ TableBody),
+/* harmony export */   TableCaption: () => (/* binding */ TableCaption),
+/* harmony export */   TableCell: () => (/* binding */ TableCell),
+/* harmony export */   TableColumn: () => (/* binding */ TableColumn),
+/* harmony export */   TableColumnGroup: () => (/* binding */ TableColumnGroup),
+/* harmony export */   TableColumnHeader: () => (/* binding */ TableColumnHeader),
+/* harmony export */   TableFooter: () => (/* binding */ TableFooter),
+/* harmony export */   TableHeader: () => (/* binding */ TableHeader),
+/* harmony export */   TableRoot: () => (/* binding */ TableRoot),
+/* harmony export */   TableRootPropsProvider: () => (/* binding */ TableRootPropsProvider),
+/* harmony export */   TableRow: () => (/* binding */ TableRow),
+/* harmony export */   TableScrollArea: () => (/* binding */ TableScrollArea),
+/* harmony export */   useTableStyles: () => (/* binding */ useTableStyles)
+/* harmony export */ });
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var _utils_cx_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../utils/cx.js */ "./node_modules/@chakra-ui/react/dist/esm/utils/cx.js");
+/* harmony import */ var _styled_system_create_slot_recipe_context_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../styled-system/create-slot-recipe-context.js */ "./node_modules/@chakra-ui/react/dist/esm/styled-system/create-slot-recipe-context.js");
+/* harmony import */ var _styled_system_factory_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../styled-system/factory.js */ "./node_modules/@chakra-ui/react/dist/esm/styled-system/factory.js");
+
+"use client";
+
+
+
+
+
+
+const {
+  StylesProvider,
+  ClassNamesProvider,
+  useRecipeResult,
+  withContext,
+  useStyles: useTableStyles,
+  PropsProvider
+} = (0,_styled_system_create_slot_recipe_context_js__WEBPACK_IMPORTED_MODULE_2__.createSlotRecipeContext)({ key: "table" });
+const TableRoot = (0,react__WEBPACK_IMPORTED_MODULE_1__.forwardRef)(
+  function TableRoot2({ native, ...props }, ref) {
+    const { styles, props: rootProps, classNames } = useRecipeResult(props);
+    const rootCss = (0,react__WEBPACK_IMPORTED_MODULE_1__.useMemo)(() => {
+      if (!native) return styles.root;
+      return {
+        ...styles.root,
+        "& thead": styles.header,
+        "& tbody": styles.body,
+        "& tfoot": styles.footer,
+        "& thead th": styles.columnHeader,
+        "& tr": styles.row,
+        "& td": styles.cell,
+        "& caption": styles.caption
+      };
+    }, [styles, native]);
+    return /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(ClassNamesProvider, { value: classNames, children: /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(StylesProvider, { value: styles, children: /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(
+      _styled_system_factory_js__WEBPACK_IMPORTED_MODULE_3__.chakra.table,
+      {
+        ref,
+        ...rootProps,
+        css: [rootCss, props.css],
+        className: (0,_utils_cx_js__WEBPACK_IMPORTED_MODULE_4__.cx)(classNames?.["root"], props.className)
+      }
+    ) }) });
+  }
+);
+const TableRootPropsProvider = PropsProvider;
+const TableRow = withContext(
+  "tr",
+  "row"
+);
+const TableScrollArea = (0,_styled_system_factory_js__WEBPACK_IMPORTED_MODULE_3__.chakra)("div", {
+  base: {
+    display: "block",
+    whiteSpace: "nowrap",
+    WebkitOverflowScrolling: "touch",
+    overflow: "auto",
+    maxWidth: "100%"
+  }
+});
+const TableHeader = withContext("thead", "header");
+const TableFooter = withContext("tfoot", "footer");
+const TableColumnHeader = withContext("th", "columnHeader");
+const TableCell = withContext(
+  "td",
+  "cell"
+);
+const TableCaption = withContext("caption", "caption", {
+  defaultProps: {
+    captionSide: "bottom"
+  }
+});
+const TableBody = withContext(
+  "tbody",
+  "body"
+);
+const TableColumnGroup = withContext("colgroup");
+const TableColumn = withContext(
+  "col"
+);
 
 
 

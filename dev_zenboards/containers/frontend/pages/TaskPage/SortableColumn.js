@@ -14,12 +14,12 @@ import { useDispatch } from 'react-redux';
 import { deleteColumn } from '@ZRedux/slices/BoardSlice/columns/columns';
 import { generateSlug } from '@ZUtils/helper';
 import { adjustColor, generatePastelColor } from './helper';
+import ZBEditableText from '@ZComponents/Chakra/ZBEditableText';
 //icons
 import { RiCloseLargeLine } from "react-icons/ri";
 import { LuArchive } from "react-icons/lu";
 import { IoIosArrowDown, IoIosArrowUp, IoMdCheckmark } from "react-icons/io";
 import { GoPlus } from "react-icons/go";
-import ZBEditableText from '@ZComponents/Chakra/ZBEditableText';
 
 const SortableColumn = ({
   index: columnIndex,
