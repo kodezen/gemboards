@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { Box, Button, Flex, Input, Text } from '@chakra-ui/react';
+import { Box, Button, Flex, Icon, Input, Text } from '@chakra-ui/react';
 import { useParams } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { Formik } from 'formik';
@@ -36,8 +36,9 @@ const TaskPage = () => {
   const [OpenMemberDrawer, setOpenMemberDrawer] = useState(false);
   const [currentColumnId, setCurrentColumnId] = useState(null);
   const [openCardId, setOpenCardId] = useState(null);
-
   const prevColumnOrderRef = useRef([]);
+  const tabView = localStorage.getItem("zenboard-board-type-view");
+  const isListTab = tabView === "List";
 
   const dispatch = useDispatch();
   // const boardId = parseInt(app_route.board_id);
@@ -170,11 +171,6 @@ const TaskPage = () => {
     }
   };
 
-
-
-
-
-
   return (
     <>
       {isLoading ? (
@@ -192,7 +188,7 @@ const TaskPage = () => {
                 label: "List",
                 icon: <FaList />,
                 content: <>
-                  <Flex direction="column" padding="12px"  gap="12px" alignItems="flex-start" minH="calc(100vh - 8vh)" >
+                  <Flex direction="column" padding="12px" gap="12px" alignItems="flex-start" minH="calc(100vh - 8vh)" >
                     <DndContext
                       sensors={sensors}
                       onDragStart={handleDragStart}
@@ -227,18 +223,28 @@ const TaskPage = () => {
                       </DragOverlay>
                     </DndContext>
 
-                    <Box cursor="pointer" display="flex" gap="8px" flexDirection="column" alignItems="center" justifyContent="center" borderRadius="4px" bg="#F6F7F8" border="1px solid" borderColor="gray.200" p="2px" width="200px" onClick={() => setOpenColumnInput(true)}>
+                    <Box cursor="pointer" display="flex" gap="8px" flexDirection="column" alignItems="flex-start" justifyContent="center" borderRadius="4px" p="2px" width="100%" onClick={() => setOpenColumnInput(true)}>
                       {!openColumnInput && (
-                        <Box cursor="pointer" display="flex" gap="8px" alignItems="center" justifyContent="center" bg="#F6F7F8" borderRadius="4px" borderColor="gray.200" p="2px" width="100%">
-                          <GoPlus />
-                          <Text fontSize="14px" fontWeight="600" color="var(--zenboards-text-color)">
+                        <Box
+                          cursor="pointer"
+                          display="flex"
+                          alignItems="center"
+                          gap="2px"
+                          borderWidth="1px"
+                          borderRadius="4px"
+                          borderColor="var(--zenboards-border-color)"
+                          p="6px 10px"
+                          width="100%"
+                        >
+                          <Icon as={GoPlus} size="sm" />
+                          <Text fontSize="14px" whiteSpace="nowrap" fontWeight="600" color="var(--zenboards-text-color)">
                             {__('Add Another List', 'zenboards')}
                           </Text>
                         </Box>
                       )}
 
                       {openColumnInput && (
-                        <Box bg="#F6F7F8" p="3" borderRadius="md" w="200px">
+                        <Box bg="#F6F7F8" p="3" borderRadius="md" w="100%">
                           <Input placeholder="Enter list Name" name="card_title" bg="#FFF" isRequired mb="2" color="black" borderColor="gray.600" _placeholder={{ color: "gray.400" }} _focus={{ borderColor: "blue.400" }}
                             onChange={(e) => {
                               setFieldValue('column_title', e.target.value);
@@ -259,7 +265,6 @@ const TaskPage = () => {
                             >
                               {__('Cancel', 'zenboards')}
                             </Button>
-
                           </Flex>
                         </Box>
                       )}
@@ -307,18 +312,18 @@ const TaskPage = () => {
                       </DragOverlay>
                     </DndContext>
 
-                    <Box cursor="pointer" display="flex" gap="8px" flexDirection="column" alignItems="center" justifyContent="center" borderRadius="4px" bg="#F6F7F8" border="1px solid" borderColor="gray.200" p="2px" width="200px" onClick={() => setOpenColumnInput(true)}>
+                    <Box cursor="pointer" display="flex" gap="8px" flexDirection="column" alignItems="center" justifyContent="center" borderRadius="4px" bg="#F6F7F8" border="1px solid" borderColor="gray.200" p="2px" minWidth="256px" onClick={() => setOpenColumnInput(true)}>
                       {!openColumnInput && (
-                        <Box cursor="pointer" display="flex" gap="8px" alignItems="center" justifyContent="center" bg="#F6F7F8" borderRadius="4px" borderColor="gray.200" p="2px" width="100%">
+                        <Box cursor="pointer" display="flex" gap="8px" alignItems="center" justifyContent="center" bg="#F6F7F8" borderRadius="4px" borderColor="gray.200" p="2px">
                           <GoPlus />
-                          <Text fontSize="14px" fontWeight="600" color="var(--zenboards-text-color)">
+                          <Text fontSize="14px" whiteSpace="nowrap" fontWeight="600" color="var(--zenboards-text-color)">
                             {__('Add Another List', 'zenboards')}
                           </Text>
                         </Box>
                       )}
 
                       {openColumnInput && (
-                        <Box bg="#F6F7F8" p="3" borderRadius="md" w="200px">
+                        <Box bg="#F6F7F8" p="3" borderRadius="md" minWidth="256px">
                           <Input placeholder="Enter list Name" name="card_title" bg="#FFF" isRequired mb="2" color="black" borderColor="gray.600" _placeholder={{ color: "gray.400" }} _focus={{ borderColor: "blue.400" }}
                             onChange={(e) => {
                               setFieldValue('column_title', e.target.value);
@@ -339,7 +344,6 @@ const TaskPage = () => {
                             >
                               {__('Cancel', 'zenboards')}
                             </Button>
-
                           </Flex>
                         </Box>
                       )}
