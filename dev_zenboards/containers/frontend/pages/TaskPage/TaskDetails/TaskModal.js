@@ -117,14 +117,46 @@ const TaskModal = ({
         value: p.slug,
     })) : [];
 
+    const sizeIcons = {
+        lg: (
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <rect x="4" y="4" width="6" height="16" rx="1" fill="currentColor" />
+            </svg>
+        ),
+        xl: (
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <rect x="4" y="4" width="10" height="16" rx="1" fill="currentColor" />
+            </svg>
+        ),
+        full: (
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <rect x="4" y="4" width="16" height="16" rx="1" fill="currentColor" />
+            </svg>
+        ),
+    };
+
+    const [drawerSize, setDrawerSize] = useState("lg");
+
+    const toggleDrawerSize = () => {
+        setDrawerSize((prevSize) =>
+            prevSize === "lg" ? "xl" :
+                prevSize === "xl" ? "full" :
+                    "lg"
+        );
+    };
+
     return (
-        <Drawer.Root open={isOpen} onOpenChange={setIsOpen}>
+        <Drawer.Root size={drawerSize} open={isOpen} onOpenChange={setIsOpen}>
             <Portal>
                 {/* <Drawer.Backdrop /> */}
                 <Drawer.Positioner>
                     <Drawer.Content>
                         <Drawer.Header>
                             <Drawer.Title>{cardData.title}</Drawer.Title>
+
+                            <Button size="xs" ml={4} onClick={toggleDrawerSize} variant="plain" borderWidth="1px" borderColor="var(--zenboards-border-color)" marginLeft="12px">
+                                {sizeIcons[drawerSize]}
+                            </Button>
                         </Drawer.Header>
 
                         <Drawer.Body>
