@@ -135,7 +135,17 @@ const TaskPage = () => {
 
       // CASE 2: Move card within the same column (change order only)
       if (isCurrentBoard && isCurrentColumn) {
-        moveCardWithinColumn(dispatch, setColumns, moveableCard, currentColumn, values, resetForm, setSubmitting)
+        moveCardWithinColumn(
+          dispatch, 
+          setColumns, 
+          moveableCard, 
+          currentColumn, 
+          values, 
+          resetForm, 
+          setSubmitting,
+          urlBoardId,
+          columns
+        )
         return;
       }
       return;

@@ -145,7 +145,17 @@ export const handleMoveCards = async (
   }
 };
 
-export const moveCardWithinColumn = async (dispatch, setColumns, moveableCard, currentColumn, values, resetForm, setSubmitting) => {
+export const moveCardWithinColumn = async (
+  dispatch, 
+  setColumns, 
+  moveableCard, 
+  currentColumn, 
+  values, 
+  resetForm, 
+  setSubmitting,
+  urlBoardId,
+  columns
+) => {
   const targetPosition = parseInt(values?.move_task.position);
 
   // Remove moved card and insert at new index
