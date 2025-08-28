@@ -12,7 +12,6 @@ import Profile from '@ZContainers/frontend/pages/Profile';
 import Dashboard from '@ZContainers/frontend/pages/Dashboard';
 import Settings from '@ZContainers/frontend/Pages/Settings';
 import './app.scss';
-import Settings from '@ZContainers/frontend/Pages/Settings';
 
 
 const basePathName = () => {
@@ -45,10 +44,6 @@ const routes = createBrowserRouter(
         {
           path: 'profile',
           element: <Profile />,
-        },
-        {
-          path: 'settings',
-          element: <Settings/>,
         },
       ],
     },
