@@ -12,7 +12,7 @@ const Layout = ({children}) => {
                 <Box width={toggleOpen ? '64' : '14'} borderRight="1px solid gray.300" borderRadius="4px"  bg="white">
                     <ZbSidebar toggleOpen={toggleOpen}/>
                 </Box>
-                <Box flex="1" bg="gray.50" overflowX="auto">
+                <Box flex="1" bg="#fff" overflowX="auto">
                     {children}
                 </Box>
             </Flex>

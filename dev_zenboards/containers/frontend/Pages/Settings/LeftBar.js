@@ -42,9 +42,9 @@ const LeftBar = () => {
                             width="100%"
                             padding="0"
                             paddingLeft="6px"
-                            color={isActive ? "var(--zencom-primary-color)" : "var(--zencom-gray-color)"}
-                            bg={isActive ? "var(--zencom-primary-light)" : "#FFF"}
-                            _hover={{ bg: "var(--zencom-primary-light)", color: "var(--zencom-primary-color)" }}
+                            color={isActive ? "var(--zenboards-primary-color)" : "var(--zenboards-text-color)"}
+                            bg={isActive ? "var(--zenboards-primary-light)" : "#FFF"}
+                            _hover={{ bg: "var(--zenboards-primary-light)", color: "var(--zenboards-primary-color)" }}
                             onClick={() => navigate(`/settings?tab=${btn.key}`)}
                         >
                             {btn?.icon}
@@ -62,8 +62,7 @@ const LeftBar = () => {
                 w="250px"
                 bg="#FFF"
                 p={4}
-                borderRight="1px"
-                borderColor="gray.200"
+                borderRight="1px solid var(--zenboards-border-color)"
                 height="100vh"
                 borderRadius="4px"
                 display={{ base: "none", sm: "none", md: "none", lg: "flex" }}
@@ -77,6 +76,7 @@ const LeftBar = () => {
 
                 <VStack spacing={6} display={"flex"} flexDirection={"column"} justifyContent={"flex-start"} alignItems="flex-start">
                     {/* <ZCLabel label={__("Menu", "zenboards")} fontWeight="normal" fontSize="xs" color="gray.400" /> */}
+                    <Text fontWeight="normal" fontSize="xs" color="gray.400">{__("Menu", "zenboards")}</Text>
                     <VStack width="100%">
                         {menuBtns(mainMenu)}
                     </VStack>

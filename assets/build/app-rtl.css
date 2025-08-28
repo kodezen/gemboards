@@ -1055,6 +1055,7 @@ body {
 
 :root {
   --zenboards-primary-color: #388BFF;
+  --zenboards-primary-light: #E9F2FF;
   --zenboards-text-color: #161A1D;
   --zenboards-border-color: #E5E4E6;
   --zenboards-primary-font: "Inter", sans-serif;

@@ -3161,11 +3161,11 @@ const LeftBar = () => {
           width: "100%",
           padding: "0",
           paddingLeft: "6px",
-          color: isActive ? "var(--zencom-primary-color)" : "var(--zencom-gray-color)",
-          bg: isActive ? "var(--zencom-primary-light)" : "#FFF",
+          color: isActive ? "var(--zenboards-primary-color)" : "var(--zenboards-text-color)",
+          bg: isActive ? "var(--zenboards-primary-light)" : "#FFF",
           _hover: {
-            bg: "var(--zencom-primary-light)",
-            color: "var(--zencom-primary-color)"
+            bg: "var(--zenboards-primary-light)",
+            color: "var(--zenboards-primary-color)"
           },
           onClick: () => navigate(`/settings?tab=${btn.key}`),
           children: [btn?.icon, btn?.label]
@@ -3178,8 +3178,7 @@ const LeftBar = () => {
       w: "250px",
       bg: "#FFF",
       p: 4,
-      borderRight: "1px",
-      borderColor: "gray.200",
+      borderRight: "1px solid var(--zenboards-border-color)",
       height: "100vh",
       borderRadius: "4px",
       display: {
@@ -3205,16 +3204,21 @@ const LeftBar = () => {
           paddingBottom: "16px",
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(react_icons_io5__WEBPACK_IMPORTED_MODULE_11__.IoArrowBack, {}), " ", (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Back to home", "zenboards")]
         })
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.VStack, {
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.VStack, {
         spacing: 6,
         display: "flex",
         flexDirection: "column",
         justifyContent: "flex-start",
         alignItems: "flex-start",
-        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.VStack, {
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Text, {
+          fontWeight: "normal",
+          fontSize: "xs",
+          color: "gray.400",
+          children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Menu", "zenboards")
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.VStack, {
           width: "100%",
           children: menuBtns(mainMenu)
-        })
+        })]
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.VStack, {
         spacing: 6,
         display: "flex",
@@ -3584,7 +3588,7 @@ const Layout = ({
         })
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Box, {
         flex: "1",
-        bg: "gray.50",
+        bg: "#fff",
         overflowX: "auto",
         children: children
       })]
