@@ -183,11 +183,6 @@ const TaskModal = ({
                                     placeholder={__('Priority', 'zenboards')}
                                     className="zenboards-select zenboards-select--width-full"
                                     classNamePrefix="zenboards-select"
-                                    // components={{
-                                    //     Option: CustomOption,
-                                    //     SingleValue: CustomSingleValue,
-                                    //     Placeholder: PriorityPlaceholder
-                                    // }}
                                     defaultValue={priorityOptions.find(opt => opt.value === (taskPriority.length > 0 ? taskPriority[0].value : ''))}
                                     onChange={(e) => {
                                         setFieldValue('priority', e.value)
@@ -197,37 +192,6 @@ const TaskModal = ({
                                     }}
                                 />
                             </Flex>
-
-                            {/* <Flex
-                                            flexDirection="column"
-                                            gap="8px"
-                                            alignItems="start"
-                                        >
-                                            <Text
-                                                color="#161A1D"
-                                                fontSize="14px"
-                                                fontWeight="600"
-                                            >
-                                                {__("Notification", "zenboards")}
-                                            </Text>
-                                            <Button
-                                                bg="#E0E4E8"
-                                                borderRadius="4px"
-                                                display="flex"
-                                                alignItems="center"
-                                                gap="8px"
-                                                color="#000000"
-                                            >
-                                                <LuEye />
-                                                <Text
-                                                    color="#454F59"
-                                                    fontSize="14px"
-                                                    fontWeight="600"
-                                                >
-                                                    {__("Watching", "zenboards")}
-                                                </Text>
-                                            </Button>
-                                        </Flex> */}
                         </Flex>
 
                         {/* Section 2 */}
@@ -426,10 +390,12 @@ const TaskModal = ({
                             </Box>
                         </Flex>
                         {/* check lists */}
-                        <Checklist
-                            cardData={cardData}
-                        // addMember={}
-                        />
+                        {cardData?.checklist && cardData.checklist.length > 0 && (
+                            <Checklist
+                                cardData={cardData}
+                            // addMember={}
+                            />
+                        )}
                         {/* Section 4 */}
                         <Tab
                             tabs={tabsData}
@@ -440,7 +406,7 @@ const TaskModal = ({
                         />
                     </Flex>
 
-                    <Flex flexDirection="column" gap="12px" width="200px" position="relative">
+                    <Flex flexDirection="column" gap="12px" width="200px">
                         {/* Render right content */}
                         <RightActions
                             items={[
@@ -455,11 +421,13 @@ const TaskModal = ({
                                     icon: <LuUserPlus />,
                                     label: __("Add Members", "zenboards"),
                                     action: () => { setOpenAddMembersFromRight(true); setOpenAddMembers(false) },
+                                    position: "relative"
                                 },
                                 {
                                     icon: <FaRegCalendarAlt />,
                                     label: __("Set Date", "zenboards"),
                                     action: () => { setOpenAddDate(false); setOpenAddDateFromRight(true) },
+                                    position: "relative"
                                 },
                                 {
                                     icon: <FiLink />,
@@ -470,12 +438,8 @@ const TaskModal = ({
                                     icon: <BsListTask />,
                                     label: __("Checklist", "zenboards"),
                                     action: () => { setOpenChecklistPopover(true) },
+                                    position: "relative"
                                 },
-                                // {
-                                //     icon: <ServerIcon />,
-                                //     label: __("Custom Fields", "zenboards"),
-                                //     action: () => { },
-                                // },
                                 {
                                     icon: <LuServer />,
                                     label: __("Custom Fields", "zenboards"),
@@ -485,6 +449,7 @@ const TaskModal = ({
                                     icon: <LuUserRoundMinus />,
                                     label: __("Move Card", "zenboards"),
                                     action: () => { setIsOpenMoveCard(true); },
+                                    position: "relative"
                                 },
                             ]}
                         />

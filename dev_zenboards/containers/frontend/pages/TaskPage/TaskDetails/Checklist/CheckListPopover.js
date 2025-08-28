@@ -3,11 +3,11 @@ import {
     Box,
     Input,
     Button,
-    Field,
+    Field as ChakraField,
     CloseButton,
 } from "@chakra-ui/react";
 import { __ } from "@wordpress/i18n";
-import { useFormikContext } from "formik";
+import { Field, useFormikContext } from "formik";
 const CheckListPopover = ({
     isOpen,
     onClose,
@@ -37,23 +37,26 @@ const CheckListPopover = ({
                 onClick={onClose}
                 zIndex="1"
             />
-            <Field.Root mb="12px" required>
-                <Field.Label>
-                    {__('Title', 'zenboards')} <Field.RequiredIndicator />
-                </Field.Label>
-                <Input
+            <ChakraField.Root mb="12px" required>
+                <ChakraField.Label>
+                    {__('Title', 'zenboards')} <ChakraField.RequiredIndicator />
+                </ChakraField.Label>
+                <Field
+                    as={Input}
                     name="checklist_label"
                     placeholder={__('Enter Title Here', 'zenboards')}
-                    // onChange={(e) => {
-                    //     setFieldValue("checklist_label", e.target.value);
-                    //     setFieldValue("board_id", cardData.board_id)
-                    //     setFieldValue("column_id", cardData.column_id)
-                    //     setFieldValue("task_id", cardData.task_id)
-                    // }}
+                    onBlur={(e) => {
+                        setFieldValue("board_id", cardData.board_id)
+                        setFieldValue("column_id", cardData.column_id)
+                        setFieldValue("task_id", cardData.task_id)
+                    }}
                 />
-            </Field.Root>
+            </ChakraField.Root>
             <Button
-                // onClick={handleSubmit}
+                onClick={()=>{
+                    handleSubmit();
+                    onClose();
+                }}
                 bg="var(--zenboards-primary-color)">
                 {__('Save', 'zenboards')}
             </Button>

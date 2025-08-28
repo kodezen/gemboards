@@ -52,6 +52,7 @@ const SortableCard = ({ card, columnId, cardIndex, columnIndex, openCardId, setO
         disableAssigneeEdit={isSorting}
       />
       <TaskModal
+        key={`task-modal-${card.id}`}
         cardIndex={cardIndex}
         columnIndex={columnIndex}
         isOpen={isOpenModal}
