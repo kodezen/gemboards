@@ -1,9 +1,11 @@
 import { Box, Text, Button, Input, Flex, VStack } from '@chakra-ui/react';
 import { __ } from '@wordpress/i18n';
 import ZenTopBar from '@ZComponents/ZenTopBar';
+import { useFormikContext } from 'formik';
 import React from 'react';
 import { useState } from 'react';
 import Select from 'react-select';
+import { primaryBtn, settingsContent } from '../../../../../assets/scss/chakra';
 
 const Settings = () => {
 	const [ selectedTimezone, setSelectedTimezone ] = useState( null );
@@ -67,55 +69,23 @@ const Settings = () => {
 	];
 
 	return (
-		<Box
-			maxW={{base: '100%' ,md: '100%' ,lg: "900px"}}
-			marginInline="auto"
-			fontFamily="Inter"
-			paddingBottom="225px"
-			marginTop="40px"
-		>
-			<form>
-				<Box
-					display="flex"
-					justifyContent="space-between"
-					width="900px"
-					borderBottom="1px solid #CBD1D7"
-					alignItems="center"
-					paddingBlock="16px"
-					marginBottom="40px"
-				>
-					<Box>
-					 <ZenTopBar
-                isStickyScroll={true}
-                title={__("General", "zencommunity")}
-                subtitle={__("Subscribe for notifications for cards you create", "zencommunity")}
-                rightContent={
-                    <Button  {...primaryBtn}>{__("Save changes", "zencommunity")}</Button>
-                }
-            />
-						<Text
-							color="#586774"
-							fontFamily="Inter"
-							fontSize="14px"
-							fontWeight="400"
-							lineHeight="20px"
-						>
-							{ __(
-								'Manage your personal details',
-								'zenboards'
-							) }
-						</Text>
-					</Box>
-					<Button
-						bg="#388BFF"
-						fontFamily="Inter"
-						fontSize="14px"
-						fontWeight="500"
-						lineHeight="20px"
-					>
-						{ __( 'Save Changes', 'zenboards' ) }
-					</Button>
-				</Box>
+		
+
+				<Flex { ...settingsContent }>
+					<ZenTopBar
+						isStickyScroll={ true }
+						title={ __( 'My Settings', 'zenboards' ) }
+						subtitle={ __(
+							'Manage your personal details',
+							'zenboards'
+						) }
+						rightContent={
+							<Button { ...primaryBtn }>
+								{ __( 'Save changes', 'zenboards' ) }
+							</Button>
+						}
+					/>
+				
 
 				<Box spaceY="24px">
 					<Box>
@@ -195,7 +165,7 @@ const Settings = () => {
 								fontWeight="500"
 								lineHeight="16px"
 								borderRadius="4px"
-								marginTop='16px'
+								marginTop="16px"
 							>
 								{ __( 'Upload', 'zenboards' ) }
 							</Button>
@@ -203,7 +173,14 @@ const Settings = () => {
 					</Flex>
 
 					<Box>
-						<Flex gap="16px" direction={{base: 'column', md: 'column', lg: 'row'}}>
+						<Flex
+							gap="16px"
+							direction={ {
+								base: 'column',
+								md: 'column',
+								lg: 'row',
+							} }
+						>
 							<Box flexGrow="1">
 								<Text
 									fontFamily="Inter"
@@ -278,7 +255,14 @@ const Settings = () => {
 						</Text>
 					</Box>
 
-					<Flex direction={{base: 'column', md: 'column', lg: 'row'}} gap="20px">
+					<Flex
+						direction={ {
+							base: 'column',
+							md: 'column',
+							lg: 'row',
+						} }
+						gap="20px"
+					>
 						<Box flexGrow="1">
 							<Text
 								fontFamily="Inter"
@@ -304,7 +288,15 @@ const Settings = () => {
 							/>
 						</Box>
 
-						<Flex flexGrow="1" gap="20px" direction={{base: 'column', md: 'column', lg: 'row'}}>
+						<Flex
+							flexGrow="1"
+							gap="20px"
+							direction={ {
+								base: 'column',
+								md: 'column',
+								lg: 'row',
+							} }
+						>
 							<Box flexGrow="1">
 								<Text
 									fontFamily="Inter"
@@ -358,8 +350,8 @@ const Settings = () => {
 						</Flex>
 					</Flex>
 				</Box>
-			</form>
-		</Box>
+		</Flex>
+		
 	);
 };
 
