@@ -1,6 +1,6 @@
 import { Box, Text, Button, Input, Flex, VStack } from '@chakra-ui/react';
 import { __ } from '@wordpress/i18n';
-// import { Form, Formik } from 'formik';
+import ZenTopBar from '@ZComponents/ZenTopBar';
 import React from 'react';
 import { useState } from 'react';
 import Select from 'react-select';
@@ -85,14 +85,14 @@ const Settings = () => {
 					marginBottom="40px"
 				>
 					<Box>
-						<Text
-							color="#141A24"
-							fontSize="24px"
-							fontWeight="600"
-							lineHeight="32px"
-						>
-							{ __( 'My Settings', 'zenboards' ) }
-						</Text>
+					 <ZenTopBar
+                isStickyScroll={true}
+                title={__("General", "zencommunity")}
+                subtitle={__("Subscribe for notifications for cards you create", "zencommunity")}
+                rightContent={
+                    <Button  {...primaryBtn}>{__("Save changes", "zencommunity")}</Button>
+                }
+            />
 						<Text
 							color="#586774"
 							fontFamily="Inter"
