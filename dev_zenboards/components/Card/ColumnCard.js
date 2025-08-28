@@ -20,6 +20,7 @@ import { IoShareOutline, IoShuffle } from "react-icons/io5";
 import { LuArchive } from "react-icons/lu";
 import { FaRegTrashCan } from "react-icons/fa6";
 import { FaRegCalendarAlt } from "react-icons/fa";
+import { useNavigate } from 'react-router-dom';
 
 const cardData = [{}]
 
@@ -29,7 +30,6 @@ const ColumnCard = ({
   assignee = [],
   columnId,
   cardId,
-  setIsOpenModal,
   cardIndex,
   columnIndex,
   openCardId,
@@ -44,6 +44,7 @@ const ColumnCard = ({
 
   const dispatch = useDispatch();
   const boardId = parseInt(app_route.board_id);
+  const navigate = useNavigate();
 
   const currentBoardMembers = boards?.data.find((item) => parseInt(item.board_id) === boardId)?.board_assignee;
 
@@ -166,7 +167,7 @@ const ColumnCard = ({
         name: (
           <Box onClick={() => {
             setOpenCardId(null);
-            setIsOpenModal(true);
+            navigate(`/boards/${boardId}?task_id=${cardId}&title=${card.title}`);
           }}>
             {columnTile}
             {columnMenu}
@@ -205,7 +206,7 @@ const ColumnCard = ({
             borderColor="gray.200"
             onClick={() => {
               setOpenCardId(null);
-              setIsOpenModal(true);
+              navigate(`/boards/${boardId}?task_id=${cardId}&title=${title.toLocaleLowerCase().replace(/\s+/g, '_')}`);
             }}
           >
             {columnTile}

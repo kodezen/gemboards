@@ -28,6 +28,7 @@ import { GoPlus } from "react-icons/go";
 
 import './styles.scss';
 import ZBDrawer from '@ZComponents/Chakra/ZBDrawer';
+import { useNavigate } from 'react-router-dom';
 
 const priorityOptions = [
     { value: 'low', label: __('Low', 'zenboards') },
@@ -57,6 +58,7 @@ const TaskModal = ({
     const [openAttachmentModal, setOpenAttachmentModal] = useState(false);
 
     const dispatch = useDispatch();
+    const navigate = useNavigate();
 
     const currentBoard = boards?.data.find((item) => parseInt(item.board_id) === cardData?.board_id);
     const currentBoardMembers = currentBoard?.board_assignee;
@@ -120,7 +122,10 @@ const TaskModal = ({
 
     return (
         <>
-            <ZBDrawer size="lg" backdrop={false} open={isOpen} onOpenChange={setIsOpen} close={() => setIsOpen(false)} title={cardData?.title}>
+            <ZBDrawer size="lg" backdrop={false} open={isOpen} onOpenChange={setIsOpen} close={() => {
+                setIsOpen(false);
+                navigate(`/boards/${cardData?.board_id}`);
+            }} title={cardData?.title}>
                 <Flex
                     gap="24px"
                     padding="0 24px 24px 24px"

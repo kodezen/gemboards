@@ -6,6 +6,7 @@ import { CSS } from '@dnd-kit/utilities';
 import ColumnCard from '@ZComponents/Card/ColumnCard';
 import TaskModal from '@ZContainers/frontend/pages/TaskPage/TaskDetails/TaskModal';
 import { useDndMonitor } from '@dnd-kit/core';
+import { useQuery } from '@ZUtils/helper';
 
 const SortableCard = ({ card, columnId, cardIndex, columnIndex, openCardId, setOpenCardId }) => {
   const {
@@ -25,6 +26,13 @@ const SortableCard = ({ card, columnId, cardIndex, columnIndex, openCardId, setO
     onDragEnd: () => setIsSorting(false),
     onDragCancel: () => setIsSorting(false),
   });
+  const location = useQuery();
+  const task_id = location.get('task_id') ?? null;
+
+  React.useEffect(()=>{
+    if (task_id) setIsOpenModal(true);
+    else setIsOpenModal(false);
+  },[task_id])
 
   return (
     <Box
@@ -46,7 +54,6 @@ const SortableCard = ({ card, columnId, cardIndex, columnIndex, openCardId, setO
         assignee={card.assignee}
         columnId={columnId}
         cardId={card.id}
-        setIsOpenModal={setIsOpenModal}
         openCardId={openCardId}
         setOpenCardId={setOpenCardId}
         disableAssigneeEdit={isSorting}
