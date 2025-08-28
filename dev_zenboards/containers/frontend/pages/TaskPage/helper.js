@@ -85,7 +85,9 @@ export const handleMoveCards = async (
   setSubmitting,
   moveableCard,
   destinationColumn,
-  currentColumn
+  currentColumn,
+  urlBoardId,
+  columns
 ) => {
   try {
     // 1. Move card in backend

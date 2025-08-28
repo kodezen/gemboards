@@ -36,9 +36,6 @@ const TaskPage = () => {
   const [OpenMemberDrawer, setOpenMemberDrawer] = useState(false);
   const [currentColumnId, setCurrentColumnId] = useState(null);
   const [openCardId, setOpenCardId] = useState(null);
-  const prevColumnOrderRef = useRef([]);
-  const tabView = localStorage.getItem("zenboard-board-type-view");
-  const isListTab = tabView === "List";
 
   const dispatch = useDispatch();
   // const boardId = parseInt(app_route.board_id);
@@ -120,7 +117,18 @@ const TaskPage = () => {
       // Case 1: Move card across columns (same board)
 
       if (isCurrentBoard && destinationColumn) {
-        handleMoveCards(dispatch, setColumns, values, resetForm, setSubmitting, moveableCard, destinationColumn, currentColumn)
+        handleMoveCards(
+          dispatch, 
+          setColumns, 
+          values, 
+          resetForm, 
+          setSubmitting, 
+          moveableCard, 
+          destinationColumn, 
+          currentColumn,
+          urlBoardId,
+          columns
+        )
         // Send move action to backend
         return;
       }

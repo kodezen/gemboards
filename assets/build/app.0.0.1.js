@@ -6885,13 +6885,14 @@ const MoveCardDropdown = ({
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Flex, {
     width: "380px",
     position: "absolute",
-    bottom: isAssignedMe ? "-55%" : "-64%",
+    bottom: isAssignedMe ? "44%" : "38%",
     right: "0",
     borderWidth: "1px",
     flexDirection: "column",
     gap: "12px",
     padding: "16px",
-    bg: "white",
+    zIndex: "9999",
+    bg: "#FFF",
     borderRadius: "8px",
     boxShadow: "0px 1px 2px rgba(0, 0, 0, 0.1), 0px 1px 1px rgba(0, 0, 0, 0.06)",
     children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Flex, {
@@ -8123,7 +8124,7 @@ const handleAddTaskComment = (dispatch, values, setSubmitting, resetForm) => {
     setSubmitting(false);
   });
 };
-const handleMoveCards = async (dispatch, setColumns, values, resetForm, setSubmitting, moveableCard, destinationColumn, currentColumn) => {
+const handleMoveCards = async (dispatch, setColumns, values, resetForm, setSubmitting, moveableCard, destinationColumn, currentColumn, urlBoardId, columns) => {
   try {
     // 1. Move card in backend
     await dispatch((0,_ZRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_0__.moveCard)({
@@ -8577,9 +8578,6 @@ const TaskPage = () => {
   const [OpenMemberDrawer, setOpenMemberDrawer] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
   const [currentColumnId, setCurrentColumnId] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null);
   const [openCardId, setOpenCardId] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null);
-  const prevColumnOrderRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)([]);
-  const tabView = localStorage.getItem("zenboard-board-type-view");
-  const isListTab = tabView === "List";
   const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_19__.useDispatch)();
   // const boardId = parseInt(app_route.board_id);
   const {
@@ -8659,7 +8657,7 @@ const TaskPage = () => {
       // Case 1: Move card across columns (same board)
 
       if (isCurrentBoard && destinationColumn) {
-        (0,_helper__WEBPACK_IMPORTED_MODULE_2__.handleMoveCards)(dispatch, setColumns, values, resetForm, setSubmitting, moveableCard, destinationColumn, currentColumn);
+        (0,_helper__WEBPACK_IMPORTED_MODULE_2__.handleMoveCards)(dispatch, setColumns, values, resetForm, setSubmitting, moveableCard, destinationColumn, currentColumn, urlBoardId, columns);
         // Send move action to backend
         return;
       }
