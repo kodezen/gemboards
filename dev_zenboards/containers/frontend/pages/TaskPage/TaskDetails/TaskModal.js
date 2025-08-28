@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { Box, Button, Flex, Image, Text, Textarea, Wrap, WrapItem, Drawer, Portal, CloseButton, } from '@chakra-ui/react';
+import { Box, Button, Flex, Image, Text, Textarea, Wrap, WrapItem, Drawer, Portal, CloseButton, Heading, } from '@chakra-ui/react';
 import RightActions from './RightActions';
 import AvatarGroupList from '@ZComponents/AvatarGroup';
 import { ajax_url, capitalizeFirstLetter, current_user_id, formatDateTimeRange, zenboards_nonce } from '@ZUtils/helper';
@@ -19,15 +19,17 @@ import Select from 'react-select';
 import Labels from './Labels';
 import Checklist from './Checklist';
 import CheckListPopover from './Checklist/CheckListPopover';
+import ZBDrawer from '@ZComponents/Chakra/ZBDrawer';
 //icons
-import { LuUserRoundMinus, LuUserPlus, LuServer, LuText, LuEye } from "react-icons/lu";
+import { LuUserRoundMinus, LuUserPlus, LuServer, LuText, LuEye, LuUserRound, LuPencilLine } from "react-icons/lu";
 import { BsListTask } from "react-icons/bs";
 import { FaRegCalendarAlt } from "react-icons/fa";
 import { FiLink } from "react-icons/fi";
-import { GoPlus } from "react-icons/go";
+import { GoPlus, GoTag } from "react-icons/go";
+import { loadingIcon } from "../../../../../../assets/icons";
 
 import './styles.scss';
-import ZBDrawer from '@ZComponents/Chakra/ZBDrawer';
+import { CiFlag1 } from 'react-icons/ci';
 
 const priorityOptions = [
     { value: 'low', label: __('Low', 'zenboards') },
@@ -121,6 +123,181 @@ const TaskModal = ({
     return (
         <>
             <ZBDrawer size="lg" backdrop={false} open={isOpen} onOpenChange={setIsOpen} close={() => setIsOpen(false)} title={cardData?.title}>
+                <Heading fontSize="24px" fontWeight="600" color="var(--zenboards-text-color)" paddingBottom={6}>
+                    {__(cardData?.title, "zenboards")}
+                </Heading>
+
+                <Flex direction="column" gap={2} marginBottom={4}>
+                    <Flex alignItems="center">
+                        <Flex gap={2} alignItems="center" minWidth="140px">
+                            {loadingIcon}
+                            <Text fontSize="14px" fontWeight="600" color="var(--zenboards-text-color)">
+                                {__("Status", "zenboards")}
+                            </Text>
+                        </Flex>
+
+                        <Button onClick={() => setIsOpenMoveCard(true)}>
+                            {__("Move card", "zenboards")}
+                        </Button>
+                    </Flex>
+
+                    <Flex alignItems="center">
+                        <Flex gap={2} alignItems="center" minWidth="140px">
+                            <LuUserRound />
+                            <Text fontSize="14px" fontWeight="600" color="var(--zenboards-text-color)">
+                                {__("Assign", "zenboards")}
+                            </Text>
+                        </Flex>
+
+                        <Button onClick={() => { setOpenAddMembersFromRight(true); setOpenAddMembers(false) }}>
+                            {__("Move card", "zenboards")}
+                        </Button>
+                    </Flex>
+
+                    <Flex alignItems="center">
+                        <Flex gap={2} alignItems="center" minWidth="140px">
+                            <FaRegCalendarAlt />
+                            <Text fontSize="14px" fontWeight="600" color="var(--zenboards-text-color)">
+                                {__("Date", "zenboards")}
+                            </Text>
+                        </Flex>
+
+                        <Select
+                            placeholder={__('Select', 'zenboards')}
+                            className="zenboards-select"
+                            classNamePrefix="zenboards-select"
+                        />
+                    </Flex>
+
+                    <Flex alignItems="center">
+                        <Flex gap={2} alignItems="center" minWidth="140px">
+                            <CiFlag1 />
+                            <Text fontSize="14px" fontWeight="600" color="var(--zenboards-text-color)">
+                                {__("Priority", "zenboards")}
+                            </Text>
+                        </Flex>
+
+                        <Select
+                            placeholder={__('Select', 'zenboards')}
+                            className="zenboards-select"
+                            classNamePrefix="zenboards-select"
+                        />
+                    </Flex>
+
+                    <Flex alignItems="center">
+                        <Flex gap={2} alignItems="center" minWidth="140px">
+                            <GoTag />
+                            <Text fontSize="14px" fontWeight="600" color="var(--zenboards-text-color)">
+                                {__("Label", "zenboards")}
+                            </Text>
+                        </Flex>
+
+                        <Select
+                            placeholder={__('Select', 'zenboards')}
+                            className="zenboards-select"
+                            classNamePrefix="zenboards-select"
+                        />
+
+                    </Flex>
+
+                    <Flex alignItems="center">
+                        <Flex gap={2} alignItems="center" minWidth="140px">
+                            <LuPencilLine />
+                            <Text fontSize="14px" fontWeight="600" color="var(--zenboards-text-color)">
+                                {__("Description", "zenboards")}
+                            </Text>
+                        </Flex>
+
+                        <Select
+                            placeholder={__('Select', 'zenboards')}
+                            className="zenboards-select"
+                            classNamePrefix="zenboards-select"
+                        />
+                    </Flex>
+                </Flex>
+
+
+                {/* Attachments*/}
+                <Box>
+                    <Text color="#161A1D" fontSize="14px" fontWeight="600">
+                        {__("Attachments", "zenboards")}
+                    </Text>
+                    {/* after figma it will be updated just set as description previews */}
+                    {/* <Wrap spacing="10px" mt={2}>
+                        {uploadedPreviews.map((url, index) => (
+                            <WrapItem key={index}>
+                                <Image
+                                    src={url}
+                                    alt={`uploaded-${index}`}
+                                    boxSize="80px"
+                                    objectFit="cover"
+                                    rounded="md"
+                                    border="1px solid #ccc"
+                                />
+                            </WrapItem>
+                        ))}
+                    </Wrap> */}
+                    {cardData?.attachments && cardData.attachments.length > 0 && (
+                        cardData.attachments.map((attachment, index) => {
+                            const isImage = /\.(jpg|jpeg|png|gif|webp)$/i.test(attachment.file_name || attachment.file_url);
+                            return (
+                                <Box
+                                    key={index}
+                                    height="100px"
+                                    width="120px"
+                                    border="1px solid #E2E8F0"
+                                    borderRadius="8px"
+                                    overflow="hidden"
+                                    display="flex"
+                                    alignItems="center"
+                                    justifyContent="center"
+                                    bg="#F7FAFC"
+                                    mt={2}
+                                >
+                                    {isImage ? (
+                                        <Image
+                                            src={attachment.file_url}
+                                            alt={attachment.file_name || `Attachment ${index + 1}`}
+                                            objectFit="cover"
+                                        />
+                                    ) : (
+                                        <Text fontSize="12px" p={2} textAlign="center" color="#4A5568">
+                                            📄 {attachment.file_name || `File ${index + 1}`}
+                                        </Text>
+                                    )}
+                                </Box>
+                            );
+                        })
+                    )}
+                    <AttachmentsModal
+                        isOpen={openAttachmentModal}
+                        onClose={() => setOpenAttachmentModal(false)}
+                        onFileUpload={uploadFile}
+                    />
+                </Box>
+
+                {/* @todo: open modal to upload attachment */}
+                <Button onClick={() => { setOpenAttachmentModal(true) }}>
+                    {__("Add Attachment", "zenboards")}
+                </Button>
+
+                {/* check lists */}
+                <Checklist
+                    cardData={cardData}
+                // addMember={}
+                />
+
+
+
+
+                <Tab
+                    tabs={tabsData}
+                    defaultValue="all"
+                    tabValue={tabValue}
+                    onValueChange={({ value }) => setTabValue(value)}
+                    tabContentStyles={{ minH: "244px", p: "0 16px" }}
+                />
+
                 <Flex
                     gap="24px"
                     padding="0 24px 24px 24px"
@@ -365,79 +542,9 @@ const TaskModal = ({
                                     </Text>
                                 </>
                             )}
-
-                            {/* Attachments*/}
-                            <Box>
-                                <Text color="#161A1D" fontSize="14px" fontWeight="600">
-                                    {__("Attachments", "zenboards")}
-                                </Text>
-                                {/* after figma it will be updated just set as description previews */}
-                                {/* <Wrap spacing="10px" mt={2}>
-                                                    {uploadedPreviews.map((url, index) => (
-                                                        <WrapItem key={index}>
-                                                            <Image
-                                                                src={url}
-                                                                alt={`uploaded-${index}`}
-                                                                boxSize="80px"
-                                                                objectFit="cover"
-                                                                rounded="md"
-                                                                border="1px solid #ccc"
-                                                            />
-                                                        </WrapItem>
-                                                    ))}
-                                                </Wrap> */}
-                                {cardData?.attachments && cardData.attachments.length > 0 && (
-                                    cardData.attachments.map((attachment, index) => {
-                                        const isImage = /\.(jpg|jpeg|png|gif|webp)$/i.test(attachment.file_name || attachment.file_url);
-                                        return (
-                                            <Box
-                                                key={index}
-                                                height="100px"
-                                                width="120px"
-                                                border="1px solid #E2E8F0"
-                                                borderRadius="8px"
-                                                overflow="hidden"
-                                                display="flex"
-                                                alignItems="center"
-                                                justifyContent="center"
-                                                bg="#F7FAFC"
-                                                mt={2}
-                                            >
-                                                {isImage ? (
-                                                    <Image
-                                                        src={attachment.file_url}
-                                                        alt={attachment.file_name || `Attachment ${index + 1}`}
-                                                        objectFit="cover"
-                                                    />
-                                                ) : (
-                                                    <Text fontSize="12px" p={2} textAlign="center" color="#4A5568">
-                                                        📄 {attachment.file_name || `File ${index + 1}`}
-                                                    </Text>
-                                                )}
-                                            </Box>
-                                        );
-                                    })
-                                )}
-                                <AttachmentsModal
-                                    isOpen={openAttachmentModal}
-                                    onClose={() => setOpenAttachmentModal(false)}
-                                    onFileUpload={uploadFile}
-                                />
-                            </Box>
                         </Flex>
-                        {/* check lists */}
-                        <Checklist
-                            cardData={cardData}
-                        // addMember={}
-                        />
+
                         {/* Section 4 */}
-                        <Tab
-                            tabs={tabsData}
-                            defaultValue="all"
-                            tabValue={tabValue}
-                            onValueChange={({ value }) => setTabValue(value)}
-                            tabContentStyles={{ minH: "244px", p: "0 16px" }}
-                        />
                     </Flex>
 
                     <Flex flexDirection="column" gap="12px" width="200px" position="relative">

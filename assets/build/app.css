@@ -1054,10 +1054,10 @@ body {
 }
 
 :root {
-  --zenboards-primary-color: #388BFF;
-  --zenboards-text-color: #161A1D;
-  --zenboards-border-color: #E5E4E6;
   --zenboards-primary-font: "Inter", sans-serif;
+  --zenboards-primary-color: #388BFF;
+  --zenboards-text-color: #141A24;
+  --zenboards-border-color: #E5E4E6;
   --zenboards-box-shadow: 0px 0px 1px 0px rgba(20, 26, 36, 0.20), 0px 1px 2px 0px rgba(20, 26, 36, 0.10);
 }
 
