@@ -14,7 +14,7 @@ import { __ } from "@wordpress/i18n";
 import { useFormikContext } from "formik";
 import { useDispatch } from "react-redux";
 import { deleteCheckListInCard, toggleCheckListItem } from "@ZRedux/slices/BoardSlice/checkList/checkList";
-import ZMenu from "@ZComponents/Menu";
+import ZMenu from "@ZComponents/Chakra/ZBMenu";
 import AvatarGroupList from "@ZComponents/AvatarGroup";
 //icons
 import { FaRegCalendarAlt, FaRegCheckCircle } from "react-icons/fa";

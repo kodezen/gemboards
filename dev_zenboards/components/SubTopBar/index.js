@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { Text, Flex} from '@chakra-ui/react';
+import { Text, Flex } from '@chakra-ui/react';
 
 const SubTopBar = ({ heading, children }) => {
     return (
@@ -16,7 +16,8 @@ const SubTopBar = ({ heading, children }) => {
                     fontWeight="600"
                     lineHeight="30px"
                     m="0"
-                    p="0">
+                    p="0"
+                >
                     {heading}
                 </Text>
                 <Flex align="center" gap="4">

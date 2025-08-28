@@ -395,3 +395,31 @@ export const handleDragEnd = (event, setActiveCard, columns, dispatch, setColumn
     setColumns(newColumns);
   }
 };
+
+export const generatePastelColor = (seed) => {
+  let hash = 0;
+  const str = String(seed);
+  
+  for (let i = 0; i < str.length; i++) {
+    const char = str.charCodeAt(i);
+    hash = ((hash << 5) - hash) + char;
+    hash = hash & hash;
+  }
+  
+  hash = Math.abs(hash);
+  
+  const goldenRatio = 0.618033988749;
+  const hue = ((hash * goldenRatio) % 1) * 360;
+  
+  const saturation = 65 + ((hash * 0.1) % 20);
+  const lightness = 80 + ((hash * 0.2) % 15);
+  
+  return `hsl(${Math.floor(hue)}, ${Math.floor(saturation)}%, ${Math.floor(lightness)}%)`;
+};
+
+export const adjustColor = (hslColor, diff = -12) => {
+  return hslColor.replace(/(\d+)%\)/, (match, p1) => {
+    let newLightness = Math.min(95, Math.max(0, parseInt(p1) + diff));
+    return `${newLightness}%)`;
+  });
+};

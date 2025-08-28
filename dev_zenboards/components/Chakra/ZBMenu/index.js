@@ -2,7 +2,7 @@ import { Button, Menu, Portal } from "@chakra-ui/react"
 import { BsThreeDots } from "react-icons/bs";
 import { __ } from '@wordpress/i18n';
 
-const ZMenu = ({
+const ZBMenu = ({
     items = [],
     btnStyles = {},
     positioning = {}
@@ -10,25 +10,26 @@ const ZMenu = ({
     return (
         <Menu.Root positioning={positioning}>
             <Menu.Trigger asChild cursor="pointer">
-                <Button 
-                {...btnStyles} 
-                variant="subtle" 
-                size="xs" 
-                padding="0px" 
-                border="none" 
-                outline="none"                     
-                onClick={(e) => e.stopPropagation()}
+                <Button
+                    {...btnStyles}
+                    variant="subtle"
+                    size="xs"
+                    padding="0px"
+                    border="none"
+                    outline="none"
+                    onClick={(e) => e.stopPropagation()}
                 >
                     <BsThreeDots />
                 </Button>
             </Menu.Trigger>
+
             <Portal>
                 <Menu.Positioner>
                     <Menu.Content zIndex="9999">
                         {items.map((item, index) => <Menu.Item
                             key={index}
                             value={item.value}
-                            onClick={(e) =>{
+                            onClick={(e) => {
                                 e.stopPropagation()
                                 item.onClick()
                             }}
@@ -46,4 +47,4 @@ const ZMenu = ({
     )
 }
 
-export default ZMenu
+export default ZBMenu;

@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { Box, Button, Flex, Input, Text } from '@chakra-ui/react';
+import { Box, Button, Flex, Icon, Input, Text } from '@chakra-ui/react';
 import { useParams } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { Formik } from 'formik';
@@ -8,8 +8,6 @@ import { getBoardInitialValue, handleAddTaskComment, handleCreateCard, handleCre
 import { DndContext, DragOverlay, PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
 import { horizontalListSortingStrategy, SortableContext } from '@dnd-kit/sortable';
 import { getBoard } from '@ZRedux/slices/BoardSlice/BoardSlice';
-import { sortColumn } from '@ZRedux/slices/BoardSlice/columns/columns';
-import { moveCard, sortCardOrder } from '@ZRedux/slices/BoardSlice/cards/cards';
 import { generateSlug } from '@ZUtils/helper';
 import { getMemberListOfBoard } from '@ZRedux/slices/BoardSlice/boardMember/boardMember';
 import ColumnCard from '@ZComponents/Card/ColumnCard';
@@ -19,14 +17,15 @@ import SubTopBar from '@ZComponents/SubTopBar';
 import AvatarGroupList from '@ZComponents/AvatarGroup';
 import MembersDrawer from './MemberDrawer';
 import TaskSkeleton from '@ZComponents/Skeletons/TasksSkeleton';
+import { addCheckListInCard } from '@ZRedux/slices/BoardSlice/checkList/checkList';
+import ZBTabs from '@ZComponents/Chakra/Tabs';
 //icons
 import { IoFilter } from "react-icons/io5";
 import { GoPlus } from 'react-icons/go';
+import { GiAncientColumns } from "react-icons/gi";
+import { FaList } from 'react-icons/fa6';
 
 import './styles.scss';
-import { addTaskComment } from '@ZRedux/slices/BoardSlice/comments/comments';
-import { setTaskPriority } from '@ZRedux/slices/BoardSlice/TaskDetailsActions/TaskDetailsActions';
-import { addCheckListInCard } from '@ZRedux/slices/BoardSlice/checkList/checkList';
 
 const TaskPage = () => {
   const boards = useSelector((state) => state.boards);
@@ -37,8 +36,9 @@ const TaskPage = () => {
   const [OpenMemberDrawer, setOpenMemberDrawer] = useState(false);
   const [currentColumnId, setCurrentColumnId] = useState(null);
   const [openCardId, setOpenCardId] = useState(null);
-
   const prevColumnOrderRef = useRef([]);
+  const tabView = localStorage.getItem("zenboard-board-type-view");
+  const isListTab = tabView === "List";
 
   const dispatch = useDispatch();
   // const boardId = parseInt(app_route.board_id);
@@ -169,29 +169,225 @@ const TaskPage = () => {
       handleCreateColumn(dispatch, setOpenColumnInput, setColumns, columns, values, setSubmitting, resetForm)
       return;
     }
-  }
-  
+  };
+
   return (
     <>
-      {isLoading ? <TaskSkeleton /> : (
-
+      {isLoading ? (
+        <TaskSkeleton />
+      ) : (
         <Formik
           enableReinitialize={true}
           initialValues={getBoardInitialValue(urlBoardId, boards.data)}
           onSubmit={onSubmit}
         >
           {({ handleSubmit, setFieldValue, values }) => {
+            const tabs = [
+              {
+                value: "List",
+                label: "List",
+                icon: <FaList />,
+                content: <>
+                  <Flex direction="column" padding="12px" gap="12px" alignItems="flex-start" minH="calc(100vh - 8vh)" >
+                    <DndContext
+                      sensors={sensors}
+                      onDragStart={handleDragStart}
+                      onDragEnd={(event) => handleDragEnd(event, setActiveCard, columns, dispatch, setColumns, urlBoardId)}
+                    >
+                      <SortableContext items={columns.map(col => `column-${col.id}`)} strategy={horizontalListSortingStrategy}>
+                        {columns.map((column, index) => (
+                          <SortableColumn
+                            key={column?.id}
+                            index={index}
+                            setCurrentColumnId={setCurrentColumnId}
+                            column={column}
+                            setColumns={setColumns}
+                            columns={columns}
+                            openCardId={openCardId}
+                            setOpenCardId={setOpenCardId}
+                          />
+                        ))}
+                      </SortableContext>
+
+                      <DragOverlay>
+                        {activeCard ? (
+                          <Box transform="rotate(3deg)" opacity={0.8}>
+                            <ColumnCard
+                              title={activeCard.title}
+                              date_time={activeCard.date_time}
+                              assignee={activeCard.assignee}
+                              isDragging
+                            />
+                          </Box>
+                        ) : null}
+                      </DragOverlay>
+                    </DndContext>
+
+                    <Box cursor="pointer" display="flex" gap="8px" flexDirection="column" alignItems="flex-start" justifyContent="center" borderRadius="4px" p="2px" width="100%" onClick={() => setOpenColumnInput(true)}>
+                      {!openColumnInput && (
+                        <Box
+                          cursor="pointer"
+                          display="flex"
+                          alignItems="center"
+                          gap="2px"
+                          borderWidth="1px"
+                          borderRadius="4px"
+                          borderColor="var(--zenboards-border-color)"
+                          p="6px 10px"
+                          width="100%"
+                        >
+                          <Icon as={GoPlus} size="sm" />
+                          <Text fontSize="14px" whiteSpace="nowrap" fontWeight="600" color="var(--zenboards-text-color)">
+                            {__('Add Another List', 'zenboards')}
+                          </Text>
+                        </Box>
+                      )}
+
+                      {openColumnInput && (
+                        <Box bg="#F6F7F8" p="3" borderRadius="md" w="100%">
+                          <Input placeholder="Enter list Name" name="card_title" bg="#FFF" isRequired mb="2" color="black" borderColor="gray.600" _placeholder={{ color: "gray.400" }} _focus={{ borderColor: "blue.400" }}
+                            onChange={(e) => {
+                              setFieldValue('column_title', e.target.value);
+                              setFieldValue('column_slug', generateSlug(e.target.value));
+                            }}
+                            onKeyDown={(e) => {
+                              if (e.key === 'Enter') {
+                                handleSubmit();
+                              }
+                            }}
+                          />
+                          <Flex gap="2" align="center">
+                            <Button variant="solid" size="xs" bg="var(--zenboards-primary-color)" color="#FFF" onClick={handleSubmit}>
+                              {__('Add List', 'zenboards')}
+                            </Button>
+                            <Button variant="solid" size="xs" bg="var(--zenboards-text-color)" color="#FFF" aria-label="Close"
+                              onClick={(e) => { e.stopPropagation(); setOpenColumnInput(false); }}
+                            >
+                              {__('Cancel', 'zenboards')}
+                            </Button>
+                          </Flex>
+                        </Box>
+                      )}
+                    </Box>
+                  </Flex>
+                </>
+              },
+              {
+                value: "Grid",
+                label: "Grid",
+                icon: <GiAncientColumns />,
+                content: <>
+                  <Box px="2" padding="12px" display="flex" gap="12px" alignItems="flex-start" bg="#ffffff" minH="calc(100vh - 8vh)" overflowX="auto" w="fit-content">
+                    <DndContext
+                      sensors={sensors}
+                      onDragStart={handleDragStart}
+                      onDragEnd={(event) => handleDragEnd(event, setActiveCard, columns, dispatch, setColumns, urlBoardId)}
+                    >
+                      <SortableContext items={columns.map(col => `column-${col.id}`)} strategy={horizontalListSortingStrategy}>
+                        {columns.map((column, index) => (
+                          <SortableColumn
+                            key={column?.id}
+                            index={index}
+                            setCurrentColumnId={setCurrentColumnId}
+                            column={column}
+                            setColumns={setColumns}
+                            columns={columns}
+                            openCardId={openCardId}
+                            setOpenCardId={setOpenCardId}
+                          />
+                        ))}
+                      </SortableContext>
+
+                      <DragOverlay>
+                        {activeCard ? (
+                          <Box transform="rotate(3deg)" opacity={0.8}>
+                            <ColumnCard
+                              title={activeCard.title}
+                              date_time={activeCard.date_time}
+                              assignee={activeCard.assignee}
+                              isDragging
+                            />
+                          </Box>
+                        ) : null}
+                      </DragOverlay>
+                    </DndContext>
+
+                    <Box cursor="pointer" display="flex" gap="8px" flexDirection="column" alignItems="center" justifyContent="center" borderRadius="4px" bg="#F6F7F8" border="1px solid" borderColor="gray.200" p="2px" minWidth="256px" onClick={() => setOpenColumnInput(true)}>
+                      {!openColumnInput && (
+                        <Box cursor="pointer" display="flex" gap="8px" alignItems="center" justifyContent="center" bg="#F6F7F8" borderRadius="4px" borderColor="gray.200" p="2px">
+                          <GoPlus />
+                          <Text fontSize="14px" whiteSpace="nowrap" fontWeight="600" color="var(--zenboards-text-color)">
+                            {__('Add Another List', 'zenboards')}
+                          </Text>
+                        </Box>
+                      )}
+
+                      {openColumnInput && (
+                        <Box bg="#F6F7F8" p="3" borderRadius="md" minWidth="256px">
+                          <Input placeholder="Enter list Name" name="card_title" bg="#FFF" isRequired mb="2" color="black" borderColor="gray.600" _placeholder={{ color: "gray.400" }} _focus={{ borderColor: "blue.400" }}
+                            onChange={(e) => {
+                              setFieldValue('column_title', e.target.value);
+                              setFieldValue('column_slug', generateSlug(e.target.value));
+                            }}
+                            onKeyDown={(e) => {
+                              if (e.key === 'Enter') {
+                                handleSubmit();
+                              }
+                            }}
+                          />
+                          <Flex gap="2" align="center">
+                            <Button variant="solid" size="xs" bg="var(--zenboards-primary-color)" color="#FFF" onClick={handleSubmit}>
+                              {__('Add List', 'zenboards')}
+                            </Button>
+                            <Button variant="solid" size="xs" bg="var(--zenboards-text-color)" color="#FFF" aria-label="Close"
+                              onClick={(e) => { e.stopPropagation(); setOpenColumnInput(false); }}
+                            >
+                              {__('Cancel', 'zenboards')}
+                            </Button>
+                          </Flex>
+                        </Box>
+                      )}
+                    </Box>
+                  </Box>
+                </>
+              },
+            ]
+
             return (
               <Box
                 background="#FFFFFF"
               >
+                <ZBTabs
+                  tabs={tabs}
+                  defaultValue="List"
+                  localStorageKey="zenboard-board-type-view"
+                  externalItem={
+                    <>
+                      <Flex gap="8px">
+                        <AvatarGroupList
+                          avatars={matchedBoard?.board_assignee}
+                          onClick={() => setOpenMemberDrawer(true)}
+                          isAssignable={true}
+                        />
+                        {/* Member Drawer */}
+                        <MembersDrawer assignedMember={matchedBoard?.board_assignee} open={OpenMemberDrawer} onClose={() => setOpenMemberDrawer(false)} boardId={urlBoardId} />
+
+                        <Button mb="4px" variant="outline" onClick={() => setIsOpenTaskDrawer(true)}>
+                          <IoFilter />
+                          {__('Filter', 'zenboards')}
+                        </Button>
+                      </Flex>
+                    </>
+                  }
+                />
+
                 <SubTopBar heading={matchedBoard?.board_title}>
                   <Flex width="100%" justifyContent="space-between">
                     <Flex gap="8px">
                       <AvatarGroupList
                         avatars={matchedBoard?.board_assignee}
                         onClick={() => setOpenMemberDrawer(true)}
-                         isAssignable={true}
+                        isAssignable={true}
                       />
                       {/* Member Drawer */}
                       <MembersDrawer assignedMember={matchedBoard?.board_assignee} open={OpenMemberDrawer} onClose={() => setOpenMemberDrawer(false)} boardId={urlBoardId} />
@@ -203,81 +399,6 @@ const TaskPage = () => {
                     </Flex>
                   </Flex>
                 </SubTopBar>
-
-                <Box px="2" padding="12px" display="flex" gap="12px" alignItems="flex-start" bg="#ffffff" minH="calc(100vh - 8vh)" overflowX="auto" w="fit-content">
-                  <DndContext
-                    sensors={sensors}
-                    onDragStart={handleDragStart}
-                    onDragEnd={(event) =>handleDragEnd(event, setActiveCard, columns, dispatch, setColumns, urlBoardId)}
-                  >
-                    <SortableContext items={columns.map(col => `column-${col.id}`)} strategy={horizontalListSortingStrategy}>
-                      {columns.map((column, index) => (
-                        <SortableColumn
-                          key={column?.id}
-                          index={index}
-                          setCurrentColumnId={setCurrentColumnId}
-                          column={column}
-                          setColumns={setColumns}
-                          columns={columns}
-                          openCardId={openCardId}
-                          setOpenCardId={setOpenCardId}
-                        />
-                      ))}
-                    </SortableContext>
-
-                    <DragOverlay>
-                      {activeCard ? (
-                        <Box transform="rotate(3deg)" opacity={0.8}>
-                          <ColumnCard
-                            title={activeCard.title}
-                            date_time={activeCard.date_time}
-                            assignee={activeCard.assignee}
-                            isDragging
-                          />
-                        </Box>
-                      ) : null}
-                    </DragOverlay>
-                  </DndContext>
-                  <Box cursor="pointer" display="flex" gap="8px" flexDirection="column" alignItems="center" justifyContent="center" borderRadius="4px" bg="#F6F7F8" border="1px solid" borderColor="gray.200" p="2px" width="200px" onClick={() => setOpenColumnInput(true)}>
-
-                    {
-                      !openColumnInput && (
-                        <Box cursor="pointer" display="flex" gap="8px" alignItems="center" justifyContent="center" bg="#F6F7F8" borderRadius="4px" borderColor="gray.200" p="2px" width="100%">
-                          <GoPlus/>
-                          <Text fontSize="14px" fontWeight="600" color="var(--zenboards-text-color)">
-                            {__('Add Another List', 'zenboards')}
-                          </Text>
-                        </Box>
-                      )
-                    }
-                    {openColumnInput && (
-                      <Box bg="#F6F7F8" p="3" borderRadius="md" w="200px">
-                        <Input placeholder="Enter list Name" name="card_title" bg="#FFF" isRequired mb="2" color="black" borderColor="gray.600" _placeholder={{ color: "gray.400" }} _focus={{ borderColor: "blue.400" }}
-                          onChange={(e) => {
-                            setFieldValue('column_title', e.target.value);
-                            setFieldValue('column_slug', generateSlug(e.target.value));
-                          }}
-                          onKeyDown={(e) => {
-                            if (e.key === 'Enter') {
-                              handleSubmit();
-                            }
-                          }}
-                        />
-                        <Flex gap="2" align="center">
-                          <Button variant="solid" size="xs" bg="var(--zenboards-primary-color)" color="#FFF" onClick={handleSubmit}>
-                            {__('Add List', 'zenboards')}
-                          </Button>
-                          <Button variant="solid" size="xs" bg="var(--zenboards-text-color)" color="#FFF" aria-label="Close"
-                            onClick={(e) => { e.stopPropagation(); setOpenColumnInput(false); }}
-                          >
-                            {__('Cancel', 'zenboards')}
-                          </Button>
-
-                        </Flex>
-                      </Box>
-                    )}
-                  </Box>
-                </Box>
 
                 {/* Task Drawer */}
                 <TaskDrawer

@@ -24,7 +24,7 @@ const SortableCard = ({ card, columnId, cardIndex, columnIndex, openCardId, setO
     onDragStart: () => setIsSorting(true),
     onDragEnd: () => setIsSorting(false),
     onDragCancel: () => setIsSorting(false),
-  })
+  });
 
   return (
     <Box
