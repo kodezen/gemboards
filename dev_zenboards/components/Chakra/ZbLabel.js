@@ -4,7 +4,7 @@ import { Text, Button } from '@chakra-ui/react';
 import { Link } from 'react-router-dom';
 import {clearBtn} from '../../../assets/scss/chakra'
 
-const ZCLabel = ({
+const ZBLabel = ({
     type = "title",
     label = "",
     fontSize = "",
@@ -39,17 +39,17 @@ const ZCLabel = ({
         basic: {
             fontSize: "14px",
             fontWeight: "500",
-            // color: "var(--zencom-font-black)",
+            color: "var(--zenboards-font-black)",
         },
         simple: {
             fontSize: "14px",
             fontWeight: "400",
-            // color: "var(--zencom-gray-color)",
+            color: "var(--zenboards-gray-color)",
         },
         bold: {
             fontSize: "16px",
             fontWeight: "600",
-            // color: "var(--zencom-font-black)",
+            color: "var(--zenboards-font-black)",
         },
     };
 
@@ -78,4 +78,4 @@ const ZCLabel = ({
     );
 };
 
-export default ZCLabel;
+export default ZBLabel;

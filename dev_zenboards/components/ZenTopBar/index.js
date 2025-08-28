@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Flex } from '@chakra-ui/react';
-import ZCLabel from '@ZComponents/Chakra/ZbLabel';
+import ZBLabel from '@ZComponents/Chakra/ZbLabel';
+
 
 
 const ZenTopBar= ({
@@ -47,12 +48,12 @@ const ZenTopBar= ({
             position={isStickyScroll && isScrolled ? "sticky" : "static"}
             top={isStickyScroll && isScrolled ? "0" : "auto"}
             zIndex={isStickyScroll && isScrolled ? 1000 : "auto"}
-            bg={isStickyScroll && isScrolled ? "var(--zencom-secondary-color)" : "transparent"}
+            bg={isStickyScroll && isScrolled ? "var(--zenboards-secondary-color)" : "transparent"}
             transition={isStickyScroll ? "all 0.3s cubic-bezier(0.4, 0, 0.2, 1)" : "none"}
         >
             <Flex direction="column">
-                <ZCLabel label={title} fontSize={titleSize} fontWeight={titleWeight} color={titleColor} />
-                <ZCLabel label={subtitle} fontSize={subtitleSize} fontWeight={subtitleWeight} color={subtitleColor} />
+                <ZBLabel label={title} fontSize={titleSize} fontWeight={titleWeight} color={titleColor} />
+                <ZBLabel label={subtitle} fontSize={subtitleSize} fontWeight={subtitleWeight} color={subtitleColor} />
             </Flex>
 
             {rightContent}
