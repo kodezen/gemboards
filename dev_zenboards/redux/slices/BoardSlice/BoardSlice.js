@@ -141,6 +141,7 @@ const boardSlice = createSlice({
     name: 'boards',
     initialState: {
         data: [],
+        isDrawerOpen: false,
     },
     reducers: {
         openBoardDrawer: (state, action) => {
