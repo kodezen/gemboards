@@ -76,7 +76,7 @@ const Checklist = ({ cardData, addMember }) => {
     };
 
     return (
-        <Box bg="white" p={4} width="100%">
+        <Box width="100%">
             <Flex align="center" mb={2}>
                 {isEditingHeading ? (
                     <Input

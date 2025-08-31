@@ -7,7 +7,7 @@
         font-size: 14px;
 
         &__control {
-            border: 1px solid #CBD1D7;
+            border: 1px solid var(--zenboards-border-color);
             background: #FFF;
             border-radius: 5px;
             box-shadow: none;
@@ -42,26 +42,26 @@
 
             &:hover,
             &:active {
-                background: var(--zenboards-primary-color) !important;
+                background: var(--zenboards-secondary-color) !important;
                 -webkit-tap-highlight-color: none !important;
             }
         }
 
         &__option--is-focused {
-            background: var(--zenboards-primary-color) !important;
+            background: var(--zenboards-secondary-color) !important;
             color: #fff !important;
             width: 100%;
             font-size: 14px;
         }
 
         &__option--is-selected {
-            background: var(--zenboards-primary-color) !important;
+            background: var(--zenboards-secondary-color) !important;
             color: #fff !important;
             font-size: 14px;
         }
 
         &__multi-value {
-            background: var(--zenboards-primary-color) !important;
+            background: var(--zenboards-secondary-color) !important;
         }
 
         &__multi-value__label {
@@ -75,6 +75,21 @@
         &__single-value {
             color: #141A24;
             font-size: 14px;
+        }
+    }
+
+    &--transparent {
+        .zenboards-select {
+            font-size: 14px;
+
+            &__control {
+                border: 1px solid transparent;
+
+                &:hover,
+                &:active {
+                    border: 1px solid transparent;
+                }
+            }
         }
     }
 }
