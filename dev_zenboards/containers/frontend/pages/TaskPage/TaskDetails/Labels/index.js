@@ -10,6 +10,7 @@ import { FiPlus } from "react-icons/fi";
 import LabelsFormInner from './LabelsFormInner';
 import LabelsSelector from './LabelsSelector';
 import { useSelector } from 'react-redux';
+import { useClickOutside } from '@ZHooks/index';
 
 const predefinedLabels = [
   { id: 1, bg_color: '#4bce97', text_color: '#1B2533', board_id: 12, title: 'Bug' },
@@ -38,7 +39,8 @@ const Labels = ({ cardData = {} }) => {
   const boards = useSelector((state) => state.boards);
   const currentBoard = boards.data.find((board) => board.board_id === cardData?.board_id);
 
-  const [selectedLabels, setSelectedLabels] = useState(currentBoard?.labels || []);
+  const [selectedLabels, setSelectedLabels] = useState(currentBoard?.labels ?? []);
+  const [selectedColor, setSelectedColor] = useState(null);
   const [isOpen, setIsOpen] = useState(false);
   const [isOpenForm, setIsOpenForm] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
@@ -56,16 +58,7 @@ const Labels = ({ cardData = {} }) => {
     label.title.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
-  // Close dropdown if clicked outside
-  useEffect(() => {
-    const handleClickOutside = (e) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
-        setIsOpen(false);
-      }
-    };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, []);
+  useClickOutside(dropdownRef, () => setIsOpen(false));
 
   return (
     <Flex flexDirection="column" justifyContent="center" position="relative" width="36%" gap="8px">
@@ -98,6 +91,7 @@ const Labels = ({ cardData = {} }) => {
       {isOpen && <LabelsSelector
         setIsOpen={setIsOpen}
         setIsOpenForm={setIsOpenForm}
+        setSelectedColor={setSelectedColor}
         searchTerm={searchTerm}
         filteredLabels={filteredLabels}
         selectedLabels={selectedLabels}
@@ -108,11 +102,13 @@ const Labels = ({ cardData = {} }) => {
 
       {isOpenForm && <LabelsFormInner
         isOpen={isOpenForm}
-        setIsOpen={setIsOpenForm}
+        setIsOpen={setIsOpen}
         setIsOpenForm={setIsOpenForm}
         dropdownRef={dropdownRef}
         cardData={cardData}
-        board_colors={currentBoard?.labels || []}
+        selectedColor={selectedColor}
+        setSelectedColor={setSelectedColor}
+        board_colors={currentBoard?.labels ?? predefinedLabels ?? []} // update this after getting backend data
       />}
 
     </Flex>

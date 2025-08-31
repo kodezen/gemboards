@@ -2,6 +2,9 @@ import React, { useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { Box, Button, Flex, Input, Text } from '@chakra-ui/react';
 import { useFormikContext } from 'formik';
+import { FaArrowLeft } from "react-icons/fa6";
+import { useClickOutside } from '@ZHooks/index';
+import { FiPlus } from 'react-icons/fi';
 
 const LabelsFormInner = ({
     isOpen,
@@ -10,17 +13,28 @@ const LabelsFormInner = ({
     dropdownRef,
     cardData = {},
     board_colors = [],
+    selectedColor,
+    setSelectedColor
 }) => {
+    useClickOutside(dropdownRef, () => {
+        setIsOpen(false);
+        setIsOpenForm(false);
+    }); //custom_hook;
     const { setFieldValue, handleSubmit } = useFormikContext();
-    const [selectedColor, setSelectedColor] = useState(board_colors[0]);
 
     return (
         <Flex width="100%" top="38%" position="absolute" zIndex="9999" alignItems="center" flexDirection='column' gap="8px" padding="12px" bg="#FFF" borderRadius="md" boxShadow="md" ref={dropdownRef}>
-            <Text color="#161A1D" fontSize="14px" fontWeight="500">
-                {__('Add New Label', 'zenboards')}
-            </Text>
+            <Flex alignItems="center" gap="1rem">
+                <FaArrowLeft cursor="pointer" onClick={() => {
+                    setIsOpenForm(false);
+                    setIsOpen(true);
+                }} />
+                <Text color="#161A1D" fontSize="14px" fontWeight="500">
+                    {__('Add New Label', 'zenboards')}
+                </Text>
+            </Flex>
 
-            <Box flex="1" h="32px" borderRadius="md" bg={selectedColor.bg_color} />
+            {selectedColor !== null && <Box flex="1" h="32px" borderRadius="md" bg={selectedColor.bg_color} />}
 
             <Input placeholder={__('Search Labels', 'zenboards')} size="sm" onChange={(e) => {
                 const value = e.target.value;
@@ -32,13 +46,30 @@ const LabelsFormInner = ({
             }} />
 
             <Flex flexWrap='wrap' gap="8px" width="100%">
-                {colors.map(color => (
-                    <Box padding="12px" borderRadius="full" bg={color.bg_color} color={color.text_color} key={color.id} />
-                ))}
-                <Box padding="12px" borderRadius="full" bg={selectedColor.bg_color} color={selectedColor.text_color} opacity={0.7}/>
+                {board_colors.map(color => {
+                    const currentColor = color.id === selectedColor?.id ? color : false;
+                    return (
+                        <>
+                            {currentColor ? (
+                                <Box cursor="pointer" padding="12px" borderRadius="full" borderWidth="2px" borderColor="var(--zenboards-primary-color)" bg={currentColor.bg_color} color={currentColor.text_color} key={color.id} />
+                            ) : (
+                                <Box cursor="pointer" padding="14px" borderRadius="full" bg={color.bg_color} color={color.text_color} key={color.id} onClick={() => setSelectedColor(color)} />
+                            )}
+                        </>
+                    )
+                })}
+                <Button 
+                    onClick={() => setSelectedColor(null)}
+                    variant="outline"
+                    size="xs"
+                    borderRadius="full"
+                    p={0}
+                >
+                    <FiPlus />
+                </Button>
             </Flex>
 
-            <Box borderBottomWidth="1px" borderColor="#E2E8F0"/>
+            <Box borderBottomWidth="1px" borderColor="#E2E8F0" />
 
             <Button variant="outline" size="xs" onClick={() => {
                 handleSubmit();
