@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { Box, Button, Flex, Input, Text } from '@chakra-ui/react';
-import { useFormikContext } from 'formik';
+import { Field, useFormikContext } from 'formik';
 import { FaArrowLeft } from "react-icons/fa6";
 import { useClickOutside } from '@ZHooks/index';
 import { FiPlus } from 'react-icons/fi';
@@ -58,7 +58,8 @@ const LabelsFormInner = ({
                         </>
                     )
                 })}
-                <Button 
+                <Button
+                    as="label"
                     onClick={() => setSelectedColor(null)}
                     variant="outline"
                     size="xs"
@@ -66,6 +67,17 @@ const LabelsFormInner = ({
                     p={0}
                 >
                     <FiPlus />
+                    <Field
+                        as={Input}
+                        name="label.color"
+                        type="color"
+                        aria-hidden="true"  
+                        hidden
+                        tabIndex="-1"
+                        onInput={(e) => {
+                            setFieldValue('label.color', e.target.value);
+                        }}
+                    />
                 </Button>
             </Flex>
 

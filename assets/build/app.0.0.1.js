@@ -6455,13 +6455,24 @@ const LabelsFormInner = ({
             onClick: () => setSelectedColor(color)
           }, color.id)
         });
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Button, {
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Button, {
+        as: "label",
         onClick: () => setSelectedColor(null),
         variant: "outline",
         size: "xs",
         borderRadius: "full",
         p: 0,
-        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(react_icons_fi__WEBPACK_IMPORTED_MODULE_11__.FiPlus, {})
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(react_icons_fi__WEBPACK_IMPORTED_MODULE_11__.FiPlus, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(formik__WEBPACK_IMPORTED_MODULE_4__.Field, {
+          as: _chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Input,
+          name: "label.color",
+          type: "color",
+          "aria-hidden": "true",
+          hidden: true,
+          tabIndex: "-1",
+          onInput: e => {
+            setFieldValue('label.color', e.target.value);
+          }
+        })]
       })]
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Box, {
       borderBottomWidth: "1px",
