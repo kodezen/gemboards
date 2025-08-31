@@ -9108,7 +9108,8 @@ __webpack_require__.r(__webpack_exports__);
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   useClickOutside: () => (/* binding */ useClickOutside)
+/* harmony export */   useClickOutside: () => (/* binding */ useClickOutside),
+/* harmony export */   useDebounce: () => (/* binding */ useDebounce)
 /* harmony export */ });
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
@@ -9124,6 +9125,27 @@ const useClickOutside = (ref, handler) => {
       document.removeEventListener("mousedown", listener);
     };
   }, []);
+};
+
+/**
+ * Custom debounce hook
+ * @param {Function} func - The function to debounce
+ * @param {number} delay - Delay in milliseconds
+ * @returns {Function} - Debounced function
+ */
+const useDebounce = (callback, delay) => {
+  const [args, setArgs] = useState(null);
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    if (args === null) return;
+    const handler = setTimeout(() => {
+      callback(...args);
+    }, delay);
+    return () => clearTimeout(handler);
+  }, [args, callback, delay]);
+  const debouncedCallback = (0,react__WEBPACK_IMPORTED_MODULE_0__.useCallback)((...newArgs) => {
+    setArgs(newArgs);
+  }, []);
+  return debouncedCallback;
 };
 
 /***/ }),
