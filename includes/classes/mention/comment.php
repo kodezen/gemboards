@@ -19,6 +19,7 @@ class Comment extends  Base\Mention {
 				$ins = new static( $content, $comment->comment_ID );
 		
 				$response->data['content']['rendered'] =  get_comment_meta( $ins->id, $ins->type . '_rendered', true );
+				$response->data['content']['raw'] =  $content;
 
 				if ( 
 					! empty( $comment->comment_content ) && 
