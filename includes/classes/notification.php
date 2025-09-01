@@ -79,6 +79,25 @@ class Notification {
 		return $this;
 	}
 
+	public function to_users_by_username( array $usernames ) : self {
+		if ( empty( $usernames ) ) {
+			throw new Exception( esc_html__( 'To user id[s] is empty', 'zenboard' ) );
+		} 
+		$this->to_users = array_column( 
+			( new DB( 'users' ) )
+				->select( [ 'ID' ] )
+				->whereIn( 'user_login',  $usernames )
+				->get()
+				->toArray(), 
+			'ID' 
+		);
+		
+		if ( empty( $this->to_users ) ) {
+			throw new Exception( esc_html__( 'Invalid to user id[s]', 'zenboard' ) );
+		} 
+		return $this;
+	}
+
 	public function send() : bool {
 		$data = [
 			'from_user_id' => $this->from_user,
