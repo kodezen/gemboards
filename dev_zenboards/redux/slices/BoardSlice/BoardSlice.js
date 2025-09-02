@@ -8,6 +8,7 @@ import { addMemberToBoard, getMemberListOfBoard, removeMemberFromBoard } from ".
 import { addMemberToCard, removeMemberFromCard } from "./cardMember/cardMember";
 import { addTaskComment } from "./comments/comments";
 import { addCheckListInCard, deleteCheckListInCard, toggleCheckListItem } from "./checkList/checkList";
+import { deleteLabels } from "./TaskDetailsActions/TaskDetailsActions";
 
 export const getAllWpUsers = createAsyncThunk('zenBoards/getAllWpUsers', async (_, thunkAPI) => {
     try {
@@ -490,6 +491,30 @@ const boardSlice = createSlice({
 
                 const board = state.data.find(b => parseInt(b.board_id) === parseInt(board_id));
                 if (!board) return;
+
+                const column = board.columns.find(c => parseInt(c.id) === parseInt(column_id));
+                if (!column) return;
+
+                const card = column.cards.find(c => parseInt(c.task_id) === parseInt(task_id));
+                if (!card) return;
+
+                const checklistItem = card.checklist.find(item => parseInt(item.id) === parseInt(checklist_id));
+                if (checklistItem) {
+                    checklistItem.is_checked = is_checked;
+                }
+
+            })
+            /**
+             * labels
+             * Delete label from board
+             */
+            .addCase(deleteLabels.fulfilled, (state, action) => {
+                const { res, board_id, label_id } = action.payload;
+
+                const board = state.data.find(b => parseInt(b.board_id) === parseInt(board_id));
+                if (!board) return;
+
+                board.labels = board.labels.filter(label => Number(label.id) !== Number(label_id));
 
                 const column = board.columns.find(c => parseInt(c.id) === parseInt(column_id));
                 if (!column) return;

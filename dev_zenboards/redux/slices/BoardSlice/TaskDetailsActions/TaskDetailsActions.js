@@ -28,10 +28,10 @@ export const setTaskPriority = createAsyncThunk('zenBoards/setTaskPriority', (pr
     }
 })
 
-export const setLabels = createAsyncThunk('zenBoards/setLabels', (labelsData, thunkAPI) => {
-    const {name, meta} = labelsData;
+export const updateTaskLabels = createAsyncThunk('zenBoards/updateTaskLabels', (labelsData, thunkAPI) => {
+    const {payloadData, column_id, task_id, board_id} = labelsData;
     try {
-        return API.post(namespace + 'zenboards_label', {name, meta})
+        return API.post(namespace + `zenboards_task/${task_id}`, payloadData)
             .then((res) => {
                 thunkAPI.dispatch(
                     showNotification({
@@ -40,7 +40,7 @@ export const setLabels = createAsyncThunk('zenBoards/setLabels', (labelsData, th
                         type: 'success',
                     })
                 );
-                return {res, board_id: labelsData.board_id, column_id: labelsData.column_id, task_id: labelsData.task_id};
+                return {res, board_id, column_id, task_id};
             })
     } catch (error) {
         thunkAPI.dispatch(
@@ -54,10 +54,36 @@ export const setLabels = createAsyncThunk('zenBoards/setLabels', (labelsData, th
     }
 });
 
-export const deleteLabels = createAsyncThunk('zenBoards/deleteLabels', (labelsData, thunkAPI) => {
-    const {term_id} = labelsData;
+export const createLabels = createAsyncThunk('zenBoards/createLabels', (labelsData, thunkAPI) => {
+    const {payloadData, column_id, task_id, board_id} = labelsData;
     try {
-        return API.post(namespace + `zenboards_label/${term_id}`)
+        return API.post(namespace + `zenboards_label`, payloadData)
+            .then((res) => {
+                thunkAPI.dispatch(
+                    showNotification({
+                        message: __('Label created successfully', 'zenboards'),
+                        isShow: true,
+                        type: 'success',
+                    })
+                );
+                return {res, board_id, column_id, task_id};
+            })
+    } catch (error) {
+        thunkAPI.dispatch(
+            showNotification({
+                message: error,
+                isShow: true,
+                type: 'error',
+            })
+        );
+        return thunkAPI.rejectWithValue(error.message);
+    }
+});
+
+export const deleteLabel = createAsyncThunk('zenBoards/deleteLabel', (labelsData, thunkAPI) => {
+    const {label_id, board_id} = labelsData;
+    try {
+        return API.delete(namespace + `zenboards_label/${label_id}`, {force : true})
             .then((res) => {
                 thunkAPI.dispatch(
                     showNotification({
@@ -66,7 +92,7 @@ export const deleteLabels = createAsyncThunk('zenBoards/deleteLabels', (labelsDa
                         type: 'success',
                     })
                 );
-                return {res, board_id: labelsData.board_id, column_id: labelsData.column_id, task_id: labelsData.task_id};
+                return {res, board_id, label_id};
             })
     } catch (error) {
         thunkAPI.dispatch(

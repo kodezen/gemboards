@@ -10,7 +10,7 @@ import LabelsFormInner from './LabelsFormInner';
 import LabelsSelector from './LabelsSelector';
 import { useDispatch, useSelector } from 'react-redux';
 import { useClickOutside } from '@ZHooks/index';
-import { deleteLabels, setLabels } from '@ZRedux/slices/BoardSlice/TaskDetailsActions/TaskDetailsActions';
+import { updateTaskLabels } from '@ZRedux/slices/BoardSlice/TaskDetailsActions/TaskDetailsActions';
 
 const Labels = ({ cardData = {} }) => {
   const boards = useSelector((state) => state.boards);
@@ -37,42 +37,22 @@ const Labels = ({ cardData = {} }) => {
         if (labelToAdd) {
           newSelectedLabels = [...prev, labelToAdd];
         } else {
-          newSelectedLabels = prev; // No change if label not found
+          newSelectedLabels = prev;
         }
-      };
-
-      const addedLabels = newSelectedLabels.filter(
-        newLabel => !prev.some(prevLabel => prevLabel.id === newLabel.id)
-      );
-
-      const removedLabels = prev.filter(
-        prevLabel => !newSelectedLabels.some(newLabel => newLabel.id === prevLabel.id)
-      );
-
-      if (removedLabels.length > 0) {
-        removedLabels.forEach(element => {
-          dispatch(deleteLabels({
-            term_id: element.id,
-            board_id: cardData.board_id,
-            column_id: cardData.column_id,
-            task_id: cardData.task_id
-          }));
-        });
       }
 
-      if (addedLabels.length > 0) {
-        addedLabels.forEach(element => {
-          dispatch(setLabels({
-            task_id: cardData.task_id,
-            name: currentBoard?.labels?.find((l) => l.id === element.id)?.name,
-            meta : {
-              bg_color: currentBoard?.labels?.find((l) => l.id === element.id)?.bg_color,
-              text_color: currentBoard?.labels?.find((l) => l.id === element.id)?.text_color,
-            },
-            column_id: cardData.column_id,
-            board_id: cardData.board_id,
-          }));
-        });
+      if (newSelectedLabels.length > 0) {
+        dispatch(updateTaskLabels({
+          task_id: cardData.task_id,
+          payloadData: {
+            id: cardData.task_id,
+            zenboards_label: newSelectedLabels.map(label => label.id),
+            content: cardData.description || '',
+            title: cardData.title || '',
+          },
+          column_id: cardData.column_id,
+          board_id: cardData.board_id,
+        }));
       }
 
       return newSelectedLabels;

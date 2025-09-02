@@ -6773,44 +6773,23 @@ const Labels = ({
         if (labelToAdd) {
           newSelectedLabels = [...prev, labelToAdd];
         } else {
-          newSelectedLabels = prev; // No change if label not found
+          newSelectedLabels = prev;
         }
       }
-      ;
-      const addedLabels = newSelectedLabels.filter(newLabel => !prev.some(prevLabel => prevLabel.id === newLabel.id));
-      const removedLabels = prev.filter(prevLabel => !newSelectedLabels.some(newLabel => newLabel.id === prevLabel.id));
-      if (removedLabels.length > 0) {
-        removedLabels.forEach(element => {
-          dispatch((0,_ZRedux_slices_BoardSlice_TaskDetailsActions_TaskDetailsActions__WEBPACK_IMPORTED_MODULE_5__.deleteLabels)({
-            term_id: element.id,
-            board_id: cardData.board_id,
-            column_id: cardData.column_id,
-            task_id: cardData.task_id
-          }));
-        });
-      }
-      if (addedLabels.length > 0) {
-        addedLabels.forEach(element => {
-          dispatch((0,_ZRedux_slices_BoardSlice_TaskDetailsActions_TaskDetailsActions__WEBPACK_IMPORTED_MODULE_5__.setLabels)({
-            task_id: cardData.task_id,
-            name: currentBoard?.labels?.find(l => l.id === element.id)?.name,
-            meta: {
-              bg_color: currentBoard?.labels?.find(l => l.id === element.id)?.bg_color,
-              text_color: currentBoard?.labels?.find(l => l.id === element.id)?.text_color
-            },
-            column_id: cardData.column_id,
-            board_id: cardData.board_id
-          }));
-        });
+      if (newSelectedLabels.length > 0) {
+        dispatch((0,_ZRedux_slices_BoardSlice_TaskDetailsActions_TaskDetailsActions__WEBPACK_IMPORTED_MODULE_5__.updateTaskLabels)({
+          task_id: cardData.task_id,
+          payloadData: {
+            id: cardData.task_id,
+            zenboards_label: newSelectedLabels.map(label => label.id),
+            content: cardData.description || '',
+            title: cardData.title || ''
+          },
+          column_id: cardData.column_id,
+          board_id: cardData.board_id
+        }));
       }
       return newSelectedLabels;
-      //   meta : {
-      //     bg_color: currentBoard?.labels?.find((l) => l.id === labelId)?.bg_color,
-      //     text_color: currentBoard?.labels?.find((l) => l.id === labelId)?.text_color,
-      //   },
-      //   column_id: cardData.column_id,
-      //   board_id: cardData.board_id,
-      // }));
     });
   };
   const handleCreateLabel = newLabel => {
@@ -9227,7 +9206,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   openBoardDrawer: () => (/* binding */ openBoardDrawer),
 /* harmony export */   updateBoard: () => (/* binding */ updateBoard)
 /* harmony export */ });
-/* harmony import */ var _reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @reduxjs/toolkit */ "./node_modules/@reduxjs/toolkit/dist/redux-toolkit.modern.mjs");
+/* harmony import */ var _reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @reduxjs/toolkit */ "./node_modules/@reduxjs/toolkit/dist/redux-toolkit.modern.mjs");
 /* harmony import */ var _ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @ZUtils/helper */ "./dev_zenboards/utils/helper.js");
 /* harmony import */ var _notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../notificationSlice/notificationSlice */ "./dev_zenboards/redux/slices/notificationSlice/notificationSlice.js");
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
@@ -9238,6 +9217,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _cardMember_cardMember__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./cardMember/cardMember */ "./dev_zenboards/redux/slices/BoardSlice/cardMember/cardMember.js");
 /* harmony import */ var _comments_comments__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./comments/comments */ "./dev_zenboards/redux/slices/BoardSlice/comments/comments.js");
 /* harmony import */ var _checkList_checkList__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./checkList/checkList */ "./dev_zenboards/redux/slices/BoardSlice/checkList/checkList.js");
+/* harmony import */ var _TaskDetailsActions_TaskDetailsActions__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./TaskDetailsActions/TaskDetailsActions */ "./dev_zenboards/redux/slices/BoardSlice/TaskDetailsActions/TaskDetailsActions.js");
 
 
 
@@ -9248,7 +9228,8 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-const getAllWpUsers = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_9__.createAsyncThunk)('zenBoards/getAllWpUsers', async (_, thunkAPI) => {
+
+const getAllWpUsers = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_10__.createAsyncThunk)('zenBoards/getAllWpUsers', async (_, thunkAPI) => {
   try {
     const response = await _ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.API.get(`${_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.rest_url}wp/v2/users`);
     return response.data;
@@ -9261,7 +9242,7 @@ const getAllWpUsers = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_9__.createAsy
     return thunkAPI.rejectWithValue(error.message);
   }
 });
-const getAllBoards = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_9__.createAsyncThunk)('zenBoards/getAllBoards', async (_, thunkAPI) => {
+const getAllBoards = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_10__.createAsyncThunk)('zenBoards/getAllBoards', async (_, thunkAPI) => {
   try {
     const response = await _ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.API.get(`${_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.namespace}boards`);
     return response.data;
@@ -9274,7 +9255,7 @@ const getAllBoards = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_9__.createAsyn
     return thunkAPI.rejectWithValue(error.message);
   }
 });
-const getBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_9__.createAsyncThunk)('zenBoards/getBoard', async (boardId, thunkAPI) => {
+const getBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_10__.createAsyncThunk)('zenBoards/getBoard', async (boardId, thunkAPI) => {
   try {
     const response = await _ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.API.get(`${_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.namespace}boards/${boardId}`);
     return response.data;
@@ -9287,7 +9268,7 @@ const getBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_9__.createAsyncThu
     return thunkAPI.rejectWithValue(error.message);
   }
 });
-const deleteBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_9__.createAsyncThunk)('zenBoards/deleteBoard', (id, thunkAPI) => {
+const deleteBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_10__.createAsyncThunk)('zenBoards/deleteBoard', (id, thunkAPI) => {
   try {
     return (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.makeRequest)('delete_board', {
       id
@@ -9308,7 +9289,7 @@ const deleteBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_9__.createAsync
     return thunkAPI.rejectWithValue(error.message);
   }
 });
-const createBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_9__.createAsyncThunk)('zenBoards/createBoard', (boardData, thunkAPI) => {
+const createBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_10__.createAsyncThunk)('zenBoards/createBoard', (boardData, thunkAPI) => {
   try {
     return (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.makeRequest)('create_board', boardData).then(res => {
       if (res?.success) {
@@ -9335,7 +9316,7 @@ const createBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_9__.createAsync
     return thunkAPI.rejectWithValue(error.message);
   }
 });
-const updateBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_9__.createAsyncThunk)('zenBoards/updateBoard', (boardData, thunkAPI) => {
+const updateBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_10__.createAsyncThunk)('zenBoards/updateBoard', (boardData, thunkAPI) => {
   try {
     return (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.makeRequest)('create_board', boardData).then(res => {
       if (res?.success) {
@@ -9356,7 +9337,7 @@ const updateBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_9__.createAsync
     return thunkAPI.rejectWithValue(error.message);
   }
 });
-const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_9__.createSlice)({
+const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_10__.createSlice)({
   name: 'boards',
   initialState: {
     data: [],
@@ -9724,6 +9705,27 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_9__.createSlice)
       if (checklistItem) {
         checklistItem.is_checked = is_checked;
       }
+    })
+    /**
+     * labels
+     * Delete label from board
+     */.addCase(_TaskDetailsActions_TaskDetailsActions__WEBPACK_IMPORTED_MODULE_9__.deleteLabels.fulfilled, (state, action) => {
+      const {
+        res,
+        board_id,
+        label_id
+      } = action.payload;
+      const board = state.data.find(b => parseInt(b.board_id) === parseInt(board_id));
+      if (!board) return;
+      board.labels = board.labels.filter(label => Number(label.id) !== Number(label_id));
+      const column = board.columns.find(c => parseInt(c.id) === parseInt(column_id));
+      if (!column) return;
+      const card = column.cards.find(c => parseInt(c.task_id) === parseInt(task_id));
+      if (!card) return;
+      const checklistItem = card.checklist.find(item => parseInt(item.id) === parseInt(checklist_id));
+      if (checklistItem) {
+        checklistItem.is_checked = is_checked;
+      }
     });
   }
 });
@@ -9743,9 +9745,10 @@ const {
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   deleteLabels: () => (/* binding */ deleteLabels),
-/* harmony export */   setLabels: () => (/* binding */ setLabels),
-/* harmony export */   setTaskPriority: () => (/* binding */ setTaskPriority)
+/* harmony export */   createLabels: () => (/* binding */ createLabels),
+/* harmony export */   deleteLabel: () => (/* binding */ deleteLabel),
+/* harmony export */   setTaskPriority: () => (/* binding */ setTaskPriority),
+/* harmony export */   updateTaskLabels: () => (/* binding */ updateTaskLabels)
 /* harmony export */ });
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__);
@@ -9783,16 +9786,15 @@ const setTaskPriority = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createA
     return thunkAPI.rejectWithValue(error.message);
   }
 });
-const setLabels = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('zenBoards/setLabels', (labelsData, thunkAPI) => {
+const updateTaskLabels = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('zenBoards/updateTaskLabels', (labelsData, thunkAPI) => {
   const {
-    name,
-    meta
+    payloadData,
+    column_id,
+    task_id,
+    board_id
   } = labelsData;
   try {
-    return _ZUtils_helper__WEBPACK_IMPORTED_MODULE_1__.API.post(_ZUtils_helper__WEBPACK_IMPORTED_MODULE_1__.namespace + 'zenboards_label', {
-      name,
-      meta
-    }).then(res => {
+    return _ZUtils_helper__WEBPACK_IMPORTED_MODULE_1__.API.post(_ZUtils_helper__WEBPACK_IMPORTED_MODULE_1__.namespace + `zenboards_task/${task_id}`, payloadData).then(res => {
       thunkAPI.dispatch((0,_ZRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_2__.showNotification)({
         message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Labels updated successfully', 'zenboards'),
         isShow: true,
@@ -9800,9 +9802,9 @@ const setLabels = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncTh
       }));
       return {
         res,
-        board_id: labelsData.board_id,
-        column_id: labelsData.column_id,
-        task_id: labelsData.task_id
+        board_id,
+        column_id,
+        task_id
       };
     });
   } catch (error) {
@@ -9814,12 +9816,45 @@ const setLabels = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncTh
     return thunkAPI.rejectWithValue(error.message);
   }
 });
-const deleteLabels = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('zenBoards/deleteLabels', (labelsData, thunkAPI) => {
+const createLabels = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('zenBoards/createLabels', (labelsData, thunkAPI) => {
   const {
-    term_id
+    payloadData,
+    column_id,
+    task_id,
+    board_id
   } = labelsData;
   try {
-    return _ZUtils_helper__WEBPACK_IMPORTED_MODULE_1__.API.post(_ZUtils_helper__WEBPACK_IMPORTED_MODULE_1__.namespace + `zenboards_label/${term_id}`).then(res => {
+    return _ZUtils_helper__WEBPACK_IMPORTED_MODULE_1__.API.post(_ZUtils_helper__WEBPACK_IMPORTED_MODULE_1__.namespace + `zenboards_label`, payloadData).then(res => {
+      thunkAPI.dispatch((0,_ZRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_2__.showNotification)({
+        message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Label created successfully', 'zenboards'),
+        isShow: true,
+        type: 'success'
+      }));
+      return {
+        res,
+        board_id,
+        column_id,
+        task_id
+      };
+    });
+  } catch (error) {
+    thunkAPI.dispatch((0,_ZRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_2__.showNotification)({
+      message: error,
+      isShow: true,
+      type: 'error'
+    }));
+    return thunkAPI.rejectWithValue(error.message);
+  }
+});
+const deleteLabel = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('zenBoards/deleteLabel', (labelsData, thunkAPI) => {
+  const {
+    label_id,
+    board_id
+  } = labelsData;
+  try {
+    return _ZUtils_helper__WEBPACK_IMPORTED_MODULE_1__.API.delete(_ZUtils_helper__WEBPACK_IMPORTED_MODULE_1__.namespace + `zenboards_label/${label_id}`, {
+      force: true
+    }).then(res => {
       thunkAPI.dispatch((0,_ZRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_2__.showNotification)({
         message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Label removed successfully', 'zenboards'),
         isShow: true,
@@ -9827,9 +9862,8 @@ const deleteLabels = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyn
       }));
       return {
         res,
-        board_id: labelsData.board_id,
-        column_id: labelsData.column_id,
-        task_id: labelsData.task_id
+        board_id,
+        label_id
       };
     });
   } catch (error) {
