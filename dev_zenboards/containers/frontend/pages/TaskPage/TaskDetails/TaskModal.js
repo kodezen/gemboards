@@ -31,6 +31,7 @@ import { loadingIcon } from "../../../../../../assets/icons";
 import './styles.scss';
 import { CiFlag1 } from 'react-icons/ci';
 import { IoIosArrowDown, IoMdAddCircle } from 'react-icons/io';
+import { useNavigate } from 'react-router-dom';
 
 const priorityOptions = [
     { value: 'high', label: <Text as="span" color="#C9372C" display="flex" alignItems="center" gap="6px" fontSize="14px"><CiFlag1 /> {__('High', 'zenboards')}</Text> },

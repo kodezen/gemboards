@@ -1,10 +1,12 @@
 import React, { useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { Box, Button, Flex, Input, Text } from '@chakra-ui/react';
-import { Field, useFormikContext } from 'formik';
+import { Box, Button, Flex, Input, Separator, Text } from '@chakra-ui/react';
+import { Field, FieldArray, useFormikContext } from 'formik';
 import { FaArrowLeft } from "react-icons/fa6";
 import { useClickOutside } from '@ZHooks/index';
 import { FiPlus } from 'react-icons/fi';
+import { RiArrowLeftSLine } from 'react-icons/ri';
+import { IoMdClose } from 'react-icons/io';
 
 const LabelsFormInner = ({
     setIsOpen,
@@ -21,7 +23,6 @@ const LabelsFormInner = ({
         setIsOpenForm(false);
     }); //custom_hook;
     const { setFieldValue, handleSubmit } = useFormikContext();
-    const [selectedColor, setSelectedColor] = useState(availableColors[0]);
     const [labelTitle, setLabelTitle] = useState('');
 
     const handleSave = () => {
@@ -156,6 +157,21 @@ const LabelsFormInner = ({
                             }}
                         />
                     ))}
+                    <Button variant="outline" as="label"
+                        onClick={() => setSelectedColor(null)} size="xs" p={0} borderRadius="full">
+                        <FiPlus />
+                        <Field
+                        as={Input}
+                        name="label.color"
+                        type="color"
+                        aria-hidden="true"  
+                        hidden
+                        tabIndex="-1"
+                        onInput={(e) => {
+                            setFieldValue('label.color', e.target.value);
+                        }}
+                    />
+                    </Button>
                 </Flex>
             </Box>
 
