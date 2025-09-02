@@ -7696,9 +7696,11 @@ const TaskModal = ({
               placeholder: "Add more detailed description...",
               name: "task_description",
               defaultValue: cardData.description,
-              onChange: e => {
+              onBlur: e => {
                 setFieldValue(`columns[${columnIndex}].cards[${cardIndex}].description`, e.target.value);
                 setFieldValue('task_id', cardData.task_id);
+                handleSubmit();
+                setIsEditingDesc(false);
               }
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_19__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_38__.Wrap, {
               spacing: "10px",
