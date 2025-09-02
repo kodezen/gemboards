@@ -116,7 +116,7 @@ class Card extends AbstractAjaxHandler
         ]);
 
         $card = new DB(Helper::BOARD_CARD_TABLE_NAME);
-
+wp_send_json($task_id);
         try {
             $card_data = $card->updateOrCreate(
                 ['id' => $id],

@@ -17,4 +17,5 @@ add_action( 'zenboard/task_comment/mentioned', 'zenboard_task_comment_mention_no
 
 add_action( 'zenboard/card/user_assigned', 'zenboard_add_card_users_activity', 10, 2  );
 add_action( 'zenboard/card/user_removed', 'zenboard_remove_card_users_activity', 10, 2  );
-add_action( 'zenboard/card/created', 'zenboard_card_created', 10, 1  );
+add_action( 'zenboard/board/member/assigned', 'zenboard_board_member_assigned', 10, 2  ); 
+add_action( 'zenboard/board/member/removed', 'zenboard_board_member_removed', 10, 2  ); 
