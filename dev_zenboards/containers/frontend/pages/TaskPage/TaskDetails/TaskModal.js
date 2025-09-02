@@ -18,7 +18,7 @@ import CheckListPopover from './Checklist/CheckListPopover';
 import ZBDrawer from '@ZComponents/Chakra/ZBDrawer';
 import { useFormikContext } from 'formik';
 //icons
-import {  LuUserRound, LuPencilLine } from "react-icons/lu";
+import { LuUserRound, LuPencilLine } from "react-icons/lu";
 import { FaRegCalendarAlt } from "react-icons/fa";
 import { FiUploadCloud } from "react-icons/fi";
 import { GoTag } from "react-icons/go";
@@ -387,11 +387,6 @@ const TaskModal = ({
                             );
                         })
                     )}
-                    <AttachmentsModal
-                        isOpen={openAttachmentModal}
-                        onClose={() => setOpenAttachmentModal(false)}
-                        onFileUpload={uploadFile}
-                    />
                 </Box>
 
                 <Button onClick={() => { setOpenAttachmentModal(true) }} display="flex" gap={1} alignItems="center" borderWidth="1px" borderColor="var(--zenboards-border-color)" bg="transparent" color="var(--zenboards-font-color)" width="100%" marginTop="12px">
@@ -444,6 +439,14 @@ const TaskModal = ({
                     onClose={() => setOpenChecklistPopover(false)}
                     cardData={cardData}
                 />
+
+                {/* Attachments Modal */}
+                <AttachmentsModal
+                    isOpen={openAttachmentModal}
+                    onClose={() => setOpenAttachmentModal(false)}
+                    onFileUpload={uploadFile}
+                />
+                {console.log('cardData?.attachments', openAttachmentModal)}
             </ZBDrawer>
         </>
     );

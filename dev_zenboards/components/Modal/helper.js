@@ -1,16 +1,12 @@
-import classNames from 'classnames';
-
 export function suffixClassNames(suffix, expandableSize) {
-	return classNames(
-		'zb-react-modal',
-		suffix && `zb-react-modal--${suffix}`,
-		expandableSize && `zb-react-modal--${expandableSize}`
-	);
+	let classes = 'zb-modal';
+	if (suffix) classes += ` zb-modal--${suffix}`;
+	if (expandableSize) classes += ` zb-modal--${expandableSize}`;
+	return classes;
 }
 
 export function contentClassNames(expandableSize) {
-	return classNames(
-		'zb-react-modal__content',
-		expandableSize && `zb-react-modal--content-${expandableSize}`
-	);
+	let classes = 'zb-modal__content';
+	if (expandableSize) classes += ` zb-modal--content-${expandableSize}`;
+	return classes;
 }
