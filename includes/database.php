@@ -72,6 +72,7 @@ class Database
             'label' => 'Priority',
             'public' => true,
             'hierarchical' => false,
+            'rest_namespace' => ZENBOARDS_PLUGIN_SLUG . '/v1',
             'show_in_rest' => true
         ]);
 
@@ -79,6 +80,7 @@ class Database
             'label' => 'Labels',
             'public' => true,
             'hierarchical' => false,
+            'rest_namespace' => ZENBOARDS_PLUGIN_SLUG . '/v1',
             'show_in_rest' => true
         ]);
     }
@@ -100,14 +102,6 @@ class Database
             'description'  => 'Text color',
             'single'       => true,
             'sanitize_callback' => 'sanitize_hex_color',
-            'show_in_rest' => true,
-        ]);
-
-        register_term_meta($taxonomy, 'board_id', [
-            'type'         => 'integer',
-            'description'  => 'Associated board ID',
-            'single'       => true,
-            'sanitize_callback' => 'absint',
             'show_in_rest' => true,
         ]);
     }
