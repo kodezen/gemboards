@@ -7,98 +7,170 @@ import { useClickOutside } from '@ZHooks/index';
 import { FiPlus } from 'react-icons/fi';
 
 const LabelsFormInner = ({
-    isOpen,
     setIsOpen,
     setIsOpenForm,
     dropdownRef,
     cardData = {},
     board_colors = [],
     selectedColor,
-    setSelectedColor
+    setSelectedColor,
+    onCreateLabel,
 }) => {
     useClickOutside(dropdownRef, () => {
         setIsOpen(false);
         setIsOpenForm(false);
     }); //custom_hook;
     const { setFieldValue, handleSubmit } = useFormikContext();
+    const [selectedColor, setSelectedColor] = useState(availableColors[0]);
+    const [labelTitle, setLabelTitle] = useState('');
+
+    const handleSave = () => {
+        if (!labelTitle.trim()) {
+            alert(__('Please enter a label title', 'zenboards'));
+            return;
+        }
+
+        const newLabel = {
+            id: Date.now(),
+            title: labelTitle.trim(),
+            bg_color: selectedColor.bg_color,
+            text_color: selectedColor.text_color,
+            board_id: cardData?.board_id || 12,
+        };
+
+        setFieldValue('label.title', newLabel.title);
+        setFieldValue('label.id', newLabel.id);
+        setFieldValue('label.bg_color', newLabel.bg_color);
+        setFieldValue('label.text_color', newLabel.text_color);
+        setFieldValue('task_id', cardData?.task_id);
+        setFieldValue('column_id', cardData?.column_id);
+        setFieldValue('board_id', cardData?.board_id);
+
+        if (onCreateLabel) {
+            onCreateLabel(newLabel);
+        }
+
+        handleSubmit();
+
+        setLabelTitle('');
+        setSelectedColor(availableColors[0]);
+        setIsOpenForm(false);
+        setIsOpen(true);
+    };
 
     return (
-        <Flex width="100%" top="38%" position="absolute" zIndex="9999" alignItems="center" flexDirection='column' gap="8px" padding="12px" bg="#FFF" borderRadius="md" boxShadow="md" ref={dropdownRef}>
-            <Flex alignItems="center" gap="1rem">
-                <FaArrowLeft cursor="pointer" onClick={() => {
-                    setIsOpenForm(false);
-                    setIsOpen(true);
-                }} />
-                <Text color="#161A1D" fontSize="14px" fontWeight="500">
-                    {__('Add New Label', 'zenboards')}
-                </Text>
-            </Flex>
-
-            {selectedColor !== null && <Box flex="1" h="32px" borderRadius="md" bg={selectedColor.bg_color} />}
-
-            <Input placeholder={__('Search Labels', 'zenboards')} size="sm" onChange={(e) => {
-                const value = e.target.value;
-                setFieldValue('label.title', value);
-                setFieldValue('label.id', selectedColor.id);
-                setFieldValue('task_id', cardData?.task_id);
-                setFieldValue('column_id', cardData?.column_id);
-                setFieldValue('board_id', cardData?.board_id);
-            }} />
-
-            <Flex flexWrap='wrap' gap="8px" width="100%">
-                {board_colors.map(color => {
-                    const currentColor = color.id === selectedColor?.id ? color : false;
-                    return (
-                        <>
-                            {currentColor ? (
-                                <Box cursor="pointer" padding="12px" borderRadius="full" borderWidth="2px" borderColor="var(--zenboards-primary-color)" bg={currentColor.bg_color} color={currentColor.text_color} key={color.id} />
-                            ) : (
-                                <Box cursor="pointer" padding="14px" borderRadius="full" bg={color.bg_color} color={color.text_color} key={color.id} onClick={() => setSelectedColor(color)} />
-                            )}
-                        </>
-                    )
-                })}
+        <Flex
+            width="300px"
+            top="38%"
+            position="absolute"
+            zIndex="9999"
+            alignItems="flex-start"
+            flexDirection='column'
+            padding="16px"
+            bg="#FFF"
+            borderRadius="md"
+            boxShadow="md"
+            ref={dropdownRef}
+        >
+            <Flex justifyContent="space-between" alignItems="center" width="100%" borderBottomWidth="1px" marginBottom="16px" paddingBottom="4px">
                 <Button
-                    as="label"
-                    onClick={() => setSelectedColor(null)}
-                    variant="outline"
+                    variant="plain"
+                    padding={0}
+                    minWidth="auto"
                     size="xs"
-                    borderRadius="full"
-                    p={0}
+                    onClick={() => {
+                        setIsOpenForm(false);
+                        setIsOpen(true);
+                    }}
                 >
-                    <FiPlus />
-                    <Field
-                        as={Input}
-                        name="label.color"
-                        type="color"
-                        aria-hidden="true"  
-                        hidden
-                        tabIndex="-1"
-                        onInput={(e) => {
-                            setFieldValue('label.color', e.target.value);
-                        }}
-                    />
+                    <RiArrowLeftSLine />
+                </Button>
+
+                <Text color="#161A1D" fontSize="14px" fontWeight="500">
+                    {__('Create Label', 'zenboards')}
+                </Text>
+
+                <Button
+                    variant="plain"
+                    padding={0}
+                    minWidth="auto"
+                    size="xs"
+                    onClick={() => {
+                        setIsOpenForm(false);
+                        setIsOpen(false);
+                    }}
+                >
+                    <IoMdClose />
                 </Button>
             </Flex>
 
-            <Box borderBottomWidth="1px" borderColor="#E2E8F0" />
+            <Box
+                flex="1"
+                h="32px"
+                borderRadius="md"
+                bg={selectedColor?.bg_color}
+                display="flex"
+                alignItems="center"
+                padding="4px 8px"
+                width="100%"
+            >
+                <Text
+                    fontSize="12px"
+                    fontWeight="500"
+                    color={selectedColor?.text_color}
+                >
+                    {labelTitle || __('Label preview', 'zenboards')}
+                </Text>
+            </Box>
 
-            <Button variant="outline" size="xs" onClick={() => {
-                handleSubmit();
-                setIsOpenForm(false);
-                setIsOpen(true);
-            }}>
-                {__('Save', 'zenboards')}
+            <Box padding="16px 0" width="100%">
+                <Text fontSize="14px" fontWeight="500" lineHeight="20px" marginBottom="5px">Title</Text>
+
+                <Input
+                    placeholder={__('Enter label name', 'zenboards')}
+                    size="sm"
+                    value={labelTitle}
+                    onChange={(e) => setLabelTitle(e.target.value)}
+                />
+            </Box>
+
+            <Separator width="100%" />
+
+            <Box padding="16px 0">
+                <Text fontSize="14px" fontWeight="500" lineHeight="20px" marginBottom="5px">Colors</Text>
+
+                <Flex flexWrap='wrap' gap="4px" width="100%">
+                    {board_colors.map(color => (
+                        <Box
+                            key={color.id}
+                            width="24px"
+                            height="24px"
+                            borderRadius="full"
+                            bg={color?.text_color}
+                            cursor="pointer"
+                            border={selectedColor?.id === color.id ? "3px solid #000" : "1px solid #E2E8F0"}
+                            onClick={() => setSelectedColor(color)}
+                            _hover={{
+                                transform: "scale(1.1)",
+                                transition: "transform 0.2s"
+                            }}
+                        />
+                    ))}
+                </Flex>
+            </Box>
+
+            <Separator width="100%" />
+
+            <Button
+                colorPalette="blue"
+                marginTop="16px"
+                onClick={handleSave}
+                size="xs"
+            >
+                {__('Create', 'zenboards')}
             </Button>
         </Flex>
     );
 };
-// {
-//     task_id: 12,
-//     labels: [
-//         { id: 1, title: 'Urgent', bg_color: '#ff0000', text_color: '#ffffff',  },
-//         { id: 2, title: 'In Progress', bg_color: '#00ff00', text_color: '#000000' },
-//         { id: 3, title: 'Completed', bg_color: '#0000ff', text_color: '#ffffff' }
-//     ]
-// }
+
 export default LabelsFormInner;

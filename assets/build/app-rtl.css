@@ -1054,10 +1054,11 @@ body {
 }
 
 :root {
-  --zenboards-primary-color: #388BFF;
-  --zenboards-text-color: #161A1D;
-  --zenboards-border-color: #E5E4E6;
   --zenboards-primary-font: "Inter", sans-serif;
+  --zenboards-primary-color: #388BFF;
+  --zenboards-secondary-color: #F6F7F8;
+  --zenboards-text-color: #141A24;
+  --zenboards-border-color: #E5E4E6;
   --zenboards-box-shadow: 0px 0px 1px 0px rgba(20, 26, 36, 0.20), 0px 1px 2px 0px rgba(20, 26, 36, 0.10);
 }
 
@@ -1068,7 +1069,7 @@ body {
   font-size: 14px;
 }
 .zenboards-select .zenboards-select__control {
-  border: 1px solid #CBD1D7;
+  border: 1px solid var(--zenboards-border-color);
   background: #FFF;
   border-radius: 5px;
   box-shadow: none;
@@ -1095,22 +1096,22 @@ body {
   width: 100%;
 }
 .zenboards-select .zenboards-select__option:hover, .zenboards-select .zenboards-select__option:active {
-  background: var(--zenboards-primary-color) !important;
+  background: var(--zenboards-secondary-color) !important;
   -webkit-tap-highlight-color: none !important;
 }
 .zenboards-select .zenboards-select__option--is-focused {
-  background: var(--zenboards-primary-color) !important;
+  background: var(--zenboards-secondary-color) !important;
   color: #fff !important;
   width: 100%;
   font-size: 14px;
 }
 .zenboards-select .zenboards-select__option--is-selected {
-  background: var(--zenboards-primary-color) !important;
+  background: var(--zenboards-secondary-color) !important;
   color: #fff !important;
   font-size: 14px;
 }
 .zenboards-select .zenboards-select__multi-value {
-  background: var(--zenboards-primary-color) !important;
+  background: var(--zenboards-secondary-color) !important;
 }
 .zenboards-select .zenboards-select__multi-value__label {
   color: #fff !important;
@@ -1121,6 +1122,15 @@ body {
 .zenboards-select .zenboards-select__single-value {
   color: #141A24;
   font-size: 14px;
+}
+.zenboards-select--transparent .zenboards-select {
+  font-size: 14px;
+}
+.zenboards-select--transparent .zenboards-select__control {
+  border: 1px solid transparent;
+}
+.zenboards-select--transparent .zenboards-select__control:hover, .zenboards-select--transparent .zenboards-select__control:active {
+  border: 1px solid transparent;
 }
 
 .zenboards-notification {

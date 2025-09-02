@@ -203,6 +203,18 @@ return [
                     ],
                 ],
             ],
+            'labels' => [
+                'type' => 'array',
+                'items' => [
+                    'type' => 'object',
+                    'properties' => [
+                        'id'          => ['type' => 'integer'],
+                        'bg_color'    => ['type' => 'string'],
+                        'text_color'  => ['type' => 'string'],
+                        'title'       => ['type' => 'string'],
+                    ]
+                ]
+            ]
         ],
     ],
     'boards' => [

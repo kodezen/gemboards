@@ -3,7 +3,6 @@ import { __ } from '@wordpress/i18n';
 import {
   Box,
   Button,
-  Text,
   Flex,
 } from '@chakra-ui/react';
 import { FiPlus } from "react-icons/fi";
@@ -13,26 +12,26 @@ import { useSelector } from 'react-redux';
 import { useClickOutside } from '@ZHooks/index';
 
 const predefinedLabels = [
-  { id: 1, bg_color: '#4bce97', text_color: '#1B2533', board_id: 12, title: 'Bug' },
-  { id: 2, bg_color: '#f5cd47', text_color: '#1B2533', board_id: 12, title: 'Feature' },
-  { id: 3, bg_color: '#faa53d', text_color: '#1B2533', board_id: 12, title: 'Improvement' },
-  { id: 4, bg_color: '#e774bb', text_color: '#1B2533', board_id: 12, title: 'Design' },
-  { id: 5, bg_color: '#9f8fef', text_color: '#1B2533', board_id: 12, title: 'Research' },
-  { id: 6, bg_color: '#579dff', text_color: '#1B2533', board_id: 12, title: 'Backend' },
-  { id: 7, bg_color: '#60c6d2', text_color: '#1B2533', board_id: 12, title: 'Frontend' },
-  { id: 8, bg_color: '#94c748', text_color: '#1B2533', board_id: 12, title: 'QA' },
-  { id: 9, bg_color: '#e96868', text_color: '#1B2533', board_id: 12, title: 'Urgent' },
-  { id: 10, bg_color: '#d3d3d3', text_color: '#1B2533', board_id: 12, title: 'Low Priority' },
-  { id: 11, bg_color: '#6b778c', text_color: '#FFFFFF', board_id: 12, title: 'Documentation' },
-  { id: 12, bg_color: '#ff8b8b', text_color: '#1B2533', board_id: 12, title: 'Critical' },
-  { id: 13, bg_color: '#a382ff', text_color: '#1B2533', board_id: 12, title: 'Innovation' },
-  { id: 14, bg_color: '#4dc2d1', text_color: '#1B2533', board_id: 12, title: 'Database' },
-  { id: 15, bg_color: '#ffaf66', text_color: '#1B2533', board_id: 12, title: 'API' },
-  { id: 16, bg_color: '#d99bff', text_color: '#1B2533', board_id: 12, title: 'UX/UI' },
-  { id: 17, bg_color: '#8ed1f7', text_color: '#1B2533', board_id: 12, title: 'Mobile' },
-  { id: 18, bg_color: '#5d6b8a', text_color: '#FFFFFF', board_id: 12, title: 'Security' },
-  { id: 19, bg_color: '#ffd351', text_color: '#1B2533', board_id: 12, title: 'Testing' },
-  { id: 20, bg_color: '#7bc86c', text_color: '#1B2533', board_id: 12, title: 'Done' }
+  { id: 1, bg_color: '#e8f5e8', text_color: '#4bce97', board_id: 12, title: 'Bug' },
+  { id: 2, bg_color: '#fef7e0', text_color: '#f5cd47', board_id: 12, title: 'Feature' },
+  { id: 3, bg_color: '#fef2e8', text_color: '#faa53d', board_id: 12, title: 'Improvement' },
+  { id: 4, bg_color: '#fdeef7', text_color: '#e774bb', board_id: 12, title: 'Design' },
+  { id: 5, bg_color: '#f7f2ff', text_color: '#9f8fef', board_id: 12, title: 'Research' },
+  { id: 6, bg_color: '#e8f4ff', text_color: '#579dff', board_id: 12, title: 'Backend' },
+  { id: 7, bg_color: '#e8f7f9', text_color: '#60c6d2', board_id: 12, title: 'Frontend' },
+  { id: 8, bg_color: '#f1f8e8', text_color: '#94c748', board_id: 12, title: 'QA' },
+  { id: 9, bg_color: '#fdeaea', text_color: '#e96868', board_id: 12, title: 'Urgent' },
+  { id: 10, bg_color: '#f5f5f5', text_color: '#d3d3d3', board_id: 12, title: 'Low Priority' },
+  { id: 11, bg_color: '#eff0f2', text_color: '#6b778c', board_id: 12, title: 'Documentation' },
+  { id: 12, bg_color: '#ffefef', text_color: '#ff8b8b', board_id: 12, title: 'Critical' },
+  { id: 13, bg_color: '#f3efff', text_color: '#a382ff', board_id: 12, title: 'Innovation' },
+  { id: 14, bg_color: '#e8f7f9', text_color: '#4dc2d1', board_id: 12, title: 'Database' },
+  { id: 15, bg_color: '#fff2e8', text_color: '#ffaf66', board_id: 12, title: 'API' },
+  { id: 16, bg_color: '#f8f2ff', text_color: '#d99bff', board_id: 12, title: 'UX/UI' },
+  { id: 17, bg_color: '#f0f9fe', text_color: '#8ed1f7', board_id: 12, title: 'Mobile' },
+  { id: 18, bg_color: '#eff0f2', text_color: '#5d6b8a', board_id: 12, title: 'Security' },
+  { id: 19, bg_color: '#fff8e1', text_color: '#ffd351', board_id: 12, title: 'Testing' },
+  { id: 20, bg_color: '#f0f8ee', text_color: '#7bc86c', board_id: 12, title: 'Done' }
 ];
 
 const Labels = ({ cardData = {} }) => {
@@ -50,11 +49,17 @@ const Labels = ({ cardData = {} }) => {
     setSelectedLabels((prev) =>
       prev.some((l) => l.id === labelId)
         ? prev.filter((l) => l.id !== labelId)
-        : [...prev, predefinedLabels.find((l) => l.id === labelId)]
+        : [...prev, allLabels.find((l) => l.id === labelId)]
     );
   };
 
-  const filteredLabels = predefinedLabels.filter((label) =>
+  const handleCreateLabel = (newLabel) => {
+    setAllLabels((prev) => [...prev, newLabel]);
+    
+    setSelectedLabels((prev) => [...prev, newLabel]);
+  };
+
+  const filteredLabels = allLabels.filter((label) =>
     label.title.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
@@ -62,24 +67,22 @@ const Labels = ({ cardData = {} }) => {
 
   return (
     <Flex flexDirection="column" justifyContent="center" position="relative" width="36%" gap="8px">
-      <Text color="#161A1D" fontSize="14px" fontWeight="600">
-        {__('Labels', 'zenboards')}
-      </Text>
-
-      {/* Selected Tags */}
       <Flex gap="8px" flexWrap="wrap">
         {selectedLabels.map((label) => (
           <Box
             key={label.id}
             bg={label.bg_color}
-            color="white"
+            color={label.text_color}
             borderRadius="md"
-            width="32px"
-            height="24px"
-            size="sm"
+            px="8px"
+            py="2px"
+            fontSize="12px"
+            fontWeight="500"
             cursor="pointer"
             onClick={() => setIsOpen(!isOpen)}
-          />
+          >
+            {label.title}
+          </Box>
         ))}
         <Button variant="outline" onClick={() => {
           setIsOpen(!isOpen)
