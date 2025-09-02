@@ -28,3 +28,29 @@ export const setTaskPriority = createAsyncThunk('zenBoards/setTaskPriority', (pr
         return thunkAPI.rejectWithValue(error.message);
     }
 })
+
+export const setLabels = createAsyncThunk('zenBoards/setLabels', (labelsData, thunkAPI) => {
+    try {
+        return makeRequest('set_task_labels', {task_id: labelsData.task_id, labels: labelsData.labels, board_id: labelsData.board_id})
+            .then((res) => {
+                thunkAPI.dispatch(
+                    showNotification({
+                        message: __('Labels updated successfully', 'zenboards'),
+                        isShow: true,
+                        type: 'success',
+                    })
+                );
+                console.log({res});
+                return {res, board_id: labelsData.board_id, column_id: labelsData.column_id, task_id: labelsData.task_id};
+            })
+    } catch (error) {
+        thunkAPI.dispatch(
+            showNotification({
+                message: error,
+                isShow: true,
+                type: 'error',
+            })
+        );
+        return thunkAPI.rejectWithValue(error.message);
+    }
+})
