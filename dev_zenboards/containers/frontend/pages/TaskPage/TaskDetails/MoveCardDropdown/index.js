@@ -75,8 +75,8 @@ const MoveCardDropdown = ({
         <Flex
             width="380px"
             position="absolute"
-            bottom={isAssignedMe ? "-55%" : "-64%"}
-            right="0"
+            top="18%"
+            left="24%"
             borderWidth="1px"
             flexDirection="column"
             gap="12px"
