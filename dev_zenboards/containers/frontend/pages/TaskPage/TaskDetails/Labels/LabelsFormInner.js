@@ -33,13 +33,13 @@ const LabelsFormInner = ({
 
         const newLabel = {
             id: Date.now(),
-            title: labelTitle.trim(),
+            name: labelTitle.trim(),
             bg_color: selectedColor.bg_color,
             text_color: selectedColor.text_color,
             board_id: cardData?.board_id || 12,
         };
 
-        setFieldValue('label.title', newLabel.title);
+        setFieldValue('label.name', newLabel.name);
         setFieldValue('label.id', newLabel.id);
         setFieldValue('label.bg_color', newLabel.bg_color);
         setFieldValue('label.text_color', newLabel.text_color);

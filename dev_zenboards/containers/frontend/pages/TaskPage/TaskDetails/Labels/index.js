@@ -10,7 +10,7 @@ import LabelsFormInner from './LabelsFormInner';
 import LabelsSelector from './LabelsSelector';
 import { useDispatch, useSelector } from 'react-redux';
 import { useClickOutside } from '@ZHooks/index';
-import { setLabels } from '@ZRedux/slices/BoardSlice/TaskDetailsActions/TaskDetailsActions';
+import { deleteLabels, setLabels } from '@ZRedux/slices/BoardSlice/TaskDetailsActions/TaskDetailsActions';
 
 const Labels = ({ cardData = {} }) => {
   const boards = useSelector((state) => state.boards);
@@ -29,7 +29,7 @@ const Labels = ({ cardData = {} }) => {
     setSelectedLabels((prev) => {
       const isLabelSelected = prev.some((l) => l.id === labelId);
       let newSelectedLabels;
-      
+
       if (isLabelSelected) {
         newSelectedLabels = prev.filter((l) => l.id !== labelId);
       } else {
@@ -39,21 +39,47 @@ const Labels = ({ cardData = {} }) => {
         } else {
           newSelectedLabels = prev; // No change if label not found
         }
+      };
+
+      const addedLabels = newSelectedLabels.filter(
+        newLabel => !prev.some(prevLabel => prevLabel.id === newLabel.id)
+      );
+
+      const removedLabels = prev.filter(
+        prevLabel => !newSelectedLabels.some(newLabel => newLabel.id === prevLabel.id)
+      );
+
+      if (removedLabels.length > 0) {
+        removedLabels.forEach(element => {
+          dispatch(deleteLabels({
+            term_id: element.id,
+            board_id: cardData.board_id,
+            column_id: cardData.column_id,
+            task_id: cardData.task_id
+          }));
+        });
       }
-      
-      // Dispatch the updated labels to Redux
-      dispatch(setLabels({
-        task_id: cardData.task_id,
-        labels: newSelectedLabels,
-        column_id: cardData.column_id,
-        board_id: cardData.board_id,
-      }));
-      
+
+      if (addedLabels.length > 0) {
+        addedLabels.forEach(element => {
+          dispatch(setLabels({
+            task_id: cardData.task_id,
+            name: currentBoard?.labels?.find((l) => l.id === element.id)?.name,
+            meta : {
+              bg_color: currentBoard?.labels?.find((l) => l.id === element.id)?.bg_color,
+              text_color: currentBoard?.labels?.find((l) => l.id === element.id)?.text_color,
+            },
+            column_id: cardData.column_id,
+            board_id: cardData.board_id,
+          }));
+        });
+      }
+
       return newSelectedLabels;
     });
   };
 
-  const handleCreateLabel = (newLabel) => {    
+  const handleCreateLabel = (newLabel) => {
     setSelectedLabels((prev) => [...prev, newLabel]);
   };
 
@@ -75,7 +101,7 @@ const Labels = ({ cardData = {} }) => {
             cursor="pointer"
             onClick={() => setIsOpen(!isOpen)}
           >
-            {label.title}
+            {label.name}
           </Box>
         ))}
         <Button variant="outline" onClick={() => {

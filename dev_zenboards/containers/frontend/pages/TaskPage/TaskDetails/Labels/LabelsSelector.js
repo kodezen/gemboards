@@ -28,7 +28,11 @@ const LabelsSelector = ({
                                 size="xs"
                                 cursor="pointer"
                                 checked={selectedLabels.some((l) => l.id === label.id)}
-                                onCheckedChange={() => toggleLabel(label.id)}
+                                onCheckedChange={(e) => {
+                                    const value = e.checked;
+                                    console.log({value});
+                                    toggleLabel(label.id);
+                                }}
                                 colorPalette="blue"
                             >
                                 <Checkbox.HiddenInput />
@@ -44,7 +48,7 @@ const LabelsSelector = ({
                                 padding="2px 6px"
                             >
                                 <Text fontSize="12px" fontWeight="400" lineHeight="16px" color={label?.text_color}>
-                                    {label?.title}
+                                    {label?.name}
                                 </Text>
                             </Box>
                         </Flex>
