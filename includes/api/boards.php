@@ -142,7 +142,7 @@ class Boards extends WP_REST_Controller
             'board_type'  => $board->board_type ?? 'default',
             'board_slug'  => $board->slug ?? '',
             'columns'     => [],
-            'labels'      => Helper::config('default_labels', []),
+            'labels'      => Helper::config('default_labels'),
         ];
 
         foreach ($columns as $column) {
