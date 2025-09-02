@@ -6424,12 +6424,12 @@ const LabelsFormInner = ({
     }
     const newLabel = {
       id: Date.now(),
-      title: labelTitle.trim(),
+      name: labelTitle.trim(),
       bg_color: selectedColor.bg_color,
       text_color: selectedColor.text_color,
       board_id: cardData?.board_id || 12
     };
-    setFieldValue('label.title', newLabel.title);
+    setFieldValue('label.name', newLabel.name);
     setFieldValue('label.id', newLabel.id);
     setFieldValue('label.bg_color', newLabel.bg_color);
     setFieldValue('label.text_color', newLabel.text_color);
@@ -6662,7 +6662,13 @@ const LabelsSelector = ({
             size: "xs",
             cursor: "pointer",
             checked: selectedLabels.some(l => l.id === label.id),
-            onCheckedChange: () => toggleLabel(label.id),
+            onCheckedChange: e => {
+              const value = e.checked;
+              console.log({
+                value
+              });
+              toggleLabel(label.id);
+            },
             colorPalette: "blue",
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.CheckboxHiddenInput, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.CheckboxControl, {})]
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Box, {
@@ -6677,7 +6683,7 @@ const LabelsSelector = ({
               fontWeight: "400",
               lineHeight: "16px",
               color: label?.text_color,
-              children: label?.title
+              children: label?.name
             })
           })]
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(react_icons_go__WEBPACK_IMPORTED_MODULE_9__.GoPencil, {
@@ -6770,15 +6776,41 @@ const Labels = ({
           newSelectedLabels = prev; // No change if label not found
         }
       }
-
-      // Dispatch the updated labels to Redux
-      dispatch((0,_ZRedux_slices_BoardSlice_TaskDetailsActions_TaskDetailsActions__WEBPACK_IMPORTED_MODULE_5__.setLabels)({
-        task_id: cardData.task_id,
-        labels: newSelectedLabels,
-        column_id: cardData.column_id,
-        board_id: cardData.board_id
-      }));
+      ;
+      const addedLabels = newSelectedLabels.filter(newLabel => !prev.some(prevLabel => prevLabel.id === newLabel.id));
+      const removedLabels = prev.filter(prevLabel => !newSelectedLabels.some(newLabel => newLabel.id === prevLabel.id));
+      if (removedLabels.length > 0) {
+        removedLabels.forEach(element => {
+          dispatch((0,_ZRedux_slices_BoardSlice_TaskDetailsActions_TaskDetailsActions__WEBPACK_IMPORTED_MODULE_5__.deleteLabels)({
+            term_id: element.id,
+            board_id: cardData.board_id,
+            column_id: cardData.column_id,
+            task_id: cardData.task_id
+          }));
+        });
+      }
+      if (addedLabels.length > 0) {
+        addedLabels.forEach(element => {
+          dispatch((0,_ZRedux_slices_BoardSlice_TaskDetailsActions_TaskDetailsActions__WEBPACK_IMPORTED_MODULE_5__.setLabels)({
+            task_id: cardData.task_id,
+            name: currentBoard?.labels?.find(l => l.id === element.id)?.name,
+            meta: {
+              bg_color: currentBoard?.labels?.find(l => l.id === element.id)?.bg_color,
+              text_color: currentBoard?.labels?.find(l => l.id === element.id)?.text_color
+            },
+            column_id: cardData.column_id,
+            board_id: cardData.board_id
+          }));
+        });
+      }
       return newSelectedLabels;
+      //   meta : {
+      //     bg_color: currentBoard?.labels?.find((l) => l.id === labelId)?.bg_color,
+      //     text_color: currentBoard?.labels?.find((l) => l.id === labelId)?.text_color,
+      //   },
+      //   column_id: cardData.column_id,
+      //   board_id: cardData.board_id,
+      // }));
     });
   };
   const handleCreateLabel = newLabel => {
@@ -6804,7 +6836,7 @@ const Labels = ({
         fontWeight: "500",
         cursor: "pointer",
         onClick: () => setIsOpen(!isOpen),
-        children: label.title
+        children: label.name
       }, label.id)), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Button, {
         variant: "outline",
         onClick: () => {
@@ -9711,6 +9743,7 @@ const {
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   deleteLabels: () => (/* binding */ deleteLabels),
 /* harmony export */   setLabels: () => (/* binding */ setLabels),
 /* harmony export */   setTaskPriority: () => (/* binding */ setTaskPriority)
 /* harmony export */ });
@@ -9734,9 +9767,6 @@ const setTaskPriority = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createA
         isShow: true,
         type: 'success'
       }));
-      console.log({
-        res
-      });
       return {
         res,
         board_id: priorityData.board_id,
@@ -9754,20 +9784,47 @@ const setTaskPriority = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createA
   }
 });
 const setLabels = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('zenBoards/setLabels', (labelsData, thunkAPI) => {
+  const {
+    name,
+    meta
+  } = labelsData;
   try {
-    return (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_1__.makeRequest)('set_task_labels', {
-      task_id: labelsData.task_id,
-      labels: labelsData.labels,
-      board_id: labelsData.board_id
+    return _ZUtils_helper__WEBPACK_IMPORTED_MODULE_1__.API.post(_ZUtils_helper__WEBPACK_IMPORTED_MODULE_1__.namespace + 'zenboards_label', {
+      name,
+      meta
     }).then(res => {
       thunkAPI.dispatch((0,_ZRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_2__.showNotification)({
         message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Labels updated successfully', 'zenboards'),
         isShow: true,
         type: 'success'
       }));
-      console.log({
-        res
-      });
+      return {
+        res,
+        board_id: labelsData.board_id,
+        column_id: labelsData.column_id,
+        task_id: labelsData.task_id
+      };
+    });
+  } catch (error) {
+    thunkAPI.dispatch((0,_ZRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_2__.showNotification)({
+      message: error,
+      isShow: true,
+      type: 'error'
+    }));
+    return thunkAPI.rejectWithValue(error.message);
+  }
+});
+const deleteLabels = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('zenBoards/deleteLabels', (labelsData, thunkAPI) => {
+  const {
+    term_id
+  } = labelsData;
+  try {
+    return _ZUtils_helper__WEBPACK_IMPORTED_MODULE_1__.API.post(_ZUtils_helper__WEBPACK_IMPORTED_MODULE_1__.namespace + `zenboards_label/${term_id}`).then(res => {
+      thunkAPI.dispatch((0,_ZRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_2__.showNotification)({
+        message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Label removed successfully', 'zenboards'),
+        isShow: true,
+        type: 'success'
+      }));
       return {
         res,
         board_id: labelsData.board_id,
