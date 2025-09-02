@@ -515,18 +515,18 @@ const boardSlice = createSlice({
                 if (!board) return;
 
                 board.labels = board.labels.filter(label => Number(label.id) !== Number(label_id));
+            })
+            /**
+             * labels
+             * Create label into board
+             */
+            .addCase(createLabel.fulfilled, (state, action) => {
+                const { res, board_id } = action.payload;
 
-                const column = board.columns.find(c => parseInt(c.id) === parseInt(column_id));
-                if (!column) return;
+                const board = state.data.find(b => parseInt(b.board_id) === parseInt(board_id));
+                if (!board) return;
 
-                const card = column.cards.find(c => parseInt(c.task_id) === parseInt(task_id));
-                if (!card) return;
-
-                const checklistItem = card.checklist.find(item => parseInt(item.id) === parseInt(checklist_id));
-                if (checklistItem) {
-                    checklistItem.is_checked = is_checked;
-                }
-
+                board.labels = [...board.labels, res];
             })
 
     },

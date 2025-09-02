@@ -54,8 +54,8 @@ export const updateTaskLabels = createAsyncThunk('zenBoards/updateTaskLabels', (
     }
 });
 
-export const createLabels = createAsyncThunk('zenBoards/createLabels', (labelsData, thunkAPI) => {
-    const {payloadData, column_id, task_id, board_id} = labelsData;
+export const createLabel = createAsyncThunk('zenBoards/createLabel', (labelsData, thunkAPI) => {
+    const {payloadData, board_id} = labelsData;
     try {
         return API.post(namespace + `zenboards_label`, payloadData)
             .then((res) => {
@@ -66,7 +66,7 @@ export const createLabels = createAsyncThunk('zenBoards/createLabels', (labelsDa
                         type: 'success',
                     })
                 );
-                return {res, board_id, column_id, task_id};
+                return {res, board_id};
             })
     } catch (error) {
         thunkAPI.dispatch(

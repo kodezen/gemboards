@@ -9718,14 +9718,18 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_10__.createSlice
       const board = state.data.find(b => parseInt(b.board_id) === parseInt(board_id));
       if (!board) return;
       board.labels = board.labels.filter(label => Number(label.id) !== Number(label_id));
-      const column = board.columns.find(c => parseInt(c.id) === parseInt(column_id));
-      if (!column) return;
-      const card = column.cards.find(c => parseInt(c.task_id) === parseInt(task_id));
-      if (!card) return;
-      const checklistItem = card.checklist.find(item => parseInt(item.id) === parseInt(checklist_id));
-      if (checklistItem) {
-        checklistItem.is_checked = is_checked;
-      }
+    })
+    /**
+     * labels
+     * Create label into board
+     */.addCase(createLabel.fulfilled, (state, action) => {
+      const {
+        res,
+        board_id
+      } = action.payload;
+      const board = state.data.find(b => parseInt(b.board_id) === parseInt(board_id));
+      if (!board) return;
+      board.labels = [...board.labels, res];
     });
   }
 });
@@ -9745,7 +9749,7 @@ const {
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   createLabels: () => (/* binding */ createLabels),
+/* harmony export */   createLabel: () => (/* binding */ createLabel),
 /* harmony export */   deleteLabel: () => (/* binding */ deleteLabel),
 /* harmony export */   setTaskPriority: () => (/* binding */ setTaskPriority),
 /* harmony export */   updateTaskLabels: () => (/* binding */ updateTaskLabels)
@@ -9816,11 +9820,9 @@ const updateTaskLabels = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.create
     return thunkAPI.rejectWithValue(error.message);
   }
 });
-const createLabels = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('zenBoards/createLabels', (labelsData, thunkAPI) => {
+const createLabel = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('zenBoards/createLabel', (labelsData, thunkAPI) => {
   const {
     payloadData,
-    column_id,
-    task_id,
     board_id
   } = labelsData;
   try {
@@ -9832,9 +9834,7 @@ const createLabels = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyn
       }));
       return {
         res,
-        board_id,
-        column_id,
-        task_id
+        board_id
       };
     });
   } catch (error) {
