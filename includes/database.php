@@ -121,7 +121,7 @@ class Database
 
         $labels = Helper::config('default_labels');
 
-        $count = 0;
+        $count = true;
 
         foreach ($labels as $label) {
             if (!term_exists($label['name'], $taxonomy)) {
@@ -133,12 +133,12 @@ class Database
                     $term_id = $term['term_id'];
                     update_term_meta($term_id, 'bg_color', $label['bg_color']);
                     update_term_meta($term_id, 'text_color', $label['text_color']);
-                    $count++;
+                    $count = false;
                 }
             }
         }
 
-        if( $count === 20 ) {
+        if( $count === true ) {
             update_option('zenboards_initial_labels_created', true);
         }
     }
