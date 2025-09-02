@@ -692,14 +692,16 @@ class DB extends AbstractDb
     protected function sanitizeColumn(string $column): string
     {
         if (
-            '*' === $column ||
-            preg_match('/^([a-zA-Z_][a-zA-Z0-9_]*\.)?[a-zA-Z_][a-zA-Z0-9_]*$/', $column)
+            $column === '*' || // just *
+            preg_match('/^([a-zA-Z_][a-zA-Z0-9_]*)\.\*$/', $column) || // alias.*
+            preg_match('/^([a-zA-Z_][a-zA-Z0-9_]*\.)?[a-zA-Z_][a-zA-Z0-9_]*$/', $column) // alias.column or column
         ) {
             return $column;
         }
+
         throw new Exceptions("Invalid column name: {$column}");
     }
-
+    
     protected function getPlaceholder($value, ?string $placeholder = null): string
     {
         if ($placeholder !== null) {
