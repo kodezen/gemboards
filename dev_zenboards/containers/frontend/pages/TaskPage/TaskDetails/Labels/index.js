@@ -43,7 +43,7 @@ const Labels = ({ cardData = {} }) => {
       
       // Dispatch the updated labels to Redux
       dispatch(setLabels({
-        task_id: cardData.id,
+        task_id: cardData.task_id,
         labels: newSelectedLabels,
         column_id: cardData.column_id,
         board_id: cardData.board_id,
@@ -52,7 +52,7 @@ const Labels = ({ cardData = {} }) => {
       return newSelectedLabels;
     });
   };
-  
+
   const handleCreateLabel = (newLabel) => {    
     setSelectedLabels((prev) => [...prev, newLabel]);
   };

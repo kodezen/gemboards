@@ -6773,7 +6773,7 @@ const Labels = ({
 
       // Dispatch the updated labels to Redux
       dispatch((0,_ZRedux_slices_BoardSlice_TaskDetailsActions_TaskDetailsActions__WEBPACK_IMPORTED_MODULE_5__.setLabels)({
-        task_id: cardData.id,
+        task_id: cardData.task_id,
         labels: newSelectedLabels,
         column_id: cardData.column_id,
         board_id: cardData.board_id
@@ -9757,7 +9757,8 @@ const setLabels = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncTh
   try {
     return (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_1__.makeRequest)('set_task_labels', {
       task_id: labelsData.task_id,
-      labels: labelsData.labels
+      labels: labelsData.labels,
+      board_id: labelsData.board_id
     }).then(res => {
       thunkAPI.dispatch((0,_ZRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_2__.showNotification)({
         message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Labels updated successfully', 'zenboards'),

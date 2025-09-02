@@ -31,7 +31,7 @@ export const setTaskPriority = createAsyncThunk('zenBoards/setTaskPriority', (pr
 
 export const setLabels = createAsyncThunk('zenBoards/setLabels', (labelsData, thunkAPI) => {
     try {
-        return makeRequest('set_task_labels', {task_id: labelsData.task_id, labels: labelsData.labels})
+        return makeRequest('set_task_labels', {task_id: labelsData.task_id, labels: labelsData.labels, board_id: labelsData.board_id})
             .then((res) => {
                 thunkAPI.dispatch(
                     showNotification({

@@ -186,7 +186,6 @@ class Boards extends WP_REST_Controller
                         'title'      => $term->name,
                         'bg_color'   => get_term_meta($term->term_id, 'bg_color', true) ?: '#cccccc',
                         'text_color' => get_term_meta($term->term_id, 'text_color', true) ?: '#000000',
-                        'board_id'   => (int) get_term_meta($term->term_id, 'board_id', true),
                     ];
                 }, $labels);
 
