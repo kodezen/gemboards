@@ -6403,7 +6403,7 @@ const LabelsFormInner = ({
   setIsOpenForm,
   dropdownRef,
   cardData = {},
-  board_colors = [],
+  boardLabels = [],
   selectedColor,
   setSelectedColor,
   onCreateLabel
@@ -6534,7 +6534,7 @@ const LabelsFormInner = ({
         flexWrap: "wrap",
         gap: "4px",
         width: "100%",
-        children: [board_colors.map(color => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Box, {
+        children: [boardLabels.map(color => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Box, {
           width: "24px",
           height: "24px",
           borderRadius: "full",
@@ -6616,8 +6616,8 @@ const LabelsSelector = ({
   setIsOpenForm,
   dropdownRef,
   searchTerm = '',
-  filteredLabels = [],
-  selectedLabels = [],
+  boardLabels = [],
+  cardLabels = [],
   setSearchTerm = () => {},
   toggleLabel = () => {},
   setSelectedColor = () => {}
@@ -6648,7 +6648,7 @@ const LabelsSelector = ({
       maxH: "200px",
       overflowY: "auto",
       width: "100%",
-      children: filteredLabels.map(label => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Flex, {
+      children: boardLabels.map(label => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Flex, {
         justifyContent: "space-between",
         alignItems: "center",
         p: 2,
@@ -6661,12 +6661,9 @@ const LabelsSelector = ({
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.CheckboxRoot, {
             size: "xs",
             cursor: "pointer",
-            checked: selectedLabels.some(l => l.id === label.id),
+            checked: cardLabels.some(l => l.id === label.id),
             onCheckedChange: e => {
               const value = e.checked;
-              console.log({
-                value
-              });
               toggleLabel(label.id);
             },
             colorPalette: "blue",
@@ -6752,49 +6749,44 @@ __webpack_require__.r(__webpack_exports__);
 const Labels = ({
   cardData = {}
 }) => {
-  var _cardData$labels, _currentBoard$labels, _currentBoard$labels2;
   const boards = (0,react_redux__WEBPACK_IMPORTED_MODULE_7__.useSelector)(state => state.boards);
   const currentBoard = boards.data.find(board => board.board_id === cardData?.board_id);
-  const [selectedLabels, setSelectedLabels] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)((_cardData$labels = cardData?.labels) !== null && _cardData$labels !== void 0 ? _cardData$labels : []);
   const [selectedColor, setSelectedColor] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null);
   const [isOpen, setIsOpen] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
   const [isOpenForm, setIsOpenForm] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
   const [searchTerm, setSearchTerm] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('');
   const dropdownRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(null);
   const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_7__.useDispatch)();
+  const cardLabels = cardData?.labels || [];
+  const boardLabels = currentBoard?.labels || [];
   const toggleLabel = labelId => {
-    setSelectedLabels(prev => {
-      const isLabelSelected = prev.some(l => l.id === labelId);
-      let newSelectedLabels;
-      if (isLabelSelected) {
-        newSelectedLabels = prev.filter(l => l.id !== labelId);
+    const isLabelSelected = cardLabels.some(l => l.id === labelId);
+    let newSelectedLabels;
+    if (isLabelSelected) {
+      newSelectedLabels = cardLabels.filter(l => l.id !== labelId);
+    } else {
+      const labelToAdd = currentBoard?.labels?.find(l => l.id === labelId);
+      if (labelToAdd) {
+        newSelectedLabels = [...cardLabels, labelToAdd];
       } else {
-        const labelToAdd = currentBoard?.labels?.find(l => l.id === labelId);
-        if (labelToAdd) {
-          newSelectedLabels = [...prev, labelToAdd];
-        } else {
-          newSelectedLabels = prev;
-        }
+        newSelectedLabels = cardLabels;
       }
-      if (newSelectedLabels.length > 0) {
-        dispatch((0,_ZRedux_slices_BoardSlice_TaskDetailsActions_TaskDetailsActions__WEBPACK_IMPORTED_MODULE_5__.updateTaskLabels)({
-          task_id: cardData.task_id,
-          payloadData: {
-            id: cardData.task_id,
-            zenboards_label: newSelectedLabels.map(label => label.id),
-            content: cardData.description || '',
-            title: cardData.title || ''
-          },
-          column_id: cardData.column_id,
-          board_id: cardData.board_id
-        }));
-      }
-      return newSelectedLabels;
-    });
+    }
+    if (newSelectedLabels.length > 0) {
+      dispatch((0,_ZRedux_slices_BoardSlice_TaskDetailsActions_TaskDetailsActions__WEBPACK_IMPORTED_MODULE_5__.updateTaskLabels)({
+        task_id: cardData.task_id,
+        payloadData: {
+          id: cardData.task_id,
+          zenboards_label: newSelectedLabels.map(label => label.id),
+          content: cardData.description || '',
+          title: cardData.title || ''
+        },
+        column_id: cardData.column_id,
+        board_id: cardData.board_id
+      }));
+    }
   };
-  const handleCreateLabel = newLabel => {
-    setSelectedLabels(prev => [...prev, newLabel]);
-  };
+  const handleCreateLabel = newLabel => {};
   (0,_ZHooks_index__WEBPACK_IMPORTED_MODULE_4__.useClickOutside)(dropdownRef, () => setIsOpen(false));
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Flex, {
     flexDirection: "column",
@@ -6805,7 +6797,7 @@ const Labels = ({
     children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Flex, {
       gap: "8px",
       flexWrap: "wrap",
-      children: [selectedLabels.map(label => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Box, {
+      children: [cardLabels.map(label => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Box, {
         bg: label.bg_color,
         color: label.text_color,
         borderRadius: "md",
@@ -6829,8 +6821,8 @@ const Labels = ({
       setIsOpenForm: setIsOpenForm,
       setSelectedColor: setSelectedColor,
       searchTerm: searchTerm,
-      filteredLabels: (_currentBoard$labels = currentBoard?.labels) !== null && _currentBoard$labels !== void 0 ? _currentBoard$labels : [],
-      selectedLabels: selectedLabels,
+      boardLabels: boardLabels,
+      cardLabels: cardLabels,
       setSearchTerm: setSearchTerm,
       toggleLabel: toggleLabel,
       dropdownRef: dropdownRef
@@ -6842,7 +6834,7 @@ const Labels = ({
       cardData: cardData,
       selectedColor: selectedColor,
       setSelectedColor: setSelectedColor,
-      board_colors: (_currentBoard$labels2 = currentBoard?.labels) !== null && _currentBoard$labels2 !== void 0 ? _currentBoard$labels2 : []
+      boardLabels: boardLabels
     })]
   });
 };
@@ -9359,7 +9351,7 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_10__.createSlice
         return;
       }
       state.data = state.data.map(item => {
-        if (parseInt(item.board_id) === parseInt(action.payload.board_id)) {
+        if (Number(item.board_id) === Number(action.payload.board_id)) {
           return {
             ...item,
             ...action.payload
@@ -9371,7 +9363,7 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_10__.createSlice
       state.data = [...state.data, action.payload];
     }).addCase(updateBoard.fulfilled, (state, action) => {
       state.data = state.data.map(item => {
-        if (parseInt(item.id) === parseInt(action.payload.id)) {
+        if (Number(item.id) === Number(action.payload.id)) {
           return {
             ...item,
             ...action.payload
@@ -9436,7 +9428,7 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_10__.createSlice
       const foundBoard = state.data.find(item => item.board_id === board_id);
       if (!foundBoard) return;
       foundBoard.columns = foundBoard.columns.map(item => {
-        if (parseInt(item.id) === parseInt(res.id)) {
+        if (Number(item.id) === Number(res.id)) {
           return {
             ...item,
             ...res
@@ -9466,7 +9458,7 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_10__.createSlice
 
       // Add the new card to the specific column
       foundBoard.columns = foundBoard.columns.map(column => {
-        if (parseInt(column.id) === parseInt(cardData.column_id)) {
+        if (Number(column.id) === Number(cardData.column_id)) {
           var _column$cards;
           return {
             ...column,
@@ -9491,7 +9483,7 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_10__.createSlice
 
       // Replace the temporary card (matched by id) with the real card
       foundBoard.columns = foundBoard.columns.map(column => {
-        if (parseInt(column.id) === parseInt(columnId)) {
+        if (Number(column.id) === Number(columnId)) {
           return {
             ...column,
             cards: column.cards.map(card => {
@@ -9516,7 +9508,7 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_10__.createSlice
 
       // Remove the temporary card from the column
       foundBoard.columns = foundBoard.columns.map(column => {
-        if (parseInt(column.id) === parseInt(cardData.column_id)) {
+        if (Number(column.id) === Number(cardData.column_id)) {
           return {
             ...column,
             cards: column.cards.filter(card => card.id !== tempId)
@@ -9531,9 +9523,9 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_10__.createSlice
         columnId,
         boardId
       } = action.payload;
-      const board = state.data.find(b => parseInt(b.board_id) === parseInt(boardId));
+      const board = state.data.find(b => Number(b.board_id) === Number(boardId));
       if (!board) return;
-      const column = board.columns.find(c => parseInt(c.id) === parseInt(columnId));
+      const column = board.columns.find(c => Number(c.id) === Number(columnId));
       if (!column) return;
       column.cards = column.cards.filter(card => card.id !== cardId);
     }).addCase(_cards_cards__WEBPACK_IMPORTED_MODULE_4__.archiveCard.fulfilled, (state, action) => {
@@ -9543,9 +9535,9 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_10__.createSlice
         columnId,
         boardId
       } = action.payload;
-      const board = state.data.find(b => parseInt(b.board_id) === parseInt(boardId));
+      const board = state.data.find(b => Number(b.board_id) === Number(boardId));
       if (!board) return;
-      const column = board.columns.find(c => parseInt(c.id) === parseInt(columnId));
+      const column = board.columns.find(c => Number(c.id) === Number(columnId));
       if (!column) return;
       column.cards = column.cards.filter(card => card.id !== cardId);
     }).addCase(_cards_cards__WEBPACK_IMPORTED_MODULE_4__.updateCard.fulfilled, (state, action) => {
@@ -9553,9 +9545,9 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_10__.createSlice
         data,
         cardData
       } = action.payload;
-      const board = state.data.find(b => parseInt(b.board_id) === parseInt(cardData.card_data.board_id));
+      const board = state.data.find(b => Number(b.board_id) === Number(cardData.card_data.board_id));
       if (!board) return;
-      const column = board.columns.find(c => parseInt(c.id) === parseInt(cardData.card_data.column_id));
+      const column = board.columns.find(c => Number(c.id) === Number(cardData.card_data.column_id));
       if (!column) return;
       const card = column.cards.find(c => c.task_id === data.task_id);
       if (!card) return;
@@ -9570,7 +9562,7 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_10__.createSlice
         res,
         board_id
       } = action.payload;
-      const board = state.data.find(b => parseInt(b.board_id) === parseInt(board_id));
+      const board = state.data.find(b => Number(b.board_id) === Number(board_id));
       if (!board) return;
       board.board_assignee = [res, ...((_board$board_assignee = board.board_assignee) !== null && _board$board_assignee !== void 0 ? _board$board_assignee : [])];
     }).addCase(_boardMember_boardMember__WEBPACK_IMPORTED_MODULE_5__.removeMemberFromBoard.fulfilled, (state, action) => {
@@ -9578,7 +9570,7 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_10__.createSlice
         res,
         board_id
       } = action.payload;
-      const board = state.data.find(b => parseInt(b.board_id) === parseInt(board_id));
+      const board = state.data.find(b => Number(b.board_id) === Number(board_id));
       if (!board) return;
       board.board_assignee = board.board_assignee.filter(item => item.id !== res.user_id);
     }).addCase(_boardMember_boardMember__WEBPACK_IMPORTED_MODULE_5__.getMemberListOfBoard.fulfilled, (state, action) => {
@@ -9587,7 +9579,7 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_10__.createSlice
         res,
         board_id
       } = action.payload;
-      const board = state.data.find(b => parseInt(b.board_id) === parseInt(board_id));
+      const board = state.data.find(b => Number(b.board_id) === Number(board_id));
       if (!board) return;
       board.board_assignee = [...((_board$board_assignee2 = board.board_assignee) !== null && _board$board_assignee2 !== void 0 ? _board$board_assignee2 : []), ...res];
     })
@@ -9602,11 +9594,11 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_10__.createSlice
         column_id,
         card_id
       } = action.payload;
-      const board = state.data.find(b => parseInt(b.board_id) === parseInt(board_id));
+      const board = state.data.find(b => Number(b.board_id) === Number(board_id));
       if (!board) return;
-      const column = board.columns.find(c => parseInt(c.id) === parseInt(column_id));
+      const column = board.columns.find(c => Number(c.id) === Number(column_id));
       if (!column) return;
-      const card = column.cards.find(c => parseInt(c.id) === parseInt(card_id));
+      const card = column.cards.find(c => Number(c.id) === Number(card_id));
       if (!card) return;
       card.assignee = [...((_card$assignee = card?.assignee) !== null && _card$assignee !== void 0 ? _card$assignee : []), res];
     })
@@ -9620,11 +9612,11 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_10__.createSlice
         column_id,
         card_id
       } = action.payload;
-      const board = state.data.find(b => parseInt(b.board_id) === parseInt(board_id));
+      const board = state.data.find(b => Number(b.board_id) === Number(board_id));
       if (!board) return;
-      const column = board.columns.find(c => parseInt(c.id) === parseInt(column_id));
+      const column = board.columns.find(c => Number(c.id) === Number(column_id));
       if (!column) return;
-      const card = column.cards.find(c => parseInt(c.id) === parseInt(card_id));
+      const card = column.cards.find(c => Number(c.id) === Number(card_id));
       if (!card) return;
       card.assignee = card.assignee.filter(assignee => assignee.id !== res.user_id);
     })
@@ -9638,11 +9630,11 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_10__.createSlice
         column_id,
         task_id
       } = action.payload;
-      const board = state.data.find(b => parseInt(b.board_id) === parseInt(board_id));
+      const board = state.data.find(b => Number(b.board_id) === Number(board_id));
       if (!board) return;
-      const column = board.columns.find(c => parseInt(c.id) === parseInt(column_id));
+      const column = board.columns.find(c => Number(c.id) === Number(column_id));
       if (!column) return;
-      const card = column.cards.find(c => parseInt(c.task_id) === parseInt(task_id));
+      const card = column.cards.find(c => Number(c.task_id) === Number(task_id));
       if (!card) return;
       card.comments = [...card.comments, res];
     })
@@ -9656,11 +9648,11 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_10__.createSlice
         column_id,
         task_id
       } = action.payload;
-      const board = state.data.find(b => parseInt(b.board_id) === parseInt(board_id));
+      const board = state.data.find(b => Number(b.board_id) === Number(board_id));
       if (!board) return;
-      const column = board.columns.find(c => parseInt(c.id) === parseInt(column_id));
+      const column = board.columns.find(c => Number(c.id) === Number(column_id));
       if (!column) return;
-      const card = column.cards.find(c => parseInt(c.task_id) === parseInt(task_id));
+      const card = column.cards.find(c => Number(c.task_id) === Number(task_id));
       if (!card) return;
       card.checklist = [...card.checklist, res];
     })
@@ -9675,13 +9667,13 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_10__.createSlice
         task_id,
         checklist_id
       } = action.payload;
-      const board = state.data.find(b => parseInt(b.board_id) === parseInt(board_id));
+      const board = state.data.find(b => Number(b.board_id) === Number(board_id));
       if (!board) return;
-      const column = board.columns.find(c => parseInt(c.id) === parseInt(column_id));
+      const column = board.columns.find(c => Number(c.id) === Number(column_id));
       if (!column) return;
-      const card = column.cards.find(c => parseInt(c.task_id) === parseInt(task_id));
+      const card = column.cards.find(c => Number(c.task_id) === Number(task_id));
       if (!card) return;
-      card.checklist = card.checklist.filter(checkList => parseInt(checkList?.id) !== parseInt(checklist_id));
+      card.checklist = card.checklist.filter(checkList => Number(checkList?.id) !== Number(checklist_id));
     })
     /**
      * checklist
@@ -9695,13 +9687,13 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_10__.createSlice
         checklist_id,
         is_checked
       } = action.payload;
-      const board = state.data.find(b => parseInt(b.board_id) === parseInt(board_id));
+      const board = state.data.find(b => Number(b.board_id) === Number(board_id));
       if (!board) return;
-      const column = board.columns.find(c => parseInt(c.id) === parseInt(column_id));
+      const column = board.columns.find(c => Number(c.id) === Number(column_id));
       if (!column) return;
-      const card = column.cards.find(c => parseInt(c.task_id) === parseInt(task_id));
+      const card = column.cards.find(c => Number(c.task_id) === Number(task_id));
       if (!card) return;
-      const checklistItem = card.checklist.find(item => parseInt(item.id) === parseInt(checklist_id));
+      const checklistItem = card.checklist.find(item => Number(item.id) === Number(checklist_id));
       if (checklistItem) {
         checklistItem.is_checked = is_checked;
       }
@@ -9709,27 +9701,73 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_10__.createSlice
     /**
      * labels
      * Delete label from board
-     */.addCase(_TaskDetailsActions_TaskDetailsActions__WEBPACK_IMPORTED_MODULE_9__.deleteLabels.fulfilled, (state, action) => {
+     */.addCase(_TaskDetailsActions_TaskDetailsActions__WEBPACK_IMPORTED_MODULE_9__.deleteLabel.fulfilled, (state, action) => {
       const {
         res,
         board_id,
         label_id
       } = action.payload;
-      const board = state.data.find(b => parseInt(b.board_id) === parseInt(board_id));
+      const board = state.data.find(b => Number(b.board_id) === Number(board_id));
       if (!board) return;
       board.labels = board.labels.filter(label => Number(label.id) !== Number(label_id));
     })
     /**
      * labels
      * Create label into board
-     */.addCase(createLabel.fulfilled, (state, action) => {
+     */.addCase(_TaskDetailsActions_TaskDetailsActions__WEBPACK_IMPORTED_MODULE_9__.createLabel.fulfilled, (state, action) => {
       const {
         res,
         board_id
       } = action.payload;
-      const board = state.data.find(b => parseInt(b.board_id) === parseInt(board_id));
+      const board = state.data.find(b => Number(b.board_id) === Number(board_id));
       if (!board) return;
       board.labels = [...board.labels, res];
+    })
+    /**
+     * labels
+     * Handles pending state for task label updates
+     * Optimistically updates UI by applying label changes before API confirmation
+     */.addCase(_TaskDetailsActions_TaskDetailsActions__WEBPACK_IMPORTED_MODULE_9__.updateTaskLabels.pending, (state, action) => {
+      const {
+        board_id,
+        column_id,
+        task_id,
+        payloadData: {
+          zenboards_label
+        }
+      } = action.meta.arg;
+      const board = state.data.find(b => Number(b.board_id) === Number(board_id));
+      if (!board) return;
+      const column = board.columns.find(c => Number(c.id) === Number(column_id));
+      if (!column) return;
+      const card = column.cards.find(c => Number(c.task_id) === Number(task_id));
+      if (!card) return;
+      const newLabels = board.labels.filter(label => zenboards_label.includes(label.id));
+      card.labels = newLabels;
+    })
+    /**
+     * labels
+    * Handles successful completion of task label update
+    * Reconciles optimistic update with actual API response data
+     */.addCase(_TaskDetailsActions_TaskDetailsActions__WEBPACK_IMPORTED_MODULE_9__.updateTaskLabels.fulfilled, (state, action) => {
+      const {
+        res,
+        board_id,
+        column_id,
+        task_id
+      } = action.payload;
+      const board = state.data.find(b => Number(b.board_id) === Number(board_id));
+      if (!board) return;
+      const column = board.columns.find(c => Number(c.id) === Number(column_id));
+      if (!column) return;
+      const card = column.cards.find(c => Number(c.task_id) === Number(task_id));
+      if (!card) return;
+      card.labels = card.labels.map(label => {
+        if (Number(label.id) === Number(res.id)) {
+          return res;
+        }
+        return label;
+      });
     });
   }
 });
@@ -9805,7 +9843,7 @@ const updateTaskLabels = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.create
         type: 'success'
       }));
       return {
-        res,
+        res: res.data.card_data.labels,
         board_id,
         column_id,
         task_id

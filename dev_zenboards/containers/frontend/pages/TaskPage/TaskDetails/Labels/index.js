@@ -16,7 +16,6 @@ const Labels = ({ cardData = {} }) => {
   const boards = useSelector((state) => state.boards);
   const currentBoard = boards.data.find((board) => board.board_id === cardData?.board_id);
 
-  const [selectedLabels, setSelectedLabels] = useState(cardData?.labels ?? []);
   const [selectedColor, setSelectedColor] = useState(null);
   const [isOpen, setIsOpen] = useState(false);
   const [isOpenForm, setIsOpenForm] = useState(false);
@@ -25,19 +24,21 @@ const Labels = ({ cardData = {} }) => {
 
   const dispatch = useDispatch();
 
+  const cardLabels = cardData?.labels || [];
+  const boardLabels = currentBoard?.labels || [];
+
   const toggleLabel = (labelId) => {
-    setSelectedLabels((prev) => {
-      const isLabelSelected = prev.some((l) => l.id === labelId);
+      const isLabelSelected = cardLabels.some((l) => l.id === labelId);
       let newSelectedLabels;
 
       if (isLabelSelected) {
-        newSelectedLabels = prev.filter((l) => l.id !== labelId);
+        newSelectedLabels = cardLabels.filter((l) => l.id !== labelId);
       } else {
         const labelToAdd = currentBoard?.labels?.find((l) => l.id === labelId);
         if (labelToAdd) {
-          newSelectedLabels = [...prev, labelToAdd];
+          newSelectedLabels = [...cardLabels, labelToAdd];
         } else {
-          newSelectedLabels = prev;
+          newSelectedLabels = cardLabels;
         }
       }
 
@@ -54,13 +55,9 @@ const Labels = ({ cardData = {} }) => {
           board_id: cardData.board_id,
         }));
       }
-
-      return newSelectedLabels;
-    });
   };
 
   const handleCreateLabel = (newLabel) => {
-    setSelectedLabels((prev) => [...prev, newLabel]);
   };
 
   useClickOutside(dropdownRef, () => setIsOpen(false));
@@ -68,7 +65,7 @@ const Labels = ({ cardData = {} }) => {
   return (
     <Flex flexDirection="column" justifyContent="center" position="relative" width="36%" gap="8px">
       <Flex gap="8px" flexWrap="wrap">
-        {selectedLabels.map((label) => (
+        {cardLabels.map((label) => (
           <Box
             key={label.id}
             bg={label.bg_color}
@@ -96,8 +93,8 @@ const Labels = ({ cardData = {} }) => {
         setIsOpenForm={setIsOpenForm}
         setSelectedColor={setSelectedColor}
         searchTerm={searchTerm}
-        filteredLabels={currentBoard?.labels ?? []}
-        selectedLabels={selectedLabels}
+        boardLabels={boardLabels}
+        cardLabels={cardLabels}
         setSearchTerm={setSearchTerm}
         toggleLabel={toggleLabel}
         dropdownRef={dropdownRef}
@@ -111,7 +108,7 @@ const Labels = ({ cardData = {} }) => {
         cardData={cardData}
         selectedColor={selectedColor}
         setSelectedColor={setSelectedColor}
-        board_colors={currentBoard?.labels ?? []}
+        boardLabels={boardLabels}
       />}
 
     </Flex>

@@ -8,8 +8,8 @@ const LabelsSelector = ({
     setIsOpenForm,
     dropdownRef,
     searchTerm = '',
-    filteredLabels = [],
-    selectedLabels = [],
+    boardLabels = [],
+    cardLabels = [],
     setSearchTerm= () => {},
     toggleLabel = () => {},
     setSelectedColor = () => {}
@@ -21,16 +21,15 @@ const LabelsSelector = ({
             <Separator width="100%" />
 
             <Flex flexDirection="column" gap="8px" maxH="200px" overflowY="auto" width="100%">
-                {filteredLabels.map((label) => (
+                {boardLabels.map((label) => (
                     <Flex justifyContent="space-between" alignItems="center" key={label.id} p={2} _hover={{bg: "var(--zenboards-secondary-color)"}}>
                         <Flex gap="6px" alignItems="center">
                             <Checkbox.Root
                                 size="xs"
                                 cursor="pointer"
-                                checked={selectedLabels.some((l) => l.id === label.id)}
+                                checked={cardLabels.some((l) => l.id === label.id)}
                                 onCheckedChange={(e) => {
                                     const value = e.checked;
-                                    console.log({value});
                                     toggleLabel(label.id);
                                 }}
                                 colorPalette="blue"

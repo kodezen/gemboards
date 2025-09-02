@@ -40,7 +40,7 @@ export const updateTaskLabels = createAsyncThunk('zenBoards/updateTaskLabels', (
                         type: 'success',
                     })
                 );
-                return {res, board_id, column_id, task_id};
+                return {res : res.data.card_data.labels, board_id, column_id, task_id};
             })
     } catch (error) {
         thunkAPI.dispatch(

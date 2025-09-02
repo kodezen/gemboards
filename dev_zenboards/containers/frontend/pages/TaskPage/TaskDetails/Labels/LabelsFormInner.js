@@ -13,7 +13,7 @@ const LabelsFormInner = ({
     setIsOpenForm,
     dropdownRef,
     cardData = {},
-    board_colors = [],
+    boardLabels = [],
     selectedColor,
     setSelectedColor,
     onCreateLabel,
@@ -141,7 +141,7 @@ const LabelsFormInner = ({
                 <Text fontSize="14px" fontWeight="500" lineHeight="20px" marginBottom="5px">Colors</Text>
 
                 <Flex flexWrap='wrap' gap="4px" width="100%">
-                    {board_colors.map(color => (
+                    {boardLabels.map(color => (
                         <Box
                             key={color.id}
                             width="24px"
