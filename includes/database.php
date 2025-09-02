@@ -121,6 +121,8 @@ class Database
 
         $labels = Helper::config('default_labels');
 
+        $count = 0;
+
         foreach ($labels as $label) {
             if (!term_exists($label['name'], $taxonomy)) {
                 $term = wp_insert_term($label['name'], $taxonomy, [
@@ -131,10 +133,13 @@ class Database
                     $term_id = $term['term_id'];
                     update_term_meta($term_id, 'bg_color', $label['bg_color']);
                     update_term_meta($term_id, 'text_color', $label['text_color']);
+                    $count++;
                 }
             }
         }
 
-        update_option('zenboards_initial_labels_created', true);
+        if( $count === 20 ) {
+            update_option('zenboards_initial_labels_created', true);
+        }
     }
 }
