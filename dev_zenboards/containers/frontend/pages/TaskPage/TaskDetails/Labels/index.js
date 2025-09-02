@@ -9,6 +9,7 @@ import { FiPlus } from "react-icons/fi";
 import LabelsFormInner from './LabelsFormInner';
 import LabelsSelector from './LabelsSelector';
 import { useSelector } from 'react-redux';
+import { useClickOutside } from '@ZHooks/index';
 
 const predefinedLabels = [
   { id: 1, bg_color: '#e8f5e8', text_color: '#4bce97', board_id: 12, title: 'Bug' },
@@ -37,8 +38,8 @@ const Labels = ({ cardData = {} }) => {
   const boards = useSelector((state) => state.boards);
   const currentBoard = boards.data.find((board) => board.board_id === cardData?.board_id);
 
-  const [selectedLabels, setSelectedLabels] = useState(currentBoard?.labels || []);
-  const [allLabels, setAllLabels] = useState(predefinedLabels); // Track all available labels
+  const [selectedLabels, setSelectedLabels] = useState(cardData?.labels || []);
+  const [allLabels, setAllLabels] = useState(currentBoard?.labels); // Track all available labels
   const [isOpen, setIsOpen] = useState(false);
   const [isOpenForm, setIsOpenForm] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
@@ -62,16 +63,10 @@ const Labels = ({ cardData = {} }) => {
     label.title.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
-  useEffect(() => {
-    const handleClickOutside = (e) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
-        setIsOpen(false);
-        setIsOpenForm(false);
-      }
-    };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, []);
+  useClickOutside(dropdownRef, () => {
+    setIsOpen(false);
+    setIsOpenForm(false);
+  });
 
   return (
     <Flex flexDirection="column" justifyContent="center" position="relative" width="36%" gap="8px">
