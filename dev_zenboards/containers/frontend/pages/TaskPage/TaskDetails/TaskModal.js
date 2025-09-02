@@ -388,15 +388,19 @@ const TaskModal = ({
                         })
                     )}
                 </Box>
-
+                    {/* Open Checklist Popover temporary button */}
+                    <Button onClick={() => setOpenChecklistPopover(true)}>
+                        {__("Add Checklist", "zenboards")}
+                    </Button>
                 <Button onClick={() => { setOpenAttachmentModal(true) }} display="flex" gap={1} alignItems="center" borderWidth="1px" borderColor="var(--zenboards-border-color)" bg="transparent" color="var(--zenboards-font-color)" width="100%" marginTop="12px">
                     <FiUploadCloud /> {__("Upload", "zenboards")}
                 </Button>
 
-                <Checklist
-                    cardData={cardData}
-                // addMember={}
-                />
+                {cardData?.checklist.length > 0 && (
+                    <Checklist
+                        cardData={cardData}
+                    />
+                )}
 
                 <Tab
                     tabs={tabsData}
@@ -446,7 +450,6 @@ const TaskModal = ({
                     onClose={() => setOpenAttachmentModal(false)}
                     onFileUpload={uploadFile}
                 />
-                {console.log('cardData?.attachments', openAttachmentModal)}
             </ZBDrawer>
         </>
     );
