@@ -113,7 +113,7 @@ class Database
     {
         $is_created = get_option('zenboards_initial_labels_created', false);
 
-        if( ! $is_created ) {
+        if( $is_created ) {
             return;
         }
 
