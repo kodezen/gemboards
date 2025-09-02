@@ -8,8 +8,9 @@ import {
 import { FiPlus } from "react-icons/fi";
 import LabelsFormInner from './LabelsFormInner';
 import LabelsSelector from './LabelsSelector';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { useClickOutside } from '@ZHooks/index';
+import { setLabels } from '@ZRedux/slices/BoardSlice/TaskDetailsActions/TaskDetailsActions';
 
 const Labels = ({ cardData = {} }) => {
   const boards = useSelector((state) => state.boards);
@@ -22,17 +23,37 @@ const Labels = ({ cardData = {} }) => {
   const [searchTerm, setSearchTerm] = useState('');
   const dropdownRef = useRef(null);
 
-  const toggleLabel = (labelId) => {
-    setSelectedLabels((prev) =>
-      prev.some((l) => l.id === labelId)
-        ? prev.filter((l) => l.id !== labelId)
-        : [...prev, currentBoard.labels.find((l) => l.id === labelId)]
-    );
-  };
+  const dispatch = useDispatch();
 
-  const handleCreateLabel = (newLabel) => {
-    setAllLabels((prev) => [...prev, newLabel]);
-    
+  const toggleLabel = (labelId) => {
+    setSelectedLabels((prev) => {
+      const isLabelSelected = prev.some((l) => l.id === labelId);
+      let newSelectedLabels;
+      
+      if (isLabelSelected) {
+        newSelectedLabels = prev.filter((l) => l.id !== labelId);
+      } else {
+        const labelToAdd = currentBoard?.labels?.find((l) => l.id === labelId);
+        if (labelToAdd) {
+          newSelectedLabels = [...prev, labelToAdd];
+        } else {
+          newSelectedLabels = prev; // No change if label not found
+        }
+      }
+      
+      // Dispatch the updated labels to Redux
+      dispatch(setLabels({
+        task_id: cardData.id,
+        labels: newSelectedLabels,
+        column_id: cardData.column_id,
+        board_id: cardData.board_id,
+      }));
+      
+      return newSelectedLabels;
+    });
+  };
+  
+  const handleCreateLabel = (newLabel) => {    
     setSelectedLabels((prev) => [...prev, newLabel]);
   };
 
