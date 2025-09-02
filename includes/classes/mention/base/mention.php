@@ -10,15 +10,18 @@ abstract class Mention {
 	protected string $key = 'zb_mentioned';
 	protected string $content;
 	protected int   $id;
+	protected bool $dispatch_hooks = true;
 	
-	public function __construct( string $content, int $id ) {
+	public function __construct( string $content, int $id, bool $dispatch_hooks = true  ) {
 		$this->content = $content;
 		$this->id 	   = $id;
+		$this->dispatch_hooks = $dispatch_hooks;
 	}
 
 	abstract protected function get_mentioned() : ?array;
 	abstract protected function update_mentioned( array $usernames ) : void;
-
+	abstract public function rendered( bool $update = false ): ?string;
+	
 	protected function get_usernames_as_link( array $usernames ) : ?array {
 		if ( empty( $usernames ) ) return [];
 		$users = ( new DB( 'users' ) )
@@ -49,13 +52,13 @@ abstract class Mention {
 	
 		$newly_mentioned = array_diff( $usernames, $this->get_mentioned() );
 		// fire this action when new  username is available, which is not mentioned yet
-		if ( ! empty( $newly_mentioned ) ) {
+		if ( $this->dispatch_hooks && ! empty( $newly_mentioned ) ) {
 			do_action( "zenboard/{$this->type}/mentioned", $this->id, $newly_mentioned );
 		}
 
 		$removed = array_diff( $this->get_mentioned(), $usernames );
 		// fire this action when remove user[s] fropm mention on edit
-		if ( ! empty( $removed ) ) {
+		if ( $this->dispatch_hooks && ! empty( $removed ) ) {
 			do_action( "zenboard/{$this->type}/mention/remove", $this->id, $removed );
 		}
 	

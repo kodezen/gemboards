@@ -18,7 +18,7 @@ class Comment extends  Base\Mention {
 				$content = $response->data['content']['rendered'] ?? '';
 				$ins = new static( $content, $comment->comment_ID );
 		
-				$response->data['content']['rendered'] =  get_comment_meta( $ins->id, $ins->type . '_rendered', true );
+				$response->data['content']['rendered'] =  $ins->rendered();
 				$response->data['content']['raw'] =  $content;
 
 				if ( 
@@ -26,7 +26,7 @@ class Comment extends  Base\Mention {
 					empty( $response->data['content']['rendered'] ) 
 				) {
 					$ins = new static( $comment->comment_content, $comment->comment_ID );
-					update_comment_meta( $ins->id, $ins->type . '_rendered', $ins->get_rendered_content() );
+					$response->data['content']['rendered'] = $ins->rendered( true );
 				}
 			}
 			return $response;
@@ -38,9 +38,16 @@ class Comment extends  Base\Mention {
 			$post_type = ZENBOARDS_PLUGIN_SLUG . '_task';
 			if ( $post_type === $target_post_type ) {
 				$ins = new static( $comment->comment_content, $comment->comment_ID );
-				update_comment_meta( $ins->id, $ins->type . '_rendered', $ins->get_rendered_content() );
+				$ins->rendered( true );
 			}
 		}, 10, 3);
+	}
+
+	public function rendered( bool $update = false ): ?string {
+		if ( $update ) {
+			update_comment_meta( $this->id, $this->type . '_rendered', $this->get_rendered_content() );
+		}
+		return get_comment_meta( $this->id, $this->type . '_rendered', true );
 	}
 
 	protected function get_mentioned() : ?array {
