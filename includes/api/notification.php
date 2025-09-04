@@ -67,7 +67,7 @@ class Notification extends WP_REST_Controller
         $results = ( new DB( Helper::BOARDS_NOTIFICATION_TABLE, 'nt' ) )
             ->select( [ 'nt.*', 'ntu.is_read' ] )
             ->join( Helper::BOARDS_NOTIFIED_USER_TABLE, 'ntu', 'nt.id = ntu.notification_id' )
-            ->where( 'ntu.to_user_id', '=', 3, '%d' )
+            ->where( 'ntu.to_user_id', '=', get_current_user_id(), '%d' )
             ->limit( $per_page )
             ->offset( $offset )
             ->latest()
