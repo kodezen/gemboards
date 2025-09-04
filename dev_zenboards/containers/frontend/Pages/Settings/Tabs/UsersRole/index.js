@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   Button,
   Flex,
@@ -9,7 +9,6 @@ import {
   ButtonGroup,
   IconButton,
   Pagination,
-  Skeleton,
 } from '@chakra-ui/react';
 import { IoIosSearch } from 'react-icons/io';
 import { IoFilter } from 'react-icons/io5';
@@ -23,9 +22,9 @@ import UserDialog from './components/UserDialog';
 const STATIC_USERS = [
   {
     user_id: 1,
-    first_name: 'Ayesha',
-    last_name: 'Khan',
-    email: 'ayesha.khan@example.com',
+    first_name: 'Sarah',
+    last_name: 'Rahman',
+    email: 'sararahman@gmail.com',
     avatar_url: '/assets/images/avatar_placeholder.png',
     roles: ['Dev Team', 'Plugins', 'Plugin Development'],
     created_at: '2025-08-14',
@@ -59,13 +58,18 @@ const UserRole = () => {
   const perPageUsers = 10;
   const currentPage = 1;
 
+  // NEW: local state to control Manage Permission dialog (static)
+  const [permOpen, setPermOpen] = useState(false);
+  const [selectedUser, setSelectedUser] = useState(null);
+
+  const handleManagePermission = (user) => {
+    setSelectedUser(user);
+    setPermOpen(true);
+  };
+
   return (
     <Flex {...settingsContent}>
-      <ZenTopBar
-        isStickyScroll={true}
-        title={'User role'}
-        subtitle={'Manage your personal details'}
-      />
+      <ZenTopBar isStickyScroll={true} title={'User role'} subtitle={'Manage your personal details'} />
 
       <ZenTopBar
         title={'Users'}
@@ -79,7 +83,7 @@ const UserRole = () => {
         borderBottomWidth="0"
       />
 
-      <Flex direction="column" marginTop="20px" border={"1px solid #E0E4E8"} borderRadius="4px" overflow="hidden" w="100%">
+      <Flex direction="column" marginTop="20px" border={'1px solid #E0E4E8'} borderRadius="4px" overflow="hidden" w="100%">
         {/* Top actions */}
         <Flex justifyContent="space-between" width="100%" padding="18px" background="white" alignItems="center" flexWrap="wrap">
           <Flex gap="10px">
@@ -100,26 +104,26 @@ const UserRole = () => {
           <Table.Header background="#F6F7F8" borderTop="1px solid #E0E4E8">
             <Table.Row>
               <Table.ColumnHeader w={'30%'} padding="10px 14px">
-                <ZBLabel label={'Name'} color='#586774'/>
+                <ZBLabel label={'Name'} color="#586774" />
               </Table.ColumnHeader>
               <Table.ColumnHeader w={'65%'} padding="10px 14px">
-                <ZBLabel label={'Project/Board'} color='#586774'/>
+                <ZBLabel label={'Project/Board'} color="#586774" />
               </Table.ColumnHeader>
               <Table.ColumnHeader w={'5%'} padding="10px 14px">
-                <ZBLabel label={'Action'} color='#586774'/>
+                <ZBLabel label={'Action'} color="#586774" />
               </Table.ColumnHeader>
             </Table.Row>
           </Table.Header>
 
-          <Table.Body>
-            {users.length > 0 ? (
-              users.map((item, idx) => (
-                <UserRow key={item.user_id ?? idx} index={idx} item={item} onEdit={() => {}} />
-              ))
-            ) : (
-              <Text padding="14px">{'No data found'}</Text>
-            )}
-          </Table.Body>
+        <Table.Body>
+          {users.length > 0 ? (
+            users.map((item, idx) => (
+              <UserRow key={item.user_id ?? idx} index={idx} item={item} onManagePermission={() => handleManagePermission(item)} />
+            ))
+          ) : (
+            <Text padding="14px">{'No data found'}</Text>
+          )}
+        </Table.Body>
         </Table.Root>
 
         {/* Pagination */}
@@ -149,7 +153,8 @@ const UserRole = () => {
         </Pagination.Root>
       </Flex>
 
-      <UserDialog isOpen={false} mode={'add'} dialogOpen={{ isShow: false, data: null }} setDialogOpen={() => {}} onSubmit={() => {}} user={null} />
+      {/* Manage Permission Dialog */}
+      <UserDialog isOpen={permOpen} mode={'manage'} dialogOpen={{ isShow: permOpen, data: null }} setDialogOpen={() => setPermOpen(false)} user={selectedUser} />
     </Flex>
   );
 };

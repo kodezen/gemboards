@@ -1,15 +1,65 @@
 import React from 'react';
-import { Button, Dialog, Portal, Separator, Fieldset, Flex, Text, Avatar, CloseButton, Input, Field, Checkbox } from '@chakra-ui/react';
+import { Button, Dialog, Portal, Separator, Fieldset, Flex, Text, Avatar, CloseButton, Table, Box } from '@chakra-ui/react';
+import Select from 'react-select';
 
-const UserDialog = ({ isOpen = false, mode = 'add', dialogOpen = { isShow: false, data: null }, setDialogOpen = () => {}, onSubmit = () => {}, user = null }) => {
+// Static boards to match the screenshot
+const STATIC_BOARDS = [
+  { board: 'Dev Team', type: 'Docs', role: 'Member' },
+  { board: 'Graphics Design', type: 'Kanban', role: 'Manager' },
+  { board: 'Dev Team', type: 'Scrum', role: 'Guest' },
+];
+
+const ROLE_OPTIONS = [
+  { value: 'Admin', label: 'Admin' },
+  { value: 'Manager', label: 'Manager' },
+  { value: 'Member', label: 'Member' },
+  { value: 'Guest', label: 'Guest' },
+];
+
+// react-select styles to visually match the screenshot
+const roleSelectStyles = {
+  container: (base) => ({ ...base, width: 160 }),
+  control: (base) => ({
+    ...base,
+    minHeight: 36,
+    height: 36,
+    borderColor: '#CBD1D7',
+    boxShadow: 'none',
+    ':hover': { borderColor: '#CBD1D7' },
+    borderRadius: 6,
+  }),
+  valueContainer: (base) => ({ ...base, padding: '2px 8px' }),
+  indicatorsContainer: (base) => ({ ...base, height: 36 }),
+  indicatorSeparator: () => ({ display: 'none' }),
+  menu: (base) => ({ ...base, zIndex: 10 }),
+  option: (base, state) => ({
+    ...base,
+    fontSize: 14,
+    backgroundColor: state.isFocused ? '#F1F5F9' : '#fff',
+    color: '#111827',
+  }),
+};
+
+const UserDialog = ({ isOpen = false, mode = 'manage', dialogOpen = { isShow: false, data: null }, setDialogOpen = () => {}, user = null }) => {
+  const title = 'Manage permission';
+
   return (
-    <Dialog.Root open={isOpen} onOpenChange={() => {}} placement="center" motionPreset="slide-in-bottom" size="lg">
+    <Dialog.Root
+      open={isOpen}
+      onOpenChange={(p) => {
+        const open = typeof p === 'boolean' ? p : p?.open;
+        if (!open) setDialogOpen(false);
+      }}
+      placement="center"
+      motionPreset="slide-in-bottom"
+      size="lg"
+    >
       <Portal>
         <Dialog.Backdrop />
         <Dialog.Positioner>
           <Dialog.Content>
             <Dialog.Header>
-              <Dialog.Title fontSize="16px" fontWeight="800">{mode === 'add' ? 'Add user' : 'Edit role'}</Dialog.Title>
+              <Dialog.Title fontSize="16px" fontWeight="800">{title}</Dialog.Title>
             </Dialog.Header>
 
             <Separator />
@@ -17,20 +67,71 @@ const UserDialog = ({ isOpen = false, mode = 'add', dialogOpen = { isShow: false
             <Dialog.Body>
               <Fieldset.Root size="lg">
                 <Fieldset.Content>
-                  
+                  {/* Person row + admin button */}
+                  <Flex align="center" justify="space-between" mb="16px">
+                    <Flex gap="10px" align="center">
+                      <Avatar.Root size="sm">
+                        <Avatar.Fallback />
+                        <Avatar.Image src={user?.avatar_url || '/assets/images/avatar_placeholder.png'} rounded="full" />
+                      </Avatar.Root>
+                      <Flex direction="column">
+                        <Text fontWeight="semibold">{user ? `${user.first_name} ${user.last_name}` : '—'}</Text>
+                        <Text fontSize="sm" color="#738496">{user?.email || '—'}</Text>
+                      </Flex>
+                    </Flex>
+
+                    <Button
+                      variant="outline"
+                      color="#454F59"
+                      borderColor="#CBD1D7"
+                      background={"#E0E4E8"}
+                      bg="#EEF2F5"
+                      _hover={{ bg: '#E7EDF2' }}
+                      cursor="default"
+                    >
+                      Promote to ZenBoard admin
+                    </Button>
+                  </Flex>
+
+                  {/* Permission Table */}
+                  <Box border="1px solid #E0E4E8" borderRadius="6px">
+                    <Table.Root>
+                      <Table.Header background="#F6F7F8">
+                        <Table.Row>
+                          <Table.ColumnHeader width={"40%"} fontSize={"md"} fontWeight={"medium"} color={"#141A24"}>Board</Table.ColumnHeader>
+                          <Table.ColumnHeader width={"40%"} fontSize={"md"} fontWeight={"medium"} color={"#141A24"}>Type</Table.ColumnHeader>
+                          <Table.ColumnHeader width={"20%"} fontSize={"md"} fontWeight={"medium"} color={"#141A24"}>Role</Table.ColumnHeader>
+                        </Table.Row>
+                      </Table.Header>
+                      <Table.Body>
+                        {STATIC_BOARDS.map((row, i) => (
+                          <Table.Row key={i}>
+                            <Table.Cell fontSize={"md"} fontWeight={"medium"} color={"#141A24"}> {row.board} </Table.Cell>
+                            <Table.Cell fontSize={"md"} fontWeight={"medium"} color={"#141A24"}> {row.type} </Table.Cell>
+                            <Table.Cell>
+                              <Flex width="115px">
+                                <Select
+                                  defaultValue={{ value: row.role, label: row.role }}
+                                  options={ROLE_OPTIONS}
+                                  styles={roleSelectStyles}
+                                  isSearchable={false}
+                                  // UI-only; no state persisted
+                                  onChange={() => {}}
+                                />
+                              </Flex>
+                            </Table.Cell>
+                          </Table.Row>
+                        ))}
+                      </Table.Body>
+                    </Table.Root>
+                  </Box>
                 </Fieldset.Content>
               </Fieldset.Root>
             </Dialog.Body>
 
             <Dialog.Footer>
-              {mode === 'add' && (
-                <Button color="#454F59" border="1px solid #CBD1D7" background="none" isDisabled>
-                  {'Cancel'}
-                </Button>
-              )}
-              <Button marginTop="auto" background="#2A3BEE" isDisabled>
-                {!dialogOpen.data && mode === 'add' ? 'Add user' : 'Done'}
-              </Button>
+              <Button variant="outline" onClick={() => setDialogOpen(false)}>Cancel</Button>
+              <Button background="#2A3BEE">Save changes</Button>
             </Dialog.Footer>
 
             <Dialog.CloseTrigger asChild>

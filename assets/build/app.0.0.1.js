@@ -3950,27 +3950,105 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@ark-ui/react/dist/components/portal/portal.js");
 /* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/separator/separator.js");
 /* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/fieldset/fieldset.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/button/button.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/button/close-button.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/flex/flex.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/avatar/avatar.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/typography/text.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/button/button.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/box/box.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/table/table.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/button/close-button.js");
+/* harmony import */ var react_select__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! react-select */ "./node_modules/react-select/dist/react-select.esm.js");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__);
 
 
 
+
+// Static boards to match the screenshot
+
+const STATIC_BOARDS = [{
+  board: 'Dev Team',
+  type: 'Docs',
+  role: 'Member'
+}, {
+  board: 'Graphics Design',
+  type: 'Kanban',
+  role: 'Manager'
+}, {
+  board: 'Dev Team',
+  type: 'Scrum',
+  role: 'Guest'
+}];
+const ROLE_OPTIONS = [{
+  value: 'Admin',
+  label: 'Admin'
+}, {
+  value: 'Manager',
+  label: 'Manager'
+}, {
+  value: 'Member',
+  label: 'Member'
+}, {
+  value: 'Guest',
+  label: 'Guest'
+}];
+
+// react-select styles to visually match the screenshot
+const roleSelectStyles = {
+  container: base => ({
+    ...base,
+    width: 160
+  }),
+  control: base => ({
+    ...base,
+    minHeight: 36,
+    height: 36,
+    borderColor: '#CBD1D7',
+    boxShadow: 'none',
+    ':hover': {
+      borderColor: '#CBD1D7'
+    },
+    borderRadius: 6
+  }),
+  valueContainer: base => ({
+    ...base,
+    padding: '2px 8px'
+  }),
+  indicatorsContainer: base => ({
+    ...base,
+    height: 36
+  }),
+  indicatorSeparator: () => ({
+    display: 'none'
+  }),
+  menu: base => ({
+    ...base,
+    zIndex: 10
+  }),
+  option: (base, state) => ({
+    ...base,
+    fontSize: 14,
+    backgroundColor: state.isFocused ? '#F1F5F9' : '#fff',
+    color: '#111827'
+  })
+};
 const UserDialog = ({
   isOpen = false,
-  mode = 'add',
+  mode = 'manage',
   dialogOpen = {
     isShow: false,
     data: null
   },
   setDialogOpen = () => {},
-  onSubmit = () => {},
   user = null
 }) => {
+  const title = 'Manage permission';
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.DialogRoot, {
     open: isOpen,
-    onOpenChange: () => {},
+    onOpenChange: p => {
+      const open = typeof p === 'boolean' ? p : p?.open;
+      if (!open) setDialogOpen(false);
+    },
     placement: "center",
     motionPreset: "slide-in-bottom",
     size: "lg",
@@ -3981,29 +4059,122 @@ const UserDialog = ({
             children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.DialogTitle, {
               fontSize: "16px",
               fontWeight: "800",
-              children: mode === 'add' ? 'Add user' : 'Edit role'
+              children: title
             })
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Separator, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.DialogBody, {
             children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.FieldsetRoot, {
               size: "lg",
-              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.FieldsetContent, {})
+              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.FieldsetContent, {
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Flex, {
+                  align: "center",
+                  justify: "space-between",
+                  mb: "16px",
+                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Flex, {
+                    gap: "10px",
+                    align: "center",
+                    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.AvatarRoot, {
+                      size: "sm",
+                      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.AvatarFallback, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.AvatarImage, {
+                        src: user?.avatar_url || '/assets/images/avatar_placeholder.png',
+                        rounded: "full"
+                      })]
+                    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Flex, {
+                      direction: "column",
+                      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Text, {
+                        fontWeight: "semibold",
+                        children: user ? `${user.first_name} ${user.last_name}` : '—'
+                      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Text, {
+                        fontSize: "sm",
+                        color: "#738496",
+                        children: user?.email || '—'
+                      })]
+                    })]
+                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Button, {
+                    variant: "outline",
+                    color: "#454F59",
+                    borderColor: "#CBD1D7",
+                    background: "#E0E4E8",
+                    bg: "#EEF2F5",
+                    _hover: {
+                      bg: '#E7EDF2'
+                    },
+                    cursor: "default",
+                    children: "Promote to ZenBoard admin"
+                  })]
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Box, {
+                  border: "1px solid #E0E4E8",
+                  borderRadius: "6px",
+                  children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.TableRoot, {
+                    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.TableHeader, {
+                      background: "#F6F7F8",
+                      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.TableRow, {
+                        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.TableColumnHeader, {
+                          width: "40%",
+                          fontSize: "md",
+                          fontWeight: "medium",
+                          color: "#141A24",
+                          children: "Board"
+                        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.TableColumnHeader, {
+                          width: "40%",
+                          fontSize: "md",
+                          fontWeight: "medium",
+                          color: "#141A24",
+                          children: "Type"
+                        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.TableColumnHeader, {
+                          width: "20%",
+                          fontSize: "md",
+                          fontWeight: "medium",
+                          color: "#141A24",
+                          children: "Role"
+                        })]
+                      })
+                    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.TableBody, {
+                      children: STATIC_BOARDS.map((row, i) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.TableRow, {
+                        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.TableCell, {
+                          fontSize: "md",
+                          fontWeight: "medium",
+                          color: "#141A24",
+                          children: [" ", row.board, " "]
+                        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.TableCell, {
+                          fontSize: "md",
+                          fontWeight: "medium",
+                          color: "#141A24",
+                          children: [" ", row.type, " "]
+                        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.TableCell, {
+                          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Flex, {
+                            width: "115px",
+                            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(react_select__WEBPACK_IMPORTED_MODULE_12__["default"], {
+                              defaultValue: {
+                                value: row.role,
+                                label: row.role
+                              },
+                              options: ROLE_OPTIONS,
+                              styles: roleSelectStyles,
+                              isSearchable: false
+                              // UI-only; no state persisted
+                              ,
+                              onChange: () => {}
+                            })
+                          })
+                        })]
+                      }, i))
+                    })]
+                  })
+                })]
+              })
             })
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.DialogFooter, {
-            children: [mode === 'add' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Button, {
-              color: "#454F59",
-              border: "1px solid #CBD1D7",
-              background: "none",
-              isDisabled: true,
-              children: 'Cancel'
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Button, {
-              marginTop: "auto",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Button, {
+              variant: "outline",
+              onClick: () => setDialogOpen(false),
+              children: "Cancel"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Button, {
               background: "#2A3BEE",
-              isDisabled: true,
-              children: !dialogOpen.data && mode === 'add' ? 'Add user' : 'Done'
+              children: "Save changes"
             })]
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.DialogCloseTrigger, {
             asChild: true,
-            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.CloseButton, {
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.CloseButton, {
               size: "sm"
             })
           })]
@@ -4047,13 +4218,10 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-
-// import CustomSwitch from '@Components/CustomSwitch';
-
 const UserRow = ({
   item,
   index,
-  onEdit
+  onManagePermission
 }) => {
   var _item$user_id, _item$email;
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.TableRow, {
@@ -4088,19 +4256,17 @@ const UserRow = ({
       })]
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.TableCell, {
       padding: "10px 14px",
-      children: Array.isArray(item?.roles) && item.roles.length > 0 ? item.roles.map((r, i) => {
-        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Badge, {
-          bg: "#fff",
-          color: "#454F59",
-          fontSize: "xs",
-          px: 2,
-          py: 1,
-          border: "1px solid #CBD1D7",
-          borderRadius: "md",
-          mr: "6px",
-          children: r
-        }, i);
-      }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Text, {
+      children: Array.isArray(item?.roles) && item.roles.length > 0 ? item.roles.map((r, i) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Badge, {
+        bg: '#fff',
+        color: '#454F59',
+        fontSize: "xs",
+        px: 2,
+        py: 1,
+        border: '1px solid #CBD1D7',
+        borderRadius: "md",
+        mr: "6px",
+        children: r
+      }, i)) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Text, {
         fontSize: "sm",
         color: "#38414A",
         children: "N/A"
@@ -4125,10 +4291,11 @@ const UserRow = ({
               children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.MenuItem, {
                 color: "#586774",
                 cursor: "pointer",
+                onClick: onManagePermission,
                 children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(react_icons_ri__WEBPACK_IMPORTED_MODULE_11__.RiUserSettingsLine, {}), " ", 'Manage permission']
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.MenuItem, {
                 color: "#E2483D",
-                cursor: "pointer",
+                cursor: "not-allowed",
                 children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(react_icons_ri__WEBPACK_IMPORTED_MODULE_11__.RiDeleteBinLine, {}), " ", 'Remove']
               })]
             })
@@ -4187,9 +4354,9 @@ __webpack_require__.r(__webpack_exports__);
 
 const STATIC_USERS = [{
   user_id: 1,
-  first_name: 'Ayesha',
-  last_name: 'Khan',
-  email: 'ayesha.khan@example.com',
+  first_name: 'Sarah',
+  last_name: 'Rahman',
+  email: 'sararahman@gmail.com',
   avatar_url: '/assets/images/avatar_placeholder.png',
   roles: ['Dev Team', 'Plugins', 'Plugin Development'],
   created_at: '2025-08-14',
@@ -4218,6 +4385,14 @@ const UserRole = () => {
   const totalUsers = users.length;
   const perPageUsers = 10;
   const currentPage = 1;
+
+  // NEW: local state to control Manage Permission dialog (static)
+  const [permOpen, setPermOpen] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
+  const [selectedUser, setSelectedUser] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null);
+  const handleManagePermission = user => {
+    setSelectedUser(user);
+    setPermOpen(true);
+  };
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Flex, {
     ..._assets_scss_chakra__WEBPACK_IMPORTED_MODULE_3__.settingsContent,
     children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_ZenTopBar__WEBPACK_IMPORTED_MODULE_1__["default"], {
@@ -4237,7 +4412,7 @@ const UserRole = () => {
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Flex, {
       direction: "column",
       marginTop: "20px",
-      border: "1px solid #E0E4E8",
+      border: '1px solid #E0E4E8',
       borderRadius: "4px",
       overflow: "hidden",
       w: "100%",
@@ -4320,7 +4495,7 @@ const UserRole = () => {
             return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_components_UserRow__WEBPACK_IMPORTED_MODULE_4__["default"], {
               index: idx,
               item: item,
-              onEdit: () => {}
+              onManagePermission: () => handleManagePermission(item)
             }, (_item$user_id = item.user_id) !== null && _item$user_id !== void 0 ? _item$user_id : idx);
           }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_14__.Text, {
             padding: "14px",
@@ -4363,15 +4538,14 @@ const UserRole = () => {
         })
       })]
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_components_UserDialog__WEBPACK_IMPORTED_MODULE_5__["default"], {
-      isOpen: false,
-      mode: 'add',
+      isOpen: permOpen,
+      mode: 'manage',
       dialogOpen: {
-        isShow: false,
+        isShow: permOpen,
         data: null
       },
-      setDialogOpen: () => {},
-      onSubmit: () => {},
-      user: null
+      setDialogOpen: () => setPermOpen(false),
+      user: selectedUser
     })]
   });
 };

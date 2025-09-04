@@ -1,13 +1,10 @@
 import React from 'react';
 import { Avatar, Flex, Table, Badge, Text, Menu, Portal } from '@chakra-ui/react';
 import { HiDotsHorizontal } from 'react-icons/hi';
-import { BsPersonGear } from 'react-icons/bs';
-import { CgBlock } from 'react-icons/cg';
-import { RiDeleteBinLine, RiUserSettingsLine } from 'react-icons/ri';
+import { RiUserSettingsLine, RiDeleteBinLine } from 'react-icons/ri';
 import ZBLabel from '@ZComponents/Chakra/ZbLabel';
-// import CustomSwitch from '@Components/CustomSwitch';
 
-const UserRow = ({ item, index, onEdit }) => {
+const UserRow = ({ item, index, onManagePermission }) => {
   return (
     <Table.Row key={item.user_id ?? index} background="white" borderTop="1px solid #CBD1D7">
       <Table.Cell padding="10px 14px" fontWeight="medium" color="#38414A" display="flex" gap="5px">
@@ -23,17 +20,13 @@ const UserRow = ({ item, index, onEdit }) => {
 
       <Table.Cell padding="10px 14px">
         {Array.isArray(item?.roles) && item.roles.length > 0 ? (
-          item.roles.map((r, i) => {
-            return (
-              <Badge key={i} bg={"#fff"} color={"#454F59"} fontSize="xs" px={2} py={1} border={"1px solid #CBD1D7"} borderRadius="md" mr="6px">
-                {r}
-              </Badge>
-            );
-          })
+          item.roles.map((r, i) => (
+            <Badge key={i} bg={'#fff'} color={'#454F59'} fontSize="xs" px={2} py={1} border={'1px solid #CBD1D7'} borderRadius="md" mr="6px">
+              {r}
+            </Badge>
+          ))
         ) : (
-          <Text fontSize="sm" color="#38414A">
-            N/A
-          </Text>
+          <Text fontSize="sm" color="#38414A">N/A</Text>
         )}
       </Table.Cell>
 
@@ -45,10 +38,10 @@ const UserRow = ({ item, index, onEdit }) => {
           <Portal>
             <Menu.Positioner>
               <Menu.Content>
-                <Menu.Item color='#586774' cursor="pointer">
+                <Menu.Item color="#586774" cursor="pointer" onClick={onManagePermission}>
                   <RiUserSettingsLine /> {'Manage permission'}
                 </Menu.Item>
-                <Menu.Item color="#E2483D" cursor="pointer">
+                <Menu.Item color="#E2483D" cursor="not-allowed">
                   <RiDeleteBinLine /> {'Remove'}
                 </Menu.Item>
               </Menu.Content>
@@ -61,4 +54,3 @@ const UserRow = ({ item, index, onEdit }) => {
 };
 
 export default UserRow;
-
