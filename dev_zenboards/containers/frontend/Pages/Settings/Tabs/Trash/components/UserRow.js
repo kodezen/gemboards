@@ -2,7 +2,7 @@ import React from 'react';
 import { Avatar, Table, Text, Menu, Portal } from '@chakra-ui/react';
 import { HiDotsHorizontal } from 'react-icons/hi';
 import { RiDeleteBinLine } from 'react-icons/ri';
-import ZBLabel from '@ZComponents/Chakra/ZbLabel';
+import ZBLabel from '@ZComponents/Chakra/Label/ZBLabel';
 import { LuRotateCw } from 'react-icons/lu';
 
 const UserRow = ({ item, index, onManagePermission }) => {

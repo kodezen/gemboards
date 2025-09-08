@@ -18,7 +18,7 @@ import { IoIosSearch } from 'react-icons/io';
 import { IoFilter } from 'react-icons/io5';
 import { LuChevronLeft, LuChevronRight } from 'react-icons/lu';
 import ZenTopBar from '@ZComponents/ZenTopBar';
-import ZBLabel from '@ZComponents/Chakra/ZbLabel';
+import ZBLabel from '@ZComponents/Chakra/Label/ZBLabel';
 import { settingsContent } from '../../../../../../../assets/scss/chakra';
 import UserRow from './components/UserRow';
 import UserDialog from './components/UserDialog';
