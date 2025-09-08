@@ -1,0 +1,162 @@
+import React, { useState } from 'react';
+import {
+  Button,
+  Flex,
+  Icon,
+  Input,
+  Table,
+  Text,
+  ButtonGroup,
+  IconButton,
+  Pagination,
+} from '@chakra-ui/react';
+import { IoIosSearch } from 'react-icons/io';
+import { IoFilter } from 'react-icons/io5';
+import { LuChevronLeft, LuChevronRight } from 'react-icons/lu';
+import ZenTopBar from '@ZComponents/ZenTopBar';
+import ZBLabel from '@ZComponents/Chakra/ZbLabel';
+import { settingsContent } from '../../../../../../../assets/scss/chakra';
+import UserRow from './components/UserRow';
+import UserDialog from './components/UserDialog';
+
+const STATIC_USERS = [
+  {
+    user_id: 1,
+    first_name: 'Sarah',
+    last_name: 'Rahman',
+    email: 'sararahman@gmail.com',
+    avatar_url: '/assets/images/avatar_placeholder.png',
+    roles: ['Dev Team', 'Plugins', 'Plugin Development'],
+    created_at: '2025-08-14',
+    status: 'active',
+  },
+  {
+    user_id: 2,
+    first_name: 'Rahim',
+    last_name: 'Uddin',
+    email: 'rahim.uddin@example.com',
+    avatar_url: '/assets/images/avatar_placeholder.png',
+    roles: ['Dev Team', 'Plugins', 'Plugin Development'],
+    created_at: '2025-08-10',
+    status: 'inactive',
+  },
+  {
+    user_id: 3,
+    first_name: 'Nabila',
+    last_name: 'Hassan',
+    email: 'nabila.hassan@example.com',
+    avatar_url: '/assets/images/avatar_placeholder.png',
+    roles: ['Dev Team', 'Plugins', 'Plugin Development'],
+    created_at: '2025-07-22',
+    status: 'active',
+  },
+];
+
+const UserRole = () => {
+  const users = STATIC_USERS;
+  const totalUsers = users.length;
+  const perPageUsers = 10;
+  const currentPage = 1;
+
+  // NEW: local state to control Manage Permission dialog (static)
+  const [permOpen, setPermOpen] = useState(false);
+  const [selectedUser, setSelectedUser] = useState(null);
+
+  const handleManagePermission = (user) => {
+    setSelectedUser(user);
+    setPermOpen(true);
+  };
+
+  return (
+    <Flex {...settingsContent}>
+      <ZenTopBar isStickyScroll={true} title={'User role'} subtitle={'Manage your personal details'} />
+
+      <ZenTopBar
+        title={'Users'}
+        titleSize="lg"
+        titleWeight="medium"
+        subtitle={'Configure the basic settings for your community.'}
+        subtitleSize="sm"
+        subtitleWeight="normal"
+        marginBottom="16px"
+        padding="0"
+        borderBottomWidth="0"
+      />
+
+      <Flex direction="column" marginTop="20px" border={'1px solid #E0E4E8'} borderRadius="4px" overflow="hidden" w="100%">
+        {/* Top actions */}
+        <Flex justifyContent="space-between" width="100%" padding="18px" background="white" alignItems="center" flexWrap="wrap">
+          <Flex gap="10px">
+            <Flex alignItems="center" background="white" position="relative" border="1px" borderColor="gray.200" borderRadius="md">
+              <Icon as={IoIosSearch} color="gray.600" size={14} style={{ position: 'absolute', left: '12px' }} />
+              <Input placeholder={'Search...'} size="sm" width={['100%', '250px']} paddingLeft={10} defaultValue="" isReadOnly />
+            </Flex>
+
+            <Button borderColor="#CBD1D7" variant="outline" color="#454F59" isDisabled>
+              <IoFilter width="16px" />
+              {'Filter'}
+            </Button>
+          </Flex>
+        </Flex>
+
+        {/* Table */}
+        <Table.Root size="sm" marginTop="0" variant="striped">
+          <Table.Header background="#F6F7F8" borderTop="1px solid #E0E4E8">
+            <Table.Row>
+              <Table.ColumnHeader w={'30%'} padding="10px 14px">
+                <ZBLabel label={'Name'} color="#586774" />
+              </Table.ColumnHeader>
+              <Table.ColumnHeader w={'65%'} padding="10px 14px">
+                <ZBLabel label={'Project/Board'} color="#586774" />
+              </Table.ColumnHeader>
+              <Table.ColumnHeader w={'5%'} padding="10px 14px">
+                <ZBLabel label={'Action'} color="#586774" />
+              </Table.ColumnHeader>
+            </Table.Row>
+          </Table.Header>
+
+        <Table.Body>
+          {users.length > 0 ? (
+            users.map((item, idx) => (
+              <UserRow key={item.user_id ?? idx} index={idx} item={item} onManagePermission={() => handleManagePermission(item)} />
+            ))
+          ) : (
+            <Text padding="14px">{'No data found'}</Text>
+          )}
+        </Table.Body>
+        </Table.Root>
+
+        {/* Pagination */}
+        <Pagination.Root
+          count={Number(totalUsers) || 0}
+          pageSize={Number(perPageUsers) || 10}
+          page={Number(currentPage) || 1}
+          onPageChange={() => {}}
+          marginLeft="auto"
+          marginBottom="20px"
+        >
+          <ButtonGroup variant="ghost" size="sm">
+            <Pagination.PrevTrigger asChild>
+              <IconButton aria-label="Previous" isDisabled>
+                <LuChevronLeft />
+              </IconButton>
+            </Pagination.PrevTrigger>
+
+            <Pagination.Items render={(page) => <IconButton variant={{ base: 'ghost', _selected: 'outline' }}>{page.value}</IconButton>} />
+
+            <Pagination.NextTrigger asChild>
+              <IconButton aria-label="Next" isDisabled>
+                <LuChevronRight />
+              </IconButton>
+            </Pagination.NextTrigger>
+          </ButtonGroup>
+        </Pagination.Root>
+      </Flex>
+
+      {/* Manage Permission Dialog */}
+      <UserDialog isOpen={permOpen} mode={'manage'} dialogOpen={{ isShow: permOpen, data: null }} setDialogOpen={() => setPermOpen(false)} user={selectedUser} />
+    </Flex>
+  );
+};
+
+export default UserRole;

@@ -8,6 +8,7 @@ import Notifications from './Tabs/Notifications';
 import MySettings from './Tabs/MySettings';
 import Permission from './Tabs/Permission';
 import UsersRole from './Tabs/UsersRole';
+import Trash from './Tabs/Trash';
 import { useLocation } from 'react-router-dom';
 
 const Settings = () => {
@@ -38,6 +39,7 @@ const Settings = () => {
             {tab === 'users-role' && <UsersRole />}
             {tab === 'permission' && <Permission />}
             {tab === 'notification' && <Notifications />}
+            {tab === 'trash' && <Trash />}
           </>
         )}
       </Formik>
