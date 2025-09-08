@@ -9,7 +9,11 @@ import {
   ButtonGroup,
   IconButton,
   Pagination,
+  Dialog,
+  Portal,
+  Box,
 } from '@chakra-ui/react';
+import { __ } from '@wordpress/i18n';
 import { IoIosSearch } from 'react-icons/io';
 import { IoFilter } from 'react-icons/io5';
 import { LuChevronLeft, LuChevronRight } from 'react-icons/lu';
@@ -18,6 +22,7 @@ import ZBLabel from '@ZComponents/Chakra/ZbLabel';
 import { settingsContent } from '../../../../../../../assets/scss/chakra';
 import UserRow from './components/UserRow';
 import UserDialog from './components/UserDialog';
+import { FiTrash2 } from 'react-icons/fi';
 
 const STATIC_USERS = [
   {
@@ -57,6 +62,7 @@ const UserRole = () => {
   const totalUsers = users.length;
   const perPageUsers = 10;
   const currentPage = 1;
+  const [dialogOpen, setDialogOpen] = useState(false);
 
   // NEW: local state to control Manage Permission dialog (static)
   const [permOpen, setPermOpen] = useState(false);
@@ -97,6 +103,35 @@ const UserRole = () => {
               {'Filter'}
             </Button>
           </Flex>
+          <Button marginTop="auto" background="#E2483D" borderRadius={"4px"} onClick={() => setDialogOpen(true)}>
+            <FiTrash2 />
+            {__('Clear all trash', 'zencommunity')}
+          </Button>
+          <Dialog.Root
+            open={dialogOpen}
+            placement={"center"}
+          >
+            <Portal>
+              <Dialog.Backdrop />
+              <Dialog.Positioner>
+                <Dialog.Content>
+                  <Dialog.Body>
+                    <Flex flexDirection='column' alignItems={"center"} gap={"12px"} textAlign="center" paddingTop={"20px"}>
+                      <Box border={"1px solid #E2483D"} rounded={"full"} padding={"10px"} mb={"10px"} color="#E2483D">
+                        <FiTrash2  size={"20px"}/>
+                      </Box>
+                      <Text fontSize="2xl" fontWeight="medium" color={"#141A24"}>Delete all items forever?</Text>
+                      <Text fontSize="sm" color="#586774">This action cannot be undone.</Text>
+                    </Flex>
+                  </Dialog.Body>
+                  <Dialog.Footer>
+                    <Button variant="outline" onClick={() => setDialogOpen(false)}>Cancel</Button>
+                    <Button background={"#E2483D"} onClick={() => setDialogOpen(false)}>Delete All</Button>
+                  </Dialog.Footer>
+                </Dialog.Content>
+              </Dialog.Positioner>
+            </Portal>
+          </Dialog.Root>
         </Flex>
 
         {/* Table */}
