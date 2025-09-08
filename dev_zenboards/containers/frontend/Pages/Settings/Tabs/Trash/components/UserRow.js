@@ -1,9 +1,9 @@
 import React from 'react';
 import { Avatar, Table, Text, Menu, Portal } from '@chakra-ui/react';
 import { HiDotsHorizontal } from 'react-icons/hi';
-import { RiDeleteBinLine } from 'react-icons/ri';
 import ZBLabel from '@ZComponents/Chakra/Label/ZBLabel';
 import { LuRotateCw } from 'react-icons/lu';
+import { FiTrash2 } from 'react-icons/fi';
 
 const UserRow = ({ item, index, onManagePermission }) => {
   return (
@@ -40,7 +40,7 @@ const UserRow = ({ item, index, onManagePermission }) => {
                   <LuRotateCw /> {'Restore'}
                 </Menu.Item>
                 <Menu.Item color="#E2483D" cursor="not-allowed">
-                  <RiDeleteBinLine /> {'Delete Forever'}
+                  <FiTrash2 /> {'Delete Forever'}
                 </Menu.Item>
               </Menu.Content>
             </Menu.Positioner>
