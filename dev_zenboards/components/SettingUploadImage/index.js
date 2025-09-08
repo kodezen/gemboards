@@ -1,19 +1,15 @@
-import { API, logo_url, runUploader } from '@Utils/helper';
+// import { API, logo_url, runUploader } from '@Utils/helper';
+import { runUploader } from '@ZUtils/helper';
 import React, { useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
 import { __ } from '@wordpress/i18n';
 import { useFormikContext } from 'formik';
-import {
-	Box,
-	Button,
-	Flex,
-	IconButton,
-	Skeleton,
-	Text,
-} from '@chakra-ui/react';
+import { Box, Button, Flex, IconButton, Skeleton, Text } from '@chakra-ui/react';
 // import { UploadIcon } from '../../../assets/staticIcons';
+import { HiOutlineUpload } from 'react-icons/hi';
 import { RiDeleteBin6Line } from 'react-icons/ri';
-import ZBLabel from '@Components/Chakra/Labels/ZBLabel';
+import ZBLabel from '@ZComponents/Chakra/Label/ZBLabel';
+
 
 const propTypes = {
 	name: PropTypes.string,
@@ -26,7 +22,7 @@ const propTypes = {
 	suffix: PropTypes.string,
 };
 
-export default function SettingsUploadImage( props ) {
+export default function SettingsUploadImage(props) {
 	const {
 		title,
 		subtitle,
@@ -39,8 +35,8 @@ export default function SettingsUploadImage( props ) {
 	} = props;
 	const { setFieldValue } = useFormikContext();
 
-	const [ attachment, setAttachment ] = useState( {} );
-	const [ loading, isLoading ] = useState( false );
+	const [attachment, setAttachment] = useState({});
+	const [loading, isLoading] = useState(false);
 
 	// useEffect(() => {
 	// 	if (value) {
@@ -55,104 +51,66 @@ export default function SettingsUploadImage( props ) {
 	// 	}
 	// }, [value]);
 
-	const uploadImageHandler = ( e ) => {
+	const uploadImageHandler = (e) => {
 		e.preventDefault();
-		isLoading( true );
-		runUploader().then( ( res ) => {
-			setFieldValue( name, res.id );
-			setAttachment( res );
-		} );
-		isLoading( false );
+		isLoading(true);
+		runUploader().then((res) => {
+			setFieldValue(name, res.id);
+			setAttachment(res);
+		});
+		isLoading(false);
 	};
 	const removeFeaturedImage = () => {
-		setFieldValue( name, 0 );
-		setAttachment( {} );
+		setFieldValue(name, 0);
+		setAttachment({});
 	};
 	// const id = _.uniqueId(name + '_');
 
 	return (
 		<React.Fragment>
-			<Flex width={ '100%' } justifyContent={ 'space-between' }>
-				<Flex
-				width={ '100%' }
-				justifyContent={ 'flex-end' }
-				gap="16px"
-				direction="row-reverse"
-			>
-					<ZBLabel
-						type="basic"
-						label={ __( 'Profile image', 'zenboards' ) }
-					/>
-					<ZBLabel
-						type="simple"
-						label={ __(
-							'Upload logo with recommended 180x180px size.',
-							'zenboards'
-						) }
-					/>
-					<Button
-						bg={ 'var(--zenboards-primary-color)' }
-						size={ 'xs' }
-						padding={ '4px 8px' }
-						marginTop={ '12px' }
-						fontSize={ '12px' }
-						onClick={ ( e ) => uploadImageHandler( e ) }
+			<Flex width={"100%"} justifyContent={"flex-end"} direction={'row-reverse'} gap={'16px'}>
+				<Flex flexDirection="column" gap="4px" alignItems="flex-start">
+					<ZBLabel type='basic' label={__("Profile image", "zenboards")} />
+					<ZBLabel type='simple' label={__("Upload logo with recommended 180x180px size", "zenboards")} />
+
+					<Button bg={"var(--zenboards-primary-color)"} size={"xs"} padding={"4px 8px"} marginTop={"12px"} fontSize={"12px"} 
+					onClick={(e) => uploadImageHandler(e)}
 					>
-						{ __( 'Upload', 'zenboards' ) }
+						{__('Upload', 'zenboards')}
 					</Button>
 				</Flex>
-
-				{ loading ? (
+				
+				{loading ? (
 					<div className="zenboards-preloader">
-						{ /* <Preloader /> */ }
+						{/* <Preloader /> */}
 						<Skeleton height="200px" />
 					</div>
 				) : (
 					<>
-						{ Object.keys( attachment ).length === 0 ? (
-							<Flex
-								direction={ 'column' }
-								padding={ '20px' }
-								height={ 'fit-content' }
-								alignItems={ 'center' }
-								border={ '1px dashed #CBD1D7' }
-								borderRadius={ '8px' }
-							>
-								{/* <UploadIcon width="18px" /> */}
-								<Text fontSize="12px" fontWeight="600">
-									Logo
-								</Text>
+						{Object.keys(attachment).length === 0 ? (
+							<Flex direction={'column'} padding={"30px"} height={"fit-content"} alignItems={"center"} border={"2px dashed #CBD1D7"} borderRadius={"100%"} >
+								<HiOutlineUpload width="18px" />
 							</Flex>
 						) : (
 							<>
-								{ Object.keys( attachment ).length > 0 && (
+								{Object.keys(attachment).length > 0 && (
 									<Flex
-										backgroundImage={ `url(${ attachment.url })` }
-										backgroundRepeat={ 'no-repeat' }
-										backgroundSize={ 'contain' }
-										backgroundPosition={ 'right' }
-										width={ '150px' }
-										position={ 'relative' }
+										backgroundImage={`url(${attachment.url})`}
+										backgroundRepeat={"no-repeat"}
+										backgroundSize={"contain"}
+										backgroundPosition={"right"}
+										width={"150px"}
+										position={"relative"}
 									>
-										<Button
-											size="xs"
-											rounded="full"
-											position="absolute"
-											right="0"
-											top="-18px"
-											border-radius="100%"
-											background="red"
-											color="white"
-											onClick={ removeFeaturedImage }
-										>
-											<RiDeleteBin6Line size={ 20 } />
+										<Button size="xs" rounded="full" position= "absolute" right= "0" top= "-18px" border-radius= "100%" background= "red" color= "white" onClick={removeFeaturedImage}>
+											<RiDeleteBin6Line size={20} />
 										</Button>
 									</Flex>
-								) }
+								)}
 							</>
-						) }
+						)}
 					</>
-				) }
+				)}
 			</Flex>
 		</React.Fragment>
 	);
