@@ -1,3 +1,4 @@
+import { __ } from "@wordpress/i18n";
 import axios, { AxiosError } from "axios";
 
 export const {
@@ -25,6 +26,35 @@ export const API = axios.create({
 		'X-WP-Nonce': nonce,
 	},
 });
+
+export const runUploader = (config = {}) => {
+	return new Promise((resolve) => {
+		let frame; // eslint-disable-line
+		// If the media frame already exists, reopen it.
+		if (frame) {
+			frame.open();
+			return;
+		}
+
+		// Create a new media frame
+		frame = wp.media({
+			title: __('Select or Upload Media', 'zencommunity'),
+			button: {
+				text: __('Use this media', 'zencommunity'),
+			},
+			multiple: false, // Set to true to allow multiple files to be selected
+			...config,
+		});
+
+		// When an image is selected in the media frame...
+		frame.on('select', function () {
+			return resolve(frame.state().get('selection').first().toJSON());
+		});
+		// Finally, open the modal on click
+		frame.open();
+	});
+};
+
 
 /**
  * Make AxiosError object.

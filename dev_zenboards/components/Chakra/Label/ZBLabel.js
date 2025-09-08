@@ -2,8 +2,7 @@ import React from 'react';
 import { __, sprintf } from '@wordpress/i18n';
 import { Text, Button } from '@chakra-ui/react';
 import { Link } from 'react-router-dom';
-import {clearBtn} from '../../../assets/scss/chakra'
-
+import { clearBtn } from '../../../../assets/scss/chakra';
 const ZBLabel = ({
     type = "title",
     label = "",
