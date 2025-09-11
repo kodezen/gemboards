@@ -10,6 +10,7 @@ import Permission from './Tabs/Permission';
 import UsersRole from './Tabs/UsersRole';
 import Trash from './Tabs/Trash';
 import { useLocation } from 'react-router-dom';
+import Addons from './Tabs/Addons';
 
 const Settings = () => {
   const locationQuery = useLocation();
@@ -40,6 +41,7 @@ const Settings = () => {
             {tab === 'permission' && <Permission />}
             {tab === 'notification' && <Notifications />}
             {tab === 'trash' && <Trash />}
+            {tab === 'add-ons' && <Addons />}
           </>
         )}
       </Formik>

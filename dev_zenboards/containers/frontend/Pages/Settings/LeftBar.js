@@ -7,6 +7,7 @@ import { LuPuzzle, LuSettings2 } from 'react-icons/lu';
 import { RiUserSettingsLine } from 'react-icons/ri';
 import { FiUsers } from 'react-icons/fi';
 import { IoMdNotificationsOutline } from 'react-icons/io';
+import { FaRegTrashAlt } from "react-icons/fa";
 // import ZCLabel from '@Components/Chakra/Labels/ZCLabel';
 
 const LeftBar = () => {
@@ -21,7 +22,7 @@ const LeftBar = () => {
     ];
 
     const other = [
-        { label: __("Trash", "zenboards"), icon: <LuPuzzle />, key: "trash" },
+        { label: __("Trash", "zenboards"), icon: <FaRegTrashAlt />, key: "trash" },
         { label: __("Add-ons", "zenboards"), icon: <LuPuzzle />, key: "add-ons" },
     ];
 
