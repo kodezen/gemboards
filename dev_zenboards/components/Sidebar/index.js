@@ -16,6 +16,7 @@ import { LuStretchHorizontal } from "react-icons/lu";
 import { FiPieChart } from "react-icons/fi";
 import { GoPlus } from "react-icons/go";
 import { DiScrum } from "react-icons/di";
+import CreateProject from "@ZContainers/frontend/Pages/Projects";
 
 const mainItems = [
   { title: "Dashboard", icon: RxDashboard, url: "/", },
@@ -121,6 +122,7 @@ const ZbSidebar = ({ toggleOpen }) => {
                 }}/>   
               </IconButton>
             </Flex>
+            <CreateProject/>
             <Box as="ul" align="stretch" spacing={1} px={3}>
               {/* {boardItems.map((item) => (
                 <>
