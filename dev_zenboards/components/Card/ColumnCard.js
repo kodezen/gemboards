@@ -3,13 +3,15 @@ import { __ } from '@wordpress/i18n';
 import { Box, Button, Flex, Text } from '@chakra-ui/react';
 import { Avatar, AvatarGroup } from "@chakra-ui/react"
 import { app_route, formatCardDate } from '@ZUtils/helper';
-import ZMenu from '@ZComponents/Menu';
+import ZMenu from '@ZComponents/Chakra/ZBMenu';
 import { useDispatch, useSelector } from 'react-redux';
 import { archiveCard, deleteCard } from '@ZRedux/slices/BoardSlice/cards/cards';
 import SelectAndAddMembers from '@ZComponents/SelectAndAddMembers';
 import { addMemberToCard, removeMemberFromCard } from '@ZRedux/slices/BoardSlice/cardMember/cardMember';
 import AvatarGroupList from '@ZComponents/AvatarGroup';
 import { areAllKeysFilled } from '@ZContainers/frontend/pages/TaskPage/helper';
+import CustomDateDropdown from '@ZContainers/frontend/pages/TaskPage/TaskDetails/CustomDateSelector';
+import ZBTable from '@ZComponents/Chakra/ZBTable';
 
 //icons
 import { MdOutlineEdit } from "react-icons/md";
@@ -18,7 +20,7 @@ import { IoShareOutline, IoShuffle } from "react-icons/io5";
 import { LuArchive } from "react-icons/lu";
 import { FaRegTrashCan } from "react-icons/fa6";
 import { FaRegCalendarAlt } from "react-icons/fa";
-import CustomDateDropdown from '@ZContainers/frontend/pages/TaskPage/TaskDetails/CustomDateSelector';
+import { useNavigate } from 'react-router-dom';
 
 const cardData = [{}]
 
@@ -28,7 +30,6 @@ const ColumnCard = ({
   assignee = [],
   columnId,
   cardId,
-  setIsOpenModal,
   cardIndex,
   columnIndex,
   openCardId,
@@ -43,6 +44,7 @@ const ColumnCard = ({
 
   const dispatch = useDispatch();
   const boardId = parseInt(app_route.board_id);
+  const navigate = useNavigate();
 
   const currentBoardMembers = boards?.data.find((item) => parseInt(item.board_id) === boardId)?.board_assignee;
 
@@ -64,180 +66,228 @@ const ColumnCard = ({
     } else setFilteredMembers(currentBoardMembers);
   }, [searchQuery, currentBoardMembers]);
 
-  return (
-    <Box
-      cursor="pointer"
-      bg="#ffffff"
-      borderRadius="4px"
-      border="1px solid"
-      borderColor="#ffffff"
-      display="flex"
-      flexDirection="column"
-      boxShadow="0px 0px 1px 0px rgba(20, 26, 36, 0.20), 0px 1px 2px 0px rgba(20, 26, 36, 0.10)"
+  const tabView = localStorage.getItem("zenboard-board-type-view");
+  const isListTab = tabView === "List";
+
+
+  const columnTile = (
+    <Text
+      fontSize="16px"
+      fontWeight="600"
+      color="var(--zenboards-text-color)"
     >
-      <Flex
-        padding="16px"
-        alignItems="center"
-        justifyContent="space-between"
-        borderBottom="1px solid"
-        borderColor="gray.200"
-        onClick={() => {
-          setOpenCardId(null);
-          setIsOpenModal(true);
-        }}
-      >
-        <Text
-          fontSize="16px"
-          fontWeight="600"
-          color="var(--zenboards-text-color)"
-        >
-          {title}
-        </Text>
-        <ZMenu
-          btnStyles={{
-            bg: "transparent",
-            color: "var(--zenboards-text-color)",
+      {title}
+    </Text>
+  )
+
+  const columnMenu = (
+    <ZMenu
+      btnStyles={{
+        bg: "transparent",
+        color: "var(--zenboards-text-color)",
+        _hover: {
+          bg: "gray.200",
+          color: "var(--zenboards-text-color)",
+        },
+      }}
+      positioning={{ placement: "bottom-end" }}
+      items={[
+        {
+          label: __("Edit", "zenboards"),
+          value: "edit",
+          icon: <MdOutlineEdit />,
+          styles: {
+            fontWeight: '600',
+          },
+          onClick: () => { },
+        },
+        {
+          label: __("Duplicate", "zenboards"),
+          value: "duplicate",
+          icon: <HiOutlineDuplicate />,
+          styles: {
+            fontWeight: '600',
+          },
+          onClick: () => { },
+        },
+        {
+          label: __("Share", "zenboards"),
+          value: "share",
+          icon: <IoShareOutline />,
+          styles: {
+            fontWeight: '600',
+          },
+          onClick: () => { },
+        },
+        {
+          label: __("Move", "zenboards"),
+          value: "move",
+          icon: <IoShuffle />,
+          styles: {
+            fontWeight: '600',
+          },
+          onClick: () => { },
+        },
+        {
+          label: __("Archive", "zenboards"),
+          value: "archive",
+          icon: <LuArchive />,
+          styles: {
+            fontWeight: '600',
+          },
+          onClick: () => dispatch(archiveCard({ columnId, cardId, boardId })),
+        },
+        {
+          label: __("Delete", "zenboards"),
+          value: "delete",
+          icon: <FaRegTrashCan />,
+          styles: {
+            color: 'fg.error',
+            fontWeight: '600',
             _hover: {
-              bg: "gray.200",
-              color: "var(--zenboards-text-color)",
+              bg: 'bg.error',
+              color: 'fg.error',
             },
-          }}
-          positioning={{ placement: "bottom-end" }}
-          items={[
-            {
-              label: __("Edit", "zenboards"),
-              value: "edit",
-              icon: <MdOutlineEdit />,
-              styles: {
-                fontWeight: '600',
-              },
-              onClick: () => { },
-            },
-            {
-              label: __("Duplicate", "zenboards"),
-              value: "duplicate",
-              icon: <HiOutlineDuplicate />,
-              styles: {
-                fontWeight: '600',
-              },
-              onClick: () => { },
-            },
-            {
-              label: __("Share", "zenboards"),
-              value: "share",
-              icon: <IoShareOutline />,
-              styles: {
-                fontWeight: '600',
-              },
-              onClick: () => { },
-            },
-            {
-              label: __("Move", "zenboards"),
-              value: "move",
-              icon: <IoShuffle />,
-              styles: {
-                fontWeight: '600',
-              },
-              onClick: () => { },
-            },
-            {
-              label: __("Archive", "zenboards"),
-              value: "archive",
-              icon: <LuArchive />,
-              styles: {
-                fontWeight: '600',
-              },
-              onClick: () => dispatch(archiveCard({ columnId, cardId, boardId })),
-            },
-            {
-              label: __("Delete", "zenboards"),
-              value: "delete",
-              icon: <FaRegTrashCan />,
-              styles: {
-                color: 'fg.error',
-                fontWeight: '600',
-                _hover: {
-                  bg: 'bg.error',
-                  color: 'fg.error',
-                },
-              },
-              onClick: () => dispatch(deleteCard({ columnId, cardId, boardId })),
-            },
-          ]}
+          },
+          onClick: () => dispatch(deleteCard({ columnId, cardId, boardId })),
+        },
+      ]}
+    />
+  )
+
+  const data = {
+    columns: [
+      { header: "Name", accessor: "name", htmlWidth: "55%" },
+      { header: "Assignees", accessor: "assignees", htmlWidth: "15%", textAlign: "center" },
+      { header: "Date", accessor: "date", htmlWidth: "15%", textAlign: "center" },
+      { header: "Priority", accessor: "priority", htmlWidth: "15%", textAlign: "center" },
+    ],
+    rows: [
+      {
+        name: (
+          <Box onClick={() => {
+            setOpenCardId(null);
+            navigate(`/boards/${boardId}?task_id=${cardId}&title=${card.title}`);
+          }}>
+            {columnTile}
+            {columnMenu}
+          </Box>
+        ),
+        assignees: <AvatarGroupList assignees={assignee} size="sm" />,
+        date: <Text fontSize="sm">{formatCardDate(date_time)}</Text>,
+        priority: ''
+      }
+    ]
+  };
+
+  return (
+    <>
+      {isListTab ? (
+        <ZBTable
+          data={data}
+          isHeaderHide={true}
         />
-      </Flex>
-      <Box
-        display="flex"
-        alignItems="center"
-        justifyContent="space-between"
-        padding="8px"
-      >
-        <AvatarGroupList avatars={assignee} />
-        {/* <Box position={shouldRender ? "relative" : ''}>
-          <AvatarGroupList avatars={assignee} onClick={() => setOpenCardId(prev => prev === cardId ? null : cardId)} />
-
-          {shouldRender && (
-            <SelectAndAddMembers
-              key={`card-${cardId}-${disableAssigneeEdit ? 'disabled' : 'enabled'}`}
-              setIsOpen={setOpenCardId}
-              suffix="column-card"
-              members={filteredMembers}
-              assignees={assignee}
-              addAction={handleAssigneeMemberToCard}
-              removeAction={handleRemoveMember}
-              setSearchQuery={setSearchQuery}
-            />
-          )}
-
-        </Box> */}
-
-        {/* <Text
-          fontSize="12px"
-          fontWeight="500"
-          color="#758191"
+      ) : (
+        <Box
+          cursor="pointer"
+          bg="#ffffff"
+          borderRadius="4px"
+          border="1px solid"
+          borderColor="#ffffff"
+          display="flex"
+          flexDirection="column"
+          boxShadow="0px 0px 1px 0px rgba(20, 26, 36, 0.20), 0px 1px 2px 0px rgba(20, 26, 36, 0.10)"
         >
-          {formatCardDate(date_time.startDate, date_time.endDate, date_time.time)}
-        </Text> */}
+          <Flex
+            padding="16px"
+            alignItems="center"
+            justifyContent="space-between"
+            borderBottom="1px solid"
+            borderColor="gray.200"
+            onClick={() => {
+              setOpenCardId(null);
+              navigate(`/boards/${boardId}?task_id=${cardId}&title=${title.toLocaleLowerCase().replace(/\s+/g, '_')}`);
+            }}
+          >
+            {columnTile}
 
-        <Flex flexDirection="column" gap="8px">
-          {!areAllKeysFilled(cardData?.date_time) ? (
-            <Button
-              onClick={() => { setOpenAddDate(true); setOpenAddDateFromRight(false) }}
-              variant="subtle"
-              width="fit-content"
-              size="xs"
-            ><FaRegCalendarAlt /> {__("Set Date", "zenboards")}</Button>
-          ) : (
-            <Box display="flex" alignItems="center" gap="8px" padding="4px 14px" bg="#E0E4E8" borderRadius="4px" width="fit-content">
-              {areAllKeysFilled(cardData?.date_time) && (
-                <>
-                  <FaRegCalendarAlt />
-                  <Text color="#161A1D" fontSize="14px" fontWeight="600">
-                    {__(formatDateTimeRange(cardData?.date_time ?? null), "zenboards")}
-                  </Text>
-                </>
+            {columnMenu}
+          </Flex>
+
+          <Box
+            display="flex"
+            alignItems="center"
+            justifyContent="space-between"
+            padding="8px"
+          >
+            <AvatarGroupList avatars={assignee} />
+            {/* <Box position={shouldRender ? "relative" : ''}>
+                  <AvatarGroupList avatars={assignee} onClick={() => setOpenCardId(prev => prev === cardId ? null : cardId)} />
+
+                  {shouldRender && (
+                    <SelectAndAddMembers
+                      key={`card-${cardId}-${disableAssigneeEdit ? 'disabled' : 'enabled'}`}
+                      setIsOpen={setOpenCardId}
+                      suffix="column-card"
+                      members={filteredMembers}
+                      assignees={assignee}
+                      addAction={handleAssigneeMemberToCard}
+                      removeAction={handleRemoveMember}
+                      setSearchQuery={setSearchQuery}
+                    />
+                  )}
+            </Box> */}
+
+            {/* <Text
+              fontSize="12px"
+              fontWeight="500"
+              color="#758191"
+            >
+              {formatCardDate(date_time.startDate, date_time.endDate, date_time.time)}
+            </Text> */}
+
+            <Flex flexDirection="column" gap="8px">
+              {!areAllKeysFilled(cardData?.date_time) ? (
+                <Button
+                  onClick={() => { setOpenAddDate(true); setOpenAddDateFromRight(false) }}
+                  variant="subtle"
+                  width="fit-content"
+                  size="xs"
+                ><FaRegCalendarAlt /> {__("Set Date", "zenboards")}</Button>
+              ) : (
+                <Box display="flex" alignItems="center" gap="8px" padding="4px 14px" bg="#E0E4E8" borderRadius="4px" width="fit-content">
+                  {areAllKeysFilled(cardData?.date_time) && (
+                    <>
+                      <FaRegCalendarAlt />
+                      <Text color="#161A1D" fontSize="14px" fontWeight="600">
+                        {__(formatDateTimeRange(cardData?.date_time ?? null), "zenboards")}
+                      </Text>
+                    </>
+                  )}
+                </Box>
+              )}
+            </Flex>
+
+            <Box
+              position="absolute"
+              top="108px"
+              left="340px"
+            >
+              {(isOpenAddDate || isOpenAddDateFromRight) && (
+                <CustomDateDropdown
+                  setIsOpen={isOpenAddDate ? setOpenAddDate : setOpenAddDateFromRight}
+                  columnIndex={columnIndex || ''}
+                  cardIndex={cardIndex || ''}
+                  cardData={cardData}
+                />
               )}
             </Box>
-          )}
-        </Flex>
-        <Box  
-        position="absolute"
-        top="108px"
-        left="340px"
-        >
-          {(isOpenAddDate || isOpenAddDateFromRight) && (
-            <CustomDateDropdown
-              setIsOpen={isOpenAddDate ? setOpenAddDate : setOpenAddDateFromRight}
-              columnIndex={columnIndex || ''}
-              cardIndex={cardIndex || ''}
-              cardData={cardData}
-            />
-          )}
+          </Box>
         </Box>
-
-      </Box>
-    </Box>
+      )}
+    </>
   );
 };
 
 export default ColumnCard;
+

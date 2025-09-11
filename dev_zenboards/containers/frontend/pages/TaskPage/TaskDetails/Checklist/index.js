@@ -14,7 +14,7 @@ import { __ } from "@wordpress/i18n";
 import { useFormikContext } from "formik";
 import { useDispatch } from "react-redux";
 import { deleteCheckListInCard, toggleCheckListItem } from "@ZRedux/slices/BoardSlice/checkList/checkList";
-import ZMenu from "@ZComponents/Menu";
+import ZMenu from "@ZComponents/Chakra/ZBMenu";
 import AvatarGroupList from "@ZComponents/AvatarGroup";
 //icons
 import { FaRegCalendarAlt, FaRegCheckCircle } from "react-icons/fa";
@@ -23,7 +23,7 @@ import { LuArchive } from "react-icons/lu";
 import { BsThreeDotsVertical } from "react-icons/bs";
 
 const Checklist = ({ cardData, addMember }) => {
-    const { setFieldValue, submitForm } = useFormikContext();
+    const { setFieldValue, handleSubmit } = useFormikContext();
     const dispatch = useDispatch();
     const [tasks, setTasks] = useState([]);
     const [editingId, setEditingId] = useState(null);
@@ -76,7 +76,7 @@ const Checklist = ({ cardData, addMember }) => {
     };
 
     return (
-        <Box bg="white" p={4} width="100%">
+        <Box width="100%">
             <Flex align="center" mb={2}>
                 {isEditingHeading ? (
                     <Input
@@ -230,7 +230,6 @@ const Checklist = ({ cardData, addMember }) => {
                     <Input
                         name="checklist_label"
                         placeholder="Subtask title"
-                        //   value={values.checklist_label}
                         onChange={(e) => {
                             setFieldValue("checklist_label", e.target.value);
                             setFieldValue("board_id", cardData.board_id)
@@ -243,16 +242,15 @@ const Checklist = ({ cardData, addMember }) => {
                     <HStack mt={2}>
                         <Button
                             onClick={() => {
-                                submitForm();
+                                handleSubmit();
                                 setTimeout(() => {
                                     setIsAdding(false);
                                 }, 500);
-                            }
-                            }
+                            }}
                             size="sm"
                             bg="var(--zenboards-primary-color)"
                         >
-                            Save
+                           {__('Add', 'zenboards')}
                         </Button>
                         <Button
                             onClick={() => {
@@ -262,7 +260,7 @@ const Checklist = ({ cardData, addMember }) => {
                             size="sm"
                             variant="ghost"
                         >
-                            Cancel
+                            {__('Cancel', 'zenboards')}
                         </Button>
                     </HStack>
                 </Box>
@@ -274,7 +272,7 @@ const Checklist = ({ cardData, addMember }) => {
                     variant="outline"
                     colorScheme="purple"
                 >
-                    + Add Subtask
+                    {__('Add Subtask', 'zenboards')}
                 </Button>
             )}
         </Box>

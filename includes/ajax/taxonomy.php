@@ -30,7 +30,8 @@ class Taxonomy extends AbstractAjaxHandler
                 'capability' => 'manage_options',
                 'fields'     => [
                     'task_id' => 'integer',
-                    'labels' => 'array',
+                    'board_id'=> 'integer',
+                    'labels' => 'array|string',
                 ],
             ],
         ];
@@ -96,7 +97,7 @@ class Taxonomy extends AbstractAjaxHandler
             $title      = sanitize_text_field($label['title']);
             $bg_color   = sanitize_hex_color($label['bg_color']) ?: '#cccccc';
             $text_color = sanitize_hex_color($label['text_color']) ?: '#000000';
-            $board_id   = intval($label['board_id']);
+            $board_id   = intval($request['board_id']);
 
             if ($id === 0) {
                 $result = wp_insert_term($title, ZENBOARDS_PLUGIN_SLUG . '_label');

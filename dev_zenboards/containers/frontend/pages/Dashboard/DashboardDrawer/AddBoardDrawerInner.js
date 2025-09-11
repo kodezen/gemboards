@@ -2,6 +2,7 @@ import { Field, Input, Textarea, HStack, Flex } from "@chakra-ui/react";
 import { CustomOption, CustomSingleValue, PriorityPlaceholder } from "@ZComponents/ZenSelect";
 import { useFormikContext } from "formik";
 import Select from 'react-select';
+import { __ } from '@wordpress/i18n';
 
 const options = [
     { value: 'kanaban', label: 'Kanaban Board' },
@@ -14,7 +15,7 @@ const AddBoardDrawerInner = () => {
     return (
         <Flex flexDirection="column" gap="12px" width="full">
             <Field.Root required>
-                <Field.Label>Name <Field.RequiredIndicator /></Field.Label>
+                <Field.Label>{__('Name', 'zenboards')}<Field.RequiredIndicator /></Field.Label>
                 <Input
                     placeholder="Development Team"
                     name="board_title"

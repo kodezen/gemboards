@@ -167,7 +167,8 @@ return [
                                             'properties' => [
                                                 'id' => ['type' => 'integer'],
                                                 'name' => ['type' => 'string'],
-                                                'slug' => ['type' => 'string'],
+                                                'bg_color' => ['type' => 'string'],
+                                                'text_color' => ['type' => 'string'],
                                             ]
                                         ]
                                     ],
@@ -203,6 +204,18 @@ return [
                     ],
                 ],
             ],
+            'labels' => [
+                'type' => 'array',
+                'items' => [
+                    'type' => 'object',
+                    'properties' => [
+                        'id'          => ['type' => 'integer'],
+                        'bg_color'    => ['type' => 'string'],
+                        'text_color'  => ['type' => 'string'],
+                        'name'        => ['type' => 'string'],
+                    ]
+                ]
+            ]
         ],
     ],
     'boards' => [

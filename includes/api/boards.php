@@ -142,7 +142,17 @@ class Boards extends WP_REST_Controller
             'board_type'  => $board->board_type ?? 'default',
             'board_slug'  => $board->slug ?? '',
             'columns'     => [],
-            'labels'      => Helper::config('default_labels', []),
+            'labels'      => array_map(function ($term) {
+                return [
+                    'id'         => (int) $term->term_id,
+                    'name'       => $term->name,
+                    'bg_color'   => get_term_meta($term->term_id, 'bg_color', true) ?: '#cccccc',
+                    'text_color' => get_term_meta($term->term_id, 'text_color', true) ?: '#000000',
+                ];
+            }, get_terms([
+                'taxonomy'   => ZENBOARDS_PLUGIN_SLUG . '_label',
+                'hide_empty' => false,
+            ])),
         ];
 
         foreach ($columns as $column) {
@@ -183,10 +193,9 @@ class Boards extends WP_REST_Controller
                 $labels_data = array_map(function ($term) {
                     return [
                         'id'         => (int) $term->term_id,
-                        'title'      => $term->name,
+                        'name'       => $term->name,
                         'bg_color'   => get_term_meta($term->term_id, 'bg_color', true) ?: '#cccccc',
                         'text_color' => get_term_meta($term->term_id, 'text_color', true) ?: '#000000',
-                        'board_id'   => (int) get_term_meta($term->term_id, 'board_id', true),
                     ];
                 }, $labels);
 

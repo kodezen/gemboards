@@ -1,41 +1,38 @@
 import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import Modal from '@ZComponents/Modal/Modal';
-import { Box, Button, Flex, Image, Text, Textarea, Wrap, WrapItem } from '@chakra-ui/react';
-import RightActions from './RightActions';
-import AvatarGroupList from '@ZComponents/AvatarGroup';
-import { ajax_url, capitalizeFirstLetter, current_user_id, formatDateTimeRange, zenboards_nonce } from '@ZUtils/helper';
+import { Box, Button, Flex, Image, Text, Textarea, Wrap, WrapItem, Heading, Icon, AvatarGroup, Avatar, } from '@chakra-ui/react';
+import { ajax_url, capitalizeFirstLetter, current_user_id, zenboards_nonce } from '@ZUtils/helper';
+import { useNavigate } from 'react-router-dom';
 import Tab from '@ZComponents/Tab';
 import RenderTabContent from './RenderTabContent';
-import { areAllKeysFilled } from '../helper';
 import { useFormikContext } from 'formik';
 import CustomDateDropdown from './CustomDateSelector';
 import { useDispatch, useSelector } from 'react-redux';
 import SelectAndAddMembers from '@ZComponents/SelectAndAddMembers';
 import { addMemberToCard, removeMemberFromCard } from '@ZRedux/slices/BoardSlice/cardMember/cardMember';
 import MoveCardDropdown from './MoveCardDropdown';
-//icons
-import { LuUserRoundMinus, LuUserPlus, LuServer, LuText, LuEye } from "react-icons/lu";
-import { BsListTask } from "react-icons/bs";
-import { FaRegCalendarAlt } from "react-icons/fa";
-import { FiLink } from "react-icons/fi";
-import { GoPlus } from "react-icons/go";
 import axios from 'axios';
-import ReactModal from '@ZComponents/Modal/ReactModal';
 import AttachmentsModal from './AttachmentsModal';
 import Select from 'react-select';
-import { BsBoxArrowInUpRight } from "react-icons/bs";
 import Labels from './Labels';
 import Checklist from './Checklist';
 import CheckListPopover from './Checklist/CheckListPopover';
+import ZBDrawer from '@ZComponents/Chakra/ZBDrawer';
+//icons
+import { LuUserRound, LuPencilLine } from "react-icons/lu";
+import { FaRegCalendarAlt } from "react-icons/fa";
+import { FiUploadCloud } from "react-icons/fi";
+import { GoTag } from "react-icons/go";
+import { loadingIcon } from "../../../../../../assets/icons";
+import { CiFlag1 } from 'react-icons/ci';
+import { IoIosArrowDown, IoMdAddCircle } from 'react-icons/io';
 
 import './styles.scss';
 
-
 const priorityOptions = [
-    { value: 'low', label: __('Low', 'zenboards') },
-    { value: 'medium', label: __('Medium', 'zenboards') },
-    { value: 'high', label: __('High', 'zenboards') },
+    { value: 'high', label: <Text as="span" color="#C9372C" display="flex" alignItems="center" gap="6px" fontSize="14px"><CiFlag1 /> {__('High', 'zenboards')}</Text> },
+    { value: 'medium', label: <Text as="span" color="#E2B203" display="flex" alignItems="center" gap="6px" fontSize="14px"><CiFlag1 /> {__('Medium', 'zenboards')}</Text> },
+    { value: 'low', label: <Text as="span" color="#454F59" display="flex" alignItems="center" gap="6px" fontSize="14px"><CiFlag1 /> {__('Low', 'zenboards')}</Text> },
 ];
 
 const TaskModal = ({
@@ -46,7 +43,7 @@ const TaskModal = ({
     columnIndex
 }) => {
     const boards = useSelector((state) => state.boards);
-    const { setFieldValue, values, handleSubmit } = useFormikContext();
+    const { setFieldValue, handleSubmit } = useFormikContext();
     const [filteredMembers, setFilteredMembers] = useState([]);
     const [tabValue, setTabValue] = useState('all');
     const [isOpenAddMembersFromRight, setOpenAddMembersFromRight] = useState(false);
@@ -60,6 +57,7 @@ const TaskModal = ({
     const [openAttachmentModal, setOpenAttachmentModal] = useState(false);
 
     const dispatch = useDispatch();
+    const navigate = useNavigate();
 
     const currentBoard = boards?.data.find((item) => parseInt(item.board_id) === cardData?.board_id);
     const currentBoardMembers = currentBoard?.board_assignee;
@@ -122,163 +120,123 @@ const TaskModal = ({
     })) : [];
 
     return (
-        <ReactModal
-            isOpen={isOpen}
-            onRequestClose={() => {
-                setIsOpen(false);
-                setOpenAddMembers(false);
-            }}
-            title={__(cardData.title, "zenboards")}
-            size='md'
-            suffix='task-modal'
-        >
-            <Flex
-                gap="24px"
-                padding="0 24px 24px 24px"
-                alignItems="start"
-                width="100%"
-            >
-                <Flex
-                    flexDirection="column"
-                    gap="24px"
-                    width="900px"
-                    onClick={(e) => e.stopPropagation()}
-                >
-                    {/* Render left content */}
+        <>
+            <ZBDrawer size="lg" backdrop={false} open={isOpen} onOpenChange={setIsOpen} close={() => setIsOpen(false)} title={cardData?.title}>
+                <Heading fontSize="24px" fontWeight="600" color="var(--zenboards-text-color)" paddingBottom={6}>
+                    {__(cardData?.title, "zenboards")}
+                </Heading>
 
-                    {/* Section 1 */}
-                    <Flex
-                        gap="24px"
-                        alignItems="start"
-                        justifyContent="space-between"
-                    >
-                        <Flex
-                            flexDirection="column"
-                            gap="8px"
-                            alignItems="start"
-                        >
-                            <Text
-                                color="#161A1D"
-                                fontSize="14px"
-                                fontWeight="600"
-                            >
-                                {__("Members", "zenboards")}
+                <Flex direction="column" gap={2} marginBottom={4}>
+                    <Flex alignItems="center">
+                        <Flex gap={2} alignItems="center" minWidth="140px">
+                            {loadingIcon}
+                            <Text fontSize="14px" fontWeight="600" color="var(--zenboards-text-color)">
+                                {__("Status", "zenboards")}
                             </Text>
-                            {cardData?.assignee?.length > 0 ? (
-                                <AvatarGroupList avatars={cardData?.assignee} onClick={() => { setOpenAddMembers(true); setOpenAddMembersFromRight(false) }} isAssignable={true} />
-                            ) : (
-                                <Button
-                                    onClick={() => { setOpenAddMembers(true); setOpenAddMembersFromRight(false) }}
-                                    variant="solid"
-                                    bg="var(--zenboards-primary-color)"
-                                    size="xs"
-                                    color="#FFF"
-                                ><GoPlus/> {__("Add", "zenboards")}</Button>
-                            )}
                         </Flex>
 
+                        <Button bg="var(--zenboards-border-color)" color="var(--zenboards-text-color)" padding="4px 8px" height="auto" display="flex" gap={1} alignItems="center" onClick={() => setIsOpenMoveCard(true)}>
+                            {__("Move card", "zenboards")} <Icon as={IoIosArrowDown} size="sm" />
+                        </Button>
+                    </Flex>
 
-                        <Labels cardData={cardData} />
+                    <Flex alignItems="center">
+                        <Flex gap={2} alignItems="center" minWidth="140px">
+                            <LuUserRound />
+                            <Text fontSize="14px" fontWeight="600" color="var(--zenboards-text-color)">
+                                {__("Assign", "zenboards")}
+                            </Text>
+                        </Flex>
 
-                        <Flex flexDirection="column" gap="8px" alignItems="start">
-                            <Text
-                                color="#161A1D"
-                                fontSize="14px"
-                                fontWeight="600"
-                            >
+                        <AvatarGroup size="xs" stacking="last-on-top">
+                            {/* Show added assignees here */}
+                            {/* {items.map((item) => (
+                                <Avatar.Root key={item.name}>
+                                    <Avatar.Fallback name={item.name} />
+                                    <Avatar.Image src={item.src} />
+                                </Avatar.Root>
+                            ))} */}
+                            <Avatar.Root onClick={() => { setOpenAddMembersFromRight(true); setOpenAddMembers(false) }} cursor="pointer">
+                                <Avatar.Fallback>
+                                    <Icon as={IoMdAddCircle} fontSize="20px" color="var(--zenboards-text-color)" />
+                                </Avatar.Fallback>
+                            </Avatar.Root>
+                        </AvatarGroup>
+
+                        {/* <Button
+                            width="calc(100% - 140px)"
+                            bg="var(--zenboards-secondary-color)"
+                            padding="4px"
+                            justifyContent="flex-start"
+                            onClick={() => { setOpenAddMembersFromRight(true); setOpenAddMembers(false) }}
+                        >
+                            <Box bg="var(--zenboards-border-color)" borderRadius="50%" padding={0} minWidth="30px" height="30px" alignContent="center">
+                                <Icon as={IoMdAddCircle} color="var(--zenboards-text-color)" />
+                            </Box>
+                        </Button> */}
+                    </Flex>
+
+                    <Flex alignItems="center">
+                        <Flex gap={2} alignItems="center" minWidth="140px">
+                            <FaRegCalendarAlt />
+                            <Text fontSize="14px" fontWeight="600" color="var(--zenboards-text-color)">
+                                {__("Date", "zenboards")}
+                            </Text>
+                        </Flex>
+
+                        <Button bg="transparent" color="var(--zenboards-text-color)" padding="0px" height="auto" display="flex" gap={1} alignItems="center" onClick={() => { setOpenAddDate(false); setOpenAddDateFromRight(true) }}>
+                            {__("Set Dates", "zenboards")} <Icon as={IoIosArrowDown} size="xs" />
+                        </Button>
+                    </Flex>
+
+                    <Flex alignItems="center">
+                        <Flex gap={2} alignItems="center" minWidth="140px">
+                            <CiFlag1 />
+                            <Text fontSize="14px" fontWeight="600" color="var(--zenboards-text-color)">
                                 {__("Priority", "zenboards")}
                             </Text>
-                            <Select
-                                name="board_type"
-                                options={priorityOptions}
-                                placeholder={__('Priority', 'zenboards')}
-                                className="zenboards-select zenboards-select--width-full"
-                                classNamePrefix="zenboards-select"
-                                // components={{
-                                //     Option: CustomOption,
-                                //     SingleValue: CustomSingleValue,
-                                //     Placeholder: PriorityPlaceholder
-                                // }}
-                                defaultValue={priorityOptions.find(opt => opt.value === (taskPriority.length > 0 ? taskPriority[0].value : ''))}
-                                onChange={(e) => {
-                                    setFieldValue('priority', e.value)
-                                    setFieldValue('column_id', cardData?.column_id);
-                                    setFieldValue('task_id', cardData?.task_id);
-                                    handleSubmit();
-                                }}
-                            />
                         </Flex>
 
-                        {/* <Flex
-                            flexDirection="column"
-                            gap="8px"
-                            alignItems="start"
-                        >
-                            <Text
-                                color="#161A1D"
-                                fontSize="14px"
-                                fontWeight="600"
-                            >
-                                {__("Notification", "zenboards")}
+                        <Select
+                            name="board_type"
+                            options={priorityOptions}
+                            placeholder={<Text as="span" color="#454F59" display="flex" alignItems="center" gap="6px" fontSize="14px"><CiFlag1 /> {__('Set Priority', 'zenboards')}</Text>}
+                            className="zenboards-select zenboards-select--width-full zenboards-select--transparent"
+                            classNamePrefix="zenboards-select"
+                            // components={{
+                            //     Option: CustomOption,
+                            //     SingleValue: CustomSingleValue,
+                            //     Placeholder: PriorityPlaceholder
+                            // }}
+                            defaultValue={priorityOptions.find(opt => opt.value === (taskPriority.length > 0 ? taskPriority[0].value : ''))}
+                            onChange={(e) => {
+                                setFieldValue('priority', e.value)
+                                setFieldValue('column_id', cardData?.column_id);
+                                setFieldValue('task_id', cardData?.task_id);
+                                handleSubmit();
+                            }}
+                        />
+                    </Flex>
+
+                    <Flex alignItems="center">
+                        <Flex gap={2} alignItems="center" minWidth="140px">
+                            <GoTag />
+                            <Text fontSize="14px" fontWeight="600" color="var(--zenboards-text-color)">
+                                {__("Label", "zenboards")}
                             </Text>
-                            <Button
-                                bg="#E0E4E8"
-                                borderRadius="4px"
-                                display="flex"
-                                alignItems="center"
-                                gap="8px"
-                                color="#000000"
-                            >
-                                <LuEye />
-                                <Text
-                                    color="#454F59"
-                                    fontSize="14px"
-                                    fontWeight="600"
-                                >
-                                    {__("Watching", "zenboards")}
-                                </Text>
-                            </Button>
-                        </Flex> */}
-                    </Flex>
-
-                    {/* Section 2 */}
-                    <Flex flexDirection="column" gap="8px">
-                        <Text color="#161A1D" fontSize="14px" fontWeight="600">
-                            {__("Date", "zenboards")}
-                        </Text>
-                        {!areAllKeysFilled(cardData?.date_time) ? (
-                            <Button
-                                onClick={() => { setOpenAddDate(true); setOpenAddDateFromRight(false) }}
-                                variant="subtle"
-                                width="fit-content"
-                                size="xs"
-                            ><FaRegCalendarAlt/> {__("Set Date", "zenboards")}</Button>
-                        ) : (
-                            <Box display="flex" alignItems="center" gap="8px" padding="4px 14px" bg="#E0E4E8" borderRadius="4px" width="fit-content">
-                                {areAllKeysFilled(cardData?.date_time) && (
-                                    <>
-                                        <FaRegCalendarAlt />
-                                        <Text color="#161A1D" fontSize="14px" fontWeight="600">
-                                            {__(formatDateTimeRange(cardData?.date_time ?? null), "zenboards")}
-                                        </Text>
-                                    </>
-                                )}
-                            </Box>
-                        )}
-                    </Flex>
-
-                    {/* Section 3 */}
-                    <Flex flexDirection="column" gap="8px">
-                        <Flex alignItems="center" justifyContent="space-between">
-                            <Flex gap="8px" alignItems="center">
-                                <LuText />
-                                <Text color="#161A1D" fontSize="14px" fontWeight="600">
-                                    {__("Description", "zenboards")}
-                                </Text>
-                            </Flex>
-                            {(!isEditingDesc && cardData.description) && <Button boxShadow="0px 0px 0px 1px var(--gray-muted, #CBD1D7) inset" borderRadius="4px" color="#454F59" bg="#F1F2F4" onClick={() => setIsEditingDesc(true)}>{__("Edit", "zenboards")}</Button>}
-                            {(isEditingDesc || !cardData.description) && <Button borderRadius="4px" color="#FFFFFF" bg="var(--zenboards-primary-color)" onClick={() => { setIsEditingDesc(false); handleSubmit(); }}>{__("Save", "zenboards")}</Button>}
                         </Flex>
+
+                        <Labels cardData={cardData} />
+                    </Flex>
+
+                    <Flex alignItems="flex-start">
+                        <Flex gap={2} alignItems="center" minWidth="140px">
+                            <LuPencilLine />
+                            <Text fontSize="14px" fontWeight="600" color="var(--zenboards-text-color)">
+                                {__("Description", "zenboards")}
+                            </Text>
+                        </Flex>
+
                         {(isEditingDesc || !cardData.description) ? (
                             <Box
                                 id="dropZone"
@@ -297,14 +255,17 @@ const TaskModal = ({
                                         }
                                     }
                                 }}
+                                width="100%"
                             >
                                 <Textarea
                                     placeholder="Add more detailed description..."
                                     name='task_description'
                                     defaultValue={cardData.description}
-                                    onChange={(e) => {
+                                    onBlur={(e) => {
                                         setFieldValue(`columns[${columnIndex}].cards[${cardIndex}].description`, e.target.value);
                                         setFieldValue('task_id', cardData.task_id);
+                                        handleSubmit();
+                                        setIsEditingDesc(false);
                                     }}
                                 />
                                 <Wrap spacing="10px" mt={2}>
@@ -376,169 +337,119 @@ const TaskModal = ({
                                 </Text>
                             </>
                         )}
-
-                        {/* Attachments*/}
-                    <Box>
-                        <Text color="#161A1D" fontSize="14px" fontWeight="600">
-                            {__("Attachments", "zenboards")}
-                        </Text>
-                        {/* after figma it will be updated just set as description previews */}
-                        {/* <Wrap spacing="10px" mt={2}>
-                            {uploadedPreviews.map((url, index) => (
-                                <WrapItem key={index}>
-                                    <Image
-                                        src={url}
-                                        alt={`uploaded-${index}`}
-                                        boxSize="80px"
-                                        objectFit="cover"
-                                        rounded="md"
-                                        border="1px solid #ccc"
-                                    />
-                                </WrapItem>
-                            ))}
-                        </Wrap> */}
-                        {cardData?.attachments && cardData.attachments.length > 0 && (
-                            cardData.attachments.map((attachment, index) => {
-                                const isImage = /\.(jpg|jpeg|png|gif|webp)$/i.test(attachment.file_name || attachment.file_url);
-                                return (
-                                    <Box
-                                        key={index}
-                                        height="100px"
-                                        width="120px"
-                                        border="1px solid #E2E8F0"
-                                        borderRadius="8px"
-                                        overflow="hidden"
-                                        display="flex"
-                                        alignItems="center"
-                                        justifyContent="center"
-                                        bg="#F7FAFC"
-                                        mt={2}
-                                    >
-                                        {isImage ? (
-                                            <Image
-                                                src={attachment.file_url}
-                                                alt={attachment.file_name || `Attachment ${index + 1}`}
-                                                objectFit="cover"
-                                            />
-                                        ) : (
-                                            <Text fontSize="12px" p={2} textAlign="center" color="#4A5568">
-                                                📄 {attachment.file_name || `File ${index + 1}`}
-                                            </Text>
-                                        )}
-                                    </Box>
-                                );
-                            })
-                        )}
-                        <AttachmentsModal
-                            isOpen={openAttachmentModal}
-                            onClose={() => setOpenAttachmentModal(false)}
-                            onFileUpload={uploadFile}
-                        />
-                    </Box>
                     </Flex>
-                    {/* check lists */}
-                    <Checklist
-                        cardData={cardData}
-                        // addMember={}
-                    />
-                    {/* Section 4 */}
-                    <Tab
-                        tabs={tabsData}
-                        defaultValue="all"
-                        tabValue={tabValue}
-                        onValueChange={({ value }) => setTabValue(value)}
-                        tabContentStyles={{ minH: "244px", p: "0 16px" }}
-                    />
                 </Flex>
 
-                <Flex flexDirection="column" gap="12px" width="200px" position="relative">
-                    {/* Render right content */}
-                    <RightActions
-                        items={[
-                            ...(isCurrentUserInThisTask
-                                ? [{
-                                    icon: <LuUserRoundMinus />,
-                                    label: __("Leave", "zenboards"),
-                                    action: () => handleRemoveMember({ id: parseInt(current_user_id) }),
-                                }]
-                                : []),
-                            {
-                                icon: <LuUserPlus />,
-                                label: __("Add Members", "zenboards"),
-                                action: () => { setOpenAddMembersFromRight(true); setOpenAddMembers(false) },
-                            },
-                            {
-                                icon: <FaRegCalendarAlt />,
-                                label: __("Set Date", "zenboards"),
-                                action: () => { setOpenAddDate(false); setOpenAddDateFromRight(true) },
-                            },
-                            {
-                                icon: <FiLink />,
-                                label: __("Attachment", "zenboards"),
-                                action: () => { setOpenAttachmentModal(true) }, // @todo: open modal to upload attachment
-                            },
-                            {
-                                icon: <BsListTask />,
-                                label: __("Checklist", "zenboards"),
-                                action: () => { setOpenChecklistPopover(true) },
-                            },
-                            // {
-                            //     icon: <ServerIcon />,
-                            //     label: __("Custom Fields", "zenboards"),
-                            //     action: () => { },
-                            // },
-                            {
-                                icon: <LuServer />,
-                                label: __("Custom Fields", "zenboards"),
-                                action: () => { },
-                            },
-                            {
-                                icon: <LuUserRoundMinus />,
-                                label: __("Move Card", "zenboards"),
-                                action: () => { setIsOpenMoveCard(true); },
-                            },
-                        ]}
+                <Box>
+                    <Text color="#161A1D" fontSize="14px" fontWeight="600">
+                        {__("Attachments", "zenboards")}
+                    </Text>
+                    {/* after figma it will be updated just set as description previews */}
+                    {/* <Wrap spacing="10px" mt={2}>
+                        {uploadedPreviews.map((url, index) => (
+                            <WrapItem key={index}>
+                                <Image
+                                    src={url}
+                                    alt={`uploaded-${index}`}
+                                    boxSize="80px"
+                                    objectFit="cover"
+                                    rounded="md"
+                                    border="1px solid #ccc"
+                                />
+                            </WrapItem>
+                        ))}
+                    </Wrap> */}
+                    {cardData?.attachments && cardData.attachments.length > 0 && (
+                        cardData.attachments.map((attachment, index) => {
+                            const isImage = /\.(jpg|jpeg|png|gif|webp)$/i.test(attachment.file_name || attachment.file_url);
+                            return (
+                                <Box
+                                    key={index}
+                                    height="100px"
+                                    width="120px"
+                                    border="1px solid #E2E8F0"
+                                    borderRadius="8px"
+                                    overflow="hidden"
+                                    display="flex"
+                                    alignItems="center"
+                                    justifyContent="center"
+                                    bg="#F7FAFC"
+                                    mt={2}
+                                >
+                                    {isImage ? (
+                                        <Image
+                                            src={attachment.file_url}
+                                            alt={attachment.file_name || `Attachment ${index + 1}`}
+                                            objectFit="cover"
+                                        />
+                                    ) : (
+                                        <Text fontSize="12px" p={2} textAlign="center" color="#4A5568">
+                                            📄 {attachment.file_name || `File ${index + 1}`}
+                                        </Text>
+                                    )}
+                                </Box>
+                            );
+                        })
+                    )}
+                    <AttachmentsModal
+                        isOpen={openAttachmentModal}
+                        onClose={() => setOpenAttachmentModal(false)}
+                        onFileUpload={uploadFile}
                     />
+                </Box>
 
-                    {isOpenMoveCard && <MoveCardDropdown
-                        currentBoard={currentBoard}
-                        setIsOpen={setIsOpenMoveCard}
-                        allBoards={boards?.data}
-                        cardData={cardData}
-                    />}
+                <Button onClick={() => { setOpenAttachmentModal(true) }} display="flex" gap={1} alignItems="center" borderWidth="1px" borderColor="var(--zenboards-border-color)" bg="transparent" color="var(--zenboards-font-color)" width="100%" marginTop="12px">
+                    <FiUploadCloud /> {__("Upload", "zenboards")}
+                </Button>
 
-                </Flex>
-
-            </Flex>
-
-            {(isOpenAddMembers || isOpenAddMembersFromRight) && (
-                <SelectAndAddMembers
-                    members={filteredMembers}
-                    setSearchQuery={setSearchQuery}
-                    assignees={cardData?.assignee}
-                    setIsOpen={isOpenAddMembers ? setOpenAddMembers : setOpenAddMembersFromRight}
-                    suffix={isOpenAddMembers ? 'task-modal' : 'task-modal-right'}
-                    addAction={handleAddMember}
-                    removeAction={handleRemoveMember}
+                <Checklist
+                    cardData={cardData}
+                // addMember={}
                 />
-            )}
 
-            {(isOpenAddDate || isOpenAddDateFromRight) && (
-                <CustomDateDropdown
-                    setIsOpen={isOpenAddDate ? setOpenAddDate : setOpenAddDateFromRight}
-                    columnIndex={columnIndex}
-                    cardIndex={cardIndex}
+                <Tab
+                    tabs={tabsData}
+                    defaultValue="all"
+                    tabValue={tabValue}
+                    onValueChange={({ value }) => setTabValue(value)}
+                    tabContentStyles={{ minH: "244px", p: "0 16px" }}
+                />
+
+                {(isOpenAddMembers || isOpenAddMembersFromRight) && (
+                    <SelectAndAddMembers
+                        members={filteredMembers}
+                        setSearchQuery={setSearchQuery}
+                        assignees={cardData?.assignee}
+                        setIsOpen={isOpenAddMembers ? setOpenAddMembers : setOpenAddMembersFromRight}
+                        suffix={isOpenAddMembers ? 'task-modal' : 'task-modal-right'}
+                        addAction={handleAddMember}
+                        removeAction={handleRemoveMember}
+                    />
+                )}
+
+                {isOpenMoveCard && <MoveCardDropdown
+                    currentBoard={currentBoard}
+                    setIsOpen={setIsOpenMoveCard}
+                    allBoards={boards?.data}
+                    cardData={cardData}
+                />}
+
+                {(isOpenAddDate || isOpenAddDateFromRight) && (
+                    <CustomDateDropdown
+                        setIsOpen={isOpenAddDate ? setOpenAddDate : setOpenAddDateFromRight}
+                        columnIndex={columnIndex}
+                        cardIndex={cardIndex}
+                        cardData={cardData}
+                    />
+                )}
+                {/* checklist pop over */}
+                <CheckListPopover
+                    isOpen={isOpenChecklistPopover}
+                    onClose={() => setOpenChecklistPopover(false)}
                     cardData={cardData}
                 />
-            )}
-            {/* checklist pop over */}
-            <CheckListPopover
-                isOpen={isOpenChecklistPopover}
-                onClose={() => setOpenChecklistPopover(false)}
-                cardData={cardData}
-            />
-
-        </ReactModal>
+            </ZBDrawer>
+        </>
     );
 };
 

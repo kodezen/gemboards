@@ -3,7 +3,7 @@ import { __ } from '@wordpress/i18n';
 import { Box, Button, Text } from '@chakra-ui/react';
 
 const RightActions = ({
-    items = []
+    items = [],
 }) => {
     return (
         <>
@@ -19,6 +19,7 @@ const RightActions = ({
                     flexShrink="0"
                     padding="4px 14px"
                     bg="gray.100"
+                    position={item?.position ?? ""}
                     borderRadius="4px"
                     boxShadow="0px 0px 0px 1px var(--gray-muted, #CBD1D7) inset"
                     onClick={item?.action}
