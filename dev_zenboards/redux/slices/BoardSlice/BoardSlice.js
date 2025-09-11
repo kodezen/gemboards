@@ -521,12 +521,20 @@ const boardSlice = createSlice({
              * Create label into board
              */
             .addCase(createLabel.fulfilled, (state, action) => {
-                const { res, board_id } = action.payload;
+                const { res, board_id, column_id, task_id } = action.payload;
 
                 const board = state.data.find(b => Number(b.board_id) === Number(board_id));
                 if (!board) return;
 
                 board.labels = [...board.labels, res];
+
+                const column = board.columns.find(c => Number(c.id) === Number(column_id));
+                if (!column) return;
+
+                const card = column.cards.find(c => Number(c.task_id) === Number(task_id));
+                if (!card) return;
+
+                card.labels = [...card.labels, res];
             })
             /**
              * labels

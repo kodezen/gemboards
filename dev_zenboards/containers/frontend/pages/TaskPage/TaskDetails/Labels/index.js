@@ -57,9 +57,6 @@ const Labels = ({ cardData = {} }) => {
       }
   };
 
-  const handleCreateLabel = (newLabel) => {
-  };
-
   useClickOutside(dropdownRef, () => setIsOpen(false));
 
   return (
@@ -109,6 +106,7 @@ const Labels = ({ cardData = {} }) => {
         selectedColor={selectedColor}
         setSelectedColor={setSelectedColor}
         boardLabels={boardLabels}
+        toggleLabel={toggleLabel}
       />}
 
     </Flex>

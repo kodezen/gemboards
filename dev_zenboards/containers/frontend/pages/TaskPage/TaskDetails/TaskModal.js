@@ -1,12 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { Box, Button, Flex, Image, Text, Textarea, Wrap, WrapItem, Drawer, Portal, CloseButton, Heading, Icon, AvatarGroup, Avatar, } from '@chakra-ui/react';
-import RightActions from './RightActions';
-import AvatarGroupList from '@ZComponents/AvatarGroup';
-import { ajax_url, capitalizeFirstLetter, current_user_id, formatDateTimeRange, zenboards_nonce } from '@ZUtils/helper';
+import { Box, Button, Flex, Image, Text, Textarea, Wrap, WrapItem, Heading, Icon, AvatarGroup, Avatar, } from '@chakra-ui/react';
+import { ajax_url, capitalizeFirstLetter, current_user_id, zenboards_nonce } from '@ZUtils/helper';
+import { useNavigate } from 'react-router-dom';
 import Tab from '@ZComponents/Tab';
 import RenderTabContent from './RenderTabContent';
-import { areAllKeysFilled } from '../helper';
 import { useFormikContext } from 'formik';
 import CustomDateDropdown from './CustomDateSelector';
 import { useDispatch, useSelector } from 'react-redux';
@@ -21,17 +19,15 @@ import Checklist from './Checklist';
 import CheckListPopover from './Checklist/CheckListPopover';
 import ZBDrawer from '@ZComponents/Chakra/ZBDrawer';
 //icons
-import { LuUserRoundMinus, LuUserPlus, LuServer, LuText, LuEye, LuUserRound, LuPencilLine } from "react-icons/lu";
-import { BsListTask } from "react-icons/bs";
+import { LuUserRound, LuPencilLine } from "react-icons/lu";
 import { FaRegCalendarAlt } from "react-icons/fa";
-import { FiLink, FiUploadCloud } from "react-icons/fi";
-import { GoPlus, GoTag } from "react-icons/go";
+import { FiUploadCloud } from "react-icons/fi";
+import { GoTag } from "react-icons/go";
 import { loadingIcon } from "../../../../../../assets/icons";
-
-import './styles.scss';
 import { CiFlag1 } from 'react-icons/ci';
 import { IoIosArrowDown, IoMdAddCircle } from 'react-icons/io';
-import { useNavigate } from 'react-router-dom';
+
+import './styles.scss';
 
 const priorityOptions = [
     { value: 'high', label: <Text as="span" color="#C9372C" display="flex" alignItems="center" gap="6px" fontSize="14px"><CiFlag1 /> {__('High', 'zenboards')}</Text> },
@@ -47,7 +43,7 @@ const TaskModal = ({
     columnIndex
 }) => {
     const boards = useSelector((state) => state.boards);
-    const { setFieldValue, values, handleSubmit } = useFormikContext();
+    const { setFieldValue, handleSubmit } = useFormikContext();
     const [filteredMembers, setFilteredMembers] = useState([]);
     const [tabValue, setTabValue] = useState('all');
     const [isOpenAddMembersFromRight, setOpenAddMembersFromRight] = useState(false);

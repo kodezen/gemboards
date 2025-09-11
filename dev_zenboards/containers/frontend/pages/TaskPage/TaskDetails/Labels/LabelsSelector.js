@@ -29,7 +29,6 @@ const LabelsSelector = ({
                                 cursor="pointer"
                                 checked={cardLabels.some((l) => l.id === label.id)}
                                 onCheckedChange={(e) => {
-                                    const value = e.checked;
                                     toggleLabel(label.id);
                                 }}
                                 colorPalette="blue"
@@ -65,7 +64,7 @@ const LabelsSelector = ({
             <Button w="full" colorPalette="blue" size="xs" onClick={() => {
                 setIsOpenForm(true);
                 setIsOpen(false);
-                setSelectedColor(null);
+                setSelectedColor(boardLabels[0]);
             }}>
                 {__('Create New Label', 'zenboards')}
             </Button>
