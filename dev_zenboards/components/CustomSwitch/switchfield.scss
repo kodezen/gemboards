@@ -1,4 +1,4 @@
-.zen-com-ccb-switch {
+.zen-zenboards-ccb-switch {
     position: relative;
     display: inline-block;
     width: 36px;
@@ -9,7 +9,7 @@
         opacity: 0;
     }
 
-    .zen-com-ccb-slider {
+    .zen-zenboards-ccb-slider {
         position: absolute;
         cursor: pointer;
         top: 0;
@@ -37,10 +37,10 @@
     }
 }
 
-.zen-com-ccb-switch input:checked+.zen-com-ccb-slider {
+.zen-zenboards-ccb-switch input:checked+.zen-zenboards-ccb-slider {
     background: var(--zenboards-primary-color);
 }
 
-.zen-com-ccb-switch input:checked+.zen-com-ccb-slider:before {
+.zen-zenboards-ccb-switch input:checked+.zen-zenboards-ccb-slider:before {
     transform: translateX(16px);
 }

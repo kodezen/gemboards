@@ -8,14 +8,19 @@ import {
 	VStack,
 	AvatarGroup,
 	Avatar,
+	useConst,
 } from '@chakra-ui/react';
-import { Field } from 'formik';
+import { Field, useFormikContext } from 'formik';
 import React from 'react';
 import { __ } from '@wordpress/i18n';
 import ForBackground from './ForBackground';
 import CustomSwitch from '@ZComponents/CustomSwitch';
+import ZenTopBar from '@ZComponents/ZenTopBar';
+import { useState } from 'react';
 
 const FormInner = () => {
+	const {setFieldValue , values}=useFormikContext()
+	  const [isPrivate, setIsPrivate] = useState(false);
 	return (
 		<VStack
 			display="flex"
@@ -24,12 +29,8 @@ const FormInner = () => {
 			alignSelf="stretch"
 			fontFamily="Inter"
 		>
-			<Box spaceY="6px"  width='100%'>
-				<Text
-					fontSize="14px"
-					fontWeight=" 500"
-					as={ 'label' }
-				>
+			<Box spaceY="6px" width="100%">
+				<Text fontSize="14px" fontWeight=" 500" as={ 'label' }>
 					{ __( 'Icon & name', 'zenboards' ) }
 				</Text>
 
@@ -48,9 +49,9 @@ const FormInner = () => {
 				</Flex>
 			</Box>
 
-			<Box spaceY="6px" marginTop="10px" width='100%'>
+			<Box spaceY="6px" marginTop="10px" width="100%">
 				<Flex alignItems="center" gap="6px">
-					<Text fontSize="14px" fontWeight=" 600" >
+					<Text fontSize="14px" fontWeight=" 600">
 						{ __( 'Description', 'zenboards' ) }
 					</Text>
 					<Flex
@@ -71,59 +72,52 @@ const FormInner = () => {
 					</Flex>
 				</Flex>
 
-				<Textarea
+				<Field
+				  as={Textarea}
 					placeholder={ __( 'Add description...', 'zenboards' ) }
 					height="126px"
 					borderRadius=" 4px"
 					border=" 1px solid #E4E4E7"
+					name='description'
 				/>
 			</Box>
 			<Flex
 				justifyContent="space-between"
 				alignItems="center"
-				width='100%'
+				width="100%"
 			>
-				<Box spaceY="4px">
-					<Text
-						color="#141A24"
-						fontSize="16px"
-						fontWeight="500"
-					>
-						{ __( 'Make Private', 'zenboards' ) }
-					</Text>
-
-					<Text
-						color="#738496"
-						fontFamily="Inter"
-						fontSize="v14px"
-						fontWeight=" 400"
-					>
-						{ __(
-							'Only you and invited members have access',
-							'zenboards'
-						) }
-					</Text>
-				</Box>
-				{/* <Switch.Root colorPalette={ 'blue' } size={ 'md' }>
-					<Switch.HiddenInput />
-					<Switch.Control />
-					<Switch.Label></Switch.Label>
-				</Switch.Root> */}
-
-				<CustomSwitch  />
+				<ZenTopBar
+					title={ __( 'Make Private', 'zenboards' ) }
+					titleSize="md"
+					subtitle={ __(
+						'Only you and invited members have access',
+						'zenboards'
+					) }
+					subtitleSize="sm"
+					subtitleWeight="normal"
+					marginBottom="16px"
+					padding="0"
+					borderBottomWidth="0"
+					rightContent={    <Field name="isPrivate">
+            {({ field }) => (
+              <CustomSwitch
+                {...field}   
+                value={field.value}
+								onChange={(e) => setFieldValue("isPrivate", e.target.checked)}
+								name="isPrivate"
+              />
+            )}
+          </Field> }
+				/>
 			</Flex>
 			<Flex
 				justifyContent="space-between"
-				width='100%'
+				width="100%"
 				marginTop="10px"
 				alignItems="center"
 			>
 				<Box>
-					<Text
-						color=" #738496"
-						fontSize="14px"
-						fontWeight=" 400"
-					>
+					<Text color=" #738496" fontSize="14px" fontWeight=" 400">
 						{ __( 'Share only with:', 'zenboards' ) }
 					</Text>
 				</Box>

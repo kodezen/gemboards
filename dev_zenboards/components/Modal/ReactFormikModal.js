@@ -6,7 +6,7 @@ import { __ } from '@wordpress/i18n';
 // import OptionMenu from '@Components/OptionMenu';
 import { suffixClassNames, contentClassNames } from './helper';
 import './styles.scss';
-import { Button } from '@chakra-ui/react';
+import { Button, CloseButton } from '@chakra-ui/react';
 
 // Need to manage common id - future will be improve here
 // if (document.getElementById('academywrap')) {
@@ -194,12 +194,15 @@ export default function ReactModalFormik( {
 									<div className="academy-react-modal__footer">
 										<Button
 											onClick={ () => onRequestClose() }
+											bg={'var(--zenboards-primary-color)'}
 										>
 											{ cancelButtonLabel }
 										</Button>
 										<Button
 											onClick={ handleSubmit }
-											loading={ isSubmitting }
+											loading={ isSubmitting
+											 }
+											bg={'var(--zenboards-primary-color)'}
 										>
 											{ submitButtonLabel }
 										</Button>

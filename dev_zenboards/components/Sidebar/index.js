@@ -65,7 +65,8 @@ const ZbSidebar = ({ toggleOpen }) => {
         <>
           <Box py={3}>
             <Text fontSize="12px" my={'6px'} fontWeight="medium" color="gray.500" ml='25px' letterSpacing="wider">
-              MAIN
+              {__(' MAIN' ,'zenboards')}
+             
             </Text>
             <Box as="ul" align="stretch" spacing={1} px={3} mb={4}>
               {mainItems.map((item) => {
@@ -108,7 +109,7 @@ const ZbSidebar = ({ toggleOpen }) => {
           <Box >
             <Flex justify="space-between" align="center" mt={4}>
               <Text fontSize="xs" fontWeight="medium" color="gray.500" ml='25px' letterSpacing="wider">
-                BOARD
+                  {__('BOARD' ,'zenboards')}
               </Text>
               <IconButton
                 aria-label="Add board"

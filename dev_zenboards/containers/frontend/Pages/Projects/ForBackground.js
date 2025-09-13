@@ -12,6 +12,7 @@ import {
 	Grid,
 } from '@chakra-ui/react';
 import { Field } from 'formik';
+import { __ } from '@wordpress/i18n';
 
 const colors = [
 	'#22A06B',
@@ -60,29 +61,6 @@ const ForBackground = () => {
 	const [ bgColor, setBgColor ] = useState( 'purple.400' );
 	const [ icon, setIcon ] = useState( 'M' );
 
-	//  <Popover.Root>
-	//       <Popover.Trigger asChild>
-	//         <Button size="sm" variant="outline">
-	//           Click me
-	//         </Button>
-	//       </Popover.Trigger>
-	//       <Portal>
-	//         <Popover.Positioner>
-	//           <Popover.Content>
-	//             <Popover.Arrow />
-	//             <Popover.Body>
-	//               <Popover.Title fontWeight="medium">Naruto Form</Popover.Title>
-	//               <Text my="4">
-	//                 Naruto is a Japanese manga series written and illustrated by
-	//                 Masashi Kishimoto.
-	//               </Text>
-	//               <Input placeholder="Your fav. character" size="sm" />
-	//             </Popover.Body>
-	//           </Popover.Content>
-	//         </Popover.Positioner>
-	//       </Portal>
-	//     </Popover.Root>
-
 	return (
 		<Popover.Root
 			positioning={ {
@@ -108,17 +86,25 @@ const ForBackground = () => {
 					<Popover.Content style={ { zIndex: 9999 } } spaceY="20px">
 						<Popover.Arrow />
 						<Popover.Body>
-							<Popover.Title fontWeight="medium">
-								Color
+							<Popover.Title fontWeight="medium" color="#586774">
+								{ __( 'Color', 'zenboards' ) }
 							</Popover.Title>
 
-							<HStack spacing={ 2 } mb={ 4 } wrap="wrap">
+							<HStack
+								spacing={ 2 }
+								paddingBlock={ '16px' }
+								wrap="wrap"
+							>
 								{ colors.map( ( color, index ) => (
-									<Flex
-										bg={ color }
-										padding={ '2px' }
-										borderRadius={ '100%' }
-										display={ 'relative' }
+									<Box
+										key={ index }
+										p="2px"
+										borderRadius="full"
+										tabIndex={0}
+										_focus={ {
+											bg: color,
+											outline: 'none',
+										} }
 									>
 										<Circle
 											key={ index }
@@ -126,28 +112,36 @@ const ForBackground = () => {
 											bg={ color || '#6B38EC' }
 											cursor="pointer"
 											display={ 'absolute' }
-											border={ '3px solid #FFFF' }
-											left={ '0' }
-											right={ '0' }
-											top={ '0' }
-											bottom={ '0' }
+											border="2px solid #FFFF"
 											onClick={ () =>
 												setBgColor( color )
 											}
 										/>
-									</Flex>
+									</Box>
 								) ) }
 							</HStack>
 
-							<Flex justifyContent={ 'space-between' } gap={'10px'}>
-								<Input
-									placeholder="Your fav. character"
-									size="xs"
-								/>
-								<Button size={'xs'} >Upload</Button>
+							<Flex
+								justifyContent={ 'space-between' }
+								gap={ '4px' }
+							>
+								<Input placeholder="Search" size="xs" />
+								<Button
+									variant="plain"
+									border={ '1px solid #CCE0FF' }
+									color={ '#0C66E4' }
+									borderRadius={ '4px' }
+									size={ 'xs' }
+								>
+									{ __( 'Upload', 'zenboards' ) }
+								</Button>
 							</Flex>
 
-							<Grid templateColumns="repeat(6, 1fr)" gap={ 2 }>
+							<Grid
+								templateColumns="repeat(7, 1fr)"
+								gap={ '4px' }
+								marginTop={ '4px' }
+							>
 								{ letters.map( ( letter, index ) => (
 									<Box
 										key={ index }
@@ -157,7 +151,7 @@ const ForBackground = () => {
 										borderRadius="md"
 										textAlign="center"
 										fontSize="14px"
-										padding={'6px'}
+										padding={ '6px' }
 										onClick={ () => setIcon( letter ) }
 										_hover={ { bg: 'gray.100' } }
 									>
@@ -170,74 +164,6 @@ const ForBackground = () => {
 				</Popover.Positioner>
 			</Portal>
 		</Popover.Root>
-		// <Popover placement="bottom-start">
-		//   <PopoverTrigger>
-		//     <Button
-		//       w="50px"
-		//       h="50px"
-		//       borderRadius="full"
-		//       bg={bgColor}
-		//       color="white"
-		//       fontSize="20px"
-		//       p={0}
-		//     >
-		//       {icon}
-		//     </Button>
-		//   </PopoverTrigger>
-
-		//   <PopoverContent w="320px">
-		//     <PopoverArrow />
-		//     <PopoverBody>
-		//       <Text fontWeight="bold" mb={2}>
-		//         Color
-		//       </Text>
-
-		//       <HStack spacing={2} mb={4} wrap="wrap">
-		//         {colors.map((color) => (
-		//           <Circle
-		//             key={color}
-		//             size="30px"
-		//             bg={color}
-		//             cursor="pointer"
-		//             border={
-		//               bgColor === color ? "2px solid black" : "2px solid transparent"
-		//             }
-		//             onClick={() => setBgColor(color)}
-		//           />
-		//         ))}
-		//       </HStack>
-
-		//       <HStack mb={4}>
-		//         <Input placeholder="Search" size="sm" />
-		//         <Button size="sm" colorScheme="blue">
-		//           Upload
-		//         </Button>
-		//       </HStack>
-
-		//       <Text fontWeight="bold" mb={2}>
-		//         Icon
-		//       </Text>
-		//       <Grid templateColumns="repeat(6, 1fr)" gap={2}>
-		//         {emojis.map((e, i) => (
-		//           <Box
-		//             key={`${e}-${i}`}
-		//             as="button"
-		//             border="1px solid"
-		//             borderColor="gray.300"
-		//             borderRadius="md"
-		//             p={2}
-		//             textAlign="center"
-		//             fontSize="20px"
-		//             onClick={() => setIcon(e)}
-		//             _hover={{ bg: "gray.100" }}
-		//           >
-		//             {e}
-		//           </Box>
-		//         ))}
-		//       </Grid>
-		//     </PopoverBody>
-		//   </PopoverContent>
-		// </Popover>
 	);
 };
 

@@ -1,18 +1,18 @@
 /*!***************************************************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/components/CustomSwitch/switchfield.scss ***!
   \***************************************************************************************************************************************************************************************************************************************************************************************************************/
-.zen-com-ccb-switch {
+.zen-zenboards-ccb-switch {
   position: relative;
   display: inline-block;
   width: 36px;
   height: 16px;
 }
-.zen-com-ccb-switch input[type=checkbox] {
+.zen-zenboards-ccb-switch input[type=checkbox] {
   width: 0;
   height: 0;
   opacity: 0;
 }
-.zen-com-ccb-switch .zen-com-ccb-slider {
+.zen-zenboards-ccb-switch .zen-zenboards-ccb-slider {
   position: absolute;
   cursor: pointer;
   top: 0;
@@ -25,7 +25,7 @@
   height: 16px;
   width: 32px;
 }
-.zen-com-ccb-switch .zen-com-ccb-slider:before {
+.zen-zenboards-ccb-switch .zen-zenboards-ccb-slider:before {
   content: "";
   position: absolute;
   height: 18px;
@@ -39,11 +39,11 @@
   box-shadow: 0px 2px 4px rgba(20, 26, 36, 0.1), 0px 0px 1px rgba(20, 26, 36, 0.3);
 }
 
-.zen-com-ccb-switch input:checked + .zen-com-ccb-slider {
+.zen-zenboards-ccb-switch input:checked + .zen-zenboards-ccb-slider {
   background: var(--zenboards-primary-color);
 }
 
-.zen-com-ccb-switch input:checked + .zen-com-ccb-slider:before {
+.zen-zenboards-ccb-switch input:checked + .zen-zenboards-ccb-slider:before {
   transform: translateX(16px);
 }
 /*!***************************************************************************************************************************************************************************************************************************************************************************************************!*\

@@ -12,8 +12,8 @@ const CustomSwitch = ({
 
     return (
         <>
-            <div className="zen-com-ccb-switch">
-                <label className="zen-com-ccb-switcher">
+            <div className="zen-zenboards-ccb-switch">
+                <label className="zen-zenboards-ccb-switcher">
                     <input
                         type="checkbox"
                         className="form-control"
@@ -22,9 +22,9 @@ const CustomSwitch = ({
                         defaultChecked={disabled ? false : value}
                         disabled={disabled}
                     />
-                    <span className="zen-com-ccb-slider"></span>
+                    <span className="zen-zenboards-ccb-slider"></span>
                 </label>
-                <span className="zen-com-ccb-title"></span>
+                <span className="zen-zenboards-ccb-title"></span>
             </div>
         </>
     );
