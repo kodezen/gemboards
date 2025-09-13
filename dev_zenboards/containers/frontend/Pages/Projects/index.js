@@ -4,7 +4,7 @@ import React from 'react';
 import { useState } from 'react';
 import FormInner from './FormInner';
 import { AiOutlinePlus } from 'react-icons/ai';
-import ReactModal from '@ZComponents/Modal/ReactModal';
+import ReactFormikModal from '@ZComponents/Modal/ReactFormikModal';
 
 const CreateProject = () => {
 	const [ openModal, setOpenModal ] = useState( false );
@@ -13,21 +13,24 @@ const CreateProject = () => {
 		setOpenModal( false );
 	};
 
-	const onSubmitHandler = ( values, action ) => {};
+	const onSubmitHandler = ( values, action ) => {
+		console.log(values)
+	};
 
 	return (
 		<Box>
 			<Button
 				variant="plain"
-				onClick={ () => setOpenModal( true ) }
+				onClick={ () => setOpenModal( true ) 
+
+				}
 				color="gray.700"
 			>
-					{ __( 'Create' , 'zenboards' ) }
-			 <AiOutlinePlus /> 
+				{ __( 'Create', 'zenboards' ) }
+				<AiOutlinePlus />
 			</Button>
 
-
-			<ReactModal
+			<ReactFormikModal
 				title={ __( 'Create Project', 'zenboards' ) }
 				isOpen={ openModal }
 				onRequestClose={ onRequestClose }
@@ -41,7 +44,7 @@ const CreateProject = () => {
 				} }
 			>
 				<FormInner />
-			</ReactModal>
+			</ReactFormikModal>
 		</Box>
 	);
 };
