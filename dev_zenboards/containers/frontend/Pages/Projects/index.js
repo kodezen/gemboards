@@ -28,31 +28,31 @@ const CreateProject = () => {
 					ml="25px"
 					letterSpacing="wider"
 				>
-					{__( 'PROJECT', 'zenboards' )}
+					{__('PROJECT', 'zenboards')}
 				</Text>
 				<IconButton
 					aria-label="Add board"
 					variant="ghost"
 					size="sm"
 					color="gray.700"
-					onClick={ () => setOpenModal( true ) }
+					onClick={() => setOpenModal( true )}
 				>
 					<GoPlus />
 				</IconButton>
 			</Flex>
 
 			<ReactFormikModal
-				title={ __( 'Create Project', 'zenboards' ) }
+				title={__( 'Create Project', 'zenboards' )}
 				isOpen={ openModal }
 				onRequestClose={ onRequestClose }
-				submitButtonLabel={ __( 'Create', 'zenboards' ) }
+				submitButtonLabel={__( 'Create', 'zenboards' )}
 				suffix="projects"
 				size="small"
 				formik={ {
 					enableReinitialize: true,
 					initialValues: {},
 					onSubmit: onSubmitHandler,
-				} }
+				}}
 			>
 				<FormInner />
 			</ReactFormikModal>

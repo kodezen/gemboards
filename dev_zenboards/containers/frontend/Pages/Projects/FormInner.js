@@ -60,7 +60,7 @@ const FormInner = () => {
 						background="#F4F4F5"
 						borderRadius=" 4px"
 					>
-						{__( 'optional', 'zenboards' )}
+						{__( 'optional', 'zenboards')}
 					</Box>
 				</Flex>
 
@@ -79,12 +79,9 @@ const FormInner = () => {
 				width="100%"
 			>
 				<ZenTopBar
-					title={__( 'Make Private', 'zenboards' ) }
+					title={__( 'Make Private', 'zenboards' )}
 					titleSize="md"
-					subtitle={__(
-						'Only you and invited members have access',
-						'zenboards'
-					) }
+					subtitle={__('Only you and invited members have access','zenboards')}
 					subtitleSize="sm"
 					subtitleWeight="normal"
 					marginBottom="16px"
