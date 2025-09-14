@@ -5,13 +5,12 @@ import {
 	HStack,
 	Popover,
 	Circle,
-	Text,
 	Input,
 	Portal,
 	Flex,
 	Grid,
+	IconButton,
 } from '@chakra-ui/react';
-import { Field } from 'formik';
 import { __ } from '@wordpress/i18n';
 
 const colors = [
@@ -33,7 +32,6 @@ const letters = [
 	'C',
 	'D',
 	'E',
-	,
 	'F',
 	'G',
 	'H',
@@ -58,8 +56,8 @@ const letters = [
 ];
 
 const ForBackground = () => {
-	const [ bgColor, setBgColor ] = useState( 'purple.400' );
-	const [ icon, setIcon ] = useState( 'M' );
+	const [ bgColor, setBgColor ] = useState( '#388BFF' );
+	const [ letter, setLetter] = useState( 'M' );
 
 	return (
 		<Popover.Root
@@ -68,31 +66,31 @@ const ForBackground = () => {
 			} }
 		>
 			<Popover.Trigger asChild>
-				<Button
+				<IconButton
 					size="sm"
 					variant="plain"
 					background={ bgColor }
 					borderRadius=" 4px"
 					fontWeight=" 500"
 					fontSize="16px"
-					color="#F6F7F8"
+					color='var(--zenboards-secondary-color)'
 					padding="2px 8px"
 				>
-					{ icon }
-				</Button>
+					{__(letter, 'zenboards')}
+				</IconButton>
 			</Popover.Trigger>
 			<Portal>
 				<Popover.Positioner>
-					<Popover.Content style={ { zIndex: 9999 } } spaceY="20px">
+					<Popover.Content style={{ zIndex: 9999 }} spaceY="20px">
 						<Popover.Arrow />
 						<Popover.Body>
 							<Popover.Title fontWeight="medium" color="#586774">
-								{ __( 'Color', 'zenboards' ) }
+								{__( 'Color', 'zenboards' )}
 							</Popover.Title>
 
 							<HStack
-								spacing={ 2 }
-								paddingBlock={ '16px' }
+								spacing={2}
+								paddingBlock={'16px'}
 								wrap="wrap"
 							>
 								{ colors.map( ( color, index ) => (
@@ -101,10 +99,7 @@ const ForBackground = () => {
 										p="2px"
 										borderRadius="full"
 										tabIndex={0}
-										_focus={ {
-											bg: color,
-											outline: 'none',
-										} }
+										bg={bgColor === color ? color : 'transparent'}
 									>
 										<Circle
 											key={ index }
@@ -122,18 +117,18 @@ const ForBackground = () => {
 							</HStack>
 
 							<Flex
-								justifyContent={ 'space-between' }
-								gap={ '4px' }
+								justifyContent={'space-between'}
+								gap={'4px'}
 							>
 								<Input placeholder="Search" size="xs" />
 								<Button
 									variant="plain"
-									border={ '1px solid #CCE0FF' }
+									border={'1px solid #CCE0FF'}
 									color={ '#0C66E4' }
-									borderRadius={ '4px' }
+									borderRadius={'4px'}
 									size={ 'xs' }
 								>
-									{ __( 'Upload', 'zenboards' ) }
+									{__( 'Upload', 'zenboards' )}
 								</Button>
 							</Flex>
 
@@ -142,7 +137,7 @@ const ForBackground = () => {
 								gap={ '4px' }
 								marginTop={ '4px' }
 							>
-								{ letters.map( ( letter, index ) => (
+								{ letters.map( ( letterItem, index) => (
 									<Box
 										key={ index }
 										as="button"
@@ -152,10 +147,13 @@ const ForBackground = () => {
 										textAlign="center"
 										fontSize="14px"
 										padding={ '6px' }
-										onClick={ () => setIcon( letter ) }
-										_hover={ { bg: 'gray.100' } }
+										onClick={() => setLetter(letterItem)}
+                    bg={letter === letterItem ? bgColor : "transparent"}
+                   _hover={{
+                      bg: "gray.100",
+                     }}
 									>
-										{ letter }
+										{__(letterItem , 'zenboards')}
 									</Box>
 								) ) }
 							</Grid>

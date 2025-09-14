@@ -1,9 +1,8 @@
-import { Button, Box ,Flex, IconButton ,Text} from '@chakra-ui/react';
+import { Button, Box, Flex, IconButton, Text } from '@chakra-ui/react';
 import { __ } from '@wordpress/i18n';
 import React from 'react';
 import { useState } from 'react';
 import FormInner from './FormInner';
-import { AiOutlinePlus } from 'react-icons/ai';
 import ReactFormikModal from '@ZComponents/Modal/ReactFormikModal';
 import { GoPlus } from 'react-icons/go';
 
@@ -15,29 +14,32 @@ const CreateProject = () => {
 	};
 
 	const onSubmitHandler = ( values, action ) => {
-		console.log(values)
-
-		  setTimeout(() => {
-    action.setSubmitting(false);
-  }, 500);
+		console.log( values );
+		action.setSubmitting( false );
 	};
 
 	return (
-		<Box >
-<Flex justify="space-between" align="center" mt={4}>
-							<Text fontSize="xs" fontWeight="medium" color="gray.500" ml='25px' letterSpacing="wider">
-									{__('PROJECT' ,'zenboards')}
-							</Text>
-							<IconButton
-								aria-label="Add Project"
-								variant="ghost"
-								size="sm"   
-								color="gray.700"
-							>
-							 <GoPlus
-									onClick={ () => setOpenModal( true ) }/>   
-							</IconButton>
-						</Flex>
+		<Box>
+			<Flex justify="space-between" align="center" mt={ 4 }>
+				<Text
+					fontSize="xs"
+					fontWeight="medium"
+					color="gray.500"
+					ml="25px"
+					letterSpacing="wider"
+				>
+					{__( 'PROJECT', 'zenboards' )}
+				</Text>
+				<IconButton
+					aria-label="Add board"
+					variant="ghost"
+					size="sm"
+					color="gray.700"
+					onClick={ () => setOpenModal( true ) }
+				>
+					<GoPlus />
+				</IconButton>
+			</Flex>
 
 			<ReactFormikModal
 				title={ __( 'Create Project', 'zenboards' ) }

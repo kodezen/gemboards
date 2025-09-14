@@ -6,7 +6,7 @@ import { __ } from '@wordpress/i18n';
 // import OptionMenu from '@Components/OptionMenu';
 import { suffixClassNames, contentClassNames } from './helper';
 import './styles.scss';
-import { Button, CloseButton } from '@chakra-ui/react';
+import { Button, CloseButton} from '@chakra-ui/react';
 
 // Need to manage common id - future will be improve here
 // if (document.getElementById('academywrap')) {
@@ -29,8 +29,8 @@ export default function ReactModalFormik( {
 	isEnabledFooter = true,
 	onAfterOpen,
 	onRequestClose,
-	cancelButtonLabel = __( 'Cancel', 'academy' ),
-	submitButtonLabel = __( 'Update', 'academy' ),
+	cancelButtonLabel = __( 'Cancel', 'zenboards' ),
+	submitButtonLabel = __( 'Update', 'zenboards' ),
 	size = 'medium',
 	formik = {},
 	style = {
@@ -55,12 +55,12 @@ export default function ReactModalFormik( {
 		activeIconIndex: 3,
 	} );
 
-	const iconOptions = [
-		'academy-icon academy-icon--large-screen',
-		'academy-icon academy-icon--medium-screen',
-		'academy-icon academy-icon--small-screen',
-		'academy-icon academy-icon--columns',
-	];
+	// const iconOptions = [
+	// 	'academy-icon academy-icon--large-screen',
+	// 	'academy-icon academy-icon--medium-screen',
+	// 	'academy-icon academy-icon--small-screen',
+	// 	'academy-icon academy-icon--columns',
+	// ];
 
 	const toggleIcon = ( index ) => {
 		setDevicePreview( ( prevState ) => ( {
@@ -84,9 +84,9 @@ export default function ReactModalFormik( {
 		? [
 				{
 					type: 'button',
-					label: <span>{ __( 'Full screen', 'academy' ) }</span>,
+					label: <span>{ __( 'Full screen', 'zenboards' ) }</span>,
 					icon: (
-						<span className="academy-icon academy-icon--large-screen" />
+						<span className="zb-icon zb-icon--large-screen" />
 					),
 					onClick: () => toggleIcon( 0 ),
 				},
@@ -97,9 +97,9 @@ export default function ReactModalFormik( {
 		? [
 				{
 					type: 'button',
-					label: <span>{ __( 'Small screen', 'academy' ) }</span>,
+					label: <span>{ __( 'Small screen', 'zenboards' ) }</span>,
 					icon: (
-						<span className="academy-icon academy-icon--small-screen" />
+						<span className="zb-icon zb-icon--small-screen" />
 					),
 					onClick: () => toggleIcon( 2 ),
 				},
@@ -144,13 +144,13 @@ export default function ReactModalFormik( {
 					{ ( { isSubmitting, handleSubmit } ) => (
 						<Form>
 							<div className={ modalClass }>
-								<div className="academy-react-modal__head">
+								<div className="zb-modal__head">
 									{ title && (
-										<h3 className="academy-react-modal__head-title">
+										<h3 className="zb-modal__head-title">
 											{ title }
 										</h3>
 									) }
-									<div className="academy-react-modal-buttons">
+									<div className="zb-modal-buttons">
 										{ /* <OptionMenu
 											icon={
 												iconOptions[
@@ -179,30 +179,31 @@ export default function ReactModalFormik( {
 												...showSmallTab,
 											]}
 										/> */ }
-										<Button
+										<CloseButton
 											onClick={ () => onRequestClose() }
-											className="academy-btn-close-modal"
-										>
-											<span className="academy-icon academy-icon--close-small" />
-										</Button>
+											size={'sm'}
+										/>
 									</div>
 								</div>
 								<div className={ contentClass }>
 									{ children }
 								</div>
 								{ isEnabledFooter && (
-									<div className="academy-react-modal__footer">
+									<div className="zb-modal__footer">
 										<Button
 											onClick={ () => onRequestClose() }
-											bg={'var(--zenboards-primary-color)'}
+											borderRadius="4px"
+											border="1px solid var(--zenboards-secondary-color)"
+											bg={'#FFF'}
+											color={'#454F59'}
 										>
 											{ cancelButtonLabel }
 										</Button>
 										<Button
 											onClick={ handleSubmit }
-											loading={ isSubmitting
-											 }
-											bg={'var(--zenboards-primary-color)'}
+											loading={ isSubmitting }
+											bg={'var(--zenboards-primary-color)'
+											}
 										>
 											{ submitButtonLabel }
 										</Button>

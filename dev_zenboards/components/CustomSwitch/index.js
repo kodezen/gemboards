@@ -1,15 +1,12 @@
 /* eslint jsx-a11y/label-has-associated-control: 0 */
 import React from 'react';
-
 import './switchfield.scss';
-
 const CustomSwitch = ({
     value,
-    disabled,
+    disabled, 
     ...props
 }) => {
     const isChecked = typeof value === 'boolean' ? value : false;
-
     return (
         <>
             <div className="zen-zenboards-ccb-switch">
