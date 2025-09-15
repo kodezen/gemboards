@@ -27,13 +27,13 @@ const FormInner = () => {
 		>
 			<Box spaceY="6px" width="100%">
 				<Text fontSize="14px" fontWeight=" 500" as={ 'label' }>
-					{__( 'Icon & name', 'zenboards' )}
+					{__( 'Color & name', 'zenboards' )}
 				</Text>
 
 				<Flex marginBottom="6px" gap="12px">
 					<ForBackground />
 					<Field
-						name="projectName"
+						name="boardName"
 						as={ Input }
 						placeholder={__( 'Ex. Hello project', 'zenboards' )}
 						size="sm"

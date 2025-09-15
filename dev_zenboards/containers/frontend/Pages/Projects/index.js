@@ -31,7 +31,7 @@ const CreateProject = () => {
 					{__('PROJECT', 'zenboards')}
 				</Text>
 				<IconButton
-					aria-label="Add board"
+					aria-label="Add project"
 					variant="ghost"
 					size="sm"
 					color="gray.700"
