@@ -1,21 +1,27 @@
 import React from 'react';
-import {
-	Box,
-	Text,
-	Flex,
-	Input,
-	Textarea,
-	VStack,
-} from '@chakra-ui/react';
+import { Box, Text, Flex, Input, Textarea, VStack, Button } from '@chakra-ui/react';
 import { Field, useFormikContext } from 'formik';
 import { __ } from '@wordpress/i18n';
 import CustomSwitch from '@ZComponents/CustomSwitch';
 import ZenTopBar from '@ZComponents/ZenTopBar';
 import BoardSelect from './BoardSelect';
 import IconColor from './IconColor';
+import { TbAlignBoxTopCenter } from 'react-icons/tb';
 
 const CreateBoardFormInner = () => {
-	const { setFieldValue, value } = useFormikContext();
+	const { setFieldValue } = useFormikContext();
+	const colors = [
+		'#22A06B',
+		'#6B38EC',
+		'#388BFF',
+		'#E2483D',
+		'#CD519D',
+		'#000',
+		'#EA580C',
+		'#E2B203',
+		'#0891B2',
+		'#E0E4E8',
+	];
 
 	return (
 		<VStack
@@ -30,29 +36,34 @@ const CreateBoardFormInner = () => {
 					{__( 'Icon & name', 'zenboards' )}
 				</Text>
 
-				<Flex marginBottom="6px" gap="12px">
-					<IconColor/>
+				<Flex gap="12px">
+					
+						<IconColor
+							child={<TbAlignBoxTopCenter size={20}/>}
+							colors={ colors }
+							title="Colors"
+							defaultColor='#388BFF'
+						/>
 					<Field
 						name="boardName"
 						as={ Input }
 						placeholder={__( 'Ex. Hello project', 'zenboards' )}
 						size="sm"
 						fontSize="14px"
-						color="#000"
+						color="var(--zenboards-text-color)"
 						border="1px solid #E0E4E8"
 						borderRadius="4px"
 						_placeholder={ { color: '#738496' } }
 					/>
 				</Flex>
 			</Box>
-
-			<Box spaceY="6px" marginTop="10px" width="100%">
+			<Box spaceY="6px" width="100%">
 				<Flex alignItems="center" gap="6px">
 					<Text fontSize="14px" fontWeight=" 600">
 						{__( 'Description', 'zenboards' )}
 					</Text>
 					<Box
-						color="#586774"
+						color="var(--zenboards-text-color)"
 						fontSize="10px"
 						padding="4px 6px"
 						gap="4px"
@@ -73,28 +84,28 @@ const CreateBoardFormInner = () => {
 					name="description"
 				/>
 			</Box>
-		<Box spaceY="6px" width="100%">
-  <Text fontSize="14px" fontWeight="500" as="label">
-    {__('Board Type', 'zenboards')}
-  </Text>
+			<Box spaceY="6px" width="100%">
+				<Text fontSize="14px" fontWeight="500" as="label">
+					{__( 'Board Type', 'zenboards' )}
+				</Text>
 
-  <Flex marginBottom="6px" gap="12px">
-    <Field name="type">
-      {({ field, form }) => (
-        <BoardSelect
-          field={field}
-          form={form}
-          options={[
-            { label: 'Folder', value: 'folder' },
-            { label: 'Kanban', value: 'kanban' },
-            { label: 'Scrum', value: 'scrum' },
-          ]}
-          placeholder="Select Board Type"
-        />
-      )}
-    </Field>
-  </Flex>
-</Box>
+				<Flex gap="12px">
+					<Field name="type">
+						{ ( { field, form } ) => (
+							<BoardSelect
+								field={ field }
+								form={ form }
+								options={ [
+									{ label: 'Folder', value: 'folder' },
+									{ label: 'Kanban', value: 'kanban' },
+									{ label: 'Scrum', value: 'scrum' },
+								] }
+								placeholder="Select Board Type"
+							/>
+						) }
+					</Field>
+				</Flex>
+			</Box>
 
 			<Flex
 				justifyContent="space-between"
@@ -110,7 +121,6 @@ const CreateBoardFormInner = () => {
 					)}
 					subtitleSize="sm"
 					subtitleWeight="normal"
-					marginBottom="16px"
 					padding="0"
 					borderBottomWidth="0"
 					rightContent={

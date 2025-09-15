@@ -3,7 +3,6 @@ import { __ } from '@wordpress/i18n';
 import React from 'react';
 import { useState } from 'react';
 import ReactFormikModal from '@ZComponents/Modal/ReactFormikModal';
-import { GoPlus } from 'react-icons/go';
 import CreateMenu from './CreateMenu';
 import CreateBoardFormInner from './CreateBoardFormInner';
 
@@ -20,7 +19,7 @@ const CreateBoard = () => {
   };
 
   return (
-    <Box>
+    <Box fontFamily={'var(--zenboards-primary-font)'}>
       <CreateMenu
       setOpenModal={setOpenModal}
       />
