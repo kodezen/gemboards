@@ -4363,9 +4363,7 @@ const CreateMenu = ({
     title: 'Folder',
     desc: 'Organize tasks and files',
     value: 'folder',
-    onclick: () => {
-      setOpenModal(true);
-    }
+    onclick: () => {}
   }, {
     icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("svg", {
       xmlns: "http://www.w3.org/2000/svg",
@@ -4381,7 +4379,9 @@ const CreateMenu = ({
     title: 'Kanban',
     desc: 'Manage workflow with boards',
     value: 'kanban',
-    onclick: () => {}
+    onclick: () => {
+      setOpenModal(true);
+    }
   }, {
     icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("svg", {
       xmlns: "http://www.w3.org/2000/svg",
@@ -4427,7 +4427,7 @@ const CreateMenu = ({
             padding: '0 6px',
             bg: '#6B38EC',
             borderRadius: '4px',
-            color: 'var(  --zenboards-secondary-color)',
+            color: 'var(--zenboards-secondary-color)',
             children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('D', 'zenboards')
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Text, {
             color: "var(--zenboards-primary-color)",
@@ -4449,10 +4449,12 @@ const CreateMenu = ({
             color: "#586774",
             fontSize: "12px",
             fontWeight: "500",
-            children: "Create"
+            padding: '4px',
+            children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Create', 'zenboards')
           }), menuOptions.map(item => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.MenuItem, {
             value: item.value,
             onClick: item.onclick,
+            marginTop: "6px",
             children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
               gap: '8px',
               children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Box, {

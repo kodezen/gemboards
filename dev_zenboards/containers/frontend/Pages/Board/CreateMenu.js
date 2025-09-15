@@ -33,7 +33,7 @@ const CreateMenu = ( { setOpenModal } ) => {
 			desc: 'Organize tasks and files',
 			value: 'folder',
 			onclick: () => {
-				setOpenModal( true );
+				
 			},
 		},
 		{
@@ -54,7 +54,7 @@ const CreateMenu = ( { setOpenModal } ) => {
 			title: 'Kanban',
 			desc: 'Manage workflow with boards',
 			value: 'kanban',
-			onclick: () => {},
+			onclick: () => {setOpenModal( true );},
 		},
 		{
 			icon: (
@@ -99,12 +99,12 @@ const CreateMenu = ( { setOpenModal } ) => {
 					bg="#E9F2FF"
 					borderRadius={ ' 4px' }
 				>
-					<Flex alignItems={ 'center' } gap={ '4px' }>
+					<Flex alignItems={'center'} gap={'4px'}>
 						<Text
 							padding={ '0 6px' }
 							bg={ '#6B38EC' }
 							borderRadius={ '4px' }
-							color={ 'var(  --zenboards-secondary-color)' }
+							color={'var(--zenboards-secondary-color)'}
 						>
 							{__( 'D', 'zenboards' )}
 						</Text>
@@ -113,13 +113,13 @@ const CreateMenu = ( { setOpenModal } ) => {
 							fontSize="14px"
 							fontWeight="500"
 						>
-							{__( 'Dev Team', 'zenboards' )}
+							{__('Dev Team', 'zenboards')}
 						</Text>
 					</Flex>
 					<Flex
-						justifyContent={ 'flex-end' }
+						justifyContent={ 'flex-end'}
 						gap={ 2 }
-						alignItems={ 'center' }
+						alignItems={'center'}
 					>
 						<PiDotsThreeBold />
 						<GoPlus />
@@ -129,8 +129,8 @@ const CreateMenu = ( { setOpenModal } ) => {
 			<Portal>
 				<Menu.Positioner>
 					<Menu.Content>
-						<Text color="#586774" fontSize="12px" fontWeight="500">
-							Create
+						<Text color="#586774" fontSize="12px" fontWeight="500" padding={'4px'}>
+							{__('Create' ,'zenboards')}
 						</Text>
 
 						{ menuOptions.map( ( item ) => (
@@ -138,6 +138,7 @@ const CreateMenu = ( { setOpenModal } ) => {
 								key={ item.value }
 								value={ item.value }
 								onClick={ item.onclick }
+								marginTop='6px'
 							>
 								<Flex gap={ '8px' }>
 									<Box>{ item.icon }</Box>
