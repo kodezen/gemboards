@@ -1,8 +1,8 @@
-import { Button, Box, Flex, IconButton, Text } from '@chakra-ui/react';
+import { Box, Flex, IconButton, Text } from '@chakra-ui/react';
 import { __ } from '@wordpress/i18n';
 import React from 'react';
 import { useState } from 'react';
-import FormInner from './FormInner';
+import FormInner from './FormInner/FormInner';
 import ReactFormikModal from '@ZComponents/Modal/ReactFormikModal';
 import { GoPlus } from 'react-icons/go';
 

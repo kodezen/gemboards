@@ -26,22 +26,22 @@ const CreateBoardFormInner = () => {
 			fontFamily="Inter"
 		>
 			<Box spaceY="6px" width="100%">
-				<Text fontSize="14px" fontWeight=" 500" as={ 'label' }>
-					{__( 'Icon & name', 'zenboards' )}
+				<Text fontSize="14px" fontWeight=" 500" as={'label'}>
+					{__('Icon & name', 'zenboards')}
 				</Text>
 
 				<Flex marginBottom="6px" gap="12px">
-					<IconColor/>
+					<IconColor />
 					<Field
 						name="boardName"
-						as={ Input }
-						placeholder={__( 'Ex. Hello project', 'zenboards' )}
+						as={Input}
+						placeholder={__('Ex. Hello project', 'zenboards')}
 						size="sm"
 						fontSize="14px"
 						color="#000"
 						border="1px solid #E0E4E8"
 						borderRadius="4px"
-						_placeholder={ { color: '#738496' } }
+						_placeholder={{ color: '#738496' }}
 					/>
 				</Flex>
 			</Box>
@@ -49,52 +49,52 @@ const CreateBoardFormInner = () => {
 			<Box spaceY="6px" marginTop="10px" width="100%">
 				<Flex alignItems="center" gap="6px">
 					<Text fontSize="14px" fontWeight=" 600">
-						{__( 'Description', 'zenboards' )}
+						{__('Description', 'zenboards')}
 					</Text>
 					<Box
 						color="#586774"
 						fontSize="10px"
 						padding="4px 6px"
 						gap="4px"
-						fontWeight={ '500' }
+						fontWeight={'500'}
 						background="#F4F4F5"
 						borderRadius=" 4px"
 					>
-						{__( 'optional', 'zenboards' )}
+						{__('optional', 'zenboards')}
 					</Box>
 				</Flex>
 
 				<Field
-					as={ Textarea }
-					placeholder={__( 'Add description...', 'zenboards' )}
+					as={Textarea}
+					placeholder={__('Add description...', 'zenboards')}
 					height="126px"
 					borderRadius=" 4px"
 					border=" 1px solid #E4E4E7"
 					name="description"
 				/>
 			</Box>
-		<Box spaceY="6px" width="100%">
-  <Text fontSize="14px" fontWeight="500" as="label">
-    {__('Board Type', 'zenboards')}
-  </Text>
+			<Box spaceY="6px" width="100%">
+				<Text fontSize="14px" fontWeight="500" as="label">
+					{__('Board Type', 'zenboards')}
+				</Text>
 
-  <Flex marginBottom="6px" gap="12px">
-    <Field name="type">
-      {({ field, form }) => (
-        <BoardSelect
-          field={field}
-          form={form}
-          options={[
-            { label: 'Folder', value: 'folder' },
-            { label: 'Kanban', value: 'kanban' },
-            { label: 'Scrum', value: 'scrum' },
-          ]}
-          placeholder="Select Board Type"
-        />
-      )}
-    </Field>
-  </Flex>
-</Box>
+				<Flex marginBottom="6px" gap="12px">
+					<Field name="type">
+						{({ field, form }) => (
+							<BoardSelect
+								field={field}
+								form={form}
+								options={[
+									{ label: 'Folder', value: 'folder' },
+									{ label: 'Kanban', value: 'kanban' },
+									{ label: 'Scrum', value: 'scrum' },
+								]}
+								placeholder="Select Board Type"
+							/>
+						)}
+					</Field>
+				</Flex>
+			</Box>
 
 			<Flex
 				justifyContent="space-between"
@@ -102,7 +102,7 @@ const CreateBoardFormInner = () => {
 				width="100%"
 			>
 				<ZenTopBar
-					title={__( 'Make Private', 'zenboards' )}
+					title={__('Make Private', 'zenboards')}
 					titleSize="md"
 					subtitle={__(
 						'Only you and invited members have access',
@@ -115,11 +115,11 @@ const CreateBoardFormInner = () => {
 					borderBottomWidth="0"
 					rightContent={
 						<Field name="isPrivate">
-							{ ( { field } ) => (
+							{({ field }) => (
 								<CustomSwitch
-									{ ...field }
-									value={ field.value }
-									onChange={ ( e ) =>
+									{...field}
+									value={field.value}
+									onChange={(e) =>
 										setFieldValue(
 											'isPrivate',
 											e.target.checked
@@ -127,7 +127,7 @@ const CreateBoardFormInner = () => {
 									}
 									name="isPrivate"
 								/>
-							) }
+							)}
 						</Field>
 					}
 				/>

@@ -11,7 +11,7 @@ import {
 import { Field, useFormikContext } from 'formik';
 import React from 'react';
 import { __ } from '@wordpress/i18n';
-import ForBackground from './ForBackground';
+import IconPopover from './IconPopover';
 import CustomSwitch from '@ZComponents/CustomSwitch';
 import ZenTopBar from '@ZComponents/ZenTopBar';
 
@@ -31,7 +31,7 @@ const FormInner = () => {
 				</Text>
 
 				<Flex marginBottom="6px" gap="12px">
-					<ForBackground />
+					<IconPopover />
 					<Field
 						name="boardName"
 						as={ Input }

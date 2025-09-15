@@ -55,7 +55,7 @@ const letters = [
 	'Z',
 ];
 
-const ForBackground = () => {
+const IconPopover = () => {
 	const [ bgColor, setBgColor ] = useState( '#388BFF' );
 	const [ letter, setLetter] = useState( 'M' );
 
@@ -165,4 +165,4 @@ const ForBackground = () => {
 	);
 };
 
-export default ForBackground;
+export default IconPopover;
