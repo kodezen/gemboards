@@ -24,7 +24,6 @@ const colors = [
 ];
 
 
-
 const IconColor = () => {
   const [ bgColor, setBgColor ] = useState( '#388BFF' );
 

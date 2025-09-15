@@ -1,4 +1,4 @@
-import { Box, Flex, IconButton, Text } from '@chakra-ui/react';
+import { Box } from '@chakra-ui/react';
 import { __ } from '@wordpress/i18n';
 import React from 'react';
 import { useState } from 'react';
@@ -15,7 +15,7 @@ const CreateBoard = () => {
   };
 
   const onSubmitHandler = ( values, action ) => {
-    console.log( values );
+    console.log("Board Values", values );
     action.setSubmitting( false );
   };
 

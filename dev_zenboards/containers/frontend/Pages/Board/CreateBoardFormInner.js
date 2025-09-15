@@ -6,34 +6,17 @@ import {
 	Input,
 	Textarea,
 	VStack,
-	Select,
-	Portal,
-	createListCollection,
 } from '@chakra-ui/react';
 import { Field, useFormikContext } from 'formik';
 import { __ } from '@wordpress/i18n';
-// import ForBackground from './ForBackground';
 import CustomSwitch from '@ZComponents/CustomSwitch';
 import ZenTopBar from '@ZComponents/ZenTopBar';
-import { useState } from 'react';
-import { FiChevronDown } from 'react-icons/fi';
-import {
-	CustomOption,
-	CustomSingleValue,
-	PriorityPlaceholder,
-} from '@ZComponents/ZenSelect';
 import BoardSelect from './BoardSelect';
 import IconColor from './IconColor';
 
 const CreateBoardFormInner = () => {
 	const { setFieldValue, value } = useFormikContext();
-	const [ select, setSelect ] = useState();
 
-const boardTypeOptions = [
-  { label: 'Folder', value: 'folder' },
-  { label: 'Kanban', value: 'kanban' },
-  { label: 'Scrum', value: 'scrum' },
-];
 	return (
 		<VStack
 			display="flex"

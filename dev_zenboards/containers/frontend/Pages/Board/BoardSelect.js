@@ -1,4 +1,3 @@
-// File: FormikSelect.jsx
 import React from 'react';
 import Select from 'react-select';
 
@@ -12,14 +11,14 @@ const BoardSelect = ({ field, form, options, placeholder }) => {
   const customStyles = {
     container: (provided) => ({
       ...provided,
-      width: '100%',        // take full width of parent
+      width: '100%',       
     }),
     control: (provided, state) => ({
       ...provided,
       borderRadius: '4px',
       border: '1px solid #E0E4E8',
       fontSize: '14px',
-      minHeight: '40px',    // match Chakra Input height
+      minHeight: '40px',   
       width: '100%',
       boxShadow: state.isFocused ? '0 0 0 1px #6B38EC' : 'none',
       '&:hover': {
