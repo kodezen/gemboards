@@ -9,27 +9,25 @@ import {
 } from '@chakra-ui/react';
 import { __ } from '@wordpress/i18n';
 
-const IconColor = ( { child, colors = [], textTitle ,bgTitle, defaultTextColor, bgColors=[], defaultBgColor} ) => {
+const IconColor = ( { children, colors = [], textTitle ,bgTitle, defaultTextColor, bgColors=[], defaultBgColor ,onSelectColor,  setCloseMenu} ) => {
 	const [ textColor, setTextColor] = useState( defaultTextColor );
 	const [ bgColor, setBgColor] = useState( defaultBgColor );
-
+	
 	return (
 		<Popover.Root
 			positioning={ {
 				placement: 'bottom-start',
 			} }
+
 		>
 			<Popover.Trigger asChild>
 				<Flex
         alignItems={'center'}
         justifyContent={'center'}
-        borderRadius=" 4px"
-        padding="2px 8px"
-        border={'1px solid var(--zenboards-border-color)'}
         color={textColor}
         bg={bgColor} 
         >
-          {child}
+          {children}
         </Flex>
 
 			</Popover.Trigger>
@@ -68,9 +66,11 @@ const IconColor = ( { child, colors = [], textTitle ,bgTitle, defaultTextColor, 
 											cursor="pointer"
 											display={ 'absolute' }
 											border="2px solid #FFFF"
-											onClick={ () =>
-												setTextColor( color )
-											}
+											onClick={() => {
+                       setTextColor(color);              
+                      if (onSelectColor) onSelectColor(color); 
+                      if (setCloseMenu) setCloseMenu(false);
+											}}
 										/>
 									</Box>
 								) ) }

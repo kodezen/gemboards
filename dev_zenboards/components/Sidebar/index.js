@@ -126,10 +126,8 @@ const ZbSidebar = ({ toggleOpen }) => {
               </IconButton>
             </Flex>
             <CreateProject/>
-            <Flex justifyContent={'flex-end'}>
-            <OptionMenu/>
-            </Flex>
             <CreateBoard/>
+            <OptionMenu/>
             
          
             

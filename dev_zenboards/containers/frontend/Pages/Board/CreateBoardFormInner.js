@@ -36,14 +36,19 @@ const CreateBoardFormInner = () => {
 					{__( 'Icon & name', 'zenboards' )}
 				</Text>
 
-				<Flex gap="12px">
-					
+				<Flex gap="12px" >
+					<Flex         
+					borderRadius=" 4px"
+          padding="2px 8px"
+          border={'1px solid var(--zenboards-border-color)'}>
 						<IconColor
-							child={<TbAlignBoxTopCenter size={20}/>}
 							colors={ colors }
 							textTitle="Colors"
-						defaultTextColor='#388BFF'
-						/>
+						  defaultTextColor='#388BFF'
+						>
+            <TbAlignBoxTopCenter size={20}/>
+						</IconColor>
+				 </Flex>
 					<Field
 						name="boardName"
 						as={ Input }
