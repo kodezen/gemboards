@@ -1,5 +1,5 @@
 import React from 'react';
-import { Box, Text, Flex, Input, Textarea, VStack, Button } from '@chakra-ui/react';
+import { Box, Text, Flex, Input, Textarea, VStack }from '@chakra-ui/react';
 import { Field, useFormikContext } from 'formik';
 import { __ } from '@wordpress/i18n';
 import CustomSwitch from '@ZComponents/CustomSwitch';
@@ -41,8 +41,8 @@ const CreateBoardFormInner = () => {
 						<IconColor
 							child={<TbAlignBoxTopCenter size={20}/>}
 							colors={ colors }
-							title="Colors"
-							defaultColor='#388BFF'
+							textTitle="Colors"
+						defaultTextColor='#388BFF'
 						/>
 					<Field
 						name="boardName"
