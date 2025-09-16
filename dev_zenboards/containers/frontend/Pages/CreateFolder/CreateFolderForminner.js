@@ -32,9 +32,8 @@ const CreateFolderForminner = () => {
 						size="sm"
 						fontSize="14px"
 						color="var(--zenboards-text-color)"
-						border="1px solid #E0E4E8"
+						border="1px solid var(--zenboards-border-color)"
 						borderRadius="4px"
-						 _placeholder={{ color: "#738496"}}
 					/>
 			</Box>
 			<Flex

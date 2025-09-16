@@ -44,7 +44,7 @@ const CreateBoardFormInner = () => {
 						<IconColor
 							colors={ colors }
 							textTitle="Colors"
-						  defaultTextColor='#388BFF'
+						  defaultTextColor='var(--zenboards-primary-color)'
 						>
             <TbAlignBoxTopCenter size={20}/>
 						</IconColor>
@@ -58,7 +58,6 @@ const CreateBoardFormInner = () => {
 						color="var(--zenboards-text-color)"
 						border="1px solid #E0E4E8"
 						borderRadius="4px"
-						_placeholder={ { color: '#738496' } }
 					/>
 				</Flex>
 			</Box>

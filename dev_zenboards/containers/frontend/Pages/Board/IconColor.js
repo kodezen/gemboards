@@ -9,7 +9,7 @@ import {
 } from '@chakra-ui/react';
 import { __ } from '@wordpress/i18n';
 
-const IconColor = ( { children, colors = [], textTitle ,bgTitle, defaultTextColor, bgColors=[], defaultBgColor ,onSelectColor,  setCloseMenu} ) => {
+const IconColor = ( { children, colors = [], textTitle ,bgTitle, defaultTextColor, bgColors=[], defaultBgColor ,onSelectColor,  setOpenMenu} ) => {
 	const [ textColor, setTextColor] = useState( defaultTextColor );
 	const [ bgColor, setBgColor] = useState( defaultBgColor );
 	
@@ -62,14 +62,14 @@ const IconColor = ( { children, colors = [], textTitle ,bgTitle, defaultTextColo
 									>
 										<Circle
 											size="20px"
-											bg={ color || '#6B38EC' }
+											bg={ color || 'var(--zenboards-primary-color' }
 											cursor="pointer"
 											display={ 'absolute' }
-											border="2px solid #FFFF"
+											border="2px solid var(--zenboards-secondary-color)"
 											onClick={() => {
                        setTextColor(color);              
                       if (onSelectColor) onSelectColor(color); 
-                      if (setCloseMenu) setCloseMenu(false);
+                      if (setOpenMenu) setOpenMenu(false);
 											}}
 										/>
 									</Box>
@@ -109,7 +109,7 @@ const IconColor = ( { children, colors = [], textTitle ,bgTitle, defaultTextColo
 											bg={ color || '#6B38EC' }
 											cursor="pointer"
 											display={ 'absolute' }
-											border="2px solid #FFFF"
+											border="2px solid var(--zenboards-secondary-color)"
 											onClick={ () =>
 												setBgColor( color )
 											}

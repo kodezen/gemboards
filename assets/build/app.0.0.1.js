@@ -4085,13 +4085,13 @@ const BoardSelect = ({
     control: (provided, state) => ({
       ...provided,
       borderRadius: '4px',
-      border: '1px solid #E0E4E8',
+      border: '1px solid var(--zenboards-border-color)',
       fontSize: '14px',
       minHeight: '40px',
       width: '100%',
-      boxShadow: state.isFocused ? '0 0 0 1px #6B38EC' : 'none',
+      boxShadow: state.isFocused ? 'var(--zenboards-box-shadow)' : 'none',
       '&:hover': {
-        borderColor: '#6B38EC'
+        borderColor: 'var(--zenboards-primary-color)'
       }
     }),
     placeholder: provided => ({
@@ -4101,19 +4101,19 @@ const BoardSelect = ({
     }),
     singleValue: provided => ({
       ...provided,
-      color: '#000',
+      color: 'var(--zenboards-text-color)',
       fontSize: '14px'
     }),
     option: (provided, state) => ({
       ...provided,
-      backgroundColor: state.isFocused ? '#E9F2FF' : '#fff',
-      color: '#000',
+      backgroundColor: state.isFocused ? 'var(--zenboards-border-color)' : '#fff',
+      color: 'var(--zenboards-text-color)',
       cursor: 'pointer',
       fontSize: '14px'
     }),
     dropdownIndicator: provided => ({
       ...provided,
-      color: '#000'
+      color: 'var(--zenboards-text-color)'
     }),
     indicatorSeparator: () => ({
       display: 'none'
@@ -4199,7 +4199,7 @@ const CreateBoardFormInner = () => {
           children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_IconColor__WEBPACK_IMPORTED_MODULE_5__["default"], {
             colors: colors,
             textTitle: "Colors",
-            defaultTextColor: "#388BFF",
+            defaultTextColor: "var(--zenboards-primary-color)",
             children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(react_icons_tb__WEBPACK_IMPORTED_MODULE_12__.TbAlignBoxTopCenter, {
               size: 20
             })
@@ -4212,10 +4212,7 @@ const CreateBoardFormInner = () => {
           fontSize: "14px",
           color: "var(--zenboards-text-color)",
           border: "1px solid #E0E4E8",
-          borderRadius: "4px",
-          _placeholder: {
-            color: '#738496'
-          }
+          borderRadius: "4px"
         })]
       })]
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Box, {
@@ -4422,7 +4419,6 @@ const CreateMenu = ({
           mt: 4,
           padding: '5px',
           mx: '25px',
-          bg: "#E9F2FF",
           borderRadius: ' 4px',
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Flex, {
             alignItems: 'center',
@@ -4450,7 +4446,7 @@ const CreateMenu = ({
         children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.MenuPositioner, {
           children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.MenuContent, {
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Text, {
-              color: "#586774",
+              color: "var(--zenboards-text-color)",
               fontSize: "12px",
               fontWeight: "500",
               padding: '4px',
@@ -4465,12 +4461,12 @@ const CreateMenu = ({
                   children: item.icon
                 }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Box, {
                   children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Text, {
-                    color: "141A24",
+                    color: "var(--zenboards-text-color)",
                     "font-size": "14px",
                     fontWeight: "500",
                     children: item.title
                   }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Text, {
-                    color: "#586774",
+                    color: "var(--zenboards-text-color)",
                     fontSize: "12px",
                     fontWeight: "400",
                     children: item.desc
@@ -4527,7 +4523,7 @@ const IconColor = ({
   bgColors = [],
   defaultBgColor,
   onSelectColor,
-  setCloseMenu
+  setOpenMenu
 }) => {
   const [textColor, setTextColor] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(defaultTextColor);
   const [bgColor, setBgColor] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(defaultBgColor);
@@ -4568,14 +4564,14 @@ const IconColor = ({
                   bg: textColor === color ? color : 'transparent',
                   children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Circle, {
                     size: "20px",
-                    bg: color || '#6B38EC',
+                    bg: color || 'var(--zenboards-primary-color',
                     cursor: "pointer",
                     display: 'absolute',
-                    border: "2px solid #FFFF",
+                    border: "2px solid var(--zenboards-secondary-color)",
                     onClick: () => {
                       setTextColor(color);
                       if (onSelectColor) onSelectColor(color);
-                      if (setCloseMenu) setCloseMenu(false);
+                      if (setOpenMenu) setOpenMenu(false);
                     }
                   })
                 }, index))
@@ -4599,7 +4595,7 @@ const IconColor = ({
                     bg: color || '#6B38EC',
                     cursor: "pointer",
                     display: 'absolute',
-                    border: "2px solid #FFFF",
+                    border: "2px solid var(--zenboards-secondary-color)",
                     onClick: () => setBgColor(color)
                   })
                 }, index))
@@ -4734,11 +4730,8 @@ const CreateFolderForminner = () => {
         size: "sm",
         fontSize: "14px",
         color: "var(--zenboards-text-color)",
-        border: "1px solid #E0E4E8",
-        borderRadius: "4px",
-        _placeholder: {
-          color: "#738496"
-        }
+        border: "1px solid var(--zenboards-border-color)",
+        borderRadius: "4px"
       })]
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Flex, {
       justifyContent: "space-between",
@@ -4868,27 +4861,27 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-const colors = ['#22A06B', '#6B38EC', '#388BFF', '#E2483D', '#CD519D', '#000', '#EA580C', '#E2B203', '#0891B2', '#E0E4E8'];
+const colors = ['#22A06B', '#6B38EC', '#388BFF', '#E2483D', '#CD519D', '#000', '#EA580C', '#E2B203', '#0891B2', '#E0E4E8', 'linear-gradient(to top, #0074E9,#7E33FF,#CF00DA,#E93E00,#FE8888)'];
 const OptionMenu = () => {
-  const [iconColor, setIconColor] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('#388BFF');
+  const [iconColor, setIconColor] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('var(--zenboards-primary-color)');
   const [isClose, setIsClose] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(true);
-  const [closeMenu, setCloseMenu] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
+  const [openMenu, setOpenMenu] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
   const options = [{
     label: 'Rename',
     value: 'rename',
-    color: '#586774',
+    color: 'var(--zenboards-text-color)',
     icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(react_icons_lu__WEBPACK_IMPORTED_MODULE_4__.LuPencil, {}),
     borer: 'none'
   }, {
     label: 'Copy Link',
     value: 'copy',
-    color: '#586774',
+    color: 'var(--zenboards-text-color)',
     icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(react_icons_go__WEBPACK_IMPORTED_MODULE_5__.GoLink, {}),
-    borer: '1px solid rgba(20, 26, 36, 0.10)'
+    borer: '1px solid var(--zenboards-border-color)'
   }, {
     label: 'Color',
     value: 'color',
-    color: '#586774',
+    color: 'var(--zenboards-text-color)',
     icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(react_icons_tb__WEBPACK_IMPORTED_MODULE_6__.TbDroplet, {}),
     borer: 'none',
     rightIcon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_Board_IconColor__WEBPACK_IMPORTED_MODULE_2__["default"], {
@@ -4896,29 +4889,29 @@ const OptionMenu = () => {
       textTitle: "Colors",
       defaultTextColor: iconColor,
       onSelectColor: setIconColor,
-      setCloseMenu: setCloseMenu,
+      setOpenMenu: setOpenMenu,
       children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(react_icons_md__WEBPACK_IMPORTED_MODULE_7__.MdOutlineKeyboardArrowRight, {
         size: 15,
-        color: "#586774"
+        color: "var(--zenboards-text-color)"
       })
     })
   }, {
     label: 'Favorite',
     value: 'favorite',
-    color: '#586774',
+    color: 'var(--zenboards-text-color)',
     icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(react_icons_fa6__WEBPACK_IMPORTED_MODULE_8__.FaRegStar, {}),
     borer: 'none',
     rightIcon: ''
   }, {
     label: 'Duplicate',
     value: 'duplicate',
-    color: '#586774',
+    color: 'var(--zenboards-text-color)',
     icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(react_icons_lu__WEBPACK_IMPORTED_MODULE_4__.LuCopy, {}),
     borer: '1px solid rgba(20, 26, 36, 0.10)'
   }, {
     label: 'Archive',
     value: 'archive',
-    color: '#586774',
+    color: 'var(--zenboards-text-color)',
     icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(react_icons_hi__WEBPACK_IMPORTED_MODULE_9__.HiOutlineArchive, {}),
     borer: 'none'
   }, {
@@ -4940,8 +4933,8 @@ const OptionMenu = () => {
       placement: 'right-start'
     },
     closeOnSelect: isClose,
-    open: closeMenu,
-    onOpenChange: setCloseMenu,
+    open: openMenu,
+    onOpenChange: setOpenMenu,
     children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.MenuTrigger, {
       asChild: true,
       children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.Flex, {
@@ -4960,7 +4953,7 @@ const OptionMenu = () => {
             children: "Plugin Development"
           })]
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(react_icons_pi__WEBPACK_IMPORTED_MODULE_14__.PiDotsThreeBold, {
-          onClick: () => setCloseMenu(true)
+          onClick: () => setOpenMenu(true)
         })]
       })
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_15__.Portal, {

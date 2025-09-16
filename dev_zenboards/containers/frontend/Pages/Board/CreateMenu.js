@@ -101,7 +101,6 @@ const [openFolderModal, setOpenFolderModal]=useState(false)
 					mt={ 4 }
 					padding={ '5px' }
 					mx={ '25px' }
-					bg="#E9F2FF"
 					borderRadius={ ' 4px' }
 				>
 					<Flex alignItems={'center'} gap={'4px'}>
@@ -134,7 +133,7 @@ const [openFolderModal, setOpenFolderModal]=useState(false)
 			<Portal>
 				<Menu.Positioner>
 					<Menu.Content>
-						<Text color="#586774" fontSize="12px" fontWeight="500" padding={'4px'}>
+						<Text color="var(--zenboards-text-color)" fontSize="12px" fontWeight="500" padding={'4px'}>
 							{__('Create' ,'zenboards')}
 						</Text>
 
@@ -149,14 +148,14 @@ const [openFolderModal, setOpenFolderModal]=useState(false)
 									<Box>{ item.icon }</Box>
 									<Box>
 										<Text
-											color="141A24"
+											color="var(--zenboards-text-color)"
 											font-size="14px"
 											fontWeight="500"
 										>
 											{ item.title }
 										</Text>
 										<Text
-											color="#586774"
+											color="var(--zenboards-text-color)"
 											fontSize="12px"
 											fontWeight="400"
 										>

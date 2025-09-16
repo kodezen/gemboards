@@ -2,9 +2,9 @@ import { Menu, Portal, Box, Flex ,Text,Button } from '@chakra-ui/react';
 import React from 'react';
 import { PiDotsThreeBold } from 'react-icons/pi';
 import { LuCopy, LuPencil } from 'react-icons/lu';
-import { GoLink, GoPlus } from 'react-icons/go';
+import { GoLink} from 'react-icons/go';
 import { TbDroplet } from 'react-icons/tb';
-import { FaLeaf, FaRegStar } from 'react-icons/fa6';
+import { FaRegStar } from 'react-icons/fa6';
 import { HiOutlineArchive } from 'react-icons/hi';
 import { FaRegTrashAlt } from 'react-icons/fa';
 import { MdOutlineKeyboardArrowRight } from 'react-icons/md';
@@ -24,19 +24,20 @@ const colors = [
 		'#E2B203',
 		'#0891B2',
 		'#E0E4E8',
+    'linear-gradient(to top, #0074E9,#7E33FF,#CF00DA,#E93E00,#FE8888)',
 	];
 
 const OptionMenu = () => {
-  const [iconColor, setIconColor] = useState('#388BFF');
+  const [iconColor, setIconColor] = useState('var(--zenboards-primary-color)');
   const [isClose, setIsClose]=useState(true)
-  const [closeMenu, setCloseMenu]=useState(false)
+  const [openMenu, setOpenMenu]=useState(false)
   const options = [
-    {label: 'Rename', value: 'rename', color: '#586774', icon: <LuPencil />, borer: 'none'},
-    {label: 'Copy Link', value: 'copy', color: '#586774', icon: <GoLink />, borer: '1px solid rgba(20, 26, 36, 0.10)'} ,
+    {label: 'Rename', value: 'rename', color: 'var(--zenboards-text-color)', icon: <LuPencil />, borer: 'none'},
+    {label: 'Copy Link', value: 'copy', color: 'var(--zenboards-text-color)', icon: <GoLink />, borer: '1px solid var(--zenboards-border-color)'} ,
     {
   label: 'Color',
   value: 'color',
-  color: '#586774',
+  color: 'var(--zenboards-text-color)',
   icon: <TbDroplet />,
   borer: 'none',
   rightIcon: (
@@ -45,31 +46,35 @@ const OptionMenu = () => {
       textTitle="Colors"
       defaultTextColor={iconColor}
       onSelectColor={setIconColor}
-      setCloseMenu={setCloseMenu}  
+      setOpenMenu={setOpenMenu}  
 
     >
-      <MdOutlineKeyboardArrowRight size={15} color="#586774" />
+      <MdOutlineKeyboardArrowRight size={15} color="var(--zenboards-text-color)" />
     </IconColor>
   ),
 },
-    {label: 'Favorite', value: 'favorite', color: '#586774', icon: <FaRegStar />, borer: 'none', rightIcon: ''},
-    {label: 'Duplicate', value: 'duplicate', color: '#586774', icon: <LuCopy />, borer: '1px solid rgba(20, 26, 36, 0.10)'},
-    {label: 'Archive', value: 'archive', color: '#586774', icon: <HiOutlineArchive />, borer: 'none'},
+    {label: 'Favorite', value: 'favorite', color: 'var(--zenboards-text-color)', icon: <FaRegStar />, borer: 'none', rightIcon: ''},
+    {label: 'Duplicate', value: 'duplicate', color: 'var(--zenboards-text-color)', icon: <LuCopy />, borer: '1px solid rgba(20, 26, 36, 0.10)'},
+    {label: 'Archive', value: 'archive', color: 'var(--zenboards-text-color)', icon: <HiOutlineArchive />, borer: 'none'},
     {label: 'Delete', value: 'delete', color: '#E2483D', icon: <FaRegTrashAlt />, borer: 'none'},
   ];
 
-  const handleItemClick =(value)=>{ 
-    if(value==='color'){ setIsClose(false) 
-    }else{ setIsClose(true) 
-  }}
+  const handleItemClick = (value) => { 
+  if (value === 'color') {
+    setIsClose(false);
+  } else { 
+     setIsClose(true) ;
+  }
+  };
+
 
   return (
     <Menu.Root positioning={{
 				placement: 'right-start'
 			}}
         closeOnSelect={isClose}
-        open={closeMenu}        
-        onOpenChange={setCloseMenu} 
+        open={openMenu}        
+        onOpenChange={setOpenMenu} 
       >
       <Menu.Trigger asChild>
         <Flex alignItems={'center'} justifyContent={'space-between'} marginLeft={'15px'} marginRight={'5px'}>
@@ -77,7 +82,7 @@ const OptionMenu = () => {
            <TbAlignBoxTopCenter color={iconColor}/>
             <Text fontSize={'14px'} fontWeight={'500'}>Plugin Development</Text>
           </Flex>
-          <PiDotsThreeBold  onClick={()=>setCloseMenu(true)}/>
+          <PiDotsThreeBold  onClick={()=>setOpenMenu(true)}/>
         </Flex>
       </Menu.Trigger>
 
