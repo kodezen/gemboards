@@ -10,7 +10,7 @@ import React from 'react';
 import { GoPlus } from 'react-icons/go';
 import { __ } from '@wordpress/i18n';
 import { useState } from 'react';
-import CreateFolder from '../CreateFolder/Index';
+import CreateFolder from '../../CreateFolder/Index';
 
 const CreateMenu = ({ setOpenModal }) => {
 	const [openFolderModal, setOpenFolderModal] = useState(false)

@@ -4172,10 +4172,10 @@ const ZenTopBar = ({
 
 /***/ }),
 
-/***/ "./dev_zenboards/containers/frontend/Pages/Board/BoardSelect.js":
-/*!**********************************************************************!*\
-  !*** ./dev_zenboards/containers/frontend/Pages/Board/BoardSelect.js ***!
-  \**********************************************************************/
+/***/ "./dev_zenboards/containers/frontend/Pages/Board/FormInner/BoardSelect.js":
+/*!********************************************************************************!*\
+  !*** ./dev_zenboards/containers/frontend/Pages/Board/FormInner/BoardSelect.js ***!
+  \********************************************************************************/
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -4256,10 +4256,10 @@ const BoardSelect = ({
 
 /***/ }),
 
-/***/ "./dev_zenboards/containers/frontend/Pages/Board/CreateBoardFormInner.js":
-/*!*******************************************************************************!*\
-  !*** ./dev_zenboards/containers/frontend/Pages/Board/CreateBoardFormInner.js ***!
-  \*******************************************************************************/
+/***/ "./dev_zenboards/containers/frontend/Pages/Board/FormInner/CreateBoardFormInner.js":
+/*!*****************************************************************************************!*\
+  !*** ./dev_zenboards/containers/frontend/Pages/Board/FormInner/CreateBoardFormInner.js ***!
+  \*****************************************************************************************/
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -4280,7 +4280,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
 /* harmony import */ var _ZComponents_CustomSwitch__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @ZComponents/CustomSwitch */ "./dev_zenboards/components/CustomSwitch/index.js");
 /* harmony import */ var _ZComponents_ZenTopBar__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @ZComponents/ZenTopBar */ "./dev_zenboards/components/ZenTopBar/index.js");
-/* harmony import */ var _BoardSelect__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./BoardSelect */ "./dev_zenboards/containers/frontend/Pages/Board/BoardSelect.js");
+/* harmony import */ var _BoardSelect__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./BoardSelect */ "./dev_zenboards/containers/frontend/Pages/Board/FormInner/BoardSelect.js");
 /* harmony import */ var react_icons_tb__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! react-icons/tb */ "./node_modules/react-icons/tb/index.mjs");
 /* harmony import */ var _ZComponents_IconColor__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @ZComponents/IconColor */ "./dev_zenboards/components/IconColor/index.js");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
@@ -4430,10 +4430,10 @@ const CreateBoardFormInner = () => {
 
 /***/ }),
 
-/***/ "./dev_zenboards/containers/frontend/Pages/Board/CreateMenu.js":
-/*!*********************************************************************!*\
-  !*** ./dev_zenboards/containers/frontend/Pages/Board/CreateMenu.js ***!
-  \*********************************************************************/
+/***/ "./dev_zenboards/containers/frontend/Pages/Board/FormInner/CreateMenu.js":
+/*!*******************************************************************************!*\
+  !*** ./dev_zenboards/containers/frontend/Pages/Board/FormInner/CreateMenu.js ***!
+  \*******************************************************************************/
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -4452,7 +4452,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react_icons_go__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! react-icons/go */ "./node_modules/react-icons/go/index.mjs");
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _CreateFolder_Index__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../CreateFolder/Index */ "./dev_zenboards/containers/frontend/Pages/CreateFolder/Index.js");
+/* harmony import */ var _CreateFolder_Index__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../CreateFolder/Index */ "./dev_zenboards/containers/frontend/Pages/CreateFolder/Index.js");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__);
 
@@ -4628,8 +4628,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_1__);
 /* harmony import */ var _ZComponents_Modal_ReactFormikModal__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @ZComponents/Modal/ReactFormikModal */ "./dev_zenboards/components/Modal/ReactFormikModal.js");
-/* harmony import */ var _CreateMenu__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./CreateMenu */ "./dev_zenboards/containers/frontend/Pages/Board/CreateMenu.js");
-/* harmony import */ var _CreateBoardFormInner__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./CreateBoardFormInner */ "./dev_zenboards/containers/frontend/Pages/Board/CreateBoardFormInner.js");
+/* harmony import */ var _FormInner_CreateMenu__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./FormInner/CreateMenu */ "./dev_zenboards/containers/frontend/Pages/Board/FormInner/CreateMenu.js");
+/* harmony import */ var _FormInner_CreateBoardFormInner__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./FormInner/CreateBoardFormInner */ "./dev_zenboards/containers/frontend/Pages/Board/FormInner/CreateBoardFormInner.js");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__);
 
@@ -4650,7 +4650,7 @@ const CreateBoard = () => {
     action.setSubmitting(false);
   };
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Box, {
-    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_CreateMenu__WEBPACK_IMPORTED_MODULE_3__["default"], {
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_FormInner_CreateMenu__WEBPACK_IMPORTED_MODULE_3__["default"], {
       setOpenModal: setOpenModal
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_ZComponents_Modal_ReactFormikModal__WEBPACK_IMPORTED_MODULE_2__["default"], {
       title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Create Board', 'zenboards'),
@@ -4664,7 +4664,7 @@ const CreateBoard = () => {
         initialValues: {},
         onSubmit: onSubmitHandler
       },
-      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_CreateBoardFormInner__WEBPACK_IMPORTED_MODULE_4__["default"], {})
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_FormInner_CreateBoardFormInner__WEBPACK_IMPORTED_MODULE_4__["default"], {})
     })]
   });
 };

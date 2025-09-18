@@ -3,8 +3,8 @@ import { __ } from '@wordpress/i18n';
 import React from 'react';
 import { useState } from 'react';
 import ReactFormikModal from '@ZComponents/Modal/ReactFormikModal';
-import CreateMenu from './CreateMenu';
-import CreateBoardFormInner from './CreateBoardFormInner';
+import CreateMenu from './FormInner/CreateMenu';
+import CreateBoardFormInner from './FormInner/CreateBoardFormInner';
 
 const CreateBoard = () => {
   const [openModal, setOpenModal] = useState(false);
