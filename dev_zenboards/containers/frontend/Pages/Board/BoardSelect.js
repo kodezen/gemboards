@@ -16,13 +16,13 @@ const BoardSelect = ({ field, form, options, placeholder }) => {
     control: (provided, state) => ({
       ...provided,
       borderRadius: '4px',
-      border: '1px solid #E0E4E8',
+      border: '1px solid var(--zenboards-border-color)',
       fontSize: '14px',
       minHeight: '40px',   
       width: '100%',
-      boxShadow: state.isFocused ? '0 0 0 1px #6B38EC' : 'none',
+      boxShadow: state.isFocused ? 'var(--zenboards-box-shadow)' : 'none',
       '&:hover': {
-        borderColor: '#6B38EC',
+        borderColor: 'var(--zenboards-primary-color)',
       },
     }),
     placeholder: (provided) => ({
@@ -32,19 +32,19 @@ const BoardSelect = ({ field, form, options, placeholder }) => {
     }),
     singleValue: (provided) => ({
       ...provided,
-      color: '#000',
+      color: 'var(--zenboards-text-color)',
       fontSize: '14px',
     }),
     option: (provided, state) => ({
       ...provided,
-      backgroundColor: state.isFocused ? '#E9F2FF' : '#fff',
-      color: '#000',
+      backgroundColor: state.isFocused ? 'var(--zenboards-border-color)' : '#fff',
+      color: 'var(--zenboards-text-color)',
       cursor: 'pointer',
       fontSize: '14px',
     }),
     dropdownIndicator: (provided) => ({
       ...provided,
-      color: '#000',
+      color: 'var(--zenboards-text-color)',
     }),
     indicatorSeparator: () => ({ display: 'none' }),
   };

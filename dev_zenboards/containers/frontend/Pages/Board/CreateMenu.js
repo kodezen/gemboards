@@ -9,8 +9,16 @@ import { PiDotsThreeBold } from 'react-icons/pi';
 import React from 'react';
 import { GoPlus } from 'react-icons/go';
 import { __ } from '@wordpress/i18n';
+import { useState } from 'react';
+import CreateFolder from '../CreateFolder/Index';
 
 const CreateMenu = ( { setOpenModal } ) => {
+const [openFolderModal, setOpenFolderModal]=useState(false)
+  const closeFolderModal = () => {
+    setOpenFolderModal( false );
+  };
+
+
 	const menuOptions = [
 		{
 			icon: (
@@ -30,9 +38,7 @@ const CreateMenu = ( { setOpenModal } ) => {
 			title: 'Folder',
 			desc: 'Organize tasks and files',
 			value: 'folder',
-			onclick: () => {
-				
-			},
+			onclick: () => {setOpenFolderModal(true)}
 		},
 		{
 			icon: (
@@ -79,6 +85,7 @@ const CreateMenu = ( { setOpenModal } ) => {
 	];
 
 	return (
+		<>
 		<Menu.Root
 			positioning={ {
 				placement: 'right-start',
@@ -94,7 +101,6 @@ const CreateMenu = ( { setOpenModal } ) => {
 					mt={ 4 }
 					padding={ '5px' }
 					mx={ '25px' }
-					bg="#E9F2FF"
 					borderRadius={ ' 4px' }
 				>
 					<Flex alignItems={'center'} gap={'4px'}>
@@ -127,7 +133,7 @@ const CreateMenu = ( { setOpenModal } ) => {
 			<Portal>
 				<Menu.Positioner>
 					<Menu.Content>
-						<Text color="#586774" fontSize="12px" fontWeight="500" padding={'4px'}>
+						<Text color="var(--zenboards-text-color)" fontSize="12px" fontWeight="500" padding={'4px'}>
 							{__('Create' ,'zenboards')}
 						</Text>
 
@@ -142,14 +148,14 @@ const CreateMenu = ( { setOpenModal } ) => {
 									<Box>{ item.icon }</Box>
 									<Box>
 										<Text
-											color="141A24"
+											color="var(--zenboards-text-color)"
 											font-size="14px"
 											fontWeight="500"
 										>
 											{ item.title }
 										</Text>
 										<Text
-											color="#586774"
+											color="var(--zenboards-text-color)"
 											fontSize="12px"
 											fontWeight="400"
 										>
@@ -163,6 +169,15 @@ const CreateMenu = ( { setOpenModal } ) => {
 				</Menu.Positioner>
 			</Portal>
 		</Menu.Root>
+
+{
+	openFolderModal &&
+		    <CreateFolder
+				 openModal={openFolderModal} 
+				onRequestClose={closeFolderModal}
+				/>
+}
+</>
 	);
 };
 

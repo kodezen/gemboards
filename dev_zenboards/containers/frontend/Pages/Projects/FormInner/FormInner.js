@@ -30,15 +30,15 @@ const FormInner = () => {
 					{__( 'Color & name', 'zenboards' )}
 				</Text>
 
-				<Flex marginBottom="6px" gap="12px">
-					<IconPopover />
+				<Flex gap="12px">
+					<ForBackground />
 					<Field
-						name="boardName"
+						name="name"
 						as={ Input }
 						placeholder={__( 'Ex. Hello project', 'zenboards' )}
 						size="sm"
 						fontSize="14px"
-						color="#000"
+						color="var(--zenboards-text-color)"
 						border="1px solid #E0E4E8"
 						borderRadius="4px"
 						 _placeholder={{ color: "#738496"}}
@@ -46,7 +46,7 @@ const FormInner = () => {
 				</Flex>
 			</Box>
 
-			<Box spaceY="6px" marginTop="10px" width="100%">
+			<Box spaceY="6px"  width="100%">
 				<Flex alignItems="center" gap="6px">
 					<Text fontSize="14px" fontWeight=" 600">
 						{__( 'Description', 'zenboards' )}
@@ -84,7 +84,6 @@ const FormInner = () => {
 					subtitle={__('Only you and invited members have access','zenboards')}
 					subtitleSize="sm"
 					subtitleWeight="normal"
-					marginBottom="16px"
 					padding="0"
 					borderBottomWidth="0"
 					rightContent={
@@ -109,7 +108,6 @@ const FormInner = () => {
 			<Flex
 				justifyContent="space-between"
 				width="100%"
-				marginTop="10px"
 				alignItems="center"
 			>
 				<Box>

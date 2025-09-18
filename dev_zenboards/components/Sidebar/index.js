@@ -18,6 +18,7 @@ import { GoPlus } from "react-icons/go";
 import { DiScrum } from "react-icons/di";
 import CreateProject from "@ZContainers/frontend/Pages/Projects";
 import CreateBoard from "@ZContainers/frontend/Pages/Board";
+import OptionMenu from "@ZContainers/frontend/Pages/OptionMenu";
 
 const mainItems = [
   { title: "Dashboard", icon: RxDashboard, url: "/", },
@@ -126,6 +127,10 @@ const ZbSidebar = ({ toggleOpen }) => {
             </Flex>
             <CreateProject/>
             <CreateBoard/>
+            <OptionMenu/>
+            
+         
+            
             <Box as="ul" align="stretch" spacing={1} px={3}>
               {/* {boardItems.map((item) => (
                 <>

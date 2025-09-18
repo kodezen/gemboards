@@ -26,7 +26,6 @@ const CreateProject = () => {
 					fontWeight="medium"
 					color="gray.500"
 					ml="25px"
-					letterSpacing="wider"
 				>
 					{__('PROJECT', 'zenboards')}
 				</Text>
