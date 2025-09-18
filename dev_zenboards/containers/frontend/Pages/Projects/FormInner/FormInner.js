@@ -13,25 +13,11 @@ import React from 'react';
 import { __ } from '@wordpress/i18n';
 import CustomSwitch from '@ZComponents/CustomSwitch';
 import ZenTopBar from '@ZComponents/ZenTopBar';
-import IconColor from '@ZComponents/IconColor';
-
-const colors = [
-	'#22A06B',
-	'#6B38EC',
-	'#388BFF',
-	'#E2483D',
-	'#CD519D',
-	'#000',
-	'#EA580C',
-	'#E2B203',
-	'#0891B2',
-	'#E0E4E8',
-];
+import ForBackground from './ForBackground';
 
 const FormInner = () => {
 	const { setFieldValue } = useFormikContext();
 
-	const upperCaseLetters = Array.from({length: 26}, (_, i) => String.fromCharCode(65 + i));
 	return (
 		<VStack
 			display="flex"
@@ -46,16 +32,7 @@ const FormInner = () => {
 				</Text>
 
 				<Flex gap="12px">
-					<IconColor
-						colors={colors}
-						textTitle="Colors"
-						defaultTextColor='var(--zenboards-primary-color)'
-						letters={upperCaseLetters}
-						defaultLetter="M"
-						letterTitle="Letters"
-					>
-						{__('M', 'zenboards')}
-					</IconColor>
+					<ForBackground />
 					<Field
 						name="name"
 						as={Input}

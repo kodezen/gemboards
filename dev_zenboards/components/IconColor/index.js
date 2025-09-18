@@ -5,15 +5,13 @@ import {
     Popover,
     Circle,
     Portal,
-    Flex,
-    Grid
+    Flex
 } from '@chakra-ui/react';
 import { __ } from '@wordpress/i18n';
 
-const IconColor = ({ children, colors = [], textTitle, bgTitle, defaultTextColor, bgColors = [], defaultBgColor, onSelectColor, setOpenMenu, letters = [], defaultLetter, letterTitle }) => {
+const IconColor = ({ children, colors = [], textTitle, bgTitle, defaultTextColor, bgColors = [], defaultBgColor, onSelectColor, setOpenMenu }) => {
     const [textColor, setTextColor] = useState(defaultTextColor);
     const [bgColor, setBgColor] = useState(defaultBgColor);
-    const [letter, setLetter] = useState(defaultLetter);
 
     return (
         <Popover.Root
@@ -120,39 +118,8 @@ const IconColor = ({ children, colors = [], textTitle, bgTitle, defaultTextColor
                                         </HStack>
 
                                     </>
-                                )}
-                            {
-                                letters.length > 0 && (
-                                    <>
-                                        <Popover.Title fontWeight="medium" color="var(--zenboards-text-color)">
-                                            {__(letterTitle, 'zenboards')}
-                                        </Popover.Title>
-
-                                        <Flex flexWrap="wrap" gap={2}>
-                                            {letters.map((ltr, index) => (
-                                                <Box
-                                                    key={index}
-                                                    as="button"
-                                                    border="1px solid"
-                                                    borderColor="gray.300"
-                                                    borderRadius="md"
-                                                    textAlign="center"
-                                                    fontSize="14px"
-                                                    padding={'6px'}
-                                                    onClick={() => setLetter(ltr)}
-                                                    _hover={{ bg: 'gray.100' }}
-                                                    bg={
-                                                        letter === ltr
-                                                            ? ltr
-                                                            : 'transparent'
-                                                    }
-                                                >
-                                                    {ltr}
-                                                </Box>
-                                            ))}
-                                        </Flex>
-                                    </>
-                                )}
+                                )
+                            }
                         </Popover.Body>
                     </Popover.Content>
                 </Popover.Positioner>
