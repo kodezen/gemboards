@@ -9,9 +9,9 @@ import { HiOutlineArchive } from 'react-icons/hi';
 import { FaRegTrashAlt } from 'react-icons/fa';
 import { MdOutlineKeyboardArrowRight } from 'react-icons/md';
 import { __ } from '@wordpress/i18n';
-import IconColor from '../Board/IconColor';
 import { useState } from 'react';
 import { TbAlignBoxTopCenter } from 'react-icons/tb';
+import IconColor from '@ZComponents/IconColor';
 
 const colors = [
 		'#22A06B',
@@ -47,7 +47,6 @@ const OptionMenu = () => {
       defaultTextColor={iconColor}
       onSelectColor={setIconColor}
       setOpenMenu={setOpenMenu}  
-
     >
       <MdOutlineKeyboardArrowRight size={15} color="var(--zenboards-text-color)" />
     </IconColor>

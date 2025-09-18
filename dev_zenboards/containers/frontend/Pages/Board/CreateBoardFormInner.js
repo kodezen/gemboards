@@ -1,12 +1,12 @@
 import React from 'react';
-import { Box, Text, Flex, Input, Textarea, VStack }from '@chakra-ui/react';
+import { Box, Text, Flex, Input, Textarea, VStack } from '@chakra-ui/react';
 import { Field, useFormikContext } from 'formik';
 import { __ } from '@wordpress/i18n';
 import CustomSwitch from '@ZComponents/CustomSwitch';
 import ZenTopBar from '@ZComponents/ZenTopBar';
 import BoardSelect from './BoardSelect';
-import IconColor from './IconColor';
 import { TbAlignBoxTopCenter } from 'react-icons/tb';
+import IconColor from '@ZComponents/IconColor';
 
 const CreateBoardFormInner = () => {
 	const { setFieldValue } = useFormikContext();
@@ -37,18 +37,18 @@ const CreateBoardFormInner = () => {
 				</Text>
 
 				<Flex gap="12px" >
-					<Flex         
-					borderRadius=" 4px"
-          padding="2px 8px"
-          border={'1px solid var(--zenboards-border-color)'}>
+					<Flex
+						borderRadius=" 4px"
+						padding="2px 8px"
+						border={'1px solid var(--zenboards-border-color)'}>
 						<IconColor
-							colors={ colors }
+							colors={colors}
 							textTitle="Colors"
-						  defaultTextColor='var(--zenboards-primary-color)'
+							defaultTextColor='var(--zenboards-primary-color)'
 						>
-            <TbAlignBoxTopCenter size={20}/>
+							<TbAlignBoxTopCenter size={20} />
 						</IconColor>
-				 </Flex>
+					</Flex>
 					<Field
 						name="boardName"
 						as={Input}
@@ -90,23 +90,23 @@ const CreateBoardFormInner = () => {
 			</Box>
 			<Box spaceY="6px" width="100%">
 				<Text fontSize="14px" fontWeight="500" as="label">
-					{__( 'Board Type', 'zenboards' )}
+					{__('Board Type', 'zenboards')}
 				</Text>
 
 				<Flex gap="12px">
 					<Field name="type">
-						{ ( { field, form } ) => (
+						{({ field, form }) => (
 							<BoardSelect
-								field={ field }
-								form={ form }
-								options={ [
+								field={field}
+								form={form}
+								options={[
 									{ label: 'Folder', value: 'folder' },
 									{ label: 'Kanban', value: 'kanban' },
 									{ label: 'Scrum', value: 'scrum' },
-								] }
+								]}
 								placeholder="Select Board Type"
 							/>
-						) }
+						)}
 					</Field>
 				</Flex>
 			</Box>

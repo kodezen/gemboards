@@ -12,11 +12,11 @@ import { __ } from '@wordpress/i18n';
 import { useState } from 'react';
 import CreateFolder from '../CreateFolder/Index';
 
-const CreateMenu = ( { setOpenModal } ) => {
-const [openFolderModal, setOpenFolderModal]=useState(false)
-  const closeFolderModal = () => {
-    setOpenFolderModal( false );
-  };
+const CreateMenu = ({ setOpenModal }) => {
+	const [openFolderModal, setOpenFolderModal] = useState(false)
+	const closeFolderModal = () => {
+		setOpenFolderModal(false);
+	};
 
 
 	const menuOptions = [
@@ -38,7 +38,7 @@ const [openFolderModal, setOpenFolderModal]=useState(false)
 			title: 'Folder',
 			desc: 'Organize tasks and files',
 			value: 'folder',
-			onclick: () => {setOpenFolderModal(true)}
+			onclick: () => { setOpenFolderModal(true) }
 		},
 		{
 			icon: (
@@ -58,7 +58,7 @@ const [openFolderModal, setOpenFolderModal]=useState(false)
 			title: 'Kanban',
 			desc: 'Manage workflow with boards',
 			value: 'kanban',
-			onclick: () => {setOpenModal( true );},
+			onclick: () => { setOpenModal(true); },
 		},
 		{
 			icon: (
@@ -80,104 +80,104 @@ const [openFolderModal, setOpenFolderModal]=useState(false)
 			title: 'Scrum',
 			desc: 'Plan and track work in sprints',
 			value: 'scrum',
-			onclick: () => {},
+			onclick: () => { },
 		},
 	];
 
 	return (
 		<>
-		<Menu.Root
-			positioning={ {
-				placement: 'right-start',
-				gutter: 8,
-				offset: { crossAxis: 8 },
-				flip: false,
-			} }
-		>
-			<Menu.Trigger asChild>
-				<Flex
-					justify="space-between"
-					alignItems={ 'center' }
-					mt={ 4 }
-					padding={ '5px' }
-					mx={ '25px' }
-					borderRadius={ ' 4px' }
-				>
-					<Flex alignItems={'center'} gap={'4px'}>
-						<Text
-							padding={ '0 6px' }
-							bg={ '#6B38EC' }
-							borderRadius={ '4px' }
-							color={'var(--zenboards-secondary-color)'}
-						>
-							{__( 'D', 'zenboards' )}
-						</Text>
-						<Text
-							color="var(--zenboards-primary-color)"
-							fontSize="14px"
-							fontWeight="500"
-						>
-							{__('Dev Team', 'zenboards')}
-						</Text>
-					</Flex>
+			<Menu.Root
+				positioning={{
+					placement: 'right-start',
+					gutter: 8,
+					offset: { crossAxis: 8 },
+					flip: false,
+				}}
+			>
+				<Menu.Trigger asChild>
 					<Flex
-						justifyContent={ 'flex-end'}
-						gap={ 2 }
+						justify="space-between"
 						alignItems={'center'}
+						mt={4}
+						padding={'5px'}
+						mx={'25px'}
+						borderRadius={' 4px'}
 					>
-						<PiDotsThreeBold />
-						<GoPlus />
-					</Flex>
-				</Flex>
-			</Menu.Trigger>
-			<Portal>
-				<Menu.Positioner>
-					<Menu.Content>
-						<Text color="var(--zenboards-text-color)" fontSize="12px" fontWeight="500" padding={'4px'}>
-							{__('Create' ,'zenboards')}
-						</Text>
-
-						{ menuOptions.map( ( item ) => (
-							<Menu.Item
-								key={ item.value }
-								value={ item.value }
-								onClick={ item.onclick }
-								marginTop='6px'
+						<Flex alignItems={'center'} gap={'4px'}>
+							<Text
+								padding={'0 6px'}
+								bg={'#6B38EC'}
+								borderRadius={'4px'}
+								color={'var(--zenboards-secondary-color)'}
 							>
-								<Flex gap={ '8px' }>
-									<Box>{ item.icon }</Box>
-									<Box>
-										<Text
-											color="var(--zenboards-text-color)"
-											font-size="14px"
-											fontWeight="500"
-										>
-											{ item.title }
-										</Text>
-										<Text
-											color="var(--zenboards-text-color)"
-											fontSize="12px"
-											fontWeight="400"
-										>
-											{ item.desc }
-										</Text>
-									</Box>
-								</Flex>
-							</Menu.Item>
-						) ) }
-					</Menu.Content>
-				</Menu.Positioner>
-			</Portal>
-		</Menu.Root>
+								{__('D', 'zenboards')}
+							</Text>
+							<Text
+								color="var(--zenboards-primary-color)"
+								fontSize="14px"
+								fontWeight="500"
+							>
+								{__('Dev Team', 'zenboards')}
+							</Text>
+						</Flex>
+						<Flex
+							justifyContent={'flex-end'}
+							gap={2}
+							alignItems={'center'}
+						>
+							<PiDotsThreeBold />
+							<GoPlus />
+						</Flex>
+					</Flex>
+				</Menu.Trigger>
+				<Portal>
+					<Menu.Positioner>
+						<Menu.Content>
+							<Text color="var(--zenboards-text-color)" fontSize="12px" fontWeight="500" padding={'4px'}>
+								{__('Create', 'zenboards')}
+							</Text>
 
-{
-	openFolderModal &&
-		    <CreateFolder
-				 openModal={openFolderModal} 
-				onRequestClose={closeFolderModal}
+							{menuOptions.map((item) => (
+								<Menu.Item
+									key={item.value}
+									value={item.value}
+									onClick={item.onclick}
+									marginTop='6px'
+								>
+									<Flex gap={'8px'}>
+										<Box>{item.icon}</Box>
+										<Box>
+											<Text
+												color="var(--zenboards-text-color)"
+												font-size="14px"
+												fontWeight="500"
+											>
+												{item.title}
+											</Text>
+											<Text
+												color="var(--zenboards-text-color)"
+												fontSize="12px"
+												fontWeight="400"
+											>
+												{item.desc}
+											</Text>
+										</Box>
+									</Flex>
+								</Menu.Item>
+							))}
+						</Menu.Content>
+					</Menu.Positioner>
+				</Portal>
+			</Menu.Root>
+
+			{
+				openFolderModal &&
+				<CreateFolder
+					openModal={openFolderModal}
+					onRequestClose={closeFolderModal}
 				/>
-}
-</>
+			}
+		</>
 	);
 };
 

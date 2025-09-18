@@ -7,36 +7,36 @@ import CreateMenu from './CreateMenu';
 import CreateBoardFormInner from './CreateBoardFormInner';
 
 const CreateBoard = () => {
-  const [ openModal, setOpenModal ] = useState( false );
+  const [openModal, setOpenModal] = useState(false);
 
   const onRequestClose = () => {
-    setOpenModal( false );
+    setOpenModal(false);
   };
 
-  const onSubmitHandler = ( values, action ) => {
-    console.log("Board Values", values );
-    action.setSubmitting( false );
+  const onSubmitHandler = (values, action) => {
+    console.log("Board Values", values);
+    action.setSubmitting(false);
   };
 
   return (
-    <Box fontFamily={'var(--zenboards-primary-font)'}>
+    <Box>
       <CreateMenu
-      setOpenModal={setOpenModal}
+        setOpenModal={setOpenModal}
       />
       <ReactFormikModal
-        title={__( 'Create Board', 'zenboards' )}
-        isOpen={ openModal }
-        onRequestClose={ onRequestClose }
-        submitButtonLabel={__( 'Create', 'zenboards' )}
+        title={__('Create Board', 'zenboards')}
+        isOpen={openModal}
+        onRequestClose={onRequestClose}
+        submitButtonLabel={__('Create', 'zenboards')}
         suffix="board"
         size="small"
-        formik={ {
+        formik={{
           enableReinitialize: true,
           initialValues: {},
           onSubmit: onSubmitHandler,
         }}
       >
-       <CreateBoardFormInner/>
+        <CreateBoardFormInner />
       </ReactFormikModal>
     </Box>
   );

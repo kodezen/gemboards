@@ -11,12 +11,27 @@ import {
 import { Field, useFormikContext } from 'formik';
 import React from 'react';
 import { __ } from '@wordpress/i18n';
-import IconPopover from './IconPopover';
 import CustomSwitch from '@ZComponents/CustomSwitch';
 import ZenTopBar from '@ZComponents/ZenTopBar';
+import IconColor from '@ZComponents/IconColor';
+
+const colors = [
+	'#22A06B',
+	'#6B38EC',
+	'#388BFF',
+	'#E2483D',
+	'#CD519D',
+	'#000',
+	'#EA580C',
+	'#E2B203',
+	'#0891B2',
+	'#E0E4E8',
+];
 
 const FormInner = () => {
-	const { setFieldValue} = useFormikContext();
+	const { setFieldValue } = useFormikContext();
+
+	const upperCaseLetters = Array.from({length: 26}, (_, i) => String.fromCharCode(65 + i));
 	return (
 		<VStack
 			display="flex"
@@ -25,31 +40,40 @@ const FormInner = () => {
 			alignSelf="stretch"
 			fontFamily="Inter"
 		>
-			<Box spaceY="6px" width="100%">
-				<Text fontSize="14px" fontWeight=" 500" as={ 'label' }>
-					{__( 'Color & name', 'zenboards' )}
+			<Flex direction="column" gap="8px" spaceY="6px" width="100%" >
+				<Text fontSize="14px" fontWeight=" 500" as={'label'}>
+					{__('Color & name', 'zenboards')}
 				</Text>
 
 				<Flex gap="12px">
-					<ForBackground />
+					<IconColor
+						colors={colors}
+						textTitle="Colors"
+						defaultTextColor='var(--zenboards-primary-color)'
+						letters={upperCaseLetters}
+						defaultLetter="M"
+						letterTitle="Letters"
+					>
+						{__('M', 'zenboards')}
+					</IconColor>
 					<Field
 						name="name"
-						as={ Input }
-						placeholder={__( 'Ex. Hello project', 'zenboards' )}
+						as={Input}
+						placeholder={__('Ex. Hello project', 'zenboards')}
 						size="sm"
 						fontSize="14px"
 						color="var(--zenboards-text-color)"
 						border="1px solid #E0E4E8"
 						borderRadius="4px"
-						 _placeholder={{ color: "#738496"}}
+						_placeholder={{ color: "#738496" }}
 					/>
 				</Flex>
-			</Box>
+			</Flex>
 
-			<Box spaceY="6px"  width="100%">
+			<Box spaceY="6px" width="100%">
 				<Flex alignItems="center" gap="6px">
 					<Text fontSize="14px" fontWeight=" 600">
-						{__( 'Description', 'zenboards' )}
+						{__('Description', 'zenboards')}
 					</Text>
 					<Box
 						color="#586774"
@@ -60,13 +84,13 @@ const FormInner = () => {
 						background="#F4F4F5"
 						borderRadius=" 4px"
 					>
-						{__( 'optional', 'zenboards')}
+						{__('optional', 'zenboards')}
 					</Box>
 				</Flex>
 
 				<Field
-					as={ Textarea }
-					placeholder={__( 'Add description...', 'zenboards' )}
+					as={Textarea}
+					placeholder={__('Add description...', 'zenboards')}
 					height="126px"
 					borderRadius=" 4px"
 					border=" 1px solid #E4E4E7"
@@ -79,20 +103,20 @@ const FormInner = () => {
 				width="100%"
 			>
 				<ZenTopBar
-					title={__( 'Make Private', 'zenboards' )}
+					title={__('Make Private', 'zenboards')}
 					titleSize="md"
-					subtitle={__('Only you and invited members have access','zenboards')}
+					subtitle={__('Only you and invited members have access', 'zenboards')}
 					subtitleSize="sm"
 					subtitleWeight="normal"
 					padding="0"
 					borderBottomWidth="0"
 					rightContent={
 						<Field name="isPrivate">
-							{ ( { field } ) => (
+							{({ field }) => (
 								<CustomSwitch
-									{ ...field }
-									value={ field.value }
-									onChange={ ( e ) =>
+									{...field}
+									value={field.value}
+									onChange={(e) =>
 										setFieldValue(
 											'isPrivate',
 											e.target.checked
@@ -100,7 +124,7 @@ const FormInner = () => {
 									}
 									name="isPrivate"
 								/>
-							) }
+							)}
 						</Field>
 					}
 				/>
@@ -112,7 +136,7 @@ const FormInner = () => {
 			>
 				<Box>
 					<Text color=" #738496" fontSize="14px" >
-						{__( 'Share only with:', 'zenboards' )}
+						{__('Share only with:', 'zenboards')}
 					</Text>
 				</Box>
 
