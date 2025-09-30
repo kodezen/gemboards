@@ -14,7 +14,7 @@ import { useDispatch } from 'react-redux';
 import { activeOptions, ascendingOptions } from './helper';
 import { useNavigate } from 'react-router-dom';
 
-const DashboardFormInner = ({openDrawer, setOpenDrawer, boards, layout, setLayout, templateColumns, dataFetching, defaultBorderStyles, setId, isOpenCardId, setIsOpenCardId }) => {
+const DashboardFormInner = ({boards, layout, setLayout, templateColumns, dataFetching, defaultBorderStyles, setId, isOpenCardId, setIsOpenCardId }) => {
     const dispatch = useDispatch();
     const navigate = useNavigate();
     return (
@@ -34,7 +34,7 @@ const DashboardFormInner = ({openDrawer, setOpenDrawer, boards, layout, setLayou
                         <GoPlus />
                         {__('Add new board', 'zenboards')}
                     </Button>
-                <BoardDrawer openDrawer={openDrawer || boards?.isDrawerOpen} setOpenDrawer={setOpenDrawer} />
+                <BoardDrawer />
                 </Flex>
             </Flex>
 
@@ -70,11 +70,11 @@ const DashboardFormInner = ({openDrawer, setOpenDrawer, boards, layout, setLayou
                         h="150px"
                         css={defaultBorderStyles}
                         cursor="pointer"
-                        onClick={() => setOpenDrawer(true)}
+                        onClick={() => dispatch(openBoardDrawer(true))}
                     >
                         <Flex h="100%" align="center" justify="center" color="var(--zenboards-primary-color)">
                             <GoPlus />
-                            <Text fontWeight="600">Add new board</Text>
+                            <Text fontWeight="600">{__('Add new board', 'zenboards')}</Text>
                         </Flex>
                     </Box>
                 )}
@@ -94,7 +94,6 @@ const DashboardFormInner = ({openDrawer, setOpenDrawer, boards, layout, setLayou
                                 memberCount={item.member_count}
                                 width={layout === 'grid' ? '325px' : '100%'}
                                 setId={setId}
-                                setOpenDrawer={setOpenDrawer}
                                 isOpen={isOpenCardId}
                                 setIsOpen={setIsOpenCardId}
                             />

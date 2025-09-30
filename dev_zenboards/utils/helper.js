@@ -1,5 +1,6 @@
 import { __ } from "@wordpress/i18n";
 import axios, { AxiosError } from "axios";
+import { useLocation } from "react-router-dom";
 
 export const {
 	zenboards_nonce,
@@ -168,6 +169,10 @@ export const makeRequest = async (action, payload = {}, isRaw = false) => {
 	}
 
 	return data;
+};
+
+export const useQuery = () => {
+	return new URLSearchParams(useLocation().search);
 };
 
 export const generateSlug = (value) => {
