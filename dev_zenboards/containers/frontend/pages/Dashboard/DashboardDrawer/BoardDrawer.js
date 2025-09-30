@@ -4,24 +4,26 @@ import ZbDrawer from '@ZComponents/Drawer';
 import AddBoardDrawerInner from './AddBoardDrawerInner';
 import { Button } from '@chakra-ui/react';
 import { useFormikContext } from 'formik';
+import { openBoardDrawer } from '@ZRedux/slices/BoardSlice/BoardSlice';
+import { useDispatch, useSelector } from 'react-redux';
 
-const BoardDrawer = ({
-    openDrawer,
-    setOpenDrawer,
-}) => {
-    const { handleSubmit, isSubmitting } = useFormikContext()
+const BoardDrawer = () => {
+    const { handleSubmit, isSubmitting } = useFormikContext();
+    const { isDrawerOpen } = useSelector((state) => state.boards);
+    const dispatch = useDispatch();
 
     return (
         <ZbDrawer
-            title="Add new board"
-            isOpen={openDrawer}
-            onClose={() => setOpenDrawer(false)}
+            key={`board-drawer-${isDrawerOpen ? 'open' : 'closed'}`}
+            title={__('Add New Board', 'zenboards')}
+            isOpen={isDrawerOpen}
+            onClose={() => dispatch(openBoardDrawer(false))}
             footerButtons={
                 <>
                     <Button
                         variant="outline"
-                        onClick={() => setOpenDrawer(false)}>
-                        Cancel
+                        onClick={() => dispatch(openBoardDrawer(false))}>
+                        {__('Cancel', 'zenboards')}
                     </Button>
                     <Button
                         bg="var(--zenboards-primary-color)"
@@ -30,7 +32,7 @@ const BoardDrawer = ({
                         disabled={isSubmitting}
                         variant={isSubmitting ? 'disabled' : 'solid'}
                     >
-                        Add Board
+                        {__('Add Board', 'zenboards')}
                     </Button>
                 </>
             }

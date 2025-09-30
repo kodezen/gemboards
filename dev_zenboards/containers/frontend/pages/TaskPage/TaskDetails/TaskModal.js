@@ -3,7 +3,9 @@ import { __ } from '@wordpress/i18n';
 import { Box, Button, Flex, Image, Text, Textarea, Wrap, WrapItem, Heading, Icon, AvatarGroup, Avatar, } from '@chakra-ui/react';
 import { ajax_url, capitalizeFirstLetter, current_user_id, zenboards_nonce } from '@ZUtils/helper';
 import Tab from '@ZComponents/Tab';
+import { useNavigate } from 'react-router-dom';
 import RenderTabContent from './RenderTabContent';
+import { useFormikContext } from 'formik';
 import CustomDateDropdown from './CustomDateSelector';
 import { useDispatch, useSelector } from 'react-redux';
 import SelectAndAddMembers from '@ZComponents/SelectAndAddMembers';
@@ -42,7 +44,7 @@ const TaskModal = ({
     columnIndex
 }) => {
     const boards = useSelector((state) => state.boards);
-    const { setFieldValue, values, handleSubmit } = useFormikContext();
+    const { setFieldValue, handleSubmit } = useFormikContext();
     const [filteredMembers, setFilteredMembers] = useState([]);
     const [tabValue, setTabValue] = useState('all');
     const [isOpenAddMembersFromRight, setOpenAddMembersFromRight] = useState(false);
@@ -56,6 +58,7 @@ const TaskModal = ({
     const [openAttachmentModal, setOpenAttachmentModal] = useState(false);
 
     const dispatch = useDispatch();
+    const navigate = useNavigate();
 
     const currentBoard = boards?.data.find((item) => parseInt(item.board_id) === cardData?.board_id);
     const currentBoardMembers = currentBoard?.board_assignee;
@@ -259,9 +262,11 @@ const TaskModal = ({
                                     placeholder="Add more detailed description..."
                                     name='task_description'
                                     defaultValue={cardData.description}
-                                    onChange={(e) => {
+                                    onBlur={(e) => {
                                         setFieldValue(`columns[${columnIndex}].cards[${cardIndex}].description`, e.target.value);
                                         setFieldValue('task_id', cardData.task_id);
+                                        handleSubmit();
+                                        setIsEditingDesc(false);
                                     }}
                                 />
                                 <Wrap spacing="10px" mt={2}>

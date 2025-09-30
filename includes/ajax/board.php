@@ -23,6 +23,8 @@ class Board extends AbstractAjaxHandler
                     'board_slug' => 'string',
                     'board_type' => 'string',
                     'owner_id' => 'integer',
+                    'project_id' => 'integer',
+                    'folder_id' => 'integer',
                 ]
             ],
             'get_board' => [
@@ -60,8 +62,11 @@ class Board extends AbstractAjaxHandler
         $board_type = $request['board_type'] ?? '';
         $slug = $request['board_slug'] ?? '';
         $owner_id = $request['owner_id'] ?? get_current_user_id();
+        $project_id = $request['project_id'] ?? 0;
+        $folder_id  = $request['folder_id'] ?? null;
 
-        if (empty($title) || empty($board_type) || empty($slug) || empty($owner_id)) {
+
+        if (empty($title) || empty($board_type) || empty($slug) || empty($owner_id) || empty($project_id)) {
             wp_send_json_error([
                 'message' => 'All fields are required.'
             ]);
@@ -73,10 +78,12 @@ class Board extends AbstractAjaxHandler
             $data = $board->updateOrCreate(
                 ['id' => $id],
                 [
-                    'title' => $title,
+                    'title'      => $title,
                     'board_type' => $board_type,
-                    'slug' => $slug,
-                    'owner_id' => $owner_id,
+                    'slug'       => $slug,
+                    'owner_id'   => $owner_id,
+                    'project_id' => $project_id,
+                    'folder_id'  => $folder_id,
                 ]
             );
 

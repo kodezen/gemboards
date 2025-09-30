@@ -79,7 +79,8 @@ const MoveCardDropdown = ({
             flexDirection="column"
             gap="12px"
             padding="16px"
-            bg="white"
+            zIndex="9999"
+            bg="#FFF"
             borderRadius="8px"
             boxShadow="0px 1px 2px rgba(0, 0, 0, 0.1), 0px 1px 1px rgba(0, 0, 0, 0.06)"
         >
