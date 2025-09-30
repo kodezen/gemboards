@@ -25,6 +25,7 @@ const mainItems = [
   { title: "Boards", icon: LuStretchHorizontal, url: "/boards", },
   // { title: "Report", icon: FiPieChart, url: "/reports" },
   // { title: "Settings", icon: IoSettingsOutline, url: "/settings" },
+  { title: "Settings", icon: IoSettingsOutline, url: "/settings" },
 ]
 
 const ZbSidebar = ({ toggleOpen }) => {

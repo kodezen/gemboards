@@ -167,7 +167,8 @@ return [
                                             'properties' => [
                                                 'id' => ['type' => 'integer'],
                                                 'name' => ['type' => 'string'],
-                                                'slug' => ['type' => 'string'],
+                                                'bg_color' => ['type' => 'string'],
+                                                'text_color' => ['type' => 'string'],
                                             ]
                                         ]
                                     ],
@@ -211,7 +212,7 @@ return [
                         'id'          => ['type' => 'integer'],
                         'bg_color'    => ['type' => 'string'],
                         'text_color'  => ['type' => 'string'],
-                        'title'       => ['type' => 'string'],
+                        'name'        => ['type' => 'string'],
                     ]
                 ]
             ]

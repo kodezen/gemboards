@@ -13,6 +13,7 @@ import {
 import {
     createBoard,
     getAllBoards,
+    openBoardDrawer,
     updateBoard
 } from '@ZRedux/slices/BoardSlice/BoardSlice';
 import { createColumn } from '@ZRedux/slices/BoardSlice/columns/columns';
@@ -23,7 +24,6 @@ const Dashboard = () => {
     const boards = useSelector(state => state.boards);
     const dispatch = useDispatch();
 
-    const [openDrawer, setOpenDrawer] = useState(false);
     const [dataFetching, setDataFetching] = useState(false);
     const [id, setId] = useState(null);
     const [layout, setLayout] = useState('grid');
@@ -57,7 +57,7 @@ const Dashboard = () => {
             }
         } finally {
             resetForm();
-            setOpenDrawer(false);
+            dispatch(openBoardDrawer(true));
             setSubmitting(false);
         }
     };
@@ -74,8 +74,6 @@ const Dashboard = () => {
                 onSubmit={handleSubmit}
             >
                 <DashboardFormInner 
-                    openDrawer={openDrawer}
-                    setOpenDrawer={setOpenDrawer} 
                     boards={boards}
                     layout={layout}
                     setLayout={setLayout}

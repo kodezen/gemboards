@@ -1,6 +1,6 @@
 import { __ } from "@wordpress/i18n";
 import { createAsyncThunk } from "@reduxjs/toolkit";
-import { makeRequest } from "@ZUtils/helper";
+import { API, makeRequest, namespace } from "@ZUtils/helper";
 import { showNotification } from "@ZRedux/slices/notificationSlice/notificationSlice";
 
 export const setTaskPriority = createAsyncThunk('zenBoards/setTaskPriority', (priorityData, thunkAPI) => {
@@ -14,7 +14,6 @@ export const setTaskPriority = createAsyncThunk('zenBoards/setTaskPriority', (pr
                         type: 'success',
                     })
                 );
-                console.log({res});
                 return {res, board_id: priorityData.board_id, column_id: priorityData.column_id, task_id: priorityData.task_id};
             })
     } catch (error) {
@@ -28,3 +27,81 @@ export const setTaskPriority = createAsyncThunk('zenBoards/setTaskPriority', (pr
         return thunkAPI.rejectWithValue(error.message);
     }
 })
+
+export const updateTaskLabels = createAsyncThunk('zenBoards/updateTaskLabels', (labelsData, thunkAPI) => {
+    const {payloadData, column_id, task_id, board_id} = labelsData;
+    try {
+        return API.post(namespace + `zenboards_task/${task_id}`, payloadData)
+            .then((res) => {
+                thunkAPI.dispatch(
+                    showNotification({
+                        message: __('Labels updated successfully', 'zenboards'),
+                        isShow: true,
+                        type: 'success',
+                    })
+                );
+                return {res : res.data.card_data.labels, board_id, column_id, task_id};
+            })
+    } catch (error) {
+        thunkAPI.dispatch(
+            showNotification({
+                message: error,
+                isShow: true,
+                type: 'error',
+            })
+        );
+        return thunkAPI.rejectWithValue(error.message);
+    }
+});
+
+export const createLabel = createAsyncThunk('zenBoards/createLabel', (labelsData, thunkAPI) => {
+    const {payloadData, board_id, column_id, task_id} = labelsData;
+    try {
+        return API.post(namespace + `zenboards_label`, payloadData)
+            .then((res) => {
+                thunkAPI.dispatch(
+                    showNotification({
+                        message: __('Label created successfully', 'zenboards'),
+                        isShow: true,
+                        type: 'success',
+                    })
+                );
+                return {res, board_id, column_id, task_id};
+            })
+    } catch (error) {
+        thunkAPI.dispatch(
+            showNotification({
+                message: error,
+                isShow: true,
+                type: 'error',
+            })
+        );
+        return thunkAPI.rejectWithValue(error.message);
+    }
+});
+
+export const deleteLabel = createAsyncThunk('zenBoards/deleteLabel', (labelsData, thunkAPI) => {
+    const {label_id, board_id} = labelsData;
+    try {
+        return API.delete(namespace + `zenboards_label/${label_id}`, {force : true})
+            .then((res) => {
+                thunkAPI.dispatch(
+                    showNotification({
+                        message: __('Label removed successfully', 'zenboards'),
+                        isShow: true,
+                        type: 'success',
+                    })
+                );
+                return {res, board_id, label_id};
+            })
+    } catch (error) {
+        thunkAPI.dispatch(
+            showNotification({
+                message: error,
+                isShow: true,
+                type: 'error',
+            })
+        );
+        return thunkAPI.rejectWithValue(error.message);
+    }
+});
