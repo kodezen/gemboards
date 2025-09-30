@@ -69,14 +69,12 @@ const MoveCardDropdown = ({
         }
     }, [values, currentBoard, currentColumn, cardData.sort_order]);
 
-    const isAssignedMe = cardData?.assignee?.find(item => item.id === current_user_id);
-
     return (
         <Flex
             width="380px"
             position="absolute"
-            bottom={isAssignedMe ? "44%" : "38%"}
-            right="0"
+            top="18%"
+            left="24%"
             borderWidth="1px"
             flexDirection="column"
             gap="12px"

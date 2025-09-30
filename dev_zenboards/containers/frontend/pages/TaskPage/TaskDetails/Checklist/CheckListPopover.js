@@ -19,8 +19,8 @@ const CheckListPopover = ({
     return (
         <Box
             position="absolute"
-            top="272px"
-            right="65px"
+            top="62%"
+            left="0"
             w="250px"
             bg="white"
             boxShadow="lg"
@@ -45,7 +45,8 @@ const CheckListPopover = ({
                     as={Input}
                     name="checklist_label"
                     placeholder={__('Enter Title Here', 'zenboards')}
-                    onBlur={(e) => {
+                    onChange={(e) => {
+                        setFieldValue("checklist_label", e.target.value);
                         setFieldValue("board_id", cardData.board_id)
                         setFieldValue("column_id", cardData.column_id)
                         setFieldValue("task_id", cardData.task_id)
@@ -55,7 +56,7 @@ const CheckListPopover = ({
             <Button
                 onClick={()=>{
                     handleSubmit();
-                    onClose();
+                    onclose();
                 }}
                 bg="var(--zenboards-primary-color)">
                 {__('Save', 'zenboards')}

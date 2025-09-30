@@ -2,8 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { Box, Button, Flex, Image, Text, Textarea, Wrap, WrapItem, Heading, Icon, AvatarGroup, Avatar, } from '@chakra-ui/react';
 import { ajax_url, capitalizeFirstLetter, current_user_id, zenboards_nonce } from '@ZUtils/helper';
-import { useNavigate } from 'react-router-dom';
 import Tab from '@ZComponents/Tab';
+import { useNavigate } from 'react-router-dom';
 import RenderTabContent from './RenderTabContent';
 import { useFormikContext } from 'formik';
 import CustomDateDropdown from './CustomDateSelector';
@@ -18,6 +18,7 @@ import Labels from './Labels';
 import Checklist from './Checklist';
 import CheckListPopover from './Checklist/CheckListPopover';
 import ZBDrawer from '@ZComponents/Chakra/ZBDrawer';
+import { useFormikContext } from 'formik';
 //icons
 import { LuUserRound, LuPencilLine } from "react-icons/lu";
 import { FaRegCalendarAlt } from "react-icons/fa";
@@ -391,21 +392,20 @@ const TaskModal = ({
                             );
                         })
                     )}
-                    <AttachmentsModal
-                        isOpen={openAttachmentModal}
-                        onClose={() => setOpenAttachmentModal(false)}
-                        onFileUpload={uploadFile}
-                    />
                 </Box>
-
+                    {/* Open Checklist Popover temporary button */}
+                    <Button onClick={() => setOpenChecklistPopover(true)}>
+                        {__("Add Checklist", "zenboards")}
+                    </Button>
                 <Button onClick={() => { setOpenAttachmentModal(true) }} display="flex" gap={1} alignItems="center" borderWidth="1px" borderColor="var(--zenboards-border-color)" bg="transparent" color="var(--zenboards-font-color)" width="100%" marginTop="12px">
                     <FiUploadCloud /> {__("Upload", "zenboards")}
                 </Button>
 
-                <Checklist
-                    cardData={cardData}
-                // addMember={}
-                />
+                {cardData?.checklist.length > 0 && (
+                    <Checklist
+                        cardData={cardData}
+                    />
+                )}
 
                 <Tab
                     tabs={tabsData}
@@ -447,6 +447,13 @@ const TaskModal = ({
                     isOpen={isOpenChecklistPopover}
                     onClose={() => setOpenChecklistPopover(false)}
                     cardData={cardData}
+                />
+
+                {/* Attachments Modal */}
+                <AttachmentsModal
+                    isOpen={openAttachmentModal}
+                    onClose={() => setOpenAttachmentModal(false)}
+                    onFileUpload={uploadFile}
                 />
             </ZBDrawer>
         </>
