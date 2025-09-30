@@ -1,5 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
+import Modal from '@ZComponents/Modal/Modal';
+import MentionParser from '@ZComponents/Mention/MentionParser';
+import { Box, Button, Flex, Image, Text, Textarea, Wrap, WrapItem } from '@chakra-ui/react';
+import RightActions from './RightActions';
+import AvatarGroupList from '@ZComponents/AvatarGroup';
+import { ajax_url, capitalizeFirstLetter, current_user_id, formatDateTimeRange, zenboards_nonce } from '@ZUtils/helper';
 import { Box, Button, Flex, Image, Text, Textarea, Wrap, WrapItem, Heading, Icon, AvatarGroup, Avatar, } from '@chakra-ui/react';
 import { ajax_url, capitalizeFirstLetter, current_user_id, zenboards_nonce } from '@ZUtils/helper';
 import Tab from '@ZComponents/Tab';
@@ -43,6 +49,7 @@ const TaskModal = ({
     cardIndex,
     columnIndex
 }) => {
+    console.log('TaskModal', cardData)
     const boards = useSelector((state) => state.boards);
     const { setFieldValue, handleSubmit } = useFormikContext();
     const [filteredMembers, setFilteredMembers] = useState([]);
@@ -334,7 +341,7 @@ const TaskModal = ({
                                     width="100%"
                                     onClick={() => setIsEditingDesc(true)}
                                 >
-                                    {__(cardData?.description ?? '', "zenboards")}
+                                   <MentionParser htmlString={cardData?.description ?? ''} />
                                 </Text>
                             </>
                         )}

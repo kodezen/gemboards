@@ -4,7 +4,7 @@ namespace ZenBoards\API;
 
 use PHPUnit\TextUI\Help;
 use ZenBoards\WpOrm\DB;
-
+use ZenBoards\Classes\Mention\Task;
 if (! defined('ABSPATH')) {
     exit;
 }
@@ -274,6 +274,7 @@ class Boards extends WP_REST_Controller
                     'board_id'    => (int) $board_id,
                     'task_id'     => $task_id,
                     'title'       => __($task_title, 'zenboards'),
+                    'description_rendered' => get_post_meta( $task_id, 'task_rendered', true ),
                     'description' => $task_description,
                     'sort_order'  => (int) $card->sort_order,
                     'date_time'   => [

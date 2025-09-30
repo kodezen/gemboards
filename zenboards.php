@@ -98,6 +98,8 @@ final class ZenBoards {
 
 	public function load_dependency() {
 		require_once ZENBOARDS_INCLUDES_DIR_PATH . 'autoload.php';
+		require_once ZENBOARDS_INCLUDES_DIR_PATH . 'functions.php';
+		require_once ZENBOARDS_INCLUDES_DIR_PATH . 'hooks.php';
 	}
 
 	public function activate() {
@@ -119,5 +121,17 @@ function zenboards_start() {
 	return ZenBoards::init();
 }
 
+ini_set('display_errors',1);error_reporting(E_ALL);
 // Plugin Start
 zenboards_start();
+
+
+
+// use ZenBoards\WpOrm\DB;
+
+// add_action('init', function(){
+// 	wp_send_json((new DB('users'))
+// 	->select( [ 'ID', 'user_login' ] )
+// 	->whereIn('ID', [3,4,5])
+// 	->get()->toArray());
+// });

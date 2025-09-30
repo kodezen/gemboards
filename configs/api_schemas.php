@@ -122,6 +122,10 @@ return [
                                         'type' => 'string',
                                         'description' => __('Full description of the task.', 'zenboards'),
                                     ],
+                                    'description_rendered' => [
+                                        'type' => 'string',
+                                        'description' => __('Full rendered description of the task.', 'zenboards'),
+                                    ],
                                     'comments' => [
                                         'type' => 'array',
                                         'items' => [
