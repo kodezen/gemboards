@@ -36,7 +36,7 @@ const SelectAndAddMembers = ({
             case 'task-modal':
                 return '156px';
             case 'task-modal-right':
-                return '126px';
+                return '220px';
             default:
                 return '350px';
         }
@@ -56,16 +56,15 @@ const SelectAndAddMembers = ({
             flexDirection="column"
             gap="8px"
             width="230px"
-            borderRadius="8px"
+            borderRadius="4px"
             padding="12px"
             borderWidth="1px"
             position="absolute"
             top={renderSwitch()}
-            left={suffix === 'column-card' ? '-9px' : ''}
-            right={suffix === 'task-modal-right' ? '70px' : ''}
+            left={"164px"}
             zIndex="9999"
             bg="#FFF"
-            boxShadow="0px 0px 1px 0px rgba(20, 26, 36, 0.30), 0px 2px 4px 0px rgba(20, 26, 36, 0.10)"
+            boxShadow="0 0 1px 0 rgba(20, 26, 36, 0.30), 0 4px 8px 0 rgba(20, 26, 36, 0.10)"
             onClick={(e) => e.stopPropagation()}
             ref={containerRef}
         >
@@ -86,7 +85,7 @@ const SelectAndAddMembers = ({
                 onClick={(e) => e.stopPropagation()}
             >
                 <Box ml={3}>
-                  <CiSearch/>
+                    <CiSearch />
                 </Box>
                 <Input
                     // value={searchQuery}

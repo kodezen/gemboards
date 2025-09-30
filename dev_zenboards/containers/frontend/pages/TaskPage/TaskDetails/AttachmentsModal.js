@@ -1,5 +1,5 @@
 import { __ } from '@wordpress/i18n';
-import Modal from '@ZComponents/Modal/ReactModal';
+import ReactModal from '@ZComponents/Modal/ReactModal';
 import { Box, FileUpload, Icon } from "@chakra-ui/react";
 import { LuUpload } from "react-icons/lu";
 
@@ -12,12 +12,13 @@ const AttachmentsModal = ({
 }) => {
 
     return (
-        <Modal
+        <ReactModal
             isOpen={isOpen}
             onRequestClose={onClose}
             title={title}
             size={size}
-        >
+            position='top'
+   >
             <FileUpload.Root
                 maxW="xl"
                 alignItems="stretch"
@@ -28,7 +29,7 @@ const AttachmentsModal = ({
                     });
                 }}
             >
-                <FileUpload.HiddenInput accept="*/*" />
+                <FileUpload.HiddenInput />
                 <FileUpload.Dropzone>
                     <Icon size="md" color="fg.muted">
                         <LuUpload />
@@ -40,7 +41,7 @@ const AttachmentsModal = ({
                 </FileUpload.Dropzone>
                 <FileUpload.List />
             </FileUpload.Root>
-        </Modal>
+        </ReactModal>
     );
 };
 

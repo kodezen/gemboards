@@ -1,26 +1,18 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import { __ } from '@wordpress/i18n';
-// import Button from '@Components/Button';
-import Modal from 'react-modal';
-// import OptionMenu from '@Components/OptionMenu';
 import { suffixClassNames, contentClassNames } from './helper';
+import {
+	MdFullscreen,
+	MdPhoneAndroid,
+	MdLaptopMac,
+	MdViewColumn,
+} from 'react-icons/md';
+import { CloseButton } from '@chakra-ui/react';
+
 import './styles.scss';
-import { Button } from '@chakra-ui/react';
-import { RxCross2 } from "react-icons/rx";
+import ZBLabel from '@ZComponents/Chakra/Labels/ZBLabel';
 
-// Need to manage common id - future will be improve here
-if (document.getElementById('ZenBoardsAppElement')) {
-	Modal.setAppElement('#ZenBoardsAppElement');
-}
-// else if (document.getElementById('academyLessonsWrap')) {
-// 	Modal.setAppElement('#academyLessonsWrap');
-// } else if (document.getElementById('academyFrontendDashWrap')) {
-// 	Modal.setAppElement('#academyFrontendDashWrap');
-// } else if (document.getElementById('academyFrontendModalWrap')) {
-// 	Modal.setAppElement('#academyFrontendModalWrap');
-// }
-
-export default function ReactModal({
+const ReactModal = ({
 	children,
 	externalComponent,
 	suffix = '',
@@ -30,10 +22,11 @@ export default function ReactModal({
 	onRequestClose,
 	isOpen = false,
 	isEnabledHeader = true,
-	isEnabledResizer = true,
+	isEnabledResize = false,
 	isSmallAvailable = true,
-	isLargeAvailable = true,
+	isLargeAvailable = false,
 	size = 'medium',
+	position = 'center',
 	largeModalMarginTop = '30px',
 	style = {
 		overlay: {
@@ -51,18 +44,14 @@ export default function ReactModal({
 			marginTop: '50px',
 		},
 	},
-}) {
+}) => {
 	const [devicePreview, setDevicePreview] = useState({
 		expandableSize: size,
 		activeIconIndex: 3,
 	});
 
-	const iconOptions = [
-		'zb-icon zb-icon--large-screen',
-		'zb-icon zb-icon--medium-screen',
-		'zb-icon zb-icon--small-screen',
-		'zb-icon zb-icon--columns',
-	];
+	const modalRef = useRef(null);
+	const overlayRef = useRef(null);
 
 	const toggleIcon = (index) => {
 		setDevicePreview((prevState) => ({
@@ -72,143 +61,235 @@ export default function ReactModal({
 		}));
 	};
 
-	const modalStyle =
-		devicePreview?.expandableSize === 'large'
-			? {
-				...style,
-				content: {
-					...style.content,
-					marginTop: largeModalMarginTop,
-				},
-			}
-			: style;
+	const getPositionStyles = () => {
+		const baseOverlay = {
+			...style.overlay,
+			display: 'flex',
+			justifyContent: 'center',
+		};
+
+		const baseContent = {
+			...style.content,
+		};
+
+		switch (position) {
+			case 'top':
+				return {
+					overlay: {
+						...baseOverlay,
+						alignItems: 'flex-start',
+						paddingTop: '20px',
+					},
+					content: {
+						...baseContent,
+						marginTop: '0px',
+					},
+				};
+			case 'bottom':
+				return {
+					overlay: {
+						...baseOverlay,
+						alignItems: 'flex-end',
+						paddingBottom: '20px',
+					},
+					content: {
+						...baseContent,
+						marginTop: '0px',
+						marginBottom: '0px',
+					},
+				};
+			case 'center':
+			default:
+				return {
+					overlay: {
+						...baseOverlay,
+						alignItems: 'center',
+					},
+					content: {
+						...baseContent,
+						marginTop: devicePreview?.expandableSize === 'large' ? largeModalMarginTop : '50px',
+					},
+				};
+		}
+	};
+
+	const modalStyle = getPositionStyles();
 
 	const showLargeTab = isLargeAvailable
 		? [
 			{
 				type: 'button',
-				label: <span>{__('Full screen', 'zenboards')}</span>,
-				icon: (
-					<span className="zb-icon zb-icon--large-screen" />
-				),
+				label: <span>{__('Full screen', 'zencommunity')}</span>,
+				icon: <MdFullscreen />,
 				onClick: () => toggleIcon(0),
 			},
 		]
 		: [];
+
 	const showSmallTab = isSmallAvailable
 		? [
 			{
 				type: 'button',
-				label: <span>{__('Small screen', 'zenboards')}</span>,
-				icon: (
-					<span className="zb-icon zb-icon--small-screen" />
-				),
+				label: <span>{__('Small screen', 'zencommunity')}</span>,
+				icon: <MdPhoneAndroid />,
 				onClick: () => toggleIcon(2),
 			},
 		]
 		: [];
 
+	const iconOptions = [<MdFullscreen />, <MdLaptopMac />, <MdPhoneAndroid />, <MdViewColumn />];
 	const modalClass = suffixClassNames(suffix, devicePreview?.expandableSize);
 	const contentClass = contentClassNames(devicePreview?.expandableSize);
 
+	// Handle escape key
 	useEffect(() => {
-		if (window.innerWidth <= 768) {
-			setDevicePreview((prevState) => ({
-				...prevState,
-				activeIconIndex: 0,
-				expandableSize: 'large',
-			}));
-		} else {
-			setDevicePreview({
-				activeIconIndex: 3,
-				expandableSize: size,
-			});
+		const handleEscapeKey = (event) => {
+			if (event.key === 'Escape' && isOpen && onRequestClose) {
+				onRequestClose();
+			}
+		};
+
+		if (isOpen) {
+			document.addEventListener('keydown', handleEscapeKey);
+			return () => document.removeEventListener('keydown', handleEscapeKey);
 		}
-	}, [window.innerWidth]);
+	}, [isOpen, onRequestClose]);
+
+	// Handle body overflow
+	useEffect(() => {
+		if (isOpen) {
+			document.body.classList.add('ReactModal__Body--open');
+			return () => document.body.classList.remove('ReactModal__Body--open');
+		}
+	}, [isOpen]);
+
+	// Handle after open callback
+	useEffect(() => {
+		if (isOpen && onAfterOpen) {
+			onAfterOpen();
+		}
+	}, [isOpen, onAfterOpen]);
+
+	// Handle window resize
+	useEffect(() => {
+		const handleResize = () => {
+			if (window.innerWidth <= 768) {
+				setDevicePreview((prevState) => ({
+					...prevState,
+					activeIconIndex: 0,
+					expandableSize: 'large',
+				}));
+			} else {
+				setDevicePreview({
+					activeIconIndex: 3,
+					expandableSize: size,
+				});
+			}
+		};
+
+		handleResize(); // Initial check
+		window.addEventListener('resize', handleResize);
+		return () => window.removeEventListener('resize', handleResize);
+	}, [size]);
+
+	// Handle focus trap
+	useEffect(() => {
+		if (isOpen && modalRef.current) {
+			const focusableElements = modalRef.current.querySelectorAll(
+				'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+			);
+			
+			if (focusableElements.length > 0) {
+				const firstElement = focusableElements[0];
+				const lastElement = focusableElements[focusableElements.length - 1];
+
+				const handleTabKey = (e) => {
+					if (e.key === 'Tab') {
+						if (e.shiftKey) {
+							if (document.activeElement === firstElement) {
+								lastElement.focus();
+								e.preventDefault();
+							}
+						} else {
+							if (document.activeElement === lastElement) {
+								firstElement.focus();
+								e.preventDefault();
+							}
+						}
+					}
+				};
+
+				modalRef.current.addEventListener('keydown', handleTabKey);
+				firstElement.focus();
+
+				return () => {
+					if (modalRef.current) {
+						modalRef.current.removeEventListener('keydown', handleTabKey);
+					}
+				};
+			}
+		}
+	}, [isOpen]);
+
+	if (!isOpen) return null;
 
 	return (
-		<React.Fragment>
-			<Modal
-				isOpen={isOpen}
-				onAfterOpen={onAfterOpen}
-				onRequestClose={onRequestClose}
-				contentLabel={title}
-				style={modalStyle}
-				shouldCloseOnOverlayClick={false}
-				ariaHideApp={true}
+		<div
+			ref={overlayRef}
+			className={`zb-modal-overlay zb-modal-overlay--${position}`}
+			style={modalStyle.overlay}
+			role="dialog"
+			aria-modal="true"
+			aria-label={title}
+		>
+			<div
+				ref={modalRef}
+				className={modalClass}
+				style={modalStyle.content}
+				role="document"
 			>
-				<div className={modalClass}>
-					{isEnabledHeader && (
-						<div className="zb-react-modal__head">
-							{title && (
-								<>
-									<h3 className="zb-react-modal__head-title">
-										{title}
-									</h3>
-									{subtitle && (
-										<p>
-											<span className="zb-icon zb-icon--angle-right"></span>
-											{subtitle}
-										</p>
-									)}
-								</>
-							)}
-							<div className="zb-react-modal-buttons">
-								{/* {isEnabledResizer && (
-									<OptionMenu
-										icon={
-											iconOptions[
-												devicePreview?.activeIconIndex
-											]
-										}
-										options={[
-											...showLargeTab,
-											{
-												type: 'button',
-												label: (
-													<span>
-														{__(
-															'Medium screen',
-															'zenboards'
-														)}
-													</span>
-												),
-												icon: (
-													<span className="zb-icon zb-icon--medium-screen" />
-												),
-												onClick: () => toggleIcon(1),
-											},
-											...showSmallTab,
-										]}
-									/>
-								)} */}
-								{externalComponent}
-								<Button
-									type="button"
-									onClick={() => onRequestClose()}
-									variant="ghost"
-								>
-									<RxCross2 />
-
-								</Button>
-							</div>
-						</div>
-					)}
-					<div className={contentClass}>
-						{!isEnabledHeader && (
-							<Button
-								type="button"
-								onClick={() => onRequestClose()}
-								icon={
-									<span className="zb-icon zb-icon--close"></span>
-								}
-								className="zb-btn-close-modal"
-							/>
+				{isEnabledHeader && (
+					<div className="zb-modal__head">
+						{title && (
+							<>
+								{title && <ZBLabel label={title} />}
+								{subtitle && (
+									<p>
+										<MdViewColumn />
+										{subtitle}
+									</p>
+								)}
+							</>
 						)}
-						{children}
+						<div className="zb-modal-buttons">
+							{/* {isEnabledResize && (
+								<ZenComMenu
+									icon={iconOptions[devicePreview?.activeIconIndex]}
+									options={[
+										...showLargeTab,
+										{
+											type: 'button',
+											label: <span>{__('Medium screen', 'zencommunity')}</span>,
+											icon: <MdLaptopMac />,
+											onClick: () => toggleIcon(1),
+										},
+										...showSmallTab,
+									]}
+								/>
+							)} */}
+							{externalComponent}
+
+							<CloseButton onClick={onRequestClose} size="xs" />
+						</div>
 					</div>
+				)}
+				<div className={contentClass}>
+					{!isEnabledHeader && (<CloseButton onClick={onRequestClose} />)}
+					{children}
 				</div>
-			</Modal>
-		</React.Fragment>
+			</div>
+		</div>
 	);
-}
+};
+
+export default ReactModal;

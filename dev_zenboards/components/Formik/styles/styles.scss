@@ -1,0 +1,27 @@
+.zen-boards-cb-wrap {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+}
+
+// Presets 
+.zen-boards-cb {
+    height: 16px;
+    &--reverse { // toggle btn on left side
+        flex-direction: row-reverse;
+    }
+    &--center {
+        align-items: center;
+    }
+    &--mt6 {
+        margin-top: 24px;
+    }
+    &--mb6 {
+        margin-bottom: 24px;
+    }
+    &--mtb6 {
+        margin: 24px 0;
+    }
+}

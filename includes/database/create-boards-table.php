@@ -12,12 +12,15 @@ class CreateBoardsTable {
 		$table_name = $prefix . Helper::BOARDS_TABLE_NAME;
 		$sql        = "CREATE TABLE IF NOT EXISTS $table_name (
             id INT AUTO_INCREMENT PRIMARY KEY,
+            project_id BIGINT UNSIGNED NOT NULL,
+            folder_id BIGINT UNSIGNED DEFAULT NULL,
             board_type VARCHAR(20),
             board_status VARCHAR(20) DEFAULT 'active',
             title VARCHAR(255),
             slug VARCHAR(200),
             owner_id BIGINT UNSIGNED,
-            created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+            created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+            updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
         ) $charset_collate;";
 		dbDelta( $sql );
 	}

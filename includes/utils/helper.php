@@ -23,6 +23,8 @@ class Helper
     const BOARDS_NOTIFIED_USER_TABLE = ZENBOARDS_PLUGIN_SLUG . '_notified_users';
     const USER_BOARD_IDS_META_KEY = 'zenboards_user_board_ids';
     const BOARD_TASK_POST_TYPE = 'zenboards_task';
+    const PROJECTS_TABLE_NAME         = ZENBOARDS_PLUGIN_SLUG . '_projects';
+    const FOLDERS_TABLE_NAME          = ZENBOARDS_PLUGIN_SLUG . '_folders';
 
     public static function is_valid_site_url(string $url): bool
     {

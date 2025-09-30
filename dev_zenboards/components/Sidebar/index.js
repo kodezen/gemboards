@@ -16,12 +16,16 @@ import { LuStretchHorizontal } from "react-icons/lu";
 import { FiPieChart } from "react-icons/fi";
 import { GoPlus } from "react-icons/go";
 import { DiScrum } from "react-icons/di";
+import CreateProject from "@ZContainers/frontend/Pages/Projects";
+import CreateBoard from "@ZContainers/frontend/Pages/Board";
+import OptionMenu from "@ZContainers/frontend/Pages/OptionMenu";
 
 const mainItems = [
   { title: "Dashboard", icon: RxDashboard, url: "/", },
   { title: "Boards", icon: LuStretchHorizontal, url: "/boards", },
   // { title: "Report", icon: FiPieChart, url: "/reports" },
   // { title: "Settings", icon: IoSettingsOutline, url: "/settings" },
+  { title: "Settings", icon: IoSettingsOutline, url: "/settings" },
 ]
 
 const ZbSidebar = ({ toggleOpen }) => {
@@ -64,7 +68,8 @@ const ZbSidebar = ({ toggleOpen }) => {
         <>
           <Box py={3}>
             <Text fontSize="12px" my={'6px'} fontWeight="medium" color="gray.500" ml='25px' letterSpacing="wider">
-              MAIN
+              {__(' MAIN' ,'zenboards')}
+             
             </Text>
             <Box as="ul" align="stretch" spacing={1} px={3} mb={4}>
               {mainItems.map((item) => {
@@ -107,7 +112,7 @@ const ZbSidebar = ({ toggleOpen }) => {
           <Box >
             <Flex justify="space-between" align="center" mt={4}>
               <Text fontSize="xs" fontWeight="medium" color="gray.500" ml='25px' letterSpacing="wider">
-                BOARD
+                  {__('BOARD' ,'zenboards')}
               </Text>
               <IconButton
                 aria-label="Add board"
@@ -121,6 +126,12 @@ const ZbSidebar = ({ toggleOpen }) => {
                 }}/>   
               </IconButton>
             </Flex>
+            <CreateProject/>
+            <CreateBoard/>
+            <OptionMenu/>
+            
+         
+            
             <Box as="ul" align="stretch" spacing={1} px={3}>
               {/* {boardItems.map((item) => (
                 <>

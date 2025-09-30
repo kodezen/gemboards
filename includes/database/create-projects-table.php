@@ -1,0 +1,27 @@
+<?php
+namespace ZenBoards\Database;
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+use ZenBoards\Utils\Helper;
+
+class CreateProjectsTable {
+	public static function up( $prefix, $charset_collate ) {
+		$table_name = $prefix . Helper::PROJECTS_TABLE_NAME;
+		$sql        = "CREATE TABLE IF NOT EXISTS $table_name (
+            id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+            owner_id BIGINT UNSIGNED,
+            title VARCHAR(255) NOT NULL,
+            slug VARCHAR(200),
+            project_status VARCHAR(20) DEFAULT 'active',
+            description TEXT,
+            icon VARCHAR(100) DEFAULT NULL,
+            color VARCHAR(7) DEFAULT NULL,
+            created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+            updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+        ) $charset_collate;";
+		dbDelta( $sql );
+	}
+}

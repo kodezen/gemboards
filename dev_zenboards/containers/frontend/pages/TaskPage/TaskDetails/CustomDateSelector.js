@@ -42,15 +42,15 @@ const CustomDateDropdown = ({ setIsOpen, columnIndex, cardIndex, cardData }) => 
             flexDirection="column"
             gap="8px"
             width="268px"
-            borderRadius="8px"
+            borderRadius="4px"
             padding="12px"
             borderWidth="1px"
             position="absolute"
-            top="236px"
-            left="46px"
+            top="270px"
+            left="164px"
             zIndex="9999"
             bg="#FFF"
-            boxShadow="0px 0px 1px 0px rgba(20, 26, 36, 0.30), 0px 2px 4px 0px rgba(20, 26, 36, 0.10)"
+            boxShadow="0 0 1px 0 rgba(20, 26, 36, 0.30), 0 4px 8px 0 rgba(20, 26, 36, 0.10)"
         >
             {/* Header */}
             <Flex justifyContent="space-between" alignItems="center">
