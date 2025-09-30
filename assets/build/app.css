@@ -1,3 +1,192 @@
+/*!***************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/components/CustomSwitch/switchfield.scss ***!
+  \***************************************************************************************************************************************************************************************************************************************************************************************************************/
+.zen-zenboards-ccb-switch {
+  position: relative;
+  display: inline-block;
+  width: 36px;
+  height: 16px;
+}
+.zen-zenboards-ccb-switch input[type=checkbox] {
+  width: 0;
+  height: 0;
+  opacity: 0;
+}
+.zen-zenboards-ccb-switch .zen-zenboards-ccb-slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #CBD1D7;
+  transition: 0.4s;
+  border-radius: 12.5px;
+  height: 16px;
+  width: 32px;
+}
+.zen-zenboards-ccb-switch .zen-zenboards-ccb-slider:before {
+  content: "";
+  position: absolute;
+  height: 18px;
+  width: 18px;
+  background: #fff;
+  left: 0px;
+  bottom: -1px;
+  border-radius: 50%;
+  transition: 0.2s;
+  border: 1px solid #CBD1D7;
+  box-shadow: 0px 2px 4px rgba(20, 26, 36, 0.1), 0px 0px 1px rgba(20, 26, 36, 0.3);
+}
+
+.zen-zenboards-ccb-switch input:checked + .zen-zenboards-ccb-slider {
+  background: var(--zenboards-primary-color);
+}
+
+.zen-zenboards-ccb-switch input:checked + .zen-zenboards-ccb-slider:before {
+  transform: translateX(16px);
+}
+/*!***************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/components/Modal/styles.scss ***!
+  \***************************************************************************************************************************************************************************************************************************************************************************************************/
+body.ReactModal__Body--open {
+  overflow: hidden;
+}
+
+.zb-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(35, 40, 45, 0.62);
+  overflow-y: scroll;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+.zb-modal-overlay--top {
+  align-items: flex-start;
+  padding-top: 20px;
+}
+.zb-modal-overlay--bottom {
+  align-items: flex-end;
+  padding-bottom: 20px;
+}
+.zb-modal-overlay--center {
+  align-items: center;
+}
+
+.zb-modal {
+  position: relative;
+  background: #fff;
+  border-radius: 6px;
+  transition: all ease 0.8s;
+  margin: 0 auto;
+  height: -moz-fit-content;
+  height: fit-content;
+}
+.zb-modal * {
+  font-family: var(--academy-primary-font);
+}
+.zb-modal--small {
+  width: 600px;
+}
+.zb-modal--medium {
+  width: 1020px;
+}
+.zb-modal--large {
+  width: calc(100vw - 17px);
+  min-height: 100vh;
+}
+.zb-modal__head {
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  flex-direction: row;
+  align-items: center;
+  margin: 0 24px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--zenboards-border-color);
+}
+.zb-modal__head p {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: auto;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+.zb-modal__head p .academy-icon--angle-right {
+  position: relative;
+  right: 0;
+  rotate: none;
+}
+.zb-modal__head p .academy-icon--angle-right::before {
+  font-size: 12px;
+  color: #0F0E16;
+}
+.zb-modal__head .zb-modal-buttons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.zb-modal__head .zb-modal-buttons button {
+  padding: 8px;
+  background: #fff;
+  color: #111;
+  border: 1px solid #DEDEDE !important;
+  border-radius: 4px;
+  display: flex;
+  transition: all 0.3s ease;
+  justify-content: center;
+  align-items: center;
+  font-size: 16px;
+  cursor: pointer;
+}
+.zb-modal__head .zb-modal-buttons button:hover {
+  border-color: var(--zenboards-primary-color) !important;
+}
+.zb-modal__head .zb-modal-buttons button:hover .academy-icon--close {
+  transition: all 0.3s ease;
+}
+.zb-modal__head .zb-modal-buttons button:hover .academy-icon--close::before {
+  color: var(--zenboards-primary-color);
+}
+.zb-modal__content {
+  background: #fff;
+  padding: 24px;
+}
+.zb-modal__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin: 0 24px;
+  padding: 20px 0;
+  border-top: 1px solid var(--zenboards-border-color);
+  background: #fff;
+}
+
+.zb-modal__content {
+  -ms-overflow-style: none; /* for Internet Explorer, Edge */
+  scrollbar-width: none; /* for Firefox */
+  overflow-y: scroll;
+}
+.zb-modal__content::-webkit-scrollbar {
+  display: none; /* for Chrome, Safari, and Opera */
+}
+
+@media all and (max-width: 480px) {
+  .zb-modal--small, .zb-modal--medium, .zb-modal--large {
+    width: calc(100vw - 12px);
+    padding-top: 18px;
+  }
+  .zb-modal--small .zb-modal__head .zb-modal-buttons .academy-dropdown-menu, .zb-modal--medium .zb-modal__head .zb-modal-buttons .academy-dropdown-menu, .zb-modal--large .zb-modal__head .zb-modal-buttons .academy-dropdown-menu {
+    display: none;
+  }
+}
 /*!****************************************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/components/Drawer/styles.scss ***!
   \****************************************************************************************************************************************************************************************************************************************************************************************************/
@@ -794,147 +983,6 @@ h2.react-datepicker__current-month {
 }
 .zenboards-tab-trigger--active::before {
   background: var(--zenboards-primary-color);
-}
-/*!***************************************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/components/Modal/styles.scss ***!
-  \***************************************************************************************************************************************************************************************************************************************************************************************************/
-body.ReactModal__Body--open {
-  overflow: hidden;
-}
-
-.zb-modal-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(35, 40, 45, 0.62);
-  overflow-y: scroll;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 9999;
-}
-.zb-modal-overlay--top {
-  align-items: flex-start;
-  padding-top: 20px;
-}
-.zb-modal-overlay--bottom {
-  align-items: flex-end;
-  padding-bottom: 20px;
-}
-.zb-modal-overlay--center {
-  align-items: center;
-}
-
-.zb-modal {
-  position: relative;
-  background: #fff;
-  border-radius: 6px;
-  transition: all ease 0.8s;
-  margin: 0 auto;
-  height: -moz-fit-content;
-  height: fit-content;
-}
-.zb-modal * {
-  font-family: var(--academy-primary-font);
-}
-.zb-modal--small {
-  width: 600px;
-}
-.zb-modal--medium {
-  width: 1020px;
-}
-.zb-modal--large {
-  width: calc(100vw - 17px);
-  min-height: 100vh;
-}
-.zb-modal__head {
-  display: flex;
-  gap: 10px;
-  justify-content: space-between;
-  flex-direction: row;
-  align-items: center;
-  margin: 0 24px;
-  padding: 20px 0;
-  border-bottom: 1px solid var(--zenboards-border-color);
-}
-.zb-modal__head p {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-right: auto;
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 20px;
-}
-.zb-modal__head p .academy-icon--angle-right {
-  position: relative;
-  right: 0;
-  rotate: none;
-}
-.zb-modal__head p .academy-icon--angle-right::before {
-  font-size: 12px;
-  color: #0F0E16;
-}
-.zb-modal__head .zb-modal-buttons {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.zb-modal__head .zb-modal-buttons button {
-  padding: 8px;
-  background: #fff;
-  color: #111;
-  border: 1px solid #DEDEDE !important;
-  border-radius: 4px;
-  display: flex;
-  transition: all 0.3s ease;
-  justify-content: center;
-  align-items: center;
-  font-size: 16px;
-  cursor: pointer;
-}
-.zb-modal__head .zb-modal-buttons button:hover {
-  border-color: var(--zenboards-primary-color) !important;
-}
-.zb-modal__head .zb-modal-buttons button:hover .academy-icon--close {
-  transition: all 0.3s ease;
-}
-.zb-modal__head .zb-modal-buttons button:hover .academy-icon--close::before {
-  color: var(--zenboards-primary-color);
-}
-.zb-modal__content {
-  background: #fff;
-  padding: 24px;
-}
-.zb-modal__footer {
-  display: flex;
-  justify-content: flex-end;
-  gap: 12px;
-  margin: 0 24px;
-  padding: 20px 0;
-  border-top: 1px solid var(--zenboards-border-color);
-  background: #fff;
-}
-
-.zb-modal__content {
-  -ms-overflow-style: none; /* for Internet Explorer, Edge */
-  scrollbar-width: none; /* for Firefox */
-  overflow-y: scroll;
-}
-.zb-modal__content::-webkit-scrollbar {
-  display: none; /* for Chrome, Safari, and Opera */
-}
-
-@media all and (max-width: 480px) {
-  .zb-modal--small, .zb-modal--medium, .zb-modal--large {
-    width: calc(100vw - 12px);
-    padding-top: 18px;
-  }
-  .zb-modal--small .zb-modal__head .zb-modal-buttons .academy-dropdown-menu, .zb-modal--medium .zb-modal__head .zb-modal-buttons .academy-dropdown-menu, .zb-modal--large .zb-modal__head .zb-modal-buttons .academy-dropdown-menu {
-    display: none;
-  }
 }
 /*!*********************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/containers/frontend/pages/TaskPage/TaskDetails/styles.scss ***!
