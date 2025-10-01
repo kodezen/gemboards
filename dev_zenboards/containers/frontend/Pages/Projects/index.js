@@ -39,60 +39,58 @@ const CreateProject = () => {
 		dispatch(getAllBoards());
 	}, []);
 
-	const onSubmitHandler = (values, action) => {
-		if (!values?.id) {
-			dispatch(createProject(values))
-				.then(({ payload: projectPayload }) => {
-					const initialFolderData = {
-						id: 0,
-						project_id: projectPayload.id,
-						parent_id: projectPayload.id,
-						folder_title: 'Folder 1',
-						folder_slug: 'folder-1',
-						is_private: false
-					};
-					return dispatch(createFolder(initialFolderData))
-						.then(({ payload: folderPayload }) => ({ projectPayload, folderPayload }));
-				})
-				.then(({ projectPayload, folderPayload }) => {
-					const initialBoardData = {
-						id: 0,
-						board_title: 'List',
-						board_slug: 'list',
-						board_type: 'kanaban',
-						description: '',
-						owner_id: current_user_id,
-						project_id: projectPayload.id,
-						folder_id: folderPayload.id,
-						board_assignee: [],
-						member_count: 0,
-					};
-					return dispatch(createBoard(initialBoardData));
-				})
-				.then(async ({ payload: boardPayload }) => {
-					const columns = initialColumnData();
-					return await Promise.all(
-						columns.map(col =>
-							dispatch(createColumn({ ...col, board_id: boardPayload.board_id }))
-						)
-					).then(() => boardPayload);
-				})
-				.then((response) => {
-					return dispatch(addMemberToBoard({ board_id: response.board_id, user_id: +current_user_id }));
-				})
-				.finally(() => {
-					action.setSubmitting(false);
-					onRequestClose();
-				});
-			return;
-		}
+	const onSubmitHandler = async (values, action) => {
+		try {
+			if (!values?.id) {
+				// 1. Create project
+				const { payload: projectPayload } = await dispatch(createProject(values));
 
-		// update project if id exists
-		dispatch(createProject(values))
-			.finally(() => {
-				action.setSubmitting(false);
-				onRequestClose();
-			});
+				// 2. Create initial folder
+				const initialFolderData = {
+					id: 0,
+					project_id: projectPayload.id,
+					parent_id: projectPayload.id,
+					folder_title: 'Folder 1',
+					folder_slug: 'folder-1',
+					is_private: false
+				};
+				const { payload: folderPayload } = await dispatch(createFolder(initialFolderData));
+
+				// 3. Create initial board
+				const initialBoardData = {
+					id: 0,
+					board_title: 'List',
+					board_slug: 'list',
+					board_type: 'kanaban',
+					description: '',
+					owner_id: current_user_id,
+					project_id: projectPayload.id,
+					folder_id: folderPayload.id,
+					board_assignee: [],
+					member_count: 0,
+				};
+				const { payload: boardPayload } = await dispatch(createBoard(initialBoardData));
+
+				// 4. Create default columns
+				const columns = initialColumnData();
+				await Promise.all(
+					columns.map(col =>
+						dispatch(createColumn({ ...col, board_id: boardPayload.board_id }))
+					)
+				);
+
+				// 5. Add current user to board
+				await dispatch(addMemberToBoard({ board_id: boardPayload.board_id, user_id: +current_user_id }));
+			} else {
+				// Just update project if id exists
+				await dispatch(createProject(values));
+			}
+		} catch (error) {
+			console.error("Error in onSubmitHandler:", error);
+		} finally {
+			action.setSubmitting(false);
+			onRequestClose();
+		}
 	};
 
 	return (

@@ -6133,11 +6133,15 @@ const CreateProject = () => {
     dispatch((0,_ZRedux_slices_folderSlice_folderSlice__WEBPACK_IMPORTED_MODULE_11__.getFolders)());
     dispatch((0,_ZRedux_slices_BoardSlice_BoardSlice__WEBPACK_IMPORTED_MODULE_7__.getAllBoards)());
   }, []);
-  const onSubmitHandler = (values, action) => {
-    if (!values?.id) {
-      dispatch((0,_ZRedux_slices_projectSlice_projectSlice__WEBPACK_IMPORTED_MODULE_5__.createProject)(values)).then(({
-        payload: projectPayload
-      }) => {
+  const onSubmitHandler = async (values, action) => {
+    try {
+      if (!values?.id) {
+        // 1. Create project
+        const {
+          payload: projectPayload
+        } = await dispatch((0,_ZRedux_slices_projectSlice_projectSlice__WEBPACK_IMPORTED_MODULE_5__.createProject)(values));
+
+        // 2. Create initial folder
         const initialFolderData = {
           id: 0,
           project_id: projectPayload.id,
@@ -6146,16 +6150,11 @@ const CreateProject = () => {
           folder_slug: 'folder-1',
           is_private: false
         };
-        return dispatch((0,_ZRedux_slices_folderSlice_folderSlice__WEBPACK_IMPORTED_MODULE_11__.createFolder)(initialFolderData)).then(({
+        const {
           payload: folderPayload
-        }) => ({
-          projectPayload,
-          folderPayload
-        }));
-      }).then(({
-        projectPayload,
-        folderPayload
-      }) => {
+        } = await dispatch((0,_ZRedux_slices_folderSlice_folderSlice__WEBPACK_IMPORTED_MODULE_11__.createFolder)(initialFolderData));
+
+        // 3. Create initial board
         const initialBoardData = {
           id: 0,
           board_title: 'List',
@@ -6168,32 +6167,32 @@ const CreateProject = () => {
           board_assignee: [],
           member_count: 0
         };
-        return dispatch((0,_ZRedux_slices_BoardSlice_BoardSlice__WEBPACK_IMPORTED_MODULE_7__.createBoard)(initialBoardData));
-      }).then(async ({
-        payload: boardPayload
-      }) => {
+        const {
+          payload: boardPayload
+        } = await dispatch((0,_ZRedux_slices_BoardSlice_BoardSlice__WEBPACK_IMPORTED_MODULE_7__.createBoard)(initialBoardData));
+
+        // 4. Create default columns
         const columns = (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_8__.initialColumnData)();
-        return await Promise.all(columns.map(col => dispatch((0,_ZRedux_slices_BoardSlice_columns_columns__WEBPACK_IMPORTED_MODULE_9__.createColumn)({
+        await Promise.all(columns.map(col => dispatch((0,_ZRedux_slices_BoardSlice_columns_columns__WEBPACK_IMPORTED_MODULE_9__.createColumn)({
           ...col,
           board_id: boardPayload.board_id
-        })))).then(() => boardPayload);
-      }).then(response => {
-        return dispatch((0,_ZRedux_slices_BoardSlice_boardMember_boardMember__WEBPACK_IMPORTED_MODULE_10__.addMemberToBoard)({
-          board_id: response.board_id,
+        }))));
+
+        // 5. Add current user to board
+        await dispatch((0,_ZRedux_slices_BoardSlice_boardMember_boardMember__WEBPACK_IMPORTED_MODULE_10__.addMemberToBoard)({
+          board_id: boardPayload.board_id,
           user_id: +_ZUtils_helper__WEBPACK_IMPORTED_MODULE_8__.current_user_id
         }));
-      }).finally(() => {
-        action.setSubmitting(false);
-        onRequestClose();
-      });
-      return;
-    }
-
-    // update project if id exists
-    dispatch((0,_ZRedux_slices_projectSlice_projectSlice__WEBPACK_IMPORTED_MODULE_5__.createProject)(values)).finally(() => {
+      } else {
+        // Just update project if id exists
+        await dispatch((0,_ZRedux_slices_projectSlice_projectSlice__WEBPACK_IMPORTED_MODULE_5__.createProject)(values));
+      }
+    } catch (error) {
+      console.error("Error in onSubmitHandler:", error);
+    } finally {
       action.setSubmitting(false);
       onRequestClose();
-    });
+    }
   };
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_15__.Box, {
     children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_ProjectMenus__WEBPACK_IMPORTED_MODULE_12__["default"], {
