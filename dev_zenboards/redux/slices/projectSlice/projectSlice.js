@@ -14,6 +14,12 @@ export const getProjects = createAsyncThunk('zenBoards/getProjects', async (_, t
         .catch((error) => handleSliceError(thunkAPI, error));
 });
 
+export const deleteProject = createAsyncThunk('zenBoards/deleteProject', async (id, thunkAPI) => {
+    return await makeRequest('delete_project', { id })
+        .then((res) => id)
+        .catch((error) => handleSliceError(thunkAPI, error));
+});
+
 const tasksSlice = createSlice({
     name: 'projects',
     initialState: {
@@ -41,6 +47,9 @@ const tasksSlice = createSlice({
             })
             .addCase(getProjects.fulfilled, (state, action) => {
                 state.data = action.payload;
+            })
+            .addCase(deleteProject.fulfilled, (state, action) => {
+                state.data = state.data.filter(item => Number(item.id) !== Number(action.payload));
             })
     }
 });

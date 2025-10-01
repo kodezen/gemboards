@@ -5901,8 +5901,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/dist/react-redux.mjs");
 /* harmony import */ var _helper__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./helper */ "./dev_zenboards/containers/frontend/Pages/Projects/helper.js");
 /* harmony import */ var _ZRedux_slices_projectSlice_projectSlice__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @ZRedux/slices/projectSlice/projectSlice */ "./dev_zenboards/redux/slices/projectSlice/projectSlice.js");
-/* harmony import */ var react_icons_go__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! react-icons/go */ "./node_modules/react-icons/go/index.mjs");
 /* harmony import */ var _ZComponents_Chakra_ZBMenu__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @ZComponents/Chakra/ZBMenu */ "./dev_zenboards/components/Chakra/ZBMenu/index.js");
+/* harmony import */ var react_icons_go__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! react-icons/go */ "./node_modules/react-icons/go/index.mjs");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__);
 
@@ -5914,9 +5914,8 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
+
 // icons
-
-
 
 
 const CreateProject = () => {
@@ -5937,7 +5936,9 @@ const CreateProject = () => {
       onRequestClose();
     });
   };
-  const handleDelete = id => {};
+  const handleDelete = id => {
+    dispatch((0,_ZRedux_slices_projectSlice_projectSlice__WEBPACK_IMPORTED_MODULE_5__.deleteProject)(id));
+  };
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Box, {
     children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Flex, {
       direction: "column",
@@ -6009,7 +6010,7 @@ const CreateProject = () => {
                   color: 'fg.error'
                 }
               },
-              onClick: () => handleDelete(id)
+              onClick: () => handleDelete(project.id)
             }]
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.IconButton, {
             "aria-label": "Add project",
@@ -16345,6 +16346,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   createProject: () => (/* binding */ createProject),
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__),
+/* harmony export */   deleteProject: () => (/* binding */ deleteProject),
 /* harmony export */   getProjects: () => (/* binding */ getProjects)
 /* harmony export */ });
 /* harmony import */ var _reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @reduxjs/toolkit */ "./node_modules/@reduxjs/toolkit/dist/redux-toolkit.modern.mjs");
@@ -16359,6 +16361,11 @@ const createProject = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_2__.createAsy
 });
 const getProjects = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_2__.createAsyncThunk)('zenBoards/getProjects', async (_, thunkAPI) => {
   return await (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.makeRequest)('get_projects').then(res => res).catch(error => (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.handleSliceError)(thunkAPI, error));
+});
+const deleteProject = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_2__.createAsyncThunk)('zenBoards/deleteProject', async (id, thunkAPI) => {
+  return await (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.makeRequest)('delete_project', {
+    id
+  }).then(res => id).catch(error => (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.handleSliceError)(thunkAPI, error));
 });
 const tasksSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_2__.createSlice)({
   name: 'projects',
@@ -16381,6 +16388,8 @@ const tasksSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_2__.createSlice)
       });
     }).addCase(getProjects.fulfilled, (state, action) => {
       state.data = action.payload;
+    }).addCase(deleteProject.fulfilled, (state, action) => {
+      state.data = state.data.filter(item => Number(item.id) !== Number(action.payload));
     });
   }
 });

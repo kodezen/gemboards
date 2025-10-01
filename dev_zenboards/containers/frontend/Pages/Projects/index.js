@@ -1,16 +1,15 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { Box, Flex, IconButton, Text } from '@chakra-ui/react';
 import FormInner from './FormInner/FormInner';
 import ReactFormikModal from '@ZComponents/Modal/ReactFormikModal';
 import { useDispatch, useSelector } from 'react-redux';
 import { getInitialValues } from './helper';
-import { createProject, getProjects } from '@ZRedux/slices/projectSlice/projectSlice';
+import { createProject, deleteProject, getProjects } from '@ZRedux/slices/projectSlice/projectSlice';
+import ZBMenu from '@ZComponents/Chakra/ZBMenu';
 
 // icons
 import { GoPlus } from 'react-icons/go';
-import { useEffect } from 'react';
-import ZBMenu from '@ZComponents/Chakra/ZBMenu';
 
 const CreateProject = () => {
 	const projects = useSelector(state => state.projects);
@@ -37,7 +36,7 @@ const CreateProject = () => {
 	};
 
 	const handleDelete = (id) => {
-
+		dispatch(deleteProject(id));
 	};
 
 	return (
@@ -106,7 +105,7 @@ const CreateProject = () => {
 												color: 'fg.error',
 											},
 										},
-										onClick: () => handleDelete(id)
+										onClick: () => handleDelete(project.id)
 									},
 								]}
 
