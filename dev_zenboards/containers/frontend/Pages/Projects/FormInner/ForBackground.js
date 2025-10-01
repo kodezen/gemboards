@@ -12,6 +12,7 @@ import {
     IconButton,
 } from '@chakra-ui/react';
 import { __ } from '@wordpress/i18n';
+import { useFormikContext } from 'formik';
 
 const colors = [
     '#22A06B',
@@ -27,6 +28,7 @@ const colors = [
 ];
 
 const ForBackground = () => {
+    const {setFieldValue} = useFormikContext();
     const [bgColor, setBgColor] = useState('#388BFF');
     const [letter, setLetter] = useState('M');
 
@@ -74,15 +76,15 @@ const ForBackground = () => {
                                         bg={bgColor === color ? color : 'transparent'}
                                     >
                                         <Circle
-                                            key={index}
                                             size="20px"
                                             bg={color || '#6B38EC'}
                                             cursor="pointer"
                                             display={'absolute'}
                                             border="2px solid #FFFF"
-                                            onClick={() =>
-                                                setBgColor(color)
-                                            }
+                                            onClick={() =>{
+                                                setBgColor(color);
+                                                setFieldValue('color', color);
+                                            }}
                                         />
                                     </Box>
                                 ))}
@@ -119,7 +121,10 @@ const ForBackground = () => {
                                         textAlign="center"
                                         fontSize="14px"
                                         padding={'6px'}
-                                        onClick={() => setLetter(letterItem)}
+                                        onClick={() => {
+                                            setLetter(letterItem);
+                                            setFieldValue('icon', letterItem);
+                                        }}
                                         bg={letter === letterItem ? bgColor : "transparent"}
                                         _hover={{
                                             bg: "gray.100",

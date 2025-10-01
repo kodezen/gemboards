@@ -19,8 +19,8 @@ class Project extends AbstractAjaxHandler
                 'capability' => 'manage_options',
                 'fields' => [
                     'id' => 'integer',
-                    'project_title' => 'string',
-                    'project_slug' => 'string',
+                    'title' => 'string',
+                    'slug' => 'string',
                     'description' => 'string',
                     'icon' => 'string',
                     'color' => 'string',
@@ -47,8 +47,8 @@ class Project extends AbstractAjaxHandler
     public function create_project($request)
     {
         $id     = $request['id'] ?? 0;
-        $title  = $request['project_title'] ?? '';
-        $slug   = $request['project_slug'] ?? sanitize_title($title);
+        $title  = $request['title'] ?? '';
+        $slug   = $request['slug'] ?? sanitize_title($title);
         $desc   = $request['description'] ?? '';
         $icon   = $request['icon'] ?? null;
         $color  = $request['color'] ?? null;

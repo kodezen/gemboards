@@ -1,4 +1,5 @@
 import { __ } from "@wordpress/i18n";
+import { showNotification } from "@ZRedux/slices/notificationSlice/notificationSlice";
 import axios, { AxiosError } from "axios";
 import { useLocation } from "react-router-dom";
 
@@ -289,4 +290,67 @@ export function formatTimeAMPM(date) {
   minutes = String(minutes).padStart(2, '0');
 
   return `${hours}:${minutes} ${ampm}`;
-}
+};
+
+
+/**
+ * Handles errors in Redux Toolkit slices by dispatching an error notification
+ * and rejecting the promise with the error message.
+ * 
+ * @param {Object} thunkAPI - The Redux Toolkit ThunkAPI object containing dispatch and rejectWithValue
+ * @param {Error|string} error - The error object or error message to handle
+ * @returns {Object} The rejected promise with the error message as value
+ * 
+ * @example
+ * try {
+ *   // some async operation
+ * } catch (error) {
+ *   return handleSliceError(thunkAPI, error);
+ * }
+ */
+
+export const handleSliceError = (thunkAPI, error) => {
+	if (error.status === 401 || error.status === 403) {
+		thunkAPI.dispatch(
+			showNotification({
+				message: 'Please login to access to See content',
+				isShow: true,
+				type: "info",
+			})
+		);
+	} else {
+		thunkAPI.dispatch(
+			showNotification({
+				message: error?.response.data.message || error?.message,
+				isShow: true,
+				type: "error",
+			})
+		);
+	}
+	return thunkAPI.rejectWithValue(error.message);
+};
+
+/**
+ * Handles successful operations in Redux Toolkit slices by dispatching a success notification.
+ * 
+ * @param {Object} thunkAPI - The Redux Toolkit ThunkAPI object containing dispatch
+ * @param {string} message - The success message to display
+ * @returns {void}
+ * 
+ * @example
+ * try {
+ *   // some async operation
+ *   handleSliceSuccess(thunkAPI, "Operation completed successfully");
+ * } catch (error) {
+ *   // handle error
+ * }
+ */
+export const handleSliceSuccess = (thunkAPI, message) => {
+	thunkAPI.dispatch(
+		showNotification({
+			message: __(message, 'quizpress'),
+			isShow: true,
+			type: "success",
+		})
+	);
+};

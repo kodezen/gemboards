@@ -14,6 +14,7 @@ import { __ } from '@wordpress/i18n';
 import CustomSwitch from '@ZComponents/CustomSwitch';
 import ZenTopBar from '@ZComponents/ZenTopBar';
 import ForBackground from './ForBackground';
+import { generateSlug } from '@ZUtils/helper';
 
 const FormInner = () => {
 	const { setFieldValue } = useFormikContext();
@@ -34,7 +35,7 @@ const FormInner = () => {
 				<Flex gap="12px">
 					<ForBackground />
 					<Field
-						name="name"
+						name="title"
 						as={Input}
 						placeholder={__('Ex. Hello project', 'zenboards')}
 						size="sm"
@@ -43,6 +44,7 @@ const FormInner = () => {
 						border="1px solid #E0E4E8"
 						borderRadius="4px"
 						_placeholder={{ color: "#738496" }}
+						onBlur={(e) => setFieldValue('slug', generateSlug(e.target.value))}
 					/>
 				</Flex>
 			</Flex>
