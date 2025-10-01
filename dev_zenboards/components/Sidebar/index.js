@@ -17,8 +17,6 @@ import { FiPieChart } from "react-icons/fi";
 import { GoPlus } from "react-icons/go";
 import { DiScrum } from "react-icons/di";
 import CreateProject from "@ZContainers/frontend/Pages/Projects";
-import CreateBoard from "@ZContainers/frontend/Pages/Board";
-import OptionMenu from "@ZContainers/frontend/Pages/OptionMenu";
 
 const mainItems = [
   { title: "Dashboard", icon: RxDashboard, url: "/", },

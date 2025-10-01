@@ -21,8 +21,6 @@ const CreateProject = () => {
 	const projects = useSelector(state => state.projects);
 	const folders = useSelector(state => state.folders);
 	const boards = useSelector(state => state.boards);
-	const [openFolders, setOpenFolders] = useState([]);
-	const [openProjects, setOpenProjects] = useState([]);
 	const [openModal, setOpenModal] = useState(false);
 	const [id, setId] = useState(null);
 

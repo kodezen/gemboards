@@ -3,7 +3,7 @@ import { __ } from '@wordpress/i18n';
 import React from 'react';
 import { useState } from 'react';
 import ReactFormikModal from '@ZComponents/Modal/ReactFormikModal';
-import CreateMenu from './FormInner/CreateMenu';
+import CreateMenu from '../ProjectOptions';
 import CreateBoardFormInner from './FormInner/CreateBoardFormInner';
 
 const CreateBoard = () => {
