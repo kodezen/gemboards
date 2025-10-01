@@ -5,11 +5,12 @@ import FormInner from './FormInner/FormInner';
 import ReactFormikModal from '@ZComponents/Modal/ReactFormikModal';
 import { useDispatch, useSelector } from 'react-redux';
 import { getInitialValues } from './helper';
-import { createProject } from '@ZRedux/slices/projectSlice/projectSlice';
+import { createProject, getProjects } from '@ZRedux/slices/projectSlice/projectSlice';
 
 // icons
 import { BsThreeDots } from "react-icons/bs";
 import { GoPlus } from 'react-icons/go';
+import { useEffect } from 'react';
 
 const CreateProject = () => {
 	const projects = useSelector(state => state.projects);
@@ -21,10 +22,13 @@ const CreateProject = () => {
 		setOpenModal(false);
 	};
 
+	useEffect(() => {
+		dispatch(getProjects());
+	}, [])
+
 	const onSubmitHandler = (values, action) => {
 		dispatch(createProject(values))
 			.finally(() => {
-				// console.log( values );
 				action.setSubmitting(false);
 				onRequestClose()
 			});
@@ -57,23 +61,36 @@ const CreateProject = () => {
 					<Flex alignItems={'center'} key={index} justifyContent={'space-between'} ml={2} padding={2}>
 						<Flex gap={2} alignItems={'center'}>
 							<IconButton
-								size="sm"
+								size="xs"
 								variant="plain"
 								background={project.color}
 								borderRadius="4px"
 								fontWeight="500"
 								fontSize="0.875rem"
 								color='var(--zenboards-secondary-color)'
-								padding="2px 6px"
 							>
 								{__(project.icon, 'zenboards')}
 							</IconButton>
-							<Text fontSize="0.875rem" margin={0}>{project.title}</Text>
+							<Text fontSize="0.875rem" margin={0} tWeight="500">{project.title}</Text>
 						</Flex>
 
 						<Flex gap={2} alignItems={'center'}>
-							<BsThreeDots />
-							<GoPlus />
+							<IconButton
+								aria-label="Add project"
+								variant="ghost"
+								size="xs"
+								color="gray.700"
+							>
+								<BsThreeDots />
+							</IconButton>
+							<IconButton
+								aria-label="Add project"
+								variant="ghost"
+								size="xs"
+								color="gray.700"
+							>
+								<GoPlus />
+							</IconButton>
 						</Flex>
 					</Flex>
 				))}

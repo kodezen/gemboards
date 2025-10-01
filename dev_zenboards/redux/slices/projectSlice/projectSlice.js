@@ -6,7 +6,13 @@ export const createProject = createAsyncThunk('zenBoards/createProject', async (
     return await makeRequest('create_project', formData)
         .then((res) => res)
         .catch((error) => handleSliceError(thunkAPI, error));
-})
+});
+
+export const getProjects = createAsyncThunk('zenBoards/getProjects', async (_, thunkAPI) => {
+    return await makeRequest('get_projects')
+        .then((res) => res)
+        .catch((error) => handleSliceError(thunkAPI, error));
+});
 
 const tasksSlice = createSlice({
     name: 'projects',
@@ -18,9 +24,12 @@ const tasksSlice = createSlice({
     },
     extraReducers: (builder) => {
         builder
-            // tasks management
+
             .addCase(createProject.fulfilled, (state, action) => {
                 state.data = [action.payload, ...state.data];
+            })
+            .addCase(getProjects.fulfilled, (state, action) => {
+                state.data = action.payload;
             })
     }
 });
