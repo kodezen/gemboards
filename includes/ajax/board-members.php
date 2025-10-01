@@ -118,7 +118,7 @@ class BoardMembers extends AbstractAjaxHandler
             'email'      => $user->user_email,
             'avatar'     => get_avatar_url($user->ID),
         ];
-
+        do_action( 'zenboard/board/member/assigned', $board_id, $user->ID );
         wp_send_json_success($member);
     }
 
@@ -182,6 +182,7 @@ class BoardMembers extends AbstractAjaxHandler
         $board_ids = array_diff($board_ids, [$board_id]);
         update_user_meta($user_id, Helper::USER_BOARD_IDS_META_KEY, $board_ids);
 
+        do_action( 'zenboard/board/member/removed', $board_id, $user_id );
         wp_send_json_success([
             'message' => 'Member removed successfully.',
             'status' => 200,

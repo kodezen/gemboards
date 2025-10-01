@@ -122,6 +122,10 @@ return [
                                         'type' => 'string',
                                         'description' => __('Full description of the task.', 'zenboards'),
                                     ],
+                                    'description_rendered' => [
+                                        'type' => 'string',
+                                        'description' => __('Full rendered description of the task.', 'zenboards'),
+                                    ],
                                     'comments' => [
                                         'type' => 'array',
                                         'items' => [
@@ -167,7 +171,8 @@ return [
                                             'properties' => [
                                                 'id' => ['type' => 'integer'],
                                                 'name' => ['type' => 'string'],
-                                                'slug' => ['type' => 'string'],
+                                                'bg_color' => ['type' => 'string'],
+                                                'text_color' => ['type' => 'string'],
                                             ]
                                         ]
                                     ],
@@ -211,7 +216,7 @@ return [
                         'id'          => ['type' => 'integer'],
                         'bg_color'    => ['type' => 'string'],
                         'text_color'  => ['type' => 'string'],
-                        'title'       => ['type' => 'string'],
+                        'name'        => ['type' => 'string'],
                     ]
                 ]
             ]

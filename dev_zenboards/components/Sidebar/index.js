@@ -25,6 +25,7 @@ const mainItems = [
   { title: "Boards", icon: LuStretchHorizontal, url: "/boards", },
   // { title: "Report", icon: FiPieChart, url: "/reports" },
   // { title: "Settings", icon: IoSettingsOutline, url: "/settings" },
+  { title: "Settings", icon: IoSettingsOutline, url: "/settings" },
 ]
 
 const ZbSidebar = ({ toggleOpen }) => {
@@ -109,7 +110,7 @@ const ZbSidebar = ({ toggleOpen }) => {
             </Box>
           </Box>
           <Box >
-            <Flex justify="space-between" align="center" mt={4}>
+            {/* <Flex justify="space-between" align="center" mt={4}>
               <Text fontSize="xs" fontWeight="medium" color="gray.500" ml='25px' letterSpacing="wider">
                   {__('BOARD' ,'zenboards')}
               </Text>
@@ -124,10 +125,10 @@ const ZbSidebar = ({ toggleOpen }) => {
                   dispatch(openBoardDrawer(true));
                 }}/>   
               </IconButton>
-            </Flex>
+            </Flex> */}
             <CreateProject/>
-            <CreateBoard/>
-            <OptionMenu/>
+            {/* <CreateBoard/>
+            <OptionMenu/> */}
             
          
             

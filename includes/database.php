@@ -2,6 +2,8 @@
 
 namespace ZenBoards;
 
+use ZenBoards\Utils\Helper;
+
 if (! defined('ABSPATH')) {
     exit;
 }
@@ -14,6 +16,7 @@ class Database
         add_action('init', [$self, 'register_post_type']);
         add_action('init', [$self, 'register_taxonomy']);
         add_action('init', [$self, 'register_taxonomy_meta']);
+        add_action('init', [$self, 'create_initial_labels']);
     }
 
     public static function create_initial_custom_table()
@@ -30,6 +33,10 @@ class Database
         Database\CreateTaskCommentsTable::up($prefix, $charset_collate);
         Database\CreateTaskAttachmentsTable::up($prefix, $charset_collate);
         Database\CreateTaskChecklistTable::up($prefix, $charset_collate);
+        Database\CreateNotificationTable::up($prefix, $charset_collate);
+        Database\CreateNotifiedUsersTable::up($prefix, $charset_collate);
+        Database\CreateFoldersTable::up($prefix, $charset_collate);
+        Database\CreateProjectsTable::up($prefix, $charset_collate);
     }
 
     public function register_post_type()
@@ -72,6 +79,7 @@ class Database
             'label' => 'Priority',
             'public' => true,
             'hierarchical' => false,
+            'rest_namespace' => ZENBOARDS_PLUGIN_SLUG . '/v1',
             'show_in_rest' => true
         ]);
 
@@ -79,6 +87,7 @@ class Database
             'label' => 'Labels',
             'public' => true,
             'hierarchical' => false,
+            'rest_namespace' => ZENBOARDS_PLUGIN_SLUG . '/v1',
             'show_in_rest' => true
         ]);
     }
@@ -102,13 +111,39 @@ class Database
             'sanitize_callback' => 'sanitize_hex_color',
             'show_in_rest' => true,
         ]);
+    }
 
-        register_term_meta($taxonomy, 'board_id', [
-            'type'         => 'integer',
-            'description'  => 'Associated board ID',
-            'single'       => true,
-            'sanitize_callback' => 'absint',
-            'show_in_rest' => true,
-        ]);
+    public function create_initial_labels()
+    {
+        $is_created = get_option('zenboards_initial_labels_created', false);
+
+        if( $is_created ) {
+            return;
+        }
+
+        $taxonomy = ZENBOARDS_PLUGIN_SLUG . '_label';
+
+        $labels = Helper::config('default_labels');
+
+        $count = true;
+
+        foreach ($labels as $label) {
+            if (!term_exists($label['name'], $taxonomy)) {
+                $term = wp_insert_term($label['name'], $taxonomy, [
+                    'slug' => sanitize_title($label['name']),
+                ]);
+
+                if (!is_wp_error($term)) {
+                    $term_id = $term['term_id'];
+                    update_term_meta($term_id, 'bg_color', $label['bg_color']);
+                    update_term_meta($term_id, 'text_color', $label['text_color']);
+                    $count = false;
+                }
+            }
+        }
+
+        if( $count === true ) {
+            update_option('zenboards_initial_labels_created', true);
+        }
     }
 }

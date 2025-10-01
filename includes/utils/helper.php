@@ -19,15 +19,19 @@ class Helper
     const BOARD_COMMENTS_TABLE_NAME = ZENBOARDS_PLUGIN_SLUG . '_task_comments';
     const BOARD_ATTACHMENTS_TABLE_NAME = ZENBOARDS_PLUGIN_SLUG . '_task_attachments';
     const BOARD_CHECKLISTS_TABLE_NAME = ZENBOARDS_PLUGIN_SLUG . '_task_checklists';
+    const BOARDS_NOTIFICATION_TABLE  = ZENBOARDS_PLUGIN_SLUG . '_notifications';
+    const BOARDS_NOTIFIED_USER_TABLE = ZENBOARDS_PLUGIN_SLUG . '_notified_users';
     const USER_BOARD_IDS_META_KEY = 'zenboards_user_board_ids';
     const BOARD_TASK_POST_TYPE = 'zenboards_task';
+    const PROJECTS_TABLE_NAME         = ZENBOARDS_PLUGIN_SLUG . '_projects';
+    const FOLDERS_TABLE_NAME          = ZENBOARDS_PLUGIN_SLUG . '_folders';
 
     public static function is_valid_site_url(string $url): bool
     {
         return str_starts_with($url, get_option('siteurl'));
     }
 
-    public static function config( string $key, mixed $default = null)
+    public static function config( string $key, $default = null)
     {
         return Config::get($key, $default);
     }

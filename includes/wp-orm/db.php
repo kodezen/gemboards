@@ -398,7 +398,8 @@ class DB extends AbstractDb
     {
         $results = $this->results(
             function ($sql, $bindings) {
-                return $this->wpdb->get_results($this->wpdb->prepare($sql, ...$bindings), ARRAY_A) ?? [];
+                $safe_sql = empty( $bindings ) ? $sql : $this->wpdb->prepare($sql, ...$bindings);
+                return $this->wpdb->get_results( $safe_sql, ARRAY_A ) ?? [];
             },
             'get'
         );
@@ -690,12 +691,17 @@ class DB extends AbstractDb
 
     protected function sanitizeColumn(string $column): string
     {
-        if (preg_match('/^([a-zA-Z_][a-zA-Z0-9_]*\.)?[a-zA-Z_][a-zA-Z0-9_]*$/', $column)) {
+        if (
+            $column === '*' || // just *
+            preg_match('/^([a-zA-Z_][a-zA-Z0-9_]*)\.\*$/', $column) || // alias.*
+            preg_match('/^([a-zA-Z_][a-zA-Z0-9_]*\.)?[a-zA-Z_][a-zA-Z0-9_]*$/', $column) // alias.column or column
+        ) {
             return $column;
         }
+
         throw new Exceptions("Invalid column name: {$column}");
     }
-
+    
     protected function getPlaceholder($value, ?string $placeholder = null): string
     {
         if ($placeholder !== null) {

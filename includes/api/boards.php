@@ -4,7 +4,7 @@ namespace ZenBoards\API;
 
 use PHPUnit\TextUI\Help;
 use ZenBoards\WpOrm\DB;
-
+use ZenBoards\Classes\Mention\Task;
 if (! defined('ABSPATH')) {
     exit;
 }
@@ -142,7 +142,17 @@ class Boards extends WP_REST_Controller
             'board_type'  => $board->board_type ?? 'default',
             'board_slug'  => $board->slug ?? '',
             'columns'     => [],
-            'labels'      => Helper::config('default_labels'),
+            'labels'      => array_map(function ($term) {
+                return [
+                    'id'         => (int) $term->term_id,
+                    'name'       => $term->name,
+                    'bg_color'   => get_term_meta($term->term_id, 'bg_color', true) ?: '#cccccc',
+                    'text_color' => get_term_meta($term->term_id, 'text_color', true) ?: '#000000',
+                ];
+            }, get_terms([
+                'taxonomy'   => ZENBOARDS_PLUGIN_SLUG . '_label',
+                'hide_empty' => false,
+            ])),
         ];
 
         foreach ($columns as $column) {
@@ -183,10 +193,9 @@ class Boards extends WP_REST_Controller
                 $labels_data = array_map(function ($term) {
                     return [
                         'id'         => (int) $term->term_id,
-                        'title'      => $term->name,
+                        'name'       => $term->name,
                         'bg_color'   => get_term_meta($term->term_id, 'bg_color', true) ?: '#cccccc',
                         'text_color' => get_term_meta($term->term_id, 'text_color', true) ?: '#000000',
-                        'board_id'   => (int) get_term_meta($term->term_id, 'board_id', true),
                     ];
                 }, $labels);
 
@@ -265,6 +274,7 @@ class Boards extends WP_REST_Controller
                     'board_id'    => (int) $board_id,
                     'task_id'     => $task_id,
                     'title'       => __($task_title, 'zenboards'),
+                    'description_rendered' => get_post_meta( $task_id, 'task_rendered', true ),
                     'description' => $task_description,
                     'sort_order'  => (int) $card->sort_order,
                     'date_time'   => [
