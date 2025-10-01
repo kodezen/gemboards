@@ -18,9 +18,9 @@ import { createColumn } from '@ZRedux/slices/BoardSlice/columns/columns';
 import { addMemberToBoard } from '@ZRedux/slices/BoardSlice/boardMember/boardMember';
 
 import {
-    activeOptions, ascendingOptions, getBoardsInitialValue, initialColumnData
+    activeOptions, ascendingOptions, getBoardsInitialValue
 } from './helper';
-import { current_user_id } from '@ZUtils/helper';
+import { current_user_id, initialColumnData } from '@ZUtils/helper';
 
 // icons
 import { CiSearch } from "react-icons/ci";
@@ -76,7 +76,7 @@ const BoardPage = () => {
                         dispatch(createColumn({ ...col, board_id: payload.board_id }))
                     ));
 
-                    dispatch(addMemberToBoard({ board_id: payload.board_id, user_id: +current_user_id }));
+                    dispatch(addMemberToBoard({ board_id: payload.board_id, user_id: + current_user_id }));
                 }
             } else {
                 await dispatch(updateBoard(values));

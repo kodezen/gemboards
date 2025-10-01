@@ -168,7 +168,18 @@ const boardSlice = createSlice({
                 })
             })
             .addCase(createBoard.fulfilled, (state, action) => {
-                state.data = [...state.data, action.payload];
+                const foundData = state.data.find(item => Number(item.id) === Number(action.payload.id));
+                if (!foundData) {
+                    state.data = [...state.data, action.payload];
+                    return;
+                }
+
+                state.data = state.data.map(item => {
+                    if (Number(item.id) === Number(action.payload.id)) {
+                        return action.payload;
+                    }
+                    return item;
+                });
             })
             .addCase(updateBoard.fulfilled, (state, action) => {
                 state.data = state.data.map((item) => {

@@ -7,9 +7,14 @@ import { useDispatch, useSelector } from 'react-redux';
 import { getInitialValues } from './helper';
 import { createProject, deleteProject, getProjects } from '@ZRedux/slices/projectSlice/projectSlice';
 import ZBMenu from '@ZComponents/Chakra/ZBMenu';
+import { createBoard } from '@ZRedux/slices/BoardSlice/BoardSlice';
+import { current_user_id, initialColumnData } from '@ZUtils/helper';
+import { createColumn } from '@ZRedux/slices/BoardSlice/columns/columns';
+import { addMemberToBoard } from '@ZRedux/slices/BoardSlice/boardMember/boardMember';
 
 // icons
 import { GoPlus } from 'react-icons/go';
+import { createFolder } from '@ZRedux/slices/folderSlice/folderSlice';
 
 const CreateProject = () => {
 	const projects = useSelector(state => state.projects);
@@ -25,9 +30,51 @@ const CreateProject = () => {
 
 	useEffect(() => {
 		dispatch(getProjects());
-	}, [])
+	}, []);
 
-	const onSubmitHandler = (values, action) => {
+	const onSubmitHandler = async (values, action) => {
+		if (!values?.id) {
+			dispatch(createProject(values))
+				.then(({payload}) => {
+					const initialFolderData = {
+						id: 0,
+						project_id: payload.id,
+						parent_id: payload.id,
+						folder_title: 'List',
+						folder_slug: 'list',
+						is_private: false
+					}
+					return	dispatch(createFolder(initialFolderData))
+					.then(({payload : folderPayload})=>{
+						const initialBoardData = {
+							id: 0,
+							board_title: 'List',
+							board_slug: 'list',
+							board_type: 'kanaban',
+							description: '',
+							owner_id: current_user_id,
+							project_id: payload.id,
+							folder_id: folderPayload.id,
+							board_assignee: [],
+							member_count: 0,
+						}
+						return dispatch(createBoard(initialBoardData))
+					})
+				})
+				.then(async ({ payload }) => {
+					const columns = initialColumnData();
+					await Promise.all(columns.map(col =>
+						dispatch(createColumn({ ...col, board_id: payload.board_id }))
+					))
+					return payload;
+				})
+				.then((response) => dispatch(addMemberToBoard({ board_id: response.board_id, user_id: + current_user_id })))
+				.finally(() => {
+					action.setSubmitting(false);
+					onRequestClose()
+				})
+			return;
+		}
 		dispatch(createProject(values))
 			.finally(() => {
 				action.setSubmitting(false);
