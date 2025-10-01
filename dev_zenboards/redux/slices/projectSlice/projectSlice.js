@@ -26,7 +26,18 @@ const tasksSlice = createSlice({
         builder
 
             .addCase(createProject.fulfilled, (state, action) => {
-                state.data = [action.payload, ...state.data];
+                const foundData = state.data.find(item => Number(item.id) === Number(action.payload.id));
+                if (!foundData) {
+                    state.data = [...state.data, action.payload];
+                    return;
+                }
+
+                state.data = state.data.map(item => {
+                    if (Number(item.id) === Number(action.payload.id)) {
+                        return action.payload;
+                    }
+                    return item;
+                });
             })
             .addCase(getProjects.fulfilled, (state, action) => {
                 state.data = action.payload;

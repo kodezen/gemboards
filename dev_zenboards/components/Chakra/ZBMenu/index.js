@@ -5,14 +5,15 @@ import { __ } from '@wordpress/i18n';
 const ZBMenu = ({
     items = [],
     btnStyles = {},
-    positioning = {}
+    positioning = {},
+    variant = 'subtle'
 }) => {
     return (
         <Menu.Root positioning={positioning}>
             <Menu.Trigger asChild cursor="pointer">
                 <Button
                     {...btnStyles}
-                    variant="subtle"
+                    variant={variant}
                     size="xs"
                     padding="0px"
                     border="none"

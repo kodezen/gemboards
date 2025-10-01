@@ -8,17 +8,19 @@ import { getInitialValues } from './helper';
 import { createProject, getProjects } from '@ZRedux/slices/projectSlice/projectSlice';
 
 // icons
-import { BsThreeDots } from "react-icons/bs";
 import { GoPlus } from 'react-icons/go';
 import { useEffect } from 'react';
+import ZBMenu from '@ZComponents/Chakra/ZBMenu';
 
 const CreateProject = () => {
 	const projects = useSelector(state => state.projects);
 	const [openModal, setOpenModal] = useState(false);
+	const [id, setId] = useState(null);
 
 	const dispatch = useDispatch();
 
 	const onRequestClose = () => {
+		setId(null);
 		setOpenModal(false);
 	};
 
@@ -32,6 +34,10 @@ const CreateProject = () => {
 				action.setSubmitting(false);
 				onRequestClose()
 			});
+	};
+
+	const handleDelete = (id) => {
+
 	};
 
 	return (
@@ -75,14 +81,36 @@ const CreateProject = () => {
 						</Flex>
 
 						<Flex gap={2} alignItems={'center'}>
-							<IconButton
-								aria-label="Add project"
-								variant="ghost"
-								size="xs"
-								color="gray.700"
-							>
-								<BsThreeDots />
-							</IconButton>
+							<ZBMenu
+								variant='ghost'
+								items={[
+									{
+										label: __('Update', 'zenboards'),
+										value: 'update',
+										styles: {
+											fontWeight: '600',
+										},
+										onClick: () => {
+											setId(project.id)
+											setOpenModal(true)
+										}
+									},
+									{
+										label: __('Delete', 'zenboards'),
+										value: 'delete',
+										styles: {
+											color: 'fg.error',
+											fontWeight: '600',
+											_hover: {
+												bg: 'bg.error',
+												color: 'fg.error',
+											},
+										},
+										onClick: () => handleDelete(id)
+									},
+								]}
+
+							/>
 							<IconButton
 								aria-label="Add project"
 								variant="ghost"
@@ -100,12 +128,12 @@ const CreateProject = () => {
 				title={__('Create Project', 'zenboards')}
 				isOpen={openModal}
 				onRequestClose={onRequestClose}
-				submitButtonLabel={__('Create', 'zenboards')}
+				submitButtonLabel={__(id ? 'Update' : 'Create', 'zenboards')}
 				suffix="projects"
 				size="small"
 				formik={{
 					enableReinitialize: true,
-					initialValues: getInitialValues(null, projects),
+					initialValues: getInitialValues(id, projects.data),
 					onSubmit: onSubmitHandler,
 				}}
 			>
