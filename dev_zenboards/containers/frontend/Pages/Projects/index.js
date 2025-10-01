@@ -7,17 +7,22 @@ import { useDispatch, useSelector } from 'react-redux';
 import { getInitialValues } from './helper';
 import { createProject, deleteProject, getProjects } from '@ZRedux/slices/projectSlice/projectSlice';
 import ZBMenu from '@ZComponents/Chakra/ZBMenu';
-import { createBoard } from '@ZRedux/slices/BoardSlice/BoardSlice';
+import { createBoard, getAllBoards } from '@ZRedux/slices/BoardSlice/BoardSlice';
 import { current_user_id, initialColumnData } from '@ZUtils/helper';
 import { createColumn } from '@ZRedux/slices/BoardSlice/columns/columns';
 import { addMemberToBoard } from '@ZRedux/slices/BoardSlice/boardMember/boardMember';
+import { createFolder, getFolders } from '@ZRedux/slices/folderSlice/folderSlice';
 
 // icons
-import { GoPlus } from 'react-icons/go';
-import { createFolder } from '@ZRedux/slices/folderSlice/folderSlice';
+import { GoPlus, GoChevronDown, GoChevronRight } from 'react-icons/go';
+import ProjectMenus from './ProjectMenus';
 
 const CreateProject = () => {
 	const projects = useSelector(state => state.projects);
+	const folders = useSelector(state => state.folders);
+	const boards = useSelector(state => state.boards);
+	const [openFolders, setOpenFolders] = useState([]);
+	const [openProjects, setOpenProjects] = useState([]);
 	const [openModal, setOpenModal] = useState(false);
 	const [id, setId] = useState(null);
 
@@ -30,146 +35,72 @@ const CreateProject = () => {
 
 	useEffect(() => {
 		dispatch(getProjects());
+		dispatch(getFolders());
+		dispatch(getAllBoards());
 	}, []);
 
-	const onSubmitHandler = async (values, action) => {
+	const onSubmitHandler = (values, action) => {
 		if (!values?.id) {
 			dispatch(createProject(values))
-				.then(({payload}) => {
+				.then(({ payload: projectPayload }) => {
 					const initialFolderData = {
 						id: 0,
-						project_id: payload.id,
-						parent_id: payload.id,
-						folder_title: 'List',
-						folder_slug: 'list',
+						project_id: projectPayload.id,
+						parent_id: projectPayload.id,
+						folder_title: 'Folder 1',
+						folder_slug: 'folder-1',
 						is_private: false
-					}
-					return	dispatch(createFolder(initialFolderData))
-					.then(({payload : folderPayload})=>{
-						const initialBoardData = {
-							id: 0,
-							board_title: 'List',
-							board_slug: 'list',
-							board_type: 'kanaban',
-							description: '',
-							owner_id: current_user_id,
-							project_id: payload.id,
-							folder_id: folderPayload.id,
-							board_assignee: [],
-							member_count: 0,
-						}
-						return dispatch(createBoard(initialBoardData))
-					})
+					};
+					return dispatch(createFolder(initialFolderData))
+						.then(({ payload: folderPayload }) => ({ projectPayload, folderPayload }));
 				})
-				.then(async ({ payload }) => {
+				.then(({ projectPayload, folderPayload }) => {
+					const initialBoardData = {
+						id: 0,
+						board_title: 'List',
+						board_slug: 'list',
+						board_type: 'kanaban',
+						description: '',
+						owner_id: current_user_id,
+						project_id: projectPayload.id,
+						folder_id: folderPayload.id,
+						board_assignee: [],
+						member_count: 0,
+					};
+					return dispatch(createBoard(initialBoardData));
+				})
+				.then(async ({ payload: boardPayload }) => {
 					const columns = initialColumnData();
-					await Promise.all(columns.map(col =>
-						dispatch(createColumn({ ...col, board_id: payload.board_id }))
-					))
-					return payload;
+					return await Promise.all(
+						columns.map(col =>
+							dispatch(createColumn({ ...col, board_id: boardPayload.board_id }))
+						)
+					).then(() => boardPayload);
 				})
-				.then((response) => dispatch(addMemberToBoard({ board_id: response.board_id, user_id: + current_user_id })))
+				.then((response) => {
+					return dispatch(addMemberToBoard({ board_id: response.board_id, user_id: +current_user_id }));
+				})
 				.finally(() => {
 					action.setSubmitting(false);
-					onRequestClose()
-				})
+					onRequestClose();
+				});
 			return;
 		}
+
+		// update project if id exists
 		dispatch(createProject(values))
 			.finally(() => {
 				action.setSubmitting(false);
-				onRequestClose()
+				onRequestClose();
 			});
-	};
-
-	const handleDelete = (id) => {
-		dispatch(deleteProject(id));
 	};
 
 	return (
 		<Box>
-			<Flex direction="column" gap={3} >
-				<Flex justify="space-between" align="center" mt={4}>
-					<Text
-						fontSize="xs"
-						fontWeight="medium"
-						color="gray.500"
-						ml="25px"
-					>
-						{__('PROJECT', 'zenboards')}
-					</Text>
-					<IconButton
-						aria-label="Add project"
-						variant="ghost"
-						size="sm"
-						color="gray.700"
-						onClick={() => setOpenModal(true)}
-					>
-						<GoPlus />
-					</IconButton>
-				</Flex>
-
-				{projects.data.map((project, index) => (
-					<Flex alignItems={'center'} key={index} justifyContent={'space-between'} ml={2} padding={2}>
-						<Flex gap={2} alignItems={'center'}>
-							<IconButton
-								size="xs"
-								variant="plain"
-								background={project.color}
-								borderRadius="4px"
-								fontWeight="500"
-								fontSize="0.875rem"
-								color='var(--zenboards-secondary-color)'
-							>
-								{__(project.icon, 'zenboards')}
-							</IconButton>
-							<Text fontSize="0.875rem" margin={0} tWeight="500">{project.title}</Text>
-						</Flex>
-
-						<Flex gap={2} alignItems={'center'}>
-							<ZBMenu
-								variant='ghost'
-								items={[
-									{
-										label: __('Update', 'zenboards'),
-										value: 'update',
-										styles: {
-											fontWeight: '600',
-										},
-										onClick: () => {
-											setId(project.id)
-											setOpenModal(true)
-										}
-									},
-									{
-										label: __('Delete', 'zenboards'),
-										value: 'delete',
-										styles: {
-											color: 'fg.error',
-											fontWeight: '600',
-											_hover: {
-												bg: 'bg.error',
-												color: 'fg.error',
-											},
-										},
-										onClick: () => handleDelete(project.id)
-									},
-								]}
-
-							/>
-							<IconButton
-								aria-label="Add project"
-								variant="ghost"
-								size="xs"
-								color="gray.700"
-							>
-								<GoPlus />
-							</IconButton>
-						</Flex>
-					</Flex>
-				))}
-
-			</Flex>
+			<ProjectMenus
+				setId={setId}
+				setOpenModal={setOpenModal}
+			/>
 			<ReactFormikModal
 				title={__('Create Project', 'zenboards')}
 				isOpen={openModal}

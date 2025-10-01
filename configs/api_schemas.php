@@ -11,6 +11,16 @@ return [
                 'type'        => 'integer',
                 'context'     => ['view', 'edit'],
             ],
+            'project_id' => [
+                'description' => __('Unique identifier for the project.', 'zenboards'),
+                'type'        => 'integer',
+                'context'     => ['view', 'edit'],
+            ],
+            'folder_id' => [
+                'description' => __('Unique identifier for the folder.', 'zenboards'),
+                'type'        => 'integer',
+                'context'     => ['view', 'edit'],
+            ],
             'board_title' => [
                 'description' => __('The title of the board.', 'zenboards'),
                 'type'        => 'string',
@@ -232,6 +242,16 @@ return [
                 'board_id' => [
                     'type'        => 'integer',
                     'description' => __('Board ID', 'zenboards'),
+                ],
+                'project_id' => [
+                    'description' => __('Unique identifier for the project.', 'zenboards'),
+                    'type'        => 'integer',
+                    'context'     => ['view', 'edit'],
+                ],
+                'folder_id' => [
+                    'description' => __('Unique identifier for the folder.', 'zenboards'),
+                    'type'        => 'integer',
+                    'context'     => ['view', 'edit'],
                 ],
                 'board_title' => [
                     'type'        => 'string',

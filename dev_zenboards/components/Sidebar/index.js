@@ -109,8 +109,11 @@ const ZbSidebar = ({ toggleOpen }) => {
               })}
             </Box>
           </Box>
-          <Box >
-            {/* <Flex justify="space-between" align="center" mt={4}>
+            <CreateProject/>
+            {/* <CreateBoard/>
+            <OptionMenu/> */}
+          {/* <Box >
+            <Flex justify="space-between" align="center" mt={4}>
               <Text fontSize="xs" fontWeight="medium" color="gray.500" ml='25px' letterSpacing="wider">
                   {__('BOARD' ,'zenboards')}
               </Text>
@@ -125,15 +128,12 @@ const ZbSidebar = ({ toggleOpen }) => {
                   dispatch(openBoardDrawer(true));
                 }}/>   
               </IconButton>
-            </Flex> */}
-            <CreateProject/>
-            {/* <CreateBoard/>
-            <OptionMenu/> */}
+            </Flex>
             
          
             
             <Box as="ul" align="stretch" spacing={1} px={3}>
-              {/* {boardItems.map((item) => (
+              {boardItems.map((item) => (
                 <>
                   <Flex
                     as="li"
@@ -179,7 +179,7 @@ const ZbSidebar = ({ toggleOpen }) => {
                     </Box>
                   ))}
                 </>
-              ))} */}
+              ))}
 
               {boards.data.map((item,) => (
                 <Box
@@ -206,7 +206,7 @@ const ZbSidebar = ({ toggleOpen }) => {
               ))}
 
             </Box>
-          </Box>
+          </Box> */}
         </>
       ) : (
         <>

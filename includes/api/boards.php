@@ -98,6 +98,8 @@ class Boards extends WP_REST_Controller
 
             $items[] = [
                 'board_id'           => $board_id,
+                'project_id'          => $board->project_id,
+                'folder_id'           => $board->folder_id,
                 'board_title'        => (string) $board->title,
                 'board_slug'         => (string) ($board->slug ?? ''),
                 'board_type'   => (string) ($board->board_type ?? 'default'),
@@ -123,7 +125,6 @@ class Boards extends WP_REST_Controller
         $board_id = (int) $request->get_param('id');
 
         $board = (new DB(Helper::BOARDS_TABLE_NAME))
-            ->select(['id', 'title', 'board_type', 'slug'])
             ->where('id', $board_id)
             ->first();
 
@@ -137,7 +138,9 @@ class Boards extends WP_REST_Controller
             ->get();
 
         $response = [
-            'board_id'    => (int) $board->id,
+            'board_id'    => $board->id,
+            'project_id'  => $board->project_id,
+            'folder_id'   => $board->folder_id,
             'board_title' => $board->title,
             'board_type'  => $board->board_type ?? 'default',
             'board_slug'  => $board->slug ?? '',
