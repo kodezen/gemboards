@@ -24,6 +24,7 @@ const ProjectMenus = ({ setId, setOpenModal }) => {
 
     const closeFolderModal = () => {
         setOpenFolderModal(false);
+        setFolderId(null);
     };
 
     const dispatch = useDispatch();
@@ -274,7 +275,11 @@ const ProjectMenus = ({ setId, setOpenModal }) => {
             {openBoardModal &&
                 <CreateBoard
                     isOpen={openBoardModal}
-                    onRequestClose={() => setOpenBoardModal(false)}
+                    onRequestClose={() => {
+                        setOpenBoardModal(false);
+                        setFolderId(null);
+                        setProjectId(null);
+                    }}
                     project_id={projectId}
                     folder_id={folderId}
                 />

@@ -6,6 +6,7 @@ import { current_user_id, initialColumnData } from '@ZUtils/helper';
 import { useDispatch, useSelector } from 'react-redux';
 import { createBoard } from '@ZRedux/slices/BoardSlice/BoardSlice';
 import { createColumn } from '@ZRedux/slices/BoardSlice/columns/columns';
+import { addMemberToBoard } from '@ZRedux/slices/BoardSlice/boardMember/boardMember';
 
 const CreateBoard = ({ onRequestClose, isOpen, project_id, folder_id, id = null }) => {
   const boards = useSelector(state => state.boards);

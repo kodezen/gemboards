@@ -4973,11 +4973,13 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _ZComponents_Modal_ReactFormikModal__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @ZComponents/Modal/ReactFormikModal */ "./dev_zenboards/components/Modal/ReactFormikModal.js");
 /* harmony import */ var _FormInner_CreateBoardFormInner__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./FormInner/CreateBoardFormInner */ "./dev_zenboards/containers/frontend/Pages/Projects/Board/FormInner/CreateBoardFormInner.js");
 /* harmony import */ var _ZUtils_helper__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @ZUtils/helper */ "./dev_zenboards/utils/helper.js");
-/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/dist/react-redux.mjs");
+/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/dist/react-redux.mjs");
 /* harmony import */ var _ZRedux_slices_BoardSlice_BoardSlice__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @ZRedux/slices/BoardSlice/BoardSlice */ "./dev_zenboards/redux/slices/BoardSlice/BoardSlice.js");
 /* harmony import */ var _ZRedux_slices_BoardSlice_columns_columns__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @ZRedux/slices/BoardSlice/columns/columns */ "./dev_zenboards/redux/slices/BoardSlice/columns/columns.js");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__);
+/* harmony import */ var _ZRedux_slices_BoardSlice_boardMember_boardMember__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @ZRedux/slices/BoardSlice/boardMember/boardMember */ "./dev_zenboards/redux/slices/BoardSlice/boardMember/boardMember.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__);
+
 
 
 
@@ -4994,8 +4996,8 @@ const CreateBoard = ({
   folder_id,
   id = null
 }) => {
-  const boards = (0,react_redux__WEBPACK_IMPORTED_MODULE_8__.useSelector)(state => state.boards);
-  const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_8__.useDispatch)();
+  const boards = (0,react_redux__WEBPACK_IMPORTED_MODULE_9__.useSelector)(state => state.boards);
+  const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_9__.useDispatch)();
   const onSubmitHandler = (values, action) => {
     dispatch((0,_ZRedux_slices_BoardSlice_BoardSlice__WEBPACK_IMPORTED_MODULE_5__.createBoard)(values)).then(async ({
       payload
@@ -5006,7 +5008,7 @@ const CreateBoard = ({
         ...col,
         board_id: payload.board_id
       }))));
-      await dispatch(addMemberToBoard({
+      await dispatch((0,_ZRedux_slices_BoardSlice_boardMember_boardMember__WEBPACK_IMPORTED_MODULE_7__.addMemberToBoard)({
         board_id: payload.board_id,
         user_id: _ZUtils_helper__WEBPACK_IMPORTED_MODULE_4__.current_user_id
       }));
@@ -5036,7 +5038,7 @@ const CreateBoard = ({
       is_private: false
     };
   };
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_Modal_ReactFormikModal__WEBPACK_IMPORTED_MODULE_2__["default"], {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_ZComponents_Modal_ReactFormikModal__WEBPACK_IMPORTED_MODULE_2__["default"], {
     title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Create Board', 'zenboards'),
     isOpen: isOpen,
     onRequestClose: onRequestClose,
@@ -5048,7 +5050,7 @@ const CreateBoard = ({
       initialValues: getInitialValues(id, boards.data),
       onSubmit: onSubmitHandler
     },
-    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_FormInner_CreateBoardFormInner__WEBPACK_IMPORTED_MODULE_3__["default"], {})
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_FormInner_CreateBoardFormInner__WEBPACK_IMPORTED_MODULE_3__["default"], {})
   });
 };
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (CreateBoard);
@@ -5624,11 +5626,15 @@ const FolderMap = ({
     }
     return acc;
   }, {});
-  const handleDeleteFolder = id => {
+  const handleDeleteFolder = async id => {
+    if (Array.isArray(boardMap[id]) && boardMap[id].length > 0) {
+      await Promise.all(boardMap[id].map(board => dispatch((0,_ZRedux_slices_BoardSlice_BoardSlice__WEBPACK_IMPORTED_MODULE_4__.deleteBoard)(board.board_id)))).then(() => dispatch((0,_ZRedux_slices_folderSlice_folderSlice__WEBPACK_IMPORTED_MODULE_3__.deleteFolder)(id)));
+      return;
+    }
     dispatch((0,_ZRedux_slices_folderSlice_folderSlice__WEBPACK_IMPORTED_MODULE_3__.deleteFolder)(id));
   };
   const handleDeleteBoard = id => {
-    // dispatch(deleteFolder(id));
+    dispatch((0,_ZRedux_slices_BoardSlice_BoardSlice__WEBPACK_IMPORTED_MODULE_4__.deleteBoard)(id));
   };
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.Fragment, {
     children: openProjects.includes(project.id) && folderMap[project.id]?.length > 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Box, {
@@ -5962,6 +5968,7 @@ const ProjectMenus = ({
   const [folderId, setFolderId] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null);
   const closeFolderModal = () => {
     setOpenFolderModal(false);
+    setFolderId(null);
   };
   const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_8__.useDispatch)();
   const toggleProject = projectId => {
@@ -6185,7 +6192,11 @@ const ProjectMenus = ({
       id: folderId
     }), openBoardModal && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_Board__WEBPACK_IMPORTED_MODULE_5__["default"], {
       isOpen: openBoardModal,
-      onRequestClose: () => setOpenBoardModal(false),
+      onRequestClose: () => {
+        setOpenBoardModal(false);
+        setFolderId(null);
+        setProjectId(null);
+      },
       project_id: projectId,
       folder_id: folderId
     })]

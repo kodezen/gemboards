@@ -53,12 +53,17 @@ const FolderMap = ({
         return acc;
     }, {});
 
-    const handleDeleteFolder = (id) => {
+    const handleDeleteFolder = async (id) => {
+        if (Array.isArray(boardMap[id]) && boardMap[id].length > 0) {
+            await Promise.all(boardMap[id].map((board) => dispatch(deleteBoard(board.board_id))))
+                .then(() => dispatch(deleteFolder(id)))
+            return;
+        }
         dispatch(deleteFolder(id));
     };
 
     const handleDeleteBoard = (id) => {
-        // dispatch(deleteFolder(id));
+        dispatch(deleteBoard(id));
     };
 
     return (
@@ -242,7 +247,6 @@ const FolderMap = ({
                                                         {board.board_title}
                                                     </Text>
                                                 </Flex>
-                                                {/* <OptionMenu /> */}
 
                                                 <ZBMenu
                                                     variant="ghost"
