@@ -2,11 +2,12 @@ import { __ } from '@wordpress/i18n';
 import React from 'react';
 import ReactFormikModal from '@ZComponents/Modal/ReactFormikModal';
 import CreateFolderForminner from './CreateFolderForminner';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { createFolder } from '@ZRedux/slices/folderSlice/folderSlice';
 import { showNotification } from '@ZRedux/slices/notificationSlice/notificationSlice';
 
-const CreateFolder = ({ openModal, onRequestClose, project_id }) => {
+const CreateFolder = ({ openModal, onRequestClose, project_id, id }) => {
+  const folders = useSelector(state => state.folders);
 
   const dispatch = useDispatch();
 
@@ -20,30 +21,42 @@ const CreateFolder = ({ openModal, onRequestClose, project_id }) => {
       return;
     }
     dispatch(createFolder(values))
-    .finally(() => {
-      action.setSubmitting(false);
-      onRequestClose();
-    })
+      .finally(() => {
+        action.setSubmitting(false);
+        onRequestClose();
+      })
   };
+
+  const initialValues = (id = null, data = null) => {
+    if (id && data) {
+      data = data.find((item) => parseInt(item?.id) === parseInt(id));
+      return {
+        ...data,
+        folder_title: data?.title,
+      };
+    }
+
+    return {
+      id: 0,
+      project_id,
+      parent_id: 0,
+      folder_title: '',
+      folder_slug: '',
+      is_private: false
+    }
+  }
 
   return (
     <ReactFormikModal
       title={__('Create Folder', 'zenboards')}
       isOpen={openModal}
       onRequestClose={onRequestClose}
-      submitButtonLabel={__('Create', 'zenboards')}
+      submitButtonLabel={__(id ? 'Update' : 'Create', 'zenboards')}
       suffix="projects"
       size="small"
       formik={{
         enableReinitialize: true,
-        initialValues: {
-          id: 0,
-          project_id,
-          parent_id: 0,
-          folder_title: '',
-          folder_slug: '',
-          is_private: false
-        },
+        initialValues: initialValues(id, folders.data),
         onSubmit: onSubmitHandler,
       }}
     >

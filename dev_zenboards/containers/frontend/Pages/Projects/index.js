@@ -12,9 +12,6 @@ import { current_user_id, initialColumnData } from '@ZUtils/helper';
 import { createColumn } from '@ZRedux/slices/BoardSlice/columns/columns';
 import { addMemberToBoard } from '@ZRedux/slices/BoardSlice/boardMember/boardMember';
 import { createFolder, getFolders } from '@ZRedux/slices/folderSlice/folderSlice';
-
-// icons
-import { GoPlus, GoChevronDown, GoChevronRight } from 'react-icons/go';
 import ProjectMenus from './ProjectMenus';
 
 const CreateProject = () => {

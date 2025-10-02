@@ -14,11 +14,11 @@ export const getFolders = createAsyncThunk('zenBoards/getFolders', async (_, thu
         .catch((error) => handleSliceError(thunkAPI, error));
 });
 
-// export const deleteProject = createAsyncThunk('zenBoards/deleteProject', async (id, thunkAPI) => {
-//     return await makeRequest('delete_project', { id })
-//         .then((res) => id)
-//         .catch((error) => handleSliceError(thunkAPI, error));
-// });
+export const deleteFolder = createAsyncThunk('zenBoards/deleteFolder', async (id, thunkAPI) => {
+    return await makeRequest('delete_folder', { id })
+        .then((res) => id)
+        .catch((error) => handleSliceError(thunkAPI, error));
+});
 
 const tasksSlice = createSlice({
     name: 'folders',
@@ -48,9 +48,9 @@ const tasksSlice = createSlice({
             .addCase(getFolders.fulfilled, (state, action) => {
                 state.data = action.payload;
             })
-            // .addCase(deleteProject.fulfilled, (state, action) => {
-            //     state.data = state.data.filter(item => Number(item.id) !== Number(action.payload));
-            // })
+            .addCase(deleteFolder.fulfilled, (state, action) => {
+                state.data = state.data.filter(item => Number(item.id) !== Number(action.payload));
+            })
     }
 });
 
