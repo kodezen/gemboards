@@ -75,7 +75,7 @@ const CreateProject = () => {
 				);
 
 				// 5. Add current user to board
-				await dispatch(addMemberToBoard({ board_id: boardPayload.board_id, user_id: +current_user_id }));
+				await dispatch(addMemberToBoard({ board_id: boardPayload.board_id, user_id: current_user_id }));
 			} else {
 				// Just update project if id exists
 				await dispatch(createProject(values));
