@@ -7,6 +7,7 @@ import ZBMenu from '@ZComponents/Chakra/ZBMenu';
 import { useState } from 'react';
 import CreateFolder from './CreateFolder';
 import { deleteFolder } from '@ZRedux/slices/folderSlice/folderSlice';
+import CreateBoard from './Board';
 
 //icons
 import { GoPlus } from 'react-icons/go';
@@ -18,7 +19,8 @@ const ProjectMenus = ({ setId, setOpenModal }) => {
 
     const [openFolders, setOpenFolders] = useState([]);
     const [openProjects, setOpenProjects] = useState([]);
-    const [openFolderModal, setOpenFolderModal] = useState(false)
+    const [openFolderModal, setOpenFolderModal] = useState(false);
+    const [openBoardModal, setOpenBoardModal] = useState(false);
     const [projectId, setProjectId] = useState(null);
     const [folderId, setFolderId] = useState(null);
 
@@ -51,10 +53,18 @@ const ProjectMenus = ({ setId, setOpenModal }) => {
         return acc;
     }, {});
 
+
     // Precompute board mapping
     const boardMap = boards.data.reduce((acc, board) => {
-        if (!acc[board.folder_id]) acc[board.folder_id] = [];
-        acc[board.folder_id].push(board);
+        if (board.folder_id) {
+            // normal: group by folder_id
+            if (!acc[board.folder_id]) acc[board.folder_id] = [];
+            acc[board.folder_id].push(board);
+        } else {
+            // no folder_id -> push into folderMap under project_id
+            if (!folderMap[board.project_id]) folderMap[board.project_id] = [];
+            folderMap[board.project_id].push(board);
+        }
         return acc;
     }, {});
 
@@ -177,14 +187,6 @@ const ProjectMenus = ({ setId, setOpenModal }) => {
                             <Text fontSize="0.875rem" margin={0} fontWeight="500">
                                 {project.title}
                             </Text>
-                            {/* {folderMap[project.id]?.length > 0 && (
-                                <IconButton
-                                    size="xs"
-                                    variant="ghost"
-                                    icon={openProjects.includes(project.id) ? <GoChevronDown /> : <GoChevronRight />}
-                                    aria-label={openProjects.includes(project.id) ? 'Collapse' : 'Expand'}
-                                />
-                            )} */}
                         </Flex>
 
                         <Flex gap={2} alignItems="center">
@@ -310,8 +312,9 @@ const ProjectMenus = ({ setId, setOpenModal }) => {
                                                     value: 'create',
                                                     styles: { fontWeight: '600' },
                                                     onClick: () => {
-                                                        // setFolderId(folder.id);
-                                                        // setOpenFolderModal(true);
+                                                        setProjectId(project.id);
+                                                        setFolderId(folder.id);
+                                                        setOpenBoardModal(true);
                                                     },
                                                 },
                                                 {
@@ -360,6 +363,15 @@ const ProjectMenus = ({ setId, setOpenModal }) => {
                     onRequestClose={closeFolderModal}
                     project_id={projectId}
                     id={folderId}
+                />
+            }
+
+            {openBoardModal &&
+                <CreateBoard
+                    isOpen={openBoardModal}
+                    onRequestClose={() => setOpenBoardModal(false)}
+                    project_id={projectId}
+                    folder_id={folderId}
                 />
             }
         </Flex>

@@ -7,6 +7,7 @@ import ZenTopBar from '@ZComponents/ZenTopBar';
 import BoardSelect from './BoardSelect';
 import { TbAlignBoxTopCenter } from 'react-icons/tb';
 import IconColor from '@ZComponents/IconColor';
+import { generateSlug } from '@ZUtils/helper';
 
 const CreateBoardFormInner = () => {
 	const { setFieldValue } = useFormikContext();
@@ -22,6 +23,10 @@ const CreateBoardFormInner = () => {
 		'#0891B2',
 		'#E0E4E8',
 	];
+
+	const handleIconColorSaveHandler = (icon) => {
+		setFieldValue('board_icon_color', icon);
+	};
 
 	return (
 		<VStack
@@ -45,12 +50,13 @@ const CreateBoardFormInner = () => {
 							colors={colors}
 							textTitle="Colors"
 							defaultTextColor='var(--zenboards-primary-color)'
+							textColorSaveHandler={handleIconColorSaveHandler}
 						>
 							<TbAlignBoxTopCenter size={20} />
 						</IconColor>
 					</Flex>
 					<Field
-						name="boardName"
+						name="board_title"
 						as={Input}
 						placeholder={__('Ex. Hello project', 'zenboards')}
 						size="sm"
@@ -58,6 +64,8 @@ const CreateBoardFormInner = () => {
 						color="var(--zenboards-text-color)"
 						border="1px solid #E0E4E8"
 						borderRadius="4px"
+						_placeholder={{ color: "#738496" }}
+						onBlur={(e) => setFieldValue('board_slug', generateSlug(e.target.value))}
 					/>
 				</Flex>
 			</Box>
@@ -94,13 +102,12 @@ const CreateBoardFormInner = () => {
 				</Text>
 
 				<Flex gap="12px">
-					<Field name="type">
+					<Field name="board_type">
 						{({ field, form }) => (
 							<BoardSelect
 								field={field}
 								form={form}
 								options={[
-									{ label: 'Folder', value: 'folder' },
 									{ label: 'Kanban', value: 'kanban' },
 									{ label: 'Scrum', value: 'scrum' },
 								]}
@@ -116,7 +123,21 @@ const CreateBoardFormInner = () => {
 				alignItems="center"
 				width="100%"
 			>
-				<ZenTopBar
+				<Flex direction="column" gap={2}>
+					<Text fontSize="0.875rem" fontWeight=" 500" as={'label'} m={0}>
+						{__('Make Private', 'zenboards')}
+					</Text>
+					<Text fontSize="0.75rem" m={0}>
+						{__('Only you and invited members have access', 'zenboards')}
+					</Text>
+				</Flex>
+
+				<Field
+					as={CustomSwitch}
+					name="is_private"
+					onChange={(e) => setFieldValue('is_private', e.target.checked)}
+				/>
+				{/* <ZenTopBar
 					title={__('Make Private', 'zenboards')}
 					titleSize="md"
 					subtitle={__(
@@ -144,7 +165,7 @@ const CreateBoardFormInner = () => {
 							)}
 						</Field>
 					}
-				/>
+				/> */}
 			</Flex>
 		</VStack>
 	);

@@ -18,6 +18,8 @@ class CreateBoardsTable {
             board_status VARCHAR(20) DEFAULT 'active',
             title VARCHAR(255),
             slug VARCHAR(200),
+            icon_color VARCHAR(20),
+            is_private BOOLEAN DEFAULT FALSE,
             owner_id BIGINT UNSIGNED,
             created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
             updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP

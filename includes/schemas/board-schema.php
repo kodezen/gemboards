@@ -15,5 +15,7 @@ class BoardSchema
         'owner_id'     => 'int',
         'created_at'   => 'datetime',
         'updated_at'     => 'datetime',
+        'icon_color'   => 'string',
+        'is_private'   => 'boolean',
     ];
 }

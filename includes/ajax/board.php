@@ -24,7 +24,9 @@ class Board extends AbstractAjaxHandler
                     'board_type' => 'string',
                     'owner_id' => 'integer',
                     'project_id' => 'integer',
-                    'folder_id' => 'integer | null',
+                    'folder_id' => 'integer',
+                    'board_icon_color' => 'string',
+                    'is_private' => 'boolean',
                 ]
             ],
             'get_board' => [
@@ -64,7 +66,8 @@ class Board extends AbstractAjaxHandler
         $owner_id = $request['owner_id'] ?? get_current_user_id();
         $project_id = $request['project_id'] ?? 0;
         $folder_id  = $request['folder_id'] ?? null;
-
+        $icon_color = $request['board_icon_color'] ?? '';
+        $is_private = $request['is_private'] ?? false;
 
         if (empty($title) || empty($board_type) || empty($slug) || empty($owner_id) || empty($project_id)) {
             wp_send_json_error([
@@ -84,6 +87,8 @@ class Board extends AbstractAjaxHandler
                     'owner_id'   => $owner_id,
                     'project_id' => $project_id,
                     'folder_id'  => $folder_id,
+                    'icon_color' => $icon_color,
+                    'is_private' => $is_private
                 ]
             );
 
