@@ -5554,6 +5554,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _ZRedux_slices_folderSlice_folderSlice__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @ZRedux/slices/folderSlice/folderSlice */ "./dev_zenboards/redux/slices/folderSlice/folderSlice.js");
 /* harmony import */ var _Board__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./Board */ "./dev_zenboards/containers/frontend/Pages/Projects/Board/index.js");
 /* harmony import */ var react_icons_go__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! react-icons/go */ "./node_modules/react-icons/go/index.mjs");
+/* harmony import */ var react_icons_tb__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! react-icons/tb */ "./node_modules/react-icons/tb/index.mjs");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__);
 
@@ -5568,6 +5569,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
 //icons
+
 
 
 const ProjectMenus = ({
@@ -5707,6 +5709,7 @@ const ProjectMenus = ({
         _hover: {
           bg: 'gray.100'
         },
+        borderRadius: 2,
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Flex, {
           gap: 2,
           alignItems: "center",
@@ -5818,15 +5821,16 @@ const ProjectMenus = ({
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Flex, {
             justifyContent: "space-between",
             alignItems: 'center',
-            pr: 6,
+            pr: 4,
+            _hover: {
+              bg: 'gray.100'
+            },
+            borderRadius: 2,
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Flex, {
               alignItems: "center",
               gap: 2,
               padding: 2,
               cursor: "pointer",
-              _hover: {
-                bg: 'gray.100'
-              },
               onClick: () => toggleFolder(folder.id),
               children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)("svg", {
                 xmlns: "http://www.w3.org/2000/svg",
@@ -5882,25 +5886,33 @@ const ProjectMenus = ({
               }]
             })]
           }), openFolders.includes(folder.id) && boardMap[folder.id]?.length > 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.Box, {
-            ml: 6,
+            ml: 4,
             mt: 1,
-            children: boardMap[folder.id].map(board => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Flex, {
-              alignItems: "center",
-              gap: 2,
-              padding: 2,
-              cursor: "pointer",
+            children: boardMap[folder.id].map(board => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Flex, {
+              justifyContent: "space-between",
+              alignItems: 'center',
               _hover: {
                 bg: 'gray.100'
               },
-              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.Box, {
-                width: "16px",
-                height: "13px"
-              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Text, {
-                fontSize: "0.875rem",
-                margin: 0,
-                fontWeight: "500",
-                children: board.board_title
-              })]
+              borderRadius: 2,
+              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Flex, {
+                alignItems: "center",
+                gap: 2,
+                padding: 2,
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.Box, {
+                  padding: 1,
+                  borderRadius: 1,
+                  color: board.icon_color,
+                  children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(react_icons_tb__WEBPACK_IMPORTED_MODULE_16__.TbAlignBoxTopCenter, {
+                    size: 20
+                  })
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Text, {
+                  fontSize: "0.875rem",
+                  margin: 0,
+                  fontWeight: "500",
+                  children: board.board_title
+                })]
+              })
             }, board.id))
           })]
         }, folder.id))

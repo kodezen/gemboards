@@ -11,6 +11,7 @@ import CreateBoard from './Board';
 
 //icons
 import { GoPlus } from 'react-icons/go';
+import { TbAlignBoxTopCenter } from 'react-icons/tb';
 
 const ProjectMenus = ({ setId, setOpenModal }) => {
     const projects = useSelector(state => state.projects);
@@ -171,6 +172,7 @@ const ProjectMenus = ({ setId, setOpenModal }) => {
                         ml={2}
                         padding={2}
                         _hover={{ bg: 'gray.100' }}
+                        borderRadius={2}
                     >
                         <Flex gap={2} alignItems="center" cursor="pointer" onClick={() => toggleProject(project.id)}>
                             <IconButton
@@ -276,8 +278,8 @@ const ProjectMenus = ({ setId, setOpenModal }) => {
                         <Box ml={6} mt={1}>
                             {folderMap[project.id].map((folder) => (
                                 <Box key={folder.id}>
-                                    <Flex justifyContent="space-between" alignItems={'center'} pr={6}>
-                                        <Flex alignItems="center" gap={2} padding={2} cursor="pointer" _hover={{ bg: 'gray.100' }} onClick={() => toggleFolder(folder.id)}>
+                                    <Flex justifyContent="space-between" alignItems={'center'} pr={4} _hover={{ bg: 'gray.100' }} borderRadius={2}>
+                                        <Flex alignItems="center" gap={2} padding={2} cursor="pointer" onClick={() => toggleFolder(folder.id)}>
                                             <svg
                                                 xmlns="http://www.w3.org/2000/svg"
                                                 width="16"
@@ -332,20 +334,21 @@ const ProjectMenus = ({ setId, setOpenModal }) => {
 
                                     </Flex>
                                     {openFolders.includes(folder.id) && boardMap[folder.id]?.length > 0 && (
-                                        <Box ml={6} mt={1}>
+                                        <Box ml={4} mt={1}>
                                             {boardMap[folder.id].map((board) => (
-                                                <Flex
-                                                    alignItems="center"
-                                                    key={board.id}
-                                                    gap={2}
-                                                    padding={2}
-                                                    cursor="pointer"
-                                                    _hover={{ bg: 'gray.100' }}
-                                                >
-                                                    <Box width="16px" height="13px" />
-                                                    <Text fontSize="0.875rem" margin={0} fontWeight="500">
-                                                        {board.board_title}
-                                                    </Text>
+                                                <Flex key={board.id} justifyContent="space-between" alignItems={'center'} _hover={{ bg: 'gray.100' }} borderRadius={2}>
+                                                    <Flex
+                                                        alignItems="center"
+                                                        gap={2}
+                                                        padding={2}
+                                                    >
+                                                        <Box padding={1} borderRadius={1} color={board.icon_color}>
+                                                            <TbAlignBoxTopCenter size={20} />
+                                                        </Box>
+                                                        <Text fontSize="0.875rem" margin={0} fontWeight="500">
+                                                            {board.board_title}
+                                                        </Text>
+                                                    </Flex>
                                                 </Flex>
                                             ))}
                                         </Box>
