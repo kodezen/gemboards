@@ -5,7 +5,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { Box, Flex, IconButton, Menu, Portal, Text } from '@chakra-ui/react';
 import ZBMenu from '@ZComponents/Chakra/ZBMenu';
 import { useState } from 'react';
-import CreateFolder from './CreateFolder/Index';
+import CreateFolder from './CreateFolder';
 
 //icons
 import { GoPlus } from 'react-icons/go';
@@ -14,9 +14,11 @@ const ProjectMenus = ({ setId, setOpenModal }) => {
     const projects = useSelector(state => state.projects);
     const folders = useSelector(state => state.folders);
     const boards = useSelector(state => state.boards);
+
     const [openFolders, setOpenFolders] = useState([]);
     const [openProjects, setOpenProjects] = useState([]);
     const [openFolderModal, setOpenFolderModal] = useState(false)
+    const [projectId, setProjectId] = useState(null)
 
     const closeFolderModal = () => {
         setOpenFolderModal(false);
@@ -214,7 +216,7 @@ const ProjectMenus = ({ setId, setOpenModal }) => {
                                 }}
                             >
                                 <Menu.Trigger asChild>
-                                    <IconButton aria-label="Add project" variant="ghost" size="xs" color="gray.700">
+                                    <IconButton aria-label="Add project" variant="ghost" size="xs" color="gray.700" onClick={() => setProjectId(project.id)}>
                                         {/* onclick this button will fire the menu portal */}
                                         <GoPlus />
                                     </IconButton>
@@ -313,6 +315,7 @@ const ProjectMenus = ({ setId, setOpenModal }) => {
                 <CreateFolder
                     openModal={openFolderModal}
                     onRequestClose={closeFolderModal}
+                    project_id={projectId}
                 />
             }
         </Flex>

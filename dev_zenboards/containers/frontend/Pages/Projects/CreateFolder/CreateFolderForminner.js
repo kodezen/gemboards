@@ -9,10 +9,10 @@ import { Field, useFormikContext } from 'formik';
 import React from 'react';
 import { __ } from '@wordpress/i18n';
 import CustomSwitch from '@ZComponents/CustomSwitch';
-import ZenTopBar from '@ZComponents/ZenTopBar';
+import { generateSlug } from '@ZUtils/helper';
 
 const CreateFolderForminner = () => {
-	const { setFieldValue} = useFormikContext();
+	const { setFieldValue } = useFormikContext();
 	return (
 		<VStack
 			display="flex"
@@ -22,26 +22,41 @@ const CreateFolderForminner = () => {
 			fontFamily="Inter"
 		>
 			<Box spaceY="6px" width="100%">
-				<Text fontSize="14px" fontWeight=" 500" as={ 'label' }>
-					{__( 'Name', 'zenboards' )}
+				<Text fontSize="14px" fontWeight=" 500" as={'label'}>
+					{__('Name', 'zenboards')}
 				</Text>
-					<Field
-						name="folderName"
-						as={ Input }
-						placeholder={__( 'Ex. Hello project', 'zenboards' )}
-						size="sm"
-						fontSize="14px"
-						color="var(--zenboards-text-color)"
-						border="1px solid var(--zenboards-border-color)"
-						borderRadius="4px"
-					/>
+				<Field
+					name="folder_title"
+					as={Input}
+					placeholder={__('Ex. Hello project', 'zenboards')}
+					size="sm"
+					fontSize="14px"
+					color="var(--zenboards-text-color)"
+					border="1px solid var(--zenboards-border-color)"
+					borderRadius="4px"
+					onBlur={(e) => setFieldValue('folder_slug', generateSlug(e.target.value))}
+				/>
 			</Box>
 			<Flex
 				justifyContent="space-between"
 				alignItems="center"
 				width="100%"
 			>
-				<ZenTopBar
+				<Flex direction="column" gap={2}>
+					<Text fontSize="0.875rem" fontWeight=" 500" as={'label'} m={0}>
+						{__('Make Private', 'zenboards')}
+					</Text>
+					<Text fontSize="0.75rem" m={0}>
+						{__('Only you and invited members have access', 'zenboards')}
+					</Text>
+				</Flex>
+
+				<Field
+					as={CustomSwitch}
+					name="is_private"
+					onChange={(e) => setFieldValue('is_private', e.target.checked)}
+				/>
+				{/* <ZenTopBar
 					title={__( 'Make Private', 'zenboards' )}
 					titleSize="md"
 					subtitle={__('Only you and invited members have access','zenboards')}
@@ -66,7 +81,7 @@ const CreateFolderForminner = () => {
 							) }
 						</Field>
 					}
-				/>
+				/> */}
 			</Flex>
 		</VStack>
 	);

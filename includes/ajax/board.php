@@ -24,7 +24,7 @@ class Board extends AbstractAjaxHandler
                     'board_type' => 'string',
                     'owner_id' => 'integer',
                     'project_id' => 'integer',
-                    'folder_id' => 'integer',
+                    'folder_id' => 'integer | null',
                 ]
             ],
             'get_board' => [
