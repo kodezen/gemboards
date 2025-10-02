@@ -10,8 +10,12 @@ import { deleteFolder } from '@ZRedux/slices/folderSlice/folderSlice';
 import CreateBoard from './Board';
 
 //icons
-import { GoPlus } from 'react-icons/go';
-import { TbAlignBoxTopCenter } from 'react-icons/tb';
+import { GoLink, GoPlus } from 'react-icons/go';
+import { TbAlignBoxTopCenter, TbDroplet } from 'react-icons/tb';
+import { LuCopy, LuPencil } from 'react-icons/lu';
+import { FaRegStar } from 'react-icons/fa6';
+import { HiOutlineArchive } from 'react-icons/hi';
+import { FaRegTrashAlt } from 'react-icons/fa';
 
 const ProjectMenus = ({ setId, setOpenModal }) => {
     const projects = useSelector(state => state.projects);
@@ -336,7 +340,7 @@ const ProjectMenus = ({ setId, setOpenModal }) => {
                                     {openFolders.includes(folder.id) && boardMap[folder.id]?.length > 0 && (
                                         <Box ml={4} mt={1}>
                                             {boardMap[folder.id].map((board) => (
-                                                <Flex key={board.id} justifyContent="space-between" alignItems={'center'} _hover={{ bg: 'gray.100' }} borderRadius={2}>
+                                                <Flex key={board.id} justifyContent="space-between" alignItems={'center'} pr={4} _hover={{ bg: 'gray.100' }} borderRadius={2}>
                                                     <Flex
                                                         alignItems="center"
                                                         gap={2}
@@ -349,6 +353,80 @@ const ProjectMenus = ({ setId, setOpenModal }) => {
                                                             {board.board_title}
                                                         </Text>
                                                     </Flex>
+                                                    {/* <OptionMenu /> */}
+
+                                                    <ZBMenu
+                                                        variant="ghost"
+                                                        items={[
+                                                            {
+                                                                label: __('Rename', 'zenboards'),
+                                                                value: 'rename',
+                                                                icon: <LuPencil />,
+                                                                styles: { fontWeight: '500' },
+                                                                onClick: () => {
+
+                                                                },
+                                                            },
+                                                            {
+                                                                label: __('Copy Link', 'zenboards'),
+                                                                value: 'copy-link',
+                                                                icon: <GoLink />,
+                                                                styles: { fontWeight: '500' },
+                                                                onClick: () => {
+
+                                                                },
+                                                            },
+                                                            {
+                                                                label: __('Color', 'zenboards'),
+                                                                value: 'color',
+                                                                icon: <TbDroplet />,
+                                                                styles: { fontWeight: '500' },
+                                                                onClick: () => {
+
+                                                                },
+                                                            },
+                                                            {
+                                                                label: __('Favorite', 'zenboards'),
+                                                                value: 'favorite',
+                                                                icon: <FaRegStar />,
+                                                                styles: { fontWeight: '500' },
+                                                                onClick: () => {
+
+                                                                },
+                                                            },
+                                                            {
+                                                                label: __('Duplicate', 'zenboards'),
+                                                                value: 'duplicate',
+                                                                icon: <LuCopy />,
+                                                                styles: { fontWeight: '500' },
+                                                                onClick: () => {
+
+                                                                },
+                                                            },
+                                                            {
+                                                                label: __('Archive', 'zenboards'),
+                                                                value: 'archive',
+                                                                icon: <HiOutlineArchive />,
+                                                                styles: { fontWeight: '500' },
+                                                                onClick: () => {
+
+                                                                },
+                                                            },
+                                                            {
+                                                                label: __('Delete', 'zenboards'),
+                                                                value: 'delete',
+                                                                icon: <FaRegTrashAlt />,
+                                                                styles: {
+                                                                    color: 'fg.error',
+                                                                    fontWeight: '600',
+                                                                    _hover: { bg: 'bg.error', color: 'fg.error' },
+                                                                },
+                                                                onClick: () => {
+
+                                                                },
+                                                            },
+                                                        ]}
+                                                    />
                                                 </Flex>
                                             ))}
                                         </Box>
