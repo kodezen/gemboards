@@ -985,7 +985,7 @@ h2.react-datepicker__current-month {
   background: var(--zenboards-primary-color);
 }
 /*!*********************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/containers/frontend/pages/TaskPage/TaskDetails/styles.scss ***!
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/containers/frontend/Pages/TaskPage/TaskDetails/styles.scss ***!
   \*********************************************************************************************************************************************************************************************************************************************************************************************************************************/
 .zb-react-modal--task-modal .zb-react-modal__content {
   max-height: 84vh;

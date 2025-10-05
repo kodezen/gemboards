@@ -14,14 +14,15 @@ import { useDispatch, useSelector } from 'react-redux';
 import SelectAndAddMembers from '@ZComponents/SelectAndAddMembers';
 import { addMemberToCard, removeMemberFromCard } from '@ZRedux/slices/BoardSlice/cardMember/cardMember';
 import MoveCardDropdown from './MoveCardDropdown';
+import Labels from './Labels';
 import axios from 'axios';
 import AttachmentsModal from './AttachmentsModal';
 import Select from 'react-select';
-import Labels from './Labels';
 import Checklist from './Checklist';
 import CheckListPopover from './Checklist/CheckListPopover';
 import ZBDrawer from '@ZComponents/Chakra/ZBDrawer';
 import { useFormikContext } from 'formik';
+
 //icons
 import { LuUserRound, LuPencilLine } from "react-icons/lu";
 import { FaRegCalendarAlt } from "react-icons/fa";
@@ -124,9 +125,13 @@ const TaskModal = ({
         value: p.slug,
     })) : [];
 
+    const onDrawerClose = () =>{
+        navigate(`/boards/${cardData?.board_id}`);
+        setIsOpen(false);
+    } 
     return (
         <>
-            <ZBDrawer size="lg" backdrop={false} open={isOpen} onOpenChange={setIsOpen} close={() => setIsOpen(false)} title={cardData?.title}>
+            <ZBDrawer size="lg" backdrop={false} open={isOpen} onOpenChange={setIsOpen} close={onDrawerClose} title={cardData?.title}>
                 <Heading fontSize="24px" fontWeight="600" color="var(--zenboards-text-color)" paddingBottom={6}>
                     {__(cardData?.title, "zenboards")}
                 </Heading>

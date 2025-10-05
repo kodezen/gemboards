@@ -30,6 +30,7 @@ const ColumnCard = ({
   assignee = [],
   columnId,
   cardId,
+  taskId,
   cardIndex,
   columnIndex,
   openCardId,
@@ -206,7 +207,7 @@ const ColumnCard = ({
             borderColor="gray.200"
             onClick={() => {
               setOpenCardId(null);
-              navigate(`/boards/${boardId}?task_id=${cardId}&title=${title.toLocaleLowerCase().replace(/\s+/g, '_')}`);
+              navigate(`/boards/${boardId}?task_id=${taskId}&title=${title.toLocaleLowerCase().replace(/\s+/g, '_')}`);
             }}
           >
             {columnTile}

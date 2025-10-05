@@ -4,9 +4,9 @@ import { Box } from '@chakra-ui/react';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import ColumnCard from '@ZComponents/Card/ColumnCard';
-import TaskModal from '@ZContainers/frontend/pages/TaskPage/TaskDetails/TaskModal';
 import { useDndMonitor } from '@dnd-kit/core';
 import { useQuery } from '@ZUtils/helper';
+import TaskModal from '@ZContainers/frontend/Pages/TaskPage/TaskDetails/TaskModal';
 
 const SortableCard = ({ card, columnId, cardIndex, columnIndex, openCardId, setOpenCardId }) => {
   const {
@@ -27,12 +27,12 @@ const SortableCard = ({ card, columnId, cardIndex, columnIndex, openCardId, setO
     onDragCancel: () => setIsSorting(false),
   });
   const location = useQuery();
-  const task_id = location.get('task_id') ?? null;
+  const task_id = Number(location.get('task_id')) ?? null;
 
-  React.useEffect(()=>{
-    if (task_id) setIsOpenModal(true);
+  React.useEffect(() => {
+    if (task_id) setIsOpenModal(task_id);
     else setIsOpenModal(false);
-  },[task_id])
+  }, [task_id]);
 
   return (
     <Box
@@ -47,6 +47,7 @@ const SortableCard = ({ card, columnId, cardIndex, columnIndex, openCardId, setO
       }}
     >
       <ColumnCard
+        taskId={card.task_id}
         cardIndex={cardIndex}
         columnIndex={columnIndex}
         title={card.title}
@@ -62,7 +63,8 @@ const SortableCard = ({ card, columnId, cardIndex, columnIndex, openCardId, setO
         key={`task-modal-${card.id}`}
         cardIndex={cardIndex}
         columnIndex={columnIndex}
-        isOpen={isOpenModal}
+        // isOpen={isOpenModal}
+        isOpen={isOpenModal === card.task_id}
         setIsOpen={setIsOpenModal}
         card={card}
       />
