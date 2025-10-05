@@ -117,32 +117,38 @@ class Database
     {
         $is_created = get_option('zenboards_initial_labels_created', false);
 
-        if( $is_created ) {
+        if ($is_created) {
             return;
         }
 
         $taxonomy = ZENBOARDS_PLUGIN_SLUG . '_label';
-
         $labels = Helper::config('default_labels');
 
-        $count = true;
+        if (empty($labels)) {
+            update_option('zenboards_initial_labels_created', true);
+            return;
+        }
+
+        $all_created_successfully = true;
 
         foreach ($labels as $label) {
-            if (!term_exists($label['name'], $taxonomy)) {
-                $term = wp_insert_term($label['name'], $taxonomy, [
-                    'slug' => sanitize_title($label['name']),
+            if (!term_exists($label['title'], $taxonomy)) {
+                $term = wp_insert_term($label['title'], $taxonomy, [
+                    'slug' => sanitize_title($label['title']),
                 ]);
 
-                if (!is_wp_error($term)) {
-                    $term_id = $term['term_id'];
-                    update_term_meta($term_id, 'bg_color', $label['bg_color']);
-                    update_term_meta($term_id, 'text_color', $label['text_color']);
-                    $count = false;
+                if (is_wp_error($term)) {
+                    $all_created_successfully = false;
+                    continue;
                 }
+
+                $term_id = $term['term_id'];
+                update_term_meta($term_id, 'bg_color', $label['bg_color']);
+                update_term_meta($term_id, 'text_color', $label['text_color']);
             }
         }
 
-        if( $count === true ) {
+        if ($all_created_successfully) {
             update_option('zenboards_initial_labels_created', true);
         }
     }
