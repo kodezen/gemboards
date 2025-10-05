@@ -302,7 +302,7 @@ const boardSlice = createSlice({
                             ...column,
                             cards: column.cards.map((card) => {
                                 if (card.id === cardData.id) {
-                                    return newCard; // Ensure title and id is mapped
+                                    return { ...card, ...newCard }; // Ensure title and id is mapped
                                 }
                                 return card;
                             }),

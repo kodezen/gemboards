@@ -11,6 +11,8 @@ import CreateBoard from '../Board';
 //icons
 import { GoPlus } from 'react-icons/go';
 import FolderMap from './FolderMap';
+import { FaRegTrashAlt } from 'react-icons/fa';
+import { LuPencil } from 'react-icons/lu';
 
 const ProjectMenus = ({ setId, setOpenModal }) => {
     const projects = useSelector(state => state.projects);
@@ -173,6 +175,7 @@ const ProjectMenus = ({ setId, setOpenModal }) => {
                                     {
                                         label: __('Update', 'zenboards'),
                                         value: 'update',
+                                        icon: <LuPencil />,
                                         styles: { fontWeight: '600' },
                                         onClick: () => {
                                             setId(project.id);
@@ -182,6 +185,7 @@ const ProjectMenus = ({ setId, setOpenModal }) => {
                                     {
                                         label: __('Delete', 'zenboards'),
                                         value: 'delete',
+                                        icon: <FaRegTrashAlt />,
                                         styles: {
                                             color: 'fg.error',
                                             fontWeight: '600',

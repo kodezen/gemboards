@@ -248,6 +248,12 @@ export const getInitialCardData = (data) => {
 			time: "",
 		},
 		assignee: [],
+		checklist: [],
+		comments: [],
+		activity: [],
+		priority: [],
+		labels: [],
+		attachments: [],
 		sort_order: data.sort_order,
 	};
 };

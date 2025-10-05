@@ -11,7 +11,7 @@ import { deleteBoard } from '@ZRedux/slices/BoardSlice/BoardSlice';
 import { GoLink } from 'react-icons/go';
 import { TbAlignBoxTopCenter, TbDroplet } from 'react-icons/tb';
 import { LuCopy, LuPencil } from 'react-icons/lu';
-import { FaRegStar } from 'react-icons/fa6';
+import { FaPlus, FaRegStar } from 'react-icons/fa6';
 import { HiOutlineArchive } from 'react-icons/hi';
 import { FaRegTrashAlt } from 'react-icons/fa';
 
@@ -185,6 +185,7 @@ const FolderMap = ({
                                                 {
                                                     label: __('Update', 'zenboards'),
                                                     value: 'update',
+                                                    icon: <LuPencil />,
                                                     styles: { fontWeight: '600' },
                                                     onClick: () => {
                                                         if (folder?.board_id) {
@@ -199,6 +200,7 @@ const FolderMap = ({
                                                 {
                                                     label: __('Create Board', 'zenboards'),
                                                     value: 'create',
+                                                    icon: <FaPlus />,
                                                     styles: { fontWeight: '600' },
                                                     onClick: () => {
                                                         setProjectId(project.id);
@@ -209,6 +211,7 @@ const FolderMap = ({
                                                 {
                                                     label: __('Delete', 'zenboards'),
                                                     value: 'delete',
+                                                    icon: <FaRegTrashAlt />,
                                                     styles: {
                                                         color: 'fg.error',
                                                         fontWeight: '600',
