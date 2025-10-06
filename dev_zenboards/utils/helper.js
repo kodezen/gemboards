@@ -361,16 +361,6 @@ export const handleSliceSuccess = (thunkAPI, message) => {
 	);
 };
 
-export const reactDebounce = (callback, wait) => {
-	let timeout;
-	return (...args) => {
-		clearTimeout(timeout);
-		timeout = setTimeout(function () {
-			callback.apply(this, args);
-		}, wait);
-	};
-};
-
 export const initialColumnData = () => {
 	return [
 		{

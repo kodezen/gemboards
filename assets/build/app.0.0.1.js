@@ -17207,7 +17207,6 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   nonce: () => (/* binding */ nonce),
 /* harmony export */   plugin_root_path: () => (/* binding */ plugin_root_path),
 /* harmony export */   plugin_root_url: () => (/* binding */ plugin_root_url),
-/* harmony export */   reactDebounce: () => (/* binding */ reactDebounce),
 /* harmony export */   rest_url: () => (/* binding */ rest_url),
 /* harmony export */   route_path: () => (/* binding */ route_path),
 /* harmony export */   runUploader: () => (/* binding */ runUploader),
@@ -17528,15 +17527,6 @@ const handleSliceSuccess = (thunkAPI, message) => {
     isShow: true,
     type: "success"
   }));
-};
-const reactDebounce = (callback, wait) => {
-  let timeout;
-  return (...args) => {
-    clearTimeout(timeout);
-    timeout = setTimeout(function () {
-      callback.apply(this, args);
-    }, wait);
-  };
 };
 const initialColumnData = () => {
   return [{
