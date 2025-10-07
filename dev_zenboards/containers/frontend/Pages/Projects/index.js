@@ -13,6 +13,7 @@ import { createColumn } from '@ZRedux/slices/BoardSlice/columns/columns';
 import { addMemberToBoard } from '@ZRedux/slices/BoardSlice/boardMember/boardMember';
 import { createFolder, getFolders } from '@ZRedux/slices/folderSlice/folderSlice';
 import ProjectMenus from './ProjectMenus';
+import { GoPlus } from 'react-icons/go';
 
 const CreateProject = () => {
 	const projects = useSelector(state => state.projects);

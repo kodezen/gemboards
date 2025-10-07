@@ -67,6 +67,7 @@ const IconColor = ({ children, colors = [], textTitle, bgTitle, defaultTextColor
                                                         border="2px solid var(--zenboards-secondary-color)"
                                                         onClick={() => {
                                                             setTextColor(color);
+                                                            handleColorSelect(color)
                                                             if (onSelectColor) onSelectColor(color);
                                                             if (setOpenMenu) setOpenMenu(false);
                                                             if (textColorSaveHandler) textColorSaveHandler(color);

@@ -67,8 +67,15 @@ const Dashboard = () => {
     };
 
     return (
-        <Box maxW="1072px" p="16px" mx="auto" display="flex" flexDirection="column" gap="40px">
-            <Formik
+        <Box 
+        // maxW="1072px" 
+        p="16px" 
+        // mx="auto"
+        // display="flex" 
+        // flexDirection="column"
+        // gap="40px"
+         >
+            {/* <Formik
                 enableReinitialize
                 initialValues={getBoardsInitialValue(id, boards.data)}
                 onSubmit={handleSubmit}
@@ -84,8 +91,9 @@ const Dashboard = () => {
                     isOpenCardId={isOpenCardId}
                     setIsOpenCardId={setIsOpenCardId}
                 />
-            </Formik>
-            <MyTasksTabContiner />
+            </Formik> */}
+            {/* <MyTasksTabContiner /> */}
+            <DashboardFormInner/>
         </Box>
     );
 };
