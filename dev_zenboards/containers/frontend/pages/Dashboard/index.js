@@ -19,6 +19,11 @@ import {
 import { createColumn } from '@ZRedux/slices/BoardSlice/columns/columns';
 import MyTasksTabContiner from './MyTasksTabContiner';
 import DashboardFormInner from './DashboardFormInner';
+import { IoBarChartOutline } from "react-icons/io5";
+import { LuSquareKanban } from "react-icons/lu";
+import ZBTabs from '@ZComponents/Chakra/Tabs';
+import Overview from './Overview';
+import Project from './Projects';
 
 const Dashboard = () => {
     const boards = useSelector(state => state.boards);
@@ -66,6 +71,25 @@ const Dashboard = () => {
         base: "repeat(1, 1fr)", sm: "repeat(2, 1fr)", md: "repeat(2, 1fr)", lg: "repeat(2, 1fr)", xl: "repeat(3, 1fr)"
     };
 
+      const tabs = [
+              {
+                value: "Overview",
+                label: "Overview",
+                icon: <IoBarChartOutline size={15} />,
+                content: <>
+                 <Overview/>
+                </>
+              },
+              {
+                value: "Projects",
+                label: "Projects",
+                icon: <LuSquareKanban size={15}/>,
+                content: <>
+                 <Project/>
+                </>
+              },
+            ]
+
     return (
         <Box 
         // maxW="1072px" 
@@ -93,7 +117,18 @@ const Dashboard = () => {
                 />
             </Formik> */}
             {/* <MyTasksTabContiner /> */}
-            <DashboardFormInner/>
+            {/* <DashboardFormInner/> */}
+
+         <Box>
+         <Box fontSize='0.875rem' padding={2} fontWeight='500' color='var(--zenboards-gray-color)' borderBottom='1px solid var(--zenboards-border-color)'>{__('Dashboard' , 'zenboards')}          
+         </Box>
+            
+         <ZBTabs
+           tabs={tabs}
+           defaultValue="Overview"
+           localStorageKey="zenboard-board-type-view"
+        />
+        </Box>
         </Box>
     );
 };

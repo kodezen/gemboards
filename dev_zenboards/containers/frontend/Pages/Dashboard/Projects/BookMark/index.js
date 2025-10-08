@@ -1,9 +1,12 @@
-import { Box, Flex ,Text} from '@chakra-ui/react';
+import { Box, CloseButton, Flex ,IconButton,Text} from '@chakra-ui/react';
 import { __ } from '@wordpress/i18n';
 import React from 'react';
+import { LuSquareKanban } from "react-icons/lu";
+import { ImAttachment } from "react-icons/im";
+import { LuFileX2 } from "react-icons/lu";
 
 const data=[
-  // {list:'In Dev Team' }
+  {list:'In Dev Team' }
 ]
 
 const BookMark = () => {
@@ -11,46 +14,65 @@ const BookMark = () => {
     <Flex 
        border='1px solid var(--zenboards-border-color)' 
        flexDirection='column' 
-       gap={4}
        borderRadius='6px'
        height='100%'
       >
          <Text borderBottom="1px solid var(--zenboards-border-color)"  fontWeight='500' padding={4}>
            {__('Bookmark' , 'zenboards')}
          </Text>
+
        {
-         data.length === 0 ?
-         <Flex flexDirection='column' justifyContent='center' alignItems='center' padding='24px 16px' gap={4}>
-           <Box><svg xmlns="http://www.w3.org/2000/svg" width="26" height="30" viewBox="0 0 26 30" fill="none">
-   <path d="M7.34894 14.7239C7.86964 14.2032 8.71366 14.2032 9.23436 14.7239C9.75506 15.2446 9.75506 16.0886 9.23436 16.6093L6.84373 18.9999L9.23436 21.3905C9.75506 21.9112 9.75505 22.7553 9.23436 23.276C8.71366 23.7967 7.86964 23.7967 7.34894 23.276L4.95831 20.8853L2.56769 23.276C2.04699 23.7967 1.20297 23.7967 0.682272 23.276C0.161574 22.7553 0.161573 21.9112 0.682272 21.3905L3.0729 18.9999L0.682272 16.6093C0.161573 16.0886 0.161573 15.2446 0.682272 14.7239C1.20297 14.2032 2.04699 14.2032 2.56769 14.7239L4.95831 17.1145L7.34894 14.7239ZM1.62498 9.66658V4.33325C1.62498 3.27239 2.04671 2.25527 2.79686 1.50513C3.547 0.754981 4.56412 0.333252 5.62498 0.333252H17.625C17.9786 0.333252 18.3176 0.473828 18.5677 0.723877L25.2344 7.39054C25.4844 7.64059 25.625 7.97963 25.625 8.33325V25.6666C25.625 26.7275 25.2033 27.7446 24.4531 28.4947C23.703 29.2449 22.6858 29.6666 21.625 29.6666H2.95831C2.22193 29.6666 1.62498 29.0696 1.62498 28.3333C1.62498 27.5969 2.22193 26.9999 2.95831 26.9999H21.625C21.9786 26.9999 22.3176 26.8593 22.5677 26.6093C22.8177 26.3592 22.9583 26.0202 22.9583 25.6666V10.9999H18.9583C17.8974 10.9999 16.8803 10.5782 16.1302 9.82804C15.38 9.0779 14.9583 8.06078 14.9583 6.99992V2.99992H5.62498C5.27136 2.99992 4.93232 3.1405 4.68227 3.39054C4.43222 3.64059 4.29165 3.97963 4.29165 4.33325V9.66658C4.29165 10.403 3.69469 10.9999 2.95831 10.9999C2.22193 10.9999 1.62498 10.403 1.62498 9.66658ZM17.625 6.99992C17.625 7.35354 17.7656 7.69258 18.0156 7.94263C18.2657 8.19267 18.6047 8.33325 18.9583 8.33325H22.4062L17.625 3.552V6.99992Z" fill="#141A24"/>
-   </svg>
-          </Box>
-         <Text fontWeight='600'>
-           {__('Your bookmark list is empty' , 'zenboards')}
-         </Text>
-         <Text textAlign='center' paddingInline={4} fontSize='0.875rem' color='var(--zenboards-gray-color)'>
-           {__('You haven’t saved anything yet. Bookmark your favorites to find them quickly.' , 'zenboards')}
-         </Text>
-         </Flex>
+         data.length > 0 
+         ?
+            <Box height='100%'>
+              {
+                 data.map(item=>{
+                return (
+                  <Flex padding='5px 12px' background='#F6F7F8'> 
+                <Flex alignItems='center' gap={1} width='90%'> 
+                <LuSquareKanban/>
+                <Text fontSize='0.875rem'>{__('List' , 'zenboards')}</Text> 
+                <Box color='var(--zenboards-gray-color)'>•</Box>
+                <Text fontSize='0.75rem' color='var(--zenboards-gray-color)'>{item.list}</Text> 
+              </Flex>
+              <Flex gap='8px'>
+                <IconButton variant='outline' size='xs' background='#FFF'>
+                 <ImAttachment/>
+                </IconButton>
+                <CloseButton variant='outline' size='xs' background='#FFF'/>
+              </Flex>
+                </Flex> 
+                )
+              })
+            }
+            </Box>
            :
-             data.map(item=>{
-               return(
-             <Flex padding='0px 0px 30px 16px' flexDir='column' gap={2}> 
-              <Flex alignItems='center' gap={1}> 
-               <Box>
-                 <svg xmlns="http://www.w3.org/2000/svg" width="17" height="18" viewBox="0 0 17 18" fill="none">
-   <path d="M15.1667 3.16675C15.1667 2.70651 14.7936 2.33341 14.3334 2.33341H2.66669C2.20645 2.33341 1.83335 2.70651 1.83335 3.16675V14.8334C1.83335 15.2937 2.20645 15.6667 2.66669 15.6667H14.3334C14.7936 15.6667 15.1667 15.2937 15.1667 14.8334V3.16675ZM11 12.3334V4.83342C11 4.37318 11.3731 4.00008 11.8334 4.00008C12.2936 4.00008 12.6667 4.37318 12.6667 4.83342V12.3334C12.6667 12.7937 12.2936 13.1667 11.8334 13.1667C11.3731 13.1667 11 12.7937 11 12.3334ZM4.33335 10.6667V4.83342C4.33335 4.37318 4.70645 4.00008 5.16669 4.00008C5.62692 4.00008 6.00002 4.37318 6.00002 4.83342V10.6667C6.00002 11.127 5.62692 11.5001 5.16669 11.5001C4.70645 11.5001 4.33335 11.127 4.33335 10.6667ZM7.66669 8.16675V4.83342C7.66669 4.37318 8.03978 4.00008 8.50002 4.00008C8.96026 4.00008 9.33335 4.37318 9.33335 4.83342V8.16675C9.33335 8.62699 8.96026 9.00008 8.50002 9.00008C8.03978 9.00008 7.66669 8.62699 7.66669 8.16675ZM16.8334 14.8334C16.8334 16.2141 15.7141 17.3334 14.3334 17.3334H2.66669C1.28598 17.3334 0.166687 16.2141 0.166687 14.8334V3.16675C0.166687 1.78604 1.28598 0.666748 2.66669 0.666748H14.3334C15.7141 0.666748 16.8334 1.78604 16.8334 3.16675V14.8334Z" fill="#141A24"/>
-                 </svg>
-              </Box> 
-               <Text fontSize='0.875rem'>{__('List' , 'zenboards')}</Text> 
-               <Box color='var(--zenboards-gray-color)'>•</Box>
-               <Text fontSize='0.75rem' color='var(--zenboards-gray-color)'>{item.list}</Text> 
-               </Flex>
-             </Flex>
-               )
-             })
+           (
+            <Box  height='100%'>    
+            <Flex 
+                flexDirection='column' 
+                justifyContent='center' 
+                alignItems='center' 
+                padding='24px 16px' 
+                gap={4}
+                >
+                <LuFileX2 size={30}/>
+                  <Text fontWeight='600'>
+                    {__('Your bookmark list is empty' , 'zenboards')}
+                  </Text>
+                  <Text 
+                    textAlign='center' 
+                    paddingInline={4} 
+                    fontSize='0.875rem' 
+                    color='var(--zenboards-gray-color)'
+                    >
+                    {__('You haven’t saved anything yet. Bookmark your favorites to find them quickly.' , 'zenboards')}
+                 </Text>
+            </Flex>
+            </Box> 
+             )
        }
-       </Flex>
+    </Flex>
   );
 };
 

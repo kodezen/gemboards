@@ -8,8 +8,8 @@ const Sprint = () => {
   return (
     <Flex 
     border='1px soldid var(--zenboards-border-color)' 
-    flexDirection='column' 
-    gap={4}>
+    flexDirection='column'
+    >
       <Text borderBottom="1px solid var(--zenboards-border-color)"  fontWeight='500' padding={4}>
         {__('Sprint' , 'zenboards')}
       </Text>

@@ -11,18 +11,25 @@ const tasks =[
 
 const AllTasks = () => {
   return (
-   <Flex gap={6}>
-   {
-    tasks.map(item=>{
-      return(
-    <Flex border='1px solid var(--zenboards-border-color)' padding={4} flexDirection='column' borderRadius='4px' gap={2} flex={1}>
-     <Text fontSize='0.875rem' color='var(--zenboards-gray-color)'>{item.name}</Text>
-     <Text fontSize='1.875rem' fontWeight='600'>{item.total_number}</Text>
-     <Text color='var(--zenboards-gray-color)' fontSize='0.75rem'>{item.days}</Text>
-    </Flex>
-      )
-    })
-   }
+   <Flex gap={4} paddingTop={2}>
+     {
+       tasks.map(item=>{
+        return(
+          <Flex 
+             border='1px solid var(--zenboards-border-color)' 
+             padding={4} 
+             flexDirection='column' 
+             borderRadius='4px' 
+             gap={2} 
+             flex={1}
+             >
+              <Text fontSize='0.875rem'  color='var(--zenboards-gray-color)'>{item.name}</Text>
+              <Text fontSize='1.875rem' padding={0} margin={0} fontWeight='600'>{item.total_number}</Text>
+              <Text color='var(--zenboards-gray-color)' padding={0} margin={0} fontSize='0.75rem'>{item.days}</Text>
+          </Flex>
+          )
+       })
+     }
    </Flex>
   );
 };

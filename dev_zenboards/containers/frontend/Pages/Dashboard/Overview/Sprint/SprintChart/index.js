@@ -13,10 +13,13 @@ import {
 
 const SprintChart = () => {
   const lineData = [
-    { Total: 10, Started: 5, Completed: 3 },
-    { Total: 20, Started: 10, Completed: 7 },
-    { Total: 30, Started: 15, Completed: 10 },
-    { Total: 40, Started: 20, Completed: 10 },
+    { Total:10, Started: 5, Completed: 10 },
+    { Total: 30, Started: 5, Completed: 20 },
+    { Total: 10, Started: 10, Completed: 10 },
+    { Total: 50, Started: 10, Completed: 20 },
+    { Total: 40, Started: 10, Completed: 20 },
+    { Total: 40, Started: 10, Completed: 20 },
+    { Total: 40, Started: 10, Completed: 20 },
   ];
 
   const renderLegend = (props) => {
@@ -31,7 +34,7 @@ const SprintChart = () => {
         {orderedPayload.map((entry, index) => {
           if (!entry) return null;
 
-          let textColor = "#38414A";
+          let textColor = "var(--zenboards-font-black)";
           if (entry.value === "Started") textColor = "#EA580C";
           if (entry.value === "Completed") textColor = "#22A06B";
 
@@ -61,7 +64,7 @@ const CustomTooltip = ({ active, payload, label }) => {
         {payload.map((entry, index) => (
           <Flex key={index} alignItems="center" gap={2}>
             <Box w="4px" h="12px" bg={entry.color} borderRadius='999px'/>
-            <Flex color='vaer(--zenboards-font-black)'> 
+            <Flex color='var(--zenboards-font-black)'> 
               <Text fontSize="0.75rem" gap={1}>
               {entry.name}:</Text>
             </Flex>
@@ -77,49 +80,48 @@ const CustomTooltip = ({ active, payload, label }) => {
 };
 
   return (
-    <Box padding='0px 12px 16px 12px'>
+    <Box padding='0px 16px 16px 16px'>
       <Box h="300px" border="1px solid var(--zenboards-border-color)" borderRadius='4px'>
         <ResponsiveContainer width="100%" height="100%">
           <LineChart data={lineData}>
             <Legend content={renderLegend} verticalAlign="top" align="left" />
 
             <XAxis axisLine={false} tick={false} />
-<YAxis
-  type="number"
-  orientation="right"
-  ticks={[5, 10, 20, 30, 40, 50]}
-  domain={[5, 50]}
-  axisLine={false}
-  tickLine={false}
-  stroke="var(--zenboards-border-color)"
-  scale="linear"
-  allowDecimals={false}
-  tick={({ x, y, payload }) => (
-    <text
-      x={x + 10}
-      y={y}
-      textAnchor="middle"
-      fill="var(--zenboards-font-black)"
-      fontSize="0.75rem"
-      dy={4}
-    >
-      {payload.value}
-    </text>
-  )}
-/>
+            <YAxis
+              type="number"
+              orientation="right"
+              ticks={[5, 10, 20, 30, 40, 50]}
+              domain={[4, 50]} 
+              axisLine={false}
+              tickLine={false}
+              textAnchor="start"
+              stroke="var(--zenboards-border-color)"
+              scale="linear"
+              allowDecimals={false}
+              tick={({ x, y, payload }) => (
+                <text
+                  x={x + 5} 
+                  y={y}
+                  fill="var(--zenboards-font-black)"
+                  fontSize="0.75rem"
+                  dy={4}
+               >
+                  {payload.value}
+                </text>
+                  )}
+            />
 
-<CartesianGrid
-  vertical={false}
-  stroke="var(--zenboards-border-color)"
-  strokeDasharray="0"
-  horizontal={true}
-/>
+            <CartesianGrid
+               vertical={false}
+               stroke="var(--zenboards-border-color)"
+               strokeDasharray="0"
+              horizontal={true}
+            />
 
             <Tooltip content={<CustomTooltip />} />
-
-            <Line type="linear" dataKey="Total" stroke="#000000" strokeWidth={0.5} dot={false} />
-            <Line type="linear" dataKey="Started" stroke="red" strokeWidth={0.5} dot={false} />
-            <Line type="linear" dataKey="Completed" stroke="green" strokeWidth={0.5} dot={false} />
+            <Line type="linear" dataKey="Total" stroke="var(--zenboards-font-black)" strokeWidth={0.9} dot={false} />
+            <Line type="linear" dataKey="Started" stroke="#EA580C" strokeWidth={0.9} dot={false} />
+            <Line type="linear" dataKey="Completed" stroke="#22A06B" strokeWidth={0.9} dot={false} />
           </LineChart>
         </ResponsiveContainer>
       </Box>

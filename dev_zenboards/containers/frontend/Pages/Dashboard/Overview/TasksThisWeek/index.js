@@ -1,5 +1,5 @@
 import React from 'react';
-import { Avatar, AvatarGroup, Box, Button, Table, Text} from '@chakra-ui/react';
+import { Avatar, AvatarGroup, Badge, Box, Button, Table, Text} from '@chakra-ui/react';
 import { __ } from '@wordpress/i18n';
 import { CiFlag1 } from "react-icons/ci";
 
@@ -21,18 +21,18 @@ const items = [
         <Avatar.Fallback>+3</Avatar.Fallback>
       </Avatar.Root>
     </AvatarGroup>, 
-    end_Date: 999.99 ,
+    end_Date: 'Nov 5, 2025' ,
     status:'to-do',
     priority:__('low' , 'zenboards')
   },
 
-  { id: 1, 
+  { id: 2, 
     name: "Academy LMS home page  UI design", 
     assignees: <Avatar.Root shape="full" size="xs">
         <Avatar.Fallback name="Random User" />
         <Avatar.Image src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04" />
       </Avatar.Root>,
-    end_Date: 999.99 ,
+    end_Date: 'Nov 5, 2025' ,
     status:'done',
     priority:__('high' , 'zenboards')
   },
@@ -45,8 +45,8 @@ const TaskThisWeek = () => {
      <Table.Header>
        <Table.Row border='1px solid var(--zenboards-border-color)'>
        <Table.Cell colSpan={3} border='none' fontSize="1rem" fontWeight="500" color="var(--zenboards-font-black)">
-      {__('Tasks this week', 'zenboards')}
-      </Table.Cell>
+         {__('Tasks this week', 'zenboards')}
+       </Table.Cell>
      <Table.Cell colSpan={2} border='none' textAlign='right'>
       <Button color='var(--zenboards-primary-color)' variant='plain' padding={0}>
         {__('View All', 'zenboards')}
@@ -75,7 +75,7 @@ const TaskThisWeek = () => {
           fontSize="0.875rem" 
           color="var(--zenboards-gray-color)" 
           border="none"
-          width='116px'
+          width='10%'
           >
           {__('Priority', 'zenboards')}
     </Table.Cell>
@@ -85,26 +85,50 @@ const TaskThisWeek = () => {
   <Table.Body borderInline='1px solid var(--zenboards-border-color)'>
     {items.map((item) => (
       <Table.Row key={item.id} borderBottom='1px solid var(--zenboards-border-color)'>
-        <Table.Cell  color='var(--zenboards-font-black)' fontSize="0.875rem" border='none'>{item.name}</Table.Cell>
+        <Table.Cell  
+          color='var(--zenboards-font-black)' 
+          fontSize="0.875rem" 
+          border='none'
+          display='flex'
+          gap='16px'
+          >{item.name}
+           {
+                item.bug === true ?
+                <Badge 
+                colorPalette="red"
+                          borderRadius='4px' 
+                          border='1px solid var(--zenboards-border-color)' 
+                          fontSize='0.75rem' 
+                          size='md'
+                          >
+                            {__('Bugs' , 'zenboards')}
+                          </Badge>
+                         :
+                         ''
+                      }
+        </Table.Cell>
         <Table.Cell  color='var(--zenboards-font-black)' fontSize="0.875rem" border='none'>{item.assignees}</Table.Cell>
-        <Table.Cell  color='var(--zenboards-font-black)' fontSize="0.875rem" border='none'>${item.end_Date}
+        <Table.Cell  color='var(--zenboards-font-black)' fontSize="0.875rem" border='none'>{item.end_Date}
         </Table.Cell>
         <Table.Cell 
               fontSize='0.75rem'
               border='none'
               fontWeight='500'
               >
-                <Box width='60px' display='flex' alignItems='center' justifyContent='center' padding='3px' borderRadius='4px' background={item.status === 'to-do' ? 'var(--zenboards-border-color)' : '#BAF3DB'}
-                color={item.status === 'to-do' ? 'var(--zenboards-font-black)' :'#1F845A'}>
+                <Badge colorPalette={item.status === 'to-do' ? 'gray' : 'green'} size='md' fontSize='0.75rem'>
                       {
-                         item.status === 'to-do' ? <span>{__('To Do' , 'zenboards')}</span> : <span>{__('Done' , 'zenboards')}</span>
-                      }
-                      </Box>
+                        item.status === 'to-do' 
+                        ? 
+                        <span>{__('To Do' , 'zenboards')}</span> 
+                        : 
+                        <span>{__('Done' , 'zenboards')}</span>
+                        }
+                </Badge>
                  
         </Table.Cell>
         <Table.Cell 
               border='none'
-              width='116px'
+              width='10%'
               >
               {
                 item.priority === 'high' ? 
@@ -126,7 +150,7 @@ const TaskThisWeek = () => {
       </Table.Row>
     ))}
   </Table.Body>
-      </Table.Root>
+  </Table.Root>
 
   );
 };

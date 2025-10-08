@@ -6,7 +6,7 @@ import { Cell, Pie, PieChart, Tooltip, Legend } from 'recharts';
 const StatusOverview = () => {
   const data = [
     { name: 'To do', value: 10 },
-    { name: 'In progress', value: 20 },
+    { name: 'In progress', value: 10 },
     { name: 'Done', value: 10 },
   ];
 
@@ -95,7 +95,6 @@ const StatusOverview = () => {
 
   return (
     <Flex
-      border="1px soldid var(--zenboards-border-color)"
       flexDirection="column"
       gap={4}
     >
@@ -108,39 +107,37 @@ const StatusOverview = () => {
       </Text>
 
       <Flex>
-        <PieChart width={400} height={400}>
-          <Pie
-            data={["To do", "In progress", "Done"].map(name =>
-              data.find(d => d.name === name)
-            )}
-            cx={120}
-            cy={200}
-            innerRadius={90}
-            outerRadius={110}
-            fill="#8884d8"
-            paddingAngle={0}
-            dataKey="value"
-            stroke="#fff"
-            strokeWidth={0}
-            isAnimationActive={false}
-            label={renderCenterLabel}
-          >
-            {["To do", "In progress", "Done"].map((name) => (
-              <Cell
-                key={`cell-${name}`}
-                fill={COLORS_MAP[name]}
-              />
-            ))}
-          </Pie>
+<PieChart width={400} height={400}>
+  <Pie
+    data={data}
+    cx={120}
+    cy={200}
+    innerRadius={90}
+    outerRadius={110}
+    fill="#8884d8"
+    paddingAngle={0}
+    dataKey="value"
+    stroke="#fff"
+    strokeWidth={0}
+    isAnimationActive={false}
+    startAngle={90}   
+    endAngle={-270}    
+    label={renderCenterLabel}
+  >
+    {["To do", "In progress", "Done"].map((name) => (
+      <Cell key={`cell-${name}`} fill={COLORS_MAP[name]} />
+    ))}
+  </Pie>
 
-          <Tooltip content={<CustomTooltip />} />
-          <Legend
-            layout="vertical"
-            verticalAlign="middle"
-            align="right"
-            content={renderLegend}
-          />
-        </PieChart>
+  <Tooltip content={<CustomTooltip />} />
+  <Legend
+    layout="vertical"
+    verticalAlign="middle"
+    align="right"
+    content={renderLegend}
+  />
+</PieChart>
+
       </Flex>
     </Flex>
   );
