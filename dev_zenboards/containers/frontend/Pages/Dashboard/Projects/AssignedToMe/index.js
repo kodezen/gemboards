@@ -1,6 +1,6 @@
 import React from 'react';
-import { Badge, Box, Button, Table, Text} from '@chakra-ui/react';
-import { CiFlag1 } from "react-icons/ci";
+import { Badge, Box, Table, Text} from '@chakra-ui/react';
+import { GrFlag } from "react-icons/gr";
 import { __ } from '@wordpress/i18n';
 
 const items = [
@@ -9,7 +9,7 @@ const items = [
     name: __("Payment not showing in dash" , 'zenboards'), 
     end_Date: 'Nov 5, 2025' ,
     status:'to-do',
-    priority:__('low' , 'zenboards'),
+    priority:__('high' , 'zenboards'),
     bug: true
   },
 
@@ -39,7 +39,7 @@ const items = [
 ]
 const AssignedToMe = () => {
   return (
-     <Table.Root unstyled={true} border='1px solid var(--zenboards-border-color)'>
+     <Table.Root variant='unstyled' border='1px solid var(--zenboards-border-color)'>
         <Table.Header>
            <Table.Row border='1px solid var(--zenboards-border-color)'>
                 <Table.Cell 
@@ -82,7 +82,8 @@ const AssignedToMe = () => {
                   fontSize="0.875rem" 
                   color="var(--zenboards-gray-color)" 
                   border="none"
-                  width='10%'
+                  width='15%'
+                  textAlign='left'
                 >
                   {__('Priority', 'zenboards')}
                 </Table.Cell>
@@ -92,7 +93,13 @@ const AssignedToMe = () => {
         <Table.Body borderInline='1px solid var(--zenboards-border-color)'>
             {
              items.map((item) => (
-              <Table.Row key={item.id} background="transparent" borderBottom='1px solid var(--zenboards-border-color)'>
+              <Table.Row 
+                  key={item.id} 
+                  background="transparent" 
+                  borderBottom='1px solid var(--zenboards-border-color)' 
+                  _even={{ bg: "transparent" }}
+                  _hover={{ bg: "transparent" }}
+                  >
                   <Table.Cell  
                     color='var(--zenboards-font-black)' 
                     fontSize="0.875rem" 
@@ -102,7 +109,8 @@ const AssignedToMe = () => {
                     >
                       {item.name}
                       {
-                        item.bug === true ?
+                        item.bug === true 
+                        ?
                          <Badge 
                           colorPalette="red"
                           borderRadius='4px' 
@@ -111,9 +119,9 @@ const AssignedToMe = () => {
                           size='md'
                           >
                             {__('Bugs' , 'zenboards')}
-                          </Badge>
+                         </Badge>
                          :
-                         ''
+                          ''
                       }
                   </Table.Cell>
                   <Table.Cell  
@@ -121,6 +129,7 @@ const AssignedToMe = () => {
                     fontSize="0.875rem" 
                     border='none'
                     width='15%'
+                    fontWeight='500'
                     >
                       {item.end_Date}
                   </Table.Cell>
@@ -129,7 +138,10 @@ const AssignedToMe = () => {
                     border='none'
                     fontWeight='500'
                     >
-                      <Badge colorPalette={item.status === 'to-do' ? 'gray' : 'green'} size='md' fontSize='0.75rem'>
+                      <Badge 
+                        colorPalette={item.status === 'to-do' ? 'gray' : 'green'}  
+                        size='md' 
+                        fontSize='0.75rem'>
                         {
                            item.status === 'to-do' 
                            ? 
@@ -141,7 +153,8 @@ const AssignedToMe = () => {
                   </Table.Cell>
                   <Table.Cell 
                     border='none'
-                    width='10%'
+                    width='15%'
+                    textAlign='center'
                     >
                       {
                        item.priority === 'high' 
@@ -155,10 +168,10 @@ const AssignedToMe = () => {
                             justifyContent='flex-start'
                             gap='5px'
                             >
-                            <CiFlag1 size={16}/> {__('High' , 'zenboards')}
+                            <GrFlag size={15}/> {__('High' , 'zenboards')}
                          </Box>
                         :
-                         <Text>
+                         <Text text>
                           {__('Low' , 'zenboards')}
                          </Text> 
                       }

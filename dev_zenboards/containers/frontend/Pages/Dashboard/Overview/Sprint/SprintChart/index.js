@@ -13,10 +13,10 @@ import {
 
 const SprintChart = () => {
   const lineData = [
-    { Total:10, Started: 5, Completed: 10 },
-    { Total: 30, Started: 5, Completed: 20 },
-    { Total: 10, Started: 10, Completed: 10 },
-    { Total: 50, Started: 10, Completed: 20 },
+    { Total:30, Started: 5, Completed: 10 },
+    { Total: 30, Started: 5, Completed: 10 },
+    { Total: 30, Started: 5, Completed: 10 },
+    { Total: 40, Started: 8, Completed: 20 },
     { Total: 40, Started: 10, Completed: 20 },
     { Total: 40, Started: 10, Completed: 20 },
     { Total: 40, Started: 10, Completed: 20 },
@@ -90,8 +90,8 @@ const CustomTooltip = ({ active, payload, label }) => {
             <YAxis
               type="number"
               orientation="right"
-              ticks={[5, 10, 20, 30, 40, 50]}
-              domain={[4, 50]} 
+              domain={[0, 50]} 
+              ticks={[5, 10, 15, 20, 25, 30, 35, 40, 45, 50]}  
               axisLine={false}
               tickLine={false}
               textAnchor="start"
@@ -109,19 +109,37 @@ const CustomTooltip = ({ active, payload, label }) => {
                   {payload.value}
                 </text>
                   )}
-            />
+              />
 
             <CartesianGrid
                vertical={false}
                stroke="var(--zenboards-border-color)"
                strokeDasharray="0"
-              horizontal={true}
+               horizontal={true}
             />
 
             <Tooltip content={<CustomTooltip />} />
-            <Line type="linear" dataKey="Total" stroke="var(--zenboards-font-black)" strokeWidth={0.9} dot={false} />
-            <Line type="linear" dataKey="Started" stroke="#EA580C" strokeWidth={0.9} dot={false} />
-            <Line type="linear" dataKey="Completed" stroke="#22A06B" strokeWidth={0.9} dot={false} />
+            <Line 
+               type="linear" 
+               dataKey="Total" 
+               stroke="var(--zenboards-font-black)" 
+               strokeWidth={0.9} 
+               dot={false} 
+               />
+            <Line 
+               type="linear" 
+               dataKey="Started" 
+               stroke="#EA580C" 
+               strokeWidth={0.9} 
+               dot={false} 
+               />
+            <Line 
+               type="linear"
+                dataKey="Completed" 
+                stroke="#22A06B" 
+                strokeWidth={0.9} 
+                dot={false} 
+                />
           </LineChart>
         </ResponsiveContainer>
       </Box>

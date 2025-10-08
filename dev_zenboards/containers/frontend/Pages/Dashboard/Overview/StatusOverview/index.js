@@ -5,9 +5,9 @@ import { Cell, Pie, PieChart, Tooltip, Legend } from 'recharts';
 
 const StatusOverview = () => {
   const data = [
-    { name: 'To do', value: 10 },
-    { name: 'In progress', value: 10 },
-    { name: 'Done', value: 10 },
+    { name: 'To do', value: 80 },
+    { name: 'In progress', value: 40 },
+    { name: 'Done', value: 40 },
   ];
 
   const COLORS_MAP = {
@@ -28,14 +28,14 @@ const StatusOverview = () => {
         <tspan
           x={120}
           dy="-10"
-          style={{ fontSize: '30px', fontWeight: 'bold' }}
+          style={{ fontSize: '1.87rem', fontWeight: 'bold' }}
         >
           {total}
         </tspan>
         <tspan
           x={120}
           dy="30"
-          style={{ fontSize: '16px', fill: '#555'}}
+          style={{ fontSize: '1rem', fill: '#555'}}
         >
           {__('Total work items' , 'zenboards')}
         </tspan>
@@ -56,8 +56,8 @@ const StatusOverview = () => {
         >
           <Flex align="center" gap={2}>
             <Box
-              w="8px"
-              h="8px"
+              w="12px"
+              h="12px"
               borderRadius="50%"
               background={color}
             />
@@ -79,8 +79,8 @@ const StatusOverview = () => {
           return (
             <Flex key={`item-${index}`} align="center" gap={2}>
               <Box
-                w="10px"
-                h="10px"
+                w="12px"
+                h="12px"
                 borderRadius="50%"
                 background={COLORS_MAP[name]}
               />
@@ -107,13 +107,15 @@ const StatusOverview = () => {
       </Text>
 
       <Flex>
-<PieChart width={400} height={400}>
+         <PieChart width={400} height={400}>
   <Pie
     data={data}
     cx={120}
     cy={200}
-    innerRadius={90}
-    outerRadius={110}
+    // innerRadius={90}
+    // outerRadius={110}
+    innerRadius={80}  
+    outerRadius={100} 
     fill="#8884d8"
     paddingAngle={0}
     dataKey="value"
@@ -136,7 +138,7 @@ const StatusOverview = () => {
     align="right"
     content={renderLegend}
   />
-</PieChart>
+         </PieChart>
 
       </Flex>
     </Flex>

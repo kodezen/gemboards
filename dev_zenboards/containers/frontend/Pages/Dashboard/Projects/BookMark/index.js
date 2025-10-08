@@ -24,23 +24,23 @@ const BookMark = () => {
        {
          data.length > 0 
          ?
-            <Box height='100%'>
+            <Box height='100%' >
               {
                  data.map(item=>{
                 return (
-                  <Flex padding='5px 12px' background='#F6F7F8'> 
-                <Flex alignItems='center' gap={1} width='90%'> 
-                <LuSquareKanban/>
-                <Text fontSize='0.875rem'>{__('List' , 'zenboards')}</Text> 
-                <Box color='var(--zenboards-gray-color)'>•</Box>
-                <Text fontSize='0.75rem' color='var(--zenboards-gray-color)'>{item.list}</Text> 
-              </Flex>
-              <Flex gap='8px'>
-                <IconButton variant='outline' size='xs' background='#FFF'>
-                 <ImAttachment/>
-                </IconButton>
-                <CloseButton variant='outline' size='xs' background='#FFF'/>
-              </Flex>
+                <Flex padding='5px 12px' background='#F6F7F8'> 
+                   <Flex alignItems='center' gap={2} width='90%'> 
+                       <LuSquareKanban/>
+                       <Text fontSize='0.875rem'>{__('List' , 'zenboards')}</Text> 
+                       <Box color='var(--zenboards-gray-color)'>•</Box>
+                       <Text fontSize='0.75rem' color='var(--zenboards-gray-color)'>{item.list}</Text> 
+                   </Flex>
+                  <Flex gap='8px'>
+                       <IconButton variant='outline' size='xs' background='#FFF'>
+                          <ImAttachment/>
+                       </IconButton>
+                       <CloseButton variant='outline' size='xs' background='#FFF'/>
+                  </Flex>
                 </Flex> 
                 )
               })
@@ -49,26 +49,26 @@ const BookMark = () => {
            :
            (
             <Box  height='100%'>    
-            <Flex 
-                flexDirection='column' 
-                justifyContent='center' 
-                alignItems='center' 
-                padding='24px 16px' 
-                gap={4}
-                >
-                <LuFileX2 size={30}/>
-                  <Text fontWeight='600'>
-                    {__('Your bookmark list is empty' , 'zenboards')}
-                  </Text>
-                  <Text 
-                    textAlign='center' 
-                    paddingInline={4} 
-                    fontSize='0.875rem' 
-                    color='var(--zenboards-gray-color)'
-                    >
-                    {__('You haven’t saved anything yet. Bookmark your favorites to find them quickly.' , 'zenboards')}
-                 </Text>
-            </Flex>
+                 <Flex 
+                             flexDirection='column' 
+                             justifyContent='center' 
+                             alignItems='center' 
+                             padding='24px 16px' 
+                             gap={4} height='100%'
+                             >
+                              <LuFileX2 size={30}/>
+                              <Text fontWeight='600'>
+                                {__('Your bookmark list is empty' , 'zenboards')}
+                              </Text>
+                              <Text 
+                                textAlign='center' 
+                                paddingInline={4} 
+                                fontSize='0.875rem' 
+                                color='var(--zenboards-gray-color)'
+                                >
+                                {__('You haven’t saved anything yet. Bookmark your favorites to find them quickly.' , 'zenboards')}
+                             </Text>
+                          </Flex>
             </Box> 
              )
        }

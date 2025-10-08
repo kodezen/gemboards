@@ -1,7 +1,7 @@
 import React from 'react';
 import { Avatar, AvatarGroup, Badge, Box, Button, Table, Text} from '@chakra-ui/react';
 import { __ } from '@wordpress/i18n';
-import { CiFlag1 } from "react-icons/ci";
+import { GrFlag } from "react-icons/gr";
 
 const items = [
   { 
@@ -23,7 +23,8 @@ const items = [
     </AvatarGroup>, 
     end_Date: 'Nov 5, 2025' ,
     status:'to-do',
-    priority:__('low' , 'zenboards')
+    priority:'high', 
+    bug: false
   },
 
   { id: 2, 
@@ -34,14 +35,39 @@ const items = [
       </Avatar.Root>,
     end_Date: 'Nov 5, 2025' ,
     status:'done',
-    priority:__('high' , 'zenboards')
+    priority:__('high' , 'zenboards'),
+    bug: true
+  },
+    { id: 2, 
+    name: "Academy LMS home page  UI design", 
+    assignees: <Avatar.Root shape="full" size="xs">
+        <Avatar.Fallback name="Random User" />
+        <Avatar.Image src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04" />
+      </Avatar.Root>,
+    end_Date: 'Nov 5, 2025' ,
+    status:'done',
+    priority:'high',
+    bug: true
+  },
+    { id: 2, 
+    name: "Academy LMS home page  UI design", 
+    assignees: <Avatar.Root shape="full" size="xs">
+        <Avatar.Fallback name="Random User" />
+        <Avatar.Image src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04" />
+      </Avatar.Root>,
+    end_Date: 'Nov 5, 2025' ,
+    status:'done',
+    priority:'high',
+    bug: false
   },
   
 ]
 const TaskThisWeek = () => {
 
   return (
-     <Table.Root unstyled={true} border='1px solid var(--zenboards-border-color)'>
+     <Table.Root variant="unstyled" borderRadius='4px' border='1px solid var(--zenboards-border-color)'
+
+     >
      <Table.Header>
        <Table.Row border='1px solid var(--zenboards-border-color)'>
        <Table.Cell colSpan={3} border='none' fontSize="1rem" fontWeight="500" color="var(--zenboards-font-black)">
@@ -75,7 +101,8 @@ const TaskThisWeek = () => {
           fontSize="0.875rem" 
           color="var(--zenboards-gray-color)" 
           border="none"
-          width='10%'
+          width='15%'
+          textAlign='left'
           >
           {__('Priority', 'zenboards')}
     </Table.Cell>
@@ -84,7 +111,8 @@ const TaskThisWeek = () => {
 
   <Table.Body borderInline='1px solid var(--zenboards-border-color)'>
     {items.map((item) => (
-      <Table.Row key={item.id} borderBottom='1px solid var(--zenboards-border-color)'>
+      <Table.Row key={item.id} borderBottom='1px solid var(--zenboards-border-color)' _even={{ bg: "transparent" }}
+       _hover={{ bg: "transparent" }}>
         <Table.Cell  
           color='var(--zenboards-font-black)' 
           fontSize="0.875rem" 
@@ -108,7 +136,7 @@ const TaskThisWeek = () => {
                       }
         </Table.Cell>
         <Table.Cell  color='var(--zenboards-font-black)' fontSize="0.875rem" border='none'>{item.assignees}</Table.Cell>
-        <Table.Cell  color='var(--zenboards-font-black)' fontSize="0.875rem" border='none'>{item.end_Date}
+        <Table.Cell fontWeight='500'  color='var(--zenboards-font-black)' fontSize="0.875rem" border='none'>{item.end_Date}
         </Table.Cell>
         <Table.Cell 
               fontSize='0.75rem'
@@ -128,7 +156,8 @@ const TaskThisWeek = () => {
         </Table.Cell>
         <Table.Cell 
               border='none'
-              width='10%'
+              width='15%'
+              textAlign='center'
               >
               {
                 item.priority === 'high' ? 
@@ -141,7 +170,7 @@ const TaskThisWeek = () => {
                 justifyContent='flex-start'
                 gap='5px'
                 >
-                <CiFlag1 size={16}/> {__('High' , 'zenboards')}
+                <GrFlag size={15}/> {__('High' , 'zenboards')}
                 </Box>
                 :
                <Text>{__('Low' , 'zenboards')}</Text> 
@@ -150,7 +179,7 @@ const TaskThisWeek = () => {
       </Table.Row>
     ))}
   </Table.Body>
-  </Table.Root>
+     </Table.Root>
 
   );
 };

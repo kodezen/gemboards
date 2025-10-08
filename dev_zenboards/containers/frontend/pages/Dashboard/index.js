@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import {
-    Box, useRecipe
+    Box, Button, useRecipe ,Flex
 } from '@chakra-ui/react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Formik } from 'formik';
@@ -19,7 +19,7 @@ import {
 import { createColumn } from '@ZRedux/slices/BoardSlice/columns/columns';
 import MyTasksTabContiner from './MyTasksTabContiner';
 import DashboardFormInner from './DashboardFormInner';
-import { IoBarChartOutline } from "react-icons/io5";
+import { IoBarChartOutline, IoFilter } from "react-icons/io5";
 import { LuSquareKanban } from "react-icons/lu";
 import ZBTabs from '@ZComponents/Chakra/Tabs';
 import Overview from './Overview';
@@ -123,11 +123,24 @@ const Dashboard = () => {
          <Box fontSize='0.875rem' padding={2} fontWeight='500' color='var(--zenboards-gray-color)' borderBottom='1px solid var(--zenboards-border-color)'>{__('Dashboard' , 'zenboards')}          
          </Box>
             
-         <ZBTabs
-           tabs={tabs}
-           defaultValue="Overview"
-           localStorageKey="zenboard-board-type-view"
-        />
+
+               <ZBTabs
+                tabs={tabs}
+                defaultValue="Overview"
+                localStorageKey="zenboard-board-type-view"
+                externalItem={
+                   <>
+                     <Flex gap="8px">
+                       <Button mb="4px" variant="outline" 
+                        // onClick={() => setIsOpenTaskDrawer(true)}
+                        >
+                          <IoFilter />
+                        {__('Filter', 'zenboards')}
+                      </Button>
+                    </Flex>
+                    </>
+                    }
+                />
         </Box>
         </Box>
     );
