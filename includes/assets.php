@@ -23,6 +23,14 @@ class Assets {
 			wp_enqueue_media();
 		}
 
+		// Enqueue Google Font
+		wp_enqueue_style(
+			'zenboards-web-font',
+			'https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap',
+			[],
+			null // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion
+		);
+
 		wp_enqueue_style( 'zenboards-app-style', ZENBOARDS_ASSETS_URI . 'build/app.css', array( 'wp-components' ), filemtime( ZENBOARDS_ASSETS_DIR_PATH . 'build/app.css' ), 'all' );
 
 		$dependencies = include ZENBOARDS_ASSETS_DIR_PATH . sprintf( 'build/app.%s.asset.php', ZENBOARDS_VERSION );
