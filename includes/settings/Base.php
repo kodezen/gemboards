@@ -19,56 +19,98 @@ class Base {
 
 	public static function get_settings_default_data() {
 		return apply_filters( 'zenboards/admin/settings_default_data', [
-			'permissions' => [
-				'invite_members' => [
+			'permissions'   => [
+				'invite_members'       => [
 					'guest'   => false,
 					'member'  => false,
 					'manager' => true,
 					'admin'   => true,
 				],
-				'manage_users' => [
+				'manage_users'         => [
 					'guest'   => false,
 					'member'  => false,
 					'manager' => true,
 					'admin'   => true,
 				],
-				'manage_projects' => [
+				'manage_projects'      => [
 					'guest'   => false,
 					'member'  => false,
 					'manager' => true,
 					'admin'   => true,
 				],
-				'manage_boards' => [
+				'manage_boards'        => [
 					'guest'   => false,
 					'member'  => false,
 					'manager' => true,
 					'admin'   => true,
 				],
-				'manage_tasks' => [
+				'manage_tasks'         => [
 					'guest'   => false,
 					'member'  => false,
 					'manager' => true,
 					'admin'   => true,
 				],
-				'manage_own_tasks' => [
+//				'delete_tasks' => [
+//					'guest'   => false,
+//					'member'  => false,
+//					'manager' => false,
+//					'admin'   => true,
+//				],
+				'manage_own_tasks'     => [
 					'guest'   => false,
 					'member'  => true,
 					'manager' => true,
 					'admin'   => true,
 				],
-				'delete_tasks' => [
+				'delete_own_tasks'     => [
+					'guest'   => false,
+					'member'  => true,
+					'manager' => true,
+					'admin'   => true,
+				],
+				'allow_comments'       => [
+					'guest'   => false,
+					'member'  => true,
+					'manager' => true,
+					'admin'   => true,
+				],
+				'manage_roles'         => [
 					'guest'   => false,
 					'member'  => false,
 					'manager' => false,
 					'admin'   => true,
 				],
-				'delete_own_tasks' => [
+				'manage_permissions'   => [
 					'guest'   => false,
-					'member'  => true,
-					'manager' => true,
+					'member'  => false,
+					'manager' => false,
 					'admin'   => true,
 				],
-			]
+				'manage_notifications' => [
+					'guest'   => false,
+					'member'  => false,
+					'manager' => false,
+					'admin'   => true,
+				],
+			],
+			'notifications' => [
+				'assign_tasks' => [
+					'zenboards' => true,
+					'email' => true,
+				],
+				'unassign_tasks' => [
+					'zenboards' => true,
+					'email' => true,
+				],
+				'status_changes' => [
+					'zenboards' => true,
+					'email' => true,
+				],
+				'new_comment' => [
+					'zenboards' => true,
+					'email' => true,
+				],
+			],
 		] );
 	}
 

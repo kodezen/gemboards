@@ -3,6 +3,7 @@
 namespace ZenBoards\Ajax;
 
 use ZenBoards\Classes\AbstractAjaxHandler;
+use ZenBoards\Settings\Base;
 
 if ( ! defined( "ABSPATH" ) ) {
 	exit;
@@ -29,6 +30,98 @@ class Setting extends AbstractAjaxHandler {
 			'get_settings'            => [
 				'callback'   => [ $this, 'get_settings' ],
 				'capability' => 'manage_options',
+			],
+			'update_settings'         => [
+				'callback'   => [ $this, 'update_settings' ],
+				'capability' => 'manage_options',
+				'fields'     => [
+					'permissions'   => [
+						'invite_members'       => [
+							'guest'   => 'boolean',
+							'member'  => 'boolean',
+							'manager' => 'boolean',
+							'admin'   => 'boolean',
+						],
+						'manage_users'         => [
+							'guest'   => 'boolean',
+							'member'  => 'boolean',
+							'manager' => 'boolean',
+							'admin'   => 'boolean',
+						],
+						'manage_projects'      => [
+							'guest'   => 'boolean',
+							'member'  => 'boolean',
+							'manager' => 'boolean',
+							'admin'   => 'boolean',
+						],
+						'manage_boards'        => [
+							'guest'   => 'boolean',
+							'member'  => 'boolean',
+							'manager' => 'boolean',
+							'admin'   => 'boolean',
+						],
+						'manage_tasks'         => [
+							'guest'   => 'boolean',
+							'member'  => 'boolean',
+							'manager' => 'boolean',
+							'admin'   => 'boolean',
+						],
+						'manage_own_tasks'     => [
+							'guest'   => 'boolean',
+							'member'  => 'boolean',
+							'manager' => 'boolean',
+							'admin'   => 'boolean',
+						],
+						'delete_own_tasks'     => [
+							'guest'   => 'boolean',
+							'member'  => 'boolean',
+							'manager' => 'boolean',
+							'admin'   => 'boolean',
+						],
+						'allow_comments'       => [
+							'guest'   => 'boolean',
+							'member'  => 'boolean',
+							'manager' => 'boolean',
+							'admin'   => 'boolean',
+						],
+						'manage_roles'         => [
+							'guest'   => 'boolean',
+							'member'  => 'boolean',
+							'manager' => 'boolean',
+							'admin'   => 'boolean',
+						],
+						'manage_permissions'   => [
+							'guest'   => 'boolean',
+							'member'  => 'boolean',
+							'manager' => 'boolean',
+							'admin'   => 'boolean',
+						],
+						'manage_notifications' => [
+							'guest'   => 'boolean',
+							'member'  => 'boolean',
+							'manager' => 'boolean',
+							'admin'   => 'boolean',
+						],
+					],
+					'notifications' => [
+						'assign_tasks'   => [
+							'zenboards' => 'boolean',
+							'email'     => 'boolean',
+						],
+						'unassign_tasks' => [
+							'zenboards' => 'boolean',
+							'email'     => 'boolean',
+						],
+						'status_changes' => [
+							'zenboards' => 'boolean',
+							'email'     => 'boolean',
+						],
+						'new_comment'    => [
+							'zenboards' => 'boolean',
+							'email'     => 'boolean',
+						],
+					],
+				]
 			],
 		];
 	}
@@ -93,7 +186,16 @@ class Setting extends AbstractAjaxHandler {
 	}
 
 	public function get_settings() {
+		$default_data  = Base::get_settings_default_data();
+		$saved_data    = Base::get_settings_saved_data();
+		$settings_data = wp_parse_args( $saved_data, $default_data );
 
+		wp_send_json_success( $settings_data );
+	}
+
+	public function update_settings( array $payload ) {
+		Base::save_settings( $payload );
+		$this->get_settings();
 	}
 
 }

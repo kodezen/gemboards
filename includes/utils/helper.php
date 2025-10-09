@@ -41,4 +41,13 @@ class Helper
 			'tab' => $tab,
 		], home_url( '/workspace/settings' ) );
 	}
+
+	public static function get_settings( $key, $default = null ) {
+		global $zenboards_settings;
+
+		$value = $zenboards_settings->{$key} ?? $default;
+		$value = apply_filters( "zenboards/get_{$key}_settings", $value, $key );
+
+		return apply_filters( 'zenboards/get_settings', $value, $key );
+	}
 }

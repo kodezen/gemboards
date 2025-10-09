@@ -23,6 +23,7 @@ final class ZenBoards {
 
 	private function __construct() {
 		$this->define_constants();
+		$this->set_global_settings();
 		$this->load_dependency();
 		register_activation_hook( __FILE__, [ $this, 'activate' ] );
 		register_deactivation_hook( __FILE__, [ $this, 'deactivate' ] );
@@ -95,6 +96,9 @@ final class ZenBoards {
         ZenBoards\Database::init();
 	}
 
+	public function set_global_settings() {
+		$GLOBALS['zenboards_settings'] = json_decode( get_option( ZENBOARDS_SETTINGS_NAME, '{}' ) );
+	}
 
 	public function load_dependency() {
 		require_once ZENBOARDS_INCLUDES_DIR_PATH . 'autoload.php';
