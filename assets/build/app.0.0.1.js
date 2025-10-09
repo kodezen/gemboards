@@ -1168,6 +1168,7 @@ const ZBTabs = ({
     variant: variant,
     value: currentTab,
     onValueChange: handleTabChange,
+    defaultValue: defaultValue,
     children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Flex, {
       justifyContent: "space-between",
       alignItems: "center",

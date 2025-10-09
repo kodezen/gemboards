@@ -39,6 +39,7 @@ const ZBTabs = ({
             variant={variant} 
             value={currentTab} 
             onValueChange={handleTabChange}
+            defaultValue={defaultValue}
         >
             <Flex justifyContent="space-between" alignItems="center" borderBottomWidth="1px">
                 <Tabs.List borderBottomWidth="0">
