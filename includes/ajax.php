@@ -9,6 +9,7 @@ use ZenBoards\Ajax\Checklist;
 use ZenBoards\Ajax\Columns;
 use ZenBoards\Ajax\Folder;
 use ZenBoards\Ajax\Project;
+use ZenBoards\Ajax\Setting;
 use ZenBoards\Ajax\Tasks;
 use ZenBoards\Ajax\Taxonomy;
 
@@ -35,5 +36,6 @@ class Ajax
         ( new Checklist() )->dispatch_actions();
         ( new Folder() )->dispatch_actions();
         ( new Project() )->dispatch_actions();
+        ( new Setting() )->dispatch_actions();
     }
 }

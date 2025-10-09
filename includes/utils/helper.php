@@ -35,4 +35,10 @@ class Helper
     {
         return Config::get($key, $default);
     }
+
+	public static function get_settings_url( string $tab = 'my-settings' ): string {
+		return add_query_arg( [
+			'tab' => $tab,
+		], home_url( '/workspace/settings' ) );
+	}
 }
