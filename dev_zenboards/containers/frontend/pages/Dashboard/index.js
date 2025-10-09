@@ -19,11 +19,12 @@ import {
 import { createColumn } from '@ZRedux/slices/BoardSlice/columns/columns';
 import MyTasksTabContiner from './MyTasksTabContiner';
 import DashboardFormInner from './DashboardFormInner';
-import { IoBarChartOutline, IoFilter } from "react-icons/io5";
+import { IoFilter } from "react-icons/io5";
 import { LuSquareKanban } from "react-icons/lu";
 import ZBTabs from '@ZComponents/Chakra/Tabs';
 import Overview from './Overview';
 import Project from './Projects';
+import { LuChartColumnBig } from "react-icons/lu";
 
 const Dashboard = () => {
     const boards = useSelector(state => state.boards);
@@ -75,7 +76,7 @@ const Dashboard = () => {
               {
                 value: "Overview",
                 label: "Overview",
-                icon: <IoBarChartOutline size={15} />,
+                icon: <LuChartColumnBig size={18} />,
                 content: <>
                  <Overview/>
                 </>
@@ -83,7 +84,7 @@ const Dashboard = () => {
               {
                 value: "Projects",
                 label: "Projects",
-                icon: <LuSquareKanban size={15}/>,
+                icon: <LuSquareKanban size={18}/>,
                 content: <>
                  <Project/>
                 </>

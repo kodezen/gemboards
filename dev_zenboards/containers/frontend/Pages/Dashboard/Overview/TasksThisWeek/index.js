@@ -37,30 +37,7 @@ const items = [
     status:'done',
     priority:__('high' , 'zenboards'),
     bug: true
-  },
-    { id: 2, 
-    name: "Academy LMS home page  UI design", 
-    assignees: <Avatar.Root shape="full" size="xs">
-        <Avatar.Fallback name="Random User" />
-        <Avatar.Image src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04" />
-      </Avatar.Root>,
-    end_Date: 'Nov 5, 2025' ,
-    status:'done',
-    priority:'high',
-    bug: true
-  },
-    { id: 2, 
-    name: "Academy LMS home page  UI design", 
-    assignees: <Avatar.Root shape="full" size="xs">
-        <Avatar.Fallback name="Random User" />
-        <Avatar.Image src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04" />
-      </Avatar.Root>,
-    end_Date: 'Nov 5, 2025' ,
-    status:'done',
-    priority:'high',
-    bug: false
-  },
-  
+  }
 ]
 const TaskThisWeek = () => {
 
@@ -143,7 +120,11 @@ const TaskThisWeek = () => {
               border='none'
               fontWeight='500'
               >
-                <Badge colorPalette={item.status === 'to-do' ? 'gray' : 'green'} size='md' fontSize='0.75rem'>
+                <Badge 
+                    colorPalette={item.status === 'to-do' ? 'gray' : 'green'} 
+                    size='md' 
+                    fontSize='0.75rem'
+                     >
                       {
                         item.status === 'to-do' 
                         ? 
@@ -173,7 +154,7 @@ const TaskThisWeek = () => {
                 <GrFlag size={15}/> {__('High' , 'zenboards')}
                 </Box>
                 :
-               <Text>{__('Low' , 'zenboards')}</Text> 
+               <Text  fontSize='0.75rem' fontWeight='500'>{__('Low' , 'zenboards')}</Text> 
               }
         </Table.Cell>
       </Table.Row>
