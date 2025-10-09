@@ -24,7 +24,7 @@ export const getUser = createAsyncThunk('contentManager/getUser', (emailData, th
 
 
 const userSlice = createSlice({
-    name: 'users',
+    name: 'settings',
     initialState: {
         data: [],
     },

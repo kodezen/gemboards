@@ -1,8 +1,7 @@
 import React from 'react';
-import { Box, Text, Button, Input, Flex, VStack } from '@chakra-ui/react';
+import { Box, Button, Input, Flex } from '@chakra-ui/react';
 import { __ } from '@wordpress/i18n';
 import ZenTopBar from '@ZComponents/ZenTopBar';
-import { useState } from 'react';
 import Select from 'react-select';
 import { dateFormat, timeformat, timezone } from './helper';
 import {
@@ -12,9 +11,18 @@ import {
 import ZBLabel from '@ZComponents/Chakra/Label/ZBLabel';
 import SettingsUploadImage from '@ZComponents/SettingUploadImage';
 import { useFormikContext } from 'formik';
+import { useEffect } from 'react';
+import { useDispatch } from 'react-redux';
+import { getProfileSettings } from '@ZRedux/slices/settingSlice/settingSlice';
 
 const MySettings = () => {
 	const { handleSubmit, dirty } = useFormikContext();
+	const dispatch = useDispatch();
+
+	useEffect(() => {
+		dispatch(getProfileSettings());
+	}, [])
+
 	return (
 		<Flex { ...settingsContent }>
 			<ZenTopBar
