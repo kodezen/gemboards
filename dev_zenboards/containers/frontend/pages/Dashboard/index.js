@@ -133,7 +133,7 @@ const Dashboard = () => {
                     localStorageKey="zenboard-board-type-view"
                     externalItem={
                         <>
-                            <Flex gap="8px">
+                            <Flex paddingRight="16px">
                                 <Button variant="outline"
                                 // onClick={() => setIsOpenTaskDrawer(true)}
                                 >
