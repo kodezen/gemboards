@@ -1143,7 +1143,10 @@ const ZBTabs = ({
   tabs = [],
   externalItem,
   localStorageKey = "",
-  headerStyles = {}
+  headerStyles = {},
+  tabHoverStyle = {},
+  tabSelectedStyle = {},
+  indicatorStyle = {}
 }) => {
   const getInitialTab = () => {
     if (localStorageKey) {
@@ -1156,7 +1159,7 @@ const ZBTabs = ({
   const [currentTab, setCurrentTab] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(getInitialTab);
   const handleTabChange = value => {
     let actualValue = value;
-    if (typeof value === 'object' && value !== null) {
+    if (typeof value === "object" && value !== null) {
       actualValue = value.value || value.target?.value || value;
     }
     setCurrentTab(actualValue);
@@ -1169,6 +1172,8 @@ const ZBTabs = ({
     variant: variant,
     value: currentTab,
     onValueChange: handleTabChange,
+    colorPalette: "blue",
+    _indicator: indicatorStyle,
     children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Flex, {
       justifyContent: "space-between",
       alignItems: "center",
@@ -1176,8 +1181,23 @@ const ZBTabs = ({
       ...headerStyles,
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.TabsList, {
         borderBottomWidth: "0",
+        display: "flex",
+        gap: "16px",
+        px: "16px",
         children: tabs.map(tab => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.TabsTrigger, {
           value: tab.value,
+          fontWeight: "500",
+          fontSize: "14px",
+          px: "6px",
+          py: "8px",
+          borderBottom: "2px solid transparent",
+          color: "gray.600",
+          _hover: tabHoverStyle,
+          _selected: tabSelectedStyle,
+          transition: "all 0.2s ease",
+          display: "flex",
+          alignItems: "center",
+          gap: "6px",
           children: [tab?.icon, tab?.label]
         }, tab.value))
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.TabsList, {
@@ -14206,6 +14226,15 @@ const Dashboard = () => {
         tabs: tabs,
         defaultValue: "Overview",
         localStorageKey: "zenboard-board-type-view",
+        indicatorStyle: {
+          height: "2px"
+        },
+        tabSelectedStyle: {
+          color: "var(--zenboards-primary-color)"
+        },
+        tabHoverStyle: {
+          color: "var(--zenboards-primary-color)"
+        },
         externalItem: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.Fragment, {
           children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_16__.Flex, {
             paddingRight: "16px",

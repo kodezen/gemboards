@@ -131,6 +131,8 @@ const Dashboard = () => {
                     tabs={tabs}
                     defaultValue="Overview"
                     localStorageKey="zenboard-board-type-view"
+                    tabSelectedStyle={{ color: "var(--zenboards-primary-color)" }}
+                    tabHoverStyle={{ color: "var(--zenboards-primary-color)" }}
                     externalItem={
                         <>
                             <Flex paddingRight="16px">
