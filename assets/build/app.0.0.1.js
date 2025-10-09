@@ -13309,38 +13309,6 @@ const items = [{
   status: 'done',
   priority: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('high', 'zenboards'),
   bug: true
-}, {
-  id: 2,
-  name: "Academy LMS home page  UI design",
-  assignees: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.AvatarRoot, {
-    shape: "full",
-    size: "xs",
-    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.AvatarFallback, {
-      name: "Random User"
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.AvatarImage, {
-      src: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04"
-    })]
-  }),
-  end_Date: 'Nov 5, 2025',
-  status: 'done',
-  priority: 'high',
-  bug: true
-}, {
-  id: 2,
-  name: "Academy LMS home page  UI design",
-  assignees: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.AvatarRoot, {
-    shape: "full",
-    size: "xs",
-    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.AvatarFallback, {
-      name: "Random User"
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.AvatarImage, {
-      src: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04"
-    })]
-  }),
-  end_Date: 'Nov 5, 2025',
-  status: 'done',
-  priority: 'high',
-  bug: false
 }];
 const TaskThisWeek = () => {
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.TableRoot, {
@@ -13464,6 +13432,8 @@ const TaskThisWeek = () => {
               size: 15
             }), " ", (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('High', 'zenboards')]
           }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Text, {
+            fontSize: "0.75rem",
+            fontWeight: "500",
             children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Low', 'zenboards')
           })
         })]
@@ -13563,20 +13533,6 @@ const items = [{
   status: 'to-do',
   priority: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('high', 'zenboards'),
   bug: true
-}, {
-  id: 2,
-  name: "Academy LMS home page  UI design",
-  end_Date: 'Nov 5, 2025',
-  status: 'done',
-  priority: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('high', 'zenboards'),
-  bug: false
-}, {
-  id: 2,
-  name: "Academy LMS home page  UI design",
-  end_Date: 'Nov 5, 2025',
-  status: 'done',
-  priority: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('high', 'zenboards'),
-  bug: false
 }, {
   id: 2,
   name: "Academy LMS home page  UI design",
@@ -14201,7 +14157,7 @@ const Dashboard = () => {
     value: "Overview",
     label: "Overview",
     icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(react_icons_lu__WEBPACK_IMPORTED_MODULE_13__.LuChartColumnBig, {
-      size: 20
+      size: 18
     }),
     content: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.Fragment, {
       children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_Overview__WEBPACK_IMPORTED_MODULE_8__["default"], {})
@@ -14210,7 +14166,7 @@ const Dashboard = () => {
     value: "Projects",
     label: "Projects",
     icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(react_icons_lu__WEBPACK_IMPORTED_MODULE_13__.LuSquareKanban, {
-      size: 15
+      size: 18
     }),
     content: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.Fragment, {
       children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_Projects__WEBPACK_IMPORTED_MODULE_9__["default"], {})

@@ -12,30 +12,13 @@ const items = [
     priority:__('high' , 'zenboards'),
     bug: true
   },
-
   { id: 2, 
     name: "Academy LMS home page  UI design",
     end_Date: 'Nov 5, 2025' ,
     status:'done',
     priority:__('high' , 'zenboards'),
     bug: false
-  },
-  { id: 2, 
-    name: "Academy LMS home page  UI design",
-    end_Date: 'Nov 5, 2025' ,
-    status:'done',
-    priority:__('high' , 'zenboards'),
-    bug: false
-  },
-  { id: 2, 
-    name: "Academy LMS home page  UI design",
-    end_Date: 'Nov 5, 2025' ,
-    status:'done',
-    priority:__('high' , 'zenboards'),
-    bug: false
-  },
-  
-  
+  }, 
 ]
 const AssignedToMe = () => {
   return (

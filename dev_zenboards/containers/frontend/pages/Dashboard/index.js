@@ -76,7 +76,7 @@ const Dashboard = () => {
               {
                 value: "Overview",
                 label: "Overview",
-                icon: <LuChartColumnBig size={20} />,
+                icon: <LuChartColumnBig size={18} />,
                 content: <>
                  <Overview/>
                 </>
@@ -84,7 +84,7 @@ const Dashboard = () => {
               {
                 value: "Projects",
                 label: "Projects",
-                icon: <LuSquareKanban size={15}/>,
+                icon: <LuSquareKanban size={18}/>,
                 content: <>
                  <Project/>
                 </>
