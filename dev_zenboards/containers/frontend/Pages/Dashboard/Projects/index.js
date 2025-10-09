@@ -7,8 +7,8 @@ import { settingsContent } from '../../../../../../assets/scss/chakra';
 
 const Project = () => {
   return (
-    <Flex {...settingsContent} >
-      <Flex gap={4} paddingTop={2}>
+    <Flex {...settingsContent} gap={4} width="1072px">
+      <Flex gap={4}>
         <Box flex={1}><RecentlyOpened/></Box>
         <Box flex={1}><BookMark/></Box>
       </Flex>

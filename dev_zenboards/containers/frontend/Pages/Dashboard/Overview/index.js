@@ -8,11 +8,11 @@ import { settingsContent } from '../../../../../../assets/scss/chakra';
 
 const Overview = () => {
   return (
-    <Flex {...settingsContent}>      
+    <Flex {...settingsContent} gap={6} width="1072px">      
     <AllTasks/>
 
-    <Flex gap={4} paddingTop={6}>
-      <Box flex={1} border='1px solid var(--zenboards-border-color)' borderRadius='6px'>
+    <Flex gap={4}>
+      <Box flex={1} border='1px solid var(--zenboards-border-color)' borderRadius='6px' >
       <Sprint/>
       </Box>
 
