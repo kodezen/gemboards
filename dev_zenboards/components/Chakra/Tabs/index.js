@@ -8,6 +8,7 @@ const ZBTabs = ({
     tabs = [],
     externalItem,
     localStorageKey = "",
+    headerStyles={}
 }) => {
     const getInitialTab = () => {
         if (localStorageKey) {
@@ -40,7 +41,7 @@ const ZBTabs = ({
             value={currentTab} 
             onValueChange={handleTabChange}
         >
-            <Flex justifyContent="space-between" alignItems="center" borderBottomWidth="1px">
+            <Flex justifyContent="space-between" alignItems="center" borderBottomWidth="1px" {...headerStyles}>
                 <Tabs.List borderBottomWidth="0">
                     {tabs.map((tab) => (
                         <Tabs.Trigger key={tab.value} value={tab.value}>

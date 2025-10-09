@@ -61,7 +61,7 @@ const ZbSidebar = ({ toggleOpen }) => {
   const dispatch = useDispatch();
 
   return (
-    <Box w={toggleOpen ? '64' : '14'} divideY={1} borderRight="1px" borderColor="gray.200" h="100vh" bg="white">
+    <Box w={toggleOpen ? '64' : '14'} divideY={1} borderRight="1px solid" borderColor="gray.200" h="100vh" bg="white">
       {toggleOpen ? (
         <>
           <Box py={3}>
