@@ -11321,10 +11321,16 @@ const TaskModal = ({
               color: "var(--zenboards-text-color)",
               children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Assign", "zenboards")
             })]
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_20__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_33__.AvatarGroup, {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_20__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_33__.AvatarGroup, {
             size: "xs",
             stacking: "last-on-top",
-            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_20__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_33__.AvatarRoot, {
+            children: [cardData?.assignee?.map(item => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_20__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_33__.AvatarRoot, {
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_20__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_33__.AvatarFallback, {
+                name: item.name
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_20__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_33__.AvatarImage, {
+                src: item?.src ? item?.src : _ZUtils_helper__WEBPACK_IMPORTED_MODULE_6__.plugin_root_url + "/assets/images/avatar_placeholder.png"
+              })]
+            }, item.name)), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_20__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_33__.AvatarRoot, {
               onClick: () => {
                 setOpenAddMembersFromRight(true);
                 setOpenAddMembers(false);
@@ -11337,7 +11343,7 @@ const TaskModal = ({
                   color: "var(--zenboards-text-color)"
                 })
               })
-            })
+            })]
           })]
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_20__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_28__.Flex, {
           alignItems: "center",
