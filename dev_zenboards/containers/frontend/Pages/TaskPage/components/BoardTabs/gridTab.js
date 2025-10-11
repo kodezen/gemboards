@@ -9,7 +9,7 @@ import ColumnCard from '@ZComponents/Card/ColumnCard';
 import { GoPlus } from 'react-icons/go';
 import { generateSlug } from '@ZUtils/helper';
 
-const GridTab = (
+const GridTab = ({
     handleDragStart,
     sensors,
     handleDragEnd,
@@ -24,7 +24,7 @@ const GridTab = (
     openColumnInput,
     setCurrentColumnId,
     setColumns
-) => {
+}) => {
     const { values, setFieldValue, handleSubmit } = useFormikContext();
     return (
         <Box
