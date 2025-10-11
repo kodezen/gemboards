@@ -6971,6 +6971,7 @@ const Addons = () => {
       width: "320px",
       children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.CardBody, {
         spaceY: '16px',
+        p: 4,
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Flex, {
           justifyContent: 'space-between',
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Box, {
@@ -6994,14 +6995,12 @@ const Addons = () => {
                 fill: "white"
               })]
             })
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Box, {
-            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_ZComponents_CustomSwitch__WEBPACK_IMPORTED_MODULE_4__["default"], {
-              disabled: false
-              // name="admin.add_group_member"
-              // value={ rolesData?.admin?.add_group_member }
-              ,
-              onChange: () => handleSubmit('admin', 'add_group_member')
-            })
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_ZComponents_CustomSwitch__WEBPACK_IMPORTED_MODULE_4__["default"], {
+            disabled: false
+            // name="admin.add_group_member"
+            // value={ rolesData?.admin?.add_group_member }
+            ,
+            onChange: () => handleSubmit('admin', 'add_group_member')
           })]
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_ZComponents_ZenTopBar__WEBPACK_IMPORTED_MODULE_2__["default"], {
           title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)('Docs', 'zenboards'),
@@ -7009,7 +7008,7 @@ const Addons = () => {
           subtitle: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)('Enable and manage community chat.', 'zenboards'),
           subtitleSize: "sm",
           subtitleWeight: "normal",
-          marginBottom: "16px",
+          marginBottom: "0px",
           padding: "0",
           borderBottomWidth: "0"
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Flex, {
