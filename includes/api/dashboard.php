@@ -2,6 +2,7 @@
 
 namespace ZenBoards\API;
 
+use stdClass;
 use ZenBoards\WpOrm\DB;
 use ZenBoards\Classes\Mention\Task;
 
@@ -54,14 +55,13 @@ class Dashboard {
 		);
 	}
 
-	public function can_view_overview(WP_REST_Request $request): bool {
+	public function can_view_overview( WP_REST_Request $request ): bool {
 		// @TODO - Check current user's role
 		return true;
 	}
 
-	public function get_overview_schema()
-	{
-		return Helper::config('api_schemas.dashboard_overview');
+	public function get_overview_schema() {
+		return Helper::config( 'api_schemas.dashboard_overview' );
 	}
 
 	public function get_overview() {
@@ -83,6 +83,20 @@ class Dashboard {
 			)
 		);
 
-		wp_send_json($result);
+		if ( ! $result instanceof stdClass ) {
+			wp_send_json( (object) [
+				'assigned_count'    => 0,
+				'unassigned_count'  => 0,
+				'in_progress_count' => 0,
+				'completed_count'   => 0,
+			] );
+		}
+
+		$result->assigned_count    = (int) $result->assigned_count;
+		$result->unassigned_count  = (int) $result->unassigned_count;
+		$result->in_progress_count = (int) $result->in_progress_count;
+		$result->completed_count   = (int) $result->completed_count;
+
+		wp_send_json( $result );
 	}
 }
