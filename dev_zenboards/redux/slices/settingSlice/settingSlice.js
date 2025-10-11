@@ -3,6 +3,25 @@ import { API, handleSliceError, makeRequest, namespace, rest_url } from "@ZUtils
 import { __ } from "@wordpress/i18n";
 import { showNotification } from "@ZRedux/slices/notificationSlice/notificationSlice";
 
+export const getSettings = createAsyncThunk('zen/getSettings', (thunkAPI) => {
+  try {
+    return makeRequest('get_settings')
+      .then((res) => {
+        console.log(res);
+        return res;
+      })
+  } catch (error) {
+    thunkAPI.dispatch(
+      showNotification({
+        message: error,
+        isShow: true,
+        type: 'error',
+      })
+    );
+    return thunkAPI.rejectWithValue(error.message);
+  }
+})
+
 export const getProfileSettings = createAsyncThunk('zen/getProfileSettings', (thunkAPI) => {
   try {
     return makeRequest('get_profile_settings')
@@ -26,7 +45,7 @@ export const getProfileSettings = createAsyncThunk('zen/getProfileSettings', (th
 const settingSlice = createSlice({
     name: 'settings',
     initialState: {
-        data: [],
+        data: {},
         profileSettings : {},
     },
     reducers: {
@@ -34,8 +53,11 @@ const settingSlice = createSlice({
     },
     extraReducers: (builder) => {
         builder
+            .addCase(getSettings.fulfilled, (state, action) => {
+                state.data = action.payload;
+            })
             .addCase(getProfileSettings.fulfilled, (state, action) => {
-                state.profileSettings = [action.payload];
+                state.profileSettings = action.payload;
             })
     }
 });

@@ -22,7 +22,7 @@ const store = configureStore( {
 		boards: boardReducer,
 		tasks: tasksReducer,
 		notification: notificationReducer,
-		setting: settingReducer,
+		settings: settingReducer,
 	},
 	middleware: ( getDefaultMiddleware ) =>
 		getDefaultMiddleware().concat( ...middleware ),

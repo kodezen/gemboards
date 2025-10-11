@@ -16,12 +16,16 @@ import { useDispatch } from 'react-redux';
 import { getProfileSettings } from '@ZRedux/slices/settingSlice/settingSlice';
 
 const MySettings = () => {
-	const { handleSubmit, dirty } = useFormikContext();
+	const {values, handleSubmit, dirty } = useFormikContext();
 	const dispatch = useDispatch();
 
 	useEffect(() => {
 		dispatch(getProfileSettings());
 	}, [])
+
+	const handleUpdateProfile = () => {
+
+	}
 
 	return (
 		<Flex { ...settingsContent }>
