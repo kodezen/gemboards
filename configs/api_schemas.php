@@ -314,5 +314,16 @@ return [
                 ],
             ],
         ],
-    ]
+    ],
+	'dashboard_overview' => [
+		'$schema' => 'http://json-schema.org/draft-04/schema#',
+		'title'   => __('Dashboard Overview', 'zenboards'),
+		'type'    => 'object',
+		'properties' => [
+			'assigned_count' => 'integer',
+			'unassigned_count' => 'integer',
+			'in_progress_count' => 'integer',
+			'completed_count' => 'integer',
+		]
+	]
 ];

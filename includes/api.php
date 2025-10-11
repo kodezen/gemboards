@@ -3,6 +3,7 @@ namespace ZenBoards;
 
 use ZenBoards\API\Boards;
 use ZenBoards\API\Cards;
+use ZenBoards\API\Dashboard;
 use ZenBoards\API\Notification;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -14,5 +15,6 @@ class API {
         Boards::init();
         Cards::init();
         Notification::init();
+        Dashboard::init();
     }
 }
