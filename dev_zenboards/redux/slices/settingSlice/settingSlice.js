@@ -41,7 +41,7 @@ export const getProfileSettings = createAsyncThunk('zen/getProfileSettings', (th
 
 export const updateProfileSettings = createAsyncThunk('zen/updateProfileSettings', (formData, thunkAPI) => {
   try {
-    return makeRequest('update_profile_settings', {formData})
+    return makeRequest('update_profile_settings', formData)
       .then((res) => {
         return res;
       })
