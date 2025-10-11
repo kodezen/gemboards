@@ -35,7 +35,15 @@ const ZBDrawer = ({
     };
 
     return (
-        <Drawer.Root key={key} size={drawerSize} placement={placement} open={open} onOpenChange={onOpenChange}>
+        <Drawer.Root 
+            key={key} 
+            size={drawerSize} 
+            placement={placement} 
+            open={open} 
+            onOpenChange={onOpenChange}
+            closeOnInteractOutside={false}
+            modal={false}
+        >
             {triggerOpen && (
                 <Drawer.Trigger asChild>
                     <Button variant="outline" size="sm">

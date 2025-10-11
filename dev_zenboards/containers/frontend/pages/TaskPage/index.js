@@ -8,8 +8,6 @@ import { getBoardInitialValue, handleAddTaskComment, handleCreateCard, handleCre
 import { PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
 import { getBoard } from '@ZRedux/slices/BoardSlice/BoardSlice';
 import { getMemberListOfBoard } from '@ZRedux/slices/BoardSlice/boardMember/boardMember';
-import ColumnCard from '@ZComponents/Card/ColumnCard';
-import SortableColumn from './SortableColumn';
 import TaskDrawer from './TaskDrawer/TaskDrawer';
 import SubTopBar from '@ZComponents/SubTopBar';
 import AvatarGroupList from '@ZComponents/AvatarGroup';
@@ -295,7 +293,9 @@ const TaskPage = () => {
                 {/* Task Drawer */}
                 <TaskDrawer
                   open={isOpenTaskDrawer}
-                  onClose={() => setIsOpenTaskDrawer(false)}
+                  onClose={() => {
+                    setIsOpenTaskDrawer(false)
+                  }}
                 />
               </Box>
             )

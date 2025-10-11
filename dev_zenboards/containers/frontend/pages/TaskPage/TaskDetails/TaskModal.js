@@ -47,7 +47,6 @@ const TaskModal = ({
     cardIndex,
     columnIndex
 }) => {
-    console.log('TaskModal', cardData)
     const boards = useSelector((state) => state.boards);
     const { setFieldValue, handleSubmit } = useFormikContext();
     const [filteredMembers, setFilteredMembers] = useState([]);
@@ -131,7 +130,14 @@ const TaskModal = ({
     } 
     return (
         <>
-            <ZBDrawer size="lg" backdrop={false} open={isOpen} onOpenChange={setIsOpen} close={onDrawerClose} title={cardData?.title}>
+            <ZBDrawer 
+                size="lg" 
+                backdrop={false} 
+                open={isOpen} 
+                onOpenChange={setIsOpen} 
+                close={onDrawerClose} 
+                title={cardData?.title}
+            >
                 <Heading fontSize="24px" fontWeight="600" color="var(--zenboards-text-color)" paddingBottom={6}>
                     {__(cardData?.title, "zenboards")}
                 </Heading>

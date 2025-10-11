@@ -796,7 +796,7 @@ const SortableCard = ({
   });
   const location = (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_5__.useQuery)();
   const task_id = (_Number = Number(location.get('task_id'))) !== null && _Number !== void 0 ? _Number : null;
-  react__WEBPACK_IMPORTED_MODULE_0___default().useEffect(() => {
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     if (task_id) setIsOpenModal(task_id);else setIsOpenModal(false);
   }, [task_id]);
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Box, {
@@ -1305,6 +1305,8 @@ const ZBDrawer = ({
     placement: placement,
     open: open,
     onOpenChange: onOpenChange,
+    closeOnInteractOutside: false,
+    modal: false,
     children: [triggerOpen && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.DrawerTrigger, {
       asChild: true,
       children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Button, {
@@ -11172,7 +11174,6 @@ const TaskModal = ({
   columnIndex
 }) => {
   var _cardData$comments, _cardData$activity, _cardData$comments2, _cardData$description;
-  console.log('TaskModal', cardData);
   const boards = (0,react_redux__WEBPACK_IMPORTED_MODULE_23__.useSelector)(state => state.boards);
   const {
     setFieldValue,
