@@ -24,7 +24,7 @@ const ProjectMenus = ({ setId, setOpenModal }) => {
     const [openBoardModal, setOpenBoardModal] = useState(false);
     const [projectId, setProjectId] = useState(null);
     const [folderId, setFolderId] = useState(null);
-console.log({openProjects})
+    
     const closeFolderModal = () => {
         setOpenFolderModal(false);
         setFolderId(null);
