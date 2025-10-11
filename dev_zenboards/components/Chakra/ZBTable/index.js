@@ -13,6 +13,9 @@ const ZBTable = ({
     data = { columns: [], rows: [], footers: [] },
     isHeaderHide = false,
     isBodyHide = false,
+    cellBorderInline = '',
+    margin="",
+    cellPadding="",
 }) => {
     return (
         <Table.Root
@@ -22,6 +25,7 @@ const ZBTable = ({
             showColumnBorder={showColumnBorder}
             stickyHeader={stickyHeader}
             interactive={interactive}
+            margin={margin}
         >
             {caption && <Table.Caption>{caption}</Table.Caption>}
 
@@ -37,7 +41,7 @@ const ZBTable = ({
                 <Table.Header>
                     <Table.Row>
                         {data?.columns.map((column, index) => (
-                            <Table.ColumnHeader key={index} textAlign={column.textAlign || textAlign}>
+                            <Table.ColumnHeader key={index} textAlign={column.textAlign || textAlign} color={column.color || ''} fontWeight={column.fontWeight || ''} background={column.background || ''} borderInline={column.borderInline || ''} padding={column.padding || ''} textTransform={column.textTransform || ''}>
                                 {column.header}
                             </Table.ColumnHeader>
                         ))}
@@ -48,9 +52,9 @@ const ZBTable = ({
             {!isBodyHide && (
                 <Table.Body>
                     {data?.rows.map((row, rowIndex) => (
-                        <Table.Row key={rowIndex}>
+                        <Table.Row key={rowIndex} _hover={{bg:"#F6F7F8"}}>
                             {data?.columns.map((column, colIndex) => (
-                                <Table.Cell key={colIndex} textAlign={column.textAlign || textAlign}>
+                                <Table.Cell key={colIndex} textAlign={column.textAlign || textAlign} borderInline={cellBorderInline} padding={cellPadding}>
                                     {row[column.accessor]}
                                 </Table.Cell>
                             ))}

@@ -119,10 +119,10 @@ const SortableColumn = ({
 
   const data = {
     columns: [
-      { header: "Name", accessor: "name", htmlWidth: "55%" },
-      { header: "Assignees", accessor: "assignees", htmlWidth: "15%", textAlign: "center" },
-      { header: "Date", accessor: "date", htmlWidth: "15%", textAlign: "center" },
-      { header: "Priority", accessor: "priority", htmlWidth: "15%", textAlign: "center" },
+      { header: "Name", accessor: "name", htmlWidth: "55%", textAlign: "left", color:'#586774', fontWeight:"medium", background:"none", borderInline:"none", padding:"16px 7px !important", textTransform:'none' },
+      { header: "Assignees", accessor: "assignees", htmlWidth: "15%", textAlign: "left", color:'#586774', fontWeight:"medium", background:"none", borderInline:"none", padding:"16px 7px !important", textTransform:'none' },
+      { header: "Date", accessor: "date", htmlWidth: "15%", textAlign: "left", color:'#586774', fontWeight:"medium", background:"none", borderInline:"none", padding:"16px 7px !important", textTransform:'none' },
+      { header: "Priority", accessor: "priority", htmlWidth: "15%", textAlign: "left", color:'#586774', fontWeight:"medium", background:"none", borderInline:"none", padding:"16px 7px !important", textTransform:'none' },
     ],
     rows: [
       {
@@ -164,7 +164,6 @@ const SortableColumn = ({
         borderRadius="md"
         p="12px"
         direction="column"
-        gap="8px"
         width={`${tabView === "Grid" ? "256px" : "100%"}`}
         bg={isListTab ? "" : baseBg}
       >
@@ -233,6 +232,7 @@ const SortableColumn = ({
             {isListTab && column?.cards.length > 0 && (
               <ZBTable
                 data={data}
+                margin='0 !important'
                 isBodyHide={true}
               />
             )}

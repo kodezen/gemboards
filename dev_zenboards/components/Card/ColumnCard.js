@@ -86,6 +86,9 @@ const ColumnCard = ({
       btnStyles={{
         bg: "transparent",
         color: "var(--zenboards-text-color)",
+        borderRadius: "4px",
+        border: "1px solid #E0E4E8 !important",
+        bg:"#fff",
         _hover: {
           bg: "gray.200",
           color: "var(--zenboards-text-color)",
@@ -158,24 +161,31 @@ const ColumnCard = ({
 
   const data = {
     columns: [
-      { header: "Name", accessor: "name", htmlWidth: "55%" },
-      { header: "Assignees", accessor: "assignees", htmlWidth: "15%", textAlign: "center" },
-      { header: "Date", accessor: "date", htmlWidth: "15%", textAlign: "center" },
-      { header: "Priority", accessor: "priority", htmlWidth: "15%", textAlign: "center" },
+      { header: "Name", accessor: "name", htmlWidth: "55%", textAlign: "left" },
+      { header: "Assignees", accessor: "assignees", htmlWidth: "15%", textAlign: "left" },
+      { header: "Date", accessor: "date", htmlWidth: "15%", textAlign: "left" },
+      { header: "Priority", accessor: "priority", htmlWidth: "15%", textAlign: "left" },
     ],
     rows: [
       {
         name: (
-          <Box onClick={() => {
-            setOpenCardId(null);
-            navigate(`/boards/${boardId}?task_id=${cardId}&title=${card.title}`);
-          }}>
-            {columnTile}
+          <Box
+            display="flex"
+            alignItems="center"
+            justifyContent={"space-between"} 
+            onClick={() => {
+              setOpenCardId(null);
+              navigate(`/boards/${boardId}?task_id=${cardId}&title=${card.title}`);
+            }}
+          >
+            <Text fontSize={"sm"} fontWeight="normal" color="var(--zenboards-text-color)">
+              {columnTile}
+            </Text>
             {columnMenu}
           </Box>
         ),
         assignees: <AvatarGroupList assignees={assignee} size="sm" />,
-        date: <Text fontSize="sm">{formatCardDate(date_time)}</Text>,
+        date: <Text fontSize="sm" color={"#141A24"} fontWeight={"medium"}>{formatCardDate(date_time) && __('Nov 5, 2025', 'zenboards')}</Text>,
         priority: ''
       }
     ]
@@ -186,6 +196,9 @@ const ColumnCard = ({
       {isListTab ? (
         <ZBTable
           data={data}
+          cellBorderInline={"none"}
+          cellPadding={"16px 8px"}
+          margin={"0 !important"}
           isHeaderHide={true}
         />
       ) : (
