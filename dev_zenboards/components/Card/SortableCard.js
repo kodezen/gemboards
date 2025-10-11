@@ -30,8 +30,10 @@ const SortableCard = ({ card, columnId, cardIndex, columnIndex, openCardId, setO
   const task_id = Number(location.get('task_id')) ?? null;
 
   useEffect(() => {
-    if (task_id) setIsOpenModal(task_id);
-    else setIsOpenModal(false);
+    if (task_id && !isOpenModal) setIsOpenModal(task_id);
+    else {
+      setIsOpenModal(false);
+    }
   }, [task_id]);
 
   return (
