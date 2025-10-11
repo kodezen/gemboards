@@ -168,7 +168,7 @@ const ColumnCard = ({
         name: (
           <Box onClick={() => {
             setOpenCardId(null);
-            navigate(`/boards/${boardId}?task_id=${cardId}&title=${card.title}`);
+            navigate(`/boards/${boardId}?task_id=${cardId}&title=${title}`);
           }}>
             {columnTile}
             {columnMenu}
