@@ -12,10 +12,11 @@ import ZBLabel from '@ZComponents/Chakra/Label/ZBLabel';
 import SettingsUploadImage from '@ZComponents/SettingUploadImage';
 import { useFormikContext } from 'formik';
 import { useEffect } from 'react';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { getProfileSettings } from '@ZRedux/slices/settingSlice/settingSlice';
 
 const MySettings = () => {
+	const profileSettings = useSelector((state) => state.settings.profileSettings);
 	const {values, handleSubmit, dirty } = useFormikContext();
 	const dispatch = useDispatch();
 

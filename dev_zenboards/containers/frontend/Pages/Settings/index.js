@@ -16,8 +16,7 @@ import { getSettings } from '@ZRedux/slices/settingSlice/settingSlice';
 import { useDispatch, useSelector } from 'react-redux';
 
 const Settings = () => {
-  const settings = useSelector((state) => state.settings);
-  console.log({settings});
+  const settings = useSelector((state) => state?.settings.data);
   const locationQuery = useLocation();
   const dispatch = useDispatch();
 

@@ -7,7 +7,6 @@ export const getSettings = createAsyncThunk('zen/getSettings', (thunkAPI) => {
   try {
     return makeRequest('get_settings')
       .then((res) => {
-        console.log(res);
         return res;
       })
   } catch (error) {
@@ -26,7 +25,6 @@ export const getProfileSettings = createAsyncThunk('zen/getProfileSettings', (th
   try {
     return makeRequest('get_profile_settings')
       .then((res) => {
-        console.log(res);
         return res;
       })
   } catch (error) {
