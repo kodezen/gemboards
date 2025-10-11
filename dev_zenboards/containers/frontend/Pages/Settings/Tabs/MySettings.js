@@ -17,16 +17,12 @@ import { getProfileSettings } from '@ZRedux/slices/settingSlice/settingSlice';
 
 const MySettings = () => {
 	const profileSettings = useSelector((state) => state.settings.profileSettings);
-	const {values, handleSubmit, dirty } = useFormikContext();
+	const {values, handleSubmit, dirty, setFieldValue } = useFormikContext();
 	const dispatch = useDispatch();
 
 	useEffect(() => {
 		dispatch(getProfileSettings());
 	}, [])
-
-	const handleUpdateProfile = () => {
-
-	}
 
 	return (
 		<Flex { ...settingsContent }>
@@ -107,7 +103,8 @@ const MySettings = () => {
 					</Box>
 				</Flex>
 
-				<ZenTopBar
+				{/* TODO : It will be implemented later */}
+				{/* <ZenTopBar
 					title={ __( 'Time preferences', 'zenboards' ) }
 					titleSize="md"
 					subtitle={ __(
@@ -168,7 +165,7 @@ const MySettings = () => {
 							// classNamePrefix="zen-com-select"
 						/>
 					</Box>
-				</Flex>
+				</Flex> */}
 			</Box>
 		</Flex>
 	);

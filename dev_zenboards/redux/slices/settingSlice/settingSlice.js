@@ -39,6 +39,24 @@ export const getProfileSettings = createAsyncThunk('zen/getProfileSettings', (th
   }
 })
 
+export const updateProfileSettings = createAsyncThunk('zen/updateProfileSettings', (formData, thunkAPI) => {
+  try {
+    return makeRequest('update_profile_settings', {formData})
+      .then((res) => {
+        return res;
+      })
+  } catch (error) {
+    thunkAPI.dispatch(
+      showNotification({
+        message: error,
+        isShow: true,
+        type: 'error',
+      })
+    );
+    return thunkAPI.rejectWithValue(error.message);
+  }
+})
+
 
 const settingSlice = createSlice({
     name: 'settings',
