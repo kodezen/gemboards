@@ -4,9 +4,9 @@ import { Box, Button, Flex, Icon, Input, Text } from '@chakra-ui/react';
 import { useParams } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { Formik } from 'formik';
-import { getBoardInitialValue, handleAddTaskComment, handleCreateCard, handleCreateColumn, handleDragEnd, handleMoveCards, handleUpdateColumn, moveCardWithinColumn, updateTaskCard } from './helper';
+import { adjustColor, generatePastelColor, getBoardInitialValue, handleAddTaskComment, handleCreateCard, handleCreateColumn, handleDragEnd, handleMoveCards, handleUpdateColumn, moveCardWithinColumn, updateTaskCard } from './helper';
 import { DndContext, DragOverlay, PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
-import { horizontalListSortingStrategy, SortableContext } from '@dnd-kit/sortable';
+import { horizontalListSortingStrategy, verticalListSortingStrategy, SortableContext } from '@dnd-kit/sortable';
 import { getBoard } from '@ZRedux/slices/BoardSlice/BoardSlice';
 import { generateSlug } from '@ZUtils/helper';
 import { getMemberListOfBoard } from '@ZRedux/slices/BoardSlice/boardMember/boardMember';
@@ -26,11 +26,14 @@ import { GiAncientColumns } from "react-icons/gi";
 import { FaList } from 'react-icons/fa6';
 
 import './styles.scss';
+import ZBEditableText from '@ZComponents/Chakra/ZBEditableText';
+import { BsThreeDots } from 'react-icons/bs';
 
 const TaskPage = () => {
   const boards = useSelector((state) => state.boards);
   const [isLoading, setIsLoading] = useState(false);
   const [activeCard, setActiveCard] = useState(null);
+  const [activeColumn, setActiveColumn] = useState(null);
   const [openColumnInput, setOpenColumnInput] = useState(false);
   const [isOpenTaskDrawer, setIsOpenTaskDrawer] = useState(false);
   const [OpenMemberDrawer, setOpenMemberDrawer] = useState(false);
@@ -66,11 +69,17 @@ const TaskPage = () => {
     const { active } = event;
     const { id } = active;
 
+    // Card overlay
     const foundCard = columns
       .flatMap((col) => col.cards)
-      .find((card) => `card-${card.id}` === active.id);
+      .find((card) => `card-${card.id}` === id);
 
     if (foundCard) setActiveCard(foundCard);
+
+    if (String(id).startsWith('column-')) {
+      const col = columns.find((c) => `column-${c.id}` === String(id));
+      if (col) setActiveColumn(col);
+    }
   };
 
   useEffect(() => {
@@ -210,9 +219,19 @@ const TaskPage = () => {
                     <DndContext
                       sensors={sensors}
                       onDragStart={handleDragStart}
-                      onDragEnd={(event) => handleDragEnd(event, setActiveCard, columns, dispatch, setColumns, urlBoardId)}
+                      onDragEnd={(event) => {
+                        handleDragEnd(event, setActiveCard, columns, dispatch, setColumns, urlBoardId);
+                        setActiveColumn(null); 
+                      }}
+                      onDragCancel={() => {
+                        setActiveCard(null);
+                        setActiveColumn(null); 
+                      }}
                     >
-                      <SortableContext items={columns.map(col => `column-${col.id}`)} strategy={horizontalListSortingStrategy}>
+                      <SortableContext
+                        items={columns.map(col => `column-${col.id}`)}
+                        strategy={verticalListSortingStrategy}
+                      >
                         {columns.map((column, index) => (
                           <SortableColumn
                             key={column?.id}
@@ -238,10 +257,51 @@ const TaskPage = () => {
                             />
                           </Box>
                         ) : null}
+                        {activeColumn ? (
+                          <Flex
+                            opacity={0.85}
+                            transform="rotate(1deg)"
+                            w="100%"
+                            borderWidth="1px"
+                            borderRadius="md"
+                            alignItems={"center"}
+                            gap={"15px"}
+                            p="4px"
+                            bg={generatePastelColor(String(activeColumn?.id))}
+                          >
+                            <ZBEditableText
+                              value={activeColumn.title}
+                              placeholder="Click to edit"
+                              fontSize="14px"
+                              fontWeight="600"
+                              width="auto"
+                              bg={adjustColor(generatePastelColor(String(activeColumn?.id)), -12)}         
+                              previewProps = {{
+                                color:`${adjustColor(generatePastelColor(String(activeColumn?.id)), -50)}`
+                              }}
+                            />
+                            <Icon size="sm">
+                              <BsThreeDots />
+                            </Icon>
+                            <GoPlus />
+                            <Text fontSize={"14px"}>Add Task</Text>
+                          </Flex>
+                        ) : null}
                       </DragOverlay>
                     </DndContext>
 
-                    <Box cursor="pointer" display="flex" gap="8px" flexDirection="column" alignItems="flex-start" justifyContent="center" borderRadius="4px" p="2px" width="100%" onClick={() => setOpenColumnInput(true)}>
+                    <Box
+                      cursor="pointer"
+                      display="flex"
+                      gap="8px"
+                      flexDirection="column"
+                      alignItems="flex-start"
+                      justifyContent="center"
+                      borderRadius="4px"
+                      p="2px"
+                      width="100%"
+                      onClick={() => setOpenColumnInput(true)}
+                    >
                       {!openColumnInput && (
                         <Box
                           cursor="pointer"
@@ -263,7 +323,16 @@ const TaskPage = () => {
 
                       {openColumnInput && (
                         <Box bg="#F6F7F8" p="3" borderRadius="md" w="100%">
-                          <Input placeholder="Enter list Name" name="card_title" bg="#FFF" isRequired mb="2" color="black" borderColor="gray.600" _placeholder={{ color: "gray.400" }} _focus={{ borderColor: "blue.400" }}
+                          <Input
+                            placeholder="Enter list Name"
+                            name="card_title"
+                            bg="#FFF"
+                            isRequired
+                            mb="2"
+                            color="black"
+                            borderColor="gray.600"
+                            _placeholder={{ color: "gray.400" }}
+                            _focus={{ borderColor: "blue.400" }}
                             onChange={(e) => {
                               setFieldValue('column_title', e.target.value);
                               setFieldValue('column_slug', generateSlug(e.target.value));
@@ -278,7 +347,12 @@ const TaskPage = () => {
                             <Button variant="solid" size="xs" bg="var(--zenboards-primary-color)" color="#FFF" onClick={handleSubmit}>
                               {__('Add List', 'zenboards')}
                             </Button>
-                            <Button variant="solid" size="xs" bg="var(--zenboards-text-color)" color="#FFF" aria-label="Close"
+                            <Button
+                              variant="solid"
+                              size="xs"
+                              bg="var(--zenboards-text-color)"
+                              color="#FFF"
+                              aria-label="Close"
                               onClick={(e) => { e.stopPropagation(); setOpenColumnInput(false); }}
                             >
                               {__('Cancel', 'zenboards')}
@@ -295,13 +369,33 @@ const TaskPage = () => {
                 label: "Grid",
                 icon: <GiAncientColumns />,
                 content: <>
-                  <Box px="2" padding="12px" display="flex" gap="12px" alignItems="flex-start" bg="#ffffff" minH="calc(100vh - 8vh)" overflowX="auto" w="fit-content">
+                  <Box
+                    px="2"
+                    padding="12px"
+                    display="flex"
+                    gap="12px"
+                    alignItems="flex-start"
+                    bg="#ffffff"
+                    minH="calc(100vh - 8vh)"
+                    overflowX="auto"
+                    w="fit-content"
+                  >
                     <DndContext
                       sensors={sensors}
                       onDragStart={handleDragStart}
-                      onDragEnd={(event) => handleDragEnd(event, setActiveCard, columns, dispatch, setColumns, urlBoardId)}
+                      onDragEnd={(event) => {
+                        handleDragEnd(event, setActiveCard, columns, dispatch, setColumns, urlBoardId);
+                        setActiveColumn(null);
+                      }}
+                      onDragCancel={() => {
+                        setActiveCard(null);
+                        setActiveColumn(null);
+                      }}
                     >
-                      <SortableContext items={columns.map(col => `column-${col.id}`)} strategy={horizontalListSortingStrategy}>
+                      <SortableContext
+                        items={columns.map(col => `column-${col.id}`)}
+                        strategy={horizontalListSortingStrategy}
+                      >
                         {columns.map((column, index) => (
                           <SortableColumn
                             key={column?.id}
@@ -327,12 +421,52 @@ const TaskPage = () => {
                             />
                           </Box>
                         ) : null}
+                        {activeColumn ? (
+                          <Box
+                            opacity={0.85}
+                            transform="rotate(1deg)"
+                            w="256px"
+                            borderWidth="1px"
+                            borderRadius="md"
+                            p="12px"
+                            bg="#fafafa"
+                          >
+                            <Text fontWeight="700" fontSize="14px" mb="8px">
+                              {activeColumn.title}
+                            </Text>
+                            <Box h="48px" borderWidth="1px" borderRadius="md" bg="white" />
+                          </Box>
+                        ) : null}
                       </DragOverlay>
                     </DndContext>
 
-                    <Box cursor="pointer" display="flex" gap="8px" flexDirection="column" alignItems="center" justifyContent="center" borderRadius="4px" bg="#F6F7F8" border="1px solid" borderColor="gray.200" p="2px" minWidth="256px" onClick={() => setOpenColumnInput(true)}>
+                    <Box
+                      cursor="pointer"
+                      display="flex"
+                      gap="8px"
+                      flexDirection="column"
+                      alignItems="center"
+                      justifyContent="center"
+                      borderRadius="4px"
+                      bg="#F6F7F8"
+                      border="1px solid"
+                      borderColor="gray.200"
+                      p="2px"
+                      minWidth="256px"
+                      onClick={() => setOpenColumnInput(true)}
+                    >
                       {!openColumnInput && (
-                        <Box cursor="pointer" display="flex" gap="8px" alignItems="center" justifyContent="center" bg="#F6F7F8" borderRadius="4px" borderColor="gray.200" p="2px">
+                        <Box
+                          cursor="pointer"
+                          display="flex"
+                          gap="8px"
+                          alignItems="center"
+                          justifyContent="center"
+                          bg="#F6F7F8"
+                          borderRadius="4px"
+                          borderColor="gray.200"
+                          p="2px"
+                        >
                           <GoPlus />
                           <Text fontSize="14px" whiteSpace="nowrap" fontWeight="600" color="var(--zenboards-text-color)">
                             {__('Add Another List', 'zenboards')}
@@ -342,7 +476,16 @@ const TaskPage = () => {
 
                       {openColumnInput && (
                         <Box bg="#F6F7F8" p="3" borderRadius="md" minWidth="256px">
-                          <Input placeholder="Enter list Name" name="card_title" bg="#FFF" isRequired mb="2" color="black" borderColor="gray.600" _placeholder={{ color: "gray.400" }} _focus={{ borderColor: "blue.400" }}
+                          <Input
+                            placeholder="Enter list Name"
+                            name="card_title"
+                            bg="#FFF"
+                            isRequired
+                            mb="2"
+                            color="black"
+                            borderColor="gray.600"
+                            _placeholder={{ color: "gray.400" }}
+                            _focus={{ borderColor: "blue.400" }}
                             onChange={(e) => {
                               setFieldValue('column_title', e.target.value);
                               setFieldValue('column_slug', generateSlug(e.target.value));
@@ -357,7 +500,12 @@ const TaskPage = () => {
                             <Button variant="solid" size="xs" bg="var(--zenboards-primary-color)" color="#FFF" onClick={handleSubmit}>
                               {__('Add List', 'zenboards')}
                             </Button>
-                            <Button variant="solid" size="xs" bg="var(--zenboards-text-color)" color="#FFF" aria-label="Close"
+                            <Button
+                              variant="solid"
+                              size="xs"
+                              bg="var(--zenboards-text-color)"
+                              color="#FFF"
+                              aria-label="Close"
                               onClick={(e) => { e.stopPropagation(); setOpenColumnInput(false); }}
                             >
                               {__('Cancel', 'zenboards')}
@@ -372,9 +520,7 @@ const TaskPage = () => {
             ]
 
             return (
-              <Box
-                background="#FFFFFF"
-              >
+              <Box background="#FFFFFF">
                 <ZBTabs
                   tabs={tabs}
                   defaultValue="List"
@@ -388,7 +534,12 @@ const TaskPage = () => {
                           isAssignable={true}
                         />
                         {/* Member Drawer */}
-                        <MembersDrawer assignedMember={matchedBoard?.board_assignee} open={OpenMemberDrawer} onClose={() => setOpenMemberDrawer(false)} boardId={urlBoardId} />
+                        <MembersDrawer
+                          assignedMember={matchedBoard?.board_assignee}
+                          open={OpenMemberDrawer}
+                          onClose={() => setOpenMemberDrawer(false)}
+                          boardId={urlBoardId}
+                        />
 
                         <Button mb="4px" variant="outline" onClick={() => setIsOpenTaskDrawer(true)}>
                           <IoFilter />
@@ -408,7 +559,12 @@ const TaskPage = () => {
                         isAssignable={true}
                       />
                       {/* Member Drawer */}
-                      <MembersDrawer assignedMember={matchedBoard?.board_assignee} open={OpenMemberDrawer} onClose={() => setOpenMemberDrawer(false)} boardId={urlBoardId} />
+                      <MembersDrawer
+                        assignedMember={matchedBoard?.board_assignee}
+                        open={OpenMemberDrawer}
+                        onClose={() => setOpenMemberDrawer(false)}
+                        boardId={urlBoardId}
+                      />
 
                       <Button mb="4px" variant="outline" onClick={() => setIsOpenTaskDrawer(true)}>
                         <IoFilter />
