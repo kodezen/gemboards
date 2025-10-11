@@ -5167,7 +5167,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _ZComponents_Modal_ReactFormikModal__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @ZComponents/Modal/ReactFormikModal */ "./dev_zenboards/components/Modal/ReactFormikModal.js");
 /* harmony import */ var _CreateFolderForminner__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./CreateFolderForminner */ "./dev_zenboards/containers/frontend/Pages/Projects/CreateFolder/CreateFolderForminner.js");
 /* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/dist/react-redux.mjs");
-/* harmony import */ var _ZRedux_slices_folderSlice_folderSlice__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @ZRedux/slices/folderSlice/folderSlice */ "./dev_zenboards/redux/slices/folderSlice/folderSlice.js");
+/* harmony import */ var _ZRedux_slices_projectSlice_folderActions__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @ZRedux/slices/projectSlice/folderActions */ "./dev_zenboards/redux/slices/projectSlice/folderActions.js");
 /* harmony import */ var _ZRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @ZRedux/slices/notificationSlice/notificationSlice */ "./dev_zenboards/redux/slices/notificationSlice/notificationSlice.js");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__);
@@ -5196,7 +5196,7 @@ const CreateFolder = ({
       }));
       return;
     }
-    dispatch((0,_ZRedux_slices_folderSlice_folderSlice__WEBPACK_IMPORTED_MODULE_4__.createFolder)(values)).finally(() => {
+    dispatch((0,_ZRedux_slices_projectSlice_folderActions__WEBPACK_IMPORTED_MODULE_4__.createFolder)(values)).finally(() => {
       action.setSubmitting(false);
       onRequestClose();
     });
@@ -5565,14 +5565,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _ZComponents_Chakra_ZBMenu__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @ZComponents/Chakra/ZBMenu */ "./dev_zenboards/components/Chakra/ZBMenu/index.js");
 /* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! react-router-dom */ "./node_modules/react-router/dist/development/chunk-DQRVZFIR.mjs");
 /* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/dist/react-redux.mjs");
-/* harmony import */ var _ZRedux_slices_folderSlice_folderSlice__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @ZRedux/slices/folderSlice/folderSlice */ "./dev_zenboards/redux/slices/folderSlice/folderSlice.js");
-/* harmony import */ var _ZRedux_slices_BoardSlice_BoardSlice__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @ZRedux/slices/BoardSlice/BoardSlice */ "./dev_zenboards/redux/slices/BoardSlice/BoardSlice.js");
+/* harmony import */ var _ZRedux_slices_BoardSlice_BoardSlice__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @ZRedux/slices/BoardSlice/BoardSlice */ "./dev_zenboards/redux/slices/BoardSlice/BoardSlice.js");
 /* harmony import */ var react_icons_go__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! react-icons/go */ "./node_modules/react-icons/go/index.mjs");
 /* harmony import */ var react_icons_tb__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! react-icons/tb */ "./node_modules/react-icons/tb/index.mjs");
 /* harmony import */ var react_icons_lu__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! react-icons/lu */ "./node_modules/react-icons/lu/index.mjs");
 /* harmony import */ var react_icons_fa6__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! react-icons/fa6 */ "./node_modules/react-icons/fa6/index.mjs");
 /* harmony import */ var react_icons_hi__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! react-icons/hi */ "./node_modules/react-icons/hi/index.mjs");
 /* harmony import */ var react_icons_fa__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! react-icons/fa */ "./node_modules/react-icons/fa/index.mjs");
+/* harmony import */ var _ZRedux_slices_projectSlice_folderActions__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @ZRedux/slices/projectSlice/folderActions */ "./dev_zenboards/redux/slices/projectSlice/folderActions.js");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__);
 
@@ -5583,8 +5583,8 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-
 //icons
+
 
 
 
@@ -5602,13 +5602,15 @@ const FolderMap = ({
   toggleFolder,
   openFolders
 }) => {
-  const folders = (0,react_redux__WEBPACK_IMPORTED_MODULE_6__.useSelector)(state => state.folders);
+  const {
+    folders
+  } = (0,react_redux__WEBPACK_IMPORTED_MODULE_6__.useSelector)(state => state.projects);
   const boards = (0,react_redux__WEBPACK_IMPORTED_MODULE_6__.useSelector)(state => state.boards);
   const navigate = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_7__.useNavigate)();
   const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_6__.useDispatch)();
 
   // Precompute folder mapping for efficiency
-  const folderMap = folders.data.reduce((acc, folder) => {
+  const folderMap = folders.reduce((acc, folder) => {
     if (!acc[folder.project_id]) acc[folder.project_id] = [];
     acc[folder.project_id].push(folder);
     return acc;
@@ -5629,13 +5631,13 @@ const FolderMap = ({
   }, {});
   const handleDeleteFolder = async id => {
     if (Array.isArray(boardMap[id]) && boardMap[id].length > 0) {
-      await Promise.all(boardMap[id].map(board => dispatch((0,_ZRedux_slices_BoardSlice_BoardSlice__WEBPACK_IMPORTED_MODULE_4__.deleteBoard)(board.board_id)))).then(() => dispatch((0,_ZRedux_slices_folderSlice_folderSlice__WEBPACK_IMPORTED_MODULE_3__.deleteFolder)(id)));
+      await Promise.all(boardMap[id].map(board => dispatch((0,_ZRedux_slices_BoardSlice_BoardSlice__WEBPACK_IMPORTED_MODULE_3__.deleteBoard)(board.board_id)))).then(() => dispatch((0,_ZRedux_slices_projectSlice_folderActions__WEBPACK_IMPORTED_MODULE_4__.deleteFolder)(id)));
       return;
     }
-    dispatch((0,_ZRedux_slices_folderSlice_folderSlice__WEBPACK_IMPORTED_MODULE_3__.deleteFolder)(id));
+    dispatch((0,_ZRedux_slices_projectSlice_folderActions__WEBPACK_IMPORTED_MODULE_4__.deleteFolder)(id));
   };
   const handleDeleteBoard = id => {
-    dispatch((0,_ZRedux_slices_BoardSlice_BoardSlice__WEBPACK_IMPORTED_MODULE_4__.deleteBoard)(id));
+    dispatch((0,_ZRedux_slices_BoardSlice_BoardSlice__WEBPACK_IMPORTED_MODULE_3__.deleteBoard)(id));
   };
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.Fragment, {
     children: openProjects.includes(project.id) && folderMap[project.id]?.length > 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Box, {
@@ -5752,7 +5754,7 @@ const FolderMap = ({
                   }
                 },
                 onClick: e => {
-                  dispatch((0,_ZRedux_slices_BoardSlice_BoardSlice__WEBPACK_IMPORTED_MODULE_4__.deleteBoard)(folder.board_id));
+                  dispatch((0,_ZRedux_slices_BoardSlice_BoardSlice__WEBPACK_IMPORTED_MODULE_3__.deleteBoard)(folder.board_id));
                 }
               }]
             }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_ZComponents_Chakra_ZBMenu__WEBPACK_IMPORTED_MODULE_2__["default"], {
@@ -5963,17 +5965,21 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
+
 const ProjectMenus = ({
   setId,
   setOpenModal
 }) => {
   const projects = (0,react_redux__WEBPACK_IMPORTED_MODULE_8__.useSelector)(state => state.projects);
   const [openFolders, setOpenFolders] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]);
-  const [openProjects, setOpenProjects] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]);
+  const [openProjects, setOpenProjects] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([projects?.data.length > 0 ? projects?.data[0]?.id : null]);
   const [openFolderModal, setOpenFolderModal] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
   const [openBoardModal, setOpenBoardModal] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
   const [projectId, setProjectId] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null);
   const [folderId, setFolderId] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null);
+  console.log({
+    openProjects
+  });
   const closeFolderModal = () => {
     setOpenFolderModal(false);
     setFolderId(null);
@@ -6048,6 +6054,11 @@ const ProjectMenus = ({
     value: 'scrum',
     onclick: () => {}
   }];
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    if (projects.data?.length > 0) {
+      setOpenProjects([projects.data[0]?.id]);
+    }
+  }, [projects.data]);
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Flex, {
     direction: "column",
     gap: 3,
@@ -6273,7 +6284,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _ZUtils_helper__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @ZUtils/helper */ "./dev_zenboards/utils/helper.js");
 /* harmony import */ var _ZRedux_slices_BoardSlice_columns_columns__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @ZRedux/slices/BoardSlice/columns/columns */ "./dev_zenboards/redux/slices/BoardSlice/columns/columns.js");
 /* harmony import */ var _ZRedux_slices_BoardSlice_boardMember_boardMember__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @ZRedux/slices/BoardSlice/boardMember/boardMember */ "./dev_zenboards/redux/slices/BoardSlice/boardMember/boardMember.js");
-/* harmony import */ var _ZRedux_slices_folderSlice_folderSlice__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @ZRedux/slices/folderSlice/folderSlice */ "./dev_zenboards/redux/slices/folderSlice/folderSlice.js");
+/* harmony import */ var _ZRedux_slices_projectSlice_folderActions__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @ZRedux/slices/projectSlice/folderActions */ "./dev_zenboards/redux/slices/projectSlice/folderActions.js");
 /* harmony import */ var _ProjectMenus__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./ProjectMenus */ "./dev_zenboards/containers/frontend/Pages/Projects/ProjectMenus/index.js");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__);
@@ -6307,7 +6318,7 @@ const CreateProject = () => {
   };
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     dispatch((0,_ZRedux_slices_projectSlice_projectSlice__WEBPACK_IMPORTED_MODULE_5__.getProjects)());
-    dispatch((0,_ZRedux_slices_folderSlice_folderSlice__WEBPACK_IMPORTED_MODULE_11__.getFolders)());
+    dispatch((0,_ZRedux_slices_projectSlice_folderActions__WEBPACK_IMPORTED_MODULE_11__.getFolders)());
     dispatch((0,_ZRedux_slices_BoardSlice_BoardSlice__WEBPACK_IMPORTED_MODULE_7__.getAllBoards)());
   }, []);
   const onSubmitHandler = async (values, action) => {
@@ -6329,7 +6340,7 @@ const CreateProject = () => {
         };
         const {
           payload: folderPayload
-        } = await dispatch((0,_ZRedux_slices_folderSlice_folderSlice__WEBPACK_IMPORTED_MODULE_11__.createFolder)(initialFolderData));
+        } = await dispatch((0,_ZRedux_slices_projectSlice_folderActions__WEBPACK_IMPORTED_MODULE_11__.createFolder)(initialFolderData));
 
         // 3. Create initial board
         const initialBoardData = {
@@ -6439,7 +6450,6 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-// import ZCLabel from '@Components/Chakra/Labels/ZCLabel';
 
 const LeftBar = () => {
   const location = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_4__.useLocation)();
@@ -6477,7 +6487,6 @@ const LeftBar = () => {
       children: menu && menu.map((btn, index) => {
         const isActive = currentTab === btn.key;
         return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Button, {
-          // variant="plain"
           justifyContent: "space-between",
           size: "md",
           width: "100%",
@@ -17678,68 +17687,6 @@ const addTaskComment = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAs
 
 /***/ }),
 
-/***/ "./dev_zenboards/redux/slices/folderSlice/folderSlice.js":
-/*!***************************************************************!*\
-  !*** ./dev_zenboards/redux/slices/folderSlice/folderSlice.js ***!
-  \***************************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   createFolder: () => (/* binding */ createFolder),
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__),
-/* harmony export */   deleteFolder: () => (/* binding */ deleteFolder),
-/* harmony export */   getFolders: () => (/* binding */ getFolders)
-/* harmony export */ });
-/* harmony import */ var _reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @reduxjs/toolkit */ "./node_modules/@reduxjs/toolkit/dist/redux-toolkit.modern.mjs");
-/* harmony import */ var _ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @ZUtils/helper */ "./dev_zenboards/utils/helper.js");
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
-
-
-
-const createFolder = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_2__.createAsyncThunk)('zenBoards/createFolder', async (formData, thunkAPI) => {
-  return await (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.makeRequest)('create_folder', formData).then(res => res).catch(error => (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.handleSliceError)(thunkAPI, error));
-});
-const getFolders = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_2__.createAsyncThunk)('zenBoards/getFolders', async (_, thunkAPI) => {
-  return await (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.makeRequest)('get_folders').then(res => res).catch(error => (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.handleSliceError)(thunkAPI, error));
-});
-const deleteFolder = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_2__.createAsyncThunk)('zenBoards/deleteFolder', async (id, thunkAPI) => {
-  return await (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.makeRequest)('delete_folder', {
-    id
-  }).then(res => id).catch(error => (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.handleSliceError)(thunkAPI, error));
-});
-const tasksSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_2__.createSlice)({
-  name: 'folders',
-  initialState: {
-    data: []
-  },
-  reducers: {},
-  extraReducers: builder => {
-    builder.addCase(createFolder.fulfilled, (state, action) => {
-      const foundData = state.data.find(item => Number(item.id) === Number(action.payload.id));
-      if (!foundData) {
-        state.data = [...state.data, action.payload];
-        return;
-      }
-      state.data = state.data.map(item => {
-        if (Number(item.id) === Number(action.payload.id)) {
-          return action.payload;
-        }
-        return item;
-      });
-    }).addCase(getFolders.fulfilled, (state, action) => {
-      state.data = action.payload;
-    }).addCase(deleteFolder.fulfilled, (state, action) => {
-      state.data = state.data.filter(item => Number(item.id) !== Number(action.payload));
-    });
-  }
-});
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (tasksSlice.reducer);
-
-/***/ }),
-
 /***/ "./dev_zenboards/redux/slices/notificationSlice/notificationSlice.js":
 /*!***************************************************************************!*\
   !*** ./dev_zenboards/redux/slices/notificationSlice/notificationSlice.js ***!
@@ -17836,6 +17783,40 @@ const {
 
 /***/ }),
 
+/***/ "./dev_zenboards/redux/slices/projectSlice/folderActions.js":
+/*!******************************************************************!*\
+  !*** ./dev_zenboards/redux/slices/projectSlice/folderActions.js ***!
+  \******************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   createFolder: () => (/* binding */ createFolder),
+/* harmony export */   deleteFolder: () => (/* binding */ deleteFolder),
+/* harmony export */   getFolders: () => (/* binding */ getFolders)
+/* harmony export */ });
+/* harmony import */ var _reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @reduxjs/toolkit */ "./node_modules/@reduxjs/toolkit/dist/redux-toolkit.modern.mjs");
+/* harmony import */ var _ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @ZUtils/helper */ "./dev_zenboards/utils/helper.js");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
+
+
+
+const createFolder = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_2__.createAsyncThunk)('zenBoards/createFolder', async (formData, thunkAPI) => {
+  return await (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.makeRequest)('create_folder', formData).then(res => res).catch(error => (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.handleSliceError)(thunkAPI, error));
+});
+const getFolders = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_2__.createAsyncThunk)('zenBoards/getFolders', async (_, thunkAPI) => {
+  return await (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.makeRequest)('get_folders').then(res => res).catch(error => (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.handleSliceError)(thunkAPI, error));
+});
+const deleteFolder = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_2__.createAsyncThunk)('zenBoards/deleteFolder', async (id, thunkAPI) => {
+  return await (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.makeRequest)('delete_folder', {
+    id
+  }).then(res => id).catch(error => (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.handleSliceError)(thunkAPI, error));
+});
+
+/***/ }),
+
 /***/ "./dev_zenboards/redux/slices/projectSlice/projectSlice.js":
 /*!*****************************************************************!*\
   !*** ./dev_zenboards/redux/slices/projectSlice/projectSlice.js ***!
@@ -17850,32 +17831,37 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   deleteProject: () => (/* binding */ deleteProject),
 /* harmony export */   getProjects: () => (/* binding */ getProjects)
 /* harmony export */ });
-/* harmony import */ var _reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @reduxjs/toolkit */ "./node_modules/@reduxjs/toolkit/dist/redux-toolkit.modern.mjs");
+/* harmony import */ var _reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @reduxjs/toolkit */ "./node_modules/@reduxjs/toolkit/dist/redux-toolkit.modern.mjs");
 /* harmony import */ var _ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @ZUtils/helper */ "./dev_zenboards/utils/helper.js");
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _folderActions__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./folderActions */ "./dev_zenboards/redux/slices/projectSlice/folderActions.js");
 
 
 
-const createProject = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_2__.createAsyncThunk)('zenBoards/createProject', async (formData, thunkAPI) => {
+
+const createProject = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('zenBoards/createProject', async (formData, thunkAPI) => {
   return await (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.makeRequest)('create_project', formData).then(res => res).catch(error => (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.handleSliceError)(thunkAPI, error));
 });
-const getProjects = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_2__.createAsyncThunk)('zenBoards/getProjects', async (_, thunkAPI) => {
+const getProjects = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('zenBoards/getProjects', async (_, thunkAPI) => {
   return await (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.makeRequest)('get_projects').then(res => res).catch(error => (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.handleSliceError)(thunkAPI, error));
 });
-const deleteProject = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_2__.createAsyncThunk)('zenBoards/deleteProject', async (id, thunkAPI) => {
+const deleteProject = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('zenBoards/deleteProject', async (id, thunkAPI) => {
   return await (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.makeRequest)('delete_project', {
     id
   }).then(res => id).catch(error => (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.handleSliceError)(thunkAPI, error));
 });
-const tasksSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_2__.createSlice)({
+const tasksSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createSlice)({
   name: 'projects',
   initialState: {
-    data: []
+    data: [],
+    folders: []
   },
   reducers: {},
   extraReducers: builder => {
-    builder.addCase(createProject.fulfilled, (state, action) => {
+    builder
+    // project
+    .addCase(createProject.fulfilled, (state, action) => {
       const foundData = state.data.find(item => Number(item.id) === Number(action.payload.id));
       if (!foundData) {
         state.data = [...state.data, action.payload];
@@ -17891,6 +17877,24 @@ const tasksSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_2__.createSlice)
       state.data = action.payload;
     }).addCase(deleteProject.fulfilled, (state, action) => {
       state.data = state.data.filter(item => Number(item.id) !== Number(action.payload));
+    })
+    // Folder
+    .addCase(_folderActions__WEBPACK_IMPORTED_MODULE_2__.createFolder.fulfilled, (state, action) => {
+      const foundData = state.folders.find(item => Number(item.id) === Number(action.payload.id));
+      if (!foundData) {
+        state.folders = [...state.folders, action.payload];
+        return;
+      }
+      state.folders = state.folders.map(item => {
+        if (Number(item.id) === Number(action.payload.id)) {
+          return action.payload;
+        }
+        return item;
+      });
+    }).addCase(_folderActions__WEBPACK_IMPORTED_MODULE_2__.getFolders.fulfilled, (state, action) => {
+      state.folders = action.payload;
+    }).addCase(_folderActions__WEBPACK_IMPORTED_MODULE_2__.deleteFolder.fulfilled, (state, action) => {
+      state.folders = state.folders.filter(item => Number(item.id) !== Number(action.payload));
     });
   }
 });
@@ -18017,7 +18021,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
-/* harmony import */ var _reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @reduxjs/toolkit */ "./node_modules/@reduxjs/toolkit/dist/redux-toolkit.modern.mjs");
+/* harmony import */ var _reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @reduxjs/toolkit */ "./node_modules/@reduxjs/toolkit/dist/redux-toolkit.modern.mjs");
 /* harmony import */ var redux_logger__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! redux-logger */ "./node_modules/redux-logger/dist/redux-logger.js");
 /* harmony import */ var redux_logger__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(redux_logger__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var _slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./slices/notificationSlice/notificationSlice */ "./dev_zenboards/redux/slices/notificationSlice/notificationSlice.js");
@@ -18025,8 +18029,6 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _slices_userSlice_userSlice__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./slices/userSlice/userSlice */ "./dev_zenboards/redux/slices/userSlice/userSlice.js");
 /* harmony import */ var _slices_tasksSlice_tasksSlice__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./slices/tasksSlice/tasksSlice */ "./dev_zenboards/redux/slices/tasksSlice/tasksSlice.js");
 /* harmony import */ var _slices_projectSlice_projectSlice__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./slices/projectSlice/projectSlice */ "./dev_zenboards/redux/slices/projectSlice/projectSlice.js");
-/* harmony import */ var _slices_folderSlice_folderSlice__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./slices/folderSlice/folderSlice */ "./dev_zenboards/redux/slices/folderSlice/folderSlice.js");
-
 
 
 
@@ -18038,11 +18040,10 @@ let middleware = [];
 if (true) {
   middleware = [(redux_logger__WEBPACK_IMPORTED_MODULE_0___default())];
 }
-const store = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_7__.configureStore)({
+const store = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_6__.configureStore)({
   reducer: {
     users: _slices_userSlice_userSlice__WEBPACK_IMPORTED_MODULE_3__["default"],
     projects: _slices_projectSlice_projectSlice__WEBPACK_IMPORTED_MODULE_5__["default"],
-    folders: _slices_folderSlice_folderSlice__WEBPACK_IMPORTED_MODULE_6__["default"],
     boards: _slices_BoardSlice_BoardSlice__WEBPACK_IMPORTED_MODULE_2__["default"],
     tasks: _slices_tasksSlice_tasksSlice__WEBPACK_IMPORTED_MODULE_4__["default"],
     notification: _slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_1__["default"]
