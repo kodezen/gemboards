@@ -56,15 +56,13 @@ const MySettings = () => {
 							subtitle={__('Configure the basic settings for your profile.', 'zenboards')}
 							subtitleSize="sm"
 							subtitleWeight="normal"
-							marginBottom="16px"
+							marginBottom="24px"
 							padding="0"
 							borderBottomWidth="0"
 						/>
 
 						<Box
 							width="100%"
-							paddingY="24px"
-							gap="24px"
 							display="flex"
 							flexDirection="column"
 							alignItems="center"
@@ -87,7 +85,7 @@ const MySettings = () => {
 
 							<Flex direction="column" width="100%" gap="20px">
 								<Flex gap="16px">
-									<Box flexGrow="1">
+									<Flex direction="column" gap='6px' flexGrow="1">
 										<ZBLabel type="basic" label={__('First Name', 'zenboards')} />
 										<Input
 											name="first_name"
@@ -95,8 +93,8 @@ const MySettings = () => {
 											value={values.first_name}
 											onChange={(e) => setFieldValue('first_name', e.target.value)}
 										/>
-									</Box>
-									<Box flexGrow="1">
+									</Flex>
+									<Flex direction="column" gap='6px' flexGrow={'1'}>
 										<ZBLabel type="basic" label={__('Last Name', 'zenboards')} />
 										<Input
 											name="last_name"
@@ -104,10 +102,10 @@ const MySettings = () => {
 											value={values.last_name}
 											onChange={(e) => setFieldValue('last_name', e.target.value)}
 										/>
-									</Box>
+									</Flex>
 								</Flex>
 
-								<Box>
+								<Flex direction="column" gap='6px' flexGrow={'1'}>
 									<ZBLabel type="basic" label={__('Email', 'zenboards')} />
 									<Input
 										name="email"
@@ -116,53 +114,71 @@ const MySettings = () => {
 										value={values.email}
 										onChange={(e) => setFieldValue('email', e.target.value)}
 									/>
-								</Box>
+								</Flex>
 							</Flex>
 
-							{/* TODO: Time preferences - keep commented for future */}
-							{/*
-						<ZenTopBar
-							title={__('Time preferences', 'zenboards')}
-							titleSize="md"
-							subtitle={__('Configure the basic settings for your community.', 'zenboards')}
-							subtitleSize="sm"
-							subtitleWeight="normal"
-							marginBottom="16px"
-							padding="0"
-							borderBottomWidth="0"
-						/>
-
-						<Flex
-							width="100%"
-							gap="10px"
-							justifyContent="space-between"
-							direction={{ base: 'column', md: 'row', ld: 'row' }}
-						>
-							<Box flex="1">
-							<ZBLabel type="basic" label={__('Preferred timezone', 'zenboards')} />
-							<Select
-								options={timezone}
-								placeholder={__('Select...', 'zenboards')}
+							<ZenTopBar
+								title={__('Time preferences', 'zenboards')}
+								titleSize="md"
+								subtitle={__(
+									'Configure the basic settings for your community.',
+									'zenboards'
+								)}
+								subtitleSize="sm"
+								subtitleWeight="normal"
+								marginBottom="24px"
+								padding="0"
+								borderBottomWidth="0"
 							/>
-							</Box>
 
-							<Box flex="1">
-							<ZBLabel type="basic" label={__('Time format', 'zenboards')} />
-							<Select
-								options={timeformat}
-								placeholder={__('Select...', 'zenboards')}
-							/>
-							</Box>
+							<Flex
+								width={'100%'}
+								gap={'20px'}
+								justifyContent={'space-between'}
+								direction={{ base: 'column', md: 'row', ld: 'row' }}
+							>
+								<Flex direction="column" gap={2} width="100%">
+									<ZBLabel
+										type="basic"
+										label={__('Preferred timezone', 'zenboards')}
+									/>
 
-							<Box flex="1">
-							<ZBLabel type="basic" label={__('Date format', 'zenboards')} />
-							<Select
-								options={dateFormat}
-								placeholder={__('Select...', 'zenboards')}
-							/>
-							</Box>
-						</Flex>
-              			*/}
+									<Select
+										options={timezone}
+										placeholder={__('Select...', 'zenboards')}
+										className="zenboards-select"
+										classNamePrefix="zenboards-select"
+									/>
+								</Flex>
+
+								<Flex direction="column" gap={2} width="100%">
+									<ZBLabel
+										type="basic"
+										label={__('Time format', 'zenboards')}
+									/>
+
+									<Select
+										options={timeformat}
+										placeholder={__('Select...', 'zenboards')}
+										className="zenboards-select"
+										classNamePrefix="zenboards-select"
+									/>
+								</Flex>
+
+								<Flex direction="column" gap={2} width="100%">
+									<ZBLabel
+										type="basic"
+										label={__('Date format', 'zenboards')}
+									/>
+
+									<Select
+										options={dateFormat}
+										placeholder={__('Select...', 'zenboards')}
+										className="zenboards-select"
+										classNamePrefix="zenboards-select"
+									/>
+								</Flex>
+							</Flex>
 						</Box>
 					</Form>
 				</Flex>
