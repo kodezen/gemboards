@@ -187,34 +187,6 @@ body.ReactModal__Body--open {
     display: none;
   }
 }
-/*!****************************************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/components/Drawer/styles.scss ***!
-  \****************************************************************************************************************************************************************************************************************************************************************************************************/
-body.zenboards-drawer-open--end-xs {
-  margin-right: 300px;
-  transition: margin 0.3s ease;
-}
-body.zenboards-drawer-open--end-sm {
-  margin-right: 430px;
-  transition: margin 0.3s ease;
-}
-body.zenboards-drawer-open--end-md {
-  margin-right: 495px;
-  transition: margin 0.3s ease;
-}
-
-body.zenboards-drawer-open--start-xs {
-  margin-left: 300px;
-  transition: margin 0.3s ease;
-}
-body.zenboards-drawer-open--start-sm {
-  margin-right: 430px;
-  transition: margin 0.3s ease;
-}
-body.zenboards-drawer-open--start-md {
-  margin-right: 495px;
-  transition: margin 0.3s ease;
-}
 /*!*********************************************************************************************************************************************************************************************************************************************!*\
   !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[2].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[2].use[2]!./node_modules/react-datepicker/dist/react-datepicker.css ***!
   \*********************************************************************************************************************************************************************************************************************************************/
@@ -989,6 +961,34 @@ h2.react-datepicker__current-month {
   \*********************************************************************************************************************************************************************************************************************************************************************************************************************************/
 .zb-react-modal--task-modal .zb-react-modal__content {
   max-height: 84vh;
+}
+/*!****************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/components/Drawer/styles.scss ***!
+  \****************************************************************************************************************************************************************************************************************************************************************************************************/
+body.zenboards-drawer-open--end-xs {
+  margin-right: 300px;
+  transition: margin 0.3s ease;
+}
+body.zenboards-drawer-open--end-sm {
+  margin-right: 430px;
+  transition: margin 0.3s ease;
+}
+body.zenboards-drawer-open--end-md {
+  margin-right: 495px;
+  transition: margin 0.3s ease;
+}
+
+body.zenboards-drawer-open--start-xs {
+  margin-left: 300px;
+  transition: margin 0.3s ease;
+}
+body.zenboards-drawer-open--start-sm {
+  margin-right: 430px;
+  transition: margin 0.3s ease;
+}
+body.zenboards-drawer-open--start-md {
+  margin-right: 495px;
+  transition: margin 0.3s ease;
 }
 /*!*********************************************************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/containers/frontend/pages/TaskPage/styles.scss ***!

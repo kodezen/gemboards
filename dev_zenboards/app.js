@@ -4,15 +4,13 @@ import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import { ChakraProvider } from '@chakra-ui/react';
 import { theme } from '@ZUtils/theme';
 import store from '@ZRedux/store';
-
 import Frontend from '@ZContainers/frontend';
-import BoardPage from '@ZContainers/frontend/pages/BoardPage';
 import TaskPage from '@ZContainers/frontend/pages/TaskPage';
 import Profile from '@ZContainers/frontend/pages/Profile';
 import Dashboard from '@ZContainers/frontend/pages/Dashboard';
 import Settings from '@ZContainers/frontend/Pages/Settings';
-import './app.scss';
 
+import './app.scss';
 
 const basePathName = () => {
   const pathSegments = window.location.pathname.split('/');
@@ -32,10 +30,6 @@ const routes = createBrowserRouter(
         {
           path: '/',
           element: <Dashboard />,
-        },
-        {
-          path: 'boards',
-          element: <BoardPage />,
         },
         {
           path: 'boards/:boardId',
