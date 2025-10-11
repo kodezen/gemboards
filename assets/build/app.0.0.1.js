@@ -1435,15 +1435,24 @@ const ZBEditableText = ({
     color: color,
     width: width,
     bg: bg,
+    _hover: {
+      bg: "transparent"
+    },
     disabled: disabled,
     ...editableProps,
     ...restProps,
     children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.EditablePreview, {
-      ...previewProps
+      ...previewProps,
+      _hover: {
+        bg: "transparent"
+      }
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.EditableInput, {
       minHeight: minHeight,
       outline: inputOutline,
       bg: inputBg,
+      _hover: {
+        bg: "transparent"
+      },
       ...inputProps
     }), showControls && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.EditableControl, {
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.EditableCancelTrigger, {
@@ -14592,6 +14601,7 @@ const SortableColumn = ({
   const colorRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)((0,_helper__WEBPACK_IMPORTED_MODULE_8__.generatePastelColor)(String(column?.id)));
   const baseBg = colorRef.current;
   const editableBg = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => (0,_helper__WEBPACK_IMPORTED_MODULE_8__.adjustColor)(baseBg, -12), [baseBg]);
+  const editableColor = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => (0,_helper__WEBPACK_IMPORTED_MODULE_8__.adjustColor)(baseBg, -50), [baseBg]);
   const getColumnToggleKey = id => `zenboard-column-toggle-${id}`;
   const tabView = localStorage.getItem("zenboard-board-type-view");
   const isListTab = tabView === "List";
@@ -14738,9 +14748,9 @@ const SortableColumn = ({
           placeholder: "Click to edit",
           fontSize: "14px",
           fontWeight: "600",
-          color: "var(--zenboards-text-color)",
           width: "auto",
           bg: editableBg,
+          color: editableColor,
           isSubmitting: isSubmitting
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_14__.Box, {
           display: "flex",
