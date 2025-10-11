@@ -8,19 +8,20 @@ import { IoSettingsOutline } from 'react-icons/io5';
 
 const Addons = () => {
 	return (
-		<Flex { ...settingsContent }>
+		<Flex {...settingsContent}>
 			<ZenTopBar
-				isStickyScroll={ true }
-				title={ __( 'Add-ons', 'zenboards' ) }
-				subtitle={ __( 'Manage your personal details', 'zenboards' ) }
+				isStickyScroll={true}
+				title={__('Add-ons', 'zenboards')}
+				subtitle={__('Manage your personal details', 'zenboards')}
 			/>
+
 			<Card.Root width="320px">
-				<Card.Body spaceY={ '16px' }>
-					<Flex justifyContent={ 'space-between' }>
+				<Card.Body spaceY={'16px'} p={4}>
+					<Flex justifyContent={'space-between'}>
 						<Box
 							border="1px solid #E0E4E8"
 							padding="12px"
-							borderRadius={ '100%' }
+							borderRadius={'100%'}
 						>
 							<svg
 								xmlns="http://www.w3.org/2000/svg"
@@ -44,34 +45,33 @@ const Addons = () => {
 							</svg>
 						</Box>
 
-						<Box>
-							<CustomSwitch
-								disabled={ false }
-								// name="admin.add_group_member"
-								// value={ rolesData?.admin?.add_group_member }
-								onChange={ () =>
-									handleSubmit( 'admin', 'add_group_member' )
-								}
-							/>
-						</Box>
+						<CustomSwitch
+							disabled={false}
+							// name="admin.add_group_member"
+							// value={ rolesData?.admin?.add_group_member }
+							onChange={() =>
+								handleSubmit('admin', 'add_group_member')
+							}
+						/>
 					</Flex>
 
 					<ZenTopBar
-						title={ __( 'Docs', 'zenboards' ) }
+						title={__('Docs', 'zenboards')}
 						titleSize="md"
-						subtitle={ __(
+						subtitle={__(
 							'Enable and manage community chat.',
 							'zenboards'
-						) }
+						)}
 						subtitleSize="sm"
 						subtitleWeight="normal"
-						marginBottom="16px"
+						marginBottom="0px"
 						padding="0"
 						borderBottomWidth="0"
 					/>
+
 					<Flex
-						justifyContent={ 'center' }
-						alignItems={ 'center' }
+						justifyContent={'center'}
+						alignItems={'center'}
 						gap="4px"
 						padding="5px 10px"
 						borderRadius="4px"
@@ -90,7 +90,7 @@ const Addons = () => {
 							/>
 						</svg>
 						<Text color="#454F59" fontSize="12px" fontWeight="500">
-							{ __( 'Manage', 'zenboards' ) }
+							{__('Manage', 'zenboards')}
 						</Text>
 					</Flex>
 				</Card.Body>
