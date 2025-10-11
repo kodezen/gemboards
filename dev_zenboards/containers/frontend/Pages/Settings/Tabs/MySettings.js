@@ -65,30 +65,31 @@ const MySettings = () => {
 				// saveValueHandler={ setFieldValue }
 				/>
 
-				<Flex direction={'column'} width={'100%'} margin='20px 0 32px 0'>
+				<Flex direction={'column'} width={'100%'} gap={5} margin='20px 0 32px 0'>
 					<Flex gap={'16px'}>
-						<Box flexGrow={'1'}>
+						<Flex direction="column" gap='6px' flexGrow={'1'}>
 							<ZBLabel
 								type="basic"
 								label={__('First Name', 'zenboards')}
 							/>
 							<Input placeholder="Ex. John" type="text" />
-						</Box>
-						<Box flexGrow={'1'}>
+						</Flex>
+						<Flex direction="column" gap='6px' flexGrow={'1'}>
 							<ZBLabel
 								type="basic"
 								label={__('Last Name', 'zenboards')}
 							/>
 							<Input placeholder="Ex. John" type="text" />
-						</Box>
+						</Flex>
 					</Flex>
-					<Box>
+
+					<Flex direction="column" gap='6px' flexGrow={'1'}>
 						<ZBLabel
 							type="basic"
 							label={__('Email', 'zenboards')}
 						/>
 						<Input placeholder="johndoe@example.com" type="email" />
-					</Box>
+					</Flex>
 				</Flex>
 
 				<ZenTopBar
