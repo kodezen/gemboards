@@ -429,7 +429,7 @@ const Permission = () => {
 			/>
 
 			<Table.ScrollArea>
-				<Table.Root size="lg">
+				<Table.Root size="lg" mb={10}>
 					<Table.Row border="1px solid #CBD1D7">
 						<Table.ColumnHeader
 							border={ 'none' }

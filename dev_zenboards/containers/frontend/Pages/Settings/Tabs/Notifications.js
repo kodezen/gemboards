@@ -289,6 +289,7 @@ const Notifications = () => {
 							<Table.Cell border={ 'none' }>
 								<ZBLabel
 									type="basic"
+									lineHeight="20px"
 									label={ __(
 										`${ item?.label }`,
 										'zenboards'
@@ -296,6 +297,7 @@ const Notifications = () => {
 								/>
 								<ZBLabel
 									type="miniTitle"
+									lineHeight="16 px"
 									label={ __( item?.desc, 'zenboards' ) }
 								/>
 							</Table.Cell>
