@@ -1,41 +1,39 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import { Form, Formik } from 'formik';
-// import Button from '@Components/Button';
-import Modal from 'react-modal';
 import { __ } from '@wordpress/i18n';
-// import OptionMenu from '@Components/OptionMenu';
+import ZenBoardsMenu from '@ZComponents/ZenBoardsMenu';
 import { suffixClassNames, contentClassNames } from './helper';
+import {
+	MdFullscreen,
+	MdPhoneAndroid,
+	MdLaptopMac,
+	MdViewColumn,
+} from 'react-icons/md';
+import { CloseButton, Button, Text } from '@chakra-ui/react';
+import { primaryBtn } from '../../../assets/scss/chakra';
+
 import './styles.scss';
-import { Button, CloseButton} from '@chakra-ui/react';
+import './suffix.scss';
 
-// Need to manage common id - future will be improve here
-// if (document.getElementById('academywrap')) {
-// 	Modal.setAppElement('#academywrap');
-// } else if (document.getElementById('academyLessonsWrap')) {
-// 	Modal.setAppElement('#academyLessonsWrap');
-// } else if (document.getElementById('academyFrontendDashWrap')) {
-// 	Modal.setAppElement('#academyFrontendDashWrap');
-// } else if (document.getElementById('academyFrontendModalWrap')) {
-// 	Modal.setAppElement('#academyFrontendModalWrap');
-// }
-
-export default function ReactModalFormik( {
+const ReactModalFormik = ({
 	children,
 	suffix = '',
 	title = '',
 	isOpen = false,
 	isSmallAvailable = true,
-	isLargeAvailable = true,
+	isLargeAvailable = false,
+	isEnabledResize = false,
 	isEnabledFooter = true,
+	position = 'center',
 	onAfterOpen,
 	onRequestClose,
-	cancelButtonLabel = __( 'Cancel', 'zenboards' ),
-	submitButtonLabel = __( 'Update', 'zenboards' ),
+	cancelButtonLabel = __('Cancel', 'zenboards'),
+	submitButtonLabel = __('Update', 'zenboards'),
 	size = 'medium',
 	formik = {},
 	style = {
 		overlay: {
-			background: 'rgba(35, 40, 45, 0.62)',
+			background: 'rgba(41, 42, 46, 0.28))',
 			overflowY: 'scroll',
 			display: 'flex',
 			justifyContent: 'center',
@@ -49,171 +47,260 @@ export default function ReactModalFormik( {
 			marginTop: '50px',
 		},
 	},
-} ) {
-	const [ devicePreview, setDevicePreview ] = useState( {
+}) => {
+	const [devicePreview, setDevicePreview] = useState({
 		expandableSize: size,
 		activeIconIndex: 3,
-	} );
+	});
 
-	// const iconOptions = [
-	// 	'academy-icon academy-icon--large-screen',
-	// 	'academy-icon academy-icon--medium-screen',
-	// 	'academy-icon academy-icon--small-screen',
-	// 	'academy-icon academy-icon--columns',
-	// ];
+	const modalRef = useRef(null);
+	const overlayRef = useRef(null);
 
-	const toggleIcon = ( index ) => {
-		setDevicePreview( ( prevState ) => ( {
+	const iconOptions = [<MdFullscreen />, <MdLaptopMac />, <MdPhoneAndroid />, <MdViewColumn />];
+
+	const toggleIcon = (index) => {
+		setDevicePreview((prevState) => ({
 			...prevState,
 			activeIconIndex: index,
-			expandableSize: [ 'large', 'medium', 'small' ][ index ],
-		} ) );
+			expandableSize: ['large', 'medium', 'small'][index],
+		}));
 	};
 
-	const modalStyle =
-		devicePreview.expandableSize === 'large'
-			? {
-					...style,
-					content: {
-						...style.content,
-						marginTop: '30px',
+	// Get positioning styles based on position prop
+	const getPositionStyles = () => {
+		const baseOverlay = {
+			...style.overlay,
+			display: 'flex',
+			justifyContent: 'center',
+		};
+
+		const baseContent = {
+			...style.content,
+		};
+
+		switch (position) {
+			case 'top':
+				return {
+					overlay: {
+						...baseOverlay,
+						alignItems: 'flex-start',
+						paddingTop: '20px',
 					},
-			  }
-			: style;
+					content: {
+						...baseContent,
+						marginTop: '0px',
+					},
+				};
+			case 'bottom':
+				return {
+					overlay: {
+						...baseOverlay,
+						alignItems: 'flex-end',
+						paddingBottom: '20px',
+					},
+					content: {
+						...baseContent,
+						marginTop: '0px',
+						marginBottom: '0px',
+					},
+				};
+			case 'center':
+			default:
+				return {
+					overlay: {
+						...baseOverlay,
+						alignItems: 'center',
+					},
+					content: {
+						...baseContent,
+						marginTop: devicePreview?.expandableSize === 'large' ? '30px' : '50px',
+					},
+				};
+		}
+	};
+
+	const modalStyle = getPositionStyles();
+
 	const showLargeTab = isLargeAvailable
 		? [
-				{
-					type: 'button',
-					label: <span>{ __( 'Full screen', 'zenboards' ) }</span>,
-					icon: (
-						<span className="zb-icon zb-icon--large-screen" />
-					),
-					onClick: () => toggleIcon( 0 ),
-				},
-		  ]
+			{
+				type: 'button',
+				label: <span>{__('Full screen', 'zenboards')}</span>,
+				icon: <MdFullscreen />,
+				onClick: () => toggleIcon(0),
+			},
+		]
 		: [];
 
 	const showSmallTab = isSmallAvailable
 		? [
-				{
-					type: 'button',
-					label: <span>{ __( 'Small screen', 'zenboards' ) }</span>,
-					icon: (
-						<span className="zb-icon zb-icon--small-screen" />
-					),
-					onClick: () => toggleIcon( 2 ),
-				},
-		  ]
+			{
+				type: 'button',
+				label: <span>{__('Small screen', 'zenboards')}</span>,
+				icon: <MdPhoneAndroid />,
+				onClick: () => toggleIcon(2),
+			},
+		]
 		: [];
+
 	const contentLabel =
-		typeof title === 'object' ? title.props.children[ 0 ] : title;
+		typeof title === 'object' ? title.props.children[0] : title;
 
-	const modalClass = suffixClassNames(
-		suffix,
-		devicePreview?.expandableSize
-	);
-	const contentClass = contentClassNames( devicePreview?.expandableSize );
+	const modalClass = suffixClassNames(suffix, devicePreview?.expandableSize);
+	const contentClass = contentClassNames(devicePreview?.expandableSize);
 
-	useEffect( () => {
-		if ( window.innerWidth <= 768 ) {
-			setDevicePreview( ( prevState ) => ( {
-				...prevState,
-				activeIconIndex: 0,
-				expandableSize: 'large',
-			} ) );
-		} else {
-			setDevicePreview( {
-				activeIconIndex: 3,
-				expandableSize: size,
-			} );
+	// Handle escape key
+	useEffect(() => {
+		const handleEscapeKey = (event) => {
+			if (event.key === 'Escape' && isOpen && onRequestClose) {
+				onRequestClose();
+			}
+		};
+
+		if (isOpen) {
+			document.addEventListener('keydown', handleEscapeKey);
+			return () => document.removeEventListener('keydown', handleEscapeKey);
 		}
-	}, [ window.innerWidth ] );
+	}, [isOpen, onRequestClose]);
+
+	// Handle body overflow
+	useEffect(() => {
+		if (isOpen) {
+			document.body.classList.add('ReactModal__Body--open');
+			return () => document.body.classList.remove('ReactModal__Body--open');
+		}
+	}, [isOpen]);
+
+	// Handle after open callback
+	useEffect(() => {
+		if (isOpen && onAfterOpen) {
+			onAfterOpen();
+		}
+	}, [isOpen, onAfterOpen]);
+
+	// Handle window resize
+	useEffect(() => {
+		const handleResize = () => {
+			if (window.innerWidth <= 768) {
+				setDevicePreview((prevState) => ({
+					...prevState,
+					activeIconIndex: 0,
+					expandableSize: 'large',
+				}));
+			} else {
+				setDevicePreview({
+					activeIconIndex: 3,
+					expandableSize: size,
+				});
+			}
+		};
+
+		handleResize(); // Initial check
+		window.addEventListener('resize', handleResize);
+		return () => window.removeEventListener('resize', handleResize);
+	}, [size]);
+
+	// Handle focus trap
+	useEffect(() => {
+		if (isOpen && modalRef.current) {
+			const focusableElements = modalRef.current.querySelectorAll(
+				'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+			);
+
+			if (focusableElements.length > 0) {
+				const firstElement = focusableElements[0];
+				const lastElement = focusableElements[focusableElements.length - 1];
+
+				const handleTabKey = (e) => {
+					if (e.key === 'Tab') {
+						if (e.shiftKey) {
+							if (document.activeElement === firstElement) {
+								lastElement.focus();
+								e.preventDefault();
+							}
+						} else {
+							if (document.activeElement === lastElement) {
+								firstElement.focus();
+								e.preventDefault();
+							}
+						}
+					}
+				};
+
+				modalRef.current.addEventListener('keydown', handleTabKey);
+				firstElement.focus();
+
+				return () => {
+					if (modalRef.current) {
+						modalRef.current.removeEventListener('keydown', handleTabKey);
+					}
+				};
+			}
+		}
+	}, [isOpen]);
+
+	if (!isOpen) return null;
 
 	return (
-		<React.Fragment>
-			<Modal
-				isOpen={ isOpen }
-				onAfterOpen={ onAfterOpen }
-				onRequestClose={ onRequestClose }
-				contentLabel={ contentLabel }
-				style={ modalStyle }
-				shouldCloseOnOverlayClick={ false }
-				ariaHideApp={ true }
+		<div
+			ref={overlayRef}
+			className={`zenboards-modal-overlay zenboards-modal-overlay--${position}`}
+			style={modalStyle.overlay}
+			role="dialog"
+			aria-modal="true"
+			aria-label={contentLabel}
+		>
+			<div
+				ref={modalRef}
+				className={modalClass}
+				style={modalStyle.content}
+				role="document"
 			>
-				<Formik { ...formik }>
-					{ ( { isSubmitting, handleSubmit } ) => (
+				<Formik {...formik}>
+					{({ isSubmitting }) => (
 						<Form>
-							<div className={ modalClass }>
-								<div className="zb-modal__head">
-									{ title && (
-										<h3 className="zb-modal__head-title">
-											{ title }
-										</h3>
-									) }
-									<div className="zb-modal-buttons">
-										{ /* <OptionMenu
-											icon={
-												iconOptions[
-													devicePreview
-														?.activeIconIndex
-												]
-											}
+							<div className="zenboards-modal__head">
+								{title && <Text fontSize="18px" fontWeight="600" lineHeight="20px" color="var(--zenboards-font-black)">{title}</Text>}
+								<div className="zenboards-modal-buttons">
+									{isEnabledResize && (
+										<ZenBoardsMenu
+											icon={iconOptions[devicePreview?.activeIconIndex]}
 											options={[
 												...showLargeTab,
 												{
 													type: 'button',
-													label: (
-														<span>
-															{__(
-																'Medium screen',
-																'academy'
-															)}
-														</span>
-													),
-													icon: (
-														<span className="academy-icon academy-icon--medium-screen" />
-													),
-													onClick: () =>
-														toggleIcon(1),
+													label: <span>{__('Medium screen', 'zenboards')}</span>,
+													icon: <MdLaptopMac />,
+													onClick: () => toggleIcon(1),
 												},
 												...showSmallTab,
 											]}
-										/> */ }
-										<CloseButton
-											onClick={ () => onRequestClose() }
-											size={'sm'}
 										/>
-									</div>
+									)}
+
+									<CloseButton onClick={onRequestClose} size="xs" />
 								</div>
-								<div className={ contentClass }>
-									{ children }
-								</div>
-								{ isEnabledFooter && (
-									<div className="zb-modal__footer">
-										<Button
-											onClick={ () => onRequestClose() }
-											borderRadius="4px"
-											border="1px solid var(--zenboards-secondary-color)"
-											bg={'#FFF'}
-											color={'#454F59'}
-										>
-											{ cancelButtonLabel }
-										</Button>
-										<Button
-											onClick={ handleSubmit }
-											loading={ isSubmitting }
-											bg={'var(--zenboards-primary-color)'
-											}
-										>
-											{ submitButtonLabel }
-										</Button>
-									</div>
-								) }
 							</div>
+
+							<div className={contentClass}>{children}</div>
+
+							{isEnabledFooter && (
+								<div className="zenboards-modal__footer">
+									<Button onClick={onRequestClose} variant="outline">
+										{cancelButtonLabel}
+									</Button>
+									
+									<Button type="submit" isLoading={isSubmitting} {...primaryBtn}> 
+										{submitButtonLabel}
+									</Button>
+								</div>
+							)}
 						</Form>
-					) }
+					)}
 				</Formik>
-			</Modal>
-		</React.Fragment>
+			</div>
+		</div>
 	);
-}
+};
+
+export default ReactModalFormik;
