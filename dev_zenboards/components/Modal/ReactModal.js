@@ -10,7 +10,7 @@ import {
 import { CloseButton } from '@chakra-ui/react';
 
 import './styles.scss';
-import ZBLabel from '@ZComponents/Chakra/Labels/ZBLabel';
+import ZBLabel from '@ZComponents/Chakra/Labels';
 
 const ReactModal = ({
 	children,
