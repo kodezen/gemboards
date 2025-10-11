@@ -9469,8 +9469,11 @@ const UserRole = () => {
         pageSize: Number(perPageUsers) || 10,
         page: Number(currentPage) || 1,
         onPageChange: () => {},
-        marginLeft: "auto",
-        marginBottom: "20px",
+        borderTop: "1px solid var(--zenboards-border-color)",
+        padding: "16px",
+        width: "100%",
+        display: "flex",
+        justifyContent: "flex-end",
         children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_21__.ButtonGroup, {
           variant: "ghost",
           size: "sm",

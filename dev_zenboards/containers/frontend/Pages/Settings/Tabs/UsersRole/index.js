@@ -167,8 +167,11 @@ const UserRole = () => {
           pageSize={Number(perPageUsers) || 10}
           page={Number(currentPage) || 1}
           onPageChange={() => { }}
-          marginLeft="auto"
-          marginBottom="20px"
+          borderTop="1px solid var(--zenboards-border-color)"
+          padding="16px"
+          width="100%"
+          display="flex"
+          justifyContent="flex-end"
         >
           <ButtonGroup variant="ghost" size="sm">
             <Pagination.PrevTrigger asChild>
