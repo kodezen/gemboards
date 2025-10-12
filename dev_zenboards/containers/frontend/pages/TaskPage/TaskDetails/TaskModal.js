@@ -5,7 +5,7 @@ import MentionParser from '@ZComponents/Mention/MentionParser';
 import { Box, Button, Flex, Image, Text, Textarea, Wrap, WrapItem, Heading, Icon, AvatarGroup, Avatar } from '@chakra-ui/react';
 import RightActions from './RightActions';
 import AvatarGroupList from '@ZComponents/AvatarGroup';
-import { ajax_url, capitalizeFirstLetter, current_user_id, formatDateTimeRange, zenboards_nonce } from '@ZUtils/helper';
+import { ajax_url, capitalizeFirstLetter, current_user_id, formatDateTimeRange, plugin_root_url, zenboards_nonce } from '@ZUtils/helper';
 import Tab from '@ZComponents/Tab';
 import { useNavigate } from 'react-router-dom';
 import RenderTabContent from './RenderTabContent';
@@ -47,7 +47,6 @@ const TaskModal = ({
     cardIndex,
     columnIndex
 }) => {
-    console.log('TaskModal', cardData)
     const boards = useSelector((state) => state.boards);
     const { setFieldValue, handleSubmit } = useFormikContext();
     const [filteredMembers, setFilteredMembers] = useState([]);
@@ -131,7 +130,14 @@ const TaskModal = ({
     } 
     return (
         <>
-            <ZBDrawer size="lg" backdrop={false} open={isOpen} onOpenChange={setIsOpen} close={onDrawerClose} title={cardData?.title}>
+            <ZBDrawer 
+                size="lg" 
+                backdrop={false} 
+                open={isOpen} 
+                onOpenChange={setIsOpen} 
+                close={onDrawerClose} 
+                title={cardData?.title}
+            >
                 <Heading fontSize="24px" fontWeight="600" color="var(--zenboards-text-color)" paddingBottom={6}>
                     {__(cardData?.title, "zenboards")}
                 </Heading>
@@ -160,12 +166,12 @@ const TaskModal = ({
 
                         <AvatarGroup size="xs" stacking="last-on-top">
                             {/* Show added assignees here */}
-                            {/* {items.map((item) => (
+                            {cardData?.assignee?.map((item) => (
                                 <Avatar.Root key={item.name}>
                                     <Avatar.Fallback name={item.name} />
-                                    <Avatar.Image src={item.src} />
+                                    <Avatar.Image src={item?.src ? item?.src : plugin_root_url + "/assets/images/avatar_placeholder.png"} />
                                 </Avatar.Root>
-                            ))} */}
+                            ))}
                             <Avatar.Root onClick={() => { setOpenAddMembersFromRight(true); setOpenAddMembers(false) }} cursor="pointer">
                                 <Avatar.Fallback>
                                     <Icon as={IoMdAddCircle} fontSize="20px" color="var(--zenboards-text-color)" />

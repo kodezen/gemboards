@@ -1,5 +1,5 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import { API, handleSliceError, makeRequest, namespace, rest_url } from "@ZUtils/helper";
+import { makeRequest } from "@ZUtils/helper";
 import { __ } from "@wordpress/i18n";
 import { showNotification } from "@ZRedux/slices/notificationSlice/notificationSlice";
 
@@ -93,6 +93,9 @@ const settingSlice = createSlice({
             })
             .addCase(getProfileSettings.fulfilled, (state, action) => {
                 state.profileSettings = action.payload;
+            })
+            .addCase(updateProfileSettings.fulfilled, (state, action) => {
+                 state.profileSettings = action.payload;
             })
     }
 });

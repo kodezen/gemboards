@@ -78,13 +78,13 @@ export const handleAddTaskComment = (dispatch, values, setSubmitting, resetForm)
   }
 
 export const handleMoveCards = async (
-  dispatch,
-  setColumns,
-  values,
-  resetForm,
-  setSubmitting,
-  moveableCard,
-  destinationColumn,
+  dispatch, 
+  setColumns, 
+  values, 
+  resetForm, 
+  setSubmitting, 
+  moveableCard, 
+  destinationColumn, 
   currentColumn,
   urlBoardId,
   columns
@@ -96,7 +96,7 @@ export const handleMoveCards = async (
       card_id: moveableCard.id,
       board_id: parseInt(urlBoardId),
     }));
-
+    
     // 2. Update local state: remove from old column, add to destination
     const newColumns = columns.map(column => {
       if (column.id === currentColumn.id) {

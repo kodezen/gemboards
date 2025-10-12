@@ -1,5 +1,5 @@
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Box } from '@chakra-ui/react';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
@@ -29,9 +29,11 @@ const SortableCard = ({ card, columnId, cardIndex, columnIndex, openCardId, setO
   const location = useQuery();
   const task_id = Number(location.get('task_id')) ?? null;
 
-  React.useEffect(() => {
-    if (task_id) setIsOpenModal(task_id);
-    else setIsOpenModal(false);
+  useEffect(() => {
+    if (task_id && !isOpenModal) setIsOpenModal(task_id);
+    else {
+      setIsOpenModal(false);
+    }
   }, [task_id]);
 
   return (
@@ -64,7 +66,7 @@ const SortableCard = ({ card, columnId, cardIndex, columnIndex, openCardId, setO
         cardIndex={cardIndex}
         columnIndex={columnIndex}
         // isOpen={isOpenModal}
-        isOpen={isOpenModal === card.task_id}
+        isOpen={isOpenModal === card.task_id} 
         setIsOpen={setIsOpenModal}
         card={card}
       />

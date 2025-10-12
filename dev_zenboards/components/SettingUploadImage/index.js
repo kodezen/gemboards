@@ -9,6 +9,8 @@ import { Box, Button, Flex, IconButton, Skeleton, Text } from '@chakra-ui/react'
 import { HiOutlineUpload } from 'react-icons/hi';
 import { RiDeleteBin6Line } from 'react-icons/ri';
 import ZBLabel from '@ZComponents/Chakra/Label/ZBLabel';
+import { updateProfileSettings } from '@ZRedux/slices/settingSlice/settingSlice';
+import { useDispatch } from 'react-redux';
 
 
 const propTypes = {
@@ -32,8 +34,10 @@ export default function SettingsUploadImage(props) {
 		imageSize = '700x430 pixels',
 		supportedFile = '.JPG, .JPEG, .PNG',
 		suffix = 'radio-check',
+		avatar_url = ''
 	} = props;
 	const { setFieldValue } = useFormikContext();
+	const dispatch = useDispatch();
 
 	const [attachment, setAttachment] = useState({});
 	const [loading, isLoading] = useState(false);
@@ -65,7 +69,6 @@ export default function SettingsUploadImage(props) {
 		setAttachment({});
 	};
 	// const id = _.uniqueId(name + '_');
-
 	return (
 		<React.Fragment>
 			<Flex width={"100%"} justifyContent={"flex-end"} direction={'row-reverse'} gap={'16px'}>
@@ -87,19 +90,19 @@ export default function SettingsUploadImage(props) {
 					</div>
 				) : (
 					<>
-						{Object.keys(attachment).length === 0 ? (
+						{(Object.keys(attachment).length === 0 && avatar_url === '') ? (
 							<Flex direction={'column'} padding={"30px"} height={"fit-content"} alignItems={"center"} border={"2px dashed #CBD1D7"} borderRadius={"100%"} >
 								<HiOutlineUpload width="18px" />
 							</Flex>
 						) : (
 							<>
-								{Object.keys(attachment).length > 0 && (
+								{(Object.keys(attachment).length > 0 || avatar_url) && (
 									<Flex
-										backgroundImage={`url(${attachment.url})`}
+										backgroundImage={`url(${attachment.url || avatar_url}) `}
 										backgroundRepeat={"no-repeat"}
 										backgroundSize={"contain"}
 										backgroundPosition={"right"}
-										width={"150px"}
+										width="96px"
 										position={"relative"}
 									>
 										<Button size="xs" rounded="full" position= "absolute" right= "0" top= "-18px" border-radius= "100%" background= "red" color= "white" onClick={removeFeaturedImage}>
