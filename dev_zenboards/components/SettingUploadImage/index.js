@@ -66,7 +66,6 @@ export default function SettingsUploadImage(props) {
 		setAttachment({});
 	};
 	// const id = _.uniqueId(name + '_');
-	console.log({avatar_url, attachment});
 	return (
 		<React.Fragment>
 			<Flex width={"100%"} justifyContent={"flex-end"} direction={'row-reverse'} gap={'16px'}>

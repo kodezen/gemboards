@@ -12,7 +12,7 @@ import { primaryBtn, settingsContent } from '../../../../../../assets/scss/chakr
 const MySettings = () => {
 	const dispatch = useDispatch();
 	const profileSettings = useSelector((state) => state.settings.profileSettings);
-	console.log(profileSettings)
+	// console.log(profileSettings)
 
 	useEffect(() => {
 		dispatch(getProfileSettings());
