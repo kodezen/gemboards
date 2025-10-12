@@ -7,6 +7,7 @@ import userReducer from './slices/userSlice/userSlice';
 import tasksReducer from './slices/tasksSlice/tasksSlice';
 import projectReducer from './slices/projectSlice/projectSlice';
 import folderReducer from './slices/folderSlice/folderSlice';
+import dashboardReducer from './slices/dashboardSlice/dashboardSlice';
 
 let middleware = [];
 if ( process.env.NODE_ENV !== 'production' ) {
@@ -15,6 +16,7 @@ if ( process.env.NODE_ENV !== 'production' ) {
 
 const store = configureStore( {
 	reducer: {
+		dashboard: dashboardReducer,
 		users: userReducer,
 		projects: projectReducer,
 		folders: folderReducer,

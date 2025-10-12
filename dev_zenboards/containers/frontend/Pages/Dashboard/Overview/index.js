@@ -5,16 +5,27 @@ import Sprint from './Sprint';
 import StatusOverview from './StatusOverview';
 import TaskThisWeek from './TasksThisWeek';
 import { settingsContent } from '../../../../../../assets/scss/chakra';
+import { useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { getDashboardOverview } from '@ZRedux/slices/dashboardSlice/dashboardSlice';
 
 const Overview = () => {
+  const dashboard = useSelector((state)=> state?.data);
+  const dispatch = useDispatch();
+  useEffect(() => {
+    dispatch(getDashboardOverview());
+  },[])
+  console.log({dashboard});
+
   return (
     <Flex {...settingsContent} gap={6} width="1072px">      
     <AllTasks/>
 
     <Flex gap={4}>
-      <Box flex={1} border='1px solid var(--zenboards-border-color)' borderRadius='6px' >
+      {/* Sprint is for pro features so now commented it */}
+      {/* <Box flex={1} border='1px solid var(--zenboards-border-color)' borderRadius='6px' >
       <Sprint/>
-      </Box>
+      </Box> */}
 
       <Box flex={1} border='1px solid var(--zenboards-border-color)' borderRadius='6px'>
       <StatusOverview/>
