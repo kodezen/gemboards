@@ -17,14 +17,14 @@ const LeftBar = () => {
 
     const mainMenu = [
         { label: __("My settings", "zenboards"), icon: <LuSettings2 />, key: "my-settings" },
-        { label: __("Users role", "zenboards"), icon: <FiUsers />, key: 'users-role' },
+        // { label: __("Users role", "zenboards"), icon: <FiUsers />, key: 'users-role' },
         { label: __("Permission", "zenboards"), icon: <RiUserSettingsLine />, key: "permission" },
         { label: __("Notifications", "zenboards"), icon: <IoMdNotificationsOutline />, key: "notification" },
     ];
 
     const other = [
-        { label: __("Trash", "zenboards"), icon: <FaRegTrashAlt />, key: "trash" },
-        { label: __("Add-ons", "zenboards"), icon: <LuPuzzle />, key: "add-ons" },
+        // { label: __("Trash", "zenboards"), icon: <FaRegTrashAlt />, key: "trash" },
+        // { label: __("Add-ons", "zenboards"), icon: <LuPuzzle />, key: "add-ons" },
     ];
 
     const [isOpenSettings, setIsOpenSettings] = useState(false);
@@ -83,12 +83,12 @@ const LeftBar = () => {
                     </VStack>
                 </Flex>
 
-                <VStack gap={0} direction={"column"} justifyContent={"flex-start"} alignItems="flex-start" padding="0px 16px 4px 16px">
+                {/* <VStack gap={0} direction={"column"} justifyContent={"flex-start"} alignItems="flex-start" padding="0px 16px 4px 16px">
                     <Text fontWeight="500" fontSize="12px" lineHeight="16px" color="#868C98" p={1}>{__("Other", "zenboards")}</Text>
                     <VStack width="100%">
                         {menuBtns(other)}
                     </VStack>
-                </VStack>
+                </VStack> */}
             </Box>
 
             {/* small & medium devices */}
@@ -118,12 +118,12 @@ const LeftBar = () => {
                         </VStack>
                     </VStack>
 
-                    <VStack spacing={6} display={"flex"} flexDirection={"column"} justifyContent={"flex-start"} alignItems="flex-start">
+                    {/* <VStack spacing={6} display={"flex"} flexDirection={"column"} justifyContent={"flex-start"} alignItems="flex-start">
                         <Text fontWeight="normal" fontSize="xs" color="gray.400">{__("Other", "zenboards")}</Text>
                         <VStack width="100%">
                             {menuBtns(other)}
                         </VStack>
-                    </VStack>
+                    </VStack> */}
                 </ZBDrawer>
             </Box>
         </>
