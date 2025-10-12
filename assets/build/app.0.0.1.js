@@ -9652,8 +9652,10 @@ const Settings = () => {
   (0,react__WEBPACK_IMPORTED_MODULE_9__.useEffect)(() => {
     dispatch((0,_ZRedux_slices_settingSlice_settingSlice__WEBPACK_IMPORTED_MODULE_10__.getSettings)());
   }, []);
-  const onSubmit = (values, action) => {
-    // handle form submit here
+  const onSubmit = async (values, action) => {
+    action.setSubmitting(true);
+    await dispatch((0,_ZRedux_slices_settingSlice_settingSlice__WEBPACK_IMPORTED_MODULE_10__.updateSettings)(values));
+    action.setSubmitting(false);
   };
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_14__.Flex, {
     width: "100%",
@@ -18251,7 +18253,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__),
 /* harmony export */   getProfileSettings: () => (/* binding */ getProfileSettings),
 /* harmony export */   getSettings: () => (/* binding */ getSettings),
-/* harmony export */   updateProfileSettings: () => (/* binding */ updateProfileSettings)
+/* harmony export */   updateProfileSettings: () => (/* binding */ updateProfileSettings),
+/* harmony export */   updateSettings: () => (/* binding */ updateSettings)
 /* harmony export */ });
 /* harmony import */ var _reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @reduxjs/toolkit */ "./node_modules/@reduxjs/toolkit/dist/redux-toolkit.modern.mjs");
 /* harmony import */ var _ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @ZUtils/helper */ "./dev_zenboards/utils/helper.js");
@@ -18267,6 +18270,21 @@ const getSettings = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsync
     return (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.makeRequest)('get_settings').then(res => {
       return res;
     });
+  } catch (error) {
+    thunkAPI.dispatch((0,_ZRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_2__.showNotification)({
+      message: error,
+      isShow: true,
+      type: 'error'
+    }));
+    return thunkAPI.rejectWithValue(error.message);
+  }
+});
+const updateSettings = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('zen/updateSettings', async (formData, thunkAPI) => {
+  try {
+    await (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.makeRequest)('get_settings', {
+      ...formData
+    });
+    return formData;
   } catch (error) {
     thunkAPI.dispatch((0,_ZRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_2__.showNotification)({
       message: error,
@@ -18313,6 +18331,8 @@ const settingSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createSlic
   reducers: {},
   extraReducers: builder => {
     builder.addCase(getSettings.fulfilled, (state, action) => {
+      state.data = action.payload;
+    }).addCase(updateSettings.fulfilled, (state, action) => {
       state.data = action.payload;
     }).addCase(getProfileSettings.fulfilled, (state, action) => {
       state.profileSettings = action.payload;

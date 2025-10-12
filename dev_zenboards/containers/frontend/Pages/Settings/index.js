@@ -12,7 +12,7 @@ import Trash from './Tabs/Trash';
 import { useLocation } from 'react-router-dom';
 import Addons from './Tabs/Addons';
 import { useEffect } from 'react';
-import { getSettings } from '@ZRedux/slices/settingSlice/settingSlice';
+import { getSettings, updateSettings } from '@ZRedux/slices/settingSlice/settingSlice';
 import { useDispatch, useSelector } from 'react-redux';
 
 const Settings = () => {
@@ -28,8 +28,11 @@ const Settings = () => {
     dispatch(getSettings());
   },[])
 
-  const onSubmit = (values, action) => {
-    // handle form submit here
+  const onSubmit = async (values, action) => {
+    action.setSubmitting(true);
+    await dispatch(updateSettings(values));
+    action.setSubmitting(false);
+    
   };
 
   return (

@@ -21,6 +21,22 @@ export const getSettings = createAsyncThunk('zen/getSettings', (thunkAPI) => {
   }
 })
 
+export const updateSettings = createAsyncThunk('zen/updateSettings', async (formData,thunkAPI) => {
+  try {
+    await makeRequest('get_settings', {...formData})
+    return formData;
+  } catch (error) {
+    thunkAPI.dispatch(
+      showNotification({
+        message: error,
+        isShow: true,
+        type: 'error',
+      })
+    );
+    return thunkAPI.rejectWithValue(error.message);
+  }
+})
+
 export const getProfileSettings = createAsyncThunk('zen/getProfileSettings', (thunkAPI) => {
   try {
     return makeRequest('get_profile_settings')
@@ -70,6 +86,9 @@ const settingSlice = createSlice({
     extraReducers: (builder) => {
         builder
             .addCase(getSettings.fulfilled, (state, action) => {
+                state.data = action.payload;
+            })
+            .addCase(updateSettings.fulfilled, (state, action) => {
                 state.data = action.payload;
             })
             .addCase(getProfileSettings.fulfilled, (state, action) => {
