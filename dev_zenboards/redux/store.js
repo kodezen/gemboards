@@ -2,6 +2,7 @@ import { configureStore } from '@reduxjs/toolkit';
 import logger from 'redux-logger';
 
 import notificationReducer from './slices/notificationSlice/notificationSlice';
+import settingReducer from './slices/settingSlice/settingSlice';
 import boardReducer from './slices/BoardSlice/BoardSlice';
 import userReducer from './slices/userSlice/userSlice';
 import tasksReducer from './slices/tasksSlice/tasksSlice';
@@ -19,6 +20,7 @@ const store = configureStore( {
 		boards: boardReducer,
 		tasks: tasksReducer,
 		notification: notificationReducer,
+		settings: settingReducer,
 	},
 	middleware: ( getDefaultMiddleware ) =>
 		getDefaultMiddleware().concat( ...middleware ),

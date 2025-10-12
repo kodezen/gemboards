@@ -12,7 +12,7 @@ import {
     Portal,
     Avatar
 } from '@chakra-ui/react';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { getUser } from '@ZRedux/slices/userSlice/userSlice';
 import CustomSearchShow from './CustomSearchShow';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -21,9 +21,11 @@ import { current_user_id } from '@ZUtils/helper';
 import { IoIosMenu, IoIosArrowDown, IoMdNotificationsOutline  } from "react-icons/io";
 import { CiSearch } from "react-icons/ci";
 import { IoSettingsOutline } from "react-icons/io5";
+import { getProfileSettings } from '@ZRedux/slices/settingSlice/settingSlice';
 
 const Topbar = ({ onMenuToggle, setToggleOpen, toggleOpen }) => {
     const [searchQuery, setSearchQuery] = useState('');
+    const profileSettings = useSelector((state) => state.settings.profileSettings);
     const [isOpen, setIsOpen] = useState(false);
     const [loading, setLoading] = useState(false);
 
@@ -40,6 +42,10 @@ const Topbar = ({ onMenuToggle, setToggleOpen, toggleOpen }) => {
             dispatch(getUser({ email: searchQuery })).finally(() => setLoading(false));
         }
     }, [searchQuery])
+
+	useEffect(() => {
+		dispatch(getProfileSettings());
+	}, []);
 
     return (
         <Box bg={'white'} borderBottom={'1px solid #e1dede'} position="sticky" top="0" zIndex="50"  >
@@ -102,7 +108,7 @@ const Topbar = ({ onMenuToggle, setToggleOpen, toggleOpen }) => {
                                     >
                                         <Avatar.Root size="xs">
                                             <Avatar.Fallback name="Jhon Wick" />
-                                            <Avatar.Image src="https://shorturl.at/8dfzr" />
+                                            <Avatar.Image src={profileSettings?.avatar?.url} />
                                         </Avatar.Root>
                                     </Box>
                                     <Box width={'16px'} height={'16px'} marginRight={'12px'}>
@@ -125,7 +131,7 @@ const Topbar = ({ onMenuToggle, setToggleOpen, toggleOpen }) => {
                                             value="profile">
                                             <Avatar.Root width="1.2rem" height="1.2rem">
                                                 <Avatar.Fallback name="Jhon Wick" fontSize="10px" />
-                                                <Avatar.Image src="https://shorturl.at/8dfzr" />
+                                                <Avatar.Image src={profileSettings?.avatar?.url} />
                                             </Avatar.Root>
                                             {__("Profile", 'zenboards')}
                                         </Menu.Item>

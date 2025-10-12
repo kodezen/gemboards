@@ -50,17 +50,21 @@ const Checkbox = ({
 					{customContent ? (
 						customContent
 					) : (
-						<VStack align="start" spacing={1}>
-							<label htmlFor={id}>
-								<ZBLabel type='basic' label={title} />
-								{isProOption && (
-									<span className="zen-boards-pro-badge">
-										{__('PRO', 'zencommunity')}
-									</span>
-							)} 
-							</label>
-							{subtitle && <ZBLabel type="simple" label={subtitle} />}
-						</VStack>
+						<>
+							{title && (
+								<VStack align="start" spacing={1}>
+									<label htmlFor={id}>
+										<ZBLabel type='basic' label={title} />
+										{isProOption && (
+											<span className="zen-boards-pro-badge">
+												{__('PRO', 'zencommunity')}
+											</span>
+									)} 
+									</label>
+									{subtitle && <ZBLabel type="simple" label={subtitle} />}
+								</VStack>
+							)}
+						</>
 					)}
 
 					<div

@@ -13,6 +13,7 @@ const ZBLabel = ({
     color = "",
     href = null,
     textAlign= "",
+    lineHeight= "",
 }) => {
     const variantStyles = {
         heading: {
@@ -61,7 +62,8 @@ const ZBLabel = ({
         margin: margin,
         padding: padding,
         fontFamily: "var(--zenboards-primary-font)",
-        textAlign: textAlign
+        textAlign: textAlign,
+        lineHeight: lineHeight,
     };
 
     return (
