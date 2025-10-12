@@ -14530,9 +14530,9 @@ const TaskModal = ({
       open: isOpen,
       onOpenChange: () => {
         setIsOpen(!isOpen);
-        navigate(`/boards/${cardData?.board_id}`);
+        // navigate(`/boards/${cardData?.board_id}`)
       },
-      closeOnInteractOutside: true,
+      closeOnInteractOutside: false,
       close: onDrawerClose,
       title: cardData?.title,
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_28__.Heading, {
