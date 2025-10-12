@@ -66,7 +66,7 @@ const SortableCard = ({ card, columnId, cardIndex, columnIndex, openCardId, setO
         cardIndex={cardIndex}
         columnIndex={columnIndex}
         // isOpen={isOpenModal}
-        isOpen={isOpenModal === card.task_id}
+        isOpen={isOpenModal === card.task_id} 
         setIsOpen={setIsOpenModal}
         card={card}
       />

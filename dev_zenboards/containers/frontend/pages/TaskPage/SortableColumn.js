@@ -13,7 +13,7 @@ import ZBMenu from '@ZComponents/Chakra/ZBMenu';
 import { useDispatch } from 'react-redux';
 import { deleteColumn } from '@ZRedux/slices/BoardSlice/columns/columns';
 import { generateSlug } from '@ZUtils/helper';
-import { adjustColor, generatePastelColor } from './helper';
+import { adjustColor, generatePastelColor } from './helper.js';
 import ZBEditableText from '@ZComponents/Chakra/ZBEditableText';
 //icons
 import { RiCloseLargeLine } from "react-icons/ri";

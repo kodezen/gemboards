@@ -25,7 +25,7 @@ import { useNavigate } from 'react-router-dom';
 const cardData = [{}]
 
 const ColumnCard = ({
-  title = __('New Card', 'zenboards'),
+  title,
   date_time = __('01/01/2021', 'zenboards'),
   assignee = [],
   columnId,
@@ -168,7 +168,7 @@ const ColumnCard = ({
         name: (
           <Box onClick={() => {
             setOpenCardId(null);
-            navigate(`/boards/${boardId}?task_id=${cardId}&title=${title}`);
+            navigate(`/boards/${boardId}?task_id=${taskId}&title=${title.replace(/\s+/g, '_').toLowerCase()}`);
           }}>
             {columnTile}
             {columnMenu}
