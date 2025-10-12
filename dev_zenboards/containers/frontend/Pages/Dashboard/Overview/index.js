@@ -1,4 +1,4 @@
-import { Box, Flex } from '@chakra-ui/react';
+
 import React from 'react';
 import AllTasks from './AllTasks';
 import Sprint from './Sprint';
@@ -10,17 +10,13 @@ import { useDispatch, useSelector } from 'react-redux';
 import { getDashboardOverview } from '@ZRedux/slices/dashboardSlice/dashboardSlice';
 import { useState } from 'react';
 import {
-  HStack,
-  Skeleton,
-  SkeletonCircle,
-  SkeletonText,
-  Stack,
-} from "@chakra-ui/react"
-
+  Box,
+  Flex,
+} from "@chakra-ui/react";
+import OverviewSkeleton from './overviewSkeleton';
 const Overview = () => {
   const dashboard = useSelector((state) => state.dashboard.data);
   const [isLoading, setLoading] = useState(false)
-
   const dispatch = useDispatch();
   useEffect(() => {
     (async () => {
@@ -32,25 +28,12 @@ const Overview = () => {
       }
     })();
   }, [dispatch]);
-  if (isLoading) {
-    return (
-      <Stack
-        gap="6"
-        width="100%"
-        height="100vh"
-        justifyContent="center"
-        alignItems="center"
-        padding="6"
-      >
-        <HStack width="100%" maxW="800px">
-          <SkeletonCircle size="10" />
-          <SkeletonText noOfLines={2} width="100%" />
-        </HStack>
-        <Skeleton height="200px" width="100%" maxW="800px" />
-      </Stack>
-    )
-  }
-
+  console.log(dashboard);
+ if(isLoading){
+  return (
+   <OverviewSkeleton/>
+  )
+ }
   return (
     <Flex {...settingsContent} gap={6} width="1072px">
       <AllTasks dashboardOverview={dashboard?.overview} />
