@@ -48,7 +48,7 @@ const TaskThisWeek = () => {
     useEffect(() => {
       dispatch(getDashboardWeekTasks());
     },[])
-    console.log({dashboard});
+    console.log(dashboard?.weekTasks[0]);
 
   return (
      <Table.Root variant="unstyled" borderRadius='4px' border='1px solid var(--zenboards-border-color)'
@@ -96,7 +96,7 @@ const TaskThisWeek = () => {
 </Table.Header>
 
   <Table.Body borderInline='1px solid var(--zenboards-border-color)'>
-    {items.map((item) => (
+    {dashboard?.weekTasks[0]?.map((item) => (
       <Table.Row key={item.id} borderBottom='1px solid var(--zenboards-border-color)' _even={{ bg: "transparent" }}
        _hover={{ bg: "transparent" }}>
         <Table.Cell  
@@ -105,7 +105,7 @@ const TaskThisWeek = () => {
           border='none'
           display='flex'
           gap='16px'
-          >{item.name}
+          >{item.title}
            {
                 item.bug === true ?
                 <Badge 
@@ -122,7 +122,7 @@ const TaskThisWeek = () => {
                       }
         </Table.Cell>
         <Table.Cell  color='var(--zenboards-font-black)' fontSize="0.875rem" border='none'>{item.assignees}</Table.Cell>
-        <Table.Cell fontWeight='500'  color='var(--zenboards-font-black)' fontSize="0.875rem" border='none'>{item.end_Date}
+        <Table.Cell fontWeight='500'  color='var(--zenboards-font-black)' fontSize="0.875rem" border='none'>{item?.data_time?.endDate}
         </Table.Cell>
         <Table.Cell 
               fontSize='0.75rem'
@@ -130,12 +130,12 @@ const TaskThisWeek = () => {
               fontWeight='500'
               >
                 <Badge 
-                    colorPalette={item.status === 'to-do' ? 'gray' : 'green'} 
+                    colorPalette={item.column?.status_slug === 'to-do' ? 'gray' : 'green'} 
                     size='md' 
                     fontSize='0.75rem'
                      >
                       {
-                        item.status === 'to-do' 
+                        item.column?.status_slug === 'to-do' 
                         ? 
                         <span>{__('To Do' , 'zenboards')}</span> 
                         : 

@@ -13347,9 +13347,7 @@ const TaskThisWeek = () => {
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     dispatch((0,_ZRedux_slices_dashboardSlice_dashboardSlice__WEBPACK_IMPORTED_MODULE_2__.getDashboardWeekTasks)());
   }, []);
-  console.log({
-    dashboard
-  });
+  console.log(dashboard?.weekTasks[0]);
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.TableRoot, {
     variant: "unstyled",
     borderRadius: "4px",
@@ -13408,7 +13406,7 @@ const TaskThisWeek = () => {
       })]
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.TableBody, {
       borderInline: "1px solid var(--zenboards-border-color)",
-      children: items.map(item => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.TableRow, {
+      children: dashboard?.weekTasks[0]?.map(item => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.TableRow, {
         borderBottom: "1px solid var(--zenboards-border-color)",
         _even: {
           bg: "transparent"
@@ -13422,7 +13420,7 @@ const TaskThisWeek = () => {
           border: "none",
           display: "flex",
           gap: "16px",
-          children: [item.name, item.bug === true ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Badge, {
+          children: [item.title, item.bug === true ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Badge, {
             colorPalette: "red",
             borderRadius: "4px",
             border: "1px solid var(--zenboards-border-color)",
@@ -13440,16 +13438,16 @@ const TaskThisWeek = () => {
           color: "var(--zenboards-font-black)",
           fontSize: "0.875rem",
           border: "none",
-          children: item.end_Date
+          children: item?.data_time?.endDate
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.TableCell, {
           fontSize: "0.75rem",
           border: "none",
           fontWeight: "500",
           children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Badge, {
-            colorPalette: item.status === 'to-do' ? 'gray' : 'green',
+            colorPalette: item.column?.status_slug === 'to-do' ? 'gray' : 'green',
             size: "md",
             fontSize: "0.75rem",
-            children: item.status === 'to-do' ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("span", {
+            children: item.column?.status_slug === 'to-do' ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("span", {
               children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('To Do', 'zenboards')
             }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("span", {
               children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Done', 'zenboards')
