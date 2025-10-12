@@ -66,12 +66,12 @@ const OverviewSkeleton=()=>{
             py={2}
             borderBottom="1px solid var(--zenboards-border-color)"
           >
-            <SkeletonText noOfLines={1} width="30%" />
-            <SkeletonText noOfLines={1} width="15%" />
-            <SkeletonText noOfLines={1} width="15%" />
-            <SkeletonText noOfLines={1} width="10%" />
-            <SkeletonText noOfLines={1} width="15%" />
-            <SkeletonText noOfLines={1} width="10%" />
+            <SkeletonText noOfLines={1} width="45%" />
+            <SkeletonText noOfLines={1} width="25%" />
+            <SkeletonText noOfLines={1} width="25%" />
+            <SkeletonText noOfLines={1} width="25%" />
+            <SkeletonText noOfLines={1} width="25%" />
+            <SkeletonText noOfLines={1} width="25%" />
           </Flex>
         ))}
       </Box>
