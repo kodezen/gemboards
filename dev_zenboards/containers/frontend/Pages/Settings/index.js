@@ -42,18 +42,22 @@ const Settings = () => {
       gap="24px"
     >
       <LeftBar />
-      <Formik enableReinitialize initialValues={{}} onSubmit={onSubmit}>
-        {() => (
-          <>
-            {tab === 'my-settings' && <MySettings />}
-            {tab === 'users-role' && <UsersRole />}
-            {tab === 'permission' && <Permission />}
-            {tab === 'notification' && <Notifications />}
-            {tab === 'trash' && <Trash />}
-            {tab === 'add-ons' && <Addons />}
-          </>
-        )}
-      </Formik>
+        {tab === 'my-settings' && <MySettings />}
+        {tab === 'users-role' && <UsersRole />}
+        <Formik 
+          enableReinitialize 
+          initialValues={settings} 
+          onSubmit={onSubmit}
+        >
+          {() => (
+            <>
+              {tab === 'permission' && <Permission />}
+              {tab === 'notification' && <Notifications />}
+            </>
+          )}
+        </Formik>
+        {tab === 'trash' && <Trash />}
+        {tab === 'add-ons' && <Addons />}
     </Flex>
   );
 };

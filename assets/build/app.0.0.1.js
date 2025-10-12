@@ -2112,6 +2112,245 @@ const EmptyState = ({
 
 /***/ }),
 
+/***/ "./dev_zenboards/components/Formik/Checkbox/SwitchControl.js":
+/*!*******************************************************************!*\
+  !*** ./dev_zenboards/components/Formik/Checkbox/SwitchControl.js ***!
+  \*******************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _styles_switchfield_scss__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../styles/switchfield.scss */ "./dev_zenboards/components/Formik/styles/switchfield.scss");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__);
+/* eslint jsx-a11y/label-has-associated-control: 0 */
+
+
+
+const SwitchControl = ({
+  field,
+  disabled,
+  form: {
+    touched,
+    errors
+  },
+  ...props
+}) => {
+  const isChecked = typeof field.value === 'boolean' ? field.value : false;
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.Fragment, {
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+      className: "zen-boards-cb-switch",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("label", {
+        className: "zen-boards-cb-switcher",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("input", {
+          type: "checkbox",
+          className: "form-control",
+          ...field,
+          ...props,
+          checked: disabled ? false : isChecked,
+          defaultChecked: disabled ? false : field.value,
+          disabled: disabled
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+          className: "zen-boards-cb-slider"
+        })]
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+        className: "zen-boards-cb-title"
+      }), errors[field.name] && touched[field.name] ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+        className: "zen-boards-cb-switch__error",
+        children: errors[field.name]
+      }) : null]
+    })
+  });
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (SwitchControl);
+
+/***/ }),
+
+/***/ "./dev_zenboards/components/Formik/Checkbox/index.js":
+/*!***********************************************************!*\
+  !*** ./dev_zenboards/components/Formik/Checkbox/index.js ***!
+  \***********************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var formik__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! formik */ "./node_modules/formik/dist/formik.esm.js");
+/* harmony import */ var _SwitchControl__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./SwitchControl */ "./dev_zenboards/components/Formik/Checkbox/SwitchControl.js");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__);
+/* harmony import */ var lodash__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! lodash */ "lodash");
+/* harmony import */ var lodash__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(lodash__WEBPACK_IMPORTED_MODULE_3__);
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/stack/v-stack.js");
+/* harmony import */ var _ZComponents_Chakra_Label_ZBLabel__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @ZComponents/Chakra/Label/ZBLabel */ "./dev_zenboards/components/Chakra/Label/ZBLabel.js");
+/* harmony import */ var _styles_styles_scss__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../styles/styles.scss */ "./dev_zenboards/components/Formik/styles/styles.scss");
+/* harmony import */ var _styles_suffix_scss__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../styles/suffix.scss */ "./dev_zenboards/components/Formik/styles/suffix.scss");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__);
+
+
+// import { is_pro } from '@Utils/helper';
+
+
+
+
+
+
+
+
+const Checkbox = ({
+  title,
+  subtitle,
+  desc,
+  name,
+  customContent,
+  suffix = '',
+  preset = '',
+  isPro = false,
+  handleCheckboxChangeProps,
+  defaultValue = false,
+  checked = false,
+  type = 'toggle'
+}) => {
+  const is_pro = window?.appConfig?.isPro || false;
+  const id = lodash__WEBPACK_IMPORTED_MODULE_3___default().uniqueId(name + '_');
+  const isProOption = !is_pro && isPro;
+  const formik = (0,formik__WEBPACK_IMPORTED_MODULE_8__.useFormikContext)();
+  const classNames = ['zen-boards-cb-wrap', suffix && 'zen-boards-cb--' + suffix, preset && 'zen-boards-cb--' + preset, !subtitle && 'zen-boards-cb-wrap--center'].filter(Boolean).join(' ');
+  const childClassNames = ['zen-boards-cb'].filter(Boolean).join(' ');
+  const handleCheckboxChange = event => {
+    const {
+      checked
+    } = event.target;
+    formik.setFieldValue(name, checked);
+    formik.setFieldTouched(name, true);
+  };
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.Fragment, {
+    children: type === 'toggle' ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)("div", {
+      className: `${classNames}`,
+      children: [customContent ? customContent : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.Fragment, {
+        children: title && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.VStack, {
+          align: "start",
+          spacing: 1,
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)("label", {
+            htmlFor: id,
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_Chakra_Label_ZBLabel__WEBPACK_IMPORTED_MODULE_4__["default"], {
+              type: "basic",
+              label: title
+            }), isProOption && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)("span", {
+              className: "zen-boards-pro-badge",
+              children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('PRO', 'zencommunity')
+            })]
+          }), subtitle && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_Chakra_Label_ZBLabel__WEBPACK_IMPORTED_MODULE_4__["default"], {
+            type: "simple",
+            label: subtitle
+          })]
+        })
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)("div", {
+        className: `${childClassNames}`,
+        disabled: isProOption,
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(formik__WEBPACK_IMPORTED_MODULE_8__.Field, {
+          id: id,
+          type: "checkbox",
+          name: name,
+          component: _SwitchControl__WEBPACK_IMPORTED_MODULE_1__["default"],
+          defaultValue: defaultValue,
+          disabled: isProOption,
+          onChange: handleCheckboxChangeProps ? handleCheckboxChangeProps : handleCheckboxChange
+        }), desc && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)("span", {
+          className: "desc",
+          children: desc
+        })]
+      })]
+    }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)("div", {
+      className: `${classNames}`,
+      children: [customContent ? customContent : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.VStack, {
+        align: "start",
+        spacing: 1,
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)("label", {
+          htmlFor: id,
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_Chakra_Label_ZBLabel__WEBPACK_IMPORTED_MODULE_4__["default"], {
+            type: "basic",
+            label: title
+          }), isProOption && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)("span", {
+            className: "zen-boards-pro-badge",
+            children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('PRO', 'zencommunity')
+          })]
+        }), subtitle && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_Chakra_Label_ZBLabel__WEBPACK_IMPORTED_MODULE_4__["default"], {
+          type: "simple",
+          label: subtitle
+        })]
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)("div", {
+        className: `${childClassNames}`,
+        disabled: isProOption,
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(formik__WEBPACK_IMPORTED_MODULE_8__.Field, {
+          id: id,
+          type: type,
+          name: name,
+          checked: checked,
+          defaultValue: defaultValue,
+          disabled: isProOption,
+          onChange: handleCheckboxChangeProps ? handleCheckboxChangeProps : handleCheckboxChange
+        }), desc && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_Chakra_Label_ZBLabel__WEBPACK_IMPORTED_MODULE_4__["default"], {
+          type: "simple",
+          label: desc
+        })]
+      })]
+    })
+  });
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (Checkbox);
+
+/***/ }),
+
+/***/ "./dev_zenboards/components/Formik/styles/styles.scss":
+/*!************************************************************!*\
+  !*** ./dev_zenboards/components/Formik/styles/styles.scss ***!
+  \************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ }),
+
+/***/ "./dev_zenboards/components/Formik/styles/suffix.scss":
+/*!************************************************************!*\
+  !*** ./dev_zenboards/components/Formik/styles/suffix.scss ***!
+  \************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ }),
+
+/***/ "./dev_zenboards/components/Formik/styles/switchfield.scss":
+/*!*****************************************************************!*\
+  !*** ./dev_zenboards/components/Formik/styles/switchfield.scss ***!
+  \*****************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ }),
+
 /***/ "./dev_zenboards/components/IconColor/index.js":
 /*!*****************************************************!*\
   !*** ./dev_zenboards/components/IconColor/index.js ***!
@@ -7277,21 +7516,23 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/flex/flex.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/button/button.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/table/table.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/typography/text.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/flex/flex.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/button/button.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/table/table.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/typography/text.js");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var _ZComponents_ZenTopBar__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @ZComponents/ZenTopBar */ "./dev_zenboards/components/ZenTopBar/index.js");
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__);
-/* harmony import */ var formik__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! formik */ "./node_modules/formik/dist/formik.esm.js");
+/* harmony import */ var formik__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! formik */ "./node_modules/formik/dist/formik.esm.js");
 /* harmony import */ var _assets_scss_chakra__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../../assets/scss/chakra */ "./assets/scss/chakra.js");
 /* harmony import */ var _ZComponents_CustomSwitch__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @ZComponents/CustomSwitch */ "./dev_zenboards/components/CustomSwitch/index.js");
 /* harmony import */ var _ZComponents_Chakra_Label_ZBLabel__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @ZComponents/Chakra/Label/ZBLabel */ "./dev_zenboards/components/Chakra/Label/ZBLabel.js");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__);
+/* harmony import */ var _ZComponents_Formik_Checkbox__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @ZComponents/Formik/Checkbox */ "./dev_zenboards/components/Formik/Checkbox/index.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__);
+
 
 
 
@@ -7303,167 +7544,80 @@ __webpack_require__.r(__webpack_exports__);
 
 const Notifications = () => {
   const {
+    values,
     handleSubmit,
     dirty
-  } = (0,formik__WEBPACK_IMPORTED_MODULE_7__.useFormikContext)();
+  } = (0,formik__WEBPACK_IMPORTED_MODULE_8__.useFormikContext)();
   const notificationInfo = [{
     id: 1,
-    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Created task', 'zenboards'),
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Assigned to task', 'zenboards'),
     desc: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Allow creating new posts.', 'zenboards'),
-    zenBoard: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_CustomSwitch__WEBPACK_IMPORTED_MODULE_4__["default"], {
-      name: "admin.add_group_member"
-      // value={formik.values.admin?.add_group_member}
-      // onChange={(val) => formik.setFieldValue('admin.add_group_member', val)}
-      ,
-      disabled: false
+    zenBoard: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_Formik_Checkbox__WEBPACK_IMPORTED_MODULE_6__["default"], {
+      name: "notifications.assign_tasks.zenboards",
+      defaultValue: values?.notifications?.assign_tasks?.zenboards,
+      suffix: "justify-center"
     }),
-    email: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_CustomSwitch__WEBPACK_IMPORTED_MODULE_4__["default"], {
-      disabled: false,
-      name: "admin.add_group_member"
-      // value={ rolesData?.admin?.add_group_member }
-      ,
-      onChange: () => handleSubmit('admin', 'add_group_member')
+    email: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_Formik_Checkbox__WEBPACK_IMPORTED_MODULE_6__["default"], {
+      name: "notifications.assign_tasks.email",
+      defaultValue: values?.notifications?.assign_tasks?.email,
+      suffix: "justify-center"
     })
   }, {
     id: 2,
     label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Commenting', 'zenboards'),
     desc: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Allow creating new posts.', 'zenboards'),
-    zenBoard: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_CustomSwitch__WEBPACK_IMPORTED_MODULE_4__["default"]
-    // name="admin.add_group_member"
-    // value={formik.values.admin?.add_group_member}
-    // onChange={(val) => formik.setFieldValue('admin.add_group_member', val)}
-    , {
-      disabled: false
+    zenBoard: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_Formik_Checkbox__WEBPACK_IMPORTED_MODULE_6__["default"], {
+      name: "notifications.new_comment.zenboards",
+      defaultValue: values?.notifications?.new_comment?.zenboards,
+      suffix: "justify-center"
     }),
-    email: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_CustomSwitch__WEBPACK_IMPORTED_MODULE_4__["default"], {
-      disabled: false,
-      name: "admin.add_group_member"
-      // value={ rolesData?.admin?.add_group_member }
-      ,
-      onChange: () => handleSubmit('admin', 'add_group_member')
-    })
-  }, {
-    id: 3,
-    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Assigning', 'zenboards'),
-    desc: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Permit replying to existing posts.', 'zenboards'),
-    zenBoard: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_CustomSwitch__WEBPACK_IMPORTED_MODULE_4__["default"]
-    // name="admin.add_group_member"
-    // value={formik.values.admin?.add_group_member}
-    // onChange={(val) => formik.setFieldValue('admin.add_group_member', val)}
-    , {
-      disabled: false
-    }),
-    email: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_CustomSwitch__WEBPACK_IMPORTED_MODULE_4__["default"], {
-      disabled: false,
-      name: "admin.add_group_member"
-      // value={ rolesData?.admin?.add_group_member }
-      ,
-      onChange: () => handleSubmit('admin', 'add_group_member')
+    email: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_Formik_Checkbox__WEBPACK_IMPORTED_MODULE_6__["default"], {
+      name: "notifications.new_comment.email",
+      defaultValue: values?.notifications?.new_comment?.email,
+      suffix: "justify-center"
     })
   }, {
     id: 4,
     label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Status changed', 'zenboards'),
     desc: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Enable post deletion.', 'zenboards'),
-    zenBoard: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_CustomSwitch__WEBPACK_IMPORTED_MODULE_4__["default"], {
-      name: "admin.add_group_member"
-      // value={formik.values.admin?.add_group_member}
-      // onChange={(val) => formik.setFieldValue('admin.add_group_member', val)}
-      ,
-      disabled: false
+    zenBoard: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_Formik_Checkbox__WEBPACK_IMPORTED_MODULE_6__["default"], {
+      name: "notifications.status_changes.zenboards",
+      defaultValue: values?.notifications?.status_changes?.zenboards,
+      suffix: "justify-center"
     }),
-    email: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_CustomSwitch__WEBPACK_IMPORTED_MODULE_4__["default"], {
-      disabled: false,
-      name: "admin.add_group_member"
-      // value={ rolesData?.admin?.add_group_member }
-      ,
-      onChange: () => handleSubmit('admin', 'add_group_member')
-    })
-  }, {
-    id: 5,
-    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Assigned to task', 'zenboards'),
-    desc: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Allow group creation', 'zenboards'),
-    zenBoard: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_CustomSwitch__WEBPACK_IMPORTED_MODULE_4__["default"], {
-      name: "admin.add_group_member"
-      // value={formik.values.admin?.add_group_member}
-      // onChange={(val) => formik.setFieldValue('admin.add_group_member', val)}
-      ,
-      disabled: false
-    }),
-    email: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_CustomSwitch__WEBPACK_IMPORTED_MODULE_4__["default"], {
-      disabled: false,
-      name: "admin.add_group_member"
-      // value={ rolesData?.admin?.add_group_member }
-      ,
-      onChange: () => handleSubmit('admin', 'add_group_member')
-    })
-  }, {
-    id: 6,
-    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Dates', 'zenboards'),
-    desc: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Enable viewing community members.', 'zenboards'),
-    zenBoard: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_CustomSwitch__WEBPACK_IMPORTED_MODULE_4__["default"], {
-      name: "admin.add_group_member"
-      // value={formik.values.admin?.add_group_member}
-      // onChange={(val) => formik.setFieldValue('admin.add_group_member', val)}
-      ,
-      disabled: false
-    }),
-    email: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_CustomSwitch__WEBPACK_IMPORTED_MODULE_4__["default"], {
-      disabled: false,
-      name: "admin.add_group_member"
-      // value={ rolesData?.admin?.add_group_member }
-      ,
-      onChange: () => handleSubmit('admin', 'add_group_member')
+    email: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_Formik_Checkbox__WEBPACK_IMPORTED_MODULE_6__["default"], {
+      name: "notifications.status_changes.email",
+      defaultValue: values?.notifications?.status_changes?.email,
+      suffix: "justify-center"
     })
   }, {
     id: 8,
     label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Remove from task', 'zenboards'),
     desc: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Allow banning of members.', 'zenboards'),
-    zenBoard: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_CustomSwitch__WEBPACK_IMPORTED_MODULE_4__["default"]
-    // name="admin.add_group_member"
-    // value={formik.values.admin?.add_group_member}
-    // onChange={(val) => formik.setFieldValue('admin.add_group_member', val)}
-    , {
-      disabled: false
+    zenBoard: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_Formik_Checkbox__WEBPACK_IMPORTED_MODULE_6__["default"], {
+      name: "notifications.unassign_tasks.zenboards",
+      defaultValue: values?.notifications?.unassign_tasks?.zenboards,
+      suffix: "justify-center"
     }),
-    email: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_CustomSwitch__WEBPACK_IMPORTED_MODULE_4__["default"], {
-      disabled: false,
-      name: "admin.add_group_member"
-      // value={ rolesData?.admin?.add_group_member }
-      ,
-      onChange: () => handleSubmit('admin', 'add_group_member')
-    })
-  }, {
-    id: 7,
-    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Task achieve', 'zenboards'),
-    desc: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Allow banning of members.', 'zenboards'),
-    zenBoard: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_CustomSwitch__WEBPACK_IMPORTED_MODULE_4__["default"]
-    // name="admin.add_group_member"
-    // value={formik.values.admin?.add_group_member}
-    // onChange={(val) => formik.setFieldValue('admin.add_group_member', val)}
-    , {
-      disabled: false
-    }),
-    email: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_CustomSwitch__WEBPACK_IMPORTED_MODULE_4__["default"], {
-      disabled: false
-      // name="admin.add_group_member"
-      // value={ rolesData?.admin?.add_group_member }
-      ,
-      onChange: () => handleSubmit('admin', 'add_group_member')
+    email: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_Formik_Checkbox__WEBPACK_IMPORTED_MODULE_6__["default"], {
+      name: "notifications.unassign_tasks.email",
+      defaultValue: values?.notifications?.unassign_tasks?.email,
+      suffix: "justify-center"
     })
   }];
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Flex, {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Flex, {
     ..._assets_scss_chakra__WEBPACK_IMPORTED_MODULE_3__.settingsContent,
-    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_ZenTopBar__WEBPACK_IMPORTED_MODULE_1__["default"], {
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_ZenTopBar__WEBPACK_IMPORTED_MODULE_1__["default"], {
       isStickyScroll: true,
       title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Notifications', 'zenboards'),
       subtitle: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Manage your personal details', 'zenboards'),
-      rightContent: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Button, {
+      rightContent: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Button, {
         onClick: handleSubmit,
         disabled: !dirty,
         ..._assets_scss_chakra__WEBPACK_IMPORTED_MODULE_3__.primaryBtn,
         children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Save changes', 'zenboards')
       })
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_ZenTopBar__WEBPACK_IMPORTED_MODULE_1__["default"], {
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_ZenTopBar__WEBPACK_IMPORTED_MODULE_1__["default"], {
       title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Customize notifications', 'zenboards'),
       titleSize: "md",
       subtitle: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Configure the basic settings for your community.', 'zenboards'),
@@ -7472,69 +7626,69 @@ const Notifications = () => {
       marginBottom: "16px",
       padding: "0",
       borderBottomWidth: "0"
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.TableScrollArea, {
-      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.TableRoot, {
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.TableScrollArea, {
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.TableRoot, {
         size: "lg",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.TableRow, {
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.TableRow, {
           border: "1px solid #CBD1D7",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.TableColumnHeader, {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.TableColumnHeader, {
             border: 'none',
             padding: '10px 0',
             textAlign: 'left',
-            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.Text, {
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.Text, {
               marginLeft: '10px',
-              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_Chakra_Label_ZBLabel__WEBPACK_IMPORTED_MODULE_5__["default"], {
+              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_Chakra_Label_ZBLabel__WEBPACK_IMPORTED_MODULE_5__["default"], {
                 type: "basic",
                 label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Items', 'zenboards'),
                 color: "#586774"
               })
             })
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.TableColumnHeader, {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.TableColumnHeader, {
             paddingBlock: '12px',
             border: 'none',
             padding: 'none',
             margin: '0',
             width: "115px",
             textAlign: "center",
-            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_Chakra_Label_ZBLabel__WEBPACK_IMPORTED_MODULE_5__["default"], {
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_Chakra_Label_ZBLabel__WEBPACK_IMPORTED_MODULE_5__["default"], {
               type: "basic",
               label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('ZenBoards', 'zenboards'),
               color: "#586774"
             })
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.TableColumnHeader, {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.TableColumnHeader, {
             paddingBlock: '12px',
             border: 'none',
             padding: 'none',
             margin: '0',
             width: "115px",
             textAlign: 'center',
-            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_Chakra_Label_ZBLabel__WEBPACK_IMPORTED_MODULE_5__["default"], {
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_Chakra_Label_ZBLabel__WEBPACK_IMPORTED_MODULE_5__["default"], {
               type: "basic",
               label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Email', 'zenboards'),
               color: "#586774"
             })
           })]
-        }), notificationInfo.map(item => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.TableRow, {
+        }), notificationInfo.map(item => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.TableRow, {
           width: '100%',
           border: "1px solid #CBD1D7",
           alignItems: 'center',
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.TableCell, {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.TableCell, {
             border: 'none',
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_Chakra_Label_ZBLabel__WEBPACK_IMPORTED_MODULE_5__["default"], {
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_Chakra_Label_ZBLabel__WEBPACK_IMPORTED_MODULE_5__["default"], {
               type: "basic",
               lineHeight: "20px",
               label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)(`${item?.label}`, 'zenboards')
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_Chakra_Label_ZBLabel__WEBPACK_IMPORTED_MODULE_5__["default"], {
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_Chakra_Label_ZBLabel__WEBPACK_IMPORTED_MODULE_5__["default"], {
               type: "miniTitle",
               lineHeight: "16 px",
               label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)(item?.desc, 'zenboards')
             })]
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.TableCell, {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.TableCell, {
             border: 'none',
             width: "115px",
             textAlign: 'center',
             children: item.zenBoard
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.TableCell, {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.TableCell, {
             border: 'none',
             textAlign: 'center',
             children: item.email
@@ -9600,12 +9754,6 @@ const dateFormat = [{
   value: "yyyy/mm/dd"
 }];
 
-// export const items = [
-//     { label: __("Optional", 'zenboards'), value: "optional" },
-//     { label: __("Required", 'zenboards'), value: "required" },
-//     { label: __("Disabled", 'zenboards'), value: "disabled" },
-// ];
-
 /***/ }),
 
 /***/ "./dev_zenboards/containers/frontend/Pages/Settings/index.js":
@@ -9680,14 +9828,14 @@ const Settings = () => {
     alignItems: "start",
     justifyContent: "space-between",
     gap: "24px",
-    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_LeftBar__WEBPACK_IMPORTED_MODULE_2__["default"], {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(formik__WEBPACK_IMPORTED_MODULE_15__.Formik, {
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_LeftBar__WEBPACK_IMPORTED_MODULE_2__["default"], {}), tab === 'my-settings' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_Tabs_MySettings__WEBPACK_IMPORTED_MODULE_4__["default"], {}), tab === 'users-role' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_Tabs_UsersRole__WEBPACK_IMPORTED_MODULE_6__["default"], {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(formik__WEBPACK_IMPORTED_MODULE_15__.Formik, {
       enableReinitialize: true,
-      initialValues: {},
+      initialValues: settings,
       onSubmit: onSubmit,
       children: () => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.Fragment, {
-        children: [tab === 'my-settings' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_Tabs_MySettings__WEBPACK_IMPORTED_MODULE_4__["default"], {}), tab === 'users-role' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_Tabs_UsersRole__WEBPACK_IMPORTED_MODULE_6__["default"], {}), tab === 'permission' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_Tabs_Permission__WEBPACK_IMPORTED_MODULE_5__["default"], {}), tab === 'notification' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_Tabs_Notifications__WEBPACK_IMPORTED_MODULE_3__["default"], {}), tab === 'trash' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_Tabs_Trash__WEBPACK_IMPORTED_MODULE_7__["default"], {}), tab === 'add-ons' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_Tabs_Addons__WEBPACK_IMPORTED_MODULE_8__["default"], {})]
+        children: [tab === 'permission' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_Tabs_Permission__WEBPACK_IMPORTED_MODULE_5__["default"], {}), tab === 'notification' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_Tabs_Notifications__WEBPACK_IMPORTED_MODULE_3__["default"], {})]
       })
-    })]
+    }), tab === 'trash' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_Tabs_Trash__WEBPACK_IMPORTED_MODULE_7__["default"], {}), tab === 'add-ons' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_Tabs_Addons__WEBPACK_IMPORTED_MODULE_8__["default"], {})]
   });
 };
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (Settings);
@@ -295976,6 +296124,17 @@ __webpack_require__.r(__webpack_exports__);
 
 "use strict";
 module.exports = window["wp"]["i18n"];
+
+/***/ }),
+
+/***/ "lodash":
+/*!*************************!*\
+  !*** external "lodash" ***!
+  \*************************/
+/***/ ((module) => {
+
+"use strict";
+module.exports = window["lodash"];
 
 /***/ }),
 
