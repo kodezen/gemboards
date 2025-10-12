@@ -12,6 +12,7 @@ import { primaryBtn, settingsContent } from '../../../../../../assets/scss/chakr
 const MySettings = () => {
 	const dispatch = useDispatch();
 	const profileSettings = useSelector((state) => state.settings.profileSettings);
+	console.log(profileSettings)
 
 	useEffect(() => {
 		dispatch(getProfileSettings());
@@ -24,15 +25,16 @@ const MySettings = () => {
 				first_name: profileSettings?.first_name || '',
 				last_name: profileSettings?.last_name || '',
 				email: profileSettings?.email || '',
-				avatar: profileSettings?.avatar || { attachment_id: null, url: '' },
+				avatar_attachment_id: profileSettings?.avatar?.attachment_id ||  null,
 				// lessons_topbar_logo: profileSettings?.lessons_topbar_logo || 0, // commented for future
 			}}
 			onSubmit={(values) => {
+				console.log({values});
 				dispatch(updateProfileSettings({
 					first_name: values.first_name,
 					last_name: values.last_name,
 					email: values.email,
-					avatar_attachment_id: values.avatar?.attachment_id || null,
+					avatar_attachment_id: values.avatar_attachment_id,
 				}));
 			}}
 		>
@@ -73,9 +75,9 @@ const MySettings = () => {
 						>
 							{/* Avatar Upload */}
 							<SettingsUploadImage
-								name="avatar"
+								name="avatar_attachment_id"
 								value={values.avatar?.url || ''}
-								saveValueHandler={(img) => setFieldValue('avatar', img)}
+								saveValueHandler={(img) => setFieldValue('avatar_attachment_id', img)}
 							/>
 
 							{/* Example for future topbar logo */}
