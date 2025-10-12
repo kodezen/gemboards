@@ -1,13 +1,11 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import { __ } from "@wordpress/i18n";
-import { API, handleSliceError, handleSliceSuccess, namespace } from "@ZUtils/helper";
+import { API, handleSliceError, handleSliceSuccess, makeRequest, namespace } from "@ZUtils/helper";
 export const signIn = createAsyncThunk('zenboards/user_login', async (formData, thunkAPI) => {
     try {
-        const response = await API.post(`${namespace}user_login`, formData)
-        if (response.status === 201) {
-            handleSliceSuccess(thunkAPI, "Login successful");
-            return response.data;
-        }
+        await makeRequest(`user_login`, formData)
+        handleSliceSuccess(thunkAPI, "Login successful");
+        return response.data;
     } catch (error) {
         return handleSliceError(thunkAPI, error)
     }
@@ -15,11 +13,9 @@ export const signIn = createAsyncThunk('zenboards/user_login', async (formData, 
 
 export const signUp = createAsyncThunk('zenboards/user_registration', async (formData, thunkAPI) => {
     try {
-        const response = await API.post( `${namespace}user_registration` , formData)
-        if (response.status === 201) {
-            handleSliceSuccess(thunkAPI, "Registration successful");
-            return response.data;
-        }
+        const response = await makeRequest( `user_registration` , formData)
+        handleSliceSuccess(thunkAPI, "Registration successful");
+        return response.data;
     } catch (error) {
         return handleSliceError(thunkAPI, error)
     }

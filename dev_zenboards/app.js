@@ -27,6 +27,7 @@ const basePathName = () => {
     ? '/' + pathSegments.slice(1, workspaceIndex + 1).join('/')
     : '';
 }
+console.log(basePathName())
 
 const routes = createBrowserRouter(
   [
@@ -51,18 +52,14 @@ const routes = createBrowserRouter(
           element: <Profile />,
         },
         {
-          path: 'login',
-          element: <Login />,
-        },
-        {
-          path: 'signup',
-          element: <Login isNew={true}/>,
-        },
-        {
           path: 'reset-password',
           element: <PrivateRoutes><ResetPassword /></PrivateRoutes>,
         },
       ],
+    },
+    {
+      path: '/login',
+      element: <Login />,
     },
     {
         path: '/settings',

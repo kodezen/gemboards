@@ -14,7 +14,6 @@ import { FiUser } from "react-icons/fi";
 import { Formik } from "formik";
 import { __, sprintf } from '@wordpress/i18n';
 import { useState } from 'react';
-// import { API, community_path, current_logged_user, namespace, site_url } from '@Utils/helper';
 import { useDispatch } from 'react-redux';
 import { clearBtn } from '../../../../../assets/scss/chakra';
 import ZBLabel from '@ZComponents/Chakra/Labels';
@@ -23,17 +22,16 @@ import { showNotification } from '@ZRedux/slices/notificationSlice/notificationS
 import ZenLoader from '@ZComponents/ZenLoader';
 import { signIn, signUp } from '@ZRedux/slices/authSlice/authSlice';
 
-const Login = ({ isNew }) => {
+const Login = ({ isNew = false}) => {
     const [showRegister, setShowRegister] = useState(isNew);
-    const [checkAuth, setCheckAuth] = useState(true);
+    const [checkAuth, setCheckAuth] = useState(false);
     const label = showRegister ? "Sign Up" : "Login";
     const dispatch = useDispatch();
+
     // useEffect(() => {
-    //     if (current_user_id) {
-    //         window.location.href = site_url + workspace_pathg;
-    //     } else {
+    //     if (!current_user_id) {
     //         setCheckAuth(false);
-    //     }
+    //     } 
     // }, [])
 
     const onSubmit = async (values, action) => {
@@ -98,19 +96,21 @@ const Login = ({ isNew }) => {
                 }
             }
 
-            const authUrl = showRegister ? "/signup" : "/login";
-
-            await API.post(namespace + authUrl, { ...values }).then(() => {
-                if(showRegister) {
-                    setShowRegister(false);
-                    action.setValues({
-                        user: values.email,
-                        password: values.password
-                    })
-                } else {
-                    window.location.href = site_url + workspace_path;
-                }
-            });
+            if(showRegister) {
+                dispatch(signUp(values)).then(() => {
+                    if(showRegister) {
+                        setShowRegister(false);
+                        action.setValues({
+                            user: values.email,
+                            password: values.password
+                        })
+                    }
+                })
+            } else {
+                dispatch(signIn(values)).then(() => {
+                    window.location.href = site_url + "/workspace"
+                })
+            }
         } catch (error) {
             console.error({ error });
             dispatch(showNotification({
@@ -125,9 +125,9 @@ const Login = ({ isNew }) => {
 
 
 
-    // if (checkAuth) return <Box width={{ base: "100%", md: "100%", lg: "600px" }}>
-    //     <ZenLoader maxW={{ base: "100%", md: "100%", lg: "600px" }} margin="20px auto" />
-    //     </Box>;
+    if (checkAuth) return <Box width={{ base: "100%", md: "100%", lg: "600px" }}>
+        <ZenLoader maxW={{ base: "100%", md: "100%", lg: "600px" }} margin="20px auto" />
+        </Box>;
 
     const LoginRegisterSwitching = (
         <Button variant="transparent" border='none' width="100%" 
