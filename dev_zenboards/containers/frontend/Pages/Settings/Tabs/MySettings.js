@@ -29,7 +29,6 @@ const MySettings = () => {
 				// lessons_topbar_logo: profileSettings?.lessons_topbar_logo || 0, // commented for future
 			}}
 			onSubmit={(values) => {
-				console.log({values});
 				dispatch(updateProfileSettings({
 					first_name: values.first_name,
 					last_name: values.last_name,
@@ -76,7 +75,7 @@ const MySettings = () => {
 							{/* Avatar Upload */}
 							<SettingsUploadImage
 								name="avatar_attachment_id"
-								value={values.avatar?.url || ''}
+								avatar_url={profileSettings?.avatar?.url}
 								saveValueHandler={(img) => setFieldValue('avatar_attachment_id', img)}
 							/>
 

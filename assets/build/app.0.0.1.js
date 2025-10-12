@@ -3593,7 +3593,8 @@ function SettingsUploadImage(props) {
     value = 0,
     imageSize = '700x430 pixels',
     supportedFile = '.JPG, .JPEG, .PNG',
-    suffix = 'radio-check'
+    suffix = 'radio-check',
+    avatar_url = ''
   } = props;
   const {
     setFieldValue
@@ -3628,7 +3629,10 @@ function SettingsUploadImage(props) {
     setAttachment({});
   };
   // const id = _.uniqueId(name + '_');
-
+  console.log({
+    avatar_url,
+    attachment
+  });
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)((react__WEBPACK_IMPORTED_MODULE_1___default().Fragment), {
     children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Flex, {
       width: "100%",
@@ -3660,7 +3664,7 @@ function SettingsUploadImage(props) {
           height: "200px"
         })
       }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.Fragment, {
-        children: Object.keys(attachment).length === 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Flex, {
+        children: Object.keys(attachment).length === 0 && avatar_url === '' ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Flex, {
           direction: 'column',
           padding: "30px",
           height: "fit-content",
@@ -3671,12 +3675,12 @@ function SettingsUploadImage(props) {
             width: "18px"
           })
         }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.Fragment, {
-          children: Object.keys(attachment).length > 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Flex, {
-            backgroundImage: `url(${attachment.url})`,
+          children: (Object.keys(attachment).length > 0 || avatar_url) && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Flex, {
+            backgroundImage: `url(${attachment.url || avatar_url}) `,
             backgroundRepeat: "no-repeat",
             backgroundSize: "contain",
             backgroundPosition: "right",
-            width: "150px",
+            width: "96px",
             position: "relative",
             children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Button, {
               size: "xs",
@@ -6826,9 +6830,6 @@ const MySettings = () => {
       // lessons_topbar_logo: profileSettings?.lessons_topbar_logo || 0, // commented for future
     },
     onSubmit: values => {
-      console.log({
-        values
-      });
       dispatch((0,_ZRedux_slices_settingSlice_settingSlice__WEBPACK_IMPORTED_MODULE_5__.updateProfileSettings)({
         first_name: values.first_name,
         last_name: values.last_name,
@@ -6874,7 +6875,7 @@ const MySettings = () => {
           borderRadius: "4px",
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_SettingUploadImage__WEBPACK_IMPORTED_MODULE_4__["default"], {
             name: "avatar_attachment_id",
-            value: values.avatar?.url || '',
+            avatar_url: profileSettings?.avatar?.url,
             saveValueHandler: img => setFieldValue('avatar_attachment_id', img)
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Flex, {
             direction: "column",
