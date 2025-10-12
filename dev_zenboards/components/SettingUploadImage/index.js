@@ -9,6 +9,8 @@ import { Box, Button, Flex, IconButton, Skeleton, Text } from '@chakra-ui/react'
 import { HiOutlineUpload } from 'react-icons/hi';
 import { RiDeleteBin6Line } from 'react-icons/ri';
 import ZBLabel from '@ZComponents/Chakra/Label/ZBLabel';
+import { updateProfileSettings } from '@ZRedux/slices/settingSlice/settingSlice';
+import { useDispatch } from 'react-redux';
 
 
 const propTypes = {
@@ -35,6 +37,7 @@ export default function SettingsUploadImage(props) {
 		avatar_url = ''
 	} = props;
 	const { setFieldValue } = useFormikContext();
+	const dispatch = useDispatch();
 
 	const [attachment, setAttachment] = useState({});
 	const [loading, isLoading] = useState(false);
@@ -64,6 +67,9 @@ export default function SettingsUploadImage(props) {
 	const removeFeaturedImage = () => {
 		setFieldValue(name, 0);
 		setAttachment({});
+		dispatch(updateProfileSettings({
+				avatar_attachment_id: null,
+			}));
 	};
 	// const id = _.uniqueId(name + '_');
 	return (
