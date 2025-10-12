@@ -32,6 +32,11 @@ class Auth extends AbstractAjaxHandler {
 					'remember' => 'boolean',
 				]
 			],
+			'user_logout'       => [
+				'callback'   => [ $this, 'user_logout' ],
+				'capability' => 'manage_options',
+				'fields'     => []
+			],
 		];
 	}
 
@@ -138,6 +143,11 @@ class Auth extends AbstractAjaxHandler {
 			] );
 		}
 
+		wp_send_json_success();
+	}
+
+	public function user_logout() {
+		wp_logout();
 		wp_send_json_success();
 	}
 }
