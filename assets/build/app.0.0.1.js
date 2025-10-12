@@ -9668,14 +9668,14 @@ const Settings = () => {
     alignItems: "start",
     justifyContent: "space-between",
     gap: "24px",
-    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_LeftBar__WEBPACK_IMPORTED_MODULE_2__["default"], {}), tab === 'my-settings' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_Tabs_MySettings__WEBPACK_IMPORTED_MODULE_4__["default"], {}), tab === 'users-role' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_Tabs_UsersRole__WEBPACK_IMPORTED_MODULE_6__["default"], {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(formik__WEBPACK_IMPORTED_MODULE_15__.Formik, {
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_LeftBar__WEBPACK_IMPORTED_MODULE_2__["default"], {}), tab === 'my-settings' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_Tabs_MySettings__WEBPACK_IMPORTED_MODULE_4__["default"], {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(formik__WEBPACK_IMPORTED_MODULE_15__.Formik, {
       enableReinitialize: true,
       initialValues: settings,
       onSubmit: onSubmit,
       children: () => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.Fragment, {
         children: [tab === 'permission' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_Tabs_Permission__WEBPACK_IMPORTED_MODULE_5__["default"], {}), tab === 'notification' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_Tabs_Notifications__WEBPACK_IMPORTED_MODULE_3__["default"], {})]
       })
-    }), tab === 'trash' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_Tabs_Trash__WEBPACK_IMPORTED_MODULE_7__["default"], {}), tab === 'add-ons' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_Tabs_Addons__WEBPACK_IMPORTED_MODULE_8__["default"], {})]
+    })]
   });
 };
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (Settings);
