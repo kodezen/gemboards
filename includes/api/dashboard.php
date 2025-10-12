@@ -250,6 +250,11 @@ class Dashboard {
 
 			$activity_data = [];
 
+			$column = array_filter( $columns[(int) $result->board_id], function ( $item ) use ( $result ) {
+				return (int) $item['id'] === (int) $result->column_id;
+			} );
+			$column = reset( $column );
+
 			$card_data[] = [
 				'id'                   => (int) $result->card_id,
 				'board_id'             => (int) $result->board_id,
@@ -272,12 +277,10 @@ class Dashboard {
 				'labels'               => $labels_data,
 				'attachments'          => $attachments,
 				'checklist'            => $checklist,
+				'column'               => $column,
 			];
 		}
 
-		wp_send_json( [
-			'tasks' => $card_data,
-			'columns'   => $columns,
-		] );
+		wp_send_json( $card_data );
 	}
 }
