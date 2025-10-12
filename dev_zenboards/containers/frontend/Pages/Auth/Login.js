@@ -21,13 +21,13 @@ import ZBLabel from '@ZComponents/Chakra/Labels';
 import { API, current_user_id, namespace, site_url } from '@ZUtils/helper';
 import { showNotification } from '@ZRedux/slices/notificationSlice/notificationSlice';
 import ZenLoader from '@ZComponents/ZenLoader';
+import { signIn, signUp } from '@ZRedux/slices/authSlice/authSlice';
 
 const Login = ({ isNew }) => {
     const [showRegister, setShowRegister] = useState(isNew);
     const [checkAuth, setCheckAuth] = useState(true);
     const label = showRegister ? "Sign Up" : "Login";
     const dispatch = useDispatch();
-
     // useEffect(() => {
     //     if (current_user_id) {
     //         window.location.href = site_url + workspace_pathg;
@@ -123,6 +123,8 @@ const Login = ({ isNew }) => {
         }
     };
 
+
+
     // if (checkAuth) return <Box width={{ base: "100%", md: "100%", lg: "600px" }}>
     //     <ZenLoader maxW={{ base: "100%", md: "100%", lg: "600px" }} margin="20px auto" />
     //     </Box>;
@@ -164,9 +166,13 @@ const Login = ({ isNew }) => {
         <Formik
             enableReinitialize={true}
             initialValues={{
-                password: "",
-                remember_me: true,
-            }}
+            first_name: "",
+            last_name: "",
+            email: "",
+            user: "",
+            password: "",
+            remember_me: true,
+        }}
             onSubmit={onSubmit}
         >
             {({ values, setFieldValue, dirty, isSubmitting, handleSubmit }) => {
