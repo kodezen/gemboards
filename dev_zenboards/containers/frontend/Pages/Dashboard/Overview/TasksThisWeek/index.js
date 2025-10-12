@@ -2,6 +2,9 @@ import React from 'react';
 import { Avatar, AvatarGroup, Badge, Box, Button, Table, Text} from '@chakra-ui/react';
 import { __ } from '@wordpress/i18n';
 import { GrFlag } from "react-icons/gr";
+import { useDispatch, useSelector } from 'react-redux';
+import { useEffect } from 'react';
+import { getDashboardWeekTasks } from '@ZRedux/slices/dashboardSlice/dashboardSlice';
 
 const items = [
   { 
@@ -40,6 +43,12 @@ const items = [
   }
 ]
 const TaskThisWeek = () => {
+  const dashboard = useSelector((state) => state.dashboard.data);
+    const dispatch = useDispatch();
+    useEffect(() => {
+      dispatch(getDashboardWeekTasks());
+    },[])
+    console.log({dashboard});
 
   return (
      <Table.Root variant="unstyled" borderRadius='4px' border='1px solid var(--zenboards-border-color)'

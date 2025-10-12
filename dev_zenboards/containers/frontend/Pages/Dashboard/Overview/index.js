@@ -32,7 +32,6 @@ const Overview = () => {
       }
     })();
   }, [dispatch]);
-  console.log(isLoading);
   if (isLoading) {
     return (
       <Stack
