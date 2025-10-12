@@ -8,6 +8,8 @@ import SortableColumn from '../../SortableColumn';
 import ColumnCard from '@ZComponents/Card/ColumnCard';
 import { GoPlus } from 'react-icons/go';
 import { generateSlug } from '@ZUtils/helper';
+import { useDispatch } from 'react-redux';
+import { useParams } from 'react-router-dom';
 
 const GridTab = ({
     handleDragStart,
@@ -19,12 +21,14 @@ const GridTab = ({
     openCardId,
     setOpenCardId,
     activeCard,
-    activeColumn,
+    activeColumn, 
     setOpenColumnInput,
     openColumnInput,
     setCurrentColumnId,
     setColumns
 }) => {
+    const dispatch = useDispatch();
+    const { boardId: urlBoardId } = useParams();
     const { values, setFieldValue, handleSubmit } = useFormikContext();
     return (
         <Box
@@ -42,7 +46,7 @@ const GridTab = ({
                 sensors={sensors}
                 onDragStart={handleDragStart}
                 onDragEnd={(event) => {
-                    handleDragEnd(event, setActiveCard, columns, dispatch, setColumns, urlBoardId);
+                    handleDragEnd(event);
                     setActiveColumn(null);
                 }}
                 onDragCancel={() => {

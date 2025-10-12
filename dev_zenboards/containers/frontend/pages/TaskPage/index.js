@@ -4,11 +4,11 @@ import { Box, Button, Flex } from '@chakra-ui/react';
 import { useParams } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { Formik } from 'formik';
-import { getBoardInitialValue, handleAddTaskComment, handleCreateCard, handleCreateColumn, handleDragEnd, handleMoveCards, handleUpdateColumn, moveCardWithinColumn, updateTaskCard } from './helper';
+import { getBoardInitialValue, handleAddTaskComment, handleCreateCard, handleCreateColumn, handleDragEnd, handleMoveCards, handleUpdateColumn, moveCardWithinColumn, updateTaskCard } from './helper.js';
 import { PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
 import { getBoard } from '@ZRedux/slices/BoardSlice/BoardSlice';
 import { getMemberListOfBoard } from '@ZRedux/slices/BoardSlice/boardMember/boardMember';
-import TaskDrawer from './TaskDrawer/TaskDrawer';
+import TaskDrawer from './TaskDrawer/TaskDrawer.js';
 import SubTopBar from '@ZComponents/SubTopBar';
 import AvatarGroupList from '@ZComponents/AvatarGroup';
 import MembersDrawer from './MemberDrawer';
@@ -19,8 +19,8 @@ import ZBTabs from '@ZComponents/Chakra/Tabs';
 import { IoFilter } from "react-icons/io5";
 import { GiAncientColumns } from "react-icons/gi";
 import { FaList } from 'react-icons/fa6';
-import ListTab from './components/BoardTabs/listTab';
-import GridTab from './components/BoardTabs/gridTab';
+import ListTab from './components/BoardTabs/listTab.js';
+import GridTab from './components/BoardTabs/gridTab.js';
 
 import './styles.scss';
 
@@ -207,7 +207,7 @@ const TaskPage = () => {
             const props = {
               handleDragStart,
               sensors,
-              handleDragEnd: () => handleDragEnd(event, setActiveCard, columns, dispatch, setColumns, urlBoardId),
+              handleDragEnd: (event) => handleDragEnd(event, setActiveCard, columns, dispatch, setColumns, urlBoardId),
               setActiveColumn,
               setActiveCard,
               columns,

@@ -3,7 +3,7 @@ import { __ } from '@wordpress/i18n';
 import { Box, Button, Flex, Icon, Input, Text } from '@chakra-ui/react';
 import { DndContext, DragOverlay } from '@dnd-kit/core';
 import { SortableContext, verticalListSortingStrategy } from '@dnd-kit/sortable';
-import { adjustColor, generatePastelColor } from '../../helper';
+import { adjustColor, generatePastelColor } from '../../helper.js';
 import { BsThreeDots } from 'react-icons/bs';
 import { GoPlus } from 'react-icons/go';
 import SortableColumn from '../../SortableColumn';
@@ -11,6 +11,8 @@ import ColumnCard from '@ZComponents/Card/ColumnCard';
 import ZBEditableText from '@ZComponents/Chakra/ZBEditableText';
 import { generateSlug } from '@ZUtils/helper';
 import { useFormikContext } from 'formik';
+import { useDispatch } from 'react-redux';
+import { useParams } from 'react-router-dom';
 
 const ListTab = ({
     handleDragStart,
@@ -28,6 +30,8 @@ const ListTab = ({
     setCurrentColumnId,
     setColumns
 }) => {
+    const dispatch = useDispatch();
+    const { boardId: urlBoardId } = useParams();
     const { values, setFieldValue, handleSubmit } = useFormikContext();
     return (
         <Flex direction="column" padding="12px" gap="12px" alignItems="flex-start" minH="calc(100vh - 8vh)" >
@@ -35,7 +39,7 @@ const ListTab = ({
                 sensors={sensors}
                 onDragStart={handleDragStart}
                 onDragEnd={(event) => {
-                    handleDragEnd(event, setActiveCard, columns, dispatch, setColumns, urlBoardId);
+                    handleDragEnd(event);
                     setActiveColumn(null); 
                 }}
                 onDragCancel={() => {
