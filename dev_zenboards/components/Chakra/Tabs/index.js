@@ -9,6 +9,7 @@ const ZBTabs = ({
     externalItem,
     localStorageKey = "",
 }) => {
+    // if you want to use localStorage then add need to add different referrence name for different tabs
     const getInitialTab = () => {
         if (localStorageKey) {
             const saved = localStorage.getItem(localStorageKey);
@@ -39,6 +40,7 @@ const ZBTabs = ({
             variant={variant} 
             value={currentTab} 
             onValueChange={handleTabChange}
+            defaultValue={defaultValue}
         >
             <Flex justifyContent="space-between" alignItems="center" borderBottomWidth="1px">
                 <Tabs.List borderBottomWidth="0">

@@ -11,7 +11,7 @@ import { createBoard, getAllBoards } from '@ZRedux/slices/BoardSlice/BoardSlice'
 import { current_user_id, initialColumnData } from '@ZUtils/helper';
 import { createColumn } from '@ZRedux/slices/BoardSlice/columns/columns';
 import { addMemberToBoard } from '@ZRedux/slices/BoardSlice/boardMember/boardMember';
-import { createFolder, getFolders } from '@ZRedux/slices/folderSlice/folderSlice';
+import { createFolder, getFolders } from '@ZRedux/slices/projectSlice/folderActions';
 import ProjectMenus from './ProjectMenus';
 import { GoPlus } from 'react-icons/go';
 
