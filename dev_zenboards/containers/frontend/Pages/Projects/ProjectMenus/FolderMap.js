@@ -4,7 +4,6 @@ import { Box, Flex, Text } from '@chakra-ui/react';
 import ZBMenu from '@ZComponents/Chakra/ZBMenu';
 import { useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
-import { deleteFolder } from '@ZRedux/slices/folderSlice/folderSlice';
 import { deleteBoard } from '@ZRedux/slices/BoardSlice/BoardSlice';
 
 //icons
@@ -14,6 +13,7 @@ import { LuCopy, LuPencil } from 'react-icons/lu';
 import { FaPlus, FaRegStar } from 'react-icons/fa6';
 import { HiOutlineArchive } from 'react-icons/hi';
 import { FaRegTrashAlt } from 'react-icons/fa';
+import { deleteFolder } from '@ZRedux/slices/projectSlice/folderActions';
 
 const FolderMap = ({
     openProjects,
@@ -25,14 +25,14 @@ const FolderMap = ({
     toggleFolder,
     openFolders,
 }) => {
-    const folders = useSelector(state => state.folders);
+    const { folders } = useSelector(state => state.projects);
     const boards = useSelector(state => state.boards);
 
     const navigate = useNavigate();
     const dispatch = useDispatch();
 
     // Precompute folder mapping for efficiency
-    const folderMap = folders.data.reduce((acc, folder) => {
+    const folderMap = folders.reduce((acc, folder) => {
         if (!acc[folder.project_id]) acc[folder.project_id] = [];
         acc[folder.project_id].push(folder);
         return acc;

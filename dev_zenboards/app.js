@@ -4,12 +4,10 @@ import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import { ChakraProvider } from '@chakra-ui/react';
 import { theme } from '@ZUtils/theme';
 import store from '@ZRedux/store';
-
 import Frontend from '@ZContainers/frontend';
-import BoardPage from '@ZContainers/frontend/pages/BoardPage';
-import TaskPage from '@ZContainers/frontend/pages/TaskPage';
-import Profile from '@ZContainers/frontend/pages/Profile';
-import Dashboard from '@ZContainers/frontend/pages/Dashboard';
+import TaskPage from '@ZContainers/frontend/Pages/TaskPage';
+import Profile from '@ZContainers/frontend/Pages/Profile';
+import Dashboard from '@ZContainers/frontend/Pages/Dashboard';
 import Settings from '@ZContainers/frontend/Pages/Settings';
 import { PrivateRoutes } from '@ZUtils/helper';
 import { AuthProvider } from './Context/AuthContext';
@@ -18,6 +16,7 @@ import ResetPassword from '@ZContainers/frontend/Pages/Auth/ResetPassword';
 
 import './app.scss';
 
+import './app.scss';
 
 const basePathName = () => {
   const pathSegments = window.location.pathname.split('/');
@@ -27,7 +26,6 @@ const basePathName = () => {
     ? '/' + pathSegments.slice(1, workspaceIndex + 1).join('/')
     : '';
 }
-console.log(basePathName())
 
 const routes = createBrowserRouter(
   [
@@ -38,10 +36,6 @@ const routes = createBrowserRouter(
         {
           path: '/',
           element: <Dashboard />,
-        },
-        {
-          path: 'boards',
-          element: <BoardPage />,
         },
         {
           path: 'boards/:boardId',

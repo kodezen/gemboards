@@ -23,6 +23,7 @@ import ZBLabel from '@ZComponents/Chakra/Label/ZBLabel';
 import { settingsContent } from '../../../../../../../assets/scss/chakra';
 import UserRow from './components/UserRow';
 import UserDialog from './components/UserDialog';
+import ReactModal from '@ZComponents/Modal/ReactModal';
 
 const DUMMY_USERS = [
   {
@@ -91,12 +92,12 @@ const Trash = () => {
         subtitle={'Items shown below will be automatically deleted forever after 30 days.'}
         subtitleSize="sm"
         subtitleWeight="normal"
-        marginBottom="16px"
+        marginBottom="24px"
         padding="0"
         borderBottomWidth="0"
       />
 
-      <Flex direction="column" marginTop="20px" border={'1px solid #E0E4E8'} borderRadius="4px" overflow="hidden" w="100%">
+      <Flex direction="column" border={'1px solid #E0E4E8'} borderRadius="4px" overflow="hidden" w="100%">
         {/* Top actions */}
         <Flex justifyContent="space-between" width="100%" padding="18px" background="white" alignItems="center" flexWrap="wrap">
           <Flex gap="10px">
@@ -105,14 +106,14 @@ const Trash = () => {
               <Input placeholder={'Search...'} size="sm" width={['100%', '250px']} paddingLeft={10} defaultValue="" isReadOnly />
             </Flex>
 
-            <Button borderColor="#CBD1D7" variant="outline" color="#454F59" isDisabled>
+            <Button size="sm" borderColor="#CBD1D7" variant="outline" color="#454F59" isDisabled>
               <IoFilter width="16px" />
-              {'Filter'}
+              {__('Filter', 'zenboards')}
             </Button>
           </Flex>
-          <Button marginTop="auto" background="#E2483D" borderRadius={"4px"} onClick={() => setDialogOpen(true)}>
+          <Button size="sm" marginTop="auto" background="#E2483D" borderRadius={"4px"} onClick={() => setDialogOpen(true)}>
             <FiTrash2 />
-            {__('Clear all trash', 'zencommunity')}
+            {__('Clear all trash', 'zenboards')}
           </Button>
         </Flex>
 
@@ -138,15 +139,15 @@ const Trash = () => {
             </Table.Row>
           </Table.Header>
 
-        <Table.Body>
-          {users.length > 0 ? (
-            users.map((item, idx) => (
-              <UserRow key={item.user_id ?? idx} index={idx} item={item} onManagePermission={() => handleManagePermission(item)} />
-            ))
-          ) : (
-            <Text padding="14px">{'No data found'}</Text>
-          )}
-        </Table.Body>
+          <Table.Body>
+            {users.length > 0 ? (
+              users.map((item, idx) => (
+                <UserRow key={item.user_id ?? idx} index={idx} item={item} onManagePermission={() => handleManagePermission(item)} />
+              ))
+            ) : (
+              <Text padding="14px">{'No data found'}</Text>
+            )}
+          </Table.Body>
         </Table.Root>
 
         {/* Pagination */}
@@ -154,9 +155,12 @@ const Trash = () => {
           count={Number(totalUsers) || 0}
           pageSize={Number(perPageUsers) || 10}
           page={Number(currentPage) || 1}
-          onPageChange={() => {}}
-          marginLeft="auto"
-          marginBottom="20px"
+          onPageChange={() => { }}
+          borderTop="1px solid var(--zenboards-border-color)"
+          padding="16px"
+          width="100%"
+          display="flex"
+          justifyContent="flex-end"
         >
           <ButtonGroup variant="ghost" size="sm">
             <Pagination.PrevTrigger asChild>
@@ -180,31 +184,24 @@ const Trash = () => {
       <UserDialog isOpen={permOpen} mode={'manage'} dialogOpen={{ isShow: permOpen, data: null }} setDialogOpen={() => setPermOpen(false)} user={selectedUser} />
 
       {/* Clear All trash Dialog */}
-      <Dialog.Root
-        open={dialogOpen}
-        placement={"center"}
+      <ReactModal
+        isEnabledHeader={false}
+        isOpen={dialogOpen}
+        position={"center"}
+        size='small'
       >
-        <Portal>
-          <Dialog.Backdrop />
-          <Dialog.Positioner>
-            <Dialog.Content>
-              <Dialog.Body>
-                <Flex flexDirection='column' alignItems={"center"} gap={"12px"} textAlign="center" paddingTop={"20px"}>
-                  <Box border={"1px solid #E2483D"} rounded={"full"} padding={"10px"} mb={"10px"} color="#E2483D">
-                    <FiTrash2  size={"20px"}/>
-                  </Box>
-                  <Text fontSize="2xl" fontWeight="medium" color={"#141A24"}>Delete all items forever?</Text>
-                  <Text fontSize="sm" color="#586774">This action cannot be undone.</Text>
-                </Flex>
-              </Dialog.Body>
-              <Dialog.Footer>
-                <Button variant="outline" onClick={() => setDialogOpen(false)}>Cancel</Button>
-                <Button background={"#E2483D"} onClick={() => setDialogOpen(false)}>Delete All</Button>
-              </Dialog.Footer>
-            </Dialog.Content>
-          </Dialog.Positioner>
-        </Portal>
-      </Dialog.Root>
+        <Flex flexDirection='column' alignItems={"center"} gap={"12px"} textAlign="center" paddingTop={"20px"}>
+          <Box border={"1px solid #E2483D"} rounded={"full"} padding={"10px"} mb={"10px"} color="#E2483D">
+            <FiTrash2 size={"20px"} />
+          </Box>
+          <Text fontSize="2xl" fontWeight="medium" color={"#141A24"}>Delete all items forever?</Text>
+          <Text fontSize="sm" color="#586774">This action cannot be undone.</Text>
+        </Flex>
+        <Flex justifyContent={"flex-end"} gap={"12px"} paddingTop={"20px"}>
+          <Button variant="outline" onClick={() => setDialogOpen(false)}>Cancel</Button>
+          <Button background={"#E2483D"} onClick={() => setDialogOpen(false)}>Delete All</Button>
+        </Flex>
+      </ReactModal>
     </Flex>
   );
 };

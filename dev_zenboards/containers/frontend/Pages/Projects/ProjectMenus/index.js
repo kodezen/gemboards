@@ -13,17 +13,18 @@ import { GoPlus } from 'react-icons/go';
 import FolderMap from './FolderMap';
 import { FaRegTrashAlt } from 'react-icons/fa';
 import { LuPencil } from 'react-icons/lu';
+import { useEffect } from 'react';
 
 const ProjectMenus = ({ setId, setOpenModal }) => {
     const projects = useSelector(state => state.projects);
 
     const [openFolders, setOpenFolders] = useState([]);
-    const [openProjects, setOpenProjects] = useState([]);
+    const [openProjects, setOpenProjects] = useState([projects?.data.length > 0 ? projects?.data[0]?.id : null]);
     const [openFolderModal, setOpenFolderModal] = useState(false);
     const [openBoardModal, setOpenBoardModal] = useState(false);
     const [projectId, setProjectId] = useState(null);
     const [folderId, setFolderId] = useState(null);
-
+    
     const closeFolderModal = () => {
         setOpenFolderModal(false);
         setFolderId(null);
@@ -118,6 +119,13 @@ const ProjectMenus = ({ setId, setOpenModal }) => {
             onclick: () => { },
         },
     ];
+
+    useEffect(() => {
+        if(projects.data?.length > 0 ) {
+            setOpenProjects([projects.data[0]?.id])
+        }
+    }, [projects.data])
+    
 
     return (
         <Flex direction="column" gap={3} >
