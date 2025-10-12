@@ -2,6 +2,7 @@
 
 namespace ZenBoards;
 
+use ZenBoards\Ajax\Auth;
 use ZenBoards\Ajax\Board;
 use ZenBoards\Ajax\BoardMembers;
 use ZenBoards\Ajax\Card;
@@ -37,5 +38,6 @@ class Ajax
         ( new Folder() )->dispatch_actions();
         ( new Project() )->dispatch_actions();
         ( new Setting() )->dispatch_actions();
+        ( new Auth() )->dispatch_actions();
     }
 }
