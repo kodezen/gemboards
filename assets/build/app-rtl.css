@@ -1214,13 +1214,13 @@ body {
 }
 .zenboards-select .zenboards-select__option--is-focused {
   background: var(--zenboards-secondary-color) !important;
-  color: #fff !important;
+  color: var(--zenboards-font-black) !important;
   width: 100%;
   font-size: 14px;
 }
 .zenboards-select .zenboards-select__option--is-selected {
   background: var(--zenboards-secondary-color) !important;
-  color: #fff !important;
+  color: var(--zenboards-font-black) !important;
   font-size: 14px;
 }
 .zenboards-select .zenboards-select__multi-value {
@@ -1236,14 +1236,28 @@ body {
   color: #141A24;
   font-size: 14px;
 }
+.zenboards-select--transparent {
+  font-size: 12px;
+  cursor: pointer;
+}
 .zenboards-select--transparent .zenboards-select {
-  font-size: 14px;
+  font-size: 12px;
+  cursor: pointer;
 }
 .zenboards-select--transparent .zenboards-select__control {
   border: 1px solid transparent;
 }
 .zenboards-select--transparent .zenboards-select__control:hover, .zenboards-select--transparent .zenboards-select__control:active {
   border: 1px solid transparent;
+}
+.zenboards-select--transparent .zenboards-select__control {
+  height: auto;
+}
+.zenboards-select--transparent .zenboards-select__value-container {
+  padding: 0;
+}
+.zenboards-select--transparent .zenboards-select__indicators {
+  display: none;
 }
 
 .zenboards-notification {

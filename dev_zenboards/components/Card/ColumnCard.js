@@ -182,7 +182,7 @@ const ColumnCard = ({
               {columnTile}
             </Text>
             {columnMenu}
-          </Box>
+          </Flex>
         ),
         assignees: <AvatarGroupList assignees={assignee} size="sm" />,
         date: <Text fontSize="sm" color={"#141A24"} fontWeight={"medium"}>{formatCardDate(date_time) && __('Nov 5, 2025', 'zenboards')}</Text>,
@@ -304,4 +304,3 @@ const ColumnCard = ({
 };
 
 export default ColumnCard;
-

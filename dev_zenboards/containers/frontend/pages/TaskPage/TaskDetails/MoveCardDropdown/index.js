@@ -130,10 +130,13 @@ const MoveCardDropdown = ({
                             Placeholder: PriorityPlaceholder
                         }}
                         onChange={(e) => {
-                            if (!values?.move_task?.board_id) setFieldValue('move_task.board_id', currentBoard?.board_id);
-                            setFieldValue('move_task.current_card_id', cardData?.id);
-                            setFieldValue('move_task.current_column_id', currentColumn?.id);
-                            setFieldValue('move_task.column_id', e?.value);
+                            if (!values?.move_task?.board_id)
+                                setFieldValue('move_task.board_id', currentBoard?.board_id);
+                                setFieldValue('move_task.current_card_id', cardData?.id);
+                                setFieldValue('move_task.current_column_id', currentColumn?.id);
+                                setFieldValue('move_task.column_id', e?.value);
+
+                                setTimeout(() => handleSubmit(), 0);
                         }}
                         defaultValue={{
                             value: currentColumn?.id,
@@ -157,10 +160,13 @@ const MoveCardDropdown = ({
                             Placeholder: PriorityPlaceholder
                         }}
                         onChange={(e) => {
-                            if (!values?.move_task?.board_id) setFieldValue('move_task.board_id', currentBoard?.board_id);
-                            setFieldValue('move_task.position', e?.value);
-                            setFieldValue('move_task.current_card_id', cardData?.id);
-                            setFieldValue('move_task.current_column_id', currentColumn?.id);
+                            if (!values?.move_task?.board_id)
+                                setFieldValue('move_task.board_id', currentBoard?.board_id);
+                                setFieldValue('move_task.position', e?.value);
+                                setFieldValue('move_task.current_card_id', cardData?.id);
+                                setFieldValue('move_task.current_column_id', currentColumn?.id);
+
+                                setTimeout(() => handleSubmit(), 0);
                         }}
                         onMenuOpen={() => {
                             setFieldValue('move_task.initial_column_id', currentColumn?.id);
@@ -175,15 +181,6 @@ const MoveCardDropdown = ({
                         }
                     />
                 </Flex>
-            </Flex>
-
-            <Flex gap="8px" width="100%" justifyContent="flex-end">
-                <Button size="xs" variant="subtle" onClick={() => setIsOpen(false)}>
-                    {__("Cancel", "zenboards")}
-                </Button>
-                <Button size="xs" variant="solid" bg="var(--zenboards-primary-color)" color="#fff" onClick={handleSubmit} disabled={!isChanged}>
-                    {__("Move", "zenboards")}
-                </Button>
             </Flex>
         </Flex>
     );
