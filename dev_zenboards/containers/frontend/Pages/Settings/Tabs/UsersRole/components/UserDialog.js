@@ -40,7 +40,7 @@ const roleSelectStyles = {
   }),
 };
 
-const UserDialog = ({ isOpen = false, mode = 'manage', dialogOpen = { isShow: false, data: null }, setDialogOpen = () => {}, user = null }) => {
+const UserDialog = ({ isOpen = false, mode = 'manage', dialogOpen = { isShow: false, data: null }, setDialogOpen = () => { }, user = null }) => {
   const title = 'Manage permission';
 
   return (
@@ -59,16 +59,16 @@ const UserDialog = ({ isOpen = false, mode = 'manage', dialogOpen = { isShow: fa
         <Dialog.Positioner>
           <Dialog.Content>
             <Dialog.Header>
-              <Dialog.Title fontSize="16px" fontWeight="800">{title}</Dialog.Title>
+              <Dialog.Title fontSize="18px" fontWeight="600">{title}</Dialog.Title>
             </Dialog.Header>
 
             <Separator />
 
-            <Dialog.Body>
+            <Dialog.Body p={6}>
               <Fieldset.Root size="lg">
-                <Fieldset.Content>
+                <Fieldset.Content gap={0}>
                   {/* Person row + admin button */}
-                  <Flex align="center" justify="space-between" mb="16px">
+                  <Flex align="center" justify="space-between" mb="24px">
                     <Flex gap="10px" align="center">
                       <Avatar.Root size="sm">
                         <Avatar.Fallback />
@@ -88,6 +88,10 @@ const UserDialog = ({ isOpen = false, mode = 'manage', dialogOpen = { isShow: fa
                       bg="#EEF2F5"
                       _hover={{ bg: '#E7EDF2' }}
                       cursor="default"
+                      size="sm"
+                      fontSize="14px"
+                      fontWeight="500"
+                      padding="8px 14px"
                     >
                       Promote to ZenBoard admin
                     </Button>
@@ -96,18 +100,19 @@ const UserDialog = ({ isOpen = false, mode = 'manage', dialogOpen = { isShow: fa
                   {/* Permission Table */}
                   <Box border="1px solid #E0E4E8" borderRadius="6px">
                     <Table.Root>
-                      <Table.Header background="#F6F7F8">
-                        <Table.Row>
-                          <Table.ColumnHeader width={"40%"} fontSize={"md"} fontWeight={"medium"} color={"#141A24"}>Board</Table.ColumnHeader>
-                          <Table.ColumnHeader width={"40%"} fontSize={"md"} fontWeight={"medium"} color={"#141A24"}>Type</Table.ColumnHeader>
-                          <Table.ColumnHeader width={"20%"} fontSize={"md"} fontWeight={"medium"} color={"#141A24"}>Role</Table.ColumnHeader>
+                      <Table.Header>
+                        <Table.Row bg="var(--zenboards-secondary-color)">
+                          <Table.ColumnHeader width="40%" fontSize="16px" fontWeight="500" lineHeight="24px" color="var(--zenboards-font-black)">Board</Table.ColumnHeader>
+                          <Table.ColumnHeader width="40%" fontSize="16px" fontWeight="500" lineHeight="24px" color="var(--zenboards-font-black)">Type</Table.ColumnHeader>
+                          <Table.ColumnHeader width="20%" fontSize="16px" fontWeight="500" lineHeight="24px" color="var(--zenboards-font-black)">Role</Table.ColumnHeader>
                         </Table.Row>
                       </Table.Header>
+
                       <Table.Body>
                         {STATIC_BOARDS.map((row, i) => (
                           <Table.Row key={i}>
-                            <Table.Cell fontSize={"md"} fontWeight={"medium"} color={"#141A24"}> {row.board} </Table.Cell>
-                            <Table.Cell fontSize={"md"} fontWeight={"medium"} color={"#141A24"}> {row.type} </Table.Cell>
+                            <Table.Cell fontSize="16px" fontWeight="500" lineHeight="24px" color="var(--zenboards-font-black)"> {row.board} </Table.Cell>
+                            <Table.Cell fontSize="16px" fontWeight="500" lineHeight="24px" color="var(--zenboards-font-black)"> {row.type} </Table.Cell>
                             <Table.Cell>
                               <Flex width="115px">
                                 <Select
@@ -116,7 +121,7 @@ const UserDialog = ({ isOpen = false, mode = 'manage', dialogOpen = { isShow: fa
                                   styles={roleSelectStyles}
                                   isSearchable={false}
                                   // UI-only; no state persisted
-                                  onChange={() => {}}
+                                  onChange={() => { }}
                                 />
                               </Flex>
                             </Table.Cell>
@@ -129,9 +134,9 @@ const UserDialog = ({ isOpen = false, mode = 'manage', dialogOpen = { isShow: fa
               </Fieldset.Root>
             </Dialog.Body>
 
-            <Dialog.Footer>
-              <Button variant="outline" onClick={() => setDialogOpen(false)}>Cancel</Button>
-              <Button background="#2A3BEE">Save changes</Button>
+            <Dialog.Footer borderTop="1px solid var(--zenboards-border-color)" padding="16px 24px">
+              <Button size="sm" variant="outline" onClick={() => setDialogOpen(false)}>Cancel</Button>
+              <Button size="sm" background="#2A3BEE">Save changes</Button>
             </Dialog.Footer>
 
             <Dialog.CloseTrigger asChild>
