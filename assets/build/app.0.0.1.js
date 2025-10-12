@@ -13501,7 +13501,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
 const Overview = () => {
-  const dashboard = (0,react_redux__WEBPACK_IMPORTED_MODULE_8__.useSelector)(state => state?.data);
+  const dashboard = (0,react_redux__WEBPACK_IMPORTED_MODULE_8__.useSelector)(state => state.dashboard.data);
   const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_8__.useDispatch)();
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     dispatch((0,_ZRedux_slices_dashboardSlice_dashboardSlice__WEBPACK_IMPORTED_MODULE_6__.getDashboardOverview)());

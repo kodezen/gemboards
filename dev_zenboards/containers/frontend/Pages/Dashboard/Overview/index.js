@@ -10,7 +10,8 @@ import { useDispatch, useSelector } from 'react-redux';
 import { getDashboardOverview } from '@ZRedux/slices/dashboardSlice/dashboardSlice';
 
 const Overview = () => {
-  const dashboard = useSelector((state)=> state?.data);
+  const dashboard = useSelector((state) => state.dashboard.data);
+
   const dispatch = useDispatch();
   useEffect(() => {
     dispatch(getDashboardOverview());
