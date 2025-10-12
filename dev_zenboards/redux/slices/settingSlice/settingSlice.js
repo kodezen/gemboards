@@ -1,5 +1,5 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import { API, handleSliceError, makeRequest, namespace, rest_url } from "@ZUtils/helper";
+import { makeRequest } from "@ZUtils/helper";
 import { __ } from "@wordpress/i18n";
 import { showNotification } from "@ZRedux/slices/notificationSlice/notificationSlice";
 
@@ -9,6 +9,22 @@ export const getSettings = createAsyncThunk('zen/getSettings', (thunkAPI) => {
       .then((res) => {
         return res;
       })
+  } catch (error) {
+    thunkAPI.dispatch(
+      showNotification({
+        message: error,
+        isShow: true,
+        type: 'error',
+      })
+    );
+    return thunkAPI.rejectWithValue(error.message);
+  }
+})
+
+export const updateSettings = createAsyncThunk('zen/updateSettings', async (formData,thunkAPI) => {
+  try {
+    await makeRequest('get_settings', {...formData})
+    return formData;
   } catch (error) {
     thunkAPI.dispatch(
       showNotification({
@@ -72,8 +88,14 @@ const settingSlice = createSlice({
             .addCase(getSettings.fulfilled, (state, action) => {
                 state.data = action.payload;
             })
+            .addCase(updateSettings.fulfilled, (state, action) => {
+                state.data = action.payload;
+            })
             .addCase(getProfileSettings.fulfilled, (state, action) => {
                 state.profileSettings = action.payload;
+            })
+            .addCase(updateProfileSettings.fulfilled, (state, action) => {
+                 state.profileSettings = action.payload;
             })
     }
 });

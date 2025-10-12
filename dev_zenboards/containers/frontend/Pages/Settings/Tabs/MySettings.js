@@ -4,12 +4,11 @@ import { __ } from '@wordpress/i18n';
 import { useDispatch, useSelector } from 'react-redux';
 import { Formik, Form } from 'formik';
 import ZenTopBar from '@ZComponents/ZenTopBar';
-import Select from 'react-select';
-import { dateFormat, timeformat, timezone } from './helper';
 import ZBLabel from '@ZComponents/Chakra/Label/ZBLabel';
 import SettingsUploadImage from '@ZComponents/SettingUploadImage';
 import { getProfileSettings, updateProfileSettings } from '@ZRedux/slices/settingSlice/settingSlice';
 import { primaryBtn, settingsContent } from '../../../../../../assets/scss/chakra';
+import { showNotification } from '@ZRedux/slices/notificationSlice/notificationSlice';
 
 const MySettings = () => {
 	const dispatch = useDispatch();
@@ -26,16 +25,31 @@ const MySettings = () => {
 				first_name: profileSettings?.first_name || '',
 				last_name: profileSettings?.last_name || '',
 				email: profileSettings?.email || '',
-				avatar: profileSettings?.avatar || { attachment_id: null, url: '' },
+				avatar_attachment_id: profileSettings?.avatar?.attachment_id || null,
 				// lessons_topbar_logo: profileSettings?.lessons_topbar_logo || 0, // commented for future
 			}}
 			onSubmit={(values) => {
-				dispatch(updateProfileSettings({
-					first_name: values.first_name,
-					last_name: values.last_name,
-					email: values.email,
-					avatar_attachment_id: values.avatar?.attachment_id || null,
-				}));
+				if (values.first_name === "") {
+					dispatch(showNotification({
+						message: __("Enter your first name first, 'zenboards'"),
+						isShow: true,
+						type: 'error'
+					}));
+				}  else if (values.email === "") {
+					dispatch(showNotification({
+						message: __("Enter your email address"),
+						isShow: true,
+						type: 'error'
+					}));
+					return;
+				} else {
+					dispatch(updateProfileSettings({
+						first_name: values.first_name || profileSettings?.first_name,
+						last_name: values.last_name || profileSettings?.last_name,
+						email: values.email || profileSettings?.email,
+						avatar_attachment_id: values.avatar_attachment_id || profileSettings?.avatar?.avatar_attachment_id,
+					}));
+				}
 			}}
 		>
 			{({ values, dirty, handleSubmit, setFieldValue }) => (
@@ -58,13 +72,15 @@ const MySettings = () => {
 							subtitle={__('Configure the basic settings for your profile.', 'zenboards')}
 							subtitleSize="sm"
 							subtitleWeight="normal"
-							marginBottom="24px"
+							marginBottom="16px"
 							padding="0"
 							borderBottomWidth="0"
 						/>
 
 						<Box
 							width="100%"
+							paddingY="24px"
+							gap="24px"
 							display="flex"
 							flexDirection="column"
 							alignItems="center"
@@ -73,9 +89,9 @@ const MySettings = () => {
 						>
 							{/* Avatar Upload */}
 							<SettingsUploadImage
-								name="avatar"
-								value={values.avatar?.url || ''}
-								saveValueHandler={(img) => setFieldValue('avatar', img)}
+								name="avatar_attachment_id"
+								avatar_url={profileSettings?.avatar?.url}
+								saveValueHandler={(img) => setFieldValue('avatar_attachment_id', img)}
 							/>
 
 							{/* Example for future topbar logo */}
@@ -87,7 +103,7 @@ const MySettings = () => {
 
 							<Flex direction="column" width="100%" gap="20px">
 								<Flex gap="16px">
-									<Flex direction="column" gap='6px' flexGrow="1">
+									<Box flexGrow="1">
 										<ZBLabel type="basic" label={__('First Name', 'zenboards')} />
 										<Input
 											name="first_name"
@@ -95,8 +111,8 @@ const MySettings = () => {
 											value={values.first_name}
 											onChange={(e) => setFieldValue('first_name', e.target.value)}
 										/>
-									</Flex>
-									<Flex direction="column" gap='6px' flexGrow={'1'}>
+									</Box>
+									<Box flexGrow="1">
 										<ZBLabel type="basic" label={__('Last Name', 'zenboards')} />
 										<Input
 											name="last_name"
@@ -104,10 +120,10 @@ const MySettings = () => {
 											value={values.last_name}
 											onChange={(e) => setFieldValue('last_name', e.target.value)}
 										/>
-									</Flex>
+									</Box>
 								</Flex>
 
-								<Flex direction="column" gap='6px' flexGrow={'1'}>
+								<Box>
 									<ZBLabel type="basic" label={__('Email', 'zenboards')} />
 									<Input
 										name="email"
@@ -116,71 +132,53 @@ const MySettings = () => {
 										value={values.email}
 										onChange={(e) => setFieldValue('email', e.target.value)}
 									/>
-								</Flex>
+								</Box>
 							</Flex>
 
-							<ZenTopBar
-								title={__('Time preferences', 'zenboards')}
-								titleSize="md"
-								subtitle={__(
-									'Configure the basic settings for your community.',
-									'zenboards'
-								)}
-								subtitleSize="sm"
-								subtitleWeight="normal"
-								marginBottom="24px"
-								padding="0"
-								borderBottomWidth="0"
+							{/* TODO: Time preferences - keep commented for future */}
+							{/*
+						<ZenTopBar
+							title={__('Time preferences', 'zenboards')}
+							titleSize="md"
+							subtitle={__('Configure the basic settings for your community.', 'zenboards')}
+							subtitleSize="sm"
+							subtitleWeight="normal"
+							marginBottom="16px"
+							padding="0"
+							borderBottomWidth="0"
+						/>
+
+						<Flex
+							width="100%"
+							gap="10px"
+							justifyContent="space-between"
+							direction={{ base: 'column', md: 'row', ld: 'row' }}
+						>
+							<Box flex="1">
+							<ZBLabel type="basic" label={__('Preferred timezone', 'zenboards')} />
+							<Select
+								options={timezone}
+								placeholder={__('Select...', 'zenboards')}
 							/>
+							</Box>
 
-							<Flex
-								width={'100%'}
-								gap={'20px'}
-								justifyContent={'space-between'}
-								direction={{ base: 'column', md: 'row', ld: 'row' }}
-							>
-								<Flex direction="column" gap={2} width="100%">
-									<ZBLabel
-										type="basic"
-										label={__('Preferred timezone', 'zenboards')}
-									/>
+							<Box flex="1">
+							<ZBLabel type="basic" label={__('Time format', 'zenboards')} />
+							<Select
+								options={timeformat}
+								placeholder={__('Select...', 'zenboards')}
+							/>
+							</Box>
 
-									<Select
-										options={timezone}
-										placeholder={__('Select...', 'zenboards')}
-										className="zenboards-select"
-										classNamePrefix="zenboards-select"
-									/>
-								</Flex>
-
-								<Flex direction="column" gap={2} width="100%">
-									<ZBLabel
-										type="basic"
-										label={__('Time format', 'zenboards')}
-									/>
-
-									<Select
-										options={timeformat}
-										placeholder={__('Select...', 'zenboards')}
-										className="zenboards-select"
-										classNamePrefix="zenboards-select"
-									/>
-								</Flex>
-
-								<Flex direction="column" gap={2} width="100%">
-									<ZBLabel
-										type="basic"
-										label={__('Date format', 'zenboards')}
-									/>
-
-									<Select
-										options={dateFormat}
-										placeholder={__('Select...', 'zenboards')}
-										className="zenboards-select"
-										classNamePrefix="zenboards-select"
-									/>
-								</Flex>
-							</Flex>
+							<Box flex="1">
+							<ZBLabel type="basic" label={__('Date format', 'zenboards')} />
+							<Select
+								options={dateFormat}
+								placeholder={__('Select...', 'zenboards')}
+							/>
+							</Box>
+						</Flex>
+              			*/}
 						</Box>
 					</Form>
 				</Flex>

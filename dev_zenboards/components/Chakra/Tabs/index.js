@@ -9,6 +9,7 @@ const ZBTabs = ({
     externalItem,
     localStorageKey = "",
 }) => {
+    // if you want to use localStorage then add need to add different referrence name for different tabs
     const getInitialTab = () => {
         if (localStorageKey) {
             const saved = localStorage.getItem(localStorageKey);

@@ -9,8 +9,8 @@ import { archiveCard, deleteCard } from '@ZRedux/slices/BoardSlice/cards/cards';
 import SelectAndAddMembers from '@ZComponents/SelectAndAddMembers';
 import { addMemberToCard, removeMemberFromCard } from '@ZRedux/slices/BoardSlice/cardMember/cardMember';
 import AvatarGroupList from '@ZComponents/AvatarGroup';
-import { areAllKeysFilled } from '@ZContainers/frontend/pages/TaskPage/helper';
-import CustomDateDropdown from '@ZContainers/frontend/pages/TaskPage/TaskDetails/CustomDateSelector';
+import { areAllKeysFilled } from '@ZContainers/frontend/Pages/TaskPage/helper';
+import CustomDateDropdown from '@ZContainers/frontend/Pages/TaskPage/TaskDetails/CustomDateSelector';
 import ZBTable from '@ZComponents/Chakra/ZBTable';
 
 //icons
@@ -25,7 +25,7 @@ import { useNavigate } from 'react-router-dom';
 const cardData = [{}]
 
 const ColumnCard = ({
-  title = __('New Card', 'zenboards'),
+  title,
   date_time = __('01/01/2021', 'zenboards'),
   assignee = [],
   columnId,

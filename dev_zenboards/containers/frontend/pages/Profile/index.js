@@ -15,10 +15,15 @@ import Preferences from './PreferencesMenu';
 import Activities from './ActivitiesMenu';
 import ZbAvatar from '@ZComponents/Avatar';
 import { is_admin } from '@ZUtils/helper';
+import { useDispatch, useSelector } from 'react-redux';
+import { useEffect } from 'react';
+import { getProfileSettings } from '@ZRedux/slices/settingSlice/settingSlice';
 
 
 const Profile = () => {
+    const profileSettings = useSelector((state) => state.settings.profileSettings);
     const [selectedMenu, setSelectedMenu] = useState('tasks');
+    const dispatch = useDispatch();
 
     const renderMenuSidebars = (menu) => {
         switch (menu) {
@@ -32,7 +37,10 @@ const Profile = () => {
                 return <Tasks />;
         }
     };
-
+ 
+    useEffect(() => {
+        dispatch(getProfileSettings());
+    }, []);
 
     return (
         <Box minHeight="100vh" mx="auto" maxWidth="1072px">
@@ -53,7 +61,7 @@ const Profile = () => {
                             <HStack spacing={4}>
                                 <ZbAvatar
                                     name="Saiful Islam"
-                                    src="https://i.ibb.co/Y7XN13WQ/Screenshot-2022-08-23-at-11-25-52-PM.png"
+                                    src={profileSettings?.avatar?.url}
                                 />
                                 <Box>
                                     <HStack
@@ -64,7 +72,7 @@ const Profile = () => {
                                             fontSize="md"
                                             color="gray.800"
                                         >
-                                            {__("Jhon Wick", 'zenboards')}
+                                            {__(profileSettings?.first_name + " " + profileSettings?.last_name, 'zenboards')}
                                         </Text>
                                         {is_admin && (
                                             <Badge
@@ -81,7 +89,7 @@ const Profile = () => {
                                         fontSize="sm"
                                         color="gray.600"
                                     >
-                                        {__("jhon.wick@example.com", 'zenboards')}
+                                        {__(profileSettings?.email, 'zenboards')}
                                     </Text>
                                 </Box>
 

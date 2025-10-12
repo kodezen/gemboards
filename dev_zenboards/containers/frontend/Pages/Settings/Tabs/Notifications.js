@@ -9,31 +9,27 @@ import {
 } from '../../../../../../assets/scss/chakra';
 import CustomSwitch from '@ZComponents/CustomSwitch';
 import ZBLabel from '@ZComponents/Chakra/Label/ZBLabel';
+import Checkbox from '@ZComponents/Formik/Checkbox';
 
 const Notifications = () => {
-	const { handleSubmit, dirty } = useFormikContext();
-
+	const { values, handleSubmit, dirty } = useFormikContext();
 	const notificationInfo = [
 		{
 			id: 1,
-			label: __( 'Created task', 'zenboards' ),
+			label: __( 'Assigned to task', 'zenboards' ),
 			desc: __( 'Allow creating new posts.', 'zenboards' ),
 			zenBoard: (
-				<CustomSwitch
-					name="admin.add_group_member"
-					// value={formik.values.admin?.add_group_member}
-					// onChange={(val) => formik.setFieldValue('admin.add_group_member', val)}
-					disabled={ false }
+				<Checkbox
+					name="notifications.assign_tasks.zenboards"
+					defaultValue={values?.notifications?.assign_tasks?.zenboards}
+					suffix='justify-center'
 				/>
 			),
 			email: (
-				<CustomSwitch
-					disabled={ false }
-					name="admin.add_group_member"
-					// value={ rolesData?.admin?.add_group_member }
-					onChange={ () =>
-						handleSubmit( 'admin', 'add_group_member' )
-					}
+				<Checkbox
+					name="notifications.assign_tasks.email"
+					defaultValue={values?.notifications?.assign_tasks?.email}
+					suffix='justify-center'
 				/>
 			),
 		},
@@ -42,44 +38,17 @@ const Notifications = () => {
 			label: __( 'Commenting', 'zenboards' ),
 			desc: __( 'Allow creating new posts.', 'zenboards' ),
 			zenBoard: (
-				<CustomSwitch
-					// name="admin.add_group_member"
-					// value={formik.values.admin?.add_group_member}
-					// onChange={(val) => formik.setFieldValue('admin.add_group_member', val)}
-					disabled={ false }
+				<Checkbox
+					name="notifications.new_comment.zenboards"
+					defaultValue={values?.notifications?.new_comment?.zenboards}
+					suffix='justify-center'
 				/>
 			),
 			email: (
-				<CustomSwitch
-					disabled={ false }
-					name="admin.add_group_member"
-					// value={ rolesData?.admin?.add_group_member }
-					onChange={ () =>
-						handleSubmit( 'admin', 'add_group_member' )
-					}
-				/>
-			),
-		},
-		{
-			id: 3,
-			label: __( 'Assigning', 'zenboards' ),
-			desc: __( 'Permit replying to existing posts.', 'zenboards' ),
-			zenBoard: (
-				<CustomSwitch
-					// name="admin.add_group_member"
-					// value={formik.values.admin?.add_group_member}
-					// onChange={(val) => formik.setFieldValue('admin.add_group_member', val)}
-					disabled={ false }
-				/>
-			),
-			email: (
-				<CustomSwitch
-					disabled={ false }
-					name="admin.add_group_member"
-					// value={ rolesData?.admin?.add_group_member }
-					onChange={ () =>
-						handleSubmit( 'admin', 'add_group_member' )
-					}
+				<Checkbox
+					name="notifications.new_comment.email"
+					defaultValue={values?.notifications?.new_comment?.email}
+					suffix='justify-center'
 				/>
 			),
 		},
@@ -88,67 +57,17 @@ const Notifications = () => {
 			label: __( 'Status changed', 'zenboards' ),
 			desc: __( 'Enable post deletion.', 'zenboards' ),
 			zenBoard: (
-				<CustomSwitch
-					name="admin.add_group_member"
-					// value={formik.values.admin?.add_group_member}
-					// onChange={(val) => formik.setFieldValue('admin.add_group_member', val)}
-					disabled={ false }
+				<Checkbox
+					name="notifications.status_changes.zenboards"
+					defaultValue={values?.notifications?.status_changes?.zenboards}
+					suffix='justify-center'
 				/>
 			),
 			email: (
-				<CustomSwitch
-					disabled={ false }
-					name="admin.add_group_member"
-					// value={ rolesData?.admin?.add_group_member }
-					onChange={ () =>
-						handleSubmit( 'admin', 'add_group_member' )
-					}
-				/>
-			),
-		},
-		{
-			id: 5,
-			label: __( 'Assigned to task', 'zenboards' ),
-			desc: __( 'Allow group creation', 'zenboards' ),
-			zenBoard: (
-				<CustomSwitch
-					name="admin.add_group_member"
-					// value={formik.values.admin?.add_group_member}
-					// onChange={(val) => formik.setFieldValue('admin.add_group_member', val)}
-					disabled={ false }
-				/>
-			),
-			email: (
-				<CustomSwitch
-					disabled={ false }
-					name="admin.add_group_member"
-					// value={ rolesData?.admin?.add_group_member }
-					onChange={ () =>
-						handleSubmit( 'admin', 'add_group_member' )
-					}
-				/>
-			),
-		},
-		{
-			id: 6,
-			label: __( 'Dates', 'zenboards' ),
-			desc: __( 'Enable viewing community members.', 'zenboards' ),
-			zenBoard: (
-				<CustomSwitch
-					name="admin.add_group_member"
-					// value={formik.values.admin?.add_group_member}
-					// onChange={(val) => formik.setFieldValue('admin.add_group_member', val)}
-					disabled={ false }
-				/>
-			),
-			email: (
-				<CustomSwitch
-					disabled={ false }
-					name="admin.add_group_member"
-					// value={ rolesData?.admin?.add_group_member }
-					onChange={ () =>
-						handleSubmit( 'admin', 'add_group_member' )
-					}
+				<Checkbox
+					name="notifications.status_changes.email"
+					defaultValue={values?.notifications?.status_changes?.email}
+					suffix='justify-center'
 				/>
 			),
 		},
@@ -157,44 +76,17 @@ const Notifications = () => {
 			label: __( 'Remove from task', 'zenboards' ),
 			desc: __( 'Allow banning of members.', 'zenboards' ),
 			zenBoard: (
-				<CustomSwitch
-					// name="admin.add_group_member"
-					// value={formik.values.admin?.add_group_member}
-					// onChange={(val) => formik.setFieldValue('admin.add_group_member', val)}
-					disabled={ false }
+				<Checkbox
+					name="notifications.unassign_tasks.zenboards"
+					defaultValue={values?.notifications?.unassign_tasks?.zenboards}
+					suffix='justify-center'
 				/>
 			),
 			email: (
-				<CustomSwitch
-					disabled={ false }
-					name="admin.add_group_member"
-					// value={ rolesData?.admin?.add_group_member }
-					onChange={ () =>
-						handleSubmit( 'admin', 'add_group_member' )
-					}
-				/>
-			),
-		},
-		{
-			id: 7,
-			label: __( 'Task achieve', 'zenboards' ),
-			desc: __( 'Allow banning of members.', 'zenboards' ),
-			zenBoard: (
-				<CustomSwitch
-					// name="admin.add_group_member"
-					// value={formik.values.admin?.add_group_member}
-					// onChange={(val) => formik.setFieldValue('admin.add_group_member', val)}
-					disabled={ false }
-				/>
-			),
-			email: (
-				<CustomSwitch
-					disabled={ false }
-					// name="admin.add_group_member"
-					// value={ rolesData?.admin?.add_group_member }
-					onChange={ () =>
-						handleSubmit( 'admin', 'add_group_member' )
-					}
+				<Checkbox
+					name="notifications.unassign_tasks.email"
+					defaultValue={values?.notifications?.unassign_tasks?.email}
+					suffix='justify-center'
 				/>
 			),
 		},
