@@ -23,6 +23,7 @@ import ListTab from './components/BoardTabs/listTab.js';
 import GridTab from './components/BoardTabs/gridTab.js';
 
 import './styles.scss';
+import { useQuery } from '@ZUtils/helper.js';
 
 const TaskPage = () => {
   const boards = useSelector((state) => state.boards);
@@ -52,15 +53,19 @@ const TaskPage = () => {
     });
   }, [urlBoardId]);
 
-  const sensors = useSensors(
-    useSensor(PointerSensor, {
-      activationConstraint: {
-        distance: 5,
-      },
-    })
+  const location = useQuery();
+  const task_id = Number(location.get('task_id')) ?? null;
+  // Normal sensors
+  const pointerSensors = useSensors(
+    useSensor(PointerSensor, { activationConstraint: { distance: 5 } })
   );
+  // Empty sensors disable all dragging
+  const disabledSensors = useSensors();
+  const sensors = task_id ? disabledSensors : pointerSensors;
 
   const handleDragStart = (event) => {
+
+    if (task_id) return; // disable drag if task_id is present in URL
     const { active } = event;
     const { id } = active;
 
@@ -207,7 +212,10 @@ const TaskPage = () => {
             const props = {
               handleDragStart,
               sensors,
-              handleDragEnd: (event) => handleDragEnd(event, setActiveCard, columns, dispatch, setColumns, urlBoardId),
+              handleDragEnd: (event) => {
+                if (task_id) return; // disable drag if task_id is present in URL
+                handleDragEnd(event, setActiveCard, columns, dispatch, setColumns, urlBoardId)
+              },
               setActiveColumn,
               setActiveCard,
               columns,

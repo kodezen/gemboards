@@ -42,7 +42,7 @@ const SortableColumn = ({
   const editableBg = useMemo(() => adjustColor(baseBg, -12), [baseBg]);
   const editableColor = useMemo(() => adjustColor(baseBg, -50), [baseBg]);
   const getColumnToggleKey = (id) => `zenboard-column-toggle-${id}`;
-  const tabView = localStorage.getItem("zenboard-board-type-view");
+  const tabView = localStorage.getItem("zenboard-board-type-view") || "Grid";
   const isListTab = tabView === "List";
   const [toggleOn, setToggleOn] = useState(() => {
     const toggleState = localStorage.getItem(getColumnToggleKey(column.id));
@@ -164,6 +164,7 @@ const SortableColumn = ({
         borderColor="gray.200"
         borderRadius="md"
         p="12px"
+        gap={isListTab ? "0px" : "8px"}
         direction="column"
         width={`${tabView === "Grid" ? "256px" : "100%"}`}
         bg={isListTab ? "" : baseBg}
