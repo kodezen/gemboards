@@ -132,11 +132,11 @@ const MoveCardDropdown = ({
                         onChange={(e) => {
                             if (!values?.move_task?.board_id)
                                 setFieldValue('move_task.board_id', currentBoard?.board_id);
-                            setFieldValue('move_task.current_card_id', cardData?.id);
-                            setFieldValue('move_task.current_column_id', currentColumn?.id);
-                            setFieldValue('move_task.column_id', e?.value);
+                                setFieldValue('move_task.current_card_id', cardData?.id);
+                                setFieldValue('move_task.current_column_id', currentColumn?.id);
+                                setFieldValue('move_task.column_id', e?.value);
 
-                            setTimeout(() => handleSubmit(), 0);
+                                setTimeout(() => handleSubmit(), 0);
                         }}
                         defaultValue={{
                             value: currentColumn?.id,
@@ -162,11 +162,11 @@ const MoveCardDropdown = ({
                         onChange={(e) => {
                             if (!values?.move_task?.board_id)
                                 setFieldValue('move_task.board_id', currentBoard?.board_id);
-                            setFieldValue('move_task.position', e?.value);
-                            setFieldValue('move_task.current_card_id', cardData?.id);
-                            setFieldValue('move_task.current_column_id', currentColumn?.id);
+                                setFieldValue('move_task.position', e?.value);
+                                setFieldValue('move_task.current_card_id', cardData?.id);
+                                setFieldValue('move_task.current_column_id', currentColumn?.id);
 
-                            setTimeout(() => handleSubmit(), 0);
+                                setTimeout(() => handleSubmit(), 0);
                         }}
                         onMenuOpen={() => {
                             setFieldValue('move_task.initial_column_id', currentColumn?.id);

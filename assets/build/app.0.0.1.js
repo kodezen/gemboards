@@ -14341,15 +14341,16 @@ const TaskModal = ({
               children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Status", "zenboards")
             })]
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_30__.Button, {
-            bg: "var(--zenboards-border-color)",
+            bg: "#E0E4E8",
             color: "var(--zenboards-text-color)",
             padding: "4px 8px",
             height: "auto",
             display: "flex",
             gap: 1,
             alignItems: "center",
+            fontSize: "12px",
             onClick: () => setIsOpenMoveCard(true),
-            children: [(0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Move card", "zenboards"), " ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_31__.Icon, {
+            children: [currentBoard?.columns?.find(column => column?.id === cardData?.column_id)?.title ? (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)((0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_6__.capitalizeFirstLetter)(currentBoard?.columns?.find(column => column?.id === cardData?.column_id)?.title), "zenboards") : (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Move card", "zenboards"), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_31__.Icon, {
               as: react_icons_io__WEBPACK_IMPORTED_MODULE_32__.IoIosArrowDown,
               size: "sm"
             })]

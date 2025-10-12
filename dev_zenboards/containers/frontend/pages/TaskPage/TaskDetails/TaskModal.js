@@ -130,6 +130,7 @@ const TaskModal = ({
         navigate(`/boards/${cardData?.board_id}`);
         setIsOpen(false);
     }
+
     return (
         <>
             <ZBDrawer
@@ -153,8 +154,13 @@ const TaskModal = ({
                             </Text>
                         </Flex>
 
-                        <Button bg="var(--zenboards-border-color)" color="var(--zenboards-text-color)" padding="4px 8px" height="auto" display="flex" gap={1} alignItems="center" onClick={() => setIsOpenMoveCard(true)}>
-                            {__("Move card", "zenboards")} <Icon as={IoIosArrowDown} size="sm" />
+                        <Button bg="#E0E4E8" color="var(--zenboards-text-color)" padding="4px 8px" height="auto" display="flex" gap={1} alignItems="center" fontSize="12px" onClick={() => setIsOpenMoveCard(true)}>
+                            {currentBoard?.columns?.find(column => column?.id === cardData?.column_id)?.title ? (
+                                __(capitalizeFirstLetter(currentBoard?.columns?.find(column => column?.id === cardData?.column_id)?.title), "zenboards")
+                            ) : (
+                                __("Move card", "zenboards")
+                            )}
+                            <Icon as={IoIosArrowDown} size="sm" />
                         </Button>
                     </Flex>
 
