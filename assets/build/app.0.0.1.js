@@ -7713,10 +7713,10 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/flex/flex.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/button/button.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/table/table.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/typography/text.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/flex/flex.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/button/button.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/table/table.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/typography/text.js");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var _assets_scss_chakra__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../../../../assets/scss/chakra */ "./assets/scss/chakra.js");
@@ -7725,9 +7725,10 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__);
 /* harmony import */ var _ZComponents_CustomSwitch__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @ZComponents/CustomSwitch */ "./dev_zenboards/components/CustomSwitch/index.js");
-/* harmony import */ var formik__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! formik */ "./node_modules/formik/dist/formik.esm.js");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__);
+/* harmony import */ var formik__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! formik */ "./node_modules/formik/dist/formik.esm.js");
+/* harmony import */ var _ZComponents_Formik_Checkbox__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @ZComponents/Formik/Checkbox */ "./dev_zenboards/components/Formik/Checkbox/index.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__);
 
 
 
@@ -7737,338 +7738,292 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-const generalPermissions = [{
-  id: 1,
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)('Invite members', 'zenboards'),
-  desc: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)('Allow creating new posts.', 'zenboards'),
-  guest: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_CustomSwitch__WEBPACK_IMPORTED_MODULE_5__["default"]
-  // name="admin.add_group_member"
-  // value={formik.values.admin?.add_group_member}
-  // onChange={(val) => formik.setFieldValue('admin.add_group_member', val)}
-  , {
-    disabled: false
-  }),
-  member: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_CustomSwitch__WEBPACK_IMPORTED_MODULE_5__["default"], {
-    disabled: false
-    // name="admin.add_group_member"
-    // value={ rolesData?.admin?.add_group_member }
-    ,
-    onChange: () => handleSubmit('admin', 'add_group_member')
-  }),
-  manager: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_CustomSwitch__WEBPACK_IMPORTED_MODULE_5__["default"], {
-    disabled: false,
-    name: "admin.add_group_member"
-    // value={ rolesData?.admin?.add_group_member }
-    ,
-    onChange: () => handleSubmit('admin', 'add_group_member')
-  }),
-  admin: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_CustomSwitch__WEBPACK_IMPORTED_MODULE_5__["default"], {
-    disabled: false,
-    name: "admin.add_group_member"
-    // value={ rolesData?.admin?.add_group_member }
-    ,
-    onChange: () => handleSubmit('admin', 'add_group_member')
-  })
-}, {
-  id: 2,
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)('Manage users', 'zenboards'),
-  desc: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)('Allow creating new posts..', 'zenboards'),
-  guest: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_CustomSwitch__WEBPACK_IMPORTED_MODULE_5__["default"]
-  // name="admin.add_group_member"
-  // value={formik.values.admin?.add_group_member}
-  // onChange={(val) => formik.setFieldValue('admin.add_group_member', val)}
-  // disabled={ false }
-  , {}),
-  member: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_CustomSwitch__WEBPACK_IMPORTED_MODULE_5__["default"], {
-    disabled: false
-    // name="admin.add_group_member"
-    // value={ rolesData?.admin?.add_group_member }
-    ,
-    onChange: () => handleSubmit('admin', 'add_group_member')
-  }),
-  manager: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_CustomSwitch__WEBPACK_IMPORTED_MODULE_5__["default"], {
-    disabled: false,
-    name: "admin.add_group_member"
-    // value={ rolesData?.admin?.add_group_member }
-    ,
-    onChange: () => handleSubmit('admin', 'add_group_member')
-  }),
-  admin: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_CustomSwitch__WEBPACK_IMPORTED_MODULE_5__["default"], {
-    disabled: false,
-    name: "admin.add_group_member"
-    // value={ rolesData?.admin?.add_group_member }
-    ,
-    onChange: () => handleSubmit('admin', 'add_group_member')
-  })
-}, {
-  id: 3,
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)('Edit statuses', 'zenboards'),
-  desc: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)('Permit replying to existing posts', 'zenboards'),
-  guest: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_CustomSwitch__WEBPACK_IMPORTED_MODULE_5__["default"]
-  // name="admin.add_group_member"
-  // value={formik.values.admin?.add_group_member}
-  // onChange={(val) => formik.setFieldValue('admin.add_group_member', val)}
-  // disabled={ false }
-  , {}),
-  member: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_CustomSwitch__WEBPACK_IMPORTED_MODULE_5__["default"], {
-    disabled: false
-    // name="admin.add_group_member"
-    // value={ rolesData?.admin?.add_group_member }
-    ,
-    onChange: () => handleSubmit('admin', 'add_group_member')
-  }),
-  manager: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_CustomSwitch__WEBPACK_IMPORTED_MODULE_5__["default"], {
-    disabled: false,
-    name: "admin.add_group_member"
-    // value={ rolesData?.admin?.add_group_member }
-    ,
-    onChange: () => handleSubmit('admin', 'add_group_member')
-  }),
-  admin: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_CustomSwitch__WEBPACK_IMPORTED_MODULE_5__["default"], {
-    disabled: false,
-    name: "admin.add_group_member"
-    // value={ rolesData?.admin?.add_group_member }
-    ,
-    onChange: () => handleSubmit('admin', 'add_group_member')
-  })
-}, {
-  id: 4,
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)('Manage label', 'zenboards'),
-  desc: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)('Enable post deletion.', 'zenboards'),
-  guest: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_CustomSwitch__WEBPACK_IMPORTED_MODULE_5__["default"]
-  // name="admin.add_group_member"
-  // value={formik.values.admin?.add_group_member}
-  // onChange={(val) => formik.setFieldValue('admin.add_group_member', val)}
-  // disabled={ false }
-  , {}),
-  member: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_CustomSwitch__WEBPACK_IMPORTED_MODULE_5__["default"], {
-    disabled: false
-    // name="admin.add_group_member"
-    // value={ rolesData?.admin?.add_group_member }
-    ,
-    onChange: () => handleSubmit('admin', 'add_group_member')
-  }),
-  manager: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_CustomSwitch__WEBPACK_IMPORTED_MODULE_5__["default"], {
-    disabled: false,
-    name: "admin.add_group_member"
-    // value={ rolesData?.admin?.add_group_member }
-    ,
-    onChange: () => handleSubmit('admin', 'add_group_member')
-  }),
-  admin: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_CustomSwitch__WEBPACK_IMPORTED_MODULE_5__["default"], {
-    disabled: false,
-    name: "admin.add_group_member"
-    // value={ rolesData?.admin?.add_group_member }
-    ,
-    onChange: () => handleSubmit('admin', 'add_group_member')
-  })
-}, {
-  id: 5,
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)('Manage custom fields', 'zenboards'),
-  desc: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)('Allow group creation.', 'zenboards'),
-  guest: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_CustomSwitch__WEBPACK_IMPORTED_MODULE_5__["default"]
-  // name="admin.add_group_member"
-  // value={formik.values.admin?.add_group_member}
-  // onChange={(val) => formik.setFieldValue('admin.add_group_member', val)}
-  // disabled={ false }
-  , {}),
-  member: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_CustomSwitch__WEBPACK_IMPORTED_MODULE_5__["default"], {
-    disabled: false
-    // name="admin.add_group_member"
-    // value={ rolesData?.admin?.add_group_member }
-    ,
-    onChange: () => handleSubmit('admin', 'add_group_member')
-  }),
-  manager: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_CustomSwitch__WEBPACK_IMPORTED_MODULE_5__["default"], {
-    disabled: false,
-    name: "admin.add_group_member"
-    // value={ rolesData?.admin?.add_group_member }
-    ,
-    onChange: () => handleSubmit('admin', 'add_group_member')
-  }),
-  admin: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_CustomSwitch__WEBPACK_IMPORTED_MODULE_5__["default"], {
-    disabled: false,
-    name: "admin.add_group_member"
-    // value={ rolesData?.admin?.add_group_member }
-    ,
-    onChange: () => handleSubmit('admin', 'add_group_member')
-  })
-}, {
-  id: 6,
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)('Create project', 'zenboards'),
-  desc: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)('Enable viewing community members.', 'zenboards'),
-  guest: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_CustomSwitch__WEBPACK_IMPORTED_MODULE_5__["default"]
-  // name="admin.add_group_member"
-  // value={formik.values.admin?.add_group_member}
-  // onChange={(val) => formik.setFieldValue('admin.add_group_member', val)}
-  // disabled={ false }
-  , {}),
-  member: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_CustomSwitch__WEBPACK_IMPORTED_MODULE_5__["default"], {
-    disabled: false
-    // name="admin.add_group_member"
-    // value={ rolesData?.admin?.add_group_member }
-    ,
-    onChange: () => handleSubmit('admin', 'add_group_member')
-  }),
-  manager: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_CustomSwitch__WEBPACK_IMPORTED_MODULE_5__["default"], {
-    disabled: false,
-    name: "admin.add_group_member"
-    // value={ rolesData?.admin?.add_group_member }
-    ,
-    onChange: () => handleSubmit('admin', 'add_group_member')
-  }),
-  admin: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_CustomSwitch__WEBPACK_IMPORTED_MODULE_5__["default"], {
-    disabled: false,
-    name: "admin.add_group_member"
-    // value={ rolesData?.admin?.add_group_member }
-    ,
-    onChange: () => handleSubmit('admin', 'add_group_member')
-  })
-}, {
-  id: 7,
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)('Delete items', 'zenboards'),
-  desc: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)('Allow banning of members.', 'zenboards'),
-  guest: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_CustomSwitch__WEBPACK_IMPORTED_MODULE_5__["default"]
-  // name="admin.add_group_member"
-  // value={formik.values.admin?.add_group_member}
-  // onChange={(val) => formik.setFieldValue('admin.add_group_member', val)}
-  // disabled={ false }
-  , {}),
-  member: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_CustomSwitch__WEBPACK_IMPORTED_MODULE_5__["default"], {
-    disabled: false
-    // name="admin.add_group_member"
-    // value={ rolesData?.admin?.add_group_member }
-    ,
-    onChange: () => handleSubmit('admin', 'add_group_member')
-  }),
-  manager: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_CustomSwitch__WEBPACK_IMPORTED_MODULE_5__["default"], {
-    disabled: false,
-    name: "admin.add_group_member"
-    // value={ rolesData?.admin?.add_group_member }
-    ,
-    onChange: () => handleSubmit('admin', 'add_group_member')
-  }),
-  admin: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_CustomSwitch__WEBPACK_IMPORTED_MODULE_5__["default"], {
-    disabled: false,
-    name: "admin.add_group_member"
-    // value={ rolesData?.admin?.add_group_member }
-    ,
-    onChange: () => handleSubmit('admin', 'add_group_member')
-  })
-}, {
-  id: 8,
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)('Comment on tasks/docs', 'zenboards'),
-  desc: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)('Allow banning of members.', 'zenboards'),
-  guest: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_CustomSwitch__WEBPACK_IMPORTED_MODULE_5__["default"]
-  // name="admin.add_group_member"
-  // value={formik.values.admin?.add_group_member}
-  // onChange={(val) => formik.setFieldValue('admin.add_group_member', val)}
-  // disabled={ false }
-  , {}),
-  member: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_CustomSwitch__WEBPACK_IMPORTED_MODULE_5__["default"], {
-    disabled: false
-    // name="admin.add_group_member"
-    // value={ rolesData?.admin?.add_group_member }
-    ,
-    onChange: () => handleSubmit('admin', 'add_group_member')
-  }),
-  manager: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_CustomSwitch__WEBPACK_IMPORTED_MODULE_5__["default"], {
-    disabled: false,
-    name: "admin.add_group_member"
-    // value={ rolesData?.admin?.add_group_member }
-    ,
-    onChange: () => handleSubmit('admin', 'add_group_member')
-  }),
-  admin: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_CustomSwitch__WEBPACK_IMPORTED_MODULE_5__["default"], {
-    disabled: false,
-    name: "admin.add_group_member"
-    // value={ rolesData?.admin?.add_group_member }
-    ,
-    onChange: () => handleSubmit('admin', 'add_group_member')
-  })
-}];
-const advancedPermission = [{
-  id: 1,
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)('Request access', 'zenboards'),
-  desc: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)('Allow creating new posts.', 'zenboards'),
-  guest: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_CustomSwitch__WEBPACK_IMPORTED_MODULE_5__["default"]
-  // name="admin.add_group_member"
-  // value={formik.values.admin?.add_group_member}
-  // onChange={(val) => formik.setFieldValue('admin.add_group_member', val)}
-  // disabled={ false }
-  , {}),
-  member: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_CustomSwitch__WEBPACK_IMPORTED_MODULE_5__["default"], {
-    disabled: false
-    // name="admin.add_group_member"
-    // value={ rolesData?.admin?.add_group_member }
-    ,
-    onChange: () => handleSubmit('admin', 'add_group_member')
-  }),
-  manager: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_CustomSwitch__WEBPACK_IMPORTED_MODULE_5__["default"], {
-    disabled: false,
-    name: "admin.add_group_member"
-    // value={ rolesData?.admin?.add_group_member }
-    ,
-    onChange: () => handleSubmit('admin', 'add_group_member')
-  }),
-  admin: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_CustomSwitch__WEBPACK_IMPORTED_MODULE_5__["default"], {
-    disabled: false,
-    name: "admin.add_group_member"
-    // value={ rolesData?.admin?.add_group_member }
-    ,
-    onChange: () => handleSubmit('admin', 'add_group_member')
-  })
-}, {
-  id: 2,
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)('Block public sharing', 'zenboards'),
-  desc: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)('Permit replying to existing posts', 'zenboards'),
-  guest: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_CustomSwitch__WEBPACK_IMPORTED_MODULE_5__["default"]
-  // name="admin.add_group_member"
-  // value={formik.values.admin?.add_group_member}
-  // onChange={(val) => formik.setFieldValue('admin.add_group_member', val)}
-  // disabled={ false }
-  , {}),
-  member: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_CustomSwitch__WEBPACK_IMPORTED_MODULE_5__["default"], {
-    disabled: false
-    // name="admin.add_group_member"
-    // value={ rolesData?.admin?.add_group_member }
-    ,
-    onChange: () => handleSubmit('admin', 'add_group_member')
-  }),
-  manager: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_CustomSwitch__WEBPACK_IMPORTED_MODULE_5__["default"], {
-    disabled: false,
-    name: "admin.add_group_member"
-    // value={ rolesData?.admin?.add_group_member }
-    ,
-    onChange: () => handleSubmit('admin', 'add_group_member')
-  }),
-  admin: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_CustomSwitch__WEBPACK_IMPORTED_MODULE_5__["default"], {
-    disabled: false,
-    name: "admin.add_group_member"
-    // value={ rolesData?.admin?.add_group_member }
-    ,
-    onChange: () => handleSubmit('admin', 'add_group_member')
-  })
-}];
+
 const Permission = () => {
   const {
+    values,
     handleSubmit,
     dirty
-  } = (0,formik__WEBPACK_IMPORTED_MODULE_7__.useFormikContext)();
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Flex, {
+  } = (0,formik__WEBPACK_IMPORTED_MODULE_8__.useFormikContext)();
+  const permissions = [{
+    id: 1,
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)('Invite members', 'zenboards'),
+    desc: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)('Allow creating new posts.', 'zenboards'),
+    guest: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_Formik_Checkbox__WEBPACK_IMPORTED_MODULE_6__["default"], {
+      name: "permissions.invite_members.guest",
+      defaultValue: values?.permissions?.invite_members.guest,
+      suffix: "justify-center"
+    }),
+    member: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_Formik_Checkbox__WEBPACK_IMPORTED_MODULE_6__["default"], {
+      name: "permissions.invite_members.member",
+      defaultValue: values?.permissions?.invite_members.member,
+      suffix: "justify-center"
+    }),
+    manager: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_Formik_Checkbox__WEBPACK_IMPORTED_MODULE_6__["default"], {
+      name: "permissions.invite_members.manager",
+      defaultValue: values?.permissions?.invite_members.manager,
+      suffix: "justify-center"
+    }),
+    admin: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_Formik_Checkbox__WEBPACK_IMPORTED_MODULE_6__["default"], {
+      name: "permissions.invite_members.admin",
+      defaultValue: values?.permissions?.invite_members.admin,
+      suffix: "justify-center"
+    })
+  }, {
+    id: 2,
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)('Manage users', 'zenboards'),
+    desc: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)('Allow creating new posts..', 'zenboards'),
+    guest: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_Formik_Checkbox__WEBPACK_IMPORTED_MODULE_6__["default"], {
+      name: "permissions.manage_users.guest",
+      defaultValue: values?.permissions?.manage_users.guest,
+      suffix: "justify-center"
+    }),
+    member: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_Formik_Checkbox__WEBPACK_IMPORTED_MODULE_6__["default"], {
+      name: "permissions.manage_users.member",
+      defaultValue: values?.permissions?.manage_users.member,
+      suffix: "justify-center"
+    }),
+    manager: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_Formik_Checkbox__WEBPACK_IMPORTED_MODULE_6__["default"], {
+      name: "permissions.manage_users.manager",
+      defaultValue: values?.permissions?.manage_users.manager,
+      suffix: "justify-center"
+    }),
+    admin: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_Formik_Checkbox__WEBPACK_IMPORTED_MODULE_6__["default"], {
+      name: "permissions.manage_users.admin",
+      defaultValue: values?.permissions?.manage_users.admin,
+      suffix: "justify-center"
+    })
+  }, {
+    id: 3,
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)('Allow Comments', 'zenboards'),
+    desc: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)('Permit replying to existing posts', 'zenboards'),
+    guest: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_Formik_Checkbox__WEBPACK_IMPORTED_MODULE_6__["default"], {
+      name: "permissions.allow_comments.guest",
+      defaultValue: values?.permissions?.allow_comments.guest,
+      suffix: "justify-center"
+    }),
+    member: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_Formik_Checkbox__WEBPACK_IMPORTED_MODULE_6__["default"], {
+      name: "permissions.allow_comments.member",
+      defaultValue: values?.permissions?.allow_comments.member,
+      suffix: "justify-center"
+    }),
+    manager: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_Formik_Checkbox__WEBPACK_IMPORTED_MODULE_6__["default"], {
+      name: "permissions.allow_comments.manager",
+      defaultValue: values?.permissions?.allow_comments.manager,
+      suffix: "justify-center"
+    }),
+    admin: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_Formik_Checkbox__WEBPACK_IMPORTED_MODULE_6__["default"], {
+      name: "permissions.allow_comments.admin",
+      defaultValue: values?.permissions?.allow_comments.admin,
+      suffix: "justify-center"
+    })
+  }, {
+    id: 4,
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)('Manage Boards', 'zenboards'),
+    desc: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)('Enable post deletion.', 'zenboards'),
+    guest: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_Formik_Checkbox__WEBPACK_IMPORTED_MODULE_6__["default"], {
+      name: "permissions.manage_boards.guest",
+      defaultValue: values?.permissions?.manage_boards.guest,
+      suffix: "justify-center"
+    }),
+    member: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_Formik_Checkbox__WEBPACK_IMPORTED_MODULE_6__["default"], {
+      name: "permissions.manage_boards.member",
+      defaultValue: values?.permissions?.manage_boards.member,
+      suffix: "justify-center"
+    }),
+    manager: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_Formik_Checkbox__WEBPACK_IMPORTED_MODULE_6__["default"], {
+      name: "permissions.manage_boards.manager",
+      defaultValue: values?.permissions?.manage_boards.manager,
+      suffix: "justify-center"
+    }),
+    admin: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_Formik_Checkbox__WEBPACK_IMPORTED_MODULE_6__["default"], {
+      name: "permissions.manage_boards.admin",
+      defaultValue: values?.permissions?.manage_boards.admin,
+      suffix: "justify-center"
+    })
+  }, {
+    id: 5,
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)('Manage Notifications', 'zenboards'),
+    desc: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)('Allow group creation.', 'zenboards'),
+    guest: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_Formik_Checkbox__WEBPACK_IMPORTED_MODULE_6__["default"], {
+      name: "permissions.manage_notifications.guest",
+      defaultValue: values?.permissions?.manage_notifications.guest,
+      suffix: "justify-center"
+    }),
+    member: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_Formik_Checkbox__WEBPACK_IMPORTED_MODULE_6__["default"], {
+      name: "permissions.manage_notifications.member",
+      defaultValue: values?.permissions?.manage_notifications.member,
+      suffix: "justify-center"
+    }),
+    manager: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_Formik_Checkbox__WEBPACK_IMPORTED_MODULE_6__["default"], {
+      name: "permissions.manage_notifications.manager",
+      defaultValue: values?.permissions?.manage_notifications.manager,
+      suffix: "justify-center"
+    }),
+    admin: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_Formik_Checkbox__WEBPACK_IMPORTED_MODULE_6__["default"], {
+      name: "permissions.manage_notifications.admin",
+      defaultValue: values?.permissions?.manage_notifications.admin,
+      suffix: "justify-center"
+    })
+  }, {
+    id: 6,
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)('Manage Own Tasks', 'zenboards'),
+    desc: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)('Enable viewing community members.', 'zenboards'),
+    guest: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_Formik_Checkbox__WEBPACK_IMPORTED_MODULE_6__["default"], {
+      name: "permissions.manage_own_tasks.guest",
+      defaultValue: values?.permissions?.manage_own_tasks.guest,
+      suffix: "justify-center"
+    }),
+    member: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_Formik_Checkbox__WEBPACK_IMPORTED_MODULE_6__["default"], {
+      name: "permissions.manage_own_tasks.member",
+      defaultValue: values?.permissions?.manage_own_tasks.member,
+      suffix: "justify-center"
+    }),
+    manager: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_Formik_Checkbox__WEBPACK_IMPORTED_MODULE_6__["default"], {
+      name: "permissions.manage_own_tasks.manager",
+      defaultValue: values?.permissions?.manage_own_tasks.manager,
+      suffix: "justify-center"
+    }),
+    admin: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_Formik_Checkbox__WEBPACK_IMPORTED_MODULE_6__["default"], {
+      name: "permissions.manage_own_tasks.admin",
+      defaultValue: values?.permissions?.manage_own_tasks.admin,
+      suffix: "justify-center"
+    })
+  }, {
+    id: 7,
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)('Manage Permissions', 'zenboards'),
+    desc: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)('Allow banning of members.', 'zenboards'),
+    guest: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_Formik_Checkbox__WEBPACK_IMPORTED_MODULE_6__["default"], {
+      name: "permissions.manage_permissions.guest",
+      defaultValue: values?.permissions?.manage_permissions.guest,
+      suffix: "justify-center"
+    }),
+    member: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_Formik_Checkbox__WEBPACK_IMPORTED_MODULE_6__["default"], {
+      name: "permissions.manage_permissions.member",
+      defaultValue: values?.permissions?.manage_permissions.member,
+      suffix: "justify-center"
+    }),
+    manager: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_Formik_Checkbox__WEBPACK_IMPORTED_MODULE_6__["default"], {
+      name: "permissions.manage_permissions.manager",
+      defaultValue: values?.permissions?.manage_permissions.manager,
+      suffix: "justify-center"
+    }),
+    admin: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_Formik_Checkbox__WEBPACK_IMPORTED_MODULE_6__["default"], {
+      name: "permissions.manage_permissions.admin",
+      defaultValue: values?.permissions?.manage_permissions.admin,
+      suffix: "justify-center"
+    })
+  }, {
+    id: 8,
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)('Manage Projects', 'zenboards'),
+    desc: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)('Allow banning of members.', 'zenboards'),
+    guest: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_Formik_Checkbox__WEBPACK_IMPORTED_MODULE_6__["default"], {
+      name: "permissions.manage_projects.guest",
+      defaultValue: values?.permissions?.manage_projects.guest,
+      suffix: "justify-center"
+    }),
+    member: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_Formik_Checkbox__WEBPACK_IMPORTED_MODULE_6__["default"], {
+      name: "permissions.manage_projects.member",
+      defaultValue: values?.permissions?.manage_projects.member,
+      suffix: "justify-center"
+    }),
+    manager: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_Formik_Checkbox__WEBPACK_IMPORTED_MODULE_6__["default"], {
+      name: "permissions.manage_projects.manager",
+      defaultValue: values?.permissions?.manage_projects.manager,
+      suffix: "justify-center"
+    }),
+    admin: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_Formik_Checkbox__WEBPACK_IMPORTED_MODULE_6__["default"], {
+      name: "permissions.manage_projects.admin",
+      defaultValue: values?.permissions?.manage_projects.admin,
+      suffix: "justify-center"
+    })
+  }, {
+    id: 9,
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)('Manage roles', 'zenboards'),
+    desc: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)('Allow banning of members.', 'zenboards'),
+    guest: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_Formik_Checkbox__WEBPACK_IMPORTED_MODULE_6__["default"], {
+      name: "permissions.manage_roles.guest",
+      defaultValue: values?.permissions?.manage_roles.guest,
+      suffix: "justify-center"
+    }),
+    member: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_Formik_Checkbox__WEBPACK_IMPORTED_MODULE_6__["default"], {
+      name: "permissions.manage_roles.member",
+      defaultValue: values?.permissions?.manage_roles.member,
+      suffix: "justify-center"
+    }),
+    manager: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_Formik_Checkbox__WEBPACK_IMPORTED_MODULE_6__["default"], {
+      name: "permissions.manage_roles.manager",
+      defaultValue: values?.permissions?.manage_roles.manager,
+      suffix: "justify-center"
+    }),
+    admin: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_Formik_Checkbox__WEBPACK_IMPORTED_MODULE_6__["default"], {
+      name: "permissions.manage_roles.admin",
+      defaultValue: values?.permissions?.manage_roles.admin,
+      suffix: "justify-center"
+    })
+  }, {
+    id: 10,
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)('Manage Tasks', 'zenboards'),
+    desc: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)('Allow banning of members.', 'zenboards'),
+    guest: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_Formik_Checkbox__WEBPACK_IMPORTED_MODULE_6__["default"], {
+      name: "permissions.manage_tasks.guest",
+      defaultValue: values?.permissions?.manage_tasks.guest,
+      suffix: "justify-center"
+    }),
+    member: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_Formik_Checkbox__WEBPACK_IMPORTED_MODULE_6__["default"], {
+      name: "permissions.manage_tasks.member",
+      defaultValue: values?.permissions?.manage_tasks.member,
+      suffix: "justify-center"
+    }),
+    manager: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_Formik_Checkbox__WEBPACK_IMPORTED_MODULE_6__["default"], {
+      name: "permissions.manage_tasks.manager",
+      defaultValue: values?.permissions?.manage_tasks.manager,
+      suffix: "justify-center"
+    }),
+    admin: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_Formik_Checkbox__WEBPACK_IMPORTED_MODULE_6__["default"], {
+      name: "permissions.manage_tasks.admin",
+      defaultValue: values?.permissions?.manage_tasks.admin,
+      suffix: "justify-center"
+    })
+  }, {
+    id: 11,
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)('Delete Own Tasks', 'zenboards'),
+    desc: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)('Allow banning of members.', 'zenboards'),
+    guest: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_Formik_Checkbox__WEBPACK_IMPORTED_MODULE_6__["default"], {
+      name: "permissions.delete_own_tasks.guest",
+      defaultValue: values?.permissions?.delete_own_tasks.guest,
+      suffix: "justify-center"
+    }),
+    member: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_Formik_Checkbox__WEBPACK_IMPORTED_MODULE_6__["default"], {
+      name: "permissions.delete_own_tasks.member",
+      defaultValue: values?.permissions?.delete_own_tasks.member,
+      suffix: "justify-center"
+    }),
+    manager: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_Formik_Checkbox__WEBPACK_IMPORTED_MODULE_6__["default"], {
+      name: "permissions.delete_own_tasks.manager",
+      defaultValue: values?.permissions?.delete_own_tasks.manager,
+      suffix: "justify-center"
+    }),
+    admin: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_Formik_Checkbox__WEBPACK_IMPORTED_MODULE_6__["default"], {
+      name: "permissions.delete_own_tasks.admin",
+      defaultValue: values?.permissions?.delete_own_tasks.admin,
+      suffix: "justify-center"
+    })
+  }];
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Flex, {
     ..._assets_scss_chakra__WEBPACK_IMPORTED_MODULE_1__.settingsContent,
-    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_ZenTopBar__WEBPACK_IMPORTED_MODULE_2__["default"], {
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_ZenTopBar__WEBPACK_IMPORTED_MODULE_2__["default"], {
       isStickyScroll: true,
       title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)('Permissions', 'zenboards'),
-      subtitle: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)('Manage your personal details', 'zenboards'),
-      rightContent: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Button, {
+      subtitle: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)('Manage Permissions', 'zenboards'),
+      rightContent: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Button, {
         onClick: handleSubmit,
         disabled: !dirty,
         ..._assets_scss_chakra__WEBPACK_IMPORTED_MODULE_1__.primaryBtn,
         children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)('Save changes', 'zenboards')
       })
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_ZenTopBar__WEBPACK_IMPORTED_MODULE_2__["default"], {
-      title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)('General permission', 'zenboards'),
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_ZenTopBar__WEBPACK_IMPORTED_MODULE_2__["default"], {
+      title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)('Permission', 'zenboards'),
       titleSize: "md",
       subtitle: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)('Configure the basic settings for your community.', 'zenboards'),
       subtitleSize: "sm",
@@ -8076,225 +8031,108 @@ const Permission = () => {
       marginBottom: "16px",
       padding: "0",
       borderBottomWidth: "0"
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.TableScrollArea, {
-      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.TableRoot, {
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.TableScrollArea, {
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.TableRoot, {
         size: "lg",
         mb: 10,
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.TableRow, {
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.TableRow, {
           border: "1px solid #CBD1D7",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.TableColumnHeader, {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.TableColumnHeader, {
             border: 'none',
             padding: 'none',
             margin: '0',
             paddingBlock: '10px',
             textAlign: 'left',
-            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.Text, {
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.Text, {
               marginLeft: '10px',
-              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_Chakra_Label_ZBLabel__WEBPACK_IMPORTED_MODULE_3__["default"], {
+              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_Chakra_Label_ZBLabel__WEBPACK_IMPORTED_MODULE_3__["default"], {
                 type: "basic",
                 label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)('ACTION', 'zenboards'),
                 color: "#586774"
               })
             })
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.TableColumnHeader, {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.TableColumnHeader, {
             paddingBlock: '12px',
             border: 'none',
             padding: 'none',
             margin: '0',
             width: "115px",
             textAlign: 'center',
-            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_Chakra_Label_ZBLabel__WEBPACK_IMPORTED_MODULE_3__["default"], {
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_Chakra_Label_ZBLabel__WEBPACK_IMPORTED_MODULE_3__["default"], {
               type: "basic",
               label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)('GUEST', 'zenboards'),
               color: "#586774"
             })
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.TableColumnHeader, {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.TableColumnHeader, {
             paddingBlock: '12px',
             border: 'none',
             padding: 'none',
             margin: '0',
             width: "115px",
             textAlign: 'center',
-            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_Chakra_Label_ZBLabel__WEBPACK_IMPORTED_MODULE_3__["default"], {
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_Chakra_Label_ZBLabel__WEBPACK_IMPORTED_MODULE_3__["default"], {
               type: "basic",
               label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)('MEMBER', 'zenboards'),
               color: "#586774"
             })
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.TableColumnHeader, {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.TableColumnHeader, {
             paddingBlock: '12px',
             border: 'none',
             padding: 'none',
             margin: '0',
             width: "115px",
             textAlign: 'center',
-            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_Chakra_Label_ZBLabel__WEBPACK_IMPORTED_MODULE_3__["default"], {
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_Chakra_Label_ZBLabel__WEBPACK_IMPORTED_MODULE_3__["default"], {
               type: "basic",
               label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)('MANAGER', 'zenboards'),
               color: "#586774"
             })
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.TableColumnHeader, {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.TableColumnHeader, {
             paddingBlock: '12px',
             border: 'none',
             padding: 'none',
             margin: '0',
             width: "115px",
             textAlign: 'center',
-            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_Chakra_Label_ZBLabel__WEBPACK_IMPORTED_MODULE_3__["default"], {
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_Chakra_Label_ZBLabel__WEBPACK_IMPORTED_MODULE_3__["default"], {
               type: "basic",
               label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)('ADMIN', 'zenboards'),
               color: "#586774"
             })
           })]
-        }), generalPermissions.map(item => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.TableRow, {
+        }), permissions.map(item => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.TableRow, {
           width: '100%',
           border: "1px solid #CBD1D7",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.TableCell, {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.TableCell, {
             border: 'none',
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'self-start',
             justifyContent: 'center',
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_Chakra_Label_ZBLabel__WEBPACK_IMPORTED_MODULE_3__["default"], {
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_Chakra_Label_ZBLabel__WEBPACK_IMPORTED_MODULE_3__["default"], {
               type: "basic",
               label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)(item?.label, 'zenboards')
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_Chakra_Label_ZBLabel__WEBPACK_IMPORTED_MODULE_3__["default"], {
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZComponents_Chakra_Label_ZBLabel__WEBPACK_IMPORTED_MODULE_3__["default"], {
               type: "miniTitle",
               label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)(item?.desc, 'zenboards')
             })]
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.TableCell, {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.TableCell, {
             border: 'none',
             width: "115px",
             textAlign: 'center',
             margin: 'auto',
             children: item.guest
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.TableCell, {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.TableCell, {
             border: 'none',
             textAlign: 'center',
             margin: 'auto',
             children: item.member
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.TableCell, {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.TableCell, {
             border: 'none',
             textAlign: 'center',
             margin: 'auto',
             children: item.manager
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.TableCell, {
-            border: 'none',
-            textAlign: 'center',
-            margin: 'auto',
-            children: item.admin
-          })]
-        }, item.id))]
-      })
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_ZenTopBar__WEBPACK_IMPORTED_MODULE_2__["default"], {
-      title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)('Advanced permissions', 'zenboards'),
-      titleSize: "md",
-      subtitle: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)('Configure the basic settings for your community.', 'zenboards'),
-      subtitleSize: "sm",
-      subtitleWeight: "normal",
-      marginBottom: "16px",
-      padding: "0",
-      borderBottomWidth: "0"
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.TableScrollArea, {
-      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.TableRoot, {
-        size: "lg",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.TableRow, {
-          border: "1px solid #CBD1D7",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.TableColumnHeader, {
-            border: 'none',
-            padding: 'none',
-            margin: '0',
-            paddingBlock: '10px',
-            textAlign: 'left',
-            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.Text, {
-              marginLeft: '10px',
-              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_Chakra_Label_ZBLabel__WEBPACK_IMPORTED_MODULE_3__["default"], {
-                type: "basic",
-                label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)('ACTION', 'zenboards'),
-                color: "#586774"
-              })
-            })
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.TableColumnHeader, {
-            paddingBlock: '12px',
-            border: 'none',
-            padding: 'none',
-            margin: '0',
-            width: "115px",
-            textAlign: 'center',
-            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_Chakra_Label_ZBLabel__WEBPACK_IMPORTED_MODULE_3__["default"], {
-              type: "basic",
-              label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)('GUEST', 'zenboards'),
-              color: "#586774"
-            })
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.TableColumnHeader, {
-            paddingBlock: '12px',
-            border: 'none',
-            padding: 'none',
-            margin: '0',
-            width: "115px",
-            textAlign: 'center',
-            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_Chakra_Label_ZBLabel__WEBPACK_IMPORTED_MODULE_3__["default"], {
-              type: "basic",
-              label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)('MEMBER', 'zenboards'),
-              color: "#586774"
-            })
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.TableColumnHeader, {
-            paddingBlock: '12px',
-            border: 'none',
-            padding: 'none',
-            margin: '0',
-            width: "115px",
-            textAlign: 'center',
-            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_Chakra_Label_ZBLabel__WEBPACK_IMPORTED_MODULE_3__["default"], {
-              type: "basic",
-              label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)('MANAGER', 'zenboards'),
-              color: "#586774"
-            })
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.TableColumnHeader, {
-            paddingBlock: '12px',
-            border: 'none',
-            padding: 'none',
-            margin: '0',
-            width: "115px",
-            textAlign: 'center',
-            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_Chakra_Label_ZBLabel__WEBPACK_IMPORTED_MODULE_3__["default"], {
-              type: "basic",
-              label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)('ADMIN', 'zenboards'),
-              color: "#586774"
-            })
-          })]
-        }), advancedPermission.map(item => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.TableRow, {
-          width: '100%',
-          border: "1px solid #CBD1D7",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.TableCell, {
-            border: 'none',
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'self-start',
-            justifyContent: 'center',
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_Chakra_Label_ZBLabel__WEBPACK_IMPORTED_MODULE_3__["default"], {
-              type: "basic",
-              label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)(item?.label, 'zenboards')
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_Chakra_Label_ZBLabel__WEBPACK_IMPORTED_MODULE_3__["default"], {
-              type: "miniTitle",
-              label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)(item?.desc, 'zenboards')
-            })]
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.TableCell, {
-            border: 'none',
-            width: "115px",
-            textAlign: 'center',
-            margin: 'auto',
-            children: item.guest
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.TableCell, {
-            border: 'none',
-            textAlign: 'center',
-            margin: 'auto',
-            children: item.member
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.TableCell, {
-            border: 'none',
-            textAlign: 'center',
-            margin: 'auto',
-            children: item.manager
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.TableCell, {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.TableCell, {
             border: 'none',
             textAlign: 'center',
             margin: 'auto',
