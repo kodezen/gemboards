@@ -8,11 +8,11 @@ import ZBLabel from '@ZComponents/Chakra/Label/ZBLabel';
 import SettingsUploadImage from '@ZComponents/SettingUploadImage';
 import { getProfileSettings, updateProfileSettings } from '@ZRedux/slices/settingSlice/settingSlice';
 import { primaryBtn, settingsContent } from '../../../../../../assets/scss/chakra';
+import { showNotification } from '@ZRedux/slices/notificationSlice/notificationSlice';
 
 const MySettings = () => {
 	const dispatch = useDispatch();
 	const profileSettings = useSelector((state) => state.settings.profileSettings);
-	// console.log(profileSettings)
 
 	useEffect(() => {
 		dispatch(getProfileSettings());
@@ -25,16 +25,31 @@ const MySettings = () => {
 				first_name: profileSettings?.first_name || '',
 				last_name: profileSettings?.last_name || '',
 				email: profileSettings?.email || '',
-				avatar_attachment_id: profileSettings?.avatar?.attachment_id ||  null,
+				avatar_attachment_id: profileSettings?.avatar?.attachment_id || null,
 				// lessons_topbar_logo: profileSettings?.lessons_topbar_logo || 0, // commented for future
 			}}
 			onSubmit={(values) => {
-				dispatch(updateProfileSettings({
-					first_name: values.first_name || profileSettings?.first_name,
-					last_name: values.last_name || profileSettings?.last_name,
-					email: values.email || profileSettings?.email,
-					avatar_attachment_id: values.avatar_attachment_id || profileSettings?.avatar?.avatar_attachment_id,
-				}));
+				if (values.first_name === "") {
+					dispatch(showNotification({
+						message: __("Enter your first name first, 'zenboards'"),
+						isShow: true,
+						type: 'error'
+					}));
+				}  else if (values.email === "") {
+					dispatch(showNotification({
+						message: __("Enter your email address"),
+						isShow: true,
+						type: 'error'
+					}));
+					return;
+				} else {
+					dispatch(updateProfileSettings({
+						first_name: values.first_name || profileSettings?.first_name,
+						last_name: values.last_name || profileSettings?.last_name,
+						email: values.email || profileSettings?.email,
+						avatar_attachment_id: values.avatar_attachment_id || profileSettings?.avatar?.avatar_attachment_id,
+					}));
+				}
 			}}
 		>
 			{({ values, dirty, handleSubmit, setFieldValue }) => (
@@ -120,8 +135,8 @@ const MySettings = () => {
 								</Box>
 							</Flex>
 
-						{/* TODO: Time preferences - keep commented for future */}
-					{/*
+							{/* TODO: Time preferences - keep commented for future */}
+							{/*
 						<ZenTopBar
 							title={__('Time preferences', 'zenboards')}
 							titleSize="md"

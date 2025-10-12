@@ -67,9 +67,6 @@ export default function SettingsUploadImage(props) {
 	const removeFeaturedImage = () => {
 		setFieldValue(name, 0);
 		setAttachment({});
-		dispatch(updateProfileSettings({
-				avatar_attachment_id: null,
-			}));
 	};
 	// const id = _.uniqueId(name + '_');
 	return (
