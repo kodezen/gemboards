@@ -5,7 +5,7 @@ import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
 import { formatDateForTaskDetails, formatTimeAMPM } from '@ZUtils/helper';
 import { useFormikContext } from 'formik';
-import { combineDateTimeToISO } from './helper';
+import { combineDateTimeToISO } from './helper.js';
 //icons
 import { RiCloseLargeLine } from "react-icons/ri";
 

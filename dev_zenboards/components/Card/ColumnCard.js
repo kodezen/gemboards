@@ -9,8 +9,8 @@ import { archiveCard, deleteCard } from '@ZRedux/slices/BoardSlice/cards/cards';
 import SelectAndAddMembers from '@ZComponents/SelectAndAddMembers';
 import { addMemberToCard, removeMemberFromCard } from '@ZRedux/slices/BoardSlice/cardMember/cardMember';
 import AvatarGroupList from '@ZComponents/AvatarGroup';
-import { areAllKeysFilled } from '@ZContainers/frontend/pages/TaskPage/helper';
-import CustomDateDropdown from '@ZContainers/frontend/pages/TaskPage/TaskDetails/CustomDateSelector';
+import { areAllKeysFilled } from '@ZContainers/frontend/Pages/TaskPage/helper';
+import CustomDateDropdown from '@ZContainers/frontend/Pages/TaskPage/TaskDetails/CustomDateSelector';
 import ZBTable from '@ZComponents/Chakra/ZBTable';
 
 //icons
@@ -168,7 +168,7 @@ const ColumnCard = ({
         name: (
           <Box onClick={() => {
             setOpenCardId(null);
-            navigate(`/boards/${boardId}?task_id=${cardId}&title=${card.title}`);
+            navigate(`/boards/${boardId}?task_id=${cardId}&title=${title}`);
           }}>
             {columnTile}
             {columnMenu}

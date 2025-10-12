@@ -3,7 +3,7 @@ import React from 'react';
 import ReactFormikModal from '@ZComponents/Modal/ReactFormikModal';
 import CreateFolderForminner from './CreateFolderForminner';
 import { useDispatch, useSelector } from 'react-redux';
-import { createFolder } from '@ZRedux/slices/folderSlice/folderSlice';
+import { createFolder } from '@ZRedux/slices/projectSlice/folderActions';
 import { showNotification } from '@ZRedux/slices/notificationSlice/notificationSlice';
 
 const CreateFolder = ({ openModal, onRequestClose, project_id, id }) => {

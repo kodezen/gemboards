@@ -14,6 +14,9 @@ export const getBoardsInitialValue = (id = null, data = null) => {
         owner_id: current_user_id,
         board_assignee: [],
         member_count: 0,
+        project_id: 0,
+        folder_id: 0,
+        is_private: true,
     };
 }
 
