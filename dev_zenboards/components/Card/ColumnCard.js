@@ -166,13 +166,16 @@ const ColumnCard = ({
     rows: [
       {
         name: (
-          <Box onClick={() => {
-            setOpenCardId(null);
-            navigate(`/boards/${boardId}?task_id=${taskId}&title=${title.replace(/\s+/g, '_').toLowerCase()}`);
-          }}>
+          <Flex
+            onClick={() => {
+              setOpenCardId(null);
+              navigate(`/boards/${boardId}?task_id=${taskId}&title=${title.replace(/\s+/g, '_').toLowerCase()}`);
+            }}
+            alignItems="center" justifyContent="space-between"
+          >
             {columnTile}
             {columnMenu}
-          </Box>
+          </Flex>
         ),
         assignees: <AvatarGroupList assignees={assignee} size="sm" />,
         date: <Text fontSize="sm">{formatCardDate(date_time)}</Text>,
@@ -291,4 +294,3 @@ const ColumnCard = ({
 };
 
 export default ColumnCard;
-

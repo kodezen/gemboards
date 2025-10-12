@@ -1073,13 +1073,13 @@ body {
 }
 .zenboards-select .zenboards-select__option--is-focused {
   background: var(--zenboards-secondary-color) !important;
-  color: #fff !important;
+  color: var(--zenboards-font-black) !important;
   width: 100%;
   font-size: 14px;
 }
 .zenboards-select .zenboards-select__option--is-selected {
   background: var(--zenboards-secondary-color) !important;
-  color: #fff !important;
+  color: var(--zenboards-font-black) !important;
   font-size: 14px;
 }
 .zenboards-select .zenboards-select__multi-value {
