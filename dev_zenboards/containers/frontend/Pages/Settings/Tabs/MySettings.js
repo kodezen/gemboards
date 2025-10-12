@@ -43,12 +43,7 @@ const MySettings = () => {
 					}));
 					return;
 				} else {
-					dispatch(updateProfileSettings({
-						first_name: values.first_name || profileSettings?.first_name,
-						last_name: values.last_name || profileSettings?.last_name,
-						email: values.email || profileSettings?.email,
-						avatar_attachment_id: values.avatar_attachment_id || profileSettings?.avatar?.avatar_attachment_id,
-					}));
+					dispatch(updateProfileSettings(values));
 				}
 			}}
 		>
@@ -90,7 +85,7 @@ const MySettings = () => {
 							{/* Avatar Upload */}
 							<SettingsUploadImage
 								name="avatar_attachment_id"
-								avatar_url={profileSettings?.avatar?.url}
+								value={values?.avatar_attachment_id}
 								saveValueHandler={(img) => setFieldValue('avatar_attachment_id', img)}
 							/>
 

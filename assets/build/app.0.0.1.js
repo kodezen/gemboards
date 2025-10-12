@@ -3948,29 +3948,25 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @ZUtils/helper */ "./dev_zenboards/utils/helper.js");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! prop-types */ "./node_modules/prop-types/index.js");
-/* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_6___default = /*#__PURE__*/__webpack_require__.n(prop_types__WEBPACK_IMPORTED_MODULE_6__);
+/* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! prop-types */ "./node_modules/prop-types/index.js");
+/* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_5___default = /*#__PURE__*/__webpack_require__.n(prop_types__WEBPACK_IMPORTED_MODULE_5__);
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__);
-/* harmony import */ var formik__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! formik */ "./node_modules/formik/dist/formik.esm.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/flex/flex.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/button/button.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/skeleton/skeleton.js");
-/* harmony import */ var react_icons_hi__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! react-icons/hi */ "./node_modules/react-icons/hi/index.mjs");
-/* harmony import */ var react_icons_ri__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! react-icons/ri */ "./node_modules/react-icons/ri/index.mjs");
+/* harmony import */ var formik__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! formik */ "./node_modules/formik/dist/formik.esm.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/flex/flex.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/button/button.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/skeleton/skeleton.js");
+/* harmony import */ var react_icons_hi__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! react-icons/hi */ "./node_modules/react-icons/hi/index.mjs");
+/* harmony import */ var react_icons_ri__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! react-icons/ri */ "./node_modules/react-icons/ri/index.mjs");
 /* harmony import */ var _ZComponents_Chakra_Label_ZBLabel__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @ZComponents/Chakra/Label/ZBLabel */ "./dev_zenboards/components/Chakra/Label/ZBLabel.js");
-/* harmony import */ var _ZRedux_slices_settingSlice_settingSlice__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @ZRedux/slices/settingSlice/settingSlice */ "./dev_zenboards/redux/slices/settingSlice/settingSlice.js");
-/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/dist/react-redux.mjs");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__);
-// import { API, logo_url, runUploader } from '@Utils/helper';
+/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/dist/react-redux.mjs");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__);
 
 
 
 
 
-
-// import { UploadIcon } from '../../../assets/staticIcons';
 
 
 
@@ -3978,14 +3974,14 @@ __webpack_require__.r(__webpack_exports__);
 
 
 const propTypes = {
-  name: (prop_types__WEBPACK_IMPORTED_MODULE_6___default().string),
-  value: (prop_types__WEBPACK_IMPORTED_MODULE_6___default().number),
-  imageSize: (prop_types__WEBPACK_IMPORTED_MODULE_6___default().string),
-  supportedFile: (prop_types__WEBPACK_IMPORTED_MODULE_6___default().string),
-  title: (prop_types__WEBPACK_IMPORTED_MODULE_6___default().string),
-  subtitle: (prop_types__WEBPACK_IMPORTED_MODULE_6___default().string),
-  desc: (prop_types__WEBPACK_IMPORTED_MODULE_6___default().string),
-  suffix: (prop_types__WEBPACK_IMPORTED_MODULE_6___default().string)
+  name: (prop_types__WEBPACK_IMPORTED_MODULE_5___default().string),
+  value: (prop_types__WEBPACK_IMPORTED_MODULE_5___default().number),
+  imageSize: (prop_types__WEBPACK_IMPORTED_MODULE_5___default().string),
+  supportedFile: (prop_types__WEBPACK_IMPORTED_MODULE_5___default().string),
+  title: (prop_types__WEBPACK_IMPORTED_MODULE_5___default().string),
+  subtitle: (prop_types__WEBPACK_IMPORTED_MODULE_5___default().string),
+  desc: (prop_types__WEBPACK_IMPORTED_MODULE_5___default().string),
+  suffix: (prop_types__WEBPACK_IMPORTED_MODULE_5___default().string)
 };
 function SettingsUploadImage(props) {
   const {
@@ -3996,29 +3992,28 @@ function SettingsUploadImage(props) {
     value = 0,
     imageSize = '700x430 pixels',
     supportedFile = '.JPG, .JPEG, .PNG',
-    suffix = 'radio-check',
-    avatar_url = ''
+    suffix = ''
   } = props;
   const {
     setFieldValue
-  } = (0,formik__WEBPACK_IMPORTED_MODULE_7__.useFormikContext)();
-  const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_8__.useDispatch)();
+  } = (0,formik__WEBPACK_IMPORTED_MODULE_6__.useFormikContext)();
+  const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_7__.useDispatch)();
   const [attachment, setAttachment] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)({});
   const [loading, isLoading] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(false);
-
-  // useEffect(() => {
-  // 	if (value) {
-  // 		isLoading(true);
-  // 		API.get(`wp/v2/media/${value}`).then((res) => {
-  // 			setAttachment({ url: res.data.source_url });
-  // 			isLoading(false);
-  // 		});
-  // 	} else {
-  // 		setAttachment({});
-  // 		isLoading(false);
-  // 	}
-  // }, [value]);
-
+  (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(() => {
+    if (value) {
+      isLoading(true);
+      _ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.API.get(`wp/v2/media/${value}`).then(res => {
+        setAttachment({
+          url: res.data.source_url
+        });
+        isLoading(false);
+      });
+    } else {
+      setAttachment({});
+      isLoading(false);
+    }
+  }, [value]);
   const uploadImageHandler = e => {
     e.preventDefault();
     isLoading(true);
@@ -4032,24 +4027,23 @@ function SettingsUploadImage(props) {
     setFieldValue(name, 0);
     setAttachment({});
   };
-  // const id = _.uniqueId(name + '_');
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)((react__WEBPACK_IMPORTED_MODULE_1___default().Fragment), {
-    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Flex, {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)((react__WEBPACK_IMPORTED_MODULE_1___default().Fragment), {
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Flex, {
       width: "100%",
       justifyContent: "flex-end",
       direction: 'row-reverse',
       gap: '16px',
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Flex, {
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Flex, {
         flexDirection: "column",
         gap: "4px",
         alignItems: "flex-start",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_ZComponents_Chakra_Label_ZBLabel__WEBPACK_IMPORTED_MODULE_3__["default"], {
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_ZComponents_Chakra_Label_ZBLabel__WEBPACK_IMPORTED_MODULE_3__["default"], {
           type: "basic",
           label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)("Profile image", "zenboards")
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_ZComponents_Chakra_Label_ZBLabel__WEBPACK_IMPORTED_MODULE_3__["default"], {
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_ZComponents_Chakra_Label_ZBLabel__WEBPACK_IMPORTED_MODULE_3__["default"], {
           type: "simple",
           label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)("Upload logo with recommended 180x180px size", "zenboards")
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Button, {
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Button, {
           bg: "var(--zenboards-primary-color)",
           size: "xs",
           padding: "4px 8px",
@@ -4058,31 +4052,31 @@ function SettingsUploadImage(props) {
           onClick: e => uploadImageHandler(e),
           children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Upload', 'zenboards')
         })]
-      }), loading ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("div", {
+      }), loading ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
         className: "zenboards-preloader",
-        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.Skeleton, {
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Skeleton, {
           height: "200px"
         })
-      }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.Fragment, {
-        children: Object.keys(attachment).length === 0 && avatar_url === '' ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Flex, {
+      }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.Fragment, {
+        children: Object.keys(attachment).length === 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Flex, {
           direction: 'column',
           padding: "30px",
           height: "fit-content",
           alignItems: "center",
           border: "2px dashed #CBD1D7",
           borderRadius: "100%",
-          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(react_icons_hi__WEBPACK_IMPORTED_MODULE_12__.HiOutlineUpload, {
+          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(react_icons_hi__WEBPACK_IMPORTED_MODULE_11__.HiOutlineUpload, {
             width: "18px"
           })
-        }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.Fragment, {
-          children: (Object.keys(attachment).length > 0 || avatar_url) && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Flex, {
-            backgroundImage: `url(${attachment.url || avatar_url}) `,
+        }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.Fragment, {
+          children: Object.keys(attachment).length > 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Flex, {
+            backgroundImage: `url(${attachment?.url || _ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.plugin_root_url + 'assets/images/avatar_placeholder.png'}) `,
             backgroundRepeat: "no-repeat",
             backgroundSize: "contain",
             backgroundPosition: "right",
             width: "96px",
             position: "relative",
-            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Button, {
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Button, {
               size: "xs",
               rounded: "full",
               position: "absolute",
@@ -4092,7 +4086,7 @@ function SettingsUploadImage(props) {
               background: "red",
               color: "white",
               onClick: removeFeaturedImage,
-              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(react_icons_ri__WEBPACK_IMPORTED_MODULE_13__.RiDeleteBin6Line, {
+              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(react_icons_ri__WEBPACK_IMPORTED_MODULE_12__.RiDeleteBin6Line, {
                 size: 20
               })
             })
@@ -9740,12 +9734,7 @@ const MySettings = () => {
         }));
         return;
       } else {
-        dispatch((0,_ZRedux_slices_settingSlice_settingSlice__WEBPACK_IMPORTED_MODULE_5__.updateProfileSettings)({
-          first_name: values.first_name || profileSettings?.first_name,
-          last_name: values.last_name || profileSettings?.last_name,
-          email: values.email || profileSettings?.email,
-          avatar_attachment_id: values.avatar_attachment_id || profileSettings?.avatar?.avatar_attachment_id
-        }));
+        dispatch((0,_ZRedux_slices_settingSlice_settingSlice__WEBPACK_IMPORTED_MODULE_5__.updateProfileSettings)(values));
       }
     },
     children: ({
@@ -9786,7 +9775,7 @@ const MySettings = () => {
           borderRadius: "4px",
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_ZComponents_SettingUploadImage__WEBPACK_IMPORTED_MODULE_4__["default"], {
             name: "avatar_attachment_id",
-            avatar_url: profileSettings?.avatar?.url,
+            value: values?.avatar_attachment_id,
             saveValueHandler: img => setFieldValue('avatar_attachment_id', img)
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.Flex, {
             direction: "column",
