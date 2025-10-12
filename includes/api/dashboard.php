@@ -165,6 +165,8 @@ class Dashboard {
 			};
 
 			$priority_data = $normalize_terms( $priority );
+			$priority_data = reset( $priority_data );
+			$priority_data = $priority_data ?: null;
 
 			$labels_data = array_map( function ( $term ) {
 				return [
