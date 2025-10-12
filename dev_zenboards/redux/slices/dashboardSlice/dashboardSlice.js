@@ -7,7 +7,6 @@ export const getDashboardOverview = createAsyncThunk(
   async (_, thunkAPI) => {
     try {
       const response = await API.get(`${namespace}dashboard/overview`);
-      console.log({response});
       return response.data;
     } catch (error) {
       return handleSliceError(thunkAPI, error);
@@ -19,14 +18,12 @@ export const getDashboardWeekTasks = createAsyncThunk(
   async (_, thunkAPI) => {
     try {
       const response = await API.get(`${namespace}dashboard/current-week-tasks`);
-      console.log({response});
       return response.data;
     } catch (error) {
       return handleSliceError(thunkAPI, error);
     }
   }
 );
-
 
 const dashboardSlice = createSlice({
     name: 'dashboard',
@@ -36,9 +33,7 @@ const dashboardSlice = createSlice({
             weekTasks : []
         },
     },
-    reducers: {
-
-    },
+    reducers: {},
     extraReducers: (builder) => {
         builder
             .addCase(getDashboardOverview.fulfilled, (state, action) => {

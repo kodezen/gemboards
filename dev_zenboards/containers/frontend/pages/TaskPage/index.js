@@ -212,8 +212,8 @@ const TaskPage = () => {
                       onDragStart={handleDragStart}
                       onDragEnd={(event) => handleDragEnd(event, setActiveCard, columns, dispatch, setColumns, urlBoardId)}
                     >
-                      <SortableContext items={columns.map(col => `column-${col.id}`)} strategy={horizontalListSortingStrategy}>
-                        {columns.map((column, index) => (
+                      <SortableContext items={columns?.map(col => `column-${col.id}`)} strategy={horizontalListSortingStrategy}>
+                        {columns?.map((column, index) => (
                           <SortableColumn
                             key={column?.id}
                             index={index}
