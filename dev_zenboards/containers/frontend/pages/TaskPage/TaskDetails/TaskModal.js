@@ -138,7 +138,11 @@ const TaskModal = ({
                 size="lg"
                 backdrop={false}
                 open={isOpen}
-                onOpenChange={setIsOpen}
+                onOpenChange={() => {
+                    setIsOpen(!isOpen);
+                    navigate(`/boards/${cardData?.board_id}`)
+                }}
+                closeOnInteractOutside={true}
                 close={onDrawerClose}
                 title={cardData?.title}
             >

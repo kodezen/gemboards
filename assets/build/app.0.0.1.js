@@ -1302,7 +1302,8 @@ const ZBDrawer = ({
   triggerOpen = false,
   triggerOpener,
   size = "md",
-  close
+  close,
+  closeOnInteractOutside = false
 }) => {
   const [drawerSize, setDrawerSize] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(size);
   const toggleDrawerSize = () => {
@@ -1313,7 +1314,7 @@ const ZBDrawer = ({
     placement: placement,
     open: open,
     onOpenChange: onOpenChange,
-    closeOnInteractOutside: false,
+    closeOnInteractOutside: closeOnInteractOutside,
     modal: false,
     children: [triggerOpen && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.DrawerTrigger, {
       asChild: true,
@@ -14317,7 +14318,11 @@ const TaskModal = ({
       size: "lg",
       backdrop: false,
       open: isOpen,
-      onOpenChange: setIsOpen,
+      onOpenChange: () => {
+        setIsOpen(!isOpen);
+        navigate(`/boards/${cardData?.board_id}`);
+      },
+      closeOnInteractOutside: true,
       close: onDrawerClose,
       title: cardData?.title,
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_28__.Heading, {
