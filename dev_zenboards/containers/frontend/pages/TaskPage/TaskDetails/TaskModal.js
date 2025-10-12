@@ -33,6 +33,7 @@ import { loadingIcon } from "../../../../../../assets/icons";
 import { CiFlag1 } from 'react-icons/ci';
 import { IoIosArrowDown, IoMdAddCircle } from 'react-icons/io';
 import { CiSquareCheck } from "react-icons/ci";
+import { GoPlus } from "react-icons/go";
 
 import './styles.scss';
 
@@ -175,14 +176,14 @@ const TaskModal = ({
                         <AvatarGroup size="xs" stacking="last-on-top">
                             {/* Show added assignees here */}
                             {cardData?.assignee?.map((item) => (
-                                <Avatar.Root key={item.name}>
+                                <Avatar.Root size="xs" key={item.name}>
                                     <Avatar.Fallback name={item.name} />
                                     <Avatar.Image src={item?.src ? item?.src : plugin_root_url + "/assets/images/avatar_placeholder.png"} />
                                 </Avatar.Root>
                             ))}
-                            <Avatar.Root onClick={() => { setOpenAddMembersFromRight(true); setOpenAddMembers(false) }} cursor="pointer">
+                            <Avatar.Root size="xs" onClick={() => { setOpenAddMembersFromRight(true); setOpenAddMembers(false) }} cursor="pointer">
                                 <Avatar.Fallback>
-                                    <Icon as={IoMdAddCircle} fontSize="20px" color="var(--zenboards-text-color)" />
+                                    <Icon as={GoPlus} fontSize="20px" />
                                 </Avatar.Fallback>
                             </Avatar.Root>
                         </AvatarGroup>
@@ -203,13 +204,29 @@ const TaskModal = ({
                     <Flex alignItems="center">
                         <Flex gap={2} alignItems="center" minWidth="140px">
                             <FaRegCalendarAlt />
-                            <Text fontSize="14px" fontWeight="600" color="var(--zenboards-text-color)">
+                            <Text
+                                fontSize="14px"
+                                fontWeight="600"
+                                color="var(--zenboards-text-color)"
+                            >
                                 {__("Date", "zenboards")}
                             </Text>
                         </Flex>
 
-                        <Button bg="transparent" color="var(--zenboards-text-color)" padding="0px" height="auto" display="flex" gap={1} alignItems="center" onClick={() => { setOpenAddDate(false); setOpenAddDateFromRight(true) }}>
-                            {__("Set Dates", "zenboards")} <Icon as={IoIosArrowDown} size="xs" />
+                        <Button
+                            fontSize="12px"
+                            fontWeight="500"
+                            color="#A2ADB9"
+                            bg="transparent"
+                            height="auto"
+                            lineHeight="16px"
+                            padding="8px 4px"
+                            flexGrow={1}
+                            onClick={() => { setOpenAddDate(false); setOpenAddDateFromRight(true) }}
+                            display="flex"
+                            justifyContent="flex-start"
+                        >
+                            {__("Set Dates", "zenboards")}
                         </Button>
                     </Flex>
 
@@ -224,7 +241,11 @@ const TaskModal = ({
                         <Select
                             name="board_type"
                             options={priorityOptions}
-                            placeholder={<Text as="span" color="#454F59" display="flex" alignItems="center" gap="6px" fontSize="14px"><CiFlag1 /> {__('Set Priority', 'zenboards')}</Text>}
+                            placeholder={
+                                <Text as="span" color="#454F59" display="flex" alignItems="center" gap="6px" fontSize="14px">
+                                    <CiFlag1 /> {__('Select Priority', 'zenboards')}
+                                </Text>
+                            }
                             className="zenboards-select zenboards-select--width-full zenboards-select--transparent"
                             classNamePrefix="zenboards-select"
                             // components={{
@@ -282,6 +303,9 @@ const TaskModal = ({
                                 width="100%"
                             >
                                 <Textarea
+                                    outline="none"
+                                    border="none"
+                                    padding="0"
                                     placeholder="Add more detailed description..."
                                     name='task_description'
                                     defaultValue={cardData.description}

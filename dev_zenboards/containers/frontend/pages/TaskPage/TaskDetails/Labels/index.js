@@ -79,13 +79,14 @@ const Labels = ({ cardData = {} }) => {
             setIsOpen(!isOpen)
           }}
           // size="xs"
-          bg="var(--zenboards-secondary-color)"
+          // bg="var(--zenboards-secondary-color)"
           fontSize="12px"
           fontWeight="500"
           color="#A2ADB9"
           lineHeight="16px"
           padding="8px 4px"
           flexGrow={1}
+          cursor="pointer"
         >
           {/* <FiPlus /> */}{__('Add label', 'zenboards')}
         </Box>

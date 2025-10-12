@@ -79,9 +79,11 @@
     }
 
     &--transparent {
+        font-size: 12px;
+        cursor: pointer;
         .zenboards-select {
-            font-size: 14px;
-
+            font-size: 12px;
+            cursor: pointer;
             &__control {
                 border: 1px solid transparent;
 
@@ -89,6 +91,18 @@
                 &:active {
                     border: 1px solid transparent;
                 }
+            }
+
+            &__control {
+                height: auto;
+            }
+
+            &__value-container {
+                padding: 0;
+            }
+
+            &__indicators {
+                display: none;
             }
         }
     }

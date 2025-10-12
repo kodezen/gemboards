@@ -1095,14 +1095,28 @@ body {
   color: #141A24;
   font-size: 14px;
 }
+.zenboards-select--transparent {
+  font-size: 12px;
+  cursor: pointer;
+}
 .zenboards-select--transparent .zenboards-select {
-  font-size: 14px;
+  font-size: 12px;
+  cursor: pointer;
 }
 .zenboards-select--transparent .zenboards-select__control {
   border: 1px solid transparent;
 }
 .zenboards-select--transparent .zenboards-select__control:hover, .zenboards-select--transparent .zenboards-select__control:active {
   border: 1px solid transparent;
+}
+.zenboards-select--transparent .zenboards-select__control {
+  height: auto;
+}
+.zenboards-select--transparent .zenboards-select__value-container {
+  padding: 0;
+}
+.zenboards-select--transparent .zenboards-select__indicators {
+  display: none;
 }
 
 .zenboards-notification {
