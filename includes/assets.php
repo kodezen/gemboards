@@ -11,11 +11,11 @@ class Assets {
 		$self = new self();
 		add_action( 'wp_enqueue_scripts', [ $self, 'frontend_scripts' ] );
 	}
-	
+
 
 	public function frontend_scripts() {
 		$route = get_query_var( 'zenboards_app_route' );
-		if (empty( $route )) { 
+		if (empty( $route )) {
 			return;
 		}
 
@@ -73,5 +73,5 @@ class Assets {
 			]
 		];
 	}
-	
+
 }

@@ -142,7 +142,11 @@ class Auth extends AbstractAjaxHandler {
 			] );
 		}
 
-		wp_send_json_success();
+		wp_set_current_user( $user->ID );
+
+		wp_send_json_success([
+			'user_id' => $user->ID,
+		]);
 	}
 
 	public function user_logout() {
