@@ -102,7 +102,7 @@ const TaskThisWeek = () => {
               fontWeight='500'
             >
               <Badge
-                colorPalette={item.column?.status_slug === 'to-do' ? 'gray' : 'green'}
+                // colorPalette={item.column?.status_slug === 'to-do' ? 'gray' : 'green'}
                 size='md'
                 fontSize='0.75rem'
               >

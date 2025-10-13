@@ -13,6 +13,17 @@ export const getDashboardOverview = createAsyncThunk(
     }
   }
 );
+export const getDashboardStatusOverview = createAsyncThunk(
+  "zenboards/getDashboardStatusOverview",
+  async (_, thunkAPI) => {
+    try {
+      const response = await API.get(`${namespace}dashboard/status-overview`);
+      return response.data;
+    } catch (error) {
+      return handleSliceError(thunkAPI, error);
+    }
+  }
+);
 export const getDashboardWeekTasks = createAsyncThunk(
   "zenboards/getDashboardWeekTasks",
   async (_, thunkAPI) => {
@@ -30,7 +41,8 @@ const dashboardSlice = createSlice({
     initialState: {
         data: {
             overview : [],
-            weekTasks : []
+            weekTasks : [],
+            statusOverview : []
         },
     },
     reducers: {},
