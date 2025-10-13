@@ -13,6 +13,7 @@ import { GoPlus } from 'react-icons/go';
 import FolderMap from './FolderMap';
 import { FaRegTrashAlt } from 'react-icons/fa';
 import { LuPencil } from 'react-icons/lu';
+import MarketingTag from '@ZComponents/MarketingTag';
 import { folderIcon, projectIcon, scrumIcon } from '../../../../../../assets/icons';
 
 const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
@@ -22,6 +23,7 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
     const [openProjects, setOpenProjects] = useState([projects?.data.length > 0 ? projects?.data[0]?.id : null]);
     const [openFolderModal, setOpenFolderModal] = useState(false);
     const [openBoardModal, setOpenBoardModal] = useState(false);
+    const [boardID, setBoardID] = useState(null);
     const [projectId, setProjectId] = useState(null);
     const [folderId, setFolderId] = useState(null);
 
@@ -75,6 +77,7 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
             title: __('Scrum (Coming soon)', 'zenboards'),
             desc: __('Plan and track work in sprints', 'zenboards'),
             value: 'scrum',
+            tag: __('Comming Soon', 'zenboards'),
             onclick: () => { },
             disabled: true,
         },
@@ -199,9 +202,7 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
                                                     value={item.value}
                                                     onClick={item.value === 'kanban' ? () => item.onclick(project.id) : item.onclick}
                                                     marginTop='6px'
-                                                    disabled={item.disabled}
-                                                    opacity={item.disabled ? 0.5 : 1}
-                                                    cursor={item.disabled ? 'not-allowed' : 'pointer'}
+                                                    disabled={item?.disabled}
                                                 >
                                                     <Flex gap='8px' alignItems="flex-start">
                                                         <Icon size="sm">{item.icon}</Icon>
@@ -213,7 +214,12 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
                                                                 fontWeight="500"
                                                                 lineHeight="20px"
                                                             >
-                                                                {item?.title}
+                                                                {item.title}
+                                                                {item?.tag && (
+                                                                    <MarketingTag
+                                                                        tag={item.tag}
+                                                                    />
+                                                                )}
                                                             </Text>
                                                             <Text
                                                                 as="span"
@@ -244,6 +250,7 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
                         setOpenFolderModal={setOpenFolderModal}
                         toggleFolder={toggleFolder}
                         openFolders={openFolders}
+                        setBoardID={setBoardID}
                     />
                 </>
             ))}
@@ -256,7 +263,6 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
                     id={folderId}
                 />
             }
-
             {openBoardModal &&
                 <CreateBoard
                     isOpen={openBoardModal}
@@ -267,6 +273,7 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
                     }}
                     project_id={projectId}
                     folder_id={folderId}
+                    id={boardID}
                 />
             }
         </>

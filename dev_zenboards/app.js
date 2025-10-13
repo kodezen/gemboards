@@ -9,6 +9,12 @@ import TaskPage from '@ZContainers/frontend/Pages/TaskPage';
 import Profile from '@ZContainers/frontend/Pages/Profile';
 import Dashboard from '@ZContainers/frontend/Pages/Dashboard';
 import Settings from '@ZContainers/frontend/Pages/Settings';
+import { PrivateRoutes } from '@ZUtils/helper';
+import { AuthProvider } from './Context/AuthContext';
+import Login from '@ZContainers/frontend/Pages/Auth/Login';
+import ResetPassword from '@ZContainers/frontend/Pages/Auth/ResetPassword';
+
+import './app.scss';
 
 import './app.scss';
 
@@ -39,7 +45,15 @@ const routes = createBrowserRouter(
           path: 'profile',
           element: <Profile />,
         },
+        {
+          path: 'reset-password',
+          element: <PrivateRoutes><ResetPassword /></PrivateRoutes>,
+        },
       ],
+    },
+    {
+      path: '/login',
+      element: <Login />,
     },
     {
         path: '/settings',

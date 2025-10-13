@@ -11,6 +11,7 @@ import { getProfileSettings } from '@ZRedux/slices/settingSlice/settingSlice';
 import { IoIosArrowDown, IoMdNotificationsOutline } from "react-icons/io";
 import { CiSearch } from "react-icons/ci";
 import { IoSettingsOutline } from "react-icons/io5";
+import { MdLogout } from 'react-icons/md';
 import { GoSidebarCollapse, GoSidebarExpand } from 'react-icons/go';
 
 const Topbar = ({ setToggleOpen, toggleOpen }) => {
@@ -113,6 +114,10 @@ const Topbar = ({ setToggleOpen, toggleOpen }) => {
                                     <Menu.Item value="settings">
                                         <IoSettingsOutline />
                                         {__("Settings", "zenboards")}
+                                    </Menu.Item>
+                                    <Menu.Item value="logout">
+                                        <MdLogout />
+                                        {__("Logout", "zenboards")}
                                     </Menu.Item>
                                 </Menu.Content>
                             </Menu.Positioner>

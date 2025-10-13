@@ -10,6 +10,7 @@ import {
 } from 'react-icons/md';
 import { CloseButton, Text } from '@chakra-ui/react';
 
+import ZBLabel from '@ZComponents/Chakra/Labels';
 import './styles.scss';
 import './suffix.scss';
 
