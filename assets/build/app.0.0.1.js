@@ -5045,7 +5045,7 @@ const Topbar = ({
                     value: "logout",
                     onClick: () => {
                       (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_4__.makeRequest)(`user_logout`).then(() => {
-                        window.location.href = site_url + "/workspace/login";
+                        window.location.href = _ZUtils_helper__WEBPACK_IMPORTED_MODULE_4__.site_url + "/workspace/login";
                       });
                     },
                     children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(react_icons_md__WEBPACK_IMPORTED_MODULE_20__.MdLogout, {}), (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Logout", "zenboards")]
