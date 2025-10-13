@@ -35,15 +35,15 @@ const routes = createBrowserRouter(
       children: [
         {
           path: '/',
-          element: <Dashboard />,
+          element: <PrivateRoutes><Dashboard /></PrivateRoutes>,
         },
         {
           path: 'boards/:boardId',
-          element: <TaskPage />,
+          element: <PrivateRoutes><TaskPage /></PrivateRoutes>,
         },
         {
           path: 'profile',
-          element: <Profile />,
+          element: <PrivateRoutes><ResetPassword /></PrivateRoutes>,
         },
         {
           path: 'reset-password',

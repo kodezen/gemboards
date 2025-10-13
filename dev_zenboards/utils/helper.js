@@ -386,10 +386,8 @@ export const initialColumnData = () => {
 
 export const PrivateRoutes = ({children}) => {
     const location = useLocation();
-    if (current_logged_user?.id || workspace_visibility === 'guest') {
+    if (current_user_id) {
         return children;
-    }else if(!current_logged_user && workspace_visibility !== 'guest'){
-		<Navigate to='/login' state={{from: location}} replace></Navigate>;
-	}
+    }
     return <Navigate to='/login' state={{from: location}} replace></Navigate>;
 };

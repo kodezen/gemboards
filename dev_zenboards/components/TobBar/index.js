@@ -16,7 +16,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { getUser } from '@ZRedux/slices/userSlice/userSlice';
 import CustomSearchShow from './CustomSearchShow';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { current_user_id } from '@ZUtils/helper';
+import { current_user_id, makeRequest } from '@ZUtils/helper';
 //icons
 import { IoIosMenu, IoIosArrowDown, IoMdNotificationsOutline  } from "react-icons/io";
 import { CiSearch } from "react-icons/ci";
@@ -140,7 +140,11 @@ const Topbar = ({ onMenuToggle, setToggleOpen, toggleOpen }) => {
                                             <IoSettingsOutline />
                                             {__("Settings", "zenboards")}
                                         </Menu.Item>
-                                        <Menu.Item value="logout">
+                                        <Menu.Item value="logout" onClick={() => {
+                                            makeRequest(`user_logout`).then(() => {
+                                                window.location.href = site_url + "/workspace/login"
+                                            })
+                                        }}>
                                             <MdLogout />
                                             {__("Logout", "zenboards")}
                                         </Menu.Item>
