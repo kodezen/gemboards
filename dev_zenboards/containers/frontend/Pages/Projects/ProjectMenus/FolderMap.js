@@ -134,7 +134,9 @@ const FolderMap = ({
                                                     label: __('Color', 'zenboards'),
                                                     value: 'color',
                                                     icon: <TbDroplet />,
+                                                    tag: __('Comming Soon', 'zenboards'),
                                                     styles: { fontWeight: '500' },
+                                                    disabled: true,
                                                     onClick: () => {
 
                                                     },
@@ -143,7 +145,9 @@ const FolderMap = ({
                                                     label: __('Favorite', 'zenboards'),
                                                     value: 'favorite',
                                                     icon: <FaRegStar />,
+                                                    tag: __('Comming Soon', 'zenboards'),
                                                     styles: { fontWeight: '500' },
+                                                    disabled: true,
                                                     onClick: () => {
 
                                                     },
@@ -152,7 +156,9 @@ const FolderMap = ({
                                                     label: __('Duplicate', 'zenboards'),
                                                     value: 'duplicate',
                                                     icon: <LuCopy />,
+                                                    tag: __('Comming Soon', 'zenboards'),
                                                     styles: { fontWeight: '500' },
+                                                    disabled: true,
                                                     onClick: () => {
 
                                                     },
@@ -161,9 +167,10 @@ const FolderMap = ({
                                                     label: __('Archive', 'zenboards'),
                                                     value: 'archive',
                                                     icon: <HiOutlineArchive />,
+                                                    tag: __('Comming Soon', 'zenboards'),
                                                     styles: { fontWeight: '500' },
+                                                    disabled: true,
                                                     onClick: () => {
-
                                                     },
                                                 },
                                                 {
@@ -224,8 +231,10 @@ const FolderMap = ({
                                                         if (!folder?.board_id) {
                                                             handleDeleteFolder(folder.id);
                                                             return;
-                                                        };
-                                                        handleDeleteBoard(folder?.board_id);
+                                                        } else {
+                                                            handleDeleteFolder(folder.id);
+                                                            handleDeleteBoard(folder?.board_id);
+                                                        }
                                                     },
                                                 },
                                             ]}

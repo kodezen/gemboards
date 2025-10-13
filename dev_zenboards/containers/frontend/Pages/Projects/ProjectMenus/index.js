@@ -14,6 +14,7 @@ import FolderMap from './FolderMap';
 import { FaRegTrashAlt } from 'react-icons/fa';
 import { LuPencil } from 'react-icons/lu';
 import { useEffect } from 'react';
+import MarketingTag from '@ZComponents/MarketingTag';
 
 const ProjectMenus = ({ setId, setOpenModal }) => {
     const projects = useSelector(state => state.projects);
@@ -119,6 +120,7 @@ const ProjectMenus = ({ setId, setOpenModal }) => {
             value: 'scrum',
             tag: __('Comming Soon', 'zenboards'),
             onclick: () => { },
+            disabled: true
         },
     ];
 
@@ -234,6 +236,7 @@ const ProjectMenus = ({ setId, setOpenModal }) => {
                                                     value={item.value}
                                                     onClick={item.value === 'kanban' ? () => item.onclick(project.id) : item.onclick}
                                                     marginTop='6px'
+                                                    disabled={item?.disabled}
                                                 >
                                                     <Flex gap={'8px'}>
                                                         <Box>{item.icon}</Box>
@@ -244,6 +247,11 @@ const ProjectMenus = ({ setId, setOpenModal }) => {
                                                                 fontWeight="500"
                                                             >
                                                                 {item.title}
+                                                                {item?.tag && (
+                                                                    <MarketingTag
+                                                                        tag={item.tag}
+                                                                    />
+                                                                )}
                                                             </Text>
                                                             <Text
                                                                 color="var(--zenboards-text-color)"
