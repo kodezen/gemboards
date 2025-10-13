@@ -1,3 +1,4 @@
+import React from 'react';
 import {
 	Box,
 	Text,
@@ -7,9 +8,9 @@ import {
 	VStack,
 	AvatarGroup,
 	Avatar,
+	Tag,
 } from '@chakra-ui/react';
 import { Field, useFormikContext } from 'formik';
-import React from 'react';
 import { __ } from '@wordpress/i18n';
 import CustomSwitch from '@ZComponents/CustomSwitch';
 import ZenTopBar from '@ZComponents/ZenTopBar';
@@ -20,15 +21,9 @@ const FormInner = () => {
 	const { setFieldValue } = useFormikContext();
 
 	return (
-		<VStack
-			display="flex"
-			flexDirection="column"
-			gap="24px"
-			alignSelf="stretch"
-			fontFamily="Inter"
-		>
-			<Flex direction="column" gap="8px" spaceY="6px" width="100%" >
-				<Text fontSize="14px" fontWeight=" 500" as={'label'}>
+		<Flex flexDirection="column" gap="24px">
+			<Flex direction="column" gap="6px" width="100%">
+				<Text fontSize="14px" fontWeight="500">
 					{__('Color & name', 'zenboards')}
 				</Text>
 
@@ -49,22 +44,14 @@ const FormInner = () => {
 				</Flex>
 			</Flex>
 
-			<Box spaceY="6px" width="100%">
+			<Flex direction="column" gap="6px" width="100%">
 				<Flex alignItems="center" gap="6px">
-					<Text fontSize="14px" fontWeight=" 600">
+					<Text fontSize="14px" fontWeight="500">
 						{__('Description', 'zenboards')}
 					</Text>
-					<Box
-						color="#586774"
-						fontSize="10px"
-						padding="4px 6px"
-						gap="4px"
-						fontWeight={'500'}
-						background="#F4F4F5"
-						borderRadius=" 4px"
-					>
-						{__('optional', 'zenboards')}
-					</Box>
+					<Tag.Root>
+						<Tag.Label>{__('optional', 'zenboards')}</Tag.Label>
+					</Tag.Root>
 				</Flex>
 
 				<Field
@@ -75,51 +62,48 @@ const FormInner = () => {
 					border=" 1px solid #E4E4E7"
 					name="description"
 				/>
-			</Box>
-			<Flex
-				justifyContent="space-between"
-				alignItems="center"
-				width="100%"
-			>
-				<ZenTopBar
-					title={__('Make Private', 'zenboards')}
-					titleSize="md"
-					subtitle={__('Only you and invited members have access', 'zenboards')}
-					subtitleSize="sm"
-					subtitleWeight="normal"
-					padding="0"
-					borderBottomWidth="0"
-					rightContent={
-						<Field name="isPrivate">
-							{({ field }) => (
-								<CustomSwitch
-									{...field}
-									value={field.value}
-									onChange={(e) =>
-										setFieldValue(
-											'isPrivate',
-											e.target.checked
-										)
-									}
-									name="isPrivate"
-								/>
-							)}
-						</Field>
-					}
-				/>
 			</Flex>
-			<Flex
-				justifyContent="space-between"
-				width="100%"
-				alignItems="center"
-			>
-				<Box>
-					<Text color=" #738496" fontSize="14px" >
-						{__('Share only with:', 'zenboards')}
-					</Text>
-				</Box>
 
-				<AvatarGroup gap="0" spaceX="-3" size="lg">
+			<ZenTopBar
+				title={__('Make Private', 'zenboards')}
+				titleSize="14px"
+				titleWeight="500"
+				subtitle={__('Only you and invited members have access', 'zenboards')}
+				subtitleSize="12px"
+				subtitleWeight="normal"
+				padding="0"
+				borderBottomWidth="0"
+				marginBottom="0"
+				rightContent={
+					<Field name="isPrivate">
+						{({ field }) => (
+							<CustomSwitch
+								{...field}
+								value={field.value}
+								onChange={(e) =>
+									setFieldValue(
+										'isPrivate',
+										e.target.checked
+									)
+								}
+								name="isPrivate"
+							/>
+						)}
+					</Field>
+				}
+			/>
+
+			<Flex gap="6px" width="100%">
+				<Flex direction="column" gap="6px" width="100%">
+					<Text fontSize="14px" fontWeight="500">
+						{__('Share only with', 'zenboards')}
+					</Text>
+					<Text fontSize="12px" fontWeight="400" color="#738496">
+						{__('Only added person will be able to view this project', 'zenboards')}
+					</Text>
+				</Flex>
+
+				<AvatarGroup gap="0" spaceX="-3" size="xs">
 					<Avatar.Root>
 						<Avatar.Fallback name="Uchiha Sasuke" />
 						<Avatar.Image src="https://cdn.myanimelist.net/r/84x124/images/characters/9/131317.webp?s=d4b03c7291407bde303bc0758047f6bd" />
@@ -135,7 +119,7 @@ const FormInner = () => {
 					</Avatar.Root>
 				</AvatarGroup>
 			</Flex>
-		</VStack>
+		</Flex>
 	);
 };
 

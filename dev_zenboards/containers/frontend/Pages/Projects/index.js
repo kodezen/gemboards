@@ -97,7 +97,7 @@ const CreateProject = ({ toggleOpen }) => {
 				isOpen={openModal}
 				onRequestClose={onRequestClose}
 				submitButtonLabel={__(id ? 'Update' : 'Create', 'zenboards')}
-				suffix="projects"
+				suffix="create-projects"
 				size="small"
 				formik={{
 					enableReinitialize: true,
