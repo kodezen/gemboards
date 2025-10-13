@@ -15,7 +15,7 @@ import { FaRegTrashAlt } from 'react-icons/fa';
 import { LuPencil } from 'react-icons/lu';
 import { folderIcon, projectIcon, scrumIcon } from '../../../../../../assets/icons';
 
-const ProjectMenus = ({ setId, setOpenModal }) => {
+const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
     const projects = useSelector(state => state.projects);
 
     const [openFolders, setOpenFolders] = useState([]);
@@ -89,9 +89,11 @@ const ProjectMenus = ({ setId, setOpenModal }) => {
     return (
         <>
             <Flex justify="space-between" align="center" gap={1} paddingTop="16px" paddingBottom="8px" mb={1}>
-                <Text fontSize="12px" fontWeight="500" lineHeight="16px" p={1}>
-                    {__(' PROJECT', 'zenboards')}
-                </Text>
+                {toggleOpen && (
+                    <Text fontSize="12px" fontWeight="500" lineHeight="16px" p={1}>
+                        {__(' PROJECT', 'zenboards')}
+                    </Text>
+                )}
                 <Button
                     aria-label="Add project"
                     variant="plain"
@@ -127,9 +129,11 @@ const ProjectMenus = ({ setId, setOpenModal }) => {
                             >
                                 {__(project.icon, 'zenboards')}
                             </Button>
-                            <Text fontSize="14px" fontWeight="500" lineHeight="20px">
-                                {project.title}
-                            </Text>
+                            {toggleOpen && (
+                                <Text fontSize="14px" fontWeight="500" lineHeight="20px">
+                                    {project.title}
+                                </Text>
+                            )}
                         </Flex>
 
                         <Flex gap={2} alignItems="center">

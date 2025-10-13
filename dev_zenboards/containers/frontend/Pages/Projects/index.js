@@ -12,7 +12,7 @@ import { addMemberToBoard } from '@ZRedux/slices/BoardSlice/boardMember/boardMem
 import { createFolder, getFolders } from '@ZRedux/slices/projectSlice/folderActions';
 import ProjectMenus from './ProjectMenus';
 
-const CreateProject = () => {
+const CreateProject = ({ toggleOpen }) => {
 	const projects = useSelector(state => state?.projects);
 	const [openModal, setOpenModal] = useState(false);
 	const [id, setId] = useState(null);
@@ -89,6 +89,7 @@ const CreateProject = () => {
 			<ProjectMenus
 				setId={setId}
 				setOpenModal={setOpenModal}
+				toggleOpen={toggleOpen}
 			/>
 
 			<ReactFormikModal

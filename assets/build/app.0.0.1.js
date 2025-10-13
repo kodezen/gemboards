@@ -4159,7 +4159,6 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/flex/flex.js");
 /* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/typography/text.js");
 /* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/button/button.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/box/box.js");
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "react");
@@ -4196,7 +4195,7 @@ const mainItems = [{
   icon: react_icons_io5__WEBPACK_IMPORTED_MODULE_5__.IoSettingsOutline,
   url: "/settings"
 }];
-const ZbSidebar = ({
+const ZBSidebar = ({
   toggleOpen
 }) => {
   const boards = (0,react_redux__WEBPACK_IMPORTED_MODULE_6__.useSelector)(state => state.boards);
@@ -4211,12 +4210,12 @@ const ZbSidebar = ({
   const activeRoutePathForBoards = `/${location.pathname.split('/')[2]}`;
   const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_6__.useDispatch)();
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.Fragment, {
-    children: toggleOpen ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Flex, {
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Flex, {
       direction: "column",
       padding: "20px 16px 0 16px",
-      width: toggleOpen ? "264px" : "0",
+      width: toggleOpen ? "264px" : "64px",
       borderRight: "1px solid var(--zenboards-border-color)",
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Text, {
+      children: [toggleOpen && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Text, {
         fontSize: "12px",
         fontWeight: "500",
         lineHeight: "16px",
@@ -4225,7 +4224,7 @@ const ZbSidebar = ({
         children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)(' MAIN', 'zenboards')
       }), mainItems.map((item, index, array) => {
         if (activeRoutePath === item.url) item.isActive = true;else item.isActive = false;
-        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Button, {
+        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Button, {
           onClick: () => navigate(item.url),
           _hover: {
             bg: "gray.50"
@@ -4240,72 +4239,27 @@ const ZbSidebar = ({
           padding: "8px",
           height: "auto",
           marginBottom: index === array.length - 1 ? "0px" : "4px",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Flex, {
-            gap: 1,
-            children: [item.icon && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(item.icon, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Text, {
-              fontSize: "14px",
-              fontWeight: "500",
-              lineHeight: "20px",
-              color: "var(--zenboards-font-color)",
-              children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)(item?.title, "zenboards")
-            })]
-          }), item?.isActive && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(react_icons_io__WEBPACK_IMPORTED_MODULE_11__.IoIosArrowForward, {})]
+          color: !toggleOpen && item.isActive ? "var(--zenboards-primary-color)" : "var(--zenboards-font-color)",
+          children: toggleOpen ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.Fragment, {
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Flex, {
+              gap: 1,
+              children: [item.icon && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(item.icon, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Text, {
+                fontSize: "14px",
+                fontWeight: "500",
+                lineHeight: "20px",
+                color: "var(--zenboards-font-color)",
+                children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)(item?.title, "zenboards")
+              })]
+            }), item?.isActive && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(react_icons_io__WEBPACK_IMPORTED_MODULE_11__.IoIosArrowForward, {})]
+          }) : item.icon && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(item.icon, {})
         }, item?.index);
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_ZContainers_frontend_Pages_Projects__WEBPACK_IMPORTED_MODULE_2__["default"], {})]
-    }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.Fragment, {
-      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.Box, {
-        py: "12px",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Text, {
-          fontSize: "12px",
-          my: '6px',
-          fontWeight: "medium",
-          color: "gray.600",
-          textAlign: "center",
-          children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)("MAIN", "zenboards")
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.Box, {
-          as: "ul",
-          align: "stretch",
-          spacing: "4px",
-          px: "8px",
-          mb: "16px",
-          children: mainItems.map(item => {
-            if (activeRoutePath === item.url) item.isActive = true;else item.isActive = false;
-            return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Flex, {
-              // textDecoration="none"
-              onClick: () => navigate(item.url)
-              // justify="space-between"
-              ,
-              align: "center",
-              px: "8px",
-              py: "5px",
-              cursor: "pointer",
-              _hover: {
-                bg: "gray.100"
-              },
-              borderRadius: "lg",
-              as: "li"
-              // justifyContent="flex-start"
-              ,
-              size: "sm",
-              fontWeight: item.isActive ? "medium" : "normal",
-              variant: "ghost",
-              bg: item.isActive ? "#E9F2FF" : "transparent",
-              color: item.isActive ? "blue.600" : "gray.600",
-              hover: {
-                bg: "blue.50",
-                color: "blue.600"
-              },
-              gap: 3,
-              mb: 1,
-              children: item.icon && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(item.icon, {})
-            }, item.title);
-          })
-        })]
-      })
+      }), toggleOpen && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_ZContainers_frontend_Pages_Projects__WEBPACK_IMPORTED_MODULE_2__["default"], {
+        toggleOpen: toggleOpen
+      })]
     })
   });
 };
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (ZbSidebar);
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (ZBSidebar);
 {/* <CreateBoard/>
  <OptionMenu/> */}
 {/* <Box >
@@ -4881,7 +4835,6 @@ __webpack_require__.r(__webpack_exports__);
 
 
 const Topbar = ({
-  onMenuToggle,
   setToggleOpen,
   toggleOpen
 }) => {
@@ -4912,12 +4865,12 @@ const Topbar = ({
       align: "center",
       borderBottom: "1px solid var(--zenboards-border-color)",
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Flex, {
-        justifyContent: "space-between",
+        justifyContent: toggleOpen ? "space-between" : "center",
         alignItems: "center",
         padding: "16px",
-        width: toggleOpen ? "264px" : "0",
+        width: toggleOpen ? "264px" : "64px",
         borderRight: "1px solid var(--zenboards-border-color)",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Image, {
+        children: [toggleOpen && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Image, {
           src: _ZUtils_helper__WEBPACK_IMPORTED_MODULE_4__.plugin_root_url + "/assets/images/logo.svg"
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.Button, {
           p: 0,
@@ -9011,7 +8964,8 @@ __webpack_require__.r(__webpack_exports__);
 
 const ProjectMenus = ({
   setId,
-  setOpenModal
+  setOpenModal,
+  toggleOpen
 }) => {
   const projects = (0,react_redux__WEBPACK_IMPORTED_MODULE_9__.useSelector)(state => state.projects);
   const [openFolders, setOpenFolders] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]);
@@ -9076,7 +9030,7 @@ const ProjectMenus = ({
       paddingTop: "16px",
       paddingBottom: "8px",
       mb: 1,
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.Text, {
+      children: [toggleOpen && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.Text, {
         fontSize: "12px",
         fontWeight: "500",
         lineHeight: "16px",
@@ -9112,7 +9066,7 @@ const ProjectMenus = ({
             lineHeight: "14px",
             color: "var(--zenboards-secondary-color)",
             children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)(project.icon, 'zenboards')
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.Text, {
+          }), toggleOpen && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.Text, {
             fontSize: "14px",
             fontWeight: "500",
             lineHeight: "20px",
@@ -9320,7 +9274,9 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-const CreateProject = () => {
+const CreateProject = ({
+  toggleOpen
+}) => {
   const projects = (0,react_redux__WEBPACK_IMPORTED_MODULE_13__.useSelector)(state => state?.projects);
   const [openModal, setOpenModal] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
   const [id, setId] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null);
@@ -9398,7 +9354,8 @@ const CreateProject = () => {
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.Fragment, {
     children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_ProjectMenus__WEBPACK_IMPORTED_MODULE_11__["default"], {
       setId: setId,
-      setOpenModal: setOpenModal
+      setOpenModal: setOpenModal,
+      toggleOpen: toggleOpen
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_ZComponents_Modal_ReactFormikModal__WEBPACK_IMPORTED_MODULE_3__["default"], {
       title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Create Project', 'zenboards'),
       isOpen: openModal,
@@ -16512,10 +16469,15 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
+
 const Layout = ({
   children
 }) => {
-  const [toggleOpen, setToggleOpen] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(true);
+  const [toggleOpen, setToggleOpen] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(() => {
+    const sideBarToggle = localStorage.getItem("ZBSBOpen");
+    return sideBarToggle ? JSON.parse(sideBarToggle) : true;
+  });
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => localStorage.setItem("ZBSBOpen", JSON.stringify(toggleOpen)), [toggleOpen]);
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.Fragment, {
     children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_ZComponents_TobBar__WEBPACK_IMPORTED_MODULE_2__["default"], {
       setToggleOpen: setToggleOpen,

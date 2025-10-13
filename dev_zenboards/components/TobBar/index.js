@@ -13,7 +13,7 @@ import { CiSearch } from "react-icons/ci";
 import { IoSettingsOutline } from "react-icons/io5";
 import { GoSidebarCollapse, GoSidebarExpand } from 'react-icons/go';
 
-const Topbar = ({ onMenuToggle, setToggleOpen, toggleOpen }) => {
+const Topbar = ({ setToggleOpen, toggleOpen }) => {
     const [searchQuery, setSearchQuery] = useState('');
     const profileSettings = useSelector((state) => state.settings.profileSettings);
     const [isOpen, setIsOpen] = useState(false);
@@ -41,8 +41,8 @@ const Topbar = ({ onMenuToggle, setToggleOpen, toggleOpen }) => {
         <>
             <Flex justify="space-between" align="center" borderBottom="1px solid var(--zenboards-border-color)">
 
-                <Flex justifyContent="space-between" alignItems="center" padding="16px" width={toggleOpen ? "264px" : "0"} borderRight="1px solid var(--zenboards-border-color)">
-                    <Image  src={plugin_root_url + "/assets/images/logo.svg"} />
+                <Flex justifyContent={toggleOpen ? "space-between" : "center"} alignItems="center" padding="16px" width={toggleOpen ? "264px" : "64px"} borderRight="1px solid var(--zenboards-border-color)">
+                    {toggleOpen && <Image  src={plugin_root_url + "/assets/images/logo.svg"} />}
                     <Button p={0} minW="auto" height="auto" variant="plain" onClick={() => setToggleOpen(!toggleOpen)}>
                         {toggleOpen ? <GoSidebarCollapse /> : <GoSidebarExpand />}
                     </Button>
