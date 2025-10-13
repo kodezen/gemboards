@@ -19,14 +19,12 @@ import { removeMemberFromBoard } from '@ZRedux/slices/BoardSlice/boardMember/boa
 //icons
 import { CiSearch } from "react-icons/ci";
 
-
 const roleOptions = [
     { label: __("Make Member", "zenboards"), value: "member" },
     { label: __("Make Manager", "zenboards"), value: "manager" },
     { label: __("Make Editor", "zenboards"), value: "Editor" },
     { label: __("Remove From Board", "zenboards"), value: "remove_from_board" , isDanger: true, },
 ];
-
 
 const MembersDrawer = ({
     open,
@@ -67,6 +65,7 @@ const MembersDrawer = ({
         };
         loadData();
     }, []);
+
     useEffect(() => {
         if (assignedMember?.length > 0) {
             setFilteredAssignedMembers(assignedMember?.filter(member =>
@@ -104,6 +103,7 @@ const MembersDrawer = ({
                         {__('Add Members', 'zenboards')}
                     </Button>
                 </Flex>
+
                 <Switch.Root
                     width='100%'
                     display="flex"
@@ -177,7 +177,6 @@ const MembersDrawer = ({
             </Flex>
 
             {isOpen && <AddMemberDropdown setIsOpen={setIsOpen} isLoading={loading} members={filteredAddMembers} boardId={boardId} />}
-
         </ZbDrawer>
     );
 };

@@ -15,6 +15,7 @@ import ProjectMenus from './ProjectMenus';
 const CreateProject = ({ toggleOpen }) => {
 	const projects = useSelector(state => state?.projects);
 	const [openModal, setOpenModal] = useState(false);
+	const [drawerOpen, setDrawerOpen] = useState(false);
 	const [id, setId] = useState(null);
 
 	const dispatch = useDispatch();
@@ -104,9 +105,25 @@ const CreateProject = ({ toggleOpen }) => {
 					initialValues: getInitialValues(id, projects.data),
 					onSubmit: onSubmitHandler,
 				}}
+				style={{
+					overlay: {
+						background: drawerOpen ? 'transparent' : 'rgba(41, 42, 46, 0.28)',
+						overflow: 'visible',
+						display: 'flex',
+						justifyContent: 'center',
+						zIndex: 9999,
+					},
+					content: {
+						inset: 'unset',
+						padding: 0,
+						border: 0,
+						overflow: 'none',
+						marginTop: '50px',
+					},
+				}}
 			>
-				<FormInner />
-			</ReactFormikModal>
+				<FormInner drawerOpen={drawerOpen} setDrawerOpen={setDrawerOpen} />
+			</ReactFormikModal >
 		</>
 	);
 };

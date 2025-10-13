@@ -1,5 +1,5 @@
 import React from 'react';
-import { Box, Text, Flex, Input, Textarea, VStack, Tag, HStack } from '@chakra-ui/react';
+import { Box, Text, Flex, Input, Textarea, Tag, HStack } from '@chakra-ui/react';
 import { Field, useFormikContext } from 'formik';
 import { __ } from '@wordpress/i18n';
 import CustomSwitch from '@ZComponents/CustomSwitch';

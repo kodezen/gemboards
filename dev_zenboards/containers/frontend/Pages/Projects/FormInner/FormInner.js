@@ -1,14 +1,6 @@
 import React from 'react';
 import {
-	Box,
-	Text,
-	Flex,
-	Input,
-	Textarea,
-	VStack,
-	AvatarGroup,
-	Avatar,
-	Tag,
+	Text, Flex, Input, Textarea, Drawer, Button, Portal, CloseButton, Tag, Icon, Avatar, AvatarGroup,
 } from '@chakra-ui/react';
 import { Field, useFormikContext } from 'formik';
 import { __ } from '@wordpress/i18n';
@@ -16,8 +8,11 @@ import CustomSwitch from '@ZComponents/CustomSwitch';
 import ZenTopBar from '@ZComponents/ZenTopBar';
 import ForBackground from './ForBackground';
 import { generateSlug } from '@ZUtils/helper';
+import { GoPlus } from 'react-icons/go';
+import { CiSearch } from 'react-icons/ci';
+import AddMemberDropdown from '../../TaskPage/MemberDrawer/AddMemberDropdown';
 
-const FormInner = () => {
+const FormInner = ({ setDrawerOpen, drawerOpen }) => {
 	const { setFieldValue } = useFormikContext();
 
 	return (
@@ -117,6 +112,45 @@ const FormInner = () => {
 					<Avatar.Root variant="solid">
 						<Avatar.Fallback>+3</Avatar.Fallback>
 					</Avatar.Root>
+
+					<Drawer.Root
+						open={drawerOpen}
+						onOpenChange={() => setDrawerOpen(!drawerOpen)}
+						size="md"
+						closeOnInteractOutside={false}
+					>
+						<Drawer.Trigger asChild>
+							<Avatar.Root size="xs" cursor="pointer">
+								<Avatar.Fallback>
+									<Icon as={GoPlus} fontSize="20px" />
+								</Avatar.Fallback>
+							</Avatar.Root>
+						</Drawer.Trigger>
+						<Portal>
+							<Drawer.Backdrop />
+							<Drawer.Positioner>
+								<Drawer.Content>
+									<Drawer.Header borderBottom="1px solid var(--zenboards-border-color)">
+										<Text
+											fontSize="sm"
+											fontWeight="semibold"
+											lineHeight="28px"
+										>
+											{__('Board members', 'zenboards')}
+										</Text>
+									</Drawer.Header>
+
+									<Drawer.Body>
+										
+									</Drawer.Body>
+
+									<Drawer.CloseTrigger asChild>
+										<CloseButton size="sm" />
+									</Drawer.CloseTrigger>
+								</Drawer.Content>
+							</Drawer.Positioner>
+						</Portal>
+					</Drawer.Root>
 				</AvatarGroup>
 			</Flex>
 		</Flex>

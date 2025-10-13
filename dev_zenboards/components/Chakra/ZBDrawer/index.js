@@ -24,6 +24,7 @@ const ZBDrawer = ({
     size = "md",
     close,
     closeOnInteractOutside = false,
+    suffix = "",
 }) => {
     const [drawerSize, setDrawerSize] = useState(size);
 
@@ -44,6 +45,7 @@ const ZBDrawer = ({
             onOpenChange={onOpenChange}
             closeOnInteractOutside={closeOnInteractOutside}
             modal={false}
+            suffix={suffix}
         >
             {triggerOpen && (
                 <Drawer.Trigger asChild>
