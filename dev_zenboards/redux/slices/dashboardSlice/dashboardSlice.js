@@ -42,7 +42,7 @@ const dashboardSlice = createSlice({
         data: {
             overview : [],
             weekTasks : [],
-            statusOverview : []
+            statusOverview : null
         },
     },
     reducers: {},
@@ -53,6 +53,9 @@ const dashboardSlice = createSlice({
             })
             .addCase(getDashboardWeekTasks.fulfilled, (state, action) => {
                 state.data.weekTasks = [action.payload];
+            })
+            .addCase(getDashboardStatusOverview.fulfilled, (state, action) => {
+                state.data.statusOverview = [action.payload];
             })
     }
 });

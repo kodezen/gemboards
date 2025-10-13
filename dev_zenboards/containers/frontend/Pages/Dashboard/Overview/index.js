@@ -7,7 +7,7 @@ import TaskThisWeek from './TasksThisWeek';
 import { settingsContent } from '../../../../../../assets/scss/chakra';
 import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { getDashboardOverview } from '@ZRedux/slices/dashboardSlice/dashboardSlice';
+import { getDashboardOverview, getDashboardStatusOverview } from '@ZRedux/slices/dashboardSlice/dashboardSlice';
 import { useState } from 'react';
 import {
   Box,
@@ -28,13 +28,26 @@ const Overview = () => {
         setLoading(false);
       }
     })();
-  }, [dispatch]);
+  }, []);
+  useEffect(() => {
+    (async () => {
+      setLoading(true);
+      try {
+        await dispatch(getDashboardStatusOverview());
+      } finally {
+        setLoading(false);
+      }
+    })();
+  }, []);
 
   if (isLoading) {
     return (
       <OverviewSkeleton />
     )
   }
+
+  console.log({dashboard});
+
   return (
     <Flex {...settingsContent} gap={6} width="1072px">
       <AllTasks dashboardOverview={dashboard?.overview} />
