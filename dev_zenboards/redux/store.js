@@ -7,6 +7,7 @@ import boardReducer from './slices/BoardSlice/BoardSlice';
 import userReducer from './slices/userSlice/userSlice';
 import tasksReducer from './slices/tasksSlice/tasksSlice';
 import projectReducer from './slices/projectSlice/projectSlice';
+import authReducer from './slices/authSlice/authSlice';
 
 let middleware = [];
 if ( process.env.NODE_ENV !== 'production' ) {
@@ -15,6 +16,7 @@ if ( process.env.NODE_ENV !== 'production' ) {
 
 const store = configureStore( {
 	reducer: {
+		auth: authReducer,
 		users: userReducer,
 		projects: projectReducer,
 		boards: boardReducer,

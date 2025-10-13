@@ -19,7 +19,7 @@ export const {
 	route_path,
 	site_url,
 	app_route,
-} = ZenBoardsGlobal;
+} = window.ZenBoardsGlobal;
 
 export const API = axios.create({
 	baseURL: rest_url,
@@ -40,9 +40,9 @@ export const runUploader = (config = {}) => {
 
 		// Create a new media frame
 		frame = wp.media({
-			title: __('Select or Upload Media', 'zencommunity'),
+			title: __('Select or Upload Media', 'zenboards'),
 			button: {
-				text: __('Use this media', 'zencommunity'),
+				text: __('Use this media', 'zenboards'),
 			},
 			multiple: false, // Set to true to allow multiple files to be selected
 			...config,
@@ -383,3 +383,13 @@ export const initialColumnData = () => {
 		},
 	]
 }
+
+export const PrivateRoutes = ({children}) => {
+    const location = useLocation();
+    if (current_logged_user?.id || workspace_visibility === 'guest') {
+        return children;
+    }else if(!current_logged_user && workspace_visibility !== 'guest'){
+		<Navigate to='/login' state={{from: location}} replace></Navigate>;
+	}
+    return <Navigate to='/login' state={{from: location}} replace></Navigate>;
+};

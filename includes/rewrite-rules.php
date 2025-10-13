@@ -83,6 +83,12 @@ class RewriteRules {
             'index.php?zenboards_app_route=settings',
             'top'
         );
+
+         add_rewrite_rule(
+            '^workspace/login/?$',
+            'index.php?zenboards_app_route=login',
+            'top'
+        );
 	}
 
 	public function set_query_vars( $vars ) {

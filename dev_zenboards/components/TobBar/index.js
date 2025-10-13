@@ -22,6 +22,7 @@ import { IoIosMenu, IoIosArrowDown, IoMdNotificationsOutline  } from "react-icon
 import { CiSearch } from "react-icons/ci";
 import { IoSettingsOutline } from "react-icons/io5";
 import { getProfileSettings } from '@ZRedux/slices/settingSlice/settingSlice';
+import { MdLogout } from 'react-icons/md';
 
 const Topbar = ({ onMenuToggle, setToggleOpen, toggleOpen }) => {
     const [searchQuery, setSearchQuery] = useState('');
@@ -138,6 +139,10 @@ const Topbar = ({ onMenuToggle, setToggleOpen, toggleOpen }) => {
                                         <Menu.Item value="settings">
                                             <IoSettingsOutline />
                                             {__("Settings", "zenboards")}
+                                        </Menu.Item>
+                                        <Menu.Item value="logout">
+                                            <MdLogout />
+                                            {__("Logout", "zenboards")}
                                         </Menu.Item>
                                     </Menu.Content>
                                 </Menu.Positioner>
