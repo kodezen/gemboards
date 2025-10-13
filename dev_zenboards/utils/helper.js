@@ -1,7 +1,7 @@
 import { __ } from "@wordpress/i18n";
 import { showNotification } from "@ZRedux/slices/notificationSlice/notificationSlice";
 import axios, { AxiosError } from "axios";
-import { useLocation } from "react-router-dom";
+import { Navigate, useLocation } from "react-router-dom";
 
 export const {
 	zenboards_nonce,
@@ -386,7 +386,7 @@ export const initialColumnData = () => {
 
 export const PrivateRoutes = ({children}) => {
     const location = useLocation();
-    if (current_user_id) {
+    if (current_user_id && current_user_id !== "0") {
         return children;
     }
     return <Navigate to='/login' state={{from: location}} replace></Navigate>;
