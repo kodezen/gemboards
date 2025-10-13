@@ -69,7 +69,7 @@ const SortableColumn = ({
   const currentBoardMembers = values?.board_members || [];
 
   const handleCardReorder = (newCards) => {
-    const updatedColumns = columns.map((col) =>
+    const updatedColumns = columns?.map((col) =>
       col.id === column.id ? { ...col, cards: newCards } : col
     );
     setColumns(updatedColumns);
@@ -89,12 +89,12 @@ const SortableColumn = ({
       // dispatch(removeMemberFromCard(memberData));
   }
 
-  useEffect(() => {
-      if (searchQuery) {
-          const filteredMembers = currentBoardMembers.filter((member) => member?.name.toLowerCase().includes(searchQuery.toLowerCase()));
-          setFilteredMembers(filteredMembers);
-      } else setFilteredMembers(currentBoardMembers);
-  }, [searchQuery, currentBoardMembers]);
+  // useEffect(() => {
+  //     if (searchQuery) {
+  //         const filteredMembers = currentBoardMembers.filter((member) => member?.name.toLowerCase().includes(searchQuery.toLowerCase()));
+  //         setFilteredMembers(filteredMembers);
+  //     } else setFilteredMembers(currentBoardMembers);
+  // }, [searchQuery, currentBoardMembers]);
 
   const priorityOptions = [
       { value: 'high', label: <Text as="span" color="#C9372C" display="flex" alignItems="center" gap="6px" fontSize="14px"><CiFlag1 /> {__('High', 'zenboards')}</Text> },

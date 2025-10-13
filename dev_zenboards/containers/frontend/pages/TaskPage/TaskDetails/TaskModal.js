@@ -122,7 +122,7 @@ const TaskModal = ({
         }
     };
 
-    const taskPriority = cardData?.priority?.length > 0 ? cardData?.priority.map(p => ({
+    const taskPriority = cardData?.priority?.length > 0 ? cardData?.priority?.map(p => ({
         name: capitalizeFirstLetter(p.name),
         value: p.slug,
     })) : [];
@@ -346,7 +346,7 @@ const TaskModal = ({
                 </Button>
 
                 {cardData?.attachments && cardData.attachments.length > 0 && (
-                    cardData.attachments.map((attachment, index) => {
+                    cardData.attachments?.map((attachment, index) => {
                         const isImage = /\.(jpg|jpeg|png|gif|webp)$/i.test(attachment.file_name || attachment.file_url);
                         return (
                             <Box
