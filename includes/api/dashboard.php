@@ -41,52 +41,46 @@ class Dashboard {
 			$this->namespace,
 			'/' . $this->rest_base . '/overview',
 			[
-				[
-					'methods'             => WP_REST_Server::READABLE,
-					'callback'            => [ $this, 'get_overview' ],
-					'permission_callback' => [ $this, 'can_view_overview' ],
-					'args'                => [],
-					'schema'              => [ $this, 'get_overview_schema' ],
-				],
-			]
+				'methods'             => WP_REST_Server::READABLE,
+				'callback'            => [ $this, 'get_overview' ],
+				'permission_callback' => [ $this, 'can_view_overview' ],
+				'args'                => [],
+				'schema'              => [ $this, 'get_overview_schema' ],
+			],
 		);
 		register_rest_route(
 			$this->namespace,
 			'/' . $this->rest_base . '/status-overview',
 			[
-				[
-					'methods'             => WP_REST_Server::READABLE,
-					'callback'            => [ $this, 'get_status_overview' ],
-					'permission_callback' => [ $this, 'can_view_overview' ],
-					'args'                => [],
-					'schema'              => [
-						'$schema' => 'http://json-schema.org/draft-04/schema#',
-						'title'   => __( 'Dashboard Status Overview', 'zenboards' ),
-						'type'    => 'array',
-						'items'   => [
-							'type'       => 'object',
-							'properties' => [
-								'title'      => 'string',
-								'slug'       => 'string',
-								'card_count' => 'integer',
-							]
+				'methods'             => WP_REST_Server::READABLE,
+				'callback'            => [ $this, 'get_status_overview' ],
+				'permission_callback' => [ $this, 'can_view_overview' ],
+				'args'                => [],
+				'schema'              => [
+					'$schema' => 'http://json-schema.org/draft-04/schema#',
+					'title'   => __( 'Dashboard Status Overview', 'zenboards' ),
+					'type'    => 'array',
+					'items'   => [
+						'type'       => 'object',
+						'properties' => [
+							'title'      => 'string',
+							'slug'       => 'string',
+							'card_count' => 'integer',
 						]
-					],
+					]
 				],
-			]
+			],
 		);
 		register_rest_route(
 			$this->namespace,
 			'/' . $this->rest_base . '/current-week-tasks',
 			[
-				[
-					'methods'             => WP_REST_Server::READABLE,
-					'callback'            => [ $this, 'get_current_week_tasks' ],
-					'permission_callback' => [ $this, 'can_view_overview' ],
-					'args'                => [],
-					'schema'              => [ $this, 'get_current_week_schema' ],
-				],
-			]
+				'methods'             => WP_REST_Server::READABLE,
+				'callback'            => [ $this, 'get_current_week_tasks' ],
+				'permission_callback' => [ $this, 'can_view_overview' ],
+				'args'                => [],
+				'schema'              => [ $this, 'get_current_week_schema' ],
+			],
 		);
 	}
 
@@ -168,7 +162,7 @@ class Dashboard {
 							c.sort_order as sort_order
 						FROM
 							$wpdb->posts p
-							INNER JOIN {$wpdb->prefix}zenboards_cards c
+							INNER JOIN {$wpdb->prefix}zenboards_cards c ON c.task_id = p.ID
 						WHERE
 							p.post_type = 'zenboards_task'
 							AND p.post_date >= %s ORDER BY p.ID DESC LIMIT 5", date( 'Y-m-d H:i:s', $weekend['start'] )
