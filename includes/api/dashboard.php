@@ -52,6 +52,31 @@ class Dashboard {
 		);
 		register_rest_route(
 			$this->namespace,
+			'/' . $this->rest_base . '/status-overview',
+			[
+				[
+					'methods'             => WP_REST_Server::READABLE,
+					'callback'            => [ $this, 'get_status_overview' ],
+					'permission_callback' => [ $this, 'can_view_overview' ],
+					'args'                => [],
+					'schema'              => [
+						'$schema' => 'http://json-schema.org/draft-04/schema#',
+						'title'   => __( 'Dashboard Status Overview', 'zenboards' ),
+						'type'    => 'array',
+						'items'   => [
+							'type'       => 'object',
+							'properties' => [
+								'title'      => 'string',
+								'slug'       => 'string',
+								'card_count' => 'integer',
+							]
+						]
+					],
+				],
+			]
+		);
+		register_rest_route(
+			$this->namespace,
 			'/' . $this->rest_base . '/current-week-tasks',
 			[
 				[
@@ -67,7 +92,7 @@ class Dashboard {
 
 	public function can_view_overview( WP_REST_Request $request ): bool {
 		// @TODO - Check current user's role
-		return true;
+		return is_user_logged_in();
 	}
 
 	public function get_overview_schema() {
@@ -108,6 +133,19 @@ class Dashboard {
 		$result->completed_count   = (int) $result->completed_count;
 
 		wp_send_json( $result );
+	}
+
+	public function get_status_overview() {
+		global $wpdb;
+
+		return $wpdb->get_results( "SELECT
+				col.title,
+				col.slug,
+				COUNT(c.id) AS card_count
+			FROM
+				{$wpdb->prefix}zenboards_columns col
+				INNER JOIN {$wpdb->prefix}zenboards_cards c ON c.column_id = col.id
+				GROUP BY col.title, col.slug" );
 	}
 
 	public function get_current_week_schema() {
@@ -252,7 +290,7 @@ class Dashboard {
 
 			$activity_data = [];
 
-			$column = array_filter( $columns[(int) $result->board_id], function ( $item ) use ( $result ) {
+			$column = array_filter( $columns[ (int) $result->board_id ], function ( $item ) use ( $result ) {
 				return (int) $item['id'] === (int) $result->column_id;
 			} );
 			$column = reset( $column );
