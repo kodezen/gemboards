@@ -239,6 +239,7 @@ const Checklist = ({ cardData, addMember }) => {
                         mt={2}
                         size="sm"
                     />
+                    
                     <HStack mt={2}>
                         <Button
                             onClick={() => {
@@ -250,7 +251,7 @@ const Checklist = ({ cardData, addMember }) => {
                             size="sm"
                             bg="var(--zenboards-primary-color)"
                         >
-                           {__('Add', 'zenboards')}
+                            {__('Add', 'zenboards')}
                         </Button>
                         <Button
                             onClick={() => {
@@ -272,7 +273,7 @@ const Checklist = ({ cardData, addMember }) => {
                     variant="outline"
                     colorScheme="purple"
                 >
-                    {__('Add Subtask', 'zenboards')}
+                    {__('Add another Subtask', 'zenboards')}
                 </Button>
             )}
         </Box>
