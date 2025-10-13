@@ -71,6 +71,20 @@ class Users extends WP_REST_Controller {
 				],
 			]
 		);
+
+		register_rest_route(
+			$this->namespace,
+			'/' . $this->rest_base . '/me',
+			[
+				[
+					'methods'             => WP_REST_Server::READABLE,
+					'callback'            => [ $this, 'get_current_user' ],
+					'permission_callback' => [ $this, 'can_access_users' ],
+					'args'                => [],
+					'schema'              => [ $this, 'get_item_schema' ],
+				],
+			]
+		);
 	}
 
 	public function can_access_users( WP_REST_Request $request ): bool {
@@ -181,7 +195,16 @@ class Users extends WP_REST_Controller {
 	 */
 	public function get_item( $request ) {
 		$user_id = $request->get_param( 'id' );
-		$user    = get_user( $user_id );
+
+		return $this->get_user( $user_id );
+	}
+
+	public function get_current_user() {
+		return $this->get_user( get_current_user_id() );
+	}
+
+	private function get_user( int $user_id ) {
+		$user = get_user( $user_id );
 		if ( ! $user ) {
 			return new WP_Error( 'invalid-user', __( 'Invalid user.', 'zenboards' ) );
 		}
