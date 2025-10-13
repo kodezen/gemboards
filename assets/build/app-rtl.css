@@ -1357,3 +1357,102 @@ body {
   line-height: 21px;
   margin: 0;
 }
+
+.zen-com-select {
+  font-size: 14px;
+}
+.zen-com-select--width-full {
+  width: 100%;
+}
+.zen-com-select--120 {
+  width: 120px;
+}
+.zen-com-select--136 {
+  width: 136px;
+}
+.zen-com-select--140 {
+  width: 140px;
+}
+.zen-com-select--150 {
+  width: 150px;
+}
+.zen-com-select--164 {
+  width: 164px;
+}
+.zen-com-select--214 {
+  width: 214px;
+}
+.zen-com-select--200 {
+  width: 200px;
+}
+.zen-com-select--250 {
+  width: 250px;
+}
+.zen-com-select--300 {
+  width: 300px;
+}
+.zen-com-select .zen-com-select__control {
+  border: 1px solid #CBD1D7;
+  background: #FFF;
+  border-radius: 4px;
+  box-shadow: none;
+}
+.zen-com-select .zen-com-select__control .zen-com-select__input-container .zen-com-select__input {
+  box-shadow: none;
+  height: 100%;
+  min-height: unset;
+}
+.zen-com-select .zen-com-select__menu {
+  background: #fff;
+  min-width: 100%;
+  box-shadow: 0 0 1px 0 rgba(20, 26, 36, 0.3), 0 8px 16px 0 rgba(20, 26, 36, 0.1);
+  padding: "4px";
+}
+.zen-com-select .zen-com-select__option {
+  color: var(--zenboard-font-color);
+  cursor: pointer;
+  white-space: nowrap;
+  width: calc(100% - 16px);
+  margin: 8px auto;
+  border-radius: 4px;
+}
+.zen-com-select .zen-com-select__option:hover, .zen-com-select .zen-com-select__option:active {
+  background: var(--zenboard-primary-color) !important;
+  -webkit-tap-highlight-color: none !important;
+}
+.zen-com-select .zen-com-select__option--is-focused {
+  background: var(--zenboard-primary-color) !important;
+  color: #fff !important;
+}
+.zen-com-select .zen-com-select__option--is-selected {
+  background: var(--zenboard-primary-color) !important;
+  color: #fff !important;
+}
+.zen-com-select .zen-com-select__multi-value {
+  background: var(--zenboard-primary-color) !important;
+}
+.zen-com-select .zen-com-select__multi-value__label {
+  color: #fff !important;
+}
+.zen-com-select .zen-com-select__multi-value__remove {
+  color: #E2483D;
+}
+.zen-com-select .zen-com-select__single-value {
+  color: #141A24;
+}
+.zen-com-select--transparent .zen-com-select__control {
+  border: none;
+}
+.zen-com-select--transparent .zen-com-select__placeholder {
+  font-size: 14px;
+  color: var(--zenboard-font-color);
+  font-weight: 500;
+}
+.zen-com-select--transparent .zen-com-select__indicator-separator {
+  display: none;
+}
+.zen-com-select--transparent .zen-com-select__dropdown-indicator {
+  padding: 8px 0 8px 8px;
+  color: var(--zenboard-font-color);
+  font-weight: 500;
+}
