@@ -14,6 +14,7 @@ import { FaPlus, FaRegStar } from 'react-icons/fa6';
 import { HiOutlineArchive } from 'react-icons/hi';
 import { FaRegTrashAlt } from 'react-icons/fa';
 import { deleteFolder } from '@ZRedux/slices/projectSlice/folderActions';
+import { copyToClipboard, site_url } from '@ZUtils/helper';
 
 const FolderMap = ({
     openProjects,
@@ -24,6 +25,7 @@ const FolderMap = ({
     setOpenFolderModal,
     toggleFolder,
     openFolders,
+    setBoardID,
 }) => {
     const { folders } = useSelector(state => state.projects);
     const boards = useSelector(state => state.boards);
@@ -115,7 +117,8 @@ const FolderMap = ({
                                                     icon: <LuPencil />,
                                                     styles: { fontWeight: '500' },
                                                     onClick: () => {
-
+                                                        setOpenBoardModal(true)
+                                                        setBoardID(folder?.board_id)
                                                     },
                                                 },
                                                 {
@@ -124,7 +127,7 @@ const FolderMap = ({
                                                     icon: <GoLink />,
                                                     styles: { fontWeight: '500' },
                                                     onClick: () => {
-
+                                                        copyToClipboard(site_url + `/workspace/boards/${folder?.board_id}`)
                                                     },
                                                 },
                                                 {
@@ -260,7 +263,6 @@ const FolderMap = ({
                                                             icon: <LuPencil />,
                                                             styles: { fontWeight: '500' },
                                                             onClick: () => {
-
                                                             },
                                                         },
                                                         {
@@ -269,7 +271,7 @@ const FolderMap = ({
                                                             icon: <GoLink />,
                                                             styles: { fontWeight: '500' },
                                                             onClick: () => {
-
+                                                                
                                                             },
                                                         },
                                                         {
@@ -308,19 +310,20 @@ const FolderMap = ({
 
                                                             },
                                                         },
-                                                        {
-                                                            label: __('Delete', 'zenboards'),
-                                                            value: 'delete',
-                                                            icon: <FaRegTrashAlt />,
-                                                            styles: {
-                                                                color: 'fg.error',
-                                                                fontWeight: '600',
-                                                                _hover: { bg: 'bg.error', color: 'fg.error' },
-                                                            },
-                                                            onClick: () => {
-
-                                                            },
-                                                        },
+                                                        // {
+                                                        //     label: __('Delete', 'zenboards'),
+                                                        //     value: 'delete',
+                                                        //     icon: <FaRegTrashAlt />,
+                                                        //     styles: {
+                                                        //         color: 'fg.error',
+                                                        //         fontWeight: '600',
+                                                        //         _hover: { bg: 'bg.error', color: 'fg.error' },
+                                                        //     },
+                                                        //     onClick: () => {
+                                                        //         setOpenBoardModal(true)
+                                                        //         setBoardID(board)
+                                                        //     },
+                                                        // },
                                                     ]}
                                                 />
                                             </Flex>

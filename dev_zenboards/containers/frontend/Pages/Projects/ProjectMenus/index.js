@@ -22,6 +22,7 @@ const ProjectMenus = ({ setId, setOpenModal }) => {
     const [openProjects, setOpenProjects] = useState([projects?.data.length > 0 ? projects?.data[0]?.id : null]);
     const [openFolderModal, setOpenFolderModal] = useState(false);
     const [openBoardModal, setOpenBoardModal] = useState(false);
+    const [boardID, setBoardID] = useState(null);
     const [projectId, setProjectId] = useState(null);
     const [folderId, setFolderId] = useState(null);
     
@@ -116,6 +117,7 @@ const ProjectMenus = ({ setId, setOpenModal }) => {
             title: 'Scrum',
             desc: 'Plan and track work in sprints',
             value: 'scrum',
+            tag: __('Comming Soon', 'zenboards'),
             onclick: () => { },
         },
     ];
@@ -270,6 +272,7 @@ const ProjectMenus = ({ setId, setOpenModal }) => {
                         setOpenFolderModal={setOpenFolderModal}
                         toggleFolder={toggleFolder}
                         openFolders={openFolders}
+                        setBoardID={setBoardID}
                     />
 
                 </Box>
@@ -283,7 +286,6 @@ const ProjectMenus = ({ setId, setOpenModal }) => {
                     id={folderId}
                 />
             }
-
             {openBoardModal &&
                 <CreateBoard
                     isOpen={openBoardModal}
@@ -294,6 +296,7 @@ const ProjectMenus = ({ setId, setOpenModal }) => {
                     }}
                     project_id={projectId}
                     folder_id={folderId}
+                    id={boardID}
                 />
             }
         </Flex>
