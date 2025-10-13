@@ -49,13 +49,13 @@ const dashboardSlice = createSlice({
     extraReducers: (builder) => {
         builder
             .addCase(getDashboardOverview.fulfilled, (state, action) => {
-                state.data.overview = [action.payload];
+                state.data.overview = action.payload;
             })
             .addCase(getDashboardWeekTasks.fulfilled, (state, action) => {
-                state.data.weekTasks = [action.payload];
+                state.data.weekTasks = action.payload;
             })
             .addCase(getDashboardStatusOverview.fulfilled, (state, action) => {
-                state.data.statusOverview = [action.payload];
+                state.data.statusOverview = action.payload;
             })
     }
 });

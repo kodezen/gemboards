@@ -3,13 +3,15 @@ import { __ } from '@wordpress/i18n';
 import React from 'react';
 import { Cell, Pie, PieChart, Tooltip, Legend } from 'recharts';
 
-const StatusOverview = () => {
+const StatusOverview = ({statusOverview}) => {
   const data = [
     { name: 'To do', value: 80 },
     { name: 'In progress', value: 40 },
     { name: 'Done', value: 40 },
   ];
+  console.log({statusOverview})
 
+  
   const COLORS_MAP = {
     "To do": "var(--zenboards-border-color)",
     "In progress": "var(--zenboards-primary-color)",

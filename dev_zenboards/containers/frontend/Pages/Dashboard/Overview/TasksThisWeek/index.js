@@ -62,7 +62,7 @@ const TaskThisWeek = () => {
         </Table.Row>
       </Table.Header>
       <Table.Body borderInline='1px solid var(--zenboards-border-color)'>
-        {dashboard?.weekTasks[0]?.map((item) => {
+        {dashboard?.weekTasks?.map((item) => {
           const formatStatusSlug = (slug) =>slug ?.split('-').map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
           const statusSlug = item.column?.slug;
           const { color, bg } = getStatusBadgeColor(statusSlug);

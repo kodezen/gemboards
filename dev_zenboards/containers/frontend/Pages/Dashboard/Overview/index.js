@@ -46,8 +46,6 @@ const Overview = () => {
     )
   }
 
-  console.log({dashboard});
-
   return (
     <Flex {...settingsContent} gap={6} width="1072px">
       <AllTasks dashboardOverview={dashboard?.overview} />
@@ -58,7 +56,7 @@ const Overview = () => {
         </Box>
 
         <Box flex={1} border='1px solid var(--zenboards-border-color)' borderRadius='6px'>
-          <StatusOverview />
+          <StatusOverview statusOverview={dashboard?.statusOverview}/>
         </Box>
       </Flex>
       <TaskThisWeek />
