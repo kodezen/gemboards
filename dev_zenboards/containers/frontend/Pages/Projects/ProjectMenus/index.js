@@ -203,9 +203,6 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
                                                     onClick={item.value === 'kanban' ? () => item.onclick(project.id) : item.onclick}
                                                     marginTop='6px'
                                                     disabled={item?.disabled}
-                                                    // disabled={item.disabled}
-                                                    // opacity={item.disabled ? 0.5 : 1}
-                                                    // cursor={item.disabled ? 'not-allowed' : 'pointer'}
                                                 >
                                                     <Flex gap='8px' alignItems="flex-start">
                                                         <Icon size="sm">{item.icon}</Icon>
