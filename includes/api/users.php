@@ -64,7 +64,7 @@ class Users extends WP_REST_Controller {
 						'id' => [
 							'type'        => 'integer',
 							'required'    => true,
-							'description' => __( 'Board ID', 'zenboards' ),
+							'description' => __( 'User ID', 'zenboards' ),
 						],
 					],
 					'schema'              => [ $this, 'get_item_schema' ],
@@ -163,5 +163,72 @@ class Users extends WP_REST_Controller {
 				'per_page'     => $per_page,
 			],
 		] );
+	}
+
+	public function get_item_schema(): array {
+		$users = Helper::config( 'api_schemas.users' );
+
+		return [
+			'type'       => 'object',
+			'properties' => $users['items']['properties'],
+		];
+	}
+
+	/**
+	 * @param WP_REST_Request $request Full details about the request.
+	 *
+	 * @return WP_REST_Response|WP_Error Response object on success, or WP_Error object on failure.
+	 */
+	public function get_item( $request ) {
+		$user_id = $request->get_param( 'id' );
+		$user    = get_user( $user_id );
+		if ( ! $user ) {
+			return new WP_Error( 'invalid-user', __( 'Invalid user.', 'zenboards' ) );
+		}
+
+		$user_data = [
+			'id'          => $user->ID,
+			'first_name'  => $user->first_name,
+			'last_name'   => $user->last_name,
+			'name'        => $user->display_name,
+			'email'       => $user->user_email,
+			'url'         => $user->user_url,
+			'description' => $user->description,
+			'avatar_url'  => get_avatar_url( $user->ID ),
+			'registered'  => $user->user_registered,
+			'projects'    => []
+		];
+
+		global $wpdb;
+		$projects = $wpdb->get_results(
+			$wpdb->prepare(
+				"SELECT
+						p.id AS permission_id,
+						pr.id AS project_id,
+						p.user_id AS user_id,
+						p.`role`,
+						p.object_type AS type,
+						pr.owner_id,
+						pr.title,
+						pr.slug,
+						pr.project_status,
+						pr.description,
+						pr.icon,
+						pr.color,
+						pr.created_at,
+						pr.updated_at
+					FROM
+						{$wpdb->prefix}zenboards_permissions p
+						INNER JOIN {$wpdb->prefix}zenboards_projects pr ON p.object_id = pr.id
+					WHERE
+						p.object_type = 'project' AND p.user_id = %d", $user->ID
+			)
+		);
+
+		if ( is_array( $projects ) ) {
+			$user_data['projects'] = $projects;
+		}
+
+		return rest_ensure_response( $user_data );
 	}
 }
