@@ -84,7 +84,6 @@ const ColumnCard = ({
   const columnMenu = (
     <ZMenu
       btnStyles={{
-        bg: "transparent",
         color: "var(--zenboards-text-color)",
         borderRadius: "4px",
         border: "1px solid #E0E4E8 !important",

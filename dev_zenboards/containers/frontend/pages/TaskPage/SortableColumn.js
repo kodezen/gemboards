@@ -17,6 +17,7 @@ import { adjustColor, generatePastelColor } from './helper.js';
 import ZBEditableText from '@ZComponents/Chakra/ZBEditableText';
 import { Avatar, AvatarGroup, Icon } from "@chakra-ui/react";
 import Select from "react-select";
+import { addMemberToCard, removeMemberFromCard } from '@ZRedux/slices/BoardSlice/cardMember/cardMember';
 
 //icons
 import { CiFlag1 } from "react-icons/ci";
@@ -27,6 +28,9 @@ import { IoIosArrowDown, IoIosArrowUp, IoMdCheckmark } from "react-icons/io";
 import { FiUserPlus, FiCalendar, FiFlag } from "react-icons/fi";
 import { GoPlus } from "react-icons/go";
 import ZBTable from '@ZComponents/Chakra/ZBTable';
+import CustomDateDropdown from './TaskDetails/CustomDateSelector.js';
+import SelectAndAddMembers from '@ZComponents/SelectAndAddMembers/index.js';
+import { useEffect } from 'react';
 
 const SortableColumn = ({
   index: columnIndex,
@@ -59,8 +63,10 @@ const SortableColumn = ({
   const cardData = column?.cards?.[0] || {};
   const taskPriority = [];
   const [openAddDate, setOpenAddDate] = useState(false);
-  const [openAddDateFromRight, setOpenAddDateFromRight] = useState(false);
   const [openAddMembers, setOpenAddMembers] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [filteredMembers, setFilteredMembers] = useState([]);
+  const currentBoardMembers = values?.board_members || [];
 
   const handleCardReorder = (newCards) => {
     const updatedColumns = columns.map((col) =>
@@ -73,59 +79,29 @@ const SortableColumn = ({
     dispatch(deleteColumn({ column_id, board_id: values.board_id }));
   };
 
+  const handleAddMember = (member) => {
+      // const memberData = { board_id: cardData.board_id, column_id: cardData?.column_id, card_id: cardData.id, user_id: member?.ID || member?.id };
+      // dispatch(addMemberToCard(memberData));
+  }
+
+  const handleRemoveMember = (member) => {
+      // const memberData = { board_id: cardData.board_id, column_id: cardData?.column_id, card_id: cardData.id, user_id: member?.ID || member?.id };
+      // dispatch(removeMemberFromCard(memberData));
+  }
+
+  useEffect(() => {
+      if (searchQuery) {
+          const filteredMembers = currentBoardMembers.filter((member) => member?.name.toLowerCase().includes(searchQuery.toLowerCase()));
+          setFilteredMembers(filteredMembers);
+      } else setFilteredMembers(currentBoardMembers);
+  }, [searchQuery, currentBoardMembers]);
+
   const priorityOptions = [
       { value: 'high', label: <Text as="span" color="#C9372C" display="flex" alignItems="center" gap="6px" fontSize="14px"><CiFlag1 /> {__('High', 'zenboards')}</Text> },
       { value: 'medium', label: <Text as="span" color="#E2B203" display="flex" alignItems="center" gap="6px" fontSize="14px"><CiFlag1 /> {__('Medium', 'zenboards')}</Text> },
       { value: 'low', label: <Text as="span" color="#454F59" display="flex" alignItems="center" gap="6px" fontSize="14px"><CiFlag1 /> {__('Low', 'zenboards')}</Text> },
   ];
 
-  const taskInput = () => (
-    <Box
-      display="flex"
-      flexDirection="column"
-      width="100%"
-      gap="8px"
-      alignItems="start"
-    >
-      <Input
-        width="100%"
-        bg="#FFF"
-        name="card_title"
-        placeholder="Enter task name"
-        onChange={(e) => {
-          const value = e.target.value;
-
-          setCurrentColumnId(column?.id);
-          setFieldValue('card_title', value);
-          setFieldValue('card_slug', generateSlug(value));
-          setFieldValue('column_id', column?.id);
-        }}
-      />
-      <Box display="flex" alignItems="center" gap="8px">
-        <Button
-          variant="solid"
-          size="xs"
-          bg="var(--zenboards-primary-color)"
-          color="#FFF"
-          loading={isSubmitting}
-          disabled={isSubmitting || !values?.card_title}
-          onClick={handleSubmit}
-        >
-          {__('Save', 'zenboards')}
-        </Button>
-        <Button
-          variant="solid"
-          size="xs"
-          onClick={(e) => {
-            e.stopPropagation();
-            setOpenTaskInput(false);
-          }}
-        >
-          {__('Close', 'zenboards')}
-        </Button>
-      </Box>
-    </Box>
-  );
   const listTaskRow = () => (
     <Flex
       role="row"
@@ -220,7 +196,7 @@ const SortableColumn = ({
       </Box>
 
       {/* Assignees (15%) */}
-      <Box flexBasis="15%" flexShrink={0}>
+      <Box flexBasis="15%" flexShrink={0} position={"relative"}>
         <AvatarGroup size="xs" stacking="last-on-top">
           {/* Show added assignees here */}
           {cardData?.assignee?.map((item) => (
@@ -229,16 +205,30 @@ const SortableColumn = ({
                   <Avatar.Image src={item?.src ? item?.src : plugin_root_url + "/assets/images/avatar_placeholder.png"} />
               </Avatar.Root>
           ))}
-          <Avatar.Root size="xs" onClick={() => { setOpenAddMembers(false) }} cursor="pointer">
+          <Avatar.Root size="xs" onClick={() => { setOpenAddMembers(prev => !prev) }} cursor="pointer">
               <Avatar.Fallback>
                   <Icon as={GoPlus} fontSize="20px" />
               </Avatar.Fallback>
           </Avatar.Root>
       </AvatarGroup>
+
+      {(openAddMembers && openTaskInput) && (
+          <SelectAndAddMembers
+              members={filteredMembers}
+              setSearchQuery={setSearchQuery}
+              assignees={cardData?.assignee}
+              setIsOpen={ setOpenAddMembers}
+              suffix={openAddMembers ? 'task-modal' : 'task-modal-right'}
+              addAction={handleAddMember}
+              removeAction={handleRemoveMember}
+              top={"45px"}
+              left={"-50%"}
+          />
+      )}
       </Box>
 
       {/* Date (15%) */}
-      <Box flexBasis="15%" flexShrink={0}>
+      <Box flexBasis="15%" flexShrink={0} position={"relative"}>
         <Button
             fontSize="12px"
             fontWeight="400"
@@ -248,12 +238,22 @@ const SortableColumn = ({
             borderRadius="4px"
             border={"1px solid #BAC2CB"}
             padding="8px 4px"
-            onClick={() => { setOpenAddDate(false); }}
+            onClick={() => { setOpenAddDate(prev=> !prev); }}
             display="flex"
         >
             <FaRegCalendarAlt />
             {__("Set Dates", "zenboards")}
         </Button>
+        {(openAddDate && openTaskInput) && (
+            <CustomDateDropdown
+                setIsOpen={setOpenAddDate}
+                columnIndex={columnIndex}
+                // cardIndex={cardIndex}
+                cardData={cardData}
+                top={"45px"}
+                left={"-50%"}
+            />
+        )}
       </Box>
 
       {/* Priority (15%) */}

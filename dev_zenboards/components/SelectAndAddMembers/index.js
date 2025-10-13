@@ -16,6 +16,8 @@ const SelectAndAddMembers = ({
     removeAction = () => { },
     setSearchQuery = () => { },
     suffix = 'board-card',
+    top,
+    left,
 }) => {
     const containerRef = useRef(null);
     useClickOutside(containerRef, () => setIsOpen(false));
@@ -60,8 +62,8 @@ const SelectAndAddMembers = ({
             padding="12px"
             borderWidth="1px"
             position="absolute"
-            top={renderSwitch()}
-            left={"164px"}
+            top={top ? top : renderSwitch()}
+            left={left ? left : "164px"}
             zIndex="9999"
             bg="#FFF"
             boxShadow="0 0 1px 0 rgba(20, 26, 36, 0.30), 0 4px 8px 0 rgba(20, 26, 36, 0.10)"
