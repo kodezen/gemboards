@@ -10,9 +10,10 @@ const COLORS_MAP = {
 };
 
 const StatusOverview = ({ statusOverview }) => {
+  
   const data = statusOverview?.map(item => ({
     name: item.title,
-    value: parseInt(item.card_count, 10),
+    value: parseInt(item.card_count),
   }));
 
   const renderCenterLabel = () => {
@@ -69,8 +70,7 @@ const StatusOverview = ({ statusOverview }) => {
     return null;
   };
 
-  const renderLegend = (props) => {
-    const { payload } = props;
+  const renderLegend = () => {
     return (
       <Box display="flex" flexDirection="column" gap={2} pl={4}>
         {data?.map((entry, index) => (
