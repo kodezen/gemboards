@@ -1,24 +1,19 @@
 import { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { Box, Flex, IconButton, Text } from '@chakra-ui/react';
 import FormInner from './FormInner/FormInner';
 import ReactFormikModal from '@ZComponents/Modal/ReactFormikModal';
 import { useDispatch, useSelector } from 'react-redux';
 import { getInitialValues } from './helper';
-import { createProject, deleteProject, getProjects } from '@ZRedux/slices/projectSlice/projectSlice';
-import ZBMenu from '@ZComponents/Chakra/ZBMenu';
+import { createProject, getProjects } from '@ZRedux/slices/projectSlice/projectSlice';
 import { createBoard, getAllBoards } from '@ZRedux/slices/BoardSlice/BoardSlice';
 import { current_user_id, initialColumnData } from '@ZUtils/helper';
 import { createColumn } from '@ZRedux/slices/BoardSlice/columns/columns';
 import { addMemberToBoard } from '@ZRedux/slices/BoardSlice/boardMember/boardMember';
 import { createFolder, getFolders } from '@ZRedux/slices/projectSlice/folderActions';
 import ProjectMenus from './ProjectMenus';
-import { GoPlus } from 'react-icons/go';
 
 const CreateProject = () => {
-	const projects = useSelector(state => state.projects);
-	const folders = useSelector(state => state.folders);
-	const boards = useSelector(state => state.boards);
+	const projects = useSelector(state => state?.projects);
 	const [openModal, setOpenModal] = useState(false);
 	const [id, setId] = useState(null);
 
@@ -90,11 +85,12 @@ const CreateProject = () => {
 	};
 
 	return (
-		<Box>
+		<>
 			<ProjectMenus
 				setId={setId}
 				setOpenModal={setOpenModal}
 			/>
+
 			<ReactFormikModal
 				title={__('Create Project', 'zenboards')}
 				isOpen={openModal}
@@ -110,7 +106,7 @@ const CreateProject = () => {
 			>
 				<FormInner />
 			</ReactFormikModal>
-		</Box>
+		</>
 	);
 };
 

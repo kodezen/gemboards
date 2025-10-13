@@ -1158,20 +1158,21 @@ h2.react-datepicker__current-month {
   !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/app.scss ***!
   \*******************************************************************************************************************************************************************************************************************************************************************************/
 body {
-  background: #f2f2f2;
+  background: #fff;
 }
 
 :root {
   --zenboards-primary-color: #388BFF;
   --zenboards-primary-light: #E9F2FF;
   --zenboards-text-color: #161A1D;
-  --zenboards-border-color: #E5E4E6;
+  --zenboards-border-color: #E0E4E8;
   --zenboards-primary-font: "Inter", sans-serif;
   --zenboards-blue-2: #1123DE;
   --zenboards-primary-light: #EBEDFF;
   --zenboards-secondary-color: #F6F7F8;
   --zenboards-gray-color: #738496;
   --zenboards-font-black: #141A24;
+  --zenboards-font-color: #586774;
   --zenboards-box-shadow: 0px 0px 1px 0px rgba(20, 26, 36, 0.20), 0px 1px 2px 0px rgba(20, 26, 36, 0.10);
 }
 
