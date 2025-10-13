@@ -2,13 +2,13 @@ body.ReactModal__Body--open {
     overflow: hidden;
 }
 
-.zb-modal-overlay {
+.zenboards-modal-overlay {
     position: fixed;
     top: 0;
     left: 0;
     right: 0;
     bottom: 0;
-    background: rgba(35, 40, 45, 0.62);
+    background: rgba(41, 42, 46, 0.28);
     overflow-y: scroll;
     display: flex;
     justify-content: center;
@@ -29,16 +29,13 @@ body.ReactModal__Body--open {
     }
 }
 
-.zb-modal {
+.zenboards-modal {
     position: relative;
     background: #fff;
-    border-radius: 6px;
+    border-radius: 8px;
     transition: all ease 0.8s;
     margin: 0 auto;
     height: fit-content;
-    * {
-        font-family: var(--academy-primary-font);
-    }
     &--small {
         width: 600px;
     }
@@ -56,29 +53,10 @@ body.ReactModal__Body--open {
         justify-content: space-between;
         flex-direction: row;
         align-items: center;
-        margin: 0 24px;
-        padding: 20px 0;
+        padding: 20px 24px;
         border-bottom: 1px solid var(--zenboards-border-color);
-        
-        p {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-right: auto;
-            font-size: 14px;
-            font-weight: 500;
-            line-height: 20px;
-            .academy-icon--angle-right {
-                position: relative;
-                right: 0;
-                rotate: none;
-                &::before {
-                    font-size: 12px;
-                    color: #0F0E16;
-                }
-            }
-        }
-        .zb-modal-buttons {
+
+        .zenboards-modal-buttons {
             display: flex;
             align-items: center;
             gap: 8px;
@@ -86,7 +64,7 @@ body.ReactModal__Body--open {
                 padding: 8px;
                 background: #fff;
                 color: #111;
-                border: 1px solid #DEDEDE !important;
+                border: 1px solid var(--zenboards-border-color) !important;
                 border-radius: 4px;
                 display: flex;
                 transition: all .3s ease;
@@ -117,7 +95,7 @@ body.ReactModal__Body--open {
     &__footer {
         display: flex;
         justify-content: flex-end;
-        gap: 12px;
+        gap: 16px;
         margin: 0 24px;
         padding: 20px 0;
         border-top: 1px solid var(--zenboards-border-color);
@@ -126,7 +104,7 @@ body.ReactModal__Body--open {
 }
 
 // modal scrollbar hide
-.zb-modal {
+.zenboards-modal {
     &__content {
         -ms-overflow-style: none; /* for Internet Explorer, Edge */
         scrollbar-width: none; /* for Firefox */
@@ -139,12 +117,12 @@ body.ReactModal__Body--open {
 }
 
 @media all and (max-width: 480px) {
-    .zb-modal {
+    .zenboards-modal {
         &--small, &--medium,  &--large {
             width: calc(100vw - 12px);
             padding-top: 18px;
-            .zb-modal__head {
-                .zb-modal-buttons {
+            .zenboards-modal__head {
+                .zenboards-modal-buttons {
                     .academy-dropdown-menu {
                         display: none;
                     }
