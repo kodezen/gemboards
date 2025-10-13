@@ -5775,7 +5775,6 @@ const Login = ({
         const {
           first_name,
           last_name,
-          username,
           email,
           password
         } = values;
@@ -5808,10 +5807,10 @@ const Login = ({
         }
       } else {
         const {
-          user,
+          email,
           password
         } = values;
-        if (!user || !password) {
+        if (!email || !password) {
           dispatch((0,_ZRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_5__.showNotification)({
             message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Please enter username/email and password.', 'zenboards'),
             isShow: true,
@@ -5820,7 +5819,7 @@ const Login = ({
           action.setSubmitting(false);
           return;
         }
-        if (user.includes('@') && !isValidEmail(user)) {
+        if (email.includes('@') && !isValidEmail(email)) {
           dispatch((0,_ZRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_5__.showNotification)({
             message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Invalid email format.', 'zenboards'),
             isShow: true,
@@ -5835,7 +5834,7 @@ const Login = ({
           if (showRegister) {
             setShowRegister(false);
             action.setValues({
-              user: values.email,
+              email: values.email,
               password: values.password
             });
           }
@@ -5910,7 +5909,6 @@ const Login = ({
       first_name: "",
       last_name: "",
       email: "",
-      user: "",
       password: "",
       remember_me: true
     },
@@ -5999,8 +5997,8 @@ const Login = ({
                 fontSize: "12px",
                 placeholder: showRegister ? (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Enter Email', 'zenboards') : (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Enter Username or Email', 'zenboards'),
                 variant: "outline",
-                value: showRegister ? values.email : values.user,
-                onChange: e => setFieldValue(showRegister ? 'email' : 'user', e.target.value)
+                value: values.email,
+                onChange: e => setFieldValue('email', e.target.value)
               })]
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_16__.FieldRoot, {
               required: true,
