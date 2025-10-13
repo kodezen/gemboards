@@ -1,6 +1,6 @@
 import React from 'react';
 import { Avatar, AvatarGroup, Badge, Button, Table } from '@chakra-ui/react';
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 import { useDispatch, useSelector } from 'react-redux';
 import { useEffect } from 'react';
 import { getDashboardWeekTasks } from '@ZRedux/slices/dashboardSlice/dashboardSlice';
@@ -20,8 +20,9 @@ const TaskThisWeek = () => {
     dispatch(getDashboardWeekTasks());
   }, [])
 
+     {/* Tasks some data issues can not be fixed because of tasks boards issues i can not create dynamic data for it */}
   return (
-    <Table.Root variant="unstyled" borderRadius='4px' border='1px solid var(--zenboards-border-color)'>
+    <Table.Root mb="24px" variant="unstyled" borderRadius='4px' border='1px solid var(--zenboards-border-color)'>
       <Table.Header>
         <Table.Row border='1px solid var(--zenboards-border-color)'>
           <Table.Cell colSpan={3} border='none' fontSize="1rem" fontWeight="500" color="var(--zenboards-font-black)">
@@ -57,21 +58,25 @@ const TaskThisWeek = () => {
               display='flex'
               gap='16px'
             >
-              {item.title}
-              { 
-              item.bug === true ?
+            {item.title}
+              {item?.labels.length > 0 &&
+                item?.labels.map(label => (
                   <Badge
-                    colorPalette="red"
-                    borderRadius='4px'
-                    border='1px solid var(--zenboards-border-color)'
-                    fontSize='0.75rem'
-                    size='md'
+                    bg={label?.bg_color}
+                    color={label?.text_color}
+                    borderRadius="4px"
+                    boxShadow="0 0 1px 0 var(--gray-fg, #454F59) inset"
+                    fontSize="12px"
+                    fontWeight="400"
+                    size="md"
                   >
-                    {__('Bugs', 'zenboards')}
+                     {/* translators: %s:label?.name */}
+                    {sprintf(
+                        __('%s', 'zenboards'),
+                        label?.name,
+                    )}
                   </Badge>
-                  :
-                  ''
-              }
+                ))}
             </Table.Cell>
             <Table.Cell color='var(--zenboards-font-black)' fontSize="0.875rem" border='none'>
               <AvatarGroup gap="0" spaceX="-3" w="24px" h="24px" size="xs">
@@ -101,13 +106,7 @@ const TaskThisWeek = () => {
                 size='md'
                 fontSize='0.75rem'
               >
-                {
-                  item.column?.status_slug === 'to-do'
-                    ?
-                    <span>{__('To Do', 'zenboards')}</span>
-                    :
-                    <span>{__('Done', 'zenboards')}</span>
-                }
+                {item.column?.status_slug}
               </Badge>
             </Table.Cell>
             <Table.Cell>
