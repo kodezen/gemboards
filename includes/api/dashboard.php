@@ -92,7 +92,7 @@ class Dashboard {
 
 	public function can_view_overview( WP_REST_Request $request ): bool {
 		// @TODO - Check current user's role
-		return true;
+		return is_user_logged_in();
 	}
 
 	public function get_overview_schema() {
