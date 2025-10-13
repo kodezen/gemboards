@@ -7222,7 +7222,7 @@ const TaskThisWeek = () => {
               fontSize: "12px",
               fontWeight: "400",
               size: "md",
-              children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('%%s', 'zenboards'), label?.name)
+              children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('%s', 'zenboards'), label?.name)
             }, idx))]
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.TableCell, {
             color: "var(--zenboards-font-black)",

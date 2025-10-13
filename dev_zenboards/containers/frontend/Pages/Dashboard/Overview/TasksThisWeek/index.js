@@ -95,7 +95,7 @@ const TaskThisWeek = () => {
                       fontWeight="400"
                       size="md"
                     >
-                      {sprintf(__('%%s', 'zenboards'), label?.name)}
+                      {sprintf(__('%s', 'zenboards'), label?.name)}
                     </Badge>
                   ))}
               </Table.Cell>
