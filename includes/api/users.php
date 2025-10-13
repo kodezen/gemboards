@@ -85,6 +85,27 @@ class Users extends WP_REST_Controller {
 				],
 			]
 		);
+
+
+		register_rest_route(
+			$this->namespace,
+			'/' . $this->rest_base . '/(?P<id>\d+)/update-role',
+			[
+				[
+					'methods'             => WP_REST_Server::EDITABLE,
+					'callback'            => [ $this, 'update_role' ],
+					'permission_callback' => [ $this, 'can_access_users' ],
+					'args'                => [
+						'id' => [
+							'type'        => 'integer',
+							'required'    => true,
+							'description' => __( 'User ID', 'zenboards' ),
+						],
+					],
+					'schema'              => [ $this, 'get_item_schema' ],
+				],
+			]
+		);
 	}
 
 	public function can_access_users( WP_REST_Request $request ): bool {
@@ -201,6 +222,60 @@ class Users extends WP_REST_Controller {
 
 	public function get_current_user() {
 		return $this->get_user( get_current_user_id() );
+	}
+
+	/**
+	 * @param WP_REST_Request $request Full details about the request.
+	 *
+	 * @return WP_REST_Response|WP_Error Response object on success, or WP_Error object on failure.
+	 */
+	public function update_role( $request ) {
+		$user_id = $request->get_param( 'id' );
+		$role    = $request->get_param( 'role' );
+
+		if ( empty( $role ) ) {
+			return new WP_Error( 'role-required', __( 'User role cannot be empty.', 'zenboards' ) );
+		}
+
+		if ( ! in_array( $role, [ 'admin', 'member', 'manager', 'guest' ], true ) ) {
+			return new WP_Error( 'invalid-role', __( 'Invalid role provided.', 'zenboards' ) );
+		}
+
+		$user = get_user( $user_id );
+		if ( ! $user ) {
+			return new WP_Error( 'invalid-user', __( 'Invalid user.', 'zenboards' ) );
+		}
+
+		global $wpdb;
+		$permission_row_id = absint( $wpdb->get_var(
+			$wpdb->prepare(
+				"SELECT id FROM {$wpdb->prefix}zenboards_permissions WHERE user_id = %d", (int) $user_id
+			)
+		) );
+
+		if ( ! $permission_row_id ) {
+			return new WP_Error( 'invalid-permission', __( 'No permission found.', 'zenboards' ) );
+		}
+
+		$wpdb->update(
+			$wpdb->prefix . 'zenboards_permissions',
+			[
+				'role' => $role,
+			],
+			[
+				'id' => $permission_row_id,
+			],
+			[
+				'%s'
+			],
+			[
+				'%d'
+			]
+		);
+
+		return rest_ensure_response( [
+			'success' => true,
+		] );
 	}
 
 	private function get_user( int $user_id ) {
