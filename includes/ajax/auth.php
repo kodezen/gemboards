@@ -14,9 +14,9 @@ class Auth extends AbstractAjaxHandler {
 	public function __construct() {
 		$this->actions = [
 			'user_registration' => [
-				'callback'   => [ $this, 'user_registration' ],
-				'capability' => 'manage_options',
-				'fields'     => [
+				'callback'             => [ $this, 'user_registration' ],
+				'allow_visitor_action' => true,
+				'fields'               => [
 					'first_name' => 'string',
 					'last_name'  => 'string',
 					'email'      => 'email',
@@ -24,18 +24,17 @@ class Auth extends AbstractAjaxHandler {
 				]
 			],
 			'user_login'        => [
-				'callback'   => [ $this, 'user_login' ],
-				'capability' => 'manage_options',
-				'fields'     => [
+				'callback'             => [ $this, 'user_login' ],
+				'allow_visitor_action' => true,
+				'fields'               => [
 					'email'    => 'email',
 					'password' => 'string',
 					'remember' => 'boolean',
 				]
 			],
 			'user_logout'       => [
-				'callback'   => [ $this, 'user_logout' ],
-				'capability' => 'manage_options',
-				'fields'     => []
+				'callback' => [ $this, 'user_logout' ],
+				'fields'   => []
 			],
 		];
 	}
