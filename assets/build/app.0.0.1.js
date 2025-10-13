@@ -8925,7 +8925,9 @@ const CreateFolder = ({
   project_id,
   id
 }) => {
-  const folders = (0,react_redux__WEBPACK_IMPORTED_MODULE_7__.useSelector)(state => state.folders);
+  const {
+    folders
+  } = (0,react_redux__WEBPACK_IMPORTED_MODULE_7__.useSelector)(state => state.projects);
   const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_7__.useDispatch)();
   const onSubmitHandler = (values, action) => {
     if (!values?.folder_title) {
@@ -8967,7 +8969,7 @@ const CreateFolder = ({
     size: "small",
     formik: {
       enableReinitialize: true,
-      initialValues: initialValues(id, folders.data),
+      initialValues: initialValues(id, folders),
       onSubmit: onSubmitHandler
     },
     children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_CreateFolderForminner__WEBPACK_IMPORTED_MODULE_3__["default"], {})
