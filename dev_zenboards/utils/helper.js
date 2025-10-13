@@ -89,10 +89,11 @@ const processAjaxError = (data, response) => {
 		throw new Error(data);
 	}
 
-	if (data && 'object' === typeof data && data?.message) {
+	if (data && 'object' === typeof data && (data?.message)) {
 		const error = new Error(data.message);
 		if (data?.code) error.code = data.code;
 
+		notification(data?.message,'error')
 		throw error;
 	}
 
@@ -156,17 +157,10 @@ export const makeRequest = async (action, payload = {}, isRaw = false) => {
 
 	const {
 		data: { success, data },
-		headers
 	} = response;
 
 	if (!success) {
 		processAjaxError(data, response);
-	}
-	if (headers['x-wp-total']) {
-		return {
-			data,
-			total: headers['x-wp-total'],
-		}
 	}
 
 	return data;
@@ -354,7 +348,7 @@ export const handleSliceError = (thunkAPI, error) => {
 export const handleSliceSuccess = (thunkAPI, message) => {
 	thunkAPI.dispatch(
 		showNotification({
-			message: __(message, 'quizpress'),
+			message: __(message, 'zenboards'),
 			isShow: true,
 			type: "success",
 		})
@@ -390,4 +384,116 @@ export const PrivateRoutes = ({children}) => {
         return children;
     }
     return <Navigate to='/login' state={{from: location}} replace></Navigate>;
+};
+
+/**
+ * Shows Notification toast.
+ *
+ * @param {string|[{code:string,message:string}]|{code:string,message:string}} message Message to show.
+ * @param {'error'|'info'|'warning'|'success'}                                 [type]  [Optional] Notification type. Default type is `info`
+ *
+ * @return void
+ */
+export const notification = (message, type = 'info') => {
+	let timer = null;
+	let closeIn = 5000;
+
+	if (!message) {
+		return;
+	}
+
+	type = ['success', 'warning', 'error', 'info'].includes(type)
+		? type
+		: 'info';
+
+	const closeHandler = (e) => {
+		e && e.preventDefault();
+		notificationDiv.remove();
+		if (timer) {
+			clearInterval(timer);
+			timer = null;
+		}
+	};
+
+	const checkInterval = () => {
+		closeIn -= 1000;
+		if (closeIn <= 0) {
+			closeHandler();
+		}
+	};
+
+	const notificationDiv = document.createElement('div');
+
+	notificationDiv.className = `zenboards-notification zenboards-notification--dashboard zenboards-notification--${type}`;
+	notificationDiv.style.boxShadow = '3px 3px 8px -2px rgba(29, 35, 39,0.63)';
+	notificationDiv.setAttribute('aria-live', 'polite');
+	notificationDiv.onmouseenter = () => clearInterval(timer);
+	notificationDiv.onmouseleave = () =>
+		(timer = setInterval(checkInterval, 1000));
+
+	const messageParagraph = document.createElement('div');
+	messageParagraph.className = 'zenboards-notification__message';
+	messageParagraph.style.gap = '10px';
+
+	if (Array.isArray(message) && message[0]?.code && message[0]?.message) {
+		if (message.length === 1) {
+			message = message[0].message;
+		} else {
+			const errors = [...message];
+			message = '<ul class="zenboards-m-0" style="padding-left:1rem;">';
+			for (const err of errors) {
+				message += `<li><label class="error-msg" for="${err.code}">${err.message}</label></li>`;
+			}
+
+			message += '</ul>';
+		}
+	} else if (message?.error?.message) {
+		message = message?.error.message;
+	}
+
+	// const icon = `<span class="zenboards-icon zenboards-icon--${getIconClass(
+	// 	type
+	// )}" style="margin-top:5px;font-size:20px"></span>`;
+
+	// if (
+	// 	message.includes('<') &&
+	// 	(message.includes('</') || message.includes('/>'))
+	// ) {
+	// 	message = icon + message;
+	// } else {
+	// 	message = icon + '<p class="zenboards-m-0">' + message + '</p>';
+	// }
+
+	messageParagraph.innerHTML = message;
+
+	notificationDiv.appendChild(messageParagraph);
+
+	const closeButton = document.createElement('button');
+	closeButton.className = 'zenboards-btn zenboards-btn--bg-transparent';
+	closeButton.style.background = 'transparent';
+	closeButton.style.position = 'absolute';
+	closeButton.style.top = '8px';
+	closeButton.style.right = '8px';
+	closeButton.style.padding = 0;
+	closeButton.setAttribute('data-suffix', 'close-notification');
+	closeButton.setAttribute('aria-label', __('Close', 'zenboards'));
+	closeButton.innerHTML = `<span class="zenboards-icon zenboards-icon--close" style="display:flex;" aria-hidden="true"></span>`;
+	closeButton.onclick = closeHandler;
+
+	notificationDiv.appendChild(closeButton);
+
+	timer = setInterval(checkInterval, 1000);
+
+	document.body.appendChild(notificationDiv);
+
+	try {
+		const links = document.querySelectorAll(
+			'.zenboards-notification__message a'
+		);
+		for (const idx in links) {
+			if (links[idx].href && '#' !== links[idx].href) {
+				links[idx].target = '_blank';
+			}
+		}
+	} catch (er) {}
 };

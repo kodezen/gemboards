@@ -107,8 +107,10 @@ const Login = ({ isNew = false}) => {
                     }
                 })
             } else {
-                dispatch(signIn(values)).then(() => {
-                    window.location.href = site_url + "/workspace"
+                dispatch(signIn(values)).then(({payload}) => {
+                    if(payload) {
+                        return window.location.href = site_url + "/workspace";
+                    }
                 })
             }
         } catch (error) {

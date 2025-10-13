@@ -18,6 +18,7 @@ import './app.scss';
 
 import './app.scss';
 import ErrorPage from '@ZComponents/ErrorPage';
+import Notification from '@ZComponents/Notification';
 
 const basePathName = () => {
   const pathSegments = window.location.pathname.split('/');
@@ -78,6 +79,7 @@ document.addEventListener('DOMContentLoaded', () => {
     root.render(
       <Provider store={store}>
         <ChakraProvider value={theme}>
+          <Notification />
           <RouterProvider router={routes} />
         </ChakraProvider>
       </Provider>
