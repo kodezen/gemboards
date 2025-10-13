@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useRef } from 'react';
+import ZenBoardsMenu from '@ZComponents/ZenBoardsMenu';
 import { __ } from '@wordpress/i18n';
 import { suffixClassNames, contentClassNames } from './helper';
 import {
@@ -7,10 +8,11 @@ import {
 	MdLaptopMac,
 	MdViewColumn,
 } from 'react-icons/md';
-import { CloseButton } from '@chakra-ui/react';
+import { CloseButton, Text } from '@chakra-ui/react';
 
+import ZBLabel from '@ZComponents/Chakra/Labels';
 import './styles.scss';
-import ZBLabel from '@ZComponents/Chakra/Labels/ZBLabel';
+import './suffix.scss';
 
 const ReactModal = ({
 	children,
@@ -25,12 +27,14 @@ const ReactModal = ({
 	isEnabledResize = false,
 	isSmallAvailable = true,
 	isLargeAvailable = false,
+	isFooter = false,
+	isFooterContent = null,
 	size = 'medium',
 	position = 'center',
 	largeModalMarginTop = '30px',
 	style = {
 		overlay: {
-			background: 'rgba(35, 40, 45, 0.62)',
+			background: 'rgba(41, 42, 46, 0.28))',
 			overflowY: 'scroll',
 			display: 'flex',
 			justifyContent: 'center',
@@ -119,7 +123,7 @@ const ReactModal = ({
 		? [
 			{
 				type: 'button',
-				label: <span>{__('Full screen', 'zencommunity')}</span>,
+				label: <span>{__('Full screen', 'zenboards')}</span>,
 				icon: <MdFullscreen />,
 				onClick: () => toggleIcon(0),
 			},
@@ -130,7 +134,7 @@ const ReactModal = ({
 		? [
 			{
 				type: 'button',
-				label: <span>{__('Small screen', 'zencommunity')}</span>,
+				label: <span>{__('Small screen', 'zenboards')}</span>,
 				icon: <MdPhoneAndroid />,
 				onClick: () => toggleIcon(2),
 			},
@@ -198,7 +202,7 @@ const ReactModal = ({
 			const focusableElements = modalRef.current.querySelectorAll(
 				'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
 			);
-			
+
 			if (focusableElements.length > 0) {
 				const firstElement = focusableElements[0];
 				const lastElement = focusableElements[focusableElements.length - 1];
@@ -236,7 +240,7 @@ const ReactModal = ({
 	return (
 		<div
 			ref={overlayRef}
-			className={`zb-modal-overlay zb-modal-overlay--${position}`}
+			className={`zenboards-modal-overlay zenboards-modal-overlay--${position}`}
 			style={modalStyle.overlay}
 			role="dialog"
 			aria-modal="true"
@@ -249,10 +253,10 @@ const ReactModal = ({
 				role="document"
 			>
 				{isEnabledHeader && (
-					<div className="zb-modal__head">
+					<div className="zenboards-modal__head">
 						{title && (
 							<>
-								{title && <ZBLabel label={title} />}
+								{title && <Text fontSize="18px" fontWeight="600" lineHeight="20px" color="var(--zenboards-font-black)">{title}</Text>}
 								{subtitle && (
 									<p>
 										<MdViewColumn />
@@ -261,22 +265,22 @@ const ReactModal = ({
 								)}
 							</>
 						)}
-						<div className="zb-modal-buttons">
-							{/* {isEnabledResize && (
-								<ZenComMenu
+						<div className="zenboards-modal-buttons">
+							{isEnabledResize && (
+								<ZenBoardsMenu
 									icon={iconOptions[devicePreview?.activeIconIndex]}
 									options={[
 										...showLargeTab,
 										{
 											type: 'button',
-											label: <span>{__('Medium screen', 'zencommunity')}</span>,
+											label: <span>{__('Medium screen', 'zenboards')}</span>,
 											icon: <MdLaptopMac />,
 											onClick: () => toggleIcon(1),
 										},
 										...showSmallTab,
 									]}
 								/>
-							)} */}
+							)}
 							{externalComponent}
 
 							<CloseButton onClick={onRequestClose} size="xs" />
@@ -284,9 +288,13 @@ const ReactModal = ({
 					</div>
 				)}
 				<div className={contentClass}>
-					{!isEnabledHeader && (<CloseButton onClick={onRequestClose} />)}
 					{children}
 				</div>
+				{isFooter && (
+					<div className="zenboards-modal__footer">
+						{isFooterContent}
+					</div>
+				)}
 			</div>
 		</div>
 	);

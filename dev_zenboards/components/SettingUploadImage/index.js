@@ -1,14 +1,13 @@
-// import { API, logo_url, runUploader } from '@Utils/helper';
-import { runUploader } from '@ZUtils/helper';
+import { API, plugin_root_url, runUploader } from '@ZUtils/helper';
 import React, { useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
 import { __ } from '@wordpress/i18n';
 import { useFormikContext } from 'formik';
 import { Box, Button, Flex, IconButton, Skeleton, Text } from '@chakra-ui/react';
-// import { UploadIcon } from '../../../assets/staticIcons';
 import { HiOutlineUpload } from 'react-icons/hi';
 import { RiDeleteBin6Line } from 'react-icons/ri';
 import ZBLabel from '@ZComponents/Chakra/Label/ZBLabel';
+import { useDispatch } from 'react-redux';
 
 
 const propTypes = {
@@ -31,25 +30,26 @@ export default function SettingsUploadImage(props) {
 		value = 0,
 		imageSize = '700x430 pixels',
 		supportedFile = '.JPG, .JPEG, .PNG',
-		suffix = 'radio-check',
+		suffix = '',
 	} = props;
 	const { setFieldValue } = useFormikContext();
+	const dispatch = useDispatch();
 
 	const [attachment, setAttachment] = useState({});
 	const [loading, isLoading] = useState(false);
 
-	// useEffect(() => {
-	// 	if (value) {
-	// 		isLoading(true);
-	// 		API.get(`wp/v2/media/${value}`).then((res) => {
-	// 			setAttachment({ url: res.data.source_url });
-	// 			isLoading(false);
-	// 		});
-	// 	} else {
-	// 		setAttachment({});
-	// 		isLoading(false);
-	// 	}
-	// }, [value]);
+	useEffect(() => {
+		if (value) {
+			isLoading(true);
+			API.get(`wp/v2/media/${value}`).then((res) => {
+				setAttachment({ url: res.data.source_url });
+				isLoading(false);
+			});
+		} else {
+			setAttachment({});
+			isLoading(false);
+		}
+	}, [value]);
 
 	const uploadImageHandler = (e) => {
 		e.preventDefault();
@@ -64,7 +64,6 @@ export default function SettingsUploadImage(props) {
 		setFieldValue(name, 0);
 		setAttachment({});
 	};
-	// const id = _.uniqueId(name + '_');
 
 	return (
 		<React.Fragment>
@@ -82,24 +81,23 @@ export default function SettingsUploadImage(props) {
 				
 				{loading ? (
 					<div className="zenboards-preloader">
-						{/* <Preloader /> */}
 						<Skeleton height="200px" />
 					</div>
 				) : (
 					<>
-						{Object.keys(attachment).length === 0 ? (
+						{(Object.keys(attachment).length === 0) ? (
 							<Flex direction={'column'} padding={"30px"} height={"fit-content"} alignItems={"center"} border={"2px dashed #CBD1D7"} borderRadius={"100%"} >
 								<HiOutlineUpload width="18px" />
 							</Flex>
 						) : (
 							<>
-								{Object.keys(attachment).length > 0 && (
+								{(Object.keys(attachment).length > 0) && (
 									<Flex
-										backgroundImage={`url(${attachment.url})`}
+										backgroundImage={`url(${attachment?.url || plugin_root_url + 'assets/images/avatar_placeholder.png'}) `}
 										backgroundRepeat={"no-repeat"}
 										backgroundSize={"contain"}
 										backgroundPosition={"right"}
-										width={"150px"}
+										width="96px"
 										position={"relative"}
 									>
 										<Button size="xs" rounded="full" position= "absolute" right= "0" top= "-18px" border-radius= "100%" background= "red" color= "white" onClick={removeFeaturedImage}>
