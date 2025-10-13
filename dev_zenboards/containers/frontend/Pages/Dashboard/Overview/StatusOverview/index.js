@@ -3,23 +3,20 @@ import { __ } from '@wordpress/i18n';
 import React from 'react';
 import { Cell, Pie, PieChart, Tooltip, Legend } from 'recharts';
 
-const StatusOverview = ({statusOverview}) => {
-  const data = [
-    { name: 'To do', value: 80 },
-    { name: 'In progress', value: 40 },
-    { name: 'Done', value: 40 },
-  ];
-  console.log({statusOverview})
+const COLORS_MAP = {
+  "To Do": "var(--zenboards-border-color)",
+  "In Progress": "var(--zenboards-primary-color)",
+  "Done": "#22A06B",
+};
 
-  
-  const COLORS_MAP = {
-    "To do": "var(--zenboards-border-color)",
-    "In progress": "var(--zenboards-primary-color)",
-    "Done": "#22A06B",
-  };
+const StatusOverview = ({ statusOverview }) => {
+  const data = statusOverview?.map(item => ({
+    name: item.title,
+    value: parseInt(item.card_count, 10),
+  }));
 
   const renderCenterLabel = () => {
-    const total = data.reduce((sum, entry) => sum + entry.value, 0);
+    const total = data?.reduce((sum, entry) => sum + entry.value, 0);
     return (
       <text
         x="120"
@@ -37,9 +34,9 @@ const StatusOverview = ({statusOverview}) => {
         <tspan
           x={120}
           dy="30"
-          style={{ fontSize: '1rem', fill: '#555'}}
+          style={{ fontSize: '1rem', fill: '#555' }}
         >
-          {__('Total work items' , 'zenboards')}
+          {__('Total work items', 'zenboards')}
         </tspan>
       </text>
     );
@@ -76,30 +73,24 @@ const StatusOverview = ({statusOverview}) => {
     const { payload } = props;
     return (
       <Box display="flex" flexDirection="column" gap={2} pl={4}>
-        {["To do", "In progress", "Done"].map((name, index) => {
-          const entry = payload.find(p => p.value === data.find(d => d.name === name)?.value && p.name === name);
-          return (
-            <Flex key={`item-${index}`} align="center" gap={2}>
-              <Box
-                w="12px"
-                h="12px"
-                borderRadius="50%"
-                background={COLORS_MAP[name]}
-              />
-              <Text fontSize="0.75rem">{name}</Text>
-              <Text fontSize="0.875rem" fontWeight='500'>{data.find(d => d.name === name)?.value}</Text>
-            </Flex>
-          );
-        })}
+        {data?.map((entry, index) => (
+          <Flex key={`item-${index}`} align="center" gap={2}>
+            <Box
+              w="12px"
+              h="12px"
+              borderRadius="50%"
+              background={COLORS_MAP[entry.name] || '#ccc'}
+            />
+            <Text fontSize="0.75rem">{entry.name}</Text>
+            <Text fontSize="0.875rem" fontWeight='500'>{entry.value}</Text>
+          </Flex>
+        ))}
       </Box>
     );
   };
 
   return (
-    <Flex
-      flexDirection="column"
-      gap={4}
-    >
+    <Flex flexDirection="column" gap={4}>
       <Text
         borderBottom="1px solid var(--zenboards-border-color)"
         fontWeight="500"
@@ -109,42 +100,43 @@ const StatusOverview = ({statusOverview}) => {
       </Text>
 
       <Flex>
-         <PieChart width={400} height={400}>
-  <Pie
-    data={data}
-    cx={120}
-    cy={200}
-    // innerRadius={90}
-    // outerRadius={110}
-    innerRadius={80}  
-    outerRadius={100} 
-    fill="#8884d8"
-    paddingAngle={0}
-    dataKey="value"
-    stroke="#fff"
-    strokeWidth={0}
-    isAnimationActive={false}
-    startAngle={90}   
-    endAngle={-270}    
-    label={renderCenterLabel}
-  >
-    {["To do", "In progress", "Done"].map((name) => (
-      <Cell key={`cell-${name}`} fill={COLORS_MAP[name]} />
-    ))}
-  </Pie>
+        <PieChart width={400} height={400}>
+          <Pie
+            data={data}
+            cx={120}
+            cy={200}
+            innerRadius={80}
+            outerRadius={100}
+            fill="#8884d8"
+            paddingAngle={0}
+            dataKey="value"
+            stroke="#fff"
+            strokeWidth={0}
+            isAnimationActive={false}
+            startAngle={90}
+            endAngle={-270}
+            label={renderCenterLabel}
+          >
+            {data?.map((entry, index) => (
+              <Cell
+                key={`cell-${index}`}
+                fill={COLORS_MAP[entry.name] || '#ccc'}
+              />
+            ))}
+          </Pie>
 
-  <Tooltip content={<CustomTooltip />} />
-  <Legend
-    layout="vertical"
-    verticalAlign="middle"
-    align="right"
-    content={renderLegend}
-  />
-         </PieChart>
-
+          <Tooltip content={<CustomTooltip />} />
+          <Legend
+            layout="vertical"
+            verticalAlign="middle"
+            align="right"
+            content={renderLegend}
+          />
+        </PieChart>
       </Flex>
     </Flex>
   );
 };
 
 export default StatusOverview;
+
