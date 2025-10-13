@@ -26,6 +26,8 @@ class Helper
     const PROJECTS_TABLE_NAME         = ZENBOARDS_PLUGIN_SLUG . '_projects';
     const FOLDERS_TABLE_NAME          = ZENBOARDS_PLUGIN_SLUG . '_folders';
 
+    const PERMISSIONS_TABLE_NAME          = ZENBOARDS_PLUGIN_SLUG . '_permissions';
+
     public static function is_valid_site_url(string $url): bool
     {
         return str_starts_with($url, get_option('siteurl'));
