@@ -17,6 +17,7 @@ import ResetPassword from '@ZContainers/frontend/Pages/Auth/ResetPassword';
 import './app.scss';
 
 import './app.scss';
+import ErrorPage from '@ZComponents/ErrorPage';
 
 const basePathName = () => {
   const pathSegments = window.location.pathname.split('/');
@@ -32,6 +33,7 @@ const routes = createBrowserRouter(
     {
       path: '/',
       element: <Frontend />,
+      errorElement: <ErrorPage />,
       children: [
         {
           path: '/',
@@ -43,7 +45,7 @@ const routes = createBrowserRouter(
         },
         {
           path: 'profile',
-          element: <PrivateRoutes><ResetPassword /></PrivateRoutes>,
+          element: <PrivateRoutes><Profile /></PrivateRoutes>,
         },
         {
           path: 'reset-password',
@@ -60,8 +62,8 @@ const routes = createBrowserRouter(
         element: <Settings />,
     },
     {
-      path: '*',
-      errorElement: <Frontend />,
+        path: '*',
+        element: <ErrorPage />,
     }
   ],
   {
