@@ -39,10 +39,9 @@ const Topbar = ({ setToggleOpen, toggleOpen }) => {
 
     return (
         <>
-            <Flex justify="space-between" align="center" borderBottom="1px solid var(--zenboards-border-color)">
-
+            <Flex justify="space-between" align="center" borderBottom="1px solid var(--zenboards-border-color)" padding=" 0 16px 0 0">
                 <Flex justifyContent={toggleOpen ? "space-between" : "center"} alignItems="center" padding="16px" width={toggleOpen ? "264px" : "64px"} borderRight="1px solid var(--zenboards-border-color)">
-                    {toggleOpen && <Image  src={plugin_root_url + "/assets/images/logo.svg"} />}
+                    {toggleOpen && <Image src={plugin_root_url + "/assets/images/logo.svg"} />}
                     <Button p={0} minW="auto" height="auto" variant="plain" onClick={() => setToggleOpen(!toggleOpen)}>
                         {toggleOpen ? <GoSidebarCollapse /> : <GoSidebarExpand />}
                     </Button>
@@ -80,26 +79,17 @@ const Topbar = ({ setToggleOpen, toggleOpen }) => {
                 <HStack gap={'12px'}>
                     <Menu.Root cursor="pointer">
                         <Menu.Trigger asChild>
-                            <Box display={'flex'} gap={'6px'} alignItems={'center'}
+                            <Box display={'flex'} gap={'8px'} alignItems={'center'}
                                 borderRadius={'full'}
                                 background={'#F6F7F8'}
+                                padding={'6px'}
                             >
-                                <Box
-                                    borderRadius="full"
-                                    overflow="hidden"
-                                    borderWidth="4px"
-                                    borderColor="gray.300"
-                                    marginLeft={'5px'}
-                                >
-                                    <Avatar.Root size="xs">
-                                        <Avatar.Fallback name="Jhon Wick" />
-                                        <Avatar.Image src={profileSettings?.avatar?.url} />
-                                    </Avatar.Root>
-                                </Box>
-                                <Box width={'16px'} height={'16px'} marginRight={'12px'}>
-                                    {/* <DownArrowIcon /> */}
-                                    <IoIosArrowDown />
-                                </Box>
+                                <Avatar.Root size="xs">
+                                    <Avatar.Fallback name="Jhon Wick" />
+                                    <Avatar.Image src={profileSettings?.avatar?.url} />
+                                </Avatar.Root>
+
+                                <IoIosArrowDown />
                             </Box>
                         </Menu.Trigger>
                         <Portal>
@@ -129,22 +119,16 @@ const Topbar = ({ setToggleOpen, toggleOpen }) => {
                         </Portal>
                     </Menu.Root>
 
-                    <Box
-                        display="flex"
-                        height="36px"
-                        minWidth="36px"
+                    <Button
+                        height="auto"
+                        minWidth="auto"
                         padding="4px"
-                        justifyContent="center"
-                        alignItems="center"
-                        gap="4px"
+                        variant="plain"
+                        border="1px solid var(--zenboards-border-color)"
                         borderRadius="4px"
-                        overflow="hidden"
-                        borderWidth="1px"
-                        borderColor="gray.300"
-                        cursor="pointer"
                     >
                         <IoMdNotificationsOutline />
-                    </Box>
+                    </Button>
                 </HStack>
             </Flex>
 

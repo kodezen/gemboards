@@ -4864,6 +4864,7 @@ const Topbar = ({
       justify: "space-between",
       align: "center",
       borderBottom: "1px solid var(--zenboards-border-color)",
+      padding: " 0 16px 0 0",
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Flex, {
         justifyContent: toggleOpen ? "space-between" : "center",
         alignItems: "center",
@@ -4912,30 +4913,19 @@ const Topbar = ({
             asChild: true,
             children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.Box, {
               display: 'flex',
-              gap: '6px',
+              gap: '8px',
               alignItems: 'center',
               borderRadius: 'full',
               background: '#F6F7F8',
-              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.Box, {
-                borderRadius: "full",
-                overflow: "hidden",
-                borderWidth: "4px",
-                borderColor: "gray.300",
-                marginLeft: '5px',
-                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_18__.AvatarRoot, {
-                  size: "xs",
-                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_18__.AvatarFallback, {
-                    name: "Jhon Wick"
-                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_18__.AvatarImage, {
-                    src: profileSettings?.avatar?.url
-                  })]
-                })
-              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.Box, {
-                width: '16px',
-                height: '16px',
-                marginRight: '12px',
-                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(react_icons_io__WEBPACK_IMPORTED_MODULE_19__.IoIosArrowDown, {})
-              })]
+              padding: '6px',
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_18__.AvatarRoot, {
+                size: "xs",
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_18__.AvatarFallback, {
+                  name: "Jhon Wick"
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_18__.AvatarImage, {
+                  src: profileSettings?.avatar?.url
+                })]
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(react_icons_io__WEBPACK_IMPORTED_MODULE_19__.IoIosArrowDown, {})]
             })
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_20__.Portal, {
             children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_17__.MenuPositioner, {
@@ -4966,19 +4956,13 @@ const Topbar = ({
               })
             })
           })]
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.Box, {
-          display: "flex",
-          height: "36px",
-          minWidth: "36px",
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.Button, {
+          height: "auto",
+          minWidth: "auto",
           padding: "4px",
-          justifyContent: "center",
-          alignItems: "center",
-          gap: "4px",
+          variant: "plain",
+          border: "1px solid var(--zenboards-border-color)",
           borderRadius: "4px",
-          overflow: "hidden",
-          borderWidth: "1px",
-          borderColor: "gray.300",
-          cursor: "pointer",
           children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(react_icons_io__WEBPACK_IMPORTED_MODULE_19__.IoMdNotificationsOutline, {})
         })]
       })]
