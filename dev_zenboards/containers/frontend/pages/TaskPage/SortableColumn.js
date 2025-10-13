@@ -15,10 +15,16 @@ import { deleteColumn } from '@ZRedux/slices/BoardSlice/columns/columns';
 import { generateSlug } from '@ZUtils/helper';
 import { adjustColor, generatePastelColor } from './helper.js';
 import ZBEditableText from '@ZComponents/Chakra/ZBEditableText';
+import { Avatar, AvatarGroup, Icon } from "@chakra-ui/react";
+import Select from "react-select";
+
 //icons
+import { CiFlag1 } from "react-icons/ci";
+import { FaRegCalendarAlt } from "react-icons/fa";
 import { RiCloseLargeLine } from "react-icons/ri";
 import { LuArchive } from "react-icons/lu";
 import { IoIosArrowDown, IoIosArrowUp, IoMdCheckmark } from "react-icons/io";
+import { FiUserPlus, FiCalendar, FiFlag } from "react-icons/fi";
 import { GoPlus } from "react-icons/go";
 import ZBTable from '@ZComponents/Chakra/ZBTable';
 
@@ -50,6 +56,11 @@ const SortableColumn = ({
   });
   const showCards = !isListTab || toggleOn;
   const addTaskBtn = showCards && !openTaskInput;
+  const cardData = column?.cards?.[0] || {};
+  const taskPriority = [];
+  const [openAddDate, setOpenAddDate] = useState(false);
+  const [openAddDateFromRight, setOpenAddDateFromRight] = useState(false);
+  const [openAddMembers, setOpenAddMembers] = useState(false);
 
   const handleCardReorder = (newCards) => {
     const updatedColumns = columns.map((col) =>
@@ -61,6 +72,12 @@ const SortableColumn = ({
   const handleDeleteColumn = (column_id) => {
     dispatch(deleteColumn({ column_id, board_id: values.board_id }));
   };
+
+  const priorityOptions = [
+      { value: 'high', label: <Text as="span" color="#C9372C" display="flex" alignItems="center" gap="6px" fontSize="14px"><CiFlag1 /> {__('High', 'zenboards')}</Text> },
+      { value: 'medium', label: <Text as="span" color="#E2B203" display="flex" alignItems="center" gap="6px" fontSize="14px"><CiFlag1 /> {__('Medium', 'zenboards')}</Text> },
+      { value: 'low', label: <Text as="span" color="#454F59" display="flex" alignItems="center" gap="6px" fontSize="14px"><CiFlag1 /> {__('Low', 'zenboards')}</Text> },
+  ];
 
   const taskInput = () => (
     <Box
@@ -109,6 +126,200 @@ const SortableColumn = ({
       </Box>
     </Box>
   );
+  const listTaskRow = () => (
+    <Flex
+      role="row"
+      align="center"
+      gap="8px"
+      px="12px"
+      py="8px"
+      mr={"10px"}
+      bg="#FFF"
+      borderRadius="md"
+      border="1px solid"
+      borderColor="gray.200"
+    >
+      {/* Name (55%) */}
+      <Box flexBasis="55%" flexShrink={0}>
+        <Flex align="center" justifyContent={"space-between"} gap="8px">
+          <Input
+            width="fit-content"
+            minWidth={"100px"}
+            name="card_title"
+            placeholder="Enter task name"
+            onChange={(e) => {
+              const value = e.target.value;
+              setCurrentColumnId(column?.id);
+              setFieldValue('card_title', value);
+              setFieldValue('card_slug', generateSlug(value));
+              setFieldValue('column_id', column?.id);
+            }}
+          />
+          <Flex align="center" gap="4px">
+            <Button
+                aria-label="Assign"
+                size="xs"
+                color= "var(--zenboards-text-color)"
+                borderRadius= "4px"
+                border= "1px solid #E0E4E8"
+                bg="#fff"
+                outline="none"
+                onClick={(e) => e.stopPropagation()}
+            >
+                <FiUserPlus />
+            </Button>
+            <Button
+                aria-label="Date"
+                size="xs"
+                color= "var(--zenboards-text-color)"
+                borderRadius= "4px"
+                border= "1px solid #E0E4E8"
+                bg="#fff"
+                outline="none"
+                onClick={(e) => e.stopPropagation()}
+            >
+                <FiCalendar />
+            </Button>
+            <Button
+                aria-label="Priority"
+                size="xs"
+                color= "var(--zenboards-text-color)"
+                borderRadius= "4px"
+                border= "1px solid #E0E4E8"
+                bg="#fff"
+                outline="none"
+                onClick={(e) => e.stopPropagation()}
+            >
+                <FiFlag />
+            </Button>
+            <Button
+              size="xs"
+              bg={"#E0E4E8"}
+              ml={"8px"}
+              color={"#454F59"}
+              onClick={(e) => {
+                e.stopPropagation();
+                setOpenTaskInput(false);
+              }}
+              leftIcon={<RiCloseLargeLine />}
+            >
+              {__('Cancel', 'zenboards')}
+            </Button>
+            <Button
+              size="xs"
+              bg="var(--zenboards-primary-color)"
+              color="#FFF"
+              isDisabled={isSubmitting || !values?.card_title}
+              onClick={handleSubmit}
+              leftIcon={<IoMdCheckmark />}
+            >
+              {__('Save', 'zenboards')}
+            </Button>
+          </Flex>
+        </Flex>
+      </Box>
+
+      {/* Assignees (15%) */}
+      <Box flexBasis="15%" flexShrink={0}>
+        <AvatarGroup size="xs" stacking="last-on-top">
+          {/* Show added assignees here */}
+          {cardData?.assignee?.map((item) => (
+              <Avatar.Root size="xs" key={item.name}>
+                  <Avatar.Fallback name={item.name} />
+                  <Avatar.Image src={item?.src ? item?.src : plugin_root_url + "/assets/images/avatar_placeholder.png"} />
+              </Avatar.Root>
+          ))}
+          <Avatar.Root size="xs" onClick={() => { setOpenAddMembers(false) }} cursor="pointer">
+              <Avatar.Fallback>
+                  <Icon as={GoPlus} fontSize="20px" />
+              </Avatar.Fallback>
+          </Avatar.Root>
+      </AvatarGroup>
+      </Box>
+
+      {/* Date (15%) */}
+      <Box flexBasis="15%" flexShrink={0}>
+        <Button
+            fontSize="12px"
+            fontWeight="400"
+            color="#738496"
+            bg="transparent"
+            height="auto"
+            borderRadius="4px"
+            border={"1px solid #BAC2CB"}
+            padding="8px 4px"
+            onClick={() => { setOpenAddDate(false); }}
+            display="flex"
+        >
+            <FaRegCalendarAlt />
+            {__("Set Dates", "zenboards")}
+        </Button>
+      </Box>
+
+      {/* Priority (15%) */}
+      <Box flexBasis="15%" flexShrink={0}>
+        <Select
+            name="board_type"
+            options={priorityOptions}
+            placeholder={
+                <Text as="span" color="#454F59" display="flex" alignItems="center" gap="6px" fontSize="14px">
+                    <CiFlag1 /> {__('Select Priority', 'zenboards')}
+                </Text>
+            }
+            className="zenboards-select zenboards-select--width-full"
+            classNamePrefix="zenboards-select"
+            defaultValue={priorityOptions.find(opt => opt.value === (taskPriority.length > 0 ? taskPriority[0].value : ''))}
+            onChange={(e) => {
+                setFieldValue('priority', e.value)
+                setFieldValue('column_id', cardData?.column_id);
+                setFieldValue('task_id', cardData?.task_id);
+                handleSubmit();
+            }}
+        />
+      </Box>
+    </Flex>
+  );
+
+  const gridTaskBox = () => (
+    <Box display="flex" flexDirection="column" width="100%" gap="8px" alignItems="start">
+      <Input
+        width="100%"
+        bg="#FFF"
+        name="card_title"
+        placeholder="Enter task name"
+        onChange={(e) => {
+          const value = e.target.value;
+          setCurrentColumnId(column?.id);
+          setFieldValue('card_title', value);
+          setFieldValue('card_slug', generateSlug(value));
+          setFieldValue('column_id', column?.id);
+        }}
+      />
+      <Box display="flex" alignItems="center" gap="8px">
+        <Button
+          variant="solid"
+          size="xs"
+          bg="var(--zenboards-primary-color)"
+          color="#FFF"
+          isDisabled={isSubmitting || !values?.card_title}
+          onClick={handleSubmit}
+        >
+          {__('Save', 'zenboards')}
+        </Button>
+        <Button
+          variant="solid"
+          size="xs"
+          onClick={(e) => {
+            e.stopPropagation();
+            setOpenTaskInput(false);
+          }}
+        >
+          {__('Close', 'zenboards')}
+        </Button>
+      </Box>
+    </Box>
+  );
+
 
   const handleEditableChange = (details) => {
     setEditableValue(details.value);
@@ -262,9 +473,10 @@ const SortableColumn = ({
           </>
         )}
 
-        {openTaskInput && taskInput()}
+        {openTaskInput && (isListTab ? listTaskRow() : gridTaskBox())}
 
         {addTaskBtn && <Button variant="plain" minWidth="auto" width={isListTab ? 'fit-content' : "auto"} onClick={(e) => setOpenTaskInput(true)}> <GoPlus /> {__('Add Task', 'zenboards')} </Button>}
+
       </Flex>
     </Flex>
   );
