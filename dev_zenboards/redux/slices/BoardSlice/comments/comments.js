@@ -14,7 +14,6 @@ export const addTaskComment = createAsyncThunk('zenBoards/addTaskComment', (comm
                         type: 'success',
                     })
                 );
-                console.log({res});
                 return {res, board_id: commentData.board_id, column_id: commentData.column_id, task_id: commentData.task_id};
             })
     } catch (error) {
