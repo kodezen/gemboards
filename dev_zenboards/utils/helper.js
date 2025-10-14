@@ -355,6 +355,16 @@ export const handleSliceSuccess = (thunkAPI, message) => {
 	);
 };
 
+export const copyToClipboard = (copyText) => {
+	const tempInput = document.createElement('input');
+	tempInput.value = copyText;
+	document.body.appendChild(tempInput);
+	tempInput.select();
+	document.execCommand('copy');
+	document.body.removeChild(tempInput);
+	notification(__('copied', 'zenboards'), 'success')
+};
+
 export const initialColumnData = () => {
 	return [
 		{

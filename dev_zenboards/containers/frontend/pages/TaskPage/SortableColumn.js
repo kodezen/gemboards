@@ -228,7 +228,6 @@ const SortableColumn = ({
           </Box>
         </Box>
 
-
         {showCards && (
           <>
             {isListTab && column?.cards.length > 0 && (

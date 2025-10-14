@@ -20,7 +20,7 @@ import { IoShareOutline, IoShuffle } from "react-icons/io5";
 import { LuArchive } from "react-icons/lu";
 import { FaRegTrashCan } from "react-icons/fa6";
 import { FaRegCalendarAlt } from "react-icons/fa";
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 
 const cardData = [{}]
 
@@ -42,9 +42,10 @@ const ColumnCard = ({
   const [filteredMembers, setFilteredMembers] = useState([]);
   const [isOpenAddDate, setOpenAddDate] = useState(false);
   const [isOpenAddDateFromRight, setOpenAddDateFromRight] = useState(false);
+  
+  const { boardId } = useParams();
 
   const dispatch = useDispatch();
-  const boardId = parseInt(app_route.board_id);
   const navigate = useNavigate();
 
   const currentBoardMembers = boards?.data.find((item) => parseInt(item.board_id) === boardId)?.board_assignee;
@@ -166,13 +167,16 @@ const ColumnCard = ({
     rows: [
       {
         name: (
-          <Box onClick={() => {
-            setOpenCardId(null);
-            navigate(`/boards/${boardId}?task_id=${taskId}&title=${title.replace(/\s+/g, '_').toLowerCase()}`);
-          }}>
+          <Flex
+            onClick={() => {
+              setOpenCardId(null);
+              navigate(`/boards/${boardId}?task_id=${taskId}&title=${title.replace(/\s+/g, '_').toLowerCase()}`);
+            }}
+            alignItems="center" justifyContent="space-between"
+          >
             {columnTile}
             {columnMenu}
-          </Box>
+          </Flex>
         ),
         assignees: <AvatarGroupList assignees={assignee} size="sm" />,
         date: <Text fontSize="sm">{formatCardDate(date_time)}</Text>,
@@ -291,4 +295,3 @@ const ColumnCard = ({
 };
 
 export default ColumnCard;
-

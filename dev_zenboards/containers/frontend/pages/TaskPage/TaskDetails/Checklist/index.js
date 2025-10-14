@@ -31,7 +31,7 @@ const Checklist = ({ cardData, addMember }) => {
     const [isEditingHeading, setIsEditingHeading] = useState(false);
     const [isAdding, setIsAdding] = useState(false);
     const [heading, setHeading] = useState(__("Subtask Group", "zenboards"));
-
+    
     useEffect(() => {
         if (cardData?.checklist?.length) {
             setTasks(cardData.checklist);
@@ -124,28 +124,42 @@ const Checklist = ({ cardData, addMember }) => {
                     <Flex
                         key={task.id}
                         cursor="pointer"
-                        _hover={{ bg: "gray.100" }}
+                        _hover={{ bg: !editingId ? "gray.100" : "" }}
                         bg={task?.is_checked ? "gray.100" : ""}
                         align="center"
                         rounded="4px"
-                        p="4px"
+                        p="4px 8px"
                         w="100%"
+                        gap={'10px'}
                     >
-                        <Box color={task?.is_checked ? "green.500" : "gray.400"}>
+                        <Box 
+                            bg={task?.is_checked ? "green.500" : "gray.400"} 
+                            color={task?.is_checked ? "green.500" : "gray.400"} 
+                            borderRadius="50%" 
+                            w={'20px'}
+                            h={'20px'}
+                            display={'flex'}
+                            justifyContent={'center'}
+                        >
                             <FaRegCheckCircle
                                 cursor="pointer"
+                                color={"white"}
                                 onClick={() => handleToggle(task.id)}
+                                size={'sm'}
                             />
                         </Box>
 
                         {editingId === task.id ? (
                             <Input
-                                autoFocus
                                 size="sm"
                                 ml={2}
                                 value={editedLabel}
+                                bg={'white'}
+                                border={'1px solid var(--zenboards-border-color)'}
+                                outline={'none'}
                                 onChange={(e) => setEditedLabel(e.target.value)}
-                                onBlur={() => {
+                                onBlur={(e) => {
+                                    e.stopPropagation();
                                     setTasks((prev) =>
                                         prev.map((t) =>
                                             t.id === task.id ? { ...t, label: editedLabel } : t
@@ -154,6 +168,7 @@ const Checklist = ({ cardData, addMember }) => {
                                     setEditingId(null);
                                 }}
                                 onKeyDown={(e) => {
+                                    e.stopPropagation();
                                     if (e.key === "Enter") {
                                         setTasks((prev) =>
                                             prev.map((t) =>
@@ -183,14 +198,14 @@ const Checklist = ({ cardData, addMember }) => {
                         )}
 
                         <Spacer />
-                        <FaRegCalendarAlt />
+                        {/* <FaRegCalendarAlt />
                         <Button size="sm" variant="ghost" fontWeight="normal">
                             Set Dates
-                        </Button>
-                        <AvatarGroupList
+                        </Button> */}
+                        {/* <AvatarGroupList
                             avatars={[]}
                             // onClick={() => addMember(true)}
-                            isAssignable={true} />
+                            isAssignable={true} /> */}
                         <ZMenu
                             items={[
                                 {
@@ -230,6 +245,9 @@ const Checklist = ({ cardData, addMember }) => {
                     <Input
                         name="checklist_label"
                         placeholder="Subtask title"
+                        bg={'white'}
+                        border={'1px solid var(--zenboards-border-color)'}
+                        outline={'none'}
                         onChange={(e) => {
                             setFieldValue("checklist_label", e.target.value);
                             setFieldValue("board_id", cardData.board_id)
@@ -239,6 +257,7 @@ const Checklist = ({ cardData, addMember }) => {
                         mt={2}
                         size="sm"
                     />
+                    
                     <HStack mt={2}>
                         <Button
                             onClick={() => {
@@ -250,7 +269,7 @@ const Checklist = ({ cardData, addMember }) => {
                             size="sm"
                             bg="var(--zenboards-primary-color)"
                         >
-                           {__('Add', 'zenboards')}
+                            {__('Add', 'zenboards')}
                         </Button>
                         <Button
                             onClick={() => {
@@ -272,7 +291,7 @@ const Checklist = ({ cardData, addMember }) => {
                     variant="outline"
                     colorScheme="purple"
                 >
-                    {__('Add Subtask', 'zenboards')}
+                    {__('Add another Subtask', 'zenboards')}
                 </Button>
             )}
         </Box>

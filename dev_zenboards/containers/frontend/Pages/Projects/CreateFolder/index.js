@@ -7,7 +7,7 @@ import { createFolder } from '@ZRedux/slices/projectSlice/folderActions';
 import { showNotification } from '@ZRedux/slices/notificationSlice/notificationSlice';
 
 const CreateFolder = ({ openModal, onRequestClose, project_id, id }) => {
-  const folders = useSelector(state => state.folders);
+  const { folders } = useSelector(state => state.projects);
 
   const dispatch = useDispatch();
 
@@ -56,7 +56,7 @@ const CreateFolder = ({ openModal, onRequestClose, project_id, id }) => {
       size="small"
       formik={{
         enableReinitialize: true,
-        initialValues: initialValues(id, folders.data),
+        initialValues: initialValues(id, folders),
         onSubmit: onSubmitHandler,
       }}
     >

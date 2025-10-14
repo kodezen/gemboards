@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import {
-    Box, Button, useRecipe, Flex
+    Box, Button, useRecipe, Flex,
+    Text
 } from '@chakra-ui/react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Formik } from 'formik';
@@ -75,7 +76,7 @@ const Dashboard = () => {
     const tabs = [
         {
             value: "Overview",
-            label: "Overview",
+            label: "overview",
             icon: <LuChartColumnBig size={18} />,
             content: <>
                 <Overview />
@@ -83,7 +84,7 @@ const Dashboard = () => {
         },
         {
             value: "Projects",
-            label: "Projects",
+            label: "projects",
             icon: <LuSquareKanban size={18} />,
             content: <>
                 <Project />
@@ -93,8 +94,7 @@ const Dashboard = () => {
 
     return (
         <Box
-            // maxW="1072px" 
-            p="16px"
+        // maxW="1072px" 
         // mx="auto"
         // display="flex" 
         // flexDirection="column"
@@ -121,17 +121,22 @@ const Dashboard = () => {
             {/* <DashboardFormInner/> */}
 
             <Box>
-                <Box fontSize='0.875rem' padding={2} fontWeight='500' color='var(--zenboards-gray-color)' borderBottom='1px solid var(--zenboards-border-color)'>{__('Dashboard', 'zenboards')}
+                <Box padding="6px" borderBottom='1px solid var(--zenboards-border-color)'>
+                    <Text display="flex" padding="2px 14px" height="36px" alignItems="center" fontSize='0.875rem' fontWeight='500' color='var(--zenboards-gray-color)'>{__('Dashboard', 'zenboards')}</Text>
                 </Box>
 
+
                 <ZBTabs
+                    headerStyles={{ height: "48px" }}
                     tabs={tabs}
-                    defaultValue="Overview"
+                    defaultValue="overview"
                     localStorageKey="zenboard-board-type-view"
+                    tabSelectedStyle={{ color: "var(--zenboards-primary-color)" }}
+                    tabHoverStyle={{ color: "var(--zenboards-primary-color)" }}
                     externalItem={
                         <>
-                            <Flex gap="8px">
-                                <Button mb="4px" variant="outline"
+                            <Flex paddingRight="16px">
+                                <Button variant="outline"
                                 // onClick={() => setIsOpenTaskDrawer(true)}
                                 >
                                     <IoFilter />
