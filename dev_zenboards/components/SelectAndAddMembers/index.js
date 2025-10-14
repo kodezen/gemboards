@@ -24,6 +24,8 @@ const SelectAndAddMembers = ({
         return assignees.some(assignee => assignee.id === memberId);
     };
 
+    const nonAssignedMembers = members.filter(member => !assignees.some(assignee => assignee.id === member.id));
+
     const isHaveAssigned = members.some(member => assignees.some(assignee => assignee.id === member.id));
 
 
@@ -105,7 +107,7 @@ const SelectAndAddMembers = ({
 
                 {loading ? <Spinner /> :
                     <Flex flexDirection="column" gap="4px" maxHeight="236px" overflowY="auto" onClick={(e) => e.stopPropagation()}>
-                        {members.length > 0 ? members?.map((member) => (
+                        {nonAssignedMembers.length > 0 ? nonAssignedMembers?.map((member) => (
                             <Flex width="100%" justifyContent="space-between" alignItems="center" cursor="pointer" _hover={{ bg: "gray.100" }} padding="4px" borderRadius="4px">
                                 <Flex gap="8px" onClick={() => addAction(member)} alignItems="center" width="100%">
                                     <AvatarRoot size="xs" key={member.id}>
