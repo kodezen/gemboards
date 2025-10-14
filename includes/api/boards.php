@@ -57,7 +57,7 @@ class Boards extends WP_REST_Controller
                         ],
                         'assignee_ids' => [
                             'type'        => 'string',
-                            'required'    => true,
+                            'required'    => false,
                             'description' => __('card assignee filter', 'zenboards'),
                         ],
                     ],
