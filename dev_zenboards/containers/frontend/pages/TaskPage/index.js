@@ -236,7 +236,7 @@ const TaskPage = () => {
             ]
 
             return (
-              <Box background="#FFFFFF">
+              <>
                 <ZBTabs
                   tabs={tabs}
                   defaultValue="List"
@@ -247,15 +247,16 @@ const TaskPage = () => {
                         <AvatarGroupList
                           avatars={matchedBoard?.board_assignee}
                           onClick={() => setOpenMemberDrawer(true)}
-                          isAssignable={true}
+                          // isAssignable={true}
                         />
-                        {/* Member Drawer */}
-                        <MembersDrawer
+
+                        {/* TODO: IT WILL BE ADDED IN THE FUTURE */}
+                        {/* <MembersDrawer
                           assignedMember={matchedBoard?.board_assignee}
                           open={OpenMemberDrawer}
                           onClose={() => setOpenMemberDrawer(false)}
                           boardId={urlBoardId}
-                        />
+                        /> */}
 
                         <Button mb="4px" variant="outline" onClick={() => setIsOpenTaskDrawer(true)}>
                           <IoFilter />
@@ -266,30 +267,6 @@ const TaskPage = () => {
                   }
                 />
 
-                <SubTopBar heading={matchedBoard?.board_title}>
-                  <Flex width="100%" justifyContent="space-between">
-                    <Flex gap="8px">
-                      <AvatarGroupList
-                        avatars={matchedBoard?.board_assignee}
-                        onClick={() => setOpenMemberDrawer(true)}
-                        isAssignable={true}
-                      />
-                      {/* Member Drawer */}
-                      <MembersDrawer
-                        assignedMember={matchedBoard?.board_assignee}
-                        open={OpenMemberDrawer}
-                        onClose={() => setOpenMemberDrawer(false)}
-                        boardId={urlBoardId}
-                      />
-
-                      <Button mb="4px" variant="outline" onClick={() => setIsOpenTaskDrawer(true)}>
-                        <IoFilter />
-                        {__('Filter', 'zenboards')}
-                      </Button>
-                    </Flex>
-                  </Flex>
-                </SubTopBar>
-
                 {/* Task Drawer */}
                 <TaskDrawer
                   open={isOpenTaskDrawer}
@@ -297,7 +274,7 @@ const TaskPage = () => {
                     setIsOpenTaskDrawer(false)
                   }}
                 />
-              </Box>
+              </>
             )
           }}
         </Formik>
