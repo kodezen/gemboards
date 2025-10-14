@@ -75,16 +75,16 @@ const Dashboard = () => {
 
     const tabs = [
         {
-            value: "Overview",
-            label: "overview",
+            value: "overview",
+            label: "Overview",
             icon: <LuChartColumnBig size={18} />,
             content: <>
                 <Overview />
             </>
         },
         {
-            value: "Projects",
-            label: "projects",
+            value: "projects",
+            label: "Projects",
             icon: <LuSquareKanban size={18} />,
             content: <>
                 <Project />

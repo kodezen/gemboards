@@ -8150,8 +8150,8 @@ const Dashboard = () => {
     xl: "repeat(3, 1fr)"
   };
   const tabs = [{
-    value: "Overview",
-    label: "overview",
+    value: "overview",
+    label: "Overview",
     icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(react_icons_lu__WEBPACK_IMPORTED_MODULE_13__.LuChartColumnBig, {
       size: 18
     }),
@@ -8159,8 +8159,8 @@ const Dashboard = () => {
       children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_Overview__WEBPACK_IMPORTED_MODULE_8__["default"], {})
     })
   }, {
-    value: "Projects",
-    label: "projects",
+    value: "projects",
+    label: "Projects",
     icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(react_icons_lu__WEBPACK_IMPORTED_MODULE_13__.LuSquareKanban, {
       size: 18
     }),
