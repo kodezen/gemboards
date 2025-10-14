@@ -23,7 +23,7 @@ const Layout = ({ children }) => {
             <Flex height="calc(100vh - 66px)" overflow="hidden">
                 <ZBSidebar toggleOpen={toggleOpen} />
 
-                <Box flex="1" bg="#fff" overflowX="auto">
+                <Box flex="1" bg="#fff" overflowX="hidden">
                     {children}
                 </Box>
             </Flex>
