@@ -112,7 +112,7 @@ const FormInner = ({ setDrawerOpen, drawerOpen }) => {
 						size="md"
 					>
 						<Portal>
-							<Drawer.Backdrop />
+							<Drawer.Backdrop bg="rgba(41, 42, 46, 0.28)" />
 							<Drawer.Positioner>
 								<Drawer.Content>
 									<Drawer.Header borderBottom="1px solid var(--zenboards-border-color)">
