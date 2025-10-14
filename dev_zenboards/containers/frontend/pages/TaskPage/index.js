@@ -244,11 +244,11 @@ const TaskPage = () => {
                   externalItem={
                     <>
                       <Flex gap="8px">
-                        <AvatarGroupList
+                        {/* <AvatarGroupList
                           avatars={matchedBoard?.board_assignee}
                           onClick={() => setOpenMemberDrawer(true)}
                           isAssignable={true}
-                        />
+                        /> */}
                         {/* Member Drawer */}
                         <MembersDrawer
                           assignedMember={matchedBoard?.board_assignee}

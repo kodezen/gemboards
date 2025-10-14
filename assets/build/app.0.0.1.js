@@ -13637,8 +13637,8 @@ const CheckListPopover = ({
       })]
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Button, {
       onClick: () => {
+        onClose();
         handleSubmit();
-        onclose();
       },
       bg: "var(--zenboards-primary-color)",
       children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Save', 'zenboards')
@@ -13670,7 +13670,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/progress/progress.js");
 /* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/stack/h-stack.js");
 /* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/stack/v-stack.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/button/button.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/button/button.js");
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
 /* harmony import */ var formik__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! formik */ "./node_modules/formik/dist/formik.esm.js");
@@ -13679,8 +13679,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _ZComponents_Chakra_ZBMenu__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @ZComponents/Chakra/ZBMenu */ "./dev_zenboards/components/Chakra/ZBMenu/index.js");
 /* harmony import */ var _ZComponents_AvatarGroup__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @ZComponents/AvatarGroup */ "./dev_zenboards/components/AvatarGroup/index.js");
 /* harmony import */ var react_icons_fa__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! react-icons/fa */ "./node_modules/react-icons/fa/index.mjs");
-/* harmony import */ var react_icons_md__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! react-icons/md */ "./node_modules/react-icons/md/index.mjs");
-/* harmony import */ var react_icons_lu__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! react-icons/lu */ "./node_modules/react-icons/lu/index.mjs");
+/* harmony import */ var react_icons_md__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! react-icons/md */ "./node_modules/react-icons/md/index.mjs");
+/* harmony import */ var react_icons_lu__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! react-icons/lu */ "./node_modules/react-icons/lu/index.mjs");
 /* harmony import */ var react_icons_bs__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! react-icons/bs */ "./node_modules/react-icons/bs/index.mjs");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__);
@@ -13791,26 +13791,38 @@ const Checklist = ({
       children: tasks.map(task => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Flex, {
         cursor: "pointer",
         _hover: {
-          bg: "gray.100"
+          bg: !editingId ? "gray.100" : ""
         },
         bg: task?.is_checked ? "gray.100" : "",
         align: "center",
         rounded: "4px",
-        p: "4px",
+        p: "4px 8px",
         w: "100%",
+        gap: '10px',
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Box, {
+          bg: task?.is_checked ? "green.500" : "gray.400",
           color: task?.is_checked ? "green.500" : "gray.400",
+          borderRadius: "50%",
+          w: '20px',
+          h: '20px',
+          display: 'flex',
+          justifyContent: 'center',
           children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(react_icons_fa__WEBPACK_IMPORTED_MODULE_17__.FaRegCheckCircle, {
             cursor: "pointer",
-            onClick: () => handleToggle(task.id)
+            color: "white",
+            onClick: () => handleToggle(task.id),
+            size: 'sm'
           })
         }), editingId === task.id ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Input, {
-          autoFocus: true,
           size: "sm",
           ml: 2,
           value: editedLabel,
+          bg: 'white',
+          border: '1px solid var(--zenboards-border-color)',
+          outline: 'none',
           onChange: e => setEditedLabel(e.target.value),
-          onBlur: () => {
+          onBlur: e => {
+            e.stopPropagation();
             setTasks(prev => prev.map(t => t.id === task.id ? {
               ...t,
               label: editedLabel
@@ -13818,6 +13830,7 @@ const Checklist = ({
             setEditingId(null);
           },
           onKeyDown: e => {
+            e.stopPropagation();
             if (e.key === "Enter") {
               setTasks(prev => prev.map(t => t.id === task.id ? {
                 ...t,
@@ -13837,21 +13850,11 @@ const Checklist = ({
             setEditedLabel(task.label);
           },
           children: task.label
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.Spacer, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(react_icons_fa__WEBPACK_IMPORTED_MODULE_17__.FaRegCalendarAlt, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_18__.Button, {
-          size: "sm",
-          variant: "ghost",
-          fontWeight: "normal",
-          children: "Set Dates"
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_ZComponents_AvatarGroup__WEBPACK_IMPORTED_MODULE_4__["default"], {
-          avatars: []
-          // onClick={() => addMember(true)}
-          ,
-          isAssignable: true
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_ZComponents_Chakra_ZBMenu__WEBPACK_IMPORTED_MODULE_3__["default"], {
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.Spacer, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_ZComponents_Chakra_ZBMenu__WEBPACK_IMPORTED_MODULE_3__["default"], {
           items: [{
             label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Edit", "zenboards"),
             value: "edit",
-            icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(react_icons_md__WEBPACK_IMPORTED_MODULE_19__.MdOutlineEdit, {}),
+            icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(react_icons_md__WEBPACK_IMPORTED_MODULE_18__.MdOutlineEdit, {}),
             styles: {
               fontWeight: '600'
             },
@@ -13862,7 +13865,7 @@ const Checklist = ({
           }, {
             label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Delete', 'zenboards'),
             value: 'delete',
-            icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(react_icons_lu__WEBPACK_IMPORTED_MODULE_20__.LuArchive, {}),
+            icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(react_icons_lu__WEBPACK_IMPORTED_MODULE_19__.LuArchive, {}),
             styles: {
               color: 'fg.error',
               fontWeight: '600',
@@ -13880,6 +13883,9 @@ const Checklist = ({
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Input, {
         name: "checklist_label",
         placeholder: "Subtask title",
+        bg: 'white',
+        border: '1px solid var(--zenboards-border-color)',
+        outline: 'none',
         onChange: e => {
           setFieldValue("checklist_label", e.target.value);
           setFieldValue("board_id", cardData.board_id);
@@ -13890,7 +13896,7 @@ const Checklist = ({
         size: "sm"
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_15__.HStack, {
         mt: 2,
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_18__.Button, {
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_20__.Button, {
           onClick: () => {
             handleSubmit();
             setTimeout(() => {
@@ -13900,7 +13906,7 @@ const Checklist = ({
           size: "sm",
           bg: "var(--zenboards-primary-color)",
           children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Add', 'zenboards')
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_18__.Button, {
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_20__.Button, {
           onClick: () => {
             setFieldValue("checklist_label", "");
             setIsAdding(false);
@@ -13910,7 +13916,7 @@ const Checklist = ({
           children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Cancel', 'zenboards')
         })]
       })]
-    }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_18__.Button, {
+    }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_20__.Button, {
       onClick: () => setIsAdding(true),
       size: "sm",
       mt: 4,
@@ -15480,6 +15486,7 @@ const TaskModal = ({
             },
             width: "100%",
             children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_19__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_35__.Textarea, {
+              autoFocus: true,
               outline: "none",
               border: "none",
               padding: "0",
@@ -16756,7 +16763,7 @@ const handleUpdateTaskPriority = async (dispatch, values, resetForm, setSubmitti
   });
 };
 const updateTaskCard = (dispatch, values, setSubmitting) => {
-  var _taskFromValues$due_d, _taskFromValues$sort_, _taskFromValues$sprin, _taskFromValues$archi;
+  var _taskFromValues$sort_, _taskFromValues$sprin, _taskFromValues$archi;
   let taskFromValues;
   // Find the task to update by ID
   for (const column of values.columns) {
@@ -16766,12 +16773,13 @@ const updateTaskCard = (dispatch, values, setSubmitting) => {
       break;
     }
   }
+
   // Build update payload
   const updatedTask = {
     card_data: {
       board_id: taskFromValues.board_id,
       column_id: taskFromValues.column_id,
-      due_date: (_taskFromValues$due_d = taskFromValues?.due_date) !== null && _taskFromValues$due_d !== void 0 ? _taskFromValues$due_d : "",
+      due_date: taskFromValues?.due_date ? taskFromValues?.due_date : "",
       sort_order: (_taskFromValues$sort_ = taskFromValues?.sort_order) !== null && _taskFromValues$sort_ !== void 0 ? _taskFromValues$sort_ : 0,
       sprint_id: (_taskFromValues$sprin = taskFromValues?.sprint_id) !== null && _taskFromValues$sprin !== void 0 ? _taskFromValues$sprin : 0,
       archived: (_taskFromValues$archi = taskFromValues?.archived) !== null && _taskFromValues$archi !== void 0 ? _taskFromValues$archi : false
@@ -16781,6 +16789,7 @@ const updateTaskCard = (dispatch, values, setSubmitting) => {
     content: taskFromValues.description,
     excerpt: ""
   };
+
   // Update card via backend
   dispatch((0,_ZRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_0__.updateCard)({
     ...updatedTask,
@@ -17253,11 +17262,7 @@ const TaskPage = () => {
             externalItem: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.Fragment, {
               children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_23__.Flex, {
                 gap: "8px",
-                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_ZComponents_AvatarGroup__WEBPACK_IMPORTED_MODULE_8__["default"], {
-                  avatars: matchedBoard?.board_assignee,
-                  onClick: () => setOpenMemberDrawer(true),
-                  isAssignable: true
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_MemberDrawer__WEBPACK_IMPORTED_MODULE_9__["default"], {
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_MemberDrawer__WEBPACK_IMPORTED_MODULE_9__["default"], {
                   assignedMember: matchedBoard?.board_assignee,
                   open: OpenMemberDrawer,
                   onClose: () => setOpenMemberDrawer(false),

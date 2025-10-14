@@ -128,7 +128,7 @@ const TaskModal = ({
         navigate(`/boards/${cardData?.board_id}`);
         setIsOpen(false);
     }
-
+    
     return (
         <>
             <ZBDrawer
@@ -252,6 +252,7 @@ const TaskModal = ({
                                 width="100%"
                             >
                                 <Textarea
+                                    autoFocus
                                     outline="none"
                                     border="none"
                                     padding="0"
