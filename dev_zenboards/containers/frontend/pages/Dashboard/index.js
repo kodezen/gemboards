@@ -76,7 +76,7 @@ const Dashboard = () => {
     const tabs = [
         {
             value: "Overview",
-            label: "Overview",
+            label: "overview",
             icon: <LuChartColumnBig size={18} />,
             content: <>
                 <Overview />
@@ -84,7 +84,7 @@ const Dashboard = () => {
         },
         {
             value: "Projects",
-            label: "Projects",
+            label: "projects",
             icon: <LuSquareKanban size={18} />,
             content: <>
                 <Project />
@@ -129,7 +129,7 @@ const Dashboard = () => {
                 <ZBTabs
                     headerStyles={{ height: "48px" }}
                     tabs={tabs}
-                    defaultValue="Overview"
+                    defaultValue="overview"
                     localStorageKey="zenboard-board-type-view"
                     tabSelectedStyle={{ color: "var(--zenboards-primary-color)" }}
                     tabHoverStyle={{ color: "var(--zenboards-primary-color)" }}

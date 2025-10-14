@@ -62,8 +62,12 @@ const TaskThisWeek = () => {
         </Table.Row>
       </Table.Header>
       <Table.Body borderInline='1px solid var(--zenboards-border-color)'>
-        {dashboard?.weekTasks?.map((item) => {
-          const formatStatusSlug = (slug) =>slug ?.split('-').map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+        {dashboard?.weekTasks?.slice(0, 5).map((item) => {
+          const formatStatusSlug = (slug) =>
+            slug?.split('-')
+              .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+              .join(' ');
+
           const statusSlug = item.column?.slug;
           const { color, bg } = getStatusBadgeColor(statusSlug);
           const formattedStatus = formatStatusSlug(statusSlug);
@@ -84,7 +88,7 @@ const TaskThisWeek = () => {
               >
                 {item.title}
                 {item?.labels.length > 0 &&
-                  item?.labels.map((label, idx) => (
+                  item.labels.map((label, idx) => (
                     <Badge
                       key={idx}
                       bg={label?.bg_color}
@@ -99,6 +103,7 @@ const TaskThisWeek = () => {
                     </Badge>
                   ))}
               </Table.Cell>
+
               <Table.Cell
                 color="var(--zenboards-font-black)"
                 fontSize="0.875rem"
@@ -113,6 +118,7 @@ const TaskThisWeek = () => {
                   ))}
                 </AvatarGroup>
               </Table.Cell>
+
               <Table.Cell
                 fontWeight="500"
                 color="var(--zenboards-font-black)"
@@ -121,6 +127,7 @@ const TaskThisWeek = () => {
               >
                 {item?.data_time?.endDate}
               </Table.Cell>
+
               <Table.Cell fontSize="0.75rem" border="none" fontWeight="500">
                 <Badge
                   size="md"
@@ -132,13 +139,13 @@ const TaskThisWeek = () => {
                   {formattedStatus}
                 </Badge>
               </Table.Cell>
+
               <Table.Cell>
                 {item.priority}
               </Table.Cell>
             </Table.Row>
           );
         })}
-
       </Table.Body>
     </Table.Root>
   );
