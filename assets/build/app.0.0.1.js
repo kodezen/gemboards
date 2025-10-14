@@ -9317,8 +9317,9 @@ const FormInner = ({
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_15__.DrawerRoot, {
           open: drawerOpen,
           onOpenChange: () => setDrawerOpen(!drawerOpen),
-          size: "md",
-          closeOnInteractOutside: false,
+          size: "md"
+          // closeOnInteractOutside={false}
+          ,
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_15__.DrawerTrigger, {
             asChild: true,
             children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_14__.AvatarRoot, {

@@ -117,7 +117,6 @@ const FormInner = ({ setDrawerOpen, drawerOpen }) => {
 						open={drawerOpen}
 						onOpenChange={() => setDrawerOpen(!drawerOpen)}
 						size="md"
-						closeOnInteractOutside={false}
 					>
 						<Drawer.Trigger asChild>
 							<Avatar.Root size="xs" cursor="pointer">
