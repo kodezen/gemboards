@@ -11,6 +11,7 @@ import { generateSlug } from '@ZUtils/helper';
 import { GoPlus } from 'react-icons/go';
 import { CiSearch } from 'react-icons/ci';
 import AddMemberDropdown from '../../TaskPage/MemberDrawer/AddMemberDropdown';
+import AvatarGroupList from '@ZComponents/AvatarGroup';
 
 const FormInner = ({ setDrawerOpen, drawerOpen }) => {
 	const { setFieldValue } = useFormikContext();
@@ -99,32 +100,17 @@ const FormInner = ({ setDrawerOpen, drawerOpen }) => {
 				</Flex>
 
 				<AvatarGroup gap="0" spaceX="-3" size="xs">
-					<Avatar.Root>
-						<Avatar.Fallback name="Uchiha Sasuke" />
-						<Avatar.Image src="https://cdn.myanimelist.net/r/84x124/images/characters/9/131317.webp?s=d4b03c7291407bde303bc0758047f6bd" />
-					</Avatar.Root>
-
-					<Avatar.Root>
-						<Avatar.Fallback name="Baki Ani" />
-						<Avatar.Image src="https://cdn.myanimelist.net/r/84x124/images/characters/7/284129.webp?s=a8998bf668767de58b33740886ca571c" />
-					</Avatar.Root>
-
-					<Avatar.Root variant="solid">
-						<Avatar.Fallback>+3</Avatar.Fallback>
-					</Avatar.Root>
+					<AvatarGroupList
+						// avatars={matchedBoard?.board_assignee}
+						onClick={() => setDrawerOpen(!drawerOpen)}
+						isAssignable={true}
+					/>
 
 					<Drawer.Root
 						open={drawerOpen}
 						onOpenChange={() => setDrawerOpen(!drawerOpen)}
 						size="md"
 					>
-						<Drawer.Trigger asChild>
-							<Avatar.Root size="xs" cursor="pointer">
-								<Avatar.Fallback>
-									<Icon as={GoPlus} fontSize="20px" />
-								</Avatar.Fallback>
-							</Avatar.Root>
-						</Drawer.Trigger>
 						<Portal>
 							<Drawer.Backdrop />
 							<Drawer.Positioner>
@@ -140,7 +126,7 @@ const FormInner = ({ setDrawerOpen, drawerOpen }) => {
 									</Drawer.Header>
 
 									<Drawer.Body>
-										
+
 									</Drawer.Body>
 
 									<Drawer.CloseTrigger asChild>
