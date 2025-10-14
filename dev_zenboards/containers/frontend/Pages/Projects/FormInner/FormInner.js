@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import {
-	Text, Flex, Input, Textarea, Drawer, Button, Portal, CloseButton, Tag, Icon, Avatar, AvatarGroup,
+	Text, Flex, Input, Textarea, Drawer, Button, Portal, CloseButton, Tag, Icon, Avatar, AvatarGroup, InputGroup, IconButton, Box
 } from '@chakra-ui/react';
 import { Field, useFormikContext } from 'formik';
 import { __ } from '@wordpress/i18n';
@@ -10,11 +10,69 @@ import ForBackground from './ForBackground';
 import { generateSlug } from '@ZUtils/helper';
 import { GoPlus } from 'react-icons/go';
 import { CiSearch } from 'react-icons/ci';
-import AddMemberDropdown from '../../TaskPage/MemberDrawer/AddMemberDropdown';
-import AvatarGroupList from '@ZComponents/AvatarGroup';
+import { IoClose } from 'react-icons/io5';
+import { useDispatch } from 'react-redux';
+import { getAllWpUsers } from '@ZRedux/slices/BoardSlice/BoardSlice';
 
 const FormInner = ({ setDrawerOpen, drawerOpen }) => {
-	const { setFieldValue } = useFormikContext();
+	const { values, setFieldValue } = useFormikContext();
+	const dispatch = useDispatch();
+
+	const [totalWPUsers, setTotalWPUsers] = useState([]);
+	const [filteredUsers, setFilteredUsers] = useState([]);
+	const [search, setSearch] = useState("");
+	const [searchSelectedMembers, setSearchSelectedMembers] = useState("");
+	const [loading, setLoading] = useState(false);
+
+	// Load all WordPress users
+	useEffect(() => {
+		const loadData = () => {
+			setLoading(true);
+			dispatch(getAllWpUsers()).then(({ payload }) => {
+				const formattedUsers = payload.map((user) => ({
+					id: user.id,
+					name: user.name,
+					avatar: user.avatar_urls['96'],
+					email: user.email || `user${user.id}@example.com`
+				}));
+				setTotalWPUsers(formattedUsers);
+				setLoading(false);
+			});
+		};
+		loadData();
+	}, []);
+
+	// Filter users for adding (exclude already selected)
+	useEffect(() => {
+		if (search) {
+			const selectedIds = (values.selectedMembers || []).map(m => m.id);
+			const filtered = totalWPUsers.filter((user) => 
+				!selectedIds.includes(user.id) &&
+				user.name.toLowerCase().includes(search.toLowerCase())
+			);
+			setFilteredUsers(filtered);
+		} else {
+			setFilteredUsers([]);
+		}
+	}, [search, totalWPUsers, values.selectedMembers]);
+
+	// Filter selected members for display
+	const displayedMembers = (values.selectedMembers || []).filter(member =>
+		member.name.toLowerCase().includes(searchSelectedMembers.toLowerCase())
+	);
+
+	const handleAddMember = (user) => {
+		const currentMembers = values.selectedMembers || [];
+		if (!currentMembers.find(m => m.id === user.id)) {
+			setFieldValue('selectedMembers', [...currentMembers, user]);
+			setSearch("");
+		}
+	};
+
+	const handleRemoveMember = (userId) => {
+		const currentMembers = values.selectedMembers || [];
+		setFieldValue('selectedMembers', currentMembers.filter(m => m.id !== userId));
+	};
 
 	return (
 		<Flex flexDirection="column" gap="24px">
@@ -99,45 +157,201 @@ const FormInner = ({ setDrawerOpen, drawerOpen }) => {
 					</Text>
 				</Flex>
 
-				<AvatarGroup gap="0" spaceX="-3" size="xs">
-					<AvatarGroupList
-						// avatars={matchedBoard?.board_assignee}
-						onClick={() => setDrawerOpen(!drawerOpen)}
-						isAssignable={true}
-					/>
-
-					<Drawer.Root
-						open={drawerOpen}
-						onOpenChange={() => setDrawerOpen(!drawerOpen)}
-						size="md"
+				<Flex alignItems="center" gap="8px">
+					{values.selectedMembers?.length > 0 && (
+						<AvatarGroup gap="0" spaceX="-3" size="xs">
+							{values.selectedMembers.slice(0, 3).map((member) => (
+								<Avatar.Root key={member.id}>
+									<Avatar.Fallback name={member.name} />
+									<Avatar.Image src={member.avatar} />
+								</Avatar.Root>
+							))}
+							{values.selectedMembers.length > 3 && (
+								<Avatar.Root>
+									<Avatar.Fallback>+{values.selectedMembers.length - 3}</Avatar.Fallback>
+								</Avatar.Root>
+							)}
+						</AvatarGroup>
+					)}
+					
+					<Button
+						size="sm"
+						variant="outline"
+						onClick={() => setDrawerOpen(true)}
 					>
-						<Portal>
-							<Drawer.Backdrop bg="rgba(41, 42, 46, 0.28)" />
-							<Drawer.Positioner>
-								<Drawer.Content>
-									<Drawer.Header borderBottom="1px solid var(--zenboards-border-color)">
-										<Text
-											fontSize="sm"
-											fontWeight="semibold"
-											lineHeight="28px"
-										>
-											{__('Board members', 'zenboards')}
-										</Text>
-									</Drawer.Header>
-
-									<Drawer.Body>
-
-									</Drawer.Body>
-
-									<Drawer.CloseTrigger asChild>
-										<CloseButton size="sm" />
-									</Drawer.CloseTrigger>
-								</Drawer.Content>
-							</Drawer.Positioner>
-						</Portal>
-					</Drawer.Root>
-				</AvatarGroup>
+						<Icon>
+							<GoPlus />
+						</Icon>
+						{values.selectedMembers?.length > 0 
+							? __('Manage', 'zenboards')
+							: __('Add Members', 'zenboards')
+						}
+					</Button>
+				</Flex>
 			</Flex>
+
+			<Drawer.Root
+				open={drawerOpen}
+				onOpenChange={() => setDrawerOpen(!drawerOpen)}
+				size="md"
+			>
+				<Portal>
+					<Drawer.Backdrop bg="rgba(41, 42, 46, 0.28)" />
+					<Drawer.Positioner>
+						<Drawer.Content>
+							<Drawer.Header borderBottom="1px solid var(--zenboards-border-color)">
+								<Text
+									fontSize="sm"
+									fontWeight="semibold"
+									lineHeight="28px"
+								>
+									{__('Project members', 'zenboards')}
+								</Text>
+							</Drawer.Header>
+
+							<Drawer.Body>
+								<Flex flexDirection="column" gap="16px" width="100%">
+									{/* Add Members Section */}
+									<Flex flexDirection="column" gap="8px">
+										<Text fontWeight="600" fontSize="14px">
+											{__('Add Members', 'zenboards')}
+										</Text>
+										<Text fontSize="12px" color="#738496">
+											{__('Search among the users of this WordPress site.', 'zenboards')}
+										</Text>
+										
+										<InputGroup startElement={<CiSearch />}>
+											<Input
+												placeholder={__('Type name to search...', 'zenboards')}
+												value={search}
+												onChange={(e) => setSearch(e.target.value)}
+												size="sm"
+											/>
+										</InputGroup>
+
+										{/* Search Results Dropdown */}
+										{search && filteredUsers.length > 0 && (
+											<Flex 
+												flexDirection="column" 
+												maxHeight="200px" 
+												overflowY="auto"
+												borderWidth="1px"
+												borderRadius="md"
+												bg="white"
+											>
+												{filteredUsers.map((user) => (
+													<Flex
+														key={user.id}
+														align="center"
+														justify="space-between"
+														p={2}
+														cursor="pointer"
+														_hover={{ bg: 'gray.50' }}
+														onClick={() => handleAddMember(user)}
+													>
+														<Flex align="center" gap={2}>
+															<Avatar.Root size="sm">
+																<Avatar.Fallback name={user.name} />
+																<Avatar.Image src={user.avatar} />
+															</Avatar.Root>
+															<Box>
+																<Text fontSize="sm" fontWeight="500">{user.name}</Text>
+																<Text fontSize="xs" color="gray.500">{user.email}</Text>
+															</Box>
+														</Flex>
+														<Button size="xs" colorScheme="blue">
+															{__('Add', 'zenboards')}
+														</Button>
+													</Flex>
+												))}
+											</Flex>
+										)}
+
+										{search && filteredUsers.length === 0 && (
+											<Text fontSize="sm" color="gray.500" textAlign="center" py={2}>
+												{__('No users found', 'zenboards')}
+											</Text>
+										)}
+									</Flex>
+
+									{/* Selected Members Section */}
+									{(values.selectedMembers || []).length > 0 && (
+										<Flex flexDirection="column" gap="8px">
+											<Flex justifyContent="space-between" alignItems="center">
+												<Text fontWeight="600" fontSize="14px">
+													{__('Selected Members', 'zenboards')} ({(values.selectedMembers || []).length})
+												</Text>
+												<InputGroup startElement={<CiSearch />} width="50%">
+													<Input
+														placeholder={__('Search members', 'zenboards')}
+														value={searchSelectedMembers}
+														onChange={(e) => setSearchSelectedMembers(e.target.value)}
+														size="sm"
+													/>
+												</InputGroup>
+											</Flex>
+
+											<Flex flexDirection="column" gap="8px" maxHeight="400px" overflowY="auto">
+												{displayedMembers.map((member) => (
+													<Flex
+														key={member.id}
+														align="center"
+														justify="space-between"
+														p={3}
+														borderWidth="1px"
+														borderRadius="md"
+														bg="white"
+													>
+														<Flex align="center" gap={3}>
+															<Avatar.Root>
+																<Avatar.Fallback name={member.name} />
+																<Avatar.Image src={member.avatar} />
+															</Avatar.Root>
+															<Box>
+																<Text fontWeight="500" fontSize="sm">{member.name}</Text>
+																<Text fontSize="xs" color="gray.500">
+																	{member.email}
+																</Text>
+															</Box>
+														</Flex>
+														<IconButton
+															size="sm"
+															variant="ghost"
+															colorScheme="red"
+															onClick={() => handleRemoveMember(member.id)}
+														>
+															<IoClose />
+														</IconButton>
+													</Flex>
+												))}
+											</Flex>
+										</Flex>
+									)}
+
+									{(values.selectedMembers || []).length === 0 && (
+										<Flex 
+											justifyContent="center" 
+											alignItems="center" 
+											py={8}
+											borderWidth="1px"
+											borderRadius="md"
+											borderStyle="dashed"
+										>
+											<Text fontSize="sm" color="gray.500">
+												{__('No members added yet. Search above to add members.', 'zenboards')}
+											</Text>
+										</Flex>
+									)}
+								</Flex>
+							</Drawer.Body>
+
+							<Drawer.CloseTrigger asChild>
+								<CloseButton size="sm" />
+							</Drawer.CloseTrigger>
+						</Drawer.Content>
+					</Drawer.Positioner>
+				</Portal>
+			</Drawer.Root>
 		</Flex>
 	);
 };

@@ -14,6 +14,7 @@ import ProjectMenus from './ProjectMenus';
 
 const CreateProject = ({ toggleOpen }) => {
 	const projects = useSelector(state => state?.projects);
+	const boards = useSelector(state => state?.boards);
 	const [openModal, setOpenModal] = useState(false);
 	const [drawerOpen, setDrawerOpen] = useState(false);
 	const [id, setId] = useState(null);
@@ -72,10 +73,55 @@ const CreateProject = ({ toggleOpen }) => {
 				);
 
 				// 5. Add current user to board
-				await dispatch(addMemberToBoard({ board_id: boardPayload.board_id, user_id: current_user_id }));
+				await dispatch(addMemberToBoard({ 
+					board_id: boardPayload.board_id, 
+					user_id: current_user_id 
+				}));
+
+				// 6. Add selected members to the board
+				if (values.selectedMembers && values.selectedMembers.length > 0) {
+					await Promise.all(
+						values.selectedMembers.map(member =>
+							dispatch(addMemberToBoard({
+								board_id: boardPayload.board_id,
+								user_id: member.id
+							}))
+						)
+					);
+				}
 			} else {
-				// Just update project if id exists
+				// Update project if id exists
+				const projectBoard = boards.data?.find((b) => b.project_id === values.id);
+				
 				await dispatch(createProject(values));
+				
+				// Update board members if members changed
+				if (projectBoard && values.selectedMembers) {
+					const currentMemberIds = projectBoard.board_assignee?.map(m => m.id) || [];
+					const newMemberIds = values.selectedMembers.map(m => m.id);
+					
+					// Add new members
+					const membersToAdd = values.selectedMembers.filter(m => !currentMemberIds.includes(m.id));
+					await Promise.all(
+						membersToAdd.map(member =>
+							dispatch(addMemberToBoard({
+								board_id: projectBoard.board_id,
+								user_id: member.id
+							}))
+						)
+					);
+					
+					// Remove members (if you want to handle removal)
+					// const membersToRemove = currentMemberIds.filter(id => !newMemberIds.includes(id));
+					// await Promise.all(
+					// 	membersToRemove.map(userId =>
+					// 		dispatch(removeMemberFromBoard({
+					// 			board_id: projectBoard.board_id,
+					// 			user_id: userId
+					// 		}))
+					// 	)
+					// );
+				}
 			}
 		} catch (error) {
 			console.error("Error in onSubmitHandler:", error);
@@ -94,7 +140,7 @@ const CreateProject = ({ toggleOpen }) => {
 			/>
 
 			<ReactFormikModal
-				title={__('Create Project', 'zenboards')}
+				title={__(id ? 'Update Project' : 'Create Project', 'zenboards')}
 				isOpen={openModal}
 				onRequestClose={onRequestClose}
 				submitButtonLabel={__(id ? 'Update' : 'Create', 'zenboards')}
@@ -102,7 +148,7 @@ const CreateProject = ({ toggleOpen }) => {
 				size="small"
 				formik={{
 					enableReinitialize: true,
-					initialValues: getInitialValues(id, projects.data),
+					initialValues: getInitialValues(id, projects.data, boards.data),
 					onSubmit: onSubmitHandler,
 				}}
 				style={{

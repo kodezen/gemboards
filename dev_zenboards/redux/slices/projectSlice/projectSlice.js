@@ -68,8 +68,8 @@ const tasksSlice = createSlice({
             })
             .addCase(deleteProject.fulfilled, (state, action) => {
                 const deletedProjectId = action.payload;
-                state?.data = state?.data?.filter(item => Number(item?.id) !== Number(deletedProjectId));
-                state?.folders = state?.folders?.filter(folder => Number(folder?.project_id) !== Number(deletedProjectId));
+                state.data = state?.data?.filter(item => Number(item?.id) !== Number(deletedProjectId));
+                state.folders = state?.folders?.filter(folder => Number(folder?.project_id) !== Number(deletedProjectId));
             })
             // Folder
             .addCase(createFolder.fulfilled, (state, action) => {
