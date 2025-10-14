@@ -1,15 +1,12 @@
 import React from 'react';
 import { __ } from '@wordpress/i18n';
-import { Box, Button, Flex, Text } from '@chakra-ui/react';
-import { useFormikContext } from 'formik';
-import { DndContext, DragOverlay } from '@dnd-kit/core';
+import { Box, Button, Flex, Icon, Input, Text } from '@chakra-ui/react';
+import { DndContext } from '@dnd-kit/core';
 import { horizontalListSortingStrategy, SortableContext } from '@dnd-kit/sortable';
-import SortableColumn from '../../SortableColumn';
-import ColumnCard from '@ZComponents/Card/ColumnCard';
 import { GoPlus } from 'react-icons/go';
+import SortableColumn from '../../SortableColumn';
 import { generateSlug } from '@ZUtils/helper';
-import { useDispatch } from 'react-redux';
-import { useParams } from 'react-router-dom';
+import { useFormikContext } from 'formik';
 
 const GridTab = ({
     handleDragStart,
@@ -20,18 +17,15 @@ const GridTab = ({
     columns,
     openCardId,
     setOpenCardId,
-    activeCard,
-    activeColumn,
     setOpenColumnInput,
     openColumnInput,
     setCurrentColumnId,
     setColumns
 }) => {
-    const dispatch = useDispatch();
-    const { boardId: urlBoardId } = useParams();
-    const { values, setFieldValue, handleSubmit } = useFormikContext();
+    const { setFieldValue, handleSubmit } = useFormikContext();
+    
     return (
-        <Box  overflowX="scroll">
+        <Box overflowX="scroll">
             <Box
                 px="2"
                 padding="12px"
@@ -79,35 +73,34 @@ const GridTab = ({
                     display="flex"
                     gap="8px"
                     flexDirection="column"
-                    alignItems="center"
+                    alignItems="flex-start"
                     justifyContent="center"
                     borderRadius="4px"
-                    bg="#F6F7F8"
-                    border="1px solid"
-                    borderColor="gray.200"
                     p="2px"
-                    minWidth="256px"
+                    width="100%"
                     onClick={() => setOpenColumnInput(true)}
                 >
-                    {!openColumnInput ? (
+                    {!openColumnInput && (
                         <Box
                             cursor="pointer"
                             display="flex"
-                            gap="8px"
                             alignItems="center"
-                            justifyContent="center"
-                            bg="#F6F7F8"
+                            gap="2px"
+                            borderWidth="1px"
                             borderRadius="4px"
-                            borderColor="gray.200"
-                            p="2px"
+                            borderColor="var(--zenboards-border-color)"
+                            p="6px 10px"
+                            width="100%"
                         >
-                            <GoPlus />
+                            <Icon as={GoPlus} size="sm" />
                             <Text fontSize="14px" whiteSpace="nowrap" fontWeight="600" color="var(--zenboards-text-color)">
                                 {__('Add Another List', 'zenboards')}
                             </Text>
                         </Box>
-                    ) : (
-                        <Box bg="#F6F7F8" p="3" borderRadius="md" minWidth="256px">
+                    )}
+
+                    {openColumnInput && (
+                        <Box bg="#F6F7F8" p="3" borderRadius="md" w="100%">
                             <Input
                                 placeholder="Enter list Name"
                                 name="card_title"

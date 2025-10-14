@@ -1,18 +1,12 @@
 import React from 'react';
 import { __ } from '@wordpress/i18n';
 import { Box, Button, Flex, Icon, Input, Text } from '@chakra-ui/react';
-import { DndContext, DragOverlay } from '@dnd-kit/core';
+import { DndContext } from '@dnd-kit/core';
 import { SortableContext, verticalListSortingStrategy } from '@dnd-kit/sortable';
-import { adjustColor, generatePastelColor } from '../../helper.js';
-import { BsThreeDots } from 'react-icons/bs';
 import { GoPlus } from 'react-icons/go';
 import SortableColumn from '../../SortableColumn';
-import ColumnCard from '@ZComponents/Card/ColumnCard';
-import ZBEditableText from '@ZComponents/Chakra/ZBEditableText';
 import { generateSlug } from '@ZUtils/helper';
 import { useFormikContext } from 'formik';
-import { useDispatch } from 'react-redux';
-import { useParams } from 'react-router-dom';
 
 const ListTab = ({
     handleDragStart,
@@ -23,16 +17,13 @@ const ListTab = ({
     columns,
     openCardId,
     setOpenCardId,
-    activeCard,
-    activeColumn,
     setOpenColumnInput,
     openColumnInput,
     setCurrentColumnId,
     setColumns
 }) => {
-    const dispatch = useDispatch();
-    const { boardId: urlBoardId } = useParams();
-    const { values, setFieldValue, handleSubmit } = useFormikContext();
+    const { setFieldValue, handleSubmit } = useFormikContext();
+    
     return (
         <Flex direction="column" padding="12px" gap="12px" alignItems="flex-start" minH="calc(100vh - 8vh)" >
             <DndContext
@@ -40,29 +31,29 @@ const ListTab = ({
                 onDragStart={handleDragStart}
                 onDragEnd={(event) => {
                     handleDragEnd(event);
-                    setActiveColumn(null); 
+                    setActiveColumn(null);
                 }}
                 onDragCancel={() => {
                     setActiveCard(null);
-                    setActiveColumn(null); 
+                    setActiveColumn(null);
                 }}
             >
                 <SortableContext
                     items={columns.map(col => `column-${col.id}`)}
                     strategy={verticalListSortingStrategy}
                 >
-                {columns.map((column, index) => (
-                    <SortableColumn
-                        key={column?.id}
-                        index={index}
-                        setCurrentColumnId={setCurrentColumnId}
-                        column={column}
-                        setColumns={setColumns}
-                        columns={columns}
-                        openCardId={openCardId}
-                        setOpenCardId={setOpenCardId}
-                    />
-                ))}
+                    {columns.map((column, index) => (
+                        <SortableColumn
+                            key={column?.id}
+                            index={index}
+                            setCurrentColumnId={setCurrentColumnId}
+                            column={column}
+                            setColumns={setColumns}
+                            columns={columns}
+                            openCardId={openCardId}
+                            setOpenCardId={setOpenCardId}
+                        />
+                    ))}
                 </SortableContext>
             </DndContext>
 
@@ -92,7 +83,7 @@ const ListTab = ({
                     >
                         <Icon as={GoPlus} size="sm" />
                         <Text fontSize="14px" whiteSpace="nowrap" fontWeight="600" color="var(--zenboards-text-color)">
-                        {__('Add Another List', 'zenboards')}
+                            {__('Add Another List', 'zenboards')}
                         </Text>
                     </Box>
                 )}
@@ -137,7 +128,7 @@ const ListTab = ({
                     </Box>
                 )}
             </Box>
-            </Flex>
+        </Flex>
     );
 };
 
