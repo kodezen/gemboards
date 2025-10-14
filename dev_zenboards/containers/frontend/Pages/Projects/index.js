@@ -110,17 +110,6 @@ const CreateProject = ({ toggleOpen }) => {
 							}))
 						)
 					);
-					
-					// Remove members (if you want to handle removal)
-					// const membersToRemove = currentMemberIds.filter(id => !newMemberIds.includes(id));
-					// await Promise.all(
-					// 	membersToRemove.map(userId =>
-					// 		dispatch(removeMemberFromBoard({
-					// 			board_id: projectBoard.board_id,
-					// 			user_id: userId
-					// 		}))
-					// 	)
-					// );
 				}
 			}
 		} catch (error) {
