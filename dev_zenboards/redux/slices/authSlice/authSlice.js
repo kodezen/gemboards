@@ -3,9 +3,10 @@ import { __ } from "@wordpress/i18n";
 import { API, handleSliceError, handleSliceSuccess, makeRequest, namespace } from "@ZUtils/helper";
 export const signIn = createAsyncThunk('zenboards/user_login', async (formData, thunkAPI) => {
     try {
-        await makeRequest(`user_login`, formData)
+        const response = await makeRequest(`user_login`, formData);
+        window.ZenBoardsGlobal.current_user_id = response.user_id;
         handleSliceSuccess(thunkAPI, "Login successful");
-        return response.data;
+        return response.user_id;
     } catch (error) {
         return handleSliceError(thunkAPI, error)
     }
@@ -13,7 +14,7 @@ export const signIn = createAsyncThunk('zenboards/user_login', async (formData, 
 
 export const signUp = createAsyncThunk('zenboards/user_registration', async (formData, thunkAPI) => {
     try {
-        const response = await makeRequest( `user_registration` , formData)
+        const response = await makeRequest( `user_registration` , formData);
         handleSliceSuccess(thunkAPI, "Registration successful");
         return response.data;
     } catch (error) {
