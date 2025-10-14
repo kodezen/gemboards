@@ -230,15 +230,21 @@ class Users extends WP_REST_Controller {
 	 * @return WP_REST_Response|WP_Error Response object on success, or WP_Error object on failure.
 	 */
 	public function update_role( $request ) {
-		$user_id = $request->get_param( 'id' );
-		$role    = $request->get_param( 'role' );
+		$user_id     = $request->get_param( 'id' );
+		$permissions = $request->get_param( 'permissions' );
 
-		if ( empty( $role ) ) {
-			return new WP_Error( 'role-required', __( 'User role cannot be empty.', 'zenboards' ) );
+		if ( empty( $permissions ) || ! is_array( $permissions ) ) {
+			return new WP_Error( 'permissions_required', __( 'Permissions required.', 'zenboards' ) );
 		}
 
-		if ( ! in_array( $role, [ 'admin', 'member', 'manager', 'guest' ], true ) ) {
-			return new WP_Error( 'invalid-role', __( 'Invalid role provided.', 'zenboards' ) );
+		foreach ( $permissions as $permission ) {
+			if ( ! isset( $permission['role'], $permission['permission_id'] ) ) {
+				return new WP_Error( 'invalid_permission', __( 'Invalid permissions data provided.', 'zenboards' ) );
+			}
+
+			if ( ! in_array( $permission['role'], [ 'admin', 'member', 'manager', 'guest' ], true ) ) {
+				return new WP_Error( 'invalid-role', __( 'Invalid role provided.', 'zenboards' ) );
+			}
 		}
 
 		$user = get_user( $user_id );
@@ -246,32 +252,26 @@ class Users extends WP_REST_Controller {
 			return new WP_Error( 'invalid-user', __( 'Invalid user.', 'zenboards' ) );
 		}
 
-		global $wpdb;
-		$permission_row_id = absint( $wpdb->get_var(
-			$wpdb->prepare(
-				"SELECT id FROM {$wpdb->prefix}zenboards_permissions WHERE user_id = %d", (int) $user_id
-			)
-		) );
+		$case_sql = "";
+		$ids      = [];
+		foreach ( $permissions as $permission ) {
+			$id    = (int) $permission['permission_id'];
+			$ids[] = $id;
+			$role  = esc_sql( $permission['role'] );
 
-		if ( ! $permission_row_id ) {
-			return new WP_Error( 'invalid-permission', __( 'No permission found.', 'zenboards' ) );
+			$case_sql .= "
+        WHEN {$id} THEN '{$role}'
+    ";
 		}
+		$ids_formatter = implode( ',', array_fill( 0, count( $ids ), '%d' ) );
 
-		$wpdb->update(
-			$wpdb->prefix . 'zenboards_permissions',
-			[
-				'role' => $role,
-			],
-			[
-				'id' => $permission_row_id,
-			],
-			[
-				'%s'
-			],
-			[
-				'%d'
-			]
-		);
+		global $wpdb;
+		$sql = "UPDATE {$wpdb->prefix}zenboards_permissions
+			    SET role = CASE id
+			        {$case_sql}
+			    END
+			    WHERE id IN ($ids_formatter)";
+		$wpdb->query( $wpdb->prepare( $sql, ...$ids ) );
 
 		return rest_ensure_response( [
 			'success' => true,
