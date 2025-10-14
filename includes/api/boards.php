@@ -122,6 +122,7 @@ class Boards extends WP_REST_Controller
 
     public function get_item($request)
     {
+        global $wpdb;
         $board_id = (int) $request->get_param('id');
 
         $board = (new DB(Helper::BOARDS_TABLE_NAME))
@@ -159,22 +160,42 @@ class Boards extends WP_REST_Controller
         ];
 
         foreach ($columns as $column) {
-            $cards = (new DB(Helper::BOARD_CARD_TABLE_NAME))
-                ->where('column_id', $column->id)
-                ->orderBy('sort_order', 'ASC')
-                ->get();
-
+            // $cards = (new DB(Helper::BOARD_CARD_TABLE_NAME))
+            //     ->where('column_id', $column->id)
+            //     ->orderBy('sort_order', 'ASC')
+            //     ->get();
+            $table = $wpdb->prefix . Helper::BOARD_CARD_TABLE_NAME;
+            $assignee_table = $wpdb->prefix . Helper::BOARD_CARD_ASSIGNEES_TABLE_NAME;
+            $assignee_ids    = $request->get_param('assignee_ids');
+            $cards = $wpdb->get_results(
+                $wpdb->prepare(
+                    "SELECT c.*,(
+                        SELECT GROUP_CONCAT(ac.user_id) 
+                        FROM {$assignee_table} ac
+                        WHERE ac.card_id = c.id
+                    ) as assignee_ids
+                     FROM {$table} c 
+                     WHERE c.column_id = %d 
+                     ORDER BY c.sort_order ASC",
+                    $column->id
+                )
+            );
             $card_data = [];
-
+            // wp_send_json($cards);
             foreach ($cards as $card) {
+                
+                // $assignee_ids    = $request->get_param('assignee_ids');
+                // $status_filter   = $request->get_param('status');
+                // $search_filter   = $request->get_param('search');
+                // $stage_filter    = $request->get_param('stage');
+                $user_ids = json_decode( '[' . $card->assignee_ids . ']', true );
                 $task_id = (int) $card->task_id;
-
-                if (!get_post($task_id)) {
+                if (empty( $task = get_post($task_id))) {
                     continue;
                 }
 
-                $task_title       = get_the_title($task_id);
-                $task_description = apply_filters('the_content', get_post_field('post_content', $task_id));
+                $task_title       = $task->post_title;
+                $task_description = apply_filters('the_content', $task->post_content);
                 $priority = get_the_terms($task_id, ZENBOARDS_PLUGIN_SLUG . '_priority') ?: [];
                 $labels   = get_the_terms($task_id, ZENBOARDS_PLUGIN_SLUG . '_label') ?: [];
                 $start_date       = get_post_meta($task_id, 'start_date', true);
@@ -231,11 +252,6 @@ class Boards extends WP_REST_Controller
                             'date'      => $file->created_at,
                         ];
                     });
-
-                $user_ids = (new DB(Helper::BOARD_CARD_ASSIGNEES_TABLE_NAME))
-                    ->where('card_id', $card->id)
-                    ->get()
-                    ->pluck('user_id');
 
                 $assignee_list = array_map(function ($user_id) {
                     return [
