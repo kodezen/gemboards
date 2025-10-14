@@ -60,7 +60,7 @@ const CreateBoard = ({ onRequestClose, isOpen, project_id, folder_id, id = null 
       isOpen={isOpen}
       onRequestClose={onRequestClose}
       submitButtonLabel={__('Create', 'zenboards')}
-      suffix="board"
+      suffix="create-board"
       size="small"
       formik={{
         enableReinitialize: true,
