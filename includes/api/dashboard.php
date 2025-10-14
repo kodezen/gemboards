@@ -82,6 +82,29 @@ class Dashboard {
 				'schema'              => [ $this, 'get_current_week_schema' ],
 			],
 		);
+		register_rest_route(
+			$this->namespace,
+			'/' . $this->rest_base . '/status-overviews',
+			[
+				'methods'             => WP_REST_Server::READABLE,
+				'callback'            => [ $this, 'get_status_overviews' ],
+				'permission_callback' => [ $this, 'can_view_overview' ],
+				'args'                => [],
+				'schema'              => [
+					'$schema' => 'http://json-schema.org/draft-04/schema#',
+					'title'   => __( 'Dashboard Status Overview', 'zenboards' ),
+					'type'    => 'array',
+					'items'   => [
+						'type'       => 'object',
+						'properties' => [
+							'title'      => 'string',
+							'slug'       => 'string',
+							'card_count' => 'integer',
+						]
+					]
+				],
+			],
+		);
 	}
 
 	public function can_view_overview( WP_REST_Request $request ): bool {
@@ -317,4 +340,240 @@ class Dashboard {
 
 		wp_send_json( $card_data );
 	}
+
+	/**
+ * Fetches a list of the 5 most recently VIEWED tasks by the current user,
+ * ordered from most recent to oldest view time.
+ *
+ * @return void Sends JSON response of the task cards.
+ */
+
+
+
+
+public function get_status_overviews() {
+    global $wpdb;
+
+
+    $current_user_id = get_current_user_id(); 
+
+    if ( ! $current_user_id ) {
+        wp_send_json( [] );
+        return;
+    }
+    
+    $limit = 50; 
+
+    $comments_table    = $wpdb->prefix . Helper::BOARD_COMMENTS_TABLE_NAME; 
+    $attachments_table = $wpdb->prefix . Helper::BOARD_ATTACHMENTS_TABLE_NAME; 
+    $boards_table      = $wpdb->prefix . Helper::BOARDS_TABLE_NAME;       
+    $cards_table       = $wpdb->prefix . Helper::BOARD_CARD_TABLE_NAME; 
+    $columns_table     = $wpdb->prefix . Helper::BOARD_COLUMN_TABLE_NAME; 
+    $folders_table     = $wpdb->prefix . 'zenboards_folders'; 
+    
+
+    $current_utc_time = current_time( 'mysql', 1 );
+    
+    $user_timezone_string = isset( $_COOKIE['user_timezone'] ) ? sanitize_text_field( $_COOKIE['user_timezone'] ) : '';
+    $wp_timezone_string = get_option( 'timezone_string' );
+    $final_timezone_id = $user_timezone_string ?: $wp_timezone_string ?: 'UTC';
+	 $target_timezone = new \DateTimeZone( $final_timezone_id );
+
+    try {
+        $target_timezone = new \DateTimeZone( $final_timezone_id );
+    } catch (\Exception $e) {
+        $target_timezone = new \DateTimeZone( 'UTC' );
+    }
+    
+
+    // 2. UNION Query
+    
+
+    $task_query = "
+        SELECT
+            p.ID as task_id, p.post_title, c.id as card_id, c.board_id as board_id, c.column_id as column_id,
+            'task' as result_type,
+            COALESCE(
+                GREATEST(
+                    IFNULL(MAX(comm.created_at), '0000-00-00 00:00:00'),
+                    IFNULL(MAX(att.created_at), '0000-00-00 00:00:00'),
+                    p.post_modified_gmt  
+                ),
+                p.post_date_gmt 
+            ) AS last_activity_time, /* টাস্কের সর্বশেষ অ্যাক্টিভিটির সময় */
+            p.post_date_gmt AS creation_gmt,   
+            p.post_modified_gmt AS modified_gmt, 
+            p.ID AS primary_id_for_sorting, 
+            NULL as board_name, NULL as column_name
+        FROM {$wpdb->posts} p
+            INNER JOIN {$cards_table} c ON c.task_id = p.ID 
+            LEFT JOIN {$comments_table} comm ON comm.task_id = p.ID  
+            LEFT JOIN {$attachments_table} att ON att.task_id = p.ID 
+        WHERE p.post_type = 'zenboards_task'
+        GROUP BY p.ID, c.id, c.board_id, c.column_id, p.post_title, p.post_date_gmt, p.post_modified_gmt 
+    ";
+ 
+    $board_query = "
+        SELECT
+            NULL as task_id, b.title as post_title, NULL as card_id, b.id as board_id, NULL as column_id,
+            'board' as result_type,
+            COALESCE(NULLIF(b.updated_at, '0000-00-00 00:00:00'), '{$current_utc_time}') AS last_activity_time, /* Updated_at না থাকলে ফলব্যাক */
+            b.created_at AS creation_gmt,   
+            NULL AS modified_gmt,   
+            b.id AS primary_id_for_sorting, 
+            b.title as board_name, NULL as column_name
+        FROM {$boards_table} b
+    ";
+
+  
+    $column_query = "
+        SELECT
+            NULL as task_id, col.title as post_title, NULL as card_id, col.board_id as board_id, col.id as column_id,
+            'column' as result_type,
+            COALESCE(NULLIF(b.updated_at, '0000-00-00 00:00:00'), '{$current_utc_time}') AS last_activity_time, /* বোর্ডের আপডেট টাইম না থাকলে ফলব্যাক */
+            b.created_at AS creation_gmt,   
+            NULL AS modified_gmt,   
+            col.id AS primary_id_for_sorting, 
+            NULL as board_name, col.title as column_name
+        FROM {$columns_table} col
+        INNER JOIN {$boards_table} b ON b.id = col.board_id
+    ";
+    
+
+    $folder_query = "
+        SELECT
+            NULL as task_id, f.title as post_title, NULL as card_id, NULL as board_id, NULL as column_id,
+            'folder' as result_type,
+            COALESCE(NULLIF(f.updated_at, '0000-00-00 00:00:00'), '{$current_utc_time}') AS last_activity_time, /* Updated_at না থাকলে ফলব্যাক */
+            f.created_at AS creation_gmt,   
+            NULL AS modified_gmt,   
+            f.id AS primary_id_for_sorting, 
+            f.title as board_name, NULL as column_name
+        FROM {$folders_table} f
+    ";
+    
+
+    $final_sql_query = "
+        {$task_query}
+        UNION ALL
+        {$board_query}
+        UNION ALL
+        {$column_query}
+        UNION ALL
+        {$folder_query}
+        ORDER BY 
+            last_activity_time DESC,    
+            primary_id_for_sorting DESC 
+        LIMIT {$limit} 
+    ";
+
+    $results = $wpdb->get_results( $final_sql_query );
+
+    $card_data = [];
+
+    foreach ( $results as $result ) {
+        
+        $raw_activity_time = $result->last_activity_time; 
+        $result_type = $result->result_type;
+        $formatted_activity_time = '';
+        $is_time_missing = false;
+
+
+        if ($raw_activity_time === '0000-00-00 00:00:00' || empty($raw_activity_time)) {
+            $is_time_missing = true;
+            $formatted_activity_time = 'সময় অনুপস্থিত'; 
+        }
+
+        if (!$is_time_missing) {
+            try {
+
+                $datetime_utc = new \DateTime( $raw_activity_time, new \DateTimeZone('UTC') );
+                
+
+                $datetime_utc->setTimezone( $target_timezone );
+                
+                $local_activity_timestamp = $datetime_utc->getTimestamp();
+                
+     
+                $formatted_activity_time = date_i18n( 'F j, Y \a\t h:i A', $local_activity_timestamp );
+
+            } catch ( \Exception $e ) {
+                $formatted_activity_time = 'রূপান্তরে ত্রুটি'; 
+            }
+        }
+        
+        $common_data = [
+            'type'            => $result->result_type,
+            'last_activity'   => $raw_activity_time,         
+            'formatted_time'  => $formatted_activity_time,  
+            'board_id'        => (int) $result->board_id,
+            'column_id'       => (int) $result->column_id,
+        ];
+
+        switch ($result_type) {
+            case 'task':
+                $task_id = (int) $result->task_id;
+                
+                if ( ! get_post( $task_id ) ) {
+                    continue 2; 
+                }
+                
+                $card_data[] = array_merge($common_data, [
+                    'id'                   => (int) $result->card_id,
+                    'task_id'              => $task_id,
+                    'title'                => get_the_title( $task_id ),
+                    'created_at'           => $result->creation_gmt, 
+                    'last_activity_local'  => $formatted_activity_time, 
+                    'raw_creation_time_gmt' => $result->creation_gmt,
+                    'raw_modified_time_gmt' => $result->modified_gmt,
+                ]);
+                break; 
+
+            case 'board':
+                $board_meta = $wpdb->get_row( $wpdb->prepare("SELECT * FROM {$boards_table} WHERE id = %d", $result->board_id) );
+                $card_data[] = array_merge($common_data, [
+                    'id'         => (int) $result->board_id,
+                    'title'      => 'Board Updated: ' . $result->board_name,
+                    'description'=> 'Board "' . $result->board_name . '" was updated.', 
+                    'created_at' => $result->creation_gmt, 
+                    'last_activity_local'  => $formatted_activity_time, 
+                    'extra_data' => [
+                        'board_title' => $result->board_name,
+                        'is_public'   => (bool) ($board_meta->is_public ?? false)
+                    ]
+                ]);
+                break;
+
+            case 'column':
+                $board_meta = $wpdb->get_row( $wpdb->prepare("SELECT title FROM {$boards_table} WHERE id = %d", $result->board_id) );
+                $card_data[] = array_merge($common_data, [
+                    'id'         => (int) $result->column_id,
+                    'title'      => 'List Updated: ' . $result->column_name,
+                    'description'=> 'List "' . $result->column_name . '" on board "' . ($board_meta->title ?? 'Unknown') . '" was updated.', 
+                    'created_at' => $result->creation_gmt, 
+                    'last_activity_local'  => $formatted_activity_time, 
+                    'extra_data' => [
+                        'column_title' => $result->column_name,
+                        'board_title'  => $board_meta->title ?? 'Unknown'
+                    ]
+                ]);
+                break;
+
+            case 'folder':
+                $card_data[] = array_merge($common_data, [
+                    'id'         => (int) $result->primary_id_for_sorting,
+                    'title'      => 'Folder Updated: ' . $result->board_name,
+                    'description'=> 'Folder "' . $result->board_name . '" was updated.', 
+                    'created_at' => $result->creation_gmt, 
+                    'last_activity_local'  => $formatted_activity_time, 
+                    'extra_data' => [
+                        'folder_title' => $result->board_name,
+                    ]
+                ]);
+                break;
+        }
+    }
+
+    wp_send_json( array_values($card_data) );  
+}
 }
