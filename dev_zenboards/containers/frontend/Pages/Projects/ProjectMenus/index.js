@@ -121,7 +121,7 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
                     <Flex
                         alignItems="center"
                         justifyContent="space-between"
-                        marginTop={index === array.length - 1 ? "12px" : "0px"}
+                        marginTop={array.length > 1 && index !== 0 ? "12px" : "0px"}
                         onClick={() => toggleProject(project.id)}
                         cursor="pointer"
                     >

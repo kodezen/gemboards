@@ -9,6 +9,7 @@ import { addMemberToCard, removeMemberFromCard } from "./cardMember/cardMember";
 import { addTaskComment } from "./comments/comments";
 import { addCheckListInCard, deleteCheckListInCard, toggleCheckListItem } from "./checkList/checkList";
 import { createLabel, deleteLabel, updateTaskLabels } from "./TaskDetailsActions/TaskDetailsActions";
+import { deleteProject } from "../projectSlice/projectSlice";
 
 export const getAllWpUsers = createAsyncThunk('zenBoards/getAllWpUsers', async (_, thunkAPI) => {
     try {
@@ -191,6 +192,10 @@ const boardSlice = createSlice({
             })
             .addCase(deleteBoard.fulfilled, (state, action) => {
                 state.data = state.data.filter((item) => item.board_id !== action.payload);
+            })
+            .addCase(deleteProject.fulfilled, (state, action) => {
+                const deletedProjectId = action.payload;
+                state.data = state.data.filter((board) => Number(board.project_id) !== Number(deletedProjectId));
             })
 
             // column management

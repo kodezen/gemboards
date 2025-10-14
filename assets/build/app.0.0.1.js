@@ -10009,7 +10009,7 @@ const ProjectMenus = ({
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.Flex, {
         alignItems: "center",
         justifyContent: "space-between",
-        marginTop: index === array.length - 1 ? "12px" : "0px",
+        marginTop: array.length > 1 && index !== 0 ? "12px" : "0px",
         onClick: () => toggleProject(project.id),
         cursor: "pointer",
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.Flex, {
@@ -17522,7 +17522,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   openBoardDrawer: () => (/* binding */ openBoardDrawer),
 /* harmony export */   updateBoard: () => (/* binding */ updateBoard)
 /* harmony export */ });
-/* harmony import */ var _reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @reduxjs/toolkit */ "./node_modules/@reduxjs/toolkit/dist/redux-toolkit.modern.mjs");
+/* harmony import */ var _reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @reduxjs/toolkit */ "./node_modules/@reduxjs/toolkit/dist/redux-toolkit.modern.mjs");
 /* harmony import */ var _ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @ZUtils/helper */ "./dev_zenboards/utils/helper.js");
 /* harmony import */ var _notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../notificationSlice/notificationSlice */ "./dev_zenboards/redux/slices/notificationSlice/notificationSlice.js");
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
@@ -17534,6 +17534,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _comments_comments__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./comments/comments */ "./dev_zenboards/redux/slices/BoardSlice/comments/comments.js");
 /* harmony import */ var _checkList_checkList__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./checkList/checkList */ "./dev_zenboards/redux/slices/BoardSlice/checkList/checkList.js");
 /* harmony import */ var _TaskDetailsActions_TaskDetailsActions__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./TaskDetailsActions/TaskDetailsActions */ "./dev_zenboards/redux/slices/BoardSlice/TaskDetailsActions/TaskDetailsActions.js");
+/* harmony import */ var _projectSlice_projectSlice__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../projectSlice/projectSlice */ "./dev_zenboards/redux/slices/projectSlice/projectSlice.js");
 
 
 
@@ -17545,7 +17546,8 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-const getAllWpUsers = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_10__.createAsyncThunk)('zenBoards/getAllWpUsers', async (_, thunkAPI) => {
+
+const getAllWpUsers = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_11__.createAsyncThunk)('zenBoards/getAllWpUsers', async (_, thunkAPI) => {
   try {
     const response = await _ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.API.get(`${_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.rest_url}wp/v2/users`);
     return response.data;
@@ -17558,7 +17560,7 @@ const getAllWpUsers = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_10__.createAs
     return thunkAPI.rejectWithValue(error.message);
   }
 });
-const getAllBoards = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_10__.createAsyncThunk)('zenBoards/getAllBoards', async (_, thunkAPI) => {
+const getAllBoards = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_11__.createAsyncThunk)('zenBoards/getAllBoards', async (_, thunkAPI) => {
   try {
     const response = await _ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.API.get(`${_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.namespace}boards`);
     return response.data;
@@ -17571,7 +17573,7 @@ const getAllBoards = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_10__.createAsy
     return thunkAPI.rejectWithValue(error.message);
   }
 });
-const getBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_10__.createAsyncThunk)('zenBoards/getBoard', async (boardId, thunkAPI) => {
+const getBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_11__.createAsyncThunk)('zenBoards/getBoard', async (boardId, thunkAPI) => {
   try {
     const response = await _ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.API.get(`${_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.namespace}boards/${boardId}`);
     return response.data;
@@ -17584,7 +17586,7 @@ const getBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_10__.createAsyncTh
     return thunkAPI.rejectWithValue(error.message);
   }
 });
-const deleteBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_10__.createAsyncThunk)('zenBoards/deleteBoard', (id, thunkAPI) => {
+const deleteBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_11__.createAsyncThunk)('zenBoards/deleteBoard', (id, thunkAPI) => {
   try {
     return (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.makeRequest)('delete_board', {
       id
@@ -17605,7 +17607,7 @@ const deleteBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_10__.createAsyn
     return thunkAPI.rejectWithValue(error.message);
   }
 });
-const createBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_10__.createAsyncThunk)('zenBoards/createBoard', (boardData, thunkAPI) => {
+const createBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_11__.createAsyncThunk)('zenBoards/createBoard', (boardData, thunkAPI) => {
   try {
     return (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.makeRequest)('create_board', boardData).then(res => {
       if (res?.success) {
@@ -17632,7 +17634,7 @@ const createBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_10__.createAsyn
     return thunkAPI.rejectWithValue(error.message);
   }
 });
-const updateBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_10__.createAsyncThunk)('zenBoards/updateBoard', (boardData, thunkAPI) => {
+const updateBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_11__.createAsyncThunk)('zenBoards/updateBoard', (boardData, thunkAPI) => {
   try {
     return (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.makeRequest)('create_board', boardData).then(res => {
       if (res?.success) {
@@ -17653,7 +17655,7 @@ const updateBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_10__.createAsyn
     return thunkAPI.rejectWithValue(error.message);
   }
 });
-const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_10__.createSlice)({
+const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_11__.createSlice)({
   name: 'boards',
   initialState: {
     data: [],
@@ -17707,6 +17709,9 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_10__.createSlice
       });
     }).addCase(deleteBoard.fulfilled, (state, action) => {
       state.data = state.data.filter(item => item.board_id !== action.payload);
+    }).addCase(_projectSlice_projectSlice__WEBPACK_IMPORTED_MODULE_10__.deleteProject.fulfilled, (state, action) => {
+      const deletedProjectId = action.payload;
+      state.data = state.data.filter(board => Number(board.project_id) !== Number(deletedProjectId));
     })
 
     // column management
@@ -19199,84 +19204,9 @@ const deleteFolder = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_2__.createAsyn
 /*!*****************************************************************!*\
   !*** ./dev_zenboards/redux/slices/projectSlice/projectSlice.js ***!
   \*****************************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+/***/ (() => {
 
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   createProject: () => (/* binding */ createProject),
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__),
-/* harmony export */   deleteProject: () => (/* binding */ deleteProject),
-/* harmony export */   getProjects: () => (/* binding */ getProjects)
-/* harmony export */ });
-/* harmony import */ var _reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @reduxjs/toolkit */ "./node_modules/@reduxjs/toolkit/dist/redux-toolkit.modern.mjs");
-/* harmony import */ var _ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @ZUtils/helper */ "./dev_zenboards/utils/helper.js");
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _folderActions__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./folderActions */ "./dev_zenboards/redux/slices/projectSlice/folderActions.js");
-
-
-
-
-const createProject = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('zenBoards/createProject', async (formData, thunkAPI) => {
-  return await (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.makeRequest)('create_project', formData).then(res => res).catch(error => (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.handleSliceError)(thunkAPI, error));
-});
-const getProjects = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('zenBoards/getProjects', async (_, thunkAPI) => {
-  return await (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.makeRequest)('get_projects').then(res => res).catch(error => (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.handleSliceError)(thunkAPI, error));
-});
-const deleteProject = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('zenBoards/deleteProject', async (id, thunkAPI) => {
-  return await (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.makeRequest)('delete_project', {
-    id
-  }).then(res => id).catch(error => (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.handleSliceError)(thunkAPI, error));
-});
-const tasksSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createSlice)({
-  name: 'projects',
-  initialState: {
-    data: [],
-    folders: []
-  },
-  reducers: {},
-  extraReducers: builder => {
-    builder
-    // project
-    .addCase(createProject.fulfilled, (state, action) => {
-      const foundData = state.data.find(item => Number(item.id) === Number(action.payload.id));
-      if (!foundData) {
-        state.data = [...state.data, action.payload];
-        return;
-      }
-      state.data = state.data.map(item => {
-        if (Number(item.id) === Number(action.payload.id)) {
-          return action.payload;
-        }
-        return item;
-      });
-    }).addCase(getProjects.fulfilled, (state, action) => {
-      state.data = action.payload;
-    }).addCase(deleteProject.fulfilled, (state, action) => {
-      state.data = state.data.filter(item => Number(item.id) !== Number(action.payload));
-    })
-    // Folder
-    .addCase(_folderActions__WEBPACK_IMPORTED_MODULE_2__.createFolder.fulfilled, (state, action) => {
-      const foundData = state.folders.find(item => Number(item.id) === Number(action.payload.id));
-      if (!foundData) {
-        state.folders = [...state.folders, action.payload];
-        return;
-      }
-      state.folders = state.folders.map(item => {
-        if (Number(item.id) === Number(action.payload.id)) {
-          return action.payload;
-        }
-        return item;
-      });
-    }).addCase(_folderActions__WEBPACK_IMPORTED_MODULE_2__.getFolders.fulfilled, (state, action) => {
-      state.folders = action.payload;
-    }).addCase(_folderActions__WEBPACK_IMPORTED_MODULE_2__.deleteFolder.fulfilled, (state, action) => {
-      state.folders = state.folders.filter(item => Number(item.id) !== Number(action.payload));
-    });
-  }
-});
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (tasksSlice.reducer);
+throw new Error("Module build failed (from ./node_modules/@wordpress/scripts/node_modules/babel-loader/lib/index.js):\nSyntaxError: C:\\Users\\tjrhs\\Local Sites\\git-projects\\app\\public\\wp-content\\plugins\\zenboards\\dev_zenboards\\redux\\slices\\projectSlice\\projectSlice.js: Support for the experimental syntax 'optionalChainingAssign' isn't currently enabled (71:17):\n\n\u001b[0m \u001b[90m 69 |\u001b[39m             \u001b[33m.\u001b[39maddCase(deleteProject\u001b[33m.\u001b[39mfulfilled\u001b[33m,\u001b[39m (state\u001b[33m,\u001b[39m action) \u001b[33m=>\u001b[39m {\n \u001b[90m 70 |\u001b[39m                 \u001b[36mconst\u001b[39m deletedProjectId \u001b[33m=\u001b[39m action\u001b[33m.\u001b[39mpayload\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 71 |\u001b[39m                 state\u001b[33m?\u001b[39m\u001b[33m.\u001b[39mdata \u001b[33m=\u001b[39m state\u001b[33m.\u001b[39mdata\u001b[33m.\u001b[39mfilter(item \u001b[33m=>\u001b[39m \u001b[33mNumber\u001b[39m(item\u001b[33m.\u001b[39mid) \u001b[33m!==\u001b[39m \u001b[33mNumber\u001b[39m(deletedProjectId))\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                 \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 72 |\u001b[39m                 state\u001b[33m?\u001b[39m\u001b[33m.\u001b[39mfolders \u001b[33m=\u001b[39m state\u001b[33m.\u001b[39mfolders\u001b[33m.\u001b[39mfilter(folder \u001b[33m=>\u001b[39m \u001b[33mNumber\u001b[39m(folder\u001b[33m.\u001b[39mproject_id) \u001b[33m!==\u001b[39m \u001b[33mNumber\u001b[39m(deletedProjectId))\u001b[33m;\u001b[39m\n \u001b[90m 73 |\u001b[39m             })\n \u001b[90m 74 |\u001b[39m             \u001b[90m// Folder\u001b[39m\u001b[0m\n\nIf you already added the plugin for this syntax to your config, it's possible that your config isn't being loaded.\nYou can re-run Babel with the BABEL_SHOW_CONFIG_FOR environment variable to show the loaded configuration:\n\tnpx cross-env BABEL_SHOW_CONFIG_FOR=C:\\Users\\tjrhs\\Local Sites\\git-projects\\app\\public\\wp-content\\plugins\\zenboards\\dev_zenboards\\redux\\slices\\projectSlice\\projectSlice.js <your build command>\nSee https://babeljs.io/docs/configuration#print-effective-configs for more info.\n\n    at constructor (C:\\Users\\tjrhs\\Local Sites\\git-projects\\app\\public\\wp-content\\plugins\\zenboards\\node_modules\\@babel\\parser\\lib\\index.js:360:19)\n    at JSXParserMixin.raise (C:\\Users\\tjrhs\\Local Sites\\git-projects\\app\\public\\wp-content\\plugins\\zenboards\\node_modules\\@babel\\parser\\lib\\index.js:6613:19)\n    at JSXParserMixin.expectPlugin (C:\\Users\\tjrhs\\Local Sites\\git-projects\\app\\public\\wp-content\\plugins\\zenboards\\node_modules\\@babel\\parser\\lib\\index.js:6641:16)\n    at JSXParserMixin.checkLVal (C:\\Users\\tjrhs\\Local Sites\\git-projects\\app\\public\\wp-content\\plugins\\zenboards\\node_modules\\@babel\\parser\\lib\\index.js:7466:14)\n    at JSXParserMixin.parseMaybeAssign (C:\\Users\\tjrhs\\Local Sites\\git-projects\\app\\public\\wp-content\\plugins\\zenboards\\node_modules\\@babel\\parser\\lib\\index.js:10772:12)\n    at JSXParserMixin.parseExpressionBase (C:\\Users\\tjrhs\\Local Sites\\git-projects\\app\\public\\wp-content\\plugins\\zenboards\\node_modules\\@babel\\parser\\lib\\index.js:10698:23)\n    at C:\\Users\\tjrhs\\Local Sites\\git-projects\\app\\public\\wp-content\\plugins\\zenboards\\node_modules\\@babel\\parser\\lib\\index.js:10694:39\n    at JSXParserMixin.allowInAnd (C:\\Users\\tjrhs\\Local Sites\\git-projects\\app\\public\\wp-content\\plugins\\zenboards\\node_modules\\@babel\\parser\\lib\\index.js:12329:16)\n    at JSXParserMixin.parseExpression (C:\\Users\\tjrhs\\Local Sites\\git-projects\\app\\public\\wp-content\\plugins\\zenboards\\node_modules\\@babel\\parser\\lib\\index.js:10694:17)\n    at JSXParserMixin.parseStatementContent (C:\\Users\\tjrhs\\Local Sites\\git-projects\\app\\public\\wp-content\\plugins\\zenboards\\node_modules\\@babel\\parser\\lib\\index.js:12771:23)\n    at JSXParserMixin.parseStatementLike (C:\\Users\\tjrhs\\Local Sites\\git-projects\\app\\public\\wp-content\\plugins\\zenboards\\node_modules\\@babel\\parser\\lib\\index.js:12644:17)\n    at JSXParserMixin.parseStatementListItem (C:\\Users\\tjrhs\\Local Sites\\git-projects\\app\\public\\wp-content\\plugins\\zenboards\\node_modules\\@babel\\parser\\lib\\index.js:12624:17)\n    at JSXParserMixin.parseBlockOrModuleBlockBody (C:\\Users\\tjrhs\\Local Sites\\git-projects\\app\\public\\wp-content\\plugins\\zenboards\\node_modules\\@babel\\parser\\lib\\index.js:13192:61)\n    at JSXParserMixin.parseBlockBody (C:\\Users\\tjrhs\\Local Sites\\git-projects\\app\\public\\wp-content\\plugins\\zenboards\\node_modules\\@babel\\parser\\lib\\index.js:13185:10)\n    at JSXParserMixin.parseBlock (C:\\Users\\tjrhs\\Local Sites\\git-projects\\app\\public\\wp-content\\plugins\\zenboards\\node_modules\\@babel\\parser\\lib\\index.js:13173:10)\n    at JSXParserMixin.parseFunctionBody (C:\\Users\\tjrhs\\Local Sites\\git-projects\\app\\public\\wp-content\\plugins\\zenboards\\node_modules\\@babel\\parser\\lib\\index.js:12018:24)\n    at JSXParserMixin.parseArrowExpression (C:\\Users\\tjrhs\\Local Sites\\git-projects\\app\\public\\wp-content\\plugins\\zenboards\\node_modules\\@babel\\parser\\lib\\index.js:11993:10)\n    at JSXParserMixin.parseParenAndDistinguishExpression (C:\\Users\\tjrhs\\Local Sites\\git-projects\\app\\public\\wp-content\\plugins\\zenboards\\node_modules\\@babel\\parser\\lib\\index.js:11603:12)\n    at JSXParserMixin.parseExprAtom (C:\\Users\\tjrhs\\Local Sites\\git-projects\\app\\public\\wp-content\\plugins\\zenboards\\node_modules\\@babel\\parser\\lib\\index.js:11242:23)\n    at JSXParserMixin.parseExprAtom (C:\\Users\\tjrhs\\Local Sites\\git-projects\\app\\public\\wp-content\\plugins\\zenboards\\node_modules\\@babel\\parser\\lib\\index.js:4770:20)\n    at JSXParserMixin.parseExprSubscripts (C:\\Users\\tjrhs\\Local Sites\\git-projects\\app\\public\\wp-content\\plugins\\zenboards\\node_modules\\@babel\\parser\\lib\\index.js:10992:23)\n    at JSXParserMixin.parseUpdate (C:\\Users\\tjrhs\\Local Sites\\git-projects\\app\\public\\wp-content\\plugins\\zenboards\\node_modules\\@babel\\parser\\lib\\index.js:10977:21)\n    at JSXParserMixin.parseMaybeUnary (C:\\Users\\tjrhs\\Local Sites\\git-projects\\app\\public\\wp-content\\plugins\\zenboards\\node_modules\\@babel\\parser\\lib\\index.js:10957:23)\n    at JSXParserMixin.parseMaybeUnaryOrPrivate (C:\\Users\\tjrhs\\Local Sites\\git-projects\\app\\public\\wp-content\\plugins\\zenboards\\node_modules\\@babel\\parser\\lib\\index.js:10810:61)\n    at JSXParserMixin.parseExprOps (C:\\Users\\tjrhs\\Local Sites\\git-projects\\app\\public\\wp-content\\plugins\\zenboards\\node_modules\\@babel\\parser\\lib\\index.js:10815:23)\n    at JSXParserMixin.parseMaybeConditional (C:\\Users\\tjrhs\\Local Sites\\git-projects\\app\\public\\wp-content\\plugins\\zenboards\\node_modules\\@babel\\parser\\lib\\index.js:10792:23)\n    at JSXParserMixin.parseMaybeAssign (C:\\Users\\tjrhs\\Local Sites\\git-projects\\app\\public\\wp-content\\plugins\\zenboards\\node_modules\\@babel\\parser\\lib\\index.js:10745:21)\n    at C:\\Users\\tjrhs\\Local Sites\\git-projects\\app\\public\\wp-content\\plugins\\zenboards\\node_modules\\@babel\\parser\\lib\\index.js:10714:39\n    at JSXParserMixin.allowInAnd (C:\\Users\\tjrhs\\Local Sites\\git-projects\\app\\public\\wp-content\\plugins\\zenboards\\node_modules\\@babel\\parser\\lib\\index.js:12334:12)\n    at JSXParserMixin.parseMaybeAssignAllowIn (C:\\Users\\tjrhs\\Local Sites\\git-projects\\app\\public\\wp-content\\plugins\\zenboards\\node_modules\\@babel\\parser\\lib\\index.js:10714:17)\n    at JSXParserMixin.parseExprListItem (C:\\Users\\tjrhs\\Local Sites\\git-projects\\app\\public\\wp-content\\plugins\\zenboards\\node_modules\\@babel\\parser\\lib\\index.js:12093:18)\n    at JSXParserMixin.parseCallExpressionArguments (C:\\Users\\tjrhs\\Local Sites\\git-projects\\app\\public\\wp-content\\plugins\\zenboards\\node_modules\\@babel\\parser\\lib\\index.js:11163:22)\n    at JSXParserMixin.parseCoverCallAndAsyncArrowHead (C:\\Users\\tjrhs\\Local Sites\\git-projects\\app\\public\\wp-content\\plugins\\zenboards\\node_modules\\@babel\\parser\\lib\\index.js:11097:29)\n    at JSXParserMixin.parseSubscript (C:\\Users\\tjrhs\\Local Sites\\git-projects\\app\\public\\wp-content\\plugins\\zenboards\\node_modules\\@babel\\parser\\lib\\index.js:11031:19)\n    at JSXParserMixin.parseSubscripts (C:\\Users\\tjrhs\\Local Sites\\git-projects\\app\\public\\wp-content\\plugins\\zenboards\\node_modules\\@babel\\parser\\lib\\index.js:11005:19)\n    at JSXParserMixin.parseExprSubscripts (C:\\Users\\tjrhs\\Local Sites\\git-projects\\app\\public\\wp-content\\plugins\\zenboards\\node_modules\\@babel\\parser\\lib\\index.js:10996:17)\n    at JSXParserMixin.parseUpdate (C:\\Users\\tjrhs\\Local Sites\\git-projects\\app\\public\\wp-content\\plugins\\zenboards\\node_modules\\@babel\\parser\\lib\\index.js:10977:21)\n    at JSXParserMixin.parseMaybeUnary (C:\\Users\\tjrhs\\Local Sites\\git-projects\\app\\public\\wp-content\\plugins\\zenboards\\node_modules\\@babel\\parser\\lib\\index.js:10957:23)\n    at JSXParserMixin.parseMaybeUnaryOrPrivate (C:\\Users\\tjrhs\\Local Sites\\git-projects\\app\\public\\wp-content\\plugins\\zenboards\\node_modules\\@babel\\parser\\lib\\index.js:10810:61)\n    at JSXParserMixin.parseExprOps (C:\\Users\\tjrhs\\Local Sites\\git-projects\\app\\public\\wp-content\\plugins\\zenboards\\node_modules\\@babel\\parser\\lib\\index.js:10815:23)\n    at JSXParserMixin.parseMaybeConditional (C:\\Users\\tjrhs\\Local Sites\\git-projects\\app\\public\\wp-content\\plugins\\zenboards\\node_modules\\@babel\\parser\\lib\\index.js:10792:23)\n    at JSXParserMixin.parseMaybeAssign (C:\\Users\\tjrhs\\Local Sites\\git-projects\\app\\public\\wp-content\\plugins\\zenboards\\node_modules\\@babel\\parser\\lib\\index.js:10745:21)\n    at JSXParserMixin.parseExpressionBase (C:\\Users\\tjrhs\\Local Sites\\git-projects\\app\\public\\wp-content\\plugins\\zenboards\\node_modules\\@babel\\parser\\lib\\index.js:10698:23)\n    at C:\\Users\\tjrhs\\Local Sites\\git-projects\\app\\public\\wp-content\\plugins\\zenboards\\node_modules\\@babel\\parser\\lib\\index.js:10694:39\n    at JSXParserMixin.allowInAnd (C:\\Users\\tjrhs\\Local Sites\\git-projects\\app\\public\\wp-content\\plugins\\zenboards\\node_modules\\@babel\\parser\\lib\\index.js:12329:16)\n    at JSXParserMixin.parseExpression (C:\\Users\\tjrhs\\Local Sites\\git-projects\\app\\public\\wp-content\\plugins\\zenboards\\node_modules\\@babel\\parser\\lib\\index.js:10694:17)\n    at JSXParserMixin.parseStatementContent (C:\\Users\\tjrhs\\Local Sites\\git-projects\\app\\public\\wp-content\\plugins\\zenboards\\node_modules\\@babel\\parser\\lib\\index.js:12771:23)\n    at JSXParserMixin.parseStatementLike (C:\\Users\\tjrhs\\Local Sites\\git-projects\\app\\public\\wp-content\\plugins\\zenboards\\node_modules\\@babel\\parser\\lib\\index.js:12644:17)\n    at JSXParserMixin.parseStatementListItem (C:\\Users\\tjrhs\\Local Sites\\git-projects\\app\\public\\wp-content\\plugins\\zenboards\\node_modules\\@babel\\parser\\lib\\index.js:12624:17)\n    at JSXParserMixin.parseBlockOrModuleBlockBody (C:\\Users\\tjrhs\\Local Sites\\git-projects\\app\\public\\wp-content\\plugins\\zenboards\\node_modules\\@babel\\parser\\lib\\index.js:13192:61)");
 
 /***/ }),
 
