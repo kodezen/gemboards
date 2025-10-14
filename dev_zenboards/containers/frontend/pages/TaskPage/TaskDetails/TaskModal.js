@@ -32,6 +32,7 @@ import { CiSquareCheck } from "react-icons/ci";
 import Assignee from './components/assignee';
 
 import './styles.scss';
+import CardDate from './components/cardDate';
 
 const priorityOptions = [
     { value: 'high', label: <Text as="span" color="#C9372C" display="flex" alignItems="center" gap="6px" fontSize="14px"><CiFlag1 /> {__('High', 'zenboards')}</Text> },
@@ -164,42 +165,19 @@ const TaskModal = ({
                             <Icon as={IoIosArrowDown} size="sm" />
                         </Button>
                     </Flex>
-
+                    {/* Assignee */}
                     <Assignee 
                         cardData={cardData}
                         setOpenAddMembersFromRight={setOpenAddMembersFromRight}
                         setOpenAddMembers={setOpenAddMembers}
                         removeAction={handleRemoveMember}
                     />
-
-                    <Flex alignItems="center">
-                        <Flex gap={2} alignItems="center" minWidth="140px">
-                            <FaRegCalendarAlt />
-                            <Text
-                                fontSize="14px"
-                                fontWeight="600"
-                                color="var(--zenboards-text-color)"
-                            >
-                                {__("Date", "zenboards")}
-                            </Text>
-                        </Flex>
-
-                        <Button
-                            fontSize="12px"
-                            fontWeight="500"
-                            color="#A2ADB9"
-                            bg="transparent"
-                            height="auto"
-                            lineHeight="16px"
-                            padding="8px 4px"
-                            flexGrow={1}
-                            onClick={() => { setOpenAddDate(false); setOpenAddDateFromRight(true) }}
-                            display="flex"
-                            justifyContent="flex-start"
-                        >
-                            {__("Set Dates", "zenboards")}
-                        </Button>
-                    </Flex>
+                    {/* Date */}
+                    <CardDate 
+                        setOpenAddDate={setOpenAddDate}
+                        setOpenAddDateFromRight={setOpenAddDateFromRight}
+                        cardData={cardData}
+                    />
 
                     <Flex alignItems="center">
                         <Flex gap={2} alignItems="center" minWidth="140px">
