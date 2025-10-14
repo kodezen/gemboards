@@ -25,6 +25,9 @@ import { useNavigate } from 'react-router-dom';
 import { GoPlus } from 'react-icons/go';
 import { CiFlag1 } from 'react-icons/ci';
 import { useFormikContext } from 'formik';
+import { useNavigate, useParams } from 'react-router-dom';
+
+const cardData = [{}]
 
 const ColumnCard = ({
   title,
@@ -50,8 +53,10 @@ const ColumnCard = ({
   // Get the actual card data from the form values
   const cardData = values?.columns?.[columnIndex]?.cards?.[cardIndex] || {};
   
+  
+  const { boardId } = useParams();
+
   const dispatch = useDispatch();
-  const boardId = parseInt(app_route.board_id);
   const navigate = useNavigate();
 
   const currentBoardMembers = boards?.data.find((item) => parseInt(item.board_id) === boardId)?.board_assignee || [];

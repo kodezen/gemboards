@@ -4,7 +4,7 @@ import { Box, Button, Flex } from '@chakra-ui/react';
 import { useParams } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { Formik } from 'formik';
-import { getBoardInitialValue, handleAddTaskComment, handleCreateCard, handleCreateColumn, handleDragEnd, handleMoveCards, handleUpdateColumn, moveCardWithinColumn, updateTaskCard } from './helper.js';
+import { getBoardInitialValue, handleAddTaskComment, handleCreateCard, handleCreateColumn, handleDragEnd, handleMoveCards, handleUpdateColumn, handleUpdateTaskPriority, moveCardWithinColumn, updateTaskCard } from './helper.js';
 import { PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
 import { getBoard } from '@ZRedux/slices/BoardSlice/BoardSlice';
 import { getMemberListOfBoard } from '@ZRedux/slices/BoardSlice/boardMember/boardMember';
@@ -23,7 +23,6 @@ import ListTab from './components/BoardTabs/listTab.js';
 import GridTab from './components/BoardTabs/gridTab.js';
 
 import './styles.scss';
-import { useQuery } from '@ZUtils/helper.js';
 
 const TaskPage = () => {
   const boards = useSelector((state) => state.boards);
@@ -53,19 +52,15 @@ const TaskPage = () => {
     });
   }, [urlBoardId]);
 
-  const location = useQuery();
-  const task_id = Number(location.get('task_id')) ?? null;
-  // Normal sensors
-  const pointerSensors = useSensors(
-    useSensor(PointerSensor, { activationConstraint: { distance: 5 } })
+  const sensors = useSensors(
+    useSensor(PointerSensor, {
+      activationConstraint: {
+        distance: 5,
+      },
+    })
   );
-  // Empty sensors disable all dragging
-  const disabledSensors = useSensors();
-  const sensors = task_id ? disabledSensors : pointerSensors;
 
   const handleDragStart = (event) => {
-
-    if (task_id) return; // disable drag if task_id is present in URL
     const { active } = event;
     const { id } = active;
 
@@ -170,7 +165,7 @@ const TaskPage = () => {
     if (values.task_id) {
       // Update task priority
       if (values.task_id && values.priority) {
-        handleUpdateTaskPriority(values, resetForm, setSubmitting)
+        handleUpdateTaskPriority(dispatch, values, resetForm, setSubmitting)
         return;
       }
 
@@ -212,10 +207,7 @@ const TaskPage = () => {
             const props = {
               handleDragStart,
               sensors,
-              handleDragEnd: (event) => {
-                if (task_id) return; // disable drag if task_id is present in URL
-                handleDragEnd(event, setActiveCard, columns, dispatch, setColumns, urlBoardId)
-              },
+              handleDragEnd: (event) => handleDragEnd(event, setActiveCard, columns, dispatch, setColumns, urlBoardId),
               setActiveColumn,
               setActiveCard,
               columns,
@@ -252,11 +244,11 @@ const TaskPage = () => {
                   externalItem={
                     <>
                       <Flex gap="8px">
-                        <AvatarGroupList
+                        {/* <AvatarGroupList
                           avatars={matchedBoard?.board_assignee}
                           onClick={() => setOpenMemberDrawer(true)}
                           isAssignable={true}
-                        />
+                        /> */}
                         {/* Member Drawer */}
                         <MembersDrawer
                           assignedMember={matchedBoard?.board_assignee}

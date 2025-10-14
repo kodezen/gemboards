@@ -1,12 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import Modal from '@ZComponents/Modal/Modal';
 import MentionParser from '@ZComponents/Mention/MentionParser';
-import { Box, Button, Flex, Image, Text, Textarea, Wrap, WrapItem, Heading, Icon, AvatarGroup, Avatar } from '@chakra-ui/react';
-import RightActions from './RightActions';
-import AvatarGroupList from '@ZComponents/AvatarGroup';
-import { ajax_url, capitalizeFirstLetter, current_user_id, formatDateTimeRange, plugin_root_url, zenboards_nonce } from '@ZUtils/helper';
-import Tab from '@ZComponents/Tab';
+import { Box, Button, Flex, Image, Text, Textarea, Wrap, WrapItem, Heading, Icon } from '@chakra-ui/react';
+import { ajax_url, capitalizeFirstLetter, current_user_id, zenboards_nonce } from '@ZUtils/helper';
 import { useNavigate } from 'react-router-dom';
 import RenderTabContent from './RenderTabContent';
 import CustomDateDropdown from './CustomDateSelector';
@@ -25,17 +21,18 @@ import { useFormikContext } from 'formik';
 import ZBTabs from '@ZComponents/Chakra/Tabs';
 
 //icons
-import { LuUserRound, LuPencilLine } from "react-icons/lu";
+import { LuPencilLine } from "react-icons/lu";
 import { FaRegCalendarAlt } from "react-icons/fa";
 import { FiUploadCloud } from "react-icons/fi";
 import { GoTag } from "react-icons/go";
 import { loadingIcon } from "../../../../../../assets/icons";
 import { CiFlag1 } from 'react-icons/ci';
-import { IoIosArrowDown, IoMdAddCircle } from 'react-icons/io';
+import { IoIosArrowDown } from 'react-icons/io';
 import { CiSquareCheck } from "react-icons/ci";
-import { GoPlus } from "react-icons/go";
+import Assignee from './components/assignee';
 
 import './styles.scss';
+import CardDate from './components/cardDate';
 
 const priorityOptions = [
     { value: 'high', label: <Text as="span" color="#C9372C" display="flex" alignItems="center" gap="6px" fontSize="14px"><CiFlag1 /> {__('High', 'zenboards')}</Text> },
@@ -131,7 +128,7 @@ const TaskModal = ({
         navigate(`/boards/${cardData?.board_id}`);
         setIsOpen(false);
     }
-
+    
     return (
         <>
             <ZBDrawer
@@ -168,71 +165,19 @@ const TaskModal = ({
                             <Icon as={IoIosArrowDown} size="sm" />
                         </Button>
                     </Flex>
-
-                    <Flex alignItems="center">
-                        <Flex gap={2} alignItems="center" minWidth="140px">
-                            <LuUserRound />
-                            <Text fontSize="14px" fontWeight="600" color="var(--zenboards-text-color)">
-                                {__("Assign", "zenboards")}
-                            </Text>
-                        </Flex>
-
-                        <AvatarGroup size="xs" stacking="last-on-top">
-                            {/* Show added assignees here */}
-                            {cardData?.assignee?.map((item) => (
-                                <Avatar.Root size="xs" key={item.name}>
-                                    <Avatar.Fallback name={item.name} />
-                                    <Avatar.Image src={item?.src ? item?.src : plugin_root_url + "/assets/images/avatar_placeholder.png"} />
-                                </Avatar.Root>
-                            ))}
-                            <Avatar.Root size="xs" onClick={() => { setOpenAddMembersFromRight(true); setOpenAddMembers(false) }} cursor="pointer">
-                                <Avatar.Fallback>
-                                    <Icon as={GoPlus} fontSize="20px" />
-                                </Avatar.Fallback>
-                            </Avatar.Root>
-                        </AvatarGroup>
-
-                        {/* <Button
-                            width="calc(100% - 140px)"
-                            bg="var(--zenboards-secondary-color)"
-                            padding="4px"
-                            justifyContent="flex-start"
-                            onClick={() => { setOpenAddMembersFromRight(true); setOpenAddMembers(false) }}
-                        >
-                            <Box bg="var(--zenboards-border-color)" borderRadius="50%" padding={0} minWidth="30px" height="30px" alignContent="center">
-                                <Icon as={IoMdAddCircle} color="var(--zenboards-text-color)" />
-                            </Box>
-                        </Button> */}
-                    </Flex>
-
-                    <Flex alignItems="center">
-                        <Flex gap={2} alignItems="center" minWidth="140px">
-                            <FaRegCalendarAlt />
-                            <Text
-                                fontSize="14px"
-                                fontWeight="600"
-                                color="var(--zenboards-text-color)"
-                            >
-                                {__("Date", "zenboards")}
-                            </Text>
-                        </Flex>
-
-                        <Button
-                            fontSize="12px"
-                            fontWeight="500"
-                            color="#A2ADB9"
-                            bg="transparent"
-                            height="auto"
-                            lineHeight="16px"
-                            padding="8px 4px"
-                            flexGrow={1}
-                            onClick={() => { setOpenAddDate(false); setOpenAddDateFromRight(true) }}
-                            display="flex"
-                            justifyContent="flex-start"
-                        >
-                            {__("Set Dates", "zenboards")}
-                        </Button>
-                    </Flex>
+                    {/* Assignee */}
+                    <Assignee 
+                        cardData={cardData}
+                        setOpenAddMembersFromRight={setOpenAddMembersFromRight}
+                        setOpenAddMembers={setOpenAddMembers}
+                        removeAction={handleRemoveMember}
+                    />
+                    {/* Date */}
+                    <CardDate 
+                        setOpenAddDate={setOpenAddDate}
+                        setOpenAddDateFromRight={setOpenAddDateFromRight}
+                        cardData={cardData}
+                    />
 
                     <Flex alignItems="center">
                         <Flex gap={2} alignItems="center" minWidth="140px">
@@ -307,6 +252,7 @@ const TaskModal = ({
                                 width="100%"
                             >
                                 <Textarea
+                                    autoFocus
                                     outline="none"
                                     border="none"
                                     padding="0"

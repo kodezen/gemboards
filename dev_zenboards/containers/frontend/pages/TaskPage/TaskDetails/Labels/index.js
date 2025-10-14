@@ -36,20 +36,19 @@ const Labels = ({ cardData = {} }) => {
         newSelectedLabels = cardLabels;
       }
     }
+    
 
-    if (newSelectedLabels.length > 0) {
-      dispatch(updateTaskLabels({
-        task_id: cardData.task_id,
-        payloadData: {
-          id: cardData.task_id,
-          zenboards_label: newSelectedLabels.map(label => label.id),
-          content: cardData.description || '',
-          title: cardData.title || '',
-        },
-        column_id: cardData.column_id,
-        board_id: cardData.board_id,
-      }));
-    }
+    dispatch(updateTaskLabels({
+      task_id: cardData.task_id,
+      payloadData: {
+        id: cardData.task_id,
+        zenboards_label: newSelectedLabels.map(label => label.id),
+        content: cardData.description || '',
+        title: cardData.title || '',
+      },
+      column_id: cardData.column_id,
+      board_id: cardData.board_id,
+    }));
   };
 
   useClickOutside(dropdownRef, () => setIsOpen(false));
