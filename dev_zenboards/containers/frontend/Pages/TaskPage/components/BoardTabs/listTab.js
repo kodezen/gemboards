@@ -64,49 +64,6 @@ const ListTab = ({
                     />
                 ))}
                 </SortableContext>
-
-                <DragOverlay>
-                    {activeCard ? (
-                        <Box transform="rotate(3deg)" opacity={0.8}>
-                            <ColumnCard
-                                title={activeCard.title}
-                                date_time={activeCard.date_time}
-                                assignee={activeCard.assignee}
-                                isDragging
-                            />
-                        </Box>
-                    ) : null}
-                    {activeColumn ? (
-                        <Flex
-                            opacity={0.85}
-                            transform="rotate(1deg)"
-                            w="100%"
-                            borderWidth="1px"
-                            borderRadius="md"
-                            alignItems={"center"}
-                            gap={"15px"}
-                            p="4px"
-                            bg={generatePastelColor(String(activeColumn?.id))}
-                        >
-                            <ZBEditableText
-                                value={activeColumn.title}
-                                placeholder="Click to edit"
-                                fontSize="14px"
-                                fontWeight="600"
-                                width="auto"
-                                bg={adjustColor(generatePastelColor(String(activeColumn?.id)), -12)}         
-                                previewProps = {{
-                                    color:`${adjustColor(generatePastelColor(String(activeColumn?.id)), -50)}`
-                                }}
-                            />
-                            <Icon size="sm">
-                                <BsThreeDots />
-                            </Icon>
-                            <GoPlus />
-                            <Text fontSize={"14px"}>Add Task</Text>
-                        </Flex>
-                    ) : null}
-                </DragOverlay>
             </DndContext>
 
             <Box
