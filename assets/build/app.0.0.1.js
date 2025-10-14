@@ -14647,19 +14647,17 @@ const Labels = ({
         newSelectedLabels = cardLabels;
       }
     }
-    if (newSelectedLabels.length > 0) {
-      dispatch((0,_ZRedux_slices_BoardSlice_TaskDetailsActions_TaskDetailsActions__WEBPACK_IMPORTED_MODULE_5__.updateTaskLabels)({
-        task_id: cardData.task_id,
-        payloadData: {
-          id: cardData.task_id,
-          zenboards_label: newSelectedLabels.map(label => label.id),
-          content: cardData.description || '',
-          title: cardData.title || ''
-        },
-        column_id: cardData.column_id,
-        board_id: cardData.board_id
-      }));
-    }
+    dispatch((0,_ZRedux_slices_BoardSlice_TaskDetailsActions_TaskDetailsActions__WEBPACK_IMPORTED_MODULE_5__.updateTaskLabels)({
+      task_id: cardData.task_id,
+      payloadData: {
+        id: cardData.task_id,
+        zenboards_label: newSelectedLabels.map(label => label.id),
+        content: cardData.description || '',
+        title: cardData.title || ''
+      },
+      column_id: cardData.column_id,
+      board_id: cardData.board_id
+    }));
   };
   (0,_ZHooks_index__WEBPACK_IMPORTED_MODULE_4__.useClickOutside)(dropdownRef, () => setIsOpen(false));
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Flex, {
