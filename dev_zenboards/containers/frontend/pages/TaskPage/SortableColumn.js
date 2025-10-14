@@ -39,7 +39,8 @@ const SortableColumn = ({
   const dispatch = useDispatch();
   const colorRef = useRef(generatePastelColor(String(column?.id)));
   const baseBg = colorRef.current;
-  const editableBg = useMemo(() => adjustColor(baseBg, -12), [baseBg]);
+  const editableBg = useMemo(() => adjustColor(baseBg, -6), [baseBg]);
+  const editableBgHovered = useMemo(() => adjustColor(baseBg, -12), [baseBg]);
   const editableColor = useMemo(() => adjustColor(baseBg, -50), [baseBg]);
   const getColumnToggleKey = (id) => `zenboard-column-toggle-${id}`;
   const tabView = localStorage.getItem("zenboard-board-type-view");
@@ -177,7 +178,7 @@ const SortableColumn = ({
           alignItems="center"
           cursor="grab"
           padding={isListTab ? "4px" : "0px"}
-          gap={isListTab ? "6px" : "0px"}
+          // gap={isListTab ? "6px" : "0px"}
           borderRadius="4px"
           bg={isListTab ? baseBg : ""}
         >
@@ -191,6 +192,7 @@ const SortableColumn = ({
             width="auto"
             bg={editableBg}
             color={editableColor}
+            hoveredBg={editableBgHovered}
             isSubmitting={isSubmitting}
           />
 

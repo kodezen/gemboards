@@ -193,6 +193,8 @@ const TaskPage = () => {
     }
   };
 
+  console.log(boards, matchedBoard, matchedBoard?.board_assignee);
+
   return (
     <>
       {isLoading ? (
