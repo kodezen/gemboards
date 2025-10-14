@@ -402,8 +402,21 @@ const boardSlice = createSlice({
                 const board = state.data.find(b => Number(b.board_id) === Number(board_id));
                 if (!board) return;
 
-                board.board_assignee = [...(board.board_assignee ?? []), ...res];
+                const mergedMembers = [
+                    ...(board.board_assignee ?? []),
+                    ...res
+                ];
+
+                const uniqueMembers = Object.values(
+                    mergedMembers.reduce((acc, member) => {
+                        acc[member.id] = { ...acc[member.id], ...member };
+                        return acc;
+                    }, {})
+                );
+
+                board.board_assignee = uniqueMembers;
             })
+
 
             /**
              * add Card Member management

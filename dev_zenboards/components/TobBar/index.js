@@ -5,7 +5,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { getUser } from '@ZRedux/slices/userSlice/userSlice';
 import CustomSearchShow from './CustomSearchShow';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { plugin_root_url } from '@ZUtils/helper';
+import { current_user_id, makeRequest, site_url, plugin_root_url } from '@ZUtils/helper';
 import { getProfileSettings } from '@ZRedux/slices/settingSlice/settingSlice';
 //icons
 import { IoIosArrowDown, IoMdNotificationsOutline } from "react-icons/io";
@@ -101,7 +101,8 @@ const Topbar = ({ setToggleOpen, toggleOpen }) => {
                                     borderColor="gray.200"
                                     bg="white"
                                     boxShadow="sm"
-                                    width={'177px'}>
+                                    width={'177px'}
+                                >
                                     <Menu.Item
                                         onClick={() => navigate(`/profile`)}
                                         value="profile">
@@ -115,7 +116,11 @@ const Topbar = ({ setToggleOpen, toggleOpen }) => {
                                         <IoSettingsOutline />
                                         {__("Settings", "zenboards")}
                                     </Menu.Item>
-                                    <Menu.Item value="logout">
+                                    <Menu.Item value="logout" onClick={() => {
+                                        makeRequest(`user_logout`).then(() => {
+                                            window.location.href = site_url + "/workspace/login"
+                                        })
+                                    }}>
                                         <MdLogout />
                                         {__("Logout", "zenboards")}
                                     </Menu.Item>
