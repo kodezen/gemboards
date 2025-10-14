@@ -94,7 +94,7 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
             <Flex justify="space-between" align="center" gap={1} paddingTop="16px" paddingBottom="8px" mb={1}>
                 {toggleOpen && (
                     <Text fontSize="12px" fontWeight="500" lineHeight="16px" p={1}>
-                        {__(' PROJECT', 'zenboards')}
+                        {__('PROJECT', 'zenboards')}
                     </Text>
                 )}
                 <Button
@@ -109,6 +109,12 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
                     <GoPlus />
                 </Button>
             </Flex>
+
+            {projects?.data?.length === 0 && (
+                <Text fontSize="14px" fontWeight="500" lineHeight="16px" textAlign="center">
+                    {__('Add projects to see the available list here.', 'zenboards')}
+                </Text>
+            )}
 
             {projects.data.map((project, index, array) => (
                 <>
@@ -255,15 +261,16 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
                 </>
             ))}
 
-            {openFolderModal &&
+            {openFolderModal && (
                 <CreateFolder
                     openModal={openFolderModal}
                     onRequestClose={closeFolderModal}
                     project_id={projectId}
                     id={folderId}
                 />
-            }
-            {openBoardModal &&
+            )}
+
+            {openBoardModal && (
                 <CreateBoard
                     isOpen={openBoardModal}
                     onRequestClose={() => {
@@ -275,7 +282,7 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
                     folder_id={folderId}
                     id={boardID}
                 />
-            }
+            )}
         </>
     );
 };
