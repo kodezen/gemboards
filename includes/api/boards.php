@@ -55,6 +55,11 @@ class Boards extends WP_REST_Controller
                             'required'    => true,
                             'description' => __('Board ID', 'zenboards'),
                         ],
+                        'assignee_ids' => [
+                            'type'        => 'string',
+                            'required'    => true,
+                            'description' => __('card assignee filter', 'zenboards'),
+                        ],
                     ],
                     'schema'              => [$this, 'get_item_schema'],
                 ],
@@ -166,7 +171,31 @@ class Boards extends WP_REST_Controller
             //     ->get();
             $table = $wpdb->prefix . Helper::BOARD_CARD_TABLE_NAME;
             $assignee_table = $wpdb->prefix . Helper::BOARD_CARD_ASSIGNEES_TABLE_NAME;
-            $assignee_ids    = $request->get_param('assignee_ids');
+            $assignee_ids    = explode( ',', (string) $request->get_param('assignee_ids') );
+            $where = '';
+            // var_dump($assignee_ids[0]);
+            if (  ! empty( $assignee_ids[0] ) ) {
+                $acs_args = array_filter( array_map( 'absint', $assignee_ids ) );
+                $acs_placeholder = implode( ',', array_fill( 0, count( $acs_args ), '%d' ) );
+                $where .= ' (';
+                $where .= empty( $acs_args) ? '' : $wpdb->prepare( "EXISTS(
+                            SELECT 1
+                            FROM {$assignee_table} ac1
+                            WHERE ac1.card_id = c.id AND
+                            ac1.user_id IN ({$acs_placeholder})
+                        )", ...$acs_args );
+                if ( in_array( 'not-assigned', $assignee_ids ) ) {
+                    $where .=  ( empty( $acs_args) ? '' : ' OR' ) . " NOT EXISTS(
+                        SELECT 1
+                        FROM {$assignee_table} ac
+                        WHERE ac.card_id = c.id
+                    )";
+                }
+                
+                $where .= ') ';
+            }
+            $where = empty( $where ) ? '' : " AND {$where}";
+            // var_dump($where);
             $cards = $wpdb->get_results(
                 $wpdb->prepare(
                     "SELECT c.*,(
@@ -175,13 +204,13 @@ class Boards extends WP_REST_Controller
                         WHERE ac.card_id = c.id
                     ) as assignee_ids
                      FROM {$table} c 
-                     WHERE c.column_id = %d 
+                     WHERE c.column_id = %d {$where}
                      ORDER BY c.sort_order ASC",
                     $column->id
                 )
             );
             $card_data = [];
-            // wp_send_json($cards);
+
             foreach ($cards as $card) {
                 
                 // $assignee_ids    = $request->get_param('assignee_ids');
