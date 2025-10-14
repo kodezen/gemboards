@@ -23,7 +23,7 @@ const CustomDateDropdown = ({ setIsOpen, columnIndex, cardIndex, cardData, top, 
     const handleSave = () => {
         setFieldValue(`columns[${columnIndex}].cards[${cardIndex}].started_date`, combineDateTimeToISO({dateParam: formatDateForTaskDetails(startDate), time: formatTimeAMPM(startDate)}));
         setFieldValue(`columns[${columnIndex}].cards[${cardIndex}].due_date`, combineDateTimeToISO({dateParam: formatDateForTaskDetails(endDate), time: formatTimeAMPM(endDate)}));
-        setFieldValue('task_id', cardData.task_id);
+        setFieldValue('task_id', cardData?.task_id);
         handleSubmit();
         setIsOpen(false);
     }
@@ -32,7 +32,7 @@ const CustomDateDropdown = ({ setIsOpen, columnIndex, cardIndex, cardData, top, 
         setFieldValue(`columns[${columnIndex}].cards[${cardIndex}].date_time.startDate`, "");
         setFieldValue(`columns[${columnIndex}].cards[${cardIndex}].date_time.endDate`, "");
         setFieldValue(`columns[${columnIndex}].cards[${cardIndex}].date_time.time`, "");
-        setFieldValue('task_id', cardData.task_id);
+        setFieldValue('task_id', cardData?.task_id);
         handleSubmit();
         setIsOpen(false);
     }
