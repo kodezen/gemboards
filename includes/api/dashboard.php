@@ -141,6 +141,7 @@ class Dashboard {
 						  FROM {$wpdb->prefix}zenboards_cards c
 						  LEFT JOIN {$wpdb->prefix}zenboards_card_assignees ca
 						    ON c.id = ca.card_id
+						  WHERE c.updated_at >= DATE_SUB(NOW(), INTERVAL 7 DAY)
 						  GROUP BY c.id
 						) AS t;"
 			)
