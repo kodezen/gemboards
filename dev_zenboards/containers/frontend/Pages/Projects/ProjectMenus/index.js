@@ -68,6 +68,7 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
             desc: __('Manage workflow with boards', 'zenboards'),
             value: 'kanban',
             onclick: (pid) => {
+                setBoardID(0);
                 setProjectId(pid);
                 setOpenBoardModal(true);
             },
