@@ -43,8 +43,7 @@ const AddMemberDropdown = ({
                         </Button>
                     </Flex>
                     <Flex flexDirection="column" gap="8px" width="100%">
-                        {
-                            members?.length > 0 ? members?.map((member) => (
+                        {members?.length > 0 ? members?.map((member) => (
                                 <Flex
                                     width="100%"
                                     justifyContent="space-between"

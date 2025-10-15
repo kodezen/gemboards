@@ -81,7 +81,6 @@ const TaskDrawer = ({
                             </CheckboxLabel>
                         </CheckboxRoot>
                     </Flex>
-
                 </Flex>
 
                 <Flex flexDirection="column" alignItems="flex-start" gap="12px" width="100%">

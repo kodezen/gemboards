@@ -59,7 +59,7 @@ const ZenTopBar = ({
     };
 
     const titleWrap = (
-        <Flex direction="column">
+        <Flex direction="column" gap="6px">
             <ZBLabel
                 label={title} 
                 fontSize={titleSize} 
