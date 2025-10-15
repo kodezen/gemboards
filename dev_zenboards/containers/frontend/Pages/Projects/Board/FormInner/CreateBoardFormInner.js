@@ -96,11 +96,10 @@ const CreateBoardFormInner = () => {
 				</Text>
 
 				<Select
-					value={boardType.find(item => item?.value === values?.boardType)}
-					onChange={(opt) => {
-						console.log({opt})
+					value={boardType.find(item => item?.value === values?.board_type)}
+					onChange={(opt) => 
 						setFieldValue("board_type", opt?.value)
-					}}
+					}
 					options={boardType}
 					placeholder={__('Select Board Type', 'zenboards')}
 					className="zen-com-select"

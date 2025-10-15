@@ -8781,13 +8781,8 @@ const CreateBoardFormInner = () => {
         as: "label",
         children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Board Type', 'zenboards')
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(react_select__WEBPACK_IMPORTED_MODULE_15__["default"], {
-        value: boardType.find(item => item?.value === values?.boardType),
-        onChange: opt => {
-          console.log({
-            opt
-          });
-          setFieldValue("board_type", opt?.value);
-        },
+        value: boardType.find(item => item?.value === values?.board_type),
+        onChange: opt => setFieldValue("board_type", opt?.value),
         options: boardType,
         placeholder: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Select Board Type', 'zenboards'),
         className: "zen-com-select",
@@ -8848,7 +8843,9 @@ const CreateBoard = ({
       const boardId = id || values.board_id;
       const updateData = {
         ...values,
-        id: boardId
+        // id: boardId,
+        id: Number(boardId),
+        board_id: Number(boardId)
       };
       dispatch((0,_ZRedux_slices_BoardSlice_BoardSlice__WEBPACK_IMPORTED_MODULE_5__.updateBoard)(updateData)).then(() => {
         action.setSubmitting(false);

@@ -18,7 +18,9 @@ const CreateBoard = ({ onRequestClose, isOpen, project_id, folder_id, id = null 
       const boardId = id || values.board_id;
       const updateData = {
         ...values,
-        id: boardId,
+        // id: boardId,
+        id: Number(boardId),
+        board_id: Number(boardId),
       };
 
       dispatch(updateBoard(updateData))
