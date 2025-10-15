@@ -37,7 +37,7 @@ class Search extends WP_REST_Controller
                     'args'                => [
                         'q' => [
                             'type'        => 'string',
-                            'required'    => true,
+                            'required'    => false,
                             'description' => __('Search query parameter', 'zenboards'),
                         ],
                     ],
