@@ -113,7 +113,6 @@ export const createBoard = createAsyncThunk('zenBoards/createBoard', (boardData,
 })
 
 export const updateBoard = createAsyncThunk('zenBoards/updateBoard', (boardData, thunkAPI) => {
-    console.log({boardData});
     try {
         return makeRequest('update_board', boardData)
             .then((res) => {
