@@ -1,5 +1,5 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import { API, handleSliceError, namespace } from "@ZUtils/helper";
+import { API, handleSliceError, namespace, plugin_root_url, site_url } from "@ZUtils/helper";
 
 export const fetchAllNotifications = createAsyncThunk(
 	"zenBoards/fetchAllNotifications",
@@ -31,6 +31,18 @@ export const markNotificationAsRead = createAsyncThunk(
 	}
 );
 
+export const fetchMembersForNotification = createAsyncThunk(
+	"zenBoards/fetchMembersForNotification",
+	async (thunkAPI) => {
+		try {
+			const response = await API.get(`${namespace}users`);
+			return response?.data?.users;
+		} catch (e) {
+			return handleSliceError(thunkAPI, e);
+		}
+	}
+);
+
 const userNotificationSlice = createSlice( {
 	name: 'userNotification',
 	initialState: {
@@ -42,10 +54,11 @@ const userNotificationSlice = createSlice( {
 	},
 	reducers: {},
 	extraReducers: (builder) => {
-		builder.addCase(fetchAllNotifications.fulfilled, (state, { payload }) => {
+		builder
+		.addCase(fetchAllNotifications.fulfilled, (state, { payload }) => {
 			state.records = payload
-		});
-		builder.addCase(markNotificationAsRead.fulfilled, (state, { payload }) => {
+		})
+		.addCase(markNotificationAsRead.fulfilled, (state, { payload }) => {
 			state.records = state.records.map(item => {
 				if(parseInt(item.id) === parseInt(payload.notification_id)) {
 					return {
@@ -54,6 +67,16 @@ const userNotificationSlice = createSlice( {
 					}
 				}
 			});
+		})
+		.addCase(fetchMembersForNotification.fulfilled, (state, { payload }) => {
+			state.mentionFormatData = payload.map(item => {
+				return {
+					key: item.first_name + " " + item.last_name,
+					value: item.username,
+					id: parseInt(item.id),
+					avatar: item.avatar_url ? site_url + item.avatar_url : plugin_root_url + "/assets/images/avatar_placeholder.png"
+				}
+			})
 		});
 	}
 } );

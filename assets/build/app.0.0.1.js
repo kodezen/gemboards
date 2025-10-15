@@ -2804,16 +2804,15 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/box/box.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/avatar/avatar.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/stack/h-stack.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/stack/stack.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/tag/tag.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/icon/icon.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/flex/flex.js");
-/* harmony import */ var react_icons_go__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! react-icons/go */ "./node_modules/react-icons/go/index.mjs");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/box/box.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/avatar/avatar.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/stack/h-stack.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/stack/stack.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/tag/tag.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/icon/icon.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/flex/flex.js");
+/* harmony import */ var react_icons_go__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! react-icons/go */ "./node_modules/react-icons/go/index.mjs");
 /* harmony import */ var _ZComponents_Mention_MentionParser__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @ZComponents/Mention/MentionParser */ "./dev_zenboards/components/Mention/MentionParser.js");
-/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/dist/react-redux.mjs");
 /* harmony import */ var _Label_ZBLabel__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../Label/ZBLabel */ "./dev_zenboards/components/Chakra/Label/ZBLabel.js");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__);
@@ -2857,28 +2856,19 @@ const ZenComAvatar = ({
   hasPermission,
   isPinned = false
 }) => {
-  const {
-    all: members
-  } = (0,react_redux__WEBPACK_IMPORTED_MODULE_4__.useSelector)(state => state.members);
-  const isUserActive = members.find(item => Number(item.id) === Number(userID))?.is_online;
-  const avatarComponent = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Box, {
+  // const { all: members } = useSelector(state => state.members);
+  // const isUserActive = members.find(item => Number(item.id) === Number(userID))?.is_online;
+
+  const avatarComponent = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Box, {
     position: 'relative',
-    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.AvatarRoot, {
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.AvatarRoot, {
       size: size,
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.AvatarFallback, {
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.AvatarFallback, {
         name: userName
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.AvatarImage, {
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.AvatarImage, {
         src: src
       })]
-    }), isUserActive && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Box, {
-      position: 'absolute',
-      bottom: '2px',
-      right: '0',
-      background: 'green',
-      width: '10px',
-      height: '10px',
-      borderRadius: '50%'
-    })]
+    })
   });
   const typeBadge = margin => type && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_Label_ZBLabel__WEBPACK_IMPORTED_MODULE_2__["default"], {
     label: type,
@@ -2891,12 +2881,12 @@ const ZenComAvatar = ({
     margin: margin
   });
   if (variant === 'simple') return avatarComponent;
-  if (variant === 'default') return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.HStack, {
+  if (variant === 'default') return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.HStack, {
     gap: "4",
     padding: padding,
     borderBottomWidth: borderBottomWidth,
     borderColor: borderColor,
-    children: [avatarComponent, /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Stack, {
+    children: [avatarComponent, /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Stack, {
       gap: "0",
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_Label_ZBLabel__WEBPACK_IMPORTED_MODULE_2__["default"], {
         type: fontType !== null && fontType !== void 0 ? fontType : 'bold',
@@ -2907,16 +2897,16 @@ const ZenComAvatar = ({
       })]
     })]
   });
-  if (variant === 'ticket') return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.HStack, {
+  if (variant === 'ticket') return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.HStack, {
     ml: "8px",
     gap: "8px",
     p: isPinned && "6px 8px",
     alignItems: "flex-start",
     width: !isPinned && "100%",
-    children: [avatarComponent, /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Stack, {
+    children: [avatarComponent, /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Stack, {
       gap: "0",
       width: "100%",
-      children: [userRole ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.HStack, {
+      children: [userRole ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.HStack, {
         gap: "2",
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_Label_ZBLabel__WEBPACK_IMPORTED_MODULE_2__["default"], {
           label: userName,
@@ -2936,7 +2926,7 @@ const ZenComAvatar = ({
           lineHeight: "20px",
           color: "#586774"
         })]
-      }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.HStack, {
+      }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.HStack, {
         gap: "2",
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_Label_ZBLabel__WEBPACK_IMPORTED_MODULE_2__["default"], {
           label: userName,
@@ -2958,18 +2948,18 @@ const ZenComAvatar = ({
       }) : repliedContent]
     })]
   });
-  if (variant === 'tag') return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.HStack, {
+  if (variant === 'tag') return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.HStack, {
     gap: "2",
-    children: [avatarComponent, /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Stack, {
+    children: [avatarComponent, /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Stack, {
       gap: "0",
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.HStack, {
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.HStack, {
         gap: "2",
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_Label_ZBLabel__WEBPACK_IMPORTED_MODULE_2__["default"], {
           type: "bold",
           label: userName
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.TagRoot, {
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.TagRoot, {
           colorPalette: "blue",
-          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.TagLabel, {
+          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.TagLabel, {
             children: "Tag 1"
           })
         })]
@@ -2979,9 +2969,9 @@ const ZenComAvatar = ({
       })]
     })]
   });
-  if (variant === 'post') return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.HStack, {
+  if (variant === 'post') return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.HStack, {
     gap: "4",
-    children: [avatarComponent, userPostLink ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Stack, {
+    children: [avatarComponent, userPostLink ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Stack, {
       gap: "0",
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_ZComponents_Mention_MentionParser__WEBPACK_IMPORTED_MODULE_1__["default"], {
         fontSize: "14px",
@@ -2992,7 +2982,7 @@ const ZenComAvatar = ({
         type: "simpleLight",
         label: userName
       })]
-    }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Stack, {
+    }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Stack, {
       gap: "0",
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_ZComponents_Mention_MentionParser__WEBPACK_IMPORTED_MODULE_1__["default"], {
         fontSize: "14px",
@@ -3005,27 +2995,27 @@ const ZenComAvatar = ({
       })]
     })]
   });
-  if (variant === 'comments') return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.HStack, {
+  if (variant === 'comments') return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.HStack, {
     zIndex: "1",
     gap: "2",
     padding: padding,
     borderBottomWidth: borderBottomWidth,
     borderColor: borderColor,
-    children: [avatarComponent, /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Stack, {
+    children: [avatarComponent, /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Stack, {
       gap: "0",
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_Label_ZBLabel__WEBPACK_IMPORTED_MODULE_2__["default"], {
         fontSize: "14px",
         fontWeight: "500",
         label: userName
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.HStack, {
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.HStack, {
         gap: "4px",
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_Label_ZBLabel__WEBPACK_IMPORTED_MODULE_2__["default"], {
           fontSize: "14px",
           fontWeight: "400",
           color: "#586774",
           label: userTitle
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Icon, {
-          as: react_icons_go__WEBPACK_IMPORTED_MODULE_11__.GoDotFill,
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Icon, {
+          as: react_icons_go__WEBPACK_IMPORTED_MODULE_10__.GoDotFill,
           size: "xs",
           color: "var(--zencom-gray-color)"
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_Label_ZBLabel__WEBPACK_IMPORTED_MODULE_2__["default"], {
@@ -3037,13 +3027,13 @@ const ZenComAvatar = ({
       })]
     })]
   });
-  if (variant === 'flat') return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.Flex, {
+  if (variant === 'flat') return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.Flex, {
     justifyContent: "space-between",
     gap: "4",
     width: "100%",
-    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.HStack, {
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.HStack, {
       gap: "4",
-      children: [avatarComponent, /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Box, {
+      children: [avatarComponent, /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Box, {
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_Label_ZBLabel__WEBPACK_IMPORTED_MODULE_2__["default"], {
           type: "bold",
           fontWeight: fontWeight,
@@ -3056,7 +3046,7 @@ const ZenComAvatar = ({
           label: message
         })]
       })]
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.Flex, {
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.Flex, {
       direction: "column",
       alignItems: "flex-end",
       gap: "0",
@@ -3069,14 +3059,14 @@ const ZenComAvatar = ({
   if (variant === 'flat-link') return (
     /*#__PURE__*/
     // <Link to={"member/" + userID} style={{ textDecoration: "none" }}>
-    (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.Flex, {
+    (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.Flex, {
       justifyContent: "space-between",
       gap: "4",
       width: "100%",
       textDecoration: "none",
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.HStack, {
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.HStack, {
         gap: "4",
-        children: [avatarComponent, /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Box, {
+        children: [avatarComponent, /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Box, {
           textDecoration: "none",
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_Label_ZBLabel__WEBPACK_IMPORTED_MODULE_2__["default"], {
             type: "bold",
@@ -3090,7 +3080,7 @@ const ZenComAvatar = ({
             label: message
           })]
         })]
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.Flex, {
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.Flex, {
         direction: "column",
         alignItems: "flex-end",
         gap: "0",
@@ -3102,26 +3092,26 @@ const ZenComAvatar = ({
     })
     // </Link>
   );
-  if (variant === 'post-card') return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.Flex, {
+  if (variant === 'post-card') return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.Flex, {
     alignItems: "flex-start",
     gap: "4",
-    children: [avatarComponent, /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.Flex, {
+    children: [avatarComponent, /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.Flex, {
       direction: "column",
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_Label_ZBLabel__WEBPACK_IMPORTED_MODULE_2__["default"], {
         type: "bold",
         fontWeight: fontWeight,
         fontSize: fontSize,
         label: userName
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.HStack, {
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.HStack, {
         gap: "1",
         height: "16px",
         alignItems: "center",
         children: [hasPermission && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.Fragment, {
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.TagRoot, {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.TagRoot, {
             size: "sm",
             colorPalette: "blue",
             maxW: "200px",
-            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.TagLabel, {
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.TagLabel, {
               children: hasPermission
             })
           }), "\u2022"]
@@ -3141,23 +3131,23 @@ const ZenComAvatar = ({
       })]
     })]
   });
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.HStack, {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.HStack, {
     gap: "4",
-    children: [avatarComponent, /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.Flex, {
+    children: [avatarComponent, /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.Flex, {
       direction: "column",
       gap: "0",
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_Label_ZBLabel__WEBPACK_IMPORTED_MODULE_2__["default"], {
         type: "bold",
         label: userName
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.HStack, {
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.HStack, {
         gap: "0",
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_Label_ZBLabel__WEBPACK_IMPORTED_MODULE_2__["default"], {
           type: "simpleGray",
           label: time,
           margin: `${type ? "0 4px 0 0" : ""}`
         }), type && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.Fragment, {
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Icon, {
-            as: react_icons_go__WEBPACK_IMPORTED_MODULE_11__.GoDotFill,
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Icon, {
+            as: react_icons_go__WEBPACK_IMPORTED_MODULE_10__.GoDotFill,
             size: "xs",
             color: "var(--zencom-gray-color)"
           }), typeBadge("0 0 0 4px")]
@@ -4203,7 +4193,7 @@ const Mention = ({
   const hideTimeoutRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(null);
   const {
     mentionFormatData
-  } = (0,react_redux__WEBPACK_IMPORTED_MODULE_4__.useSelector)(state => state.members);
+  } = (0,react_redux__WEBPACK_IMPORTED_MODULE_4__.useSelector)(state => state.userNotifications);
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     if (mentionFormatData && Array.isArray(mentionFormatData)) {
       const foundUser = mentionFormatData.find(u => u.id == id || u.value === username);
@@ -4377,15 +4367,13 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var html_react_parser__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! html-react-parser */ "./node_modules/html-react-parser/esm/index.mjs");
 /* harmony import */ var _Mention__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./Mention */ "./dev_zenboards/components/Mention/Mention.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/typography/text.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/button/button.js");
-/* harmony import */ var _ZUtils_helper__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @ZUtils/helper */ "./dev_zenboards/utils/helper.js");
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__);
-/* harmony import */ var _styles_scss__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./styles.scss */ "./dev_zenboards/components/Mention/styles.scss");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__);
-
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/typography/text.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/button/button.js");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__);
+/* harmony import */ var _styles_scss__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./styles.scss */ "./dev_zenboards/components/Mention/styles.scss");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__);
 
 
 
@@ -4401,59 +4389,51 @@ function MentionParser({
   stringLength = 160
 }) {
   const [showFullText, setShowFullText] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
-  const [displayText, setDisplayText] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)("");
-  const [images, setImages] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]);
+  const [displayHtml, setDisplayHtml] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)("");
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
-    if (htmlString) {
-      const imgMatches = [...htmlString.matchAll(/<img[^>]*>/g)];
-      const imgTags = imgMatches.map(match => match[0]);
-      const textWithoutImages = htmlString.replace(/<img[^>]*>/g, "");
-      setImages(imgTags);
-      setDisplayText((0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_3__.sliceString)(textWithoutImages, stringLength, "..."));
-      setShowFullText(false);
-    } else {
-      setDisplayText("");
-      setImages([]);
-    }
-  }, [htmlString, stringLength]);
-  const safeDisplayText = displayText || "";
-  const safeHtmlString = htmlString || "";
-  const processMentions = text => text.replace(/<Mention\s+([^>]*?)\s*\/>/g, '<mention $1></mention>').replace(/<Mention\s+([^>]*?)>/g, '<mention $1>').replace(/<\/Mention>/g, '</mention>');
+    if (!htmlString) return;
+
+    // ✅ remove <img> but keep Mention tags intact
+    const cleanHtml = htmlString.replace(/<img[^>]*>/g, "");
+    setDisplayHtml(cleanHtml);
+    setShowFullText(false);
+  }, [htmlString]);
+
+  // 🧠 Normalize <Mention /> tags so html-react-parser can read them
+  const processMentions = text => text.replace(/<Mention\s+([^>]*?)\s*\/>/gi, '<mention $1></mention>').replace(/<\/Mention>/gi, '</mention>');
+
+  // 🧩 Parse <mention> elements
   const options = {
     replace: domNode => {
       if (domNode.type === 'tag' && domNode.name === 'mention') {
-        const {
-          id,
-          username
-        } = domNode.attribs || {};
-        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_Mention__WEBPACK_IMPORTED_MODULE_2__["default"], {
-          id: id,
-          username: username
+        const attribs = domNode.attribs || {};
+        const mentionProps = {
+          id: attribs.id || "",
+          username: attribs.username || "",
+          display_name: attribs.display_name || "",
+          user_email: attribs.user_email || "",
+          avatar_url: attribs.avatar_url || ""
+        };
+        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_Mention__WEBPACK_IMPORTED_MODULE_2__["default"], {
+          ...mentionProps
         });
       }
     }
   };
   const handleToggleClick = () => {
-    if (showFullText) {
-      // Collapse
-      setShowFullText(false);
-      setDisplayText((0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_3__.sliceString)(safeHtmlString.replace(/<img[^>]*>/g, ""), stringLength, "..."));
-    } else {
-      // Expand (show all text)
-      setShowFullText(true);
-      setDisplayText(safeHtmlString.replace(/<img[^>]*>/g, ""));
-    }
+    setShowFullText(prev => !prev);
   };
-  const shouldShowToggle = safeHtmlString.replace(/<img[^>]*>/g, "").length > stringLength && isShowMoreOption;
-  if (!safeDisplayText && images.length === 0) {
-    return null;
-  }
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
+
+  // 🧮 Decide what to display
+  const plainText = displayHtml.replace(/<[^>]+>/g, ""); // remove all tags for text length calc
+  const shouldShowToggle = plainText.length > stringLength && isShowMoreOption;
+  const visibleHtml = !shouldShowToggle || showFullText ? displayHtml : trimHtmlByTextLength(displayHtml, stringLength);
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("div", {
     className: "zencom-mention-parser",
-    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Text, {
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Text, {
       fontSize: fontSize,
       fontWeight: fontWeight,
-      children: [(0,html_react_parser__WEBPACK_IMPORTED_MODULE_1__["default"])(processMentions(safeDisplayText), options), shouldShowToggle && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Button, {
+      children: [(0,html_react_parser__WEBPACK_IMPORTED_MODULE_1__["default"])(processMentions(visibleHtml), options), shouldShowToggle && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Button, {
         border: "none",
         outline: "none",
         background: "transparent",
@@ -4464,14 +4444,21 @@ function MentionParser({
         fontSize: fontSize,
         fontWeight: fontWeight,
         onClick: handleToggleClick,
-        children: showFullText ? (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)("See Less", "zencommunity") : (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)("See More", "zencommunity")
+        children: showFullText ? (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)("See Less", "zencommunity") : (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)("See More", "zencommunity")
       })]
-    }), images.length > 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.Fragment, {
-      children: images.map((img, idx) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("span", {
-        className: "zencom-mention-parser__image",
-        children: (0,html_react_parser__WEBPACK_IMPORTED_MODULE_1__["default"])(img)
-      }, idx))
-    })]
+    })
+  });
+}
+
+// 🪄 Helper to trim only text, preserving HTML structure
+function trimHtmlByTextLength(html, limit) {
+  let textLen = 0;
+  return html.replace(/>([^<]*)</g, (match, text) => {
+    if (textLen >= limit) return '><';
+    const remaining = limit - textLen;
+    const slicedText = text.slice(0, remaining);
+    textLen += text.length;
+    return `>${slicedText}${textLen > limit ? "..." : ""}<`;
   });
 }
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (MentionParser);
@@ -6813,6 +6800,9 @@ const UserNotification = () => {
   console.log({
     notifications
   });
+  (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(() => {
+    dispatch((0,_ZRedux_slices_userNotificationSlice_userNotificationSlice__WEBPACK_IMPORTED_MODULE_7__.fetchMembersForNotification)());
+  }, []);
   const fetchNotifications = async () => {
     return await dispatch((0,_ZRedux_slices_userNotificationSlice_userNotificationSlice__WEBPACK_IMPORTED_MODULE_7__.fetchAllNotifications)());
   };
@@ -6967,7 +6957,8 @@ const UserNotification = () => {
                 type: "simple",
                 label: avatarName
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_ZComponents_Mention_MentionParser__WEBPACK_IMPORTED_MODULE_11__["default"], {
-                htmlString: item?.message
+                htmlString: item?.message,
+                isShowMoreOption: false
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_ZComponents_Chakra_Label_ZBLabel__WEBPACK_IMPORTED_MODULE_8__["default"], {
                 type: "simple",
                 color: "#5767FF",
@@ -21877,6 +21868,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__),
 /* harmony export */   fetchAllNotifications: () => (/* binding */ fetchAllNotifications),
+/* harmony export */   fetchMembersForNotification: () => (/* binding */ fetchMembersForNotification),
 /* harmony export */   markNotificationAsRead: () => (/* binding */ markNotificationAsRead),
 /* harmony export */   socketNotification: () => (/* binding */ socketNotification)
 /* harmony export */ });
@@ -21910,6 +21902,14 @@ const markNotificationAsRead = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_1__.
     return (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.handleSliceError)(thunkAPI, e);
   }
 });
+const fetchMembersForNotification = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_1__.createAsyncThunk)("zenBoards/fetchMembersForNotification", async thunkAPI => {
+  try {
+    const response = await _ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.API.get(`${_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.namespace}users`);
+    return response?.data?.users;
+  } catch (e) {
+    return (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.handleSliceError)(thunkAPI, e);
+  }
+});
 const userNotificationSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_1__.createSlice)({
   name: 'userNotification',
   initialState: {
@@ -21925,8 +21925,7 @@ const userNotificationSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_1__.c
       payload
     }) => {
       state.records = payload;
-    });
-    builder.addCase(markNotificationAsRead.fulfilled, (state, {
+    }).addCase(markNotificationAsRead.fulfilled, (state, {
       payload
     }) => {
       state.records = state.records.map(item => {
@@ -21936,6 +21935,17 @@ const userNotificationSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_1__.c
             is_read: `${payload.is_read}`
           };
         }
+      });
+    }).addCase(fetchMembersForNotification.fulfilled, (state, {
+      payload
+    }) => {
+      state.mentionFormatData = payload.map(item => {
+        return {
+          key: item.first_name + " " + item.last_name,
+          value: item.username,
+          id: parseInt(item.id),
+          avatar: item.avatar_url ? _ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.site_url + item.avatar_url : _ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.plugin_root_url + "/assets/images/avatar_placeholder.png"
+        };
       });
     });
   }

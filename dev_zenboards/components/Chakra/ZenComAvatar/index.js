@@ -38,8 +38,8 @@ const ZenComAvatar = ({
     hasPermission,
     isPinned = false
 }) => {
-    const { all: members } = useSelector(state => state.members);
-    const isUserActive = members.find(item => Number(item.id) === Number(userID))?.is_online;
+    // const { all: members } = useSelector(state => state.members);
+    // const isUserActive = members.find(item => Number(item.id) === Number(userID))?.is_online;
 
     const avatarComponent = (
         <Box position={'relative'}>
@@ -47,7 +47,7 @@ const ZenComAvatar = ({
                 <Avatar.Fallback name={userName} />
                 <Avatar.Image src={src} />
             </Avatar.Root>
-            {isUserActive && (<Box position={'absolute'} bottom={'2px'} right={'0'} background={'green'} width={'10px'} height={'10px'} borderRadius={'50%'}></Box>)}
+            {/* {isUserActive && (<Box position={'absolute'} bottom={'2px'} right={'0'} background={'green'} width={'10px'} height={'10px'} borderRadius={'50%'}></Box>)} */}
         </Box>
     );
 

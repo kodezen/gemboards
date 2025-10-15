@@ -17,7 +17,7 @@ const Mention = ({ id, username }) => {
     const tooltipRef = useRef(null);
     const hideTimeoutRef = useRef(null);
 
-    const { mentionFormatData } = useSelector((state) => state.members);
+    const { mentionFormatData } = useSelector((state) => state.userNotifications);
 
     useEffect(() => {
         if (mentionFormatData && Array.isArray(mentionFormatData)) {

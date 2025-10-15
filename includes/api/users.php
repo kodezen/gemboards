@@ -141,6 +141,7 @@ class Users extends WP_REST_Controller {
 		foreach ( $user_query->get_results() as $user ) {
 			$users[ $user->ID ] = [
 				'id'          => $user->ID,
+				'username'    => $user->user_login,
 				'first_name'  => get_user_meta( $user->ID, 'first_name', true ),
 				'last_name'   => get_user_meta( $user->ID, 'last_name', true ),
 				'name'        => $user->display_name,

@@ -1,10 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import parse from 'html-react-parser';
 import Mention from './Mention';
-import { Button, Text, Box } from '@chakra-ui/react';
-import { sliceString } from '@ZUtils/helper';
+import { Button, Text } from '@chakra-ui/react';
 import { __ } from '@wordpress/i18n';
-
 import './styles.scss';
 
 function MentionParser({
@@ -15,66 +13,57 @@ function MentionParser({
   stringLength = 160
 }) {
   const [showFullText, setShowFullText] = useState(false);
-  const [displayText, setDisplayText] = useState("");
-  const [images, setImages] = useState([]);
+  const [displayHtml, setDisplayHtml] = useState("");
 
   useEffect(() => {
-    if (htmlString) {
-      const imgMatches = [...htmlString.matchAll(/<img[^>]*>/g)];
-      const imgTags = imgMatches.map(match => match[0]);
+    if (!htmlString) return;
 
-      const textWithoutImages = htmlString.replace(/<img[^>]*>/g, "");
+    // ✅ remove <img> but keep Mention tags intact
+    const cleanHtml = htmlString.replace(/<img[^>]*>/g, "");
+    setDisplayHtml(cleanHtml);
+    setShowFullText(false);
+  }, [htmlString]);
 
-      setImages(imgTags);
-      setDisplayText(sliceString(textWithoutImages, stringLength, "..."));
-      setShowFullText(false);
-    } else {
-      setDisplayText("");
-      setImages([]);
-    }
-  }, [htmlString, stringLength]);
-
-  const safeDisplayText = displayText || "";
-  const safeHtmlString = htmlString || "";
-
+  // 🧠 Normalize <Mention /> tags so html-react-parser can read them
   const processMentions = (text) =>
     text
-      .replace(/<Mention\s+([^>]*?)\s*\/>/g, '<mention $1></mention>')
-      .replace(/<Mention\s+([^>]*?)>/g, '<mention $1>')
-      .replace(/<\/Mention>/g, '</mention>');
+      .replace(/<Mention\s+([^>]*?)\s*\/>/gi, '<mention $1></mention>')
+      .replace(/<\/Mention>/gi, '</mention>');
 
+  // 🧩 Parse <mention> elements
   const options = {
     replace: (domNode) => {
       if (domNode.type === 'tag' && domNode.name === 'mention') {
-        const { id, username } = domNode.attribs || {};
-        return <Mention id={id} username={username} />;
+        const attribs = domNode.attribs || {};
+        const mentionProps = {
+          id: attribs.id || "",
+          username: attribs.username || "",
+          display_name: attribs.display_name || "",
+          user_email: attribs.user_email || "",
+          avatar_url: attribs.avatar_url || "",
+        };
+        return <Mention {...mentionProps} />;
       }
     },
   };
 
   const handleToggleClick = () => {
-    if (showFullText) {
-      // Collapse
-      setShowFullText(false);
-      setDisplayText(sliceString(safeHtmlString.replace(/<img[^>]*>/g, ""), stringLength, "..."));
-    } else {
-      // Expand (show all text)
-      setShowFullText(true);
-      setDisplayText(safeHtmlString.replace(/<img[^>]*>/g, ""));
-    }
+    setShowFullText((prev) => !prev);
   };
 
-  const shouldShowToggle =
-    safeHtmlString.replace(/<img[^>]*>/g, "").length > stringLength && isShowMoreOption;
+  // 🧮 Decide what to display
+  const plainText = displayHtml.replace(/<[^>]+>/g, ""); // remove all tags for text length calc
+  const shouldShowToggle = plainText.length > stringLength && isShowMoreOption;
 
-  if (!safeDisplayText && images.length === 0) {
-    return null;
-  }
+  const visibleHtml =
+    !shouldShowToggle || showFullText
+      ? displayHtml
+      : trimHtmlByTextLength(displayHtml, stringLength);
 
   return (
     <div className="zencom-mention-parser">
       <Text fontSize={fontSize} fontWeight={fontWeight}>
-        {parse(processMentions(safeDisplayText), options)}
+        {parse(processMentions(visibleHtml), options)}
 
         {shouldShowToggle && (
           <Button
@@ -95,16 +84,20 @@ function MentionParser({
           </Button>
         )}
       </Text>
-
-      {images.length > 0 && (
-        <>
-          {images.map((img, idx) => (
-            <span key={idx}  className="zencom-mention-parser__image">{parse(img)}</span>
-          ))}
-        </>
-      )}
     </div>
   );
+}
+
+// 🪄 Helper to trim only text, preserving HTML structure
+function trimHtmlByTextLength(html, limit) {
+  let textLen = 0;
+  return html.replace(/>([^<]*)</g, (match, text) => {
+    if (textLen >= limit) return '><';
+    const remaining = limit - textLen;
+    const slicedText = text.slice(0, remaining);
+    textLen += text.length;
+    return `>${slicedText}${textLen > limit ? "..." : ""}<`;
+  });
 }
 
 export default MentionParser;

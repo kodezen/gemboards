@@ -11,7 +11,7 @@ import { checkDouble } from '../../../assets/staticIcons';
 import ZenComTooltip from '@ZComponents/ZenComTooltip';
 import { useDispatch, useSelector } from 'react-redux';
 import { showNotification } from '@ZRedux/slices/notificationSlice/notificationSlice';
-import { fetchAllNotifications, markNotificationAsRead } from '@ZRedux/slices/userNotificationSlice/userNotificationSlice';
+import { fetchAllNotifications, fetchMembersForNotification, markNotificationAsRead } from '@ZRedux/slices/userNotificationSlice/userNotificationSlice';
 import { useContext } from 'react';
 import ZBLabel from '@ZComponents/Chakra/Label/ZBLabel';
 import { useFetchData } from '@ZHooks/useFetchData';
@@ -28,9 +28,14 @@ const UserNotification = () => {
     const buttonRef = useRef(null);
     // const { isConnected } = useContext(SocketContext);
     console.log({notifications})
+
+    useEffect(() => {
+        dispatch(fetchMembersForNotification());
+    }, [])
     
 
     const fetchNotifications = async () => {
+        
         return await dispatch(fetchAllNotifications());
     }
 
@@ -173,7 +178,7 @@ const UserNotification = () => {
                                         <Link to={generatePath(item?.meta, item?.event_type)} onClick={() => isOpen(!open)} style={{textDecoration: 'none'}} >
                                             <Flex direction="column" gap="4px">
                                                 {( first_name || last_name ) && (<ZBLabel type='simple' label={avatarName} />)}
-                                                <MentionParser htmlString={item?.message} />
+                                                <MentionParser htmlString={item?.message} isShowMoreOption={false} />
                                                 <ZBLabel type='simple' color='#5767FF' label={moment().diff(item?.created_at, "hour") > 24 ? formattedDate : moment(item?.created_at, "YYYY-MM-DD HH:mm:ss").fromNow()} />
                                             </Flex>
                                         </Link>
