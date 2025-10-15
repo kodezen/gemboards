@@ -23,6 +23,8 @@ const ZBDrawer = ({
     triggerOpener,
     size = "md",
     close,
+    closeOnInteractOutside = false,
+    suffix = "",
 }) => {
     const [drawerSize, setDrawerSize] = useState(size);
 
@@ -35,7 +37,16 @@ const ZBDrawer = ({
     };
 
     return (
-        <Drawer.Root key={key} size={drawerSize} placement={placement} open={open} onOpenChange={onOpenChange}>
+        <Drawer.Root 
+            key={key} 
+            size={drawerSize} 
+            placement={placement} 
+            open={open} 
+            onOpenChange={onOpenChange}
+            closeOnInteractOutside={closeOnInteractOutside}
+            modal={false}
+            suffix={suffix}
+        >
             {triggerOpen && (
                 <Drawer.Trigger asChild>
                     <Button variant="outline" size="sm">
@@ -43,6 +54,7 @@ const ZBDrawer = ({
                     </Button>
                 </Drawer.Trigger>
             )}
+
             <Portal>
                 {backdrop && <Drawer.Backdrop />}
                 

@@ -4,15 +4,21 @@ import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import { ChakraProvider } from '@chakra-ui/react';
 import { theme } from '@ZUtils/theme';
 import store from '@ZRedux/store';
-
 import Frontend from '@ZContainers/frontend';
-import BoardPage from '@ZContainers/frontend/pages/BoardPage';
-import TaskPage from '@ZContainers/frontend/pages/TaskPage';
-import Profile from '@ZContainers/frontend/pages/Profile';
-import Dashboard from '@ZContainers/frontend/pages/Dashboard';
+import TaskPage from '@ZContainers/frontend/Pages/TaskPage';
+import Profile from '@ZContainers/frontend/Pages/Profile';
+import Dashboard from '@ZContainers/frontend/Pages/Dashboard';
 import Settings from '@ZContainers/frontend/Pages/Settings';
+import { PrivateRoutes } from '@ZUtils/helper';
+import { AuthProvider } from './Context/AuthContext';
+import Login from '@ZContainers/frontend/Pages/Auth/Login';
+import ResetPassword from '@ZContainers/frontend/Pages/Auth/ResetPassword';
+
 import './app.scss';
 
+import './app.scss';
+import ErrorPage from '@ZComponents/ErrorPage';
+import Notification from '@ZComponents/Notification';
 
 const basePathName = () => {
   const pathSegments = window.location.pathname.split('/');
@@ -28,32 +34,37 @@ const routes = createBrowserRouter(
     {
       path: '/',
       element: <Frontend />,
+      errorElement: <ErrorPage />,
       children: [
         {
           path: '/',
-          element: <Dashboard />,
-        },
-        {
-          path: 'boards',
-          element: <BoardPage />,
+          element: <PrivateRoutes><Dashboard /></PrivateRoutes>,
         },
         {
           path: 'boards/:boardId',
-          element: <TaskPage />,
+          element: <PrivateRoutes><TaskPage /></PrivateRoutes>,
         },
         {
           path: 'profile',
-          element: <Profile />,
+          element: <PrivateRoutes><Profile /></PrivateRoutes>,
+        },
+        {
+          path: 'reset-password',
+          element: <PrivateRoutes><ResetPassword /></PrivateRoutes>,
         },
       ],
+    },
+    {
+      path: '/login',
+      element: <Login />,
     },
     {
         path: '/settings',
         element: <Settings />,
     },
     {
-      path: '*',
-      errorElement: <Frontend />,
+        path: '*',
+        element: <ErrorPage />,
     }
   ],
   {
@@ -68,6 +79,7 @@ document.addEventListener('DOMContentLoaded', () => {
     root.render(
       <Provider store={store}>
         <ChakraProvider value={theme}>
+          <Notification />
           <RouterProvider router={routes} />
         </ChakraProvider>
       </Provider>

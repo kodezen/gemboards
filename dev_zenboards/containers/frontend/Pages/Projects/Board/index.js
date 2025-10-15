@@ -34,7 +34,7 @@ const CreateBoard = ({ onRequestClose, isOpen, project_id, folder_id, id = null 
 
   const getInitialValues = (id = null, data = null) => {
     if (id && data) {
-      data = data.find((item) => parseInt(item?.id) === parseInt(id));
+      data = data.find((item) => parseInt(item?.board_id) === parseInt(id));
       return data;
     }
     return {
@@ -60,7 +60,7 @@ const CreateBoard = ({ onRequestClose, isOpen, project_id, folder_id, id = null 
       isOpen={isOpen}
       onRequestClose={onRequestClose}
       submitButtonLabel={__('Create', 'zenboards')}
-      suffix="board"
+      suffix="create-board"
       size="small"
       formik={{
         enableReinitialize: true,

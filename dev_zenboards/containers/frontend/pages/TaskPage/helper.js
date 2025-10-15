@@ -78,13 +78,13 @@ export const handleAddTaskComment = (dispatch, values, setSubmitting, resetForm)
   }
 
 export const handleMoveCards = async (
-  dispatch,
-  setColumns,
-  values,
-  resetForm,
-  setSubmitting,
-  moveableCard,
-  destinationColumn,
+  dispatch, 
+  setColumns, 
+  values, 
+  resetForm, 
+  setSubmitting, 
+  moveableCard, 
+  destinationColumn, 
   currentColumn,
   urlBoardId,
   columns
@@ -96,7 +96,7 @@ export const handleMoveCards = async (
       card_id: moveableCard.id,
       board_id: parseInt(urlBoardId),
     }));
-
+    
     // 2. Update local state: remove from old column, add to destination
     const newColumns = columns.map(column => {
       if (column.id === currentColumn.id) {
@@ -200,20 +200,21 @@ export const handleUpdateTaskPriority = async (dispatch, values, resetForm, setS
 
 export const updateTaskCard = (dispatch, values, setSubmitting) => {
   let taskFromValues;
-    // Find the task to update by ID
-    for (const column of values.columns) {
-      const foundCard = column.cards.find(card => card.task_id === values.task_id);
-      if (foundCard) {
-        taskFromValues = foundCard;
-        break;
-      }
+  // Find the task to update by ID
+  for (const column of values.columns) {
+    const foundCard = column.cards.find(card => card.task_id === values.task_id);
+    if (foundCard) {
+      taskFromValues = foundCard;
+      break;
     }
+  }
+  
     // Build update payload
     const updatedTask = {
       card_data: {
         board_id: taskFromValues.board_id,
         column_id: taskFromValues.column_id,
-        due_date: taskFromValues?.due_date ?? "",
+        due_date: taskFromValues?.due_date ? taskFromValues?.due_date : "",
         sort_order: taskFromValues?.sort_order ?? 0,
         sprint_id: taskFromValues?.sprint_id ?? 0,
         archived: taskFromValues?.archived ?? false,
@@ -223,6 +224,7 @@ export const updateTaskCard = (dispatch, values, setSubmitting) => {
       content: taskFromValues.description,
       excerpt: "",
     }
+
     // Update card via backend
     dispatch(updateCard({ ...updatedTask, id: values.task_id })).finally(() => {
       setSubmitting(false);

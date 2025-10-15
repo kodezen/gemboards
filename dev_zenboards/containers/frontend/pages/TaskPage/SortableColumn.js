@@ -13,7 +13,7 @@ import ZBMenu from '@ZComponents/Chakra/ZBMenu';
 import { useDispatch } from 'react-redux';
 import { deleteColumn } from '@ZRedux/slices/BoardSlice/columns/columns';
 import { generateSlug } from '@ZUtils/helper';
-import { adjustColor, generatePastelColor } from './helper';
+import { adjustColor, generatePastelColor } from './helper.js';
 import ZBEditableText from '@ZComponents/Chakra/ZBEditableText';
 //icons
 import { RiCloseLargeLine } from "react-icons/ri";
@@ -39,7 +39,9 @@ const SortableColumn = ({
   const dispatch = useDispatch();
   const colorRef = useRef(generatePastelColor(String(column?.id)));
   const baseBg = colorRef.current;
-  const editableBg = useMemo(() => adjustColor(baseBg, -12), [baseBg]);
+  const editableBg = useMemo(() => adjustColor(baseBg, -6), [baseBg]);
+  const editableBgHovered = useMemo(() => adjustColor(baseBg, -12), [baseBg]);
+  const editableColor = useMemo(() => adjustColor(baseBg, -50), [baseBg]);
   const getColumnToggleKey = (id) => `zenboard-column-toggle-${id}`;
   const tabView = localStorage.getItem("zenboard-board-type-view");
   const isListTab = tabView === "List";
@@ -176,7 +178,7 @@ const SortableColumn = ({
           alignItems="center"
           cursor="grab"
           padding={isListTab ? "4px" : "0px"}
-          gap={isListTab ? "6px" : "0px"}
+          // gap={isListTab ? "6px" : "0px"}
           borderRadius="4px"
           bg={isListTab ? baseBg : ""}
         >
@@ -187,9 +189,10 @@ const SortableColumn = ({
             placeholder="Click to edit"
             fontSize="14px"
             fontWeight="600"
-            color="var(--zenboards-text-color)"
             width="auto"
             bg={editableBg}
+            color={editableColor}
+            hoveredBg={editableBgHovered}
             isSubmitting={isSubmitting}
           />
 
@@ -226,7 +229,6 @@ const SortableColumn = ({
             )}
           </Box>
         </Box>
-
 
         {showCards && (
           <>

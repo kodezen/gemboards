@@ -135,7 +135,7 @@ class Setting extends AbstractAjaxHandler {
 			$avatar_url = wp_get_attachment_image_url( $avatar );
 		}
 
-		wp_send_json( [
+		wp_send_json_success( [
 			'first_name' => $user->first_name,
 			'last_name'  => $user->last_name,
 			'email'      => $user->user_email,

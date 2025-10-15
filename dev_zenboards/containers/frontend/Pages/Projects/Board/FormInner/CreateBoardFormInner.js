@@ -1,5 +1,5 @@
 import React from 'react';
-import { Box, Text, Flex, Input, Textarea, VStack } from '@chakra-ui/react';
+import { Box, Text, Flex, Input, Textarea, Tag, HStack } from '@chakra-ui/react';
 import { Field, useFormikContext } from 'formik';
 import { __ } from '@wordpress/i18n';
 import CustomSwitch from '@ZComponents/CustomSwitch';
@@ -8,6 +8,7 @@ import BoardSelect from './BoardSelect';
 import { TbAlignBoxTopCenter } from 'react-icons/tb';
 import IconColor from '@ZComponents/IconColor';
 import { generateSlug } from '@ZUtils/helper';
+import MarketingTag from '@ZComponents/MarketingTag';
 
 const CreateBoardFormInner = () => {
 	const { setFieldValue } = useFormikContext();
@@ -29,23 +30,18 @@ const CreateBoardFormInner = () => {
 	};
 
 	return (
-		<VStack
-			display="flex"
-			flexDirection="column"
-			gap="24px"
-			alignSelf="stretch"
-			fontFamily="Inter"
-		>
-			<Box spaceY="6px" width="100%">
-				<Text fontSize="14px" fontWeight=" 500" as={'label'}>
+		<Flex flexDirection="column" gap="24px">
+			<Flex direction="column" gap="6px" width="100%">
+				<Text fontSize="14px" fontWeight="500" as={'label'}>
 					{__('Icon & name', 'zenboards')}
 				</Text>
 
-				<Flex gap="12px" >
-					<Flex
+				<Flex gap="12px">
+					<Box
+						border={'1px solid var(--zenboards-border-color)'}
 						borderRadius=" 4px"
-						padding="2px 8px"
-						border={'1px solid var(--zenboards-border-color)'}>
+						padding="8px"
+					>
 						<IconColor
 							colors={colors}
 							textTitle="Colors"
@@ -54,7 +50,8 @@ const CreateBoardFormInner = () => {
 						>
 							<TbAlignBoxTopCenter size={20} />
 						</IconColor>
-					</Flex>
+					</Box>
+
 					<Field
 						name="board_title"
 						as={Input}
@@ -68,24 +65,17 @@ const CreateBoardFormInner = () => {
 						onBlur={(e) => setFieldValue('board_slug', generateSlug(e.target.value))}
 					/>
 				</Flex>
-			</Box>
-			<Box spaceY="6px" width="100%">
-				<Flex alignItems="center" gap="6px">
+			</Flex>
+
+			<Flex direction="column" gap="6px" width="100%">
+				<HStack gap="6px">
 					<Text fontSize="14px" fontWeight=" 600">
 						{__('Description', 'zenboards')}
 					</Text>
-					<Box
-						color="var(--zenboards-text-color)"
-						fontSize="10px"
-						padding="4px 6px"
-						gap="4px"
-						fontWeight={'500'}
-						background="#F4F4F5"
-						borderRadius=" 4px"
-					>
-						{__('optional', 'zenboards')}
-					</Box>
-				</Flex>
+					<Tag.Root>
+						<Tag.Label>{__('optional', 'zenboards')}</Tag.Label>
+					</Tag.Root>
+				</HStack>
 
 				<Field
 					as={Textarea}
@@ -95,30 +85,30 @@ const CreateBoardFormInner = () => {
 					border=" 1px solid #E4E4E7"
 					name="description"
 				/>
-			</Box>
-			<Box spaceY="6px" width="100%">
+			</Flex>
+
+			<Flex direction="column" gap="6px" width="100%">
 				<Text fontSize="14px" fontWeight="500" as="label">
 					{__('Board Type', 'zenboards')}
 				</Text>
 
-				<Flex gap="12px">
-					<Field name="board_type">
-						{({ field, form }) => (
-							<BoardSelect
-								field={field}
-								form={form}
-								options={[
-									{ label: 'Kanban', value: 'kanban' },
-									{ label: 'Scrum', value: 'scrum' },
-								]}
-								placeholder="Select Board Type"
-							/>
-						)}
-					</Field>
-				</Flex>
-			</Box>
+				<Field name="board_type">
+					{({ field, form }) => (
+						<BoardSelect
+							field={field}
+							form={form}
+							options={[
+								{ label: 'Kanban', value: 'kanban' },
+								{ label: <Text>{__('Scrum', 'zenboards')} <MarketingTag tag={__('Comming', 'zenboards')} /> </Text>, value: 'scrum', isDisabled: true },
+							]}
+							placeholder="Select Board Type"
+							suffix='width-full'
+						/>
+					)}
+				</Field>
+			</Flex>
 
-			<Flex
+			{/* <Flex
 				justifyContent="space-between"
 				alignItems="center"
 				width="100%"
@@ -137,37 +127,39 @@ const CreateBoardFormInner = () => {
 					name="is_private"
 					onChange={(e) => setFieldValue('is_private', e.target.checked)}
 				/>
-				{/* <ZenTopBar
-					title={__('Make Private', 'zenboards')}
-					titleSize="md"
-					subtitle={__(
-						'Only you and invited members have access',
-						'zenboards'
-					)}
-					subtitleSize="sm"
-					subtitleWeight="normal"
-					padding="0"
-					borderBottomWidth="0"
-					rightContent={
-						<Field name="isPrivate">
-							{({ field }) => (
-								<CustomSwitch
-									{...field}
-									value={field.value}
-									onChange={(e) =>
-										setFieldValue(
-											'isPrivate',
-											e.target.checked
-										)
-									}
-									name="isPrivate"
-								/>
-							)}
-						</Field>
-					}
-				/> */}
-			</Flex>
-		</VStack>
+				
+			</Flex> */}
+
+			{/* <ZenTopBar
+				title={__('Make Private', 'zenboards')}
+				titleSize="md"
+				subtitle={__(
+					'Only you and invited members have access',
+					'zenboards'
+				)}
+				subtitleSize="sm"
+				subtitleWeight="normal"
+				padding="0"
+				borderBottomWidth="0"
+				rightContent={
+					<Field name="isPrivate">
+						{({ field }) => (
+							<CustomSwitch
+								{...field}
+								value={field.value}
+								onChange={(e) =>
+									setFieldValue(
+										'isPrivate',
+										e.target.checked
+									)
+								}
+								name="isPrivate"
+							/>
+						)}
+					</Field>
+				}
+			/> */}
+		</Flex>
 	);
 };
 

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Flex } from '@chakra-ui/react';
-import ZBLabel from '@ZComponents/Chakra/Labels/ZBLabel';
+import ZBLabel from '@ZComponents/Chakra/Labels';
 
 const ZenTopBar = ({
     title = "",
@@ -59,7 +59,7 @@ const ZenTopBar = ({
     };
 
     const titleWrap = (
-        <Flex direction="column">
+        <Flex direction="column" gap="6px">
             <ZBLabel
                 label={title} 
                 fontSize={titleSize} 

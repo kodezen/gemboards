@@ -45,9 +45,3 @@ export const dateFormat = [
         value: "yyyy/mm/dd"
     },
 ]
-
-// export const items = [
-//     { label: __("Optional", 'zenboards'), value: "optional" },
-//     { label: __("Required", 'zenboards'), value: "required" },
-//     { label: __("Disabled", 'zenboards'), value: "disabled" },
-// ];

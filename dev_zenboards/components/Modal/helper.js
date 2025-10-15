@@ -1,12 +1,12 @@
 export function suffixClassNames(suffix, expandableSize) {
-	let classes = 'zb-modal';
-	if (suffix) classes += ` zb-modal--${suffix}`;
-	if (expandableSize) classes += ` zb-modal--${expandableSize}`;
+	let classes = 'zenboards-modal';
+	if (suffix) classes += ` zenboards-modal--${suffix}`;
+	if (expandableSize) classes += ` zenboards-modal--${expandableSize}`;
 	return classes;
 }
 
 export function contentClassNames(expandableSize) {
-	let classes = 'zb-modal__content';
-	if (expandableSize) classes += ` zb-modal--content-${expandableSize}`;
+	let classes = 'zenboards-modal__content';
+	if (expandableSize) classes += ` zenboards-modal--content-${expandableSize}`;
 	return classes;
 }

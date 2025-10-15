@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import {
-    Box, Button, useRecipe ,Flex
+    Box, Button, useRecipe, Flex,
+    Text
 } from '@chakra-ui/react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Formik } from 'formik';
@@ -72,34 +73,27 @@ const Dashboard = () => {
         base: "repeat(1, 1fr)", sm: "repeat(2, 1fr)", md: "repeat(2, 1fr)", lg: "repeat(2, 1fr)", xl: "repeat(3, 1fr)"
     };
 
-      const tabs = [
-              {
-                value: "Overview",
-                label: "Overview",
-                icon: <LuChartColumnBig size={18} />,
-                content: <>
-                 <Overview/>
-                </>
-              },
-              {
-                value: "Projects",
-                label: "Projects",
-                icon: <LuSquareKanban size={18}/>,
-                content: <>
-                 <Project/>
-                </>
-              },
-            ]
+    const tabs = [
+        {
+            value: "overview",
+            label: "Overview",
+            icon: <LuChartColumnBig size={18} />,
+            content: <>
+                <Overview />
+            </>
+        },
+        {
+            value: "projects",
+            label: "Projects",
+            icon: <LuSquareKanban size={18} />,
+            content: <>
+                <Project />
+            </>
+        },
+    ]
 
     return (
-        <Box 
-        // maxW="1072px" 
-        p="16px" 
-        // mx="auto"
-        // display="flex" 
-        // flexDirection="column"
-        // gap="40px"
-         >
+        <>
             {/* <Formik
                 enableReinitialize
                 initialValues={getBoardsInitialValue(id, boards.data)}
@@ -120,30 +114,30 @@ const Dashboard = () => {
             {/* <MyTasksTabContiner /> */}
             {/* <DashboardFormInner/> */}
 
-         <Box>
-         <Box fontSize='0.875rem' padding={2} fontWeight='500' color='var(--zenboards-gray-color)' borderBottom='1px solid var(--zenboards-border-color)'>{__('Dashboard' , 'zenboards')}          
-         </Box>
-            
 
-               <ZBTabs
+            <Text padding="14px 20px" fontSize='0.875rem' fontWeight='500' color='var(--zenboards-gray-color)' borderBottom='1px solid var(--zenboards-border-color)'>{__('Dashboard', 'zenboards')}</Text>
+
+            <ZBTabs
+                headerStyles={{ height: "48px" }}
                 tabs={tabs}
-                defaultValue="Overview"
+                defaultValue="overview"
                 localStorageKey="zenboard-board-type-view"
+                tabSelectedStyle={{ color: "var(--zenboards-primary-color)" }}
+                tabHoverStyle={{ color: "var(--zenboards-primary-color)" }}
                 externalItem={
-                   <>
-                     <Flex gap="8px">
-                       <Button mb="4px" variant="outline" 
+                    <>
+                        <Button
+                            variant="outline"
+                            Button mb="4px 0"
                         // onClick={() => setIsOpenTaskDrawer(true)}
                         >
-                          <IoFilter />
-                        {__('Filter', 'zenboards')}
-                      </Button>
-                    </Flex>
+                            <IoFilter />
+                            {__('Filter', 'zenboards')}
+                        </Button>
                     </>
-                    }
-                />
-        </Box>
-        </Box>
+                }
+            />
+        </>
     );
 };
 

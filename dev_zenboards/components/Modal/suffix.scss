@@ -1,0 +1,7 @@
+.zenboards-modal {
+    &--create-board, &--create-projects {
+        .zenboards-modal__content {
+            overflow-y: visible;
+        }
+    }
+}

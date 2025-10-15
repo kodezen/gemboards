@@ -11,16 +11,28 @@ import UsersRole from './Tabs/UsersRole';
 import Trash from './Tabs/Trash';
 import { useLocation } from 'react-router-dom';
 import Addons from './Tabs/Addons';
+import { useEffect } from 'react';
+import { getSettings, updateSettings } from '@ZRedux/slices/settingSlice/settingSlice';
+import { useDispatch, useSelector } from 'react-redux';
 
 const Settings = () => {
+  const settings = useSelector((state) => state?.settings.data);
   const locationQuery = useLocation();
+  const dispatch = useDispatch();
 
   // safer way: check match
   const tabMatch = locationQuery.search.match(/[?&]tab=([^&]+)/);
   const tab = tabMatch ? tabMatch[1] : 'my-settings';
 
-  const onSubmit = (values, action) => {
-    // handle form submit here
+  useEffect(() => {
+    dispatch(getSettings());
+  },[])
+
+  const onSubmit = async (values, action) => {
+    action.setSubmitting(true);
+    await dispatch(updateSettings(values));
+    action.setSubmitting(false);
+    
   };
 
   return (
@@ -33,18 +45,22 @@ const Settings = () => {
       gap="24px"
     >
       <LeftBar />
-      <Formik enableReinitialize initialValues={{}} onSubmit={onSubmit}>
-        {() => (
-          <>
-            {tab === 'my-settings' && <MySettings />}
-            {tab === 'users-role' && <UsersRole />}
-            {tab === 'permission' && <Permission />}
-            {tab === 'notification' && <Notifications />}
-            {tab === 'trash' && <Trash />}
-            {tab === 'add-ons' && <Addons />}
-          </>
-        )}
-      </Formik>
+        {tab === 'my-settings' && <MySettings />}
+        {/* {tab === 'users-role' && <UsersRole />} */}
+        <Formik 
+          enableReinitialize 
+          initialValues={settings} 
+          onSubmit={onSubmit}
+        >
+          {() => (
+            <>
+              {tab === 'permission' && <Permission />}
+              {tab === 'notification' && <Notifications />}
+            </>
+          )}
+        </Formik>
+        {/* {tab === 'trash' && <Trash />}
+        {tab === 'add-ons' && <Addons />} */}
     </Flex>
   );
 };
