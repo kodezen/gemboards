@@ -387,5 +387,115 @@ return [
 				],
 			],
 		]
-	]
+	],
+	'users'              => [
+		'$schema' => 'http://json-schema.org/draft-04/schema#',
+		'title'   => __( 'Users', 'zenboards' ),
+		'type'    => 'array',
+		'items'   => [
+			'type'       => 'object',
+			'properties' => [
+				'id'          => [
+					'type'        => 'integer',
+					'description' => __( 'User ID', 'zenboards' ),
+				],
+				'first_name'  => [
+					'type'        => 'string',
+					'description' => __( 'User\'s First Name', 'zenboards' ),
+				],
+				'last_name'   => [
+					'type'        => 'string',
+					'description' => __( 'User\'s Last Name', 'zenboards' ),
+				],
+				'name'        => [
+					'type'        => 'string',
+					'description' => __( 'User\'s Display Name', 'zenboards' ),
+				],
+				'email'       => [
+					'type'        => 'string',
+					'description' => __( 'User\'s Email', 'zenboards' ),
+				],
+				'url'         => [
+					'type'        => 'string',
+					'description' => __( 'User\'s URL', 'zenboards' ),
+				],
+				'description' => [
+					'type'        => 'string',
+					'description' => __( 'User\'s Description', 'zenboards' ),
+				],
+				'avatar_url'  => [
+					'type'        => 'string',
+					'description' => __( 'User\'s avatar URL', 'zenboards' ),
+				],
+				'registered'  => [
+					'type'        => 'string',
+					'description' => __( 'User\'s registered date', 'zenboards' ),
+				],
+				'permissions' => [
+					'type'  => 'array',
+					'items' => [
+						'type'       => 'object',
+						'properties' => [
+							'permission_id' => [
+								'type'        => 'integer',
+								'description' => __( 'Permission ID', 'zenboards' ),
+							],
+							'project_id'    => [
+								'type'        => 'integer',
+								'description' => __( 'Project ID', 'zenboards' ),
+							],
+							'user_id'       => [
+								'type'        => 'integer',
+								'description' => __( 'User ID', 'zenboards' ),
+							],
+							'role'     => [
+								'type'        => 'string',
+								'description' => __( 'Project\'s role', 'zenboards' ),
+							],
+							'type'     => [
+								'type'        => 'string',
+								'description' => __( 'Permission\'s type', 'zenboards' ),
+							],
+							'owner_id'      => [
+								'type'        => 'integer',
+								'description' => __( 'Project\'s Owner Id', 'zenboards' ),
+							],
+							'title'         => [
+								'type'        => 'string',
+								'description' => __( 'Project\'s title', 'zenboards' ),
+							],
+							'slug'          => [
+								'type'        => 'string',
+								'description' => __( 'Project\'s slug', 'zenboards' ),
+							],
+							'project_status'          => [
+								'type'        => 'string',
+								'description' => __( 'Project\'s status', 'zenboards' ),
+							],
+							'description'          => [
+								'type'        => 'string',
+								'description' => __( 'Project\'s description', 'zenboards' ),
+							],
+							'icon'          => [
+								'type'        => 'string',
+								'description' => __( 'Project\'s icon', 'zenboards' ),
+							],
+							'color'          => [
+								'type'        => 'string',
+								'description' => __( 'Project\'s color', 'zenboards' ),
+							],
+							'created_at'          => [
+								'type'        => 'string',
+								'description' => __( 'Project\'s created date', 'zenboards' ),
+							],
+							'updated_at'          => [
+								'type'        => 'string',
+								'description' => __( 'Project\'s updated date', 'zenboards' ),
+							],
+						]
+					]
+				]
+			],
+		],
+	],
 ];
