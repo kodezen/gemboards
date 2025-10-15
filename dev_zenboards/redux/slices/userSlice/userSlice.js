@@ -3,7 +3,7 @@ import { API, makeRequest, namespace, rest_url } from "@ZUtils/helper";
 import { __ } from "@wordpress/i18n";
 import { showNotification } from "@ZRedux/slices/notificationSlice/notificationSlice";
 
-export const getUser = createAsyncThunk('contentManager/getUser', (emailData, thunkAPI) => {
+export const getUser = createAsyncThunk('zenBoard/getUser', (emailData, thunkAPI) => {
   try {
     return makeRequest('get_user', emailData)
       .then((res) => {
@@ -24,7 +24,7 @@ export const getUser = createAsyncThunk('contentManager/getUser', (emailData, th
 
 
 const userSlice = createSlice({
-    name: 'settings',
+    name: 'users',
     initialState: {
         data: [],
     },
@@ -36,6 +36,14 @@ const userSlice = createSlice({
             // manage all users
             .addCase(getUser.fulfilled, (state, action) => {
                 state.data = [action.payload];
+                state.mentionFormatData = state.all.map(item => {
+                  return {
+                    key: item.first_name + " " + item.last_name,
+                    value: item.username,
+                    id: parseInt(item.id),
+                    avatar: item.avatar_url ? site_url + item.avatar_url : plugin_root_url + "/assets/images/avatar_placeholder.png"
+                  }
+                })
             })
     }
 });
