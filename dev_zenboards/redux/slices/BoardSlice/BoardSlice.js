@@ -1,4 +1,4 @@
-import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
+import { createAsyncThunk, createSlice, current } from "@reduxjs/toolkit";
 import { API, getColumnData, getInitialCardData, makeRequest, namespace, rest_url } from "@ZUtils/helper";
 import { showNotification } from "../notificationSlice/notificationSlice";
 import { __ } from "@wordpress/i18n";
@@ -113,8 +113,9 @@ export const createBoard = createAsyncThunk('zenBoards/createBoard', (boardData,
 })
 
 export const updateBoard = createAsyncThunk('zenBoards/updateBoard', (boardData, thunkAPI) => {
+    console.log({boardData});
     try {
-        return makeRequest('create_board', boardData)
+        return makeRequest('update_board', boardData)
             .then((res) => {
                 if (res?.success) {
                     thunkAPI.dispatch(
@@ -182,13 +183,23 @@ const boardSlice = createSlice({
                     return item;
                 });
             })
+            // .addCase(updateBoard.fulfilled, (state, action) => {
+            //     state.data = state.data.map((item) => {
+            //         if (Number(item.id) === Number(action.payload.id)) {
+            //             return { ...item, ...action.payload };
+            //         }
+            //         return item;
+            //     });
+            // })
             .addCase(updateBoard.fulfilled, (state, action) => {
-                state.data = state.data.map((item) => {
-                    if (Number(item.id) === Number(action.payload.id)) {
-                        return { ...item, ...action.payload };
-                    }
-                    return item;
-                });
+                const currentData = current(state.data);
+                const updated = currentData.map((item) => 
+                    Number(item?.id) === Number(action.payload.id) || Number(item?.board_id) === Number(action.payload.id)
+                        ? { ...item, ...action.payload, id: item.id }
+                        : item
+                );
+
+                state.data = updated;
             })
             .addCase(deleteBoard.fulfilled, (state, action) => {
                 state.data = state.data.filter((item) => item.board_id !== action.payload);
