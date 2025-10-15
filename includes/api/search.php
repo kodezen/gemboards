@@ -69,7 +69,7 @@ class Search extends WP_REST_Controller
                     UNION
                     (SELECT p.ID as id, cr.board_id, p.post_title AS name, 'task' AS type,
                         (
-                            SELECT JSON_OBJECT(c1.id, 'id', c1.board_id, 'board_id', c1.title, 'title')
+                            SELECT JSON_OBJECT('id', c1.id, 'board_id', c1.board_id, 'title', c1.title )
                                 FROM {$column_table} c1
                                 JOIN {$card_table} cr1 
                                     ON cr1.task_id = p.ID AND cr1.column_id = c1.id
