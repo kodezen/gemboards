@@ -350,29 +350,25 @@ class Dashboard {
 		}
 
 		wp_send_json( $card_data );
-	}	
+	}
+
+	public function get_assigned_tasks() {
+
+		global $wpdb;
+
+		$current_user_id = get_current_user_id();
+
+		if ( ! $current_user_id ) {
+			wp_send_json( [] );
+		}
 
 
+		$cards_table     = $wpdb->prefix . 'zenboards_cards';
+		$assignees_table = $wpdb->prefix . 'zenboards_card_assignees';
 
-public function get_assigned_tasks() {
-    
-    global $wpdb;
-    
-    $current_user_id = get_current_user_id();
-
-    if ( ! $current_user_id ) {
-        wp_send_json( [] );
-        return;
-    }
-
-
-    $cards_table     = $wpdb->prefix . 'zenboards_cards';
-    $assignees_table = $wpdb->prefix . 'zenboards_card_assignees'; 
-    $column_table    = $wpdb->prefix . 'zenboards_columns'; 
-
-    $results = $wpdb->get_results(
-        $wpdb->prepare(
-            "SELECT
+		$results = $wpdb->get_results(
+			$wpdb->prepare(
+				"SELECT
                 p.ID as task_id,
                 p.post_title,
                 c.due_date,
@@ -391,190 +387,190 @@ public function get_assigned_tasks() {
             
             ORDER BY 
                 task_created_date DESC, 
-                p.ID DESC", 
-            $current_user_id 
-        )
-    );
+                p.ID DESC",
+				$current_user_id
+			)
+		);
 
-    $assigned_data = [];
-    $columns   = [];
-    foreach ( $results as $result ) {
-        $task_id = (int) $result->task_id;
+		$assigned_data = [];
+		$columns       = [];
+		foreach ( $results as $result ) {
+			$task_id = (int) $result->task_id;
 
-        if ( ! get_post( $task_id ) ) {
-            continue;
-        }
+			if ( ! get_post( $task_id ) ) {
+				continue;
+			}
 
-        $task_title       = get_the_title( $task_id );
-        $task_description = apply_filters( 'the_content', get_post_field( 'post_content', $task_id ) );
-        $priority         = get_the_terms( $task_id, ZENBOARDS_PLUGIN_SLUG . '_priority' ) ?: [];
-        $labels           = get_the_terms( $task_id, ZENBOARDS_PLUGIN_SLUG . '_label' ) ?: [];
-        $start_date       = get_post_meta( $task_id, 'start_date', true );
-        $end_date         = get_post_meta( $task_id, 'end_date', true );
-        $time             = get_post_meta( $task_id, 'time', true );
+			$task_title       = get_the_title( $task_id );
+			$task_description = apply_filters( 'the_content', get_post_field( 'post_content', $task_id ) );
+			$priority         = get_the_terms( $task_id, ZENBOARDS_PLUGIN_SLUG . '_priority' ) ?: [];
+			$labels           = get_the_terms( $task_id, ZENBOARDS_PLUGIN_SLUG . '_label' ) ?: [];
+			$start_date       = get_post_meta( $task_id, 'start_date', true );
+			$end_date         = get_post_meta( $task_id, 'end_date', true );
+			$time             = get_post_meta( $task_id, 'time', true );
 
-        $normalize_terms = function ( $terms ) {
-            return array_map( function ( $term ) {
-                return [
-                    'id'   => (int) $term->term_id,
-                    'name' => $term->name,
-                    'slug' => $term->slug,
-                ];
-            }, $terms );
-        };
+			$normalize_terms = function ( $terms ) {
+				return array_map( function ( $term ) {
+					return [
+						'id'   => (int) $term->term_id,
+						'name' => $term->name,
+						'slug' => $term->slug,
+					];
+				}, $terms );
+			};
 
-        $priority_data = $normalize_terms( $priority );
-        $priority_data = reset( $priority_data );
-        $priority_data = $priority_data ?: null;
+			$priority_data = $normalize_terms( $priority );
+			$priority_data = reset( $priority_data );
+			$priority_data = $priority_data ?: null;
 
-        $labels_data = array_map( function ( $term ) {
-            return [
-                'id'         => (int) $term->term_id,
-                'name'       => $term->name,
-                'bg_color'   => get_term_meta( $term->term_id, 'bg_color', true ) ?: '#cccccc',
-                'text_color' => get_term_meta( $term->term_id, 'text_color', true ) ?: '#000000',
-            ];
-        }, $labels );
-        
-        $comments_raw = ( new DB( Helper::BOARD_COMMENTS_TABLE_NAME ) )
-            ->where( 'task_id', $task_id )
-            ->orderBy( 'created_at', 'DESC' )
-            ->get();
-            
-        $comments = $comments_raw ? $comments_raw->map( function ( $row ) {
-            return [
-                'id'      => (int) $row->id,
-                'user_id' => (int) $row->user_id,
-                'content' => $row->comment,
-                'date'    => $row->created_at,
-                'avatar'  => get_avatar_url( $row->user_id ),
-                'name'    => get_the_author_meta( 'display_name', $row->user_id ),
-            ];
-        } )->all() : [];
+			$labels_data = array_map( function ( $term ) {
+				return [
+					'id'         => (int) $term->term_id,
+					'name'       => $term->name,
+					'bg_color'   => get_term_meta( $term->term_id, 'bg_color', true ) ?: '#cccccc',
+					'text_color' => get_term_meta( $term->term_id, 'text_color', true ) ?: '#000000',
+				];
+			}, $labels );
 
-        $attachments_raw = ( new DB( Helper::BOARD_ATTACHMENTS_TABLE_NAME ) )
-            ->where( 'task_id', $task_id )
-            ->orderBy( 'created_at', 'DESC' )
-            ->get();
-            
-        $attachments = $attachments_raw ? $attachments_raw->map( function ( $file ) {
-            return [
-                'id'        => (int) $file->id,
-                'file_url'  => $file->file_url,
-                'file_name' => $file->file_name,
-                'file_type' => $file->file_type,
-                'file_size' => (int) $file->file_size,
-                'date'      => $file->created_at,
-            ];
-        } )->all() : [];
+			$comments_raw = ( new DB( Helper::BOARD_COMMENTS_TABLE_NAME ) )
+				->where( 'task_id', $task_id )
+				->orderBy( 'created_at', 'DESC' )
+				->get();
 
-        $user_ids_raw = ( new DB( Helper::BOARD_CARD_ASSIGNEES_TABLE_NAME ) )
-            ->where( 'card_id', $result->card_id )
-            ->get();
+			$comments = $comments_raw ? $comments_raw->map( function ( $row ) {
+				return [
+					'id'      => (int) $row->id,
+					'user_id' => (int) $row->user_id,
+					'content' => $row->comment,
+					'date'    => $row->created_at,
+					'avatar'  => get_avatar_url( $row->user_id ),
+					'name'    => get_the_author_meta( 'display_name', $row->user_id ),
+				];
+			} )->all() : [];
 
-        $user_ids = $user_ids_raw ? $user_ids_raw->pluck( 'user_id' ) : [];
-        
-        $assignee_list = array_map( function ( $user_id ) {
-            return [
-                'id'     => (int) $user_id,
-                'name'   => get_the_author_meta( 'display_name', $user_id ),
-                'avatar' => get_avatar_url( $user_id, [ 'size' => 96 ] ),
-            ];
-        }, $user_ids );
+			$attachments_raw = ( new DB( Helper::BOARD_ATTACHMENTS_TABLE_NAME ) )
+				->where( 'task_id', $task_id )
+				->orderBy( 'created_at', 'DESC' )
+				->get();
 
-        $checklist_raw = ( new DB( Helper::BOARD_CHECKLISTS_TABLE_NAME ) )
-            ->where( 'task_id', $task_id )
-            ->orderBy( 'sort_order', 'ASC' )
-            ->get();
+			$attachments = $attachments_raw ? $attachments_raw->map( function ( $file ) {
+				return [
+					'id'        => (int) $file->id,
+					'file_url'  => $file->file_url,
+					'file_name' => $file->file_name,
+					'file_type' => $file->file_type,
+					'file_size' => (int) $file->file_size,
+					'date'      => $file->created_at,
+				];
+			} )->all() : [];
 
-        $checklist = $checklist_raw ? $checklist_raw->map( function ( $item ) {
-            return [
-                'id'         => $item->id,
-                'label'      => $item->label,
-                'is_checked' => (bool) $item->is_checked,
-                'sort_order' => (int) $item->sort_order,
-            ];
-        } )->all() : [];
+			$user_ids_raw = ( new DB( Helper::BOARD_CARD_ASSIGNEES_TABLE_NAME ) )
+				->where( 'card_id', $result->card_id )
+				->get();
+
+			$user_ids = $user_ids_raw ? $user_ids_raw->pluck( 'user_id' ) : [];
+
+			$assignee_list = array_map( function ( $user_id ) {
+				return [
+					'id'     => (int) $user_id,
+					'name'   => get_the_author_meta( 'display_name', $user_id ),
+					'avatar' => get_avatar_url( $user_id, [ 'size' => 96 ] ),
+				];
+			}, $user_ids );
+
+			$checklist_raw = ( new DB( Helper::BOARD_CHECKLISTS_TABLE_NAME ) )
+				->where( 'task_id', $task_id )
+				->orderBy( 'sort_order', 'ASC' )
+				->get();
+
+			$checklist = $checklist_raw ? $checklist_raw->map( function ( $item ) {
+				return [
+					'id'         => $item->id,
+					'label'      => $item->label,
+					'is_checked' => (bool) $item->is_checked,
+					'sort_order' => (int) $item->sort_order,
+				];
+			} )->all() : [];
 
 
-        if ( ! isset( $columns[ (int) $result->board_id ] ) ) {
-             $columns_raw = ( new DB( Helper::BOARD_COLUMN_TABLE_NAME ) )
-                ->where( 'board_id', (int) $result->board_id )
-                ->orderBy( 'sort_order', 'ASC' )
-                ->get();
-             
+			if ( ! isset( $columns[ (int) $result->board_id ] ) ) {
+				$columns_raw = ( new DB( Helper::BOARD_COLUMN_TABLE_NAME ) )
+					->where( 'board_id', (int) $result->board_id )
+					->orderBy( 'sort_order', 'ASC' )
+					->get();
 
-             $columns[ (int) $result->board_id ] = $columns_raw ? $columns_raw->toArray() : [];
-        }
 
-        $activity_data = [];
+				$columns[ (int) $result->board_id ] = $columns_raw ? $columns_raw->toArray() : [];
+			}
 
-        $column = array_filter( $columns[ (int) $result->board_id ], function ( $item ) use ( $result ) {
-            return (int) $item['id'] === (int) $result->column_id;
-        } );
-        $column = reset( $column );
+			$activity_data = [];
 
-        $assigned_data[] = [
-            'id'                   => (int) $result->card_id,
-            'board_id'             => (int) $result->board_id,
-            'column_id'            => (int) $result->column_id,
-            'task_id'              => $task_id,
-            'title'                => __( $task_title, 'zenboards' ),
-            'description_rendered' => get_post_meta( $task_id, 'task_rendered', true ),
-            'description'          => $task_description,
-            'sort_order'           => (int) $result->sort_order,
-            'date_time'            => [
-                'startDate' => $start_date,
-                'endDate'   => $end_date,
-                'time'      => $time,
-            ],
-            'assignee'             => $assignee_list,
-            'comments'             => $comments,
-            'activity'             => $activity_data,
-            'priority'             => $priority_data,
-            'labels'               => $labels_data,
-            'attachments'          => $attachments,
-            'checklist'            => $checklist,
-            'column'               => $column,
-            'task_created_date'    => $result->task_created_date ?? null,
-        ];
-    }
+			$column = array_filter( $columns[ (int) $result->board_id ], function ( $item ) use ( $result ) {
+				return (int) $item['id'] === (int) $result->column_id;
+			} );
+			$column = reset( $column );
 
-    wp_send_json( array_values($assigned_data) );
-}
-public function get_recently_open() {
-    global $wpdb;
-    $current_user_id = get_current_user_id(); 
+			$assigned_data[] = [
+				'id'                   => (int) $result->card_id,
+				'board_id'             => (int) $result->board_id,
+				'column_id'            => (int) $result->column_id,
+				'task_id'              => $task_id,
+				'title'                => $task_title,
+				'description_rendered' => get_post_meta( $task_id, 'task_rendered', true ),
+				'description'          => $task_description,
+				'sort_order'           => (int) $result->sort_order,
+				'date_time'            => [
+					'startDate' => $start_date,
+					'endDate'   => $end_date,
+					'time'      => $time,
+				],
+				'assignee'             => $assignee_list,
+				'comments'             => $comments,
+				'activity'             => $activity_data,
+				'priority'             => $priority_data,
+				'labels'               => $labels_data,
+				'attachments'          => $attachments,
+				'checklist'            => $checklist,
+				'column'               => $column,
+				'task_created_date'    => $result->task_created_date ?? null,
+			];
+		}
 
-    if ( ! $current_user_id ) {
-        wp_send_json( [] );
-        return;
-    }
+		wp_send_json( $assigned_data );
+	}
 
-    $limit = 50; 
+	public function get_recently_open() {
+		global $wpdb;
+		$current_user_id = get_current_user_id();
 
-    $comments_table    = $wpdb->prefix . Helper::BOARD_COMMENTS_TABLE_NAME; 
-    $attachments_table = $wpdb->prefix . Helper::BOARD_ATTACHMENTS_TABLE_NAME; 
-    $boards_table      = $wpdb->prefix . Helper::BOARDS_TABLE_NAME;       
-    $cards_table       = $wpdb->prefix . Helper::BOARD_CARD_TABLE_NAME; 
-    $columns_table     = $wpdb->prefix . Helper::BOARD_COLUMN_TABLE_NAME; 
-    $folders_table     = $wpdb->prefix . 'zenboards_folders'; 
-    $projects_table    = $wpdb->prefix . Helper::PROJECTS_TABLE_NAME; 
-    $assignees_table   = $wpdb->prefix . 'zenboards_card_assignees'; 
-    
+		if ( ! $current_user_id ) {
+			wp_send_json( [] );
+		}
 
-    $current_utc_time = current_time( 'mysql', 1 );
-    
-    $user_timezone_string = isset( $_COOKIE['user_timezone'] ) ? sanitize_text_field( $_COOKIE['user_timezone'] ) : '';
-    $wp_timezone_string = get_option( 'timezone_string' );
-    $final_timezone_id = $user_timezone_string ?: $wp_timezone_string ?: 'UTC';
-    
-    try {
-        $target_timezone = new \DateTimeZone( $final_timezone_id );
-    } catch (\Exception $e) {
-        $target_timezone = new \DateTimeZone( 'UTC' );
-    }
-    $task_query = "
+		$limit = 50;
+
+		$comments_table    = $wpdb->prefix . Helper::BOARD_COMMENTS_TABLE_NAME;
+		$attachments_table = $wpdb->prefix . Helper::BOARD_ATTACHMENTS_TABLE_NAME;
+		$boards_table      = $wpdb->prefix . Helper::BOARDS_TABLE_NAME;
+		$cards_table       = $wpdb->prefix . Helper::BOARD_CARD_TABLE_NAME;
+		$columns_table     = $wpdb->prefix . Helper::BOARD_COLUMN_TABLE_NAME;
+		$folders_table     = $wpdb->prefix . 'zenboards_folders';
+		$projects_table    = $wpdb->prefix . Helper::PROJECTS_TABLE_NAME;
+		$assignees_table   = $wpdb->prefix . 'zenboards_card_assignees';
+
+
+		$current_utc_time = current_time( 'mysql', 1 );
+
+		$user_timezone_string = isset( $_COOKIE['user_timezone'] ) ? sanitize_text_field( $_COOKIE['user_timezone'] ) : '';
+		$wp_timezone_string   = get_option( 'timezone_string' );
+		$final_timezone_id    = $user_timezone_string ?: $wp_timezone_string ?: 'UTC';
+
+		try {
+			$target_timezone = new \DateTimeZone( $final_timezone_id );
+		} catch ( \Exception $e ) {
+			$target_timezone = new \DateTimeZone( 'UTC' );
+		}
+		$task_query = "
         SELECT
             p.ID as task_id, p.post_title, c.id as card_id, c.board_id as board_id, c.column_id as column_id,
             'task' as result_type,
@@ -598,9 +594,9 @@ public function get_recently_open() {
         WHERE p.post_type = 'zenboards_task'
         GROUP BY p.ID, c.id, c.board_id, c.column_id, p.post_title, p.post_date_gmt, p.post_modified_gmt, c.updated_at
     ";
-    
- 
-    $board_query = "
+
+
+		$board_query = "
         SELECT
             NULL as task_id, b.title as post_title, NULL as card_id, b.id as board_id, NULL as column_id,
             'board' as result_type,
@@ -612,7 +608,7 @@ public function get_recently_open() {
         FROM {$boards_table} b
     ";
 
-    $column_query = "
+		$column_query = "
         SELECT
             NULL as task_id, col.title as post_title, NULL as card_id, col.board_id as board_id, col.id as column_id,
             'column' as result_type,
@@ -624,9 +620,9 @@ public function get_recently_open() {
         FROM {$columns_table} col
         INNER JOIN {$boards_table} b ON b.id = col.board_id
     ";
-    
 
-    $assignee_query = "
+
+		$assignee_query = "
         SELECT
             c.task_id as task_id, u.display_name as post_title, a.card_id as card_id, c.board_id as board_id, c.column_id as column_id,
             'assignee' as result_type,
@@ -639,8 +635,8 @@ public function get_recently_open() {
         INNER JOIN {$cards_table} c ON c.id = a.card_id 
         INNER JOIN {$wpdb->users} u ON u.ID = a.user_id 
     ";
-    
-    $folder_query = "
+
+		$folder_query = "
         SELECT
             NULL as task_id, f.title as post_title, NULL as card_id, NULL as board_id, NULL as column_id,
             'folder' as result_type,
@@ -651,9 +647,9 @@ public function get_recently_open() {
             f.title as board_name, NULL as column_name
         FROM {$folders_table} f
     ";
-    
 
-    $project_query = "
+
+		$project_query = "
         SELECT
             NULL as task_id, p.title as post_title, NULL as card_id, NULL as board_id, NULL as column_id,
             'project' as result_type,
@@ -666,7 +662,7 @@ public function get_recently_open() {
     ";
 
 
-    $final_sql_query = "
+		$final_sql_query = "
         {$task_query}
         UNION ALL
         {$board_query}
@@ -684,145 +680,145 @@ public function get_recently_open() {
         LIMIT {$limit} 
     ";
 
-    $results = $wpdb->get_results( $final_sql_query );
+		$results = $wpdb->get_results( $final_sql_query );
 
-    $recently_data = [];
+		$recently_data = [];
 
-    foreach ( $results as $result ) {
-        
-        $raw_activity_time = $result->last_activity_time; 
-        $result_type = $result->result_type;
-        $formatted_activity_time = '';
-        $is_time_missing = false;
+		foreach ( $results as $result ) {
 
-        if ($raw_activity_time === '0000-00-00 00:00:00' || empty($raw_activity_time)) {
-            $is_time_missing = true;
-            $formatted_activity_time = 'Do Not find Time'; 
-        }
+			$raw_activity_time       = $result->last_activity_time;
+			$result_type             = $result->result_type;
+			$formatted_activity_time = '';
+			$is_time_missing         = false;
 
-        if (!$is_time_missing) {
-            try {
-               
-                $datetime_utc = new \DateTime( $raw_activity_time, new \DateTimeZone('UTC') );
-                
-                $datetime_utc->setTimezone( $target_timezone );
-                
-                $local_activity_timestamp = $datetime_utc->getTimestamp();
-                
-            
-                $formatted_activity_time = date_i18n( 'F j, Y \a\t h:i A', $local_activity_timestamp );
+			if ( $raw_activity_time === '0000-00-00 00:00:00' || empty( $raw_activity_time ) ) {
+				$is_time_missing         = true;
+				$formatted_activity_time = 'Do Not find Time';
+			}
 
-            } catch ( \Exception $e ) {
-                $formatted_activity_time = ''; 
-            }
-        }
-        
-        $common_data = [
-            'type'            => $result->result_type,
-            'last_activity'   => $raw_activity_time,         
-            'formatted_time'  => $formatted_activity_time,  
-            'board_id'        => (int) $result->board_id,
-            'column_id'       => (int) $result->column_id,
-        ];
+			if ( ! $is_time_missing ) {
+				try {
 
-        switch ($result_type) {
-            case 'task':
-                $task_id = (int) $result->task_id;
-                
-                if ( ! get_post( $task_id ) ) {
-                    continue 2; 
-                }
-                
-                $recently_data[] = array_merge($common_data, [
-                    'id'                   => (int) $result->card_id,
-                    'task_id'              => $task_id,
-                    'title'                => get_the_title( $task_id ),
-                    'created_at'           => $result->creation_gmt, 
-                    'last_activity_local'  => $formatted_activity_time, 
-                    'raw_creation_time_gmt' => $result->creation_gmt,
-                    'raw_modified_time_gmt' => $result->modified_gmt,
-                ]);
-                break; 
+					$datetime_utc = new \DateTime( $raw_activity_time, new \DateTimeZone( 'UTC' ) );
 
-            case 'board':
-                $board_meta = $wpdb->get_row( $wpdb->prepare("SELECT * FROM {$boards_table} WHERE id = %d", $result->board_id) );
-                $recently_data[] = array_merge($common_data, [
-                    'id'         => (int) $result->board_id,
-                    'title'      => 'Board Updated: ' . $result->board_name,
-                    'description'=> 'Board "' . $result->board_name . '" was updated.', 
-                    'created_at' => $result->creation_gmt, 
-                    'last_activity_local'  => $formatted_activity_time, 
-                    'extra_data' => [
-                        'board_title' => $result->board_name,
-                        'is_public'   => (bool) ($board_meta->is_public ?? false)
-                    ]
-                ]);
-                break;
+					$datetime_utc->setTimezone( $target_timezone );
 
-            case 'column':
-                $board_meta = $wpdb->get_row( $wpdb->prepare("SELECT title FROM {$boards_table} WHERE id = %d", $result->board_id) );
-                $recently_data[] = array_merge($common_data, [
-                    'id'         => (int) $result->column_id,
-                    'title'      => 'List Updated: ' . $result->column_name,
-                    'description'=> 'List "' . $result->column_name . '" on board "' . ($board_meta->title ?? 'Unknown') . '" was updated.', 
-                    'created_at' => $result->creation_gmt, 
-                    'last_activity_local'  => $formatted_activity_time, 
-                    'extra_data' => [
-                        'column_title' => $result->column_name,
-                        'board_title'  => $board_meta->title ?? 'Unknown'
-                    ]
-                ]);
-                break;
+					$local_activity_timestamp = $datetime_utc->getTimestamp();
 
-            case 'assignee':
-                $task_post_title = get_the_title( (int) $result->task_id ) ?: 'Unknown Task';
-                $recently_data[] = array_merge($common_data, [
-                    'id'         => (int) $result->primary_id_for_sorting, 
-                    'task_id'    => (int) $result->task_id,
-                    'title'      => 'Assigned to Task: ' . $task_post_title,
-                    'description'=> $result->post_title . ' was assigned to ' . $task_post_title . '.', 
-                    'created_at' => $result->creation_gmt, 
-                    'last_activity_local'  => $formatted_activity_time, 
-                    'extra_data' => [
-                        'task_title'   => $task_post_title,
-                        'assignee_name'=> $result->post_title,
-                    ]
-                ]);
-                break;
 
-            case 'folder':
-                $recently_data[] = array_merge($common_data, [
-                    'id'         => (int) $result->primary_id_for_sorting,
-                    'title'      => 'Folder Updated: ' . $result->board_name,
-                    'description'=> 'Folder "' . $result->board_name . '" was updated.', 
-                    'created_at' => $result->creation_gmt, 
-                    'last_activity_local'  => $formatted_activity_time, 
-                    'extra_data' => [
-                        'folder_title' => $result->board_name,
-                    ]
-                ]);
-                break;
+					$formatted_activity_time = date_i18n( 'F j, Y \a\t h:i A', $local_activity_timestamp );
 
-            case 'project':
+				} catch ( \Exception $e ) {
+					$formatted_activity_time = '';
+				}
+			}
 
-                $project_meta = $wpdb->get_row( $wpdb->prepare("SELECT * FROM {$projects_table} WHERE id = %d", $result->primary_id_for_sorting) );
-                $recently_data[] = array_merge($common_data, [
-                    'id'         => (int) $result->primary_id_for_sorting,
-                    'title'      => 'Project Updated: ' . $result->board_name,
-                    'description'=> 'Project "' . $result->board_name . '" was updated.', 
-                    'created_at' => $result->creation_gmt, 
-                    'last_activity_local'  => $formatted_activity_time, 
-                    'extra_data' => [
-                        'project_title' => $result->board_name,
-                        'status'        => $project_meta->status ?? 'unknown' 
-                    ]
-                ]);
-                break;
-        }
-    }
+			$common_data = [
+				'type'           => $result->result_type,
+				'last_activity'  => $raw_activity_time,
+				'formatted_time' => $formatted_activity_time,
+				'board_id'       => (int) $result->board_id,
+				'column_id'      => (int) $result->column_id,
+			];
 
-    wp_send_json( array_values($recently_data) );  
-}
+			switch ( $result_type ) {
+				case 'task':
+					$task_id = (int) $result->task_id;
+
+					if ( ! get_post( $task_id ) ) {
+						continue 2;
+					}
+
+					$recently_data[] = array_merge( $common_data, [
+						'id'                    => (int) $result->card_id,
+						'task_id'               => $task_id,
+						'title'                 => get_the_title( $task_id ),
+						'created_at'            => $result->creation_gmt,
+						'last_activity_local'   => $formatted_activity_time,
+						'raw_creation_time_gmt' => $result->creation_gmt,
+						'raw_modified_time_gmt' => $result->modified_gmt,
+					] );
+					break;
+
+				case 'board':
+					$board_meta      = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$boards_table} WHERE id = %d", $result->board_id ) );
+					$recently_data[] = array_merge( $common_data, [
+						'id'                  => (int) $result->board_id,
+						'title'               => 'Board Updated: ' . $result->board_name,
+						'description'         => 'Board "' . $result->board_name . '" was updated.',
+						'created_at'          => $result->creation_gmt,
+						'last_activity_local' => $formatted_activity_time,
+						'extra_data'          => [
+							'board_title' => $result->board_name,
+							'is_public'   => (bool) ( $board_meta->is_public ?? false )
+						]
+					] );
+					break;
+
+				case 'column':
+					$board_meta      = $wpdb->get_row( $wpdb->prepare( "SELECT title FROM {$boards_table} WHERE id = %d", $result->board_id ) );
+					$recently_data[] = array_merge( $common_data, [
+						'id'                  => (int) $result->column_id,
+						'title'               => 'List Updated: ' . $result->column_name,
+						'description'         => 'List "' . $result->column_name . '" on board "' . ( $board_meta->title ?? 'Unknown' ) . '" was updated.',
+						'created_at'          => $result->creation_gmt,
+						'last_activity_local' => $formatted_activity_time,
+						'extra_data'          => [
+							'column_title' => $result->column_name,
+							'board_title'  => $board_meta->title ?? 'Unknown'
+						]
+					] );
+					break;
+
+				case 'assignee':
+					$task_post_title = get_the_title( (int) $result->task_id ) ?: 'Unknown Task';
+					$recently_data[] = array_merge( $common_data, [
+						'id'                  => (int) $result->primary_id_for_sorting,
+						'task_id'             => (int) $result->task_id,
+						'title'               => 'Assigned to Task: ' . $task_post_title,
+						'description'         => $result->post_title . ' was assigned to ' . $task_post_title . '.',
+						'created_at'          => $result->creation_gmt,
+						'last_activity_local' => $formatted_activity_time,
+						'extra_data'          => [
+							'task_title'    => $task_post_title,
+							'assignee_name' => $result->post_title,
+						]
+					] );
+					break;
+
+				case 'folder':
+					$recently_data[] = array_merge( $common_data, [
+						'id'                  => (int) $result->primary_id_for_sorting,
+						'title'               => 'Folder Updated: ' . $result->board_name,
+						'description'         => 'Folder "' . $result->board_name . '" was updated.',
+						'created_at'          => $result->creation_gmt,
+						'last_activity_local' => $formatted_activity_time,
+						'extra_data'          => [
+							'folder_title' => $result->board_name,
+						]
+					] );
+					break;
+
+				case 'project':
+
+					$project_meta    = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$projects_table} WHERE id = %d", $result->primary_id_for_sorting ) );
+					$recently_data[] = array_merge( $common_data, [
+						'id'                  => (int) $result->primary_id_for_sorting,
+						'title'               => 'Project Updated: ' . $result->board_name,
+						'description'         => 'Project "' . $result->board_name . '" was updated.',
+						'created_at'          => $result->creation_gmt,
+						'last_activity_local' => $formatted_activity_time,
+						'extra_data'          => [
+							'project_title' => $result->board_name,
+							'status'        => $project_meta->status ?? 'unknown'
+						]
+					] );
+					break;
+			}
+		}
+
+		wp_send_json( array_values( $recently_data ) );
+	}
 
 
 }
