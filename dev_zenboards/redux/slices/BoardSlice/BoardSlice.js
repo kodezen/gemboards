@@ -9,6 +9,7 @@ import { addMemberToCard, removeMemberFromCard } from "./cardMember/cardMember";
 import { addTaskComment } from "./comments/comments";
 import { addCheckListInCard, deleteCheckListInCard, toggleCheckListItem } from "./checkList/checkList";
 import { createLabel, deleteLabel, updateTaskLabels } from "./TaskDetailsActions/TaskDetailsActions";
+import { deleteProject } from "../projectSlice/projectSlice";
 
 export const getAllWpUsers = createAsyncThunk('zenBoards/getAllWpUsers', async (_, thunkAPI) => {
     try {
@@ -191,6 +192,10 @@ const boardSlice = createSlice({
             })
             .addCase(deleteBoard.fulfilled, (state, action) => {
                 state.data = state.data.filter((item) => item.board_id !== action.payload);
+            })
+            .addCase(deleteProject.fulfilled, (state, action) => {
+                const deletedProjectId = action.payload;
+                state.data = state.data.filter((board) => Number(board.project_id) !== Number(deletedProjectId));
             })
 
             // column management
@@ -402,8 +407,21 @@ const boardSlice = createSlice({
                 const board = state.data.find(b => Number(b.board_id) === Number(board_id));
                 if (!board) return;
 
-                board.board_assignee = [...(board.board_assignee ?? []), ...res];
+                const mergedMembers = [
+                    ...(board.board_assignee ?? []),
+                    ...res
+                ];
+
+                const uniqueMembers = Object.values(
+                    mergedMembers.reduce((acc, member) => {
+                        acc[member.id] = { ...acc[member.id], ...member };
+                        return acc;
+                    }, {})
+                );
+
+                board.board_assignee = uniqueMembers;
             })
+
 
             /**
              * add Card Member management

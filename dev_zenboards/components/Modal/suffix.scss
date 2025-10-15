@@ -1,10 +1,7 @@
-// .zenboards-modal {
-//     &--create-group {
-//         .zenboards-modal__head {
-            
-//         }
-//         .zenboards-modal__content {
-            
-//         }
-//     }
-// }
+.zenboards-modal {
+    &--create-board, &--create-projects {
+        .zenboards-modal__content {
+            overflow-y: visible;
+        }
+    }
+}

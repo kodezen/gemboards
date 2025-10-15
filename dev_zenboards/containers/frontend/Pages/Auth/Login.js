@@ -41,7 +41,7 @@ const Login = ({ isNew = false}) => {
             const isValidEmail = (email) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
             if (showRegister) {
-                const { first_name, last_name, username, email, password } = values;
+                const { first_name, last_name, email, password } = values;
 
                 if (!first_name || !last_name || !email || !password) {
                     dispatch(showNotification({
@@ -73,9 +73,9 @@ const Login = ({ isNew = false}) => {
                     return;
                 }
             } else {
-                const { user, password } = values;
+                const { email, password } = values;
 
-                if (!user || !password) {
+                if (!email || !password) {
                     dispatch(showNotification({
                         message: __('Please enter username/email and password.', 'zenboards'),
                         isShow: true,
@@ -85,7 +85,7 @@ const Login = ({ isNew = false}) => {
                     return;
                 }
 
-                if (user.includes('@') && !isValidEmail(user)) {
+                if (email.includes('@') && !isValidEmail(email)) {
                     dispatch(showNotification({
                         message: __('Invalid email format.', 'zenboards'),
                         isShow: true,
@@ -101,14 +101,16 @@ const Login = ({ isNew = false}) => {
                     if(showRegister) {
                         setShowRegister(false);
                         action.setValues({
-                            user: values.email,
+                            email: values.email,
                             password: values.password
                         })
                     }
                 })
             } else {
-                dispatch(signIn(values)).then(() => {
-                    window.location.href = site_url + "/workspace"
+                dispatch(signIn(values)).then(({payload}) => {
+                    if(payload) {
+                        return window.location.href = site_url + "/workspace";
+                    }
                 })
             }
         } catch (error) {
@@ -169,7 +171,6 @@ const Login = ({ isNew = false}) => {
             first_name: "",
             last_name: "",
             email: "",
-            user: "",
             password: "",
             remember_me: true,
         }}
@@ -228,7 +229,7 @@ const Login = ({ isNew = false}) => {
                                     <Field.Label>
                                         {__('Email', 'zenboards')} <Field.RequiredIndicator />
                                     </Field.Label>
-                                    <Input type='text' fontSize="12px"   placeholder={showRegister ? __('Enter Email', 'zenboards') : __('Enter Username or Email', 'zenboards')} variant="outline" value={showRegister ? values.email : values.user} onChange={(e) => setFieldValue(showRegister ? 'email' : 'user', e.target.value)} />
+                                    <Input type='text' fontSize="12px"   placeholder={showRegister ? __('Enter Email', 'zenboards') : __('Enter Username or Email', 'zenboards')} variant="outline" value={values.email} onChange={(e) => setFieldValue('email' , e.target.value)} />
                                 </Field.Root>
 
                                 <Field.Root required>

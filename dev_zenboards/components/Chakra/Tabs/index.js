@@ -4,12 +4,12 @@ import { Flex, Tabs } from "@chakra-ui/react";
 const ZBTabs = ({
     variant = "line",
     size = "md",
-    defaultValue = "0",
+    defaultValue = "",
     tabs = [],
     externalItem,
     localStorageKey = "",
     onValueChange = () => { },
-}) => {
+}) => {   
     // if you want to use localStorage then add need to add different referrence name for different tabs
     const getInitialTab = () => {
         if (localStorageKey) {
@@ -19,7 +19,6 @@ const ZBTabs = ({
         }
         return defaultValue;
     };
-
     const [currentTab, setCurrentTab] = useState(getInitialTab);
 
     const handleTabChange = (value) => {

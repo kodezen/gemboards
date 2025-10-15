@@ -1,0 +1,10 @@
+.zenboards-avatar {
+    .zenboards-avatar-btn {
+        visibility: hidden;
+    }
+    &:hover {
+        .zenboards-avatar-btn {
+            visibility: visible;
+        }
+    }
+}

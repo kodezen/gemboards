@@ -55,8 +55,8 @@ const CheckListPopover = ({
             </ChakraField.Root>
             <Button
                 onClick={()=>{
+                    onClose();
                     handleSubmit();
-                    onclose();
                 }}
                 bg="var(--zenboards-primary-color)">
                 {__('Save', 'zenboards')}

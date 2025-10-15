@@ -17,6 +17,8 @@ import ResetPassword from '@ZContainers/frontend/Pages/Auth/ResetPassword';
 import './app.scss';
 
 import './app.scss';
+import ErrorPage from '@ZComponents/ErrorPage';
+import Notification from '@ZComponents/Notification';
 
 const basePathName = () => {
   const pathSegments = window.location.pathname.split('/');
@@ -32,18 +34,19 @@ const routes = createBrowserRouter(
     {
       path: '/',
       element: <Frontend />,
+      errorElement: <ErrorPage />,
       children: [
         {
           path: '/',
-          element: <Dashboard />,
+          element: <PrivateRoutes><Dashboard /></PrivateRoutes>,
         },
         {
           path: 'boards/:boardId',
-          element: <TaskPage />,
+          element: <PrivateRoutes><TaskPage /></PrivateRoutes>,
         },
         {
           path: 'profile',
-          element: <Profile />,
+          element: <PrivateRoutes><Profile /></PrivateRoutes>,
         },
         {
           path: 'reset-password',
@@ -60,8 +63,8 @@ const routes = createBrowserRouter(
         element: <Settings />,
     },
     {
-      path: '*',
-      errorElement: <Frontend />,
+        path: '*',
+        element: <ErrorPage />,
     }
   ],
   {
@@ -76,6 +79,7 @@ document.addEventListener('DOMContentLoaded', () => {
     root.render(
       <Provider store={store}>
         <ChakraProvider value={theme}>
+          <Notification />
           <RouterProvider router={routes} />
         </ChakraProvider>
       </Provider>

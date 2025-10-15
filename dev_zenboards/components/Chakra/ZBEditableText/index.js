@@ -24,6 +24,7 @@ const ZBEditableText = ({
     editableProps = {},
     inputProps = {},
     previewProps = {},
+    hoveredBg,
     ...restProps
 }) => {
     const [isValueChanged, setIsValueChanged] = useState(true);
@@ -59,7 +60,7 @@ const ZBEditableText = ({
             {...editableProps}
             {...restProps}
         >
-            <Editable.Preview {...previewProps} _hover={{ bg: "transparent" }} />
+            <Editable.Preview {...previewProps} _hover={{ bg: hoveredBg ?? "transparent" }} />
             <Editable.Input
                 minHeight={minHeight}
                 outline={inputOutline}
