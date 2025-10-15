@@ -5,6 +5,7 @@ use ZenBoards\API\Boards;
 use ZenBoards\API\Cards;
 use ZenBoards\API\Dashboard;
 use ZenBoards\API\Notification;
+use ZenBoards\API\Search;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -16,5 +17,6 @@ class API {
         Cards::init();
         Notification::init();
         Dashboard::init();
+        Search::init();
     }
 }
