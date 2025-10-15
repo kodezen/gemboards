@@ -111,7 +111,7 @@ const Topbar = ({ setToggleOpen, toggleOpen }) => {
                                         </Avatar.Root>
                                         {__("Profile", 'zenboards')}
                                     </Menu.Item>
-                                    <Menu.Item value="settings">
+                                    <Menu.Item value="settings" onClick={() => navigate(`settings?tab=my-settings`)}>
                                         <IoSettingsOutline />
                                         {__("Settings", "zenboards")}
                                     </Menu.Item>

@@ -23,48 +23,31 @@ import { settingsContent } from '../../../../../../../assets/scss/chakra';
 import UserRow from './components/UserRow';
 import UserDialog from './components/UserDialog';
 import { FiTrash2 } from 'react-icons/fi';
-import ZBDrawer from '@ZComponents/Chakra/ZBDrawer';
 import ReactModal from '@ZComponents/Modal/ReactModal';
+import { useDispatch, useSelector } from 'react-redux';
+import { getAllUsers } from '@ZRedux/slices/settingSlice/settingSlice';
+import { useEffect } from 'react';
+import { useSearchParams } from 'react-router-dom';
 
-const STATIC_USERS = [
-  {
-    user_id: 1,
-    first_name: 'Sarah',
-    last_name: 'Rahman',
-    email: 'sararahman@gmail.com',
-    avatar_url: '/assets/images/avatar_placeholder.png',
-    roles: ['Dev Team', 'Plugins', 'Plugin Development'],
-    created_at: '2025-08-14',
-    status: 'active',
-  },
-  {
-    user_id: 2,
-    first_name: 'Rahim',
-    last_name: 'Uddin',
-    email: 'rahim.uddin@example.com',
-    avatar_url: '/assets/images/avatar_placeholder.png',
-    roles: ['Dev Team', 'Plugins', 'Plugin Development'],
-    created_at: '2025-08-10',
-    status: 'inactive',
-  },
-  {
-    user_id: 3,
-    first_name: 'Nabila',
-    last_name: 'Hassan',
-    email: 'nabila.hassan@example.com',
-    avatar_url: '/assets/images/avatar_placeholder.png',
-    roles: ['Dev Team', 'Plugins', 'Plugin Development'],
-    created_at: '2025-07-22',
-    status: 'active',
-  },
-];
+
 
 const UserRole = () => {
-  const users = STATIC_USERS;
-  const totalUsers = users.length;
-  const perPageUsers = 10;
-  const currentPage = 1;
+  // const totalUsers = users.length;
+  // const perPageUsers = 10;
+  // const currentPage = 1;
+  const [page, setPage]=useState(1)
   const [dialogOpen, setDialogOpen] = useState(false);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const pageParam = Number(searchParams.get('page')) || 1;
+  const dispatch = useDispatch();
+  const { users, total, current_page,  per_page } = useSelector((state) => state.settings);
+
+
+  useEffect(() => {
+  dispatch(getAllUsers(
+    { page, perPage: per_page })
+  );
+  }, [page, per_page]);
 
   // NEW: local state to control Manage Permission dialog (static)
   const [permOpen, setPermOpen] = useState(false);
@@ -74,6 +57,8 @@ const UserRole = () => {
     setSelectedUser(user);
     setPermOpen(true);
   };
+
+console.log('Users' ,users)
 
   return (
     <Flex {...settingsContent}>
@@ -124,12 +109,12 @@ const UserRole = () => {
               <Box border={"1px solid #E2483D"} rounded={"full"} padding={"10px"} mb={"10px"} color="#E2483D">
                 <FiTrash2 size={"20px"} />
               </Box>
-              <Text fontSize="2xl" fontWeight="medium" color={"#141A24"}>Delete all items forever?</Text>
-              <Text fontSize="sm" color="#586774">This action cannot be undone.</Text>
+              <Text fontSize="2xl" fontWeight="medium" color={"#141A24"}>{__('Delete all items forever?' , 'zenboards')}</Text>
+              <Text fontSize="sm" color="#586774">{__('This action cannot be undone.' , 'zenboards')}</Text>
             </Flex>
             <Flex justifyContent={"flex-end"} gap={"12px"} paddingTop={"20px"}>
-              <Button variant="outline" onClick={() => setDialogOpen(false)}>Cancel</Button>
-              <Button background={"#E2483D"} onClick={() => setDialogOpen(false)}>Delete All</Button>
+              <Button variant="outline" onClick={() => setDialogOpen(false)}>{__('Cancel' , 'zenboards')}</Button>
+              <Button background={"#E2483D"} onClick={() => setDialogOpen(false)}>{__('Delete All' , 'zenboards')}</Button>
             </Flex>
           </ReactModal>
         </Flex>
@@ -162,8 +147,8 @@ const UserRole = () => {
         </Table.Root>
 
         {/* Pagination */}
-        <Pagination.Root
-          count={Number(totalUsers) || 0}
+        {/* <Pagination.Root
+          count={Number(users.length) || 0}
           pageSize={Number(perPageUsers) || 10}
           page={Number(currentPage) || 1}
           onPageChange={() => { }}
@@ -188,7 +173,7 @@ const UserRole = () => {
               </IconButton>
             </Pagination.NextTrigger>
           </ButtonGroup>
-        </Pagination.Root>
+        </Pagination.Root> */}
       </Flex>
 
       {/* Manage Permission Dialog */}

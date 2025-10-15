@@ -17,7 +17,7 @@ const LeftBar = () => {
 
     const mainMenu = [
         { label: __("My settings", "zenboards"), icon: <LuSettings2 />, key: "my-settings" },
-        // { label: __("Users role", "zenboards"), icon: <FiUsers />, key: 'users-role' },
+        { label: __("Users role", "zenboards"), icon: <FiUsers />, key: 'users-role' },
         { label: __("Permission", "zenboards"), icon: <RiUserSettingsLine />, key: "permission" },
         { label: __("Notifications", "zenboards"), icon: <IoMdNotificationsOutline />, key: "notification" },
     ];

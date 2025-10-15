@@ -24,6 +24,7 @@ import { settingsContent } from '../../../../../../../assets/scss/chakra';
 import UserRow from './components/UserRow';
 import UserDialog from './components/UserDialog';
 import ReactModal from '@ZComponents/Modal/ReactModal';
+import { useDispatch, useSelector } from 'react-redux';
 
 const DUMMY_USERS = [
   {
@@ -66,11 +67,14 @@ const DUMMY_USERS = [
 
 
 const Trash = () => {
-  const users = DUMMY_USERS;
-  const totalUsers = users.length;
-  const perPageUsers = 10;
-  const currentPage = 1;
+  // const users = DUMMY_USERS;
+  // const totalUsers = users.length;
+  // const perPageUsers = 10;
+  // const currentPage = 1;
   const [dialogOpen, setDialogOpen] = useState(false);
+  const dispatch = useDispatch();
+  const { users, totalUsers, currentPage, perPageUsers } = useSelector((state) => state.settings);
+
 
   // NEW: local state to control Manage Permission dialog (static)
   const [permOpen, setPermOpen] = useState(false);
