@@ -20,7 +20,9 @@ class CreateCardsTable {
             is_completed TINYINT(1) DEFAULT 0,
             archived TINYINT(1) DEFAULT 0,
             -- started_date DATE,
-            due_date DATE
+            due_date DATE,
+            status_slug VARCHAR(50),
+            updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
         ) $charset_collate;";
 		dbDelta( $sql );
 	}
