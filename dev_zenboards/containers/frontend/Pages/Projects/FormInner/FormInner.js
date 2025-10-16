@@ -15,6 +15,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { getAllWpUsers } from '@ZRedux/slices/BoardSlice/BoardSlice';
 import { getAllUsers } from '@ZRedux/slices/settingSlice/settingSlice';
 import Select from 'react-select';
+import { showNotification } from "@ZRedux/slices/notificationSlice/notificationSlice";
 
 const ROLE_OPTIONS = [
   { label: __('Admin', 'zenboards'), value: 'admin' },
@@ -98,10 +99,29 @@ const FormInner = ({ setDrawerOpen, drawerOpen }) => {
 	);
 
 	const handleAddMember = (user) => {
+		if (!addRole) {
+			dispatch(
+			showNotification({
+				message: __('Please select role.', 'zenboards'),
+				isShow: true,
+				type: 'error',
+			})
+			);
+			return;
+		}
+
 		const currentMembers = values.selectedMembers || [];
 		if (!currentMembers.find(m => m.id === user.id)) {
-			setFieldValue('selectedMembers', [...currentMembers, { ...user, role: addRole }]); // add role
+			setFieldValue('selectedMembers', [...currentMembers, { ...user, role: addRole }]);
 			setSearch("");
+
+			dispatch(
+			showNotification({
+				message: __('Member added successfully.', 'zenboards'),
+				isShow: true,
+				type: 'success',
+			})
+			);
 		}
 	};
 
@@ -110,13 +130,33 @@ const FormInner = ({ setDrawerOpen, drawerOpen }) => {
 		setFieldValue('selectedMembers', currentMembers.filter(m => m.id !== userId));
 	};
 
-	const handleAddMemberToProject = (payload) =>{
+	const handleAddMemberToProject = (payload) => {
+		if (!addRole) {
+			dispatch(
+			showNotification({
+				message: __('Please select role.', 'zenboards'),
+				isShow: true,
+				type: 'error',
+			})
+			);
+			return;
+		}
+
 		makeRequest('add_project_member', {
 			user_id: payload.id,
 			id: values?.id,
 			role: addRole,
-		})
-	}
+		});
+
+		dispatch(
+			showNotification({
+			message: __('Member added successfully.', 'zenboards'),
+			isShow: true,
+			type: 'success',
+			})
+		);
+	};
+
 
 	return (
 		<Flex flexDirection="column" gap="24px">
