@@ -113,10 +113,11 @@ const UserDialog = ({ isOpen = false, mode = 'manage', dialogOpen = { isShow: fa
                       </Flex>
                     </Flex>
                     <Button
-                    onClick={()=> {
-                      dispatch(promoteToAdmin({user_id : user?.id}))
-                    }}
-                    background="#2A3BEE"
+                      onClick={()=> {
+                        dispatch(promoteToAdmin({user_id : user?.id}))
+                      }}
+                      background="#2A3BEE"
+                      disabled={user?.zenboard_admin}
                     >
                       {__('Promote to ZenBoard admin', 'zenboards')}
                     </Button>
