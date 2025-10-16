@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { Box, Button, Flex, Icon, Text } from '@chakra-ui/react';
 import { Avatar, AvatarGroup } from "@chakra-ui/react"
-import { app_route, formatCardDate, formatDateTimeRange, plugin_root_url } from '@ZUtils/helper';
+import { app_route, copyToClipboard, formatCardDate, formatDateTimeRange, plugin_root_url, site_url } from '@ZUtils/helper';
 import ZMenu from '@ZComponents/Chakra/ZBMenu';
 import { useDispatch, useSelector } from 'react-redux';
 import { archiveCard, deleteCard } from '@ZRedux/slices/BoardSlice/cards/cards';
@@ -138,7 +138,9 @@ const ColumnCard = ({
           styles: {
             fontWeight: '600',
           },
-          onClick: () => { },
+          onClick: () => {
+              copyToClipboard(site_url + `/workspace/boards/${boardId}/?task_id=${taskId}&title=${title.toLocaleLowerCase().replace(/\s+/g, '_')}`)
+          },
         },
         {
           label: __("Move", "zenboards"),

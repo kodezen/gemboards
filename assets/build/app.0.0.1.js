@@ -1760,7 +1760,9 @@ const ColumnCard = ({
       styles: {
         fontWeight: '600'
       },
-      onClick: () => {}
+      onClick: () => {
+        (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_2__.copyToClipboard)(_ZUtils_helper__WEBPACK_IMPORTED_MODULE_2__.site_url + `/workspace/boards/${boardId}/?task_id=${taskId}&title=${title.toLocaleLowerCase().replace(/\s+/g, '_')}`);
+      }
     }, {
       label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Move", "zenboards"),
       value: "move",
