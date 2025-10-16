@@ -117,6 +117,37 @@ export const getSingleUser = createAsyncThunk(
   }
 );
 
+export const updateUserRoles = createAsyncThunk(
+  "zen/updateUserRoles",
+  async ({ userId, permissions }, thunkAPI) => {
+    try {
+      const res = await API.post(`${namespace}users/${userId}/update-role`, {
+        permissions,
+      });
+
+      thunkAPI.dispatch(
+        showNotification({
+          message: __('Role updated successfully', 'zenboards'),
+          isShow: true,
+          type: 'success',
+        })
+      );
+      return res.data;
+    } catch (error) {
+      thunkAPI.dispatch(
+        showNotification({
+          message: error?.response?.data?.message ?? error.message,
+          isShow: true,
+          type: "error",
+        })
+      );
+      return thunkAPI.rejectWithValue(
+        error?.response?.data?.message ?? error.message
+      );
+    }
+  }
+);
+
 
 const settingSlice = createSlice({
     name: 'settings',
@@ -158,6 +189,13 @@ const settingSlice = createSlice({
           .addCase(getSingleUser.fulfilled, (state, action) => {
              state.singleUser = action.payload; 
          })
+          
+         .addCase(updateUserRoles.fulfilled, (state, action) => {
+            const updatedUser = action.payload;
+            if (state.singleUser?.id === updatedUser.id) {
+            state.singleUser = updatedUser;
+            }
+          })
     }
 });
 

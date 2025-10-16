@@ -94,9 +94,9 @@ const UserDialog = ({ isOpen = false, mode = 'manage', dialogOpen = { isShow: fa
                       </Table.Header>
 
                       <Table.Body>
-                        {STATIC_BOARDS.map((row, i) => (
+                        {user?.projects.map((row, i) => (
                           <Table.Row key={i}>
-                            <Table.Cell fontSize="16px" fontWeight="500" lineHeight="24px" color="var(--zenboards-font-black)"> {row.board} </Table.Cell>
+                            <Table.Cell fontSize="16px" fontWeight="500" lineHeight="24px" color="var(--zenboards-font-black)"> {row.title} </Table.Cell>
                             <Table.Cell fontSize="16px" fontWeight="500" lineHeight="24px" color="var(--zenboards-font-black)"> {row.type} </Table.Cell>
                             <Table.Cell>
                               <Flex width="115px">

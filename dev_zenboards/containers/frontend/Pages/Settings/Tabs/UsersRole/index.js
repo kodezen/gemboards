@@ -68,6 +68,7 @@ useEffect(() => {
   setPage(1);
   setSearchParams(searchValue)
 }
+
   return (
     <Flex {...settingsContent}>
       <ZenTopBar
@@ -91,7 +92,7 @@ useEffect(() => {
       <Flex direction="column" border={'1px solid #E0E4E8'} borderRadius="4px" overflow="hidden" w="100%">
         {/* Top actions */}
         <Flex justifyContent="space-between" width="100%" padding="16px" background="white" alignItems="center" flexWrap="wrap">
-          <Flex gap="10px">
+          {/* <Flex gap="10px">
             <Flex alignItems="center" background="white" position="relative" border="1px" borderColor="gray.200" borderRadius="md">
               <Icon as={IoIosSearch} color="gray.600" size={14} style={{ position: 'absolute', left: '12px' }} />
               <Input placeholder={'Search...'} size="sm" width={['100%', '250px']} paddingLeft={10} 
@@ -103,7 +104,7 @@ useEffect(() => {
               <IoFilter width="16px" />
               {__('Filter', 'zenboards')}
             </Button>
-          </Flex>
+          </Flex> */}
           {/* <Button size="sm" marginTop="auto" background="#E2483D" borderRadius={"4px"} onClick={() => setDialogOpen(true)}>
             <FiTrash2 />
             {__('Clear all trash', 'zenboards')}
@@ -157,7 +158,7 @@ useEffect(() => {
         </Table.Root>
 
         {/* Pagination */}
-        <Pagination.Root
+        {/* <Pagination.Root
           count={Number(total) || 0}
           // pageSize={Number(per_page) || 10}
           pageSize={Number(per_page) || 2} 
@@ -187,7 +188,7 @@ useEffect(() => {
               </IconButton>
             </Pagination.NextTrigger>
           </ButtonGroup>
-        </Pagination.Root>
+        </Pagination.Root> */}
       </Flex>
 
       {/* Manage Permission Dialog */}
