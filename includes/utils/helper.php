@@ -24,10 +24,12 @@ class Helper {
 	const BOARD_TASK_POST_TYPE = 'zenboards_task';
 	const PROJECTS_TABLE_NAME = ZENBOARDS_PLUGIN_SLUG . '_projects';
 	const FOLDERS_TABLE_NAME = ZENBOARDS_PLUGIN_SLUG . '_folders';
+    const PERMISSIONS_TABLE_NAME          = ZENBOARDS_PLUGIN_SLUG . '_permissions';
 
-	public static function is_valid_site_url( string $url ): bool {
-		return str_starts_with( $url, get_option( 'siteurl' ) );
-	}
+    public static function is_valid_site_url(string $url): bool
+    {
+        return str_starts_with($url, get_option('siteurl'));
+    }
 
 	public static function config( string $key, $default = null ) {
 		return Config::get( $key, $default );

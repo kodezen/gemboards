@@ -36,6 +36,7 @@ class Database {
 		Database\CreateNotifiedUsersTable::up( $prefix, $charset_collate );
 		Database\CreateFoldersTable::up( $prefix, $charset_collate );
 		Database\CreateProjectsTable::up( $prefix, $charset_collate );
+		Database\CreatePermissionsTable::up( $prefix, $charset_collate );
 	}
 
 	public function register_post_type() {
