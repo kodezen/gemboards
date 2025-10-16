@@ -19,15 +19,11 @@ import moment from 'moment';
 import MentionParser from '@ZComponents/Mention/MentionParser';
 
 const UserNotification = () => {
-    console.log('rendered')
     const [open, isOpen] = useState(false);
-    // const { is_new_notifications_available } = useSelector(state => state.ticker)
     const { records: notifications, unread } = useSelector(state => state.userNotifications)
     const dispatch = useDispatch();
     const notificationContainerRef = useRef(null);
     const buttonRef = useRef(null);
-    // const { isConnected } = useContext(SocketContext);
-    console.log({notifications})
 
     useEffect(() => {
         dispatch(fetchMembersForNotification());
@@ -41,7 +37,7 @@ const UserNotification = () => {
 
     const { loading } = useFetchData({
         handler: fetchNotifications,
-        timer: 30000,
+        timer: 50000,
     });
     
 
@@ -132,13 +128,13 @@ const UserNotification = () => {
                         borderBottomWidth={'1px'}
                         padding={'12px'}
                     >
-                        <ZBLabel type='bold' fontSize="14px" label={__("Notifications", "zencommunity")} />
+                        <ZBLabel type='bold' fontSize="14px" label={__("Notifications", "zenboards")} />
                         <Button
                             background={"transparent"}
                             border={'none'}
                             onClick={handlerMarkAllAsRead}
                         >
-                            <ZenComTooltip position="left" variant='black' content={__("Mark all as read", "zencommunity")} >
+                            <ZenComTooltip position="left" variant='black' content={__("Mark all as read", "zenboards")} >
                                 <Icon size="sm">{checkDouble()}</Icon>
                             </ZenComTooltip>
                         </Button>
@@ -157,6 +153,9 @@ const UserNotification = () => {
                         ))
                     ) : notifications?.length > 0 ? (
                         notifications.map((item, index) => {
+                            const boardID = item?.board_id;
+                            const taskID = item?.task_id;
+                            const taskTitle = item?.meta?.post_title;
                             const first_name = item?.meta?.user?.first_name;
                             const last_name = item?.meta?.user?.last_name;
                             const avatarName = `${first_name} ${last_name}`;
@@ -166,7 +165,9 @@ const UserNotification = () => {
                             const formattedDate = moment().diff(serverMoment, "days") > 2
                                 ? serverMoment.format('MMMM Do YYYY, h:mm:ss a')
                                 : serverMoment.fromNow();
-
+                            let url = '/boards'
+                            if(boardID) url += `/${boardID}`;
+                            if(taskID && taskTitle) url += `?task_id=${taskID}&title=${taskTitle}`;
                             return (
                                 <Flex gap="10px" marginBottom="16px" key={index} padding="0 12px">
                                         {avatarUrl && (
@@ -175,13 +176,47 @@ const UserNotification = () => {
                                                 <Avatar.Image src={avatarUrl} />
                                             </Avatar.Root>
                                         )}
-                                        <Link to={generatePath(item?.meta, item?.event_type)} onClick={() => isOpen(!open)} style={{textDecoration: 'none'}} >
-                                            <Flex direction="column" gap="4px">
-                                                {( first_name || last_name ) && (<ZBLabel type='simple' label={avatarName} />)}
+                                        {boardID ? (
+                                            <Link
+                                                to={url}
+                                                onClick={() => isOpen(!open)}
+                                                style={{ textDecoration: 'none' }}
+                                            >
+                                                <Flex direction="column" gap="4px">
+                                                {(first_name || last_name) && <ZBLabel type='simple' label={avatarName} />}
                                                 <MentionParser htmlString={item?.message} isShowMoreOption={false} />
-                                                <ZBLabel type='simple' color='#5767FF' label={moment().diff(item?.created_at, "hour") > 24 ? formattedDate : moment(item?.created_at, "YYYY-MM-DD HH:mm:ss").fromNow()} />
+                                                <ZBLabel
+                                                    type='simple'
+                                                    color='#5767FF'
+                                                    label={
+                                                    moment().diff(item?.created_at, "hour") > 24
+                                                        ? formattedDate
+                                                        : moment(item?.created_at, "YYYY-MM-DD HH:mm:ss").fromNow()
+                                                    }
+                                                />
+                                                </Flex>
+                                            </Link>
+                                        ) : (
+                                            <Flex
+                                                direction="column"
+                                                gap="4px"
+                                                cursor="not-allowed"
+                                                opacity={0.6}
+                                            >
+                                                {(first_name || last_name) && <ZBLabel type='simple' label={avatarName} />}
+                                                <MentionParser htmlString={item?.message} isShowMoreOption={false} />
+                                                <ZBLabel
+                                                type='simple'
+                                                color='#5767FF'
+                                                label={
+                                                    moment().diff(item?.created_at, "hour") > 24
+                                                    ? formattedDate
+                                                    : moment(item?.created_at, "YYYY-MM-DD HH:mm:ss").fromNow()
+                                                }
+                                                />
                                             </Flex>
-                                        </Link>
+                                        )}
+
                                         <Box display={'flex'} alignItems={'center'} marginLeft="auto">
                                             <Button
                                                 padding="0"
@@ -201,8 +236,8 @@ const UserNotification = () => {
                     ) : (
                         <Flex direction="column" justifyContent="center" alignItems="center" gap={4} height="100%">
                             <Icon as={RiNotificationOffLine} size="lg" />
-                            <ZBLabel type='bold' label={__("No Notifications!", "zencommunity")} />
-                            <ZBLabel type='simple' label={__("Notifications will show up here.", "zencommunity")} />
+                            <ZBLabel type='bold' label={__("No Notifications!", "zenboards")} />
+                            <ZBLabel type='simple' label={__("Notifications will show up here.", "zenboards")} />
                         </Flex>
                     )}
                 </Box>

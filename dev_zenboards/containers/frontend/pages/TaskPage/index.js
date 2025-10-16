@@ -26,7 +26,7 @@ import './styles.scss';
 
 const TaskPage = () => {
   const boards = useSelector((state) => state.boards);
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
   const [activeCard, setActiveCard] = useState(null);
   const [activeColumn, setActiveColumn] = useState(null);
   const [openColumnInput, setOpenColumnInput] = useState(false);
@@ -36,7 +36,6 @@ const TaskPage = () => {
   const [openCardId, setOpenCardId] = useState(null);
 
   const dispatch = useDispatch();
-  // const boardId = parseInt(app_route.board_id);
   const { boardId: urlBoardId } = useParams();
 
   const matchedBoard = boards?.data.find((item) => parseInt(item.board_id) === parseInt(urlBoardId));
@@ -193,7 +192,6 @@ const TaskPage = () => {
     }
   };
 
-  // console.log(boards, matchedBoard, matchedBoard?.board_assignee);
 
   return (
     <>

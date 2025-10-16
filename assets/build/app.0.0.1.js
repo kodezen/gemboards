@@ -4444,7 +4444,7 @@ function MentionParser({
         fontSize: fontSize,
         fontWeight: fontWeight,
         onClick: handleToggleClick,
-        children: showFullText ? (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)("See Less", "zencommunity") : (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)("See More", "zencommunity")
+        children: showFullText ? (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)("See Less", "zenboards") : (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)("See More", "zenboards")
       })]
     })
   });
@@ -6786,9 +6786,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
 const UserNotification = () => {
-  console.log('rendered');
   const [open, isOpen] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(false);
-  // const { is_new_notifications_available } = useSelector(state => state.ticker)
   const {
     records: notifications,
     unread
@@ -6796,10 +6794,6 @@ const UserNotification = () => {
   const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_13__.useDispatch)();
   const notificationContainerRef = (0,react__WEBPACK_IMPORTED_MODULE_1__.useRef)(null);
   const buttonRef = (0,react__WEBPACK_IMPORTED_MODULE_1__.useRef)(null);
-  // const { isConnected } = useContext(SocketContext);
-  console.log({
-    notifications
-  });
   (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(() => {
     dispatch((0,_ZRedux_slices_userNotificationSlice_userNotificationSlice__WEBPACK_IMPORTED_MODULE_7__.fetchMembersForNotification)());
   }, []);
@@ -6810,7 +6804,7 @@ const UserNotification = () => {
     loading
   } = (0,_ZHooks_useFetchData__WEBPACK_IMPORTED_MODULE_9__.useFetchData)({
     handler: fetchNotifications,
-    timer: 30000
+    timer: 50000
   });
   (0,react__WEBPACK_IMPORTED_MODULE_1__.useMemo)(() => {
     if (notifications?.length > 0) {
@@ -6889,7 +6883,7 @@ const UserNotification = () => {
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_ZComponents_Chakra_Label_ZBLabel__WEBPACK_IMPORTED_MODULE_8__["default"], {
           type: "bold",
           fontSize: "14px",
-          label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)("Notifications", "zencommunity")
+          label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)("Notifications", "zenboards")
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_15__.Button, {
           background: "transparent",
           border: 'none',
@@ -6897,7 +6891,7 @@ const UserNotification = () => {
           children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_ZComponents_ZenComTooltip__WEBPACK_IMPORTED_MODULE_5__["default"], {
             position: "left",
             variant: "black",
-            content: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)("Mark all as read", "zencommunity"),
+            content: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)("Mark all as read", "zenboards"),
             children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_19__.Icon, {
               size: "sm",
               children: (0,_assets_staticIcons__WEBPACK_IMPORTED_MODULE_4__.checkDouble)()
@@ -6927,6 +6921,9 @@ const UserNotification = () => {
           })]
         })]
       }, i)) : notifications?.length > 0 ? notifications.map((item, index) => {
+        const boardID = item?.board_id;
+        const taskID = item?.task_id;
+        const taskTitle = item?.meta?.post_title;
         const first_name = item?.meta?.user?.first_name;
         const last_name = item?.meta?.user?.last_name;
         const avatarName = `${first_name} ${last_name}`;
@@ -6934,6 +6931,9 @@ const UserNotification = () => {
         const currentDate = item?.created_at;
         const serverMoment = moment__WEBPACK_IMPORTED_MODULE_10___default().utc(currentDate, "YYYY-MM-DD HH:mm:ss").local();
         const formattedDate = moment__WEBPACK_IMPORTED_MODULE_10___default()().diff(serverMoment, "days") > 2 ? serverMoment.format('MMMM Do YYYY, h:mm:ss a') : serverMoment.fromNow();
+        let url = '/boards';
+        if (boardID) url += `/${boardID}`;
+        if (taskID && taskTitle) url += `?task_id=${taskID}&title=${taskTitle}`;
         return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_18__.Flex, {
           gap: "10px",
           marginBottom: "16px",
@@ -6944,8 +6944,8 @@ const UserNotification = () => {
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_21__.AvatarImage, {
               src: avatarUrl
             })]
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_22__.Link, {
-            to: (0,_helper__WEBPACK_IMPORTED_MODULE_3__.generatePath)(item?.meta, item?.event_type),
+          }), boardID ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_22__.Link, {
+            to: url,
             onClick: () => isOpen(!open),
             style: {
               textDecoration: 'none'
@@ -6965,6 +6965,22 @@ const UserNotification = () => {
                 label: moment__WEBPACK_IMPORTED_MODULE_10___default()().diff(item?.created_at, "hour") > 24 ? formattedDate : moment__WEBPACK_IMPORTED_MODULE_10___default()(item?.created_at, "YYYY-MM-DD HH:mm:ss").fromNow()
               })]
             })
+          }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_18__.Flex, {
+            direction: "column",
+            gap: "4px",
+            cursor: "not-allowed",
+            opacity: 0.6,
+            children: [(first_name || last_name) && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_ZComponents_Chakra_Label_ZBLabel__WEBPACK_IMPORTED_MODULE_8__["default"], {
+              type: "simple",
+              label: avatarName
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_ZComponents_Mention_MentionParser__WEBPACK_IMPORTED_MODULE_11__["default"], {
+              htmlString: item?.message,
+              isShowMoreOption: false
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_ZComponents_Chakra_Label_ZBLabel__WEBPACK_IMPORTED_MODULE_8__["default"], {
+              type: "simple",
+              color: "#5767FF",
+              label: moment__WEBPACK_IMPORTED_MODULE_10___default()().diff(item?.created_at, "hour") > 24 ? formattedDate : moment__WEBPACK_IMPORTED_MODULE_10___default()(item?.created_at, "YYYY-MM-DD HH:mm:ss").fromNow()
+            })]
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_14__.Box, {
             display: 'flex',
             alignItems: 'center',
@@ -6994,10 +7010,10 @@ const UserNotification = () => {
           size: "lg"
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_ZComponents_Chakra_Label_ZBLabel__WEBPACK_IMPORTED_MODULE_8__["default"], {
           type: "bold",
-          label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)("No Notifications!", "zencommunity")
+          label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)("No Notifications!", "zenboards")
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_ZComponents_Chakra_Label_ZBLabel__WEBPACK_IMPORTED_MODULE_8__["default"], {
           type: "simple",
-          label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)("Notifications will show up here.", "zencommunity")
+          label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)("Notifications will show up here.", "zenboards")
         })]
       })]
     })]
@@ -18633,9 +18649,9 @@ const GridTab = ({
           setActiveColumn(null);
         },
         children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_dnd_kit_sortable__WEBPACK_IMPORTED_MODULE_3__.SortableContext, {
-          items: columns.map(col => `column-${col.id}`),
+          items: columns?.map(col => `column-${col?.id}`),
           strategy: _dnd_kit_sortable__WEBPACK_IMPORTED_MODULE_3__.horizontalListSortingStrategy,
-          children: columns.map((column, index) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_SortableColumn__WEBPACK_IMPORTED_MODULE_4__["default"], {
+          children: columns?.length > 0 && columns?.map((column, index) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_SortableColumn__WEBPACK_IMPORTED_MODULE_4__["default"], {
             index: index,
             setCurrentColumnId: setCurrentColumnId,
             column: column,
@@ -19455,7 +19471,7 @@ __webpack_require__.r(__webpack_exports__);
 const TaskPage = () => {
   var _matchedBoard$columns;
   const boards = (0,react_redux__WEBPACK_IMPORTED_MODULE_17__.useSelector)(state => state.boards);
-  const [isLoading, setIsLoading] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
+  const [isLoading, setIsLoading] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(true);
   const [activeCard, setActiveCard] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null);
   const [activeColumn, setActiveColumn] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null);
   const [openColumnInput, setOpenColumnInput] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
@@ -19464,7 +19480,6 @@ const TaskPage = () => {
   const [currentColumnId, setCurrentColumnId] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null);
   const [openCardId, setOpenCardId] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null);
   const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_17__.useDispatch)();
-  // const boardId = parseInt(app_route.board_id);
   const {
     boardId: urlBoardId
   } = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_18__.useParams)();
@@ -19598,9 +19613,6 @@ const TaskPage = () => {
       return;
     }
   };
-
-  // console.log(boards, matchedBoard, matchedBoard?.board_assignee);
-
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.Fragment, {
     children: isLoading ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_ZComponents_Skeletons_TasksSkeleton__WEBPACK_IMPORTED_MODULE_10__["default"], {}) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(formik__WEBPACK_IMPORTED_MODULE_19__.Formik, {
       enableReinitialize: true,

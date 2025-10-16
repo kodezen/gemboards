@@ -79,8 +79,8 @@ function MentionParser({
             onClick={handleToggleClick}
           >
             {showFullText
-              ? __("See Less", "zencommunity")
-              : __("See More", "zencommunity")}
+              ? __("See Less", "zenboards")
+              : __("See More", "zenboards")}
           </Button>
         )}
       </Text>

@@ -50,10 +50,10 @@ const GridTab = ({
                     }}
                 >
                     <SortableContext
-                        items={columns.map(col => `column-${col.id}`)}
+                        items={columns?.map(col => `column-${col?.id}`)}
                         strategy={horizontalListSortingStrategy}
                     >
-                        {columns.map((column, index) => (
+                        {columns?.length > 0 && columns?.map((column, index) => (
                             <SortableColumn
                                 key={column?.id}
                                 index={index}
