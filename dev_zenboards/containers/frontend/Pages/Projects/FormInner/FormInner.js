@@ -17,11 +17,11 @@ import { getAllUsers } from '@ZRedux/slices/settingSlice/settingSlice';
 import Select from 'react-select';
 
 const ROLE_OPTIONS = [
-  { label: __('Admin', 'text-domain'), value: 'admin' },
-  { label: __('Member', 'text-domain'), value: 'member' },
+  { label: __('Admin', 'zenboards'), value: 'admin' },
+  { label: __('Member', 'zenboards'), value: 'member' },
 ];
 const roleSelectStyles = {
-  container: (base) => ({ ...base, width: 160 }),
+  container: (base) => ({ ...base, width: 250 }),
   control: (base) => ({
     ...base,
     minHeight: 36,
@@ -277,6 +277,7 @@ const FormInner = ({ setDrawerOpen, drawerOpen }) => {
 											</InputGroup>
 											<Select
 												value={ROLE_OPTIONS.find(opt => opt.value === addRole)}
+												placeholder={__('Select Role', 'zenboards')}
 												options={ROLE_OPTIONS}
 												styles={roleSelectStyles}
 												isSearchable={false}

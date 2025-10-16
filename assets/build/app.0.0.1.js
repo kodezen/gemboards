@@ -11542,16 +11542,16 @@ __webpack_require__.r(__webpack_exports__);
 
 
 const ROLE_OPTIONS = [{
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Admin', 'text-domain'),
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Admin', 'zenboards'),
   value: 'admin'
 }, {
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Member', 'text-domain'),
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Member', 'zenboards'),
   value: 'member'
 }];
 const roleSelectStyles = {
   container: base => ({
     ...base,
-    width: 160
+    width: 250
   }),
   control: base => ({
     ...base,
@@ -11830,6 +11830,7 @@ const FormInner = ({
                       })
                     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(react_select__WEBPACK_IMPORTED_MODULE_24__["default"], {
                       value: ROLE_OPTIONS.find(opt => opt.value === addRole),
+                      placeholder: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Select Role', 'zenboards'),
                       options: ROLE_OPTIONS,
                       styles: roleSelectStyles,
                       isSearchable: false,
