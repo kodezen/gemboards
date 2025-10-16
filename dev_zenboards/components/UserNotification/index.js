@@ -20,7 +20,7 @@ import MentionParser from '@ZComponents/Mention/MentionParser';
 
 const UserNotification = () => {
     const [open, isOpen] = useState(false);
-    const { records: notifications, unread } = useSelector(state => state.userNotifications)
+    const { records: notifications } = useSelector(state => state.userNotifications)
     const dispatch = useDispatch();
     const notificationContainerRef = useRef(null);
     const buttonRef = useRef(null);
@@ -40,13 +40,7 @@ const UserNotification = () => {
         timer: 50000,
     });
     
-
-    useMemo(() => {
-        if(notifications?.length > 0) {
-            const unReadData = notifications.filter(item => item?.is_read === "0");
-        }
-    }, [notifications])
-
+    const unread = notifications.length > 0 && notifications.filter(item => !item?.is_read).length;
     
     const handleMenuTgogle = () => {
         setItemSelected(!itemSelected);
@@ -69,7 +63,6 @@ const UserNotification = () => {
 
     const handlerMarkAllAsRead =async () => {
         await API.post(`${namespace}/member/notifications`, {
-            is_read: 1,
             notification_id: 0
         });
         fetchNotifications()
@@ -220,7 +213,7 @@ const UserNotification = () => {
                                         <Box display={'flex'} alignItems={'center'} marginLeft="auto">
                                             <Button
                                                 padding="0"
-                                                border={item?.is_read === "1"  ? "2px solid gray" : "2px solid #5767FF"}
+                                                border={item?.is_read ? "2px solid gray" : "2px solid #5767FF"}
                                                 borderRadius={"50%"}
                                                 outline="0"
                                                 background="transparent"

@@ -17,14 +17,8 @@ export const markNotificationAsRead = createAsyncThunk(
 	"zenBoards/markNotificationAsRead",
 	async ({notification_id }, thunkAPI) => {
 		try {
-			const params = {
-				notification_id
-			}
-			await API.post(`${namespace}notifications/${notification_id}`, {
-				...params
-			});
-			thunkAPI.dispatch(fetchAllNotifications())
-			return {notification_id};
+			const response = await API.post(`${namespace}notifications/${notification_id}`);
+			return {notification_id, is_read: response?.data?.is_read};
 		} catch (e) {
 			return handleSliceError(thunkAPI, e);
 		}
@@ -63,9 +57,10 @@ const userNotificationSlice = createSlice( {
 				if(parseInt(item.id) === parseInt(payload.notification_id)) {
 					return {
 						...item,
-						is_read: `${payload.is_read}`
+						is_read: payload.is_read
 					}
 				}
+				return item;
 			});
 		})
 		.addCase(fetchMembersForNotification.fulfilled, (state, { payload }) => {

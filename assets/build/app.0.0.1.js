@@ -6788,8 +6788,7 @@ __webpack_require__.r(__webpack_exports__);
 const UserNotification = () => {
   const [open, isOpen] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(false);
   const {
-    records: notifications,
-    unread
+    records: notifications
   } = (0,react_redux__WEBPACK_IMPORTED_MODULE_13__.useSelector)(state => state.userNotifications);
   const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_13__.useDispatch)();
   const notificationContainerRef = (0,react__WEBPACK_IMPORTED_MODULE_1__.useRef)(null);
@@ -6806,11 +6805,7 @@ const UserNotification = () => {
     handler: fetchNotifications,
     timer: 50000
   });
-  (0,react__WEBPACK_IMPORTED_MODULE_1__.useMemo)(() => {
-    if (notifications?.length > 0) {
-      const unReadData = notifications.filter(item => item?.is_read === "0");
-    }
-  }, [notifications]);
+  const unread = notifications.length > 0 && notifications.filter(item => !item?.is_read).length;
   const handleMenuTgogle = () => {
     setItemSelected(!itemSelected);
   };
@@ -6825,7 +6820,6 @@ const UserNotification = () => {
   }, []);
   const handlerMarkAllAsRead = async () => {
     await _ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.API.post(`${_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.namespace}/member/notifications`, {
-      is_read: 1,
       notification_id: 0
     });
     fetchNotifications();
@@ -6987,7 +6981,7 @@ const UserNotification = () => {
             marginLeft: "auto",
             children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_15__.Button, {
               padding: "0",
-              border: item?.is_read === "1" ? "2px solid gray" : "2px solid #5767FF",
+              border: item?.is_read ? "2px solid gray" : "2px solid #5767FF",
               borderRadius: "50%",
               outline: "0",
               background: "transparent",
@@ -21900,15 +21894,10 @@ const markNotificationAsRead = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_1__.
   notification_id
 }, thunkAPI) => {
   try {
-    const params = {
-      notification_id
-    };
-    await _ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.API.post(`${_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.namespace}notifications/${notification_id}`, {
-      ...params
-    });
-    thunkAPI.dispatch(fetchAllNotifications());
+    const response = await _ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.API.post(`${_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.namespace}notifications/${notification_id}`);
     return {
-      notification_id
+      notification_id,
+      is_read: response?.data?.is_read
     };
   } catch (e) {
     return (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_0__.handleSliceError)(thunkAPI, e);
@@ -21944,9 +21933,10 @@ const userNotificationSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_1__.c
         if (parseInt(item.id) === parseInt(payload.notification_id)) {
           return {
             ...item,
-            is_read: `${payload.is_read}`
+            is_read: payload.is_read
           };
         }
+        return item;
       });
     }).addCase(fetchMembersForNotification.fulfilled, (state, {
       payload
