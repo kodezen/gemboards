@@ -14850,10 +14850,7 @@ const UserDialog = ({
                           children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Flex, {
                             width: "115px",
                             children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(react_select__WEBPACK_IMPORTED_MODULE_14__["default"], {
-                              defaultValue: {
-                                value: row.role,
-                                label: row.role
-                              },
+                              value: ROLE_OPTIONS.find(opt => opt.value === roles[i]?.role),
                               options: ROLE_OPTIONS,
                               styles: roleSelectStyles,
                               isSearchable: false,

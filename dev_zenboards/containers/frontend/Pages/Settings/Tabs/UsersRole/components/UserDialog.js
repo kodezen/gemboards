@@ -152,7 +152,7 @@ const UserDialog = ({
                             <Table.Cell>
                               <Flex width="115px">
                                 <Select
-                                  defaultValue={{ value: row.role, label: row.role }}
+                                  value={ROLE_OPTIONS.find(opt => opt.value === roles[i]?.role)}
                                   options={ROLE_OPTIONS}
                                   styles={roleSelectStyles}
                                   isSearchable={false}
