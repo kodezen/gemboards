@@ -8,6 +8,7 @@ import { deleteUser, getAllProjects } from '@ZRedux/slices/settingSlice/settingS
 
 const UserRow = ({ item, index, onManagePermission }) => {
 
+  const showName = item?.first_name || item?.last_name ? `${item?.first_name} ${item?.last_name}` : item?.username || 'N/A';
   return (
     <Table.Row key={item.id ?? index} background="white" borderTop="1px solid #CBD1D7">
       <Table.Cell padding="10px 14px" fontWeight="medium" color="#38414A" display="flex" gap="5px">
@@ -16,7 +17,7 @@ const UserRow = ({ item, index, onManagePermission }) => {
           <Avatar.Image src={item?.avatar_url || '/assets/images/avatar_placeholder.png'} rounded="full" />
         </Avatar.Root>
         <Flex flexDirection="column" alignItems="flex-start" w="100%">
-          <ZBLabel fontSize="sm" fontWeight="medium" label={`${item?.first_name} ${item?.last_name}`} />
+          <ZBLabel fontSize="sm" fontWeight="medium" label={showName} />
           <ZBLabel type="subtitle" fontSize="xs" fontWeight="medium" label={`${item?.email ?? 'N/A'}`} />
         </Flex>
       </Table.Cell>
