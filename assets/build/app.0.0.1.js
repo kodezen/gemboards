@@ -14779,6 +14779,7 @@ const UserDialog = ({
       }));
     }
   };
+  const showName = user?.first_name || user?.last_name ? `${user?.first_name} ${user?.last_name}` : user?.username || '—';
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.DialogRoot, {
     open: isOpen,
     onOpenChange: p => {
@@ -14820,7 +14821,7 @@ const UserDialog = ({
                       direction: "column",
                       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.Text, {
                         fontWeight: "semibold",
-                        children: user ? `${user.first_name} ${user.last_name}` : '—'
+                        children: showName
                       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.Text, {
                         fontSize: "sm",
                         color: "#738496",
@@ -14962,7 +14963,7 @@ const UserRow = ({
   onManagePermission
 }) => {
   var _item$id, _item$email;
-  const showName = item?.first_name || item?.last_name ? `${item?.first_name} ${item?.last_name}` : item?.username || 'N/A';
+  const showName = item?.first_name || item?.last_name ? `${item?.first_name} ${item?.last_name}` : item?.username || '—';
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.TableRow, {
     background: "white",
     borderTop: "1px solid #CBD1D7",

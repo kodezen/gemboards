@@ -8,7 +8,7 @@ import { deleteUser, getAllProjects } from '@ZRedux/slices/settingSlice/settingS
 
 const UserRow = ({ item, index, onManagePermission }) => {
 
-  const showName = item?.first_name || item?.last_name ? `${item?.first_name} ${item?.last_name}` : item?.username || 'N/A';
+  const showName = item?.first_name || item?.last_name ? `${item?.first_name} ${item?.last_name}` : item?.username || '—';
   return (
     <Table.Row key={item.id ?? index} background="white" borderTop="1px solid #CBD1D7">
       <Table.Cell padding="10px 14px" fontWeight="medium" color="#38414A" display="flex" gap="5px">

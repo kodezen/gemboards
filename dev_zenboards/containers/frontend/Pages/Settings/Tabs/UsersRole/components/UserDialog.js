@@ -77,6 +77,8 @@ const UserDialog = ({ isOpen = false, mode = 'manage', dialogOpen = { isShow: fa
     }
   };
 
+  const showName = user?.first_name || user?.last_name ? `${user?.first_name} ${user?.last_name}` : user?.username || '—';
+
   return (
     <Dialog.Root
       open={isOpen}
@@ -109,7 +111,7 @@ const UserDialog = ({ isOpen = false, mode = 'manage', dialogOpen = { isShow: fa
                         <Avatar.Image src={user?.avatar_url || '/assets/images/avatar_placeholder.png'} rounded="full" />
                       </Avatar.Root>
                       <Flex direction="column">
-                        <Text fontWeight="semibold">{user ? `${user.first_name} ${user.last_name}` : '—'}</Text>
+                        <Text fontWeight="semibold">{showName}</Text>
                         <Text fontSize="sm" color="#738496">{user?.email || '—'}</Text>
                       </Flex>
                     </Flex>
