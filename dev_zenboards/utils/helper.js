@@ -516,3 +516,20 @@ export const notification = (message, type = 'info') => {
 		}
 	} catch (er) {}
 };
+
+export const baseURL = (path) => {
+	const siteUrl = window?.ZenBoardsGlobal?.site_url || '';
+	const communityPath = window?.ZenBoardsGlobal?.community_path || '';
+
+	const cleanSiteUrl = siteUrl.replace(/\/$/, '');
+
+	let cleanCommunityPath = communityPath.trim();
+
+	if (cleanCommunityPath === '/') {
+		cleanCommunityPath = '';
+	} else if (cleanCommunityPath) {
+		cleanCommunityPath = '/' + cleanCommunityPath.replace(/^\/+|\/+$/g, '');
+	}
+
+	return `${cleanSiteUrl}${cleanCommunityPath}${path}`;
+};
