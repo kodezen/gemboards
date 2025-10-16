@@ -16,7 +16,7 @@ class Columns extends AbstractAjaxHandler
         $this->actions = [
             'create_column' => [
                 'callback' => [$this, 'create_column'],
-                'permissioin' => 'manage_boards',
+                'permission' => 'manage_boards',
                 'fields' => [
                     'id' => 'integer',
                     'column_title' => 'string',

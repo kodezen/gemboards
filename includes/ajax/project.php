@@ -37,7 +37,7 @@ class Project extends AbstractAjaxHandler {
 			],
 			'add_project_member'     => [
 				'callback'   => [ $this, 'add_member' ],
-				'capability' => 'manage_options',
+				'permission' => 'manage_projects',
 				'fields'     => [
 					'id'      => 'integer',
 					'user_id' => 'integer',
@@ -148,7 +148,7 @@ class Project extends AbstractAjaxHandler {
 			]);
 		}
 	}
-	
+
 	public function add_member( array $payload ) {
 		if ( ! isset( $payload['id'] ) ) {
 			wp_send_json_error( [ 'message' => __( 'Project ID is required.', 'zenboards' ) ] );
