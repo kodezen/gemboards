@@ -35,31 +35,39 @@ const UserRole = () => {
   // const totalUsers = users.length;
   // const perPageUsers = 10;
   // const currentPage = 1;
-  const [page, setPage]=useState(1)
   const [dialogOpen, setDialogOpen] = useState(false);
   const [searchParams, setSearchParams] = useSearchParams();
+  const params = searchParams.get('search') || ''; 
   const pageParam = Number(searchParams.get('page')) || 1;
+  const [page, setPage] = useState(pageParam);
   const dispatch = useDispatch();
-  const { users, total, current_page,  per_page } = useSelector((state) => state.settings);
-
-
-  useEffect(() => {
-  dispatch(getAllUsers(
-    { page, perPage: per_page })
-  );
-  }, [page, per_page]);
+  const { users, pagination } = useSelector((state) => state.settings);
+  const { total = 0, current_page, per_page = 10 } = pagination;
 
   // NEW: local state to control Manage Permission dialog (static)
   const [permOpen, setPermOpen] = useState(false);
   const [selectedUser, setSelectedUser] = useState(null);
+
+  const handlePageChange = (newPage) => {
+  setPage(newPage);
+  setSearchParams({ page: newPage });
+};
+
+useEffect(() => {
+  dispatch(getAllUsers(
+    { page, perPage: per_page ,search: searchParams,}));
+}, [page, per_page,searchParams]);
 
   const handleManagePermission = (user) => {
     setSelectedUser(user);
     setPermOpen(true);
   };
 
-console.log('Users' ,users)
-
+  const searchHandler = (e) => {
+  const searchValue = e.target.value;
+  setPage(1);
+  setSearchParams(searchValue)
+}
   return (
     <Flex {...settingsContent}>
       <ZenTopBar
@@ -86,7 +94,9 @@ console.log('Users' ,users)
           <Flex gap="10px">
             <Flex alignItems="center" background="white" position="relative" border="1px" borderColor="gray.200" borderRadius="md">
               <Icon as={IoIosSearch} color="gray.600" size={14} style={{ position: 'absolute', left: '12px' }} />
-              <Input placeholder={'Search...'} size="sm" width={['100%', '250px']} paddingLeft={10} defaultValue="" isReadOnly />
+              <Input placeholder={'Search...'} size="sm" width={['100%', '250px']} paddingLeft={10} 
+              onChange={searchHandler}
+              />
             </Flex>
 
             <Button size="sm" borderColor="#CBD1D7" variant="outline" color="#454F59" isDisabled>
@@ -94,10 +104,10 @@ console.log('Users' ,users)
               {__('Filter', 'zenboards')}
             </Button>
           </Flex>
-          <Button size="sm" marginTop="auto" background="#E2483D" borderRadius={"4px"} onClick={() => setDialogOpen(true)}>
+          {/* <Button size="sm" marginTop="auto" background="#E2483D" borderRadius={"4px"} onClick={() => setDialogOpen(true)}>
             <FiTrash2 />
             {__('Clear all trash', 'zenboards')}
-          </Button>
+          </Button> */}
 
           <ReactModal
             isEnabledHeader={false}
@@ -147,11 +157,13 @@ console.log('Users' ,users)
         </Table.Root>
 
         {/* Pagination */}
-        {/* <Pagination.Root
-          count={Number(users.length) || 0}
-          pageSize={Number(perPageUsers) || 10}
-          page={Number(currentPage) || 1}
-          onPageChange={() => { }}
+        <Pagination.Root
+          count={Number(total) || 0}
+          // pageSize={Number(per_page) || 10}
+          pageSize={Number(per_page) || 2} 
+          page={page}
+          // onPageChange={() => { }}
+          onPageChange={handlePageChange}
           borderTop="1px solid var(--zenboards-border-color)"
           padding="16px"
           width="100%"
@@ -160,20 +172,22 @@ console.log('Users' ,users)
         >
           <ButtonGroup variant="ghost" size="sm">
             <Pagination.PrevTrigger asChild>
-              <IconButton aria-label="Previous" isDisabled>
+              <IconButton aria-label="Previous" isDisabled={page === 1}>
                 <LuChevronLeft />
               </IconButton>
             </Pagination.PrevTrigger>
 
-            <Pagination.Items render={(page) => <IconButton variant={{ base: 'ghost', _selected: 'outline' }}>{page.value}</IconButton>} />
+            <Pagination.Items render={(pa) => <IconButton variant={{ base: 'ghost', _selected: 'outline' }} 
+            onClick={() => setPage(pa.value)}
+            >{pa.value}</IconButton>} />
 
             <Pagination.NextTrigger asChild>
-              <IconButton aria-label="Next" isDisabled>
+              <IconButton aria-label="Next" isDisabled={page === Math.ceil(total / per_page)}>
                 <LuChevronRight />
               </IconButton>
             </Pagination.NextTrigger>
           </ButtonGroup>
-        </Pagination.Root> */}
+        </Pagination.Root>
       </Flex>
 
       {/* Manage Permission Dialog */}

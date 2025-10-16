@@ -73,51 +73,50 @@ export const updateProfileSettings = createAsyncThunk('zen/updateProfileSettings
   }
 })
 
-// export const getAllUsers = createAsyncThunk(
-//   'zen/getAllUsers',
-//   ({ page = 1, perPage = 10 } = {}, thunkAPI) =>
-//     makeRequest(namespace + 'users', { page, per_page: perPage })
-//       .then((res) => {
-//         return res
-//         })
-//       .catch((error) => {
-//         thunkAPI.dispatch(
-//           showNotification({
-//             message: error.message || 'Failed to fetch users',
-//             isShow: true,
-//             type: 'error',
-//           })
-//         );
-//         return thunkAPI.rejectWithValue(error.message);
-//       })
-// );
-
-
 export const getAllUsers = createAsyncThunk(
-  'zen/getAllUsers',
-  async ({ page = 1, perPage = 2 } = {}, thunkAPI) => {
+  "zen/getAllUsers",
+  async ({ page = 1, perPage = 10 } = {}, thunkAPI) => {
     try {
-      const res = await API.get((namespace + 'users'), {
-        params: {
-          paged: page,
-          per_page: perPage
-        }
+      const res = await API.get(`${namespace}users`, {
+        params: { paged: page, per_page: perPage },
       });
- return res.data;
+      return res.data;
     } catch (error) {
       thunkAPI.dispatch(
         showNotification({
           message: error?.response?.data?.message ?? error.message,
           isShow: true,
-          type: 'error',
+          type: "error",
         })
       );
-      return thunkAPI.rejectWithValue({
-        message: error?.response?.data?.message ?? error.message,
-      });
+      return thunkAPI.rejectWithValue(
+        error?.response?.data?.message ?? error.message
+      );
     }
   }
 );
+
+export const getSingleUser = createAsyncThunk(
+  "zen/getSingleUser",
+  async (userId, thunkAPI) => {
+    try {
+      const res = await API.get(`${namespace}users/${userId}`);
+      return res.data;
+    } catch (error) {
+      thunkAPI.dispatch(
+        showNotification({
+          message: error?.response?.data?.message ?? error.message,
+          isShow: true,
+          type: "error",
+        })
+      );
+      return thunkAPI.rejectWithValue(
+        error?.response?.data?.message ?? error.message
+      );
+    }
+  }
+);
+
 
 const settingSlice = createSlice({
     name: 'settings',
@@ -125,11 +124,12 @@ const settingSlice = createSlice({
         data: {},
         profileSettings : {},
         users: [],
+        singleUser: null,
         pagination: {
          total: 0,
          total_pages: 0,
          current_page: 1,
-         per_page: 2
+         per_page: 10
         }
     },
     reducers: {
@@ -154,7 +154,10 @@ const settingSlice = createSlice({
                 const { users = [], pagination = {} } = action.payload || {};
                 state.users = users;
                 state.pagination = pagination;
-            });
+            })
+          .addCase(getSingleUser.fulfilled, (state, action) => {
+             state.singleUser = action.payload; 
+         })
     }
 });
 
