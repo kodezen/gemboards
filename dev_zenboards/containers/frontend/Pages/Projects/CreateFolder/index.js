@@ -48,7 +48,7 @@ const CreateFolder = ({ openModal, onRequestClose, project_id, id }) => {
 
   return (
     <ReactFormikModal
-      title={__('Create Folder', 'zenboards')}
+      title={__(id ? 'Update Folder' : 'Create Folder', 'zenboards')}
       isOpen={openModal}
       onRequestClose={onRequestClose}
       submitButtonLabel={__(id ? 'Update' : 'Create', 'zenboards')}

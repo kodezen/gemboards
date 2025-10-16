@@ -62,19 +62,19 @@ const TaskThisWeek = () => {
         </Table.Row>
       </Table.Header>
       <Table.Body borderInline='1px solid var(--zenboards-border-color)'>
-        {dashboard?.weekTasks?.slice(0, 5).map((item) => {
+        {dashboard?.weekTasks?.slice(0, 5)?.map((item) => {
           const formatStatusSlug = (slug) =>
             slug?.split('-')
               .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
               .join(' ');
 
-          const statusSlug = item.column?.slug;
+          const statusSlug = item?.column?.slug;
           const { color, bg } = getStatusBadgeColor(statusSlug);
           const formattedStatus = formatStatusSlug(statusSlug);
 
           return (
             <Table.Row
-              key={item.id}
+              key={item?.id}
               borderBottom="1px solid var(--zenboards-border-color)"
               _even={{ bg: 'transparent' }}
               _hover={{ bg: 'transparent' }}
@@ -86,9 +86,9 @@ const TaskThisWeek = () => {
                 display="flex"
                 gap="16px"
               >
-                {item.title}
-                {item?.labels.length > 0 &&
-                  item.labels.map((label, idx) => (
+                {item?.title}
+                {item?.labels?.length > 0 &&
+                  item?.labels?.map((label, idx) => (
                     <Badge
                       key={idx}
                       bg={label?.bg_color}
@@ -141,7 +141,7 @@ const TaskThisWeek = () => {
               </Table.Cell>
 
               <Table.Cell>
-                {item.priority}
+                {item?.priority?.name}
               </Table.Cell>
             </Table.Row>
           );

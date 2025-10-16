@@ -10,6 +10,7 @@ const MarketingTag = ({tag, color=null}) => {
             color={"#fff"}
             display={"inline-flex"}
             fontSize={"10px"}
+            height={"fit-content"}
             lineHeight={"1"}
             marginLeft={"3px"}
             padding={"4px 6px"}

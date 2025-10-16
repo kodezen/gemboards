@@ -13,6 +13,7 @@ class Database {
 	public static function init() {
 		$self = new self();
 		add_action( 'init', [ $self, 'register_post_type' ] );
+		add_action( 'init', [ $self, 'add_role' ] );
 		add_action( 'init', [ $self, 'register_taxonomy' ] );
 		add_action( 'init', [ $self, 'register_taxonomy_meta' ] );
 		add_action( 'init', [ $self, 'create_initial_labels' ] );
@@ -36,6 +37,17 @@ class Database {
 		Database\CreateNotifiedUsersTable::up( $prefix, $charset_collate );
 		Database\CreateFoldersTable::up( $prefix, $charset_collate );
 		Database\CreateProjectsTable::up( $prefix, $charset_collate );
+		Database\CreatePermissionsTable::up( $prefix, $charset_collate );
+	}
+
+	public static function add_role() {
+			add_role(
+			'zenboards_admin',
+			__( 'ZenBoards Admin', 'zenboards' ),
+			array(
+				'read'            => true,
+			)
+		);
 	}
 
 	public function register_post_type() {
@@ -155,6 +167,30 @@ class Database {
 			'description'   => __( 'Zenboards user avatar for the user', 'zenboards' ),
 			'single'        => true,
 			'show_in_rest'  => true,
+			'auth_callback' => fn() => current_user_can( 'edit_user', get_current_user_id() ),
+		] );
+		register_meta( 'user', 'zenboards_recently_open', [
+			'type'          => 'array',
+			'description'   => __( 'Zenboards user recently opened boards', 'zenboards' ),
+			'single'        => true,
+			'show_in_rest'  => [
+				'type'   => 'array',
+				'schema' => [
+					'items' => [
+						'type'       => 'object',
+						'properties' => [
+							'board_id'   => [
+								'type'        => 'integer',
+								'description' => __( 'Board ID', 'zenboards' ),
+							],
+							'board_type' => [
+								'type'        => 'string',
+								'description' => __( 'Board type', 'zenboards' ),
+							],
+						]
+					],
+				],
+			],
 			'auth_callback' => fn() => current_user_can( 'edit_user', get_current_user_id() ),
 		] );
 	}

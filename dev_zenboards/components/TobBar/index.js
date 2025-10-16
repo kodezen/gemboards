@@ -13,6 +13,7 @@ import { CiSearch } from "react-icons/ci";
 import { IoSettingsOutline } from "react-icons/io5";
 import { MdLogout } from 'react-icons/md';
 import { GoSidebarCollapse, GoSidebarExpand } from 'react-icons/go';
+import UserNotification from '@ZComponents/UserNotification';
 
 const Topbar = ({ setToggleOpen, toggleOpen }) => {
     const [searchQuery, setSearchQuery] = useState('');
@@ -28,6 +29,7 @@ const Topbar = ({ setToggleOpen, toggleOpen }) => {
     ;
     useEffect(() => {
         if (searchQuery && shouldShowSearchable) {
+            if(current_user_id === "0" || !current_user_id) return;
             setIsOpen(true);
             setLoading(true);
             dispatch(getUser({ email: searchQuery })).finally(() => setLoading(false));
@@ -112,7 +114,7 @@ const Topbar = ({ setToggleOpen, toggleOpen }) => {
                                         </Avatar.Root>
                                         {__("Profile", 'zenboards')}
                                     </Menu.Item>
-                                    <Menu.Item value="settings">
+                                    <Menu.Item value="settings" onClick={() => navigate(`settings?tab=my-settings`)}>
                                         <IoSettingsOutline />
                                         {__("Settings", "zenboards")}
                                     </Menu.Item>
@@ -129,7 +131,7 @@ const Topbar = ({ setToggleOpen, toggleOpen }) => {
                         </Portal>
                     </Menu.Root>
 
-                    <Button
+                    {/* <Button
                         height="auto"
                         minWidth="auto"
                         padding="4px"
@@ -138,7 +140,8 @@ const Topbar = ({ setToggleOpen, toggleOpen }) => {
                         borderRadius="4px"
                     >
                         <IoMdNotificationsOutline />
-                    </Button>
+                    </Button> */}
+                    <UserNotification />
                 </HStack>
             </Flex>
 

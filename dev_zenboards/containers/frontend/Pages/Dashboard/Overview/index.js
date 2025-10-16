@@ -51,12 +51,12 @@ const Overview = () => {
       <AllTasks dashboardOverview={dashboard?.overview} />
 
       <Flex gap={4}>
-        <Box flex={1} border='1px solid var(--zenboards-border-color)' borderRadius='6px' >
-          <Sprint />
-        </Box>
-
         <Box flex={1} border='1px solid var(--zenboards-border-color)' borderRadius='6px'>
           <StatusOverview statusOverview={dashboard?.statusOverview}/>
+        </Box>
+        
+        <Box flex={1} border='1px solid var(--zenboards-border-color)' borderRadius='6px' >
+          <Sprint />
         </Box>
       </Flex>
       <TaskThisWeek />

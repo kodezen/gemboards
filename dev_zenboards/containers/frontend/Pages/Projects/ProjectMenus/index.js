@@ -15,6 +15,7 @@ import { FaRegTrashAlt } from 'react-icons/fa';
 import { LuPencil } from 'react-icons/lu';
 import MarketingTag from '@ZComponents/MarketingTag';
 import { folderIcon, projectIcon, scrumIcon } from '../../../../../../assets/icons';
+import { current_user_can } from '@ZUtils/helper';
 
 const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
     const projects = useSelector(state => state.projects);
@@ -68,6 +69,7 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
             desc: __('Manage workflow with boards', 'zenboards'),
             value: 'kanban',
             onclick: (pid) => {
+                setBoardID(0);
                 setProjectId(pid);
                 setOpenBoardModal(true);
             },
@@ -94,28 +96,41 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
             <Flex justify="space-between" align="center" gap={1} paddingTop="16px" paddingBottom="8px" mb={1}>
                 {toggleOpen && (
                     <Text fontSize="12px" fontWeight="500" lineHeight="16px" p={1}>
-                        {__(' PROJECT', 'zenboards')}
+                        {__('PROJECT', 'zenboards')}
                     </Text>
                 )}
-                <Button
-                    aria-label="Add project"
-                    variant="plain"
-                    size="xs"
-                    padding="4px"
-                    minWidth="auto"
-                    height="auto"
-                    onClick={() => setOpenModal(true)}
-                >
-                    <GoPlus />
-                </Button>
+                {current_user_can.manage_options && (
+                    <Button
+                        aria-label="Add project"
+                        variant="plain"
+                        size="xs"
+                        padding="4px"
+                        minWidth="auto"
+                        height="auto"
+                        onClick={() => setOpenModal(true)}
+                    >
+                        <GoPlus />
+                    </Button>
+                )}
             </Flex>
 
-            {projects.data.map((project, index, array) => (
+            {(current_user_can.manage_options && projects.data?.length === 0) && (
+                <Text fontSize="14px" fontWeight="500" lineHeight="16px" textAlign="center">
+                    {__('Add projects to see the available list here.', 'zenboards')}
+                </Text>
+            )}
+            {(!current_user_can.manage_options && projects.data?.length === 0) && (
+                <Text fontSize="14px" fontWeight="500" lineHeight="16px" textAlign="center">
+                    {__('You don’t have any projects assigned yet.', 'zenboards')}
+                </Text>
+            )}
+
+            {projects.data?.length > 0 &&  projects.data.map((project, index, array) => (
                 <>
                     <Flex
                         alignItems="center"
                         justifyContent="space-between"
-                        marginTop={index === array.length - 1 ? "12px" : "0px"}
+                        marginTop={array.length > 1 && index !== 0 ? "12px" : "0px"}
                         onClick={() => toggleProject(project.id)}
                         cursor="pointer"
                     >
@@ -255,15 +270,16 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
                 </>
             ))}
 
-            {openFolderModal &&
+            {openFolderModal && (
                 <CreateFolder
                     openModal={openFolderModal}
                     onRequestClose={closeFolderModal}
                     project_id={projectId}
                     id={folderId}
                 />
-            }
-            {openBoardModal &&
+            )}
+
+            {openBoardModal && (
                 <CreateBoard
                     isOpen={openBoardModal}
                     onRequestClose={() => {
@@ -275,7 +291,7 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
                     folder_id={folderId}
                     id={boardID}
                 />
-            }
+            )}
         </>
     );
 };

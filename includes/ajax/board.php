@@ -18,6 +18,20 @@ class Board extends AbstractAjaxHandler
                 'callback' => [$this, 'create_board'],
                 'capability' => 'manage_options',
                 'fields' => [
+                    'board_title' => 'string',
+                    'board_slug' => 'string',
+                    'board_type' => 'string',
+                    'owner_id' => 'integer',
+                    'project_id' => 'integer',
+                    'folder_id' => 'integer',
+                    'board_icon_color' => 'string',
+                    'is_private' => 'boolean',
+                ]
+            ],
+            'update_board' => [
+                'callback' => [$this, 'update_board'],
+                'capability' => 'manage_options',
+                'fields' => [
                     'id' => 'integer',
                     'board_title' => 'string',
                     'board_slug' => 'string',
@@ -59,7 +73,6 @@ class Board extends AbstractAjaxHandler
 
     public function create_board($request)
     {
-        $id = $request['id'] ?? 0;
         $title = $request['board_title'];
         $board_type = $request['board_type'] ?? '';
         $slug = $request['board_slug'] ?? '';
@@ -71,15 +84,14 @@ class Board extends AbstractAjaxHandler
 
         if (empty($title) || empty($board_type) || empty($slug) || empty($owner_id) || empty($project_id)) {
             wp_send_json_error([
-                'message' => 'All fields are required.'
+                'message' => __( 'All fields are required.', 'zenboard' )
             ]);
         }
 
         $board = new DB(Helper::BOARDS_TABLE_NAME);
 
         try {
-            $data = $board->updateOrCreate(
-                ['id' => $id],
+            $id = $board->insert(
                 [
                     'title'      => $title,
                     'board_type' => $board_type,
@@ -92,12 +104,89 @@ class Board extends AbstractAjaxHandler
                 ]
             );
 
-            wp_send_json_success($data->withSchema(BoardSchema::class)->toArray() ?? []);
+            if (! $id) {
+                throw new Exceptions( esc_html__( 'Failed to create record.', 'zenboard' ) );
+            }
+
+            wp_send_json_success(
+                $board->where('id', '=', $id)
+                ->first()
+                ->withSchema(BoardSchema::class)
+                ->toArray() ?? []
+            );
         } catch (\Exception $e) {
             wp_send_json_error([
-                'message' => 'Failed: ' . $e->getMessage()
+                'message' => $e->getMessage()
             ]);
-            return;
+        }
+    }
+
+    public function update_board($request)
+    {
+        $id = $request['id'] ?? 0;
+        $title = $request['board_title'];
+        $board_type = $request['board_type'] ?? '';
+        $slug = $request['board_slug'] ?? '';
+        $owner_id = $request['owner_id'] ?? get_current_user_id();
+        $project_id = $request['project_id'] ?? 0;
+        $folder_id  = $request['folder_id'] ?? null;
+        $icon_color = $request['board_icon_color'] ?? '';
+        $is_private = $request['is_private'] ?? false;
+
+        $data = [];
+        if ( isset( $title ) ) {
+            $data['title'] = $title;
+        }
+
+        if ( isset( $board_type ) ) {
+            $data['board_type'] = $board_type;
+        }
+
+        if ( isset( $slug ) ) {
+            $data['slug'] = $slug;
+        }
+
+        if ( isset( $owner_id ) ) {
+            $data['owner_id'] = $owner_id;
+        }
+
+        if ( isset( $project_id ) ) {
+            $data['project_id'] = $project_id;
+        }
+
+        if ( isset( $folder_id ) ) {
+            $data['folder_id'] = $folder_id;
+        }
+
+        if ( isset( $icon_color ) ) {
+            $data['icon_color'] = $icon_color;
+        }
+
+        if ( isset( $is_private ) ) {
+            $data['is_private'] = $is_private;
+        }
+
+        if ( empty( $data ) ) {
+            wp_send_json_error( [
+                'message' => __( 'All least one field is required.', 'zenboard' )
+            ] );
+        }
+
+        $board = new DB( Helper::BOARDS_TABLE_NAME );
+
+        try {
+            $board->where( 'id', '=', $id )->update( $data );
+            wp_send_json_success(
+                $board->where( 'id', '=', $id )
+                ->first()
+                ->withSchema( BoardSchema::class )
+                ->toArray() ?? []
+            );
+
+        } catch (\Exception $e) {
+            wp_send_json_error([
+                'message' => $e->getMessage()
+            ]);
         }
     }
 

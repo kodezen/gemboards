@@ -27,6 +27,20 @@ class Setting extends AbstractAjaxHandler {
 					'avatar_attachment_id' => 'int'
 				]
 			],
+			'promote_to_admin'=> [
+				'callback'   => [ $this, 'promote_to_admin' ],
+				'capability' => 'manage_options',
+				'fields'     => [
+					'user_id' => 'int'
+				]
+			],
+			'revoke_admin_access'=> [
+				'callback'   => [ $this, 'revoke_admin_access' ],
+				'capability' => 'manage_options',
+				'fields'     => [
+					'user_id' => 'int'
+				]
+			],	
 			'get_settings'            => [
 				'callback'   => [ $this, 'get_settings' ],
 				'capability' => 'manage_options',
@@ -183,6 +197,38 @@ class Setting extends AbstractAjaxHandler {
 		}
 
 		$this->get_profile_settings();
+	}
+
+	public function promote_to_admin( array $payload ) {
+		if( ! isset( $payload['user_id'] ) ) {
+			wp_send_json_error( [ 'message' => 'User ID is required.' ] );
+		}
+
+		$user = get_userdata( $payload['user_id'] );
+		
+		if ( ! $user ) {
+			wp_send_json_error( [ 'message' => 'User not found.' ] );
+		}
+
+		$user->set_role( 'zenboards_admin' );
+
+		wp_send_json_success( [ 'message' => 'User promoted to ZenBoards Admin successfully.' ] );
+	}
+
+	public function revoke_admin_access( array $payload ) {
+		if( ! isset( $payload['user_id'] ) ) {
+			wp_send_json_error( [ 'message' => 'User ID is required.' ] );
+		}
+
+		$user = get_userdata( $payload['user_id'] );
+		
+		if ( ! $user ) {
+			wp_send_json_error( [ 'message' => 'User not found.' ] );
+		}
+
+		$user->remove_role( 'zenboards_admin' );
+
+		wp_send_json_success( [ 'message' => 'Admin access revoked successfully.' ] );
 	}
 
 	public function get_settings() {

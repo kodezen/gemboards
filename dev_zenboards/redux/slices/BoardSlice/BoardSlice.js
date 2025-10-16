@@ -1,5 +1,5 @@
-import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import { API, getColumnData, getInitialCardData, makeRequest, namespace, rest_url } from "@ZUtils/helper";
+import { createAsyncThunk, createSlice, current } from "@reduxjs/toolkit";
+import { API, current_user_id, getColumnData, getInitialCardData, makeRequest, namespace, rest_url } from "@ZUtils/helper";
 import { showNotification } from "../notificationSlice/notificationSlice";
 import { __ } from "@wordpress/i18n";
 import { createColumn, deleteColumn, updateColumn } from "./columns/columns";
@@ -9,8 +9,10 @@ import { addMemberToCard, removeMemberFromCard } from "./cardMember/cardMember";
 import { addTaskComment } from "./comments/comments";
 import { addCheckListInCard, deleteCheckListInCard, toggleCheckListItem } from "./checkList/checkList";
 import { createLabel, deleteLabel, updateTaskLabels } from "./TaskDetailsActions/TaskDetailsActions";
+import { deleteProject } from "../projectSlice/projectSlice";
 
 export const getAllWpUsers = createAsyncThunk('zenBoards/getAllWpUsers', async (_, thunkAPI) => {
+    if(current_user_id === "0" || !current_user_id) return;
     try {
         const response = await API.get(`${rest_url}wp/v2/users`);
         return response.data;
@@ -27,6 +29,7 @@ export const getAllWpUsers = createAsyncThunk('zenBoards/getAllWpUsers', async (
 })
 
 export const getAllBoards = createAsyncThunk('zenBoards/getAllBoards', async (_, thunkAPI) => {
+    if(current_user_id === "0" || !current_user_id) return;
     try {
         const response = await API.get(`${namespace}boards`)
         return response.data;
@@ -113,7 +116,7 @@ export const createBoard = createAsyncThunk('zenBoards/createBoard', (boardData,
 
 export const updateBoard = createAsyncThunk('zenBoards/updateBoard', (boardData, thunkAPI) => {
     try {
-        return makeRequest('create_board', boardData)
+        return makeRequest('update_board', boardData)
             .then((res) => {
                 if (res?.success) {
                     thunkAPI.dispatch(
@@ -181,16 +184,30 @@ const boardSlice = createSlice({
                     return item;
                 });
             })
+            // .addCase(updateBoard.fulfilled, (state, action) => {
+            //     state.data = state.data.map((item) => {
+            //         if (Number(item.id) === Number(action.payload.id)) {
+            //             return { ...item, ...action.payload };
+            //         }
+            //         return item;
+            //     });
+            // })
             .addCase(updateBoard.fulfilled, (state, action) => {
-                state.data = state.data.map((item) => {
-                    if (Number(item.id) === Number(action.payload.id)) {
-                        return { ...item, ...action.payload };
-                    }
-                    return item;
-                });
+                const currentData = current(state.data);
+                const updated = currentData.map((item) => 
+                    Number(item?.id) === Number(action.payload.id) || Number(item?.board_id) === Number(action.payload.id)
+                        ? { ...item, ...action.payload, id: item.id }
+                        : item
+                );
+
+                state.data = updated;
             })
             .addCase(deleteBoard.fulfilled, (state, action) => {
                 state.data = state.data.filter((item) => item.board_id !== action.payload);
+            })
+            .addCase(deleteProject.fulfilled, (state, action) => {
+                const deletedProjectId = action.payload;
+                state.data = state.data.filter((board) => Number(board.project_id) !== Number(deletedProjectId));
             })
 
             // column management
