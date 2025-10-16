@@ -70,4 +70,21 @@ class Helper {
 
 		return $items;
 	}
+
+
+	public static function user_is_zenboards_admin( ?int $user_id = null ): bool {
+		$user_id = $user_id ?: get_current_user_id();
+		return user_can( $user_id, 'zenboards_admin' );
+	}
+
+	public static function get_user_project_ids( int $user_id ): array {
+		global $wpdb;
+		$table = $wpdb->prefix . self::PERMISSIONS_TABLE_NAME;
+		$ids = $wpdb->get_col( $wpdb->prepare(
+			"SELECT object_id FROM $table WHERE user_id = %d AND object_type = 'project'",
+			$user_id
+		) );
+		return array_map( 'intval', array_unique( (array) $ids ) );
+	}
+
 }

@@ -170,6 +170,18 @@ abstract class AbstractRequestHandler {
 			return $has_permission;
 		}
 
+		$permissionKey = ! empty( $details['permission'] ) ? $details['permission'] : ( $details['capability'] ?? '' );
+		if ( $permissionKey && ! PermissionResolver::can( $permissionKey, $_REQUEST ) ) {
+			return new WP_Error(
+				'forbidden_action',
+				__( 'You do not have permission to perform this action.', 'zenboards' ),
+				[
+					'status' => 403,
+					'title'  => __( 'Access denied', 'zenboards' ),
+				]
+			);
+		}
+
 		if ( empty( $details['callback'] ) || ! is_callable( $details['callback'] ) ) {
 			return new WP_Error(
 				'not_implemented',

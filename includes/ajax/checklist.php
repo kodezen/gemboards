@@ -13,7 +13,7 @@ class Checklist extends AbstractAjaxHandler
         $this->actions = [
             'add_checklist_item' => [
                 'callback' => [$this, 'add_checklist_item'],
-                'capability' => 'manage_options',
+                'perrmission' => 'manage_tasks',
                 'fields' => [
                     'task_id' => 'integer',
                     'label'   => 'string',
@@ -21,7 +21,7 @@ class Checklist extends AbstractAjaxHandler
             ],
             'toggle_checklist_item' => [
                 'callback' => [$this, 'toggle_checklist_item'],
-                'capability' => 'manage_options',
+                'permission' => 'manage_tasks',
                 'fields' => [
                     'id' => 'integer',
                     'is_checked' => 'integer',
@@ -29,21 +29,21 @@ class Checklist extends AbstractAjaxHandler
             ],
             'get_checklist' => [
                 'callback' => [$this, 'get_checklist'],
-                'capability' => 'manage_options',
+                'permission' => 'manage_tasks',
                 'fields' => [
                     'task_id' => 'integer',
                 ],
             ],
             'delete_checklist_item' => [
                 'callback' => [$this, 'delete_checklist_item'],
-                'capability' => 'manage_options',
+                'permission' => 'manage_tasks',
                 'fields' => [
                     'id' => 'integer',
                 ],
             ],
             'update_checklist_sort' => [
                 'callback' => [$this, 'update_checklist_sort'],
-                'capability' => 'manage_options',
+                'permission' => 'manage_tasks',
                 'fields' => [
                     'items' => 'array',
                 ],

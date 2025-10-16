@@ -15,11 +15,9 @@ class Setting extends AbstractAjaxHandler {
 		$this->actions = [
 			'get_profile_settings'    => [
 				'callback'   => [ $this, 'get_profile_settings' ],
-				'capability' => 'manage_options',
 			],
 			'update_profile_settings' => [
 				'callback'   => [ $this, 'update_profile_settings' ],
-				'capability' => 'manage_options',
 				'fields'     => [
 					'first_name'           => 'string',
 					'last_name'            => 'string',
@@ -29,25 +27,25 @@ class Setting extends AbstractAjaxHandler {
 			],
 			'promote_to_admin'=> [
 				'callback'   => [ $this, 'promote_to_admin' ],
-				'capability' => 'manage_options',
+				'permission' => 'manage_roles',
 				'fields'     => [
 					'user_id' => 'int'
 				]
 			],
 			'revoke_admin_access'=> [
 				'callback'   => [ $this, 'revoke_admin_access' ],
-				'capability' => 'manage_options',
+				'permission' => 'manage_roles',
 				'fields'     => [
 					'user_id' => 'int'
 				]
 			],	
 			'get_settings'            => [
 				'callback'   => [ $this, 'get_settings' ],
-				'capability' => 'manage_options',
+				'permission' => 'manage_permissions',
 			],
 			'update_settings'         => [
 				'callback'   => [ $this, 'update_settings' ],
-				'capability' => 'manage_options',
+				'permission' => 'manage_permissions',
 				'fields'     => [
 					'permissions'   => [
 						'invite_members'       => [

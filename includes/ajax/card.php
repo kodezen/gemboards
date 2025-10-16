@@ -16,7 +16,7 @@ class Card extends AbstractAjaxHandler {
 		$this->actions = [
 			'create_card'        => [
 				'callback'   => [ $this, 'create_card' ],
-				'capability' => 'manage_options',
+				'permission' => 'manage_tasks',
 				'fields'     => [
 					'id'         => 'integer',
 					'title'      => 'string',
@@ -29,7 +29,7 @@ class Card extends AbstractAjaxHandler {
 			],
 			'move_card'          => [
 				'callback'   => [ $this, 'move_card' ],
-				'capability' => 'manage_options',
+				'permission' => 'manage_tasks',
 				'fields'     => [
 					'card_id'   => 'integer',
 					'column_id' => 'integer',
@@ -37,7 +37,6 @@ class Card extends AbstractAjaxHandler {
 			],
 			'sort_cards'         => [
 				'callback'   => [ $this, 'sort_cards' ],
-				'capability' => 'manage_options',
 				'methods'    => 'POST',
 				'fields'     => [
 					'cards' => 'array|string', // Each item: ['card_id' => int, 'sort_order' => int]
@@ -45,21 +44,21 @@ class Card extends AbstractAjaxHandler {
 			],
 			'get_card'           => [
 				'callback'   => [ $this, 'get_card' ],
-				'capability' => 'manage_options',
+				'permission' => 'manage_tasks',
 				'fields'     => [
 					'card_id' => 'integer',
 				]
 			],
 			'archive_card'       => [
 				'callback'   => [ $this, 'archive_card' ],
-				'capability' => 'manage_options',
+				'permission' => 'manage_tasks',
 				'fields'     => [
 					'card_id' => 'integer',
 				]
 			],
 			'assign_card_users'  => [
 				'callback'   => [ $this, 'assign_card_users' ],
-				'capability' => 'manage_options',
+				'permission' => 'manage_tasks',
 				'fields'     => [
 					'card_id' => 'integer',
 					'user_id' => 'integer',
@@ -67,7 +66,7 @@ class Card extends AbstractAjaxHandler {
 			],
 			'remove_card_users'  => [
 				'callback'   => [ $this, 'remove_card_users' ],
-				'capability' => 'manage_options',
+				'permission' => 'manage_tasks',
 				'fields'     => [
 					'card_id' => 'integer',
 					'user_id' => 'integer',
@@ -75,14 +74,14 @@ class Card extends AbstractAjaxHandler {
 			],
 			'get_card_assignees' => [
 				'callback'   => [ $this, 'get_card_assignees' ],
-				'capability' => 'manage_options',
+				'permission' => 'manage_tasks',
 				'fields'     => [
 					'card_id' => 'integer',
 				]
 			],
 			'delete_card'        => [
 				'callback'   => [ $this, 'delete_card' ],
-				'capability' => 'manage_options',
+				'permission' => 'manage_tasks',
 				'fields'     => [
 					'card_id' => 'integer',
 				]

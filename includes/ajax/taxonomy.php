@@ -11,15 +11,15 @@ class Taxonomy extends AbstractAjaxHandler
         $this->actions = [
             'get_all_priorities' => [
                 'callback'   => [$this, 'get_all_priorities'],
-                'capability' => 'manage_options',
+                'permission' => 'manage_tasks',
             ],
             'get_all_labels' => [
                 'callback'   => [$this, 'get_all_labels'],
-                'capability' => 'manage_options',
+                'permission' => 'manage_tasks',
             ],
             'set_task_priority' => [
                 'callback'   => [$this, 'set_task_priority'],
-                'capability' => 'manage_options',
+                'permission' => 'manage_tasks',
                 'fields'     => [
                     'task_id' => 'integer',
                     'priority' => 'string',
@@ -27,7 +27,7 @@ class Taxonomy extends AbstractAjaxHandler
             ],
             'set_task_labels' => [
                 'callback'   => [$this, 'set_task_labels'],
-                'capability' => 'manage_options',
+                'permission' => 'manage_options',
                 'fields'     => [
                     'task_id' => 'integer',
                     'board_id'=> 'integer',
