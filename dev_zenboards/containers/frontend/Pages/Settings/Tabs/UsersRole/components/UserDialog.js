@@ -46,19 +46,36 @@ const roleSelectStyles = {
 
 const UserDialog = ({ isOpen = false, mode = 'manage', dialogOpen = { isShow: false, data: null }, setDialogOpen = () => { }, user = null }) => {
   const title = 'Manage permission';
-  const [role, setRole] = useState('');
+   const [roles, setRoles] = useState([]);
   const dispatch = useDispatch();
-  console.log({ role });
-  console.log({ user });
-  useEffect(() => {
-    if (user?.id) {
-      dispatch(updateUserRole({
-        userId: parseInt(user?.id),
-        role: role
-      }))
-    }
-  }, [role])
 
+  useEffect(() => {
+    if (user?.projects) {
+      setRoles(
+        user.projects.map((p) => ({
+          permission_id: p.permission_id,
+          role: p.role,
+        }))
+      );
+    }
+  }, [user]);
+
+  const handleRoleChange = (index, newRole) => {
+    setRoles((prev) =>
+      prev.map((r, i) => (i === index ? { ...r, role: newRole } : r))
+    );
+  };
+
+  const handleUpdateUserRole = () => {
+    if (user?.id && roles.length > 0) {
+      dispatch(
+        updateUserRole({
+          userId: parseInt(user.id),
+          permissions: roles,
+        })
+      );
+    }
+  };
 
   return (
     <Dialog.Root
@@ -121,7 +138,7 @@ const UserDialog = ({ isOpen = false, mode = 'manage', dialogOpen = { isShow: fa
                                   options={ROLE_OPTIONS}
                                   styles={roleSelectStyles}
                                   isSearchable={false}
-                                  onChange={(e) => { setRole(e.value) }}
+                                  onChange={(e) => handleRoleChange(i, e.value)}
                                 />
                               </Flex>
                             </Table.Cell>
@@ -136,7 +153,7 @@ const UserDialog = ({ isOpen = false, mode = 'manage', dialogOpen = { isShow: fa
 
             <Dialog.Footer borderTop="1px solid var(--zenboards-border-color)" padding="16px 24px">
               <Button size="sm" variant="outline" onClick={() => setDialogOpen(false)}>Cancel</Button>
-              <Button size="sm" background="#2A3BEE">{__('Save changes', 'zenboards')}</Button>
+              <Button size="sm" background="#2A3BEE" onClick={handleUpdateUserRole}>{__('Save changes', 'zenboards')}</Button>
             </Dialog.Footer>
 
             <Dialog.CloseTrigger asChild>

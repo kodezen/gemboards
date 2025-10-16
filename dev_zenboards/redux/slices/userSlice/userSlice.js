@@ -22,23 +22,28 @@ export const getUser = createAsyncThunk('zenBoard/getUser', (emailData, thunkAPI
   }
 })
 
-export const updateUserRole = createAsyncThunk('zenBoards/updateUserRole', async ({userId, role}, thunkAPI) => {
-  console.log("slices", userId, role);
-  try {
-    const response = await API.put(`${namespace}users/${userId}/${role}`)
-    console.log(response)
-    return response.data;
-  } catch (error) {
-    thunkAPI.dispatch(
-      showNotification({
-        message: error,
-        isShow: true,
-        type: 'error',
-      })
-    );
-    return thunkAPI.rejectWithValue(error.message);
+export const updateUserRole = createAsyncThunk(
+  'zenBoards/updateUserRole',
+  async ({ userId, permissions }, thunkAPI) => {
+    try {
+      const response = await API.put(
+        `${namespace}users/${userId}/update-role`,
+        { permissions }
+      );
+      return response.data;
+    } catch (error) {
+      thunkAPI.dispatch(
+        showNotification({
+          message: error?.message || 'Failed to update user role',
+          isShow: true,
+          type: 'error',
+        })
+      );
+      return thunkAPI.rejectWithValue(error.message);
+    }
   }
-})
+);
+
 
 const userSlice = createSlice({
   name: 'users',
