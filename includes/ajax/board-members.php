@@ -14,7 +14,7 @@ class BoardMembers extends AbstractAjaxHandler
         $this->actions = [
             'add_member' => [
                 'callback' => [$this, 'add_member'],
-                'capability' => 'manage_options',
+                'permission' => 'manage_boards',
                 'fields' => [
                     'board_id' => 'integer',
                     'user_id' => 'integer',
@@ -22,14 +22,14 @@ class BoardMembers extends AbstractAjaxHandler
             ],
             'get_board_members' => [
                 'callback' => [$this, 'get_board_members'],
-                'capability' => 'manage_options',
+                'permission' => 'manage_boards',
                 'fields' => [
                     'board_id' => 'integer',
                 ]
             ],
             'remove_member' => [
                 'callback' => [$this, 'remove_member'],
-                'capability' => 'manage_options',
+                'permission' => 'manage_boards',
                 'fields' => [
                     'board_id' => 'integer',
                     'user_id' => 'integer',
@@ -37,7 +37,7 @@ class BoardMembers extends AbstractAjaxHandler
             ],
              'get_user' => [ //@TODO: Remove this after implementing API to get all users
                 'callback'    => [$this, 'get_user'],
-                'capability'  => 'manage_options',
+                'permission'  => 'manage_boards',
                 'fields'      => [
                     'email' => 'string',
                 ],
