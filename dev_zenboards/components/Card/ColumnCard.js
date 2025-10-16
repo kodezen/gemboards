@@ -124,6 +124,8 @@ const ColumnCard = ({
           label: __("Duplicate", "zenboards"),
           value: "duplicate",
           icon: <HiOutlineDuplicate />,
+          tag: __('Comming Soon', 'zenboards'),
+          disabled: true,
           styles: {
             fontWeight: '600',
           },
@@ -151,6 +153,8 @@ const ColumnCard = ({
           label: __("Archive", "zenboards"),
           value: "archive",
           icon: <LuArchive />,
+          tag: __('Comming Soon', 'zenboards'),
+          disabled: true,
           styles: {
             fontWeight: '600',
           },
