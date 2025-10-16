@@ -13,6 +13,7 @@ import { CiSearch } from "react-icons/ci";
 import { IoSettingsOutline } from "react-icons/io5";
 import { MdLogout } from 'react-icons/md';
 import { GoSidebarCollapse, GoSidebarExpand } from 'react-icons/go';
+import UserNotification from '@ZComponents/UserNotification';
 
 const Topbar = ({ setToggleOpen, toggleOpen }) => {
     const [searchQuery, setSearchQuery] = useState('');
@@ -129,7 +130,7 @@ const Topbar = ({ setToggleOpen, toggleOpen }) => {
                         </Portal>
                     </Menu.Root>
 
-                    <Button
+                    {/* <Button
                         height="auto"
                         minWidth="auto"
                         padding="4px"
@@ -138,7 +139,8 @@ const Topbar = ({ setToggleOpen, toggleOpen }) => {
                         borderRadius="4px"
                     >
                         <IoMdNotificationsOutline />
-                    </Button>
+                    </Button> */}
+                    <UserNotification />
                 </HStack>
             </Flex>
 
