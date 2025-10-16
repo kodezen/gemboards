@@ -15,6 +15,7 @@ import { FaRegTrashAlt } from 'react-icons/fa';
 import { LuPencil } from 'react-icons/lu';
 import MarketingTag from '@ZComponents/MarketingTag';
 import { folderIcon, projectIcon, scrumIcon } from '../../../../../../assets/icons';
+import { current_user_can } from '@ZUtils/helper';
 
 const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
     const projects = useSelector(state => state.projects);
@@ -98,26 +99,33 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
                         {__('PROJECT', 'zenboards')}
                     </Text>
                 )}
-                <Button
-                    aria-label="Add project"
-                    variant="plain"
-                    size="xs"
-                    padding="4px"
-                    minWidth="auto"
-                    height="auto"
-                    onClick={() => setOpenModal(true)}
-                >
-                    <GoPlus />
-                </Button>
+                {current_user_can.manage_options && (
+                    <Button
+                        aria-label="Add project"
+                        variant="plain"
+                        size="xs"
+                        padding="4px"
+                        minWidth="auto"
+                        height="auto"
+                        onClick={() => setOpenModal(true)}
+                    >
+                        <GoPlus />
+                    </Button>
+                )}
             </Flex>
 
-            {projects?.data?.length === 0 && (
+            {(current_user_can.manage_options && projects.data?.length === 0) && (
                 <Text fontSize="14px" fontWeight="500" lineHeight="16px" textAlign="center">
                     {__('Add projects to see the available list here.', 'zenboards')}
                 </Text>
             )}
+            {(!current_user_can.manage_options && projects.data?.length === 0) && (
+                <Text fontSize="14px" fontWeight="500" lineHeight="16px" textAlign="center">
+                    {__('You don’t have any projects assigned yet.', 'zenboards')}
+                </Text>
+            )}
 
-            {projects.data.map((project, index, array) => (
+            {projects.data?.length > 0 &&  projects.data.map((project, index, array) => (
                 <>
                     <Flex
                         alignItems="center"

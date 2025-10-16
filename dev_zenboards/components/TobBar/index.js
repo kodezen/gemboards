@@ -29,6 +29,7 @@ const Topbar = ({ setToggleOpen, toggleOpen }) => {
     ;
     useEffect(() => {
         if (searchQuery && shouldShowSearchable) {
+            if(current_user_id === "0" || !current_user_id) return;
             setIsOpen(true);
             setLoading(true);
             dispatch(getUser({ email: searchQuery })).finally(() => setLoading(false));
