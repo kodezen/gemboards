@@ -7,125 +7,143 @@ use ZenBoards\WpOrm\DB;
 use ZenBoards\Schemas\ProjectSchema;
 use ZenBoards\Utils\Helper;
 
-if (! defined("ABSPATH")) exit;
+if ( ! defined( "ABSPATH" ) ) {
+	exit;
+}
 
-class Project extends AbstractAjaxHandler
-{
-    public function __construct()
-    {
-        $this->actions = [
-            'create_project' => [
-                'callback' => [$this, 'create_project'],
-                'capability' => 'manage_options',
-                'fields' => [
-                    'id' => 'integer',
-                    'title' => 'string',
-                    'slug' => 'string',
-                    'description' => 'string',
-                    'icon' => 'string',
-                    'color' => 'string',
-                    'owner_id' => 'integer',
-                ]
-            ],
-            'get_project' => [
-                'callback' => [$this, 'get_project'],
-                'capability' => 'manage_options',
-                'fields' => [ 'id' => 'integer' ]
-            ],
-            'get_projects' => [
-                'callback' => [$this, 'get_projects'],
-                'capability' => 'manage_options',
-            ],
-            'delete_project' => [
-                'callback' => [$this, 'delete_project'],
-                'capability' => 'manage_options',
-                'fields' => [ 'id' => 'integer' ]
-            ],
-        ];
-    }
+class Project extends AbstractAjaxHandler {
+	public function __construct() {
+		$this->actions = [
+			'create_project' => [
+				'callback'   => [ $this, 'create_project' ],
+				'capability' => 'manage_options',
+				'fields'     => [
+					'id'          => 'integer',
+					'title'       => 'string',
+					'slug'        => 'string',
+					'description' => 'string',
+					'icon'        => 'string',
+					'color'       => 'string',
+					'owner_id'    => 'integer',
+				]
+			],
+			'get_project'    => [
+				'callback'   => [ $this, 'get_project' ],
+				'capability' => 'manage_options',
+				'fields'     => [ 'id' => 'integer' ]
+			],
+			'get_projects'   => [
+				'callback'   => [ $this, 'get_projects' ],
+				'capability' => 'manage_options',
+			],
+			'delete_project' => [
+				'callback'   => [ $this, 'delete_project' ],
+				'capability' => 'manage_options',
+				'fields'     => [ 'id' => 'integer' ]
+			],
+		];
+	}
 
-    public function create_project($request)
-    {
-        $id     = $request['id'] ?? 0;
-        $title  = $request['title'] ?? '';
-        $slug   = $request['slug'] ?? sanitize_title($title);
-        $desc   = $request['description'] ?? '';
-        $icon   = $request['icon'] ?? null;
-        $color  = $request['color'] ?? null;
-        $owner  = $request['owner_id'] ?? get_current_user_id();
+	public function create_project( $request ) {
+		$id    = $request['id'] ?? 0;
+		$title = $request['title'] ?? '';
+		$slug  = $request['slug'] ?? sanitize_title( $title );
+		$desc  = $request['description'] ?? '';
+		$icon  = $request['icon'] ?? null;
+		$color = $request['color'] ?? null;
+		$owner = $request['owner_id'] ?? get_current_user_id();
 
-        if (empty($title)) {
-            wp_send_json_error(['message' => 'Project title is required.']);
-        }
+		if ( empty( $title ) ) {
+			wp_send_json_error( [ 'message' => 'Project title is required.' ] );
+		}
 
-        $project = new DB(Helper::PROJECTS_TABLE_NAME);
+		$project = new DB( Helper::PROJECTS_TABLE_NAME );
 
-        try {
-            $data = $project->updateOrCreate(
-                ['id' => $id],
-                [
-                    'title'       => $title,
-                    'slug'        => $slug,
-                    'description' => $desc,
-                    'icon'        => $icon,
-                    'color'       => $color,
-                    'owner_id'    => $owner,
-                ]
-            );
+		try {
+			$data = $project->updateOrCreate(
+				[ 'id' => $id ],
+				[
+					'title'       => $title,
+					'slug'        => $slug,
+					'description' => $desc,
+					'icon'        => $icon,
+					'color'       => $color,
+					'owner_id'    => $owner,
+				]
+			);
 
-            wp_send_json_success($data->withSchema(ProjectSchema::class)->toArray() ?? []);
-        } catch (\Exception $e) {
-            wp_send_json_error(['message' => 'Failed: ' . $e->getMessage()]);
-        }
-    }
+			if ( 0 === $id && isset( $data->id ) ) {
+				global $wpdb;
+				$permission_table = $wpdb->prefix . Helper::PERMISSIONS_TABLE_NAME;
+				$wpdb->insert(
+					$permission_table,
+					[
+						'user_id'     => $owner,
+						'object_id'   => $data->id,
+						'object_type' => 'project',
+						'role'        => 'admin',
+					]
+				);
+			}
 
-    public function get_project($request)
-    {
-        $id = $request['id'] ?? 0;
-        if (empty($id)) {
-            wp_send_json_error(['message' => 'Project ID is required.']);
-        }
+			wp_send_json_success( $data->withSchema( ProjectSchema::class )->toArray() ?? [] );
+		} catch ( \Exception $e ) {
+			wp_send_json_error( [ 'message' => 'Failed: ' . $e->getMessage() ] );
+		}
+	}
 
-        $project = new DB(Helper::PROJECTS_TABLE_NAME);
+	public function get_project( $request ) {
+		$id = $request['id'] ?? 0;
+		if ( empty( $id ) ) {
+			wp_send_json_error( [ 'message' => 'Project ID is required.' ] );
+		}
 
-        try {
-            $data = $project->findOrFail($id);
-            wp_send_json_success($data->withSchema(ProjectSchema::class)->toArray() ?? []);
-        } catch (\Exception $e) {
-            wp_send_json_error(['message' => 'Project not found: ' . $e->getMessage()]);
-        }
-    }
+		$project = new DB( Helper::PROJECTS_TABLE_NAME );
 
-    public function get_projects()
-    {
-        $project = new DB(Helper::PROJECTS_TABLE_NAME);
+		try {
+			$data = $project->findOrFail( $id );
+			wp_send_json_success( $data->withSchema( ProjectSchema::class )->toArray() ?? [] );
+		} catch ( \Exception $e ) {
+			wp_send_json_error( [ 'message' => 'Project not found: ' . $e->getMessage() ] );
+		}
+	}
 
-        try {
-            $data = $project->get()->withSchema(ProjectSchema::class)->toArray();
-            wp_send_json_success($data ?? []);
-        } catch (\Exception $e) {
-            wp_send_json_error(['message' => 'Error fetching projects: ' . $e->getMessage()]);
-        }
-    }
+	public function get_projects() {
+		$project = new DB( Helper::PROJECTS_TABLE_NAME );
 
-    public function delete_project($request)
-    {
-        $id = $request['id'] ?? 0;
-        if (empty($id)) {
-            wp_send_json_error(['message' => 'Project ID is required.']);
-        }
+		try {
+			$data = $project->get()->withSchema( ProjectSchema::class )->toArray();
+			wp_send_json_success( $data ?? [] );
+		} catch ( \Exception $e ) {
+			wp_send_json_error( [ 'message' => 'Error fetching projects: ' . $e->getMessage() ] );
+		}
+	}
 
-        $project = new DB(Helper::PROJECTS_TABLE_NAME);
+	public function delete_project( $request ) {
+		$id = $request['id'] ?? 0;
+		if ( empty( $id ) ) {
+			wp_send_json_error( [ 'message' => 'Project ID is required.' ] );
+		}
 
-        try {
-            $deleted = $project->where('id', '=', $id)->delete();
-            if ($deleted) {
-                wp_send_json_success(['message' => 'Project deleted successfully.']);
-            } else {
-                wp_send_json_error(['message' => 'Failed to delete project.']);
-            }
-        } catch (\Exception $e) {
-            wp_send_json_error(['message' => 'Error deleting project: ' . $e->getMessage()]);
-        }
-    }
+		$project = new DB( Helper::PROJECTS_TABLE_NAME );
+
+		try {
+			$deleted = $project->where( 'id', '=', $id )->delete();
+			if ( $deleted ) {
+				global $wpdb;
+				$permission_table = $wpdb->prefix . Helper::PERMISSIONS_TABLE_NAME;
+				$wpdb->query(
+					$wpdb->prepare(
+						"DELETE FROM $permission_table WHERE object_id = %d AND object_type = 'project'", $id
+					)
+				);
+
+				wp_send_json_success( [ 'message' => 'Project deleted successfully.' ] );
+			} else {
+				wp_send_json_error( [ 'message' => 'Failed to delete project.' ] );
+			}
+		} catch ( \Exception $e ) {
+			wp_send_json_error( [ 'message' => 'Error deleting project: ' . $e->getMessage() ] );
+		}
+	}
 }
