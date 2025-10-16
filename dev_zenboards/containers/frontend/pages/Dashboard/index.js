@@ -26,6 +26,7 @@ import ZBTabs from '@ZComponents/Chakra/Tabs';
 import Overview from './Overview';
 import Project from './Projects';
 import { LuChartColumnBig } from "react-icons/lu";
+import MarketingTag from '@ZComponents/MarketingTag';
 
 const Dashboard = () => {
     const boards = useSelector(state => state.boards);
@@ -114,7 +115,6 @@ const Dashboard = () => {
             {/* <MyTasksTabContiner /> */}
             {/* <DashboardFormInner/> */}
 
-
             <Text padding="14px 20px" fontSize='0.875rem' fontWeight='500' color='var(--zenboards-gray-color)' borderBottom='1px solid var(--zenboards-border-color)'>{__('Dashboard', 'zenboards')}</Text>
 
             <ZBTabs
@@ -126,9 +126,12 @@ const Dashboard = () => {
                 tabHoverStyle={{ color: "var(--zenboards-primary-color)" }}
                 externalItem={
                     <>
+                        <MarketingTag tag={__('Coming Soon', 'zenboards')} />
                         <Button
                             variant="outline"
                             Button mb="4px 0"
+                            height="auto"
+                            padding="4px"
                         // onClick={() => setIsOpenTaskDrawer(true)}
                         >
                             <IoFilter />
