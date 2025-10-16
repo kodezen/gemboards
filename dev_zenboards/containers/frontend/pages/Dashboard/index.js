@@ -26,6 +26,7 @@ import ZBTabs from '@ZComponents/Chakra/Tabs';
 import Overview from './Overview';
 import Project from './Projects';
 import { LuChartColumnBig } from "react-icons/lu";
+import { current_user_id } from '@ZUtils/helper';
 
 const Dashboard = () => {
     const boards = useSelector(state => state.boards);
@@ -40,6 +41,7 @@ const Dashboard = () => {
 
     useEffect(() => {
         if (!boards.data || (boards.data && boards.data.length <= 1)) {
+            if(current_user_id === "0" || !current_user_id) return;
             setDataFetching(true);
             dispatch(getAllBoards()).finally(() => setDataFetching(false));
         }
