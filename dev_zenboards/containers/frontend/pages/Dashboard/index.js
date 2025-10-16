@@ -121,7 +121,7 @@ const Dashboard = () => {
                 headerStyles={{ height: "48px" }}
                 tabs={tabs}
                 defaultValue="overview"
-                localStorageKey="zenboard-board-type-view"
+                // localStorageKey="zenboard-board-type-view"
                 tabSelectedStyle={{ color: "var(--zenboards-primary-color)" }}
                 tabHoverStyle={{ color: "var(--zenboards-primary-color)" }}
                 externalItem={

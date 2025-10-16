@@ -9,7 +9,7 @@ import { combineDateTimeToISO } from './helper.js';
 //icons
 import { RiCloseLargeLine } from "react-icons/ri";
 
-const CustomDateDropdown = ({ setIsOpen, columnIndex, cardIndex, cardData }) => {
+const CustomDateDropdown = ({ setIsOpen, columnIndex, cardIndex, cardData, top, left }) => {
     const { setFieldValue, handleSubmit, values } = useFormikContext();
     const [startDate, setStartDate] = useState(new Date());
     const [endDate, setEndDate] = useState(null);
@@ -23,7 +23,7 @@ const CustomDateDropdown = ({ setIsOpen, columnIndex, cardIndex, cardData }) => 
     const handleSave = () => {
         setFieldValue(`columns[${columnIndex}].cards[${cardIndex}].started_date`, combineDateTimeToISO({dateParam: formatDateForTaskDetails(startDate), time: formatTimeAMPM(startDate)}));
         setFieldValue(`columns[${columnIndex}].cards[${cardIndex}].due_date`, combineDateTimeToISO({dateParam: formatDateForTaskDetails(endDate), time: formatTimeAMPM(endDate)}));
-        setFieldValue('task_id', cardData.task_id);
+        setFieldValue('task_id', cardData?.task_id);
         handleSubmit();
         setIsOpen(false);
     }
@@ -32,7 +32,7 @@ const CustomDateDropdown = ({ setIsOpen, columnIndex, cardIndex, cardData }) => 
         setFieldValue(`columns[${columnIndex}].cards[${cardIndex}].date_time.startDate`, "");
         setFieldValue(`columns[${columnIndex}].cards[${cardIndex}].date_time.endDate`, "");
         setFieldValue(`columns[${columnIndex}].cards[${cardIndex}].date_time.time`, "");
-        setFieldValue('task_id', cardData.task_id);
+        setFieldValue('task_id', cardData?.task_id);
         handleSubmit();
         setIsOpen(false);
     }
@@ -46,8 +46,8 @@ const CustomDateDropdown = ({ setIsOpen, columnIndex, cardIndex, cardData }) => 
             padding="12px"
             borderWidth="1px"
             position="absolute"
-            top="270px"
-            left="164px"
+            top={top ? top : "270px"}
+            left={left ? left : "270px"}
             zIndex="9999"
             bg="#FFF"
             boxShadow="0 0 1px 0 rgba(20, 26, 36, 0.30), 0 4px 8px 0 rgba(20, 26, 36, 0.10)"

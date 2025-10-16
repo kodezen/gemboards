@@ -31,12 +31,16 @@ const AvatarGroupList = ({
                 <Avatar.Root variant="subtle" onClick={onClick} cursor="pointer">
                     <Avatar.Fallback>+{remainingCount}</Avatar.Fallback>
                 </Avatar.Root>
-            ) : isAssignable && (
-                <Avatar.Root size="xs" cursor="pointer" onClick={onClick}>
-                    <Avatar.Fallback>
-                        <Icon as={GoPlus} fontSize={fontSize} />
-                    </Avatar.Fallback>
-                </Avatar.Root>
+            ) : (
+                <>
+                    {isAssignable && (
+                        <Avatar.Root size="xs" cursor="pointer" onClick={onClick}>
+                            <Avatar.Fallback>
+                                <Icon as={GoPlus} fontSize={fontSize} />
+                            </Avatar.Fallback>
+                        </Avatar.Root>
+                    )}
+                </>
             )}
         </AvatarGroup>
     )

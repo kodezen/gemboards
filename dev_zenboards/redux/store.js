@@ -9,6 +9,7 @@ import tasksReducer from './slices/tasksSlice/tasksSlice';
 import projectReducer from './slices/projectSlice/projectSlice';
 import dashboardReducer from './slices/dashboardSlice/dashboardSlice';
 import authReducer from './slices/authSlice/authSlice';
+import userNotificationReducer from './slices/userNotificationSlice/userNotificationSlice';
 
 let middleware = [];
 if ( process.env.NODE_ENV !== 'production' ) {
@@ -25,6 +26,7 @@ const store = configureStore( {
 		tasks: tasksReducer,
 		notification: notificationReducer,
 		settings: settingReducer,
+		userNotifications: userNotificationReducer,
 	},
 	middleware: ( getDefaultMiddleware ) =>
 		getDefaultMiddleware().concat( ...middleware ),
