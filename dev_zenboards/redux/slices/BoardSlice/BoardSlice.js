@@ -1,5 +1,5 @@
 import { createAsyncThunk, createSlice, current } from "@reduxjs/toolkit";
-import { API, getColumnData, getInitialCardData, makeRequest, namespace, rest_url } from "@ZUtils/helper";
+import { API, current_user_id, getColumnData, getInitialCardData, makeRequest, namespace, rest_url } from "@ZUtils/helper";
 import { showNotification } from "../notificationSlice/notificationSlice";
 import { __ } from "@wordpress/i18n";
 import { createColumn, deleteColumn, updateColumn } from "./columns/columns";
@@ -12,6 +12,7 @@ import { createLabel, deleteLabel, updateTaskLabels } from "./TaskDetailsActions
 import { deleteProject } from "../projectSlice/projectSlice";
 
 export const getAllWpUsers = createAsyncThunk('zenBoards/getAllWpUsers', async (_, thunkAPI) => {
+    if(current_user_id === "0" || !current_user_id) return;
     try {
         const response = await API.get(`${rest_url}wp/v2/users`);
         return response.data;
@@ -28,6 +29,7 @@ export const getAllWpUsers = createAsyncThunk('zenBoards/getAllWpUsers', async (
 })
 
 export const getAllBoards = createAsyncThunk('zenBoards/getAllBoards', async (_, thunkAPI) => {
+    if(current_user_id === "0" || !current_user_id) return;
     try {
         const response = await API.get(`${namespace}boards`)
         return response.data;
