@@ -37,7 +37,18 @@ const CreateFolderForminner = () => {
 					onBlur={(e) => setFieldValue('folder_slug', generateSlug(e.target.value))}
 				/>
 			</Box>
-			<Flex
+		</VStack>
+	);
+};
+
+export default CreateFolderForminner;
+
+
+/****
+ * 
+ * Make private
+ * 
+ * <Flex
 				justifyContent="space-between"
 				alignItems="center"
 				width="100%"
@@ -56,6 +67,7 @@ const CreateFolderForminner = () => {
 					name="is_private"
 					onChange={(e) => setFieldValue('is_private', e.target.checked)}
 				/>
+
 				{/* <ZenTopBar
 					title={__( 'Make Private', 'zenboards' )}
 					titleSize="md"
@@ -81,10 +93,8 @@ const CreateFolderForminner = () => {
 							) }
 						</Field>
 					}
-				/> */}
-			</Flex>
-		</VStack>
-	);
-};
-
-export default CreateFolderForminner;
+				// /> */
+			// </Flex>
+//  * 
+//  * 
+//  * *****/ 

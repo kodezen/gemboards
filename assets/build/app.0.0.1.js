@@ -11094,7 +11094,6 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/box/box.js");
 /* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/typography/text.js");
 /* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/input/input.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/flex/flex.js");
 /* harmony import */ var formik__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! formik */ "./node_modules/formik/dist/formik.esm.js");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
@@ -11115,13 +11114,13 @@ const CreateFolderForminner = () => {
   const {
     setFieldValue
   } = (0,formik__WEBPACK_IMPORTED_MODULE_5__.useFormikContext)();
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.VStack, {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.VStack, {
     display: "flex",
     flexDirection: "column",
     gap: "24px",
     alignSelf: "stretch",
     fontFamily: "Inter",
-    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Box, {
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Box, {
       spaceY: "6px",
       width: "100%",
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Text, {
@@ -11140,33 +11139,65 @@ const CreateFolderForminner = () => {
         borderRadius: "4px",
         onBlur: e => setFieldValue('folder_slug', (0,_ZUtils_helper__WEBPACK_IMPORTED_MODULE_3__.generateSlug)(e.target.value))
       })]
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Flex, {
-      justifyContent: "space-between",
-      alignItems: "center",
-      width: "100%",
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Flex, {
-        direction: "column",
-        gap: 2,
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Text, {
-          fontSize: "0.875rem",
-          fontWeight: " 500",
-          as: 'label',
-          m: 0,
-          children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Make Private', 'zenboards')
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Text, {
-          fontSize: "0.75rem",
-          m: 0,
-          children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Only you and invited members have access', 'zenboards')
-        })]
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(formik__WEBPACK_IMPORTED_MODULE_5__.Field, {
-        as: _ZComponents_CustomSwitch__WEBPACK_IMPORTED_MODULE_2__["default"],
-        name: "is_private",
-        onChange: e => setFieldValue('is_private', e.target.checked)
-      })]
-    })]
+    })
   });
 };
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (CreateFolderForminner);
+
+/****
+ * 
+ * Make private
+ * 
+ * <Flex
+				justifyContent="space-between"
+				alignItems="center"
+				width="100%"
+			>
+				<Flex direction="column" gap={2}>
+					<Text fontSize="0.875rem" fontWeight=" 500" as={'label'} m={0}>
+						{__('Make Private', 'zenboards')}
+					</Text>
+					<Text fontSize="0.75rem" m={0}>
+						{__('Only you and invited members have access', 'zenboards')}
+					</Text>
+				</Flex>
+
+				<Field
+					as={CustomSwitch}
+					name="is_private"
+					onChange={(e) => setFieldValue('is_private', e.target.checked)}
+				/>
+
+				{/* <ZenTopBar
+					title={__( 'Make Private', 'zenboards' )}
+					titleSize="md"
+					subtitle={__('Only you and invited members have access','zenboards')}
+					subtitleSize="sm"
+					subtitleWeight="normal"
+					padding="0"
+					borderBottomWidth="0"
+					rightContent={
+						<Field name="isPrivate">
+							{ ( { field } ) => (
+								<CustomSwitch
+									{ ...field }
+									value={ field.value }
+									onChange={ ( e ) =>
+										setFieldValue(
+											'isPrivate',
+											e.target.checked
+										)
+									}
+									name="isPrivate"
+								/>
+							) }
+						</Field>
+					}
+				// /> */
+// </Flex>
+//  * 
+//  * 
+//  * *****/
 
 /***/ }),
 
@@ -11242,7 +11273,7 @@ const CreateFolder = ({
     };
   };
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZComponents_Modal_ReactFormikModal__WEBPACK_IMPORTED_MODULE_2__["default"], {
-    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Create Folder', 'zenboards'),
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)(id ? 'Update Folder' : 'Create Folder', 'zenboards'),
     isOpen: openModal,
     onRequestClose: onRequestClose,
     submitButtonLabel: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)(id ? 'Update' : 'Create', 'zenboards'),
