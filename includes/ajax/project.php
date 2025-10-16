@@ -36,6 +36,15 @@ class Project extends AbstractAjaxHandler {
 				'callback'   => [ $this, 'get_projects' ],
 				'capability' => 'manage_options',
 			],
+			'add_project_member'     => [
+				'callback'   => [ $this, 'add_member' ],
+				'capability' => 'manage_options',
+				'fields'     => [
+					'id'      => 'integer',
+					'user_id' => 'integer',
+					'role'    => 'string',
+				]
+			],
 			'delete_project' => [
 				'callback'   => [ $this, 'delete_project' ],
 				'capability' => 'manage_options',
@@ -117,6 +126,53 @@ class Project extends AbstractAjaxHandler {
 		} catch ( \Exception $e ) {
 			wp_send_json_error( [ 'message' => 'Error fetching projects: ' . $e->getMessage() ] );
 		}
+	}
+
+	public function add_member( array $payload ) {
+		if ( ! isset( $payload['id'] ) ) {
+			wp_send_json_error( [ 'message' => __( 'Project ID is required.', 'zenboards' ) ] );
+		}
+
+		if ( ! isset( $payload['user_id'] ) ) {
+			wp_send_json_error( [ 'message' => __( 'User ID is required.', 'zenboards' ) ] );
+		}
+
+		$project_id = absint( $payload['id'] );
+		$user       = get_user( $payload['user_id'] );
+		if ( ! $user ) {
+			wp_send_json_error( [ 'message' => __( 'User not found.', 'zenboards' ) ] );
+		}
+
+		$permission = ( new DB( Helper::PERMISSIONS_TABLE_NAME ) )
+			->where( 'object_id', $project_id )
+			->where( 'object_type', 'project' )
+			->where( 'user_id', $user->ID )
+			->first();
+		if ( $permission ) {
+			wp_send_json_error( [ 'message' => __( 'Permission already exists.', 'zenboards' ) ] );
+		}
+
+		$role = $payload['role'] ?? 'member';
+
+		global $wpdb;
+		$table = $wpdb->prefix . Helper::PERMISSIONS_TABLE_NAME;
+		$wpdb->insert(
+			$table,
+			[
+				'user_id'     => $user->ID,
+				'object_id'   => $project_id,
+				'object_type' => 'project',
+				'role'        => $role,
+			],
+			[
+				'%d',
+				'%d',
+				'%s',
+				'%s',
+			]
+		);
+
+		wp_send_json_success();
 	}
 
 	public function delete_project( $request ) {

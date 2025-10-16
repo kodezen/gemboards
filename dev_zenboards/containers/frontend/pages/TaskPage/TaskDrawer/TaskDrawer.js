@@ -1,7 +1,7 @@
 import React from 'react';
 import { __ } from '@wordpress/i18n';
 import ZbDrawer from '@ZComponents/Drawer';
-import { AvatarFallback, AvatarImage, AvatarRoot, CheckboxControl, CheckboxHiddenInput, CheckboxLabel, CheckboxRoot, Flex, Input, InputGroup, Text } from '@chakra-ui/react';
+import { AvatarFallback, AvatarImage, AvatarRoot, Badge, CheckboxControl, CheckboxHiddenInput, CheckboxLabel, CheckboxRoot, Flex, Input, InputGroup, Text } from '@chakra-ui/react';
 import Dropdown from '@ZComponents/Dropdown';
 //icons
 import { CiSearch } from "react-icons/ci";
@@ -52,7 +52,8 @@ const TaskDrawer = ({
             closeOnInteractOutside={false}
         >
             <Flex flexDirection="column" alignItems="center" width="100%" gap="24px" marginTop="24px">
-                <InputGroup flex="1" startElement={<CiSearch />}>
+                <Badge colorPalette="yellow" size="lg" width="90%" margin="20px auto">{__('Feature coming soon', 'zenboards')}</Badge>
+                {/* <InputGroup flex="1" startElement={<CiSearch />}>
                     <Input placeholder="Search cards, members, and more..." />
                 </InputGroup>
 
@@ -101,7 +102,7 @@ const TaskDrawer = ({
                             </CheckboxRoot>
                         ))}
                     </Flex>
-                </Flex>
+                </Flex> */}
             </Flex>
         </ZbDrawer>
     );

@@ -203,8 +203,6 @@ const SortableColumn = ({
       <Box flexBasis="55%" flexShrink={0}>
         <Flex align="center" justifyContent="space-between" gap="8px" mr="20px">
           <Input
-            width="fit-content"
-            minWidth="180px"
             name="card_title"
             placeholder={__('Enter task name', 'zenboards')}
             value={newTask.title}
