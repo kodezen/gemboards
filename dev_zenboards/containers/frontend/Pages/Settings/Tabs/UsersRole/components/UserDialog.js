@@ -3,12 +3,12 @@ import { Button, Dialog, Portal, Separator, Fieldset, Flex, Text, Avatar, CloseB
 import Select from 'react-select';
 import { __ } from '@wordpress/i18n';
 import { useDispatch } from 'react-redux';
-import { updateUserRole } from '@ZRedux/slices/userSlice/userSlice';
+import { promoteToAdmin, updateUserRole } from '@ZRedux/slices/userSlice/userSlice';
 
 const ROLE_OPTIONS = [
-  { value: 'manager', label: 'Manager' },
-  { value: 'member', label: 'Member' },
-  { value: 'guest', label: 'Guest' },
+  { label: __('Manager', 'text-domain'), value: 'manager' },
+  { label: __('Member', 'text-domain'), value: 'member' },
+  { label: __('Guest', 'text-domain'), value: 'guest' },
 ];
 
 const roleSelectStyles = {
@@ -132,6 +132,14 @@ const UserDialog = ({
                         </Text>
                       </Flex>
                     </Flex>
+                    <Button
+                    onClick={()=> {
+                      dispatch(promoteToAdmin({user_id : user?.id}))
+                    }}
+                    background="#2A3BEE"
+                    >
+                      {__('Promote to ZenBoard admin', 'zenboards')}
+                    </Button>
                   </Flex>
 
                   <Box border="1px solid #E0E4E8" borderRadius="6px">
