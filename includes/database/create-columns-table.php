@@ -16,7 +16,8 @@ class CreateColumnsTable {
             title VARCHAR(100),
             slug VARCHAR(100),
             sort_order INT,
-            status_slug VARCHAR(50)
+            status_slug VARCHAR(50),
+            updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
         ) $charset_collate;";
 		dbDelta( $sql );
 	}

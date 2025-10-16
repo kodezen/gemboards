@@ -16,6 +16,8 @@ const SelectAndAddMembers = ({
     removeAction = () => { },
     setSearchQuery = () => { },
     suffix = 'board-card',
+    top,
+    left,
 }) => {
     const containerRef = useRef(null);
     useClickOutside(containerRef, () => setIsOpen(false));
@@ -23,6 +25,8 @@ const SelectAndAddMembers = ({
     const isAssigned = (memberId) => {
         return assignees.some(assignee => assignee.id === memberId);
     };
+
+    const nonAssignedMembers = members.filter(member => !assignees.some(assignee => assignee.id === member.id));
 
     const isHaveAssigned = members.some(member => assignees.some(assignee => assignee.id === member.id));
 
@@ -60,8 +64,8 @@ const SelectAndAddMembers = ({
             padding="12px"
             borderWidth="1px"
             position="absolute"
-            top={renderSwitch()}
-            left={"164px"}
+            top={top ? top : renderSwitch()}
+            left={left ? left : "164px"}
             zIndex="9999"
             bg="#FFF"
             boxShadow="0 0 1px 0 rgba(20, 26, 36, 0.30), 0 4px 8px 0 rgba(20, 26, 36, 0.10)"
@@ -105,7 +109,7 @@ const SelectAndAddMembers = ({
 
                 {loading ? <Spinner /> :
                     <Flex flexDirection="column" gap="4px" maxHeight="236px" overflowY="auto" onClick={(e) => e.stopPropagation()}>
-                        {members.length > 0 ? members?.map((member) => (
+                        {nonAssignedMembers.length > 0 ? nonAssignedMembers?.map((member) => (
                             <Flex width="100%" justifyContent="space-between" alignItems="center" cursor="pointer" _hover={{ bg: "gray.100" }} padding="4px" borderRadius="4px">
                                 <Flex gap="8px" onClick={() => addAction(member)} alignItems="center" width="100%">
                                     <AvatarRoot size="xs" key={member.id}>

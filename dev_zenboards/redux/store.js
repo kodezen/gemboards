@@ -7,7 +7,9 @@ import boardReducer from './slices/BoardSlice/BoardSlice';
 import userReducer from './slices/userSlice/userSlice';
 import tasksReducer from './slices/tasksSlice/tasksSlice';
 import projectReducer from './slices/projectSlice/projectSlice';
+import dashboardReducer from './slices/dashboardSlice/dashboardSlice';
 import authReducer from './slices/authSlice/authSlice';
+import userNotificationReducer from './slices/userNotificationSlice/userNotificationSlice';
 
 let middleware = [];
 if ( process.env.NODE_ENV !== 'production' ) {
@@ -16,6 +18,7 @@ if ( process.env.NODE_ENV !== 'production' ) {
 
 const store = configureStore( {
 	reducer: {
+		dashboard: dashboardReducer,
 		auth: authReducer,
 		users: userReducer,
 		projects: projectReducer,
@@ -23,6 +26,7 @@ const store = configureStore( {
 		tasks: tasksReducer,
 		notification: notificationReducer,
 		settings: settingReducer,
+		userNotifications: userNotificationReducer,
 	},
 	middleware: ( getDefaultMiddleware ) =>
 		getDefaultMiddleware().concat( ...middleware ),

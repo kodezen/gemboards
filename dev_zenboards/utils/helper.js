@@ -177,6 +177,14 @@ export const generateSlug = (value) => {
 		.replace(/[^a-z0-9-]/g, '');
 };
 
+export const sliceString = (text, length = 20, more = '...') => {
+	if (!text || text.length < length) {
+		return text;
+	}
+
+	return text.slice(0, length).replace(/(^[\s]+|[\s]+$)/g, '') + more;
+};
+
 export const formatCardDate = (start, end, time) => {
 	const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
 		"Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -353,6 +361,16 @@ export const handleSliceSuccess = (thunkAPI, message) => {
 			type: "success",
 		})
 	);
+};
+
+export const copyToClipboard = (copyText) => {
+	const tempInput = document.createElement('input');
+	tempInput.value = copyText;
+	document.body.appendChild(tempInput);
+	tempInput.select();
+	document.execCommand('copy');
+	document.body.removeChild(tempInput);
+	notification(__('copied', 'zenboards'), 'success')
 };
 
 export const initialColumnData = () => {

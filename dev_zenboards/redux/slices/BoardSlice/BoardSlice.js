@@ -1,4 +1,4 @@
-import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
+import { createAsyncThunk, createSlice, current } from "@reduxjs/toolkit";
 import { API, getColumnData, getInitialCardData, makeRequest, namespace, rest_url } from "@ZUtils/helper";
 import { showNotification } from "../notificationSlice/notificationSlice";
 import { __ } from "@wordpress/i18n";
@@ -9,6 +9,7 @@ import { addMemberToCard, removeMemberFromCard } from "./cardMember/cardMember";
 import { addTaskComment } from "./comments/comments";
 import { addCheckListInCard, deleteCheckListInCard, toggleCheckListItem } from "./checkList/checkList";
 import { createLabel, deleteLabel, updateTaskLabels } from "./TaskDetailsActions/TaskDetailsActions";
+import { deleteProject } from "../projectSlice/projectSlice";
 
 export const getAllWpUsers = createAsyncThunk('zenBoards/getAllWpUsers', async (_, thunkAPI) => {
     try {
@@ -113,7 +114,7 @@ export const createBoard = createAsyncThunk('zenBoards/createBoard', (boardData,
 
 export const updateBoard = createAsyncThunk('zenBoards/updateBoard', (boardData, thunkAPI) => {
     try {
-        return makeRequest('create_board', boardData)
+        return makeRequest('update_board', boardData)
             .then((res) => {
                 if (res?.success) {
                     thunkAPI.dispatch(
@@ -181,16 +182,30 @@ const boardSlice = createSlice({
                     return item;
                 });
             })
+            // .addCase(updateBoard.fulfilled, (state, action) => {
+            //     state.data = state.data.map((item) => {
+            //         if (Number(item.id) === Number(action.payload.id)) {
+            //             return { ...item, ...action.payload };
+            //         }
+            //         return item;
+            //     });
+            // })
             .addCase(updateBoard.fulfilled, (state, action) => {
-                state.data = state.data.map((item) => {
-                    if (Number(item.id) === Number(action.payload.id)) {
-                        return { ...item, ...action.payload };
-                    }
-                    return item;
-                });
+                const currentData = current(state.data);
+                const updated = currentData.map((item) => 
+                    Number(item?.id) === Number(action.payload.id) || Number(item?.board_id) === Number(action.payload.id)
+                        ? { ...item, ...action.payload, id: item.id }
+                        : item
+                );
+
+                state.data = updated;
             })
             .addCase(deleteBoard.fulfilled, (state, action) => {
                 state.data = state.data.filter((item) => item.board_id !== action.payload);
+            })
+            .addCase(deleteProject.fulfilled, (state, action) => {
+                const deletedProjectId = action.payload;
+                state.data = state.data.filter((board) => Number(board.project_id) !== Number(deletedProjectId));
             })
 
             // column management
@@ -402,8 +417,21 @@ const boardSlice = createSlice({
                 const board = state.data.find(b => Number(b.board_id) === Number(board_id));
                 if (!board) return;
 
-                board.board_assignee = [...(board.board_assignee ?? []), ...res];
+                const mergedMembers = [
+                    ...(board.board_assignee ?? []),
+                    ...res
+                ];
+
+                const uniqueMembers = Object.values(
+                    mergedMembers.reduce((acc, member) => {
+                        acc[member.id] = { ...acc[member.id], ...member };
+                        return acc;
+                    }, {})
+                );
+
+                board.board_assignee = uniqueMembers;
             })
+
 
             /**
              * add Card Member management

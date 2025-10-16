@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import {
-    Box, Button, useRecipe, Flex
+    Box, Button, useRecipe, Flex,
+    Text
 } from '@chakra-ui/react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Formik } from 'formik';
@@ -74,7 +75,7 @@ const Dashboard = () => {
 
     const tabs = [
         {
-            value: "Overview",
+            value: "overview",
             label: "Overview",
             icon: <LuChartColumnBig size={18} />,
             content: <>
@@ -82,7 +83,7 @@ const Dashboard = () => {
             </>
         },
         {
-            value: "Projects",
+            value: "projects",
             label: "Projects",
             icon: <LuSquareKanban size={18} />,
             content: <>
@@ -92,14 +93,7 @@ const Dashboard = () => {
     ]
 
     return (
-        <Box
-            // maxW="1072px" 
-            p="16px"
-        // mx="auto"
-        // display="flex" 
-        // flexDirection="column"
-        // gap="40px"
-        >
+        <>
             {/* <Formik
                 enableReinitialize
                 initialValues={getBoardsInitialValue(id, boards.data)}
@@ -120,29 +114,30 @@ const Dashboard = () => {
             {/* <MyTasksTabContiner /> */}
             {/* <DashboardFormInner/> */}
 
-            <Box>
-                <Box fontSize='0.875rem' padding={2} fontWeight='500' color='var(--zenboards-gray-color)' borderBottom='1px solid var(--zenboards-border-color)'>{__('Dashboard', 'zenboards')}
-                </Box>
 
-                <ZBTabs
-                    tabs={tabs}
-                    defaultValue="Overview"
-                    localStorageKey="zenboard-board-type-view"
-                    externalItem={
-                        <>
-                            <Flex gap="8px">
-                                <Button mb="4px" variant="outline"
-                                // onClick={() => setIsOpenTaskDrawer(true)}
-                                >
-                                    <IoFilter />
-                                    {__('Filter', 'zenboards')}
-                                </Button>
-                            </Flex>
-                        </>
-                    }
-                />
-            </Box>
-        </Box>
+            <Text padding="14px 20px" fontSize='0.875rem' fontWeight='500' color='var(--zenboards-gray-color)' borderBottom='1px solid var(--zenboards-border-color)'>{__('Dashboard', 'zenboards')}</Text>
+
+            <ZBTabs
+                headerStyles={{ height: "48px" }}
+                tabs={tabs}
+                defaultValue="overview"
+                // localStorageKey="zenboard-board-type-view"
+                tabSelectedStyle={{ color: "var(--zenboards-primary-color)" }}
+                tabHoverStyle={{ color: "var(--zenboards-primary-color)" }}
+                externalItem={
+                    <>
+                        <Button
+                            variant="outline"
+                            Button mb="4px 0"
+                        // onClick={() => setIsOpenTaskDrawer(true)}
+                        >
+                            <IoFilter />
+                            {__('Filter', 'zenboards')}
+                        </Button>
+                    </>
+                }
+            />
+        </>
     );
 };
 

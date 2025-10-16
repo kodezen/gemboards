@@ -135,7 +135,7 @@ class Model {
 			case 'datetime':
 				try { return new \DateTime($value); } catch (\Exception $e) { return null; }
 			case 'date':
-				try { return (new \DateTime($value))->format('Y-m-d'); } catch (\Exception $e) { return null; }
+				try { return ! empty($value) && '0000-00-00' !== $value ? (new \DateTime($value))->format('Y-m-d') : null; } catch (\Exception $e) { return null; }
 			case 'timestamp':
 				return is_numeric($value) ? (int) $value : strtotime($value);
 			case 'json':

@@ -1,25 +1,22 @@
 import { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { Box, Flex, IconButton, Text } from '@chakra-ui/react';
 import FormInner from './FormInner/FormInner';
 import ReactFormikModal from '@ZComponents/Modal/ReactFormikModal';
 import { useDispatch, useSelector } from 'react-redux';
 import { getInitialValues } from './helper';
-import { createProject, deleteProject, getProjects } from '@ZRedux/slices/projectSlice/projectSlice';
-import ZBMenu from '@ZComponents/Chakra/ZBMenu';
+import { createProject, getProjects } from '@ZRedux/slices/projectSlice/projectSlice';
 import { createBoard, getAllBoards } from '@ZRedux/slices/BoardSlice/BoardSlice';
 import { current_user_id, initialColumnData } from '@ZUtils/helper';
 import { createColumn } from '@ZRedux/slices/BoardSlice/columns/columns';
 import { addMemberToBoard } from '@ZRedux/slices/BoardSlice/boardMember/boardMember';
-import { createFolder, getFolders } from '@ZRedux/slices/projectSlice/folderActions';
+import { getFolders } from '@ZRedux/slices/projectSlice/folderActions';
 import ProjectMenus from './ProjectMenus';
-import { GoPlus } from 'react-icons/go';
 
-const CreateProject = () => {
-	const projects = useSelector(state => state.projects);
-	const folders = useSelector(state => state.folders);
-	const boards = useSelector(state => state.boards);
+const CreateProject = ({ toggleOpen }) => {
+	const projects = useSelector(state => state?.projects);
+	const boards = useSelector(state => state?.boards);
 	const [openModal, setOpenModal] = useState(false);
+	const [drawerOpen, setDrawerOpen] = useState(false);
 	const [id, setId] = useState(null);
 
 	const dispatch = useDispatch();
@@ -41,18 +38,7 @@ const CreateProject = () => {
 				// 1. Create project
 				const { payload: projectPayload } = await dispatch(createProject(values));
 
-				// 2. Create initial folder
-				const initialFolderData = {
-					id: 0,
-					project_id: projectPayload.id,
-					parent_id: projectPayload.id,
-					folder_title: 'Folder 1',
-					folder_slug: 'folder-1',
-					is_private: false
-				};
-				const { payload: folderPayload } = await dispatch(createFolder(initialFolderData));
-
-				// 3. Create initial board
+				// 2. Create initial board (directly under project, no folder)
 				const initialBoardData = {
 					id: 0,
 					board_title: 'List',
@@ -60,26 +46,60 @@ const CreateProject = () => {
 					board_type: 'kanaban',
 					description: '',
 					owner_id: current_user_id,
-					project_id: projectPayload.id,
-					folder_id: folderPayload.id,
+					project_id: projectPayload?.id,
+					folder_id: null,
 					board_assignee: [],
 					member_count: 0,
 				};
 				const { payload: boardPayload } = await dispatch(createBoard(initialBoardData));
 
-				// 4. Create default columns
+				// 3. Create default columns
 				const columns = initialColumnData();
 				await Promise.all(
 					columns.map(col =>
-						dispatch(createColumn({ ...col, board_id: boardPayload.board_id }))
+						dispatch(createColumn({ ...col, board_id: boardPayload?.board_id }))
 					)
 				);
 
-				// 5. Add current user to board
-				await dispatch(addMemberToBoard({ board_id: boardPayload.board_id, user_id: current_user_id }));
+				// 4. Add current user to board
+				await dispatch(addMemberToBoard({
+					board_id: boardPayload?.board_id,
+					user_id: current_user_id
+				}));
+
+				// 5. Add selected members to the board
+				if (values?.selectedMembers && values?.selectedMembers.length > 0) {
+					await Promise.all(
+						values?.selectedMembers.map(member =>
+							dispatch(addMemberToBoard({
+								board_id: boardPayload?.board_id,
+								user_id: member.id
+							}))
+						)
+					);
+				}
 			} else {
-				// Just update project if id exists
+				// Update project if id exists
+				const projectBoard = boards?.data?.find((board) => board?.project_id === values?.id);
+
 				await dispatch(createProject(values));
+
+				// Update board members if members changed
+				if (projectBoard && values?.selectedMembers) {
+					const currentMemberIds = projectBoard?.board_assignee?.map(m => m.id) || [];
+					const newMemberIds = values.selectedMembers.map(m => m.id);
+
+					// Add new members
+					const membersToAdd = values?.selectedMembers.filter(m => !currentMemberIds.includes(m.id));
+					await Promise.all(
+						membersToAdd.map(member =>
+							dispatch(addMemberToBoard({
+								board_id: projectBoard?.board_id,
+								user_id: member?.id
+							}))
+						)
+					);
+				}
 			}
 		} catch (error) {
 			console.error("Error in onSubmitHandler:", error);
@@ -90,27 +110,45 @@ const CreateProject = () => {
 	};
 
 	return (
-		<Box>
+		<>
 			<ProjectMenus
 				setId={setId}
 				setOpenModal={setOpenModal}
+				toggleOpen={toggleOpen}
 			/>
+
 			<ReactFormikModal
-				title={__('Create Project', 'zenboards')}
+				title={__(id ? 'Update Project' : 'Create Project', 'zenboards')}
 				isOpen={openModal}
 				onRequestClose={onRequestClose}
 				submitButtonLabel={__(id ? 'Update' : 'Create', 'zenboards')}
-				suffix="projects"
+				suffix="create-projects"
 				size="small"
 				formik={{
 					enableReinitialize: true,
-					initialValues: getInitialValues(id, projects.data),
+					initialValues: getInitialValues(id, projects.data, boards.data),
 					onSubmit: onSubmitHandler,
 				}}
+				style={{
+					overlay: {
+						background: drawerOpen ? 'transparent' : 'rgba(41, 42, 46, 0.28)',
+						overflow: 'visible',
+						display: 'flex',
+						justifyContent: 'center',
+						zIndex: 9999,
+					},
+					content: {
+						inset: 'unset',
+						padding: 0,
+						border: 0,
+						overflow: 'none',
+						marginTop: '50px',
+					},
+				}}
 			>
-				<FormInner />
-			</ReactFormikModal>
-		</Box>
+				<FormInner drawerOpen={drawerOpen} setDrawerOpen={setDrawerOpen} />
+			</ReactFormikModal >
+		</>
 	);
 };
 

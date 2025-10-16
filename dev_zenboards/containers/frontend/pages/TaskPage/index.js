@@ -4,7 +4,7 @@ import { Box, Button, Flex } from '@chakra-ui/react';
 import { useParams } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { Formik } from 'formik';
-import { getBoardInitialValue, handleAddTaskComment, handleCreateCard, handleCreateColumn, handleDragEnd, handleMoveCards, handleUpdateColumn, moveCardWithinColumn, updateTaskCard } from './helper.js';
+import { getBoardInitialValue, handleAddTaskComment, handleCreateCard, handleCreateColumn, handleDragEnd, handleMoveCards, handleUpdateColumn, handleUpdateTaskPriority, moveCardWithinColumn, updateTaskCard } from './helper.js';
 import { PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
 import { getBoard } from '@ZRedux/slices/BoardSlice/BoardSlice';
 import { getMemberListOfBoard } from '@ZRedux/slices/BoardSlice/boardMember/boardMember';
@@ -165,7 +165,7 @@ const TaskPage = () => {
     if (values.task_id) {
       // Update task priority
       if (values.task_id && values.priority) {
-        handleUpdateTaskPriority(values, resetForm, setSubmitting)
+        handleUpdateTaskPriority(dispatch, values, resetForm, setSubmitting)
         return;
       }
 
@@ -192,6 +192,8 @@ const TaskPage = () => {
       return;
     }
   };
+
+  // console.log(boards, matchedBoard, matchedBoard?.board_assignee);
 
   return (
     <>
@@ -236,7 +238,7 @@ const TaskPage = () => {
             ]
 
             return (
-              <Box background="#FFFFFF">
+              <>
                 <ZBTabs
                   tabs={tabs}
                   defaultValue="List"
@@ -247,15 +249,16 @@ const TaskPage = () => {
                         <AvatarGroupList
                           avatars={matchedBoard?.board_assignee}
                           onClick={() => setOpenMemberDrawer(true)}
-                          isAssignable={true}
+                          // isAssignable={true}
                         />
-                        {/* Member Drawer */}
-                        <MembersDrawer
+
+                        {/* TODO: IT WILL BE ADDED IN THE FUTURE */}
+                        {/* <MembersDrawer
                           assignedMember={matchedBoard?.board_assignee}
                           open={OpenMemberDrawer}
                           onClose={() => setOpenMemberDrawer(false)}
                           boardId={urlBoardId}
-                        />
+                        /> */}
 
                         <Button mb="4px" variant="outline" onClick={() => setIsOpenTaskDrawer(true)}>
                           <IoFilter />
@@ -266,30 +269,6 @@ const TaskPage = () => {
                   }
                 />
 
-                <SubTopBar heading={matchedBoard?.board_title}>
-                  <Flex width="100%" justifyContent="space-between">
-                    <Flex gap="8px">
-                      <AvatarGroupList
-                        avatars={matchedBoard?.board_assignee}
-                        onClick={() => setOpenMemberDrawer(true)}
-                        isAssignable={true}
-                      />
-                      {/* Member Drawer */}
-                      <MembersDrawer
-                        assignedMember={matchedBoard?.board_assignee}
-                        open={OpenMemberDrawer}
-                        onClose={() => setOpenMemberDrawer(false)}
-                        boardId={urlBoardId}
-                      />
-
-                      <Button mb="4px" variant="outline" onClick={() => setIsOpenTaskDrawer(true)}>
-                        <IoFilter />
-                        {__('Filter', 'zenboards')}
-                      </Button>
-                    </Flex>
-                  </Flex>
-                </SubTopBar>
-
                 {/* Task Drawer */}
                 <TaskDrawer
                   open={isOpenTaskDrawer}
@@ -297,7 +276,7 @@ const TaskPage = () => {
                     setIsOpenTaskDrawer(false)
                   }}
                 />
-              </Box>
+              </>
             )
           }}
         </Formik>
