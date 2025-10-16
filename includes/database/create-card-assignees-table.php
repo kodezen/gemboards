@@ -13,7 +13,8 @@ class CreateCardAssigneesTable {
 		$sql        = "CREATE TABLE IF NOT EXISTS $table_name (
             id INT AUTO_INCREMENT PRIMARY KEY,
             card_id INT,
-            user_id BIGINT UNSIGNED
+            user_id BIGINT UNSIGNED,
+            updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
         ) $charset_collate;";
 		dbDelta( $sql );
 	}

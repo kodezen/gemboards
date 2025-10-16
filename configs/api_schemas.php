@@ -125,6 +125,10 @@ return [
 													'type'        => 'string',
 													'description' => __( 'User display name.', 'zenboards' ),
 												],
+												'avatar' => [
+													'type'        => 'string',
+													'description' => __( 'User avatar url.', 'zenboards' ),
+												],
 											],
 										],
 									],
