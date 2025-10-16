@@ -22,30 +22,52 @@ export const getUser = createAsyncThunk('zenBoard/getUser', (emailData, thunkAPI
   }
 })
 
+export const updateUserRole = createAsyncThunk(
+  'zenBoards/updateUserRole',
+  async ({ userId, permissions }, thunkAPI) => {
+    try {
+      const response = await API.put(
+        `${namespace}users/${userId}/update-role`,
+        { permissions }
+      );
+      return response.data;
+    } catch (error) {
+      thunkAPI.dispatch(
+        showNotification({
+          message: error?.message || 'Failed to update user role',
+          isShow: true,
+          type: 'error',
+        })
+      );
+      return thunkAPI.rejectWithValue(error.message);
+    }
+  }
+);
+
 
 const userSlice = createSlice({
-    name: 'users',
-    initialState: {
-        data: [],
-    },
-    reducers: {
+  name: 'users',
+  initialState: {
+    data: [],
+  },
+  reducers: {
 
-    },
-    extraReducers: (builder) => {
-        builder
-            // manage all users
-            .addCase(getUser.fulfilled, (state, action) => {
-                state.data = [action.payload];
-                state.mentionFormatData = state.all.map(item => {
-                  return {
-                    key: item.first_name + " " + item.last_name,
-                    value: item.username,
-                    id: parseInt(item.id),
-                    avatar: item.avatar_url ? site_url + item.avatar_url : plugin_root_url + "/assets/images/avatar_placeholder.png"
-                  }
-                })
-            })
-    }
+  },
+  extraReducers: (builder) => {
+    builder
+      // manage all users
+      .addCase(getUser.fulfilled, (state, action) => {
+        state.data = [action.payload];
+        state.mentionFormatData = state.all.map(item => {
+          return {
+            key: item.first_name + " " + item.last_name,
+            value: item.username,
+            id: parseInt(item.id),
+            avatar: item.avatar_url ? site_url + item.avatar_url : plugin_root_url + "/assets/images/avatar_placeholder.png"
+          }
+        })
+      })
+  }
 });
 
 export default userSlice.reducer;
