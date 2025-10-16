@@ -22,6 +22,32 @@ export const getUser = createAsyncThunk('zenBoard/getUser', (emailData, thunkAPI
   }
 })
 
+export const promoteToAdmin = createAsyncThunk('zenBoard/promoteToAdmin', (user_id, thunkAPI) => {
+  try {
+    return makeRequest('promote_to_admin', user_id)
+      .then((res) => {
+        thunkAPI.dispatch(
+            showNotification({
+                message: res?.data?.message || __("User Promoted as Admin", "zenboards"),
+                isShow: true,
+                type: 'success',
+            })
+        );
+        return res;
+         
+      })
+  } catch (error) {
+    thunkAPI.dispatch(
+      showNotification({
+        message: error,
+        isShow: true,
+        type: 'error',
+      })
+    );
+    return thunkAPI.rejectWithValue(error.message);
+  }
+})
+
 export const updateUserRole = createAsyncThunk(
   'zenBoards/updateUserRole',
   async ({ userId, permissions }, thunkAPI) => {

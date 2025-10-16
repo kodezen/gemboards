@@ -5,7 +5,7 @@ import { __ } from '@wordpress/i18n';
 import { useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { useEffect } from 'react';
-import { updateUserRole } from '@ZRedux/slices/userSlice/userSlice';
+import { promoteToAdmin, updateUserRole } from '@ZRedux/slices/userSlice/userSlice';
 
 // Static boards to match the screenshot
 const STATIC_BOARDS = [
@@ -15,11 +15,10 @@ const STATIC_BOARDS = [
 ];
 
 const ROLE_OPTIONS = [
-  { value: 'manager', label: 'Manager' },
-  { value: 'member', label: 'Member' },
-  { value: 'guest', label: 'Guest' },
+  { label: __('Manager', 'text-domain'), value: 'manager' },
+  { label: __('Member', 'text-domain'), value: 'member' },
+  { label: __('Guest', 'text-domain'), value: 'guest' },
 ];
-
 // react-select styles to visually match the screenshot
 const roleSelectStyles = {
   container: (base) => ({ ...base, width: 160 }),
@@ -113,6 +112,14 @@ const UserDialog = ({ isOpen = false, mode = 'manage', dialogOpen = { isShow: fa
                         <Text fontSize="sm" color="#738496">{user?.email || '—'}</Text>
                       </Flex>
                     </Flex>
+                    <Button
+                    onClick={()=> {
+                      dispatch(promoteToAdmin({user_id : user?.id}))
+                    }}
+                    background="#2A3BEE"
+                    >
+                      {__('Promote to ZenBoard admin', 'zenboards')}
+                    </Button>
                   </Flex>
 
                   {/* Permission Table */}
