@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from 'react';
 import { Box } from '@chakra-ui/react';
 import { useSortable } from '@dnd-kit/sortable';
@@ -8,7 +7,16 @@ import { useDndMonitor } from '@dnd-kit/core';
 import { useQuery } from '@ZUtils/helper';
 import TaskModal from '@ZContainers/frontend/Pages/TaskPage/TaskDetails/TaskModal';
 
-const SortableCard = ({ card, columnId, cardIndex, columnIndex, openCardId, setOpenCardId }) => {
+const SortableCard = ({
+  card,
+  columnId,
+  cardIndex,
+  columnIndex,
+  openCardId,
+  setOpenCardId,
+  onCardPriorityChange,
+  onCardDateChange,
+}) => {
   const {
     attributes,
     listeners,
@@ -31,10 +39,8 @@ const SortableCard = ({ card, columnId, cardIndex, columnIndex, openCardId, setO
 
   useEffect(() => {
     if (task_id && !isOpenModal) setIsOpenModal(task_id);
-    else {
-      setIsOpenModal(false);
-    }
-  }, [task_id]);
+    else setIsOpenModal(false);
+  }, [task_id]); 
 
   return (
     <Box
@@ -60,13 +66,18 @@ const SortableCard = ({ card, columnId, cardIndex, columnIndex, openCardId, setO
         openCardId={openCardId}
         setOpenCardId={setOpenCardId}
         disableAssigneeEdit={isSorting}
+        priority={card.priority}
+        due_date={card.due_date}
+        disablePriorityEdit={isSorting}
+        disableDateEdit={isSorting}
+        onPriorityChange={onCardPriorityChange}
+        onDateChange={onCardDateChange}
       />
       <TaskModal
         key={`task-modal-${card.id}`}
         cardIndex={cardIndex}
         columnIndex={columnIndex}
-        // isOpen={isOpenModal}
-        isOpen={isOpenModal === card.task_id} 
+        isOpen={isOpenModal === card.task_id}
         setIsOpen={setIsOpenModal}
         card={card}
       />

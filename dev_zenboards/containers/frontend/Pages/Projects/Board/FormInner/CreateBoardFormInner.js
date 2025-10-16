@@ -2,16 +2,14 @@ import React from 'react';
 import { Box, Text, Flex, Input, Textarea, Tag, HStack } from '@chakra-ui/react';
 import { Field, useFormikContext } from 'formik';
 import { __ } from '@wordpress/i18n';
-import CustomSwitch from '@ZComponents/CustomSwitch';
-import ZenTopBar from '@ZComponents/ZenTopBar';
-import BoardSelect from './BoardSelect';
+import Select from 'react-select';
 import { TbAlignBoxTopCenter } from 'react-icons/tb';
 import IconColor from '@ZComponents/IconColor';
 import { generateSlug } from '@ZUtils/helper';
 import MarketingTag from '@ZComponents/MarketingTag';
 
 const CreateBoardFormInner = () => {
-	const { setFieldValue } = useFormikContext();
+	const { values, setFieldValue } = useFormikContext();
 	const colors = [
 		'#22A06B',
 		'#6B38EC',
@@ -28,6 +26,11 @@ const CreateBoardFormInner = () => {
 	const handleIconColorSaveHandler = (icon) => {
 		setFieldValue('board_icon_color', icon);
 	};
+
+	const boardType = [
+		{ label: 'Kanban', value: 'kanban' },
+		{ label: <Text>{__('Scrum', 'zenboards')} <MarketingTag tag={__('Comming', 'zenboards')} /> </Text>, value: 'scrum', isDisabled: true },
+	]
 
 	return (
 		<Flex flexDirection="column" gap="24px">
@@ -92,20 +95,16 @@ const CreateBoardFormInner = () => {
 					{__('Board Type', 'zenboards')}
 				</Text>
 
-				<Field name="board_type">
-					{({ field, form }) => (
-						<BoardSelect
-							field={field}
-							form={form}
-							options={[
-								{ label: 'Kanban', value: 'kanban' },
-								{ label: <Text>{__('Scrum', 'zenboards')} <MarketingTag tag={__('Comming', 'zenboards')} /> </Text>, value: 'scrum', isDisabled: true },
-							]}
-							placeholder="Select Board Type"
-							suffix='width-full'
-						/>
-					)}
-				</Field>
+				<Select
+					value={boardType.find(item => item?.value === values?.board_type)}
+					onChange={(opt) => 
+						setFieldValue("board_type", opt?.value)
+					}
+					options={boardType}
+					placeholder={__('Select Board Type', 'zenboards')}
+					className="zen-com-select"
+					classNamePrefix="zen-com-select"
+				/>
 			</Flex>
 
 			{/* <Flex

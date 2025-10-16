@@ -13,12 +13,12 @@ const ZBMenu = ({
         <Menu.Root positioning={positioning}>
             <Menu.Trigger asChild cursor="pointer">
                 <Button
-                    {...btnStyles}
                     variant={variant}
                     size="xs"
                     padding="0px"
                     border="none"
                     outline="none"
+                    {...btnStyles}
                     onClick={(e) => e.stopPropagation()}
                 >
                     <BsThreeDots />
