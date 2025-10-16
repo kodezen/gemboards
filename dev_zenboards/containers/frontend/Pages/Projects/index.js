@@ -27,9 +27,11 @@ const CreateProject = ({ toggleOpen }) => {
 	};
 
 	useEffect(() => {
-		dispatch(getProjects());
-		dispatch(getFolders());
-		dispatch(getAllBoards());
+		if(current_user_id !== "0" || current_user_id) {
+			dispatch(getProjects());
+			dispatch(getFolders());
+			dispatch(getAllBoards());
+		}
 	}, []);
 
 	const onSubmitHandler = async (values, action) => {

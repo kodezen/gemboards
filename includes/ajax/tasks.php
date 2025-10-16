@@ -137,37 +137,59 @@ class Tasks extends AbstractAjaxHandler
         ]);
     }
 
-    public function add_task_comment($request)
-    {
-        $user_id = get_current_user_id();
-        $task_id = intval($request['task_id']);
-        $comment = sanitize_text_field($request['comment']);
+public function add_task_comment( $request ) {
 
-        if (!$task_id || empty($comment)) {
-            wp_send_json_error(['message' => 'Task ID and comment are required.'], 400);
-        }
+    $task_comment_user_id  = get_current_user_id();
+    if ( ! $task_comment_user_id ) wp_send_json_error(['message'=>'Login required'], 401);
 
-        try {
-            $db = new DB(Helper::BOARD_COMMENTS_TABLE_NAME);
-            $id = $db->insert([
-                'task_id' => $task_id,
-                'user_id' => $user_id,
-                'comment' => $comment,
-            ]);
+    $task_comment_post_id  = (int) ( $request['task_id'] ?? 0 );
+    $task_comment_content  = wp_kses_post( (string) ( $request['comment'] ?? '' ) );
+    $task_comment_type     = 'task_comment';
 
-            wp_send_json_success([
-                'id'      => $id,
-                'user_id' => $user_id,
-                'task_id' => $task_id,
-                'name'    => get_the_author_meta('display_name', $user_id),
-                'avatar'  => get_avatar_url($user_id),
-                'content' => $comment,
-                'date'    => current_time('mysql'),
-            ]);
-        } catch (\Exception $e) {
-            wp_send_json_error(['message' => 'Failed to add comment: ' . $e->getMessage()]);
-        }
-    }
+    if ( ! $task_comment_post_id || $task_comment_content === '' )
+        wp_send_json_error(['message'=>'task_id & comment required'], 400);
+
+    if ( ! get_post( $task_comment_post_id ) )
+        wp_send_json_error(['message'=>'Invalid task_id'], 404);
+
+    if ( ! comments_open( $task_comment_post_id ) )
+        wp_send_json_error(['message'=>'Comments closed'], 403);
+
+    $task_comment_user = get_userdata( $task_comment_user_id );
+
+    $task_comment_data = [
+        'comment_post_ID'      => $task_comment_post_id,
+        'comment_content'      => $task_comment_content,
+        'user_id'              => $task_comment_user_id,
+        'comment_author'       => $task_comment_user->display_name ?? 'User',
+        'comment_author_email' => $task_comment_user->user_email   ?? '',
+        'comment_author_url'   => $task_comment_user->user_url     ?? '',
+        'comment_type'         => $task_comment_type,
+        'comment_approved'     => 1,
+        'comment_date'         => current_time('mysql'),
+        'comment_date_gmt'     => current_time('mysql', true),
+        'comment_agent'        => $_SERVER['HTTP_USER_AGENT'] ?? '',
+        'comment_author_IP'    => $_SERVER['REMOTE_ADDR']    ?? '',
+    ];
+
+    $task_comment_id = wp_insert_comment( wp_slash( $task_comment_data ) );
+    if ( ! $task_comment_id ) wp_send_json_error(['message'=>'Failed to save'], 500);
+
+    $obj = get_comment( $task_comment_id );
+
+    wp_send_json_success([
+        'id'        => (int) $task_comment_id,
+        'task_id'   => $task_comment_post_id,
+        'user_id'   => $task_comment_user_id,
+        'name'      => get_comment_author( $task_comment_id ),
+        'avatar'    => get_avatar_url( $task_comment_user_id ),
+        'content'   => $obj->comment_content,
+        'date'      => $obj->comment_date,
+        'type'      => $obj->comment_type,
+        'permalink' => get_comment_link( $task_comment_id ),
+    ]);
+}
+
 
     public function edit_task_comment($request)
     {
