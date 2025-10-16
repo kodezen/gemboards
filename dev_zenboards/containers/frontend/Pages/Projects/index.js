@@ -39,6 +39,8 @@ const CreateProject = ({ toggleOpen }) => {
 			if (!values?.id) {
 				// 1. Create project
 				const { payload: projectPayload } = await dispatch(createProject(values));
+				action.setSubmitting(false);
+				action.setValues(getInitialValues(projectPayload.id, [projectPayload], boards.data))
 
 				// 2. Create initial board (directly under project, no folder)
 				const initialBoardData = {
@@ -85,6 +87,8 @@ const CreateProject = ({ toggleOpen }) => {
 				const projectBoard = boards?.data?.find((board) => board?.project_id === values?.id);
 
 				await dispatch(createProject(values));
+				action.setSubmitting(false);
+				onRequestClose();
 
 				// Update board members if members changed
 				if (projectBoard && values?.selectedMembers) {
@@ -105,9 +109,6 @@ const CreateProject = ({ toggleOpen }) => {
 			}
 		} catch (error) {
 			console.error("Error in onSubmitHandler:", error);
-		} finally {
-			action.setSubmitting(false);
-			onRequestClose();
 		}
 	};
 
