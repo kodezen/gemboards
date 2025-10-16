@@ -52,7 +52,6 @@ const ColumnCard = ({
   // Get the actual card data from the form values
   const cardData = values?.columns?.[columnIndex]?.cards?.[cardIndex] || {};
   
-  
   const { boardId } = useParams();
 
   const dispatch = useDispatch();
@@ -76,7 +75,7 @@ const ColumnCard = ({
       const filteredMembers = currentBoardMembers.filter((member) => member?.name.toLowerCase().includes(searchQuery.toLowerCase()));
       setFilteredMembers(filteredMembers);
     } else setFilteredMembers(currentBoardMembers);
-  }, [searchQuery, currentBoardMembers]);
+  }, [searchQuery]);
 
   const tabView = localStorage.getItem("zenboard-board-type-view");
   const isListTab = tabView === "List";
