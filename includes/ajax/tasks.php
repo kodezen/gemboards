@@ -148,14 +148,14 @@ public function add_task_comment( $request ) {
     if ( ! get_post( $task_id ) )      wp_send_json_error(['message'=>'Invalid task_id'], 404);
     if ( ! comments_open( $task_id ) ) wp_send_json_error(['message'=>'Comments closed'], 403);
 
-    $u = get_userdata( $user_id );
+    $use = get_userdata( $user_id );
     $data = [
         'comment_post_ID'      => $task_id,
         'comment_content'      => $content,
         'user_id'              => $user_id,
-        'comment_author'       => $u->display_name ?? 'User',
-        'comment_author_email' => $u->user_email   ?? '',
-        'comment_author_url'   => $u->user_url     ?? '',
+        'comment_author'       => $use->display_name ?? 'User',
+        'comment_author_email' => $use->user_email   ?? '',
+        'comment_author_url'   => $use->user_url     ?? '',
         'comment_type'         => 'task_comment',
         'comment_approved'     => 1,
         'comment_date'         => current_time('mysql'),
