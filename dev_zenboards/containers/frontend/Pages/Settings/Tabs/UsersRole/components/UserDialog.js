@@ -1,18 +1,9 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Button, Dialog, Portal, Separator, Fieldset, Flex, Text, Avatar, CloseButton, Table, Box } from '@chakra-ui/react';
 import Select from 'react-select';
 import { __ } from '@wordpress/i18n';
-import { useState } from 'react';
 import { useDispatch } from 'react-redux';
-import { useEffect } from 'react';
 import { updateUserRole } from '@ZRedux/slices/userSlice/userSlice';
-
-// Static boards to match the screenshot
-const STATIC_BOARDS = [
-  { board: 'Dev Team', type: 'Docs', role: 'member' },
-  { board: 'Graphics Design', type: 'Kanban', role: 'manager' },
-  { board: 'Dev Team', type: 'Scrum', role: 'guest' },
-];
 
 const ROLE_OPTIONS = [
   { value: 'manager', label: 'Manager' },
@@ -20,7 +11,6 @@ const ROLE_OPTIONS = [
   { value: 'guest', label: 'Guest' },
 ];
 
-// react-select styles to visually match the screenshot
 const roleSelectStyles = {
   container: (base) => ({ ...base, width: 160 }),
   control: (base) => ({
@@ -44,26 +34,43 @@ const roleSelectStyles = {
   }),
 };
 
-const UserDialog = ({ isOpen = false, mode = 'manage', dialogOpen = { isShow: false, data: null }, setDialogOpen = () => { }, user = null }) => {
+const UserDialog = ({
+  isOpen = false,
+  mode = 'manage',
+  dialogOpen = { isShow: false, data: null },
+  setDialogOpen = () => {},
+  user = null
+}) => {
   const title = 'Manage permission';
-   const [roles, setRoles] = useState([]);
+  const [roles, setRoles] = useState([]);
+  const [initialRoles, setInitialRoles] = useState([]);
+  const [hasChanges, setHasChanges] = useState(false);
   const dispatch = useDispatch();
 
   useEffect(() => {
     if (user?.projects) {
-      setRoles(
-        user.projects.map((p) => ({
-          permission_id: p.permission_id,
-          role: p.role,
-        }))
-      );
+      const mapped = user.projects.map((p) => ({
+        permission_id: p.permission_id,
+        role: p.role,
+      }));
+      setRoles(mapped);
+      setInitialRoles(mapped);
+      setHasChanges(false);
     }
   }, [user]);
 
   const handleRoleChange = (index, newRole) => {
-    setRoles((prev) =>
-      prev.map((r, i) => (i === index ? { ...r, role: newRole } : r))
-    );
+    setRoles((prev) => {
+      const updated = prev.map((r, i) =>
+        i === index ? { ...r, role: newRole } : r
+      );
+      // Comparing with initialRoles to check if any change made
+      const changed = updated.some(
+        (r, i) => r.role !== initialRoles[i]?.role
+      );
+      setHasChanges(changed);
+      return updated;
+    });
   };
 
   const handleUpdateUserRole = () => {
@@ -74,10 +81,14 @@ const UserDialog = ({ isOpen = false, mode = 'manage', dialogOpen = { isShow: fa
           permissions: roles,
         })
       );
+      setDialogOpen(false);
     }
   };
 
-  const showName = user?.first_name || user?.last_name ? `${user?.first_name} ${user?.last_name}` : user?.username || '—';
+  const showName =
+    user?.first_name || user?.last_name
+      ? `${user?.first_name} ${user?.last_name}`
+      : user?.username || '—';
 
   return (
     <Dialog.Root
@@ -95,7 +106,9 @@ const UserDialog = ({ isOpen = false, mode = 'manage', dialogOpen = { isShow: fa
         <Dialog.Positioner>
           <Dialog.Content>
             <Dialog.Header>
-              <Dialog.Title fontSize="18px" fontWeight="600">{title}</Dialog.Title>
+              <Dialog.Title fontSize="18px" fontWeight="600">
+                {title}
+              </Dialog.Title>
             </Dialog.Header>
 
             <Separator />
@@ -103,36 +116,39 @@ const UserDialog = ({ isOpen = false, mode = 'manage', dialogOpen = { isShow: fa
             <Dialog.Body p={6}>
               <Fieldset.Root size="lg">
                 <Fieldset.Content gap={0}>
-                  {/* Person row + admin button */}
                   <Flex align="center" justify="space-between" mb="24px">
                     <Flex gap="10px" align="center">
                       <Avatar.Root size="sm">
                         <Avatar.Fallback />
-                        <Avatar.Image src={user?.avatar_url || '/assets/images/avatar_placeholder.png'} rounded="full" />
+                        <Avatar.Image
+                          src={user?.avatar_url || '/assets/images/avatar_placeholder.png'}
+                          rounded="full"
+                        />
                       </Avatar.Root>
                       <Flex direction="column">
                         <Text fontWeight="semibold">{showName}</Text>
-                        <Text fontSize="sm" color="#738496">{user?.email || '—'}</Text>
+                        <Text fontSize="sm" color="#738496">
+                          {user?.email || '—'}
+                        </Text>
                       </Flex>
                     </Flex>
                   </Flex>
 
-                  {/* Permission Table */}
                   <Box border="1px solid #E0E4E8" borderRadius="6px">
                     <Table.Root>
                       <Table.Header>
                         <Table.Row bg="var(--zenboards-secondary-color)">
-                          <Table.ColumnHeader width="40%" fontSize="16px" fontWeight="500" lineHeight="24px" color="var(--zenboards-font-black)">Board</Table.ColumnHeader>
-                          <Table.ColumnHeader width="40%" fontSize="16px" fontWeight="500" lineHeight="24px" color="var(--zenboards-font-black)">Type</Table.ColumnHeader>
-                          <Table.ColumnHeader width="20%" fontSize="16px" fontWeight="500" lineHeight="24px" color="var(--zenboards-font-black)">Role</Table.ColumnHeader>
+                          <Table.ColumnHeader width="40%">Board</Table.ColumnHeader>
+                          <Table.ColumnHeader width="40%">Type</Table.ColumnHeader>
+                          <Table.ColumnHeader width="20%">Role</Table.ColumnHeader>
                         </Table.Row>
                       </Table.Header>
 
                       <Table.Body>
                         {user?.projects.map((row, i) => (
                           <Table.Row key={i}>
-                            <Table.Cell fontSize="16px" fontWeight="500" lineHeight="24px" color="var(--zenboards-font-black)"> {row.title} </Table.Cell>
-                            <Table.Cell fontSize="16px" fontWeight="500" lineHeight="24px" color="var(--zenboards-font-black)"> {row?.title} </Table.Cell>
+                            <Table.Cell>{row?.title}</Table.Cell>
+                            <Table.Cell>{row?.type}</Table.Cell>
                             <Table.Cell>
                               <Flex width="115px">
                                 <Select
@@ -154,8 +170,17 @@ const UserDialog = ({ isOpen = false, mode = 'manage', dialogOpen = { isShow: fa
             </Dialog.Body>
 
             <Dialog.Footer borderTop="1px solid var(--zenboards-border-color)" padding="16px 24px">
-              <Button size="sm" variant="outline" onClick={() => setDialogOpen(false)}>Cancel</Button>
-              <Button size="sm" background="#2A3BEE" onClick={handleUpdateUserRole}>{__('Save changes', 'zenboards')}</Button>
+              <Button size="sm" variant="outline" onClick={() => setDialogOpen(false)}>
+                Cancel
+              </Button>
+              <Button
+                size="sm"
+                background="#2A3BEE"
+                onClick={handleUpdateUserRole}
+                disabled={!hasChanges}
+              >
+                {__('Save changes', 'zenboards')}
+              </Button>
             </Dialog.Footer>
 
             <Dialog.CloseTrigger asChild>

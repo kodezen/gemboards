@@ -14677,23 +14677,6 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-
-
-// Static boards to match the screenshot
-
-const STATIC_BOARDS = [{
-  board: 'Dev Team',
-  type: 'Docs',
-  role: 'member'
-}, {
-  board: 'Graphics Design',
-  type: 'Kanban',
-  role: 'manager'
-}, {
-  board: 'Dev Team',
-  type: 'Scrum',
-  role: 'guest'
-}];
 const ROLE_OPTIONS = [{
   value: 'manager',
   label: 'Manager'
@@ -14704,8 +14687,6 @@ const ROLE_OPTIONS = [{
   value: 'guest',
   label: 'Guest'
 }];
-
-// react-select styles to visually match the screenshot
 const roleSelectStyles = {
   container: base => ({
     ...base,
@@ -14756,20 +14737,31 @@ const UserDialog = ({
 }) => {
   const title = 'Manage permission';
   const [roles, setRoles] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]);
+  const [initialRoles, setInitialRoles] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]);
+  const [hasChanges, setHasChanges] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
   const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_4__.useDispatch)();
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     if (user?.projects) {
-      setRoles(user.projects.map(p => ({
+      const mapped = user.projects.map(p => ({
         permission_id: p.permission_id,
         role: p.role
-      })));
+      }));
+      setRoles(mapped);
+      setInitialRoles(mapped);
+      setHasChanges(false);
     }
   }, [user]);
   const handleRoleChange = (index, newRole) => {
-    setRoles(prev => prev.map((r, i) => i === index ? {
-      ...r,
-      role: newRole
-    } : r));
+    setRoles(prev => {
+      const updated = prev.map((r, i) => i === index ? {
+        ...r,
+        role: newRole
+      } : r);
+      // Comparing with initialRoles to check if any change made
+      const changed = updated.some((r, i) => r.role !== initialRoles[i]?.role);
+      setHasChanges(changed);
+      return updated;
+    });
   };
   const handleUpdateUserRole = () => {
     if (user?.id && roles.length > 0) {
@@ -14777,6 +14769,7 @@ const UserDialog = ({
         userId: parseInt(user.id),
         permissions: roles
       }));
+      setDialogOpen(false);
     }
   };
   const showName = user?.first_name || user?.last_name ? `${user?.first_name} ${user?.last_name}` : user?.username || '—';
@@ -14838,41 +14831,21 @@ const UserDialog = ({
                         bg: "var(--zenboards-secondary-color)",
                         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.TableColumnHeader, {
                           width: "40%",
-                          fontSize: "16px",
-                          fontWeight: "500",
-                          lineHeight: "24px",
-                          color: "var(--zenboards-font-black)",
                           children: "Board"
                         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.TableColumnHeader, {
                           width: "40%",
-                          fontSize: "16px",
-                          fontWeight: "500",
-                          lineHeight: "24px",
-                          color: "var(--zenboards-font-black)",
                           children: "Type"
                         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.TableColumnHeader, {
                           width: "20%",
-                          fontSize: "16px",
-                          fontWeight: "500",
-                          lineHeight: "24px",
-                          color: "var(--zenboards-font-black)",
                           children: "Role"
                         })]
                       })
                     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.TableBody, {
                       children: user?.projects.map((row, i) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.TableRow, {
-                        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.TableCell, {
-                          fontSize: "16px",
-                          fontWeight: "500",
-                          lineHeight: "24px",
-                          color: "var(--zenboards-font-black)",
-                          children: [" ", row.title, " "]
-                        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.TableCell, {
-                          fontSize: "16px",
-                          fontWeight: "500",
-                          lineHeight: "24px",
-                          color: "var(--zenboards-font-black)",
-                          children: [" ", row?.title, " "]
+                        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.TableCell, {
+                          children: row?.title
+                        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.TableCell, {
+                          children: row?.type
                         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.TableCell, {
                           children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Flex, {
                             width: "115px",
@@ -14906,6 +14879,7 @@ const UserDialog = ({
               size: "sm",
               background: "#2A3BEE",
               onClick: handleUpdateUserRole,
+              disabled: !hasChanges,
               children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Save changes', 'zenboards')
             })]
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.DialogCloseTrigger, {
