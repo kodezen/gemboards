@@ -203,17 +203,17 @@ const ColumnCard = ({
           <>
             <AvatarGroup size="xs" stacking="last-on-top">
                 {/* Use assignee prop from component props */}
-                {assignee && assignee.length > 0 ? assignee.map((item) => (
+                {assignee && assignee?.length > 0 ? assignee.map((item) => (
                     <Avatar.Root size="xs" key={item.name || item.id}>
                         <Avatar.Fallback name={item.name} />
                         <Avatar.Image src={item?.src ? item?.src : plugin_root_url + "/assets/images/avatar_placeholder.png"} />
                     </Avatar.Root>
-                )) : null}
-                <Avatar.Root size="xs" onClick={() => { setOpenAddMembers(prev => !prev) }} cursor="pointer">
+                )) : "..."}
+                {/* <Avatar.Root size="xs" onClick={() => { setOpenAddMembers(prev => !prev) }} cursor="pointer">
                     <Avatar.Fallback>
                         <Icon as={GoPlus} fontSize="20px" />
                     </Avatar.Fallback>
-                </Avatar.Root>
+                </Avatar.Root> */}
             </AvatarGroup>
       
             {(openAddMembers) && (
@@ -338,7 +338,7 @@ const ColumnCard = ({
             justifyContent="space-between"
             padding="8px"
           >
-            <AvatarGroupList avatars={assignee} />
+            <AvatarGroupList avatars={assignee} isAssignable={false} />
 
             <Flex flexDirection="column" gap="8px">
               {!areAllKeysFilled(cardData?.date_time) ? (

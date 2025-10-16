@@ -19,7 +19,7 @@ const ZBTabs = ({
         }
         return defaultValue;
     };
-    const [currentTab, setCurrentTab] = useState(getInitialTab);
+    const [currentTab, setCurrentTab] = useState(getInitialTab ?? defaultValue);
 
     const handleTabChange = (value) => {
         let actualValue = value;
