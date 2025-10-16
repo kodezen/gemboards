@@ -14,19 +14,23 @@ import Addons from './Tabs/Addons';
 import { useEffect } from 'react';
 import { getSettings, updateSettings } from '@ZRedux/slices/settingSlice/settingSlice';
 import { useDispatch, useSelector } from 'react-redux';
+import { current_user_can } from '@ZUtils/helper';
 
 const Settings = () => {
   const settings = useSelector((state) => state?.settings.data);
   const locationQuery = useLocation();
   const dispatch = useDispatch();
+  const isUserManageEverything = current_user_can?.manage_options;
 
   // safer way: check match
   const tabMatch = locationQuery.search.match(/[?&]tab=([^&]+)/);
   const tab = tabMatch ? tabMatch[1] : 'my-settings';
 
   useEffect(() => {
-    dispatch(getSettings());
-  },[])
+    if(isUserManageEverything){
+      dispatch(getSettings());
+    }
+  },[isUserManageEverything])
 
   const onSubmit = async (values, action) => {
     action.setSubmitting(true);
