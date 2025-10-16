@@ -94,6 +94,7 @@ final class ZenBoards {
         ZenBoards\Ajax::init();
         API::init();
         ZenBoards\Database::init();
+        ZenBoards\Admin::init();
 	}
 
 	public function set_global_settings() {
