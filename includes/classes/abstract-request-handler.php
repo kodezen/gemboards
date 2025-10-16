@@ -159,12 +159,36 @@ abstract class AbstractRequestHandler {
 		}
 
 		if ( $this->is_ajax_action() ) {
-			$allow_visitor  = ! empty( $details['allow_visitor_action'] ) ? $details['allow_visitor_action'] : false;
-			$user_cap       = ! empty( $details['capability'] ) ? $details['capability'] : '';
-			$has_permission = $this->check_ajax_permissions( $user_cap, $allow_visitor );
+			$allow_visitor = ! empty( $details['allow_visitor_action'] ) ? $details['allow_visitor_action'] : false;
+
+			if ( isset( $details['permission'] ) ) {
+				$permission = $details['permission'];
+				$project_id = isset( $_REQUEST['project_id'] ) ? absint( $_REQUEST['project_id'] ) : 0;
+				$user_id    = get_current_user_id();
+
+				if ( ! PermissionManager::can_user( $user_id, $permission, $project_id ) ) {
+					return new \WP_Error(
+						'forbidden_action',
+						__( 'You do not have permission to perform this action.', 'zenboards' ),
+						array(
+							'status' => rest_authorization_required_code(),
+							'title'  => __( 'Insufficient permission!', 'zenboards' ),
+						)
+					);
+				}
+
+				$has_permission = true;
+			} else {
+				$user_cap       = ! empty( $details['capability'] ) ? $details['capability'] : '';
+				$has_permission = $this->check_ajax_permissions( $user_cap, $allow_visitor );
+			}
+
 		} else {
-			$has_permission = $this->check_post_permissions( empty( $details['capability'] ) ? 'manage_options' : $details['capability'] );
+			$has_permission = $this->check_post_permissions(
+				empty( $details['capability'] ) ? 'manage_options' : $details['capability']
+			);
 		}
+
 
 		if ( is_wp_error( $has_permission ) ) {
 			return $has_permission;

@@ -1,21 +1,24 @@
 import React from 'react';
 import { Button, Dialog, Portal, Separator, Fieldset, Flex, Text, Avatar, CloseButton, Table, Box } from '@chakra-ui/react';
 import Select from 'react-select';
+import { __ } from '@wordpress/i18n';
+import { useState } from 'react';
+import { useDispatch } from 'react-redux';
+import { useEffect } from 'react';
+import { promoteToAdmin, updateUserRole } from '@ZRedux/slices/userSlice/userSlice';
 
 // Static boards to match the screenshot
 const STATIC_BOARDS = [
-  { board: 'Dev Team', type: 'Docs', role: 'Member' },
-  { board: 'Graphics Design', type: 'Kanban', role: 'Manager' },
-  { board: 'Dev Team', type: 'Scrum', role: 'Guest' },
+  { board: 'Dev Team', type: 'Docs', role: 'member' },
+  { board: 'Graphics Design', type: 'Kanban', role: 'manager' },
+  { board: 'Dev Team', type: 'Scrum', role: 'guest' },
 ];
 
 const ROLE_OPTIONS = [
-  { value: 'Admin', label: 'Admin' },
-  { value: 'Manager', label: 'Manager' },
-  { value: 'Member', label: 'Member' },
-  { value: 'Guest', label: 'Guest' },
+  { label: __('Manager', 'text-domain'), value: 'manager' },
+  { label: __('Member', 'text-domain'), value: 'member' },
+  { label: __('Guest', 'text-domain'), value: 'guest' },
 ];
-
 // react-select styles to visually match the screenshot
 const roleSelectStyles = {
   container: (base) => ({ ...base, width: 160 }),
@@ -42,6 +45,36 @@ const roleSelectStyles = {
 
 const UserDialog = ({ isOpen = false, mode = 'manage', dialogOpen = { isShow: false, data: null }, setDialogOpen = () => { }, user = null }) => {
   const title = 'Manage permission';
+   const [roles, setRoles] = useState([]);
+  const dispatch = useDispatch();
+
+  useEffect(() => {
+    if (user?.projects) {
+      setRoles(
+        user.projects.map((p) => ({
+          permission_id: p.permission_id,
+          role: p.role,
+        }))
+      );
+    }
+  }, [user]);
+
+  const handleRoleChange = (index, newRole) => {
+    setRoles((prev) =>
+      prev.map((r, i) => (i === index ? { ...r, role: newRole } : r))
+    );
+  };
+
+  const handleUpdateUserRole = () => {
+    if (user?.id && roles.length > 0) {
+      dispatch(
+        updateUserRole({
+          userId: parseInt(user.id),
+          permissions: roles,
+        })
+      );
+    }
+  };
 
   return (
     <Dialog.Root
@@ -79,21 +112,13 @@ const UserDialog = ({ isOpen = false, mode = 'manage', dialogOpen = { isShow: fa
                         <Text fontSize="sm" color="#738496">{user?.email || '—'}</Text>
                       </Flex>
                     </Flex>
-
                     <Button
-                      variant="outline"
-                      color="#454F59"
-                      borderColor="#CBD1D7"
-                      background={"#E0E4E8"}
-                      bg="#EEF2F5"
-                      _hover={{ bg: '#E7EDF2' }}
-                      cursor="default"
-                      size="sm"
-                      fontSize="14px"
-                      fontWeight="500"
-                      padding="8px 14px"
+                    onClick={()=> {
+                      dispatch(promoteToAdmin({user_id : user?.id}))
+                    }}
+                    background="#2A3BEE"
                     >
-                      Promote to ZenBoard admin
+                      {__('Promote to ZenBoard admin', 'zenboards')}
                     </Button>
                   </Flex>
 
@@ -109,10 +134,10 @@ const UserDialog = ({ isOpen = false, mode = 'manage', dialogOpen = { isShow: fa
                       </Table.Header>
 
                       <Table.Body>
-                        {STATIC_BOARDS.map((row, i) => (
+                        {user?.projects.map((row, i) => (
                           <Table.Row key={i}>
-                            <Table.Cell fontSize="16px" fontWeight="500" lineHeight="24px" color="var(--zenboards-font-black)"> {row.board} </Table.Cell>
-                            <Table.Cell fontSize="16px" fontWeight="500" lineHeight="24px" color="var(--zenboards-font-black)"> {row.type} </Table.Cell>
+                            <Table.Cell fontSize="16px" fontWeight="500" lineHeight="24px" color="var(--zenboards-font-black)"> {row.title} </Table.Cell>
+                            <Table.Cell fontSize="16px" fontWeight="500" lineHeight="24px" color="var(--zenboards-font-black)"> {row?.title} </Table.Cell>
                             <Table.Cell>
                               <Flex width="115px">
                                 <Select
@@ -120,8 +145,7 @@ const UserDialog = ({ isOpen = false, mode = 'manage', dialogOpen = { isShow: fa
                                   options={ROLE_OPTIONS}
                                   styles={roleSelectStyles}
                                   isSearchable={false}
-                                  // UI-only; no state persisted
-                                  onChange={() => { }}
+                                  onChange={(e) => handleRoleChange(i, e.value)}
                                 />
                               </Flex>
                             </Table.Cell>
@@ -136,7 +160,7 @@ const UserDialog = ({ isOpen = false, mode = 'manage', dialogOpen = { isShow: fa
 
             <Dialog.Footer borderTop="1px solid var(--zenboards-border-color)" padding="16px 24px">
               <Button size="sm" variant="outline" onClick={() => setDialogOpen(false)}>Cancel</Button>
-              <Button size="sm" background="#2A3BEE">Save changes</Button>
+              <Button size="sm" background="#2A3BEE" onClick={handleUpdateUserRole}>{__('Save changes', 'zenboards')}</Button>
             </Dialog.Footer>
 
             <Dialog.CloseTrigger asChild>
