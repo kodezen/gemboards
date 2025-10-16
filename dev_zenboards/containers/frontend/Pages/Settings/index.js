@@ -46,7 +46,7 @@ const Settings = () => {
     >
       <LeftBar />
         {tab === 'my-settings' && <MySettings />}
-        {/* {tab === 'users-role' && <UsersRole />} */}
+        {tab === 'users-role' && <UsersRole />}
         <Formik 
           enableReinitialize 
           initialValues={settings} 

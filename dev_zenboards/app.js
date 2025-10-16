@@ -13,12 +13,10 @@ import { PrivateRoutes } from '@ZUtils/helper';
 import { AuthProvider } from './Context/AuthContext';
 import Login from '@ZContainers/frontend/Pages/Auth/Login';
 import ResetPassword from '@ZContainers/frontend/Pages/Auth/ResetPassword';
-
-import './app.scss';
-
-import './app.scss';
 import ErrorPage from '@ZComponents/ErrorPage';
 import Notification from '@ZComponents/Notification';
+
+import './app.scss';
 
 const basePathName = () => {
   const pathSegments = window.location.pathname.split('/');
@@ -59,12 +57,12 @@ const routes = createBrowserRouter(
       element: <Login />,
     },
     {
-        path: '/settings',
-        element: <Settings />,
+      path: '/settings',
+      element: <Settings />,
     },
     {
-        path: '*',
-        element: <ErrorPage />,
+      path: '*',
+      element: <ErrorPage />,
     }
   ],
   {

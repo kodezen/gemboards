@@ -1,12 +1,15 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Avatar, Flex, Table, Badge, Text, Menu, Portal } from '@chakra-ui/react';
 import { HiDotsHorizontal } from 'react-icons/hi';
 import { RiUserSettingsLine, RiDeleteBinLine } from 'react-icons/ri';
 import ZBLabel from '@ZComponents/Chakra/Label/ZBLabel';
+import { useDispatch, useSelector } from 'react-redux';
+import { deleteUser, getAllProjects } from '@ZRedux/slices/settingSlice/settingSlice';
 
 const UserRow = ({ item, index, onManagePermission }) => {
+
   return (
-    <Table.Row key={item.user_id ?? index} background="white" borderTop="1px solid #CBD1D7">
+    <Table.Row key={item.id ?? index} background="white" borderTop="1px solid #CBD1D7">
       <Table.Cell padding="10px 14px" fontWeight="medium" color="#38414A" display="flex" gap="5px">
         <Avatar.Root size="sm">
           <Avatar.Fallback />
@@ -19,13 +22,23 @@ const UserRow = ({ item, index, onManagePermission }) => {
       </Table.Cell>
 
       <Table.Cell padding="10px 14px">
-        {Array.isArray(item?.roles) && item.roles.length > 0 ? (
-          item.roles.map((r, i) => (
-            <Badge key={i} bg={'#fff'} color={'#454F59'} fontSize="xs" px={2} py={1} border={'1px solid #CBD1D7'} borderRadius="md" mr="6px">
-              {r}
-            </Badge>
-          ))
-        ) : (
+         {Array.isArray(item?.projects) && item.projects.length > 0 ? (
+    item.projects.map((proj, i) => (
+      <Badge
+        key={i}
+        bg={'#fff'}
+        color={'#454F59'}
+        fontSize="xs"
+        px={2}
+        py={1}
+        border={'1px solid #CBD1D7'}
+        borderRadius="md"
+        mr="6px"
+      >
+        {proj.title}
+      </Badge>
+    ))
+  )  : (
           <Text fontSize="sm" color="#38414A">N/A</Text>
         )}
       </Table.Cell>
@@ -41,9 +54,10 @@ const UserRow = ({ item, index, onManagePermission }) => {
                 <Menu.Item color="#586774" cursor="pointer" onClick={onManagePermission}>
                   <RiUserSettingsLine /> {'Manage permission'}
                 </Menu.Item>
-                <Menu.Item color="#E2483D" cursor="not-allowed">
+                {/* <Menu.Item color="#E2483D" 
+                cursor="not-allowed" >
                   <RiDeleteBinLine /> {'Remove'}
-                </Menu.Item>
+                </Menu.Item> */}
               </Menu.Content>
             </Menu.Positioner>
           </Portal>

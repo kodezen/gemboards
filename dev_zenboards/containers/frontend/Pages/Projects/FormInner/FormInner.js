@@ -7,15 +7,17 @@ import { __ } from '@wordpress/i18n';
 import CustomSwitch from '@ZComponents/CustomSwitch';
 import ZenTopBar from '@ZComponents/ZenTopBar';
 import ForBackground from './ForBackground';
-import { generateSlug } from '@ZUtils/helper';
+import { generateSlug, makeRequest } from '@ZUtils/helper';
 import { GoPlus } from 'react-icons/go';
 import { CiSearch } from 'react-icons/ci';
 import { IoClose } from 'react-icons/io5';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { getAllWpUsers } from '@ZRedux/slices/BoardSlice/BoardSlice';
+import { getAllUsers } from '@ZRedux/slices/settingSlice/settingSlice';
 
 const FormInner = ({ setDrawerOpen, drawerOpen }) => {
 	const { values, setFieldValue } = useFormikContext();
+	console.log({values})
 	const dispatch = useDispatch();
 
 	const [totalWPUsers, setTotalWPUsers] = useState([]);
@@ -23,6 +25,12 @@ const FormInner = ({ setDrawerOpen, drawerOpen }) => {
 	const [search, setSearch] = useState("");
 	const [searchSelectedMembers, setSearchSelectedMembers] = useState("");
 	const [loading, setLoading] = useState(false);
+
+	const users = useSelector(state => state.settings.users);
+
+	useEffect(() => {
+		dispatch(getAllUsers())
+	}, [])
 
 	// Load all WordPress users
 	useEffect(() => {
@@ -45,16 +53,15 @@ const FormInner = ({ setDrawerOpen, drawerOpen }) => {
 	// Filter users for adding (exclude already selected)
 	useEffect(() => {
 		if (search) {
-			const selectedIds = (values.selectedMembers || []).map(m => m.id);
-			const filtered = totalWPUsers.filter((user) => 
-				!selectedIds.includes(user.id) &&
-				user.name.toLowerCase().includes(search.toLowerCase())
-			);
+			const filtered = users.filter(member => {
+				const name = `${member.first_name} ${member.last_name}`
+				return name.toLowerCase().includes(searchSelectedMembers.toLowerCase())
+			})
 			setFilteredUsers(filtered);
 		} else {
 			setFilteredUsers([]);
 		}
-	}, [search, totalWPUsers, values.selectedMembers]);
+	}, [search]);
 
 	// Filter selected members for display
 	const displayedMembers = (values.selectedMembers || []).filter(member =>
@@ -73,6 +80,14 @@ const FormInner = ({ setDrawerOpen, drawerOpen }) => {
 		const currentMembers = values.selectedMembers || [];
 		setFieldValue('selectedMembers', currentMembers.filter(m => m.id !== userId));
 	};
+
+	const handleAddMemberToProject = (payload) =>{
+		makeRequest('add_project_member', {
+			user_id: payload.id,
+			id: values?.id,
+			role: 'member'
+		})
+	}
 
 	return (
 		<Flex flexDirection="column" gap="24px">
@@ -153,43 +168,45 @@ const FormInner = ({ setDrawerOpen, drawerOpen }) => {
 						{__('Share only with', 'zenboards')}
 					</Text>
 					<Text fontSize="12px" fontWeight="400" color="#738496">
-						{__('Only added person will be able to view this project', 'zenboards')}
+						{__('Only added person will be able to view this project ( Note: Please create the project first, to add member )', 'zenboards')}
 					</Text>
 				</Flex>
 
-				<Flex alignItems="center" gap="8px">
-					{values.selectedMembers?.length > 0 && (
-						<AvatarGroup gap="0" spaceX="-3" size="xs">
-							{values.selectedMembers.slice(0, 3).map((member) => (
-								<Avatar.Root key={member.id}>
-									<Avatar.Fallback name={member.name} />
-									<Avatar.Image src={member.avatar} />
-								</Avatar.Root>
-							))}
-							{values.selectedMembers.length > 3 && (
-								<Avatar.Root>
-									<Avatar.Fallback>+{values.selectedMembers.length - 3}</Avatar.Fallback>
-								</Avatar.Root>
-							)}
-						</AvatarGroup>
-					)}
-					
-					<Button
-						size="sm"
-						variant="outline"
-						onClick={() => setDrawerOpen(true)}
-					>
-						<Icon>
-							<GoPlus />
-						</Icon>
-						{values.selectedMembers?.length > 0 
-							? __('Manage', 'zenboards')
-							: __('Add Members', 'zenboards')
-						}
-					</Button>
-				</Flex>
+				{(values?.id || values?.id !== 0) && (
+					<Flex alignItems="center" gap="8px">
+						{values.selectedMembers?.length > 0 && (
+							<AvatarGroup gap="0" spaceX="-3" size="xs">
+								{values.selectedMembers.slice(0, 3).map((member) => (
+									<Avatar.Root key={member.id}>
+										<Avatar.Fallback name={member.name} />
+										<Avatar.Image src={member.avatar} />
+									</Avatar.Root>
+								))}
+								{values.selectedMembers.length > 3 && (
+									<Avatar.Root>
+										<Avatar.Fallback>+{values.selectedMembers.length - 3}</Avatar.Fallback>
+									</Avatar.Root>
+								)}
+							</AvatarGroup>
+						)}
+						
+						<Button
+							size="sm"
+							variant="outline"
+							onClick={() => setDrawerOpen(true)}
+						>
+							<Icon>
+								<GoPlus />
+							</Icon>
+							{values.selectedMembers?.length > 0 
+								? __('Manage', 'zenboards')
+								: __('Add Members', 'zenboards')
+							}
+						</Button>
+					</Flex>
+				)}
 			</Flex>
-
+			{/* add member drawer */}
 			<Drawer.Root
 				open={drawerOpen}
 				onOpenChange={() => setDrawerOpen(!drawerOpen)}
@@ -259,7 +276,9 @@ const FormInner = ({ setDrawerOpen, drawerOpen }) => {
 																<Text fontSize="xs" color="gray.500">{user.email}</Text>
 															</Box>
 														</Flex>
-														<Button size="xs" colorScheme="blue">
+														<Button size="xs" colorScheme="blue"
+															onClick={() => handleAddMemberToProject(user)}
+														>
 															{__('Add', 'zenboards')}
 														</Button>
 													</Flex>

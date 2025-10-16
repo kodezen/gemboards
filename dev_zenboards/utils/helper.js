@@ -140,7 +140,7 @@ const processAjaxError = (data, response) => {
  * @throws {Error|AxiosError}
  */
 export const makeRequest = async (action, payload = {}, isRaw = false) => {
-	if(current_user_id === "0" || !current_user_id) return;
+	// if(current_user_id === "0" || !current_user_id) return;
 	let form_data = new FormData(); // eslint-disable-line
 	form_data.append('action', `zenboards/${action}`);
 	if (!payload.security) {
@@ -515,4 +515,21 @@ export const notification = (message, type = 'info') => {
 			}
 		}
 	} catch (er) {}
+};
+
+export const baseURL = (path) => {
+	const siteUrl = window?.ZenBoardsGlobal?.site_url || '';
+	const communityPath = window?.ZenBoardsGlobal?.community_path || '';
+
+	const cleanSiteUrl = siteUrl.replace(/\/$/, '');
+
+	let cleanCommunityPath = communityPath.trim();
+
+	if (cleanCommunityPath === '/') {
+		cleanCommunityPath = '';
+	} else if (cleanCommunityPath) {
+		cleanCommunityPath = '/' + cleanCommunityPath.replace(/^\/+|\/+$/g, '');
+	}
+
+	return `${cleanSiteUrl}${cleanCommunityPath}${path}`;
 };
