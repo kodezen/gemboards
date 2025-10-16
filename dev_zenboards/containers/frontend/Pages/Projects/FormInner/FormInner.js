@@ -14,6 +14,34 @@ import { IoClose } from 'react-icons/io5';
 import { useDispatch, useSelector } from 'react-redux';
 import { getAllWpUsers } from '@ZRedux/slices/BoardSlice/BoardSlice';
 import { getAllUsers } from '@ZRedux/slices/settingSlice/settingSlice';
+import Select from 'react-select';
+
+const ROLE_OPTIONS = [
+  { label: __('Admin', 'text-domain'), value: 'admin' },
+  { label: __('Member', 'text-domain'), value: 'member' },
+];
+const roleSelectStyles = {
+  container: (base) => ({ ...base, width: 160 }),
+  control: (base) => ({
+    ...base,
+    minHeight: 36,
+    height: 36,
+    borderColor: '#CBD1D7',
+    boxShadow: 'none',
+    ':hover': { borderColor: '#CBD1D7' },
+    borderRadius: 6,
+  }),
+  valueContainer: (base) => ({ ...base, padding: '2px 8px' }),
+  indicatorsContainer: (base) => ({ ...base, height: 36 }),
+  indicatorSeparator: () => ({ display: 'none' }),
+  menu: (base) => ({ ...base, zIndex: 10 }),
+  option: (base, state) => ({
+    ...base,
+    fontSize: 14,
+    backgroundColor: state.isFocused ? '#F1F5F9' : '#fff',
+    color: '#111827',
+  }),
+};
 
 const FormInner = ({ setDrawerOpen, drawerOpen }) => {
 	const { values, setFieldValue } = useFormikContext();
@@ -25,6 +53,7 @@ const FormInner = ({ setDrawerOpen, drawerOpen }) => {
 	const [search, setSearch] = useState("");
 	const [searchSelectedMembers, setSearchSelectedMembers] = useState("");
 	const [loading, setLoading] = useState(false);
+	const [addRole, setAddRole] = useState('');
 
 	const users = useSelector(state => state.settings.users);
 
@@ -71,7 +100,7 @@ const FormInner = ({ setDrawerOpen, drawerOpen }) => {
 	const handleAddMember = (user) => {
 		const currentMembers = values.selectedMembers || [];
 		if (!currentMembers.find(m => m.id === user.id)) {
-			setFieldValue('selectedMembers', [...currentMembers, user]);
+			setFieldValue('selectedMembers', [...currentMembers, { ...user, role: addRole }]); // add role
 			setSearch("");
 		}
 	};
@@ -85,7 +114,7 @@ const FormInner = ({ setDrawerOpen, drawerOpen }) => {
 		makeRequest('add_project_member', {
 			user_id: payload.id,
 			id: values?.id,
-			role: 'member'
+			role: addRole,
 		})
 	}
 
@@ -237,14 +266,23 @@ const FormInner = ({ setDrawerOpen, drawerOpen }) => {
 											{__('Search among the users of this WordPress site.', 'zenboards')}
 										</Text>
 										
-										<InputGroup startElement={<CiSearch />}>
-											<Input
-												placeholder={__('Type name to search...', 'zenboards')}
-												value={search}
-												onChange={(e) => setSearch(e.target.value)}
-												size="sm"
+										<Flex gap={"10px"}>
+											<InputGroup startElement={<CiSearch />}>
+												<Input
+													placeholder={__('Type name to search...', 'zenboards')}
+													value={search}
+													onChange={(e) => setSearch(e.target.value)}
+													size="sm"
+												/>
+											</InputGroup>
+											<Select
+												value={ROLE_OPTIONS.find(opt => opt.value === addRole)}
+												options={ROLE_OPTIONS}
+												styles={roleSelectStyles}
+												isSearchable={false}
+												onChange={(opt) => setAddRole(opt.value)}
 											/>
-										</InputGroup>
+										</Flex>
 
 										{/* Search Results Dropdown */}
 										{search && filteredUsers.length > 0 && (
