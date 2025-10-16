@@ -138,7 +138,7 @@ class Tasks extends AbstractAjaxHandler
     }
 
 public function add_task_comment( $request ) {
-    // Vars named to match the "task_comment" context
+
     $task_comment_user_id  = get_current_user_id();
     if ( ! $task_comment_user_id ) wp_send_json_error(['message'=>'Login required'], 401);
 
