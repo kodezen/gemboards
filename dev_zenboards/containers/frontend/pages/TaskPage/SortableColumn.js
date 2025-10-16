@@ -1,5 +1,7 @@
 import React, { useState, useMemo, useRef, useEffect, useDeferredValue } from 'react';
-import { Box, Button, Flex, IconButton, Input, Text, Avatar, AvatarGroup, Icon, Menu, Portal, MenuButton, MenuList, MenuItem } from '@chakra-ui/react';
+import {
+  Box, Button, Flex, IconButton, Input, Text, Avatar, AvatarGroup, Icon, Menu, Portal
+} from '@chakra-ui/react';
 
 import { __ } from '@wordpress/i18n';
 import {
@@ -26,6 +28,9 @@ import { GoPlus } from "react-icons/go";
 import ZBTable from '@ZComponents/Chakra/ZBTable';
 import CustomDateDropdown from './TaskDetails/CustomDateSelector.js';
 import SelectAndAddMembers from '@ZComponents/SelectAndAddMembers/index.js';
+import { setTaskPriority } from '@ZRedux/slices/BoardSlice/TaskDetailsActions/TaskDetailsActions';
+import { updateCard } from '@ZRedux/slices/BoardSlice/cards/cards'; 
+
 
 const SortableColumn = ({
   index: columnIndex,
@@ -69,12 +74,12 @@ const SortableColumn = ({
   // keep filtered list in sync
   const deferredQuery = useDeferredValue(searchQuery);
 
-  const filteredMembers = useMemo(() => {
-    const list = currentBoardMembers || [];
-    const q = (deferredQuery ?? '').trim().toLowerCase();
-    if (!q) return list;
-    return list.filter(m => (m?.name || '').toLowerCase().includes(q));
-  }, [currentBoardMembers, deferredQuery]);
+  // const filteredMembers = useMemo(() => {
+  //   const list = currentBoardMembers || [];
+  //   const q = (deferredQuery ?? '').trim().toLowerCase();
+  //   if (!q) return list;
+  //   return list.filter(m => (m?.name || '').toLowerCase().includes(q));
+  // }, [currentBoardMembers, deferredQuery]);
 
   const [openAddDate, setOpenAddDate] = useState(false);
 
@@ -83,6 +88,50 @@ const SortableColumn = ({
     { value: 'medium', label: <Text as="span" color="#E2B203" display="flex" alignItems="center" gap="6px" fontSize="14px"><CiFlag1 /> {__('Medium', 'zenboards')}</Text> },
     { value: 'low', label: <Text as="span" color="#454F59" display="flex" alignItems="center" gap="6px" fontSize="14px"><CiFlag1 /> {__('Low', 'zenboards')}</Text> },
   ];
+
+  const handleUpdateCardPriority = (card, priority) => {
+    setColumns(prev =>
+      prev.map(col =>
+        col.id === column.id
+          ? { ...col, cards: (col.cards || []).map(c => c.task_id === card.task_id ? { ...c, priority } : c) }
+          : col
+      )
+    );
+
+    dispatch(setTaskPriority({
+      task_id: card.task_id,
+      priority,
+      board_id: values.board_id,
+      column_id: column.id,
+    }));
+  };
+
+  const handleUpdateCardDate = (card, date) => {
+    setColumns(prev =>
+      prev.map(col =>
+        col.id === column.id
+          ? { ...col, cards: (col.cards || []).map(c => c.task_id === card.task_id ? { ...c, due_date: date } : c) }
+          : col
+      )
+    );
+
+    const updatedTask = {
+      id: card.task_id,
+      title: card.title,
+      content: card.description,
+      excerpt: "",
+      card_data: {
+        board_id: card.board_id ?? values.board_id,
+        column_id: card.column_id ?? column.id,
+        due_date: date,
+        sort_order: card.sort_order || 0,
+        sprint_id: card.sprint_id || 0,
+        archived: card.archived || false,
+      },
+    };
+
+    dispatch(updateCard(updatedTask));
+  };
 
   const handleCardReorder = (newCards) => {
     const updatedColumns = columns?.map((col) =>
@@ -170,8 +219,9 @@ const SortableColumn = ({
           />
 
           <Flex align="center" gap="6px">
+            {/* Rgiht now commented. Will be used later */}
             {/* Assignees picker button */}
-            <Box position="relative">
+            {/* <Box position="relative">
               <Button
                 aria-label="Assign"
                 size="xs"
@@ -197,11 +247,11 @@ const SortableColumn = ({
                   left="-85px"
                 />
               )}
-            </Box>
+            </Box> */}
 
             {/* Date picker */}
             <Box position="relative">
-              <Button
+              {/* <Button
                 aria-label="Date"
                 size="xs"
                 color="var(--zenboards-text-color)"
@@ -225,7 +275,7 @@ const SortableColumn = ({
                   top="43px"
                   left="-85px"
                 />
-              )}
+              )} */}
             </Box>
 
             {/* Priority select */}
@@ -347,7 +397,7 @@ const SortableColumn = ({
 
       {/* Date (15%) */}
       <Box flexBasis="15%" flexShrink={0} position="relative">
-        <Text fontSize="sm" color="gray.700">{formatDate(newTask.dueDate)}</Text>
+        <Text fontSize="sm" color="gray.700">{formatDate(newTask.dueDate)}</Text> {/* Date is not showing here */}
       </Box>
 
       {/* Priority (15%) */}
@@ -531,6 +581,8 @@ const SortableColumn = ({
                     onReorder={handleCardReorder}
                     openCardId={openCardId}
                     setOpenCardId={setOpenCardId}
+                    onCardPriorityChange={(priority) => handleUpdateCardPriority(card, priority)}
+                    onCardDateChange={(dateVal) => handleUpdateCardDate(card, dateVal)}
                   />
                 ))}
               </SortableContext>
