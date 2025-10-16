@@ -14868,7 +14868,7 @@ const UserDialog = ({
                           fontWeight: "500",
                           lineHeight: "24px",
                           color: "var(--zenboards-font-black)",
-                          children: [" ", row.type, " "]
+                          children: [" ", row?.title, " "]
                         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.TableCell, {
                           children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Flex, {
                             width: "115px",
