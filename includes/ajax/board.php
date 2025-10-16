@@ -16,7 +16,7 @@ class Board extends AbstractAjaxHandler
         $this->actions = [
             'create_board' => [
                 'callback' => [$this, 'create_board'],
-                'permission' => 'manage_boards',
+                'capability' => 'manage_options',
                 'fields' => [
                     'board_title' => 'string',
                     'board_slug' => 'string',
@@ -30,7 +30,7 @@ class Board extends AbstractAjaxHandler
             ],
             'update_board' => [
                 'callback' => [$this, 'update_board'],
-                'permission' => 'manage_boards',
+                'capability' => 'manage_options',
                 'fields' => [
                     'id' => 'integer',
                     'board_title' => 'string',
@@ -45,25 +45,25 @@ class Board extends AbstractAjaxHandler
             ],
             'get_board' => [
                 'callback' => [$this, 'get_board'],
-                'permission' => 'manage_boards',
+                'capability' => 'manage_options',
                 'fields' => [
                     'id' => 'integer',
                 ]
             ],
             'get_boards' => [
                 'callback' => [$this, 'get_boards'],
-                'permission' => 'manage_boards',
+                'capability' => 'manage_options',
             ],
             'close_board' => [
                 'callback' => [$this, 'close_board'],
-                'permission' => 'manage_boards',
+                'capability' => 'manage_options',
                 'fields' => [
                     'id' => 'integer',
                 ]
             ],
             'delete_board' => [
                 'callback' => [$this, 'delete_board'],
-                'permission' => 'manage_boards',
+                'capability' => 'manage_options',
                 'fields' => [
                     'id' => 'integer',
                 ]
