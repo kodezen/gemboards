@@ -13,7 +13,7 @@ class Checklist extends AbstractAjaxHandler
         $this->actions = [
             'add_checklist_item' => [
                 'callback' => [$this, 'add_checklist_item'],
-                'perrmission' => 'manage_tasks',
+                'permission' => 'manage_tasks',
                 'fields' => [
                     'task_id' => 'integer',
                     'label'   => 'string',
