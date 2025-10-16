@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { Box, Button, Flex, Icon, Text } from '@chakra-ui/react';
+import { Box, Button, Flex, Icon, Text, Input } from '@chakra-ui/react'; // <-- Input added
 import { Avatar, AvatarGroup } from "@chakra-ui/react"
 import { app_route, copyToClipboard, formatCardDate, formatDateTimeRange, plugin_root_url, site_url } from '@ZUtils/helper';
 import ZMenu from '@ZComponents/Chakra/ZBMenu';
@@ -13,12 +13,13 @@ import { areAllKeysFilled } from '@ZContainers/frontend/Pages/TaskPage/helper';
 import CustomDateDropdown from '@ZContainers/frontend/Pages/TaskPage/TaskDetails/CustomDateSelector';
 import ZBTable from '@ZComponents/Chakra/ZBTable';
 import Select from "react-select";
+import { updateCard } from '@ZRedux/slices/BoardSlice/cards/cards';
 
 //icons
 import { MdOutlineEdit } from "react-icons/md";
 import { HiOutlineDuplicate } from "react-icons/hi";
 import { IoShareOutline, IoShuffle } from "react-icons/io5";
-import { LuArchive } from "react-icons/lu";
+import { LuArchive, LuCheck } from "react-icons/lu";
 import { FaRegTrashCan } from "react-icons/fa6";
 import { FaRegCalendarAlt } from "react-icons/fa";
 import { GoPlus } from 'react-icons/go';
@@ -42,17 +43,18 @@ const ColumnCard = ({
   disableAssigneeEdit = false,
 }) => {
   const boards = useSelector((state) => state.boards);
+  const [isEditingTitle, setIsEditingTitle] = useState(false);
+  const [titleDraft, setTitleDraft] = useState(title);
+  useEffect(() => setTitleDraft(title), [title]);
+
   const [searchQuery, setSearchQuery] = useState('');
   const [filteredMembers, setFilteredMembers] = useState([]);
   const [isOpenAddDate, setOpenAddDate] = useState(false);
   const [isOpenAddDateFromRight, setOpenAddDateFromRight] = useState(false);
   const [openAddMembers, setOpenAddMembers] = useState(false);
   const { values, setFieldValue, handleSubmit } = useFormikContext();
-  
   // Get the actual card data from the form values
   const cardData = values?.columns?.[columnIndex]?.cards?.[cardIndex] || {};
-  
-  
   const { boardId } = useParams();
 
   const dispatch = useDispatch();
@@ -88,14 +90,52 @@ const ColumnCard = ({
   ];
 
   const columnTile = (
-    <Text
-      fontSize="16px"
-      fontWeight="600"
-      color="var(--zenboards-text-color)"
-    >
-      {title}
-    </Text>
-  )
+    isEditingTitle ? (
+      <Flex align="center" gap="8px" w="full">
+        <Input
+          size="sm"
+          value={titleDraft}
+          focusRing={"none"}
+          onChange={(e) => setTitleDraft(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter') handleDone();
+            if (e.key === 'Escape') { setIsEditingTitle(false); setTitleDraft(title); }
+          }}
+          autoFocus
+        />
+        <Button
+          aria-label="Priority"
+          size="xs"
+          color="var(--zenboards-text-color)"
+          borderRadius="4px"
+          border="1px solid #E0E4E8"
+          bg="#fff"
+          onClick={handleDone}
+        >
+          <LuCheck/>
+        </Button>
+      </Flex>
+    ) : (
+      <Text fontSize={"sm"} fontWeight="normal" color="var(--zenboards-text-color)">{titleDraft}</Text>
+    )
+  );
+  function handleDone() {
+    const trimmed = (titleDraft ?? '').trim();
+    if (!trimmed) { setIsEditingTitle(false); return; }
+
+    try {
+      setFieldValue?.(`columns[${columnIndex}].cards[${cardIndex}].title`, trimmed);
+    } catch {}
+
+    dispatch(updateCard({
+      id: taskId,
+      board_id: boardId,
+      column_id: columnId,
+      title: trimmed,
+    }));
+
+    setIsEditingTitle(false);
+  }
 
   const columnMenu = (
     <ZMenu
@@ -115,10 +155,8 @@ const ColumnCard = ({
           label: __("Edit", "zenboards"),
           value: "edit",
           icon: <MdOutlineEdit />,
-          styles: {
-            fontWeight: '600',
-          },
-          onClick: () => { },
+          styles: { fontWeight: '600' },
+          onClick: () => setIsEditingTitle(true),
         },
         {
           label: __("Duplicate", "zenboards"),
@@ -126,30 +164,24 @@ const ColumnCard = ({
           icon: <HiOutlineDuplicate />,
           tag: __('Comming Soon', 'zenboards'),
           disabled: true,
-          styles: {
-            fontWeight: '600',
-          },
-          onClick: () => { },
+          styles: { fontWeight: '600' },
+          onClick: () => {},
         },
         {
           label: __("Share", "zenboards"),
           value: "share",
           icon: <IoShareOutline />,
-          styles: {
-            fontWeight: '600',
-          },
+          styles: { fontWeight: '600' },
           onClick: () => {
-              copyToClipboard(site_url + `/workspace/boards/${boardId}/?task_id=${taskId}&title=${title.toLocaleLowerCase().replace(/\s+/g, '_')}`)
+            copyToClipboard(site_url + `/workspace/boards/${boardId}/?task_id=${taskId}&title=${(titleDraft || '').toLocaleLowerCase().replace(/\s+/g, '_')}`)
           },
         },
         {
           label: __("Move", "zenboards"),
           value: "move",
           icon: <IoShuffle />,
-          styles: {
-            fontWeight: '600',
-          },
-          onClick: () => { },
+          styles: { fontWeight: '600' },
+          onClick: () => {},
         },
         {
           label: __("Archive", "zenboards"),
@@ -157,9 +189,7 @@ const ColumnCard = ({
           icon: <LuArchive />,
           tag: __('Comming Soon', 'zenboards'),
           disabled: true,
-          styles: {
-            fontWeight: '600',
-          },
+          styles: { fontWeight: '600' },
           onClick: () => dispatch(archiveCard({ columnId, cardId, boardId })),
         },
         {
@@ -169,16 +199,13 @@ const ColumnCard = ({
           styles: {
             color: 'fg.error',
             fontWeight: '600',
-            _hover: {
-              bg: 'bg.error',
-              color: 'fg.error',
-            },
+            _hover: { bg: 'bg.error', color: 'fg.error' },
           },
           onClick: () => dispatch(deleteCard({ columnId, cardId, boardId })),
         },
       ]}
     />
-  )
+  );
 
   const data = {
     columns: [
@@ -193,40 +220,33 @@ const ColumnCard = ({
           <Box
             display="flex"
             alignItems="center"
-            justifyContent={"space-between"} 
+            justifyContent={"space-between"}
             onClick={() => {
+              if (isEditingTitle) return; 
               setOpenCardId(null);
-              navigate(`/boards/${boardId}/?task_id=${taskId}&title=${title.toLocaleLowerCase().replace(/\s+/g, '_')}`);
+              navigate(`/boards/${boardId}/?task_id=${taskId}&title=${(titleDraft || '').toLocaleLowerCase().replace(/\s+/g, '_')}`);
             }}
           >
-            <Text fontSize={"sm"} fontWeight="normal" color="var(--zenboards-text-color)">
-              {columnTile}
-            </Text>
+            {columnTile}
             {columnMenu}
           </Box>
         ),
         assignees: (
           <>
             <AvatarGroup size="xs" stacking="last-on-top">
-                {/* Use assignee prop from component props */}
                 {assignee && assignee?.length > 0 ? assignee.map((item) => (
                     <Avatar.Root size="xs" key={item.name || item.id}>
                         <Avatar.Fallback name={item.name} />
                         <Avatar.Image src={item?.src ? item?.src : plugin_root_url + "/assets/images/avatar_placeholder.png"} />
                     </Avatar.Root>
                 )) : "..."}
-                {/* <Avatar.Root size="xs" onClick={() => { setOpenAddMembers(prev => !prev) }} cursor="pointer">
-                    <Avatar.Fallback>
-                        <Icon as={GoPlus} fontSize="20px" />
-                    </Avatar.Fallback>
-                </Avatar.Root> */}
             </AvatarGroup>
       
             {(openAddMembers) && (
                 <SelectAndAddMembers
                     members={filteredMembers}
                     setSearchQuery={setSearchQuery}
-                    assignees={assignee} // Use assignee prop from component props
+                    assignees={assignee}
                     setIsOpen={setOpenAddMembers}
                     suffix={openAddMembers ? 'task-modal' : 'task-modal-right'}
                     addAction={handleAssigneeMemberToCard}
@@ -263,7 +283,7 @@ const ColumnCard = ({
                 {__("Set Dates", "zenboards")}
               </Button>
             )}
-            
+
             {(isOpenAddDate) && (
                 <CustomDateDropdown
                     setIsOpen={setOpenAddDate}
@@ -308,7 +328,7 @@ const ColumnCard = ({
         <ZBTable
           data={data}
           cellBorderInline={"none"}
-          cellPadding={"16px 8px"}
+          cellPadding={"8px"}
           margin={"0 !important"}
           isHeaderHide={true}
         />
@@ -330,8 +350,9 @@ const ColumnCard = ({
             borderBottom="1px solid"
             borderColor="gray.200"
             onClick={() => {
+              if (isEditingTitle) return;
               setOpenCardId(null);
-              navigate(`/boards/${boardId}/?task_id=${taskId}&title=${title.toLocaleLowerCase().replace(/\s+/g, '_')}`);
+              navigate(`/boards/${boardId}/?task_id=${taskId}&title=${(titleDraft || '').toLocaleLowerCase().replace(/\s+/g, '_')}`);
             }}
           >
             {columnTile}
