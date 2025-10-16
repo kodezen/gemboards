@@ -190,7 +190,7 @@ const ColumnCard = ({
             justifyContent={"space-between"} 
             onClick={() => {
               setOpenCardId(null);
-              navigate(`/boards/${boardId}?task_id=${taskId}&title=${title.toLocaleLowerCase().replace(/\s+/g, '_')}`);
+              navigate(`/boards/${boardId}/?task_id=${taskId}&title=${title.toLocaleLowerCase().replace(/\s+/g, '_')}`);
             }}
           >
             <Text fontSize={"sm"} fontWeight="normal" color="var(--zenboards-text-color)">
@@ -325,7 +325,7 @@ const ColumnCard = ({
             borderColor="gray.200"
             onClick={() => {
               setOpenCardId(null);
-              navigate(`/boards/${boardId}?task_id=${taskId}&title=${title.toLocaleLowerCase().replace(/\s+/g, '_')}`);
+              navigate(`/boards/${boardId}/?task_id=${taskId}&title=${title.toLocaleLowerCase().replace(/\s+/g, '_')}`);
             }}
           >
             {columnTile}
