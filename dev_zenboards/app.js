@@ -5,7 +5,7 @@ import { ChakraProvider } from '@chakra-ui/react';
 import { theme } from '@ZUtils/theme';
 import store from '@ZRedux/store';
 import Frontend from '@ZContainers/frontend';
-import TaskPage from '@ZContainers/frontend/Pages/TaskPage';
+import TaskView from '@ZContainers/frontend/Pages/TaskView';
 import Profile from '@ZContainers/frontend/Pages/Profile';
 import Dashboard from '@ZContainers/frontend/Pages/Dashboard';
 import Settings from '@ZContainers/frontend/Pages/Settings';
@@ -40,7 +40,7 @@ const routes = createBrowserRouter(
         },
         {
           path: 'boards/:boardId',
-          element: <PrivateRoutes><TaskPage /></PrivateRoutes>,
+          element: <PrivateRoutes><TaskView /></PrivateRoutes>,
         },
         {
           path: 'profile',

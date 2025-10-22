@@ -5,7 +5,7 @@ import { CSS } from '@dnd-kit/utilities';
 import ColumnCard from '@ZComponents/Card/ColumnCard';
 import { useDndMonitor } from '@dnd-kit/core';
 import { useQuery } from '@ZUtils/helper';
-import TaskModal from '@ZContainers/frontend/Pages/TaskPage/TaskDetails/TaskModal';
+import ViewTask from '@ZContainers/frontend/Pages/TaskView/ViewTask';
 
 const SortableCard = ({
   card,
@@ -73,7 +73,8 @@ const SortableCard = ({
         onPriorityChange={onCardPriorityChange}
         onDateChange={onCardDateChange}
       />
-      <TaskModal
+
+      <ViewTask
         key={`task-modal-${card.id}`}
         cardIndex={cardIndex}
         columnIndex={columnIndex}

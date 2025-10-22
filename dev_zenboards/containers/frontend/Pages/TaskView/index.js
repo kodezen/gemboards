@@ -8,23 +8,23 @@ import { getBoardInitialValue, handleAddTaskComment, handleCreateCard, handleCre
 import { PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
 import { getBoard } from '@ZRedux/slices/BoardSlice/BoardSlice';
 import { getMemberListOfBoard } from '@ZRedux/slices/BoardSlice/boardMember/boardMember';
-import TaskDrawer from './TaskDrawer/TaskDrawer.js';
+import TaskFilter from './TaskFilter.js';
 import SubTopBar from '@ZComponents/SubTopBar';
 import AvatarGroupList from '@ZComponents/AvatarGroup';
 import MembersDrawer from './MemberDrawer';
 import TaskSkeleton from '@ZComponents/Skeletons/TasksSkeleton';
 import { addCheckListInCard } from '@ZRedux/slices/BoardSlice/checkList/checkList';
 import ZBTabs from '@ZComponents/Chakra/Tabs';
+import ListTab from './TaskViewTabs/ListTab.js';
+import GridTab from './TaskViewTabs/GridTab.js';
 //icons
 import { IoFilter } from "react-icons/io5";
 import { GiAncientColumns } from "react-icons/gi";
 import { FaList } from 'react-icons/fa6';
-import ListTab from './components/BoardTabs/listTab.js';
-import GridTab from './components/BoardTabs/gridTab.js';
 
 import './styles.scss';
 
-const TaskPage = () => {
+const TaskView = () => {
   const boards = useSelector((state) => state.boards);
   const [isLoading, setIsLoading] = useState(false);
   const [activeCard, setActiveCard] = useState(null);
@@ -270,7 +270,7 @@ const TaskPage = () => {
                 />
 
                 {/* Task Drawer */}
-                <TaskDrawer
+                <TaskFilter
                   open={isOpenTaskDrawer}
                   onClose={() => {
                     setIsOpenTaskDrawer(false)
@@ -285,4 +285,4 @@ const TaskPage = () => {
   );
 };
 
-export default TaskPage;
+export default TaskView;

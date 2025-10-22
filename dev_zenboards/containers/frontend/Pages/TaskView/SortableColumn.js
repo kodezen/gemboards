@@ -2,7 +2,6 @@ import React, { useState, useMemo, useRef, useEffect, useDeferredValue } from 'r
 import {
   Box, Button, Flex, IconButton, Input, Text, Avatar, AvatarGroup, Icon, Menu, Portal
 } from '@chakra-ui/react';
-
 import { __ } from '@wordpress/i18n';
 import {
   SortableContext,
@@ -26,7 +25,7 @@ import { FiUserPlus, FiCalendar, FiFlag } from "react-icons/fi";
 import { CiFlag1 } from "react-icons/ci";
 import { GoPlus } from "react-icons/go";
 import ZBTable from '@ZComponents/Chakra/ZBTable';
-import CustomDateDropdown from './TaskDetails/CustomDateSelector.js';
+import CustomDateDropdown from './ViewTask/CustomDateSelector.js';
 import SelectAndAddMembers from '@ZComponents/SelectAndAddMembers/index.js';
 import { setTaskPriority } from '@ZRedux/slices/BoardSlice/TaskDetailsActions/TaskDetailsActions';
 import { updateCard } from '@ZRedux/slices/BoardSlice/cards/cards'; 

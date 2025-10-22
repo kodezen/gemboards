@@ -20,6 +20,7 @@ const checkboxItems = [
         name: "John Smith",
     },
 ]
+
 const checkboxItems2 = [
     {
         id: 1,
@@ -39,7 +40,7 @@ const checkboxItems2 = [
     },
 ]
 
-const TaskDrawer = ({
+const TaskFilter = ({
     open,
     onClose,
 }) => {
@@ -108,4 +109,4 @@ const TaskDrawer = ({
     );
 };
 
-export default TaskDrawer;
+export default TaskFilter;

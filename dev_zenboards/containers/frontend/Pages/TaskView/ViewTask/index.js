@@ -30,8 +30,6 @@ import { CiFlag1 } from 'react-icons/ci';
 import { IoIosArrowDown } from 'react-icons/io';
 import { CiSquareCheck } from "react-icons/ci";
 import Assignee from './components/assignee';
-
-import './styles.scss';
 import CardDate from './components/cardDate';
 
 const priorityOptions = [
@@ -40,7 +38,7 @@ const priorityOptions = [
     { value: 'low', label: <Text as="span" color="#454F59" display="flex" alignItems="center" gap="6px" fontSize="14px"><CiFlag1 /> {__('Low', 'zenboards')}</Text> },
 ];
 
-const TaskModal = ({
+const ViewTask = ({
     isOpen,
     setIsOpen,
     card: cardData,
@@ -450,4 +448,4 @@ const TaskModal = ({
     );
 };
 
-export default TaskModal;
+export default ViewTask;
