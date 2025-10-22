@@ -10,7 +10,7 @@ import {
     InputGroup
 } from '@chakra-ui/react';
 import { __ } from '@wordpress/i18n';
-import ZbDrawer from '@ZBComponents/Drawer';
+import ZBDrawer from '@ZBComponents/Chakra/ZBDrawer';
 import Dropdown from '@ZBComponents/Dropdown';
 import React, { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
@@ -76,9 +76,9 @@ const AddMembers = ({
     }, [searchAssignedMember, assignedMember]);
 
     return (
-        <ZbDrawer
-            isOpen={open}
-            onClose={onClose}
+        <ZBDrawer
+            open={open}
+            close={onClose}
             size="md"
             title={__('Boards Members', 'zenboards')}
             shrinkPageOnOpen={true}
@@ -178,7 +178,7 @@ const AddMembers = ({
             </Flex>
 
             {isOpen && <AddMemberDropdown setIsOpen={setIsOpen} isLoading={loading} members={filteredAddMembers} boardId={boardId} />}
-        </ZbDrawer>
+        </ZBDrawer>
     );
 };
 

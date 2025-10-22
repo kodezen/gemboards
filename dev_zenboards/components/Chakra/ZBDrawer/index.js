@@ -1,21 +1,26 @@
-import React from 'react';
+import React, { useState, useEffect } from "react";
 import {
     Button,
     CloseButton,
     Drawer,
     Flex,
     Portal,
-} from "@chakra-ui/react"
-import { useState } from 'react';
-import { sizeIcons } from './helper';
+    Box,
+    Text,
+} from "@chakra-ui/react";
+import { __ } from "@wordpress/i18n";
+import { sizeIcons } from "./helper";
+
+import './styles.scss';
 
 const ZBDrawer = ({
     key,
     placement = "end",
     backdrop = true,
     resize = true,
-    title,
+    title = __("Drawer Title", "zenboards"),
     footer,
+    footerButtons = null,
     children,
     open,
     onOpenChange,
@@ -24,27 +29,42 @@ const ZBDrawer = ({
     size = "md",
     close,
     closeOnInteractOutside = false,
+    initialFocusEl = null,
+    shrinkPageOnOpen = false,
+    showCloseButton = true,
     suffix = "",
 }) => {
     const [drawerSize, setDrawerSize] = useState(size);
 
     const toggleDrawerSize = () => {
         setDrawerSize((prevSize) =>
-            prevSize === "lg" ? "xl" :
-                prevSize === "xl" ? "full" :
-                    "lg"
+            prevSize === "lg" ? "xl" : prevSize === "xl" ? "full" : "lg"
         );
     };
 
+    useEffect(() => {
+        if (!shrinkPageOnOpen) return;
+
+        const className = `zenboards-drawer-open--${placement}-${drawerSize}`;
+        if (open) {
+            document.body.classList.add(className);
+        } else {
+            document.body.classList.remove(className);
+        }
+
+        return () => document.body.classList.remove(className);
+    }, [open, shrinkPageOnOpen, placement, drawerSize]);
+
     return (
-        <Drawer.Root 
-            key={key} 
-            size={drawerSize} 
-            placement={placement} 
-            open={open} 
+        <Drawer.Root
+            key={key}
+            size={drawerSize}
+            placement={placement}
+            open={open}
             onOpenChange={onOpenChange}
+            initialFocusEl={initialFocusEl}
             closeOnInteractOutside={closeOnInteractOutside}
-            modal={false}
+            modal={closeOnInteractOutside && !shrinkPageOnOpen}
             suffix={suffix}
         >
             {triggerOpen && (
@@ -56,35 +76,63 @@ const ZBDrawer = ({
             )}
 
             <Portal>
-                {backdrop && <Drawer.Backdrop />}
-                
-                <Drawer.Positioner>
+                {backdrop && (closeOnInteractOutside || !shrinkPageOnOpen) && (
+                    <Drawer.Backdrop />
+                )}
+
+                <Drawer.Positioner
+                    right={placement === "end" ? 0 : "unset"}
+                    style={
+                        !closeOnInteractOutside || shrinkPageOnOpen
+                            ? { pointerEvents: "auto", insetInlineStart: "unset" }
+                            : {}
+                    }
+                >
                     <Drawer.Content>
-                        <Drawer.Header padding="12px 24px" borderBottomWidth="1px" borderColor="var(--zenboards-border-color)">
-                            <Drawer.Title fontSize="14px">{title}</Drawer.Title>
+                        <Drawer.Header
+                            padding="12px 24px"
+                            borderBottom="1px solid var(--zenboards-border-color)"
+                        >
+                            <Text fontSize="sm" fontWeight="semibold" lineHeight="28px">
+                                {__(title, "zenboards")}
+                            </Text>
 
                             <Flex gap={1}>
                                 {resize && (
-                                    <Button size="xs" onClick={toggleDrawerSize} variant="plain" borderWidth="1px" borderColor="var(--zenboards-border-color)">
+                                    <Button
+                                        size="xs"
+                                        variant="plain"
+                                        border="1px solid var(--zenboards-border-color)"
+                                        onClick={toggleDrawerSize}
+                                    >
                                         {sizeIcons[drawerSize]}
                                     </Button>
                                 )}
 
-                                <CloseButton onClick={close} size="xs" borderWidth="1px" borderColor="var(--zenboards-border-color)" />
+                                {showCloseButton && (
+                                    <Drawer.CloseTrigger asChild>
+                                        <CloseButton
+                                            size="xs"
+                                            border="1px solid var(--zenboards-border-color)"
+                                            onClick={close}
+                                        />
+                                    </Drawer.CloseTrigger>
+                                )}
                             </Flex>
                         </Drawer.Header>
 
-                        <Drawer.Body p={6}>
-                            {children}
-                        </Drawer.Body>
+                        <Drawer.Body p={6}>{children}</Drawer.Body>
 
-                        {footer && (
-                            <Drawer.Footer>
-                                <Drawer.ActionTrigger asChild>
-                                    <Button variant="outline">Cancel</Button>
-                                </Drawer.ActionTrigger>
-                                <Button>Save</Button>
-                            </Drawer.Footer>
+                        {footerButtons && (
+                            <Box
+                                display="flex"
+                                justifyContent="space-between"
+                                gap={4}
+                                p={4}
+                                borderTop="1px solid var(--zenboards-border-color)"
+                            >
+                                {footerButtons}
+                            </Box>
                         )}
                     </Drawer.Content>
                 </Drawer.Positioner>

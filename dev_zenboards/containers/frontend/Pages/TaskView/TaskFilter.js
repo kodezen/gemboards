@@ -1,6 +1,6 @@
 import React from 'react';
 import { __ } from '@wordpress/i18n';
-import ZbDrawer from '@ZBComponents/Drawer';
+import ZBDrawer from '@ZBComponents/Chakra/ZBDrawer';
 import { AvatarFallback, AvatarImage, AvatarRoot, Badge, CheckboxControl, CheckboxHiddenInput, CheckboxLabel, CheckboxRoot, Flex, Input, InputGroup, Text } from '@chakra-ui/react';
 import Dropdown from '@ZBComponents/Dropdown';
 //icons
@@ -45,12 +45,13 @@ const TaskFilter = ({
     onClose,
 }) => {
     return (
-        <ZbDrawer
-            isOpen={open}
-            onClose={onClose}
+        <ZBDrawer
+            open={open}
+            close={onClose}
             title={__('Filter', 'zenboards')}
             shrinkPageOnOpen={true}
             closeOnInteractOutside={false}
+            size="sm"
         >
             <Flex flexDirection="column" alignItems="center" width="100%" gap="24px" marginTop="24px">
                 <Badge colorPalette="yellow" size="lg" width="90%" margin="20px auto">{__('Feature coming soon', 'zenboards')}</Badge>
@@ -105,7 +106,7 @@ const TaskFilter = ({
                     </Flex>
                 </Flex> */}
             </Flex>
-        </ZbDrawer>
+        </ZBDrawer>
     );
 };
 

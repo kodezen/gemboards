@@ -1,6 +1,6 @@
 import React from 'react';
 import { __ } from '@wordpress/i18n';
-import ZbDrawer from '@ZBComponents/Drawer';
+import ZBDrawer from '@ZBComponents/Chakra/ZBDrawer';
 import AddBoardDrawerInner from './AddBoardDrawerInner';
 import { Button } from '@chakra-ui/react';
 import { useFormikContext } from 'formik';
@@ -13,11 +13,11 @@ const BoardDrawer = () => {
     const dispatch = useDispatch();
 
     return (
-        <ZbDrawer
+        <ZBDrawer
             key={`board-drawer-${isDrawerOpen ? 'open' : 'closed'}`}
             title={__('Add New Board', 'zenboards')}
-            isOpen={isDrawerOpen}
-            onClose={() => dispatch(openBoardDrawer(false))}
+            open={isDrawerOpen}
+            close={() => dispatch(openBoardDrawer(false))}
             footerButtons={
                 <>
                     <Button
@@ -38,7 +38,7 @@ const BoardDrawer = () => {
             }
         >
             <AddBoardDrawerInner />
-        </ZbDrawer>
+        </ZBDrawer>
     );
 };
 
