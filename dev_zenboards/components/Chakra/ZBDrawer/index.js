@@ -89,8 +89,11 @@ const ZBDrawer = ({
                 >
                     <Drawer.Content>
                         <Drawer.Header
-                            padding="12px 24px"
+                            padding="12px 48px 12px 24px"
                             borderBottom="1px solid var(--zenboards-border-color)"
+                            display="flex"
+                            justifyContent="space-between"
+                            alignItems="center"
                         >
                             <Text fontSize="sm" fontWeight="semibold" lineHeight="28px">
                                 {__(title, "zenboards")}

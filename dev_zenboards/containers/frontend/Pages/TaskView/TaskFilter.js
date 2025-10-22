@@ -5,6 +5,7 @@ import { AvatarFallback, AvatarImage, AvatarRoot, Badge, CheckboxControl, Checkb
 import Dropdown from '@ZBComponents/Dropdown';
 //icons
 import { CiSearch } from "react-icons/ci";
+import ZBCustomDrawer from '@ZBComponents/Chakra/ZBDrawer/ZBCustomDrawer';
 
 const checkboxItems = [
     {
@@ -45,12 +46,13 @@ const TaskFilter = ({
     onClose,
 }) => {
     return (
-        <ZBDrawer
+        <ZBCustomDrawer
             open={open}
             close={onClose}
             title={__('Filter', 'zenboards')}
             shrinkPageOnOpen={true}
             closeOnInteractOutside={false}
+            backdrop={false}
             size="sm"
         >
             <Flex flexDirection="column" alignItems="center" width="100%" gap="24px" marginTop="24px">
@@ -106,7 +108,7 @@ const TaskFilter = ({
                     </Flex>
                 </Flex> */}
             </Flex>
-        </ZBDrawer>
+        </ZBCustomDrawer>
     );
 };
 
