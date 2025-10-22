@@ -16,7 +16,7 @@ class Folder extends AbstractAjaxHandler
         $this->actions = [
             'create_folder' => [
                 'callback' => [$this, 'create_folder'],
-                'capability' => 'manage_options',
+                'permission' => 'manage_projects',
                 'fields' => [
                     'id' => 'integer',
                     'project_id' => 'integer',
@@ -28,16 +28,15 @@ class Folder extends AbstractAjaxHandler
             ],
             'get_folder' => [
                 'callback' => [$this, 'get_folder'],
-                'capability' => 'manage_options',
+                'permission' => 'manage_projects',
                 'fields' => [ 'id' => 'integer' ]
             ],
             'get_folders' => [
                 'callback' => [$this, 'get_folders'],
-                'capability' => 'manage_options',
             ],
             'delete_folder' => [
                 'callback' => [$this, 'delete_folder'],
-                'capability' => 'manage_options',
+                'permission' => 'manage_projects',
                 'fields' => [ 'id' => 'integer' ]
             ],
         ];
@@ -93,15 +92,36 @@ class Folder extends AbstractAjaxHandler
         }
     }
 
-    public function get_folders()
-    {
-        $folder = new DB(Helper::FOLDERS_TABLE_NAME);
-
+    public function get_folders() {
         try {
-            $data = $folder->get()->withSchema(FolderSchema::class)->toArray();
-            wp_send_json_success($data ?? []);
-        } catch (\Exception $e) {
-            wp_send_json_error(['message' => 'Error fetching folders: ' . $e->getMessage()]);
+            $user_id = get_current_user_id();
+
+            if ( Helper::user_is_zenboards_admin( $user_id ) ) {
+                $folder = new DB( Helper::FOLDERS_TABLE_NAME );
+                $data = $folder->get()->withSchema( FolderSchema::class )->toArray();
+                wp_send_json_success( $data ?? [] );
+            }
+
+            $project_ids = Helper::get_user_project_ids( $user_id );
+
+            if ( empty( $project_ids ) ) {
+                wp_send_json_success( [] );
+            }
+
+            $folder = new DB( Helper::FOLDERS_TABLE_NAME );
+            $data = $folder
+                ->whereIn( 'project_id', $project_ids )
+                ->get()
+                ->withSchema( FolderSchema::class )
+                ->toArray();
+
+            wp_send_json_success( $data ?? [] );
+
+        } catch ( \Exception $e ) {
+            wp_send_json_error( [
+                'message' => 'Error fetching folders: ' . $e->getMessage(),
+                'status'  => 500
+            ] );
         }
     }
 

@@ -70,4 +70,40 @@ class Helper {
 
 		return $items;
 	}
+
+
+	public static function user_is_zenboards_admin( ?int $user_id = null ): bool {
+		$user_id = $user_id ?: get_current_user_id();
+		
+		if ( empty( $user_id ) ) {
+			return false;
+		}
+
+		$user = get_userdata( $user_id );
+		
+		if (current_user_can('manage_options')) {
+			return true;
+		}
+
+		if ( in_array( 'administrator', (array) $user->roles, true ) ) {
+			return true;
+		}
+
+		if ( in_array( 'zenboard_admin', (array) $user->roles, true ) ) {
+			return true;
+		}
+
+		return false;
+	}
+
+	public static function get_user_project_ids( int $user_id ): array {
+		global $wpdb;
+		$table = $wpdb->prefix . self::PERMISSIONS_TABLE_NAME;
+		$ids = $wpdb->get_col( $wpdb->prepare(
+			"SELECT object_id FROM $table WHERE user_id = %d AND object_type = 'project'",
+			$user_id
+		) );
+		return array_map( 'intval', array_unique( (array) $ids ) );
+	}
+
 }

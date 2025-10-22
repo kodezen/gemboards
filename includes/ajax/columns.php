@@ -16,7 +16,7 @@ class Columns extends AbstractAjaxHandler
         $this->actions = [
             'create_column' => [
                 'callback' => [$this, 'create_column'],
-                'capability' => 'manage_options',
+                'permission' => 'manage_boards',
                 'fields' => [
                     'id' => 'integer',
                     'column_title' => 'string',
@@ -27,7 +27,7 @@ class Columns extends AbstractAjaxHandler
             ],
             'sort_column_order' => [
                 'callback' => [$this, 'sort_column_order'],
-                'capability' => 'manage_options',
+                'permission' => 'manage_boards',
                 'fields' => [
                     'column_id' => 'integer',
                     'sort_order' => 'integer',
@@ -35,21 +35,21 @@ class Columns extends AbstractAjaxHandler
             ],
             'get_column' => [
                 'callback' => [$this, 'get_column'],
-                'capability' => 'manage_options',
+                'permission' => 'manage_boards',
                 'fields' => [
                     'column_id' => 'integer',
                 ]
             ],
             'get_columns' => [
                 'callback' => [$this, 'get_columns'],
-                'capability' => 'manage_options',
+                'permission' => 'manage_boards',
                 'fields' => [
                     'board_id' => 'integer', // Optional, can be used to filter columns by board
                 ]
             ],
             'delete_column' => [
                 'callback' => [$this, 'delete_column'],
-                'capability' => 'manage_options',
+                'permission' => 'manage_boards',
                 'fields' => [
                     'column_id' => 'integer',
                 ]
