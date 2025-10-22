@@ -1,5 +1,5 @@
 import { createAsyncThunk, createSlice, current } from "@reduxjs/toolkit";
-import { API, current_user_id, getColumnData, getInitialCardData, makeRequest, namespace, rest_url } from "@ZUtils/helper";
+import { API, current_user_id, getColumnData, getInitialCardData, makeRequest, namespace, rest_url } from "@ZBUtils/helper";
 import { showNotification } from "../notificationSlice/notificationSlice";
 import { __ } from "@wordpress/i18n";
 import { createColumn, deleteColumn, updateColumn } from "./columns/columns";

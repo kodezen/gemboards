@@ -1,10 +1,10 @@
 import React from 'react';
 import { __ } from '@wordpress/i18n';
-import ZbDrawer from '@ZComponents/Drawer';
+import ZbDrawer from '@ZBComponents/Drawer';
 import AddBoardDrawerInner from './AddBoardDrawerInner';
 import { Button } from '@chakra-ui/react';
 import { useFormikContext } from 'formik';
-import { openBoardDrawer } from '@ZRedux/slices/BoardSlice/BoardSlice';
+import { openBoardDrawer } from '@ZBRedux/slices/BoardSlice/BoardSlice';
 import { useDispatch, useSelector } from 'react-redux';
 
 const BoardDrawer = () => {

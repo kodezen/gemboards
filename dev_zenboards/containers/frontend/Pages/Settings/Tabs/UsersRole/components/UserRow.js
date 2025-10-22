@@ -2,9 +2,9 @@ import React, { useEffect } from 'react';
 import { Avatar, Flex, Table, Badge, Text, Menu, Portal } from '@chakra-ui/react';
 import { HiDotsHorizontal } from 'react-icons/hi';
 import { RiUserSettingsLine, RiDeleteBinLine } from 'react-icons/ri';
-import ZBLabel from '@ZComponents/Chakra/Label/ZBLabel';
+import ZBLabel from '@ZBComponents/Chakra/Label/ZBLabel';
 import { useDispatch, useSelector } from 'react-redux';
-import { deleteUser, getAllProjects } from '@ZRedux/slices/settingSlice/settingSlice';
+import { deleteUser, getAllProjects } from '@ZBRedux/slices/settingSlice/settingSlice';
 
 const UserRow = ({ item, index, onManagePermission }) => {
 

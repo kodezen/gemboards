@@ -1,12 +1,12 @@
 import React from 'react';
 import { __ } from '@wordpress/i18n';
-import ReactFormikModal from '@ZComponents/Modal/ReactFormikModal';
+import ReactFormikModal from '@ZBComponents/Modal/ReactFormikModal';
 import CreateBoardFormInner from './CreateBoardFormInner';
-import { current_user_id, initialColumnData } from '@ZUtils/helper';
+import { current_user_id, initialColumnData } from '@ZBUtils/helper';
 import { useDispatch, useSelector } from 'react-redux';
-import { createBoard, updateBoard } from '@ZRedux/slices/BoardSlice/BoardSlice';
-import { createColumn } from '@ZRedux/slices/BoardSlice/columns/columns';
-import { addMemberToBoard } from '@ZRedux/slices/BoardSlice/boardMember/boardMember';
+import { createBoard, updateBoard } from '@ZBRedux/slices/BoardSlice/BoardSlice';
+import { createColumn } from '@ZBRedux/slices/BoardSlice/columns/columns';
+import { addMemberToBoard } from '@ZBRedux/slices/BoardSlice/boardMember/boardMember';
 
 const CreateBoard = ({ onRequestClose, isOpen, project_id, folder_id, id = null }) => {
   const boards = useSelector(state => state.boards);

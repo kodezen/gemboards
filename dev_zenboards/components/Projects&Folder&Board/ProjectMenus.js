@@ -1,9 +1,9 @@
 import React, { useEffect } from 'react';
 import { __ } from '@wordpress/i18n';
-import { deleteProject } from '@ZRedux/slices/projectSlice/projectSlice';
+import { deleteProject } from '@ZBRedux/slices/projectSlice/projectSlice';
 import { useDispatch, useSelector } from 'react-redux';
 import { Button, Flex, Icon, Menu, Portal, Text } from '@chakra-ui/react';
-import ZBMenu from '@ZComponents/Chakra/ZBMenu';
+import ZBMenu from '@ZBComponents/Chakra/ZBMenu';
 import { useState } from 'react';
 import CreateFolder from './CreateFolder';
 import CreateBoard from './CreateBoard';
@@ -13,9 +13,9 @@ import { GoPlus } from 'react-icons/go';
 import FolderMap from './FolderMap';
 import { FaRegTrashAlt } from 'react-icons/fa';
 import { LuPencil } from 'react-icons/lu';
-import MarketingTag from '@ZComponents/MarketingTag';
+import MarketingTag from '@ZBComponents/MarketingTag';
 import { folderIcon, projectIcon, scrumIcon } from '../../../assets/icons';
-import { current_user_can } from '@ZUtils/helper';
+import { current_user_can } from '@ZBUtils/helper';
 
 const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
     const projects = useSelector(state => state.projects);

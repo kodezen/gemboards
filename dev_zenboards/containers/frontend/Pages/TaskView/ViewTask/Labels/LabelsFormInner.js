@@ -2,13 +2,13 @@ import React, { useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { Box, Button, Flex, Input, Separator, Text } from '@chakra-ui/react';
 import { Field, useFormikContext } from 'formik';
-import { useClickOutside } from '@ZHooks/index';
+import { useClickOutside } from '@ZBHooks/index';
 import { FiPlus } from 'react-icons/fi';
 import { RiArrowLeftSLine } from 'react-icons/ri';
 import { IoMdClose } from 'react-icons/io';
 import { useDispatch } from 'react-redux';
-import { showNotification } from '@ZRedux/slices/notificationSlice/notificationSlice';
-import { createLabel } from '@ZRedux/slices/BoardSlice/TaskDetailsActions/TaskDetailsActions';
+import { showNotification } from '@ZBRedux/slices/notificationSlice/notificationSlice';
+import { createLabel } from '@ZBRedux/slices/BoardSlice/TaskDetailsActions/TaskDetailsActions';
 
 const LabelsFormInner = ({
     setIsOpen,

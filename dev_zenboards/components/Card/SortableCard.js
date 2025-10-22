@@ -2,10 +2,10 @@ import React, { useEffect, useState } from 'react';
 import { Box } from '@chakra-ui/react';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import ColumnCard from '@ZComponents/Card/ColumnCard';
+import ColumnCard from '@ZBComponents/Card/ColumnCard';
 import { useDndMonitor } from '@dnd-kit/core';
-import { useQuery } from '@ZUtils/helper';
-import ViewTask from '@ZContainers/Frontend/Pages/TaskView/ViewTask';
+import { useQuery } from '@ZBUtils/helper';
+import ViewTask from '@ZBContainers/Frontend/Pages/TaskView/ViewTask';
 
 const SortableCard = ({
   card,

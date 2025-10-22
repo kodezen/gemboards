@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Badge, Box, Table, Text } from '@chakra-ui/react';
 import { GrFlag } from "react-icons/gr";
 import { __ } from '@wordpress/i18n';
-import { API, namespace } from "@ZUtils/helper";
+import { API, namespace } from "@ZBUtils/helper";
 
 const AssignedToMe = () => {
   const [data, setData] = useState([]);

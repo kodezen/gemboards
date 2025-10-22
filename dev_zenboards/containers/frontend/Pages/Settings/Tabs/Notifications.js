@@ -1,15 +1,15 @@
 import { Button, Flex, Table, Row,Text } from '@chakra-ui/react';
 import React from 'react';
-import ZenTopBar from '@ZComponents/ZenTopBar';
+import ZenTopBar from '@ZBComponents/ZenTopBar';
 import { __ } from '@wordpress/i18n';
 import { useFormikContext } from 'formik';
 import {
 	primaryBtn,
 	settingsContent,
 } from '../../../../../../assets/scss/chakra';
-import CustomSwitch from '@ZComponents/CustomSwitch';
-import ZBLabel from '@ZComponents/Chakra/Label/ZBLabel';
-import Checkbox from '@ZComponents/Formik/Checkbox';
+import CustomSwitch from '@ZBComponents/CustomSwitch';
+import ZBLabel from '@ZBComponents/Chakra/Label/ZBLabel';
+import Checkbox from '@ZBComponents/Formik/Checkbox';
 
 const Notifications = () => {
 	const { values, handleSubmit, dirty } = useFormikContext();

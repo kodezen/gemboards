@@ -1,8 +1,8 @@
 import { __ } from '@wordpress/i18n';
 import React from 'react';
 import { Box } from '@chakra-ui/react';
-import TaskCard from '@ZComponents/Card/TaskCard';
-import EmptyState from '@ZComponents/EmptyState';
+import TaskCard from '@ZBComponents/Card/TaskCard';
+import EmptyState from '@ZBComponents/EmptyState';
 
 const OthersTab = ({ tasks }) => {
     return (

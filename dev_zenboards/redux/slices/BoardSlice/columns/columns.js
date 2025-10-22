@@ -1,7 +1,7 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import { makeRequest } from "@ZUtils/helper";
+import { makeRequest } from "@ZBUtils/helper";
 import { __ } from "@wordpress/i18n";
-import { showNotification } from "@ZRedux/slices/notificationSlice/notificationSlice";
+import { showNotification } from "@ZBRedux/slices/notificationSlice/notificationSlice";
 
 export const createColumn = createAsyncThunk('zenBoards/createColumn', (columnData, thunkAPI) => {
     try {

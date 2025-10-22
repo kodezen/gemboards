@@ -1,10 +1,10 @@
 import React from 'react';
 import { __ } from '@wordpress/i18n';
 import { Box, Flex, Text } from '@chakra-ui/react';
-import ZBMenu from '@ZComponents/Chakra/ZBMenu';
+import ZBMenu from '@ZBComponents/Chakra/ZBMenu';
 import { useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
-import { deleteBoard } from '@ZRedux/slices/BoardSlice/BoardSlice';
+import { deleteBoard } from '@ZBRedux/slices/BoardSlice/BoardSlice';
 
 //icons
 import { GoLink } from 'react-icons/go';
@@ -13,8 +13,8 @@ import { LuCopy, LuPencil } from 'react-icons/lu';
 import { FaPlus, FaRegStar } from 'react-icons/fa6';
 import { HiOutlineArchive } from 'react-icons/hi';
 import { FaRegTrashAlt } from 'react-icons/fa';
-import { deleteFolder } from '@ZRedux/slices/projectSlice/folderActions';
-import { copyToClipboard, site_url } from '@ZUtils/helper';
+import { deleteFolder } from '@ZBRedux/slices/projectSlice/folderActions';
+import { copyToClipboard, site_url } from '@ZBUtils/helper';
 
 const FolderMap = ({
     openProjects,

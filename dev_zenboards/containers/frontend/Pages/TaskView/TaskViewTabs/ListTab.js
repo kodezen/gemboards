@@ -5,7 +5,7 @@ import { DndContext } from '@dnd-kit/core';
 import { SortableContext, verticalListSortingStrategy } from '@dnd-kit/sortable';
 import { GoPlus } from 'react-icons/go';
 import SortableColumn from '../SortableColumn';
-import { generateSlug } from '@ZUtils/helper';
+import { generateSlug } from '@ZBUtils/helper';
 import { useFormikContext } from 'formik';
 
 const ListTab = ({

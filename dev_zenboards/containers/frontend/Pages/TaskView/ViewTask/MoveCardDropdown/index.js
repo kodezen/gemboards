@@ -3,7 +3,7 @@ import { __ } from '@wordpress/i18n';
 import { Button, Flex, Text } from '@chakra-ui/react';
 import { useFormikContext } from 'formik';
 import Select from 'react-select';
-import { CustomOption, CustomSingleValue, PriorityPlaceholder } from '@ZComponents/ZenSelect';
+import { CustomOption, CustomSingleValue, PriorityPlaceholder } from '@ZBComponents/ZenSelect';
 //icons
 import { RiCloseLargeLine } from "react-icons/ri";
 

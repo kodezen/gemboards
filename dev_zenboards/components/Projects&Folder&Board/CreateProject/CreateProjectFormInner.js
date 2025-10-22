@@ -4,16 +4,16 @@ import {
 } from '@chakra-ui/react';
 import { Field, useFormikContext } from 'formik';
 import { __ } from '@wordpress/i18n';
-import CustomSwitch from '@ZComponents/CustomSwitch';
-import ZenTopBar from '@ZComponents/ZenTopBar';
+import CustomSwitch from '@ZBComponents/CustomSwitch';
+import ZenTopBar from '@ZBComponents/ZenTopBar';
 import ForBackground from './ForBackground';
-import { generateSlug, makeRequest } from '@ZUtils/helper';
+import { generateSlug, makeRequest } from '@ZBUtils/helper';
 import { GoPlus } from 'react-icons/go';
 import { CiSearch } from 'react-icons/ci';
 import { IoClose } from 'react-icons/io5';
 import { useDispatch, useSelector } from 'react-redux';
-import { getAllWpUsers } from '@ZRedux/slices/BoardSlice/BoardSlice';
-import { getAllUsers } from '@ZRedux/slices/settingSlice/settingSlice';
+import { getAllWpUsers } from '@ZBRedux/slices/BoardSlice/BoardSlice';
+import { getAllUsers } from '@ZBRedux/slices/settingSlice/settingSlice';
 
 const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 	const { values, setFieldValue } = useFormikContext();

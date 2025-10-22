@@ -1,10 +1,10 @@
 import { __ } from '@wordpress/i18n';
 import React from 'react';
-import ReactFormikModal from '@ZComponents/Modal/ReactFormikModal';
+import ReactFormikModal from '@ZBComponents/Modal/ReactFormikModal';
 import CreateFolderForminner from './CreateFolderForminner';
 import { useDispatch, useSelector } from 'react-redux';
-import { createFolder } from '@ZRedux/slices/projectSlice/folderActions';
-import { showNotification } from '@ZRedux/slices/notificationSlice/notificationSlice';
+import { createFolder } from '@ZBRedux/slices/projectSlice/folderActions';
+import { showNotification } from '@ZBRedux/slices/notificationSlice/notificationSlice';
 
 const CreateFolder = ({ openModal, onRequestClose, project_id, id }) => {
   const { folders } = useSelector(state => state.projects);

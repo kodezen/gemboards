@@ -1,14 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import MentionParser from '@ZComponents/Mention/MentionParser';
+import MentionParser from '@ZBComponents/Mention/MentionParser';
 import { Box, Button, Flex, Image, Text, Textarea, Wrap, WrapItem, Heading, Icon } from '@chakra-ui/react';
-import { ajax_url, capitalizeFirstLetter, current_user_id, zenboards_nonce } from '@ZUtils/helper';
+import { ajax_url, capitalizeFirstLetter, current_user_id, zenboards_nonce } from '@ZBUtils/helper';
 import { useNavigate } from 'react-router-dom';
 import RenderTabContent from './RenderTabContent';
 import CustomDateDropdown from './CustomDateSelector';
 import { useDispatch, useSelector } from 'react-redux';
-import SelectAndAddMembers from '@ZComponents/SelectAndAddMembers';
-import { addMemberToCard, removeMemberFromCard } from '@ZRedux/slices/BoardSlice/cardMember/cardMember';
+import SelectAndAddMembers from '@ZBComponents/SelectAndAddMembers';
+import { addMemberToCard, removeMemberFromCard } from '@ZBRedux/slices/BoardSlice/cardMember/cardMember';
 import MoveCardDropdown from './MoveCardDropdown';
 import Labels from './Labels';
 import axios from 'axios';
@@ -16,9 +16,9 @@ import AttachmentsModal from './AttachmentsModal';
 import Select from 'react-select';
 import Checklist from './Checklist';
 import CheckListPopover from './Checklist/CheckListPopover';
-import ZBDrawer from '@ZComponents/Chakra/ZBDrawer';
+import ZBDrawer from '@ZBComponents/Chakra/ZBDrawer';
 import { useFormikContext } from 'formik';
-import ZBTabs from '@ZComponents/Chakra/Tabs';
+import ZBTabs from '@ZBComponents/Chakra/Tabs';
 
 //icons
 import { LuPencilLine } from "react-icons/lu";

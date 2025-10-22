@@ -2,9 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { __ } from '@wordpress/i18n';
 import { Outlet } from 'react-router-dom';
 import { Box, Flex } from '@chakra-ui/react';
-import Notification from '@ZComponents/Notification';
-import ZBSidebar from '@ZComponents/Sidebar';
-import Topbar from '@ZComponents/TobBar';
+import Notification from '@ZBComponents/Notification';
+import ZBSidebar from '@ZBComponents/Sidebar';
+import Topbar from '@ZBComponents/TobBar';
 
 const Frontend = () => {
     const [toggleOpen, setToggleOpen] = useState(() => {

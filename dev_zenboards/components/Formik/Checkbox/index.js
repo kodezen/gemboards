@@ -5,7 +5,7 @@ import SwitchControl from './SwitchControl';
 import { __ } from '@wordpress/i18n';
 import _ from 'lodash';
 import { VStack } from '@chakra-ui/react';
-import ZBLabel from '@ZComponents/Chakra/Label/ZBLabel';
+import ZBLabel from '@ZBComponents/Chakra/Label/ZBLabel';
 import '../styles/styles.scss'
 import '../styles/suffix.scss'
 

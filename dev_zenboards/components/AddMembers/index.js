@@ -10,13 +10,13 @@ import {
     InputGroup
 } from '@chakra-ui/react';
 import { __ } from '@wordpress/i18n';
-import ZbDrawer from '@ZComponents/Drawer';
-import Dropdown from '@ZComponents/Dropdown';
+import ZbDrawer from '@ZBComponents/Drawer';
+import Dropdown from '@ZBComponents/Dropdown';
 import React, { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
-import { getAllWpUsers } from '@ZRedux/slices/BoardSlice/BoardSlice';
+import { getAllWpUsers } from '@ZBRedux/slices/BoardSlice/BoardSlice';
 import AddMemberDropdown from './AddMemberDropdown';
-import { removeMemberFromBoard } from '@ZRedux/slices/BoardSlice/boardMember/boardMember';
+import { removeMemberFromBoard } from '@ZBRedux/slices/BoardSlice/boardMember/boardMember';
 //icons
 import { CiSearch } from "react-icons/ci";
 

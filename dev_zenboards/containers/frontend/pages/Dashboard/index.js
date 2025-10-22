@@ -16,18 +16,18 @@ import {
     getAllBoards,
     openBoardDrawer,
     updateBoard
-} from '@ZRedux/slices/BoardSlice/BoardSlice';
-import { createColumn } from '@ZRedux/slices/BoardSlice/columns/columns';
+} from '@ZBRedux/slices/BoardSlice/BoardSlice';
+import { createColumn } from '@ZBRedux/slices/BoardSlice/columns/columns';
 import MyTasksTabContiner from './MyTasksTabContiner';
 import DashboardFormInner from './DashboardFormInner';
 import { IoFilter } from "react-icons/io5";
 import { LuSquareKanban } from "react-icons/lu";
-import ZBTabs from '@ZComponents/Chakra/Tabs';
+import ZBTabs from '@ZBComponents/Chakra/Tabs';
 import Overview from './Overview';
 import Project from './Projects';
 import { LuChartColumnBig } from "react-icons/lu";
-import MarketingTag from '@ZComponents/MarketingTag';
-import { current_user_id } from '@ZUtils/helper';
+import MarketingTag from '@ZBComponents/MarketingTag';
+import { current_user_id } from '@ZBUtils/helper';
 
 const Dashboard = () => {
     const boards = useSelector(state => state.boards);

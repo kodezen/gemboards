@@ -4,9 +4,9 @@ import { Field, useFormikContext } from 'formik';
 import { __ } from '@wordpress/i18n';
 import Select from 'react-select';
 import { TbAlignBoxTopCenter } from 'react-icons/tb';
-import IconColor from '@ZComponents/IconColor';
-import { generateSlug } from '@ZUtils/helper';
-import MarketingTag from '@ZComponents/MarketingTag';
+import IconColor from '@ZBComponents/IconColor';
+import { generateSlug } from '@ZBUtils/helper';
+import MarketingTag from '@ZBComponents/MarketingTag';
 
 const CreateBoardFormInner = () => {
 	const { values, setFieldValue } = useFormikContext();

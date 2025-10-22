@@ -8,8 +8,8 @@ import {
 import { Field, useFormikContext } from 'formik';
 import React from 'react';
 import { __ } from '@wordpress/i18n';
-import CustomSwitch from '@ZComponents/CustomSwitch';
-import { generateSlug } from '@ZUtils/helper';
+import CustomSwitch from '@ZBComponents/CustomSwitch';
+import { generateSlug } from '@ZBUtils/helper';
 
 const CreateFolderForminner = () => {
 	const { setFieldValue } = useFormikContext();

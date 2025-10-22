@@ -9,14 +9,14 @@ import {
   verticalListSortingStrategy,
 } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import SortableCard from '@ZComponents/Card/SortableCard';
+import SortableCard from '@ZBComponents/Card/SortableCard';
 import { useFormikContext } from 'formik';
-import ZBMenu from '@ZComponents/Chakra/ZBMenu';
+import ZBMenu from '@ZBComponents/Chakra/ZBMenu';
 import { useDispatch } from 'react-redux';
-import { deleteColumn } from '@ZRedux/slices/BoardSlice/columns/columns';
-import { generateSlug, plugin_root_url } from '@ZUtils/helper';
+import { deleteColumn } from '@ZBRedux/slices/BoardSlice/columns/columns';
+import { generateSlug, plugin_root_url } from '@ZBUtils/helper';
 import { adjustColor, generatePastelColor } from './helper.js';
-import ZBEditableText from '@ZComponents/Chakra/ZBEditableText';
+import ZBEditableText from '@ZBComponents/Chakra/ZBEditableText';
 import Select from "react-select";
 import { IoIosArrowDown, IoIosArrowUp, IoMdCheckmark } from "react-icons/io";
 import { LuArchive } from "react-icons/lu";
@@ -24,11 +24,11 @@ import { RiCloseLargeLine } from "react-icons/ri";
 import { FiUserPlus, FiCalendar, FiFlag } from "react-icons/fi";
 import { CiFlag1 } from "react-icons/ci";
 import { GoPlus } from "react-icons/go";
-import ZBTable from '@ZComponents/Chakra/ZBTable';
+import ZBTable from '@ZBComponents/Chakra/ZBTable';
 import CustomDateDropdown from './ViewTask/CustomDateSelector.js';
-import SelectAndAddMembers from '@ZComponents/SelectAndAddMembers/index.js';
-import { setTaskPriority } from '@ZRedux/slices/BoardSlice/TaskDetailsActions/TaskDetailsActions';
-import { updateCard } from '@ZRedux/slices/BoardSlice/cards/cards'; 
+import SelectAndAddMembers from '@ZBComponents/SelectAndAddMembers/index.js';
+import { setTaskPriority } from '@ZBRedux/slices/BoardSlice/TaskDetailsActions/TaskDetailsActions';
+import { updateCard } from '@ZBRedux/slices/BoardSlice/cards/cards'; 
 
 
 const SortableColumn = ({

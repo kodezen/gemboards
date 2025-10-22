@@ -17,17 +17,17 @@ const config = {
     resolve: {
 		alias: {
 			...defaultConfig.resolve.alias,
-			'@ZComponents': path.resolve(
+			'@ZBComponents': path.resolve(
 				__dirname,
 				'dev_zenboards/components/'
 			),
-			'@ZContainers': path.resolve(
+			'@ZBContainers': path.resolve(
 				__dirname,
 				'dev_zenboards/containers/'
 			),
-			'@ZRedux': path.resolve( __dirname, 'dev_zenboards/redux/' ),
-			'@ZUtils': path.resolve( __dirname, 'dev_zenboards/utils/' ),
-			'@ZHooks': path.resolve( __dirname, 'dev_zenboards/hooks/' ),
+			'@ZBRedux': path.resolve( __dirname, 'dev_zenboards/redux/' ),
+			'@ZBUtils': path.resolve( __dirname, 'dev_zenboards/utils/' ),
+			'@ZBHooks': path.resolve( __dirname, 'dev_zenboards/hooks/' ),
 		},
 	},
 };

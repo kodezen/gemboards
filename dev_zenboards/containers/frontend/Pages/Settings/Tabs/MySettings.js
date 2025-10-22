@@ -3,12 +3,12 @@ import { Box, Button, Input, Flex } from '@chakra-ui/react';
 import { __ } from '@wordpress/i18n';
 import { useDispatch, useSelector } from 'react-redux';
 import { Formik, Form } from 'formik';
-import ZenTopBar from '@ZComponents/ZenTopBar';
-import ZBLabel from '@ZComponents/Chakra/Label/ZBLabel';
-import SettingsUploadImage from '@ZComponents/SettingUploadImage';
-import { getProfileSettings, updateProfileSettings } from '@ZRedux/slices/settingSlice/settingSlice';
+import ZenTopBar from '@ZBComponents/ZenTopBar';
+import ZBLabel from '@ZBComponents/Chakra/Label/ZBLabel';
+import SettingsUploadImage from '@ZBComponents/SettingUploadImage';
+import { getProfileSettings, updateProfileSettings } from '@ZBRedux/slices/settingSlice/settingSlice';
 import { primaryBtn, settingsContent } from '../../../../../../assets/scss/chakra';
-import { showNotification } from '@ZRedux/slices/notificationSlice/notificationSlice';
+import { showNotification } from '@ZBRedux/slices/notificationSlice/notificationSlice';
 
 const MySettings = () => {
 	const dispatch = useDispatch();

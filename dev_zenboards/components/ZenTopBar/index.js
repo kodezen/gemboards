@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Flex } from '@chakra-ui/react';
-import ZBLabel from '@ZComponents/Chakra/Labels';
+import ZBLabel from '@ZBComponents/Chakra/Labels';
 
 const ZenTopBar = ({
     title = "",

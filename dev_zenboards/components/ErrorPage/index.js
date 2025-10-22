@@ -3,8 +3,8 @@ import { useNavigate } from 'react-router-dom';
 import { __ } from '@wordpress/i18n';
 import { IoIosArrowBack } from 'react-icons/io';
 import { Image } from '@chakra-ui/react';
-import { plugin_root_url } from '@ZUtils/helper';
-import ZBLabel from '@ZComponents/Chakra/Labels';
+import { plugin_root_url } from '@ZBUtils/helper';
+import ZBLabel from '@ZBComponents/Chakra/Labels';
 
 const ErrorPage = () => {
     const navigate = useNavigate();

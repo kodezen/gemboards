@@ -3,7 +3,7 @@ import { __ } from '@wordpress/i18n';
 import { Button, Flex, Input, Text } from '@chakra-ui/react';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
-import { formatDateForTaskDetails, formatTimeAMPM } from '@ZUtils/helper';
+import { formatDateForTaskDetails, formatTimeAMPM } from '@ZBUtils/helper';
 import { useFormikContext } from 'formik';
 import { combineDateTimeToISO } from './helper.js';
 //icons

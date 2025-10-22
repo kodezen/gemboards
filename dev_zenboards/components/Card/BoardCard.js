@@ -2,13 +2,13 @@ import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { Box, Flex, Tag, Text } from '@chakra-ui/react';
 import { useDispatch } from 'react-redux';
-import { deleteBoard, getAllWpUsers } from '@ZRedux/slices/BoardSlice/BoardSlice';
-import ZMenu from '@ZComponents/Chakra/ZBMenu';
-import SelectAndAddMembers from '@ZComponents/SelectAndAddMembers';
-import { getUser } from '@ZRedux/slices/userSlice/userSlice';
-import { addMemberToBoard } from '@ZRedux/slices/BoardSlice/boardMember/boardMember';
-import AvatarGroupList from '@ZComponents/AvatarGroup';
-import { API, rest_url } from '@ZUtils/helper';
+import { deleteBoard, getAllWpUsers } from '@ZBRedux/slices/BoardSlice/BoardSlice';
+import ZMenu from '@ZBComponents/Chakra/ZBMenu';
+import SelectAndAddMembers from '@ZBComponents/SelectAndAddMembers';
+import { getUser } from '@ZBRedux/slices/userSlice/userSlice';
+import { addMemberToBoard } from '@ZBRedux/slices/BoardSlice/boardMember/boardMember';
+import AvatarGroupList from '@ZBComponents/AvatarGroup';
+import { API, rest_url } from '@ZBUtils/helper';
 
 const BoardCard = ({
     tag = __('Kanaban', 'zenboards'),

@@ -1,4 +1,4 @@
-import { current_user_id } from "@ZUtils/helper";
+import { current_user_id } from "@ZBUtils/helper";
 import { __ } from '@wordpress/i18n';
 
 export const getBoardsInitialValue = (id = null, data = null) => {

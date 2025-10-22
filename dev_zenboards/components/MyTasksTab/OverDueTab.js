@@ -1,7 +1,7 @@
 import { Box, Text } from '@chakra-ui/react';
 import { __ } from '@wordpress/i18n';
-import TaskCard from '@ZComponents/Card/TaskCard';
-import EmptyState from '@ZComponents/EmptyState';
+import TaskCard from '@ZBComponents/Card/TaskCard';
+import EmptyState from '@ZBComponents/EmptyState';
 import React from 'react';
 
 const OverDueTab = ({ tasks }) => {

@@ -4,8 +4,8 @@ import { Box, Flex, } from '@chakra-ui/react';
 import LabelsFormInner from './LabelsFormInner';
 import LabelsSelector from './LabelsSelector';
 import { useDispatch, useSelector } from 'react-redux';
-import { useClickOutside } from '@ZHooks/index';
-import { updateTaskLabels } from '@ZRedux/slices/BoardSlice/TaskDetailsActions/TaskDetailsActions';
+import { useClickOutside } from '@ZBHooks/index';
+import { updateTaskLabels } from '@ZBRedux/slices/BoardSlice/TaskDetailsActions/TaskDetailsActions';
 
 const Labels = ({ cardData = {} }) => {
   const boards = useSelector((state) => state.boards);

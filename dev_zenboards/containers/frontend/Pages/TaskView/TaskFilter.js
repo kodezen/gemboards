@@ -1,8 +1,8 @@
 import React from 'react';
 import { __ } from '@wordpress/i18n';
-import ZbDrawer from '@ZComponents/Drawer';
+import ZbDrawer from '@ZBComponents/Drawer';
 import { AvatarFallback, AvatarImage, AvatarRoot, Badge, CheckboxControl, CheckboxHiddenInput, CheckboxLabel, CheckboxRoot, Flex, Input, InputGroup, Text } from '@chakra-ui/react';
-import Dropdown from '@ZComponents/Dropdown';
+import Dropdown from '@ZBComponents/Dropdown';
 //icons
 import { CiSearch } from "react-icons/ci";
 

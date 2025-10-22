@@ -1,5 +1,5 @@
 import { Avatar, Box, Button, Flex, Icon, Skeleton, SkeletonCircle, Text } from '@chakra-ui/react';
-import { API, namespace, plugin_root_url, site_url } from '@ZUtils/helper';
+import { API, namespace, plugin_root_url, site_url } from '@ZBUtils/helper';
 import React, { useEffect, useRef, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { IoMdNotificationsOutline } from 'react-icons/io';
@@ -8,15 +8,15 @@ import { Link } from 'react-router-dom';
 import { generatePath } from './helper';
 import { RiNotificationOffLine } from 'react-icons/ri';
 import { checkDouble } from '../../../assets/staticIcons';
-import ZenComTooltip from '@ZComponents/ZenComTooltip';
+import ZenComTooltip from '@ZBComponents/ZenComTooltip';
 import { useDispatch, useSelector } from 'react-redux';
-import { showNotification } from '@ZRedux/slices/notificationSlice/notificationSlice';
-import { fetchAllNotifications, fetchMembersForNotification, markNotificationAsRead } from '@ZRedux/slices/userNotificationSlice/userNotificationSlice';
+import { showNotification } from '@ZBRedux/slices/notificationSlice/notificationSlice';
+import { fetchAllNotifications, fetchMembersForNotification, markNotificationAsRead } from '@ZBRedux/slices/userNotificationSlice/userNotificationSlice';
 import { useContext } from 'react';
-import ZBLabel from '@ZComponents/Chakra/Label/ZBLabel';
-import { useFetchData } from '@ZHooks/useFetchData';
+import ZBLabel from '@ZBComponents/Chakra/Label/ZBLabel';
+import { useFetchData } from '@ZBHooks/useFetchData';
 import moment from 'moment';
-import MentionParser from '@ZComponents/Mention/MentionParser';
+import MentionParser from '@ZBComponents/Mention/MentionParser';
 
 const UserNotification = () => {
     const [open, isOpen] = useState(false);
