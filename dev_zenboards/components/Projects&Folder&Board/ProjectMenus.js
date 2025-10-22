@@ -5,8 +5,8 @@ import { useDispatch, useSelector } from 'react-redux';
 import { Button, Flex, Icon, Menu, Portal, Text } from '@chakra-ui/react';
 import ZBMenu from '@ZComponents/Chakra/ZBMenu';
 import { useState } from 'react';
-import CreateFolder from '../CreateFolder';
-import CreateBoard from '../Board';
+import CreateFolder from './CreateFolder';
+import CreateBoard from './CreateBoard';
 
 //icons
 import { GoPlus } from 'react-icons/go';
@@ -14,7 +14,7 @@ import FolderMap from './FolderMap';
 import { FaRegTrashAlt } from 'react-icons/fa';
 import { LuPencil } from 'react-icons/lu';
 import MarketingTag from '@ZComponents/MarketingTag';
-import { folderIcon, projectIcon, scrumIcon } from '../../../../../../assets/icons';
+import { folderIcon, projectIcon, scrumIcon } from '../../../assets/icons';
 import { current_user_can } from '@ZUtils/helper';
 
 const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
@@ -119,6 +119,7 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
                     {__('Add projects to see the available list here.', 'zenboards')}
                 </Text>
             )}
+            
             {(!current_user_can.manage_options && projects.data?.length === 0) && (
                 <Text fontSize="14px" fontWeight="500" lineHeight="16px" textAlign="center">
                     {__('You don’t have any projects assigned yet.', 'zenboards')}

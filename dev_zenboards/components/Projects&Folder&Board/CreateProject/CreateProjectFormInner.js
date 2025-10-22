@@ -15,7 +15,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { getAllWpUsers } from '@ZRedux/slices/BoardSlice/BoardSlice';
 import { getAllUsers } from '@ZRedux/slices/settingSlice/settingSlice';
 
-const FormInner = ({ setDrawerOpen, drawerOpen }) => {
+const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 	const { values, setFieldValue } = useFormikContext();
 	console.log({values})
 	const dispatch = useDispatch();
@@ -375,4 +375,4 @@ const FormInner = ({ setDrawerOpen, drawerOpen }) => {
 	);
 };
 
-export default FormInner;
+export default CreateProjectFormInner;

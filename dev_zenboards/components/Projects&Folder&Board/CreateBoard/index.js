@@ -1,7 +1,7 @@
 import React from 'react';
 import { __ } from '@wordpress/i18n';
 import ReactFormikModal from '@ZComponents/Modal/ReactFormikModal';
-import CreateBoardFormInner from './FormInner/CreateBoardFormInner';
+import CreateBoardFormInner from './CreateBoardFormInner';
 import { current_user_id, initialColumnData } from '@ZUtils/helper';
 import { useDispatch, useSelector } from 'react-redux';
 import { createBoard, updateBoard } from '@ZRedux/slices/BoardSlice/BoardSlice';
