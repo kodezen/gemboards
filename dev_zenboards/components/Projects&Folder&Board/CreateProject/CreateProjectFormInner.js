@@ -17,15 +17,12 @@ import { getAllUsers } from '@ZBRedux/slices/settingSlice/settingSlice';
 
 const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 	const { values, setFieldValue } = useFormikContext();
-	console.log({values})
 	const dispatch = useDispatch();
-
 	const [totalWPUsers, setTotalWPUsers] = useState([]);
 	const [filteredUsers, setFilteredUsers] = useState([]);
 	const [search, setSearch] = useState("");
 	const [searchSelectedMembers, setSearchSelectedMembers] = useState("");
 	const [loading, setLoading] = useState(false);
-
 	const users = useSelector(state => state.settings.users);
 
 	useEffect(() => {
@@ -206,6 +203,7 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 					</Flex>
 				)}
 			</Flex>
+			
 			{/* add member drawer */}
 			<Drawer.Root
 				open={drawerOpen}

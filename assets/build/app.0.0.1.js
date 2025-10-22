@@ -6641,9 +6641,6 @@ const CreateProjectFormInner = ({
     values,
     setFieldValue
   } = (0,formik__WEBPACK_IMPORTED_MODULE_9__.useFormikContext)();
-  console.log({
-    values
-  });
   const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_10__.useDispatch)();
   const [totalWPUsers, setTotalWPUsers] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]);
   const [filteredUsers, setFilteredUsers] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]);

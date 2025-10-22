@@ -30,7 +30,6 @@ import SelectAndAddMembers from '@ZBComponents/SelectAndAddMembers/index.js';
 import { setTaskPriority } from '@ZBRedux/slices/BoardSlice/TaskDetailsActions/TaskDetailsActions';
 import { updateCard } from '@ZBRedux/slices/BoardSlice/cards/cards'; 
 
-
 const SortableColumn = ({
   index: columnIndex,
   column,
