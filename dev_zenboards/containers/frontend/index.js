@@ -1,16 +1,37 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { __ } from '@wordpress/i18n';
-import { Outlet, useLocation } from 'react-router-dom';
+import { Outlet } from 'react-router-dom';
+import { Box, Flex } from '@chakra-ui/react';
 import Notification from '@ZComponents/Notification';
-import Layout from './layout';
+import ZBSidebar from '@ZComponents/Sidebar';
+import Topbar from '@ZComponents/TobBar';
 
 const Frontend = () => {
+    const [toggleOpen, setToggleOpen] = useState(() => {
+        const sideBarToggle = localStorage.getItem("ZBSBOpen");
+        return sideBarToggle ? JSON.parse(sideBarToggle) : true;
+    });
+    // todo: if needed will use it.
+    // const location = useLocation();
+    // const hideSideBar = location.pathname === "/login/" || location.pathname === "/login"
+
+    useEffect(() => (
+        localStorage.setItem("ZBSBOpen", JSON.stringify(toggleOpen))
+    ), [toggleOpen]);
+
     return (
         <>
-            <Layout>
-                <Outlet />
-            </Layout>
-            <Notification/>
+            <Topbar setToggleOpen={setToggleOpen} toggleOpen={toggleOpen} />
+
+            <Flex height="calc(100vh - 66px)" overflow="hidden">
+                <ZBSidebar toggleOpen={toggleOpen} />
+
+                <Box flex="1" bg="#fff" overflowX="hidden">
+                    <Outlet />
+                </Box>
+            </Flex>
+
+            <Notification />
         </>
     );
 };

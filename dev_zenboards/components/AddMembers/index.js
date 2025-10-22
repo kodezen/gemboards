@@ -1,3 +1,4 @@
+// TODO: Make this component reuseable
 import {
     Avatar,
     Box,
@@ -26,7 +27,7 @@ const roleOptions = [
     { label: __("Remove From Board", "zenboards"), value: "remove_from_board" , isDanger: true, },
 ];
 
-const MembersDrawer = ({
+const AddMembers = ({
     open,
     onClose,
     boardId,
@@ -181,4 +182,4 @@ const MembersDrawer = ({
     );
 };
 
-export default MembersDrawer;
+export default AddMembers;

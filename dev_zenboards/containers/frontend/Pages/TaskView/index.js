@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { Box, Button, Flex } from '@chakra-ui/react';
+import { Button, Flex } from '@chakra-ui/react';
 import { useParams } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { Formik } from 'formik';
@@ -9,9 +9,8 @@ import { PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
 import { getBoard } from '@ZRedux/slices/BoardSlice/BoardSlice';
 import { getMemberListOfBoard } from '@ZRedux/slices/BoardSlice/boardMember/boardMember';
 import TaskFilter from './TaskFilter.js';
-import SubTopBar from '@ZComponents/SubTopBar';
 import AvatarGroupList from '@ZComponents/AvatarGroup';
-import MembersDrawer from './MemberDrawer';
+import AddMembers from '@ZComponents/AddMembers/index.js';
 import TaskSkeleton from '@ZComponents/Skeletons/TasksSkeleton';
 import { addCheckListInCard } from '@ZRedux/slices/BoardSlice/checkList/checkList';
 import ZBTabs from '@ZComponents/Chakra/Tabs';
@@ -252,8 +251,8 @@ const TaskView = () => {
                           // isAssignable={true}
                         />
 
-                        {/* TODO: IT WILL BE ADDED IN THE FUTURE */}
-                        {/* <MembersDrawer
+                        {/* TODO: IT WILL BE ADDED IN THE FUTURE & This component has to be reuseable */}
+                        {/* <AddMembers
                           assignedMember={matchedBoard?.board_assignee}
                           open={OpenMemberDrawer}
                           onClose={() => setOpenMemberDrawer(false)}
@@ -269,7 +268,6 @@ const TaskView = () => {
                   }
                 />
 
-                {/* Task Drawer */}
                 <TaskFilter
                   open={isOpenTaskDrawer}
                   onClose={() => {
