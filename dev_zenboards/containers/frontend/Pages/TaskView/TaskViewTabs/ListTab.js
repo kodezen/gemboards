@@ -25,7 +25,7 @@ const ListTab = ({
     const { setFieldValue, handleSubmit } = useFormikContext();
     
     return (
-        <Flex direction="column" padding="12px" gap="12px" alignItems="flex-start" minH="calc(100vh - 8vh)" >
+        <Flex direction="column" padding="12px" gap="12px" alignItems="flex-start" minH="calc(100vh - 8vh)">
             <DndContext
                 sensors={sensors}
                 onDragStart={handleDragStart}
@@ -57,9 +57,8 @@ const ListTab = ({
                 </SortableContext>
             </DndContext>
 
-            <Box
+            <Flex
                 cursor="pointer"
-                display="flex"
                 gap="8px"
                 flexDirection="column"
                 alignItems="flex-start"
@@ -70,14 +69,12 @@ const ListTab = ({
                 onClick={() => setOpenColumnInput(true)}
             >
                 {!openColumnInput && (
-                    <Box
+                    <Flex
                         cursor="pointer"
-                        display="flex"
                         alignItems="center"
                         gap="2px"
-                        borderWidth="1px"
+                        border="1px solid var(--zenboards-border-color)"
                         borderRadius="4px"
-                        borderColor="var(--zenboards-border-color)"
                         p="6px 10px"
                         width="100%"
                     >
@@ -85,7 +82,7 @@ const ListTab = ({
                         <Text fontSize="14px" whiteSpace="nowrap" fontWeight="600" color="var(--zenboards-text-color)">
                             {__('Add Another List', 'zenboards')}
                         </Text>
-                    </Box>
+                    </Flex>
                 )}
 
                 {openColumnInput && (
@@ -127,7 +124,7 @@ const ListTab = ({
                         </Flex>
                     </Box>
                 )}
-            </Box>
+            </Flex>
         </Flex>
     );
 };

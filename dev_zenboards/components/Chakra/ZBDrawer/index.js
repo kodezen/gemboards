@@ -19,7 +19,6 @@ const ZBDrawer = ({
     backdrop = true,
     resize = true,
     title = __("Drawer Title", "zenboards"),
-    footer,
     footerButtons = null,
     children,
     open,
@@ -124,15 +123,14 @@ const ZBDrawer = ({
                         <Drawer.Body p={6}>{children}</Drawer.Body>
 
                         {footerButtons && (
-                            <Box
-                                display="flex"
+                            <Flex
                                 justifyContent="space-between"
                                 gap={4}
                                 p={4}
                                 borderTop="1px solid var(--zenboards-border-color)"
                             >
                                 {footerButtons}
-                            </Box>
+                            </Flex>
                         )}
                     </Drawer.Content>
                 </Drawer.Positioner>
