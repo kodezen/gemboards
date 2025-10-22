@@ -5873,8 +5873,8 @@ const CreateBoardFormInner = () => {
         onChange: opt => setFieldValue("board_type", opt?.value),
         options: boardType,
         placeholder: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Select Board Type', 'zenboards'),
-        className: "zen-com-select",
-        classNamePrefix: "zen-com-select"
+        className: "zenboards-select",
+        classNamePrefix: "zenboards-select"
       })]
     })]
   });

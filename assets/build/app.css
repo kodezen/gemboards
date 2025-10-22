@@ -1314,8 +1314,11 @@ body {
 .zenboards-select--300 {
   width: 300px;
 }
+.zenboards-select .zenboards-select {
+  font-size: 14px;
+}
 .zenboards-select .zenboards-select__control {
-  border: 1px solid #CBD1D7;
+  border: 1px solid var(--zenboards-border-color);
   background: #FFF;
   border-radius: 4px;
   box-shadow: none;

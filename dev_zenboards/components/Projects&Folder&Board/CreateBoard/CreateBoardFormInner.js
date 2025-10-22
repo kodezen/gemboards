@@ -102,8 +102,8 @@ const CreateBoardFormInner = () => {
 					}
 					options={boardType}
 					placeholder={__('Select Board Type', 'zenboards')}
-					className="zen-com-select"
-					classNamePrefix="zen-com-select"
+					className="zenboards-select"
+					classNamePrefix="zenboards-select"
 				/>
 			</Flex>
 

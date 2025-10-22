@@ -2,5 +2,9 @@ body {
     background: #fff;
 }
 
-@import '../assets/scss/global'
+@import '../assets/scss/root';
+@import '../assets/scss/global';
+@import '../assets/scss/classLibrary';
+@import '../assets/scss/reactSelect';
+@import '../assets/scss/notification';
 
