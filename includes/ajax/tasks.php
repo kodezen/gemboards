@@ -15,14 +15,14 @@ class Tasks extends AbstractAjaxHandler
         $this->actions = [
             'get_dashboard_tasks' => [
                 'callback' => [$this, 'get_dashboard_tasks'],
-                'capability' => 'manage_options',
+                'permission' => 'manage_own_tasks',
                 'fields' => [
                     'user_id' => 'integer',
                 ]
             ],
             'add_task_comment' => [
                 'callback'    => [$this, 'add_task_comment'],
-                'capability'  => 'manage_options',
+                'permission'  => 'allow_comments',
                 'fields'      => [
                     'task_id' => 'integer',
                     'comment' => 'string',
@@ -30,7 +30,7 @@ class Tasks extends AbstractAjaxHandler
             ],
             'edit_task_comment' => [
                 'callback'   => [$this, 'edit_task_comment'],
-                'capability' => 'manage_options',
+                'permission' => 'allow_comments',
                 'fields'     => [
                     'comment_id' => 'integer',
                     'comment'    => 'string',
@@ -38,21 +38,21 @@ class Tasks extends AbstractAjaxHandler
             ],
             'delete_task_comment' => [
                 'callback'   => [$this, 'delete_task_comment'],
-                'capability' => 'manage_options',
+                'permission' => 'allow_comments',
                 'fields'     => [
                     'comment_id' => 'integer',
                 ],
             ],
             'upload_task_attachment' => [
                 'callback'   => [$this, 'upload_task_attachment'],
-                'capability' => 'manage_options',
+                'permission' => 'manage_tasks',
                 'fields'     => [
                     'task_id' => 'integer',
                 ],
             ],
             'update_task_title' => [
                 'callback'   => [$this, 'update_task_title'],
-                'capability' => 'manage_options',
+                'permission' => 'manage_tasks',
                 'fields'     => [
                     'task_id' => 'integer',
                     'title'   => 'string',

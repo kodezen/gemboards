@@ -7,7 +7,7 @@ import TaskThisWeek from './TasksThisWeek';
 import { settingsContent } from '../../../../../../assets/scss/chakra';
 import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { getDashboardOverview, getDashboardStatusOverview } from '@ZRedux/slices/dashboardSlice/dashboardSlice';
+import { getDashboardOverview, getDashboardStatusOverview } from '@ZBRedux/slices/dashboardSlice/dashboardSlice';
 import { useState } from 'react';
 import {
   Box,
@@ -51,12 +51,12 @@ const Overview = () => {
       <AllTasks dashboardOverview={dashboard?.overview} />
 
       <Flex gap={4}>
-        <Box flex={1} border='1px solid var(--zenboards-border-color)' borderRadius='6px' >
-          <Sprint />
-        </Box>
-
         <Box flex={1} border='1px solid var(--zenboards-border-color)' borderRadius='6px'>
           <StatusOverview statusOverview={dashboard?.statusOverview}/>
+        </Box>
+        
+        <Box flex={1} border='1px solid var(--zenboards-border-color)' borderRadius='6px' >
+          <Sprint />
         </Box>
       </Flex>
       <TaskThisWeek />

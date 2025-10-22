@@ -3,7 +3,7 @@ import { Avatar, AvatarGroup, Badge, Button, Table } from '@chakra-ui/react';
 import { __, sprintf } from '@wordpress/i18n';
 import { useDispatch, useSelector } from 'react-redux';
 import { useEffect } from 'react';
-import { getDashboardWeekTasks } from '@ZRedux/slices/dashboardSlice/dashboardSlice';
+import { getDashboardWeekTasks } from '@ZBRedux/slices/dashboardSlice/dashboardSlice';
 
 const tableHeaders = [
   __('Name', 'zenboards'),

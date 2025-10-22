@@ -2,8 +2,8 @@ import React, { useEffect, useLayoutEffect, useState, useRef } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { Box, Text, Flex, Spinner, Portal } from "@chakra-ui/react";
-import { plugin_root_url } from "@ZUtils/helper";
-import ZenComAvatar from "@ZComponents/Chakra/ZenComAvatar";
+import { plugin_root_url } from "@ZBUtils/helper";
+import ZenComAvatar from "@ZBComponents/Chakra/ZenComAvatar";
 
 const Mention = ({ id, username }) => {
     const dispatch = useDispatch();

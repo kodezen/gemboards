@@ -1,19 +1,19 @@
 import { Box, Button, Flex, Grid, GridItem, Input, InputGroup, Text } from '@chakra-ui/react';
 import { __ } from '@wordpress/i18n';
-import { openBoardDrawer } from '@ZRedux/slices/BoardSlice/BoardSlice';
+import { openBoardDrawer } from '@ZBRedux/slices/BoardSlice/BoardSlice';
 import React from 'react';
 import { CiSearch } from 'react-icons/ci';
 import { GoPlus } from 'react-icons/go';
 import BoardDrawer from './DashboardDrawer/BoardDrawer';
-import Dropdown from '@ZComponents/Dropdown';
+import Dropdown from '@ZBComponents/Dropdown';
 import { LuGrid2X2 } from 'react-icons/lu';
 import { BsListTask } from 'react-icons/bs';
-import BoardsSkeleton from '@ZComponents/Skeletons/BoardSkeleton';
-import BoardCard from '@ZComponents/Card/BoardCard';
+import BoardsSkeleton from '@ZBComponents/Skeletons/BoardSkeleton';
+import BoardCard from '@ZBComponents/Card/BoardCard';
 import { useDispatch } from 'react-redux';
 import { activeOptions, ascendingOptions } from './helper';
 import { useNavigate } from 'react-router-dom';
-import ZBTabs from '@ZComponents/Chakra/Tabs';
+import ZBTabs from '@ZBComponents/Chakra/Tabs';
 import Overview from './Overview';
 import Project from './Projects';
 

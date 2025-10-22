@@ -1,7 +1,7 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import { API, makeRequest, namespace, rest_url } from "@ZUtils/helper";
+import { API, makeRequest, namespace, rest_url } from "@ZBUtils/helper";
 import { __ } from "@wordpress/i18n";
-import { showNotification } from "@ZRedux/slices/notificationSlice/notificationSlice";
+import { showNotification } from "@ZBRedux/slices/notificationSlice/notificationSlice";
 
 export const addMemberToBoard = createAsyncThunk('zenBoards/addMemberToBoard', async (memberData, thunkAPI) => {
     try {

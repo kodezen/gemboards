@@ -2,7 +2,7 @@ import React from 'react';
 import { __ } from '@wordpress/i18n';
 import { useDispatch, useSelector } from 'react-redux';
 import { AvatarFallback, AvatarImage, AvatarRoot, Button, Flex, Spinner, Text } from '@chakra-ui/react';
-import { addMemberToBoard } from '@ZRedux/slices/BoardSlice/boardMember/boardMember';
+import { addMemberToBoard } from '@ZBRedux/slices/BoardSlice/boardMember/boardMember';
 import { RiCloseLargeLine } from "react-icons/ri";
 
 const CustomSearchShow = ({ isOpen, setIsOpen, loading }) => {

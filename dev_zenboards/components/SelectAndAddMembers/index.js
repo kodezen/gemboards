@@ -4,7 +4,7 @@ import { AvatarFallback, AvatarImage, AvatarRoot, Box, Button, Flex, Input, Spin
 //icons
 import { RiCloseLargeLine } from "react-icons/ri";
 import { CiSearch } from "react-icons/ci";
-import { useClickOutside } from '@ZHooks/index';
+import { useClickOutside } from '@ZBHooks/index';
 
 const SelectAndAddMembers = ({
     members = [],

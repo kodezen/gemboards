@@ -2,7 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { __ } from '@wordpress/i18n';
 import { useSelector, useDispatch } from 'react-redux';
 import { createPortal } from 'react-dom';
-import { showNotification } from '@ZRedux/slices/notificationSlice/notificationSlice';
+import { showNotification } from '@ZBRedux/slices/notificationSlice/notificationSlice';
 import { Button } from '@chakra-ui/react';
 import { RiCloseLargeLine } from "react-icons/ri";
 

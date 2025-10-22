@@ -16,16 +16,18 @@ import {
     getAllBoards,
     openBoardDrawer,
     updateBoard
-} from '@ZRedux/slices/BoardSlice/BoardSlice';
-import { createColumn } from '@ZRedux/slices/BoardSlice/columns/columns';
+} from '@ZBRedux/slices/BoardSlice/BoardSlice';
+import { createColumn } from '@ZBRedux/slices/BoardSlice/columns/columns';
 import MyTasksTabContiner from './MyTasksTabContiner';
 import DashboardFormInner from './DashboardFormInner';
 import { IoFilter } from "react-icons/io5";
 import { LuSquareKanban } from "react-icons/lu";
-import ZBTabs from '@ZComponents/Chakra/Tabs';
+import ZBTabs from '@ZBComponents/Chakra/Tabs';
 import Overview from './Overview';
 import Project from './Projects';
 import { LuChartColumnBig } from "react-icons/lu";
+import MarketingTag from '@ZBComponents/MarketingTag';
+import { current_user_id } from '@ZBUtils/helper';
 
 const Dashboard = () => {
     const boards = useSelector(state => state.boards);
@@ -40,6 +42,7 @@ const Dashboard = () => {
 
     useEffect(() => {
         if (!boards.data || (boards.data && boards.data.length <= 1)) {
+            if(current_user_id === "0" || !current_user_id) return;
             setDataFetching(true);
             dispatch(getAllBoards()).finally(() => setDataFetching(false));
         }
@@ -114,7 +117,6 @@ const Dashboard = () => {
             {/* <MyTasksTabContiner /> */}
             {/* <DashboardFormInner/> */}
 
-
             <Text padding="14px 20px" fontSize='0.875rem' fontWeight='500' color='var(--zenboards-gray-color)' borderBottom='1px solid var(--zenboards-border-color)'>{__('Dashboard', 'zenboards')}</Text>
 
             <ZBTabs
@@ -126,9 +128,12 @@ const Dashboard = () => {
                 tabHoverStyle={{ color: "var(--zenboards-primary-color)" }}
                 externalItem={
                     <>
+                        <MarketingTag tag={__('Coming Soon', 'zenboards')} />
                         <Button
                             variant="outline"
                             Button mb="4px 0"
+                            height="auto"
+                            padding="4px"
                         // onClick={() => setIsOpenTaskDrawer(true)}
                         >
                             <IoFilter />

@@ -1,0 +1,121 @@
+// ⚠️ React Select default UI modifier
+.zenboards-select {
+    &--width-full {
+        width: 100%;
+    }
+    &--120 {
+        width: 120px;
+    }
+    &--136 {
+        width: 136px;
+    }
+    &--140 {
+        width: 140px;
+    }
+    &--150 {
+        width: 150px;
+    }
+    &--164 {
+        width: 164px;
+    }
+    &--214 {
+        width: 214px;
+    }
+    &--200 {
+        width: 200px;
+    }
+    &--250 {
+        width: 250px;
+    }
+    &--300 {
+        width: 300px;
+    }
+    font-size: 14px;
+    
+    .zenboards-select {
+        font-size: 14px;
+        &__control {
+            border: 1px solid var(--zenboards-border-color);
+            background: #FFF;
+            border-radius: 4px;
+            box-shadow: none;
+            .zenboards-select__input-container {
+                .zenboards-select__input {
+                    box-shadow: none;
+                    height: 100%;
+                    min-height: unset;
+                }
+            }
+        }
+
+        &__menu {
+            background: #fff;
+            min-width: 100%;
+            box-shadow: 0 0 1px 0 rgba(20, 26, 36, 0.30), 0 8px 16px 0 rgba(20, 26, 36, 0.10);
+            padding: '4px';
+        }
+
+        &__option {
+            color: var(--zenboards-font-color);
+            cursor: pointer;
+            white-space: nowrap;
+            &:hover, &:active {
+                background: var(--zenboards-primary-color) !important;
+                -webkit-tap-highlight-color: none !important;
+            }
+            width: calc(100% - 16px);
+            margin: 8px auto;
+            border-radius: 4px;
+        }
+
+        &__option--is-focused {
+            background: var(--zenboards-primary-color) !important;
+            color: #fff !important;
+        }
+
+        &__option--is-selected {
+            background: var(--zenboards-primary-color) !important;
+            color: #fff !important;
+        }
+        
+        &__multi-value {
+            background: var(--zenboards-primary-color) !important;
+        }
+
+        &__multi-value__label {
+            color: #fff !important;
+        }
+
+        &__multi-value__remove {
+            color: #E2483D;
+        }
+
+        &__single-value {
+            color: #141A24;
+        }
+    }
+
+    &--transparent {
+        .zenboards-select {
+            &__control {
+                border: none;
+            }
+
+            &__placeholder {
+                font-size: 14px;
+                color: var(--zenboards-font-color);
+                font-weight: 500;
+            }
+
+            &__indicator-separator {
+                display: none;
+            }
+
+            &__dropdown-indicator {
+                padding: 8px 8px 8px 0;
+                color: var(--zenboards-font-color);
+                font-weight: 500;
+            }
+        }
+    }
+}

@@ -1,0 +1,158 @@
+import { useEffect, useState } from 'react';
+import { __ } from '@wordpress/i18n';
+import CreateProjectFormInner from './CreateProjectFormInner';
+import ReactFormikModal from '@ZBComponents/Modal/ReactFormikModal';
+import { useDispatch, useSelector } from 'react-redux';
+import { getInitialValues } from '../helper';
+import { createProject, getProjects } from '@ZBRedux/slices/projectSlice/projectSlice';
+import { createBoard, getAllBoards } from '@ZBRedux/slices/BoardSlice/BoardSlice';
+import { current_user_id, initialColumnData } from '@ZBUtils/helper';
+import { createColumn } from '@ZBRedux/slices/BoardSlice/columns/columns';
+import { addMemberToBoard } from '@ZBRedux/slices/BoardSlice/boardMember/boardMember';
+import { getFolders } from '@ZBRedux/slices/projectSlice/folderActions';
+import ProjectMenus from '../ProjectMenus';
+
+const CreateProject = ({ toggleOpen }) => {
+	const projects = useSelector(state => state?.projects);
+	const boards = useSelector(state => state?.boards);
+	const [openModal, setOpenModal] = useState(false);
+	const [drawerOpen, setDrawerOpen] = useState(false);
+	const [id, setId] = useState(null);
+
+	const dispatch = useDispatch();
+
+	const onRequestClose = () => {
+		setId(null);
+		setOpenModal(false);
+	};
+
+	useEffect(() => {
+		if(current_user_id !== "0" || current_user_id) {
+			dispatch(getProjects());
+			dispatch(getFolders());
+			dispatch(getAllBoards());
+		}
+	}, []);
+
+	const onSubmitHandler = async (values, action) => {
+		try {
+			if (!values?.id) {
+				// 1. Create project
+				const { payload: projectPayload } = await dispatch(createProject(values));
+				action.setSubmitting(false);
+				action.setValues(getInitialValues(projectPayload.id, [projectPayload], boards.data))
+
+				// 2. Create initial board (directly under project, no folder)
+				const initialBoardData = {
+					id: 0,
+					board_title: 'List',
+					board_slug: 'list',
+					board_type: 'kanaban',
+					description: '',
+					owner_id: current_user_id,
+					project_id: projectPayload?.id,
+					folder_id: null,
+					board_assignee: [],
+					member_count: 0,
+				};
+				const { payload: boardPayload } = await dispatch(createBoard(initialBoardData));
+
+				// 3. Create default columns
+				const columns = initialColumnData();
+				await Promise.all(
+					columns.map(col =>
+						dispatch(createColumn({ ...col, board_id: boardPayload?.board_id }))
+					)
+				);
+
+				// 4. Add current user to board
+				await dispatch(addMemberToBoard({
+					board_id: boardPayload?.board_id,
+					user_id: current_user_id
+				}));
+
+				// 5. Add selected members to the board
+				if (values?.selectedMembers && values?.selectedMembers.length > 0) {
+					await Promise.all(
+						values?.selectedMembers.map(member =>
+							dispatch(addMemberToBoard({
+								board_id: boardPayload?.board_id,
+								user_id: member.id
+							}))
+						)
+					);
+				}
+			} else {
+				// Update project if id exists
+				const projectBoard = boards?.data?.find((board) => board?.project_id === values?.id);
+
+				await dispatch(createProject(values));
+				action.setSubmitting(false);
+				onRequestClose();
+
+				// Update board members if members changed
+				if (projectBoard && values?.selectedMembers) {
+					const currentMemberIds = projectBoard?.board_assignee?.map(m => m.id) || [];
+					const newMemberIds = values.selectedMembers.map(m => m.id);
+
+					// Add new members
+					const membersToAdd = values?.selectedMembers.filter(m => !currentMemberIds.includes(m.id));
+					await Promise.all(
+						membersToAdd.map(member =>
+							dispatch(addMemberToBoard({
+								board_id: projectBoard?.board_id,
+								user_id: member?.id
+							}))
+						)
+					);
+				}
+			}
+		} catch (error) {
+			console.error("Error in onSubmitHandler:", error);
+		}
+	};
+
+	return (
+		<>
+			<ProjectMenus
+				setId={setId}
+				setOpenModal={setOpenModal}
+				toggleOpen={toggleOpen}
+			/>
+
+			<ReactFormikModal
+				title={__(id ? 'Update Project' : 'Create Project', 'zenboards')}
+				isOpen={openModal}
+				onRequestClose={onRequestClose}
+				submitButtonLabel={__(id ? 'Update' : 'Create', 'zenboards')}
+				suffix="create-projects"
+				size="small"
+				formik={{
+					enableReinitialize: true,
+					initialValues: getInitialValues(id, projects.data, boards.data),
+					onSubmit: onSubmitHandler,
+				}}
+				style={{
+					overlay: {
+						background: drawerOpen ? 'transparent' : 'rgba(41, 42, 46, 0.28)',
+						overflow: 'visible',
+						display: 'flex',
+						justifyContent: 'center',
+						zIndex: 9999,
+					},
+					content: {
+						inset: 'unset',
+						padding: 0,
+						border: 0,
+						overflow: 'none',
+						marginTop: '50px',
+					},
+				}}
+			>
+				<CreateProjectFormInner drawerOpen={drawerOpen} setDrawerOpen={setDrawerOpen} />
+			</ReactFormikModal >
+		</>
+	);
+};
+
+export default CreateProject;

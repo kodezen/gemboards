@@ -8,18 +8,24 @@ import { RiUserSettingsLine } from 'react-icons/ri';
 import { FiUsers } from 'react-icons/fi';
 import { IoMdNotificationsOutline } from 'react-icons/io';
 import { FaRegTrashAlt } from "react-icons/fa";
-import ZBDrawer from '@ZComponents/Chakra/ZBDrawer';
+import ZBDrawer from '@ZBComponents/Chakra/ZBDrawer';
 import { MdOutlineKeyboardArrowRight } from 'react-icons/md';
+import { current_user_can } from '@ZBUtils/helper';
 
 const LeftBar = () => {
     const location = useLocation();
     const navigate = useNavigate();
+    const isUserManageEverything = current_user_can?.manage_options;
 
-    const mainMenu = [
-        { label: __("My settings", "zenboards"), icon: <LuSettings2 />, key: "my-settings" },
-        // { label: __("Users role", "zenboards"), icon: <FiUsers />, key: 'users-role' },
-        { label: __("Permission", "zenboards"), icon: <RiUserSettingsLine />, key: "permission" },
-        { label: __("Notifications", "zenboards"), icon: <IoMdNotificationsOutline />, key: "notification" },
+   const mainMenu = isUserManageEverything
+  ? [
+      { label: __("My settings", "zenboards"), icon: <LuSettings2 />, key: "my-settings" },
+      { label: __("Users role", "zenboards"), icon: <FiUsers />, key: "users-role" },
+      { label: __("Permission", "zenboards"), icon: <RiUserSettingsLine />, key: "permission" },
+      { label: __("Notifications", "zenboards"), icon: <IoMdNotificationsOutline />, key: "notification" },
+    ]
+  : [
+      { label: __("My settings", "zenboards"), icon: <LuSettings2 />, key: "my-settings" },
     ];
 
     const other = [

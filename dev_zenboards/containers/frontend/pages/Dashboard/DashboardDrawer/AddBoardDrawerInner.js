@@ -1,5 +1,5 @@
 import { Field, Input, Textarea, HStack, Flex } from "@chakra-ui/react";
-import { CustomOption, CustomSingleValue, PriorityPlaceholder } from "@ZComponents/ZenSelect";
+import { CustomOption, CustomSingleValue, PriorityPlaceholder } from "@ZBComponents/ZenSelect";
 import { useFormikContext } from "formik";
 import Select from 'react-select';
 import { __ } from '@wordpress/i18n';

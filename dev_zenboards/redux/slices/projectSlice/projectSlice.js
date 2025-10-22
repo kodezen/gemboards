@@ -1,5 +1,5 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import { handleSliceError, makeRequest } from "@ZUtils/helper";
+import { handleSliceError, makeRequest } from "@ZBUtils/helper";
 import { __ } from "@wordpress/i18n";
 import { createFolder, deleteFolder, getFolders } from "./folderActions";
 

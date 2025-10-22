@@ -1,6 +1,7 @@
 import React from 'react';
 import { Button, Dialog, Portal, Separator, Fieldset, Flex, Text, Avatar, CloseButton, Table, Box } from '@chakra-ui/react';
 import Select from 'react-select';
+import { __ } from '@wordpress/i18n';
 
 // Static boards to match the screenshot
 const STATIC_BOARDS = [
@@ -79,18 +80,6 @@ const UserDialog = ({ isOpen = false, mode = 'manage', dialogOpen = { isShow: fa
                         <Text fontSize="sm" color="#738496">{user?.email || '—'}</Text>
                       </Flex>
                     </Flex>
-
-                    <Button
-                      variant="outline"
-                      color="#454F59"
-                      borderColor="#CBD1D7"
-                      background={"#E0E4E8"}
-                      bg="#EEF2F5"
-                      _hover={{ bg: '#E7EDF2' }}
-                      cursor="default"
-                    >
-                      Promote to ZenBoard admin
-                    </Button>
                   </Flex>
 
                   {/* Permission Table */}
@@ -131,7 +120,7 @@ const UserDialog = ({ isOpen = false, mode = 'manage', dialogOpen = { isShow: fa
 
             <Dialog.Footer>
               <Button variant="outline" onClick={() => setDialogOpen(false)}>Cancel</Button>
-              <Button background="#2A3BEE">Save changes</Button>
+              <Button background="#2A3BEE">{__('Save changes' , 'zenboards')}</Button>
             </Dialog.Footer>
 
             <Dialog.CloseTrigger asChild>

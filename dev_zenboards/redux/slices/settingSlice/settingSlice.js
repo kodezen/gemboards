@@ -1,7 +1,7 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import { makeRequest } from "@ZUtils/helper";
+import { API, makeRequest, namespace } from "@ZBUtils/helper";
 import { __ } from "@wordpress/i18n";
-import { showNotification } from "@ZRedux/slices/notificationSlice/notificationSlice";
+import { showNotification } from "@ZBRedux/slices/notificationSlice/notificationSlice";
 
 export const getSettings = createAsyncThunk('zen/getSettings', (thunkAPI) => {
   try {
@@ -23,7 +23,7 @@ export const getSettings = createAsyncThunk('zen/getSettings', (thunkAPI) => {
 
 export const updateSettings = createAsyncThunk('zen/updateSettings', async (formData,thunkAPI) => {
   try {
-    await makeRequest('get_settings', {...formData})
+    await makeRequest('update_settings', {...formData})
     return formData;
   } catch (error) {
     thunkAPI.dispatch(
@@ -73,12 +73,95 @@ export const updateProfileSettings = createAsyncThunk('zen/updateProfileSettings
   }
 })
 
+export const getAllUsers = createAsyncThunk(
+  "zen/getAllUsers",
+  async ({ page = 1, perPage = 10 } = {}, thunkAPI) => {
+    try {
+      const res = await API.get(`${namespace}users`, {
+        params: { paged: page, per_page: perPage },
+      });
+      return res.data;
+    } catch (error) {
+      thunkAPI.dispatch(
+        showNotification({
+          message: error?.response?.data?.message ?? error.message,
+          isShow: true,
+          type: "error",
+        })
+      );
+      return thunkAPI.rejectWithValue(
+        error?.response?.data?.message ?? error.message
+      );
+    }
+  }
+);
+
+export const getSingleUser = createAsyncThunk(
+  "zen/getSingleUser",
+  async (userId, thunkAPI) => {
+    try {
+      const res = await API.get(`${namespace}users/${userId}`);
+      return res.data;
+    } catch (error) {
+      thunkAPI.dispatch(
+        showNotification({
+          message: error?.response?.data?.message ?? error.message,
+          isShow: true,
+          type: "error",
+        })
+      );
+      return thunkAPI.rejectWithValue(
+        error?.response?.data?.message ?? error.message
+      );
+    }
+  }
+);
+
+export const updateUserRoles = createAsyncThunk(
+  "zen/updateUserRoles",
+  async ({ userId, permissions }, thunkAPI) => {
+    try {
+      const res = await API.post(`${namespace}users/${userId}/update-role`, {
+        permissions,
+      });
+
+      thunkAPI.dispatch(
+        showNotification({
+          message: __('Role updated successfully', 'zenboards'),
+          isShow: true,
+          type: 'success',
+        })
+      );
+      return res.data;
+    } catch (error) {
+      thunkAPI.dispatch(
+        showNotification({
+          message: error?.response?.data?.message ?? error.message,
+          isShow: true,
+          type: "error",
+        })
+      );
+      return thunkAPI.rejectWithValue(
+        error?.response?.data?.message ?? error.message
+      );
+    }
+  }
+);
+
 
 const settingSlice = createSlice({
     name: 'settings',
     initialState: {
         data: {},
         profileSettings : {},
+        users: [],
+        singleUser: null,
+        pagination: {
+         total: 0,
+         total_pages: 0,
+         current_page: 1,
+         per_page: 10
+        }
     },
     reducers: {
 
@@ -97,6 +180,22 @@ const settingSlice = createSlice({
             .addCase(updateProfileSettings.fulfilled, (state, action) => {
                  state.profileSettings = action.payload;
             })
+
+            .addCase(getAllUsers.fulfilled, (state, action) => {
+                const { users = [], pagination = {} } = action.payload || {};
+                state.users = users;
+                state.pagination = pagination;
+            })
+          .addCase(getSingleUser.fulfilled, (state, action) => {
+             state.singleUser = action.payload; 
+         })
+          
+         .addCase(updateUserRoles.fulfilled, (state, action) => {
+            const updatedUser = action.payload;
+            if (state.singleUser?.id === updatedUser.id) {
+            state.singleUser = updatedUser;
+            }
+          })
     }
 });
 

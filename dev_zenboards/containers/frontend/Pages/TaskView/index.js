@@ -1,0 +1,286 @@
+import React, { useEffect, useState } from 'react';
+import { __ } from '@wordpress/i18n';
+import { Button, Flex } from '@chakra-ui/react';
+import { useParams } from 'react-router-dom';
+import { useDispatch, useSelector } from 'react-redux';
+import { Formik } from 'formik';
+import { getBoardInitialValue, handleAddTaskComment, handleCreateCard, handleCreateColumn, handleDragEnd, handleMoveCards, handleUpdateColumn, handleUpdateTaskPriority, moveCardWithinColumn, updateTaskCard } from './helper.js';
+import { PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
+import { getBoard } from '@ZBRedux/slices/BoardSlice/BoardSlice';
+import { getMemberListOfBoard } from '@ZBRedux/slices/BoardSlice/boardMember/boardMember';
+import TaskFilter from './TaskFilter.js';
+import AvatarGroupList from '@ZBComponents/AvatarGroup';
+import AddMembers from '@ZBComponents/AddMembers/index.js';
+import TaskSkeleton from '@ZBComponents/Skeletons/TasksSkeleton';
+import { addCheckListInCard } from '@ZBRedux/slices/BoardSlice/checkList/checkList';
+import ZBTabs from '@ZBComponents/Chakra/Tabs';
+import ListTab from './TaskViewTabs/ListTab.js';
+import GridTab from './TaskViewTabs/GridTab.js';
+//icons
+import { IoFilter } from "react-icons/io5";
+import { GiAncientColumns } from "react-icons/gi";
+import { FaList } from 'react-icons/fa6';
+
+import './styles.scss';
+
+const TaskView = () => {
+  const boards = useSelector((state) => state.boards);
+  const [isLoading, setIsLoading] = useState(false);
+  const [activeCard, setActiveCard] = useState(null);
+  const [activeColumn, setActiveColumn] = useState(null);
+  const [openColumnInput, setOpenColumnInput] = useState(false);
+  const [isOpenTaskDrawer, setIsOpenTaskDrawer] = useState(false);
+  const [OpenMemberDrawer, setOpenMemberDrawer] = useState(false);
+  const [currentColumnId, setCurrentColumnId] = useState(null);
+  const [openCardId, setOpenCardId] = useState(null);
+
+  const dispatch = useDispatch();
+  // const boardId = parseInt(app_route.board_id);
+  const { boardId: urlBoardId } = useParams();
+
+  const matchedBoard = boards?.data.find((item) => parseInt(item.board_id) === parseInt(urlBoardId));
+  const [columns, setColumns] = useState(matchedBoard?.columns ?? []);
+
+  useEffect(() => {
+    setIsLoading(true);
+    dispatch(getBoard(urlBoardId)).then(({ payload }) => {
+      setColumns(payload.columns);
+      dispatch(getMemberListOfBoard(urlBoardId)).then(() => {
+        setIsLoading(false);
+      });
+    });
+  }, [urlBoardId]);
+
+  const sensors = useSensors(
+    useSensor(PointerSensor, {
+      activationConstraint: {
+        distance: 5,
+      },
+    })
+  );
+
+  const handleDragStart = (event) => {
+    const { active } = event;
+    const { id } = active;
+
+    // Card overlay
+    const foundCard = columns
+      .flatMap((col) => col.cards)
+      .find((card) => `card-${card.id}` === id);
+
+    if (foundCard) setActiveCard(foundCard);
+
+    if (String(id).startsWith('column-')) {
+      const col = columns.find((c) => `column-${c.id}` === String(id));
+      if (col) setActiveColumn(col);
+    }
+  };
+
+  useEffect(() => {
+    setColumns(matchedBoard?.columns ?? []);
+  }, [matchedBoard?.columns]);
+
+  const onSubmit = (values, { resetForm, setSubmitting }) => {
+
+    /**
+     * -----------------------------
+     * add checklists to card
+     * -----------------------------
+     */
+    if (values.task_id && values.column_id && values.board_id && values.checklist_label) {
+      const checklistData = {
+        task_id: values.task_id,
+        label: values.checklist_label,
+        board_id: values.board_id,
+        column_id: values.column_id,
+      };
+
+      dispatch(addCheckListInCard(checklistData)).finally(() => {
+        resetForm();
+        setSubmitting(false);
+      });
+      return;
+    }
+
+    /**
+     * -----------------------------
+     * Card Move Logic
+     * -----------------------------
+     */
+    if (values.move_task) { //@todo: Complete this logic with board
+
+      // Find current and destination columns based on submitted IDs
+      const currentColumn = columns.find(column => column.id === parseInt(values.move_task.current_column_id));
+      const destinationColumn = columns.find(column => column.id === parseInt(values.move_task.column_id));
+      // Identify the card to be moved
+      const moveableCard = currentColumn.cards.find(card => card.id === parseInt(values.move_task.current_card_id));
+      // Check if move is within the currently viewed board and/or column
+      const isCurrentBoard = parseInt(values.move_task.board_id) === parseInt(urlBoardId);
+      const isCurrentColumn = parseInt(currentColumn.id) === parseInt(values.move_task.current_column_id);
+      // Case 1: Move card across columns (same board)
+
+      if (isCurrentBoard && destinationColumn) {
+        handleMoveCards(
+          dispatch, 
+          setColumns, 
+          values, 
+          resetForm, 
+          setSubmitting, 
+          moveableCard, 
+          destinationColumn, 
+          currentColumn,
+          urlBoardId,
+          columns
+        )
+        // Send move action to backend
+        return;
+      }
+
+      // CASE 2: Move card within the same column (change order only)
+      if (isCurrentBoard && isCurrentColumn) {
+        moveCardWithinColumn(
+          dispatch, 
+          setColumns, 
+          moveableCard, 
+          currentColumn, 
+          values, 
+          resetForm, 
+          setSubmitting,
+          urlBoardId,
+          columns
+        )
+        return;
+      }
+      return;
+    }
+
+    // Add new Comment into Task/Card
+    if (values.task_id && values.comment) {
+      handleAddTaskComment(dispatch, values, setSubmitting, resetForm)
+      return;
+    }
+
+    //  Update Existing Task/card
+    if (values.task_id) {
+      // Update task priority
+      if (values.task_id && values.priority) {
+        handleUpdateTaskPriority(dispatch, values, resetForm, setSubmitting)
+        return;
+      }
+
+      // update the task card
+      updateTaskCard(dispatch, values, setSubmitting)
+      return;
+    }
+
+    // Create New Card (task)
+    if (values.card_title) {
+      handleCreateCard(dispatch, values, setSubmitting, columns)
+      return;
+    }
+
+    // Update Existing Column
+    if (values.column_id) {
+      handleUpdateColumn(dispatch, values, setSubmitting, resetForm)
+      return;
+    }
+
+    // Create New Column
+    if (values.column_title) {
+      handleCreateColumn(dispatch, setOpenColumnInput, setColumns, columns, values, setSubmitting, resetForm)
+      return;
+    }
+  };
+
+  // console.log(boards, matchedBoard, matchedBoard?.board_assignee);
+
+  return (
+    <>
+      {isLoading ? (
+        <TaskSkeleton />
+      ) : (
+        <Formik
+          enableReinitialize={true}
+          initialValues={getBoardInitialValue(urlBoardId, boards.data)}
+          onSubmit={onSubmit}
+        >
+          {({ handleSubmit, setFieldValue, values }) => {
+            const props = {
+              handleDragStart,
+              sensors,
+              handleDragEnd: (event) => handleDragEnd(event, setActiveCard, columns, dispatch, setColumns, urlBoardId),
+              setActiveColumn,
+              setActiveCard,
+              columns,
+              openCardId,
+              setOpenCardId,
+              activeCard,
+              activeColumn,
+              setOpenColumnInput,
+              openColumnInput,
+              setCurrentColumnId,
+              setColumns
+            }
+            const tabs = [
+              {
+                value: "List",
+                label: "List",
+                icon: <FaList />,
+                content: <ListTab {...props} />
+              },
+              {
+                value: "Grid",
+                label: "Grid",
+                icon: <GiAncientColumns />,
+                content: <GridTab {...props} />
+              },
+            ]
+
+            return (
+              <>
+                <ZBTabs
+                  tabs={tabs}
+                  defaultValue="List"
+                  localStorageKey="zenboard-board-type-view"
+                  externalItem={
+                    <>
+                      <Flex gap="8px">
+                        <AvatarGroupList
+                          avatars={matchedBoard?.board_assignee}
+                          onClick={() => setOpenMemberDrawer(true)}
+                          // isAssignable={true}
+                        />
+
+                        {/* TODO: IT WILL BE ADDED IN THE FUTURE & This component has to be reuseable */}
+                        {/* <AddMembers
+                          assignedMember={matchedBoard?.board_assignee}
+                          open={OpenMemberDrawer}
+                          onClose={() => setOpenMemberDrawer(false)}
+                          boardId={urlBoardId}
+                        /> */}
+
+                        <Button mb="4px" variant="outline" onClick={() => setIsOpenTaskDrawer(true)}>
+                          <IoFilter />
+                          {__('Filter', 'zenboards')}
+                        </Button>
+                      </Flex>
+                    </>
+                  }
+                />
+
+                <TaskFilter
+                  open={isOpenTaskDrawer}
+                  onClose={() => {
+                    setIsOpenTaskDrawer(false)
+                  }}
+                />
+              </>
+            )
+          }}
+        </Formik>
+      )}
+    </>
+  );
+};
+
+export default TaskView;

@@ -1,6 +1,6 @@
 import { Box, Text, Button, Input, Flex, VStack } from '@chakra-ui/react';
 import { __ } from '@wordpress/i18n';
-import ZenTopBar from '@ZComponents/ZenTopBar';
+import ZenTopBar from '@ZBComponents/ZenTopBar';
 import { Formik } from 'formik';
 // import useLocationQuery from '@Hooks/useLocationQuery';
 import LeftBar from './LeftBar';
@@ -12,21 +12,25 @@ import Trash from './Tabs/Trash';
 import { useLocation } from 'react-router-dom';
 import Addons from './Tabs/Addons';
 import { useEffect } from 'react';
-import { getSettings, updateSettings } from '@ZRedux/slices/settingSlice/settingSlice';
+import { getSettings, updateSettings } from '@ZBRedux/slices/settingSlice/settingSlice';
 import { useDispatch, useSelector } from 'react-redux';
+import { current_user_can } from '@ZBUtils/helper';
 
 const Settings = () => {
   const settings = useSelector((state) => state?.settings.data);
   const locationQuery = useLocation();
   const dispatch = useDispatch();
+  const isUserManageEverything = current_user_can?.manage_options;
 
   // safer way: check match
   const tabMatch = locationQuery.search.match(/[?&]tab=([^&]+)/);
   const tab = tabMatch ? tabMatch[1] : 'my-settings';
 
   useEffect(() => {
-    dispatch(getSettings());
-  },[])
+    if(isUserManageEverything){
+      dispatch(getSettings());
+    }
+  },[isUserManageEverything])
 
   const onSubmit = async (values, action) => {
     action.setSubmitting(true);
@@ -46,7 +50,7 @@ const Settings = () => {
     >
       <LeftBar />
         {tab === 'my-settings' && <MySettings />}
-        {/* {tab === 'users-role' && <UsersRole />} */}
+        {tab === 'users-role' && <UsersRole />}
         <Formik 
           enableReinitialize 
           initialValues={settings} 

@@ -1,5 +1,5 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import { API, handleSliceError, namespace, plugin_root_url, site_url } from "@ZUtils/helper";
+import { API, current_user_id, handleSliceError, namespace, plugin_root_url, site_url } from "@ZBUtils/helper";
 
 export const fetchAllNotifications = createAsyncThunk(
 	"zenBoards/fetchAllNotifications",
@@ -28,6 +28,7 @@ export const markNotificationAsRead = createAsyncThunk(
 export const fetchMembersForNotification = createAsyncThunk(
 	"zenBoards/fetchMembersForNotification",
 	async (thunkAPI) => {
+		if(current_user_id === "0" || !current_user_id) return;
 		try {
 			const response = await API.get(`${namespace}users`);
 			return response?.data?.users;

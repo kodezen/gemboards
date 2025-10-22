@@ -12,7 +12,7 @@ import { useDispatch, useSelector } from "react-redux"
 //icons
 import { RxDashboard } from "react-icons/rx";
 import { IoSettingsOutline } from "react-icons/io5";
-import CreateProject from "@ZContainers/frontend/Pages/Projects";
+import CreateProject from "@ZBComponents/Projects&Folder&Board/CreateProject";
 import { IoIosArrowForward } from "react-icons/io";
 
 const mainItems = [

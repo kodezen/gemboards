@@ -133,7 +133,6 @@ class Users extends WP_REST_Controller {
 			'search_columns' => [ 'user_login', 'user_nicename', 'user_email', 'display_name' ],
 			'orderby'        => 'registered',
 			'order'          => 'DESC',
-			'fields'         => [ 'ID', 'user_login', 'display_name', 'user_email', 'user_registered', 'user_url' ],
 		];
 		$user_query = new WP_User_Query( $args );
 
@@ -147,6 +146,7 @@ class Users extends WP_REST_Controller {
 				'name'        => $user->display_name,
 				'email'       => $user->user_email,
 				'url'         => $user->user_url,
+				'zenboard_admin' => in_array( 'zenboards_admin', $user->roles, true ),
 				'description' => get_user_meta( $user->ID, 'description', true ),
 				'avatar_url'  => get_avatar_url( $user->ID ),
 				'registered'  => $user->user_registered,

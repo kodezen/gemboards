@@ -1,5 +1,5 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import { API, handleSliceError, namespace } from "@ZUtils/helper";
+import { API, handleSliceError, namespace } from "@ZBUtils/helper";
 import { __ } from "@wordpress/i18n";
 
 export const getDashboardOverview = createAsyncThunk(

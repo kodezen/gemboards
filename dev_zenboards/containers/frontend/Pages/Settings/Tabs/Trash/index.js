@@ -18,12 +18,13 @@ import { FiTrash2 } from 'react-icons/fi';
 import { IoIosSearch } from 'react-icons/io';
 import { IoFilter } from 'react-icons/io5';
 import { LuChevronLeft, LuChevronRight } from 'react-icons/lu';
-import ZenTopBar from '@ZComponents/ZenTopBar';
-import ZBLabel from '@ZComponents/Chakra/Label/ZBLabel';
+import ZenTopBar from '@ZBComponents/ZenTopBar';
+import ZBLabel from '@ZBComponents/Chakra/Label/ZBLabel';
 import { settingsContent } from '../../../../../../../assets/scss/chakra';
 import UserRow from './components/UserRow';
 import UserDialog from './components/UserDialog';
-import ReactModal from '@ZComponents/Modal/ReactModal';
+import ReactModal from '@ZBComponents/Modal/ReactModal';
+import { useDispatch, useSelector } from 'react-redux';
 
 const DUMMY_USERS = [
   {
@@ -66,11 +67,14 @@ const DUMMY_USERS = [
 
 
 const Trash = () => {
-  const users = DUMMY_USERS;
-  const totalUsers = users.length;
-  const perPageUsers = 10;
-  const currentPage = 1;
+  // const users = DUMMY_USERS;
+  // const totalUsers = users.length;
+  // const perPageUsers = 10;
+  // const currentPage = 1;
   const [dialogOpen, setDialogOpen] = useState(false);
+  const dispatch = useDispatch();
+  const { users, totalUsers, currentPage, perPageUsers } = useSelector((state) => state.settings);
+
 
   // NEW: local state to control Manage Permission dialog (static)
   const [permOpen, setPermOpen] = useState(false);

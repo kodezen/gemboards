@@ -16,11 +16,11 @@ import { __, sprintf } from '@wordpress/i18n';
 import { useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { clearBtn } from '../../../../../assets/scss/chakra';
-import ZBLabel from '@ZComponents/Chakra/Labels';
-import { API, current_user_id, namespace, site_url } from '@ZUtils/helper';
-import { showNotification } from '@ZRedux/slices/notificationSlice/notificationSlice';
-import ZenLoader from '@ZComponents/ZenLoader';
-import { signIn, signUp } from '@ZRedux/slices/authSlice/authSlice';
+import ZBLabel from '@ZBComponents/Chakra/Labels';
+import { API, current_user_id, namespace, site_url } from '@ZBUtils/helper';
+import { showNotification } from '@ZBRedux/slices/notificationSlice/notificationSlice';
+import ZenLoader from '@ZBComponents/ZenLoader';
+import { signIn, signUp } from '@ZBRedux/slices/authSlice/authSlice';
 
 const Login = ({ isNew = false}) => {
     const [showRegister, setShowRegister] = useState(isNew);

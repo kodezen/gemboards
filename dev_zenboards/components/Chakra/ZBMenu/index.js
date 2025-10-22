@@ -1,7 +1,7 @@
 import { Button, Menu, Portal } from "@chakra-ui/react"
 import { BsThreeDots } from "react-icons/bs";
 import { __ } from '@wordpress/i18n';
-import MarketingTag from "@ZComponents/MarketingTag";
+import MarketingTag from "@ZBComponents/MarketingTag";
 
 const ZBMenu = ({
     items = [],

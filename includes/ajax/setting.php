@@ -15,11 +15,9 @@ class Setting extends AbstractAjaxHandler {
 		$this->actions = [
 			'get_profile_settings'    => [
 				'callback'   => [ $this, 'get_profile_settings' ],
-				'capability' => 'manage_options',
 			],
 			'update_profile_settings' => [
 				'callback'   => [ $this, 'update_profile_settings' ],
-				'capability' => 'manage_options',
 				'fields'     => [
 					'first_name'           => 'string',
 					'last_name'            => 'string',
@@ -27,13 +25,27 @@ class Setting extends AbstractAjaxHandler {
 					'avatar_attachment_id' => 'int'
 				]
 			],
+			'promote_to_admin'=> [
+				'callback'   => [ $this, 'promote_to_admin' ],
+				'permission' => 'manage_roles',
+				'fields'     => [
+					'user_id' => 'int'
+				]
+			],
+			'revoke_admin_access'=> [
+				'callback'   => [ $this, 'revoke_admin_access' ],
+				'permission' => 'manage_roles',
+				'fields'     => [
+					'user_id' => 'int'
+				]
+			],	
 			'get_settings'            => [
 				'callback'   => [ $this, 'get_settings' ],
-				'capability' => 'manage_options',
+				'permission' => 'manage_permissions',
 			],
 			'update_settings'         => [
 				'callback'   => [ $this, 'update_settings' ],
-				'capability' => 'manage_options',
+				'permission' => 'manage_permissions',
 				'fields'     => [
 					'permissions'   => [
 						'invite_members'       => [
@@ -183,6 +195,38 @@ class Setting extends AbstractAjaxHandler {
 		}
 
 		$this->get_profile_settings();
+	}
+
+	public function promote_to_admin( array $payload ) {
+		if( ! isset( $payload['user_id'] ) ) {
+			wp_send_json_error( [ 'message' => 'User ID is required.' ] );
+		}
+
+		$user = get_userdata( $payload['user_id'] );
+		
+		if ( ! $user ) {
+			wp_send_json_error( [ 'message' => 'User not found.' ] );
+		}
+
+		$user->set_role( 'zenboards_admin' );
+
+		wp_send_json_success( [ 'message' => 'User promoted to ZenBoards Admin successfully.' ] );
+	}
+
+	public function revoke_admin_access( array $payload ) {
+		if( ! isset( $payload['user_id'] ) ) {
+			wp_send_json_error( [ 'message' => 'User ID is required.' ] );
+		}
+
+		$user = get_userdata( $payload['user_id'] );
+		
+		if ( ! $user ) {
+			wp_send_json_error( [ 'message' => 'User not found.' ] );
+		}
+
+		$user->remove_role( 'zenboards_admin' );
+
+		wp_send_json_success( [ 'message' => 'Admin access revoked successfully.' ] );
 	}
 
 	public function get_settings() {

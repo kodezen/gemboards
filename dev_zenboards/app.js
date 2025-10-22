@@ -2,23 +2,21 @@ import { createRoot } from 'react-dom/client';
 import { Provider } from 'react-redux';
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import { ChakraProvider } from '@chakra-ui/react';
-import { theme } from '@ZUtils/theme';
-import store from '@ZRedux/store';
-import Frontend from '@ZContainers/frontend';
-import TaskPage from '@ZContainers/frontend/Pages/TaskPage';
-import Profile from '@ZContainers/frontend/Pages/Profile';
-import Dashboard from '@ZContainers/frontend/Pages/Dashboard';
-import Settings from '@ZContainers/frontend/Pages/Settings';
-import { PrivateRoutes } from '@ZUtils/helper';
+import { theme } from '@ZBUtils/theme';
+import store from '@ZBRedux/store';
+import Frontend from '@ZBContainers/Frontend';
+import TaskView from '@ZBContainers/Frontend/Pages/TaskView';
+import Profile from '@ZBContainers/Frontend/Pages/Profile';
+import Dashboard from '@ZBContainers/Frontend/Pages/Dashboard';
+import Settings from '@ZBContainers/Frontend/Pages/Settings';
+import { PrivateRoutes } from '@ZBUtils/helper';
 import { AuthProvider } from './Context/AuthContext';
-import Login from '@ZContainers/frontend/Pages/Auth/Login';
-import ResetPassword from '@ZContainers/frontend/Pages/Auth/ResetPassword';
+import Login from '@ZBContainers/Frontend/Pages/Auth/Login';
+import ResetPassword from '@ZBContainers/Frontend/Pages/Auth/ResetPassword';
+import ErrorPage from '@ZBComponents/ErrorPage';
+import Notification from '@ZBComponents/Notification';
 
 import './app.scss';
-
-import './app.scss';
-import ErrorPage from '@ZComponents/ErrorPage';
-import Notification from '@ZComponents/Notification';
 
 const basePathName = () => {
   const pathSegments = window.location.pathname.split('/');
@@ -42,7 +40,7 @@ const routes = createBrowserRouter(
         },
         {
           path: 'boards/:boardId',
-          element: <PrivateRoutes><TaskPage /></PrivateRoutes>,
+          element: <PrivateRoutes><TaskView /></PrivateRoutes>,
         },
         {
           path: 'profile',
@@ -59,12 +57,12 @@ const routes = createBrowserRouter(
       element: <Login />,
     },
     {
-        path: '/settings',
-        element: <Settings />,
+      path: '/settings',
+      element: <Settings />,
     },
     {
-        path: '*',
-        element: <ErrorPage />,
+      path: '*',
+      element: <ErrorPage />,
     }
   ],
   {
