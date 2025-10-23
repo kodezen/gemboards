@@ -99,7 +99,7 @@ const TaskFilter = ({
       size="sm"
       suffix="task-filter"
     >
-      <Flex flexDirection="column" alignItems="center" width="100%" gap="24px" marginTop="24px">
+      <Flex flexDirection="column" alignItems="center" width="100%" gap="24px">
         <InputGroup flex="1" startElement={<CiSearch />}>
           <Input
             placeholder={__('Search cards, members, and more...', 'zenboards')}
@@ -173,21 +173,17 @@ const TaskFilter = ({
             </CheckboxRoot>
           </Flex>
         </Flex>
-
-        <Flex flexDirection="column" alignItems="flex-start" gap="12px" width="100%">
-          <Text color="gray.700" fontSize="16px" fontWeight="600">{__('Stage', 'zenboards')}</Text>
-          <Dropdown
-            width='100%'
-            label={__('Stage', 'zenboards')}
-            name='filters.stage'
-            options={stageOptions}
-            isMulti={false}
-            showClear={true}
-            _defaultValue={stage || undefined}
-            onChange={(value) => setStage(value || '')}
-          />
-        </Flex>
-
+        
+        <Dropdown
+          width='100%'
+          label={__('Stage', 'zenboards')}
+          name='filters.stage'
+          options={stageOptions}
+          isMulti={false}
+          showClear={true}
+          _defaultValue={stage || undefined}
+          onChange={(value) => setStage(value || '')}
+        />
       </Flex>
     </ZBCustomDrawer>
   );
