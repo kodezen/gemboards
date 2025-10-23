@@ -464,7 +464,7 @@ const SortableColumn = ({
   const data = tableHeaderData;
 
   return (
-    <Flex width="100%" alignItems={`${toggleOn ? "flex-start" : "center"}`}>
+    <Flex width="100%" alignItems="flex-start" gap={isListTab ? "4px" : "0px"}>
       {isListTab && (
         <Button
           onClick={() => setToggleOn(prev => {
@@ -475,7 +475,7 @@ const SortableColumn = ({
           variant="plain"
           minWidth="auto"
           padding={0}
-          marginTop={`${toggleOn ? "12px" : "0"}`}
+          // marginTop={`${toggleOn ? "12px" : "0"}`}
         >
           {toggleOn ? <IoIosArrowUp /> : <IoIosArrowDown />}
         </Button>
@@ -491,7 +491,7 @@ const SortableColumn = ({
         }}
         borderColor="gray.200"
         borderRadius="md"
-        p="12px"
+        p={`${tabView === "Grid" ? "12px" : "0px"}`}
         gap={isListTab ? "0px" : "8px"}
         direction="column"
         width={`${tabView === "Grid" ? "256px" : "100%"}`}
@@ -507,6 +507,7 @@ const SortableColumn = ({
           padding={isListTab ? "4px" : "0px"}
           // gap={isListTab ? "6px" : "0px"}
           borderRadius="4px"
+          height={isListTab ? "40px" : "auto"}
           bg={isListTab ? baseBg : ""}
         >
           <ZBEditableText
@@ -514,9 +515,7 @@ const SortableColumn = ({
             onValueChange={handleEditableChange}
             onSubmit={handleSubmit}
             placeholder={__('Click to edit', 'zenboards')}
-            fontSize="14px"
-            fontWeight="600"
-            width="auto"
+            fontWeight="500"
             bg={editableBg}
             color={editableColor}
             hoveredBg={editableBgHovered}
@@ -547,6 +546,7 @@ const SortableColumn = ({
                 onClick={() => setOpenTaskInput(true)}
                 padding={0}
                 minWidth="auto"
+                justifyContent="flex-start"
               >
                 <GoPlus /> {tabView === "List" && __('Add Task', 'zenboards')}
               </Button>
@@ -592,6 +592,8 @@ const SortableColumn = ({
           <Button
             variant="plain"
             minWidth="auto"
+            padding={0}
+            justifyContent="flex-start"
             width={isListTab ? 'fit-content' : "auto"}
             onClick={() => setOpenTaskInput(true)}
           >

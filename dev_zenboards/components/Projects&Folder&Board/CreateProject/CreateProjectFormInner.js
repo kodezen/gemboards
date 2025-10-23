@@ -6,14 +6,14 @@ import { Field, useFormikContext } from 'formik';
 import { __ } from '@wordpress/i18n';
 import CustomSwitch from '@ZBComponents/CustomSwitch';
 import ZenTopBar from '@ZBComponents/ZenTopBar';
-import ForBackground from './ForBackground';
+import ItemBackground from '@ZBComponents/ItemBackground/ItemBackground';
 import { generateSlug, makeRequest } from '@ZBUtils/helper';
-import { GoPlus } from 'react-icons/go';
-import { CiSearch } from 'react-icons/ci';
-import { IoClose } from 'react-icons/io5';
 import { useDispatch, useSelector } from 'react-redux';
 import { getAllWpUsers } from '@ZBRedux/slices/BoardSlice/BoardSlice';
 import { getAllUsers } from '@ZBRedux/slices/settingSlice/settingSlice';
+import { GoPlus } from 'react-icons/go';
+import { CiSearch } from 'react-icons/ci';
+import { IoClose } from 'react-icons/io5';
 
 const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 	const { values, setFieldValue } = useFormikContext();
@@ -94,7 +94,7 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 				</Text>
 
 				<Flex gap="12px">
-					<ForBackground />
+					<ItemBackground />
 					<Field
 						name="title"
 						as={Input}

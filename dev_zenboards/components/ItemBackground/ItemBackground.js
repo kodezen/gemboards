@@ -27,12 +27,25 @@ const colors = [
     '#E0E4E8',
 ];
 
-const ForBackground = () => {
-    const {setFieldValue} = useFormikContext();
-    const [bgColor, setBgColor] = useState('#388BFF');
-    const [letter, setLetter] = useState('M');
+const ItemBackground = ({ onColorChange, onIconChange }) => {
+  const { setFieldValue } = useFormikContext();
+  const [bgColor, setBgColor] = useState('#388BFF');
+  const [letter, setLetter] = useState('M');
+
+  const handleColorSelect = (color) => {
+    setBgColor(color);
+    setFieldValue('color', color);
+    onColorChange?.(color);
+  };
+
+  const handleIconSelect = (letterItem) => {
+    setLetter(letterItem);
+    setFieldValue('icon', letterItem);
+    onIconChange?.(letterItem);
+  };
 
     const letters = Array.from({ length: 26 }, (_, i) => String.fromCharCode(65 + i));
+
     return (
         <Popover.Root
             positioning={{
@@ -142,4 +155,4 @@ const ForBackground = () => {
     );
 };
 
-export default ForBackground;
+export default ItemBackground;
