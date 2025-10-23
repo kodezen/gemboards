@@ -1,10 +1,21 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import { __ } from '@wordpress/i18n';
 import { Button, Flex } from '@chakra-ui/react';
 import { useParams } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { Formik } from 'formik';
-import { getBoardInitialValue, handleAddTaskComment, handleCreateCard, handleCreateColumn, handleDragEnd, handleMoveCards, handleUpdateColumn, handleUpdateTaskPriority, moveCardWithinColumn, updateTaskCard } from './helper.js';
+import {
+  getBoardInitialValue,
+  handleAddTaskComment,
+  handleCreateCard,
+  handleCreateColumn,
+  handleDragEnd,
+  handleMoveCards,
+  handleUpdateColumn,
+  handleUpdateTaskPriority,
+  moveCardWithinColumn,
+  updateTaskCard
+} from './helper.js';
 import { PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
 import { getBoard } from '@ZBRedux/slices/BoardSlice/BoardSlice';
 import { getMemberListOfBoard } from '@ZBRedux/slices/BoardSlice/boardMember/boardMember';
@@ -40,11 +51,14 @@ const TaskView = () => {
 
   const matchedBoard = boards?.data.find((item) => parseInt(item.board_id) === parseInt(urlBoardId));
   const [columns, setColumns] = useState(matchedBoard?.columns ?? []);
+  const allColumnsRef = useRef(matchedBoard?.columns ?? []); 
 
   useEffect(() => {
     setIsLoading(true);
     dispatch(getBoard(urlBoardId)).then(({ payload }) => {
-      setColumns(payload.columns);
+      const incoming = payload?.columns || [];
+      allColumnsRef.current = incoming;   
+      setColumns(incoming);               
       dispatch(getMemberListOfBoard(urlBoardId)).then(() => {
         setIsLoading(false);
       });
@@ -53,9 +67,7 @@ const TaskView = () => {
 
   const sensors = useSensors(
     useSensor(PointerSensor, {
-      activationConstraint: {
-        distance: 5,
-      },
+      activationConstraint: { distance: 5 },
     })
   );
 
@@ -76,17 +88,10 @@ const TaskView = () => {
     }
   };
 
-  useEffect(() => {
-    setColumns(matchedBoard?.columns ?? []);
-  }, [matchedBoard?.columns]);
-
   const onSubmit = (values, { resetForm, setSubmitting }) => {
-
-    /**
-     * -----------------------------
-     * add checklists to card
-     * -----------------------------
-     */
+    // -----------------------------
+    // add checklists to card
+    // -----------------------------
     if (values.task_id && values.column_id && values.board_id && values.checklist_label) {
       const checklistData = {
         task_id: values.task_id,
@@ -102,53 +107,44 @@ const TaskView = () => {
       return;
     }
 
-    /**
-     * -----------------------------
-     * Card Move Logic
-     * -----------------------------
-     */
-    if (values.move_task) { //@todo: Complete this logic with board
-
-      // Find current and destination columns based on submitted IDs
+    // -----------------------------
+    // Card Move Logic
+    // -----------------------------
+    if (values.move_task) {
       const currentColumn = columns.find(column => column.id === parseInt(values.move_task.current_column_id));
       const destinationColumn = columns.find(column => column.id === parseInt(values.move_task.column_id));
-      // Identify the card to be moved
-      const moveableCard = currentColumn.cards.find(card => card.id === parseInt(values.move_task.current_card_id));
-      // Check if move is within the currently viewed board and/or column
+      const moveableCard = currentColumn?.cards.find(card => card.id === parseInt(values.move_task.current_card_id));
       const isCurrentBoard = parseInt(values.move_task.board_id) === parseInt(urlBoardId);
-      const isCurrentColumn = parseInt(currentColumn.id) === parseInt(values.move_task.current_column_id);
-      // Case 1: Move card across columns (same board)
+      const isCurrentColumn = parseInt(currentColumn?.id) === parseInt(values.move_task.current_column_id);
 
       if (isCurrentBoard && destinationColumn) {
         handleMoveCards(
-          dispatch, 
-          setColumns, 
-          values, 
-          resetForm, 
-          setSubmitting, 
-          moveableCard, 
-          destinationColumn, 
+          dispatch,
+          setColumns,
+          values,
+          resetForm,
+          setSubmitting,
+          moveableCard,
+          destinationColumn,
           currentColumn,
           urlBoardId,
           columns
-        )
-        // Send move action to backend
+        );
         return;
       }
 
-      // CASE 2: Move card within the same column (change order only)
       if (isCurrentBoard && isCurrentColumn) {
         moveCardWithinColumn(
-          dispatch, 
-          setColumns, 
-          moveableCard, 
-          currentColumn, 
-          values, 
-          resetForm, 
+          dispatch,
+          setColumns,
+          moveableCard,
+          currentColumn,
+          values,
+          resetForm,
           setSubmitting,
           urlBoardId,
           columns
-        )
+        );
         return;
       }
       return;
@@ -156,43 +152,38 @@ const TaskView = () => {
 
     // Add new Comment into Task/Card
     if (values.task_id && values.comment) {
-      handleAddTaskComment(dispatch, values, setSubmitting, resetForm)
+      handleAddTaskComment(dispatch, values, setSubmitting, resetForm);
       return;
     }
 
-    //  Update Existing Task/card
+    // Update Existing Task/card
     if (values.task_id) {
-      // Update task priority
       if (values.task_id && values.priority) {
-        handleUpdateTaskPriority(dispatch, values, resetForm, setSubmitting)
+        handleUpdateTaskPriority(dispatch, values, resetForm, setSubmitting);
         return;
       }
-
-      // update the task card
-      updateTaskCard(dispatch, values, setSubmitting)
+      updateTaskCard(dispatch, values, setSubmitting);
       return;
     }
 
     // Create New Card (task)
     if (values.card_title) {
-      handleCreateCard(dispatch, values, setSubmitting, columns)
+      handleCreateCard(dispatch, values, setSubmitting, columns);
       return;
     }
 
     // Update Existing Column
     if (values.column_id) {
-      handleUpdateColumn(dispatch, values, setSubmitting, resetForm)
+      handleUpdateColumn(dispatch, values, setSubmitting, resetForm);
       return;
     }
 
     // Create New Column
     if (values.column_title) {
-      handleCreateColumn(dispatch, setOpenColumnInput, setColumns, columns, values, setSubmitting, resetForm)
+      handleCreateColumn(dispatch, setOpenColumnInput, setColumns, columns, values, setSubmitting, resetForm);
       return;
     }
   };
-
-  // console.log(boards, matchedBoard, matchedBoard?.board_assignee);
 
   return (
     <>
@@ -201,7 +192,14 @@ const TaskView = () => {
       ) : (
         <Formik
           enableReinitialize={true}
-          initialValues={getBoardInitialValue(urlBoardId, boards.data)}
+          initialValues={{
+            ...getBoardInitialValue(urlBoardId, boards.data),
+            filters: {
+              search: '',
+              stage: '',
+              assignee_ids: [],
+            }
+          }}
           onSubmit={onSubmit}
         >
           {({ handleSubmit, setFieldValue, values }) => {
@@ -235,7 +233,97 @@ const TaskView = () => {
                 content: <GridTab {...props} />
               },
             ]
+            const handleApplyFilters = async (filterValues) => {
+              const stage = filterValues?.stage || '';
+              const search = (filterValues?.search || '').trim();
+              const assignee_ids_arr = Array.isArray(filterValues?.assignee_ids)
+                ? filterValues.assignee_ids.map(String)
+                : (filterValues?.assignee_ids ? [String(filterValues.assignee_ids)] : []);
 
+              let nextColumns = allColumnsRef.current || [];
+
+              if (stage) {
+                const stageMatches = (col) => {
+                  const slug = (col.slug || col.title?.toLowerCase().replace(/\s+/g, '-') || '').trim();
+                  return slug === stage;
+                };
+                nextColumns = nextColumns.filter(stageMatches);
+              }
+
+              if (search) {
+                const q = search.toLowerCase();
+                nextColumns = nextColumns.map(col => ({
+                  ...col,
+                  cards: (col.cards || []).filter(card =>
+                    String(card?.title || '').toLowerCase().includes(q) ||
+                    String(card?.description || '').toLowerCase().includes(q)
+                  ),
+                }));
+              }
+
+              if (assignee_ids_arr.length) {
+                const wantsUnassigned = assignee_ids_arr.includes('not-assigned');
+                const wantedIds = new Set(assignee_ids_arr.filter(x => x !== 'not-assigned'));
+                nextColumns = nextColumns.map(col => ({
+                  ...col,
+                  cards: (col.cards || []).filter(card => {
+                    const assignees = (card?.assignee || []).map(a => String(a.id));
+                    const hasWanted = assignees.some(id => wantedIds.has(id));
+                    const isUnassigned = !assignees.length;
+                    return (wantedIds.size ? hasWanted : true) || (wantsUnassigned && isUnassigned);
+                  }),
+                }));
+              }
+
+              setColumns(nextColumns);
+
+              dispatch(getBoard({
+                boardId: urlBoardId,
+                stage,
+                search,
+                assignee_ids: assignee_ids_arr.join(','),
+              })).then(({ payload }) => {
+                const fresh = payload?.columns || [];
+                allColumnsRef.current = fresh;
+
+                let nc = fresh;
+
+                if (stage) {
+                  const stageMatches = (col) => {
+                    const slug = (col.slug || col.title?.toLowerCase().replace(/\s+/g, '-') || '').trim();
+                    return slug === stage;
+                  };
+                  nc = nc.filter(stageMatches);
+                }
+
+                if (search) {
+                  const q = search.toLowerCase();
+                  nc = nc.map(col => ({
+                    ...col,
+                    cards: (col.cards || []).filter(card =>
+                      String(card?.title || '').toLowerCase().includes(q) ||
+                      String(card?.description || '').toLowerCase().includes(q)
+                    ),
+                  }));
+                }
+
+                if (assignee_ids_arr.length) {
+                  const wantsUnassigned = assignee_ids_arr.includes('not-assigned');
+                  const wantedIds = new Set(assignee_ids_arr.filter(x => x !== 'not-assigned'));
+                  nc = nc.map(col => ({
+                    ...col,
+                    cards: (col.cards || []).filter(card => {
+                      const assignees = (card?.assignee || []).map(a => String(a.id));
+                      const hasWanted = assignees.some(id => wantedIds.has(id));
+                      const isUnassigned = !assignees.length;
+                      return (wantedIds.size ? hasWanted : true) || (wantsUnassigned && isUnassigned);
+                    }),
+                  }));
+                }
+
+                setColumns(nc);
+              });
+            };
             return (
               <>
                 <ZBTabs
@@ -250,7 +338,6 @@ const TaskView = () => {
                           onClick={() => setOpenMemberDrawer(true)}
                           // isAssignable={true}
                         />
-
                         {/* TODO: IT WILL BE ADDED IN THE FUTURE & This component has to be reuseable */}
                         {/* <AddMembers
                           assignedMember={matchedBoard?.board_assignee}
@@ -258,7 +345,6 @@ const TaskView = () => {
                           onClose={() => setOpenMemberDrawer(false)}
                           boardId={urlBoardId}
                         /> */}
-
                         <Button mb="4px" variant="outline" onClick={() => setIsOpenTaskDrawer(true)}>
                           <IoFilter />
                           {__('Filter', 'zenboards')}
@@ -267,12 +353,14 @@ const TaskView = () => {
                     </>
                   }
                 />
-
                 <TaskFilter
                   open={isOpenTaskDrawer}
                   onClose={() => {
                     setIsOpenTaskDrawer(false)
                   }}
+                  members={matchedBoard?.board_assignee || []}
+                  columns={matchedBoard?.columns || []}
+                  onApply={handleApplyFilters}
                 />
               </>
             )
