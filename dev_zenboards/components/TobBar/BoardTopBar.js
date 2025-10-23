@@ -18,10 +18,10 @@ import { copyToClipboard, site_url } from '@ZBUtils/helper';
 import MarketingTag from '@ZBComponents/MarketingTag';
 import { folderIcon, projectIcon, scrumIcon } from '../../../assets/icons';
 import { addMemberToBoard } from '@ZBRedux/slices/BoardSlice/boardMember/boardMember';
-import CreateBoard from '@ZBComponents/Projects&Folder&Board/CreateBoard';
-import CreateFolder from '@ZBComponents/Projects&Folder&Board/CreateFolder';
-import { getInitialValues } from '@ZBComponents/Projects&Folder&Board/helper';
-import CreateProjectFormInner from '@ZBComponents/Projects&Folder&Board/CreateProject/CreateProjectFormInner';
+import CreateBoard from '@ZBComponents/ProjectsManagement/CreateBoard';
+import CreateFolder from '@ZBComponents/ProjectsManagement/CreateFolder';
+import { getInitialValues } from '@ZBComponents/ProjectsManagement/helper';
+import CreateProjectFormInner from '@ZBComponents/ProjectsManagement/CreateProject/CreateProjectFormInner';
 
 const BoardTopBar = () => {
     const projects = useSelector(state => state?.projects?.data);
