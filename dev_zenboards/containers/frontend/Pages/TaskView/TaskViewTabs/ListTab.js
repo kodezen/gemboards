@@ -89,7 +89,11 @@ const ListTab = ({
                 {openColumnInput && (
                     <Box bg="#F6F7F8" p="3" borderRadius="md" w="100%">
                         <Flex gap="2" alignItems="flex-start" mb="2">
-                            <ItemBackground />
+                            <ItemBackground 
+                                onColorChange={(color) => setFieldValue('column_color', color)} 
+                                onIconChange={(icon) => setFieldValue('column_icon', icon)} 
+                            />
+                                
                             <Input
                                 placeholder="Enter list Name"
                                 name="card_title"

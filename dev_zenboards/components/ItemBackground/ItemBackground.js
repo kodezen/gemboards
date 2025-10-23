@@ -27,7 +27,7 @@ const colors = [
     '#E0E4E8',
 ];
 
-const ItemBackground = () => {
+const ItemBackground = ({onColorChange, onIconChange}) => {
     const { setFieldValue } = useFormikContext();
     const [bgColor, setBgColor] = useState('#388BFF');
     const [letter, setLetter] = useState('M');
@@ -84,14 +84,14 @@ const ItemBackground = () => {
                                             border="2px solid #FFFF"
                                             onClick={() =>{
                                                 setBgColor(color);
-                                                setFieldValue('color', color);
+                                                onColorChange(color);
                                             }}
                                         />
                                     </Box>
                                 ))}
                             </HStack>
 
-                            <Flex
+                            {/* <Flex
                                 justifyContent={'space-between'}
                                 gap={'4px'}
                             >
@@ -105,7 +105,7 @@ const ItemBackground = () => {
                                 >
                                     {__('Upload', 'zenboards')}
                                 </Button>
-                            </Flex>
+                            </Flex> */}
 
                             <Grid
                                 templateColumns="repeat(7, 1fr)"
@@ -124,7 +124,7 @@ const ItemBackground = () => {
                                         padding={'6px'}
                                         onClick={() => {
                                             setLetter(letterItem);
-                                            setFieldValue('icon', letterItem);
+                                            onIconChange(letterItem);
                                         }}
                                         bg={letter === letterItem ? bgColor : "transparent"}
                                         _hover={{

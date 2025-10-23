@@ -94,7 +94,10 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 				</Text>
 
 				<Flex gap="12px">
-					<ItemBackground />
+					<ItemBackground 
+						onColorChange={(color) => setFieldValue('color', color)} 
+                        onIconChange={(icon) => setFieldValue('icon', icon)} 
+					/>
 					<Field
 						name="title"
 						as={Input}
