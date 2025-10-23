@@ -21,6 +21,7 @@ class Base {
 		return apply_filters( 'zenboards/admin/settings_default_data', [
 			'title'         => 'ZenBoard',
 			'path'          => 'workspace',
+			'logo'          => null,
 			'permissions'   => [
 				'invite_members'       => [
 					'guest'   => false,
