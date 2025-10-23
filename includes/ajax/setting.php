@@ -49,7 +49,7 @@ class Setting extends AbstractAjaxHandler {
 				'fields'     => [
 					'title'         => 'string',
 					'path'          => 'string',
-					'logo'          => 'string',
+					'logo'          => 'int',
 					'permissions'   => [
 						'invite_members'       => [
 							'guest'   => 'boolean',
