@@ -22,6 +22,7 @@ import { GiAncientColumns } from "react-icons/gi";
 import { FaList } from 'react-icons/fa6';
 
 import './styles.scss';
+import BoardTopBar from '@ZBComponents/TobBar/BoardTopBar.js';
 
 const TaskView = () => {
   const boards = useSelector((state) => state.boards);
@@ -238,6 +239,8 @@ const TaskView = () => {
 
             return (
               <>
+                <BoardTopBar />
+                
                 <ZBTabs
                   tabs={tabs}
                   defaultValue="List"
