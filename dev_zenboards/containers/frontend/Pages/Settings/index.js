@@ -1,6 +1,6 @@
 import { Box, Text, Button, Input, Flex, VStack } from '@chakra-ui/react';
 import { __ } from '@wordpress/i18n';
-import ZenTopBar from '@ZComponents/ZenTopBar';
+import ZenTopBar from '@ZBComponents/ZenTopBar';
 import { Formik } from 'formik';
 // import useLocationQuery from '@Hooks/useLocationQuery';
 import LeftBar from './LeftBar';
@@ -12,9 +12,9 @@ import Trash from './Tabs/Trash';
 import { useLocation } from 'react-router-dom';
 import Addons from './Tabs/Addons';
 import { useEffect } from 'react';
-import { getSettings, updateSettings } from '@ZRedux/slices/settingSlice/settingSlice';
+import { getSettings, updateSettings } from '@ZBRedux/slices/settingSlice/settingSlice';
 import { useDispatch, useSelector } from 'react-redux';
-import { current_user_can } from '@ZUtils/helper';
+import { current_user_can } from '@ZBUtils/helper';
 
 const Settings = () => {
   const settings = useSelector((state) => state?.settings.data);

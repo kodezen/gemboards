@@ -2,18 +2,18 @@ import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { Box, Button, Flex, Icon, Text, Input } from '@chakra-ui/react'; // <-- Input added
 import { Avatar, AvatarGroup } from "@chakra-ui/react"
-import { app_route, copyToClipboard, formatCardDate, formatDateTimeRange, plugin_root_url, site_url } from '@ZUtils/helper';
-import ZMenu from '@ZComponents/Chakra/ZBMenu';
+import { app_route, copyToClipboard, formatCardDate, formatDateTimeRange, plugin_root_url, site_url } from '@ZBUtils/helper';
+import ZMenu from '@ZBComponents/Chakra/ZBMenu';
 import { useDispatch, useSelector } from 'react-redux';
-import { archiveCard, deleteCard } from '@ZRedux/slices/BoardSlice/cards/cards';
-import SelectAndAddMembers from '@ZComponents/SelectAndAddMembers';
-import { addMemberToCard, removeMemberFromCard } from '@ZRedux/slices/BoardSlice/cardMember/cardMember';
-import AvatarGroupList from '@ZComponents/AvatarGroup';
-import { areAllKeysFilled } from '@ZContainers/frontend/Pages/TaskPage/helper';
-import CustomDateDropdown from '@ZContainers/frontend/Pages/TaskPage/TaskDetails/CustomDateSelector';
-import ZBTable from '@ZComponents/Chakra/ZBTable';
+import { archiveCard, deleteCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
+import SelectAndAddMembers from '@ZBComponents/SelectAndAddMembers';
+import { addMemberToCard, removeMemberFromCard } from '@ZBRedux/slices/BoardSlice/cardMember/cardMember';
+import AvatarGroupList from '@ZBComponents/AvatarGroup';
+import { areAllKeysFilled } from '@ZBContainers/Frontend/Pages/TaskView/helper';
+import CustomDateDropdown from '@ZBContainers/Frontend/Pages/TaskView/ViewTask/CustomDateSelector';
+import ZBTable from '@ZBComponents/Chakra/ZBTable';
 import Select from "react-select";
-import { updateCard } from '@ZRedux/slices/BoardSlice/cards/cards';
+import { updateCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
 
 //icons
 import { MdOutlineEdit } from "react-icons/md";

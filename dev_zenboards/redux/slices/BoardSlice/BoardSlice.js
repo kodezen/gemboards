@@ -1,5 +1,5 @@
 import { createAsyncThunk, createSlice, current } from "@reduxjs/toolkit";
-import { API, current_user_id, getColumnData, getInitialCardData, makeRequest, namespace, rest_url } from "@ZUtils/helper";
+import { API, current_user_id, getColumnData, getInitialCardData, makeRequest, namespace, rest_url } from "@ZBUtils/helper";
 import { showNotification } from "../notificationSlice/notificationSlice";
 import { __ } from "@wordpress/i18n";
 import { createColumn, deleteColumn, updateColumn } from "./columns/columns";
@@ -46,9 +46,18 @@ export const getAllBoards = createAsyncThunk('zenBoards/getAllBoards', async (_,
     }
 })
 
-export const getBoard = createAsyncThunk('zenBoards/getBoard', async (boardId, thunkAPI) => {
+export const getBoard = createAsyncThunk('zenBoards/getBoard', async (params, thunkAPI) => {
     try {
-        const response = await API.get(`${namespace}boards/${boardId}`)
+        const boardId = typeof params === 'object' ? params.boardId : params;
+        const filters = typeof params === 'object' ? params : {};
+        
+        let queryParams = '';
+        if (filters.stage) queryParams += `&stage=${filters.stage}`;
+        if (filters.search) queryParams += `&search=${filters.search}`;
+        if (filters.assignee_ids) queryParams += `&assignee_ids=${filters.assignee_ids}`;
+        
+        const url = `${namespace}boards/${boardId}${queryParams ? '?' + queryParams.substring(1) : ''}`;
+        const response = await API.get(url);
         return response.data;
     } catch (error) {
         thunkAPI.dispatch(

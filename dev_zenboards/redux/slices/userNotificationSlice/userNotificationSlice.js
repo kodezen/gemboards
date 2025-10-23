@@ -1,5 +1,5 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import { API, current_user_id, handleSliceError, namespace, plugin_root_url, site_url } from "@ZUtils/helper";
+import { API, current_user_id, handleSliceError, namespace, plugin_root_url, site_url } from "@ZBUtils/helper";
 
 export const fetchAllNotifications = createAsyncThunk(
 	"zenBoards/fetchAllNotifications",

@@ -1,4 +1,4 @@
-import { API, plugin_root_url, runUploader } from '@ZUtils/helper';
+import { API, plugin_root_url, runUploader } from '@ZBUtils/helper';
 import React, { useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
 import { __ } from '@wordpress/i18n';
@@ -6,7 +6,7 @@ import { useFormikContext } from 'formik';
 import { Box, Button, Flex, IconButton, Skeleton, Text } from '@chakra-ui/react';
 import { HiOutlineUpload } from 'react-icons/hi';
 import { RiDeleteBin6Line } from 'react-icons/ri';
-import ZBLabel from '@ZComponents/Chakra/Label/ZBLabel';
+import ZBLabel from '@ZBComponents/Chakra/Label/ZBLabel';
 import { useDispatch } from 'react-redux';
 
 

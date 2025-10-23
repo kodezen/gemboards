@@ -3,7 +3,7 @@ import { Badge, Box, Flex, Text } from '@chakra-ui/react';
 import SprintTasks from './SprintTasks';
 import SprintChart from './SprintChart';
 import { __ } from '@wordpress/i18n';
-import MarketingTag from '@ZComponents/MarketingTag';
+import MarketingTag from '@ZBComponents/MarketingTag';
 
 const Sprint = () => {
   return (

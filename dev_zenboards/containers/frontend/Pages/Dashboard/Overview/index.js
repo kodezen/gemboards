@@ -7,7 +7,7 @@ import TaskThisWeek from './TasksThisWeek';
 import { settingsContent } from '../../../../../../assets/scss/chakra';
 import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { getDashboardOverview, getDashboardStatusOverview } from '@ZRedux/slices/dashboardSlice/dashboardSlice';
+import { getDashboardOverview, getDashboardStatusOverview } from '@ZBRedux/slices/dashboardSlice/dashboardSlice';
 import { useState } from 'react';
 import {
   Box,

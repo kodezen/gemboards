@@ -1,7 +1,7 @@
 import React from 'react';
 import { Avatar, Table, Text, Menu, Portal } from '@chakra-ui/react';
 import { HiDotsHorizontal } from 'react-icons/hi';
-import ZBLabel from '@ZComponents/Chakra/Label/ZBLabel';
+import ZBLabel from '@ZBComponents/Chakra/Label/ZBLabel';
 import { LuRotateCw } from 'react-icons/lu';
 import { FiTrash2 } from 'react-icons/fi';
 

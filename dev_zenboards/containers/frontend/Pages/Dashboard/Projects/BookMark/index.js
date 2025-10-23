@@ -4,7 +4,7 @@ import { Badge, Box, CloseButton, Flex, IconButton, Text } from '@chakra-ui/reac
 import { LuSquareKanban } from "react-icons/lu";
 import { ImAttachment } from "react-icons/im";
 import { LuFileX2 } from "react-icons/lu";
-import MarketingTag from '@ZComponents/MarketingTag';
+import MarketingTag from '@ZBComponents/MarketingTag';
 
 const data = [
   { list: 'In Dev Team' }

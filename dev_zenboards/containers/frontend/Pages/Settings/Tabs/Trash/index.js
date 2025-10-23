@@ -18,12 +18,12 @@ import { FiTrash2 } from 'react-icons/fi';
 import { IoIosSearch } from 'react-icons/io';
 import { IoFilter } from 'react-icons/io5';
 import { LuChevronLeft, LuChevronRight } from 'react-icons/lu';
-import ZenTopBar from '@ZComponents/ZenTopBar';
-import ZBLabel from '@ZComponents/Chakra/Label/ZBLabel';
+import ZenTopBar from '@ZBComponents/ZenTopBar';
+import ZBLabel from '@ZBComponents/Chakra/Label/ZBLabel';
 import { settingsContent } from '../../../../../../../assets/scss/chakra';
 import UserRow from './components/UserRow';
 import UserDialog from './components/UserDialog';
-import ReactModal from '@ZComponents/Modal/ReactModal';
+import ReactModal from '@ZBComponents/Modal/ReactModal';
 import { useDispatch, useSelector } from 'react-redux';
 
 const DUMMY_USERS = [

@@ -1,7 +1,7 @@
 import { __ } from "@wordpress/i18n";
 import { createAsyncThunk } from "@reduxjs/toolkit";
-import { makeRequest } from "@ZUtils/helper";
-import { showNotification } from "@ZRedux/slices/notificationSlice/notificationSlice";
+import { makeRequest } from "@ZBUtils/helper";
+import { showNotification } from "@ZBRedux/slices/notificationSlice/notificationSlice";
 
 export const addCheckListInCard = createAsyncThunk('zenBoards/addCheckListItem', (checklistData, thunkAPI) => {
 

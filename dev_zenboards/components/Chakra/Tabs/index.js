@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Flex, Tabs } from "@chakra-ui/react";
 
 const ZBTabs = ({
@@ -9,7 +9,7 @@ const ZBTabs = ({
     externalItem,
     localStorageKey = "",
     onValueChange = () => { },
-}) => {   
+}) => {
     // if you want to use localStorage then add need to add different referrence name for different tabs
     const getInitialTab = () => {
         if (localStorageKey) {

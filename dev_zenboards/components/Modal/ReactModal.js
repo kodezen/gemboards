@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useRef } from 'react';
-import ZenBoardsMenu from '@ZComponents/ZenBoardsMenu';
+import ZenBoardsMenu from '@ZBComponents/ZenBoardsMenu';
 import { __ } from '@wordpress/i18n';
 import { suffixClassNames, contentClassNames } from './helper';
 import {
@@ -10,7 +10,7 @@ import {
 } from 'react-icons/md';
 import { CloseButton, Text } from '@chakra-ui/react';
 
-import ZBLabel from '@ZComponents/Chakra/Labels';
+import ZBLabel from '@ZBComponents/Chakra/Labels';
 import './styles.scss';
 import './suffix.scss';
 

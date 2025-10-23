@@ -2,18 +2,18 @@ import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { Box, Flex, HStack, Input, Menu, Image, Portal, Avatar, Button } from '@chakra-ui/react';
 import { useDispatch, useSelector } from 'react-redux';
-import { getUser } from '@ZRedux/slices/userSlice/userSlice';
+import { getUser } from '@ZBRedux/slices/userSlice/userSlice';
 import CustomSearchShow from './CustomSearchShow';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { current_user_id, makeRequest, site_url, plugin_root_url } from '@ZUtils/helper';
-import { getProfileSettings } from '@ZRedux/slices/settingSlice/settingSlice';
+import { current_user_id, makeRequest, site_url, plugin_root_url } from '@ZBUtils/helper';
+import { getProfileSettings } from '@ZBRedux/slices/settingSlice/settingSlice';
 //icons
 import { IoIosArrowDown, IoMdNotificationsOutline } from "react-icons/io";
 import { CiSearch } from "react-icons/ci";
 import { IoSettingsOutline } from "react-icons/io5";
 import { MdLogout } from 'react-icons/md';
 import { GoSidebarCollapse, GoSidebarExpand } from 'react-icons/go';
-import UserNotification from '@ZComponents/UserNotification';
+import UserNotification from '@ZBComponents/UserNotification';
 
 const Topbar = ({ setToggleOpen, toggleOpen }) => {
     const [searchQuery, setSearchQuery] = useState('');

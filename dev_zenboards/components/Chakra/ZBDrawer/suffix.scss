@@ -1,0 +1,7 @@
+.zenboards-drawer {
+    &--task-filter {
+        .zenboards-drawer__panel {
+            border-left: 1px solid var(--zenboards-border-color);
+        }
+    }
+}

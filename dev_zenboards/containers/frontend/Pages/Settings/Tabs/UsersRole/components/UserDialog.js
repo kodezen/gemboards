@@ -3,7 +3,8 @@ import { Button, Dialog, Portal, Separator, Fieldset, Flex, Text, Avatar, CloseB
 import Select from 'react-select';
 import { __ } from '@wordpress/i18n';
 import { useDispatch } from 'react-redux';
-import { promoteToAdmin, updateUserRole } from '@ZRedux/slices/userSlice/userSlice';
+import { promoteToAdmin, updateUserRole } from '@ZBRedux/slices/userSlice/userSlice';
+import { current_user_can } from '@ZBUtils/helper';
 
 const ROLE_OPTIONS = [
   { label: __('Manager', 'text-domain'), value: 'manager' },
@@ -45,6 +46,7 @@ const UserDialog = ({
   const [roles, setRoles] = useState([]);
   const [initialRoles, setInitialRoles] = useState([]);
   const [hasChanges, setHasChanges] = useState(false);
+  const isUserManageEverything = current_user_can?.manage_options;
   const dispatch = useDispatch();
 
   useEffect(() => {
@@ -137,7 +139,7 @@ const UserDialog = ({
                         dispatch(promoteToAdmin({user_id : user?.id}))
                       }}
                       background="#2A3BEE"
-                      disabled={user?.zenboard_admin}
+                      disabled={user?.zenboard_admin || isUserManageEverything}
                     >
                       {__('Promote to ZenBoard admin', 'zenboards')}
                     </Button>

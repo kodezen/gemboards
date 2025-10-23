@@ -8,9 +8,9 @@ import { RiUserSettingsLine } from 'react-icons/ri';
 import { FiUsers } from 'react-icons/fi';
 import { IoMdNotificationsOutline } from 'react-icons/io';
 import { FaRegTrashAlt } from "react-icons/fa";
-import ZBDrawer from '@ZComponents/Chakra/ZBDrawer';
+import ZBDrawer from '@ZBComponents/Chakra/ZBDrawer';
 import { MdOutlineKeyboardArrowRight } from 'react-icons/md';
-import { current_user_can } from '@ZUtils/helper';
+import { current_user_can } from '@ZBUtils/helper';
 
 const LeftBar = () => {
     const location = useLocation();

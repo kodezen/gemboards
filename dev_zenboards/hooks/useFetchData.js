@@ -1,4 +1,4 @@
-import { current_user_id } from '@ZUtils/helper';
+import { current_user_id } from '@ZBUtils/helper';
 import { useEffect, useState, useRef } from 'react';
 
 export function useFetchData({ handler, timer = 60000, immediate = true, }) {

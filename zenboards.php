@@ -1,11 +1,11 @@
 <?php
 /*
  * Plugin Name:		ZenBoards
- * Plugin URI:		http://zenboardslms.net
+ * Plugin URI:		https://zenboards.pro
  * Description:		Project management software
- * Version:			2.9.0
+ * Version:			0.0.1
  * Author:			Kodezen Limited
- * Author URI:		http://zenboardslms.net
+ * Author URI:		https://kodezen.com
  * License:			GPL-3.0+
  * License URI:		http://www.gnu.org/licenses/gpl-3.0.txt
  * Text Domain:		zenboards

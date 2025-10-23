@@ -1,5 +1,5 @@
 import { __ } from "@wordpress/i18n";
-import { showNotification } from "@ZRedux/slices/notificationSlice/notificationSlice";
+import { showNotification } from "@ZBRedux/slices/notificationSlice/notificationSlice";
 import axios, { AxiosError } from "axios";
 import { Navigate, useLocation } from "react-router-dom";
 

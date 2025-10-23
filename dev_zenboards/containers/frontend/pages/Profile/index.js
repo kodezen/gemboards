@@ -13,11 +13,11 @@ import Tasks from './TasksMenu';
 import { sidebarMenus } from './helper';
 import Preferences from './PreferencesMenu';
 import Activities from './ActivitiesMenu';
-import ZbAvatar from '@ZComponents/Avatar';
-import { is_admin } from '@ZUtils/helper';
+import ZbAvatar from '@ZBComponents/Avatar';
+import { is_admin } from '@ZBUtils/helper';
 import { useDispatch, useSelector } from 'react-redux';
 import { useEffect } from 'react';
-import { getProfileSettings } from '@ZRedux/slices/settingSlice/settingSlice';
+import { getProfileSettings } from '@ZBRedux/slices/settingSlice/settingSlice';
 
 
 const Profile = () => {

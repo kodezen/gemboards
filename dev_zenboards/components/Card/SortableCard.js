@@ -2,10 +2,10 @@ import React, { useEffect, useState } from 'react';
 import { Box } from '@chakra-ui/react';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import ColumnCard from '@ZComponents/Card/ColumnCard';
+import ColumnCard from '@ZBComponents/Card/ColumnCard';
 import { useDndMonitor } from '@dnd-kit/core';
-import { useQuery } from '@ZUtils/helper';
-import TaskModal from '@ZContainers/frontend/Pages/TaskPage/TaskDetails/TaskModal';
+import { useQuery } from '@ZBUtils/helper';
+import ViewTask from '@ZBContainers/Frontend/Pages/TaskView/ViewTask';
 
 const SortableCard = ({
   card,
@@ -73,7 +73,8 @@ const SortableCard = ({
         onPriorityChange={onCardPriorityChange}
         onDateChange={onCardDateChange}
       />
-      <TaskModal
+
+      <ViewTask
         key={`task-modal-${card.id}`}
         cardIndex={cardIndex}
         columnIndex={columnIndex}

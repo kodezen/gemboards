@@ -2,11 +2,11 @@
     "compilerOptions": {
       "baseUrl": "dev_zenboards",
       "paths": {
-        "@ZComponents/*": ["components/*"],
-        "@ZContainers/*": ["containers/*"],
-        "@ZRedux/*": ["redux/*"],
-        "@ZUtils/*": ["utils/*"],
-        "@ZHooks/*": ["hooks/*"],
+        "@ZBComponents/*": ["components/*"],
+        "@ZBContainers/*": ["containers/*"],
+        "@ZBRedux/*": ["redux/*"],
+        "@ZBUtils/*": ["utils/*"],
+        "@ZBHooks/*": ["hooks/*"],
       }
     },
     "include": ["dev_zenboards"]

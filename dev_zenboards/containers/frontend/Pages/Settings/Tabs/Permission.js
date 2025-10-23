@@ -4,12 +4,12 @@ import {
 	primaryBtn,
 	settingsContent,
 } from '../../../../../../assets/scss/chakra';
-import ZenTopBar from '@ZComponents/ZenTopBar';
-import ZBLabel from '@ZComponents/Chakra/Label/ZBLabel';
+import ZenTopBar from '@ZBComponents/ZenTopBar';
+import ZBLabel from '@ZBComponents/Chakra/Label/ZBLabel';
 import { __ } from '@wordpress/i18n';
-import CustomSwitch from '@ZComponents/CustomSwitch';
+import CustomSwitch from '@ZBComponents/CustomSwitch';
 import { useFormikContext } from 'formik';
-import Checkbox from '@ZComponents/Formik/Checkbox';
+import Checkbox from '@ZBComponents/Formik/Checkbox';
 
 
 const Permission = () => {
