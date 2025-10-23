@@ -4751,25 +4751,12 @@ __webpack_require__.r(__webpack_exports__);
 
 
 const colors = ['#22A06B', '#6B38EC', '#388BFF', '#E2483D', '#CD519D', '#000', '#EA580C', '#E2B203', '#0891B2', '#E0E4E8'];
-const ItemBackground = ({
-  onColorChange,
-  onIconChange
-}) => {
+const ItemBackground = () => {
   const {
     setFieldValue
   } = (0,formik__WEBPACK_IMPORTED_MODULE_3__.useFormikContext)();
   const [bgColor, setBgColor] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('#388BFF');
   const [letter, setLetter] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('M');
-  const handleColorSelect = color => {
-    setBgColor(color);
-    setFieldValue('color', color);
-    onColorChange?.(color);
-  };
-  const handleIconSelect = letterItem => {
-    setLetter(letterItem);
-    setFieldValue('icon', letterItem);
-    onIconChange?.(letterItem);
-  };
   const letters = Array.from({
     length: 26
   }, (_, i) => String.fromCharCode(65 + i));
@@ -15852,7 +15839,7 @@ const SortableColumn = ({
   });
   const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_17__.useDispatch)();
   const colorRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)((0,_helper_js__WEBPACK_IMPORTED_MODULE_8__.generatePastelColor)(String(column?.id)));
-  const baseBg = colorRef.current;
+  const baseBg = column?.column_color || colorRef.current;
   const editableBg = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => (0,_helper_js__WEBPACK_IMPORTED_MODULE_8__.adjustColor)(baseBg, -6), [baseBg]);
   const editableBgHovered = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => (0,_helper_js__WEBPACK_IMPORTED_MODULE_8__.adjustColor)(baseBg, -12), [baseBg]);
   const editableColor = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => (0,_helper_js__WEBPACK_IMPORTED_MODULE_8__.adjustColor)(baseBg, -50), [baseBg]);
@@ -16739,20 +16726,22 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/flex/flex.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/icon/icon.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/typography/text.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/box/box.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/input/input.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/button/button.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/flex/flex.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/icon/icon.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/typography/text.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/box/box.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/input/input.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/button/button.js");
 /* harmony import */ var _dnd_kit_core__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @dnd-kit/core */ "./node_modules/@dnd-kit/core/dist/core.esm.js");
 /* harmony import */ var _dnd_kit_sortable__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @dnd-kit/sortable */ "./node_modules/@dnd-kit/sortable/dist/sortable.esm.js");
-/* harmony import */ var react_icons_go__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! react-icons/go */ "./node_modules/react-icons/go/index.mjs");
+/* harmony import */ var react_icons_go__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! react-icons/go */ "./node_modules/react-icons/go/index.mjs");
 /* harmony import */ var _SortableColumn__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../SortableColumn */ "./dev_zenboards/containers/Frontend/Pages/TaskView/SortableColumn.js");
 /* harmony import */ var _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @ZBUtils/helper */ "./dev_zenboards/utils/helper.js");
-/* harmony import */ var formik__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! formik */ "./node_modules/formik/dist/formik.esm.js");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__);
+/* harmony import */ var formik__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! formik */ "./node_modules/formik/dist/formik.esm.js");
+/* harmony import */ var _ZBComponents_ItemBackground_ItemBackground__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @ZBComponents/ItemBackground/ItemBackground */ "./dev_zenboards/components/ItemBackground/ItemBackground.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__);
+
 
 
 
@@ -16780,14 +16769,14 @@ const ListTab = ({
   const {
     setFieldValue,
     handleSubmit
-  } = (0,formik__WEBPACK_IMPORTED_MODULE_7__.useFormikContext)();
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Flex, {
+  } = (0,formik__WEBPACK_IMPORTED_MODULE_8__.useFormikContext)();
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Flex, {
     direction: "column",
     padding: "12px",
     gap: "12px",
     alignItems: "flex-start",
     minH: "calc(100vh - 8vh)",
-    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_dnd_kit_core__WEBPACK_IMPORTED_MODULE_2__.DndContext, {
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_dnd_kit_core__WEBPACK_IMPORTED_MODULE_2__.DndContext, {
       sensors: sensors,
       onDragStart: handleDragStart,
       onDragEnd: event => {
@@ -16798,10 +16787,10 @@ const ListTab = ({
         setActiveCard(null);
         setActiveColumn(null);
       },
-      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_dnd_kit_sortable__WEBPACK_IMPORTED_MODULE_3__.SortableContext, {
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_dnd_kit_sortable__WEBPACK_IMPORTED_MODULE_3__.SortableContext, {
         items: columns.map(col => `column-${col.id}`),
         strategy: _dnd_kit_sortable__WEBPACK_IMPORTED_MODULE_3__.verticalListSortingStrategy,
-        children: columns.map((column, index) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_SortableColumn__WEBPACK_IMPORTED_MODULE_4__["default"], {
+        children: columns.map((column, index) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_SortableColumn__WEBPACK_IMPORTED_MODULE_4__["default"], {
           index: index,
           setCurrentColumnId: setCurrentColumnId,
           column: column,
@@ -16811,7 +16800,7 @@ const ListTab = ({
           setOpenCardId: setOpenCardId
         }, column?.id))
       })
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Flex, {
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Flex, {
       cursor: "pointer",
       gap: "8px",
       flexDirection: "column",
@@ -16821,63 +16810,68 @@ const ListTab = ({
       p: "2px",
       width: "100%",
       onClick: () => setOpenColumnInput(true),
-      children: [!openColumnInput && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Flex, {
+      children: [!openColumnInput && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Flex, {
         cursor: "pointer",
         alignItems: "center",
         gap: "2px",
         border: "1px solid var(--zenboards-border-color)",
         borderRadius: "4px",
-        p: "6px 10px",
+        p: "10px 10px 10px 14px",
         width: "100%",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Icon, {
-          as: react_icons_go__WEBPACK_IMPORTED_MODULE_10__.GoPlus,
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Icon, {
+          as: react_icons_go__WEBPACK_IMPORTED_MODULE_11__.GoPlus,
           size: "sm"
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.Text, {
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.Text, {
           fontSize: "14px",
           whiteSpace: "nowrap",
           fontWeight: "600",
           color: "var(--zenboards-text-color)",
           children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Add Another List', 'zenboards')
         })]
-      }), openColumnInput && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.Box, {
+      }), openColumnInput && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.Box, {
         bg: "#F6F7F8",
         p: "3",
         borderRadius: "md",
         w: "100%",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.Input, {
-          placeholder: "Enter list Name",
-          name: "card_title",
-          bg: "#FFF",
-          isRequired: true,
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Flex, {
+          gap: "2",
+          alignItems: "flex-start",
           mb: "2",
-          color: "black",
-          borderColor: "gray.600",
-          _placeholder: {
-            color: "gray.400"
-          },
-          _focus: {
-            borderColor: "blue.400"
-          },
-          onChange: e => {
-            setFieldValue('column_title', e.target.value);
-            setFieldValue('column_slug', (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_5__.generateSlug)(e.target.value));
-          },
-          onKeyDown: e => {
-            if (e.key === 'Enter') {
-              handleSubmit();
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZBComponents_ItemBackground_ItemBackground__WEBPACK_IMPORTED_MODULE_6__["default"], {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_14__.Input, {
+            placeholder: "Enter list Name",
+            name: "card_title",
+            bg: "#FFF",
+            isRequired: true,
+            mb: "2",
+            color: "black",
+            borderColor: "gray.600",
+            _placeholder: {
+              color: "gray.400"
+            },
+            _focus: {
+              borderColor: "blue.400"
+            },
+            onChange: e => {
+              setFieldValue('column_title', e.target.value);
+              setFieldValue('column_slug', (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_5__.generateSlug)(e.target.value));
+            },
+            onKeyDown: e => {
+              if (e.key === 'Enter') {
+                handleSubmit();
+              }
             }
-          }
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Flex, {
+          })]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Flex, {
           gap: "2",
           align: "center",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_14__.Button, {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_15__.Button, {
             variant: "solid",
             size: "xs",
             bg: "var(--zenboards-primary-color)",
             color: "#FFF",
             onClick: handleSubmit,
             children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Add List', 'zenboards')
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_14__.Button, {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_15__.Button, {
             variant: "solid",
             size: "xs",
             bg: "var(--zenboards-text-color)",
@@ -19677,6 +19671,8 @@ const handleCreateColumn = (dispatch, setOpenColumnInput, setColumns, columns, v
     board_id: values.board_id,
     column_title: values.column_title,
     column_slug: values.column_slug,
+    column_color: values.column_color,
+    column_icon: values.column_icon,
     sort_order: columns.length + 1
   };
   // Create the new column in backend, append to UI on success
@@ -19962,12 +19958,12 @@ const TaskView = () => {
      * add checklists to card
      * -----------------------------
      */
-    if (values.task_id && values.column_id && values.board_id && values.checklist_label) {
+    if (values?.task_id && values?.column_id && values?.board_id && values?.checklist_label) {
       const checklistData = {
-        task_id: values.task_id,
-        label: values.checklist_label,
-        board_id: values.board_id,
-        column_id: values.column_id
+        task_id: values?.task_id,
+        label: values?.checklist_label,
+        board_id: values?.board_id,
+        column_id: values?.column_id
       };
       dispatch((0,_ZBRedux_slices_BoardSlice_checkList_checkList__WEBPACK_IMPORTED_MODULE_10__.addCheckListInCard)(checklistData)).finally(() => {
         resetForm();
@@ -19981,17 +19977,17 @@ const TaskView = () => {
      * Card Move Logic
      * -----------------------------
      */
-    if (values.move_task) {
+    if (values?.move_task) {
       //@todo: Complete this logic with board
 
       // Find current and destination columns based on submitted IDs
-      const currentColumn = columns.find(column => column.id === parseInt(values.move_task.current_column_id));
-      const destinationColumn = columns.find(column => column.id === parseInt(values.move_task.column_id));
+      const currentColumn = columns.find(column => column.id === parseInt(values?.move_task.current_column_id));
+      const destinationColumn = columns.find(column => column.id === parseInt(values?.move_task.column_id));
       // Identify the card to be moved
-      const moveableCard = currentColumn.cards.find(card => card.id === parseInt(values.move_task.current_card_id));
+      const moveableCard = currentColumn.cards.find(card => card.id === parseInt(values?.move_task.current_card_id));
       // Check if move is within the currently viewed board and/or column
-      const isCurrentBoard = parseInt(values.move_task.board_id) === parseInt(urlBoardId);
-      const isCurrentColumn = parseInt(currentColumn.id) === parseInt(values.move_task.current_column_id);
+      const isCurrentBoard = parseInt(values?.move_task.board_id) === parseInt(urlBoardId);
+      const isCurrentColumn = parseInt(currentColumn.id) === parseInt(values?.move_task.current_column_id);
       // Case 1: Move card across columns (same board)
 
       if (isCurrentBoard && destinationColumn) {
@@ -20009,15 +20005,15 @@ const TaskView = () => {
     }
 
     // Add new Comment into Task/Card
-    if (values.task_id && values.comment) {
+    if (values?.task_id && values?.comment) {
       (0,_helper_js__WEBPACK_IMPORTED_MODULE_2__.handleAddTaskComment)(dispatch, values, setSubmitting, resetForm);
       return;
     }
 
     //  Update Existing Task/card
-    if (values.task_id) {
+    if (values?.task_id) {
       // Update task priority
-      if (values.task_id && values.priority) {
+      if (values?.task_id && values?.priority) {
         (0,_helper_js__WEBPACK_IMPORTED_MODULE_2__.handleUpdateTaskPriority)(dispatch, values, resetForm, setSubmitting);
         return;
       }
@@ -20028,19 +20024,19 @@ const TaskView = () => {
     }
 
     // Create New Card (task)
-    if (values.card_title) {
+    if (values?.card_title) {
       (0,_helper_js__WEBPACK_IMPORTED_MODULE_2__.handleCreateCard)(dispatch, values, setSubmitting, columns);
       return;
     }
 
     // Update Existing Column
-    if (values.column_id) {
+    if (values?.column_id) {
       (0,_helper_js__WEBPACK_IMPORTED_MODULE_2__.handleUpdateColumn)(dispatch, values, setSubmitting, resetForm);
       return;
     }
 
     // Create New Column
-    if (values.column_title) {
+    if (values?.column_title) {
       (0,_helper_js__WEBPACK_IMPORTED_MODULE_2__.handleCreateColumn)(dispatch, setOpenColumnInput, setColumns, columns, values, setSubmitting, resetForm);
       return;
     }

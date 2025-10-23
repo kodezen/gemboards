@@ -27,22 +27,10 @@ const colors = [
     '#E0E4E8',
 ];
 
-const ItemBackground = ({ onColorChange, onIconChange }) => {
-  const { setFieldValue } = useFormikContext();
-  const [bgColor, setBgColor] = useState('#388BFF');
-  const [letter, setLetter] = useState('M');
-
-  const handleColorSelect = (color) => {
-    setBgColor(color);
-    setFieldValue('color', color);
-    onColorChange?.(color);
-  };
-
-  const handleIconSelect = (letterItem) => {
-    setLetter(letterItem);
-    setFieldValue('icon', letterItem);
-    onIconChange?.(letterItem);
-  };
+const ItemBackground = () => {
+    const { setFieldValue } = useFormikContext();
+    const [bgColor, setBgColor] = useState('#388BFF');
+    const [letter, setLetter] = useState('M');
 
     const letters = Array.from({ length: 26 }, (_, i) => String.fromCharCode(65 + i));
 

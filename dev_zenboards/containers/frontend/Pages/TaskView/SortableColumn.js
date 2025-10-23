@@ -41,13 +41,14 @@ const SortableColumn = ({
 }) => {
   const { values, setFieldValue, isSubmitting, handleSubmit } = useFormikContext();
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: `column-${column.id}` });
-
   const dispatch = useDispatch();
   const colorRef = useRef(generatePastelColor(String(column?.id)));
-  const baseBg = colorRef.current;
+
+  const baseBg = column?.column_color || colorRef.current;
   const editableBg = useMemo(() => adjustColor(baseBg, -6), [baseBg]);
   const editableBgHovered = useMemo(() => adjustColor(baseBg, -12), [baseBg]);
   const editableColor = useMemo(() => adjustColor(baseBg, -50), [baseBg]);
+
   const getColumnToggleKey = (id) => `zenboard-column-toggle-${id}`;
   const tabView = localStorage.getItem("zenboard-board-type-view") || "Grid";
   const isListTab = tabView === "List";
