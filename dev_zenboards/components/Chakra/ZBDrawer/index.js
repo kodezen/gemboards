@@ -12,6 +12,7 @@ import { __ } from "@wordpress/i18n";
 import { sizeIcons } from "./helper";
 
 import './styles.scss';
+import './suffix.scss';
 
 const ZBDrawer = ({
     key,

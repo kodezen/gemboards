@@ -53,7 +53,9 @@ const TaskFilter = ({
             shrinkPageOnOpen={true}
             closeOnInteractOutside={false}
             backdrop={false}
+            resize={false}
             size="sm"
+            suffix="task-filter"
         >
             <Flex flexDirection="column" alignItems="center" width="100%" gap="24px" marginTop="24px">
                 <Badge colorPalette="yellow" size="lg" width="90%" margin="20px auto">{__('Feature coming soon', 'zenboards')}</Badge>

@@ -1,9 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { __ } from "@wordpress/i18n";
-import { Button, CloseButton, Flex } from '@chakra-ui/react';
+import { Box, Button, CloseButton, Flex, Text } from '@chakra-ui/react';
 import { sizeIcons } from "./helper";
 
 import './styles.scss';
+import './suffix.scss';
 
 const ZBCustomDrawer = ({
     key,
@@ -64,14 +65,12 @@ const ZBCustomDrawer = ({
         onOpenChange(false);
     };
 
-    // if (!isVisible) return triggerOpener || (
-    //     <button
-    //         className="zenboards-drawer__trigger"
-    //         onClick={() => onOpenChange(true)}
-    //     >
-    //         Open Drawer
-    //     </button>
-    // );
+    const classNames = [
+        'zenboards-drawer',
+        placement && `zenboards-drawer--${placement}`,
+        drawerSize && `zenboards-drawer--${drawerSize}`,
+        suffix && `zenboards-drawer--${suffix}`,
+    ].filter(Boolean).join(' ');
 
     return (
         <>
@@ -83,7 +82,7 @@ const ZBCustomDrawer = ({
 
             <div
                 ref={drawerRef}
-                className={`zenboards-drawer zenboards-drawer--${placement} zenboards-drawer--${drawerSize} ${suffix ? `zenboards-drawer--${suffix}` : ""}`}
+                className={classNames}
             >
                 {backdrop && (
                     <div
@@ -93,9 +92,15 @@ const ZBCustomDrawer = ({
                 )}
 
                 <div className="zenboards-drawer__panel">
-                    <Flex justifyContent="space-between" alignItems="center">
-                        <h3 className="zenboards-drawer__title">{title}</h3>
-                        <div className="zenboards-drawer__header-actions">
+                    <Flex
+                        justifyContent="space-between"
+                        alignItems="center"
+                        padding="12px 24px"
+                        borderBottom="1px solid var(--zenboards-border-color)"
+                    >
+                        <Text fontSize="sm" fontWeight="semibold" lineHeight="28px">{title}</Text>
+
+                        <Flex justifyContent="space-between" alignItems="center" gap="12px">
                             {resize && (
                                 <Button
                                     size="xs"
@@ -105,21 +110,26 @@ const ZBCustomDrawer = ({
                                 >
                                     {sizeIcons[drawerSize]}
                                 </Button>
-                            )} 
+                            )}
                             {showCloseButton && (
                                 <CloseButton onClick={handleClose} size="xs" />
                             )}
-                        </div>
+                        </Flex>
                     </Flex>
 
-                    <div className="zenboards-drawer__body">
+                    <Box p={6}>
                         {children}
-                    </div>
+                    </Box>
 
                     {footerButtons && (
-                        <div className="zenboards-drawer__footer">
+                        <Flex
+                            justifyContent="space-between"
+                            gap={4}
+                            p={4}
+                            borderTop="1px solid var(--zenboards-border-color)"
+                        >
                             {footerButtons}
-                        </div>
+                        </Flex>
                     )}
                 </div>
             </div>
