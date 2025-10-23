@@ -62,7 +62,7 @@ const ZBCustomDrawer = ({
 
     const handleClose = () => {
         if (typeof close === "function") close();
-        onOpenChange(false);
+        if (typeof onOpenChange === "function") onOpenChange(false);
     };
 
     const classNames = [
@@ -75,9 +75,9 @@ const ZBCustomDrawer = ({
     return (
         <>
             {(triggerOpen && triggerOpener) && (
-                <div onClick={() => onOpenChange(true)}>
+                <Button variant="plain" onClick={() => onOpenChange(true)}>
                     {triggerOpener}
-                </div>
+                </Button>
             )}
 
             <div
@@ -100,8 +100,8 @@ const ZBCustomDrawer = ({
                     >
                         <Text fontSize="sm" fontWeight="semibold" lineHeight="28px">{title}</Text>
 
-                        <Flex justifyContent="space-between" alignItems="center" gap="12px">
-                            {resize && (
+                        {resize ? (
+                            <Flex justifyContent="space-between" alignItems="center" gap="12px">
                                 <Button
                                     size="xs"
                                     variant="plain"
@@ -110,11 +110,11 @@ const ZBCustomDrawer = ({
                                 >
                                     {sizeIcons[drawerSize]}
                                 </Button>
-                            )}
-                            {showCloseButton && (
-                                <CloseButton onClick={handleClose} size="xs" />
-                            )}
-                        </Flex>
+
+                            </Flex>
+                        ) : (
+                            showCloseButton && <CloseButton onClick={handleClose} size="xs" />
+                        )}
                     </Flex>
 
                     <Box p={6}>
