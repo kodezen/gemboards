@@ -11,14 +11,11 @@ import { generateSlug, makeRequest } from '@ZBUtils/helper';
 import { useDispatch, useSelector } from 'react-redux';
 import { getAllWpUsers } from '@ZBRedux/slices/BoardSlice/BoardSlice';
 import { getAllUsers } from '@ZBRedux/slices/settingSlice/settingSlice';
+import Select from 'react-select';
+import { showNotification } from "@ZBRedux/slices/notificationSlice/notificationSlice";
 import { GoPlus } from 'react-icons/go';
 import { CiSearch } from 'react-icons/ci';
 import { IoClose } from 'react-icons/io5';
-import { useDispatch, useSelector } from 'react-redux';
-import { getAllWpUsers } from '@ZRedux/slices/BoardSlice/BoardSlice';
-import { getAllUsers } from '@ZRedux/slices/settingSlice/settingSlice';
-import Select from 'react-select';
-import { showNotification } from "@ZRedux/slices/notificationSlice/notificationSlice";
 
 const ROLE_OPTIONS = [
 	{ label: __('Admin', 'zenboards'), value: 'admin' },
