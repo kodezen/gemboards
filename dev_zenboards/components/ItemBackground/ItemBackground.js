@@ -27,12 +27,13 @@ const colors = [
     '#E0E4E8',
 ];
 
-const ForBackground = () => {
-    const {setFieldValue} = useFormikContext();
+const ItemBackground = ({onColorChange, onIconChange}) => {
+    const { setFieldValue } = useFormikContext();
     const [bgColor, setBgColor] = useState('#388BFF');
     const [letter, setLetter] = useState('M');
 
     const letters = Array.from({ length: 26 }, (_, i) => String.fromCharCode(65 + i));
+
     return (
         <Popover.Root
             positioning={{
@@ -83,14 +84,14 @@ const ForBackground = () => {
                                             border="2px solid #FFFF"
                                             onClick={() =>{
                                                 setBgColor(color);
-                                                setFieldValue('color', color);
+                                                onColorChange(color);
                                             }}
                                         />
                                     </Box>
                                 ))}
                             </HStack>
 
-                            <Flex
+                            {/* <Flex
                                 justifyContent={'space-between'}
                                 gap={'4px'}
                             >
@@ -104,7 +105,7 @@ const ForBackground = () => {
                                 >
                                     {__('Upload', 'zenboards')}
                                 </Button>
-                            </Flex>
+                            </Flex> */}
 
                             <Grid
                                 templateColumns="repeat(7, 1fr)"
@@ -123,7 +124,7 @@ const ForBackground = () => {
                                         padding={'6px'}
                                         onClick={() => {
                                             setLetter(letterItem);
-                                            setFieldValue('icon', letterItem);
+                                            onIconChange(letterItem);
                                         }}
                                         bg={letter === letterItem ? bgColor : "transparent"}
                                         _hover={{
@@ -142,4 +143,4 @@ const ForBackground = () => {
     );
 };
 
-export default ForBackground;
+export default ItemBackground;

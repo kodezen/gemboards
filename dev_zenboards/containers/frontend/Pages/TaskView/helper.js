@@ -273,6 +273,8 @@ export const handleCreateColumn = (dispatch, setOpenColumnInput, setColumns, col
     board_id: values.board_id,
     column_title: values.column_title,
     column_slug: values.column_slug,
+    column_color: values.column_color,
+    column_icon: values.column_icon,
     sort_order: columns.length + 1
   }
   // Create the new column in backend, append to UI on success

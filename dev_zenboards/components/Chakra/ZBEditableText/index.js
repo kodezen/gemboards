@@ -9,6 +9,7 @@ const ZBEditableText = ({
     onValueChange,
     onSubmit,
     fontSize = '14px',
+    lineHeight = '20px',
     fontWeight = '600',
     color = 'var(--zenboards-text-color)',
     width = 'auto',
@@ -25,6 +26,7 @@ const ZBEditableText = ({
     inputProps = {},
     previewProps = {},
     hoveredBg,
+    margin,
     ...restProps
 }) => {
     const [isValueChanged, setIsValueChanged] = useState(true);
@@ -52,6 +54,7 @@ const ZBEditableText = ({
             placeholder={placeholder}
             fontSize={fontSize}
             fontWeight={fontWeight}
+            lineHeight={lineHeight}
             color={color}
             width={width}
             bg={bg}
@@ -59,10 +62,13 @@ const ZBEditableText = ({
             disabled={disabled}
             {...editableProps}
             {...restProps}
+            minHeight="auto"
+            margin={margin}
         >
-            <Editable.Preview {...previewProps} _hover={{ bg: hoveredBg ?? "transparent" }} />
+            <Editable.Preview minHeight="auto" {...previewProps} _hover={{ bg: hoveredBg ?? "transparent" }} />
             <Editable.Input
-                minHeight={minHeight}
+                // minHeight={minHeight}
+                // minHeight="auto"
                 outline={inputOutline}
                 bg={inputBg}
                 _hover={{ bg: "transparent" }}
