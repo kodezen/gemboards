@@ -46,9 +46,21 @@ export const getAllBoards = createAsyncThunk('zenBoards/getAllBoards', async (_,
     }
 })
 
-export const getBoard = createAsyncThunk('zenBoards/getBoard', async (boardId, thunkAPI) => {
+export const getBoard = createAsyncThunk('zenBoards/getBoard', async (params, thunkAPI) => {
     try {
-        const response = await API.get(`${namespace}boards/${boardId}`)
+        // Handle both simple boardId and object with filters
+        const boardId = typeof params === 'object' ? params.boardId : params;
+        const filters = typeof params === 'object' ? params : {};
+        
+        // Build query parameters for filtering
+        let queryParams = '';
+        if (filters.stage) queryParams += `&stage=${filters.stage}`;
+        if (filters.search) queryParams += `&search=${filters.search}`;
+        if (filters.assignee_ids) queryParams += `&assignee_ids=${filters.assignee_ids}`;
+        
+        // Add query parameters if they exist
+        const url = `${namespace}boards/${boardId}${queryParams ? '?' + queryParams.substring(1) : ''}`;
+        const response = await API.get(url);
         return response.data;
     } catch (error) {
         thunkAPI.dispatch(
