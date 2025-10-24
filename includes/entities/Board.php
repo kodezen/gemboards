@@ -3,6 +3,7 @@
 namespace ZenBoards\Entities;
 
 use ZenBoards\Classes\AbstractEntity;
+use ZenBoards\Classes\Datetime;
 use ZenBoards\Utils\Helper;
 
 class Board extends AbstractEntity {
@@ -19,6 +20,8 @@ class Board extends AbstractEntity {
 		'icon_color'   => null,
 		'is_private'   => false,
 		'owner_id'     => 0,
+		'created_at'   => '',
+		'updated_at'   => '',
 	];
 
 	public function get_project_id( string $context = 'view' ): int {
@@ -55,6 +58,19 @@ class Board extends AbstractEntity {
 
 	public function get_owner_id( string $context = 'view' ): int {
 		return (int) $this->get_prop( 'owner_id', $context );
+	}
+
+	/**
+	 * @param string $context
+	 *
+	 * @return Datetime|null
+	 */
+	public function get_date_created_at( string $context = 'view' ) {
+		return $this->get_prop( 'created_at', $context );
+	}
+
+	public function get_date_updated_at( string $context = 'view' ) {
+		return $this->get_prop( 'updated_at', $context );
 	}
 
 	public function set_project_id( $value ) {

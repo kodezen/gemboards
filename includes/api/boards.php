@@ -3,6 +3,7 @@
 namespace ZenBoards\API;
 
 use PHPUnit\TextUI\Help;
+use ZenBoards\Entities\Board;
 use ZenBoards\WpOrm\DB;
 use ZenBoards\Classes\Mention\Task;
 
@@ -66,19 +67,17 @@ class Boards extends WP_REST_Controller {
 	}
 
 	public function get_items( $request ) {
-		global $wpdb;
 
-		$prefix       = $wpdb->prefix;
-		$boards_table = $prefix . Helper::BOARDS_TABLE_NAME;
-
-		$boards = $wpdb->get_results( "SELECT * FROM $boards_table ORDER BY id ASC" );
+		$query = new \ZenBoards\Collections\BoardCollection( [
+			'per_page' => - 1,
+		] );
 
 		$items = [];
 
-		foreach ( $boards as $board ) {
-			$board_id = (int) $board->id;
-			$owner_id = (int) $board->owner_id;
-			$created  = new \DateTime( $board->created_at, new \DateTimeZone( 'UTC' ) );
+		/** @var Board $board */
+		foreach ( $query->get_results() as $board ) {
+			$board_id = $board->get_id();
+			$owner_id = $board->get_owner_id();
 
 			// Get users who have this board in their meta
 			$user_ids = get_users( [
@@ -106,7 +105,7 @@ class Boards extends WP_REST_Controller {
 				'board_slug'     => (string) ( $board->slug ?? '' ),
 				'board_type'     => (string) ( $board->board_type ?? 'default' ),
 				'created_at'     => [
-					'date'          => $created->format( 'Y-m-d H:i:s.u' ),
+					'date'          => $board->get_date_created_at() ? $board->get_date_created_at()->format( 'Y-m-d H:i:s.u' ) : null,
 					'timezone_type' => 3,
 					'timezone'      => 'UTC',
 				],
@@ -166,7 +165,7 @@ class Boards extends WP_REST_Controller {
 			//     ->orderBy('sort_order', 'ASC')
 			//     ->get();
 			$table          = $wpdb->prefix . Helper::BOARD_CARD_TABLE_NAME;
-			$assignee_table = $wpdb->prefix . Helper::BOARD_CARD_ASSIGNEES_TABLE_NAME;
+			$assignee_table = $wpdb->prefix . Helper::BOARD_ASSIGNEES_TABLE_NAME;
 			$assignee_ids   = explode( ',', (string) $request->get_param( 'assignee_ids' ) );
 			$where          = '';
 			// var_dump($assignee_ids[0]);

@@ -82,7 +82,7 @@ class Project extends AbstractAjaxHandler {
 
 			if ( 0 === $id && isset( $data->id ) ) {
 				global $wpdb;
-				$permission_table = $wpdb->prefix . Helper::PERMISSIONS_TABLE_NAME;
+				$permission_table = $wpdb->prefix . Helper::ROLES_TABLE_NAME;
 				$wpdb->insert(
 					$permission_table,
 					[
@@ -164,7 +164,7 @@ class Project extends AbstractAjaxHandler {
 			wp_send_json_error( [ 'message' => __( 'User not found.', 'zenboards' ) ] );
 		}
 
-		$permission = ( new DB( Helper::PERMISSIONS_TABLE_NAME ) )
+		$permission = ( new DB( Helper::ROLES_TABLE_NAME ) )
 			->where( 'object_id', $project_id )
 			->where( 'object_type', 'project' )
 			->where( 'user_id', $user->ID )
@@ -176,7 +176,7 @@ class Project extends AbstractAjaxHandler {
 		$role = $payload['role'] ?? 'member';
 
 		global $wpdb;
-		$table = $wpdb->prefix . Helper::PERMISSIONS_TABLE_NAME;
+		$table = $wpdb->prefix . Helper::ROLES_TABLE_NAME;
 		$wpdb->insert(
 			$table,
 			[
@@ -208,7 +208,7 @@ class Project extends AbstractAjaxHandler {
 			$deleted = $project->where( 'id', '=', $id )->delete();
 			if ( $deleted ) {
 				global $wpdb;
-				$permission_table = $wpdb->prefix . Helper::PERMISSIONS_TABLE_NAME;
+				$permission_table = $wpdb->prefix . Helper::ROLES_TABLE_NAME;
 				$wpdb->query(
 					$wpdb->prepare(
 						"DELETE FROM $permission_table WHERE object_id = %d AND object_type = 'project'", $id

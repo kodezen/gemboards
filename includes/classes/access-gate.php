@@ -51,7 +51,7 @@ class AccessGate {
 
 
 	public static function get_role_for_user_in_project( $user_id, $project_id ) {
-		$db = new DB( Helper::PERMISSIONS_TABLE_NAME );
+		$db = new DB( Helper::ROLES_TABLE_NAME );
 
 		$row = $db
 			->select( array( 'role' ) )

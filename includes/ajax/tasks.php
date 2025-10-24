@@ -67,7 +67,7 @@ class Tasks extends AbstractAjaxHandler
         $now = current_time('Y-m-d');
 
         $cards_table      = Helper::BOARD_CARD_TABLE_NAME;
-        $assignees_table  = Helper::BOARD_CARD_ASSIGNEES_TABLE_NAME;
+        $assignees_table  = Helper::BOARD_ASSIGNEES_TABLE_NAME;
         $boards_table     = Helper::BOARDS_TABLE_NAME;
         $columns_table    = Helper::BOARD_COLUMN_TABLE_NAME;
 

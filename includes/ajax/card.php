@@ -261,7 +261,7 @@ class Card extends AbstractAjaxHandler {
 			wp_send_json_error( [ 'message' => 'Card ID and user_id integer are required.' ] );
 		}
 
-		$assignees = new DB( Helper::BOARD_CARD_ASSIGNEES_TABLE_NAME );
+		$assignees = new DB( Helper::BOARD_ASSIGNEES_TABLE_NAME );
 
 		try {
 			$has_assigned = $assignees->where( 'user_id', '=', 1 )->where( 'card_id', '=', 1 )->first();
@@ -294,7 +294,7 @@ class Card extends AbstractAjaxHandler {
 			wp_send_json_error( [ 'message' => 'Card ID and user_id integer are required.' ] );
 		}
 
-		$assignees = new DB( Helper::BOARD_CARD_ASSIGNEES_TABLE_NAME );
+		$assignees = new DB( Helper::BOARD_ASSIGNEES_TABLE_NAME );
 
 		try {
 			$assignees->where( 'card_id', $card_id )->where( 'user_id', $user_id )->delete();
@@ -316,7 +316,7 @@ class Card extends AbstractAjaxHandler {
 			wp_send_json_error( [ 'message' => 'Card ID is required.' ] );
 		}
 
-		$assignees = new DB( Helper::BOARD_CARD_ASSIGNEES_TABLE_NAME );
+		$assignees = new DB( Helper::BOARD_ASSIGNEES_TABLE_NAME );
 
 		try {
 			$users = $assignees->where( 'card_id', $card_id )->pluck( 'user_id' );

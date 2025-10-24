@@ -8,17 +8,17 @@ if ( ! defined( 'ABSPATH' ) ) {
 use ZenBoards\Utils\Helper;
 
 class CreateColumnsTable {
+
 	public static function up( $prefix, $charset_collate ) {
 		$table_name = $prefix . Helper::BOARD_COLUMN_TABLE_NAME;
 		$sql        = "CREATE TABLE IF NOT EXISTS $table_name (
-            id INT AUTO_INCREMENT PRIMARY KEY,
-            board_id INT,
-            title VARCHAR(100),
+            id BIGINT(20) UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+            board_id BIGINT(20) UNSIGNED NOT NULL,
+            title VARCHAR(255),
             slug VARCHAR(100),
-            sort_order INT,
-            status_slug VARCHAR(50),
-            updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+            sort_order INT
         ) $charset_collate;";
 		dbDelta( $sql );
 	}
+
 }
