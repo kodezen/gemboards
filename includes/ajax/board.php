@@ -95,7 +95,6 @@ class Board extends AbstractAjaxHandler
                 [
                     'title'      => $title,
                     'board_type' => $board_type,
-                    'slug'       => $slug,
                     'owner_id'   => $owner_id,
                     'project_id' => $project_id,
                     'folder_id'  => $folder_id,

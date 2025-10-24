@@ -8,7 +8,7 @@ use ZenBoards\Utils\Helper;
 
 class Board extends AbstractEntity {
 
-	protected string $table = 'wp_zenboards_boards';
+	protected string $table = 'zenboards_boards';
 	protected string $object_type = 'board';
 
 	protected array $data = [

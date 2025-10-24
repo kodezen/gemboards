@@ -274,7 +274,7 @@ class Dashboard {
 					];
 				} );
 
-			$user_ids = ( new DB( Helper::BOARD_ASSIGNEES_TABLE_NAME ) )
+			$user_ids = ( new DB( Helper::CARD_ASSIGNEES_TABLE_NAME ) )
 				->where( 'card_id', $result->card_id )
 				->get()
 				->pluck( 'user_id' );
@@ -465,7 +465,7 @@ class Dashboard {
 				];
 			} )->all() : [];
 
-			$user_ids_raw = ( new DB( Helper::BOARD_ASSIGNEES_TABLE_NAME ) )
+			$user_ids_raw = ( new DB( Helper::CARD_ASSIGNEES_TABLE_NAME ) )
 				->where( 'card_id', $result->card_id )
 				->get();
 

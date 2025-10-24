@@ -9,7 +9,7 @@ use ZenBoards\Utils\Helper;
 
 class CreateCardAssigneesTable {
 	public static function up( $prefix, $charset_collate ) {
-		$table_name = $prefix . Helper::BOARD_ASSIGNEES_TABLE_NAME;
+		$table_name = $prefix . Helper::CARD_ASSIGNEES_TABLE_NAME;
 		$sql        = "CREATE TABLE IF NOT EXISTS $table_name (
             id INT AUTO_INCREMENT PRIMARY KEY,
             card_id INT,
