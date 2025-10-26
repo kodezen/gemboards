@@ -65,7 +65,7 @@ class Board extends AbstractEntity {
 		return (int) $this->get_prop( 'owner_id', $context );
 	}
 
-	public function get_columns(bool $force_read = false): array {
+	public function get_columns( bool $force_read = false ): array {
 		if ( ! $this->read_columns || $force_read ) {
 			$this->read_columns();
 		}
@@ -77,16 +77,16 @@ class Board extends AbstractEntity {
 		$this->columns = [];
 
 		try {
-			$columns = new ColumnCollection( [
-				'page'  => - 1,
-				'where' => [
+			$columns            = new ColumnCollection( [
+				'per_page' => - 1,
+				'where'    => [
 					[
 						'key'   => 'board_id',
-						'value' => 7
+						'value' => $this->get_id()
 					]
 				]
 			] );
-			$this->columns = $columns->get_results();
+			$this->columns      = $columns->get_results();
 			$this->read_columns = true;
 		} catch ( ZenboardsInvalidArgumentException $e ) {
 			error_log( $e->getMessage() );

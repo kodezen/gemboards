@@ -3,6 +3,8 @@
 namespace ZenBoards\Ajax;
 
 use ZenBoards\Classes\AbstractAjaxHandler;
+use ZenBoards\Classes\Exception\ZenboardsException;
+use ZenBoards\entities\CardAssignee;
 use ZenBoards\WpOrm\DB;
 use ZenBoards\Schemas\CardSchema;
 use ZenBoards\Utils\Helper;
@@ -36,9 +38,9 @@ class Card extends AbstractAjaxHandler {
 				]
 			],
 			'sort_cards'         => [
-				'callback'   => [ $this, 'sort_cards' ],
-				'methods'    => 'POST',
-				'fields'     => [
+				'callback' => [ $this, 'sort_cards' ],
+				'methods'  => 'POST',
+				'fields'   => [
 					'cards' => 'array|string', // Each item: ['card_id' => int, 'sort_order' => int]
 				],
 			],
@@ -90,7 +92,7 @@ class Card extends AbstractAjaxHandler {
 	}
 
 	public function create_card( $request ) {
-		$id         = $request['id'] ?? 0; // Optional ID for updates
+		$id         = $request['id'] ?? 0;
 		$column_id  = $request['column_id'] ?? 0;
 		$title      = $request['title'] ?? '';
 		$board_id   = $request['board_id'] ?? 0;
@@ -104,38 +106,46 @@ class Card extends AbstractAjaxHandler {
 			] );
 		}
 
-		$task = new DB( 'posts' );
-
-		$task_id = $task->insert( [
-			'post_title'  => $title,
-			'post_type'   => Helper::BOARD_TASK_POST_TYPE,
-			'post_status' => 'publish',
-			'post_author' => get_current_user_id(),
+		$task_id = wp_insert_post( [
+			[
+				'post_title'  => $title,
+				'post_type'   => Helper::BOARD_TASK_POST_TYPE,
+				'post_status' => 'publish',
+				'post_author' => get_current_user_id(),
+			]
 		] );
-
-		$card = new DB( Helper::BOARD_CARD_TABLE_NAME );
-		wp_send_json( $task_id );
-		try {
-			$card_data = $card->updateOrCreate(
-				[ 'id' => $id ],
-				[
-					'task_id'    => $task_id,
-					'column_id'  => $column_id,
-					'board_id'   => $board_id,
-					'sort_order' => $sort_order,
-					'due_date'   => $due_date,
-				]
-			)->withSchema( CardSchema::class )->toArray() ?? [];
-
-			do_action( 'zenboard/card/created', $card_data );
-			wp_send_json_success( array_merge( $card_data, array_diff_key( get_post( $task_id, ARRAY_A ), [ 'ID' => null ] ) ) );
-		} catch ( \Exception $e ) {
+		if ( is_wp_error( $task_id ) ) {
 			wp_send_json_error( [
-				'message' => 'Failed to create card: ' . $e->getMessage()
+				'message' => $task_id->get_error_message()
 			] );
-
-			return;
 		}
+
+		if ( $id ) {
+			$card = Helper::get_card( $id );
+			if ( ! $card ) {
+				wp_send_json_error( [
+					'message' => __( 'Invalid card id.', 'zenboards' ),
+				] );
+			}
+		} else {
+			$card = new \ZenBoards\Entities\Card();
+		}
+		$card->set_task_id( $task_id );
+		$card->set_column_id( $column_id );
+		$card->set_board_id( $board_id );
+		$card->set_sprint_id( $sprint_id );
+		$card->set_sort_order( $sort_order );
+		if ( ! empty( $due_date ) ) {
+			$card->set_due_date( $due_date );
+		}
+		$result = $card->save();
+		if ( is_wp_error( $result ) ) {
+			wp_send_json_error( [
+				'message' => $result->get_error_message()
+			] );
+		}
+		do_action( 'zenboards/card/created', $card );
+		wp_send_json_success( $this->get_card_data( $card ) );
 	}
 
 	public function move_card( $request ) {
@@ -148,31 +158,22 @@ class Card extends AbstractAjaxHandler {
 			] );
 		}
 
-		$card = new DB( Helper::BOARD_CARD_TABLE_NAME );
-
-		try {
-			$updated = $card->where( 'id', $card_id )
-			                ->update( [ 'column_id' => $column_id ] );
-		} catch ( \Exception $e ) {
+		$card = Helper::get_card( $card_id );
+		if ( ! $card ) {
 			wp_send_json_error( [
-				'message' => 'Failed to move card: ' . $e->getMessage()
-			] );
-
-			return;
-		}
-		if ( $updated ) {
-
-			do_action( 'zenboard/card/moved', $card_id, $column_id );
-			wp_send_json_success(
-				$card->findOrFail( $card_id )
-				     ->withSchema( CardSchema::class )
-				     ->toArray() ?? []
-			);
-		} else {
-			wp_send_json_error( [
-				'message' => 'Failed to move card.'
+				'message' => __( 'Invalid card id.', 'zenboards' ),
 			] );
 		}
+		$card->set_column_id( $column_id );
+		$result = $card->save();
+		if ( is_wp_error( $result ) ) {
+			wp_send_json_error( [
+				'message' => $result->get_error_message()
+			] );
+		}
+
+		do_action( 'zenboards/card/moved', $card_id, $column_id );
+		wp_send_json_success( $this->get_card_data( $card ) );
 	}
 
 	public function sort_cards( $request ) {
@@ -182,24 +183,37 @@ class Card extends AbstractAjaxHandler {
 			wp_send_json_error( [ 'message' => 'Invalid card data.' ] );
 		}
 
-		try {
-			foreach ( $cards as $card ) {
-				if ( ! isset( $card['card_id'], $card['sort_order'] ) ) {
-					continue;
-				}
+		$card_ids   = [];
+		$conditions = '';
 
-				( new DB( Helper::BOARD_CARD_TABLE_NAME ) )
-					->where( 'id', (int) $card['card_id'] )
-					->update( [ 'sort_order' => (int) $card['sort_order'] ] );
+		global $wpdb;
+		foreach ( $cards as $card ) {
+			if ( ! isset( $card['card_id'], $card['sort_order'] ) ) {
+				continue;
 			}
 
-			do_action( 'zenboard/card/sorted', $cards );
-			wp_send_json_success( [ 'message' => 'Cards sorted successfully.' ] );
-		} catch ( \Exception $e ) {
-			wp_send_json_error( [
-				'message' => 'Failed to sort cards: ' . $e->getMessage()
-			] );
+			$card_id    = absint( $card['card_id'] );
+			$sort_order = absint( $card['sort_order'] );
+			$conditions .= $wpdb->prepare(
+				"WHEN %d THEN %d \n", $card_id, $sort_order
+			);
+			$card_ids[] = $card_id;
 		}
+
+		$card_ids_formatter = implode( ',', array_fill( 0, count( $card_ids ), '%d' ) );
+
+		$wpdb->query(
+			$wpdb->prepare(
+				"UPDATE {$wpdb->prefix}zenboards_cards
+						SET sort_order = CASE id
+						   $conditions
+						END
+						WHERE id IN ($card_ids_formatter)", ...$card_ids
+			)
+		);
+
+		do_action( 'zenboards/card/sorted', $cards );
+		wp_send_json_success( [ 'message' => 'Cards sorted successfully.' ] );
 	}
 
 	public function get_card( $request ) {
@@ -211,16 +225,14 @@ class Card extends AbstractAjaxHandler {
 			] );
 		}
 
-		$card = new DB( Helper::BOARD_CARD_TABLE_NAME );
-
-		try {
-			$card_data = $card->findOrFail( $card_id )->withSchema( CardSchema::class )->toArray() ?? [];
-			wp_send_json_success( $card_data );
-		} catch ( \Exception $e ) {
+		$card = Helper::get_card( $card_id );
+		if ( ! $card ) {
 			wp_send_json_error( [
-				'message' => 'Failed to retrieve card: ' . $e->getMessage()
+				'message' => __( 'Invalid card id.', 'zenboards' ),
 			] );
 		}
+
+		wp_send_json_success( $this->get_card_data( $card ) );
 	}
 
 	public function archive_card( $request ) {
@@ -232,24 +244,21 @@ class Card extends AbstractAjaxHandler {
 			] );
 		}
 
-		$card = new DB( Helper::BOARD_CARD_TABLE_NAME );
-
-		try {
-			$updated = $card->where( 'id', $card_id )
-			                ->update( [ 'archived' => true ] );
-			if ( $updated ) {
-				do_action( 'zenboard/card/archived', $card_id );
-				wp_send_json_success( $card->findOrFail( $card_id )
-				                           ->withSchema( CardSchema::class )
-				                           ->toArray() ?? [] );
-			} else {
-				wp_send_json_error( [ 'message' => 'Failed to archive card.' ] );
-			}
-		} catch ( \Exception $e ) {
+		$card = Helper::get_card( $card_id );
+		if ( ! $card ) {
 			wp_send_json_error( [
-				'message' => 'Failed to archive card: ' . $e->getMessage()
+				'message' => __( 'Invalid card id.', 'zenboards' ),
 			] );
 		}
+		$card->set_archived( true );
+		$result = $card->save();
+		if ( is_wp_error( $result ) ) {
+			wp_send_json_error( [
+				'message' => $result->get_error_message()
+			] );
+		}
+		do_action( 'zenboards/card/archived', $card );
+		wp_send_json_success( $this->get_card_data( $card ) );
 	}
 
 	public function assign_card_users( $request ) {
@@ -258,32 +267,43 @@ class Card extends AbstractAjaxHandler {
 		$user_id = (int) $request['user_id'] ?? 0;
 
 		if ( empty( $card_id ) || empty( $user_id ) ) {
-			wp_send_json_error( [ 'message' => 'Card ID and user_id integer are required.' ] );
+			wp_send_json_error( [ 'message' => __( 'Card ID and user_id integer are required.', 'zenboards' ) ] );
 		}
 
-		$assignees = new DB( Helper::CARD_ASSIGNEES_TABLE_NAME );
-
-		try {
-			$has_assigned = $assignees->where( 'user_id', '=', 1 )->where( 'card_id', '=', 1 )->first();
-
-			if ( ! $has_assigned ) {
-				$assignees->insert( [
-					'card_id' => $card_id,
-					'user_id' => $user_id,
-				] );
-				do_action( 'zenboard/card/user_assigned', $card_id, $user_id );
-			}
-
-			$user          = get_user( $user_id );
-			$assigned_user = [
+		$has_assigned = Helper::get_user_assignee( $card_id, $user_id );
+		if ( $has_assigned ) {
+			$user = get_user( $has_assigned->get_user_id() );
+			wp_send_json_success( [
 				'id'     => $user->ID,
 				'name'   => $user->display_name,
 				'avatar' => get_avatar_url( $user->ID ),
-			];
-			wp_send_json_success( $assigned_user );
-		} catch ( \Exception $e ) {
-			wp_send_json_error( [ 'message' => 'Failed to assign users: ' . $e->getMessage() ] );
+			] );
 		}
+
+		$card = Helper::get_card( $card_id );
+		if ( ! $card ) {
+			wp_send_json_error( [
+				'message' => __( 'Invalid card id', 'zenboards' )
+			] );
+		}
+
+		$card_assignee = new CardAssignee();
+		$card_assignee->set_card_id( $card_id );
+		$card_assignee->set_user_id( $user_id );
+		$result = $card_assignee->save();
+		if ( is_wp_error( $result ) ) {
+			wp_send_json_error( [
+				'message' => $result->get_error_message()
+			] );
+		}
+		do_action( 'zenboards/card/user_assigned', $card_id, $user_id );
+
+		$user = get_user( $has_assigned->get_user_id() );
+		wp_send_json_success( [
+			'id'     => $user->ID,
+			'name'   => $user->display_name,
+			'avatar' => get_avatar_url( $user->ID ),
+		] );
 	}
 
 	public function remove_card_users( $request ) {
@@ -291,21 +311,27 @@ class Card extends AbstractAjaxHandler {
 		$user_id = (int) $request['user_id'] ?? 0;
 
 		if ( empty( $card_id ) || empty( $user_id ) ) {
-			wp_send_json_error( [ 'message' => 'Card ID and user_id integer are required.' ] );
+			wp_send_json_error( [ 'message' => __( 'Card ID and user_id integer are required.', 'zenboards' ) ] );
 		}
 
-		$assignees = new DB( Helper::CARD_ASSIGNEES_TABLE_NAME );
+		$assignee = Helper::get_user_assignee( $card_id, $user_id );
+		if ( ! $assignee ) {
+			wp_send_json_error( [
+				'message' => __( "User didn't assigned with selected card.", 'zenboards' ),
+			] );
+		}
 
 		try {
-			$assignees->where( 'card_id', $card_id )->where( 'user_id', $user_id )->delete();
-
-			do_action( 'zenboard/card/user_removed', $card_id, $user_id );
+			$assignee->delete();
+			do_action( 'zenboards/card/user_removed', $card_id, $user_id );
 			wp_send_json_success( [
-				'message' => 'Users removed successfully.',
+				'message' => __( 'Users removed successfully.', 'zenboards' ),
 				'user_id' => $user_id
 			] );
-		} catch ( \Exception $e ) {
-			wp_send_json_error( [ 'message' => 'Failed to assign users: ' . $e->getMessage() ] );
+		} catch ( ZenboardsException $e ) {
+			wp_send_json_error( [
+				'message' => __( 'Failed to delete card assignee!' )
+			] );
 		}
 	}
 
@@ -313,17 +339,18 @@ class Card extends AbstractAjaxHandler {
 		$card_id = $request['card_id'] ?? 0;
 
 		if ( empty( $card_id ) ) {
-			wp_send_json_error( [ 'message' => 'Card ID is required.' ] );
+			wp_send_json_error( [ 'message' => __( 'Card ID is required.', 'zenboards' ) ] );
 		}
 
-		$assignees = new DB( Helper::CARD_ASSIGNEES_TABLE_NAME );
-
-		try {
-			$users = $assignees->where( 'card_id', $card_id )->pluck( 'user_id' );
-			wp_send_json_success( [ 'user_ids' => $users ] );
-		} catch ( \Exception $e ) {
-			wp_send_json_error( [ 'message' => 'Failed to fetch assignees: ' . $e->getMessage() ] );
+		$card = Helper::get_card( $card_id );
+		if ( ! $card ) {
+			wp_send_json_error( [
+				'message' => __( 'Invalid Card ID', 'zenboards' ),
+			] );
 		}
+
+		$user_ids = array_map( fn( $assignee ) => $assignee->get_user_id(), $card->get_assignees() );
+		wp_send_json_success( [ 'user_ids' => $user_ids ] );
 	}
 
 	public function delete_card( $request ) {
@@ -335,20 +362,25 @@ class Card extends AbstractAjaxHandler {
 			] );
 		}
 
-		$card = new DB( Helper::BOARD_CARD_TABLE_NAME );
-
-		try {
-			$deleted = $card->where( 'id', $card_id )->delete();
-			if ( $deleted ) {
-				do_action( 'zenboard/card/deleted', $card_id );
-				wp_send_json_success( [ 'message' => 'Card deleted successfully.' ] );
-			} else {
-				wp_send_json_error( [ 'message' => 'Failed to delete card.' ] );
-			}
-		} catch ( \Exception $e ) {
+		$card = Helper::get_card( $card_id );
+		if ( ! $card ) {
 			wp_send_json_error( [
-				'message' => 'Failed to delete card: ' . $e->getMessage()
+				'message' => __( 'Invalid Card ID', 'zenboards' ),
 			] );
 		}
+
+		try {
+			$card->delete();
+			do_action( 'zenboards/card/deleted', $card_id );
+			wp_send_json_success( [ 'message' => __( 'Card deleted successfully.', 'zenboards' ) ] );
+		} catch ( ZenboardsException $e ) {
+			wp_send_json_error( [ 'message' => __( 'Failed to delete card.', 'zenboards' ) ] );
+		}
+	}
+
+	private function get_card_data( \ZenBoards\Entities\Card $card ): array {
+		return array_merge( $card->get_data(), [
+			'due_date' => $card->get_due_date() ? $card->get_due_date()->format( 'Y-m-d' ) : null
+		] );
 	}
 }

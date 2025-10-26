@@ -3,277 +3,251 @@
 namespace ZenBoards\Ajax;
 
 use ZenBoards\Classes\AbstractAjaxHandler;
+use ZenBoards\Classes\Exception\ZenboardsException;
+use ZenBoards\Classes\Exception\ZenboardsInvalidArgumentException;
+use ZenBoards\Collections\BoardCollection;
 use ZenBoards\WpOrm\DB;
 use ZenBoards\Schemas\BoardSchema;
 use ZenBoards\Utils\Helper;
 
-if (! defined("ABSPATH")) exit;
+if ( ! defined( "ABSPATH" ) ) {
+	exit;
+}
 
-class Board extends AbstractAjaxHandler
-{
-    public function __construct()
-    {
-        $this->actions = [
-            'create_board' => [
-                'callback' => [$this, 'create_board'],
-                'permission' => 'manage_boards',
-                'fields' => [
-                    'board_title' => 'string',
-                    'board_slug' => 'string',
-                    'board_type' => 'string',
-                    'owner_id' => 'integer',
-                    'project_id' => 'integer',
-                    'folder_id' => 'integer',
-                    'board_icon_color' => 'string',
-                    'is_private' => 'boolean',
-                ]
-            ],
-            'update_board' => [
-                'callback' => [$this, 'update_board'],
-                'permission' => 'manage_boards',
-                'fields' => [
-                    'id' => 'integer',
-                    'board_title' => 'string',
-                    'board_slug' => 'string',
-                    'board_type' => 'string',
-                    'owner_id' => 'integer',
-                    'project_id' => 'integer',
-                    'folder_id' => 'integer',
-                    'board_icon_color' => 'string',
-                    'is_private' => 'boolean',
-                ]
-            ],
-            'get_board' => [
-                'callback' => [$this, 'get_board'],
-                'permission' => 'manage_boards',
-                'fields' => [
-                    'id' => 'integer',
-                ]
-            ],
-            'get_boards' => [
-                'callback' => [$this, 'get_boards'],
-                'permission' => 'manage_boards',
-            ],
-            'close_board' => [
-                'callback' => [$this, 'close_board'],
-                'permission' => 'manage_boards',
-                'fields' => [
-                    'id' => 'integer',
-                ]
-            ],
-            'delete_board' => [
-                'callback' => [$this, 'delete_board'],
-                'permission' => 'manage_boards',
-                'fields' => [
-                    'id' => 'integer',
-                ]
-            ],
-        ];
-    }
+class Board extends AbstractAjaxHandler {
+	public function __construct() {
+		$this->actions = [
+			'create_board' => [
+				'callback'   => [ $this, 'create_board' ],
+				'permission' => 'manage_boards',
+				'fields'     => [
+					'board_title'      => 'string',
+					'board_slug'       => 'string',
+					'board_type'       => 'string',
+					'owner_id'         => 'integer',
+					'project_id'       => 'integer',
+					'folder_id'        => 'integer',
+					'board_icon_color' => 'string',
+					'is_private'       => 'boolean',
+				]
+			],
+			'update_board' => [
+				'callback'   => [ $this, 'update_board' ],
+				'permission' => 'manage_boards',
+				'fields'     => [
+					'id'               => 'integer',
+					'board_title'      => 'string',
+					'board_slug'       => 'string',
+					'board_type'       => 'string',
+					'owner_id'         => 'integer',
+					'project_id'       => 'integer',
+					'folder_id'        => 'integer',
+					'board_icon_color' => 'string',
+					'is_private'       => 'boolean',
+				]
+			],
+			'get_board'    => [
+				'callback'   => [ $this, 'get_board' ],
+				'permission' => 'manage_boards',
+				'fields'     => [
+					'id' => 'integer',
+				]
+			],
+			'get_boards'   => [
+				'callback'   => [ $this, 'get_boards' ],
+				'permission' => 'manage_boards',
+			],
+			'close_board'  => [
+				'callback'   => [ $this, 'close_board' ],
+				'permission' => 'manage_boards',
+				'fields'     => [
+					'id' => 'integer',
+				]
+			],
+			'delete_board' => [
+				'callback'   => [ $this, 'delete_board' ],
+				'permission' => 'manage_boards',
+				'fields'     => [
+					'id' => 'integer',
+				]
+			],
+		];
+	}
 
-    public function create_board($request)
-    {
-        $title = $request['board_title'];
-        $board_type = $request['board_type'] ?? '';
-        $slug = $request['board_slug'] ?? '';
-        $owner_id = $request['owner_id'] ?? get_current_user_id();
-        $project_id = $request['project_id'] ?? 0;
-        $folder_id  = $request['folder_id'] ?? null;
-        $icon_color = $request['board_icon_color'] ?? '';
-        $is_private = $request['is_private'] ?? false;
+	public function create_board( $request ) {
+		$title      = $request['board_title'];
+		$board_type = $request['board_type'] ?? '';
+		$slug       = $request['board_slug'] ?? '';
+		$owner_id   = $request['owner_id'] ?? get_current_user_id();
+		$project_id = $request['project_id'] ?? 0;
+		$folder_id  = $request['folder_id'] ?? null;
+		$icon_color = $request['board_icon_color'] ?? '';
+		$is_private = $request['is_private'] ?? false;
 
-        if (empty($title) || empty($board_type) || empty($slug) || empty($owner_id) || empty($project_id)) {
-            wp_send_json_error([
-                'message' => __( 'All fields are required.', 'zenboard' )
-            ]);
-        }
+		if ( empty( $title ) || empty( $board_type ) || empty( $slug ) || empty( $owner_id ) || empty( $project_id ) ) {
+			wp_send_json_error( [
+				'message' => __( 'All fields are required.', 'zenboards' )
+			] );
+		}
 
-        $board = new DB(Helper::BOARDS_TABLE_NAME);
+		$board = new \ZenBoards\Entities\Board();
+		$board->set_title( $title );
+		$board->set_board_type( $board_type );
+		$board->set_owner_id( $owner_id );
+		$board->set_project_id( $project_id );
+		$board->set_folder_id( $folder_id );
+		$board->set_icon_color( $icon_color );
+		$board->set_is_private( $is_private );
+		$result = $board->save();
+		if ( is_wp_error( $result ) ) {
+			wp_send_json_error( [
+				'message' => $result->get_error_message()
+			] );
+		}
 
-        try {
-            $id = $board->insert(
-                [
-                    'title'      => $title,
-                    'board_type' => $board_type,
-                    'owner_id'   => $owner_id,
-                    'project_id' => $project_id,
-                    'folder_id'  => $folder_id,
-                    'icon_color' => $icon_color,
-                    'is_private' => $is_private
-                ]
-            );
+		wp_send_json_success( $this->get_board_array( $board ) );
+	}
 
-            if (! $id) {
-                throw new Exceptions( esc_html__( 'Failed to create record.', 'zenboard' ) );
-            }
+	public function update_board( $request ) {
+		$id         = $request['id'] ?? 0;
+		$title      = $request['board_title'];
+		$board_type = $request['board_type'] ?? '';
+		$owner_id   = $request['owner_id'] ?? get_current_user_id();
+		$project_id = $request['project_id'] ?? 0;
+		$folder_id  = $request['folder_id'] ?? null;
+		$icon_color = $request['board_icon_color'] ?? '';
+		$is_private = $request['is_private'] ?? false;
 
-            wp_send_json_success(
-                $board->where('id', '=', $id)
-                ->first()
-                ->withSchema(BoardSchema::class)
-                ->toArray() ?? []
-            );
-        } catch (\Exception $e) {
-            wp_send_json_error([
-                'message' => $e->getMessage()
-            ]);
-        }
-    }
+		$board = Helper::get_board( $id );
+		if ( ! $board ) {
+			wp_send_json_error( [
+				'message' => __( 'Invalid board id', 'zenboards' )
+			] );
+		}
+		if ( isset( $title ) ) {
+			$board->set_title( $title );
+		}
 
-    public function update_board($request)
-    {
-        $id = $request['id'] ?? 0;
-        $title = $request['board_title'];
-        $board_type = $request['board_type'] ?? '';
-        $slug = $request['board_slug'] ?? '';
-        $owner_id = $request['owner_id'] ?? get_current_user_id();
-        $project_id = $request['project_id'] ?? 0;
-        $folder_id  = $request['folder_id'] ?? null;
-        $icon_color = $request['board_icon_color'] ?? '';
-        $is_private = $request['is_private'] ?? false;
+		if ( isset( $board_type ) ) {
+			$board->set_board_type( $board_type );
+		}
 
-        $data = [];
-        if ( isset( $title ) ) {
-            $data['title'] = $title;
-        }
+		if ( isset( $owner_id ) ) {
+			$board->set_owner_id( $owner_id );
+		}
 
-        if ( isset( $board_type ) ) {
-            $data['board_type'] = $board_type;
-        }
+		if ( isset( $project_id ) ) {
+			$board->set_project_id( $project_id );
+		}
 
-        if ( isset( $slug ) ) {
-            $data['slug'] = $slug;
-        }
+		if ( isset( $folder_id ) ) {
+			$board->set_folder_id( $folder_id );
+		}
 
-        if ( isset( $owner_id ) ) {
-            $data['owner_id'] = $owner_id;
-        }
+		if ( isset( $icon_color ) ) {
+			$board->set_icon_color( $icon_color );
+		}
 
-        if ( isset( $project_id ) ) {
-            $data['project_id'] = $project_id;
-        }
+		if ( isset( $is_private ) ) {
+			$board->set_is_private( $is_private );
+		}
 
-        if ( isset( $folder_id ) ) {
-            $data['folder_id'] = $folder_id;
-        }
+		$result = $board->save();
+		if ( is_wp_error( $result ) ) {
+			wp_send_json_error( [
+				'message' => $result->get_error_message()
+			] );
+		}
+	}
 
-        if ( isset( $icon_color ) ) {
-            $data['icon_color'] = $icon_color;
-        }
+	public function get_board( $request ) {
+		$id = $request['id'] ?? 0;
 
-        if ( isset( $is_private ) ) {
-            $data['is_private'] = $is_private;
-        }
+		if ( empty( $id ) ) {
+			wp_send_json_error( [
+				'message' => __( 'Board ID is required.', 'zenboards' )
+			] );
+		}
 
-        if ( empty( $data ) ) {
-            wp_send_json_error( [
-                'message' => __( 'All least one field is required.', 'zenboard' )
-            ] );
-        }
+		$board = Helper::get_board( $id );
+		if ( ! $board ) {
+			wp_send_json_error( [
+				'message' => __( 'Invalid board id', 'zenboards' )
+			] );
+		}
 
-        $board = new DB( Helper::BOARDS_TABLE_NAME );
+		wp_send_json_success( $this->get_board_array( $board ) );
+	}
 
-        try {
-            $board->where( 'id', '=', $id )->update( $data );
-            wp_send_json_success(
-                $board->where( 'id', '=', $id )
-                ->first()
-                ->withSchema( BoardSchema::class )
-                ->toArray() ?? []
-            );
+	public function get_boards() {
+		try {
+			$boards = new BoardCollection( [
+				'per_page' => - 1
+			] );
+			$boards = array_map( fn( $board ) => $this->get_board_array( $board ), $boards->get_results() );
+			wp_send_json_success( $boards );
+		} catch ( ZenboardsInvalidArgumentException $e ) {
+			wp_send_json_error( [
+				'message' => $e->get_wp_error()->get_error_message()
+			] );
+		}
 
-        } catch (\Exception $e) {
-            wp_send_json_error([
-                'message' => $e->getMessage()
-            ]);
-        }
-    }
+	}
 
-    public function get_board($request)
-    {
-        $id = $request['id'] ?? 0;
+	public function close_board( $request ) {
+		$id = $request['id'] ?? 0;
 
-        if (empty($id)) {
-            wp_send_json_error([
-                'message' => 'Board ID is required.'
-            ]);
-        }
+		if ( empty( $id ) ) {
+			wp_send_json_error( [
+				'message' => 'Board ID is required.'
+			] );
+		}
 
-        $board = new DB(Helper::BOARDS_TABLE_NAME);
+		$board = Helper::get_board( $id );
+		if ( ! $board ) {
+			wp_send_json_error( [
+				'message' => __( 'Invalid board id', 'zenboards' )
+			] );
+		}
 
-        try {
-            $board_data = $board->findOrFail($id);
-            wp_send_json_success($board_data->withSchema(BoardSchema::class)->toArray() ?? []);
-        } catch (\Exception $e) {
-            wp_send_json_error([
-                'message' => 'Board not found: ' . $e->getMessage()
-            ]);
-        }
-    }
+		$board->set_board_status( 'closed' );
+		$result = $board->save();
+		if ( is_wp_error( $result ) ) {
+			wp_send_json_error( [
+				'message' => $result->get_error_message()
+			] );
+		}
 
-    public function get_boards($request)
-    {
-        $board = new DB(Helper::BOARDS_TABLE_NAME);
+		wp_send_json_success( [ 'message' => __( 'Board closed successfully.', 'zenboards' ) ] );
+	}
 
-        try {
-            $boards = $board->get()->withSchema(BoardSchema::class)->toArray();
-            wp_send_json_success($boards ?? []);
-        } catch (\Exception $e) {
-            wp_send_json_error([
-                'message' => 'Error fetching boards: ' . $e->getMessage()
-            ]);
-        }
-    }
+	public function delete_board( $request ) {
+		$id = $request['id'] ?? 0;
 
-    public function close_board($request)
-    {
-        $id = $request['id'] ?? 0;
+		if ( empty( $id ) ) {
+			wp_send_json_error( [
+				'message' => 'Board ID is required.'
+			] );
+		}
 
-        if (empty($id)) {
-            wp_send_json_error([
-                'message' => 'Board ID is required.'
-            ]);
-        }
+		$board = Helper::get_board( $id );
+		if ( ! $board ) {
+			wp_send_json_error( [
+				'message' => __( 'Invalid board id', 'zenboards' )
+			] );
+		}
+		try {
+			$board->delete();
+			wp_send_json_success( [ 'message' => 'Board deleted successfully.' ] );
+		} catch ( ZenboardsException $e ) {
+			wp_send_json_error( [ 'message' => $e->get_wp_error()->get_error_message() ] );
+		}
+	}
 
-        $board = new DB(Helper::BOARDS_TABLE_NAME);
-
-        try {
-            $updated = $board->where('id', $id)->update(['board_status' => 'closed']);
-            if ($updated) {
-                wp_send_json_success(['message' => 'Board closed successfully.']);
-            } else {
-                wp_send_json_error(['message' => 'Failed to close board.']);
-            }
-        } catch (\Exception $e) {
-            wp_send_json_error([
-                'message' => 'Error closing board: ' . $e->getMessage()
-            ]);
-        }
-    }
-
-    public function delete_board($request)
-    {
-        $id = $request['id'] ?? 0;
-
-        if (empty($id)) {
-            wp_send_json_error([
-                'message' => 'Board ID is required.'
-            ]);
-        }
-
-        $board = new DB(Helper::BOARDS_TABLE_NAME);
-
-        try {
-            $deleted = $board->where('id', '=', $id)->delete();
-            if ($deleted) {
-                wp_send_json_success(['message' => 'Board deleted successfully.']);
-            } else {
-                wp_send_json_error(['message' => 'Failed to delete board.']);
-            }
-        } catch (\Exception $e) {
-            wp_send_json_error([
-                'message' => 'Error deleting board: ' . $e->getMessage()
-            ]);
-        }
-    }
+	private function get_board_array( \ZenBoards\Entities\Board $board ): array {
+		return array_merge( $board->get_data(), [
+			'created_at' => $board->get_date_created_at() ? $board->get_date_created_at()->format( 'Y-m-d H:i:s' ) : null,
+			'updated_at' => $board->get_date_updated_at() ? $board->get_date_updated_at()->format( 'Y-m-d H:i:s' ) : null,
+		] );
+	}
 }

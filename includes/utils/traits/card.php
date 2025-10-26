@@ -7,7 +7,37 @@ use WP_Error;
 use ZenBoards\Classes\Exception\ZenboardsException;
 use ZenBoards\entities\CardAssignee as AssigneeEntity;
 
-trait CardAssignee {
+trait Card {
+
+	public static function get_card_by_task_id( int $task_id ) {
+		$data = wp_cache_get( $task_id, 'zenboards_cards' );
+
+		if ( ! $data ) {
+			global $wpdb;
+			$data = $wpdb->get_row(
+				$wpdb->prepare(
+					"SELECT * FROM {$wpdb->prefix}zenboards_cards WHERE task_id = %d", $task_id
+				)
+			);
+		}
+
+		if ( ! $data ) {
+			return false;
+		}
+
+		$card = new \ZenBoards\Entities\Card();
+		$card->set_props( $data );
+
+		return $card;
+	}
+
+	public static function get_card( int $id ) {
+		try {
+			return ( new \ZenBoards\Entities\Card( $id ));
+		} catch ( ZenboardsException $e ) {
+			return false;
+		}
+	}
 
 	/**
 	 * @param int $id
@@ -48,7 +78,7 @@ trait CardAssignee {
 
 	public static function get_user_assignee( int $card_id, int $user_id = 0 ) {
 		if ( ! $card_id || ! $user_id ) {
-			return [];
+			return false;
 		}
 
 		global $wpdb;

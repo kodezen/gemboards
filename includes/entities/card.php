@@ -1,0 +1,224 @@
+<?php
+
+namespace ZenBoards\Entities;
+
+use ZenBoards\Classes\AbstractEntity;
+use ZenBoards\Classes\Datetime;
+use ZenBoards\Classes\Exception\ZenboardsInvalidArgumentException;
+use ZenBoards\Collections\CardAssigneeCollection;
+use ZenBoards\Collections\TaskAttachmentCollection;
+use ZenBoards\Collections\TaskChecklistCollection;
+
+
+class Card extends AbstractEntity {
+
+	protected string $table = 'zenboards_cards';
+	protected string $object_type = 'card';
+
+	protected array $data = [
+		'task_id'      => 0,
+		'board_id'     => 0,
+		'column_id'    => 0,
+		'sprint_id'    => 0,
+		'sort_order'   => 1,
+		'is_completed' => false,
+		'archived'     => false,
+		'due_date'     => '',
+		'updated_at'   => '',
+	];
+
+	protected array $assignees = [];
+	protected bool $read_assignees = false;
+
+	protected array $attachments = [];
+	protected bool $read_attachments = false;
+
+	protected array $checklists = [];
+	protected bool $read_checklists = false;
+
+	public function get_task_id( string $context = 'view' ): int {
+		return (int) $this->get_prop( 'task_id', $context );
+	}
+
+	public function get_board_id( string $context = 'view' ): int {
+		return (int) $this->get_prop( 'board_id', $context );
+	}
+
+	public function get_column_id( string $context = 'view' ): int {
+		return (int) $this->get_prop( 'column_id', $context );
+	}
+
+	public function get_sprint_id( string $context = 'view' ): int {
+		return (int) $this->get_prop( 'sprint_id', $context );
+	}
+
+	public function get_sort_order( string $context = 'view' ): int {
+		return (int) $this->get_prop( 'sort_order', $context );
+	}
+
+	public function get_date_updated( string $context = 'view' ) {
+		return $this->get_prop( 'updated_at', $context );
+	}
+
+	public function is_completed( string $context = 'view' ) {
+		return (bool) $this->get_prop( 'is_completed', $context );
+	}
+
+	protected function get_is_completed( string $context = 'view' ): bool {
+		return (bool) $this->get_prop( 'is_completed', $context );
+	}
+
+	public function is_archived( string $context = 'view' ) {
+		return (bool) $this->get_prop( 'archived', $context );
+	}
+
+	protected function get_archived( string $context = 'view' ): bool {
+		return (bool) $this->get_prop( 'archived', $context );
+	}
+
+	/**
+	 * @param string $context
+	 *
+	 * @return Datetime|null
+	 */
+	public function get_due_date( string $context = 'view' ): ?Datetime {
+		return $this->get_prop( 'due_date', $context );
+	}
+
+	public function get_task() {
+		return get_post( $this->get_task_id() );
+	}
+
+	/**
+	 * @param bool $force_read
+	 *
+	 * @return CardAssignee[]
+	 */
+	public function get_assignees( bool $force_read = false ): array {
+		if ( ! $this->read_assignees || $force_read ) {
+			$this->read_assignees();
+		}
+
+		return $this->assignees;
+	}
+
+	protected function read_assignees() {
+		$this->assignees = [];
+
+		try {
+			$assignees            = new CardAssigneeCollection( [
+				'per_page' => - 1,
+				'where'    => [
+					[
+						'key'   => 'card_id',
+						'value' => $this->get_id()
+					]
+				]
+			] );
+			$this->assignees      = $assignees->get_results();
+			$this->read_assignees = true;
+		} catch ( ZenboardsInvalidArgumentException $e ) {
+			error_log( $e->getMessage() );
+		}
+	}
+
+	/**
+	 * @param bool $force_read
+	 *
+	 * @return TaskAttachment[]
+	 */
+	public function get_attachments( bool $force_read = false ): array {
+		if ( ! $this->read_attachments || $force_read ) {
+			$this->read_attachments();
+		}
+
+		return $this->attachments;
+	}
+
+	protected function read_attachments() {
+		$this->attachments = [];
+
+		try {
+			$assignees              = new TaskAttachmentCollection( [
+				'per_page' => - 1,
+				'where'    => [
+					[
+						'key'   => 'task_id',
+						'value' => $this->get_task_id()
+					]
+				]
+			] );
+			$this->attachments      = $assignees->get_results();
+			$this->read_attachments = true;
+		} catch ( ZenboardsInvalidArgumentException $e ) {
+			error_log( $e->getMessage() );
+		}
+	}
+
+	/**
+	 * @param bool $force_read
+	 *
+	 * @return TaskChecklist[]
+	 */
+	public function get_checklists( bool $force_read = false ): array {
+		if ( ! $this->read_checklists || $force_read ) {
+			$this->read_checklists();
+		}
+
+		return $this->checklists;
+	}
+
+	protected function read_checklists() {
+		$this->checklists = [];
+
+		try {
+			$assignees             = new TaskChecklistCollection( [
+				'per_page' => - 1,
+				'where'    => [
+					[
+						'key'   => 'task_id',
+						'value' => $this->get_task_id()
+					]
+				]
+			] );
+			$this->checklists      = $assignees->get_results();
+			$this->read_checklists = true;
+		} catch ( ZenboardsInvalidArgumentException $e ) {
+			error_log( $e->getMessage() );
+		}
+	}
+
+
+	public function set_task_id( int $value ) {
+		$this->set_prop( 'task_id', $value );
+	}
+
+	public function set_board_id( int $value ) {
+		$this->set_prop( 'board_id', $value );
+	}
+
+	public function set_column_id( int $value ) {
+		$this->set_prop( 'column_id', $value );
+	}
+
+	public function set_sprint_id( int $value ) {
+		$this->set_prop( 'sprint_id', $value );
+	}
+
+	public function set_sort_order( int $value ) {
+		$this->set_prop( 'sort_order', $value );
+	}
+
+	public function set_is_completed( bool $value ) {
+		$this->set_prop( 'is_completed', $value );
+	}
+
+	public function set_archived( bool $value ) {
+		$this->set_prop( 'archived', $value );
+	}
+
+	public function set_due_date( ?string $value ) {
+		$this->set_date_prop( 'due_date', $value );
+	}
+
+}
