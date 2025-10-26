@@ -212,6 +212,7 @@ class Card extends AbstractAjaxHandler {
 			)
 		);
 
+		( new \ZenBoards\Entities\Card() )->clear_cache();
 		do_action( 'zenboards/card/sorted', $cards );
 		wp_send_json_success( [ 'message' => 'Cards sorted successfully.' ] );
 	}

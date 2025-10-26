@@ -6,6 +6,7 @@ use ZenBoards\Classes\Config;
 use ZenBoards\utils\traits\Board;
 use ZenBoards\utils\traits\Card;
 use ZenBoards\Utils\Traits\DatetimeHelper;
+use ZenBoards\utils\traits\Project;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -13,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class Helper {
 
-	use DatetimeHelper, Card, Board;
+	use DatetimeHelper, Card, Board, Project;
 
 	const BOARDS_TABLE_NAME = ZENBOARDS_PLUGIN_SLUG . '_boards';
 	const BOARD_MEMBERS_TABLE = ZENBOARDS_PLUGIN_SLUG . '_board_members';
@@ -109,7 +110,7 @@ class Helper {
 			$user_id
 		) );
 
-		return array_map( 'intval', array_unique( (array) $ids ) );
+		return array_map( 'intval', array_unique( $ids ) );
 	}
 
 	/**

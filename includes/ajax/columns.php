@@ -3,192 +3,202 @@
 namespace ZenBoards\Ajax;
 
 use ZenBoards\Classes\AbstractAjaxHandler;
+use ZenBoards\Classes\Exception\ZenboardsException;
+use ZenBoards\Classes\Exception\ZenboardsInvalidArgumentException;
+use ZenBoards\Collections\ColumnCollection;
+use ZenBoards\Entities\Column;
 use ZenBoards\WpOrm\DB;
 use ZenBoards\Schemas\ColumnSchema;
 use ZenBoards\Utils\Helper;
 
-if (! defined("ABSPATH")) exit;
+if ( ! defined( "ABSPATH" ) ) {
+	exit;
+}
 
-class Columns extends AbstractAjaxHandler
-{
-    public function __construct()
-    {
-        $this->actions = [
-            'create_column' => [
-                'callback' => [$this, 'create_column'],
-                'permission' => 'manage_boards',
-                'fields' => [
-                    'id' => 'integer',
-                    'column_title' => 'string',
-                    'board_id' => 'integer',
-                    'column_slug' => 'string',
-                    'sort_order' => 'integer',
-                ]
-            ],
-            'sort_column_order' => [
-                'callback' => [$this, 'sort_column_order'],
-                'permission' => 'manage_boards',
-                'fields' => [
-                    'column_id' => 'integer',
-                    'sort_order' => 'integer',
-                ]
-            ],
-            'get_column' => [
-                'callback' => [$this, 'get_column'],
-                'permission' => 'manage_boards',
-                'fields' => [
-                    'column_id' => 'integer',
-                ]
-            ],
-            'get_columns' => [
-                'callback' => [$this, 'get_columns'],
-                'permission' => 'manage_boards',
-                'fields' => [
-                    'board_id' => 'integer', // Optional, can be used to filter columns by board
-                ]
-            ],
-            'delete_column' => [
-                'callback' => [$this, 'delete_column'],
-                'permission' => 'manage_boards',
-                'fields' => [
-                    'column_id' => 'integer',
-                ]
-            ],
-        ];
-    }
+class Columns extends AbstractAjaxHandler {
+	public function __construct() {
+		$this->actions = [
+			'create_column'     => [
+				'callback'   => [ $this, 'create_column' ],
+				'permission' => 'manage_boards',
+				'fields'     => [
+					'id'           => 'integer',
+					'column_title' => 'string',
+					'board_id'     => 'integer',
+					'column_slug'  => 'string',
+					'sort_order'   => 'integer',
+				]
+			],
+			'sort_column_order' => [
+				'callback'   => [ $this, 'sort_column_order' ],
+				'permission' => 'manage_boards',
+				'fields'     => [
+					'column_id'  => 'integer',
+					'sort_order' => 'integer',
+				]
+			],
+			'get_column'        => [
+				'callback'   => [ $this, 'get_column' ],
+				'permission' => 'manage_boards',
+				'fields'     => [
+					'column_id' => 'integer',
+				]
+			],
+			'get_columns'       => [
+				'callback'   => [ $this, 'get_columns' ],
+				'permission' => 'manage_boards',
+				'fields'     => [
+					'board_id' => 'integer', // Optional, can be used to filter columns by board
+				]
+			],
+			'delete_column'     => [
+				'callback'   => [ $this, 'delete_column' ],
+				'permission' => 'manage_boards',
+				'fields'     => [
+					'column_id' => 'integer',
+				]
+			],
+		];
+	}
 
-    public function create_column($request)
-    {
-        $id = $request['id'] ?? 0;
-        $title = $request['column_title'];
-        $board_id = $request['board_id'] ?? 0;
-        $slug = $request['column_slug'] ?? '';
-        $sort_order = $request['sort_order'] ?? 0;
+	public function create_column( $request ) {
+		if ( ! isset( $request['column_title'], $request['board_id'] ) ) {
+			wp_send_json_error( [
+				'message' => __( 'Column title and board ID are required.', 'zenboards' ),
+			] );
+		}
 
-        if (empty($title) || empty($board_id) || empty($slug)) {
-            wp_send_json_error([
-                'message' => 'All fields are required.'
-            ]);
-        }
+		$id          = $request['id'] ?? 0;
+		$title       = $request['column_title'];
+		$board_id    = $request['board_id'];
+		$column_slug = $request['column_slug'] ?? sanitize_title( $title );
+		$sort_order  = $request['sort_order'] ?? 0;
 
-        $column = new DB(Helper::BOARD_COLUMN_TABLE_NAME);
+		if ( $id ) {
+			$column = Helper::get_column( $id );
+			if ( ! $column ) {
+				wp_send_json_error( [
+					'message' => __( 'Invalid column id.', 'zenboards' ),
+				] );
+			}
+		} else {
+			$column = new Column();
+		}
 
-        try {
-            $data = $column->updateOrCreate(
-                ['id' => $id],
-                [
-                    'title' => $title,
-                    'board_id' => $board_id,
-                    'slug' => $slug,
-                    'sort_order' => $sort_order,
-                ]
-            );
-            wp_send_json_success($data->withSchema(ColumnSchema::class)->toArray());
-        } catch (\Exception $e) {
-            wp_send_json_error([
-                'message' => 'Failed to create column: ' . $e->getMessage()
-            ]);
-            return;
-        }
-    }
+		$column->set_board_id( $board_id );
+		$column->set_title( $title );
+		$column->set_slug( $column_slug );
+		$column->set_sort_order( $sort_order );
+		$result = $column->save();
+		if ( is_wp_error( $result ) ) {
+			wp_send_json_error( [
+				'message' => $result->get_error_message()
+			] );
+		}
 
-    public function sort_column_order($request)
-    {
-        $column_id = $request['column_id'] ?? 0;
-        $sort_order = $request['sort_order'] ?? 0;
+		wp_send_json_success( $this->get_column_data( $column ) );
+	}
 
-        if (empty($column_id) || empty($sort_order)) {
-            wp_send_json_error([
-                'message' => 'column ID and sort order are required.'
-            ]);
-        }
+	public function sort_column_order( $request ) {
+		if ( ! isset( $request['column_id'] ) ) {
+			wp_send_json_error( [
+				'message' => 'Column ID is required.'
+			] );
+		}
 
-        $column = new DB(Helper::BOARD_COLUMN_TABLE_NAME);
+		$column_id  = $request['column_id'];
+		$sort_order = $request['sort_order'] ?? 1;
 
-        try {
-            $column->where('id', $column_id)
-                ->update(['sort_order' => $sort_order]);
+		$column = Helper::get_column( $column_id );
+		if ( ! $column ) {
+			wp_send_json_error( [
+				'message' => __( 'Invalid column id.', 'zenboards' ),
+			] );
+		}
+		$column->set_sort_order( $sort_order );
+		$result = $column->save();
+		if ( is_wp_error( $result ) ) {
+			wp_send_json_error( [
+				'message' => $result->get_error_message(),
+			] );
+		}
 
-            wp_send_json_success($column->findOrFail($column_id)->withSchema(ColumnSchema::class)->toArray());
-        } catch (\Exception $e) {
-            wp_send_json_error([
-                'message' => 'Failed to sort columns: ' . $e->getMessage()
-            ]);
-            return;
-        }
+		wp_send_json_success(
+			$this->get_column_data( $column )
+		);
+	}
 
-        wp_send_json_success(['message' => 'Columns sorted successfully.']);
-    }
+	public function get_column( $request ) {
+		if ( ! isset( $request['column_id'] ) ) {
+			wp_send_json_error( [
+				'message' => 'Column ID is required.'
+			] );
+		}
 
-    public function get_column($request)
-    {
-        $column_id = $request['column_id'] ?? 0;
+		$column_id = $request['column_id'];
+		$column    = Helper::get_column( $column_id );
+		if ( ! $column ) {
+			wp_send_json_error( [
+				'message' => __( 'Invalid column id.', 'zenboards' ),
+			] );
+		}
 
-        if (empty($column_id)) {
-            wp_send_json_error([
-                'message' => 'Board ID is required.'
-            ]);
-        }
+		wp_send_json_success( $this->get_column_data( $column ) );
+	}
 
-        $column = new DB(Helper::BOARD_COLUMN_TABLE_NAME);
+	public function get_columns( $request ) {
+		$board_id = $request['board_id'] ?? 0;
 
-        try {
-            $columns = $column->findOrFail($column_id)
-                ->withSchema(ColumnSchema::class)
-                ->toArray();
-            wp_send_json_success($columns);
-        } catch (\Exception $e) {
-            wp_send_json_error([
-                'message' => 'Failed to retrieve columns: ' . $e->getMessage()
-            ]);
-            return;
-        }
-    }
+		$args = [
+			'per_page' => - 1
+		];
 
-    public function get_columns($request)
-    {
-        $board_id = $request['board_id'] ?? 0;
+		if ( $board_id ) {
+			$args['where'] = [
+				[
+					'key'   => 'board_id',
+					'value' => $board_id,
+				]
+			];
+		}
 
-        $column = new DB(Helper::BOARD_COLUMN_TABLE_NAME);
 
-        if($board_id) {
-            $column->where('board_id', $board_id);
-        }
+		try {
+			$columns = new ColumnCollection( $args );
+			$columns = array_map( fn( $column ) => $this->get_column_data( $column ), $columns->get_results() );
+			wp_send_json_success( $columns );
+		} catch ( ZenboardsInvalidArgumentException $e ) {
+			wp_send_json_error( [
+				'message' => $e->getMessage()
+			] );
+		}
+	}
 
-        try {
-            $columns = $column->get()
-                ->withSchema(ColumnSchema::class)
-                ->toArray();
-            wp_send_json_success($columns);
-        } catch (\Exception $e) {
-            wp_send_json_error([
-                'message' => 'Failed to retrieve columns: ' . $e->getMessage()
-            ]);
-            return;
-        }
-    }
+	public function delete_column( $request ) {
+		if ( ! isset( $request['column_id'] ) ) {
+			wp_send_json_error( [
+				'message' => __( 'Column ID is required.', 'zenboards' )
+			] );
+		}
 
-    public function delete_column($request)
-    {
-        $id = $request['column_id'] ?? 0;
+		$id     = $request['column_id'];
+		$column = Helper::get_column( $id );
+		if ( ! $column ) {
+			wp_send_json_error( [
+				'message' => __( 'Invalid column id.', 'zenboards' )
+			] );
+		}
+		try {
+			$column->delete();
+			wp_send_json_success( [ 'message' => __( 'Column deleted successfully.', 'zenboards' ) ] );
+		} catch ( ZenboardsException $e ) {
+			wp_send_json_error( [ 'message' => $e->get_wp_error()->get_error_message() ] );
+		}
+	}
 
-        if (empty($id)) {
-            wp_send_json_error([
-                'message' => 'Column ID is required.'
-            ]);
-        }
-
-        $column = new DB(Helper::BOARD_COLUMN_TABLE_NAME);
-
-        try {
-            $column->where('id', $id)->delete();
-        } catch (\Exception $e) {
-            wp_send_json_error([
-                'message' => 'Failed to delete column: ' . $e->getMessage()
-            ]);
-            return;
-        }
-
-        wp_send_json_success(['message' => 'Column deleted successfully.']);
-    }
+	private function get_column_data( Column $column ): array {
+		return array_merge( $column->get_data(), [
+			'updated_at' => $column->get_date_updated() ? $column->get_date_updated()->format( 'Y-m-d' ) : null
+		] );
+	}
 }

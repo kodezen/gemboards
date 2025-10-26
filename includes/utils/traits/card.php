@@ -6,6 +6,7 @@ use Exception;
 use WP_Error;
 use ZenBoards\Classes\Exception\ZenboardsException;
 use ZenBoards\entities\CardAssignee as AssigneeEntity;
+use ZenBoards\Entities\TaskChecklist;
 
 trait Card {
 
@@ -33,7 +34,7 @@ trait Card {
 
 	public static function get_card( int $id ) {
 		try {
-			return ( new \ZenBoards\Entities\Card( $id ));
+			return ( new \ZenBoards\Entities\Card( $id ) );
 		} catch ( ZenboardsException $e ) {
 			return false;
 		}
@@ -97,4 +98,11 @@ trait Card {
 		return self::get_assignee( $id );
 	}
 
+	public static function get_checklist( int $id ) {
+		try {
+			return ( new TaskChecklist( $id ) );
+		} catch ( ZenboardsException $e ) {
+			return false;
+		}
+	}
 }
