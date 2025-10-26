@@ -9,7 +9,7 @@ class BoardCollection extends AbstractCollection {
 
 	protected string $table = 'zenboards_boards';
 
-	protected string $object_type = 'price';
+	protected string $object_type = 'board';
 
 	protected string $primary_key = 'id';
 

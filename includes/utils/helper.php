@@ -3,6 +3,8 @@
 namespace ZenBoards\Utils;
 
 use ZenBoards\Classes\Config;
+use ZenBoards\utils\traits\Board;
+use ZenBoards\utils\traits\CardAssignee;
 use ZenBoards\Utils\Traits\DatetimeHelper;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -11,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class Helper {
 
-	use DatetimeHelper;
+	use DatetimeHelper, CardAssignee, Board;
 
 	const BOARDS_TABLE_NAME = ZENBOARDS_PLUGIN_SLUG . '_boards';
 	const BOARD_MEMBERS_TABLE = ZENBOARDS_PLUGIN_SLUG . '_board_members';

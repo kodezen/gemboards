@@ -4,6 +4,8 @@ namespace ZenBoards\Entities;
 
 use ZenBoards\Classes\AbstractEntity;
 use ZenBoards\Classes\Datetime;
+use ZenBoards\Classes\Exception\ZenboardsInvalidArgumentException;
+use ZenBoards\Collections\ColumnCollection;
 use ZenBoards\Utils\Helper;
 
 class Board extends AbstractEntity {
@@ -23,6 +25,9 @@ class Board extends AbstractEntity {
 		'created_at'   => '',
 		'updated_at'   => '',
 	];
+
+	protected array $columns = [];
+	protected bool $read_columns = false;
 
 	public function get_project_id( string $context = 'view' ): int {
 		return (int) $this->get_prop( 'project_id', $context );
@@ -59,6 +64,35 @@ class Board extends AbstractEntity {
 	public function get_owner_id( string $context = 'view' ): int {
 		return (int) $this->get_prop( 'owner_id', $context );
 	}
+
+	public function get_columns(bool $force_read = false): array {
+		if ( ! $this->read_columns || $force_read ) {
+			$this->read_columns();
+		}
+
+		return $this->columns;
+	}
+
+	protected function read_columns() {
+		$this->columns = [];
+
+		try {
+			$columns = new ColumnCollection( [
+				'page'  => - 1,
+				'where' => [
+					[
+						'key'   => 'board_id',
+						'value' => 7
+					]
+				]
+			] );
+			$this->columns = $columns->get_results();
+			$this->read_columns = true;
+		} catch ( ZenboardsInvalidArgumentException $e ) {
+			error_log( $e->getMessage() );
+		}
+	}
+
 
 	/**
 	 * @param string $context

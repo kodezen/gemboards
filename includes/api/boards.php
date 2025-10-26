@@ -3,6 +3,8 @@
 namespace ZenBoards\API;
 
 use PHPUnit\TextUI\Help;
+use ZenBoards\Classes\Exception\ZenboardsInvalidArgumentException;
+use ZenBoards\Collections\BoardCollection;
 use ZenBoards\Entities\Board;
 use ZenBoards\WpOrm\DB;
 use ZenBoards\Classes\Mention\Task;
@@ -67,58 +69,35 @@ class Boards extends WP_REST_Controller {
 	}
 
 	public function get_items( $request ) {
-
-		$query = new \ZenBoards\Collections\BoardCollection( [
-			'per_page' => - 1,
-		] );
-
-		$items = [];
-
-		/** @var Board $board */
-		foreach ( $query->get_results() as $board ) {
-			$board_id = $board->get_id();
-			$owner_id = $board->get_owner_id();
-
-			// Get users who have this board in their meta
-			$user_ids = get_users( [
-				'fields'   => 'ID',
-				'meta_key' => Helper::USER_BOARD_IDS_META_KEY,
+		try {
+			$query = new BoardCollection( [
+				'per_page' => - 1,
 			] );
 
-			$assignees = [];
-			foreach ( $user_ids as $user_id ) {
-				$meta = maybe_unserialize( get_user_meta( $user_id, Helper::USER_BOARD_IDS_META_KEY, true ) );
-				if ( is_array( $meta ) && in_array( $board_id, $meta ) ) {
-					$assignees[] = [
-						'id'         => $user_id,
-						'name'       => get_the_author_meta( 'display_name', $user_id ),
-						'avatar_url' => get_avatar_url( $user_id, [ 'size' => 96 ] ),
-					];
-				}
+			$items = [];
+			/** @var Board $board */
+			foreach ( ( $query->get_results() ?? [] ) as $board ) {
+				$items[] = [
+					'board_id'    => $board->get_id(),
+					'project_id'  => $board->get_project_id(),
+					'folder_id'   => $board->get_project_id(),
+					'board_title' => $board->get_title(),
+					'board_type'  => $board->get_board_type(),
+					'created_at'  => [
+						'date'          => $board->get_date_created_at() ? $board->get_date_created_at()->format( 'Y-m-d H:i:s.u' ) : null,
+						'timezone_type' => 3,
+						'timezone'      => 'UTC',
+					],
+					'owner_id'    => $board->get_owner_id(),
+				];
 			}
+			$schema = $this->get_collection_schema();
+			$items  = array_map( fn( $item ) => $this->cast_with_schema( $item, $schema['items'] ), $items );
 
-			$items[] = [
-				'board_id'       => $board_id,
-				'project_id'     => $board->project_id,
-				'folder_id'      => $board->folder_id,
-				'board_title'    => (string) $board->title,
-				'board_slug'     => (string) ( $board->slug ?? '' ),
-				'board_type'     => (string) ( $board->board_type ?? 'default' ),
-				'created_at'     => [
-					'date'          => $board->get_date_created_at() ? $board->get_date_created_at()->format( 'Y-m-d H:i:s.u' ) : null,
-					'timezone_type' => 3,
-					'timezone'      => 'UTC',
-				],
-				'owner_id'       => $owner_id,
-				'member_count'   => count( $assignees ),
-				'board_assignee' => $assignees,
-			];
+			return rest_ensure_response( $items );
+		} catch ( ZenboardsInvalidArgumentException $e ) {
+			return new WP_Error( $e->getCode(), $e->getMessage() );
 		}
-
-		$schema = $this->get_collection_schema();
-		$items  = array_map( fn( $item ) => $this->cast_with_schema( $item, $schema['items'] ), $items );
-
-		return rest_ensure_response( $items );
 	}
 
 	public function get_item( $request ) {
@@ -165,7 +144,7 @@ class Boards extends WP_REST_Controller {
 			//     ->orderBy('sort_order', 'ASC')
 			//     ->get();
 			$table          = $wpdb->prefix . Helper::BOARD_CARD_TABLE_NAME;
-			$assignee_table = $wpdb->prefix . Helper::BOARD_ASSIGNEES_TABLE_NAME;
+			$assignee_table = $wpdb->prefix . Helper::CARD_ASSIGNEES_TABLE_NAME;
 			$assignee_ids   = explode( ',', (string) $request->get_param( 'assignee_ids' ) );
 			$where          = '';
 			// var_dump($assignee_ids[0]);
@@ -387,8 +366,60 @@ class Boards extends WP_REST_Controller {
 		return Helper::config( 'api_schemas.board' );
 	}
 
-	public function get_collection_schema() {
-		return Helper::config( 'api_schemas.boards' );
+	public function get_collection_schema(): array {
+		return [
+			'$schema' => 'http://json-schema.org/draft-04/schema#',
+			'type'    => 'array',
+			'items'   => [
+				'type'       => 'object',
+				'properties' => [
+					'board_id'    => [
+						'type'        => 'integer',
+						'description' => __( 'Board ID', 'zenboards' ),
+					],
+					'project_id'  => [
+						'description' => __( 'Unique identifier for the project.', 'zenboards' ),
+						'type'        => 'integer',
+						'context'     => [ 'view', 'edit' ],
+					],
+					'folder_id'   => [
+						'description' => __( 'Unique identifier for the folder.', 'zenboards' ),
+						'type'        => 'integer',
+						'context'     => [ 'view', 'edit' ],
+					],
+					'board_title' => [
+						'type'        => 'string',
+						'description' => __( 'Board title', 'zenboards' ),
+					],
+					'board_type'  => [
+						'type'        => 'string',
+						'description' => __( 'Board type', 'zenboards' ),
+					],
+					'created_at'  => [
+						'type'       => 'object',
+						'properties' => [
+							'date'          => [
+								'type'        => 'string',
+								'format'      => 'date-time',
+								'description' => __( 'Creation datetime', 'zenboards' ),
+							],
+							'timezone_type' => [
+								'type'        => 'integer',
+								'description' => __( 'Timezone type', 'zenboards' ),
+							],
+							'timezone'      => [
+								'type'        => 'string',
+								'description' => __( 'Timezone name', 'zenboards' ),
+							],
+						],
+					],
+					'owner_id'    => [
+						'type'        => 'integer',
+						'description' => __( 'Owner user ID', 'zenboards' ),
+					],
+				],
+			],
+		];
 	}
 
 	public function can_view_boards( $request ): bool {

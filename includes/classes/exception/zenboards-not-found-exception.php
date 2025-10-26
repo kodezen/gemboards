@@ -1,6 +1,6 @@
 <?php
 
-namespace ZenBoards\classes\exception;
+namespace ZenBoards\Classes\Exception;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	die();
@@ -8,7 +8,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 use Throwable;
 
-class ZenboardsNotFoundException extends ZenBoardsException {
+class ZenboardsNotFoundException extends ZenboardsException {
 	public function __construct( string $message, $data = null, ?Throwable $previous = null ) {
 		parent::__construct( $message, 'error-no-record', $data, 404, $previous );
 	}

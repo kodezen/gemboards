@@ -1,0 +1,70 @@
+<?php
+
+namespace ZenBoards\utils\traits;
+
+use Exception;
+use WP_Error;
+use ZenBoards\Classes\Exception\ZenboardsException;
+use ZenBoards\entities\CardAssignee as AssigneeEntity;
+
+trait CardAssignee {
+
+	/**
+	 * @param int $id
+	 *
+	 * @return AssigneeEntity|WP_Error
+	 */
+	public static function get_assignee( int $id ) {
+		if ( ! $id ) {
+			return new WP_Error( 'assignee-not-found', __( 'Assignee not found.', 'zenboards' ), [ 'status' => 404 ] );
+		}
+
+		$assignee = wp_cache_get( 'card_assignees_' . $id, 'zenboards_card_assignees' );
+
+		if ( $assignee ) {
+			if ( 0 === $assignee->get_id() ) {
+				wp_cache_delete( 'card_assignees_' . $id, 'zenboards_card_assignees' );
+
+				return new WP_Error( 'assignee-not-found', __( 'Assignee not found.', 'zenboards' ), [ 'status' => 404 ] );
+			}
+
+			return $assignee;
+		}
+
+
+		try {
+			$assignee = new AssigneeEntity( $id );
+			if ( $assignee instanceof AssigneeEntity ) {
+				wp_cache_set( 'card_assignees_' . $id, $assignee, 'zenboards_card_assignees', HOUR_IN_SECONDS );
+			}
+
+			return $assignee;
+		} catch ( ZenboardsException $e ) {
+			return $e->toWpError();
+		} catch ( Exception $e ) {
+			return new WP_Error( 'unknown-error', $e->getMessage(), [ 'status' => 500 ] );
+		}
+	}
+
+	public static function get_user_assignee( int $card_id, int $user_id = 0 ) {
+		if ( ! $card_id || ! $user_id ) {
+			return [];
+		}
+
+		global $wpdb;
+
+		$cache_key = "card_assignee:$card_id:$user_id";
+		$id        = wp_cache_get( $cache_key, 'zenboards_card_assignees' );
+
+		if ( false !== $id ) {
+			return self::get_assignee( $id );
+		}
+
+		$id = (int) $wpdb->get_var( $wpdb->prepare( "SELECT id FROM {$wpdb->prefix}zenboards_card_assignees WHERE card_id = %d AND user_id = %d LIMIT 1;", $card_id, $user_id ) );
+
+		wp_cache_set( $cache_key, $id, 'zenboards_card_assignees', DAY_IN_SECONDS );
+
+		return self::get_assignee( $id );
+	}
+
+}
