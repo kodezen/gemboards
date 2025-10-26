@@ -134,7 +134,10 @@ const TaskFilter = ({
                     </CheckboxLabel>
                 </CheckboxRoot>
             ))} */}
-            <CheckboxRoot onClick={toggleNotAssigned}>
+            <CheckboxRoot 
+            isChecked={notAssigned}
+            onChange={toggleNotAssigned}
+            >
               <CheckboxHiddenInput />
               <CheckboxControl />
               <CheckboxLabel display="flex" gap="8px" alignItems="center" fontSize="16px" fontWeight="500">
@@ -145,7 +148,10 @@ const TaskFilter = ({
               </CheckboxLabel>
             </CheckboxRoot>
 
-            <CheckboxRoot onClick={toggleAssignedToMe}>
+            <CheckboxRoot 
+            isChecked={assignedToMe}
+            onChange={toggleAssignedToMe}
+            >
               <CheckboxHiddenInput />
               <CheckboxControl />
               <CheckboxLabel display="flex" gap="8px" alignItems="center" fontSize="16px" fontWeight="500">
