@@ -87,6 +87,8 @@ const MySettings = () => {
 								name="avatar_attachment_id"
 								value={values?.avatar_attachment_id}
 								saveValueHandler={(img) => setFieldValue('avatar_attachment_id', img)}
+								title={__("Profile image", "zenboards")}
+								subtitle={__("Upload logo with recommended 180x180px size", "zenboards")} 
 							/>
 
 							{/* Example for future topbar logo */}

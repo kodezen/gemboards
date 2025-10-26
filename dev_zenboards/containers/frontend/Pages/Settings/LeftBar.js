@@ -19,6 +19,7 @@ const LeftBar = () => {
 
    const mainMenu = isUserManageEverything
   ? [
+     { label: __("Zenboard Settings", "zenboards"), icon: <LuSettings2 />, key: "zenboards" },
       { label: __("My settings", "zenboards"), icon: <LuSettings2 />, key: "my-settings" },
       { label: __("Users role", "zenboards"), icon: <FiUsers />, key: "users-role" },
       { label: __("Permission", "zenboards"), icon: <RiUserSettingsLine />, key: "permission" },

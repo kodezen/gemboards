@@ -9,7 +9,7 @@ import TaskView from '@ZBContainers/Frontend/Pages/TaskView';
 import Profile from '@ZBContainers/Frontend/Pages/Profile';
 import Dashboard from '@ZBContainers/Frontend/Pages/Dashboard';
 import Settings from '@ZBContainers/Frontend/Pages/Settings';
-import { PrivateRoutes } from '@ZBUtils/helper';
+import { path, PrivateRoutes } from '@ZBUtils/helper';
 import { AuthProvider } from './Context/AuthContext';
 import Login from '@ZBContainers/Frontend/Pages/Auth/Login';
 import ResetPassword from '@ZBContainers/Frontend/Pages/Auth/ResetPassword';
@@ -26,6 +26,17 @@ const basePathName = () => {
     ? '/' + pathSegments.slice(1, workspaceIndex + 1).join('/')
     : '';
 }
+
+// const basePathName = () => {
+//     const pathSegments = window.location.pathname.split('/');
+//     const cleanPath = path.startsWith("/") ? path.slice(1) : path;
+//     const workspaceIndex = pathSegments.findIndex(segment => segment === cleanPath);
+
+//     return workspaceIndex !== -1
+//         ? '/' + pathSegments.slice(1, workspaceIndex + 1).join('/')
+//         : '';
+// }
+
 
 const routes = createBrowserRouter(
   [

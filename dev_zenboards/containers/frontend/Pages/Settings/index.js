@@ -4,7 +4,7 @@ import ZenTopBar from '@ZBComponents/ZenTopBar';
 import { Formik } from 'formik';
 // import useLocationQuery from '@Hooks/useLocationQuery';
 import LeftBar from './LeftBar';
-import Notifications from './Tabs/Notifications';
+import Notifications from './Tabs/Notifications.js';
 import MySettings from './Tabs/MySettings';
 import Permission from './Tabs/Permission';
 import UsersRole from './Tabs/UsersRole';
@@ -12,9 +12,10 @@ import Trash from './Tabs/Trash';
 import { useLocation } from 'react-router-dom';
 import Addons from './Tabs/Addons';
 import { useEffect } from 'react';
-import { getSettings, updateSettings } from '@ZBRedux/slices/settingSlice/settingSlice';
+import { getSettings, updateSettings, updateZenboardSettings } from '@ZBRedux/slices/settingSlice/settingSlice';
 import { useDispatch, useSelector } from 'react-redux';
 import { current_user_can } from '@ZBUtils/helper';
+import ZenboardSettings from './Tabs/ZenboardSettings';
 
 const Settings = () => {
   const settings = useSelector((state) => state?.settings.data);
@@ -35,8 +36,6 @@ const Settings = () => {
   const onSubmit = async (values, action) => {
     action.setSubmitting(true);
     await dispatch(updateSettings(values));
-    action.setSubmitting(false);
-    
   };
 
   return (
@@ -55,11 +54,12 @@ const Settings = () => {
           enableReinitialize 
           initialValues={settings} 
           onSubmit={onSubmit}
-        >
+          >
           {() => (
             <>
               {tab === 'permission' && <Permission />}
               {tab === 'notification' && <Notifications />}
+              {tab === 'zenboards' && <ZenboardSettings />}
             </>
           )}
         </Formik>

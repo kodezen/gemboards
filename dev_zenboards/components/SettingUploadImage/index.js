@@ -69,8 +69,13 @@ export default function SettingsUploadImage(props) {
 		<React.Fragment>
 			<Flex width={"100%"} justifyContent={"flex-end"} direction={'row-reverse'} gap={'16px'}>
 				<Flex flexDirection="column" gap="4px" alignItems="flex-start">
-					<ZBLabel type='basic' label={__("Profile image", "zenboards")} />
-					<ZBLabel type='simple' label={__("Upload logo with recommended 180x180px size", "zenboards")} />
+					{/* <ZBLabel type='basic' 
+					label={__("Profile image", "zenboards")} />
+					<ZBLabel type='simple' 
+					label={__("Upload logo with recommended 180x180px size", "zenboards")} /> */}
+
+					{title && <ZBLabel type="basic" label={title} />}
+				  {subtitle && <ZBLabel type="simple" label={subtitle} />}
 
 					<Button bg={"var(--zenboards-primary-color)"} size={"xs"} padding={"4px 8px"} marginTop={"12px"} fontSize={"12px"} 
 					onClick={(e) => uploadImageHandler(e)}
@@ -97,12 +102,27 @@ export default function SettingsUploadImage(props) {
 										backgroundRepeat={"no-repeat"}
 										backgroundSize={"contain"}
 										backgroundPosition={"right"}
-										width="96px"
+										width="150px"
+										height='96px'
 										position={"relative"}
 									>
-										<Button size="xs" rounded="full" position= "absolute" right= "0" top= "-18px" border-radius= "100%" background= "red" color= "white" onClick={removeFeaturedImage}>
-											<RiDeleteBin6Line size={20} />
-										</Button>
+										<Box
+										variant='plain' 
+										rounded="full" 
+										position= "absolute" 
+										left= "-8px" 
+										top= "-10px"
+										height='25px' 
+										width='25px' 
+										border-radius= "100%" 
+										background= "red" 
+										color= "white"
+										padding={0}
+										onClick={removeFeaturedImage}>
+											<Flex width='100%' height='100%' justifyContent='center' alignItems='center'>
+												<RiDeleteBin6Line size={12}/>
+											</Flex>
+										</Box>
 									</Flex>
 								)}
 							</>
