@@ -61,7 +61,7 @@ const ZenBoardSettings = () => {
                             />
                         </Flex>
 
-                        <Flex justifyContent="space-between" alignItems="center" width="100%">
+                        {/* <Flex justifyContent="space-between" alignItems="center" width="100%">
                             <Flex flexDirection="column" gap="4px" alignItems="flex-start">
                                 <ZBLabel type='basic' label={__("Zenboard title", "zenboards")} margin='0' />
                                 <ZBLabel type='simple' label={__("This title will appear in meta tags and email notifications.", "zenboards")} margin='0' />
@@ -93,7 +93,7 @@ const ZenBoardSettings = () => {
                                     window.ZenBoardsGlobal.path = newPath;
                                 }}
                             />
-                        </Flex>
+                        </Flex> */}
                     </Box>
                 </Flex>
             </Flex>
