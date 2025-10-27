@@ -58,12 +58,13 @@ const ZBEditableText = ({
             color={color}
             width={width}
             bg={bg}
+            minHeight="auto"
+            margin={margin}
+            gap="0px"
             _hover={{ bg: "transparent" }}
             disabled={disabled}
             {...editableProps}
             {...restProps}
-            minHeight="auto"
-            margin={margin}
         >
             <Editable.Preview minHeight="auto" {...previewProps} _hover={{ bg: hoveredBg ?? "transparent" }} />
             <Editable.Input

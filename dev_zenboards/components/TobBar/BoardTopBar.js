@@ -29,7 +29,7 @@ const BoardTopBar = () => {
     const folders = useSelector((state) => state?.projects?.folders);
     const { boardId: urlBoardId } = useParams();
     const matchedBoard = boards?.data.find((item) => parseInt(item.board_id) === parseInt(urlBoardId));
-    
+
     const dispatch = useDispatch();
     const navigate = useNavigate();
 
@@ -62,14 +62,14 @@ const BoardTopBar = () => {
     const handleDeleteFolder = async () => {
         // Get all boards in this folder
         const folderBoards = boards?.data.filter(board => board.folder_id === matchedBoard?.folder_id);
-        
+
         if (folderBoards && folderBoards.length > 0) {
             await Promise.all(folderBoards.map((board) => dispatch(deleteBoard(board.board_id))))
                 .then(() => dispatch(deleteFolder(matchedBoard?.folder_id)));
         } else {
             dispatch(deleteFolder(matchedBoard?.folder_id));
         }
-        
+
         // Navigate to first board of the project or home
         const projectBoards = boards?.data.filter(b => b.project_id === matchedBoard?.project_id && b.board_id !== matchedBoard?.board_id);
         if (projectBoards.length > 0) {
@@ -88,7 +88,7 @@ const BoardTopBar = () => {
 
     const handleDeleteBoard = () => {
         dispatch(deleteBoard(matchedBoard?.board_id));
-        
+
         // Navigate to another board in the same project or home
         const projectBoards = boards?.data.filter(b => b.project_id === matchedBoard?.project_id && b.board_id !== matchedBoard?.board_id);
         if (projectBoards.length > 0) {
@@ -205,7 +205,7 @@ const BoardTopBar = () => {
             title: __('Folder', 'zenboards'),
             desc: __('Organize tasks and files', 'zenboards'),
             value: 'folder',
-            onclick: () => { 
+            onclick: () => {
                 setSelectedFolderId(null);
                 setOpenFolderModal(true);
             }
@@ -233,26 +233,26 @@ const BoardTopBar = () => {
     return (
         <>
             {projects.length > 0 && (
-                <Flex align="center" m="6px 0" pb="6px" flexWrap="wrap" borderBottom="1px solid var(--zenboards-border-color)">
-                    <Text fontWeight="400" fontSize="14px" lineHeight="20px" color="var(--zenboards-font-color)" padding="8px 12px">
+                <Flex align="center" flexWrap="wrap" borderBottom="1px solid var(--zenboards-border-color)" padding="8px 0px" mb="8px">
+                    <Text fontWeight="400" fontSize="14px" lineHeight="20px" color="var(--zenboards-font-color)" padding="4px 12px">
                         {projects?.find(p => p.id === matchedBoard?.project_id)?.title}
                     </Text>
                     {matchedBoard?.folder_id ? (
                         <>
                             <Icon as={IoIosArrowForward} size="sm" />
-                            <Text fontWeight="400" fontSize="14px" lineHeight="20px" color="var(--zenboards-font-color)" padding="8px 12px">
+                            <Text fontWeight="400" fontSize="14px" lineHeight="20px" color="var(--zenboards-font-color)" padding="4px 12px">
                                 {folders?.find(f => f.id === matchedBoard?.folder_id)?.title}
                             </Text>
                         </>
                     ) : null}
                     <Icon as={IoIosArrowForward} size="sm" />
-                    <Text fontWeight="400" fontSize="14px" lineHeight="20px" color="var(--zenboards-font-color)" padding="8px 12px">
+                    <Text fontWeight="400" fontSize="14px" lineHeight="20px" color="var(--zenboards-font-color)" padding="4px 12px">
                         {matchedBoard?.board_title}
                     </Text>
 
-                    <Menu.Root>
+                    <Menu.Root size="sm">
                         <Menu.Trigger asChild>
-                            <Button variant="outline" size="xs">
+                            <Button variant="plain" height="auto" size="xs">
                                 <BsThreeDots />
                             </Button>
                         </Menu.Trigger>
@@ -260,23 +260,25 @@ const BoardTopBar = () => {
                             <Menu.Positioner>
                                 <Menu.Content>
                                     {/* Edit Project Menu */}
+                                    <Menu.Root>
+                                        <Menu.TriggerItem
+                                            value="update-project"
+                                            onClick={handleEditProject}
+                                        >
+                                            <Flex gap={2} alignItems="center">
+                                                <LuPencil />
+                                                <Text fontWeight="600">{__('Update', 'zenboards')}</Text>
+                                            </Flex>
+                                        </Menu.TriggerItem>
+                                    </Menu.Root>
+
                                     <Menu.Root positioning={{ placement: "right-start", gutter: 2 }}>
                                         <Menu.TriggerItem>
-                                            {__('Edit Project', 'zenboards')} <LuChevronRight />
+                                            {__('Create new', 'zenboards')} <LuChevronRight />
                                         </Menu.TriggerItem>
                                         <Portal>
                                             <Menu.Positioner>
                                                 <Menu.Content>
-                                                    <Menu.Item 
-                                                        value="update-project"
-                                                        onClick={handleEditProject}
-                                                    >
-                                                        <Flex gap={2} alignItems="center">
-                                                            <LuPencil />
-                                                            <Text fontWeight="600">{__('Update', 'zenboards')}</Text>
-                                                        </Flex>
-                                                    </Menu.Item>
-
                                                     {createMenuOptions.map((item) => (
                                                         <Menu.Item
                                                             key={item.value}
@@ -315,21 +317,6 @@ const BoardTopBar = () => {
                                                             </Flex>
                                                         </Menu.Item>
                                                     ))}
-
-                                                    <Menu.Item 
-                                                        value="delete-project"
-                                                        onClick={handleDeleteProject}
-                                                        css={{
-                                                            color: 'fg.error',
-                                                            fontWeight: '600',
-                                                            _hover: { bg: 'bg.error', color: 'fg.error' }
-                                                        }}
-                                                    >
-                                                        <Flex gap={2} alignItems="center">
-                                                            <FaRegTrashAlt />
-                                                            <Text fontWeight="600">{__('Delete', 'zenboards')}</Text>
-                                                        </Flex>
-                                                    </Menu.Item>
                                                 </Menu.Content>
                                             </Menu.Positioner>
                                         </Portal>
@@ -344,7 +331,7 @@ const BoardTopBar = () => {
                                             <Portal>
                                                 <Menu.Positioner>
                                                     <Menu.Content>
-                                                        <Menu.Item 
+                                                        <Menu.Item
                                                             value="update-folder"
                                                             onClick={handleEditFolder}
                                                         >
@@ -353,7 +340,7 @@ const BoardTopBar = () => {
                                                                 <Text fontWeight="600">{__('Update', 'zenboards')}</Text>
                                                             </Flex>
                                                         </Menu.Item>
-                                                        <Menu.Item 
+                                                        <Menu.Item
                                                             value="create-board-folder"
                                                             onClick={handleCreateBoard}
                                                         >
@@ -362,7 +349,7 @@ const BoardTopBar = () => {
                                                                 <Text fontWeight="600">{__('Create Board', 'zenboards')}</Text>
                                                             </Flex>
                                                         </Menu.Item>
-                                                        <Menu.Item 
+                                                        <Menu.Item
                                                             value="delete-folder"
                                                             onClick={handleDeleteFolder}
                                                             css={{
@@ -390,7 +377,7 @@ const BoardTopBar = () => {
                                         <Portal>
                                             <Menu.Positioner>
                                                 <Menu.Content>
-                                                    <Menu.Item 
+                                                    <Menu.Item
                                                         value="update-board"
                                                         onClick={handleEditBoard}
                                                     >
@@ -399,7 +386,7 @@ const BoardTopBar = () => {
                                                             <Text fontWeight="500">{__('Update', 'zenboards')}</Text>
                                                         </Flex>
                                                     </Menu.Item>
-                                                    <Menu.Item 
+                                                    <Menu.Item
                                                         value="copy-link"
                                                         onClick={() => copyToClipboard(site_url + `/workspace/boards/${matchedBoard?.board_id}`)}
                                                     >
@@ -408,7 +395,7 @@ const BoardTopBar = () => {
                                                             <Text fontWeight="500">{__('Copy Link', 'zenboards')}</Text>
                                                         </Flex>
                                                     </Menu.Item>
-                                                    <Menu.Item 
+                                                    <Menu.Item
                                                         value="color"
                                                         disabled={true}
                                                     >
@@ -420,7 +407,7 @@ const BoardTopBar = () => {
                                                             <MarketingTag tag={__('Comming Soon', 'zenboards')} />
                                                         </Flex>
                                                     </Menu.Item>
-                                                    <Menu.Item 
+                                                    <Menu.Item
                                                         value="favorite"
                                                         disabled={true}
                                                     >
@@ -432,7 +419,7 @@ const BoardTopBar = () => {
                                                             <MarketingTag tag={__('Comming Soon', 'zenboards')} />
                                                         </Flex>
                                                     </Menu.Item>
-                                                    <Menu.Item 
+                                                    <Menu.Item
                                                         value="duplicate"
                                                         disabled={true}
                                                     >
@@ -444,7 +431,7 @@ const BoardTopBar = () => {
                                                             <MarketingTag tag={__('Comming Soon', 'zenboards')} />
                                                         </Flex>
                                                     </Menu.Item>
-                                                    <Menu.Item 
+                                                    <Menu.Item
                                                         value="archive"
                                                         disabled={true}
                                                     >
@@ -456,7 +443,7 @@ const BoardTopBar = () => {
                                                             <MarketingTag tag={__('Comming Soon', 'zenboards')} />
                                                         </Flex>
                                                     </Menu.Item>
-                                                    <Menu.Item 
+                                                    <Menu.Item
                                                         value="delete-board"
                                                         onClick={handleDeleteBoard}
                                                         css={{
@@ -473,6 +460,23 @@ const BoardTopBar = () => {
                                                 </Menu.Content>
                                             </Menu.Positioner>
                                         </Portal>
+                                    </Menu.Root>
+
+                                    <Menu.Root>
+                                        <Menu.TriggerItem
+                                            value="delete-project"
+                                            onClick={handleDeleteProject}
+                                            css={{
+                                                color: 'fg.error',
+                                                fontWeight: '600',
+                                                _hover: { bg: 'bg.error', color: 'fg.error' }
+                                            }}
+                                        >
+                                            <Flex gap={2} alignItems="center">
+                                                <FaRegTrashAlt />
+                                                <Text fontWeight="600">{__('Delete', 'zenboards')}</Text>
+                                            </Flex>
+                                        </Menu.TriggerItem>
                                     </Menu.Root>
                                 </Menu.Content>
                             </Menu.Positioner>

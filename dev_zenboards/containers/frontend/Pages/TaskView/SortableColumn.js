@@ -1,7 +1,5 @@
-import React, { useState, useMemo, useRef, useEffect, useDeferredValue } from 'react';
-import {
-  Box, Button, Flex, IconButton, Input, Text, Avatar, AvatarGroup, Icon, Menu, Portal
-} from '@chakra-ui/react';
+import React, { useState, useMemo, useRef, useDeferredValue } from 'react';
+import { Box, Button, Flex, Text, } from '@chakra-ui/react';
 import { __ } from '@wordpress/i18n';
 import {
   SortableContext,
@@ -14,21 +12,18 @@ import { useFormikContext } from 'formik';
 import ZBMenu from '@ZBComponents/Chakra/ZBMenu';
 import { useDispatch } from 'react-redux';
 import { deleteColumn } from '@ZBRedux/slices/BoardSlice/columns/columns';
-import { generateSlug, plugin_root_url } from '@ZBUtils/helper';
+import { generateSlug } from '@ZBUtils/helper';
 import { adjustColor, generatePastelColor } from './helper.js';
 import ZBEditableText from '@ZBComponents/Chakra/ZBEditableText';
-import Select from "react-select";
-import { IoIosArrowDown, IoIosArrowUp, IoMdCheckmark } from "react-icons/io";
 import { LuArchive } from "react-icons/lu";
-import { RiCloseLargeLine } from "react-icons/ri";
-import { FiUserPlus, FiCalendar, FiFlag } from "react-icons/fi";
+import { RiArrowDownSLine, RiArrowUpSLine } from "react-icons/ri";
 import { CiFlag1 } from "react-icons/ci";
 import { GoPlus } from "react-icons/go";
 import ZBTable from '@ZBComponents/Chakra/ZBTable';
-import CustomDateDropdown from './ViewTask/CustomDateSelector.js';
-import SelectAndAddMembers from '@ZBComponents/SelectAndAddMembers/index.js';
 import { setTaskPriority } from '@ZBRedux/slices/BoardSlice/TaskDetailsActions/TaskDetailsActions';
-import { updateCard } from '@ZBRedux/slices/BoardSlice/cards/cards'; 
+import { updateCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
+import ListRow from './SingleTaskItems/ListRow.js';
+import GridRow from './SingleTaskItems/GridRow.js';
 
 const SortableColumn = ({
   index: columnIndex,
@@ -61,9 +56,9 @@ const SortableColumn = ({
 
   const [newTask, setNewTask] = useState({
     title: '',
-    assignees: [],   
-    priority: '',    
-    dueDate: null,   
+    assignees: [],
+    priority: '',
+    dueDate: null,
   });
 
   const [openAddMembers, setOpenAddMembers] = useState(false);
@@ -167,10 +162,10 @@ const SortableColumn = ({
 
   const tableHeaderData = {
     columns: [
-      { header: "Name", accessor: "name", htmlWidth: "55%", textAlign: "left", color:'#586774', fontWeight:"medium", background:"none", borderInline:"none", padding:"16px 7px !important", textTransform:'none' },
-      { header: "Assignees", accessor: "assignees", htmlWidth: "15%", textAlign: "left", color:'#586774', fontWeight:"medium", background:"none", borderInline:"none", padding:"16px 7px !important", textTransform:'none' },
-      { header: "Date", accessor: "date", htmlWidth: "15%", textAlign: "left", color:'#586774', fontWeight:"medium", background:"none", borderInline:"none", padding:"16px 7px !important", textTransform:'none' },
-      { header: "Priority", accessor: "priority", htmlWidth: "15%", textAlign: "left", color:'#586774', fontWeight:"medium", background:"none", borderInline:"none", padding:"16px 7px !important", textTransform:'none' },
+      { header: "Name", accessor: "name", htmlWidth: "55%", textAlign: "left", color: '#586774', fontWeight: "medium", background: "none", borderInline: "none", padding: "16px 7px !important", textTransform: 'none' },
+      { header: "Assignees", accessor: "assignees", htmlWidth: "15%", textAlign: "left", color: '#586774', fontWeight: "medium", background: "none", borderInline: "none", padding: "16px 7px !important", textTransform: 'none' },
+      { header: "Date", accessor: "date", htmlWidth: "15%", textAlign: "left", color: '#586774', fontWeight: "medium", background: "none", borderInline: "none", padding: "16px 7px !important", textTransform: 'none' },
+      { header: "Priority", accessor: "priority", htmlWidth: "15%", textAlign: "left", color: '#586774', fontWeight: "medium", background: "none", borderInline: "none", padding: "16px 7px !important", textTransform: 'none' },
     ],
     rows: [{ name: "", assignees: "", date: "", priority: '' }]
   };
@@ -185,285 +180,6 @@ const SortableColumn = ({
     }
   };
 
-  const listTaskRow = () => (
-    <Flex
-      role="row"
-      align="center"
-      gap="8px"
-      px="12px"
-      py="8px"
-      mr="10px"
-      bg="#FFF"
-      borderRadius="md"
-      border="1px solid"
-      borderColor="gray.200"
-    >
-      {/* Name (55%) */}
-      <Box flexBasis="55%" flexShrink={0}>
-        <Flex align="center" justifyContent="space-between" gap="8px" mr="20px">
-          <Input
-            name="card_title"
-            placeholder={__('Enter task name', 'zenboards')}
-            value={newTask.title}
-            onChange={(e) => {
-              const value = e.target.value;
-              setNewTask((prev) => ({ ...prev, title: value }));
-              setCurrentColumnId(column?.id);
-              setFieldValue('card_title', value);
-              setFieldValue('card_slug', generateSlug(value));
-              setFieldValue('column_id', column?.id);
-            }}
-          />
-
-          <Flex align="center" gap="6px">
-            {/* Rgiht now commented. Will be used later */}
-            {/* Assignees picker button */}
-            {/* <Box position="relative">
-              <Button
-                aria-label="Assign"
-                size="xs"
-                color="var(--zenboards-text-color)"
-                borderRadius="4px"
-                border="1px solid #E0E4E8"
-                bg="#fff"
-                onClick={() => setOpenAddMembers(!openAddMembers)}
-                leftIcon={<FiUserPlus />}
-              >
-                <FiUserPlus />
-              </Button>
-              {openAddMembers && (
-                <SelectAndAddMembers
-                  members={filteredMembers}
-                  setSearchQuery={setSearchQuery}
-                  assignees={newTask.assignees}
-                  setIsOpen={setOpenAddMembers}
-                  suffix={openAddMembers ? 'task-modal' : 'task-modal-right'}
-                  addAction={addAssigneeLocal}
-                  removeAction={removeAssigneeLocal}
-                  top="43px"
-                  left="-85px"
-                />
-              )}
-            </Box> */}
-
-            {/* Date picker */}
-            <Box position="relative">
-              {/* <Button
-                aria-label="Date"
-                size="xs"
-                color="var(--zenboards-text-color)"
-                borderRadius="4px"
-                border="1px solid #E0E4E8"
-                bg="#fff"
-                onClick={() => setOpenAddDate((p) => !p)}
-                leftIcon={<FiCalendar />}
-              >
-                <FiCalendar />
-              </Button>
-              {(openAddDate && openTaskInput) && (
-                <CustomDateDropdown
-                  setIsOpen={setOpenAddDate}
-                  columnIndex={columnIndex}
-                  onDateChange={(dateVal) => {
-                    setNewTask((prev) => ({ ...prev, dueDate: dateVal }));
-                    setFieldValue('due_date', dateVal);
-                    setFieldValue('column_id', column?.id);
-                  }}
-                  top="43px"
-                  left="-85px"
-                />
-              )} */}
-            </Box>
-
-            {/* Priority select */}
-            <Menu.Root>
-              <Menu.Trigger asChild>
-                <Button
-                  aria-label="Priority"
-                  size="xs"
-                  color="var(--zenboards-text-color)"
-                  borderRadius="4px"
-                  border="1px solid #E0E4E8"
-                  bg="#fff"
-                >
-                  {/* {newTask.priority
-                    ? newTask.priority.charAt(0).toUpperCase() + newTask.priority.slice(1)
-                    : <FiFlag />} */}
-                  <FiFlag />
-                </Button>
-              </Menu.Trigger>
-
-              <Portal>
-                <Menu.Positioner>
-                  <Menu.Content minW="180px" p="4px">
-                    <Menu.Item
-                      value="high"
-                      onClick={() => {
-                        setNewTask(prev => ({ ...prev, priority: 'high' }));
-                        setFieldValue('priority', 'high');
-                        setFieldValue('column_id', column?.id);
-                      }}
-                    >
-                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
-                        <CiFlag1 />
-                        <Text as="span" color="#C9372C">{__('High', 'zenboards')}</Text>
-                      </span>
-                    </Menu.Item>
-
-                    <Menu.Item
-                      value="medium"
-                      onClick={() => {
-                        setNewTask(prev => ({ ...prev, priority: 'medium' }));
-                        setFieldValue('priority', 'medium');
-                        setFieldValue('column_id', column?.id);
-                      }}
-                    >
-                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
-                        <CiFlag1 />
-                        <Text as="span" color="#E2B203">{__('Medium', 'zenboards')}</Text>
-                      </span>
-                    </Menu.Item>
-
-                    <Menu.Item
-                      value="low"
-                      onClick={() => {
-                        setNewTask(prev => ({ ...prev, priority: 'low' }));
-                        setFieldValue('priority', 'low');
-                        setFieldValue('column_id', column?.id);
-                      }}
-                    >
-                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
-                        <CiFlag1 />
-                        <Text as="span" color="#454F59">{__('Low', 'zenboards')}</Text>
-                      </span>
-                    </Menu.Item>
-                  </Menu.Content>
-                </Menu.Positioner>
-              </Portal>
-            </Menu.Root>
-
-            {/* Actions */}
-            <Button
-              size="xs"
-              bg="#E0E4E8"
-              ml="8px"
-              color="#454F59"
-              onClick={(e) => {
-                e.stopPropagation();
-                setOpenTaskInput(false);
-                setNewTask({ title: '', assignees: [], priority: '', dueDate: null });
-              }}
-              leftIcon={<RiCloseLargeLine />}
-            >
-              {__('Cancel', 'zenboards')}
-            </Button>
-            <Button
-              size="xs"
-              bg="var(--zenboards-primary-color)"
-              color="#FFF"
-              isDisabled={isSubmitting || !newTask.title}
-              onClick={() => {
-                setFieldValue('assignees', newTask.assignees);
-                setFieldValue('priority', newTask.priority || null);
-                setFieldValue('due_date', newTask.dueDate || null);
-                setFieldValue('column_id', column?.id);
-                handleSubmit();
-                setOpenTaskInput(false);
-                setNewTask({ title: '', assignees: [], priority: '', dueDate: null });
-              }}
-              leftIcon={<IoMdCheckmark />}
-            >
-              {__('Save', 'zenboards')}
-            </Button>
-          </Flex>
-        </Flex>
-      </Box>
-
-      {/* Assignees (15%) */}
-      <Box flexBasis="15%" flexShrink={0} position="relative">
-        <AvatarGroup size="sm" max={4}>
-          {newTask.assignees.map((member) => (
-            <Avatar
-              key={member?.ID || member?.id}
-              name={member?.name || 'User'}
-              src={member?.src ? member.src : `${plugin_root_url}/assets/images/avatar_placeholder.png`}
-            />
-          ))}
-        </AvatarGroup>
-      </Box>
-
-      {/* Date (15%) */}
-      <Box flexBasis="15%" flexShrink={0} position="relative">
-        <Text fontSize="sm" color="gray.700">{formatDate(newTask.dueDate)}</Text> {/* Date is not showing here */}
-      </Box>
-
-      {/* Priority (15%) */}
-      <Box flexBasis="15%" flexShrink={0}>
-        <Flex align="center" gap="6px">
-          {newTask.priority ? <CiFlag1 /> : null}
-          <Text fontSize="sm" color="gray.700">
-            {newTask.priority
-              ? newTask.priority.charAt(0).toUpperCase() + newTask.priority.slice(1)
-              : ''}
-          </Text>
-        </Flex>
-      </Box>
-    </Flex>
-  );
-
-  const gridTaskBox = () => (
-    <Box display="flex" flexDirection="column" width="100%" gap="8px" alignItems="start">
-      <Input
-        width="100%"
-        bg="#FFF"
-        name="card_title"
-        placeholder={__('Enter task name', 'zenboards')}
-        value={newTask.title}
-        onChange={(e) => {
-          const value = e.target.value;
-          setNewTask((prev) => ({ ...prev, title: value }));
-          setCurrentColumnId(column?.id);
-          setFieldValue('card_title', value);
-          setFieldValue('card_slug', generateSlug(value));
-          setFieldValue('column_id', column?.id);
-        }}
-      />
-      <Box display="flex" alignItems="center" gap="8px">
-        <Button
-          variant="solid"
-          size="xs"
-          bg="var(--zenboards-primary-color)"
-          color="#FFF"
-          isDisabled={isSubmitting || !newTask.title}
-          onClick={() => {
-            setFieldValue('assignees', newTask.assignees);
-            setFieldValue('priority', newTask.priority || null);
-            setFieldValue('due_date', newTask.dueDate || null);
-            setFieldValue('column_id', column?.id);
-            handleSubmit();
-            setOpenTaskInput(false);
-            setNewTask({ title: '', assignees: [], priority: '', dueDate: null });
-          }}
-        >
-          {__('Save', 'zenboards')}
-        </Button>
-        <Button
-          variant="solid"
-          size="xs"
-          onClick={(e) => {
-            e.stopPropagation();
-            setOpenTaskInput(false);
-            setNewTask({ title: '', assignees: [], priority: '', dueDate: null });
-          }}
-        >
-          {__('Close', 'zenboards')}
-        </Button>
-      </Box>
-    </Box>
-  );
-
-  const data = tableHeaderData;
-
   return (
     <Flex width="100%" alignItems="flex-start" gap={isListTab ? "4px" : "0px"}>
       {isListTab && (
@@ -475,10 +191,12 @@ const SortableColumn = ({
           })}
           variant="plain"
           minWidth="auto"
-          padding={0}
-          // marginTop={`${toggleOn ? "12px" : "0"}`}
+          height="auto"
+          padding={1}
+          marginTop="6px"
+          _hover={{ bg: 'var(--zenboards-secondary-color)' }}
         >
-          {toggleOn ? <IoIosArrowUp /> : <IoIosArrowDown />}
+          {toggleOn ? <RiArrowUpSLine /> : <RiArrowDownSLine />}
         </Button>
       )}
 
@@ -490,9 +208,8 @@ const SortableColumn = ({
           transition,
           opacity: isDragging ? 0.5 : 1,
         }}
-        borderColor="gray.200"
-        borderRadius="md"
-        p={`${tabView === "Grid" ? "12px" : "0px"}`}
+        borderRadius="6px"
+        p={`${tabView === "Grid" ? "6px" : "0px"}`}
         gap={isListTab ? "0px" : "8px"}
         direction="column"
         width={`${tabView === "Grid" ? "256px" : "100%"}`}
@@ -506,7 +223,7 @@ const SortableColumn = ({
           alignItems="center"
           cursor="grab"
           padding={isListTab ? "4px" : "0px"}
-          // gap={isListTab ? "6px" : "0px"}
+          gap={isListTab ? "4px" : "0px"}
           borderRadius="4px"
           height={isListTab ? "40px" : "auto"}
           bg={isListTab ? baseBg : ""}
@@ -523,7 +240,7 @@ const SortableColumn = ({
             isSubmitting={isSubmitting}
           />
 
-          <Box display="flex" gap="8px" alignItems="center">
+          <Box display="flex" gap="4px" alignItems="center">
             <ZBMenu
               btnStyles={{ bg: 'transparent' }}
               items={[
@@ -544,10 +261,12 @@ const SortableColumn = ({
             {!openTaskInput && (
               <Button
                 variant="plain"
-                onClick={() => setOpenTaskInput(true)}
-                padding={0}
-                minWidth="auto"
                 justifyContent="flex-start"
+                gap="4px"
+                minWidth="auto"
+                height="auto"
+                padding={tabView !== "List" && 0}
+                onClick={() => setOpenTaskInput(true)}
               >
                 <GoPlus /> {tabView === "List" && __('Add Task', 'zenboards')}
               </Button>
@@ -558,7 +277,7 @@ const SortableColumn = ({
         {showCards && (
           <>
             {isListTab && (column?.cards?.length ?? 0) > 0 && (
-              <ZBTable data={data} margin="0 !important" isBodyHide />
+              <ZBTable data={tableHeaderData} margin="0 !important" isBodyHide />
             )}
 
             {column?.cards && (
@@ -587,15 +306,36 @@ const SortableColumn = ({
           </>
         )}
 
-        {openTaskInput && (isListTab ? listTaskRow() : gridTaskBox())}
+        {openTaskInput && (isListTab ? (
+          <ListRow
+            formatDate={formatDate}
+            newTask={newTask}
+            setNewTask={setNewTask}
+            setCurrentColumnId={setCurrentColumnId}
+            column={column}
+            setOpenTaskInput={setOpenTaskInput}
+          />
+        ) : (
+          <GridRow
+            formatDate={formatDate}
+            newTask={newTask}
+            setNewTask={setNewTask}
+            setCurrentColumnId={setCurrentColumnId}
+            column={column}
+            setOpenTaskInput={setOpenTaskInput}
+          />
+        ))}
 
         {!openTaskInput && showCards && (
           <Button
             variant="plain"
-            minWidth="auto"
-            padding={0}
             justifyContent="flex-start"
+            gap="4px"
+            minWidth="auto"
+            height="auto"
             width={isListTab ? 'fit-content' : "auto"}
+            padding="4px 8px"
+            marginTop={isListTab ? "8px" : "0px"}
             onClick={() => setOpenTaskInput(true)}
           >
             <GoPlus /> {__('Add Task', 'zenboards')}

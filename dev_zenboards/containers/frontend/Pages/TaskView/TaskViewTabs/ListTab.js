@@ -26,115 +26,117 @@ const ListTab = ({
     const { setFieldValue, handleSubmit } = useFormikContext();
     
     return (
-        <Flex direction="column" padding="12px" gap="12px" alignItems="flex-start" minH="calc(100vh - 8vh)">
-            <DndContext
-                sensors={sensors}
-                onDragStart={handleDragStart}
-                onDragEnd={(event) => {
-                    handleDragEnd(event);
-                    setActiveColumn(null);
-                }}
-                onDragCancel={() => {
-                    setActiveCard(null);
-                    setActiveColumn(null);
-                }}
-            >
-                <SortableContext
-                    items={columns.map(col => `column-${col.id}`)}
-                    strategy={verticalListSortingStrategy}
+        <Box overflowY="auto">
+            <Flex direction="column" padding="16px 12px 16px 16px" gap="16px" alignItems="flex-start" height={"calc(100vh - 196px)"}>
+                <DndContext
+                    sensors={sensors}
+                    onDragStart={handleDragStart}
+                    onDragEnd={(event) => {
+                        handleDragEnd(event);
+                        setActiveColumn(null);
+                    }}
+                    onDragCancel={() => {
+                        setActiveCard(null);
+                        setActiveColumn(null);
+                    }}
                 >
-                    {columns.map((column, index) => (
-                        <SortableColumn
-                            key={column?.id}
-                            index={index}
-                            setCurrentColumnId={setCurrentColumnId}
-                            column={column}
-                            setColumns={setColumns}
-                            columns={columns}
-                            openCardId={openCardId}
-                            setOpenCardId={setOpenCardId}
-                        />
-                    ))}
-                </SortableContext>
-            </DndContext>
-
-            <Flex
-                cursor="pointer"
-                gap="8px"
-                flexDirection="column"
-                alignItems="flex-start"
-                justifyContent="center"
-                borderRadius="4px"
-                p="2px"
-                width="100%"
-                onClick={() => setOpenColumnInput(true)}
-            >
-                {!openColumnInput && (
-                    <Flex
-                        cursor="pointer"
-                        alignItems="center"
-                        gap="2px"
-                        border="1px solid var(--zenboards-border-color)"
-                        borderRadius="4px"
-                        p="10px 10px 10px 14px"
-                        width="100%"
+                    <SortableContext
+                        items={columns.map(col => `column-${col.id}`)}
+                        strategy={verticalListSortingStrategy}
                     >
-                        <Icon as={GoPlus} size="sm" />
-                        <Text fontSize="14px" whiteSpace="nowrap" fontWeight="600" color="var(--zenboards-text-color)">
-                            {__('Add Another List', 'zenboards')}
-                        </Text>
-                    </Flex>
-                )}
-
-                {openColumnInput && (
-                    <Box bg="#F6F7F8" p="3" borderRadius="md" w="100%">
-                        <Flex gap="2" alignItems="flex-start" mb="2">
-                            <ItemBackground 
-                                onColorChange={(color) => setFieldValue('column_color', color)} 
-                                onIconChange={(icon) => setFieldValue('column_icon', icon)} 
+                        {columns.map((column, index) => (
+                            <SortableColumn
+                                key={column?.id}
+                                index={index}
+                                setCurrentColumnId={setCurrentColumnId}
+                                column={column}
+                                setColumns={setColumns}
+                                columns={columns}
+                                openCardId={openCardId}
+                                setOpenCardId={setOpenCardId}
                             />
-                                
-                            <Input
-                                placeholder="Enter list Name"
-                                name="card_title"
-                                bg="#FFF"
-                                isRequired
-                                mb="2"
-                                color="black"
-                                borderColor="gray.600"
-                                _placeholder={{ color: "gray.400" }}
-                                _focus={{ borderColor: "blue.400" }}
-                                onChange={(e) => {
-                                    setFieldValue('column_title', e.target.value);
-                                    setFieldValue('column_slug', generateSlug(e.target.value));
-                                }}
-                                onKeyDown={(e) => {
-                                    if (e.key === 'Enter') {
-                                        handleSubmit();
-                                    }
-                                }}
-                            />
-                        </Flex>
+                        ))}
+                    </SortableContext>
+                </DndContext>
 
-                        <Flex gap="2" align="center">
-                            <Button variant="solid" size="xs" bg="var(--zenboards-primary-color)" color="#FFF" onClick={handleSubmit}>
-                                {__('Add List', 'zenboards')}
-                            </Button>
-                            <Button
-                                variant="solid"
-                                size="xs"
-                                bg="var(--zenboards-text-color)"
-                                color="#FFF"
-                                aria-label="Close"
-                                onClick={(e) => { e.stopPropagation(); setOpenColumnInput(false); }}
-                            >
-                                {__('Cancel', 'zenboards')}
-                            </Button>
+                <Flex
+                    cursor="pointer"
+                    gap="8px"
+                    flexDirection="column"
+                    alignItems="flex-start"
+                    justifyContent="center"
+                    borderRadius="4px"
+                    p="2px"
+                    width="100%"
+                    onClick={() => setOpenColumnInput(true)}
+                >
+                    {!openColumnInput && (
+                        <Flex
+                            cursor="pointer"
+                            alignItems="center"
+                            gap="2px"
+                            border="1px dashed var(--zenboards-border-color)"
+                            borderRadius="4px"
+                            p="10px 14px"
+                            width="fit-content"
+                        >
+                            <Icon as={GoPlus} size="sm" />
+                            <Text fontSize="14px" whiteSpace="nowrap" fontWeight="600" color="var(--zenboards-text-color)">
+                                {__('Add Another List', 'zenboards')}
+                            </Text>
                         </Flex>
-                    </Box>
-                )}
+                    )}
+
+                    {openColumnInput && (
+                        <Box bg="#F6F7F8" p="3" borderRadius="md" w="100%">
+                            <Flex gap="2" alignItems="flex-start" mb="2">
+                                <ItemBackground 
+                                    onColorChange={(color) => setFieldValue('column_color', color)} 
+                                    onIconChange={(icon) => setFieldValue('column_icon', icon)} 
+                                />
+                                    
+                                <Input
+                                    placeholder="Enter list Name"
+                                    name="card_title"
+                                    bg="#FFF"
+                                    isRequired
+                                    mb="2"
+                                    color="black"
+                                    borderColor="gray.600"
+                                    _placeholder={{ color: "gray.400" }}
+                                    _focus={{ borderColor: "blue.400" }}
+                                    onChange={(e) => {
+                                        setFieldValue('column_title', e.target.value);
+                                        setFieldValue('column_slug', generateSlug(e.target.value));
+                                    }}
+                                    onKeyDown={(e) => {
+                                        if (e.key === 'Enter') {
+                                            handleSubmit();
+                                        }
+                                    }}
+                                />
+                            </Flex>
+
+                            <Flex gap="2" align="center">
+                                <Button variant="solid" size="xs" bg="var(--zenboards-primary-color)" color="#FFF" onClick={handleSubmit}>
+                                    {__('Add List', 'zenboards')}
+                                </Button>
+                                <Button
+                                    variant="solid"
+                                    size="xs"
+                                    bg="var(--zenboards-text-color)"
+                                    color="#FFF"
+                                    aria-label="Close"
+                                    onClick={(e) => { e.stopPropagation(); setOpenColumnInput(false); }}
+                                >
+                                    {__('Cancel', 'zenboards')}
+                                </Button>
+                            </Flex>
+                        </Box>
+                    )}
+                </Flex>
             </Flex>
-        </Flex>
+        </Box>
     );
 };
 

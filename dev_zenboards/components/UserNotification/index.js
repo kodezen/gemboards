@@ -75,14 +75,18 @@ const UserNotification = () => {
                     isOpen(!open)
                 }}
                 ref={buttonRef}
-                variant="ghost" 
-                padding="0px"
+                variant="outline" 
+                padding="5px"
+                minWidth="auto"
+                height="auto"
+                size="xs"
             >
                 <IoMdNotificationsOutline size={20} />
+
                 {unread !== 0 &&  (
                     <Text
                         as="span"
-                        position="absolute" top="-0px" right="-0px"
+                        position="absolute" top="-2px" right="-2px"
                         bg="red.500" color="white"
                         borderRadius="4px"
                         padding="1px 4px"

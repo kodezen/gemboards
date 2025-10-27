@@ -52,14 +52,14 @@ const TaskView = () => {
 
   const matchedBoard = boards?.data.find((item) => parseInt(item.board_id) === parseInt(urlBoardId));
   const [columns, setColumns] = useState(matchedBoard?.columns ?? []);
-  const allColumnsRef = useRef(matchedBoard?.columns ?? []); 
+  const allColumnsRef = useRef(matchedBoard?.columns ?? []);
 
   useEffect(() => {
     setIsLoading(true);
     dispatch(getBoard(urlBoardId)).then(({ payload }) => {
       const incoming = payload?.columns || [];
-      allColumnsRef.current = incoming;   
-      setColumns(incoming);               
+      allColumnsRef.current = incoming;
+      setColumns(incoming);
       dispatch(getMemberListOfBoard(urlBoardId)).then(() => {
         setIsLoading(false);
       });
@@ -107,7 +107,7 @@ const TaskView = () => {
     }
 
     // Card Move Logic
-    if (values?.move_task) { 
+    if (values?.move_task) {
       // @todo: Complete this logic with board
       // Find current and destination columns based on submitted IDs
       const currentColumn = columns.find(column => column.id === parseInt(values?.move_task.current_column_id));
@@ -329,34 +329,32 @@ const TaskView = () => {
             return (
               <>
                 <BoardTopBar />
-                
+
                 <ZBTabs
                   tabs={tabs}
                   defaultValue="List"
                   localStorageKey="zenboard-board-type-view"
                   externalItem={
-                    <>
-                      <Flex gap="8px">
-                        <AvatarGroupList
-                          avatars={matchedBoard?.board_assignee}
-                          onClick={() => setOpenMemberDrawer(true)}
-                          // isAssignable={true}
-                        />
+                    <Flex alignItems="center" gap="8px" mt="-8px">
+                      <AvatarGroupList
+                        avatars={matchedBoard?.board_assignee}
+                        onClick={() => setOpenMemberDrawer(true)}
+                      // isAssignable={true}
+                      />
 
-                        {/* TODO: IT WILL BE ADDED IN THE FUTURE & This component has to be reuseable */}
-                        {/* <AddMembers
+                      {/* TODO: IT WILL BE ADDED IN THE FUTURE & This component has to be reuseable */}
+                      {/* <AddMembers
                           assignedMember={matchedBoard?.board_assignee}
                           open={OpenMemberDrawer}
                           onClose={() => setOpenMemberDrawer(false)}
                           boardId={urlBoardId}
                         /> */}
 
-                        <Button mb="4px" variant="outline" onClick={() => setIsOpenTaskDrawer(true)}>
-                          <IoFilter />
-                          {__('Filter', 'zenboards')}
-                        </Button>
-                      </Flex>
-                    </>
+                      <Button variant="outline" size="sm" onClick={() => setIsOpenTaskDrawer(true)}>
+                        <IoFilter />
+                        {__('Filter', 'zenboards')}
+                      </Button>
+                    </Flex>
                   }
                 />
 

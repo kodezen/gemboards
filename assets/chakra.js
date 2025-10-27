@@ -25,3 +25,16 @@ export const responsiveContent = {
     minW: { base: "100%", md: "100%", lg: "680px", xl: "700px" },
     maxW: { base: "100%", md: "100%", lg: "680px", xl: "700px" }
 };
+
+export const inlineBtn = {
+    display: "flex",
+    justifyContent: "flex-start",
+    gap: "4px",
+    minW: "auto",
+    h: "auto",
+};
+
+export const simpleBtn = {
+    minW: "auto",
+    h: "auto"
+};
