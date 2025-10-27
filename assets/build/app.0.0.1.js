@@ -2273,13 +2273,11 @@ const ColumnCard = ({
           color: "#738496",
           bg: "transparent",
           height: "auto",
-          borderRadius: "4px",
-          border: "1px solid #BAC2CB",
-          padding: "8px 4px",
           onClick: () => {
             setOpenAddDate(prev => !prev);
           },
           display: "flex",
+          variant: "plain",
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(react_icons_fa__WEBPACK_IMPORTED_MODULE_27__.FaRegCalendarAlt, {}), (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Set Dates", "zenboards")]
         }), isOpenAddDate && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_ZBContainers_Frontend_Pages_TaskView_ViewTask_CustomDateSelector__WEBPACK_IMPORTED_MODULE_9__["default"], {
           setIsOpen: setOpenAddDate,
@@ -2303,7 +2301,7 @@ const ColumnCard = ({
             fontSize: "14px",
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(react_icons_ci__WEBPACK_IMPORTED_MODULE_16__.CiFlag1, {}), " ", (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Select Priority', 'zenboards')]
           }),
-          className: "zenboards-select zenboards-select--width-full zenboards-select--transparent",
+          className: "zenboards-select zenboards-select--width-full zenboards-select--transparent zenboards-select--task-view-priority-in-row",
           classNamePrefix: "zenboards-select",
           value: priorityOptions.find(opt => opt.value === cardData?.priority),
           onChange: e => {
@@ -17211,7 +17209,6 @@ const SortableColumn = ({
       return String(d);
     }
   };
-  const data = tableHeaderData;
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_20__.Flex, {
     width: "100%",
     alignItems: "flex-start",
@@ -17301,7 +17298,7 @@ const SortableColumn = ({
         })]
       }), showCards && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.Fragment, {
         children: [isListTab && ((_column$cards$length = column?.cards?.length) !== null && _column$cards$length !== void 0 ? _column$cards$length : 0) > 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(_ZBComponents_Chakra_ZBTable__WEBPACK_IMPORTED_MODULE_10__["default"], {
-          data: data,
+          data: tableHeaderData,
           margin: "0 !important",
           isBodyHide: true
         }), column?.cards && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(_dnd_kit_sortable__WEBPACK_IMPORTED_MODULE_2__.SortableContext, {

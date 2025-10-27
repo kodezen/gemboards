@@ -100,7 +100,10 @@
             color: #141A24;
         }
     }
+}
 
+// suffixs
+.zenboards-select {
     &--transparent {
         .zenboards-select {
             &__control {
@@ -127,6 +130,25 @@
 
     &--task-view-priority {
         width: 300px;
+        .zenboards-select {
+            &__indicator-separator, &__dropdown-indicator, &__indicators {
+                display: none;
+            }
+
+            &__dropdown-indicator {
+                display: none;
+            }
+            &__value-container {
+                padding: 0;
+            }
+            &__control {
+                min-height: auto;
+            }
+        }
+    }
+    
+    &--task-view-priority-in-row {
+        width: max-content;
         .zenboards-select {
             &__indicator-separator, &__dropdown-indicator, &__indicators {
                 display: none;

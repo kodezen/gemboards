@@ -274,11 +274,9 @@ const ColumnCard = ({
                 color="#738496"
                 bg="transparent"
                 height="auto"
-                borderRadius="4px"
-                border={"1px solid #BAC2CB"}
-                padding="8px 4px"
                 onClick={() => { setOpenAddDate(prev => !prev); }}
                 display="flex"
+                variant="plain"
               >
                 <FaRegCalendarAlt />
                 {__("Set Dates", "zenboards")}
@@ -307,7 +305,7 @@ const ColumnCard = ({
                   <CiFlag1 /> {__('Select Priority', 'zenboards')}
                 </Text>
               }
-              className="zenboards-select zenboards-select--width-full zenboards-select--transparent"
+              className="zenboards-select zenboards-select--width-full zenboards-select--transparent zenboards-select--task-view-priority-in-row"
               classNamePrefix="zenboards-select"
               value={priorityOptions.find(opt => opt.value === cardData?.priority)}
               onChange={(e) => {

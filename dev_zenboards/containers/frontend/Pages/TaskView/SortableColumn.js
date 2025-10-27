@@ -180,8 +180,6 @@ const SortableColumn = ({
     }
   };
 
-  const data = tableHeaderData;
-
   return (
     <Flex width="100%" alignItems="flex-start" gap={isListTab ? "4px" : "0px"}>
       {isListTab && (
@@ -279,7 +277,7 @@ const SortableColumn = ({
         {showCards && (
           <>
             {isListTab && (column?.cards?.length ?? 0) > 0 && (
-              <ZBTable data={data} margin="0 !important" isBodyHide />
+              <ZBTable data={tableHeaderData} margin="0 !important" isBodyHide />
             )}
 
             {column?.cards && (

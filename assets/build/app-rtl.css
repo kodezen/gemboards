@@ -1424,6 +1424,7 @@ body {
 .zenboards-select .zenboards-select__single-value {
   color: #141A24;
 }
+
 .zenboards-select--transparent .zenboards-select__control {
   border: none;
 }
@@ -1453,6 +1454,22 @@ body {
   padding: 0;
 }
 .zenboards-select--task-view-priority .zenboards-select__control {
+  min-height: auto;
+}
+.zenboards-select--task-view-priority-in-row {
+  width: -moz-max-content;
+  width: max-content;
+}
+.zenboards-select--task-view-priority-in-row .zenboards-select__indicator-separator, .zenboards-select--task-view-priority-in-row .zenboards-select__dropdown-indicator, .zenboards-select--task-view-priority-in-row .zenboards-select__indicators {
+  display: none;
+}
+.zenboards-select--task-view-priority-in-row .zenboards-select__dropdown-indicator {
+  display: none;
+}
+.zenboards-select--task-view-priority-in-row .zenboards-select__value-container {
+  padding: 0;
+}
+.zenboards-select--task-view-priority-in-row .zenboards-select__control {
   min-height: auto;
 }
 
