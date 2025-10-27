@@ -15,7 +15,7 @@ import { useEffect } from 'react';
 import { getSettings, updateSettings, updateZenboardSettings } from '@ZBRedux/slices/settingSlice/settingSlice';
 import { useDispatch, useSelector } from 'react-redux';
 import { current_user_can } from '@ZBUtils/helper';
-import ZenboardSettings from './Tabs/ZenboardSettings';
+import ZenBoardSettings from './Tabs/ZenBoardSettings';
 
 const Settings = () => {
   const settings = useSelector((state) => state?.settings.data);
@@ -59,7 +59,7 @@ const Settings = () => {
             <>
               {tab === 'permission' && <Permission />}
               {tab === 'notification' && <Notifications />}
-              {tab === 'zenboards' && <ZenboardSettings />}
+              {tab === 'zenboards' && <ZenBoardSettings />}
             </>
           )}
         </Formik>
