@@ -1,6 +1,6 @@
 import React from 'react';
 import { __ } from '@wordpress/i18n';
-import { Box, Button, Input } from '@chakra-ui/react';
+import { Box, Button, Flex, Input } from '@chakra-ui/react';
 import { useFormikContext } from 'formik';
 import { generateSlug } from '@ZBUtils/helper';
 
@@ -12,10 +12,10 @@ const GridRow = ({
     column,
     setOpenTaskInput,
 }) => {
-    const { values, setFieldValue, isSubmitting, handleSubmit } = useFormikContext();
+    const { setFieldValue, isSubmitting, handleSubmit } = useFormikContext();
 
     return (
-        <Box display="flex" flexDirection="column" width="100%" gap="8px" alignItems="start">
+        <Flex direction="column" alignItems="start" gap="8px" width="100%">
             <Input
                 width="100%"
                 bg="#FFF"
@@ -31,7 +31,8 @@ const GridRow = ({
                     setFieldValue('column_id', column?.id);
                 }}
             />
-            <Box display="flex" alignItems="center" gap="8px">
+
+            <Flex alignItems="center" gap="8px">
                 <Button
                     variant="solid"
                     size="xs"
@@ -50,6 +51,7 @@ const GridRow = ({
                 >
                     {__('Save', 'zenboards')}
                 </Button>
+
                 <Button
                     variant="solid"
                     size="xs"
@@ -61,8 +63,8 @@ const GridRow = ({
                 >
                     {__('Close', 'zenboards')}
                 </Button>
-            </Box>
-        </Box>
+            </Flex>
+        </Flex>
     );
 };
 

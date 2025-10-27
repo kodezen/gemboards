@@ -1,19 +1,19 @@
 import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { Box, Flex, HStack, Input, Menu, Image, Portal, Avatar, Button } from '@chakra-ui/react';
+import { Box, Flex, HStack, Input, Menu, Image, Portal, Avatar, Button, Icon } from '@chakra-ui/react';
 import { useDispatch, useSelector } from 'react-redux';
 import { getUser } from '@ZBRedux/slices/userSlice/userSlice';
 import CustomSearchShow from './CustomSearchShow';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { current_user_id, makeRequest, site_url, plugin_root_url } from '@ZBUtils/helper';
 import { getProfileSettings } from '@ZBRedux/slices/settingSlice/settingSlice';
+import UserNotification from '@ZBComponents/UserNotification';
 //icons
-import { IoIosArrowDown, IoMdNotificationsOutline } from "react-icons/io";
 import { CiSearch } from "react-icons/ci";
 import { IoSettingsOutline } from "react-icons/io5";
 import { MdLogout } from 'react-icons/md';
 import { GoSidebarCollapse, GoSidebarExpand } from 'react-icons/go';
-import UserNotification from '@ZBComponents/UserNotification';
+import { RiArrowDownSLine } from 'react-icons/ri';
 
 const TopBar = ({ setToggleOpen, toggleOpen }) => {
     const [searchQuery, setSearchQuery] = useState('');
@@ -52,19 +52,12 @@ const TopBar = ({ setToggleOpen, toggleOpen }) => {
 
                 {/* Center - Search */}
                 <Box
-                    flex="1"
-                    maxW="2xl"
-                    mx="8"
-                    border="1px solid"
-                    borderColor="gray.200"
+                    border="1px solid var(--zenboards-border-color)"
                     display="flex"
                     alignItems="center"
-                    maxWidth="fit-content"
-                    borderRadius="md"
+                    borderRadius="4px"
                 >
-                    <Box ml={3}>
-                        <CiSearch />
-                    </Box>
+                    <Icon as={CiSearch} ml={3} />
                     <Input
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
@@ -75,6 +68,7 @@ const TopBar = ({ setToggleOpen, toggleOpen }) => {
                             outline: "none",
                         }}
                         width="360px"
+                        height="36px"
                     />
                 </Box>
 
@@ -92,7 +86,7 @@ const TopBar = ({ setToggleOpen, toggleOpen }) => {
                                     <Avatar.Image src={profileSettings?.avatar?.url} />
                                 </Avatar.Root>
 
-                                <IoIosArrowDown />
+                                <RiArrowDownSLine />
                             </Box>
                         </Menu.Trigger>
                         <Portal>
@@ -131,16 +125,6 @@ const TopBar = ({ setToggleOpen, toggleOpen }) => {
                         </Portal>
                     </Menu.Root>
 
-                    {/* <Button
-                        height="auto"
-                        minWidth="auto"
-                        padding="4px"
-                        variant="plain"
-                        border="1px solid var(--zenboards-border-color)"
-                        borderRadius="4px"
-                    >
-                        <IoMdNotificationsOutline />
-                    </Button> */}
                     <UserNotification />
                 </HStack>
             </Flex>
