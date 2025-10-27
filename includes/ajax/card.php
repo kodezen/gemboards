@@ -35,6 +35,7 @@ class Card extends AbstractAjaxHandler {
 				'fields'     => [
 					'card_id'   => 'integer',
 					'column_id' => 'integer',
+					'sprint_id' => 'integer',
 				]
 			],
 			'sort_cards'         => [
@@ -151,10 +152,11 @@ class Card extends AbstractAjaxHandler {
 	public function move_card( $request ) {
 		$card_id   = $request['card_id'] ?? 0;
 		$column_id = $request['column_id'] ?? 0;
+		$sprint_id = $request['sprint_id'] ?? 0;
 
-		if ( empty( $card_id ) || empty( $column_id ) ) {
+		if ( empty( $card_id ) ) {
 			wp_send_json_error( [
-				'message' => 'Card ID and Column ID are required.'
+				'message' => 'Card ID is required.'
 			] );
 		}
 
@@ -164,7 +166,13 @@ class Card extends AbstractAjaxHandler {
 				'message' => __( 'Invalid card id.', 'zenboards' ),
 			] );
 		}
-		$card->set_column_id( $column_id );
+
+		if ( $column_id ) {
+			$card->set_column_id( $column_id );
+		}
+		if ( $sprint_id ) {
+			$card->set_sprint_id( $sprint_id );
+		}
 		$result = $card->save();
 		if ( is_wp_error( $result ) ) {
 			wp_send_json_error( [
