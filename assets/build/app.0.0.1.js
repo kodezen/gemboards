@@ -13946,7 +13946,7 @@ const LeftBar = () => {
   const mainMenu = isUserManageEverything ? [{
     label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Zenboard Settings", "zenboards"),
     icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(react_icons_lu__WEBPACK_IMPORTED_MODULE_6__.LuSettings2, {}),
-    key: "zenboards"
+    key: "boards-settings"
   }, {
     label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("My settings", "zenboards"),
     icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(react_icons_lu__WEBPACK_IMPORTED_MODULE_6__.LuSettings2, {}),
@@ -13974,7 +13974,7 @@ const LeftBar = () => {
   ];
   const [isOpenSettings, setIsOpenSettings] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
   const menuBtns = menu => {
-    const currentTab = new URLSearchParams(location.search).get('tab') || 'my-settings';
+    const currentTab = new URLSearchParams(location.search).get('tab') || 'boards-settings';
     return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.Fragment, {
       children: menu && menu.map((btn, index) => {
         const isActive = currentTab === btn.key;
@@ -16542,8 +16542,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _Tabs_MySettings__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./Tabs/MySettings */ "./dev_zenboards/containers/Frontend/Pages/Settings/Tabs/MySettings.js");
 /* harmony import */ var _Tabs_Permission__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./Tabs/Permission */ "./dev_zenboards/containers/Frontend/Pages/Settings/Tabs/Permission.js");
 /* harmony import */ var _Tabs_UsersRole__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./Tabs/UsersRole */ "./dev_zenboards/containers/Frontend/Pages/Settings/Tabs/UsersRole/index.js");
-/* harmony import */ var _Tabs_Trash__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./Tabs/Trash */ "./dev_zenboards/containers/Frontend/Pages/Settings/Tabs/Trash/index.js");
 /* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! react-router-dom */ "./node_modules/react-router/dist/development/chunk-DQRVZFIR.mjs");
+/* harmony import */ var _Tabs_Trash__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./Tabs/Trash */ "./dev_zenboards/containers/Frontend/Pages/Settings/Tabs/Trash/index.js");
 /* harmony import */ var _Tabs_Addons__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./Tabs/Addons */ "./dev_zenboards/containers/Frontend/Pages/Settings/Tabs/Addons.js");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_9___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_9__);
@@ -16580,7 +16580,7 @@ const Settings = () => {
 
   // safer way: check match
   const tabMatch = locationQuery.search.match(/[?&]tab=([^&]+)/);
-  const tab = tabMatch ? tabMatch[1] : 'my-settings';
+  const tab = tabMatch ? tabMatch[1] : 'boards-settings';
   (0,react__WEBPACK_IMPORTED_MODULE_9__.useEffect)(() => {
     if (isUserManageEverything) {
       dispatch((0,_ZBRedux_slices_settingSlice_settingSlice__WEBPACK_IMPORTED_MODULE_10__.getSettings)());
@@ -16589,6 +16589,12 @@ const Settings = () => {
   const onSubmit = async (values, action) => {
     action.setSubmitting(true);
     await dispatch((0,_ZBRedux_slices_settingSlice_settingSlice__WEBPACK_IMPORTED_MODULE_10__.updateSettings)(values));
+    dispatch((0,_ZBRedux_slices_settingSlice_settingSlice__WEBPACK_IMPORTED_MODULE_10__.updateSettings)(values)).then(({
+      payload
+    }) => {
+      action.setSubmitting(false);
+      window.location.href = _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_11__.site_url + "/" + payload?.settings?.path + "/settings";
+    });
   };
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_16__.Flex, {
     width: "100%",
@@ -16606,7 +16612,7 @@ const Settings = () => {
       initialValues: settings,
       onSubmit: onSubmit,
       children: () => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.Fragment, {
-        children: [tab === 'permission' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_Tabs_Permission__WEBPACK_IMPORTED_MODULE_5__["default"], {}), tab === 'notification' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_Tabs_Notifications_js__WEBPACK_IMPORTED_MODULE_3__["default"], {}), tab === 'zenboards' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_Tabs_ZenBoardSettings__WEBPACK_IMPORTED_MODULE_12__["default"], {})]
+        children: [tab === 'permission' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_Tabs_Permission__WEBPACK_IMPORTED_MODULE_5__["default"], {}), tab === 'notification' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_Tabs_Notifications_js__WEBPACK_IMPORTED_MODULE_3__["default"], {}), tab === 'boards-settings' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_Tabs_ZenBoardSettings__WEBPACK_IMPORTED_MODULE_12__["default"], {})]
       })
     })]
   });
@@ -299576,6 +299582,10 @@ const basePathName = () => {
   const workspaceIndex = pathSegments.findIndex(segment => segment === 'workspace');
   return workspaceIndex !== -1 ? '/' + pathSegments.slice(1, workspaceIndex + 1).join('/') : '';
 };
+
+// const cleanPath = path.startsWith("/") ? path.slice(1) : path;
+// console.log({ cleanPath });
+// console.log({ path, site_url }, typeof path);
 
 // const basePathName = () => {
 //     const pathSegments = window.location.pathname.split('/');

@@ -168,8 +168,6 @@ export const updateZenboardSettings = createAsyncThunk(
   }
 );
 
-
-
 const settingSlice = createSlice({
     name: 'settings',
     initialState: {
@@ -178,11 +176,11 @@ const settingSlice = createSlice({
         users: [],
         singleUser: null,
         pagination: {
-         total: 0,
-         total_pages: 0,
-         current_page: 1,
-         per_page: 10
-        }
+        total: 0,
+        total_pages: 0,
+        current_page: 1,
+        per_page: 10
+      }
     },
     reducers: {
 

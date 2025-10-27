@@ -8,13 +8,13 @@ import Notifications from './Tabs/Notifications.js';
 import MySettings from './Tabs/MySettings';
 import Permission from './Tabs/Permission';
 import UsersRole from './Tabs/UsersRole';
-import Trash from './Tabs/Trash';
 import { useLocation } from 'react-router-dom';
+import Trash from './Tabs/Trash';
 import Addons from './Tabs/Addons';
 import { useEffect } from 'react';
 import { getSettings, updateSettings, updateZenboardSettings } from '@ZBRedux/slices/settingSlice/settingSlice';
 import { useDispatch, useSelector } from 'react-redux';
-import { current_user_can } from '@ZBUtils/helper';
+import { current_user_can, site_url } from '@ZBUtils/helper';
 import ZenBoardSettings from './Tabs/ZenBoardSettings';
 
 const Settings = () => {
@@ -25,7 +25,7 @@ const Settings = () => {
 
   // safer way: check match
   const tabMatch = locationQuery.search.match(/[?&]tab=([^&]+)/);
-  const tab = tabMatch ? tabMatch[1] : 'my-settings';
+  const tab = tabMatch ? tabMatch[1] : 'boards-settings';
 
   useEffect(() => {
     if(isUserManageEverything){
@@ -36,6 +36,10 @@ const Settings = () => {
   const onSubmit = async (values, action) => {
     action.setSubmitting(true);
     await dispatch(updateSettings(values));
+    dispatch(updateSettings(values)).then(({payload}) => {
+        action.setSubmitting(false)
+        window.location.href = site_url + "/" + payload?.settings?.path + "/settings";
+    });
   };
 
   return (
@@ -59,7 +63,7 @@ const Settings = () => {
             <>
               {tab === 'permission' && <Permission />}
               {tab === 'notification' && <Notifications />}
-              {tab === 'zenboards' && <ZenBoardSettings />}
+              {tab === 'boards-settings' && <ZenBoardSettings />}
             </>
           )}
         </Formik>

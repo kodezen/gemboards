@@ -1,5 +1,5 @@
 import { createRoot } from 'react-dom/client';
-import { Provider } from 'react-redux';
+import { Provider, useSelector } from 'react-redux';
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import { ChakraProvider } from '@chakra-ui/react';
 import { theme } from '@ZBUtils/theme';
@@ -9,7 +9,7 @@ import TaskView from '@ZBContainers/Frontend/Pages/TaskView';
 import Profile from '@ZBContainers/Frontend/Pages/Profile';
 import Dashboard from '@ZBContainers/Frontend/Pages/Dashboard';
 import Settings from '@ZBContainers/Frontend/Pages/Settings';
-import { path, PrivateRoutes } from '@ZBUtils/helper';
+import { path, PrivateRoutes, site_url } from '@ZBUtils/helper';
 import { AuthProvider } from './Context/AuthContext';
 import Login from '@ZBContainers/Frontend/Pages/Auth/Login';
 import ResetPassword from '@ZBContainers/Frontend/Pages/Auth/ResetPassword';
@@ -27,6 +27,10 @@ const basePathName = () => {
     : '';
 }
 
+// const cleanPath = path.startsWith("/") ? path.slice(1) : path;
+// console.log({ cleanPath });
+// console.log({ path, site_url }, typeof path);
+
 // const basePathName = () => {
 //     const pathSegments = window.location.pathname.split('/');
 //     const cleanPath = path.startsWith("/") ? path.slice(1) : path;
@@ -36,7 +40,6 @@ const basePathName = () => {
 //         ? '/' + pathSegments.slice(1, workspaceIndex + 1).join('/')
 //         : '';
 // }
-
 
 const routes = createBrowserRouter(
   [

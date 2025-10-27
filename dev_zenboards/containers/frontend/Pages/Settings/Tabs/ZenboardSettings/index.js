@@ -9,7 +9,7 @@ import SettingsUploadImage from '@ZBComponents/SettingUploadImage';
 
 const ZenBoardSettings = () => {
     const { setFieldValue, values, dirty, handleSubmit } = useFormikContext();
-
+    
     return (
         <>
             <Flex {...settingsContent} boxShadow="var(--zenboards-shadow)">
@@ -60,7 +60,6 @@ const ZenBoardSettings = () => {
                                 saveValueHandler={(img) => setFieldValue('logo', img)}
                             />
                         </Flex>
-
 
                         <Flex justifyContent="space-between" alignItems="center" width="100%">
                             <Flex flexDirection="column" gap="4px" alignItems="flex-start">
