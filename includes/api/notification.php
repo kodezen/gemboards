@@ -4,8 +4,6 @@ namespace ZenBoards\API;
 
 use WP_REST_Controller;
 use WP_REST_Server;
-use WP_REST_Request;
-use WP_Error;
 use ZenBoards\WpOrm\DB;
 use ZenBoards\Utils\Helper;
 

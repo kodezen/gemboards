@@ -55,6 +55,14 @@ class Project extends AbstractEntity {
 		return $this->get_prop( 'color', $context );
 	}
 
+	public function get_date_created( string $context = 'view' ) {
+		return $this->get_prop( 'created_at', $context );
+	}
+
+	public function get_date_updated( string $context = 'view' ) {
+		return $this->get_prop( 'updated_at', $context );
+	}
+
 	/**
 	 * @param bool $force_read
 	 *
