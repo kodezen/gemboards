@@ -75,10 +75,10 @@ const ListTab = ({
                             cursor="pointer"
                             alignItems="center"
                             gap="2px"
-                            border="1px solid var(--zenboards-border-color)"
+                            border="1px dashed var(--zenboards-border-color)"
                             borderRadius="4px"
-                            p="10px 10px 10px 14px"
-                            width="100%"
+                            p="10px 14px"
+                            width="fit-content"
                         >
                             <Icon as={GoPlus} size="sm" />
                             <Text fontSize="14px" whiteSpace="nowrap" fontWeight="600" color="var(--zenboards-text-color)">

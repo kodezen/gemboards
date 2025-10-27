@@ -17762,10 +17762,10 @@ const ListTab = ({
           cursor: "pointer",
           alignItems: "center",
           gap: "2px",
-          border: "1px solid var(--zenboards-border-color)",
+          border: "1px dashed var(--zenboards-border-color)",
           borderRadius: "4px",
-          p: "10px 10px 10px 14px",
-          width: "100%",
+          p: "10px 14px",
+          width: "fit-content",
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.Icon, {
             as: react_icons_go__WEBPACK_IMPORTED_MODULE_12__.GoPlus,
             size: "sm"
