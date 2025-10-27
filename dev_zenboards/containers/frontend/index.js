@@ -4,7 +4,7 @@ import { Outlet } from 'react-router-dom';
 import { Box, Flex } from '@chakra-ui/react';
 import Notification from '@ZBComponents/Notification';
 import ZBSidebar from '@ZBComponents/Sidebar';
-import Topbar from '@ZBComponents/TobBar';
+import TopBar from '@ZBComponents/TobBar';
 
 const Frontend = () => {
     const [toggleOpen, setToggleOpen] = useState(() => {
@@ -19,11 +19,9 @@ const Frontend = () => {
         localStorage.setItem("ZBSBOpen", JSON.stringify(toggleOpen))
     ), [toggleOpen]);
 
-    const isListTab = localStorage.getItem("zenboard-board-type-view") === "List";
-
     return (
         <>
-            <Topbar setToggleOpen={setToggleOpen} toggleOpen={toggleOpen} />
+            <TopBar setToggleOpen={setToggleOpen} toggleOpen={toggleOpen} />
 
             <Flex height="calc(100vh - 66px)" overflow={"hidden"}>
                 <ZBSidebar toggleOpen={toggleOpen} />

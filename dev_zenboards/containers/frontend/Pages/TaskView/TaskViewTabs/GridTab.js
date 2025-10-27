@@ -25,15 +25,13 @@ const GridTab = ({
     const { setFieldValue, handleSubmit } = useFormikContext();
     
     return (
-        <Box overflowX="scroll">
+        <Box overflowX="auto">
             <Flex
                 px="2"
                 padding="12px"
                 gap="12px"
                 alignItems="flex-start"
                 bg="#ffffff"
-                // minH="calc(100vh - 8vh)"
-                // overflowX="auto"
                 w="fit-content"
                 height={"calc(100vh - 196px)"}
             >

@@ -15,7 +15,7 @@ import { MdLogout } from 'react-icons/md';
 import { GoSidebarCollapse, GoSidebarExpand } from 'react-icons/go';
 import UserNotification from '@ZBComponents/UserNotification';
 
-const Topbar = ({ setToggleOpen, toggleOpen }) => {
+const TopBar = ({ setToggleOpen, toggleOpen }) => {
     const [searchQuery, setSearchQuery] = useState('');
     const profileSettings = useSelector((state) => state.settings.profileSettings);
     const [isOpen, setIsOpen] = useState(false);
@@ -150,4 +150,4 @@ const Topbar = ({ setToggleOpen, toggleOpen }) => {
     );
 };
 
-export default Topbar;
+export default TopBar;
