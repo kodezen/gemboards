@@ -52,7 +52,7 @@
             background: #fff;
             min-width: 100%;
             box-shadow: 0 0 1px 0 rgba(20, 26, 36, 0.30), 0 8px 16px 0 rgba(20, 26, 36, 0.10);
-            padding: '4px';
+            padding: 4px;
         }
 
         &__option {
@@ -71,11 +71,17 @@
         &__option--is-focused {
             background: var(--zenboards-primary-color) !important;
             color: #fff !important;
+            span {
+                color: #fff !important;
+            }
         }
 
         &__option--is-selected {
             background: var(--zenboards-primary-color) !important;
             color: #fff !important;
+            span {
+                color: #fff !important;
+            }
         }
         
         &__multi-value {
@@ -107,7 +113,7 @@
                 font-weight: 500;
             }
 
-            &__indicator-separator {
+            &__indicator-separator{
                 display: none;
             }
 
@@ -115,6 +121,25 @@
                 padding: 8px 8px 8px 0;
                 color: var(--zenboards-font-color);
                 font-weight: 500;
+            }
+        }
+    }
+
+    &--task-view-priority {
+        width: 300px;
+        .zenboards-select {
+            &__indicator-separator, &__dropdown-indicator, &__indicators {
+                display: none;
+            }
+
+            &__dropdown-indicator {
+                display: none;
+            }
+            &__value-container {
+                padding: 0;
+            }
+            &__control {
+                min-height: auto;
             }
         }
     }

@@ -16888,7 +16888,7 @@ const SortableColumn = ({
     role: "row",
     align: "center",
     gap: "8px",
-    p: "8px 12px",
+    p: "8px 12px 8px 0",
     borderBottom: "1px solid var(--zenboards-border-color)",
     children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_21__.Box, {
       flexBasis: "55%",
@@ -16913,7 +16913,6 @@ const SortableColumn = ({
             setFieldValue('card_slug', (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_7__.generateSlug)(value));
             setFieldValue('column_id', column?.id);
           },
-          padding: 0,
           style: {
             caretColor: 'var(--zenboards-primary-color)',
             outline: 'none',
@@ -17556,7 +17555,7 @@ const GridTab = ({
       gap: "8px",
       alignItems: "flex-start",
       w: "fit-content",
-      height: "calc(100vh - 196px)",
+      height: "calc(100vh - 174px)",
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_dnd_kit_core__WEBPACK_IMPORTED_MODULE_2__.DndContext, {
         sensors: sensors,
         onDragStart: handleDragStart,
@@ -18870,8 +18869,7 @@ const LabelsSelector = ({
   setSelectedColor = () => {}
 }) => {
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Flex, {
-    minWidth: "250px",
-    width: "100%",
+    width: "300px",
     top: "38%",
     position: "absolute",
     zIndex: "9999",
@@ -19520,6 +19518,7 @@ const RenderTabContent = ({
     width: "100%",
     alignItems: "flex-start",
     onClick: e => e.stopPropagation(),
+    mt: 4,
     children: [shouldRenderInput && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(RenderInput, {
       cardData: cardData,
       setFieldValue: setFieldValue,
@@ -19822,9 +19821,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react_icons_go__WEBPACK_IMPORTED_MODULE_31__ = __webpack_require__(/*! react-icons/go */ "./node_modules/react-icons/go/index.mjs");
 /* harmony import */ var _assets_icons__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ../../../../../../assets/icons */ "./assets/icons/index.js");
 /* harmony import */ var react_icons_ci__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! react-icons/ci */ "./node_modules/react-icons/ci/index.mjs");
-/* harmony import */ var react_icons_io__WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(/*! react-icons/io */ "./node_modules/react-icons/io/index.mjs");
 /* harmony import */ var _components_assignee__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ./components/assignee */ "./dev_zenboards/containers/Frontend/Pages/TaskView/ViewTask/components/assignee/index.js");
 /* harmony import */ var _components_cardDate__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ./components/cardDate */ "./dev_zenboards/containers/Frontend/Pages/TaskView/ViewTask/components/cardDate/index.js");
+/* harmony import */ var react_icons_ri__WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(/*! react-icons/ri */ "./node_modules/react-icons/ri/index.mjs");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_18___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_18__);
 
@@ -19861,6 +19860,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
+
 const priorityOptions = [{
   value: 'high',
   label: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_18__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_19__.Text, {
@@ -19870,6 +19870,7 @@ const priorityOptions = [{
     alignItems: "center",
     gap: "6px",
     fontSize: "14px",
+    fontWeight: "500",
     children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_18__.jsx)(react_icons_ci__WEBPACK_IMPORTED_MODULE_20__.CiFlag1, {}), " ", (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('High', 'zenboards')]
   })
 }, {
@@ -19881,6 +19882,7 @@ const priorityOptions = [{
     alignItems: "center",
     gap: "6px",
     fontSize: "14px",
+    fontWeight: "500",
     children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_18__.jsx)(react_icons_ci__WEBPACK_IMPORTED_MODULE_20__.CiFlag1, {}), " ", (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Medium', 'zenboards')]
   })
 }, {
@@ -19892,6 +19894,7 @@ const priorityOptions = [{
     alignItems: "center",
     gap: "6px",
     fontSize: "14px",
+    fontWeight: "500",
     children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_18__.jsx)(react_icons_ci__WEBPACK_IMPORTED_MODULE_20__.CiFlag1, {}), " ", (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Low', 'zenboards')]
   })
 }];
@@ -20039,7 +20042,7 @@ const ViewTask = ({
             fontSize: "12px",
             onClick: () => setIsOpenMoveCard(true),
             children: [currentBoard?.columns?.find(column => column?.id === cardData?.column_id)?.title ? (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)((0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_3__.capitalizeFirstLetter)(currentBoard?.columns?.find(column => column?.id === cardData?.column_id)?.title), "zenboards") : (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Move card", "zenboards"), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_18__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_28__.Icon, {
-              as: react_icons_io__WEBPACK_IMPORTED_MODULE_29__.IoIosArrowDown,
+              as: react_icons_ri__WEBPACK_IMPORTED_MODULE_29__.RiArrowDownSLine,
               size: "sm"
             })]
           })]
@@ -20076,14 +20079,8 @@ const ViewTask = ({
               fontSize: "14px",
               children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_18__.jsx)(react_icons_ci__WEBPACK_IMPORTED_MODULE_20__.CiFlag1, {}), " ", (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Select Priority', 'zenboards')]
             }),
-            className: "zenboards-select zenboards-select--width-full zenboards-select--transparent",
-            classNamePrefix: "zenboards-select"
-            // components={{
-            //     Option: CustomOption,
-            //     SingleValue: CustomSingleValue,
-            //     Placeholder: PriorityPlaceholder
-            // }}
-            ,
+            className: "zenboards-select zenboards-select--width-full zenboards-select--transparent zenboards-select--task-view-priority",
+            classNamePrefix: "zenboards-select",
             defaultValue: priorityOptions.find(opt => opt.value === (taskPriority.length > 0 ? taskPriority[0].value : '')),
             onChange: e => {
               setFieldValue('priority', e.value);

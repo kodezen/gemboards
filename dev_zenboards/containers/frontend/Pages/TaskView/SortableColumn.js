@@ -190,7 +190,7 @@ const SortableColumn = ({
       role="row"
       align="center"
       gap="8px"
-      p="8px 12px"
+      p="8px 12px 8px 0"
       borderBottom="1px solid var(--zenboards-border-color)"
     >
       {/* Name (55%) */}
@@ -209,7 +209,6 @@ const SortableColumn = ({
               setFieldValue('card_slug', generateSlug(value));
               setFieldValue('column_id', column?.id);
             }}
-            padding={0}
             style={{
                 caretColor: 'var(--zenboards-primary-color)',
                 outline: 'none',

@@ -1384,7 +1384,7 @@ body {
   background: #fff;
   min-width: 100%;
   box-shadow: 0 0 1px 0 rgba(20, 26, 36, 0.3), 0 8px 16px 0 rgba(20, 26, 36, 0.1);
-  padding: "4px";
+  padding: 4px;
 }
 .zenboards-select .zenboards-select__option {
   color: var(--zenboards-font-color);
@@ -1402,8 +1402,14 @@ body {
   background: var(--zenboards-primary-color) !important;
   color: #fff !important;
 }
+.zenboards-select .zenboards-select__option--is-focused span {
+  color: #fff !important;
+}
 .zenboards-select .zenboards-select__option--is-selected {
   background: var(--zenboards-primary-color) !important;
+  color: #fff !important;
+}
+.zenboards-select .zenboards-select__option--is-selected span {
   color: #fff !important;
 }
 .zenboards-select .zenboards-select__multi-value {
@@ -1433,6 +1439,21 @@ body {
   padding: 8px 0 8px 8px;
   color: var(--zenboards-font-color);
   font-weight: 500;
+}
+.zenboards-select--task-view-priority {
+  width: 300px;
+}
+.zenboards-select--task-view-priority .zenboards-select__indicator-separator, .zenboards-select--task-view-priority .zenboards-select__dropdown-indicator, .zenboards-select--task-view-priority .zenboards-select__indicators {
+  display: none;
+}
+.zenboards-select--task-view-priority .zenboards-select__dropdown-indicator {
+  display: none;
+}
+.zenboards-select--task-view-priority .zenboards-select__value-container {
+  padding: 0;
+}
+.zenboards-select--task-view-priority .zenboards-select__control {
+  min-height: auto;
 }
 
 .zenboards-notification {
