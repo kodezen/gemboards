@@ -190,21 +190,17 @@ const SortableColumn = ({
       role="row"
       align="center"
       gap="8px"
-      px="12px"
-      py="8px"
-      mr="10px"
-      bg="#FFF"
-      borderRadius="md"
-      border="1px solid"
-      borderColor="gray.200"
+      p="8px 12px"
+      borderBottom="1px solid var(--zenboards-border-color)"
     >
       {/* Name (55%) */}
       <Box flexBasis="55%" flexShrink={0}>
-        <Flex align="center" justifyContent="space-between" gap="8px" mr="20px">
+        <Flex align="center" justifyContent="space-between" gap="8px">
           <Input
             name="card_title"
             placeholder={__('Enter task name', 'zenboards')}
             value={newTask.title}
+            size="xs"
             onChange={(e) => {
               const value = e.target.value;
               setNewTask((prev) => ({ ...prev, title: value }));
@@ -212,6 +208,12 @@ const SortableColumn = ({
               setFieldValue('card_title', value);
               setFieldValue('card_slug', generateSlug(value));
               setFieldValue('column_id', column?.id);
+            }}
+            padding={0}
+            style={{
+                caretColor: 'var(--zenboards-primary-color)',
+                outline: 'none',
+                border: 'none',
             }}
           />
 
@@ -224,7 +226,7 @@ const SortableColumn = ({
                 size="xs"
                 color="var(--zenboards-text-color)"
                 borderRadius="4px"
-                border="1px solid #E0E4E8"
+                border="1px solid var(--zenboards-border-color)"
                 bg="#fff"
                 onClick={() => setOpenAddMembers(!openAddMembers)}
                 leftIcon={<FiUserPlus />}
@@ -253,7 +255,7 @@ const SortableColumn = ({
                 size="xs"
                 color="var(--zenboards-text-color)"
                 borderRadius="4px"
-                border="1px solid #E0E4E8"
+                border="1px solid var(--zenboards-border-color)"
                 bg="#fff"
                 onClick={() => setOpenAddDate((p) => !p)}
                 leftIcon={<FiCalendar />}
@@ -283,8 +285,10 @@ const SortableColumn = ({
                   size="xs"
                   color="var(--zenboards-text-color)"
                   borderRadius="4px"
-                  border="1px solid #E0E4E8"
-                  bg="#fff"
+                  height="auto"
+                  padding={1}
+                  border="1px solid var(--zenboards-border-color)"
+                  bg="transparent"
                 >
                   {/* {newTask.priority
                     ? newTask.priority.charAt(0).toUpperCase() + newTask.priority.slice(1)
@@ -345,15 +349,16 @@ const SortableColumn = ({
             {/* Actions */}
             <Button
               size="xs"
-              bg="#E0E4E8"
-              ml="8px"
+              bg="var(--zenboards-border-color)"
               color="#454F59"
               onClick={(e) => {
                 e.stopPropagation();
                 setOpenTaskInput(false);
                 setNewTask({ title: '', assignees: [], priority: '', dueDate: null });
               }}
-              leftIcon={<RiCloseLargeLine />}
+              padding="2px 8px"
+              height="auto"
+              boxShadow="0 0 0 1px #CBD1D7 inset;"
             >
               {__('Cancel', 'zenboards')}
             </Button>
@@ -371,7 +376,8 @@ const SortableColumn = ({
                 setOpenTaskInput(false);
                 setNewTask({ title: '', assignees: [], priority: '', dueDate: null });
               }}
-              leftIcon={<IoMdCheckmark />}
+              padding="2px 8px"
+              height="auto"
             >
               {__('Save', 'zenboards')}
             </Button>
@@ -492,7 +498,6 @@ const SortableColumn = ({
           transition,
           opacity: isDragging ? 0.5 : 1,
         }}
-        // borderColor="gray.200"
         borderRadius="6px"
         p={`${tabView === "Grid" ? "6px" : "0px"}`}
         gap={isListTab ? "0px" : "8px"}
