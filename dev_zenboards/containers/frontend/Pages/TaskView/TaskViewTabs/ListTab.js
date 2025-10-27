@@ -7,6 +7,7 @@ import { GoPlus } from 'react-icons/go';
 import SortableColumn from '../SortableColumn';
 import { generateSlug } from '@ZBUtils/helper';
 import { useFormikContext } from 'formik';
+import ItemBackground from '@ZBComponents/ItemBackground/ItemBackground';
 
 const ListTab = ({
     handleDragStart,
@@ -25,7 +26,7 @@ const ListTab = ({
     const { setFieldValue, handleSubmit } = useFormikContext();
     
     return (
-        <Flex direction="column" padding="12px" gap="12px" alignItems="flex-start" minH="calc(100vh - 8vh)" >
+        <Flex direction="column" padding="12px" gap="12px" alignItems="flex-start" minH="calc(100vh - 8vh)">
             <DndContext
                 sensors={sensors}
                 onDragStart={handleDragStart}
@@ -57,9 +58,8 @@ const ListTab = ({
                 </SortableContext>
             </DndContext>
 
-            <Box
+            <Flex
                 cursor="pointer"
-                display="flex"
                 gap="8px"
                 flexDirection="column"
                 alignItems="flex-start"
@@ -70,46 +70,52 @@ const ListTab = ({
                 onClick={() => setOpenColumnInput(true)}
             >
                 {!openColumnInput && (
-                    <Box
+                    <Flex
                         cursor="pointer"
-                        display="flex"
                         alignItems="center"
                         gap="2px"
-                        borderWidth="1px"
+                        border="1px solid var(--zenboards-border-color)"
                         borderRadius="4px"
-                        borderColor="var(--zenboards-border-color)"
-                        p="6px 10px"
+                        p="10px 10px 10px 14px"
                         width="100%"
                     >
                         <Icon as={GoPlus} size="sm" />
                         <Text fontSize="14px" whiteSpace="nowrap" fontWeight="600" color="var(--zenboards-text-color)">
                             {__('Add Another List', 'zenboards')}
                         </Text>
-                    </Box>
+                    </Flex>
                 )}
 
                 {openColumnInput && (
                     <Box bg="#F6F7F8" p="3" borderRadius="md" w="100%">
-                        <Input
-                            placeholder="Enter list Name"
-                            name="card_title"
-                            bg="#FFF"
-                            isRequired
-                            mb="2"
-                            color="black"
-                            borderColor="gray.600"
-                            _placeholder={{ color: "gray.400" }}
-                            _focus={{ borderColor: "blue.400" }}
-                            onChange={(e) => {
-                                setFieldValue('column_title', e.target.value);
-                                setFieldValue('column_slug', generateSlug(e.target.value));
-                            }}
-                            onKeyDown={(e) => {
-                                if (e.key === 'Enter') {
-                                    handleSubmit();
-                                }
-                            }}
-                        />
+                        <Flex gap="2" alignItems="flex-start" mb="2">
+                            <ItemBackground 
+                                onColorChange={(color) => setFieldValue('column_color', color)} 
+                                onIconChange={(icon) => setFieldValue('column_icon', icon)} 
+                            />
+                                
+                            <Input
+                                placeholder="Enter list Name"
+                                name="card_title"
+                                bg="#FFF"
+                                isRequired
+                                mb="2"
+                                color="black"
+                                borderColor="gray.600"
+                                _placeholder={{ color: "gray.400" }}
+                                _focus={{ borderColor: "blue.400" }}
+                                onChange={(e) => {
+                                    setFieldValue('column_title', e.target.value);
+                                    setFieldValue('column_slug', generateSlug(e.target.value));
+                                }}
+                                onKeyDown={(e) => {
+                                    if (e.key === 'Enter') {
+                                        handleSubmit();
+                                    }
+                                }}
+                            />
+                        </Flex>
+
                         <Flex gap="2" align="center">
                             <Button variant="solid" size="xs" bg="var(--zenboards-primary-color)" color="#FFF" onClick={handleSubmit}>
                                 {__('Add List', 'zenboards')}
@@ -127,7 +133,7 @@ const ListTab = ({
                         </Flex>
                     </Box>
                 )}
-            </Box>
+            </Flex>
         </Flex>
     );
 };

@@ -26,10 +26,9 @@ const GridTab = ({
     
     return (
         <Box overflowX="scroll">
-            <Box
+            <Flex
                 px="2"
                 padding="12px"
-                display="flex"
                 gap="12px"
                 alignItems="flex-start"
                 bg="#ffffff"
@@ -68,9 +67,8 @@ const GridTab = ({
                     </SortableContext>
                 </DndContext>
 
-                <Box
+                <Flex
                     cursor="pointer"
-                    display="flex"
                     gap="8px"
                     flexDirection="column"
                     alignItems="flex-start"
@@ -81,14 +79,12 @@ const GridTab = ({
                     onClick={() => setOpenColumnInput(true)}
                 >
                     {!openColumnInput && (
-                        <Box
+                        <Flex
                             cursor="pointer"
-                            display="flex"
                             alignItems="center"
                             gap="2px"
-                            borderWidth="1px"
+                            border="1px solid var(--zenboards-border-color)"
                             borderRadius="4px"
-                            borderColor="var(--zenboards-border-color)"
                             p="6px 10px"
                             width="100%"
                         >
@@ -96,7 +92,7 @@ const GridTab = ({
                             <Text fontSize="14px" whiteSpace="nowrap" fontWeight="600" color="var(--zenboards-text-color)">
                                 {__('Add Another List', 'zenboards')}
                             </Text>
-                        </Box>
+                        </Flex>
                     )}
 
                     {openColumnInput && (
@@ -121,6 +117,7 @@ const GridTab = ({
                                     }
                                 }}
                             />
+
                             <Flex gap="2" align="center">
                                 <Button variant="solid" size="xs" bg="var(--zenboards-primary-color)" color="#FFF" onClick={handleSubmit}>
                                     {__('Add List', 'zenboards')}
@@ -138,8 +135,8 @@ const GridTab = ({
                             </Flex>
                         </Box>
                     )}
-                </Box>
-            </Box>
+                </Flex>
+            </Flex>
         </Box>
     );
 };
