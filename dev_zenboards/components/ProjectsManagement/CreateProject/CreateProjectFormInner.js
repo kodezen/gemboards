@@ -11,9 +11,39 @@ import { generateSlug, makeRequest } from '@ZBUtils/helper';
 import { useDispatch, useSelector } from 'react-redux';
 import { getAllWpUsers } from '@ZBRedux/slices/BoardSlice/BoardSlice';
 import { getAllUsers } from '@ZBRedux/slices/settingSlice/settingSlice';
+import Select from 'react-select';
+import { showNotification } from "@ZBRedux/slices/notificationSlice/notificationSlice";
 import { GoPlus } from 'react-icons/go';
 import { CiSearch } from 'react-icons/ci';
 import { IoClose } from 'react-icons/io5';
+
+const ROLE_OPTIONS = [
+	{ label: __('Admin', 'zenboards'), value: 'admin' },
+	{ label: __('Member', 'zenboards'), value: 'member' },
+];
+
+const roleSelectStyles = {
+	container: (base) => ({ ...base, width: 250 }),
+	control: (base) => ({
+		...base,
+		minHeight: 36,
+		height: 36,
+		borderColor: '#CBD1D7',
+		boxShadow: 'none',
+		':hover': { borderColor: '#CBD1D7' },
+		borderRadius: 6,
+	}),
+	valueContainer: (base) => ({ ...base, padding: '2px 8px' }),
+	indicatorsContainer: (base) => ({ ...base, height: 36 }),
+	indicatorSeparator: () => ({ display: 'none' }),
+	menu: (base) => ({ ...base, zIndex: 10 }),
+	option: (base, state) => ({
+		...base,
+		fontSize: 14,
+		backgroundColor: state.isFocused ? '#F1F5F9' : '#fff',
+		color: '#111827',
+	}),
+};
 
 const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 	const { values, setFieldValue } = useFormikContext();
@@ -23,6 +53,8 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 	const [search, setSearch] = useState("");
 	const [searchSelectedMembers, setSearchSelectedMembers] = useState("");
 	const [loading, setLoading] = useState(false);
+	const [addRole, setAddRole] = useState('');
+
 	const users = useSelector(state => state.settings.users);
 
 	useEffect(() => {
@@ -66,10 +98,29 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 	);
 
 	const handleAddMember = (user) => {
+		if (!addRole) {
+			dispatch(
+				showNotification({
+					message: __('Please select role.', 'zenboards'),
+					isShow: true,
+					type: 'error',
+				})
+			);
+			return;
+		}
+
 		const currentMembers = values.selectedMembers || [];
 		if (!currentMembers.find(m => m.id === user.id)) {
-			setFieldValue('selectedMembers', [...currentMembers, user]);
+			setFieldValue('selectedMembers', [...currentMembers, { ...user, role: addRole }]);
 			setSearch("");
+
+			dispatch(
+				showNotification({
+					message: __('Member added successfully.', 'zenboards'),
+					isShow: true,
+					type: 'success',
+				})
+			);
 		}
 	};
 
@@ -78,13 +129,33 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 		setFieldValue('selectedMembers', currentMembers.filter(m => m.id !== userId));
 	};
 
-	const handleAddMemberToProject = (payload) =>{
+	const handleAddMemberToProject = (payload) => {
+		if (!addRole) {
+			dispatch(
+				showNotification({
+					message: __('Please select role.', 'zenboards'),
+					isShow: true,
+					type: 'error',
+				})
+			);
+			return;
+		}
+
 		makeRequest('add_project_member', {
 			user_id: payload.id,
 			id: values?.id,
-			role: 'member'
-		})
-	}
+			role: addRole,
+		});
+
+		dispatch(
+			showNotification({
+				message: __('Member added successfully.', 'zenboards'),
+				isShow: true,
+				type: 'success',
+			})
+		);
+	};
+
 
 	return (
 		<Flex flexDirection="column" gap="24px">
@@ -94,9 +165,9 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 				</Text>
 
 				<Flex gap="12px">
-					<ItemBackground 
-						onColorChange={(color) => setFieldValue('color', color)} 
-                        onIconChange={(icon) => setFieldValue('icon', icon)} 
+					<ItemBackground
+						onColorChange={(color) => setFieldValue('color', color)}
+						onIconChange={(icon) => setFieldValue('icon', icon)}
 					/>
 					<Field
 						name="title"
@@ -189,7 +260,7 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 								)}
 							</AvatarGroup>
 						)}
-						
+
 						<Button
 							size="sm"
 							variant="outline"
@@ -198,7 +269,7 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 							<Icon>
 								<GoPlus />
 							</Icon>
-							{values.selectedMembers?.length > 0 
+							{values.selectedMembers?.length > 0
 								? __('Manage', 'zenboards')
 								: __('Add Members', 'zenboards')
 							}
@@ -206,7 +277,7 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 					</Flex>
 				)}
 			</Flex>
-			
+
 			{/* add member drawer */}
 			<Drawer.Root
 				open={drawerOpen}
@@ -215,7 +286,7 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 			>
 				<Portal>
 					<Drawer.Backdrop bg="rgba(41, 42, 46, 0.28)" />
-					<Drawer.Positioner style={{zIndex: 9999}}>
+					<Drawer.Positioner style={{ zIndex: 9999 }}>
 						<Drawer.Content>
 							<Drawer.Header borderBottom="1px solid var(--zenboards-border-color)">
 								<Text
@@ -237,21 +308,31 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 										<Text fontSize="12px" color="#738496">
 											{__('Search among the users of this WordPress site.', 'zenboards')}
 										</Text>
-										
-										<InputGroup startElement={<CiSearch />}>
-											<Input
-												placeholder={__('Type name to search...', 'zenboards')}
-												value={search}
-												onChange={(e) => setSearch(e.target.value)}
-												size="sm"
+
+										<Flex gap={"10px"}>
+											<InputGroup startElement={<CiSearch />}>
+												<Input
+													placeholder={__('Type name to search...', 'zenboards')}
+													value={search}
+													onChange={(e) => setSearch(e.target.value)}
+													size="sm"
+												/>
+											</InputGroup>
+											<Select
+												value={ROLE_OPTIONS.find(opt => opt.value === addRole)}
+												placeholder={__('Select Role', 'zenboards')}
+												options={ROLE_OPTIONS}
+												styles={roleSelectStyles}
+												isSearchable={false}
+												onChange={(opt) => setAddRole(opt.value)}
 											/>
-										</InputGroup>
+										</Flex>
 
 										{/* Search Results Dropdown */}
 										{search && filteredUsers.length > 0 && (
-											<Flex 
-												flexDirection="column" 
-												maxHeight="200px" 
+											<Flex
+												flexDirection="column"
+												maxHeight="200px"
 												overflowY="auto"
 												borderWidth="1px"
 												borderRadius="md"
@@ -349,9 +430,9 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 									)}
 
 									{(values.selectedMembers || []).length === 0 && (
-										<Flex 
-											justifyContent="center" 
-											alignItems="center" 
+										<Flex
+											justifyContent="center"
+											alignItems="center"
 											py={8}
 											borderWidth="1px"
 											borderRadius="md"
