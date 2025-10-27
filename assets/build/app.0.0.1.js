@@ -2812,7 +2812,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
 const ZBTabs = ({
-  variant = "line",
+  variant = "unstyled",
   size = "md",
   defaultValue = "",
   tabs = [],
@@ -2852,11 +2852,16 @@ const ZBTabs = ({
     children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Flex, {
       justifyContent: "space-between",
       alignItems: "center",
-      borderBottomWidth: "1px",
+      borderBottom: "1px solid var(--zenboards-border-color)",
+      position: "relative",
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.TabsList, {
         borderBottomWidth: "0",
         children: tabs.map(tab => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.TabsTrigger, {
           value: tab.value,
+          _selected: {
+            borderBottom: "2px solid var(--zenboards-primary-color)",
+            color: "var(--zenboards-primary-color)"
+          },
           children: [tab?.icon, tab?.label]
         }, tab.value))
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.TabsList, {
@@ -2865,6 +2870,7 @@ const ZBTabs = ({
       })]
     }), tabs.map(tab => tab.value === currentTab && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.TabsContent, {
       value: tab.value,
+      p: "0",
       children: tab.content
     }, tab.value))]
   });
@@ -9289,16 +9295,16 @@ const BoardTopBar = () => {
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.Fragment, {
     children: [projects.length > 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_17__.Flex, {
       align: "center",
-      m: "6px 0",
-      pb: "6px",
       flexWrap: "wrap",
       borderBottom: "1px solid var(--zenboards-border-color)",
+      padding: "8px 0px",
+      mb: "8px",
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_18__.Text, {
         fontWeight: "400",
         fontSize: "14px",
         lineHeight: "20px",
         color: "var(--zenboards-font-color)",
-        padding: "8px 12px",
+        padding: "4px 12px",
         children: projects?.find(p => p.id === matchedBoard?.project_id)?.title
       }), matchedBoard?.folder_id ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.Fragment, {
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_19__.Icon, {
@@ -9309,7 +9315,7 @@ const BoardTopBar = () => {
           fontSize: "14px",
           lineHeight: "20px",
           color: "var(--zenboards-font-color)",
-          padding: "8px 12px",
+          padding: "4px 12px",
           children: folders?.find(f => f.id === matchedBoard?.folder_id)?.title
         })]
       }) : null, /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_19__.Icon, {
@@ -9320,13 +9326,15 @@ const BoardTopBar = () => {
         fontSize: "14px",
         lineHeight: "20px",
         color: "var(--zenboards-font-color)",
-        padding: "8px 12px",
+        padding: "4px 12px",
         children: matchedBoard?.board_title
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_21__.MenuRoot, {
+        size: "sm",
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_21__.MenuTrigger, {
           asChild: true,
           children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_22__.Button, {
-            variant: "outline",
+            variant: "plain",
+            height: "auto",
             size: "xs",
             children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(react_icons_bs__WEBPACK_IMPORTED_MODULE_23__.BsThreeDots, {})
           })
@@ -17538,11 +17546,9 @@ const GridTab = ({
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Box, {
     overflowX: "auto",
     children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Flex, {
-      px: "2",
-      padding: "12px",
-      gap: "12px",
+      padding: "16px 12px 16px 16px",
+      gap: "8px",
       alignItems: "flex-start",
-      bg: "#ffffff",
       w: "fit-content",
       height: "calc(100vh - 196px)",
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_dnd_kit_core__WEBPACK_IMPORTED_MODULE_2__.DndContext, {
@@ -17720,8 +17726,8 @@ const ListTab = ({
     overflowY: "auto",
     children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Flex, {
       direction: "column",
-      padding: "12px",
-      gap: "12px",
+      padding: "16px 12px 16px 16px",
+      gap: "16px",
       alignItems: "flex-start",
       height: "calc(100vh - 196px)",
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_dnd_kit_core__WEBPACK_IMPORTED_MODULE_2__.DndContext, {
@@ -21106,20 +21112,20 @@ const TaskView = () => {
             tabs: tabs,
             defaultValue: "List",
             localStorageKey: "zenboard-board-type-view",
-            externalItem: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.Fragment, {
-              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_22__.Flex, {
-                gap: "8px",
-                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_ZBComponents_AvatarGroup__WEBPACK_IMPORTED_MODULE_7__["default"], {
-                  avatars: matchedBoard?.board_assignee,
-                  onClick: () => setOpenMemberDrawer(true)
-                  // isAssignable={true}
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_23__.Button, {
-                  mb: "4px",
-                  variant: "outline",
-                  onClick: () => setIsOpenTaskDrawer(true),
-                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(react_icons_io5__WEBPACK_IMPORTED_MODULE_24__.IoFilter, {}), (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Filter', 'zenboards')]
-                })]
-              })
+            externalItem: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_22__.Flex, {
+              alignItems: "center",
+              gap: "8px",
+              mt: "-8px",
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_ZBComponents_AvatarGroup__WEBPACK_IMPORTED_MODULE_7__["default"], {
+                avatars: matchedBoard?.board_assignee,
+                onClick: () => setOpenMemberDrawer(true)
+                // isAssignable={true}
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_23__.Button, {
+                variant: "outline",
+                size: "sm",
+                onClick: () => setIsOpenTaskDrawer(true),
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(react_icons_io5__WEBPACK_IMPORTED_MODULE_24__.IoFilter, {}), (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Filter', 'zenboards')]
+              })]
             })
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_TaskFilter_js__WEBPACK_IMPORTED_MODULE_6__["default"], {
             open: isOpenTaskDrawer,

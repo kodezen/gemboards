@@ -27,11 +27,9 @@ const GridTab = ({
     return (
         <Box overflowX="auto">
             <Flex
-                px="2"
-                padding="12px"
-                gap="12px"
+                padding="16px 12px 16px 16px" 
+                gap="8px"
                 alignItems="flex-start"
-                bg="#ffffff"
                 w="fit-content"
                 height={"calc(100vh - 196px)"}
             >

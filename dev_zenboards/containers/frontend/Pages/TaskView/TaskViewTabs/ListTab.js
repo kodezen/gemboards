@@ -27,7 +27,7 @@ const ListTab = ({
     
     return (
         <Box overflowY="auto">
-            <Flex direction="column" padding="12px" gap="12px" alignItems="flex-start" height={"calc(100vh - 196px)"}>
+            <Flex direction="column" padding="16px 12px 16px 16px" gap="16px" alignItems="flex-start" height={"calc(100vh - 196px)"}>
                 <DndContext
                     sensors={sensors}
                     onDragStart={handleDragStart}

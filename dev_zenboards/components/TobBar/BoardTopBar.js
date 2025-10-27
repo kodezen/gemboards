@@ -233,26 +233,26 @@ const BoardTopBar = () => {
     return (
         <>
             {projects.length > 0 && (
-                <Flex align="center" m="6px 0" pb="6px" flexWrap="wrap" borderBottom="1px solid var(--zenboards-border-color)">
-                    <Text fontWeight="400" fontSize="14px" lineHeight="20px" color="var(--zenboards-font-color)" padding="8px 12px">
+                <Flex align="center" flexWrap="wrap" borderBottom="1px solid var(--zenboards-border-color)" padding="8px 0px" mb="8px">
+                    <Text fontWeight="400" fontSize="14px" lineHeight="20px" color="var(--zenboards-font-color)" padding="4px 12px">
                         {projects?.find(p => p.id === matchedBoard?.project_id)?.title}
                     </Text>
                     {matchedBoard?.folder_id ? (
                         <>
                             <Icon as={IoIosArrowForward} size="sm" />
-                            <Text fontWeight="400" fontSize="14px" lineHeight="20px" color="var(--zenboards-font-color)" padding="8px 12px">
+                            <Text fontWeight="400" fontSize="14px" lineHeight="20px" color="var(--zenboards-font-color)" padding="4px 12px">
                                 {folders?.find(f => f.id === matchedBoard?.folder_id)?.title}
                             </Text>
                         </>
                     ) : null}
                     <Icon as={IoIosArrowForward} size="sm" />
-                    <Text fontWeight="400" fontSize="14px" lineHeight="20px" color="var(--zenboards-font-color)" padding="8px 12px">
+                    <Text fontWeight="400" fontSize="14px" lineHeight="20px" color="var(--zenboards-font-color)" padding="4px 12px">
                         {matchedBoard?.board_title}
                     </Text>
 
-                    <Menu.Root>
+                    <Menu.Root size="sm">
                         <Menu.Trigger asChild>
-                            <Button variant="outline" size="xs">
+                            <Button variant="plain" height="auto" size="xs">
                                 <BsThreeDots />
                             </Button>
                         </Menu.Trigger>

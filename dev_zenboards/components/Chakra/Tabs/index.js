@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Flex, Tabs } from "@chakra-ui/react";
 
 const ZBTabs = ({
-    variant = "line",
+    variant = "unstyled",
     size = "md",
     defaultValue = "",
     tabs = [],
@@ -45,10 +45,15 @@ const ZBTabs = ({
             }}
             defaultValue={defaultValue}
         >
-            <Flex justifyContent="space-between" alignItems="center" borderBottomWidth="1px">
+            <Flex justifyContent="space-between" alignItems="center" borderBottom="1px solid var(--zenboards-border-color)" position="relative">
                 <Tabs.List borderBottomWidth="0">
                     {tabs.map((tab) => (
-                        <Tabs.Trigger key={tab.value} value={tab.value}>
+                        <Tabs.Trigger key={tab.value} value={tab.value}
+                            _selected={{
+                                borderBottom: "2px solid var(--zenboards-primary-color)",
+                                color: "var(--zenboards-primary-color)"
+                            }}
+                        >
                             {tab?.icon}
                             {tab?.label}
                         </Tabs.Trigger>
@@ -62,7 +67,7 @@ const ZBTabs = ({
 
             {tabs.map((tab) => (
                 tab.value === currentTab && (
-                    <Tabs.Content key={tab.value} value={tab.value}>
+                    <Tabs.Content key={tab.value} value={tab.value} p="0">
                         {tab.content}
                     </Tabs.Content>
                 )
