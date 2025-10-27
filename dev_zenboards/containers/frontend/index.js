@@ -19,14 +19,16 @@ const Frontend = () => {
         localStorage.setItem("ZBSBOpen", JSON.stringify(toggleOpen))
     ), [toggleOpen]);
 
+    const isListTab = localStorage.getItem("zenboard-board-type-view") === "List";
+
     return (
         <>
             <Topbar setToggleOpen={setToggleOpen} toggleOpen={toggleOpen} />
 
-            <Flex height="calc(100vh - 66px)" overflow="hidden">
+            <Flex height="calc(100vh - 66px)" overflow={"hidden"}>
                 <ZBSidebar toggleOpen={toggleOpen} />
 
-                <Box flex="1" bg="#fff" overflowX="hidden">
+                <Box flex="1" bg="#fff" overflow="hidden">
                     <Outlet />
                 </Box>
             </Flex>

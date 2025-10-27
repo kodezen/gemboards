@@ -20,7 +20,7 @@ import ZBEditableText from '@ZBComponents/Chakra/ZBEditableText';
 import Select from "react-select";
 import { IoIosArrowDown, IoIosArrowUp, IoMdCheckmark } from "react-icons/io";
 import { LuArchive } from "react-icons/lu";
-import { RiCloseLargeLine } from "react-icons/ri";
+import { RiArrowDownSLine, RiArrowDropUpLine, RiArrowUpSLine, RiCloseLargeLine } from "react-icons/ri";
 import { FiUserPlus, FiCalendar, FiFlag } from "react-icons/fi";
 import { CiFlag1 } from "react-icons/ci";
 import { GoPlus } from "react-icons/go";
@@ -475,10 +475,12 @@ const SortableColumn = ({
           })}
           variant="plain"
           minWidth="auto"
-          padding={0}
-          // marginTop={`${toggleOn ? "12px" : "0"}`}
+          height="auto"
+          padding={1}
+          marginTop="6px"
+          _hover={{ bg: 'var(--zenboards-secondary-color)' }}
         >
-          {toggleOn ? <IoIosArrowUp /> : <IoIosArrowDown />}
+          {toggleOn ? <RiArrowUpSLine /> : <RiArrowDownSLine />}
         </Button>
       )}
 
@@ -490,9 +492,9 @@ const SortableColumn = ({
           transition,
           opacity: isDragging ? 0.5 : 1,
         }}
-        borderColor="gray.200"
-        borderRadius="md"
-        p={`${tabView === "Grid" ? "12px" : "0px"}`}
+        // borderColor="gray.200"
+        borderRadius="6px"
+        p={`${tabView === "Grid" ? "6px" : "0px"}`}
         gap={isListTab ? "0px" : "8px"}
         direction="column"
         width={`${tabView === "Grid" ? "256px" : "100%"}`}
@@ -506,7 +508,7 @@ const SortableColumn = ({
           alignItems="center"
           cursor="grab"
           padding={isListTab ? "4px" : "0px"}
-          // gap={isListTab ? "6px" : "0px"}
+          gap={isListTab ? "4px" : "0px"}
           borderRadius="4px"
           height={isListTab ? "40px" : "auto"}
           bg={isListTab ? baseBg : ""}
@@ -523,7 +525,7 @@ const SortableColumn = ({
             isSubmitting={isSubmitting}
           />
 
-          <Box display="flex" gap="8px" alignItems="center">
+          <Box display="flex" gap="4px" alignItems="center">
             <ZBMenu
               btnStyles={{ bg: 'transparent' }}
               items={[
@@ -544,10 +546,12 @@ const SortableColumn = ({
             {!openTaskInput && (
               <Button
                 variant="plain"
-                onClick={() => setOpenTaskInput(true)}
-                padding={0}
-                minWidth="auto"
                 justifyContent="flex-start"
+                gap="4px"
+                minWidth="auto"
+                height="auto"
+                padding={tabView !== "List" && 0}
+                onClick={() => setOpenTaskInput(true)}
               >
                 <GoPlus /> {tabView === "List" && __('Add Task', 'zenboards')}
               </Button>
@@ -592,10 +596,13 @@ const SortableColumn = ({
         {!openTaskInput && showCards && (
           <Button
             variant="plain"
-            minWidth="auto"
-            padding={0}
             justifyContent="flex-start"
+            gap="4px"
+            minWidth="auto"
+            height="auto"
             width={isListTab ? 'fit-content' : "auto"}
+            padding="4px 8px"
+            marginTop={isListTab ? "8px" : "0px"}
             onClick={() => setOpenTaskInput(true)}
           >
             <GoPlus /> {__('Add Task', 'zenboards')}

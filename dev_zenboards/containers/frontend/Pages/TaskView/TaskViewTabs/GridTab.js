@@ -32,9 +32,10 @@ const GridTab = ({
                 gap="12px"
                 alignItems="flex-start"
                 bg="#ffffff"
-                minH="calc(100vh - 142px)"
-                overflowX="auto"
+                // minH="calc(100vh - 8vh)"
+                // overflowX="auto"
                 w="fit-content"
+                height={"calc(100vh - 196px)"}
             >
                 <DndContext
                     sensors={sensors}
@@ -80,13 +81,13 @@ const GridTab = ({
                 >
                     {!openColumnInput && (
                         <Flex
-                            cursor="pointer"
+                            width="fit-content"
                             alignItems="center"
                             gap="2px"
-                            border="1px solid var(--zenboards-border-color)"
-                            borderRadius="4px"
                             p="6px 10px"
-                            width="100%"
+                            border="1px dashed var(--zenboards-border-color)"
+                            borderRadius="4px"
+                            cursor="pointer"
                         >
                             <Icon as={GoPlus} size="sm" />
                             <Text fontSize="14px" whiteSpace="nowrap" fontWeight="600" color="var(--zenboards-text-color)">
