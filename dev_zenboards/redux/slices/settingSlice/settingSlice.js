@@ -1,7 +1,7 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import { API, makeRequest, namespace } from "@ZBUtils/helper";
 import { __ } from "@wordpress/i18n";
-import { showNotification } from "@ZBRedux/slices/notificationSlice/notificationSlice";
+import { showNotification } from "../notificationSlice/notificationSlice";
 
 export const getSettings = createAsyncThunk('zen/getSettings', (thunkAPI) => {
   try {
@@ -148,6 +148,25 @@ export const updateUserRoles = createAsyncThunk(
   }
 );
 
+export const updateZenboardSettings = createAsyncThunk(
+  "settings/updateZenboardSettings",
+  async (formData, thunkAPI) => {
+    try {
+      const response = await makeRequest(`update_settings`, {...formData});
+      console.log("update response:", response);
+      thunkAPI.dispatch(
+        showNotification({
+          message: __("Settings updated successfully", "zenboards"),
+          isShow: true,
+          type: "success",
+        })
+      );
+      return response.data;
+    } catch (error) {
+      return handleError(thunkAPI, error);
+    }
+  }
+);
 
 const settingSlice = createSlice({
     name: 'settings',
@@ -157,11 +176,11 @@ const settingSlice = createSlice({
         users: [],
         singleUser: null,
         pagination: {
-         total: 0,
-         total_pages: 0,
-         current_page: 1,
-         per_page: 10
-        }
+        total: 0,
+        total_pages: 0,
+        current_page: 1,
+        per_page: 10
+      }
     },
     reducers: {
 
@@ -196,6 +215,10 @@ const settingSlice = createSlice({
             state.singleUser = updatedUser;
             }
           })
+
+        .addCase(updateZenboardSettings.fulfilled, (state,  payload ) => {
+        state.data = payload;
+      })
     }
 });
 

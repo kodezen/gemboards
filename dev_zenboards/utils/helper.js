@@ -4,6 +4,7 @@ import axios, { AxiosError } from "axios";
 import { Navigate, useLocation } from "react-router-dom";
 
 export const {
+	path,
 	zenboards_nonce,
 	ajax_url,
 	admin_url,
@@ -519,7 +520,7 @@ export const notification = (message, type = 'info') => {
 
 export const baseURL = (path) => {
 	const siteUrl = window?.ZenBoardsGlobal?.site_url || '';
-	const communityPath = window?.ZenBoardsGlobal?.community_path || '';
+	const communityPath = window?.ZenBoardsGlobal?.path || '';
 
 	const cleanSiteUrl = siteUrl.replace(/\/$/, '');
 

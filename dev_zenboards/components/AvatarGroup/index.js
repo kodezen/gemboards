@@ -1,6 +1,7 @@
 import React from "react";
 import { Avatar, AvatarGroup, Icon } from "@chakra-ui/react";
 import { GoPlus } from "react-icons/go";
+import { LuUserPlus } from "react-icons/lu";
 
 const AvatarGroupList = ({
     avatars = [],
@@ -36,7 +37,7 @@ const AvatarGroupList = ({
                     {isAssignable && (
                         <Avatar.Root size="xs" cursor="pointer" onClick={onClick}>
                             <Avatar.Fallback>
-                                <Icon as={GoPlus} fontSize={fontSize} />
+                                <Icon as={LuUserPlus} fontSize={fontSize} />
                             </Avatar.Fallback>
                         </Avatar.Root>
                     )}

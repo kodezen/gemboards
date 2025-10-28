@@ -15,7 +15,7 @@ const LabelsSelector = ({
     setSelectedColor = () => {}
 }) => {
     return (
-        <Flex minWidth="250px" width="100%" top="38%" position="absolute" zIndex="9999" alignItems="center" flexDirection='column' gap="8px" padding="4px" bg="#FFF" borderRadius="md" boxShadow="md" ref={dropdownRef}>
+        <Flex width="300px" top="38%" position="absolute" zIndex="9999" alignItems="center" flexDirection='column' gap="8px" padding="4px" bg="#FFF" borderRadius="md" boxShadow="md" ref={dropdownRef}>
             <Input placeholder={__('Search', 'zenboards')} size="sm" value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} />
 
             <Separator width="100%" />

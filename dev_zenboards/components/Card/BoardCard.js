@@ -5,10 +5,8 @@ import { useDispatch } from 'react-redux';
 import { deleteBoard, getAllWpUsers } from '@ZBRedux/slices/BoardSlice/BoardSlice';
 import ZMenu from '@ZBComponents/Chakra/ZBMenu';
 import SelectAndAddMembers from '@ZBComponents/SelectAndAddMembers';
-import { getUser } from '@ZBRedux/slices/userSlice/userSlice';
 import { addMemberToBoard } from '@ZBRedux/slices/BoardSlice/boardMember/boardMember';
 import AvatarGroupList from '@ZBComponents/AvatarGroup';
-import { API, rest_url } from '@ZBUtils/helper';
 
 const BoardCard = ({
     tag = __('Kanaban', 'zenboards'),
@@ -102,6 +100,7 @@ const BoardCard = ({
                         fontWeight="400"
                     >{description}</Text>
                 </Box>
+
                 <Flex
                     gap="8px"
                     alignItems="center"
@@ -145,10 +144,10 @@ const BoardCard = ({
                                 onClick: () => handleDelete(id)
                             },
                         ]}
-
                     />
                 </Flex>
             </Box>
+
             <Box
                 display="flex"
                 flexDirection="row"
@@ -163,6 +162,7 @@ const BoardCard = ({
                 </span>
                 <Text fontSize="16px" fontWeight="500" color="gray.800">{memberCount} / {memberLimit}</Text>
             </Box>
+
             {isOpen === id && <SelectAndAddMembers
                 isOpen={isOpen}
                 setIsOpen={setIsOpen}

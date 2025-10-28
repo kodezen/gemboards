@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { Box, Button, Flex, Icon, Text, Input } from '@chakra-ui/react'; // <-- Input added
+import { Box, Button, Flex, Text, Input } from '@chakra-ui/react';
 import { Avatar, AvatarGroup } from "@chakra-ui/react"
-import { app_route, copyToClipboard, formatCardDate, formatDateTimeRange, plugin_root_url, site_url } from '@ZBUtils/helper';
-import ZMenu from '@ZBComponents/Chakra/ZBMenu';
+import { copyToClipboard, formatDateTimeRange, plugin_root_url, site_url } from '@ZBUtils/helper';
+import ZBMenu from '@ZBComponents/Chakra/ZBMenu';
 import { useDispatch, useSelector } from 'react-redux';
 import { archiveCard, deleteCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
 import SelectAndAddMembers from '@ZBComponents/SelectAndAddMembers';
@@ -14,6 +14,8 @@ import CustomDateDropdown from '@ZBContainers/Frontend/Pages/TaskView/ViewTask/C
 import ZBTable from '@ZBComponents/Chakra/ZBTable';
 import Select from "react-select";
 import { updateCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
+import { useNavigate, useParams } from 'react-router-dom';
+import { useFormikContext } from 'formik';
 
 //icons
 import { MdOutlineEdit } from "react-icons/md";
@@ -22,10 +24,7 @@ import { IoShareOutline, IoShuffle } from "react-icons/io5";
 import { LuArchive, LuCheck } from "react-icons/lu";
 import { FaRegTrashCan } from "react-icons/fa6";
 import { FaRegCalendarAlt } from "react-icons/fa";
-import { GoPlus } from 'react-icons/go';
 import { CiFlag1 } from 'react-icons/ci';
-import { useFormikContext } from 'formik';
-import { useNavigate, useParams } from 'react-router-dom';
 
 const cardData = [{}]
 
@@ -55,7 +54,7 @@ const ColumnCard = ({
   const { values, setFieldValue, handleSubmit } = useFormikContext();
   // Get the actual card data from the form values
   const cardData = values?.columns?.[columnIndex]?.cards?.[cardIndex] || {};
-  
+
   const { boardId } = useParams();
 
   const dispatch = useDispatch();
@@ -85,9 +84,9 @@ const ColumnCard = ({
   const isListTab = tabView === "List";
 
   const priorityOptions = [
-      { value: 'high', label: <Text as="span" color="#C9372C" display="flex" alignItems="center" gap="6px" fontSize="14px"><CiFlag1 /> {__('High', 'zenboards')}</Text> },
-      { value: 'medium', label: <Text as="span" color="#E2B203" display="flex" alignItems="center" gap="6px" fontSize="14px"><CiFlag1 /> {__('Medium', 'zenboards')}</Text> },
-      { value: 'low', label: <Text as="span" color="#454F59" display="flex" alignItems="center" gap="6px" fontSize="14px"><CiFlag1 /> {__('Low', 'zenboards')}</Text> },
+    { value: 'high', label: <Text as="span" color="#C9372C" display="flex" alignItems="center" gap="6px" fontSize="14px"><CiFlag1 /> {__('High', 'zenboards')}</Text> },
+    { value: 'medium', label: <Text as="span" color="#E2B203" display="flex" alignItems="center" gap="6px" fontSize="14px"><CiFlag1 /> {__('Medium', 'zenboards')}</Text> },
+    { value: 'low', label: <Text as="span" color="#454F59" display="flex" alignItems="center" gap="6px" fontSize="14px"><CiFlag1 /> {__('Low', 'zenboards')}</Text> },
   ];
 
   const columnTile = (
@@ -113,20 +112,21 @@ const ColumnCard = ({
           bg="#fff"
           onClick={handleDone}
         >
-          <LuCheck/>
+          <LuCheck />
         </Button>
       </Flex>
     ) : (
       <Text fontSize={"sm"} fontWeight="normal" color="var(--zenboards-text-color)">{titleDraft}</Text>
     )
   );
+
   function handleDone() {
     const trimmed = (titleDraft ?? '').trim();
     if (!trimmed) { setIsEditingTitle(false); return; }
 
     try {
       setFieldValue?.(`columns[${columnIndex}].cards[${cardIndex}].title`, trimmed);
-    } catch {}
+    } catch { }
 
     dispatch(updateCard({
       id: taskId,
@@ -139,16 +139,16 @@ const ColumnCard = ({
   }
 
   const columnMenu = (
-    <ZMenu
+    <ZBMenu
       btnStyles={{
         color: "var(--zenboards-text-color)",
-        borderRadius: "4px",
-        border: "1px solid #E0E4E8 !important",
-        bg:"#fff",
+        bg: "#fff",
+        height: "auto",
         _hover: {
-          bg: "gray.200",
+          bg: "var(--zenboards-border-color)",
           color: "var(--zenboards-text-color)",
         },
+        padding: "4px",
       }}
       positioning={{ placement: "bottom-end" }}
       items={[
@@ -166,7 +166,7 @@ const ColumnCard = ({
           tag: __('Comming Soon', 'zenboards'),
           disabled: true,
           styles: { fontWeight: '600' },
-          onClick: () => {},
+          onClick: () => { },
         },
         {
           label: __("Share", "zenboards"),
@@ -182,7 +182,7 @@ const ColumnCard = ({
           value: "move",
           icon: <IoShuffle />,
           styles: { fontWeight: '600' },
-          onClick: () => {},
+          onClick: () => { },
         },
         {
           label: __("Archive", "zenboards"),
@@ -223,7 +223,7 @@ const ColumnCard = ({
             alignItems="center"
             justifyContent={"space-between"}
             onClick={() => {
-              if (isEditingTitle) return; 
+              if (isEditingTitle) return;
               setOpenCardId(null);
               navigate(`/boards/${boardId}/?task_id=${taskId}&title=${(titleDraft || '').toLocaleLowerCase().replace(/\s+/g, '_')}`);
             }}
@@ -235,26 +235,26 @@ const ColumnCard = ({
         assignees: (
           <>
             <AvatarGroup size="xs" stacking="last-on-top">
-                {assignee && assignee?.length > 0 ? assignee.map((item) => (
-                    <Avatar.Root size="xs" key={item.name || item.id}>
-                        <Avatar.Fallback name={item.name} />
-                        <Avatar.Image src={item?.src ? item?.src : plugin_root_url + "/assets/images/avatar_placeholder.png"} />
-                    </Avatar.Root>
-                )) : "..."}
+              {assignee && assignee?.length > 0 ? assignee.map((item) => (
+                <Avatar.Root size="xs" key={item.name || item.id}>
+                  <Avatar.Fallback name={item.name} />
+                  <Avatar.Image src={item?.src ? item?.src : plugin_root_url + "/assets/images/avatar_placeholder.png"} />
+                </Avatar.Root>
+              )) : "..."}
             </AvatarGroup>
-      
+
             {(openAddMembers) && (
-                <SelectAndAddMembers
-                    members={filteredMembers}
-                    setSearchQuery={setSearchQuery}
-                    assignees={assignee}
-                    setIsOpen={setOpenAddMembers}
-                    suffix={openAddMembers ? 'task-modal' : 'task-modal-right'}
-                    addAction={handleAssigneeMemberToCard}
-                    removeAction={handleRemoveMember}
-                    top={"90%"}
-                    left={"-60%"}
-                />
+              <SelectAndAddMembers
+                members={filteredMembers}
+                setSearchQuery={setSearchQuery}
+                assignees={assignee}
+                setIsOpen={setOpenAddMembers}
+                suffix={openAddMembers ? 'task-modal' : 'task-modal-right'}
+                addAction={handleAssigneeMemberToCard}
+                removeAction={handleRemoveMember}
+                top={"90%"}
+                left={"-60%"}
+              />
             )}
           </>
         ),
@@ -274,11 +274,9 @@ const ColumnCard = ({
                 color="#738496"
                 bg="transparent"
                 height="auto"
-                borderRadius="4px"
-                border={"1px solid #BAC2CB"}
-                padding="8px 4px"
                 onClick={() => { setOpenAddDate(prev => !prev); }}
                 display="flex"
+                variant="plain"
               >
                 <FaRegCalendarAlt />
                 {__("Set Dates", "zenboards")}
@@ -286,36 +284,36 @@ const ColumnCard = ({
             )}
 
             {(isOpenAddDate) && (
-                <CustomDateDropdown
-                    setIsOpen={setOpenAddDate}
-                    columnIndex={columnIndex}
-                    cardIndex={cardIndex}
-                    cardData={cardData}
-                    top={"45px"}
-                    left={"-50%"}
-                />
+              <CustomDateDropdown
+                setIsOpen={setOpenAddDate}
+                columnIndex={columnIndex}
+                cardIndex={cardIndex}
+                cardData={cardData}
+                top={"45px"}
+                left={"-50%"}
+              />
             )}
           </>
         ),
         priority: (
           <>
             <Select
-                name="board_type"
-                options={priorityOptions}
-                placeholder={
-                    <Text as="span" color="#454F59" display="flex" alignItems="center" gap="6px" fontSize="14px">
-                        <CiFlag1 /> {__('Select Priority', 'zenboards')}
-                    </Text>
-                }
-                className="zenboards-select zenboards-select--width-full zenboards-select--transparent"
-                classNamePrefix="zenboards-select"
-                value={priorityOptions.find(opt => opt.value === cardData?.priority)}
-                onChange={(e) => {
-                    setFieldValue(`columns[${columnIndex}].cards[${cardIndex}].priority`, e.value);
-                    setFieldValue('column_id', columnId);
-                    setFieldValue('task_id', taskId);
-                    handleSubmit();
-                }}
+              name="board_type"
+              options={priorityOptions}
+              placeholder={
+                <Text as="span" color="#454F59" display="flex" alignItems="center" gap="6px" fontSize="14px">
+                  <CiFlag1 /> {__('Select Priority', 'zenboards')}
+                </Text>
+              }
+              className="zenboards-select zenboards-select--width-full zenboards-select--transparent zenboards-select--task-view-priority-in-row"
+              classNamePrefix="zenboards-select"
+              value={priorityOptions.find(opt => opt.value === cardData?.priority)}
+              onChange={(e) => {
+                setFieldValue(`columns[${columnIndex}].cards[${cardIndex}].priority`, e.value);
+                setFieldValue('column_id', columnId);
+                setFieldValue('task_id', taskId);
+                handleSubmit();
+              }}
             />
           </>
         ),
@@ -338,8 +336,7 @@ const ColumnCard = ({
           cursor="pointer"
           bg="#ffffff"
           borderRadius="4px"
-          border="1px solid"
-          borderColor="#ffffff"
+          border="1px solid #ffffff"
           display="flex"
           flexDirection="column"
           boxShadow="0px 0px 1px 0px rgba(20, 26, 36, 0.20), 0px 1px 2px 0px rgba(20, 26, 36, 0.10)"
@@ -348,8 +345,7 @@ const ColumnCard = ({
             padding="16px"
             alignItems="center"
             justifyContent="space-between"
-            borderBottom="1px solid"
-            borderColor="gray.200"
+            borderBottom="1px solid var(--zenboards-border-color)"
             onClick={() => {
               if (isEditingTitle) return;
               setOpenCardId(null);
@@ -360,51 +356,13 @@ const ColumnCard = ({
             {columnMenu}
           </Flex>
 
-          <Box
-            display="flex"
+          <Flex
+            justifyContent="flex-end"
             alignItems="center"
-            justifyContent="space-between"
             padding="8px"
           >
-            <AvatarGroupList avatars={assignee} isAssignable={false} />
-
-            <Flex flexDirection="column" gap="8px">
-              {!areAllKeysFilled(cardData?.date_time) ? (
-                <Button
-                  onClick={() => { setOpenAddDate(true); setOpenAddDateFromRight(false) }}
-                  variant="subtle"
-                  width="fit-content"
-                  size="xs"
-                ><FaRegCalendarAlt /> {__("Set Date", "zenboards")}</Button>
-              ) : (
-                <Box display="flex" alignItems="center" gap="8px" padding="4px 14px" bg="#E0E4E8" borderRadius="4px" width="fit-content">
-                  {areAllKeysFilled(cardData?.date_time) && (
-                    <>
-                      <FaRegCalendarAlt />
-                      <Text color="#161A1D" fontSize="14px" fontWeight="600">
-                        {formatDateTimeRange ? formatDateTimeRange(cardData?.date_time) : ''}
-                      </Text>
-                    </>
-                  )}
-                </Box>
-              )}
-            </Flex>
-
-            <Box
-              position="absolute"
-              top="108px"
-              left="340px"
-            >
-              {(isOpenAddDate || isOpenAddDateFromRight) && (
-                <CustomDateDropdown
-                  setIsOpen={isOpenAddDate ? setOpenAddDate : setOpenAddDateFromRight}
-                  columnIndex={columnIndex || ''}
-                  cardIndex={cardIndex || ''}
-                  cardData={cardData}
-                />
-              )}
-            </Box>
-          </Box>
+            <AvatarGroupList avatars={assignee} isAssignable={true} fontSize='16px' />
+          </Flex>
         </Box>
       )}
     </>

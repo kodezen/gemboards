@@ -19,6 +19,9 @@ class Base {
 
 	public static function get_settings_default_data() {
 		return apply_filters( 'zenboards/admin/settings_default_data', [
+			'title'         => 'ZenBoard',
+			'path'          => 'workspace',
+			'logo'          => null,
 			'permissions'   => [
 				'invite_members'       => [
 					'guest'   => false,
@@ -94,21 +97,21 @@ class Base {
 				],
 			],
 			'notifications' => [
-				'assign_tasks' => [
+				'assign_tasks'   => [
 					'zenboards' => true,
-					'email' => true,
+					'email'     => true,
 				],
 				'unassign_tasks' => [
 					'zenboards' => true,
-					'email' => true,
+					'email'     => true,
 				],
 				'status_changes' => [
 					'zenboards' => true,
-					'email' => true,
+					'email'     => true,
 				],
-				'new_comment' => [
+				'new_comment'    => [
 					'zenboards' => true,
-					'email' => true,
+					'email'     => true,
 				],
 			],
 		] );

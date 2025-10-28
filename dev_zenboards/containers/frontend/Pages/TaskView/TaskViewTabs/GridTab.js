@@ -25,16 +25,13 @@ const GridTab = ({
     const { setFieldValue, handleSubmit } = useFormikContext();
     
     return (
-        <Box overflowX="scroll">
+        <Box overflowX="auto">
             <Flex
-                px="2"
-                padding="12px"
-                gap="12px"
+                padding="16px 12px 16px 16px" 
+                gap="8px"
                 alignItems="flex-start"
-                bg="#ffffff"
-                minH="calc(100vh - 142px)"
-                overflowX="auto"
                 w="fit-content"
+                height={"calc(100vh - 174px)"}
             >
                 <DndContext
                     sensors={sensors}
@@ -80,13 +77,13 @@ const GridTab = ({
                 >
                     {!openColumnInput && (
                         <Flex
-                            cursor="pointer"
+                            width="fit-content"
                             alignItems="center"
                             gap="2px"
-                            border="1px solid var(--zenboards-border-color)"
-                            borderRadius="4px"
                             p="6px 10px"
-                            width="100%"
+                            border="1px dashed var(--zenboards-border-color)"
+                            borderRadius="4px"
+                            cursor="pointer"
                         >
                             <Icon as={GoPlus} size="sm" />
                             <Text fontSize="14px" whiteSpace="nowrap" fontWeight="600" color="var(--zenboards-text-color)">

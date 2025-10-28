@@ -38,7 +38,7 @@ class Setting extends AbstractAjaxHandler {
 				'fields'     => [
 					'user_id' => 'int'
 				]
-			],	
+			],
 			'get_settings'            => [
 				'callback'   => [ $this, 'get_settings' ],
 				'permission' => 'manage_permissions',
@@ -47,6 +47,9 @@ class Setting extends AbstractAjaxHandler {
 				'callback'   => [ $this, 'update_settings' ],
 				'permission' => 'manage_permissions',
 				'fields'     => [
+					'title'         => 'string',
+					'path'          => 'string',
+					'logo'          => 'int',
 					'permissions'   => [
 						'invite_members'       => [
 							'guest'   => 'boolean',
@@ -203,7 +206,7 @@ class Setting extends AbstractAjaxHandler {
 		}
 
 		$user = get_userdata( $payload['user_id'] );
-		
+
 		if ( ! $user ) {
 			wp_send_json_error( [ 'message' => 'User not found.' ] );
 		}
@@ -219,7 +222,7 @@ class Setting extends AbstractAjaxHandler {
 		}
 
 		$user = get_userdata( $payload['user_id'] );
-		
+
 		if ( ! $user ) {
 			wp_send_json_error( [ 'message' => 'User not found.' ] );
 		}

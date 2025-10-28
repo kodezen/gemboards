@@ -1,0 +1,105 @@
+import React from 'react';
+import { __ } from '@wordpress/i18n';
+import { Box, Button, Flex, Input, } from '@chakra-ui/react';
+import { useFormikContext } from 'formik';
+import ZBLabel from '@ZBComponents/Chakra/Labels';
+import { primaryBtn, settingsContent } from '../../../../../../../assets/scss/chakra';
+import ZenTopBar from '@ZBComponents/ZenTopBar';
+import SettingsUploadImage from '@ZBComponents/SettingUploadImage';
+
+const ZenBoardSettings = () => {
+    const { setFieldValue, values, dirty, handleSubmit } = useFormikContext();
+    
+    return (
+        <>
+            <Flex {...settingsContent} boxShadow="var(--zenboards-shadow)">
+                <ZenTopBar
+                    isStickyScroll={true}
+                    title={__("Zenboard Settings", "zenboards")}
+                    subtitle={__("Main settings overview and configuration hub", "zenboards")}
+                    rightContent={
+                        <Button onClick={handleSubmit} disabled={!dirty} {...primaryBtn}>{__("Save changes", "zenboards")}</Button>
+                    }
+                />
+
+                <Flex flexDirection="column" gap="16px" >
+                    <Box width="100%"
+                        //  padding='24px'
+                        gap="24px"
+                        display="flex"
+                        flexDirection="column"
+                        alignItems="center"
+                        bg="#FFF"
+                        borderRadius="4px"
+                        border="1px"
+                        borderColor="gray.200"
+                        boxShadow="var(--zenboards-shadow)"
+                    >
+                        {/* Upload Photo */}
+                        <Flex
+                            w="100%"
+                            flexDirection='column'
+                            gap={7}
+                        >
+                            <ZBLabel
+                                label={__('Site logo', 'zenboards')}
+                                fontSize="14px" fontWeight="500" margin='0'
+                            />
+
+                            <ZBLabel
+                                label={__('Upload logo with recommended 180x180px size.', 'zenboards')}
+                                fontSize="14px" color="#586774" fontWeight="400"
+                                margin='0'
+                            />
+
+                            <SettingsUploadImage
+                                // title=''
+                                // subtitle=''
+                                name="logo"
+                                value={values?.logo}
+                                saveValueHandler={(img) => setFieldValue('logo', img)}
+                            />
+                        </Flex>
+
+                        {/* <Flex justifyContent="space-between" alignItems="center" width="100%">
+                            <Flex flexDirection="column" gap="4px" alignItems="flex-start">
+                                <ZBLabel type='basic' label={__("Zenboard title", "zenboards")} margin='0' />
+                                <ZBLabel type='simple' label={__("This title will appear in meta tags and email notifications.", "zenboards")} margin='0' />
+                            </Flex>
+                            <Input
+                                width="224px"
+                                padding="10px"
+                                border="1px solid #CBD1D7"
+                                borderRadius="4px"
+                                placeholder={__("Zenboard title", "zenboards")}
+                                // defaultValue={values?.title} 
+                                value={values.title || ""}
+                                onChange={(e) => setFieldValue("title", e.target.value)} />
+                        </Flex>
+
+                        <Flex justifyContent="space-between" alignItems="center" width="100%">
+                            <Flex flexDirection="column" gap="4px" alignItems="flex-start">
+                                <ZBLabel type='basic' label={__("Zenboard path", "zenboards")} margin='0' />
+                                <ZBLabel type='simple' label={__("This title will appear in meta tags and email notifications.", "zenboards")} margin='0' />
+                            </Flex>
+
+                            <Input
+                                width="224px" padding="10px" border="1px solid #CBD1D7" borderRadius="4px" placeholder={__("Zenboard path", "zenboards")}
+                                // defaultValue={values?.path}
+                                value={values.path || ""}
+                                onChange={(e) => {
+                                    const newPath = e.target.value;
+                                    setFieldValue("path", newPath);
+                                    window.ZenBoardsGlobal.path = newPath;
+                                }}
+                            />
+                        </Flex> */}
+                    </Box>
+                </Flex>
+            </Flex>
+
+        </>
+    );
+};
+
+export default ZenBoardSettings;

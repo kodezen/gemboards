@@ -31,11 +31,12 @@ import { IoIosArrowDown } from 'react-icons/io';
 import { CiSquareCheck } from "react-icons/ci";
 import Assignee from './components/assignee';
 import CardDate from './components/cardDate';
+import { RiArrowDownSLine } from 'react-icons/ri';
 
 const priorityOptions = [
-    { value: 'high', label: <Text as="span" color="#C9372C" display="flex" alignItems="center" gap="6px" fontSize="14px"><CiFlag1 /> {__('High', 'zenboards')}</Text> },
-    { value: 'medium', label: <Text as="span" color="#E2B203" display="flex" alignItems="center" gap="6px" fontSize="14px"><CiFlag1 /> {__('Medium', 'zenboards')}</Text> },
-    { value: 'low', label: <Text as="span" color="#454F59" display="flex" alignItems="center" gap="6px" fontSize="14px"><CiFlag1 /> {__('Low', 'zenboards')}</Text> },
+    { value: 'high', label: <Text as="span" color="#C9372C" display="flex" alignItems="center" gap="6px" fontSize="14px" fontWeight="500"><CiFlag1 /> {__('High', 'zenboards')}</Text> },
+    { value: 'medium', label: <Text as="span" color="#E2B203" display="flex" alignItems="center" gap="6px" fontSize="14px" fontWeight="500"><CiFlag1 /> {__('Medium', 'zenboards')}</Text> },
+    { value: 'low', label: <Text as="span" color="#454F59" display="flex" alignItems="center" gap="6px" fontSize="14px" fontWeight="500"><CiFlag1 /> {__('Low', 'zenboards')}</Text> },
 ];
 
 const ViewTask = ({
@@ -160,7 +161,7 @@ const ViewTask = ({
                             ) : (
                                 __("Move card", "zenboards")
                             )}
-                            <Icon as={IoIosArrowDown} size="sm" />
+                            <Icon as={RiArrowDownSLine} size="sm" />
                         </Button>
                     </Flex>
                     {/* Assignee */}
@@ -193,13 +194,8 @@ const ViewTask = ({
                                     <CiFlag1 /> {__('Select Priority', 'zenboards')}
                                 </Text>
                             }
-                            className="zenboards-select zenboards-select--width-full zenboards-select--transparent"
+                            className="zenboards-select zenboards-select--width-full zenboards-select--transparent zenboards-select--task-view-priority"
                             classNamePrefix="zenboards-select"
-                            // components={{
-                            //     Option: CustomOption,
-                            //     SingleValue: CustomSingleValue,
-                            //     Placeholder: PriorityPlaceholder
-                            // }}
                             defaultValue={priorityOptions.find(opt => opt.value === (taskPriority.length > 0 ? taskPriority[0].value : ''))}
                             onChange={(e) => {
                                 setFieldValue('priority', e.value)
