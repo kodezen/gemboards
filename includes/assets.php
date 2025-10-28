@@ -1,4 +1,5 @@
 <?php
+
 namespace ZenBoards;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -15,7 +16,7 @@ class Assets {
 
 	public function frontend_scripts() {
 		$route = get_query_var( 'zenboards_app_route' );
-		if (empty( $route )) {
+		if ( empty( $route ) ) {
 			return;
 		}
 
@@ -36,25 +37,25 @@ class Assets {
 		$dependencies = include ZENBOARDS_ASSETS_DIR_PATH . sprintf( 'build/app.%s.asset.php', ZENBOARDS_VERSION );
 
 		wp_enqueue_script(
-            'zenboards-app-scripts',
-            ZENBOARDS_ASSETS_URI . sprintf( 'build/app.%s.js', ZENBOARDS_VERSION ),
-            $dependencies['dependencies'],
-            $dependencies['version'],
-            true
-        );
+			'zenboards-app-scripts',
+			ZENBOARDS_ASSETS_URI . sprintf( 'build/app.%s.js', ZENBOARDS_VERSION ),
+			$dependencies['dependencies'],
+			$dependencies['version'],
+			true
+		);
 		wp_localize_script( 'zenboards-app-scripts', 'ZenBoardsGlobal', $this->get_scripts_data() );
 		wp_set_script_translations( 'zenboards-app-scripts', 'zenboards', ZENBOARDS_ROOT_DIR_PATH . 'languages' );
 	}
 
-	public function get_scripts_data(){
-		return [
+	public function get_scripts_data() {
+		return apply_filters( 'zenboards/frontend_scripts_data', [
 			'nonce'                 => wp_create_nonce( 'wp_rest' ),
-			'zenboards_nonce'         => wp_create_nonce( 'zenboards_nonce' ),
+			'zenboards_nonce'       => wp_create_nonce( 'zenboards_nonce' ),
 			'rest_url'              => esc_url_raw( rest_url() ),
 			'namespace'             => ZENBOARDS_PLUGIN_SLUG . '/v1/',
 			'plugin_root_url'       => ZENBOARDS_PLUGIN_ROOT_URI,
 			'plugin_root_path'      => ZENBOARDS_ROOT_DIR_PATH,
-			'ajax_url'               => esc_url( admin_url( 'admin-ajax.php' ) ),
+			'ajax_url'              => esc_url( admin_url( 'admin-ajax.php' ) ),
 			'admin_url'             => admin_url(),
 			'site_url'              => site_url(),
 			'route_path'            => wp_parse_url( admin_url(), PHP_URL_PATH ),
@@ -62,16 +63,16 @@ class Assets {
 			'is_rtl'                => is_rtl(),
 			'is_admin'              => is_admin(),
 			'current_user_can'      => [
-				'manage_options'            => current_user_can( 'manage_options' ),
+				'manage_options' => current_user_can( 'manage_options' ),
 			],
-			'app_route' => [
-				'route'      => get_query_var('zenboards_app_route'),
-				'board_id'   => get_query_var('board_id'),
-				'project_id' => get_query_var('project_id'),
-				'sprint_id'  => get_query_var('sprint_id'),
-				'team_id'    => get_query_var('team_id'),
+			'app_route'             => [
+				'route'      => get_query_var( 'zenboards_app_route' ),
+				'board_id'   => get_query_var( 'board_id' ),
+				'project_id' => get_query_var( 'project_id' ),
+				'sprint_id'  => get_query_var( 'sprint_id' ),
+				'team_id'    => get_query_var( 'team_id' ),
 			]
-		];
+		] );
 	}
 
 }
