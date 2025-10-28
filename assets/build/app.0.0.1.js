@@ -7930,7 +7930,15 @@ const ProjectMenus = ({
                 padding: "4px",
                 minWidth: "auto",
                 height: "auto",
-                onClick: () => setProjectId(project.id),
+                outline: 'none',
+                onClick: e => {
+                  e.stopPropagation();
+                  setProjectId(project.id);
+                }
+                // _hover={{
+                //     background: "#f4f4f5",
+                // }}
+                ,
                 children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(react_icons_go__WEBPACK_IMPORTED_MODULE_15__.GoPlus, {})
               })
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_19__.Portal, {

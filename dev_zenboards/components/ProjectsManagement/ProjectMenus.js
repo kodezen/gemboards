@@ -199,7 +199,14 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
                                         padding="4px"
                                         minWidth="auto"
                                         height="auto"
-                                        onClick={() => setProjectId(project.id)}
+                                        outline={'none'}
+                                        onClick={(e) => {
+                                            e.stopPropagation()
+                                            setProjectId(project.id)
+                                        }}
+                                        // _hover={{
+                                        //     background: "#f4f4f5",
+                                        // }}
                                     >
                                         <GoPlus />
                                     </Button>
