@@ -146,7 +146,7 @@ class Card extends AbstractAjaxHandler {
 		}
 
 		if ( ! empty( $request['priority'] ) ) {
-			wp_set_object_terms( $card->get_id(), $request['priority'], 'zenboards_priority' );
+			wp_set_object_terms( $card->get_task_id(), $request['priority'], 'zenboards_priority' );
 		}
 
 		do_action( 'zenboards/card/created', $card );

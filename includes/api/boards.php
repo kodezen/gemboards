@@ -162,6 +162,7 @@ class Boards extends WP_REST_Controller {
 				$labels           = get_the_terms( $task_id, ZENBOARDS_PLUGIN_SLUG . '_label' ) ?: [];
 
 				$priority_data = $this->normalize_terms( $priority );
+				$priority_data = reset( $priority_data ) ?? null;
 
 				$labels_data = array_map( function ( $term ) {
 					return [
@@ -290,37 +291,37 @@ class Boards extends WP_REST_Controller {
 			'$schema'    => 'http://json-schema.org/draft-04/schema#',
 			'type'       => 'object',
 			'properties' => [
-				'id'    => [
+				'id'           => [
 					'description' => __( 'Unique identifier for the board.', 'zenboards' ),
 					'type'        => 'integer',
 					'context'     => [ 'view', 'edit' ],
 				],
-				'project_id'  => [
+				'project_id'   => [
 					'description' => __( 'Unique identifier for the project.', 'zenboards' ),
 					'type'        => 'integer',
 					'context'     => [ 'view', 'edit' ],
 				],
-				'folder_id'   => [
+				'folder_id'    => [
 					'description' => __( 'Unique identifier for the folder.', 'zenboards' ),
 					'type'        => 'integer',
 					'context'     => [ 'view', 'edit' ],
 				],
-				'title' => [
+				'title'        => [
 					'description' => __( 'The title of the board.', 'zenboards' ),
 					'type'        => 'string',
 					'context'     => [ 'view', 'edit' ],
 				],
-				'icon_color' => [
+				'icon_color'   => [
 					'description' => __( 'The icon color of the board.', 'zenboards' ),
 					'type'        => 'string',
 					'context'     => [ 'view', 'edit' ],
 				],
-				'board_type'  => [
+				'board_type'   => [
 					'description' => __( 'The type of the board.', 'zenboards' ),
 					'type'        => 'string',
 					'context'     => [ 'view', 'edit' ],
 				],
-				'board_status'  => [
+				'board_status' => [
 					'description' => __( 'The status of the board.', 'zenboards' ),
 					'type'        => 'string',
 					'context'     => [ 'view', 'edit' ],
@@ -343,7 +344,7 @@ class Boards extends WP_REST_Controller {
 					'format'      => 'date-time',
 					'description' => __( 'Update datetime', 'zenboards' ),
 				],
-				'columns'     => [
+				'columns'      => [
 					'description' => __( 'List of columns for this board.', 'zenboards' ),
 					'type'        => 'array',
 					'context'     => [ 'view' ],
@@ -513,7 +514,7 @@ class Boards extends WP_REST_Controller {
 						],
 					],
 				],
-				'labels'      => [
+				'labels'       => [
 					'type'  => 'array',
 					'items' => [
 						'type'       => 'object',
