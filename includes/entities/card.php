@@ -81,7 +81,7 @@ class Card extends AbstractEntity {
 	 *
 	 * @return Datetime|null
 	 */
-	public function get_due_date( string $context = 'view' ): ?Datetime {
+	public function get_due_date( string $context = 'view' ) {
 		return $this->get_prop( 'due_date', $context );
 	}
 

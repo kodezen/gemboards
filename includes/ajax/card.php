@@ -27,6 +27,7 @@ class Card extends AbstractAjaxHandler {
 					'sprint_id'  => 'integer',
 					'sort_order' => 'integer',
 					'due_date'   => 'string',
+					'priority'   => 'string',
 				]
 			],
 			'move_card'          => [
@@ -97,23 +98,21 @@ class Card extends AbstractAjaxHandler {
 		$column_id  = $request['column_id'] ?? 0;
 		$title      = $request['title'] ?? '';
 		$board_id   = $request['board_id'] ?? 0;
-		$sort_order = $request['sort_order'] ?? 0;
+		$sort_order = $request['sort_order'] ?? 1;
 		$sprint_id  = $request['sprint_id'] ?? 0; // Optional sprint ID
 		$due_date   = $request['due_date'] ?? '';
 
 		if ( empty( $title ) || empty( $column_id ) || empty( $board_id ) || empty( $sort_order ) ) {
 			wp_send_json_error( [
-				'message' => 'Title, Column Id, Board Id and Sort Order fields are required.'
+				'message' => __( 'Title, Column Id, Board Id and Sort Order fields are required.', 'zenboards' )
 			] );
 		}
 
 		$task_id = wp_insert_post( [
-			[
-				'post_title'  => $title,
-				'post_type'   => Helper::BOARD_TASK_POST_TYPE,
-				'post_status' => 'publish',
-				'post_author' => get_current_user_id(),
-			]
+			'post_title'  => $title,
+			'post_type'   => Helper::BOARD_TASK_POST_TYPE,
+			'post_status' => 'publish',
+			'post_author' => get_current_user_id(),
 		] );
 		if ( is_wp_error( $task_id ) ) {
 			wp_send_json_error( [
@@ -145,6 +144,11 @@ class Card extends AbstractAjaxHandler {
 				'message' => $result->get_error_message()
 			] );
 		}
+
+		if ( ! empty( $request['priority'] ) ) {
+			wp_set_object_terms( $card->get_id(), $request['priority'], 'zenboards_priority' );
+		}
+
 		do_action( 'zenboards/card/created', $card );
 		wp_send_json_success( $this->get_card_data( $card ) );
 	}
@@ -389,7 +393,8 @@ class Card extends AbstractAjaxHandler {
 
 	private function get_card_data( \ZenBoards\Entities\Card $card ): array {
 		return array_merge( $card->get_data(), [
-			'due_date' => $card->get_due_date() ? $card->get_due_date()->format( 'Y-m-d' ) : null
+			'due_date'   => $card->get_due_date() ? $card->get_due_date()->format( 'Y-m-d' ) : null,
+			'updated_at' => $card->get_date_updated() ? $card->get_date_updated()->format( 'Y-m-d H:i:s' ) : null,
 		] );
 	}
 }
