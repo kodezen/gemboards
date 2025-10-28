@@ -246,6 +246,7 @@ class Board extends AbstractAjaxHandler {
 
 	private function get_board_array( \ZenBoards\Entities\Board $board ): array {
 		return array_merge( $board->get_data(), [
+			'id' => $board->get_id(),
 			'created_at' => $board->get_date_created_at() ? $board->get_date_created_at()->format( 'Y-m-d H:i:s' ) : null,
 			'updated_at' => $board->get_date_updated_at() ? $board->get_date_updated_at()->format( 'Y-m-d H:i:s' ) : null,
 		] );

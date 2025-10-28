@@ -77,22 +77,8 @@ class Boards extends WP_REST_Controller {
 			$items = [];
 			/** @var Board $board */
 			foreach ( ( $query->get_results() ?? [] ) as $board ) {
-				$items[] = [
-					'board_id'    => $board->get_id(),
-					'project_id'  => $board->get_project_id(),
-					'folder_id'   => $board->get_project_id(),
-					'board_title' => $board->get_title(),
-					'board_type'  => $board->get_board_type(),
-					'created_at'  => [
-						'date'          => $board->get_date_created_at() ? $board->get_date_created_at()->format( 'Y-m-d H:i:s.u' ) : null,
-						'timezone_type' => 3,
-						'timezone'      => 'UTC',
-					],
-					'owner_id'    => $board->get_owner_id(),
-				];
+				$items[] = $this->get_board_array( $board );
 			}
-			$schema = $this->get_collection_schema();
-			$items  = array_map( fn( $item ) => $this->cast_with_schema( $item, $schema['items'] ), $items );
 
 			return rest_ensure_response( $items );
 		} catch ( ZenboardsInvalidArgumentException $e ) {
@@ -110,25 +96,18 @@ class Boards extends WP_REST_Controller {
 		/** @var Column[] $columns */
 		$columns = $board->get_columns();
 
-		$response = [
-			'board_id'    => $board->get_id(),
-			'project_id'  => $board->get_project_id(),
-			'folder_id'   => $board->get_folder_id(),
-			'board_title' => $board->get_title(),
-			'board_type'  => $board->get_board_type(),
-			'columns'     => [],
-			'labels'      => array_map( function ( $term ) {
-				return [
-					'id'         => $term->term_id,
-					'name'       => $term->name,
-					'bg_color'   => get_term_meta( $term->term_id, 'bg_color', true ) ?: '#cccccc',
-					'text_color' => get_term_meta( $term->term_id, 'text_color', true ) ?: '#000000',
-				];
-			}, get_terms( [
-				'taxonomy'   => ZENBOARDS_PLUGIN_SLUG . '_label',
-				'hide_empty' => false,
-			] ) ),
-		];
+		$response           = $this->get_board_array( $board );
+		$response['labels'] = array_map( function ( $term ) {
+			return [
+				'id'         => $term->term_id,
+				'name'       => $term->name,
+				'bg_color'   => get_term_meta( $term->term_id, 'bg_color', true ) ?: '#cccccc',
+				'text_color' => get_term_meta( $term->term_id, 'text_color', true ) ?: '#000000',
+			];
+		}, get_terms( [
+			'taxonomy'   => ZENBOARDS_PLUGIN_SLUG . '_label',
+			'hide_empty' => false,
+		] ) );
 
 		$assignee_ids = [];
 
@@ -241,7 +220,7 @@ class Boards extends WP_REST_Controller {
 					'description_rendered' => get_post_meta( $task_id, 'task_rendered', true ),
 					'description'          => $task_description,
 					'sort_order'           => $card->get_sort_order(),
-					'due_date' => $card->get_due_date() ? $card->get_due_date()->format( 'Y-m-d' ) : '',
+					'due_date'             => $card->get_due_date() ? $card->get_due_date()->format( 'Y-m-d' ) : '',
 					'assignee'             => $assignee_list,
 					'comments'             => $comment_data,
 					'activity'             => [],
@@ -261,14 +240,11 @@ class Boards extends WP_REST_Controller {
 			];
 		}
 
-		$schema   = $this->get_item_schema();
-		$response = $this->cast_with_schema( $response, $schema );
-
 		$user_id = get_current_user_id();
 		if ( $user_id ) {
 			$recently_open = get_user_meta( $user_id, 'zenboards_recently_open', true );
 			$recently_open = is_array( $recently_open ) ? $recently_open : [];
-			$board_id      = (int) $response['board_id'];
+			$board_id      = (int) $response['id'];
 
 			if ( ! empty( $recently_open ) ) {
 				$has_item = in_array( $board_id, array_column( $recently_open, 'board_id' ), true );
@@ -314,7 +290,7 @@ class Boards extends WP_REST_Controller {
 			'$schema'    => 'http://json-schema.org/draft-04/schema#',
 			'type'       => 'object',
 			'properties' => [
-				'board_id'    => [
+				'id'    => [
 					'description' => __( 'Unique identifier for the board.', 'zenboards' ),
 					'type'        => 'integer',
 					'context'     => [ 'view', 'edit' ],
@@ -329,8 +305,13 @@ class Boards extends WP_REST_Controller {
 					'type'        => 'integer',
 					'context'     => [ 'view', 'edit' ],
 				],
-				'board_title' => [
+				'title' => [
 					'description' => __( 'The title of the board.', 'zenboards' ),
+					'type'        => 'string',
+					'context'     => [ 'view', 'edit' ],
+				],
+				'icon_color' => [
+					'description' => __( 'The icon color of the board.', 'zenboards' ),
 					'type'        => 'string',
 					'context'     => [ 'view', 'edit' ],
 				],
@@ -339,10 +320,28 @@ class Boards extends WP_REST_Controller {
 					'type'        => 'string',
 					'context'     => [ 'view', 'edit' ],
 				],
-				'board_slug'  => [
-					'description' => __( 'The slug of the board.', 'zenboards' ),
+				'board_status'  => [
+					'description' => __( 'The status of the board.', 'zenboards' ),
 					'type'        => 'string',
 					'context'     => [ 'view', 'edit' ],
+				],
+				'is_private'   => [
+					'type'        => 'integer',
+					'description' => __( 'Is private?', 'zenboards' ),
+				],
+				'owner_id'     => [
+					'type'        => 'integer',
+					'description' => __( 'Owner user ID', 'zenboards' ),
+				],
+				'created_at'   => [
+					'type'        => 'string',
+					'format'      => 'date-time',
+					'description' => __( 'Creation datetime', 'zenboards' ),
+				],
+				'updated_at'   => [
+					'type'        => 'string',
+					'format'      => 'date-time',
+					'description' => __( 'Update datetime', 'zenboards' ),
 				],
 				'columns'     => [
 					'description' => __( 'List of columns for this board.', 'zenboards' ),
@@ -537,49 +536,53 @@ class Boards extends WP_REST_Controller {
 			'items'   => [
 				'type'       => 'object',
 				'properties' => [
-					'board_id'    => [
+					'id'           => [
 						'type'        => 'integer',
 						'description' => __( 'Board ID', 'zenboards' ),
 					],
-					'project_id'  => [
+					'project_id'   => [
 						'description' => __( 'Unique identifier for the project.', 'zenboards' ),
 						'type'        => 'integer',
 						'context'     => [ 'view', 'edit' ],
 					],
-					'folder_id'   => [
+					'folder_id'    => [
 						'description' => __( 'Unique identifier for the folder.', 'zenboards' ),
 						'type'        => 'integer',
 						'context'     => [ 'view', 'edit' ],
 					],
-					'board_title' => [
+					'title'        => [
 						'type'        => 'string',
 						'description' => __( 'Board title', 'zenboards' ),
 					],
-					'board_type'  => [
+					'icon_color'   => [
+						'type'        => 'string',
+						'description' => __( 'Icon color', 'zenboards' ),
+					],
+					'board_type'   => [
 						'type'        => 'string',
 						'description' => __( 'Board type', 'zenboards' ),
 					],
-					'created_at'  => [
-						'type'       => 'object',
-						'properties' => [
-							'date'          => [
-								'type'        => 'string',
-								'format'      => 'date-time',
-								'description' => __( 'Creation datetime', 'zenboards' ),
-							],
-							'timezone_type' => [
-								'type'        => 'integer',
-								'description' => __( 'Timezone type', 'zenboards' ),
-							],
-							'timezone'      => [
-								'type'        => 'string',
-								'description' => __( 'Timezone name', 'zenboards' ),
-							],
-						],
+					'board_status' => [
+						'type'        => 'string',
+						'description' => __( 'Board status', 'zenboards' ),
 					],
-					'owner_id'    => [
+					'owner_id'     => [
 						'type'        => 'integer',
 						'description' => __( 'Owner user ID', 'zenboards' ),
+					],
+					'is_private'   => [
+						'type'        => 'integer',
+						'description' => __( 'Is private?', 'zenboards' ),
+					],
+					'created_at'   => [
+						'type'        => 'string',
+						'format'      => 'date-time',
+						'description' => __( 'Creation datetime', 'zenboards' ),
+					],
+					'updated_at'   => [
+						'type'        => 'string',
+						'format'      => 'date-time',
+						'description' => __( 'Update datetime', 'zenboards' ),
 					],
 				],
 			],
@@ -595,41 +598,11 @@ class Boards extends WP_REST_Controller {
 		// );
 	}
 
-	protected function cast_with_schema( $data, $schema ) {
-		if ( ! isset( $schema['type'] ) ) {
-			return $data;
-		}
-
-		// Convert Collection to array before processing
-		if ( $data instanceof \ZenBoards\WpOrm\Collection ) {
-			$data = $data->toArray();
-		}
-
-		switch ( $schema['type'] ) {
-			case 'object':
-				$result = [];
-				$props  = $schema['properties'] ?? [];
-				foreach ( $props as $key => $subschema ) {
-					if ( isset( $data[ $key ] ) ) {
-						$result[ $key ] = $this->cast_with_schema( $data[ $key ], $subschema );
-					}
-				}
-
-				return $result;
-
-			case 'array':
-				$items_schema = $schema['items'] ?? [];
-
-				return array_map( fn( $item ) => $this->cast_with_schema( $item, $items_schema ), $data );
-
-			case 'integer':
-				return (int) $data;
-
-			case 'string':
-				return is_array( $data ) ? '' : (string) $data;
-
-			default:
-				return $data;
-		}
+	private function get_board_array( Board $board ): array {
+		return array_merge( $board->get_data(), [
+			'id'         => $board->get_id(),
+			'created_at' => $board->get_date_created_at() ? $board->get_date_created_at()->format( 'Y-m-d H:i:s' ) : null,
+			'updated_at' => $board->get_date_updated_at() ? $board->get_date_updated_at()->format( 'Y-m-d H:i:s' ) : null,
+		] );
 	}
 }
