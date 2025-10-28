@@ -1,5 +1,8 @@
 <?php
+
 namespace ZenBoards;
+
+use ZenBoards\Utils\Helper;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -13,82 +16,83 @@ class RewriteRules {
 	}
 
 	public function add_rewrite_rules() {
-        // Agile Method
+		// Agile Method
 
-        // Project
-        // └── Sprints
-        //     └── Boards (views of sprint tasks)
+		// Project
+		// └── Sprints
+		//     └── Boards (views of sprint tasks)
 
 		// === Workspace Root ===
-        add_rewrite_rule(
-            '^workspace/?$',
-            'index.php?zenboards_app_route=workspace',
-            'top'
-        );
+		$path = Helper::get_settings( 'path', 'workspace' );
+		add_rewrite_rule(
+			"^$path/?$",
+			"index.php?zenboards_app_route=$path",
+			'top'
+		);
 
-        // === Boards ===
-        add_rewrite_rule(
-            '^workspace/boards/?$',
-            'index.php?zenboards_app_route=boards',
-            'top'
-        );
-        
-        add_rewrite_rule(
-            '^workspace/boards/([0-9]+)/?$',
-            'index.php?zenboards_app_route=boards&board_id=$matches[1]',
-            'top'
-        );
+		// === Boards ===
+		add_rewrite_rule(
+			"^$path/boards/?$",
+			'index.php?zenboards_app_route=boards',
+			'top'
+		);
 
-        add_rewrite_rule(
-            '^workspace/boards/([0-9]+)/backlog/?$',
-            'index.php?zenboards_app_route=boards/backlog&board_id=$matches[1]',
-            'top'
-        );
+		add_rewrite_rule(
+			"^$path/boards/([0-9]+)/?$",
+			'index.php?zenboards_app_route=boards&board_id=$matches[1]',
+			'top'
+		);
 
-        // === Projects & Sprints ===
-        add_rewrite_rule(
-            '^workspace/projects/([0-9]+)/sprints/?$',
-            'index.php?zenboards_app_route=projects/sprints&project_id=$matches[1]',
-            'top'
-        );
+		add_rewrite_rule(
+			"^$path/boards/([0-9]+)/backlog/?$",
+			'index.php?zenboards_app_route=boards/backlog&board_id=$matches[1]',
+			'top'
+		);
 
-        add_rewrite_rule(
-            '^workspace/projects/([0-9]+)/sprints/([0-9]+)/?$',
-            'index.php?zenboards_app_route=projects/sprints/view&project_id=$matches[1]&sprint_id=$matches[2]',
-            'top'
-        );
+		// === Projects & Sprints ===
+		add_rewrite_rule(
+			"^$path/projects/([0-9]+)/sprints/?$",
+			'index.php?zenboards_app_route=projects/sprints&project_id=$matches[1]',
+			'top'
+		);
 
-        add_rewrite_rule(
-            '^workspace/projects/([0-9]+)/sprints/([0-9]+)/board/?$',
-            'index.php?zenboards_app_route=projects/sprints/board&project_id=$matches[1]&sprint_id=$matches[2]',
-            'top'
-        );
+		add_rewrite_rule(
+			"^$path/projects/([0-9]+)/sprints/([0-9]+)/?$",
+			'index.php?zenboards_app_route=projects/sprints/view&project_id=$matches[1]&sprint_id=$matches[2]',
+			'top'
+		);
 
-        // === Teams ===
-        add_rewrite_rule(
-            '^workspace/team/([0-9]+)/?$',
-            'index.php?zenboards_app_route=team&team_id=$matches[1]',
-            'top'
-        );
-        // === Profile ===
-        add_rewrite_rule(
-            '^workspace/profile/?$',
-            'index.php?zenboards_app_route=profile',
-            'top'
-        );
+		add_rewrite_rule(
+			"^$path/projects/([0-9]+)/sprints/([0-9]+)/board/?$",
+			'index.php?zenboards_app_route=projects/sprints/board&project_id=$matches[1]&sprint_id=$matches[2]',
+			'top'
+		);
 
-        // Settings
-        add_rewrite_rule(
-            '^workspace/settings/?$',
-            'index.php?zenboards_app_route=settings',
-            'top'
-        );
+		// === Teams ===
+		add_rewrite_rule(
+			"^$path/team/([0-9]+)/?$",
+			'index.php?zenboards_app_route=team&team_id=$matches[1]',
+			'top'
+		);
+		// === Profile ===
+		add_rewrite_rule(
+			"^$path/profile/?$",
+			'index.php?zenboards_app_route=profile',
+			'top'
+		);
 
-         add_rewrite_rule(
-            '^workspace/login/?$',
-            'index.php?zenboards_app_route=login',
-            'top'
-        );
+		// Settings
+		add_rewrite_rule(
+			"^$path/settings/?$",
+			'index.php?zenboards_app_route=settings',
+			'top'
+		);
+
+		add_rewrite_rule(
+			"^$path/login/?$",
+			'index.php?zenboards_app_route=login',
+			'top'
+		);
 	}
 
 	public function set_query_vars( $vars ) {
@@ -97,6 +101,7 @@ class RewriteRules {
 		$vars[] = 'project_id';
 		$vars[] = 'sprint_id';
 		$vars[] = 'team_id';
+
 		return $vars;
 	}
 }

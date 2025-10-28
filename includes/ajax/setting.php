@@ -14,25 +14,25 @@ class Setting extends AbstractAjaxHandler {
 	public function __construct() {
 		$this->actions = [
 			'get_profile_settings'    => [
-				'callback'   => [ $this, 'get_profile_settings' ],
+				'callback' => [ $this, 'get_profile_settings' ],
 			],
 			'update_profile_settings' => [
-				'callback'   => [ $this, 'update_profile_settings' ],
-				'fields'     => [
+				'callback' => [ $this, 'update_profile_settings' ],
+				'fields'   => [
 					'first_name'           => 'string',
 					'last_name'            => 'string',
 					'email'                => 'email',
 					'avatar_attachment_id' => 'int'
 				]
 			],
-			'promote_to_admin'=> [
+			'promote_to_admin'        => [
 				'callback'   => [ $this, 'promote_to_admin' ],
 				'permission' => 'manage_roles',
 				'fields'     => [
 					'user_id' => 'int'
 				]
 			],
-			'revoke_admin_access'=> [
+			'revoke_admin_access'     => [
 				'callback'   => [ $this, 'revoke_admin_access' ],
 				'permission' => 'manage_roles',
 				'fields'     => [
@@ -201,7 +201,7 @@ class Setting extends AbstractAjaxHandler {
 	}
 
 	public function promote_to_admin( array $payload ) {
-		if( ! isset( $payload['user_id'] ) ) {
+		if ( ! isset( $payload['user_id'] ) ) {
 			wp_send_json_error( [ 'message' => 'User ID is required.' ] );
 		}
 
@@ -217,7 +217,7 @@ class Setting extends AbstractAjaxHandler {
 	}
 
 	public function revoke_admin_access( array $payload ) {
-		if( ! isset( $payload['user_id'] ) ) {
+		if ( ! isset( $payload['user_id'] ) ) {
 			wp_send_json_error( [ 'message' => 'User ID is required.' ] );
 		}
 
@@ -242,7 +242,8 @@ class Setting extends AbstractAjaxHandler {
 
 	public function update_settings( array $payload ) {
 		Base::save_settings( $payload );
-		$this->get_settings();
+		flush_rewrite_rules();
+		wp_send_json_success( $this->get_settings() );
 	}
 
 }
