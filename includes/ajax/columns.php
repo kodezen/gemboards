@@ -26,6 +26,7 @@ class Columns extends AbstractAjaxHandler {
 					'column_title' => 'string',
 					'board_id'     => 'integer',
 					'column_slug'  => 'string',
+					'column_color' => 'string',
 					'sort_order'   => 'integer',
 				]
 			],
@@ -73,6 +74,7 @@ class Columns extends AbstractAjaxHandler {
 		$board_id    = $request['board_id'];
 		$column_slug = $request['column_slug'] ?? sanitize_title( $title );
 		$sort_order  = $request['sort_order'] ?? 0;
+		$color       = $request['column_color'] ?? null;
 
 		if ( $id ) {
 			$column = Helper::get_column( $id );
@@ -88,6 +90,7 @@ class Columns extends AbstractAjaxHandler {
 		$column->set_board_id( $board_id );
 		$column->set_title( $title );
 		$column->set_slug( $column_slug );
+		$column->set_color( $color );
 		$column->set_sort_order( $sort_order );
 		$result = $column->save();
 		if ( is_wp_error( $result ) ) {

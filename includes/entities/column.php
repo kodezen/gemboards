@@ -14,8 +14,8 @@ class Column extends AbstractEntity {
 		'board_id'   => 0,
 		'title'      => '',
 		'slug'       => '',
+		'color'      => null,
 		'sort_order' => 1,
-		'updated_at' => '',
 	];
 
 	public function get_board_id( string $context = 'view' ) {
@@ -30,6 +30,10 @@ class Column extends AbstractEntity {
 		return $this->get_prop( 'slug', $context );
 	}
 
+	public function get_color( string $context = 'view' ) {
+		return $this->get_prop( 'color', $context );
+	}
+
 	public function get_sort_order( string $context = 'view' ) {
 		return $this->get_prop( 'sort_order', $context );
 	}
@@ -39,7 +43,7 @@ class Column extends AbstractEntity {
 	}
 
 	public function set_board_id( int $value ) {
-		$this->set_prop( 'project_id', $value );
+		$this->set_prop( 'board_id', $value );
 	}
 
 	public function set_title( $value ) {
@@ -48,6 +52,10 @@ class Column extends AbstractEntity {
 
 	public function set_slug( $value ) {
 		$this->set_prop( 'slug', $value );
+	}
+
+	public function set_color( $value ) {
+		$this->set_prop( 'color', $value );
 	}
 
 	public function set_sort_order( int $value ) {

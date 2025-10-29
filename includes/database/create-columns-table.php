@@ -16,6 +16,7 @@ class CreateColumnsTable {
             board_id BIGINT(20) UNSIGNED NOT NULL,
             title VARCHAR(255),
             slug VARCHAR(100),
+            color VARCHAR(20) default NULL,
             sort_order INT
         ) $charset_collate;";
 		dbDelta( $sql );
