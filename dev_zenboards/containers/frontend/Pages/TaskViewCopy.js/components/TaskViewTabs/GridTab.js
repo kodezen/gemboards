@@ -1,19 +1,22 @@
 import React from 'react';
 import { __ } from '@wordpress/i18n';
 import { Box, Button, Flex, Icon, Input, Text } from '@chakra-ui/react';
-import { DndContext } from '@dnd-kit/core';
+import { closestCenter, DndContext, DragOverlay } from '@dnd-kit/core';
 import { horizontalListSortingStrategy, SortableContext } from '@dnd-kit/sortable';
 import { GoPlus } from 'react-icons/go';
 import SortableColumn from '../SortableColumn/SortableColumn';
 import { generateSlug } from '@ZBUtils/helper';
 import { useFormikContext } from 'formik';
+import SortableCardPlacholder from '../SortableCardPlacholder';
 
 const GridTab = ({
     handleDragStart,
     sensors,
     handleDragEnd,
     setActiveColumn,
+    activeColumn,
     setActiveCard,
+    activeCard,
     columns,
     openCardId,
     setOpenCardId,
@@ -36,6 +39,7 @@ const GridTab = ({
                 <DndContext
                     sensors={sensors}
                     onDragStart={handleDragStart}
+                    collisionDetection={closestCenter}
                     onDragEnd={(event) => {
                         handleDragEnd(event);
                         setActiveColumn(null);
@@ -45,6 +49,9 @@ const GridTab = ({
                         setActiveColumn(null);
                     }}
                 >
+                    <DragOverlay dropAnimation={{ duration: 200, easing: 'ease' }}>
+                        {(activeCard || activeColumn) && <SortableCardPlacholder card={activeCard} column={activeColumn} isOverlay />}
+                    </DragOverlay>
                     <SortableContext
                         items={columns?.map(col => `column-${col?.id}`)}
                         strategy={horizontalListSortingStrategy}

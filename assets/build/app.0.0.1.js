@@ -21185,6 +21185,114 @@ const ListRow = ({
 
 /***/ }),
 
+/***/ "./dev_zenboards/containers/frontend/Pages/TaskViewCopy.js/components/SortableCardPlacholder.js":
+/*!******************************************************************************************************!*\
+  !*** ./dev_zenboards/containers/frontend/Pages/TaskViewCopy.js/components/SortableCardPlacholder.js ***!
+  \******************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/box/box.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/typography/text.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/stack/v-stack.js");
+/* harmony import */ var _dnd_kit_sortable__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @dnd-kit/sortable */ "./node_modules/@dnd-kit/sortable/dist/sortable.esm.js");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__);
+
+
+
+
+const SortableCardPlaceholder = ({
+  card,
+  column
+}) => {
+  var _column$cards$length, _column$cards$length2;
+  const isCard = !!card;
+  const title = isCard ? card?.title : column?.title;
+  const {
+    attributes,
+    listeners,
+    setNodeRef,
+    transform,
+    transition,
+    isDragging
+  } = (0,_dnd_kit_sortable__WEBPACK_IMPORTED_MODULE_0__.useSortable)({
+    id: card ? `card-${card?.id}` : `column-${column?.id}`
+  });
+  console.log({
+    attributes,
+    listeners,
+    setNodeRef,
+    transform,
+    transition,
+    isDragging
+  });
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Box, {
+    width: isCard ? '250px' : '256px',
+    minHeight: isCard ? '100px' : 'auto',
+    background: "#fff",
+    boxShadow: "0px 4px 8px rgba(0,0,0,0.15)",
+    padding: "12px",
+    borderRadius: "6px",
+    opacity: "0.7",
+    transform: "scale(1.02)",
+    transition: "transform 0.1s ease",
+    display: "flex",
+    flexDirection: "column",
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Text, {
+      fontWeight: "600",
+      fontSize: "14px",
+      color: "var(--zenboards-text-color)",
+      isTruncated: true,
+      mb: "8px",
+      children: title || (isCard ? 'Card' : 'Column')
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Box, {
+      background: "var(--zenboards-border-color)",
+      height: "1px",
+      width: "100%",
+      margin: "6px 0 12px 0"
+    }), !isCard && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.VStack, {
+      align: "stretch",
+      spacing: "6px",
+      maxHeight: "400px",
+      overflow: "hidden",
+      children: [((_column$cards$length = column?.cards?.length) !== null && _column$cards$length !== void 0 ? _column$cards$length : 0) > 0 ? column.cards.slice(0, 4).map(c => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Box, {
+        background: "#F6F7F8",
+        border: "1px solid var(--zenboards-border-color)",
+        borderRadius: "4px",
+        padding: "8px",
+        boxShadow: "0 1px 2px rgba(0,0,0,0.08)",
+        textOverflow: "ellipsis",
+        whiteSpace: "nowrap",
+        overflow: "hidden",
+        fontSize: "13px",
+        color: "var(--zenboards-text-color)",
+        minH: '100px',
+        children: c.title || 'Untitled Task'
+      }, c.id)) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Text, {
+        fontSize: "12px",
+        color: "gray.500",
+        textAlign: "center",
+        children: "No cards"
+      }), ((_column$cards$length2 = column?.cards?.length) !== null && _column$cards$length2 !== void 0 ? _column$cards$length2 : 0) > 4 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Text, {
+        fontSize: "12px",
+        color: "gray.400",
+        textAlign: "center",
+        children: ["+", column.cards.length - 4, " more\u2026"]
+      })]
+    })]
+  });
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (SortableCardPlaceholder);
+
+/***/ }),
+
 /***/ "./dev_zenboards/containers/frontend/Pages/TaskViewCopy.js/components/SortableColumn/SortableColumn.js":
 /*!*************************************************************************************************************!*\
   !*** ./dev_zenboards/containers/frontend/Pages/TaskViewCopy.js/components/SortableColumn/SortableColumn.js ***!
@@ -21852,19 +21960,21 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/box/box.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/flex/flex.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/icon/icon.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/typography/text.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/input/input.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/button/button.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/box/box.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/flex/flex.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/icon/icon.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/typography/text.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/input/input.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/button/button.js");
 /* harmony import */ var _dnd_kit_core__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @dnd-kit/core */ "./node_modules/@dnd-kit/core/dist/core.esm.js");
 /* harmony import */ var _dnd_kit_sortable__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @dnd-kit/sortable */ "./node_modules/@dnd-kit/sortable/dist/sortable.esm.js");
-/* harmony import */ var react_icons_go__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! react-icons/go */ "./node_modules/react-icons/go/index.mjs");
+/* harmony import */ var react_icons_go__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! react-icons/go */ "./node_modules/react-icons/go/index.mjs");
 /* harmony import */ var _SortableColumn_SortableColumn__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../SortableColumn/SortableColumn */ "./dev_zenboards/containers/frontend/Pages/TaskViewCopy.js/components/SortableColumn/SortableColumn.js");
 /* harmony import */ var _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @ZBUtils/helper */ "./dev_zenboards/utils/helper.js");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__);
+/* harmony import */ var _SortableCardPlacholder__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../SortableCardPlacholder */ "./dev_zenboards/containers/frontend/Pages/TaskViewCopy.js/components/SortableCardPlacholder.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__);
+
 
 
 
@@ -21880,7 +21990,9 @@ const GridTab = ({
   sensors,
   handleDragEnd,
   setActiveColumn,
+  activeColumn,
   setActiveCard,
+  activeCard,
   columns,
   openCardId,
   setOpenCardId,
@@ -21891,17 +22003,18 @@ const GridTab = ({
 }) => {
   // const { setFieldValue, handleSubmit } = useFormikContext();
 
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Box, {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Box, {
     overflowX: "auto",
-    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Flex, {
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Flex, {
       padding: "16px 12px 16px 16px",
       gap: "8px",
       alignItems: "flex-start",
       w: "fit-content",
       height: "calc(100vh - 174px)",
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_dnd_kit_core__WEBPACK_IMPORTED_MODULE_2__.DndContext, {
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_dnd_kit_core__WEBPACK_IMPORTED_MODULE_2__.DndContext, {
         sensors: sensors,
         onDragStart: handleDragStart,
+        collisionDetection: _dnd_kit_core__WEBPACK_IMPORTED_MODULE_2__.closestCenter,
         onDragEnd: event => {
           handleDragEnd(event);
           setActiveColumn(null);
@@ -21910,10 +22023,20 @@ const GridTab = ({
           setActiveCard(null);
           setActiveColumn(null);
         },
-        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_dnd_kit_sortable__WEBPACK_IMPORTED_MODULE_3__.SortableContext, {
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_dnd_kit_core__WEBPACK_IMPORTED_MODULE_2__.DragOverlay, {
+          dropAnimation: {
+            duration: 200,
+            easing: 'ease'
+          },
+          children: (activeCard || activeColumn) && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_SortableCardPlacholder__WEBPACK_IMPORTED_MODULE_6__["default"], {
+            card: activeCard,
+            column: activeColumn,
+            isOverlay: true
+          })
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_dnd_kit_sortable__WEBPACK_IMPORTED_MODULE_3__.SortableContext, {
           items: columns?.map(col => `column-${col?.id}`),
           strategy: _dnd_kit_sortable__WEBPACK_IMPORTED_MODULE_3__.horizontalListSortingStrategy,
-          children: columns?.length > 0 && columns?.map((column, index) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_SortableColumn_SortableColumn__WEBPACK_IMPORTED_MODULE_4__["default"], {
+          children: columns?.length > 0 && columns?.map((column, index) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_SortableColumn_SortableColumn__WEBPACK_IMPORTED_MODULE_4__["default"], {
             index: index,
             setCurrentColumnId: setCurrentColumnId,
             column: column,
@@ -21922,8 +22045,8 @@ const GridTab = ({
             openCardId: openCardId,
             setOpenCardId: setOpenCardId
           }, column?.id))
-        })
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Flex, {
+        })]
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Flex, {
         cursor: "pointer",
         gap: "8px",
         flexDirection: "column",
@@ -21933,7 +22056,7 @@ const GridTab = ({
         p: "2px",
         width: "100%",
         onClick: () => setOpenColumnInput(true),
-        children: [!openColumnInput && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Flex, {
+        children: [!openColumnInput && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Flex, {
           width: "fit-content",
           alignItems: "center",
           gap: "2px",
@@ -21941,22 +22064,22 @@ const GridTab = ({
           border: "1px dashed var(--zenboards-border-color)",
           borderRadius: "4px",
           cursor: "pointer",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Icon, {
-            as: react_icons_go__WEBPACK_IMPORTED_MODULE_10__.GoPlus,
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Icon, {
+            as: react_icons_go__WEBPACK_IMPORTED_MODULE_11__.GoPlus,
             size: "sm"
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.Text, {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.Text, {
             fontSize: "14px",
             whiteSpace: "nowrap",
             fontWeight: "600",
             color: "var(--zenboards-text-color)",
             children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Add Another List', 'zenboards')
           })]
-        }), openColumnInput && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Box, {
+        }), openColumnInput && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Box, {
           bg: "#F6F7F8",
           p: "3",
           borderRadius: "md",
           w: "100%",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.Input, {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.Input, {
             placeholder: "Enter list Name",
             name: "card_title",
             bg: "#FFF",
@@ -21979,10 +22102,10 @@ const GridTab = ({
                 // handleSubmit();
               }
             }
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Flex, {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Flex, {
             gap: "2",
             align: "center",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.Button, {
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_14__.Button, {
               variant: "solid",
               size: "xs",
               bg: "var(--zenboards-primary-color)",
@@ -21990,7 +22113,7 @@ const GridTab = ({
               // onClick={handleSubmit}
               ,
               children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Add List', 'zenboards')
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.Button, {
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_14__.Button, {
               variant: "solid",
               size: "xs",
               bg: "var(--zenboards-text-color)",
@@ -22530,6 +22653,171 @@ const handleCreateColumn = (dispatch, setOpenColumnInput, setColumns, columns, v
     resetForm();
   });
 };
+
+// export const handleDragEnd = (
+//   event,
+//   setActiveCard,
+//   columns,
+//   dispatch,
+//   setColumns,
+//   urlBoardId
+// ) => {
+//   console.log({event,
+//   setActiveCard,
+//   columns,
+//   dispatch,
+//   setColumns,
+//   urlBoardId})
+//   const { active, over } = event;
+//   setActiveCard(null);
+
+//   if (!over || active.id === over.id) return;
+
+//   const isActiveColumn = active.id.startsWith("column-");
+//   const isOverColumn = over.id.startsWith("column-");
+
+//   // COLUMN SORTING
+//   if (isActiveColumn && isOverColumn) {
+//     console.log('called 1')
+//     const activeColumnId = active.id.replace("column-", "");
+//     const overColumnId = over.id.replace("column-", "");
+
+//     const oldIndex = columns.findIndex((c) => `${c.id}` === activeColumnId);
+//     const newIndex = columns.findIndex((c) => `${c.id}` === overColumnId);
+
+//     const newColumns = [...columns];
+//     const [movedColumn] = newColumns.splice(oldIndex, 1);
+//     newColumns.splice(newIndex, 0, movedColumn);
+
+//     const sortedColumns = newColumns.map((col, index) => ({
+//       ...col,
+//       sort_order: index + 1,
+//     }));
+
+//     // Dispatch updates only if sort order changed
+//     sortedColumns.forEach((col) => {
+//       const prevOrder = columns.find((c) => c.id === col.id)?.sort_order;
+//       if (prevOrder !== col.sort_order) {
+
+//     console.log('called 2')
+//         dispatch(
+//           sortColumn({
+//             column_id: col.id,
+//             sort_order: col.sort_order,
+//             board_id: parseInt(urlBoardId),
+//           })
+//         );
+//       }
+//     });
+
+//     return;
+//   }
+
+//   // CARD SORTING / MOVING
+//   if (active.id.startsWith("card-") && over.id) {
+//     const activeCardId = active.id.replace("card-", "");
+
+//     // container IDs tell us which column the card came from and went to
+//     const activeContainerId =
+//       active.data.current?.sortable?.containerId || null;
+//     const overContainerId = over.data.current?.sortable?.containerId || null;
+
+//     // Extract the numeric column IDs
+//     const sourceColumnId = activeContainerId
+//       ? activeContainerId.replace("Sortable-", "")
+//       : null;
+//     const destinationColumnId = overContainerId
+//       ? overContainerId.replace("Sortable-", "")
+//       : null;
+
+//     if (!sourceColumnId || !destinationColumnId) return;
+
+//     const sameColumn = sourceColumnId === destinationColumnId;
+
+//     // Deep clone columns
+//     const newColumns = columns.map((col) => ({
+//       ...col,
+//       cards: [...col.cards],
+//     }));
+
+//     const sourceColumnIndex = newColumns.findIndex(
+//       (c) => Number(c.id) === Number(sourceColumnId)
+//     );
+//     const destinationColumnIndex = newColumns.findIndex(
+//       (c) => Number(c.id) === Number(destinationColumnId)
+//     );
+
+//     const sourceCards = newColumns[sourceColumnIndex]?.cards;
+//     const destinationCards = newColumns[destinationColumnIndex]?.cards;
+
+//     // find dragged card
+//     const cardToMove = sourceCards?.find(
+//       (card) => `${card.id}` === activeCardId
+//     );
+//     if (!cardToMove) return;
+
+//     // Remove from source
+//     const updatedSourceCards = sourceCards.filter(
+//       (c) => `${c.id}` !== activeCardId
+//     );
+
+//     // Determine drop position
+//     let destinationCardIndex = 0;
+//     if (over.id.startsWith("card-")) {
+//       const overCardId = over.id.replace("card-", "");
+//       destinationCardIndex = destinationCards.findIndex(
+//         (c) => `${c.id}` === overCardId
+//       );
+//       if (destinationCardIndex === -1)
+//         destinationCardIndex = destinationCards.length;
+//     } else {
+//       destinationCardIndex = destinationCards.length;
+//     }
+
+//     // Insert into destination
+//     const updatedDestinationCards = [...destinationCards];
+//     updatedDestinationCards.splice(destinationCardIndex, 0, cardToMove);
+
+//     // If same column → only sort order update
+//     if (sameColumn) {
+//       const updatableCardData = updatedDestinationCards.map((card, index) => ({
+//         card_id: card.id,
+//         sort_order: index + 1,
+//       }));
+
+//       dispatch(
+//         sortCardOrder({
+//           column_id: parseInt(destinationColumnId),
+//           cards: updatableCardData,
+//           board_id: parseInt(urlBoardId),
+//         })
+//       );
+//     } else {
+//       // If moved to another column → moveCard then sortCardOrder
+//       dispatch(
+//         moveCard({
+//           card_id: cardToMove.id,
+//           column_id: parseInt(destinationColumnId),
+//           board_id: parseInt(urlBoardId),
+//         })
+//       );
+
+//       const updatableCardData = updatedDestinationCards.map((card, index) => ({
+//         card_id: card.id,
+//         sort_order: index + 1,
+//       }));
+
+//       dispatch(
+//         sortCardOrder({
+//           column_id: parseInt(destinationColumnId),
+//           cards: updatableCardData,
+//           board_id: parseInt(urlBoardId),
+//         })
+//       );
+//     }
+//   }
+// };
+
 const handleDragEnd = (event, setActiveCard, columns, dispatch, setColumns, urlBoardId) => {
   const {
     active,
@@ -22537,72 +22825,101 @@ const handleDragEnd = (event, setActiveCard, columns, dispatch, setColumns, urlB
   } = event;
   setActiveCard(null);
   if (!over || active.id === over.id) return;
-  const isActiveColumn = active.id.startsWith("column-");
-  const isOverColumn = over.id.startsWith("column-");
+  const isActiveColumn = String(active.id).startsWith("column-");
+  const isOverColumn = String(over.id).startsWith("column-");
 
-  // COLUMN SORTING
-  if (isActiveColumn && isOverColumn) {
-    const activeColumnId = active.id.replace("column-", "");
-    const overColumnId = over.id.replace("column-", "");
-    const oldIndex = columns.findIndex(c => `${c.id}` === activeColumnId);
-    const newIndex = columns.findIndex(c => `${c.id}` === overColumnId);
+  // ---------- COLUMN SORTING (robust to hovering over cards) ----------
+  if (isActiveColumn) {
+    // determine the target column id whether `over` is a column or a card inside a column
+    let activeColumnId = String(active.id).replace("column-", "");
+    let overColumnId = null;
+    if (isOverColumn) {
+      overColumnId = String(over.id).replace("column-", "");
+    } else {
+      // if over is a card (or something inside a column), try to read containerId set by useSortable data
+      const overContainerId = over?.data?.current?.sortable?.containerId || null;
+      if (overContainerId && String(overContainerId).startsWith("Sortable-")) {
+        overColumnId = String(overContainerId).replace("Sortable-", "");
+      }
+    }
+
+    // If we couldn't determine target column, bail out
+    if (!overColumnId) {
+      return;
+    }
+    const oldIndex = columns.findIndex(c => `${c.id}` === `${activeColumnId}`);
+    const newIndex = columns.findIndex(c => `${c.id}` === `${overColumnId}`);
+
+    // If indices invalid or same, nothing to do
+    if (oldIndex === -1 || newIndex === -1 || oldIndex === newIndex) {
+      return;
+    }
+
+    // Reorder locally (immediate UI feedback)
     const newColumns = [...columns];
     const [movedColumn] = newColumns.splice(oldIndex, 1);
     newColumns.splice(newIndex, 0, movedColumn);
-    const sortedColumns = newColumns.map((col, index) => ({
-      ...col,
-      sort_order: index + 1
-    }));
 
-    // Dispatch updates only if sort order changed
+    // Update local state so the UI reflects the new order immediately
+    if (typeof setColumns === "function") {
+      setColumns(newColumns);
+    }
+
+    // new sort_order payload and dispatch backend updates only if changed
+    const sortedColumns = newColumns.map((col, idx) => ({
+      ...col,
+      sort_order: idx + 1
+    }));
     sortedColumns.forEach(col => {
       const prevOrder = columns.find(c => c.id === col.id)?.sort_order;
       if (prevOrder !== col.sort_order) {
         dispatch((0,_ZBRedux_slices_BoardSlice_columns_columns__WEBPACK_IMPORTED_MODULE_1__.sortColumn)({
           column_id: col.id,
           sort_order: col.sort_order,
-          board_id: parseInt(urlBoardId)
+          board_id: parseInt(urlBoardId, 10)
         }));
       }
     });
     return;
   }
 
-  // CARD SORTING / MOVING
-  if (active.id.startsWith("card-") && over.id) {
-    const activeCardId = active.id.replace("card-", "");
+  // ---------- CARD SORTING / MOVING ----------
+  if (String(active.id).startsWith("card-") && over.id) {
+    const activeCardId = String(active.id).replace("card-", "");
 
     // container IDs tell us which column the card came from and went to
-    const activeContainerId = active.data.current?.sortable?.containerId || null;
-    const overContainerId = over.data.current?.sortable?.containerId || null;
-
-    // Extract the numeric column IDs
-    const sourceColumnId = activeContainerId ? activeContainerId.replace("Sortable-", "") : null;
-    const destinationColumnId = overContainerId ? overContainerId.replace("Sortable-", "") : null;
+    const activeContainerId = active?.data?.current?.sortable?.containerId || null;
+    const overContainerId = over?.data?.current?.sortable?.containerId || null;
+    const sourceColumnId = activeContainerId ? String(activeContainerId).replace("Sortable-", "") : null;
+    const destinationColumnId = overContainerId ? String(overContainerId).replace("Sortable-", "") : null;
     if (!sourceColumnId || !destinationColumnId) return;
     const sameColumn = sourceColumnId === destinationColumnId;
 
     // Deep clone columns
     const newColumns = columns.map(col => ({
       ...col,
-      cards: [...col.cards]
+      cards: Array.isArray(col.cards) ? [...col.cards] : []
     }));
     const sourceColumnIndex = newColumns.findIndex(c => Number(c.id) === Number(sourceColumnId));
     const destinationColumnIndex = newColumns.findIndex(c => Number(c.id) === Number(destinationColumnId));
-    const sourceCards = newColumns[sourceColumnIndex]?.cards;
-    const destinationCards = newColumns[destinationColumnIndex]?.cards;
+    const sourceCards = newColumns[sourceColumnIndex]?.cards || [];
+    const destinationCards = newColumns[destinationColumnIndex]?.cards || [];
 
     // find dragged card
-    const cardToMove = sourceCards?.find(card => `${card.id}` === activeCardId);
+    const cardToMove = sourceCards.find(card => `${card.id}` === activeCardId);
     if (!cardToMove) return;
 
     // Remove from source
     const updatedSourceCards = sourceCards.filter(c => `${c.id}` !== activeCardId);
+    newColumns[sourceColumnIndex] = {
+      ...newColumns[sourceColumnIndex],
+      cards: updatedSourceCards
+    };
 
     // Determine drop position
     let destinationCardIndex = 0;
-    if (over.id.startsWith("card-")) {
-      const overCardId = over.id.replace("card-", "");
+    if (String(over.id).startsWith("card-")) {
+      const overCardId = String(over.id).replace("card-", "");
       destinationCardIndex = destinationCards.findIndex(c => `${c.id}` === overCardId);
       if (destinationCardIndex === -1) destinationCardIndex = destinationCards.length;
     } else {
@@ -22611,7 +22928,17 @@ const handleDragEnd = (event, setActiveCard, columns, dispatch, setColumns, urlB
 
     // Insert into destination
     const updatedDestinationCards = [...destinationCards];
-    updatedDestinationCards.splice(destinationCardIndex, 0, cardToMove);
+    const insertIndex = Math.min(Math.max(0, destinationCardIndex), updatedDestinationCards.length);
+    updatedDestinationCards.splice(insertIndex, 0, cardToMove);
+    newColumns[destinationColumnIndex] = {
+      ...newColumns[destinationColumnIndex],
+      cards: updatedDestinationCards
+    };
+
+    // Update UI immediately
+    if (typeof setColumns === "function") {
+      setColumns(newColumns);
+    }
 
     // If same column → only sort order update
     if (sameColumn) {
@@ -22620,25 +22947,25 @@ const handleDragEnd = (event, setActiveCard, columns, dispatch, setColumns, urlB
         sort_order: index + 1
       }));
       dispatch((0,_ZBRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_0__.sortCardOrder)({
-        column_id: parseInt(destinationColumnId),
+        column_id: parseInt(destinationColumnId, 10),
         cards: updatableCardData,
-        board_id: parseInt(urlBoardId)
+        board_id: parseInt(urlBoardId, 10)
       }));
     } else {
       // If moved to another column → moveCard then sortCardOrder
       dispatch((0,_ZBRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_0__.moveCard)({
         card_id: cardToMove.id,
-        column_id: parseInt(destinationColumnId),
-        board_id: parseInt(urlBoardId)
+        column_id: parseInt(destinationColumnId, 10),
+        board_id: parseInt(urlBoardId, 10)
       }));
       const updatableCardData = updatedDestinationCards.map((card, index) => ({
         card_id: card.id,
         sort_order: index + 1
       }));
       dispatch((0,_ZBRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_0__.sortCardOrder)({
-        column_id: parseInt(destinationColumnId),
+        column_id: parseInt(destinationColumnId, 10),
         cards: updatableCardData,
-        board_id: parseInt(urlBoardId)
+        board_id: parseInt(urlBoardId, 10)
       }));
     }
   }
