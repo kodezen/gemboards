@@ -89,102 +89,115 @@ const TaskView = () => {
     }
   };
 
-  const onSubmit = (values, { resetForm, setSubmitting }) => {
-    // add checklists to card
-    if (values?.task_id && values?.column_id && values?.board_id && values?.checklist_label) {
-      const checklistData = {
-        task_id: values?.task_id,
-        label: values?.checklist_label,
-        board_id: values?.board_id,
-        column_id: values?.column_id,
-      };
+  const onSubmit = async (values, { resetForm, setSubmitting, setValues }) => {
+    // console.log('onsubmit', values)
+    try {
+      // add checklists to card
+      if (values?.task_id && values?.column_id && values?.board_id && values?.checklist_label) {
+        const checklistData = {
+          task_id: values?.task_id,
+          label: values?.checklist_label,
+          board_id: values?.board_id,
+          column_id: values?.column_id,
+        };
 
-      dispatch(addCheckListInCard(checklistData)).finally(() => {
-        resetForm();
-        setSubmitting(false);
-      });
-      return;
-    }
-
-    // Card Move Logic
-    if (values?.move_task) {
-      // @todo: Complete this logic with board
-      // Find current and destination columns based on submitted IDs
-      const currentColumn = columns.find(column => column.id === parseInt(values?.move_task.current_column_id));
-      const destinationColumn = columns.find(column => column.id === parseInt(values?.move_task.column_id));
-      // Identify the card to be moved
-      const moveableCard = currentColumn.cards.find(card => card.id === parseInt(values?.move_task.current_card_id));
-      // Check if move is within the currently viewed board and/or column
-      const isCurrentBoard = parseInt(values?.move_task.board_id) === parseInt(urlBoardId);
-      const isCurrentColumn = parseInt(currentColumn.id) === parseInt(values?.move_task.current_column_id);
-      // Case 1: Move card across columns (same board)
-
-      if (isCurrentBoard && destinationColumn) {
-        handleMoveCards(
-          dispatch,
-          setColumns,
-          values,
-          resetForm,
-          setSubmitting,
-          moveableCard,
-          destinationColumn,
-          currentColumn,
-          urlBoardId,
-          columns
-        );
+        dispatch(addCheckListInCard(checklistData)).finally(() => {
+          resetForm();
+          setSubmitting(false);
+        });
         return;
       }
 
-      if (isCurrentBoard && isCurrentColumn) {
-        moveCardWithinColumn(
-          dispatch,
-          setColumns,
-          moveableCard,
-          currentColumn,
-          values,
-          resetForm,
-          setSubmitting,
-          urlBoardId,
-          columns
-        );
+      // Card Move Logic
+      if (values?.move_task) {
+        // @todo: Complete this logic with board
+        // Find current and destination columns based on submitted IDs
+        const currentColumn = columns.find(column => column.id === parseInt(values?.move_task.current_column_id));
+        const destinationColumn = columns.find(column => column.id === parseInt(values?.move_task.column_id));
+        // Identify the card to be moved
+        const moveableCard = currentColumn.cards.find(card => card.id === parseInt(values?.move_task.current_card_id));
+        // Check if move is within the currently viewed board and/or column
+        const isCurrentBoard = parseInt(values?.move_task.board_id) === parseInt(urlBoardId);
+        const isCurrentColumn = parseInt(currentColumn.id) === parseInt(values?.move_task.current_column_id);
+        // Case 1: Move card across columns (same board)
+
+        if (isCurrentBoard && destinationColumn) {
+          handleMoveCards(
+            dispatch,
+            setColumns,
+            values,
+            resetForm,
+            setSubmitting,
+            moveableCard,
+            destinationColumn,
+            currentColumn,
+            urlBoardId,
+            columns
+          );
+          return;
+        }
+
+        if (isCurrentBoard && isCurrentColumn) {
+          moveCardWithinColumn(
+            dispatch,
+            setColumns,
+            moveableCard,
+            currentColumn,
+            values,
+            resetForm,
+            setSubmitting,
+            urlBoardId,
+            columns
+          );
+          return;
+        }
         return;
       }
-      return;
-    }
 
-    // Add new Comment into Task/Card
-    if (values?.task_id && values?.comment) {
-      handleAddTaskComment(dispatch, values, setSubmitting, resetForm);
-      return;
-    }
-
-    // Update Existing Task/card
-    if (values?.task_id) {
-      if (values?.task_id && values?.priority) {
-        handleUpdateTaskPriority(dispatch, values, resetForm, setSubmitting);
+      // Add new Comment into Task/Card
+      if (values?.task_id && values?.comment) {
+        handleAddTaskComment(dispatch, values, setSubmitting, resetForm);
         return;
       }
-      updateTaskCard(dispatch, values, setSubmitting);
-      return;
-    }
 
-    // Create New Card (task)
-    if (values?.card_title) {
-      handleCreateCard(dispatch, values, setSubmitting, columns);
-      return;
-    }
+      // Update Existing Task/card
+      if (values?.task_id) {
+        if (values?.task_id && values?.priority) {
+          handleUpdateTaskPriority(dispatch, values, resetForm, setSubmitting);
+          return;
+        }
+        updateTaskCard(dispatch, values, setSubmitting);
+        return;
+      }
 
-    // Update Existing Column
-    if (values?.column_id) {
-      handleUpdateColumn(dispatch, values, setSubmitting, resetForm);
-      return;
-    }
+      // Create New Card (task)
+      if (values?.card_title) {
+        handleCreateCard(dispatch, values, setSubmitting, columns);
+        return;
+      }
 
-    // Create New Column
-    if (values?.column_title) {
-      handleCreateColumn(dispatch, setOpenColumnInput, setColumns, columns, values, setSubmitting, resetForm);
-      return;
+      // Update Existing Column
+      if (values?.column_id) {
+        handleUpdateColumn(dispatch, values, setSubmitting, resetForm);
+        return;
+      }
+
+      // Create New Column
+      if (values?.column_title) {
+        handleCreateColumn(dispatch, setOpenColumnInput, setColumns, columns, values, setSubmitting, resetForm);
+        return;
+      }
+    } catch (error) {
+      console.log({error})
+    } finally {
+      console.log('finally', values)
+      const boardsData = useSelector((state) => state.boards);
+      console.log({boardsData})
+      setValues({...getBoardInitialValue(urlBoardId, boardsData.data)})
     }
+    
+
+
   };
 
   return (
@@ -205,6 +218,7 @@ const TaskView = () => {
           onSubmit={onSubmit}
         >
           {({ handleSubmit, setFieldValue, values }) => {
+            console.log({values})
             const props = {
               handleDragStart,
               sensors,

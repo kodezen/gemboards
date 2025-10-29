@@ -46,91 +46,91 @@ const ViewTask = ({
     cardIndex,
     columnIndex
 }) => {
-    const boards = useSelector((state) => state.boards);
-    const { setFieldValue, handleSubmit } = useFormikContext();
-    const [filteredMembers, setFilteredMembers] = useState([]);
-    const [tabValue, setTabValue] = useState('all');
-    const [isOpenAddMembersFromRight, setOpenAddMembersFromRight] = useState(false);
-    const [isOpenAddDateFromRight, setOpenAddDateFromRight] = useState(false);
-    const [isOpenAddMembers, setOpenAddMembers] = useState(false);
-    const [isOpenMoveCard, setIsOpenMoveCard] = useState(false);
-    const [isEditingDesc, setIsEditingDesc] = useState(false);
-    const [isOpenAddDate, setOpenAddDate] = useState(false);
-    const [searchQuery, setSearchQuery] = useState(false);
-    const [isOpenChecklistPopover, setOpenChecklistPopover] = useState(false);
-    const [openAttachmentModal, setOpenAttachmentModal] = useState(false);
+    // const boards = useSelector((state) => state.boards);
+    // const { setFieldValue, handleSubmit } = useFormikContext();
+    // const [filteredMembers, setFilteredMembers] = useState([]);
+    // const [tabValue, setTabValue] = useState('all');
+    // const [isOpenAddMembersFromRight, setOpenAddMembersFromRight] = useState(false);
+    // const [isOpenAddDateFromRight, setOpenAddDateFromRight] = useState(false);
+    // const [isOpenAddMembers, setOpenAddMembers] = useState(false);
+    // const [isOpenMoveCard, setIsOpenMoveCard] = useState(false);
+    // const [isEditingDesc, setIsEditingDesc] = useState(false);
+    // const [isOpenAddDate, setOpenAddDate] = useState(false);
+    // const [searchQuery, setSearchQuery] = useState(false);
+    // const [isOpenChecklistPopover, setOpenChecklistPopover] = useState(false);
+    // const [openAttachmentModal, setOpenAttachmentModal] = useState(false);
 
-    const dispatch = useDispatch();
-    const navigate = useNavigate();
+    // const dispatch = useDispatch();
+    // const navigate = useNavigate();
 
-    const currentBoard = boards?.data.find((item) => parseInt(item.board_id) === cardData?.board_id);
-    const currentBoardMembers = currentBoard?.board_assignee;
+    // const currentBoard = boards?.data.find((item) => parseInt(item.board_id) === cardData?.board_id);
+    // const currentBoardMembers = currentBoard?.board_assignee;
 
-    const tabsData = [
-        {
-            label: __("All", "zenboards"),
-            value: "all",
-            content: <RenderTabContent data={[...cardData?.comments ?? [], ...cardData?.activity ?? []]} isComment={false} isActivity={false} cardData={cardData} />
-        },
-        {
-            label: __("Comments", "zenboards"),
-            value: "comments",
-            content: <RenderTabContent data={cardData?.comments ?? []} isComment={true} cardData={cardData} />
-        },
-        // {
-        //     label: __("Activity", "zenboards"),
-        //     value: "activity",
-        //     content: <RenderTabContent data={cardData?.activity ?? []} isActivity={true} />
-        // },
-    ]
+    // const tabsData = [
+    //     {
+    //         label: __("All", "zenboards"),
+    //         value: "all",
+    //         content: <RenderTabContent data={[...cardData?.comments ?? [], ...cardData?.activity ?? []]} isComment={false} isActivity={false} cardData={cardData} />
+    //     },
+    //     {
+    //         label: __("Comments", "zenboards"),
+    //         value: "comments",
+    //         content: <RenderTabContent data={cardData?.comments ?? []} isComment={true} cardData={cardData} />
+    //     },
+    //     // {
+    //     //     label: __("Activity", "zenboards"),
+    //     //     value: "activity",
+    //     //     content: <RenderTabContent data={cardData?.activity ?? []} isActivity={true} />
+    //     // },
+    // ]
 
-    const handleAddMember = (member) => {
-        const memberData = { board_id: cardData.board_id, column_id: cardData?.column_id, card_id: cardData.id, user_id: member?.ID || member?.id };
-        dispatch(addMemberToCard(memberData));
-    }
+    // const handleAddMember = (member) => {
+    //     const memberData = { board_id: cardData.board_id, column_id: cardData?.column_id, card_id: cardData.id, user_id: member?.ID || member?.id };
+    //     dispatch(addMemberToCard(memberData));
+    // }
 
-    const handleRemoveMember = (member) => {
-        const memberData = { board_id: cardData.board_id, column_id: cardData?.column_id, card_id: cardData.id, user_id: member?.ID || member?.id };
-        dispatch(removeMemberFromCard(memberData));
-    }
+    // const handleRemoveMember = (member) => {
+    //     const memberData = { board_id: cardData.board_id, column_id: cardData?.column_id, card_id: cardData.id, user_id: member?.ID || member?.id };
+    //     dispatch(removeMemberFromCard(memberData));
+    // }
 
-    useEffect(() => {
-        if (searchQuery) {
-            const filteredMembers = currentBoardMembers.filter((member) => member?.name.toLowerCase().includes(searchQuery.toLowerCase()));
-            setFilteredMembers(filteredMembers);
-        } else setFilteredMembers(currentBoardMembers);
-    }, [searchQuery, currentBoardMembers]);
+    // useEffect(() => {
+    //     if (searchQuery) {
+    //         const filteredMembers = currentBoardMembers.filter((member) => member?.name.toLowerCase().includes(searchQuery.toLowerCase()));
+    //         setFilteredMembers(filteredMembers);
+    //     } else setFilteredMembers(currentBoardMembers);
+    // }, [searchQuery, currentBoardMembers]);
 
-    const isCurrentUserInThisTask = cardData?.assignee?.find((member) => member?.id === parseInt(current_user_id));
-    const [uploadedPreviews, setUploadedPreviews] = useState([]);
+    // const isCurrentUserInThisTask = cardData?.assignee?.find((member) => member?.id === parseInt(current_user_id));
+    // const [uploadedPreviews, setUploadedPreviews] = useState([]);
 
-    // Drag and Drop upload and Control + V upload all files
-    const uploadFile = async (file) => {
-        const formData = new FormData();
-        formData.append('action', `zenboards/upload_task_attachment`);
-        formData.append('task_id', cardData.task_id);
-        formData.append('file', file);
-        formData.append('security', zenboards_nonce);
+    // // Drag and Drop upload and Control + V upload all files
+    // const uploadFile = async (file) => {
+    //     const formData = new FormData();
+    //     formData.append('action', `zenboards/upload_task_attachment`);
+    //     formData.append('task_id', cardData.task_id);
+    //     formData.append('file', file);
+    //     formData.append('security', zenboards_nonce);
 
-        const response = await axios.post(ajax_url, formData);
-        if (response.data?.success && response?.data?.data?.file_url) {
-            setUploadedPreviews(prev => [...prev, response?.data?.data?.file_url]);
-        }
-    };
+    //     const response = await axios.post(ajax_url, formData);
+    //     if (response.data?.success && response?.data?.data?.file_url) {
+    //         setUploadedPreviews(prev => [...prev, response?.data?.data?.file_url]);
+    //     }
+    // };
 
-    const taskPriority = cardData?.priority?.length > 0 ? cardData?.priority?.map(p => ({
-        name: capitalizeFirstLetter(p.name),
-        value: p.slug,
-    })) : [];
+    // const taskPriority = cardData?.priority?.length > 0 ? cardData?.priority?.map(p => ({
+    //     name: capitalizeFirstLetter(p.name),
+    //     value: p.slug,
+    // })) : [];
 
-    const onDrawerClose = () => {
-        navigate(`/boards/${cardData?.board_id}`);
-        setIsOpen(false);
-    }
+    // const onDrawerClose = () => {
+    //     navigate(`/boards/${cardData?.board_id}`);
+    //     setIsOpen(false);
+    // }
     
     return (
         <>
-            <ZBDrawer
+            {/* <ZBDrawer
                 size="lg"
                 backdrop={false}
                 open={isOpen}
@@ -164,14 +164,14 @@ const ViewTask = ({
                             <Icon as={RiArrowDownSLine} size="sm" />
                         </Button>
                     </Flex>
-                    {/* Assignee */}
+                    // Assignee 
                     <Assignee 
                         cardData={cardData}
                         setOpenAddMembersFromRight={setOpenAddMembersFromRight}
                         setOpenAddMembers={setOpenAddMembers}
                         removeAction={handleRemoveMember}
                     />
-                    {/* Date */}
+                    //  Date 
                     <CardDate 
                         setOpenAddDate={setOpenAddDate}
                         setOpenAddDateFromRight={setOpenAddDateFromRight}
@@ -323,7 +323,6 @@ const ViewTask = ({
                         {uploadedPreviews.map((url, index) => (
                             <WrapItem key={index}>
                                 <Box position="relative" width="80px" height="80px">
-                                    {/* Remove button // after this ui will be updated */}
                                     <Box
                                         position="absolute"
                                         top="0"
@@ -426,20 +425,21 @@ const ViewTask = ({
                     />
                 )}
 
-                {/* checklist pop over */}
+                {/* checklist pop over 
                 <CheckListPopover
                     isOpen={isOpenChecklistPopover}
                     onClose={() => setOpenChecklistPopover(false)}
                     cardData={cardData}
                 />
+                */}
 
-                {/* Attachments Modal */}
+                {/* </>Attachments Modal  
                 <AttachmentsModal
                     isOpen={openAttachmentModal}
                     onClose={() => setOpenAttachmentModal(false)}
                     onFileUpload={uploadFile}
                 />
-            </ZBDrawer>
+            </ZBDrawer> */}
         </>
     );
 };

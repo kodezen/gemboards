@@ -4,9 +4,9 @@ import { __ } from "@wordpress/i18n";
 import { showNotification } from "@ZBRedux/slices/notificationSlice/notificationSlice";
 
 export const createCard = createAsyncThunk('zenBoards/createCard', async (cardData, thunkAPI) => {
-  const { id, title, slug, ...restCardData } = cardData;
+  const { id, ...restCardData } = cardData;
   try {
-    const res = await API.post(`${namespace}zenboards_task`, { card_data: { ...restCardData }, title, slug, content: '', excerpt: '' });
+    const res = await API.post(`${namespace}zenboards_task`, { card_data: { ...restCardData }, title: restCardData?.card_title, slug: restCardData?.card_slug, content: '', excerpt: '' });
 
     thunkAPI.dispatch(
       showNotification({

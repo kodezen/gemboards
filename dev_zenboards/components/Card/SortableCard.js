@@ -5,7 +5,7 @@ import { CSS } from '@dnd-kit/utilities';
 import ColumnCard from '@ZBComponents/Card/ColumnCard';
 import { useDndMonitor } from '@dnd-kit/core';
 import { useQuery } from '@ZBUtils/helper';
-import ViewTask from '@ZBContainers/Frontend/Pages/TaskView/ViewTask';
+import ViewTask from '@ZBContainers/frontend/Pages/TaskView/ViewTask';
 
 const SortableCard = ({
   card,

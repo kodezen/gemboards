@@ -9,8 +9,8 @@ import { archiveCard, deleteCard } from '@ZBRedux/slices/BoardSlice/cards/cards'
 import SelectAndAddMembers from '@ZBComponents/SelectAndAddMembers';
 import { addMemberToCard, removeMemberFromCard } from '@ZBRedux/slices/BoardSlice/cardMember/cardMember';
 import AvatarGroupList from '@ZBComponents/AvatarGroup';
-import { areAllKeysFilled } from '@ZBContainers/Frontend/Pages/TaskView/helper';
-import CustomDateDropdown from '@ZBContainers/Frontend/Pages/TaskView/ViewTask/CustomDateSelector';
+import { areAllKeysFilled } from '../../containers/frontend/Pages/TaskView/helper.js';
+import CustomDateDropdown from '@ZBContainers/frontend/Pages/TaskView/ViewTask/CustomDateSelector';
 import ZBTable from '@ZBComponents/Chakra/ZBTable';
 import Select from "react-select";
 import { updateCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
@@ -42,6 +42,10 @@ const ColumnCard = ({
   disableAssigneeEdit = false,
 }) => {
   const boards = useSelector((state) => state.boards);
+  const { boardId: urlBoardId } = useParams();
+
+  const matchedBoard = boards?.data.find((item) => parseInt(item.board_id) === parseInt(urlBoardId));
+
   const [isEditingTitle, setIsEditingTitle] = useState(false);
   const [titleDraft, setTitleDraft] = useState(title);
   useEffect(() => setTitleDraft(title), [title]);
@@ -51,9 +55,9 @@ const ColumnCard = ({
   const [isOpenAddDate, setOpenAddDate] = useState(false);
   const [isOpenAddDateFromRight, setOpenAddDateFromRight] = useState(false);
   const [openAddMembers, setOpenAddMembers] = useState(false);
-  const { values, setFieldValue, handleSubmit } = useFormikContext();
+  // const { values, setFieldValue, handleSubmit } = useFormikContext();
   // Get the actual card data from the form values
-  const cardData = values?.columns?.[columnIndex]?.cards?.[cardIndex] || {};
+  const cardData = matchedBoard?.columns?.[columnIndex]?.cards?.[cardIndex] || {};
 
   const { boardId } = useParams();
 
@@ -125,7 +129,7 @@ const ColumnCard = ({
     if (!trimmed) { setIsEditingTitle(false); return; }
 
     try {
-      setFieldValue?.(`columns[${columnIndex}].cards[${cardIndex}].title`, trimmed);
+      // setFieldValue?.(`columns[${columnIndex}].cards[${cardIndex}].title`, trimmed);
     } catch { }
 
     dispatch(updateCard({
@@ -309,10 +313,10 @@ const ColumnCard = ({
               classNamePrefix="zenboards-select"
               value={priorityOptions.find(opt => opt.value === cardData?.priority)}
               onChange={(e) => {
-                setFieldValue(`columns[${columnIndex}].cards[${cardIndex}].priority`, e.value);
-                setFieldValue('column_id', columnId);
-                setFieldValue('task_id', taskId);
-                handleSubmit();
+                // setFieldValue(`columns[${columnIndex}].cards[${cardIndex}].priority`, e.value);
+                // setFieldValue('column_id', columnId);
+                // setFieldValue('task_id', taskId);
+                // handleSubmit();
               }}
             />
           </>
