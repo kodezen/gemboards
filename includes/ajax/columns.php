@@ -109,7 +109,10 @@ class Columns extends AbstractAjaxHandler
             $column->where('id', $column_id)
                 ->update(['sort_order' => $sort_order]);
 
-            wp_send_json_success($column->findOrFail($column_id)->withSchema(ColumnSchema::class)->toArray());
+            wp_send_json_success($column->findOrFail($column_id)
+                // ->withSchema(ColumnSchema::class) thrwos WP core error as one of the value is being sanitized as null
+                ->toArray()
+            );
         } catch (\Exception $e) {
             wp_send_json_error([
                 'message' => 'Failed to sort columns: ' . $e->getMessage()
@@ -119,6 +122,8 @@ class Columns extends AbstractAjaxHandler
 
         wp_send_json_success(['message' => 'Columns sorted successfully.']);
     }
+
+
 
     public function get_column($request)
     {

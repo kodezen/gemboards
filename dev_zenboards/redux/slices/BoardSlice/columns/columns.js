@@ -78,27 +78,29 @@ export const deleteColumn = createAsyncThunk('zenBoards/deleteColumn', ({column_
     }
 })
 
-export const sortColumn = createAsyncThunk('zenBoards/sortColumn', ({column_id, sort_order, board_id }, thunkAPI) => {
-    try {
-        return makeRequest('sort_column_order', {column_id, sort_order})
-            .then((res) => {
-                thunkAPI.dispatch(
-                    showNotification({
-                        message: __('Column sorted successfully', 'zenboards'),
-                        isShow: true,
-                        type: 'success',
-                    })
-                );
-                return {column_id, board_id, sort_order};
-            })
-    } catch (error) {
-        thunkAPI.dispatch(
-            showNotification({
-                message: error,
-                isShow: true,
-                type: 'error',
-            })
-        );
-        return thunkAPI.rejectWithValue(error.message);
+export const sortColumn = createAsyncThunk(
+    'zenBoards/sortColumn',
+    async ({ column_id, sort_order, board_id }, thunkAPI) => {
+        try {
+            const res = await makeRequest('sort_column_order', { column_id, sort_order });
+            thunkAPI.dispatch(
+                showNotification({
+                    message: __('Column sorted successfully', 'zenboards'),
+                    isShow: true,
+                    type: 'success',
+                })
+            );
+            return { column_id, board_id, sort_order };
+        } catch (error) {
+            thunkAPI.dispatch(
+                showNotification({
+                    message: error?.message || 'Something went wrong',
+                    isShow: true,
+                    type: 'error',
+                })
+            );
+            return thunkAPI.rejectWithValue(error.message);
+        }
     }
-})
+);
+

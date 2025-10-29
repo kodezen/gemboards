@@ -28,8 +28,8 @@ import GridRow from '../SingleTaskItems/GridRow.js';
 
 const SortableColumn = ({
   index: columnIndex,
-  column,
-  columns,
+  column={},
+  columns=[],
   setColumns,
   setCurrentColumnId,
   openCardId,
@@ -288,7 +288,8 @@ const SortableColumn = ({
 
             {column?.cards && (
               <SortableContext
-                key={`${column?.sort_order}-${column?.cards?.length ?? 0}`}
+                id={`Sortable-${column.id}`}
+                key={`Sortable-${column.id}`}
                 items={column?.cards?.map(card => `card-${card?.id}`)}
                 strategy={verticalListSortingStrategy}
               >

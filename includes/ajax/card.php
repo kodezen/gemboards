@@ -151,8 +151,7 @@ class Card extends AbstractAjaxHandler {
 		$card = new DB( Helper::BOARD_CARD_TABLE_NAME );
 
 		try {
-			$updated = $card->where( 'id', $card_id )
-			                ->update( [ 'column_id' => $column_id ] );
+			$updated = $card->where( 'id', $card_id )->update( [ 'column_id' => $column_id ] );
 		} catch ( \Exception $e ) {
 			wp_send_json_error( [
 				'message' => 'Failed to move card: ' . $e->getMessage()

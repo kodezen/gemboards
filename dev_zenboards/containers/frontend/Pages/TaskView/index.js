@@ -188,16 +188,11 @@ const TaskView = () => {
         return;
       }
     } catch (error) {
-      console.log({error})
+      // console.log({error})
     } finally {
-      console.log('finally', values)
       const boardsData = useSelector((state) => state.boards);
-      console.log({boardsData})
       setValues({...getBoardInitialValue(urlBoardId, boardsData.data)})
     }
-    
-
-
   };
 
   return (
@@ -218,7 +213,6 @@ const TaskView = () => {
           onSubmit={onSubmit}
         >
           {({ handleSubmit, setFieldValue, values }) => {
-            console.log({values})
             const props = {
               handleDragStart,
               sensors,

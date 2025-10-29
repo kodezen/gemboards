@@ -4,18 +4,18 @@ import { Button, Flex } from '@chakra-ui/react';
 import { useParams } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { Formik } from 'formik';
-// import {
+import {
 //   getBoardInitialValue,
 //   handleAddTaskComment,
 //   handleCreateCard,
 //   handleCreateColumn,
-//   handleDragEnd,
-//   handleMoveCards,
+    handleDragEnd,
+    // handleMoveCards,
 //   handleUpdateColumn,
 //   handleUpdateTaskPriority,
 //   moveCardWithinColumn,
 //   updateTaskCard
-// } from './helper.js';
+} from './helper.js';
 import { PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
 import { getBoard } from '@ZBRedux/slices/BoardSlice/BoardSlice';
 import { getMemberListOfBoard } from '@ZBRedux/slices/BoardSlice/boardMember/boardMember';
@@ -51,7 +51,7 @@ const TaskViewCopy = () => {
     const matchedBoard = boards?.data.find((item) => parseInt(item.board_id) === parseInt(urlBoardId));
     const [columns, setColumns] = useState(matchedBoard?.columns ?? []);
     const allColumnsRef = useRef(matchedBoard?.columns ?? []);
-
+    
     useEffect(() => {
         setIsLoading(true);
         dispatch(getBoard(urlBoardId)).then(({ payload }) => {
@@ -94,7 +94,7 @@ const TaskViewCopy = () => {
         handleDragEnd: (event) => handleDragEnd(event, setActiveCard, matchedBoard?.columns, dispatch, setColumns, urlBoardId),
         setActiveColumn,
         setActiveCard,
-        columns: matchedBoard?.columns,
+        columns: matchedBoard?.columns ?? [],
         openCardId,
         setOpenCardId,
         activeCard,
@@ -221,6 +221,7 @@ const TaskViewCopy = () => {
 
                     <ZBTabs
                         tabs={tabs}
+                        // tabs={[]}
                         defaultValue="List"
                         localStorageKey="zenboard-board-type-view"
                         externalItem={
