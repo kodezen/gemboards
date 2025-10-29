@@ -23,7 +23,7 @@ const SortableCardPlaceholder = ({ card, column }) => {
             display="flex"
             flexDirection="column"
         >
-            {/* 🧱 Column or Card title */}
+            {/*  Column or Card title */}
             <Text
                 fontWeight="600"
                 fontSize="14px"
@@ -41,7 +41,7 @@ const SortableCardPlaceholder = ({ card, column }) => {
                 margin="6px 0 12px 0"
             />
 
-            {/* 💡 If column — render ghost placeholders for its cards */}
+            {/* If column — render ghost placeholders for its cards */}
             {!isCard && (
                 <VStack
                     align="stretch"

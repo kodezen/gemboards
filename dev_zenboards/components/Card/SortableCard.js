@@ -24,7 +24,16 @@ const SortableCard = ({
     transform,
     transition,
     isDragging,
-  } = useSortable({ id: `card-${card.id}` });
+  } = useSortable({ 
+    id: `card-${card.id}`, 
+    data: {
+      type: 'card',
+      sortable: {
+        containerId: `Sortable-${columnId}`,
+        index: cardIndex,
+      },
+    },
+  });
 
   const [isOpenModal, setIsOpenModal] = useState(false);
   const [isSorting, setIsSorting] = useState(false);

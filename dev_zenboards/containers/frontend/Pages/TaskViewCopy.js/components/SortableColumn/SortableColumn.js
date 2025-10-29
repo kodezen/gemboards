@@ -39,7 +39,13 @@ const SortableColumn = ({
   const boards = useSelector((state) => state.boards);
   const currentBoard = boards?.data?.find(item => Number(item?.board_id) === Number(boardId))
   // const { values, setFieldValue, isSubmitting, handleSubmit } = useFormikContext();
-  const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: `column-${column.id}` });
+  const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ 
+    id: `column-${column.id}`, 
+    data: {
+      type: 'column',
+      columnId: column.id,
+    },
+  });
   const dispatch = useDispatch();
   const colorRef = useRef(generatePastelColor(String(column?.id)));
 

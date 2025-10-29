@@ -1,7 +1,7 @@
 import React from 'react';
 import { __ } from '@wordpress/i18n';
 import { Box, Button, Flex, Icon, Input, Text } from '@chakra-ui/react';
-import { closestCenter, DndContext, DragOverlay } from '@dnd-kit/core';
+import { closestCenter, DndContext, DragOverlay, rectIntersection } from '@dnd-kit/core';
 import { horizontalListSortingStrategy, SortableContext } from '@dnd-kit/sortable';
 import { GoPlus } from 'react-icons/go';
 import SortableColumn from '../SortableColumn/SortableColumn';
@@ -39,7 +39,22 @@ const GridTab = ({
                 <DndContext
                     sensors={sensors}
                     onDragStart={handleDragStart}
-                    collisionDetection={closestCenter}
+                    collisionDetection={(args) => {
+                        // If dragging a column, restrict collisions to other columns only
+                        const activeType = args?.active?.data?.current?.type;
+                        if (activeType === 'column') {
+                        const columnDroppables = args?.droppableContainers?.filter(
+                            (entry) => entry?.data?.current?.type === 'column'
+                        );
+                            return closestCenter({
+                                ...args,
+                                droppableContainers: columnDroppables,
+                            });
+                        }
+
+                        // Otherwise, use normal detection (cards)
+                        return rectIntersection(args);
+                    }}
                     onDragEnd={(event) => {
                         handleDragEnd(event);
                         setActiveColumn(null);
