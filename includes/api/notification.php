@@ -4,9 +4,10 @@ namespace ZenBoards\API;
 
 use WP_REST_Controller;
 use WP_REST_Server;
+use ZenBoards\Classes\Exception\ZenboardsInvalidArgumentException;
+use ZenBoards\Collections\NotificationCollection;
 use ZenBoards\WpOrm\DB;
 use ZenBoards\Utils\Helper;
-
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -29,7 +30,20 @@ class Notification extends WP_REST_Controller {
 					'methods'             => WP_REST_Server::READABLE,
 					'callback'            => [ $this, 'get_items' ],
 					'permission_callback' => 'is_user_logged_in',
-					'args'                => [],
+					'args'                => [
+						'page'     => [
+							'type'        => 'integer',
+							'required'    => false,
+							'default'     => 1,
+							'description' => __( 'Page number', 'zenboards' ),
+						],
+						'per_page' => [
+							'type'        => 'integer',
+							'required'    => false,
+							'default'     => 10,
+							'description' => __( 'Per Page number', 'zenboards' ),
+						],
+					],
 				],
 			]
 		);
@@ -68,53 +82,53 @@ class Notification extends WP_REST_Controller {
 	}
 
 	public function get_items( $request ) {
+		$args = [
+			'per_page' => $request->get_param( 'per_page' ),
+			'page'     => $request->get_param( 'page' ),
+		];
 
-		$page     = max( 1, (int) $request->get_param( 'page' ) );
-		$per_page = min( 100, (int) $request->get_param( 'per_page' ) ?: 10 ); // default to 10, max 100
-		$offset   = ( $page - 1 ) * $per_page;
+		try {
+			$notifications = new NotificationCollection( $args );
 
-		$results = ( new DB( Helper::BOARDS_NOTIFICATION_TABLE, 'nt' ) )
-			->select( [ 'nt.*', 'ntu.is_read' ] )
-			->join( Helper::BOARDS_NOTIFIED_USER_TABLE, 'ntu', 'nt.id = ntu.notification_id' )
-			->where( 'ntu.to_user_id', '=', get_current_user_id(), '%d' )
-			->limit( $per_page )
-			->offset( $offset )
-			->latest()
-			->get()
-			->each( function ( \ZenBoards\WpOrm\Model $d ): \ZenBoards\WpOrm\Model {
-				$d->meta    = json_decode( $d->meta ?? '{}' );
-				$d->is_read = (bool) absint( $d->is_read );
-
-				return $d;
-			} )
-			->toArray();
-
-		return rest_ensure_response( $results );
+			return rest_ensure_response( [
+				'pagination' => [
+					'per_page' => $request->get_param( 'per_page' ),
+					'page'     => $request->get_param( 'page' ),
+				],
+				'data'       => array_map( fn( \ZenBoards\Entities\Notification $notification ) => array_merge( $notification->get_data(), [
+					'id'         => $notification->get_id(),
+					'created_at' => $notification->get_date_created() ? $notification->get_date_created()->format( 'Y-m-d H:i:s' ) : null,
+				] ), $notifications->get_results() ),
+			] );
+		} catch ( ZenboardsInvalidArgumentException $e ) {
+			return $e->toWpError();
+		}
 	}
 
-	public function mark_all_as_read( $request ) {
-		$updated = ( new DB( Helper::BOARDS_NOTIFIED_USER_TABLE ) )
-			->where( 'to_user_id', '=', get_current_user_id() )
-			->where( 'is_read', '=', 0 )
-			->update( [
-				'is_read' => true,
-			] );
+	public function mark_all_as_read() {
+		global $wpdb;
+		$wpdb->query(
+			$wpdb->prepare(
+				"UPDATE {$wpdb->prefix}zenboards_boards_notified_user SET is_read = 1 WHERE to_user_id = %d AND is_read = 0", get_current_user_id()
+			)
+		);
 
 		return rest_ensure_response( [
-			'success' => (bool) $updated
+			'success' => true
 		] );
 	}
 
 
 	public function mark_as_read( $request ) {
-		$updated = ( new DB( Helper::BOARDS_NOTIFIED_USER_TABLE ) )
-			->where( 'notification_id', '=', (int) $request->get_param( 'id' ) )
-			->update( [
-				'is_read' => true,
-			] );
+		global $wpdb;
+		$wpdb->query(
+			$wpdb->prepare(
+				"UPDATE {$wpdb->prefix}zenboards_boards_notified_user SET is_read = 1 WHERE notification_id = %d", $request->get_param( 'id' )
+			)
+		);
 
 		return rest_ensure_response( [
-			'is_read' => (bool) $updated
+			'is_read' => true
 		] );
 	}
 }

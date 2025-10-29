@@ -14,8 +14,6 @@ class CreateNotificationTable {
 		$sql = "CREATE TABLE $table_name (
 				id            BIGINT(20) UNSIGNED AUTO_INCREMENT,
 				from_user_id  BIGINT(20) UNSIGNED NULL,
-				board_id      BIGINT(20) UNSIGNED NULL,
-				task_id       BIGINT(20) UNSIGNED NULL,
 				object_id     BIGINT(20) UNSIGNED NULL,
 				object_type   VARCHAR(100) NULL,
 				event_type    VARCHAR(100) NULL,

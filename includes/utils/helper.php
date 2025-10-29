@@ -6,6 +6,7 @@ use ZenBoards\Classes\Config;
 use ZenBoards\utils\traits\Board;
 use ZenBoards\utils\traits\Card;
 use ZenBoards\Utils\Traits\DatetimeHelper;
+use ZenBoards\utils\traits\Notification;
 use ZenBoards\utils\traits\Project;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -14,10 +15,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class Helper {
 
-	use DatetimeHelper, Card, Board, Project;
+	use DatetimeHelper, Card, Board, Project, Notification;
 
 	const BOARDS_TABLE_NAME = ZENBOARDS_PLUGIN_SLUG . '_boards';
-	const BOARD_MEMBERS_TABLE = ZENBOARDS_PLUGIN_SLUG . '_board_members';
 	const BOARD_CARD_TABLE_NAME = ZENBOARDS_PLUGIN_SLUG . '_cards';
 	const CARD_ASSIGNEES_TABLE_NAME = ZENBOARDS_PLUGIN_SLUG . '_card_assignees';
 	const BOARD_COLUMN_TABLE_NAME = ZENBOARDS_PLUGIN_SLUG . '_columns';
