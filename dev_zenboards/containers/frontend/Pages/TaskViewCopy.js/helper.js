@@ -65,27 +65,27 @@ export const getUpdatedValues = (values, columns) => {
 
 // submit handler functions
 export const handleAddTaskComment = (dispatch, values, setSubmitting, resetForm) => {
-    const newCommentData = {
-        task_id: values.task_id,
-        comment: values.comment,
-        column_id: values.column_id,
-        board_id: values.board_id
-      };
+  const newCommentData = {
+    task_id: values.task_id,
+    comment: values.comment,
+    column_id: values.column_id,
+    board_id: values.board_id
+  };
 
-      dispatch(addTaskComment(newCommentData)).finally(() => {
-        resetForm({ values: { comment: '' } });
-        setSubmitting(false);
-      })
-  }
+  dispatch(addTaskComment(newCommentData)).finally(() => {
+    resetForm({ values: { comment: '' } });
+    setSubmitting(false);
+  })
+}
 
 export const handleMoveCards = async (
-  dispatch, 
-  setColumns, 
-  values, 
-  resetForm, 
-  setSubmitting, 
-  moveableCard, 
-  destinationColumn, 
+  dispatch,
+  setColumns,
+  values,
+  resetForm,
+  setSubmitting,
+  moveableCard,
+  destinationColumn,
   currentColumn,
   urlBoardId,
   columns
@@ -97,11 +97,11 @@ export const handleMoveCards = async (
       card_id: moveableCard.id,
       board_id: parseInt(urlBoardId),
     }));
-    
+
     // 2. Update local state: remove from old column, add to destination
     const newColumns = columns.map(column => {
       if (column.id === currentColumn.id) {
-        return { ...column, cards: column.cards.filter(card => card.id !== moveableCard.id ), };
+        return { ...column, cards: column.cards.filter(card => card.id !== moveableCard.id), };
       }
       if (column.id === destinationColumn.id) {
         return { ...column, cards: [...column.cards, { ...moveableCard, column_id: destinationColumn.id }], };
@@ -131,11 +131,11 @@ export const handleMoveCards = async (
     const updatedColumnCards = isColumnEmpty
       ? [{ ...moveableCard, sort_order: 1 }]
       : targetColumn.cards.map(card => {
-          const updated = arg.cards.find(c => c.card_id === card.id);
-          return updated ? { ...card, sort_order: updated.sort_order } : card;
-        }).sort((a, b) => a.sort_order - b.sort_order);
+        const updated = arg.cards.find(c => c.card_id === card.id);
+        return updated ? { ...card, sort_order: updated.sort_order } : card;
+      }).sort((a, b) => a.sort_order - b.sort_order);
 
-    const finalColumns = newColumns.map(col => col.id === columnId ? { ...col, cards: updatedColumnCards } : col );
+    const finalColumns = newColumns.map(col => col.id === columnId ? { ...col, cards: updatedColumnCards } : col);
 
     // 6. Set final state
     setColumns(finalColumns);
@@ -147,12 +147,12 @@ export const handleMoveCards = async (
 };
 
 export const moveCardWithinColumn = async (
-  dispatch, 
-  setColumns, 
-  moveableCard, 
-  currentColumn, 
-  values, 
-  resetForm, 
+  dispatch,
+  setColumns,
+  moveableCard,
+  currentColumn,
+  values,
+  resetForm,
   setSubmitting,
   urlBoardId,
   columns
@@ -209,48 +209,48 @@ export const updateTaskCard = (dispatch, values, setSubmitting) => {
       break;
     }
   }
-  
-    // Build update payload
-    const updatedTask = {
-      card_data: {
-        board_id: taskFromValues.board_id,
-        column_id: taskFromValues.column_id,
-        due_date: taskFromValues?.due_date ? taskFromValues?.due_date : "",
-        sort_order: taskFromValues?.sort_order ?? 0,
-        sprint_id: taskFromValues?.sprint_id ?? 0,
-        archived: taskFromValues?.archived ?? false,
-      },
-      id: taskFromValues.task_id,
-      title: taskFromValues.title,
-      content: taskFromValues.description,
-      excerpt: "",
-    }
 
-    // Update card via backend
-    dispatch(updateCard({ ...updatedTask, id: values.task_id })).finally(() => {
-      setSubmitting(false);
-    })
+  // Build update payload
+  const updatedTask = {
+    card_data: {
+      board_id: taskFromValues.board_id,
+      column_id: taskFromValues.column_id,
+      due_date: taskFromValues?.due_date ? taskFromValues?.due_date : "",
+      sort_order: taskFromValues?.sort_order ?? 0,
+      sprint_id: taskFromValues?.sprint_id ?? 0,
+      archived: taskFromValues?.archived ?? false,
+    },
+    id: taskFromValues.task_id,
+    title: taskFromValues.title,
+    content: taskFromValues.description,
+    excerpt: "",
+  }
+
+  // Update card via backend
+  dispatch(updateCard({ ...updatedTask, id: values.task_id })).finally(() => {
+    setSubmitting(false);
+  })
 }
 
 export const handleCreateCard = (dispatch, values, setSubmitting, columns) => {
   // Find the column to add card to (for sort order)
-    const currentColumn = columns.find((column) => column.id === values.column_id);
-    const lastSortOrder = currentColumn?.cards?.length + 1 ?? 1;
+  const currentColumn = columns.find((column) => column.id === values.column_id);
+  const lastSortOrder = currentColumn?.cards?.length + 1 ?? 1;
 
-    // Build new card object w/ temp ID
-    const cardData = {
-      column_id: values.column_id,
-      board_id: values.board_id,
-      title: values.card_title,
-      slug: values.card_slug,
-      id: `temp-${Date.now()}`, // Temporary local ID before backend assigns one
-      // TODO: Update sprint_id and due_date handling for future improvements
-      sprint_id: 1,
-      sort_order: lastSortOrder,
-      due_date: ''
-    }
-    // Create card via backend
-    dispatch(createCard(cardData)).finally(() => setSubmitting(false))
+  // Build new card object w/ temp ID
+  const cardData = {
+    column_id: values.column_id,
+    board_id: values.board_id,
+    title: values.card_title,
+    slug: values.card_slug,
+    id: `temp-${Date.now()}`, // Temporary local ID before backend assigns one
+    // TODO: Update sprint_id and due_date handling for future improvements
+    sprint_id: 1,
+    sort_order: lastSortOrder,
+    due_date: ''
+  }
+  // Create card via backend
+  dispatch(createCard(cardData)).finally(() => setSubmitting(false))
 }
 
 export const handleUpdateColumn = (dispatch, values, setSubmitting, resetForm) => {
@@ -299,50 +299,41 @@ export const handleDragEnd = (
   const { active, over } = event;
   setActiveCard(null);
 
-  if (!over || active.id === over.id) return;
+  if (!over) return;
 
-  const isActiveColumn = String(active.id).startsWith("column-");
-  const isActiveCard = String(active.id).startsWith("card-");
-  const isOverColumn = String(over.id).startsWith("column-");
-  const isOverCard = String(over.id).startsWith("card-");
+  const activeType = active?.data?.current?.type;
+  const overType = over?.data?.current?.type;
 
-  // ---------- COLUMN SORTING ----------
-  if (isActiveColumn) {
-    const activeColumnId = String(active.id).replace("column-", "");
-    let overColumnId = String(over.id).replace("column-", "");
+  // Ignore invalid collisions
+  if (activeType === "column" && overType === "card") return;
+  if (!activeType || !overType) return;
 
-    // If hovering over a card inside a column, find parent column id
-    if (!isOverColumn) {
-      const overContainerId = over?.data?.current?.sortable?.containerId || null;
-      if (overContainerId && overContainerId.startsWith("Sortable-")) {
-        overColumnId = overContainerId.replace("Sortable-", "");
-      }
-    }
+  // ========== COLUMN SORTING ==========
+  if (activeType === "column" && overType === "column") {
+    const activeColumnId = active.id.replace("column-", "");
+    const overColumnId = over.id.replace("column-", "");
 
-    if (!overColumnId) return;
+    const oldIndex = columns.findIndex((c) => `${c.id}` === activeColumnId);
+    const newIndex = columns.findIndex((c) => `${c.id}` === overColumnId);
 
-    const oldIndex = columns.findIndex((c) => String(c.id) === activeColumnId);
-    const newIndex = columns.findIndex((c) => String(c.id) === overColumnId);
     if (oldIndex === -1 || newIndex === -1 || oldIndex === newIndex) return;
 
-    const newColumns = [...columns];
-    const [movedColumn] = newColumns.splice(oldIndex, 1);
-    newColumns.splice(newIndex, 0, movedColumn);
-
+    const newColumns = arrayMove(columns, oldIndex, newIndex);
     setColumns(newColumns);
 
-    const sortedColumns = newColumns.map((col, idx) => ({
+    // Update backend order only if changed
+    const updated = newColumns.map((col, idx) => ({
       ...col,
       sort_order: idx + 1,
     }));
 
-    sortedColumns.forEach((col) => {
+    updated.forEach((col, idx) => {
       const prevOrder = columns.find((c) => c.id === col.id)?.sort_order;
       if (prevOrder !== col.sort_order) {
         dispatch(
           sortColumn({
             column_id: col.id,
-            sort_order: col.sort_order,
+            sort_order: idx + 1,
             board_id: parseInt(urlBoardId, 10),
           })
         );
@@ -352,63 +343,111 @@ export const handleDragEnd = (
     return;
   }
 
-  // ---------- CARD SORTING / MOVING ----------
-  if (isActiveCard) {
-    const activeCardId = String(active.id).replace("card-", "");
-    const activeContainerId = active?.data?.current?.sortable?.containerId || null;
-    const overContainerId = over?.data?.current?.sortable?.containerId || null;
+  // ========== CARD SORTING / MOVING ==========
+  if (activeType === "card") {
+    const activeCardId = active.id.replace("card-", "");
+
+    // Determine source and destination columns
+    const activeContainerId = active?.data?.current?.sortable?.containerId;
+    const overContainerId = over?.data?.current?.sortable?.containerId;
 
     const sourceColumnId = activeContainerId
-      ? String(activeContainerId).replace("Sortable-", "")
+      ? activeContainerId.replace("Sortable-", "")
       : null;
 
     let destinationColumnId = overContainerId
-      ? String(overContainerId).replace("Sortable-", "")
+      ? overContainerId.replace("Sortable-", "")
       : null;
-    if (!destinationColumnId && isOverColumn) {
-      destinationColumnId = String(over.id).replace("column-", "");
+
+    // Case 1: Dropped on column header or background
+    if (!destinationColumnId && overType === "column") {
+      destinationColumnId = over.data.current.columnId;
     }
 
-    if (!sourceColumnId || !destinationColumnId) return;
-    const sameColumn = sourceColumnId === destinationColumnId;
+    // Case 2: Dropped on explicit empty dropzone
+    if (!destinationColumnId && String(over.id).startsWith("dropzone-")) {
+      destinationColumnId = String(over.id).replace("dropzone-", "");
+    }
 
+
+    if (!sourceColumnId || !destinationColumnId) return;
+
+    // detect the real destination column
+    let actualDestinationColumnId = destinationColumnId;
+
+    // if over a column (empty or not), trust columnId
+    if (overType === "column" && over?.data?.current?.columnId) {
+      actualDestinationColumnId = String(over.data.current.columnId);
+    }
+
+    // if dropped on explicit dropzone
+    if (String(over.id).startsWith("dropzone-")) {
+      actualDestinationColumnId = String(over.id).replace("dropzone-", "");
+    }
+
+    const sameColumn =
+      String(sourceColumnId) === String(actualDestinationColumnId);
+
+    // Deep copy columns
     const newColumns = columns.map((col) => ({
       ...col,
-      cards: [...(col.cards || [])],
+      cards: Array.isArray(col.cards) ? [...col.cards] : [],
     }));
 
-    const sourceColIndex = newColumns.findIndex((c) => c.id == sourceColumnId);
-    const destColIndex = newColumns.findIndex((c) => c.id == destinationColumnId);
-    if (sourceColIndex === -1 || destColIndex === -1) return;
+    const sourceIndex = newColumns.findIndex(
+      (c) => Number(c.id) === Number(sourceColumnId)
+    );
+    const destIndex = newColumns.findIndex(
+      (c) => Number(c.id) === Number(destinationColumnId)
+    );
+    if (sourceIndex === -1 || destIndex === -1) return;
 
-    const sourceCards = newColumns[sourceColIndex].cards;
-    const destCards = newColumns[destColIndex].cards;
+    const sourceCards = newColumns[sourceIndex].cards;
+    const destCards = newColumns[destIndex].cards;
 
-    const cardToMove = sourceCards.find((c) => String(c.id) === activeCardId);
+    const cardToMove = sourceCards.find((c) => `${c.id}` === activeCardId);
     if (!cardToMove) return;
 
-    // remove from source
-    const updatedSource = sourceCards.filter((c) => String(c.id) !== activeCardId);
+    // Remove from source
+    const updatedSource = sourceCards.filter((c) => `${c.id}` !== activeCardId);
 
-    // find new index (use over.index if over a card, else append)
-    let overIndex = over?.data?.current?.sortable?.index;
-    if (overIndex === undefined || overIndex === null) overIndex = destCards.length;
+    // 🧠 Determine where to insert in destination
+    let overIndex = destCards.length;
 
-    let updatedDestination = [...destCards];
+    if (overType === "card") {
+      const overCardId = over.id.replace("card-", "");
+      const foundIndex = destCards.findIndex((c) => `${c.id}` === overCardId);
+      overIndex = foundIndex >= 0 ? foundIndex : destCards.length;
+    }
+
+    // 🟢 Handle dropping into an empty column
+    if (overType === "column" && destCards.length === 0) {
+      overIndex = 0;
+    }
+
+    // Insert the card
+    let updatedDestination;
     if (sameColumn) {
-      updatedDestination = arrayMove(destCards, active.data.current.sortable.index, overIndex);
+      updatedDestination = arrayMove(
+        destCards,
+        active.data.current.sortable.index,
+        overIndex
+      );
+      newColumns[sourceIndex].cards = updatedDestination;
     } else {
+      updatedDestination = [...destCards];
       updatedDestination.splice(overIndex, 0, {
         ...cardToMove,
         column_id: parseInt(destinationColumnId, 10),
       });
+      newColumns[sourceIndex].cards = updatedSource;
+      newColumns[destIndex].cards = updatedDestination;
     }
 
-    newColumns[sourceColIndex].cards = updatedSource;
-    newColumns[destColIndex].cards = updatedDestination;
+    // Update UI
     setColumns(newColumns);
 
-    // assign sequential sort_order based on current visual order
+    // Dispatch backend updates
     const updatableCardData = updatedDestination.map((card, idx) => ({
       card_id: card.id,
       sort_order: idx + 1,
@@ -426,19 +465,20 @@ export const handleDragEnd = (
       dispatch(
         moveCard({
           card_id: cardToMove.id,
-          column_id: parseInt(destinationColumnId, 10),
+          column_id: parseInt(actualDestinationColumnId),
           board_id: parseInt(urlBoardId, 10),
         })
       );
       dispatch(
         sortCardOrder({
-          column_id: parseInt(destinationColumnId, 10),
+          column_id: parseInt(actualDestinationColumnId),
           cards: updatableCardData,
           board_id: parseInt(urlBoardId, 10),
         })
       );
     }
   }
+
 };
 
 
@@ -446,21 +486,21 @@ export const handleDragEnd = (
 export const generatePastelColor = (seed) => {
   let hash = 0;
   const str = String(seed);
-  
+
   for (let i = 0; i < str.length; i++) {
     const char = str.charCodeAt(i);
     hash = ((hash << 5) - hash) + char;
     hash = hash & hash;
   }
-  
+
   hash = Math.abs(hash);
-  
+
   const goldenRatio = 0.618033988749;
   const hue = ((hash * goldenRatio) % 1) * 360;
-  
+
   const saturation = 65 + ((hash * 0.1) % 20);
   const lightness = 80 + ((hash * 0.2) % 15);
-  
+
   return `hsl(${Math.floor(hue)}, ${Math.floor(saturation)}%, ${Math.floor(lightness)}%)`;
 };
 

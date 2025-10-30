@@ -1,35 +1,33 @@
-import React, { useState, useMemo, useRef, useDeferredValue } from 'react';
-import { Box, Button, Flex, Text, } from '@chakra-ui/react';
-import { __ } from '@wordpress/i18n';
+import React, { useState, useMemo, useRef, useDeferredValue } from "react";
+import { Box, Button, Flex, Text } from "@chakra-ui/react";
+import { __ } from "@wordpress/i18n";
 import {
   SortableContext,
   useSortable,
   verticalListSortingStrategy,
-} from '@dnd-kit/sortable';
-import { CSS } from '@dnd-kit/utilities';
-import SortableCard from '@ZBComponents/Card/SortableCard';
-import { useFormikContext } from 'formik';
-import ZBMenu from '@ZBComponents/Chakra/ZBMenu';
-import { useDispatch, useSelector } from 'react-redux';
-import { deleteColumn } from '@ZBRedux/slices/BoardSlice/columns/columns';
-import { generateSlug } from '@ZBUtils/helper';
-import { adjustColor, generatePastelColor } from '../../helper.js';
-import ZBEditableText from '@ZBComponents/Chakra/ZBEditableText';
+} from "@dnd-kit/sortable";
+import { CSS } from "@dnd-kit/utilities";
+import SortableCard from "@ZBComponents/Card/SortableCard";
+import ZBMenu from "@ZBComponents/Chakra/ZBMenu";
+import { useDispatch, useSelector } from "react-redux";
+import { deleteColumn } from "@ZBRedux/slices/BoardSlice/columns/columns";
+import { adjustColor, generatePastelColor } from "../../helper";
+import ZBEditableText from "@ZBComponents/Chakra/ZBEditableText";
 import { LuArchive } from "react-icons/lu";
 import { RiArrowDownSLine, RiArrowUpSLine } from "react-icons/ri";
 import { CiFlag1 } from "react-icons/ci";
 import { GoPlus } from "react-icons/go";
-import ZBTable from '@ZBComponents/Chakra/ZBTable';
-import { setTaskPriority } from '@ZBRedux/slices/BoardSlice/TaskDetailsActions/TaskDetailsActions';
-import { updateCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
-import { useParams } from 'react-router-dom';
-import ListRow from '../SingleTaskItems/ListRow.js';
-import GridRow from '../SingleTaskItems/GridRow.js';
+import ZBTable from "@ZBComponents/Chakra/ZBTable";
+import { setTaskPriority } from "@ZBRedux/slices/BoardSlice/TaskDetailsActions/TaskDetailsActions";
+import { updateCard } from "@ZBRedux/slices/BoardSlice/cards/cards";
+import { useParams } from "react-router-dom";
+import ListRow from "../SingleTaskItems/ListRow";
+import GridRow from "../SingleTaskItems/GridRow";
 
 const SortableColumn = ({
   index: columnIndex,
-  column={},
-  columns=[],
+  column = {},
+  columns = [],
   setColumns,
   setCurrentColumnId,
   openCardId,
@@ -37,17 +35,28 @@ const SortableColumn = ({
 }) => {
   const { boardId } = useParams();
   const boards = useSelector((state) => state.boards);
-  const currentBoard = boards?.data?.find(item => Number(item?.board_id) === Number(boardId))
-  // const { values, setFieldValue, isSubmitting, handleSubmit } = useFormikContext();
-  const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ 
-    id: `column-${column.id}`, 
+  const currentBoard = boards?.data?.find(
+    (item) => Number(item?.board_id) === Number(boardId)
+  );
+
+  const dispatch = useDispatch();
+  const colorRef = useRef(generatePastelColor(String(column?.id)));
+
+  /** DnD setup for the column itself */
+  const {
+    attributes,
+    listeners,
+    setNodeRef,
+    transform,
+    transition,
+    isDragging,
+  } = useSortable({
+    id: `column-${column.id}`,
     data: {
-      type: 'column',
+      type: "column",
       columnId: column.id,
     },
   });
-  const dispatch = useDispatch();
-  const colorRef = useRef(generatePastelColor(String(column?.id)));
 
   const baseBg = column?.column_color || colorRef.current;
   const editableBg = useMemo(() => adjustColor(baseBg, -6), [baseBg]);
@@ -59,62 +68,63 @@ const SortableColumn = ({
   const isListTab = tabView === "List";
   const [toggleOn, setToggleOn] = useState(() => {
     const toggleState = localStorage.getItem(getColumnToggleKey(column.id));
-    return toggleState === null ? false : toggleState === 'true';
+    return toggleState === null ? false : toggleState === "true";
   });
   const showCards = !isListTab || toggleOn;
-  const [openTaskInput, setOpenTaskInput] = useState(false);
 
+  const [openTaskInput, setOpenTaskInput] = useState(false);
   const [newTask, setNewTask] = useState({
-    title: '',
+    title: "",
     assignees: [],
-    priority: '',
+    priority: "",
     dueDate: null,
   });
 
-  const [openAddMembers, setOpenAddMembers] = useState(false);
-  const [searchQuery, setSearchQuery] = useState('');
-  const currentBoardMembers = currentBoard?.board_members || [];
+  const handleDeleteColumn = (column_id) => {
+    dispatch(deleteColumn({ column_id, board_id: currentBoard.board_id }));
+  };
 
-  // keep filtered list in sync
-  const deferredQuery = useDeferredValue(searchQuery);
-
-  // const filteredMembers = useMemo(() => {
-  //   const list = currentBoardMembers || [];
-  //   const q = (deferredQuery ?? '').trim().toLowerCase();
-  //   if (!q) return list;
-  //   return list.filter(m => (m?.name || '').toLowerCase().includes(q));
-  // }, [currentBoardMembers, deferredQuery]);
-
-  const [openAddDate, setOpenAddDate] = useState(false);
-
-  const priorityOptions = [
-    { value: 'high', label: <Text as="span" color="#C9372C" display="flex" alignItems="center" gap="6px" fontSize="14px"><CiFlag1 /> {__('High', 'zenboards')}</Text> },
-    { value: 'medium', label: <Text as="span" color="#E2B203" display="flex" alignItems="center" gap="6px" fontSize="14px"><CiFlag1 /> {__('Medium', 'zenboards')}</Text> },
-    { value: 'low', label: <Text as="span" color="#454F59" display="flex" alignItems="center" gap="6px" fontSize="14px"><CiFlag1 /> {__('Low', 'zenboards')}</Text> },
-  ];
+  const handleCardReorder = (newCards) => {
+    const updatedColumns = columns?.map((col) =>
+      col.id === column.id ? { ...col, cards: newCards } : col
+    );
+    setColumns(updatedColumns);
+  };
 
   const handleUpdateCardPriority = (card, priority) => {
-    setColumns(prev =>
-      prev.map(col =>
+    setColumns((prev) =>
+      prev.map((col) =>
         col.id === column.id
-          ? { ...col, cards: (col.cards || []).map(c => c.task_id === card.task_id ? { ...c, priority } : c) }
+          ? {
+            ...col,
+            cards: (col.cards || []).map((c) =>
+              c.task_id === card.task_id ? { ...c, priority } : c
+            ),
+          }
           : col
       )
     );
 
-    dispatch(setTaskPriority({
-      task_id: card.task_id,
-      priority,
-      board_id: currentBoard.board_id,
-      column_id: column.id,
-    }));
+    dispatch(
+      setTaskPriority({
+        task_id: card.task_id,
+        priority,
+        board_id: currentBoard.board_id,
+        column_id: column.id,
+      })
+    );
   };
 
   const handleUpdateCardDate = (card, date) => {
-    setColumns(prev =>
-      prev.map(col =>
+    setColumns((prev) =>
+      prev.map((col) =>
         col.id === column.id
-          ? { ...col, cards: (col.cards || []).map(c => c.task_id === card.task_id ? { ...c, due_date: date } : c) }
+          ? {
+            ...col,
+            cards: (col.cards || []).map((c) =>
+              c.task_id === card.task_id ? { ...c, due_date: date } : c
+            ),
+          }
           : col
       )
     );
@@ -137,76 +147,91 @@ const SortableColumn = ({
     dispatch(updateCard(updatedTask));
   };
 
-  const handleCardReorder = (newCards) => {
-    const updatedColumns = columns?.map((col) =>
-      col.id === column.id ? { ...col, cards: newCards } : col
-    );
-    setColumns(updatedColumns);
-  };
-
-  const handleDeleteColumn = (column_id) => {
-    dispatch(deleteColumn({ column_id, board_id: currentBoard.board_id }));
-  };
-
-  const addAssigneeLocal = (member) => {
-    setNewTask((prev) => {
-      if (prev.assignees.some((m) => (m.ID || m.id) === (member.ID || member.id))) return prev;
-      return { ...prev, assignees: [...prev.assignees, member] };
-    });
-  };
-  const removeAssigneeLocal = (member) => {
-    setNewTask((prev) => ({
-      ...prev,
-      assignees: prev.assignees.filter((m) => (m.ID || m.id) !== (member.ID || member.id))
-    }));
-  };
-
-  const [editableValue, setEditableValue] = useState(column?.title ?? column?.res?.title);
-  const handleEditableChange = (details) => {
-    setEditableValue(details.value);
-    // setFieldValue('column_id', column?.id ?? column.res.id);
-    // setFieldValue('column_title', details.value);
-    // setFieldValue('column_slug', generateSlug(details.value));
-    // setFieldValue('sort_order', column?.sort_order ?? column.res.sort_order);
-  };
-
-  const tableHeaderData = {
-    columns: [
-      { header: "Name", accessor: "name", htmlWidth: "55%", textAlign: "left", color: '#586774', fontWeight: "medium", background: "none", borderInline: "none", padding: "16px 7px !important", textTransform: 'none' },
-      { header: "Assignees", accessor: "assignees", htmlWidth: "15%", textAlign: "left", color: '#586774', fontWeight: "medium", background: "none", borderInline: "none", padding: "16px 7px !important", textTransform: 'none' },
-      { header: "Date", accessor: "date", htmlWidth: "15%", textAlign: "left", color: '#586774', fontWeight: "medium", background: "none", borderInline: "none", padding: "16px 7px !important", textTransform: 'none' },
-      { header: "Priority", accessor: "priority", htmlWidth: "15%", textAlign: "left", color: '#586774', fontWeight: "medium", background: "none", borderInline: "none", padding: "16px 7px !important", textTransform: 'none' },
-    ],
-    rows: [{ name: "", assignees: "", date: "", priority: '' }]
-  };
-
   const formatDate = (d) => {
-    if (!d) return '';
+    if (!d) return "";
     try {
-      const date = typeof d === 'string' ? new Date(d) : d;
-      return date.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+      const date = typeof d === "string" ? new Date(d) : d;
+      return date.toLocaleDateString(undefined, {
+        year: "numeric",
+        month: "short",
+        day: "numeric",
+      });
     } catch {
       return String(d);
     }
   };
 
+  const tableHeaderData = {
+    columns: [
+      {
+        header: "Name",
+        accessor: "name",
+        htmlWidth: "55%",
+        textAlign: "left",
+        color: "#586774",
+        fontWeight: "medium",
+        background: "none",
+        borderInline: "none",
+        padding: "16px 7px !important",
+        textTransform: "none",
+      },
+      {
+        header: "Assignees",
+        accessor: "assignees",
+        htmlWidth: "15%",
+        textAlign: "left",
+        color: "#586774",
+        fontWeight: "medium",
+        background: "none",
+        borderInline: "none",
+        padding: "16px 7px !important",
+        textTransform: "none",
+      },
+      {
+        header: "Date",
+        accessor: "date",
+        htmlWidth: "15%",
+        textAlign: "left",
+        color: "#586774",
+        fontWeight: "medium",
+        background: "none",
+        borderInline: "none",
+        padding: "16px 7px !important",
+        textTransform: "none",
+      },
+      {
+        header: "Priority",
+        accessor: "priority",
+        htmlWidth: "15%",
+        textAlign: "left",
+        color: "#586774",
+        fontWeight: "medium",
+        background: "none",
+        borderInline: "none",
+        padding: "16px 7px !important",
+        textTransform: "none",
+      },
+    ],
+    rows: [{ name: "", assignees: "", date: "", priority: "" }],
+  };
+
   return (
-    <Flex width="100%" alignItems="flex-start" 
-      gap={isListTab ? "4px" : "0px"}
-    >
+    <Flex width="100%" alignItems="flex-start" gap={isListTab ? "4px" : "0px"}>
       {isListTab && (
         <Button
-          onClick={() => setToggleOn(prev => {
-            const newValue = !prev;
-            localStorage.setItem(getColumnToggleKey(column.id), newValue);
-            return newValue;
-          })}
+          onClick={() =>
+            setToggleOn((prev) => {
+              const newValue = !prev;
+              localStorage.setItem(getColumnToggleKey(column.id), newValue);
+              return newValue;
+            })
+          }
           variant="plain"
           minWidth="auto"
           height="auto"
           padding={1}
           marginTop="6px"
-          _hover={{ bg: 'var(--zenboards-secondary-color)' }}
+          _hover={{ bg: "var(--zenboards-secondary-color)" }}
         >
           {toggleOn ? <RiArrowUpSLine /> : <RiArrowDownSLine />}
         </Button>
@@ -221,12 +246,13 @@ const SortableColumn = ({
           opacity: isDragging ? 0.5 : 1,
         }}
         borderRadius="6px"
-        p={`${tabView === "Grid" ? "6px" : "0px"}`}
-        gap={isListTab ? "0px" : "8px"}
+        p={tabView === "Grid" ? "6px" : "0px"}
         direction="column"
-        width={`${tabView === "Grid" ? "256px" : "100%"}`}
+        gap={isListTab ? "0px" : "8px"}
+        width={tabView === "Grid" ? "256px" : "100%"}
         bg={isListTab ? "" : baseBg}
       >
+        {/* Column header */}
         <Box
           {...attributes}
           {...listeners}
@@ -235,16 +261,15 @@ const SortableColumn = ({
           alignItems="center"
           cursor="grab"
           padding={isListTab ? "4px" : "0px"}
-          gap={isListTab ? "4px" : "0px"}
           borderRadius="4px"
           height={isListTab ? "40px" : "auto"}
           bg={isListTab ? baseBg : ""}
         >
           <ZBEditableText
-            value={editableValue}
-            onValueChange={handleEditableChange}
-            onSubmit={() => {}}
-            placeholder={__('Click to edit', 'zenboards')}
+            value={column?.title || "Untitled"}
+            onValueChange={(val) => { }}
+            onSubmit={() => { }}
+            placeholder={__("Click to edit", "zenboards")}
             fontWeight="500"
             bg={editableBg}
             color={editableColor}
@@ -254,16 +279,16 @@ const SortableColumn = ({
 
           <Box display="flex" gap="4px" alignItems="center">
             <ZBMenu
-              btnStyles={{ bg: 'transparent' }}
+              btnStyles={{ bg: "transparent" }}
               items={[
                 {
-                  label: __('Delete', 'zenboards'),
-                  value: 'delete',
+                  label: __("Delete", "zenboards"),
+                  value: "delete",
                   icon: <LuArchive />,
                   styles: {
-                    color: 'fg.error',
-                    fontWeight: '600',
-                    _hover: { bg: 'bg.error', color: 'fg.error' },
+                    color: "fg.error",
+                    fontWeight: "600",
+                    _hover: { bg: "bg.error", color: "fg.error" },
                   },
                   onClick: () => handleDeleteColumn(column?.id),
                 },
@@ -280,64 +305,102 @@ const SortableColumn = ({
                 padding={tabView !== "List" && 0}
                 onClick={() => setOpenTaskInput(true)}
               >
-                <GoPlus /> {tabView === "List" && __('Add Task', 'zenboards')}
+                <GoPlus /> {tabView === "List" && __("Add Task", "zenboards")}
               </Button>
             )}
           </Box>
         </Box>
 
+        {/* Cards area */}
         {showCards && (
           <>
             {isListTab && (column?.cards?.length ?? 0) > 0 && (
               <ZBTable data={tableHeaderData} margin="0 !important" isBodyHide />
             )}
 
-            {column?.cards && (
-              <SortableContext
-                id={`Sortable-${column.id}`}
-                key={`Sortable-${column.id}`}
-                items={column?.cards?.map(card => `card-${card?.id}`)}
-                strategy={verticalListSortingStrategy}
-              >
-                {(column?.cards?.length ?? 0) > 0 && column.cards.map((card, cardIndex) => (
+            <SortableContext
+              id={`Sortable-${column.id}`}
+              items={(column?.cards ?? []).map((c) => `card-${c.id}`)}
+              strategy={verticalListSortingStrategy}
+            >
+              {/* {(column?.cards?.length ?? 0) > 0 ?
+                column.cards.map((card, cardIndex) => (
                   <SortableCard
-                    key={card?.id}
+                    key={card.id}
                     card={card}
-                    columnId={column?.id}
+                    columnId={column.id}
                     columnIndex={columnIndex}
                     cardIndex={cardIndex}
-                    cards={column?.cards ?? []}
+                    cards={column.cards}
                     onReorder={handleCardReorder}
                     openCardId={openCardId}
                     setOpenCardId={setOpenCardId}
-                    onCardPriorityChange={(priority) => handleUpdateCardPriority(card, priority)}
-                    onCardDateChange={(dateVal) => handleUpdateCardDate(card, dateVal)}
+                    onCardPriorityChange={(priority) =>
+                      handleUpdateCardPriority(card, priority)
+                    }
+                    onCardDateChange={(date) =>
+                      handleUpdateCardDate(card, date)
+                    }
                   />
-                ))}
-              </SortableContext>
-            )}
+                )) : <Box height={'50px'} 
+        ref={setNodeRef}></Box> } */}
+        {(column?.cards?.length ?? 0) > 0 ? (
+  column.cards.map((card, cardIndex) => (
+    <SortableCard
+      key={card.id}
+      card={card}
+      columnId={column.id}
+      columnIndex={columnIndex}
+      cardIndex={cardIndex}
+      cards={column.cards}
+      onReorder={handleCardReorder}
+      openCardId={openCardId}
+      setOpenCardId={setOpenCardId}
+      onCardPriorityChange={(priority) =>
+        handleUpdateCardPriority(card, priority)
+      }
+      onCardDateChange={(date) => handleUpdateCardDate(card, date)}
+    />
+  ))
+) : (
+  // 🟢 This acts as a droppable area for empty columns
+  <Box
+    id={`dropzone-${column.id}`}
+    data-type="card-container"
+    data-column-id={column.id}
+    height="60px"
+    minH="60px"
+    border="2px dashed var(--zenboards-border-color)"
+    borderRadius="8px"
+    bg="rgba(255,255,255,0.1)"
+  />
+)}
+
+            </SortableContext>
           </>
         )}
 
-        {openTaskInput && (isListTab ? (
-          <ListRow
-            formatDate={formatDate}
-            newTask={newTask}
-            setNewTask={setNewTask}
-            setCurrentColumnId={setCurrentColumnId}
-            column={column}
-            setOpenTaskInput={setOpenTaskInput}
-          />
-        ) : (
-          <GridRow
-            formatDate={formatDate}
-            newTask={newTask}
-            setNewTask={setNewTask}
-            setCurrentColumnId={setCurrentColumnId}
-            column={column}
-            setOpenTaskInput={setOpenTaskInput}
-          />
-        ))}
+        {/* Add new task row */}
+        {openTaskInput &&
+          (isListTab ? (
+            <ListRow
+              formatDate={formatDate}
+              newTask={newTask}
+              setNewTask={setNewTask}
+              setCurrentColumnId={setCurrentColumnId}
+              column={column}
+              setOpenTaskInput={setOpenTaskInput}
+            />
+          ) : (
+            <GridRow
+              formatDate={formatDate}
+              newTask={newTask}
+              setNewTask={setNewTask}
+              setCurrentColumnId={setCurrentColumnId}
+              column={column}
+              setOpenTaskInput={setOpenTaskInput}
+            />
+          ))}
 
         {!openTaskInput && showCards && (
           <Button
@@ -346,12 +409,12 @@ const SortableColumn = ({
             gap="4px"
             minWidth="auto"
             height="auto"
-            width={isListTab ? 'fit-content' : "auto"}
+            width={isListTab ? "fit-content" : "auto"}
             padding="4px 8px"
             marginTop={isListTab ? "8px" : "0px"}
             onClick={() => setOpenTaskInput(true)}
           >
-            <GoPlus /> {__('Add Task', 'zenboards')}
+            <GoPlus /> {__("Add Task", "zenboards")}
           </Button>
         )}
       </Flex>
