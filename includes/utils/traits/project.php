@@ -47,9 +47,13 @@ trait Project {
 			return self::get_role( $id );
 		}
 
-		$id = (int) $wpdb->get_var( $wpdb->prepare( "SELECT id FROM {$wpdb->prefix}zenboards_projects WHERE object_id = %d AND object_type = 'project' AND user_id = %d LIMIT 1;", $project_id, $user_id ) );
+		$id = (int) $wpdb->get_var( $wpdb->prepare( "SELECT object_id FROM {$wpdb->prefix}zenboards_roles WHERE object_id = %d AND object_type = 'project' AND user_id = %d LIMIT 1;", $project_id, $user_id ) );
 
 		wp_cache_set( $cache_key, $id, 'zenboards_projects', DAY_IN_SECONDS );
+
+		if ( ! $id ) {
+			return false;
+		}
 
 		try {
 			return new Role( $id );

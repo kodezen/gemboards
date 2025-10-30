@@ -176,7 +176,7 @@ class Project extends AbstractAjaxHandler {
 
 		$role = new Role();
 		$role->set_object_id( $project_id );
-		$role->set_user_id( $user );
+		$role->set_user_id( $user->ID );
 		$role->set_role( $payload['role'] ?? 'member' );
 		$result = $role->save();
 		if ( is_wp_error( $result ) ) {
@@ -185,7 +185,7 @@ class Project extends AbstractAjaxHandler {
 			] );
 		}
 
-		wp_send_json_success();
+		wp_send_json_success($role->get_data());
 	}
 
 	public function remove_member( array $payload ) {
