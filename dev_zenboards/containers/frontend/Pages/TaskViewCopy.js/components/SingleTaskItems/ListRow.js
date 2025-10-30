@@ -41,7 +41,6 @@ const ListRow = ({
             onSubmit={onSubmitHandler}
         >
             {({values, setFieldValue, isSubmitting, handleSubmit, ...rest}) => {
-                console.log({values, rest})
                 return (
                     <Flex
                         role="row"

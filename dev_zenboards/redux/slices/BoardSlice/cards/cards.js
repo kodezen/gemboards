@@ -5,6 +5,7 @@ import { showNotification } from "@ZBRedux/slices/notificationSlice/notification
 
 export const createCard = createAsyncThunk('zenBoards/createCard', async (cardData, thunkAPI) => {
   const { id, ...restCardData } = cardData;
+  console.log({cardData})
   try {
     const res = await API.post(`${namespace}zenboards_task`, { card_data: { ...restCardData }, title: restCardData?.card_title, slug: restCardData?.card_slug, content: '', excerpt: '' });
 
