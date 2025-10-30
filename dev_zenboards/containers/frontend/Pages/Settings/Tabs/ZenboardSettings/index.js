@@ -61,7 +61,7 @@ const ZenBoardSettings = () => {
                             />
                         </Flex>
 
-                        {/* <Flex justifyContent="space-between" alignItems="center" width="100%">
+                        <Flex justifyContent="space-between" alignItems="center" width="100%">
                             <Flex flexDirection="column" gap="4px" alignItems="flex-start">
                                 <ZBLabel type='basic' label={__("Zenboard title", "zenboards")} margin='0' />
                                 <ZBLabel type='simple' label={__("This title will appear in meta tags and email notifications.", "zenboards")} margin='0' />
@@ -72,7 +72,6 @@ const ZenBoardSettings = () => {
                                 border="1px solid #CBD1D7"
                                 borderRadius="4px"
                                 placeholder={__("Zenboard title", "zenboards")}
-                                // defaultValue={values?.title} 
                                 value={values.title || ""}
                                 onChange={(e) => setFieldValue("title", e.target.value)} />
                         </Flex>
@@ -85,7 +84,6 @@ const ZenBoardSettings = () => {
 
                             <Input
                                 width="224px" padding="10px" border="1px solid #CBD1D7" borderRadius="4px" placeholder={__("Zenboard path", "zenboards")}
-                                // defaultValue={values?.path}
                                 value={values.path || ""}
                                 onChange={(e) => {
                                     const newPath = e.target.value;
@@ -93,7 +91,7 @@ const ZenBoardSettings = () => {
                                     window.ZenBoardsGlobal.path = newPath;
                                 }}
                             />
-                        </Flex> */}
+                        </Flex>
                     </Box>
                 </Flex>
             </Flex>

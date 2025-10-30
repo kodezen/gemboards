@@ -21,7 +21,7 @@ export const getSettings = createAsyncThunk('zen/getSettings', (thunkAPI) => {
   }
 })
 
-export const updateSettings = createAsyncThunk('zen/updateSettings', async (formData,thunkAPI) => {
+export const updateSettings = createAsyncThunk('zen/updateSettings', async (formData, thunkAPI) => {
   try {
     await makeRequest('update_settings', {...formData})
     return formData;
