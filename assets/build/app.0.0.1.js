@@ -24566,9 +24566,6 @@ const createCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncT
     id,
     ...restCardData
   } = cardData;
-  console.log({
-    cardData
-  });
   try {
     const res = await _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_0__.API.post(`${_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_0__.namespace}zenboards_task`, {
       card_data: {

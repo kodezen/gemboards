@@ -28,7 +28,6 @@ const colors = [
 ];
 
 const ItemBackground = ({onColorChange, onIconChange}) => {
-    const { setFieldValue } = useFormikContext();
     const [bgColor, setBgColor] = useState('#388BFF');
     const [letter, setLetter] = useState('M');
 
