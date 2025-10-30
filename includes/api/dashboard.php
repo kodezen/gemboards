@@ -10,8 +10,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 use WP_REST_Server;
 use WP_REST_Request;
+use ZenBoards\Collections\BoardCollection;
 use ZenBoards\Utils\Helper;
-use ZenBoards\WpOrm\DB;
 
 class Dashboard {
 
@@ -45,7 +45,6 @@ class Dashboard {
 				'callback'            => [ $this, 'get_overview' ],
 				'permission_callback' => [ $this, 'can_view_overview' ],
 				'args'                => [],
-				'schema'              => [ $this, 'get_overview_schema' ],
 			],
 		);
 		register_rest_route(
@@ -79,7 +78,6 @@ class Dashboard {
 				'callback'            => [ $this, 'get_current_week_tasks' ],
 				'permission_callback' => [ $this, 'can_view_overview' ],
 				'args'                => [],
-				'schema'              => [ $this, 'get_current_week_schema' ],
 			],
 		);
 		register_rest_route(
@@ -90,7 +88,6 @@ class Dashboard {
 				'callback'            => [ $this, 'get_assigned_tasks' ],
 				'permission_callback' => [ $this, 'can_view_overview' ],
 				'args'                => [],
-				'schema'              => [ $this, 'get_current_week_schema' ],
 			],
 		);
 		register_rest_route(
@@ -121,10 +118,6 @@ class Dashboard {
 	public function can_view_overview( WP_REST_Request $request ): bool {
 		// @TODO - Check current user's role
 		return is_user_logged_in();
-	}
-
-	public function get_overview_schema() {
-		return Helper::config( 'api_schemas.dashboard_overview' );
 	}
 
 	public function get_overview() {
@@ -177,10 +170,6 @@ class Dashboard {
 				GROUP BY col.title, col.slug" );
 	}
 
-	public function get_current_week_schema() {
-		return Helper::config( 'api_schemas.tasks' );
-	}
-
 	public function get_current_week_tasks() {
 		$weekend = get_weekstartend( current_time( 'mysql' ) );
 
@@ -205,35 +194,19 @@ class Dashboard {
 		);
 
 		$card_data = [];
-		$columns   = [];
 		foreach ( $results as $result ) {
-			$task_id = (int) $result->task_id;
-
-			if ( ! get_post( $task_id ) ) {
+			$card    = Helper::get_card( $result->card_id );
+			$task_id = $card->get_task_id();
+			if ( empty( $task = $card->get_task() ) ) {
 				continue;
 			}
 
-			$task_title       = get_the_title( $task_id );
-			$task_description = apply_filters( 'the_content', get_post_field( 'post_content', $task_id ) );
+			$task_description = apply_filters( 'the_content', $task->post_content );
 			$priority         = get_the_terms( $task_id, ZENBOARDS_PLUGIN_SLUG . '_priority' ) ?: [];
 			$labels           = get_the_terms( $task_id, ZENBOARDS_PLUGIN_SLUG . '_label' ) ?: [];
-			$start_date       = get_post_meta( $task_id, 'start_date', true );
-			$end_date         = get_post_meta( $task_id, 'end_date', true );
-			$time             = get_post_meta( $task_id, 'time', true );
 
-			$normalize_terms = function ( $terms ) {
-				return array_map( function ( $term ) {
-					return [
-						'id'   => (int) $term->term_id,
-						'name' => $term->name,
-						'slug' => $term->slug,
-					];
-				}, $terms );
-			};
-
-			$priority_data = $normalize_terms( $priority );
-			$priority_data = reset( $priority_data );
-			$priority_data = $priority_data ?: null;
+			$priority_data = $this->normalize_terms( $priority );
+			$priority_data = reset( $priority_data ) ?? null;
 
 			$labels_data = array_map( function ( $term ) {
 				return [
@@ -244,113 +217,76 @@ class Dashboard {
 				];
 			}, $labels );
 
-			$comments = ( new DB( Helper::BOARD_COMMENTS_TABLE_NAME ) )
-				->where( 'task_id', $task_id )
-				->orderBy( 'created_at', 'DESC' )
-				->get()
-				->map( function ( $row ) {
-					return [
-						'id'      => (int) $row->id,
-						'user_id' => (int) $row->user_id,
-						'content' => $row->comment,
-						'date'    => $row->created_at,
-						'avatar'  => get_avatar_url( $row->user_id ),
-						'name'    => get_the_author_meta( 'display_name', $row->user_id ),
-					];
-				} );
-
-			$attachments = ( new DB( Helper::BOARD_ATTACHMENTS_TABLE_NAME ) )
-				->where( 'task_id', $task_id )
-				->orderBy( 'created_at', 'DESC' )
-				->get()
-				->map( function ( $file ) {
-					return [
-						'id'        => (int) $file->id,
-						'file_url'  => $file->file_url,
-						'file_name' => $file->file_name,
-						'file_type' => $file->file_type,
-						'file_size' => (int) $file->file_size,
-						'date'      => $file->created_at,
-					];
-				} );
-
-			$user_ids = ( new DB( Helper::BOARD_CARD_ASSIGNEES_TABLE_NAME ) )
-				->where( 'card_id', $result->card_id )
-				->get()
-				->pluck( 'user_id' );
-
-			$assignee_list = array_map( function ( $user_id ) {
+			$attachments = array_map( function ( $attachment ) {
 				return [
-					'id'     => (int) $user_id,
-					'name'   => get_the_author_meta( 'display_name', $user_id ),
-					'avatar' => get_avatar_url( $user_id, [ 'size' => 96 ] ),
+					'id'        => $attachment->get_id(),
+					'file_url'  => $attachment->get_file_url(),
+					'file_name' => $attachment->get_file_name(),
+					'file_type' => $attachment->get_file_type(),
+					'file_size' => $attachment->get_file_size(),
+					'date'      => $attachment->get_date_created_at(),
 				];
-			}, $user_ids );
+			}, $card->get_attachments() );
 
-			$checklist = ( new DB( Helper::BOARD_CHECKLISTS_TABLE_NAME ) )
-				->where( 'task_id', $task_id )
-				->orderBy( 'sort_order', 'ASC' )
-				->get()
-				->map( function ( $item ) {
-					return [
-						'id'         => $item->id,
-						'label'      => $item->label,
-						'is_checked' => (bool) $item->is_checked,
-						'sort_order' => (int) $item->sort_order,
-					];
-				} );
+			$assignee_list = array_map( function ( $assignee ) {
+				return [
+					'id'     => $assignee->get_user_id(),
+					'name'   => get_the_author_meta( 'display_name', $assignee->get_user_id() ),
+					'avatar' => get_avatar_url( $assignee->get_user_id(), [ 'size' => 96 ] ),
+				];
+			}, $card->get_assignees() );
 
-			$columns[ (int) $result->board_id ] = ( new DB( Helper::BOARD_COLUMN_TABLE_NAME ) )
-				->where( 'board_id', (int) $result->board_id )
-				->orderBy( 'sort_order', 'ASC' )
-				->get()
-				->toArray();
+			$checklist = array_map( function ( $checklist ) {
+				return [
+					'id'         => $checklist->get_id(),
+					'label'      => $checklist->get_label(),
+					'is_checked' => $checklist->is_checked(),
+					'sort_order' => $checklist->get_sort_order(),
+				];
+			}, $card->get_checklists() );
 
-			// $comments = get_comments(['post_id' => $task_id, 'status' => 'approve']);
-			// $comment_data = array_map(function ($comment) {
-			//     return [
-			//         'id'        => (int) $comment->comment_ID,
-			//         'content'   => $comment->comment_content,
-			//         'date_time' => get_comment_date('Y-m-d H:i', $comment),
-			//         'author'    => $comment->comment_author,
-			//         'avatar'    => get_avatar_url($comment->user_id, ['size' => 96]),
-			//     ];
-			// }, $comments);
-
-			$activity_data = [];
-
-			$column = array_filter( $columns[ (int) $result->board_id ], function ( $item ) use ( $result ) {
-				return (int) $item['id'] === (int) $result->column_id;
-			} );
-			$column = reset( $column );
+			$comments     = get_comments( [ 'post_id' => $task_id, 'status' => 'approve' ] );
+			$comment_data = array_map( function ( $comment ) {
+				return [
+					'id'        => (int) $comment->comment_ID,
+					'content'   => $comment->comment_content,
+					'date_time' => get_comment_date( 'Y-m-d H:i', $comment ),
+					'author'    => $comment->comment_author,
+					'avatar'    => get_avatar_url( $comment->user_id, [ 'size' => 96 ] ),
+				];
+			}, $comments );
 
 			$card_data[] = [
-				'id'                   => (int) $result->card_id,
-				'board_id'             => (int) $result->board_id,
-				'column_id'            => (int) $result->column_id,
-				'task_id'              => $task_id,
-				'title'                => __( $task_title, 'zenboards' ),
+				'id'                   => $card->get_id(),
+				'column_id'            => $card->get_column_id(),
+				'board_id'             => $card->get_board_id(),
+				'task_id'              => $card->get_task_id(),
+				'title'                => $task->post_title,
 				'description_rendered' => get_post_meta( $task_id, 'task_rendered', true ),
 				'description'          => $task_description,
-				'sort_order'           => (int) $result->sort_order,
-				'date_time'            => [
-					'startDate' => $start_date,
-					'endDate'   => $end_date,
-					'time'      => $time,
-				],
+				'sort_order'           => $card->get_sort_order(),
+				'due_date'             => $card->get_due_date() ? $card->get_due_date()->format( 'Y-m-d' ) : '',
 				'assignee'             => $assignee_list,
-				// 'comment_data'    => $comment_data,
-				'comments'             => $comments,
-				'activity'             => $activity_data,
+				'comments'             => $comment_data,
+				'activity'             => [],
 				'priority'             => $priority_data,
 				'labels'               => $labels_data,
 				'attachments'          => $attachments,
 				'checklist'            => $checklist,
-				'column'               => $column,
 			];
 		}
 
 		wp_send_json( $card_data );
+	}
+
+	private function normalize_terms( $terms ): array {
+		return array_map( function ( $term ) {
+			return [
+				'id'   => (int) $term->term_id,
+				'name' => $term->name,
+				'slug' => $term->slug,
+			];
+		}, $terms );
 	}
 
 	public function get_assigned_tasks() {
@@ -394,35 +330,23 @@ class Dashboard {
 		);
 
 		$assigned_data = [];
-		$columns       = [];
 		foreach ( $results as $result ) {
-			$task_id = (int) $result->task_id;
-
-			if ( ! get_post( $task_id ) ) {
+			$card = Helper::get_card( $result->card_id );
+			if ( ! $card ) {
 				continue;
 			}
 
-			$task_title       = get_the_title( $task_id );
-			$task_description = apply_filters( 'the_content', get_post_field( 'post_content', $task_id ) );
+			$task_id = $card->get_task_id();
+			if ( empty( $task = $card->get_task() ) ) {
+				continue;
+			}
+
+			$task_description = apply_filters( 'the_content', $task->post_content );
 			$priority         = get_the_terms( $task_id, ZENBOARDS_PLUGIN_SLUG . '_priority' ) ?: [];
 			$labels           = get_the_terms( $task_id, ZENBOARDS_PLUGIN_SLUG . '_label' ) ?: [];
-			$start_date       = get_post_meta( $task_id, 'start_date', true );
-			$end_date         = get_post_meta( $task_id, 'end_date', true );
-			$time             = get_post_meta( $task_id, 'time', true );
 
-			$normalize_terms = function ( $terms ) {
-				return array_map( function ( $term ) {
-					return [
-						'id'   => (int) $term->term_id,
-						'name' => $term->name,
-						'slug' => $term->slug,
-					];
-				}, $terms );
-			};
-
-			$priority_data = $normalize_terms( $priority );
-			$priority_data = reset( $priority_data );
-			$priority_data = $priority_data ?: null;
+			$priority_data = $this->normalize_terms( $priority );
+			$priority_data = reset( $priority_data ) ?? null;
 
 			$labels_data = array_map( function ( $term ) {
 				return [
@@ -433,107 +357,62 @@ class Dashboard {
 				];
 			}, $labels );
 
-			$comments_raw = ( new DB( Helper::BOARD_COMMENTS_TABLE_NAME ) )
-				->where( 'task_id', $task_id )
-				->orderBy( 'created_at', 'DESC' )
-				->get();
-
-			$comments = $comments_raw ? $comments_raw->map( function ( $row ) {
+			$attachments = array_map( function ( $attachment ) {
 				return [
-					'id'      => (int) $row->id,
-					'user_id' => (int) $row->user_id,
-					'content' => $row->comment,
-					'date'    => $row->created_at,
-					'avatar'  => get_avatar_url( $row->user_id ),
-					'name'    => get_the_author_meta( 'display_name', $row->user_id ),
+					'id'        => $attachment->get_id(),
+					'file_url'  => $attachment->get_file_url(),
+					'file_name' => $attachment->get_file_name(),
+					'file_type' => $attachment->get_file_type(),
+					'file_size' => $attachment->get_file_size(),
+					'date'      => $attachment->get_date_created_at(),
 				];
-			} )->all() : [];
+			}, $card->get_attachments() );
 
-			$attachments_raw = ( new DB( Helper::BOARD_ATTACHMENTS_TABLE_NAME ) )
-				->where( 'task_id', $task_id )
-				->orderBy( 'created_at', 'DESC' )
-				->get();
-
-			$attachments = $attachments_raw ? $attachments_raw->map( function ( $file ) {
+			$assignee_list = array_map( function ( $assignee ) {
 				return [
-					'id'        => (int) $file->id,
-					'file_url'  => $file->file_url,
-					'file_name' => $file->file_name,
-					'file_type' => $file->file_type,
-					'file_size' => (int) $file->file_size,
-					'date'      => $file->created_at,
+					'id'     => $assignee->get_user_id(),
+					'name'   => get_the_author_meta( 'display_name', $assignee->get_user_id() ),
+					'avatar' => get_avatar_url( $assignee->get_user_id(), [ 'size' => 96 ] ),
 				];
-			} )->all() : [];
+			}, $card->get_assignees() );
 
-			$user_ids_raw = ( new DB( Helper::BOARD_CARD_ASSIGNEES_TABLE_NAME ) )
-				->where( 'card_id', $result->card_id )
-				->get();
-
-			$user_ids = $user_ids_raw ? $user_ids_raw->pluck( 'user_id' ) : [];
-
-			$assignee_list = array_map( function ( $user_id ) {
+			$checklist = array_map( function ( $checklist ) {
 				return [
-					'id'     => (int) $user_id,
-					'name'   => get_the_author_meta( 'display_name', $user_id ),
-					'avatar' => get_avatar_url( $user_id, [ 'size' => 96 ] ),
+					'id'         => $checklist->get_id(),
+					'label'      => $checklist->get_label(),
+					'is_checked' => $checklist->is_checked(),
+					'sort_order' => $checklist->get_sort_order(),
 				];
-			}, $user_ids );
+			}, $card->get_checklists() );
 
-			$checklist_raw = ( new DB( Helper::BOARD_CHECKLISTS_TABLE_NAME ) )
-				->where( 'task_id', $task_id )
-				->orderBy( 'sort_order', 'ASC' )
-				->get();
-
-			$checklist = $checklist_raw ? $checklist_raw->map( function ( $item ) {
+			$comments     = get_comments( [ 'post_id' => $task_id, 'status' => 'approve' ] );
+			$comment_data = array_map( function ( $comment ) {
 				return [
-					'id'         => $item->id,
-					'label'      => $item->label,
-					'is_checked' => (bool) $item->is_checked,
-					'sort_order' => (int) $item->sort_order,
+					'id'        => (int) $comment->comment_ID,
+					'content'   => $comment->comment_content,
+					'date_time' => get_comment_date( 'Y-m-d H:i', $comment ),
+					'author'    => $comment->comment_author,
+					'avatar'    => get_avatar_url( $comment->user_id, [ 'size' => 96 ] ),
 				];
-			} )->all() : [];
-
-
-			if ( ! isset( $columns[ (int) $result->board_id ] ) ) {
-				$columns_raw = ( new DB( Helper::BOARD_COLUMN_TABLE_NAME ) )
-					->where( 'board_id', (int) $result->board_id )
-					->orderBy( 'sort_order', 'ASC' )
-					->get();
-
-
-				$columns[ (int) $result->board_id ] = $columns_raw ? $columns_raw->toArray() : [];
-			}
-
-			$activity_data = [];
-
-			$column = array_filter( $columns[ (int) $result->board_id ], function ( $item ) use ( $result ) {
-				return (int) $item['id'] === (int) $result->column_id;
-			} );
-			$column = reset( $column );
+			}, $comments );
 
 			$assigned_data[] = [
-				'id'                   => (int) $result->card_id,
-				'board_id'             => (int) $result->board_id,
-				'column_id'            => (int) $result->column_id,
-				'task_id'              => $task_id,
-				'title'                => $task_title,
+				'id'                   => $card->get_id(),
+				'column_id'            => $card->get_column_id(),
+				'board_id'             => $card->get_board_id(),
+				'task_id'              => $card->get_task_id(),
+				'title'                => $task->post_title,
 				'description_rendered' => get_post_meta( $task_id, 'task_rendered', true ),
 				'description'          => $task_description,
-				'sort_order'           => (int) $result->sort_order,
-				'date_time'            => [
-					'startDate' => $start_date,
-					'endDate'   => $end_date,
-					'time'      => $time,
-				],
+				'sort_order'           => $card->get_sort_order(),
+				'due_date'             => $card->get_due_date() ? $card->get_due_date()->format( 'Y-m-d' ) : '',
 				'assignee'             => $assignee_list,
-				'comments'             => $comments,
-				'activity'             => $activity_data,
+				'comments'             => $comment_data,
+				'activity'             => [],
 				'priority'             => $priority_data,
 				'labels'               => $labels_data,
 				'attachments'          => $attachments,
 				'checklist'            => $checklist,
-				'column'               => $column,
-				'task_created_date'    => $result->task_created_date ?? null,
 			];
 		}
 
@@ -547,10 +426,18 @@ class Dashboard {
 			wp_send_json( [] );
 		}
 
-		$boards = ( new DB( Helper::BOARDS_TABLE_NAME ) )
-			->whereIn( 'id', array_column( $recently_open, 'board_id' ) )
-			->get();
-		wp_send_json( $boards->toArray() );
+		$boards = new BoardCollection( [
+			'per_page' => - 1,
+			'where'    => [
+				[
+					'key'     => 'id',
+					'value'   => array_column( $recently_open, 'board_id' ),
+					'compare' => 'IN'
+				]
+			]
+		] );
+
+		wp_send_json( $boards->get_results() );
 	}
 
 

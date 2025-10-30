@@ -26,7 +26,7 @@ class PermissionResolver {
 
         global $wpdb;
 
-        $table = $wpdb->prefix . Helper::PERMISSIONS_TABLE_NAME;
+        $table = $wpdb->prefix . Helper::ROLES_TABLE_NAME;
         $role = $wpdb->get_var($wpdb->prepare(
             "SELECT role FROM $table WHERE user_id = %d AND object_id = %d AND object_type = 'project' LIMIT 1",
             $user_id,

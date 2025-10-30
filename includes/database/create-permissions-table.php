@@ -11,7 +11,7 @@ use ZenBoards\Utils\Helper;
 class CreatePermissionsTable {
 
 	public static function up( $prefix, $charset_collate ) {
-		$table_name = $prefix . Helper::PERMISSIONS_TABLE_NAME;
+		$table_name = $prefix . Helper::ROLES_TABLE_NAME;
 		$sql        = "CREATE TABLE IF NOT EXISTS $table_name (
             id INT AUTO_INCREMENT PRIMARY KEY,
             user_id BIGINT UNSIGNED NOT NULL,

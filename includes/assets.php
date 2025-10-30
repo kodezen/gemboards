@@ -50,7 +50,7 @@ class Assets {
 	public function get_scripts_data(): array {
 		global $zenboards_settings;
 
-		return [
+		return apply_filters( 'zenboards/frontend_scripts_data', [
 			'nonce'            => wp_create_nonce( 'wp_rest' ),
 			'zenboards_nonce'  => wp_create_nonce( 'zenboards_nonce' ),
 			'rest_url'         => esc_url_raw( rest_url() ),
@@ -69,15 +69,15 @@ class Assets {
 			'logo'             => $zenboards_settings->logo,
 			'current_user_can' => [
 				'manage_options' => current_user_can( 'manage_options' ),
-			],
-			'app_route'        => [
-				'route'      => get_query_var( 'zenboards_app_route' ),
-				'board_id'   => get_query_var( 'board_id' ),
-				'project_id' => get_query_var( 'project_id' ),
-				'sprint_id'  => get_query_var( 'sprint_id' ),
-				'team_id'    => get_query_var( 'team_id' ),
+				'app_route'      => [
+					'route'      => get_query_var( 'zenboards_app_route' ),
+					'board_id'   => get_query_var( 'board_id' ),
+					'project_id' => get_query_var( 'project_id' ),
+					'sprint_id'  => get_query_var( 'sprint_id' ),
+					'team_id'    => get_query_var( 'team_id' ),
+				]
 			]
-		];
+		] );
 	}
 
 }
