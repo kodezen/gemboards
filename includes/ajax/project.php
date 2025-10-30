@@ -16,7 +16,7 @@ if ( ! defined( "ABSPATH" ) ) {
 class Project extends AbstractAjaxHandler {
 	public function __construct() {
 		$this->actions = [
-			'create_project'     => [
+			'create_project'        => [
 				'callback'   => [ $this, 'create_project' ],
 				'permission' => 'manage_projects',
 				'fields'     => [
@@ -29,15 +29,15 @@ class Project extends AbstractAjaxHandler {
 					'owner_id'    => 'integer',
 				]
 			],
-			'get_project'        => [
+			'get_project'           => [
 				'callback'   => [ $this, 'get_project' ],
 				'permission' => 'manage_projects',
 				'fields'     => [ 'id' => 'integer' ]
 			],
-			'get_projects'       => [
+			'get_projects'          => [
 				'callback' => [ $this, 'get_projects' ],
 			],
-			'add_project_member' => [
+			'add_project_member'    => [
 				'callback'   => [ $this, 'add_member' ],
 				'permission' => 'manage_projects',
 				'fields'     => [
@@ -46,7 +46,14 @@ class Project extends AbstractAjaxHandler {
 					'role'    => 'string',
 				]
 			],
-			'delete_project'     => [
+			'remove_project_member' => [
+				'callback'   => [ $this, 'remove_member' ],
+				'permission' => 'manage_projects',
+				'fields'     => [
+					'id' => 'integer',
+				]
+			],
+			'delete_project'        => [
 				'callback'   => [ $this, 'delete_project' ],
 				'permission' => 'manage_projects',
 				'fields'     => [ 'id' => 'integer' ]
@@ -179,6 +186,28 @@ class Project extends AbstractAjaxHandler {
 		}
 
 		wp_send_json_success();
+	}
+
+	public function remove_member( array $payload ) {
+		if ( ! isset( $payload['id'] ) ) {
+			wp_send_json_error( [ 'message' => __( 'Role ID is required.', 'zenboards' ) ] );
+		}
+
+		$role = Helper::get_role( $payload['id'] );
+		if ( ! $role ) {
+			wp_send_json_error( [
+				'message' => __( 'Invalid role id.', 'zenboards' ),
+			] );
+		}
+
+		try {
+			$role->delete();
+			wp_send_json_success();
+		} catch ( ZenboardsException $e ) {
+			wp_send_json_error( [
+				'message' => $e->get_wp_error()->get_error_message()
+			] );
+		}
 	}
 
 	public function delete_project( $request ) {
