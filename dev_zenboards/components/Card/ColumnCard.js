@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { Box, Button, Flex, Text, Input } from '@chakra-ui/react';
+import { Box, Button, Flex, Text, Input, Icon } from '@chakra-ui/react';
 import { Avatar, AvatarGroup } from "@chakra-ui/react"
 import { copyToClipboard, formatDateTimeRange, plugin_root_url, site_url } from '@ZBUtils/helper';
 import ZBMenu from '@ZBComponents/Chakra/ZBMenu';
@@ -25,6 +25,7 @@ import { LuArchive, LuCheck } from "react-icons/lu";
 import { FaRegTrashCan } from "react-icons/fa6";
 import { FaRegCalendarAlt } from "react-icons/fa";
 import { CiFlag1 } from 'react-icons/ci';
+import { RxDragHandleDots2 } from 'react-icons/rx';
 
 const cardData = [{}]
 
@@ -40,6 +41,7 @@ const ColumnCard = ({
   openCardId,
   setOpenCardId,
   disableAssigneeEdit = false,
+  listeners
 }) => {
   const boards = useSelector((state) => state.boards);
   const { boardId: urlBoardId } = useParams();
@@ -96,6 +98,19 @@ const ColumnCard = ({
   const columnTile = (
     isEditingTitle ? (
       <Flex align="center" gap="8px" w="full">
+        {/* Drag handle icon — only this triggers drag */}
+        <Icon
+          {...listeners}
+          aria-label="drag"
+          as={RxDragHandleDots2}
+          size="sm"
+          variant="ghost"
+          color="gray.500"
+          cursor="grab"
+          zIndex="10"
+          _hover={{ bg: 'transparent', color: 'gray.700' }}
+          _active={{ cursor: 'grabbing' }}
+        />
         <Input
           size="sm"
           value={titleDraft}
@@ -120,7 +135,21 @@ const ColumnCard = ({
         </Button>
       </Flex>
     ) : (
-      <Text fontSize={"sm"} fontWeight="normal" color="var(--zenboards-text-color)">{titleDraft}</Text>
+      <Flex align="center" gap="8px" w="full">
+        <Icon
+          {...listeners}
+          aria-label="drag"
+          as={RxDragHandleDots2}
+          size="sm"
+          variant="ghost"
+          color="gray.500"
+          cursor="grab"
+          zIndex="10"
+          _hover={{ bg: 'transparent', color: 'gray.700' }}
+          _active={{ cursor: 'grabbing' }}
+        /> 
+        <Text fontSize={"sm"} fontWeight="normal" color="var(--zenboards-text-color)">{titleDraft}</Text>
+      </Flex>
     )
   );
 

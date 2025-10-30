@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useRef, useDeferredValue } from "react";
-import { Box, Button, Flex, Text } from "@chakra-ui/react";
+import { Box, Button, Flex, Icon, Text } from "@chakra-ui/react";
 import { __ } from "@wordpress/i18n";
 import {
   SortableContext,
@@ -23,6 +23,7 @@ import { updateCard } from "@ZBRedux/slices/BoardSlice/cards/cards";
 import { useParams } from "react-router-dom";
 import ListRow from "../SingleTaskItems/ListRow";
 import GridRow from "../SingleTaskItems/GridRow";
+import { RxDragHandleDots2 } from "react-icons/rx";
 
 const SortableColumn = ({
   index: columnIndex,
@@ -255,7 +256,7 @@ const SortableColumn = ({
         {/* Column header */}
         <Box
           {...attributes}
-          {...listeners}
+          // {...listeners}
           display="flex"
           justifyContent={!isListTab && "space-between"}
           alignItems="center"
@@ -265,17 +266,32 @@ const SortableColumn = ({
           height={isListTab ? "40px" : "auto"}
           bg={isListTab ? baseBg : ""}
         >
-          <ZBEditableText
-            value={column?.title || "Untitled"}
-            onValueChange={(val) => { }}
-            onSubmit={() => { }}
-            placeholder={__("Click to edit", "zenboards")}
-            fontWeight="500"
-            bg={editableBg}
-            color={editableColor}
-            hoveredBg={editableBgHovered}
-            isSubmitting={false}
-          />
+          <Flex align="center" gap="8px">
+            {/* Drag handle icon — only this triggers drag */}
+            <Icon
+              {...listeners}
+              aria-label="drag"
+              as={RxDragHandleDots2}
+              size="sm"
+              variant="ghost"
+              color="gray.500"
+              cursor="grab"
+              zIndex="10"
+              _hover={{ bg: 'transparent', color: 'gray.700' }}
+              _active={{ cursor: 'grabbing' }}
+            />
+            <ZBEditableText
+              value={column?.title || "Untitled"}
+              onValueChange={(val) => { }}
+              onSubmit={() => { }}
+              placeholder={__("Click to edit", "zenboards")}
+              fontWeight="500"
+              bg={editableBg}
+              color={editableColor}
+              hoveredBg={editableBgHovered}
+              isSubmitting={false}
+            />
+          </Flex>
 
           <Box display="flex" gap="4px" alignItems="center">
             <ZBMenu
@@ -323,7 +339,7 @@ const SortableColumn = ({
               items={(column?.cards ?? []).map((c) => `card-${c.id}`)}
               strategy={verticalListSortingStrategy}
             >
-              {/* {(column?.cards?.length ?? 0) > 0 ?
+              {(column?.cards?.length ?? 0) > 0 ? (
                 column.cards.map((card, cardIndex) => (
                   <SortableCard
                     key={card.id}
@@ -338,43 +354,22 @@ const SortableColumn = ({
                     onCardPriorityChange={(priority) =>
                       handleUpdateCardPriority(card, priority)
                     }
-                    onCardDateChange={(date) =>
-                      handleUpdateCardDate(card, date)
-                    }
+                    onCardDateChange={(date) => handleUpdateCardDate(card, date)}
                   />
-                )) : <Box height={'50px'} 
-        ref={setNodeRef}></Box> } */}
-        {(column?.cards?.length ?? 0) > 0 ? (
-  column.cards.map((card, cardIndex) => (
-    <SortableCard
-      key={card.id}
-      card={card}
-      columnId={column.id}
-      columnIndex={columnIndex}
-      cardIndex={cardIndex}
-      cards={column.cards}
-      onReorder={handleCardReorder}
-      openCardId={openCardId}
-      setOpenCardId={setOpenCardId}
-      onCardPriorityChange={(priority) =>
-        handleUpdateCardPriority(card, priority)
-      }
-      onCardDateChange={(date) => handleUpdateCardDate(card, date)}
-    />
-  ))
-) : (
-  // 🟢 This acts as a droppable area for empty columns
-  <Box
-    id={`dropzone-${column.id}`}
-    data-type="card-container"
-    data-column-id={column.id}
-    height="60px"
-    minH="60px"
-    border="2px dashed var(--zenboards-border-color)"
-    borderRadius="8px"
-    bg="rgba(255,255,255,0.1)"
-  />
-)}
+                ))
+              ) : (
+                // This acts as a droppable area for empty columns
+                <Box
+                  id={`dropzone-${column.id}`}
+                  // data-type="card-container"
+                  // data-column-id={column.id}
+                  // height="60px"
+                  // minH="60px"
+                  // border="2px dashed var(--zenboards-border-color)"
+                  // borderRadius="8px"
+                  // bg="rgba(255,255,255,0.1)"
+                />
+              )}
 
             </SortableContext>
           </>

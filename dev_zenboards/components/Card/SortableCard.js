@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from 'react';
-import { Box } from '@chakra-ui/react';
+import { Box, Icon, IconButton } from '@chakra-ui/react';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import ColumnCard from '@ZBComponents/Card/ColumnCard';
 import { useDndMonitor } from '@dnd-kit/core';
 import { useQuery } from '@ZBUtils/helper';
+import ColumnCard from '@ZBComponents/Card/ColumnCard';
 import ViewTask from '@ZBContainers/frontend/Pages/TaskView/ViewTask';
+import { RxDragHandleDots2 } from 'react-icons/rx'; // drag handle icon
 
 const SortableCard = ({
   card,
@@ -17,6 +18,7 @@ const SortableCard = ({
   onCardPriorityChange,
   onCardDateChange,
 }) => {
+  // Initialize useSortable with proper data
   const {
     attributes,
     listeners,
@@ -24,8 +26,8 @@ const SortableCard = ({
     transform,
     transition,
     isDragging,
-  } = useSortable({ 
-    id: `card-${card.id}`, 
+  } = useSortable({
+    id: `card-${card.id}`,
     data: {
       type: 'card',
       sortable: {
@@ -38,31 +40,34 @@ const SortableCard = ({
   const [isOpenModal, setIsOpenModal] = useState(false);
   const [isSorting, setIsSorting] = useState(false);
 
+  // Monitor DnD state for UI disablement
   useDndMonitor({
     onDragStart: () => setIsSorting(true),
     onDragEnd: () => setIsSorting(false),
     onDragCancel: () => setIsSorting(false),
   });
+
   const location = useQuery();
   const task_id = Number(location.get('task_id')) ?? null;
 
   useEffect(() => {
     if (task_id && !isOpenModal) setIsOpenModal(task_id);
     else setIsOpenModal(false);
-  }, [task_id]); 
+  }, [task_id]);
 
   return (
     <Box
       ref={setNodeRef}
       {...attributes}
-      {...listeners}
       style={{
         transform: CSS.Transform.toString(transform),
         transition,
-        opacity: isDragging ? 0.5 : 1,
-        cursor: 'grab',
+        opacity: isDragging ? 0.6 : 1,
+        cursor: isDragging ? 'grabbing' : 'default',
+        position: 'relative',
       }}
     >
+
       <ColumnCard
         taskId={card.task_id}
         cardIndex={cardIndex}
@@ -81,8 +86,10 @@ const SortableCard = ({
         disableDateEdit={isSorting}
         onPriorityChange={onCardPriorityChange}
         onDateChange={onCardDateChange}
+        listeners={listeners}
       />
 
+      {/* Card details modal */}
       <ViewTask
         key={`task-modal-${card.id}`}
         cardIndex={cardIndex}
