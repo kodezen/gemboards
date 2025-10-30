@@ -131,7 +131,7 @@ class Board extends AbstractEntity {
 		$this->set_prop( 'icon_color', $value );
 	}
 
-	public function set_owner_id( int $value ) {
+	public function set_owner_id( ?int $value ) {
 		$this->set_prop( 'owner_id', $value );
 	}
 

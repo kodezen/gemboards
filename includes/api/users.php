@@ -179,7 +179,7 @@ class Users extends WP_REST_Controller {
 						pr.created_at,
 						pr.updated_at
 					FROM
-						{$wpdb->prefix}zenboards_permissions p
+						{$wpdb->prefix}zenboards_roles p
 						INNER JOIN {$wpdb->prefix}zenboards_projects pr ON p.object_id = pr.id
 					WHERE
 						p.object_type = 'project' AND p.user_id IN ($user_ids_formatter)", ...$user_ids
@@ -267,7 +267,7 @@ class Users extends WP_REST_Controller {
 		$ids_formatter = implode( ',', array_fill( 0, count( $ids ), '%d' ) );
 
 		global $wpdb;
-		$sql = "UPDATE {$wpdb->prefix}zenboards_permissions
+		$sql = "UPDATE {$wpdb->prefix}zenboards_roles
 			    SET role = CASE id
 			        {$case_sql}
 			    END
@@ -317,7 +317,7 @@ class Users extends WP_REST_Controller {
 						pr.created_at,
 						pr.updated_at
 					FROM
-						{$wpdb->prefix}zenboards_permissions p
+						{$wpdb->prefix}zenboards_roles p
 						INNER JOIN {$wpdb->prefix}zenboards_projects pr ON p.object_id = pr.id
 					WHERE
 						p.object_type = 'project' AND p.user_id = %d", $user->ID
