@@ -16,7 +16,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 class API {
 	public static function init() {
 		Boards::init();
-		Cards::init();
 		Notification::init();
 		Dashboard::init();
 		Users::init();

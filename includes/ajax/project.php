@@ -3,8 +3,10 @@
 namespace ZenBoards\Ajax;
 
 use ZenBoards\Classes\AbstractAjaxHandler;
-use ZenBoards\WpOrm\DB;
-use ZenBoards\Schemas\ProjectSchema;
+use ZenBoards\Classes\Exception\ZenboardsException;
+use ZenBoards\Classes\Exception\ZenboardsInvalidArgumentException;
+use ZenBoards\Collections\ProjectCollection;
+use ZenBoards\Entities\Role;
 use ZenBoards\Utils\Helper;
 
 if ( ! defined( "ABSPATH" ) ) {
@@ -14,7 +16,7 @@ if ( ! defined( "ABSPATH" ) ) {
 class Project extends AbstractAjaxHandler {
 	public function __construct() {
 		$this->actions = [
-			'create_project' => [
+			'create_project'        => [
 				'callback'   => [ $this, 'create_project' ],
 				'permission' => 'manage_projects',
 				'fields'     => [
@@ -27,15 +29,15 @@ class Project extends AbstractAjaxHandler {
 					'owner_id'    => 'integer',
 				]
 			],
-			'get_project'    => [
+			'get_project'           => [
 				'callback'   => [ $this, 'get_project' ],
 				'permission' => 'manage_projects',
 				'fields'     => [ 'id' => 'integer' ]
 			],
-			'get_projects'   => [
-				'callback'   => [ $this, 'get_projects' ],
+			'get_projects'          => [
+				'callback' => [ $this, 'get_projects' ],
 			],
-			'add_project_member'     => [
+			'add_project_member'    => [
 				'callback'   => [ $this, 'add_member' ],
 				'permission' => 'manage_projects',
 				'fields'     => [
@@ -44,7 +46,14 @@ class Project extends AbstractAjaxHandler {
 					'role'    => 'string',
 				]
 			],
-			'delete_project' => [
+			'remove_project_member' => [
+				'callback'   => [ $this, 'remove_member' ],
+				'permission' => 'manage_projects',
+				'fields'     => [
+					'id' => 'integer',
+				]
+			],
+			'delete_project'        => [
 				'callback'   => [ $this, 'delete_project' ],
 				'permission' => 'manage_projects',
 				'fields'     => [ 'id' => 'integer' ]
@@ -53,99 +62,95 @@ class Project extends AbstractAjaxHandler {
 	}
 
 	public function create_project( $request ) {
+		if ( ! isset( $request['title'] ) ) {
+			wp_send_json_error( [ 'message' => __( 'Project title is required.', 'zenboards' ) ] );
+		}
+
 		$id    = $request['id'] ?? 0;
-		$title = $request['title'] ?? '';
+		$title = $request['title'];
 		$slug  = $request['slug'] ?? sanitize_title( $title );
 		$desc  = $request['description'] ?? '';
 		$icon  = $request['icon'] ?? null;
 		$color = $request['color'] ?? null;
 		$owner = $request['owner_id'] ?? get_current_user_id();
 
-		if ( empty( $title ) ) {
-			wp_send_json_error( [ 'message' => 'Project title is required.' ] );
-		}
-
-		$project = new DB( Helper::PROJECTS_TABLE_NAME );
-
-		try {
-			$data = $project->updateOrCreate(
-				[ 'id' => $id ],
-				[
-					'title'       => $title,
-					'slug'        => $slug,
-					'description' => $desc,
-					'icon'        => $icon,
-					'color'       => $color,
-					'owner_id'    => $owner,
-				]
-			);
-
-			if ( 0 === $id && isset( $data->id ) ) {
-				global $wpdb;
-				$permission_table = $wpdb->prefix . Helper::PERMISSIONS_TABLE_NAME;
-				$wpdb->insert(
-					$permission_table,
-					[
-						'user_id'     => $owner,
-						'object_id'   => $data->id,
-						'object_type' => 'project',
-						'role'        => 'admin',
-					]
-				);
+		if ( $id ) {
+			$project = Helper::get_project( $id );
+			if ( ! $project ) {
+				wp_send_json_error( [
+					'message' => __( 'Invalid project id.', 'zenboards' ),
+				] );
 			}
-
-			wp_send_json_success( $data->withSchema( ProjectSchema::class )->toArray() ?? [] );
-		} catch ( \Exception $e ) {
-			wp_send_json_error( [ 'message' => 'Failed: ' . $e->getMessage() ] );
+		} else {
+			$project = new \ZenBoards\Entities\Project();
 		}
+		$project->set_title( $title );
+		$project->set_slug( $slug );
+		$project->set_description( $desc );
+		$project->set_icon( $icon );
+		$project->set_color( $color );
+		$project->set_owner_id( $owner );
+		$result = $project->save();
+		if ( is_wp_error( $result ) ) {
+			wp_send_json_error( [
+				'message' => $result->get_error_message(),
+			] );
+		}
+
+		wp_send_json_success( $this->get_project_data( $project ) );
 	}
 
 	public function get_project( $request ) {
 		$id = $request['id'] ?? 0;
 		if ( empty( $id ) ) {
-			wp_send_json_error( [ 'message' => 'Project ID is required.' ] );
+			wp_send_json_error( [ 'message' => __( 'Project ID is required.', 'zenboards' ) ] );
 		}
 
-		$project = new DB( Helper::PROJECTS_TABLE_NAME );
-
-		try {
-			$data = $project->findOrFail( $id );
-			wp_send_json_success( $data->withSchema( ProjectSchema::class )->toArray() ?? [] );
-		} catch ( \Exception $e ) {
-			wp_send_json_error( [ 'message' => 'Project not found: ' . $e->getMessage() ] );
+		$project = Helper::get_project( $id );
+		if ( ! $project ) {
+			wp_send_json_error( [
+				'message' => __( 'Invalid project id.', 'zenboards' ),
+			] );
 		}
+
+		wp_send_json_success( $this->get_project_data( $project ) );
 	}
 
 	public function get_projects() {
 		try {
 			$user_id = get_current_user_id();
 
-			if ( Helper::user_is_zenboards_admin( $user_id ) ) {
-				$project = new DB( Helper::PROJECTS_TABLE_NAME );
-				$data = $project->get()->withSchema( ProjectSchema::class )->toArray();
-				wp_send_json_success( $data ?? [] );
+			$args = [
+				'per_page' => - 1,
+			];
+			if ( ! Helper::user_is_zenboards_admin( $user_id ) ) {
+				$project_ids = Helper::get_user_project_ids( $user_id );
+				if ( empty( $project_ids ) ) {
+					wp_send_json_success( [] );
+				}
+
+				$args['where'] = [
+					[
+						'key'     => 'id',
+						'value'   => $project_ids,
+						'compare' => 'IN'
+					]
+				];
 			}
 
-			$project_ids = Helper::get_user_project_ids( $user_id );
+			$projects = new ProjectCollection( $args );
+			wp_send_json_success(
+				array_map(
+					fn( $project ) => $this->get_project_data( $project ),
+					$projects->get_results()
+				)
+			);
 
-			if ( empty( $project_ids ) ) {
-				wp_send_json_success( [] );
-			}
-
-			$project = new DB( Helper::PROJECTS_TABLE_NAME );
-			$data = $project
-				->whereIn( 'id', $project_ids )
-				->get()
-				->withSchema( ProjectSchema::class )
-				->toArray();
-
-			wp_send_json_success( $data ?? [] );
-
-		} catch ( \Exception $e ) {
-			wp_send_json_error([
-				'message' => 'Error fetching projects: ' . $e->getMessage(),
+		} catch ( ZenboardsInvalidArgumentException $e ) {
+			wp_send_json_error( [
+				'message' => $e->getMessage(),
 				'status'  => 500
-			]);
+			] );
 		}
 	}
 
@@ -164,63 +169,83 @@ class Project extends AbstractAjaxHandler {
 			wp_send_json_error( [ 'message' => __( 'User not found.', 'zenboards' ) ] );
 		}
 
-		$permission = ( new DB( Helper::PERMISSIONS_TABLE_NAME ) )
-			->where( 'object_id', $project_id )
-			->where( 'object_type', 'project' )
-			->where( 'user_id', $user->ID )
-			->first();
-		if ( $permission ) {
+		$has_permission = Helper::get_user_project_role( $project_id, $user->ID );
+		if ( $has_permission ) {
 			wp_send_json_error( [ 'message' => __( 'Permission already exists.', 'zenboards' ) ] );
 		}
 
-		$role = $payload['role'] ?? 'member';
+		$role = new Role();
+		$role->set_object_id( $project_id );
+		$role->set_user_id( $user->ID );
+		$role->set_role( $payload['role'] ?? 'member' );
+		$result = $role->save();
+		if ( is_wp_error( $result ) ) {
+			wp_send_json_error( [
+				'message' => $result->get_error_message(),
+			] );
+		}
 
-		global $wpdb;
-		$table = $wpdb->prefix . Helper::PERMISSIONS_TABLE_NAME;
-		$wpdb->insert(
-			$table,
-			[
-				'user_id'     => $user->ID,
-				'object_id'   => $project_id,
-				'object_type' => 'project',
-				'role'        => $role,
-			],
-			[
-				'%d',
-				'%d',
-				'%s',
-				'%s',
-			]
-		);
+		wp_send_json_success($role->get_data());
+	}
 
-		wp_send_json_success();
+	public function remove_member( array $payload ) {
+		if ( ! isset( $payload['id'] ) ) {
+			wp_send_json_error( [ 'message' => __( 'Role ID is required.', 'zenboards' ) ] );
+		}
+
+		$role = Helper::get_role( $payload['id'] );
+		if ( ! $role ) {
+			wp_send_json_error( [
+				'message' => __( 'Invalid role id.', 'zenboards' ),
+			] );
+		}
+
+		try {
+			$role->delete();
+			wp_send_json_success();
+		} catch ( ZenboardsException $e ) {
+			wp_send_json_error( [
+				'message' => $e->get_wp_error()->get_error_message()
+			] );
+		}
 	}
 
 	public function delete_project( $request ) {
 		$id = $request['id'] ?? 0;
 		if ( empty( $id ) ) {
-			wp_send_json_error( [ 'message' => 'Project ID is required.' ] );
+			wp_send_json_error( [ 'message' => __( 'Project ID is required.', 'zenboards' ) ] );
 		}
 
-		$project = new DB( Helper::PROJECTS_TABLE_NAME );
+		$project = Helper::get_project( $id );
+		if ( ! $project ) {
+			wp_send_json_error( [
+				'message' => __( 'Invalid project id.', 'zenboards' ),
+			] );
+		}
 
 		try {
-			$deleted = $project->where( 'id', '=', $id )->delete();
-			if ( $deleted ) {
-				global $wpdb;
-				$permission_table = $wpdb->prefix . Helper::PERMISSIONS_TABLE_NAME;
-				$wpdb->query(
-					$wpdb->prepare(
-						"DELETE FROM $permission_table WHERE object_id = %d AND object_type = 'project'", $id
-					)
-				);
+			$project->delete();
 
-				wp_send_json_success( [ 'message' => 'Project deleted successfully.' ] );
-			} else {
-				wp_send_json_error( [ 'message' => 'Failed to delete project.' ] );
-			}
-		} catch ( \Exception $e ) {
-			wp_send_json_error( [ 'message' => 'Error deleting project: ' . $e->getMessage() ] );
+			global $wpdb;
+			$permission_table = $wpdb->prefix . 'zenboards_roles';
+			$wpdb->query(
+				$wpdb->prepare(
+					"DELETE FROM $permission_table WHERE object_id = %d AND object_type = 'project'", $id
+				)
+			);
+			( new Role() )->clear_cache();
+
+			wp_send_json_success( [ 'message' => __( 'Project deleted successfully.', 'zenboards' ) ] );
+		} catch ( ZenboardsException $e ) {
+			wp_send_json_error( [ 'message' => $e->get_wp_error()->get_error_message() ] );
 		}
+	}
+
+	private function get_project_data( \ZenBoards\Entities\Project $project ): array {
+		return array_merge( $project->get_data(), [
+			'id'         => $project->get_id(),
+			'created_at' => $project->get_date_created() ? $project->get_date_created()->format( 'Y-m-d H:i:s' ) : null,
+			'updated_at' => $project->get_date_updated() ? $project->get_date_updated()->format( 'Y-m-d H:i:s' ) : null
+		] );
 	}
 }

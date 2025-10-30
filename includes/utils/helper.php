@@ -3,16 +3,23 @@
 namespace ZenBoards\Utils;
 
 use ZenBoards\Classes\Config;
+use ZenBoards\utils\traits\Board;
+use ZenBoards\utils\traits\Card;
+use ZenBoards\Utils\Traits\DatetimeHelper;
+use ZenBoards\utils\traits\Notification;
+use ZenBoards\utils\traits\Project;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
 class Helper {
+
+	use DatetimeHelper, Card, Board, Project, Notification;
+
 	const BOARDS_TABLE_NAME = ZENBOARDS_PLUGIN_SLUG . '_boards';
-	const BOARD_MEMBERS_TABLE = ZENBOARDS_PLUGIN_SLUG . '_board_members';
 	const BOARD_CARD_TABLE_NAME = ZENBOARDS_PLUGIN_SLUG . '_cards';
-	const BOARD_CARD_ASSIGNEES_TABLE_NAME = ZENBOARDS_PLUGIN_SLUG . '_card_assignees';
+	const CARD_ASSIGNEES_TABLE_NAME = ZENBOARDS_PLUGIN_SLUG . '_card_assignees';
 	const BOARD_COLUMN_TABLE_NAME = ZENBOARDS_PLUGIN_SLUG . '_columns';
 	const BOARD_SPRINTS_TABLE_NAME = ZENBOARDS_PLUGIN_SLUG . '_sprints';
 	const BOARD_COMMENTS_TABLE_NAME = ZENBOARDS_PLUGIN_SLUG . '_task_comments';
@@ -25,12 +32,11 @@ class Helper {
 	const PROJECTS_TABLE_NAME = ZENBOARDS_PLUGIN_SLUG . '_projects';
 	const FOLDERS_TABLE_NAME = ZENBOARDS_PLUGIN_SLUG . '_folders';
 
-    const PERMISSIONS_TABLE_NAME          = ZENBOARDS_PLUGIN_SLUG . '_permissions';
+	const ROLES_TABLE_NAME = ZENBOARDS_PLUGIN_SLUG . '_roles';
 
-    public static function is_valid_site_url(string $url): bool
-    {
-        return str_starts_with($url, get_option('siteurl'));
-    }
+	public static function is_valid_site_url( string $url ): bool {
+		return str_starts_with( $url, get_option( 'siteurl' ) );
+	}
 
 	public static function config( string $key, $default = null ) {
 		return Config::get( $key, $default );
@@ -74,14 +80,14 @@ class Helper {
 
 	public static function user_is_zenboards_admin( ?int $user_id = null ): bool {
 		$user_id = $user_id ?: get_current_user_id();
-		
+
 		if ( empty( $user_id ) ) {
 			return false;
 		}
 
 		$user = get_userdata( $user_id );
-		
-		if (current_user_can('manage_options')) {
+
+		if ( current_user_can( 'manage_options' ) ) {
 			return true;
 		}
 
@@ -98,12 +104,79 @@ class Helper {
 
 	public static function get_user_project_ids( int $user_id ): array {
 		global $wpdb;
-		$table = $wpdb->prefix . self::PERMISSIONS_TABLE_NAME;
-		$ids = $wpdb->get_col( $wpdb->prepare(
+		$table = $wpdb->prefix . self::ROLES_TABLE_NAME;
+		$ids   = $wpdb->get_col( $wpdb->prepare(
 			"SELECT object_id FROM $table WHERE user_id = %d AND object_type = 'project'",
 			$user_id
 		) );
-		return array_map( 'intval', array_unique( (array) $ids ) );
+
+		return array_map( 'intval', array_unique( $ids ) );
+	}
+
+	/**
+	 * Converts a string (e.g. 'yes' or 'no') to a bool.
+	 *
+	 * @param string|bool $string String to convert. If a bool is passed it will be returned as-is.
+	 *
+	 * @return bool
+	 */
+	public static function string_to_bool( $string ): bool {
+		$string = $string ?? '';
+
+		return is_bool( $string ) ? $string : ( 'yes' === strtolower( $string ) || 1 === $string || 'true' === strtolower( $string ) || '1' === $string );
+	}
+
+	/**
+	 * Converts a bool to a 'yes' or 'no'.
+	 *
+	 * @param bool|string $bool Bool to convert. If a string is passed it will first be converted to a bool.
+	 *
+	 * @return string
+	 */
+	public static function bool_to_string( $bool ): string {
+		if ( ! is_bool( $bool ) ) {
+			$bool = self::string_to_bool( $bool );
+		}
+
+		return true === $bool ? 'yes' : 'no';
+	}
+
+	/**
+	 * Implodes an array into a human-readable string with a localized conjunction before the last item.
+	 *
+	 * Examples:
+	 * - ['a'] → "a"
+	 * - ['a', 'b'] → "a or b"
+	 * - ['a', 'b', 'c'] → "a, b, or c"
+	 *
+	 * @param array $items The list of strings to join.
+	 * @param string $conjunction Optional. The conjunction to use before the last item (e.g. 'or', 'and').
+	 *                            If empty, defaults to localized 'or'.
+	 *
+	 * @return string The imploded string.
+	 */
+	public static function implode_with( array $items, string $conjunction = '' ): string {
+		$count = count( $items );
+
+		if ( '' === $conjunction ) {
+			$conjunction = __( 'or', 'zenboards' );
+		}
+
+		if ( $count === 0 ) {
+			return '';
+		}
+
+		if ( $count === 1 ) {
+			return $items[0];
+		}
+
+		if ( $count === 2 ) {
+			return $items[0] . " $conjunction " . $items[1];
+		}
+
+		$last = array_pop( $items );
+
+		return implode( ', ', $items ) . ", $conjunction " . $last;
 	}
 
 }
