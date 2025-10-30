@@ -214,6 +214,7 @@ class Project extends AbstractAjaxHandler {
 
 	private function get_project_data( \ZenBoards\Entities\Project $project ): array {
 		return array_merge( $project->get_data(), [
+			'id'         => $project->get_id(),
 			'created_at' => $project->get_date_created() ? $project->get_date_created()->format( 'Y-m-d H:i:s' ) : null,
 			'updated_at' => $project->get_date_updated() ? $project->get_date_updated()->format( 'Y-m-d H:i:s' ) : null
 		] );
