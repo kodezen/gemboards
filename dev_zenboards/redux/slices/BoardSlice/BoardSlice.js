@@ -173,7 +173,7 @@ const boardSlice = createSlice({
                     return;
                 }
                 state.data = state.data.map((item) => {
-                    if (Number(item.board_id) === Number(action.payload.board_id)) {
+                    if (Number(item.id) === Number(action.payload.id)) {
                         return { ...item, ...action.payload };
                     }
                     return item;
@@ -195,13 +195,13 @@ const boardSlice = createSlice({
             })
             .addCase(updateBoard.fulfilled, (state, action) => {
                 state.data = state.data.map((item) =>
-                    Number(item?.id) === Number(action.payload.id) || Number(item?.board_id) === Number(action.payload.id)
+                    Number(item?.id) === Number(action.payload.id) || Number(item?.id) === Number(action.payload.id)
                         ? { ...item, ...action.payload, id: action.payload.id }
                         : item
                 );
             })
             .addCase(deleteBoard.fulfilled, (state, action) => {
-                state.data = state.data.filter((item) => item.board_id !== action.payload);
+                state.data = state.data.filter((item) => item.id !== action.payload);
             })
             .addCase(deleteProject.fulfilled, (state, action) => {
                 const deletedProjectId = action.payload;
@@ -212,7 +212,7 @@ const boardSlice = createSlice({
                 const columnData = action.meta.arg;
                 const newColumnData = getColumnData(columnData);
 
-                const foundBoard = state.data.find((item) => item.board_id === columnData.board_id);
+                const foundBoard = state.data.find((item) => item.id === columnData.board_id);
                 if (!foundBoard) return;
 
                 // Optimistically add the new column with a temporary ID
@@ -221,7 +221,7 @@ const boardSlice = createSlice({
             .addCase(createColumn.fulfilled, (state, action) => {
                 const { res, tempId } = action.payload;
 
-                const foundBoard = state.data.find((item) => item.board_id === res.board_id);
+                const foundBoard = state.data.find((item) => item.id === res.id);
                 if (!foundBoard) return;
 
                 // Replace the optimistically added column with the server response
@@ -236,7 +236,7 @@ const boardSlice = createSlice({
                 const columnData = action.meta.arg;
                 const newColumnData = getColumnData(columnData);
 
-                const foundBoard = state.data.find((item) => item.board_id === columnData.board_id);
+                const foundBoard = state.data.find((item) => item.id === columnData.board_id);
                 if (!foundBoard) return;
 
                 // Rollback: remove the column that was added optimistically
@@ -245,7 +245,7 @@ const boardSlice = createSlice({
             .addCase(sortColumn.pending, (state, action) => {
                 const { board_id, column_id, sort_order } = action.meta.arg;
 
-                const board = state.data.find(b => Number(b.board_id) === Number(board_id));
+                const board = state.data.find(b => Number(b.id) === Number(board_id));
                 if (!board) return;
 
                 // Save original state for rollback
@@ -274,7 +274,7 @@ const boardSlice = createSlice({
                 const { board_id, sort_order, column_id } = action.payload;
 
                 const foundBoard = state.data.find(
-                    (item) => Number(item?.board_id) === Number(board_id)
+                    (item) => Number(item?.id) === Number(board_id)
                 );
 
                 if (!foundBoard) return;
@@ -302,7 +302,7 @@ const boardSlice = createSlice({
                 if (!rollback) return;
 
                 const { board_id, prevColumns } = rollback;
-                const board = state.data.find(b => Number(b.board_id) === Number(board_id));
+                const board = state.data.find(b => Number(b.id) === Number(board_id));
                 if (!board) return;
 
                 // Restore previous column arrangement
@@ -313,13 +313,13 @@ const boardSlice = createSlice({
 
                 // Update state immutably
                 state.data = state.data.map(b =>
-                    Number(b.board_id) === Number(board_id) ? board : b
+                    Number(b.id) === Number(board_id) ? board : b
                 );
             })
             .addCase(updateColumn.fulfilled, (state, action) => {
                 const { board_id, res } = action.payload;
 
-                const foundBoard = state.data.find((item) => item.board_id === board_id);
+                const foundBoard = state.data.find((item) => item.id === board_id);
                 if (!foundBoard) return;
 
                 foundBoard.columns = foundBoard.columns.map((item) => {
@@ -332,7 +332,7 @@ const boardSlice = createSlice({
             .addCase(deleteColumn.fulfilled, (state, action) => {
                 const { board_id, column_id } = action.payload;
 
-                const foundBoard = state.data.find((item) => item.board_id === board_id);
+                const foundBoard = state.data.find((item) => item.id === board_id);
                 if (!foundBoard) return;
 
                 foundBoard.columns = foundBoard.columns.filter((item) => item.id !== column_id);
@@ -343,7 +343,7 @@ const boardSlice = createSlice({
                 const newCard = getInitialCardData(cardData);
 
                 const boardId = Number(cardData?.board_id);
-                const foundBoardIndex = state.data.findIndex(b => Number(b.board_id) === boardId);
+                const foundBoardIndex = state.data.findIndex(b => Number(b.id) === boardId);
                 if (foundBoardIndex === -1) return;
 
                 const updatedColumns = state.data[foundBoardIndex].columns.map(column => {
@@ -365,7 +365,7 @@ const boardSlice = createSlice({
             .addCase(createCard.fulfilled, (state, action) => {
                 const { columnId, res: newCard, boardId, cardData } = action.payload;
 
-                const foundBoardIndex = state.data.findIndex(b => Number(b.board_id) === Number(boardId));
+                const foundBoardIndex = state.data.findIndex(b => Number(b.id) === Number(boardId));
                 if (foundBoardIndex === -1) return;
 
                 const updatedColumns = state.data[foundBoardIndex].columns.map(column => {
@@ -388,7 +388,7 @@ const boardSlice = createSlice({
             .addCase(createCard.rejected, (state, action) => {
                 const cardData = action.meta.arg;
                 const boardId = Number(cardData.board_id);
-                const foundBoardIndex = state.data.findIndex(b => Number(b.board_id) === boardId);
+                const foundBoardIndex = state.data.findIndex(b => Number(b.id) === boardId);
                 if (foundBoardIndex === -1) return;
 
                 const updatedColumns = state.data[foundBoardIndex].columns.map(column => {
@@ -409,7 +409,7 @@ const boardSlice = createSlice({
             .addCase(sortCardOrder.pending, (state, action) => {
                 const { column_id, board_id, cards } = action.meta.arg;
 
-                const board = state.data.find(b => Number(b.board_id) === Number(board_id));
+                const board = state.data.find(b => Number(b.id) === Number(board_id));
                 if (!board) return;
 
                 const column = board.columns?.find(c => Number(c.id) === Number(column_id));
@@ -440,13 +440,13 @@ const boardSlice = createSlice({
                 );
 
                 state.data = state.data.map(b =>
-                    Number(b.board_id) === Number(board_id) ? board : b
+                    Number(b.id) === Number(board_id) ? board : b
                 );
             })
             .addCase(sortCardOrder.fulfilled, (state, action) => {
                 const { res, cards, column_id, board_id } = action.payload;
                 const board = state.data.find(
-                    (b) => Number(b.board_id) === Number(board_id)
+                    (b) => Number(b.id) === Number(board_id)
                 );
                 if (!board) return;
 
@@ -471,7 +471,7 @@ const boardSlice = createSlice({
                 );
 
                 state.data = state.data.map(b =>
-                    Number(b.board_id) === Number(board_id) ? board : b
+                    Number(b.id) === Number(board_id) ? board : b
                 );
             })
             .addCase(sortCardOrder.rejected, (state, action) => {
@@ -480,7 +480,7 @@ const boardSlice = createSlice({
 
                 const { board_id, column_id, prevCards } = rollback;
 
-                const board = state.data.find(b => Number(b.board_id) === Number(board_id));
+                const board = state.data.find(b => Number(b.id) === Number(board_id));
                 if (!board) return;
 
                 const column = board.columns?.find(c => Number(c.id) === Number(column_id));
@@ -498,12 +498,12 @@ const boardSlice = createSlice({
                 );
 
                 state.data = state.data.map(b =>
-                    Number(b.board_id) === Number(board_id) ? board : b
+                    Number(b.id) === Number(board_id) ? board : b
                 );
             })
             .addCase(moveCard.pending, (state, action) => {
                 const { card_id, column_id, board_id, prevColumnId } = action.meta.arg;
-                const board = state.data.find(b => Number(b.board_id) === Number(board_id));
+                const board = state.data.find(b => Number(b.id) === Number(board_id));
                 if (!board) return;
 
                 // find source column
@@ -538,7 +538,7 @@ const boardSlice = createSlice({
             .addCase(moveCard.fulfilled, (state, action) => {
                 const { res, card_id, column_id, board_id } = action.payload;
 
-                const board = state.data.find(b => Number(b.board_id) === Number(board_id));
+                const board = state.data.find(b => Number(b.id) === Number(board_id));
                 if (!board) return;
 
                 let fullCardData = null;
@@ -579,7 +579,7 @@ const boardSlice = createSlice({
                 );
 
                 state.data = state.data.map(b =>
-                    Number(b.board_id) === Number(board_id) ? board : b
+                    Number(b.id) === Number(board_id) ? board : b
                 );
             })
             .addCase(moveCard.rejected, (state, action) => {
@@ -587,7 +587,7 @@ const boardSlice = createSlice({
                 if (!rollback) return;
 
                 const { card, from, to, board_id } = rollback;
-                const board = state.data.find(b => Number(b.board_id) === Number(board_id));
+                const board = state.data.find(b => Number(b.id) === Number(board_id));
                 if (!board) return;
 
                 // remove from destination
@@ -608,7 +608,7 @@ const boardSlice = createSlice({
             .addCase(deleteCard.fulfilled, (state, action) => {
                 const { res, cardId, columnId, boardId } = action.payload;
 
-                const board = state.data.find(b => Number(b.board_id) === Number(boardId));
+                const board = state.data.find(b => Number(b.id) === Number(boardId));
                 if (!board) return;
 
                 const column = board.columns.find(c => Number(c.id) === Number(columnId));
@@ -619,7 +619,7 @@ const boardSlice = createSlice({
             .addCase(archiveCard.fulfilled, (state, action) => {
                 const { res, cardId, columnId, boardId } = action.payload;
 
-                const board = state.data.find(b => Number(b.board_id) === Number(boardId));
+                const board = state.data.find(b => Number(b.id) === Number(boardId));
                 if (!board) return;
 
                 const column = board.columns.find(c => Number(c.id) === Number(columnId));
@@ -630,7 +630,7 @@ const boardSlice = createSlice({
             .addCase(updateCard.fulfilled, (state, action) => {
                 const { data, cardData } = action.payload;
 
-                const board = state.data.find(b => Number(b.board_id) === Number(cardData.card_data.board_id));
+                const board = state.data.find(b => Number(b.id) === Number(cardData.card_data.board_id));
                 if (!board) return;
 
                 const column = board.columns.find(c => Number(c.id) === Number(cardData.card_data.column_id));
@@ -645,7 +645,7 @@ const boardSlice = createSlice({
             .addCase(addMemberToBoard.fulfilled, (state, action) => {
                 const { res, board_id } = action.payload;
 
-                const board = state.data.find(b => Number(b.board_id) === Number(board_id));
+                const board = state.data.find(b => Number(b.id) === Number(board_id));
                 if (!board) return;
 
                 board.board_assignee = [res, ...(board.board_assignee ?? [])];
@@ -653,7 +653,7 @@ const boardSlice = createSlice({
             .addCase(removeMemberFromBoard.fulfilled, (state, action) => {
                 const { res, board_id } = action.payload;
 
-                const board = state.data.find(b => Number(b.board_id) === Number(board_id));
+                const board = state.data.find(b => Number(b.id) === Number(board_id));
                 if (!board) return;
 
                 board.board_assignee = board.board_assignee.filter(item => item.id !== res.user_id);
@@ -661,7 +661,7 @@ const boardSlice = createSlice({
             .addCase(getMemberListOfBoard.fulfilled, (state, action) => {
                 const { res, board_id } = action.payload;
 
-                const board = state.data.find(b => Number(b.board_id) === Number(board_id));
+                const board = state.data.find(b => Number(b.id) === Number(board_id));
                 if (!board) return;
 
                 const mergedMembers = [
@@ -682,7 +682,7 @@ const boardSlice = createSlice({
             .addCase(addMemberToCard.fulfilled, (state, action) => {
                 const { res, board_id, column_id, card_id } = action.payload;
 
-                const board = state.data.find(b => Number(b.board_id) === Number(board_id));
+                const board = state.data.find(b => Number(b.id) === Number(board_id));
                 if (!board) return;
 
                 const column = board.columns.find(c => Number(c.id) === Number(column_id));
@@ -696,7 +696,7 @@ const boardSlice = createSlice({
             .addCase(removeMemberFromCard.fulfilled, (state, action) => {
                 const { res, board_id, column_id, card_id } = action.payload;
 
-                const board = state.data.find(b => Number(b.board_id) === Number(board_id));
+                const board = state.data.find(b => Number(b.id) === Number(board_id));
                 if (!board) return;
 
                 const column = board.columns.find(c => Number(c.id) === Number(column_id));
@@ -711,7 +711,7 @@ const boardSlice = createSlice({
             .addCase(addTaskComment.fulfilled, (state, action) => {
                 const { res, board_id, column_id, task_id } = action.payload;
 
-                const board = state.data.find(b => Number(b.board_id) === Number(board_id));
+                const board = state.data.find(b => Number(b.id) === Number(board_id));
                 if (!board) return;
 
                 const column = board.columns.find(c => Number(c.id) === Number(column_id));
@@ -725,7 +725,7 @@ const boardSlice = createSlice({
             .addCase(addCheckListInCard.fulfilled, (state, action) => {
                 const { res, board_id, column_id, task_id } = action.payload;
 
-                const board = state.data.find(b => Number(b.board_id) === Number(board_id));
+                const board = state.data.find(b => Number(b.id) === Number(board_id));
                 if (!board) return;
 
                 const column = board.columns.find(c => Number(c.id) === Number(column_id));
@@ -738,7 +738,7 @@ const boardSlice = createSlice({
             .addCase(deleteCheckListInCard.fulfilled, (state, action) => {
                 const { res, board_id, column_id, task_id, checklist_id } = action.payload;
 
-                const board = state.data.find(b => Number(b.board_id) === Number(board_id));
+                const board = state.data.find(b => Number(b.id) === Number(board_id));
                 if (!board) return;
 
                 const column = board.columns.find(c => Number(c.id) === Number(column_id));
@@ -752,7 +752,7 @@ const boardSlice = createSlice({
             .addCase(toggleCheckListItem.fulfilled, (state, action) => {
                 const { res, board_id, column_id, task_id, checklist_id, is_checked } = action.payload;
 
-                const board = state.data.find(b => Number(b.board_id) === Number(board_id));
+                const board = state.data.find(b => Number(b.id) === Number(board_id));
                 if (!board) return;
 
                 const column = board.columns.find(c => Number(c.id) === Number(column_id));
@@ -770,7 +770,7 @@ const boardSlice = createSlice({
             .addCase(deleteLabel.fulfilled, (state, action) => {
                 const { res, board_id, label_id } = action.payload;
 
-                const board = state.data.find(b => Number(b.board_id) === Number(board_id));
+                const board = state.data.find(b => Number(b.id) === Number(board_id));
                 if (!board) return;
 
                 board.labels = board.labels.filter(label => Number(label.id) !== Number(label_id));
@@ -778,7 +778,7 @@ const boardSlice = createSlice({
             .addCase(createLabel.fulfilled, (state, action) => {
                 const { res, board_id, column_id, task_id } = action.payload;
 
-                const board = state.data.find(b => Number(b.board_id) === Number(board_id));
+                const board = state.data.find(b => Number(b.id) === Number(board_id));
                 if (!board) return;
 
                 board.labels = [...board.labels, res];
@@ -794,7 +794,7 @@ const boardSlice = createSlice({
             .addCase(updateTaskLabels.pending, (state, action) => {
                 const { board_id, column_id, task_id, payloadData: { zenboards_label } } = action.meta.arg;
 
-                const board = state.data.find(b => Number(b.board_id) === Number(board_id));
+                const board = state.data.find(b => Number(b.id) === Number(board_id));
                 if (!board) return;
 
                 const column = board.columns.find(c => Number(c.id) === Number(column_id));
@@ -810,7 +810,7 @@ const boardSlice = createSlice({
             .addCase(updateTaskLabels.fulfilled, (state, action) => {
                 const { res, board_id, column_id, task_id } = action.payload;
 
-                const board = state.data.find(b => Number(b.board_id) === Number(board_id));
+                const board = state.data.find(b => Number(b.id) === Number(board_id));
                 if (!board) return;
 
                 const column = board.columns.find(c => Number(c.id) === Number(column_id));

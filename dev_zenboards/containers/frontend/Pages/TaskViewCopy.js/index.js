@@ -48,7 +48,7 @@ const TaskViewCopy = () => {
     const dispatch = useDispatch();
     const { boardId: urlBoardId } = useParams();
 
-    const matchedBoard = boards?.data.find((item) => parseInt(item.board_id) === parseInt(urlBoardId));
+    const matchedBoard = boards?.data.find((item) => parseInt(item.id) === parseInt(urlBoardId));
     const [columns, setColumns] = useState(matchedBoard?.columns ?? []);
     const allColumnsRef = useRef(matchedBoard?.columns ?? []);
     
