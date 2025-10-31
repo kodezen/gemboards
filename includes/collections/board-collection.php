@@ -3,6 +3,7 @@
 namespace ZenBoards\Collections;
 
 use ZenBoards\Classes\AbstractCollection;
+use ZenBoards\Classes\Exception\ZenboardsException;
 use ZenBoards\Entities\Board;
 
 class BoardCollection extends AbstractCollection {
@@ -17,4 +18,44 @@ class BoardCollection extends AbstractCollection {
 
 	protected string $order = 'ASC';
 	protected string $returnType = Board::class; // phpcs:ignore WordPress.NamingConventions.ValidVariableName.PropertyNotSnakeCase
+
+	/**
+	 * @param int $user_id
+	 *
+	 * @return Board[]
+	 */
+	public static function get_boards_for_user( int $user_id = 0 ): array {
+		if ( ! $user_id ) {
+			$user_id = get_current_user_id();
+		}
+		if ( ! $user_id ) {
+			return [];
+		}
+
+		$cache_key   = "zenboards_boards_for_user_{$user_id}";
+		$cache_group = "zenboards_boards";
+		$has_cache   = wp_cache_get( $cache_key, $cache_group );
+		if ( $has_cache ) {
+			$results = $has_cache;
+		} else {
+			global $wpdb;
+			$results = $wpdb->get_results(
+				$wpdb->prepare( "SELECT board.id from {$wpdb->prefix}zenboards_boards board INNER JOIN {$wpdb->prefix}zenboards_roles role ON role.object_id = board.project_id AND role.object_type = 'project' AND role.user_id = %d", $user_id )
+			);
+		}
+
+		$boards = [];
+		foreach ( $results as $result ) {
+			try {
+				$board    = new Board( absint( $result->id ) );
+				$boards[] = $board;
+			} catch ( ZenboardsException $e ) {
+				continue;
+			}
+		}
+
+		wp_cache_set( $cache_key, $boards, $cache_group );
+
+		return $boards;
+	}
 }

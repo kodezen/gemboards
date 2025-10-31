@@ -16,7 +16,7 @@ class PermissionResolver {
         $user = get_userdata($user_id);
         if (
             user_can($user_id, 'manage_options') ||
-            in_array('zenboards_admin', (array) $user->roles, true)
+            in_array('zenboards_admin', $user->roles, true)
         ) {
             return true;
         }
