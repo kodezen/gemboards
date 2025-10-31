@@ -2,12 +2,15 @@ import { Button, Flex, Text } from '@chakra-ui/react';
 import { __ } from '@wordpress/i18n';
 import React from 'react';
 import { FaRegCalendarAlt } from 'react-icons/fa';
+import CustomDateDropdown from '../../CustomDateSelector';
+import { useState } from 'react';
 
 const CardDate = ({
-    setOpenAddDate,
-    setOpenAddDateFromRight,
-    cardData
+    cardData,
 }) => {
+
+    const [isOpenAddDate, setOpenAddDate] = useState(false);
+    const [isOpenAddDateFromRight, setOpenAddDateFromRight] = useState(false);
     return (
         <Flex alignItems="center">
             <Flex gap={2} alignItems="center" minWidth="140px">
@@ -38,6 +41,14 @@ const CardDate = ({
             >
                 {cardData?.due_date ? cardData?.due_date : __("Set Dates", "zenboards")}
             </Button>
+            {(isOpenAddDate || isOpenAddDateFromRight) && (
+                <CustomDateDropdown
+                    setIsOpen={isOpenAddDate ? setOpenAddDate : setOpenAddDateFromRight}
+                    cardData={cardData}
+                    top={'13%'}
+                    left={'34%'}
+                />
+            )}
         </Flex>
     );
 };

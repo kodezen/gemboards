@@ -26,8 +26,8 @@ const GridRow = ({
             enableReinitialize={true}
             initialValues={{
                 column_id: column?.id,
-                card_slug: "",
-                card_title: "",
+                slug: "",
+                title: "",
                 board_id: boardId,
                 id: `temp-${Date.now()}`,
                 sprint_id: 1,
@@ -40,15 +40,15 @@ const GridRow = ({
                 return (
                     <Flex direction="column" alignItems="start" gap="8px" width="100%">
                         <Input
-                            name="card_title"
+                            name="title"
                             placeholder={__('Enter task name', 'zenboards')}
-                            value={values.card_title}
+                            value={values.title}
                             size="xs"
                             bg={'white'}
                             onChange={e => {
                                 const value = e.target.value;
-                                setFieldValue('card_title', value);
-                                setFieldValue('card_slug', generateSlug(value));
+                                setFieldValue('title', value);
+                                setFieldValue('slug', generateSlug(value));
                             }}
                         />
 

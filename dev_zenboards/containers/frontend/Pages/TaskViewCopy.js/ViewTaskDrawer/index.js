@@ -517,6 +517,7 @@ import { FiUploadCloud } from 'react-icons/fi';
 import { loadingIcon } from '../../../../../../assets/icons';
 import MoveCardDropdown from './MoveCardDropdown';
 import ReactModalDrawer from '@ZBComponents/Chakra/ReactModalDrawer';
+import CustomDateDropdown from './CustomDateSelector';
 
 const priorityOptions = [
     { value: 'high', label: <Text as="span" color="#C9372C" display="flex" alignItems="center" gap="6px"><CiFlag1 /> {__('High', 'zenboards')}</Text> },
@@ -524,7 +525,7 @@ const priorityOptions = [
     { value: 'low', label: <Text as="span" color="#454F59" display="flex" alignItems="center" gap="6px"><CiFlag1 /> {__('Low', 'zenboards')}</Text> },
 ];
 
-const ViewTask = ({ isOpen, setIsOpen, card: cardData }) => {
+const ViewTask = ({ isOpen, setIsOpen, card: cardData, columnIndex, cardIndex }) => {
     const dispatch = useDispatch();
     const navigate = useNavigate();
     const boards = useSelector((state) => state.boards);
@@ -553,16 +554,14 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData }) => {
 
     const onSubmitHandler = (values, actions) => {
         const payload = {
-            id: cardData.task_id,
+            id: cardData.id,
             title: values.title,
             content: values.description,
-            card_data: {
-                board_id: cardData.board_id,
-                column_id: cardData.column_id,
-                due_date: values.due_date,
-                priority: values.priority,
-                sort_order: cardData.sort_order,
-            },
+            board_id: cardData.board_id,
+            column_id: cardData.column_id,
+            due_date: values.due_date,
+            priority: values.priority,
+            sort_order: cardData.sort_order,
         };
 
         dispatch(updateCard(payload))
@@ -629,7 +628,9 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData }) => {
                         {/* <Assignee cardData={cardData} /> */}
 
                         {/* DATE */}
-                        {/* <CardDate cardData={cardData} /> */}
+                        <CardDate
+                            cardData={cardData}
+                        />
 
                         {/* PRIORITY */}
                         {/* <Flex alignItems="center" mt={2}>
@@ -728,6 +729,7 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData }) => {
                                 ))}
                             </Flex>
                         )} */}
+                        
                         {isOpenMoveCard && (
                             <MoveCardDropdown
                                 currentBoard={currentBoard}
