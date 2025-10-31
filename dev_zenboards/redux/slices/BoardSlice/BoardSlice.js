@@ -630,10 +630,10 @@ const boardSlice = createSlice({
             .addCase(updateCard.fulfilled, (state, action) => {
                 const { data, cardData } = action.payload;
 
-                const board = state.data.find(b => Number(b.id) === Number(cardData.card_data.board_id));
+                const board = state.data.find(b => Number(b.id) === Number(cardData.id));
                 if (!board) return;
 
-                const column = board.columns.find(c => Number(c.id) === Number(cardData.card_data.column_id));
+                const column = board.columns.find(c => Number(c.id) === Number(cardData.column_id));
                 if (!column) return;
 
                 const card = column.cards.find(c => c.task_id === data.task_id);

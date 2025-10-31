@@ -534,9 +534,11 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, columnIndex, cardIndex })
     const [uploadedPreviews, setUploadedPreviews] = useState([]);
     const [isEditingDesc, setIsEditingDesc] = useState(false);
     const [isOpenMoveCard, setIsOpenMoveCard] = useState(false);
+    console.log({isOpen})
 
     const onDrawerClose = () => {
         navigate(`/boards/${cardData?.board_id}`);
+        setIsOpen(false)
     };
 
     const uploadFile = async (file) => {
@@ -567,6 +569,7 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, columnIndex, cardIndex })
         dispatch(updateCard(payload))
             .finally(() => actions.setSubmitting(false));
     };
+    console.log({cardData})
 
     return (
         <ReactModalDrawer
@@ -633,7 +636,7 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, columnIndex, cardIndex })
                         />
 
                         {/* PRIORITY */}
-                        {/* <Flex alignItems="center" mt={2}>
+                        <Flex alignItems="center" mt={2}>
                             <Flex gap={2} alignItems="center" minW="140px">
                                 <CiFlag1 />
                                 <Text fontSize="14px" fontWeight="600">
@@ -649,13 +652,12 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, columnIndex, cardIndex })
                                 defaultValue={priorityOptions.find(opt => opt.value === values.priority)}
                                 onChange={(e) => {
                                     setFieldValue('priority', e.value);
-                                    handleSubmit();
                                 }}
                             />
-                        </Flex> */}
+                        </Flex>
 
                         {/* LABELS */}
-                        {/* <Flex alignItems="center" mt={3}>
+                        <Flex alignItems="center" mt={3}>
                             <Flex gap={2} alignItems="center" minW="140px">
                                 <GoTag />
                                 <Text fontSize="14px" fontWeight="600">
@@ -663,10 +665,10 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, columnIndex, cardIndex })
                                 </Text>
                             </Flex>
                             <Labels cardData={cardData} />
-                        </Flex> */}
+                        </Flex>
 
                         {/* DESCRIPTION */}
-                        {/* <Flex alignItems="flex-start" mt={3}>
+                        <Flex alignItems="flex-start" mt={3}>
                             <Flex gap={2} alignItems="center" minW="140px">
                                 <LuPencilLine />
                                 <Text fontSize="14px" fontWeight="600">
@@ -681,7 +683,6 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, columnIndex, cardIndex })
                                     value={values.description}
                                     onChange={(e) => setFieldValue('description', e.target.value)}
                                     onBlur={() => {
-                                        handleSubmit();
                                         setIsEditingDesc(false);
                                     }}
                                     placeholder="Add a detailed description..."
@@ -699,7 +700,7 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, columnIndex, cardIndex })
                                     )}
                                 </Box>
                             )}
-                        </Flex> */}
+                        </Flex>
 
                         {/* ATTACHMENTS */}
                         {/* <Text mt={5} mb={2} fontWeight="600">{__('Attachments', 'zenboards')}</Text>
