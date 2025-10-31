@@ -5,8 +5,9 @@ import { CSS } from '@dnd-kit/utilities';
 import { useDndMonitor } from '@dnd-kit/core';
 import { useQuery } from '@ZBUtils/helper';
 import ColumnCard from '@ZBComponents/Card/ColumnCard';
-import ViewTask from '@ZBContainers/frontend/Pages/TaskView/ViewTask';
+// import ViewTask from '@ZBContainers/frontend/Pages/TaskView/ViewTask';
 import { RxDragHandleDots2 } from 'react-icons/rx'; // drag handle icon
+import ViewTask from '@ZBContainers/frontend/Pages/TaskViewCopy.js/ViewTaskDrawer';
 
 const SortableCard = ({
   card,
@@ -39,6 +40,14 @@ const SortableCard = ({
 
   const [isOpenModal, setIsOpenModal] = useState(false);
   const [isSorting, setIsSorting] = useState(false);
+  // console.log({card,
+  // columnId,
+  // cardIndex,
+  // columnIndex,
+  // openCardId,
+  // setOpenCardId,
+  // onCardPriorityChange,
+  // onCardDateChange, isOpenModal})
 
   // Monitor DnD state for UI disablement
   useDndMonitor({
@@ -49,11 +58,30 @@ const SortableCard = ({
 
   const location = useQuery();
   const task_id = Number(location.get('task_id')) ?? null;
+  console.log({task_id})
 
+  // useEffect(() => {
+  //   if (task_id && !isOpenModal) {
+  //     console.log('if trigged', {task_id,isOpenModal})
+  //     setIsOpenModal(task_id);
+  //   } else {
+  //     console.log('else triggerd')
+  //     setIsOpenModal(false);
+  //   }
+  // }, [task_id]);
   useEffect(() => {
-    if (task_id && !isOpenModal) setIsOpenModal(task_id);
-    else setIsOpenModal(false);
-  }, [task_id]);
+    if (task_id) {
+      // Only open if not already open
+      if (Number(isOpenModal) !== Number(task_id)) {
+        console.log('Opening modal for', task_id);
+        setIsOpenModal(task_id);
+      }
+    } else if (isOpenModal) {
+      console.log('Closing modal');
+      setIsOpenModal(false);
+    }
+  }, [task_id, isOpenModal]);
+
 
   return (
     <Box
@@ -94,7 +122,7 @@ const SortableCard = ({
         key={`task-modal-${card.id}`}
         cardIndex={cardIndex}
         columnIndex={columnIndex}
-        isOpen={isOpenModal === card.task_id}
+        isOpen={Number(isOpenModal) === Number(card.task_id)}
         setIsOpen={setIsOpenModal}
         card={card}
       />
