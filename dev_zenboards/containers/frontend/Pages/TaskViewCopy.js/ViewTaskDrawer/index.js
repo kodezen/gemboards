@@ -601,7 +601,7 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData }) => {
                             <Flex gap={2} alignItems="center" minW="140px">
                                 {loadingIcon}
                                 <Text fontSize="14px" fontWeight="600">
-                                    {__('Status', 'zenboards')}
+                                    {__('Stage', 'zenboards')}
                                 </Text>
                             </Flex>
 

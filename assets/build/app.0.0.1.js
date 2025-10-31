@@ -2895,7 +2895,7 @@ const ReactModalDrawer = ({
   const [isVisible, setIsVisible] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
   const [shouldAnimateIn, setShouldAnimateIn] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
 
-  // 🪄 Fix for smooth open & close
+  // to Fix for smooth open & close
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     if (isOpen) {
       setIsVisible(true);
@@ -19873,8 +19873,8 @@ const MoveCardDropdown = ({
     onClick: e => e.stopPropagation(),
     width: "380px",
     position: "absolute",
-    top: "18%",
-    left: "24%",
+    top: "12%",
+    left: "23%",
     borderWidth: "1px",
     flexDirection: "column",
     gap: "12px",
@@ -19902,7 +19902,7 @@ const MoveCardDropdown = ({
       width: "100%",
       children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Flex, {
         flexDirection: "column",
-        width: "70%",
+        width: "100%",
         gap: "4px",
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Text, {
           fontSize: "14px",
@@ -20793,7 +20793,7 @@ const ViewTask = ({
             children: [_assets_icons__WEBPACK_IMPORTED_MODULE_10__.loadingIcon, /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_14__.Text, {
               fontSize: "14px",
               fontWeight: "600",
-              children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Status', 'zenboards')
+              children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Stage', 'zenboards')
             })]
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_22__.Button, {
             bg: "#E0E4E8",

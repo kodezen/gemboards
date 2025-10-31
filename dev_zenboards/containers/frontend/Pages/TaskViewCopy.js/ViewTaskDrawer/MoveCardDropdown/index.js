@@ -62,8 +62,8 @@ const MoveCardDropdown = ({
             onClick={(e) => e.stopPropagation()} 
             width="380px"
             position="absolute"
-            top="18%"
-            left="24%"
+            top="12%"
+            left="23%"
             borderWidth="1px"
             flexDirection="column"
             gap="12px"
@@ -83,7 +83,7 @@ const MoveCardDropdown = ({
             </Flex>
 
             <Flex gap="8px" width="100%">
-                <Flex flexDirection="column" width="70%" gap="4px">
+                <Flex flexDirection="column" width="100%" gap="4px">
                     <Text fontSize="14px" fontWeight="600" color="gray.700">
                         {__("Stage", "zenboards")}
                     </Text>

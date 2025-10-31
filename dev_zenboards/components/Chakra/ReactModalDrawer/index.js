@@ -27,7 +27,7 @@ const ReactModalDrawer = ({
 	const [isVisible, setIsVisible] = useState(false);
 	const [shouldAnimateIn, setShouldAnimateIn] = useState(false);
 
-	// 🪄 Fix for smooth open & close
+	// to Fix for smooth open & close
 	useEffect(() => {
 		if (isOpen) {
 			setIsVisible(true);
