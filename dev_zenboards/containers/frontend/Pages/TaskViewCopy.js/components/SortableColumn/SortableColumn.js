@@ -167,7 +167,7 @@ const SortableColumn = ({
       {
         header: "Name",
         accessor: "name",
-        htmlWidth: "50%",
+        htmlWidth: "55%",
         textAlign: "left",
         color: "#586774",
         fontWeight: "medium",

@@ -219,11 +219,12 @@ const ColumnCard = ({
     : formCard?.priority?.name;
 
   const liveAssignees = Array.isArray(formCard?.assignee) ? formCard.assignee : assignee;
-console.log(boardId, 'boardIdboardIdboardIdboardId');
+
+// console.log(boardId, 'boardIdboardIdboardIdboardId');
   const data = {
     columns: [
-      { header: "", accessor: "drag", htmlWidth: "5%", textAlign: "center" },
-      { header: "Name", accessor: "name", htmlWidth: "50%", textAlign: "left" },
+      { header: "", accessor: "drag", htmlWidth: "1%", textAlign: "center" },
+      { header: "Name", accessor: "name", htmlWidth: "54%", textAlign: "left" },
       { header: "Assignees", accessor: "assignees", htmlWidth: "15%", textAlign: "left" },
       { header: "Date", accessor: "date", htmlWidth: "15%", textAlign: "left" },
       { header: "Priority", accessor: "priority", htmlWidth: "15%", textAlign: "left" },
@@ -387,8 +388,8 @@ console.log(boardId, 'boardIdboardIdboardIdboardId');
           data={data}
           cellBorderInline={"none"}
           cellPadding={"8px"}
-          margin={"0 0 0 -38px !important"}
-          width='calc(100% + 38px)'
+          margin={"0 0 0 -36px !important"}
+          width='calc(100% + 36px)'
           isHeaderHide={true}
         />
       ) : (

@@ -2262,17 +2262,18 @@ const ColumnCard = ({
   const dueDate = formCard?.due_date;
   const priorityValue = typeof formCard?.priority === 'string' ? formCard.priority : formCard?.priority?.name;
   const liveAssignees = Array.isArray(formCard?.assignee) ? formCard.assignee : assignee;
-  console.log(boardId, 'boardIdboardIdboardIdboardId');
+
+  // console.log(boardId, 'boardIdboardIdboardIdboardId');
   const data = {
     columns: [{
       header: "",
       accessor: "drag",
-      htmlWidth: "5%",
+      htmlWidth: "1%",
       textAlign: "center"
     }, {
       header: "Name",
       accessor: "name",
-      htmlWidth: "50%",
+      htmlWidth: "54%",
       textAlign: "left"
     }, {
       header: "Assignees",
@@ -2455,8 +2456,8 @@ const ColumnCard = ({
       data: data,
       cellBorderInline: "none",
       cellPadding: "8px",
-      margin: "0 0 0 -38px !important",
-      width: "calc(100% + 38px)",
+      margin: "0 0 0 -36px !important",
+      width: "calc(100% + 36px)",
       isHeaderHide: true
     }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_26__.Box, {
       cursor: "pointer",
@@ -3843,6 +3844,7 @@ const ZBTable = ({
           bg: "#F6F7F8"
         },
         children: data?.columns.map((column, colIndex) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.TableCell, {
+          padding: "8px 0 8px 8px",
           textAlign: column.textAlign || textAlign,
           borderInline: cellBorderInline,
           padding: cellPadding,
@@ -22199,7 +22201,7 @@ const SortableColumn = ({
     columns: [{
       header: "Name",
       accessor: "name",
-      htmlWidth: "50%",
+      htmlWidth: "55%",
       textAlign: "left",
       color: "#586774",
       fontWeight: "medium",
