@@ -23,7 +23,7 @@ const Frontend = () => {
         <>
             <TopBar setToggleOpen={setToggleOpen} toggleOpen={toggleOpen} />
 
-            <Flex height="calc(100vh - 66px)" overflow={"hidden"}>
+            <Flex height="calc(100vh - 55px)" overflow={"hidden"}>
                 <ZBSidebar toggleOpen={toggleOpen} />
 
                 <Box flex="1" bg="#fff" overflow="hidden">

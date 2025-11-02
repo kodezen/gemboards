@@ -217,7 +217,7 @@ const TaskViewCopy = () => {
                 <TaskSkeleton />
             ) : (
                 <>
-                    <BoardTopBar />
+                    {/* <BoardTopBar /> */}
 
                     <ZBTabs
                         tabs={tabs}
