@@ -16,6 +16,7 @@ const AddColumnListForm = ({columns, setOpenColumnInput}) => {
         dispatch(createColumn(values)).then(() => {
             actions.setSubmitting(false);
             actions.resetForm();
+            setOpenColumnInput(false); 
         })
     };
 

@@ -21327,6 +21327,7 @@ const AddColumnListForm = ({
     dispatch((0,_ZBRedux_slices_BoardSlice_columns_columns__WEBPACK_IMPORTED_MODULE_2__.createColumn)(values)).then(() => {
       actions.setSubmitting(false);
       actions.resetForm();
+      setOpenColumnInput(false);
     });
   };
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(formik__WEBPACK_IMPORTED_MODULE_8__.Formik, {
@@ -22179,45 +22180,47 @@ const SortableColumn = ({
     width: "100%",
     alignItems: "flex-start",
     gap: isListTab ? "4px" : "0px",
-    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_18__.Icon, {
-      ...listeners,
-      "aria-label": "drag",
-      as: react_icons_rx__WEBPACK_IMPORTED_MODULE_19__.RxDragHandleDots2,
-      size: "sm",
-      variant: "ghost",
-      color: "gray.500",
-      cursor: "grab",
-      zIndex: "10",
-      marginTop: "12px",
-      _hover: {
-        bg: 'transparent',
-        color: 'gray.700'
-      },
-      _active: {
-        cursor: 'grabbing'
-      }
-    }), isListTab && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_20__.Button, {
-      onClick: () => setToggleOn(prev => {
-        const newValue = !prev;
-        localStorage.setItem(getColumnToggleKey(column.id), newValue);
-        return newValue;
-      }),
-      variant: "plain",
-      minWidth: "auto",
-      height: "auto",
-      padding: 1,
-      marginTop: "6px",
-      _hover: {
-        bg: "var(--zenboards-secondary-color)"
-      },
-      children: toggleOn ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(react_icons_ri__WEBPACK_IMPORTED_MODULE_21__.RiArrowUpSLine, {}) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(react_icons_ri__WEBPACK_IMPORTED_MODULE_21__.RiArrowDownSLine, {})
+    ref: setNodeRef,
+    style: {
+      transform: _dnd_kit_utilities__WEBPACK_IMPORTED_MODULE_3__.CSS.Transform.toString(transform),
+      transition,
+      opacity: isDragging ? 0.5 : 1
+    },
+    children: [isListTab && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.Fragment, {
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_18__.Icon, {
+        ...listeners,
+        "aria-label": "drag",
+        as: react_icons_rx__WEBPACK_IMPORTED_MODULE_19__.RxDragHandleDots2,
+        size: "sm",
+        variant: "ghost",
+        color: "gray.500",
+        cursor: "grab",
+        zIndex: "10",
+        marginTop: "12px",
+        _hover: {
+          bg: 'transparent',
+          color: 'gray.700'
+        },
+        _active: {
+          cursor: 'grabbing'
+        }
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_20__.Button, {
+        onClick: () => setToggleOn(prev => {
+          const newValue = !prev;
+          localStorage.setItem(getColumnToggleKey(column.id), newValue);
+          return newValue;
+        }),
+        variant: "plain",
+        minWidth: "auto",
+        height: "auto",
+        padding: 1,
+        marginTop: "6px",
+        _hover: {
+          bg: "var(--zenboards-secondary-color)"
+        },
+        children: toggleOn ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(react_icons_ri__WEBPACK_IMPORTED_MODULE_21__.RiArrowUpSLine, {}) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(react_icons_ri__WEBPACK_IMPORTED_MODULE_21__.RiArrowDownSLine, {})
+      })]
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_17__.Flex, {
-      ref: setNodeRef,
-      style: {
-        transform: _dnd_kit_utilities__WEBPACK_IMPORTED_MODULE_3__.CSS.Transform.toString(transform),
-        transition,
-        opacity: isDragging ? 0.5 : 1
-      },
       borderRadius: "6px",
       p: tabView === "Grid" ? "6px" : "0px",
       direction: "column",
@@ -22361,8 +22364,8 @@ const SortableColumn = ({
         onClick: () => setOpenTaskInput(true),
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(react_icons_go__WEBPACK_IMPORTED_MODULE_24__.GoPlus, {}), " ", (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Add Task", "zenboards")]
       })]
-    }, `column_${column.id}`)]
-  });
+    })]
+  }, `column_${column.id}`);
 };
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (SortableColumn);
 

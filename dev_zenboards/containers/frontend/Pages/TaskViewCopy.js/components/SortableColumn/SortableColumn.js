@@ -217,49 +217,54 @@ const SortableColumn = ({
   };
 
   return (
-    <Flex width="100%" alignItems="flex-start" gap={isListTab ? "4px" : "0px"}>
-      <Icon
-        {...listeners}
-        aria-label="drag"
-        as={RxDragHandleDots2}
-        size="sm"
-        variant="ghost"
-        color="gray.500"
-        cursor="grab"
-        zIndex="10"
-        marginTop="12px"
-        _hover={{ bg: 'transparent', color: 'gray.700' }}
-        _active={{ cursor: 'grabbing' }}
-      />
-
+    <Flex
+      width="100%"
+      alignItems="flex-start"
+      gap={isListTab ? "4px" : "0px"}
+      key={`column_${column.id}`}
+      ref={setNodeRef}
+      style={{
+        transform: CSS.Transform.toString(transform),
+        transition,
+        opacity: isDragging ? 0.5 : 1,
+      }}
+    >
       {isListTab && (
-        <Button
-          onClick={() =>
-            setToggleOn((prev) => {
-              const newValue = !prev;
-              localStorage.setItem(getColumnToggleKey(column.id), newValue);
-              return newValue;
-            })
-          }
-          variant="plain"
-          minWidth="auto"
-          height="auto"
-          padding={1}
-          marginTop="6px"
-          _hover={{ bg: "var(--zenboards-secondary-color)" }}
-        >
-          {toggleOn ? <RiArrowUpSLine /> : <RiArrowDownSLine />}
-        </Button>
+        <>
+          <Icon
+            {...listeners}
+            aria-label="drag"
+            as={RxDragHandleDots2}
+            size="sm"
+            variant="ghost"
+            color="gray.500"
+            cursor="grab"
+            zIndex="10"
+            marginTop="12px"
+            _hover={{ bg: 'transparent', color: 'gray.700' }}
+            _active={{ cursor: 'grabbing' }}
+          />
+          <Button
+            onClick={() =>
+              setToggleOn((prev) => {
+                const newValue = !prev;
+                localStorage.setItem(getColumnToggleKey(column.id), newValue);
+                return newValue;
+              })
+            }
+            variant="plain"
+            minWidth="auto"
+            height="auto"
+            padding={1}
+            marginTop="6px"
+            _hover={{ bg: "var(--zenboards-secondary-color)" }}
+          >
+            {toggleOn ? <RiArrowUpSLine /> : <RiArrowDownSLine />}
+          </Button>
+        </>
       )}
 
       <Flex
-        key={`column_${column.id}`}
-        ref={setNodeRef}
-        style={{
-          transform: CSS.Transform.toString(transform),
-          transition,
-          opacity: isDragging ? 0.5 : 1,
-        }}
         borderRadius="6px"
         p={tabView === "Grid" ? "6px" : "0px"}
         direction="column"
