@@ -23,7 +23,7 @@ class Card extends AbstractEntity {
 		'sort_order'   => 1,
 		'is_completed' => false,
 		'archived'     => false,
-		'due_date'     => '',
+		'due_date'     => null,
 		'updated_at'   => '',
 	];
 
