@@ -64,11 +64,14 @@ class CardCollection extends AbstractCollection {
 							{$wpdb->prefix}zenboards_cards AS c
 							LEFT JOIN {$wpdb->prefix}zenboards_card_assignees AS ca ON ca.card_id = c.id
 						WHERE
-							ca.card_id IS NULL AND c.column_id = %d, c.board_id = %d", $column_id, $board_id
+							ca.card_id IS NULL AND c.column_id = %d AND c.board_id = %d", $column_id, $board_id
 			)
 		);
 
 		$card_ids = array_map( fn( $result ) => $result->id, $results );
+		if ( empty( $card_ids ) ) {
+			return [];
+		}
 
 		return ( ( new self( [
 			'per_page' => - 1,

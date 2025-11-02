@@ -518,6 +518,7 @@ import { loadingIcon } from '../../../../../../assets/icons';
 import MoveCardDropdown from './MoveCardDropdown';
 import ReactModalDrawer from '@ZBComponents/Chakra/ReactModalDrawer';
 import CustomDateDropdown from './CustomDateSelector';
+import ZBCustomDrawer from '@ZBComponents/Chakra/ZBDrawer/ZBCustomDrawer';
 
 const priorityOptions = [
     { value: 'high', label: <Text as="span" color="#C9372C" display="flex" alignItems="center" gap="6px"><CiFlag1 /> {__('High', 'zenboards')}</Text> },
@@ -571,12 +572,17 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, columnIndex, cardIndex })
 
     return (
         <ReactModalDrawer
+            // ZBCustomDrawer
             isOpen={isOpen}
             onRequestClose={onDrawerClose}
+            // open={isOpen}
+            // close={onDrawerClose}
+            // resize={false} // Will add later
             title={cardData?.title}
             size="lg"
-            resize
             backdrop={false}
+            // key={`card-${cardData?.id}`}
+            // key={cardData?.id} 
         >
             <Formik
                 enableReinitialize
@@ -592,15 +598,15 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, columnIndex, cardIndex })
                     <>
                         <AutoSave />
 
-                        <Heading fontSize="24px" fontWeight="600" mb={4}>
-                            {values.title}
+                        <Heading fontSize="24px" fontWeight="600" color="var(--zenboards-text-color)" paddingBottom={6}>
+                            {__(values?.title, "zenboards")}
                         </Heading>
 
                         {/* STATUS */}
                         <Flex alignItems="center" mb={2}>
                             <Flex gap={2} alignItems="center" minW="140px">
-                                {loadingIcon}
-                                <Text fontSize="14px" fontWeight="600">
+                                <Icon boxSize="16px">{loadingIcon}</Icon>
+                                <Text fontSize="14px" fontWeight="600" color="var(--zenboards-text-color)">
                                     {__('Stage', 'zenboards')}
                                 </Text>
                             </Flex>
@@ -636,8 +642,8 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, columnIndex, cardIndex })
                         {/* PRIORITY */}
                         <Flex alignItems="center" mt={2}>
                             <Flex gap={2} alignItems="center" minW="140px">
-                                <CiFlag1 />
-                                <Text fontSize="14px" fontWeight="600">
+                                <Icon as={CiFlag1} boxSize="16px" />
+                                <Text fontSize="14px" fontWeight="600" color="var(--zenboards-text-color)">
                                     {__('Priority', 'zenboards')}
                                 </Text>
                             </Flex>
@@ -646,7 +652,8 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, columnIndex, cardIndex })
                                 name="priority"
                                 options={priorityOptions}
                                 placeholder={__('Select Priority', 'zenboards')}
-                                className="zenboards-select"
+                                classNamePrefix="zenboards-select"
+                                className="zenboards-select zenboards-select--transparent zenboards-select--task-view-priority"
                                 defaultValue={priorityOptions.find(opt => opt.value === values.priority)}
                                 onChange={(e) => {
                                     setFieldValue('priority', e.value);
@@ -657,8 +664,8 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, columnIndex, cardIndex })
                         {/* LABELS */}
                         <Flex alignItems="center" mt={3}>
                             <Flex gap={2} alignItems="center" minW="140px">
-                                <GoTag />
-                                <Text fontSize="14px" fontWeight="600">
+                                <Icon as={GoTag} boxSize="16px" />
+                                <Text fontSize="14px" fontWeight="600" color="var(--zenboards-text-color)">
                                     {__('Label', 'zenboards')}
                                 </Text>
                             </Flex>
@@ -667,10 +674,10 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, columnIndex, cardIndex })
 
                         {/* DESCRIPTION */}
                         <Flex alignItems="flex-start" mt={3}>
-                            <Flex gap={2} alignItems="center" minW="140px">
-                                <LuPencilLine />
-                                <Text fontSize="14px" fontWeight="600">
-                                    {__('Description', 'zenboards')}
+                            <Flex gap={2} alignItems="center" minWidth="140px">
+                                <Icon as={LuPencilLine} boxSize="16px" />
+                                <Text fontSize="14px" fontWeight="600" color="var(--zenboards-text-color)">
+                                    {__("Description", "zenboards")}
                                 </Text>
                             </Flex>
 
@@ -701,16 +708,14 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, columnIndex, cardIndex })
                         </Flex>
 
                         {/* ATTACHMENTS */}
-                        {/* <Text mt={5} mb={2} fontWeight="600">{__('Attachments', 'zenboards')}</Text>
-                        <Button
-                            leftIcon={<FiUploadCloud />}
-                            borderWidth="1px"
-                            borderColor="var(--zenboards-border-color)"
-                            bg="transparent"
-                            onClick={() => document.getElementById('fileInput').click()}
-                        >
-                            {__('Upload', 'zenboards')}
+                        <Text color="var(--zenboards-text-color)" fontSize="16px" fontWeight="600" mt={4}>
+                            {__("Attachments", "zenboards")}
+                        </Text>
+
+                        <Button onClick={() => document.getElementById('fileInput').click()} display="flex" gap={1} alignItems="center" border="1px solid var(--zenboards-border-color)" bg="transparent" color="var(--zenboards-font-color)" width="100%" marginTop="12px">
+                            <FiUploadCloud /> {__("Upload", "zenboards")}
                         </Button>
+
                         <input
                             id="fileInput"
                             type="file"
@@ -727,8 +732,8 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, columnIndex, cardIndex })
                                     </Box>
                                 ))}
                             </Flex>
-                        )} */}
-                        
+                        )}
+
                         {isOpenMoveCard && (
                             <MoveCardDropdown
                                 currentBoard={currentBoard}

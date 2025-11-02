@@ -129,19 +129,6 @@ const ColumnCard = ({
   const columnTile = (
     isEditingTitle ? (
       <Flex align="center" gap="8px" w="full">
-        {/* Drag handle icon — only this triggers drag */}
-        <Icon
-          {...listeners}
-          aria-label="drag"
-          as={RxDragHandleDots2}
-          size="sm"
-          variant="ghost"
-          color="gray.500"
-          cursor="grab"
-          zIndex="10"
-          _hover={{ bg: 'transparent', color: 'gray.700' }}
-          _active={{ cursor: 'grabbing' }}
-        />
         <Input
           size="sm"
           value={titleDraft}
@@ -167,18 +154,25 @@ const ColumnCard = ({
       </Flex>
     ) : (
       <Flex align="center" gap="8px" w="full">
-        <Icon
-          {...listeners}
-          aria-label="drag"
-          as={RxDragHandleDots2}
-          size="sm"
-          variant="ghost"
-          color="gray.500"
-          cursor="grab"
-          zIndex="10"
-          _hover={{ bg: 'transparent', color: 'gray.700' }}
-          _active={{ cursor: 'grabbing' }}
-        /> 
+        {!isListTab && (
+          <Button
+            {...listeners}
+            aria-label="drag"
+            // as={RxDragHandleDots2}
+            size="sm"
+            variant="plain"
+            minW="auto"
+            height={"auto"}
+            padding={0}
+            color="var(--zenboards-text-color)"
+            cursor="grab"
+            zIndex="10"
+            _hover={{ bg: 'transparent', color: 'gray.700' }}
+            _active={{ cursor: 'grabbing' }}
+          >
+            <RxDragHandleDots2 />
+          </Button>
+        )}
         <Text fontSize={"sm"} fontWeight="normal" color="var(--zenboards-text-color)">{titleDraft}</Text>
       </Flex>
     )
@@ -228,13 +222,33 @@ const ColumnCard = ({
 console.log(boardId, 'boardIdboardIdboardIdboardId');
   const data = {
     columns: [
-      { header: "Name", accessor: "name", htmlWidth: "55%", textAlign: "left" },
+      { header: "", accessor: "drag", htmlWidth: "5%", textAlign: "center" },
+      { header: "Name", accessor: "name", htmlWidth: "50%", textAlign: "left" },
       { header: "Assignees", accessor: "assignees", htmlWidth: "15%", textAlign: "left" },
       { header: "Date", accessor: "date", htmlWidth: "15%", textAlign: "left" },
       { header: "Priority", accessor: "priority", htmlWidth: "15%", textAlign: "left" },
     ],
     rows: [
       {
+        drag: (
+          <Button
+            {...listeners}
+            aria-label="drag"
+            // as={RxDragHandleDots2}
+            size="sm"
+            variant="plain"
+            minW="auto"
+            height={"auto"}
+            padding={0}
+            color="var(--zenboards-text-color)"
+            cursor="grab"
+            zIndex="10"
+            _hover={{ bg: 'transparent', color: 'gray.700' }}
+            _active={{ cursor: 'grabbing' }}
+          >
+            <RxDragHandleDots2 />
+          </Button>
+        ),
         name: (
           <Box
             display="flex"
@@ -373,7 +387,8 @@ console.log(boardId, 'boardIdboardIdboardIdboardId');
           data={data}
           cellBorderInline={"none"}
           cellPadding={"8px"}
-          margin={"0 !important"}
+          margin={"0 0 0 -38px !important"}
+          width='calc(100% + 38px)'
           isHeaderHide={true}
         />
       ) : (

@@ -97,6 +97,12 @@ class Project extends AbstractAjaxHandler {
 			] );
 		}
 
+		$role = new Role();
+		$role->set_object_id( $project->get_id() );
+		$role->set_user_id( $owner );
+		$role->set_role( 'admin' );
+		$role->save();
+
 		wp_send_json_success( $this->get_project_data( $project ) );
 	}
 
@@ -185,6 +191,7 @@ class Project extends AbstractAjaxHandler {
 			] );
 		}
 
+		(new \ZenBoards\Entities\Board())->clear_cache();
 		wp_send_json_success($role->get_data());
 	}
 
@@ -202,6 +209,7 @@ class Project extends AbstractAjaxHandler {
 
 		try {
 			$role->delete();
+			(new \ZenBoards\Entities\Board())->clear_cache();
 			wp_send_json_success();
 		} catch ( ZenboardsException $e ) {
 			wp_send_json_error( [
