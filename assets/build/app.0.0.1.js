@@ -22091,7 +22091,7 @@ const SortableColumn = ({
     boardId
   } = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_15__.useParams)();
   const boards = (0,react_redux__WEBPACK_IMPORTED_MODULE_16__.useSelector)(state => state.boards);
-  const currentBoard = boards?.data?.find(item => Number(item?.board_id) === Number(boardId));
+  const currentBoard = boards?.data?.find(item => Number(item?.id) === Number(boardId));
   const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_16__.useDispatch)();
   const colorRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)((0,_helper__WEBPACK_IMPORTED_MODULE_7__.generatePastelColor)(String(column?.id)));
 
@@ -22132,7 +22132,7 @@ const SortableColumn = ({
   const handleDeleteColumn = column_id => {
     dispatch((0,_ZBRedux_slices_BoardSlice_columns_columns__WEBPACK_IMPORTED_MODULE_6__.deleteColumn)({
       column_id,
-      board_id: currentBoard.board_id
+      board_id: currentBoard?.id
     }));
   };
   const handleCardReorder = newCards => {
@@ -24407,9 +24407,9 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_11__.createSlice
         board_id,
         column_id
       } = action.payload;
-      const foundBoard = state.data.find(item => item.id === board_id);
+      const foundBoard = state.data.find(item => Number(item.id) === Number(board_id));
       if (!foundBoard) return;
-      foundBoard.columns = foundBoard.columns.filter(item => item.id !== column_id);
+      foundBoard.columns = foundBoard.columns.filter(item => Number(item.id) !== Number(column_id));
     })
     // Card Management
     .addCase(_cards_cards__WEBPACK_IMPORTED_MODULE_4__.createCard.pending, (state, action) => {

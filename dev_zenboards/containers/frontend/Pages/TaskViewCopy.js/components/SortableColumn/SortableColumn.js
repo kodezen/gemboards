@@ -37,7 +37,7 @@ const SortableColumn = ({
   const { boardId } = useParams();
   const boards = useSelector((state) => state.boards);
   const currentBoard = boards?.data?.find(
-    (item) => Number(item?.board_id) === Number(boardId)
+    (item) => Number(item?.id) === Number(boardId)
   );
 
   const dispatch = useDispatch();
@@ -82,7 +82,7 @@ const SortableColumn = ({
   });
 
   const handleDeleteColumn = (column_id) => {
-    dispatch(deleteColumn({ column_id, board_id: currentBoard.board_id }));
+    dispatch(deleteColumn({ column_id, board_id: currentBoard?.id }));
   };
 
   const handleCardReorder = (newCards) => {
