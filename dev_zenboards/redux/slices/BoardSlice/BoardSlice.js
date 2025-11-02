@@ -154,6 +154,7 @@ const boardSlice = createSlice({
     name: 'boards',
     initialState: {
         data: [],
+        scrumBoard: [],
         isDrawerOpen: false,
     },
     reducers: {
@@ -168,30 +169,57 @@ const boardSlice = createSlice({
                 state.data = action.payload;
             })
             .addCase(getBoard.fulfilled, (state, action) => {
-                if (!state.data.length) {
-                    state.data = [action.payload];
-                    return;
-                }
-                state.data = state.data.map((item) => {
-                    if (Number(item.id) === Number(action.payload.id)) {
-                        return { ...item, ...action.payload };
+                const isScrumBoard = action.payload?.board_type === 'scrum';
+
+                const handleManageStateData = (data, payload) => {
+                    if (!data.length) {
+                        data = [payload];
+                        return;
                     }
-                    return item;
-                })
+                    data = data.map((item) => {
+                        if (Number(item.id) === Number(payload.id)) {
+                            return { ...item, ...payload };
+                        }
+                        return item;
+                    });
+                };
+
+                if (isScrumBoard) {
+                    handleManageStateData(state.scrumBoard, action.payload);
+                    return;
+                } else handleManageStateData(state.data, action.payload);
+
             })
             .addCase(createBoard.fulfilled, (state, action) => {
-                const foundData = state.data.find(item => Number(item.id) === Number(action.payload.id));
-                if (!foundData) {
-                    state.data = [...state.data, action.payload];
-                    return;
-                }
+                const isScrumBoard = action.payload?.board_type === 'scrum';
 
-                state.data = state.data.map(item => {
-                    if (Number(item.id) === Number(action.payload.id)) {
-                        return action.payload;
+                const handleManageStateData = (data, payload) => {
+                    const foundData = data.find(item => Number(item.id) === Number(payload.id));
+                    if (!foundData) {
+                        data = [...data, payload];
+                        return;
                     }
-                    return item;
-                });
+
+                    data = [...data, payload];
+                };
+
+                if (isScrumBoard) {
+                    handleManageStateData(state.scrumBoard, action.payload);
+                    return;
+                } else handleManageStateData(state.data, action.payload);
+
+                // const foundData = state.data.find(item => Number(item.id) === Number(action.payload.id));
+                // if (!foundData) {
+                //     state.data = [...state.data, action.payload];
+                //     return;
+                // }
+
+                // state.data = state.data.map(item => {
+                //     if (Number(item.id) === Number(action.payload.id)) {
+                //         return action.payload;
+                //     }
+                //     return item;
+                // });
             })
             .addCase(updateBoard.fulfilled, (state, action) => {
                 state.data = state.data.map((item) =>
@@ -342,6 +370,9 @@ const boardSlice = createSlice({
                 const cardData = action.meta.arg;
                 const newCard = getInitialCardData(cardData);
 
+                const isBacklogCard = cardData?.column_id === 0;
+                if (isBacklogCard) return;
+
                 const boardId = Number(cardData?.board_id);
                 const foundBoardIndex = state.data.findIndex(b => Number(b.id) === boardId);
                 if (foundBoardIndex === -1) return;
@@ -364,6 +395,13 @@ const boardSlice = createSlice({
             })
             .addCase(createCard.fulfilled, (state, action) => {
                 const { columnId, res: newCard, boardId, cardData } = action.payload;
+
+                const isBacklogCard = cardData?.column_id === 0;
+
+                if(isBacklogCard){
+                    //manage backlog card here
+                    
+                };
 
                 const foundBoardIndex = state.data.findIndex(b => Number(b.id) === Number(boardId));
                 if (foundBoardIndex === -1) return;

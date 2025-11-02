@@ -6739,15 +6739,16 @@ const CreateBoard = ({
       dispatch((0,_ZBRedux_slices_BoardSlice_BoardSlice__WEBPACK_IMPORTED_MODULE_5__.createBoard)(values)).then(async ({
         payload
       }) => {
+        await dispatch((0,_ZBRedux_slices_BoardSlice_boardMember_boardMember__WEBPACK_IMPORTED_MODULE_7__.addMemberToBoard)({
+          board_id: payload.board_id,
+          user_id: _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_4__.current_user_id
+        }));
+        if (payload?.board_type) return;
         const columns = (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_4__.initialColumnData)();
         await Promise.all(columns.map(col => dispatch((0,_ZBRedux_slices_BoardSlice_columns_columns__WEBPACK_IMPORTED_MODULE_6__.createColumn)({
           ...col,
           board_id: payload.board_id
         }))));
-        await dispatch((0,_ZBRedux_slices_BoardSlice_boardMember_boardMember__WEBPACK_IMPORTED_MODULE_7__.addMemberToBoard)({
-          board_id: payload.board_id,
-          user_id: _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_4__.current_user_id
-        }));
       }).finally(() => {
         action.setSubmitting(false);
         action.resetForm();
@@ -7834,12 +7835,12 @@ const FolderMap = ({
     icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(react_icons_lu__WEBPACK_IMPORTED_MODULE_10__.LuPencil, {}),
     onClick: () => {
       setOpenBoardModal(true);
-      setBoardID(board.board_id);
+      setBoardID(board.id);
     }
   }, {
     label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Copy Link', 'zenboards'),
     icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(react_icons_go__WEBPACK_IMPORTED_MODULE_11__.GoLink, {}),
-    onClick: () => (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_5__.copyToClipboard)(`${_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_5__.site_url}/workspace/boards/${board.board_id}`)
+    onClick: () => (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_5__.copyToClipboard)(`${_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_5__.site_url}/workspace/boards/${board.id}`)
   }, {
     label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Color', 'zenboards'),
     icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(react_icons_tb__WEBPACK_IMPORTED_MODULE_12__.TbDroplet, {}),
@@ -7867,7 +7868,7 @@ const FolderMap = ({
       color: 'fg.error',
       fontWeight: '600'
     },
-    onClick: () => handleBoardDelete(board.board_id)
+    onClick: () => handleBoardDelete(board.id)
   }], [handleBoardDelete, setBoardID, setOpenBoardModal]);
   const getFolderMenu = (0,react__WEBPACK_IMPORTED_MODULE_0__.useCallback)(folder => [{
     label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Update', 'zenboards'),
@@ -7917,7 +7918,7 @@ const FolderMap = ({
           onClick: e => {
             e.stopPropagation();
             e.preventDefault();
-            isBoard ? navigate(`/boards/${folder.board_id}`) : toggleFolder(folder.id);
+            isBoard ? navigate(`/boards/${folder.id}`) : toggleFolder(folder.id);
           },
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_17__.Flex, {
             alignItems: "center",
@@ -7952,7 +7953,7 @@ const FolderMap = ({
             },
             borderRadius: 2,
             cursor: "pointer",
-            onClick: () => navigate(`/boards/${board.board_id}`),
+            onClick: () => navigate(`/boards/${board.id}`),
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_17__.Flex, {
               alignItems: "center",
               gap: 2,
@@ -8091,7 +8092,7 @@ const ProjectMenus = ({
     title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Scrum', 'zenboards'),
     desc: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Plan and track work in sprints', 'zenboards'),
     value: 'scrum',
-    onclick: () => {
+    onclick: pid => {
       setBoardID(0);
       setProjectId(pid);
       setOpenBoardModal(true);
@@ -8244,7 +8245,7 @@ const ProjectMenus = ({
                     children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Create', 'zenboards')
                   }), menuOptions.map(item => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_18__.MenuItem, {
                     value: item.value,
-                    onClick: item.value === 'kanban' ? () => item.onclick(project.id) : item.onclick,
+                    onClick: () => item.onclick(project.id),
                     marginTop: "6px",
                     disabled: item?.disabled,
                     children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.Flex, {
@@ -21552,7 +21553,8 @@ const ListRow = ({
   formatDate,
   setCurrentColumnId,
   column,
-  setOpenTaskInput
+  setOpenTaskInput,
+  isBacklog = false
 }) => {
   var _ref;
   const {
@@ -21566,13 +21568,13 @@ const ListRow = ({
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(formik__WEBPACK_IMPORTED_MODULE_7__.Formik, {
     enableReinitialize: true,
     initialValues: {
-      column_id: column?.id,
+      column_id: isBacklog ? 0 : column?.id,
       slug: "",
       title: "",
       board_id: boardId,
       id: `temp-${Date.now()}`,
       sprint_id: 1,
-      sort_order: (_ref = column.cards?.length + 1) !== null && _ref !== void 0 ? _ref : 1,
+      sort_order: isBacklog ? 1 : (_ref = column?.cards?.length + 1) !== null && _ref !== void 0 ? _ref : 1,
       due_date: ''
     },
     onSubmit: onSubmitHandler,
@@ -23814,17 +23816,19 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/box/box.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/flex/flex.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/icon/icon.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/typography/text.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/box/box.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/flex/flex.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/icon/icon.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/typography/text.js");
 /* harmony import */ var _dnd_kit_core__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @dnd-kit/core */ "./node_modules/@dnd-kit/core/dist/core.esm.js");
 /* harmony import */ var _dnd_kit_sortable__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @dnd-kit/sortable */ "./node_modules/@dnd-kit/sortable/dist/sortable.esm.js");
 /* harmony import */ var _components_AddColumnListForm__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../components/AddColumnListForm */ "./dev_zenboards/containers/frontend/Pages/TaskViewCopy.js/components/AddColumnListForm/index.js");
 /* harmony import */ var _components_SortableColumn_SortableColumn__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../components/SortableColumn/SortableColumn */ "./dev_zenboards/containers/frontend/Pages/TaskViewCopy.js/components/SortableColumn/SortableColumn.js");
-/* harmony import */ var react_icons_go__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! react-icons/go */ "./node_modules/react-icons/go/index.mjs");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__);
+/* harmony import */ var react_icons_go__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! react-icons/go */ "./node_modules/react-icons/go/index.mjs");
+/* harmony import */ var _backlog__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../backlog */ "./dev_zenboards/containers/frontend/Pages/TaskViewCopy.js/scrum/scrumComponents/backlog/index.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__);
+
 
 
 
@@ -23853,15 +23857,15 @@ const Backlog = ({
   setCurrentColumnId,
   setColumns
 }) => {
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Box, {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Box, {
     overflowY: "auto",
-    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Flex, {
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Flex, {
       direction: "column",
       padding: "16px 12px 16px 16px",
       gap: "16px",
       alignItems: "flex-start",
       height: "calc(100vh - 196px)",
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_dnd_kit_core__WEBPACK_IMPORTED_MODULE_2__.DndContext, {
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_backlog__WEBPACK_IMPORTED_MODULE_6__["default"], {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_dnd_kit_core__WEBPACK_IMPORTED_MODULE_2__.DndContext, {
         sensors: sensors,
         onDragStart: handleDragStart
         /** 
@@ -23901,10 +23905,10 @@ const Backlog = ({
           setActiveCard(null);
           setActiveColumn(null);
         },
-        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_dnd_kit_sortable__WEBPACK_IMPORTED_MODULE_3__.SortableContext, {
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_dnd_kit_sortable__WEBPACK_IMPORTED_MODULE_3__.SortableContext, {
           items: columns.map(col => `column-${col.id}`),
           strategy: _dnd_kit_sortable__WEBPACK_IMPORTED_MODULE_3__.verticalListSortingStrategy,
-          children: columns.length > 0 && columns.map((column, index) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_components_SortableColumn_SortableColumn__WEBPACK_IMPORTED_MODULE_5__["default"], {
+          children: columns.length > 0 && columns.map((column, index) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_components_SortableColumn_SortableColumn__WEBPACK_IMPORTED_MODULE_5__["default"], {
             index: index,
             column: column,
             columns: columns,
@@ -23914,7 +23918,7 @@ const Backlog = ({
             setOpenCardId: setOpenCardId
           }, column?.id))
         })
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Flex, {
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Flex, {
         cursor: "pointer",
         gap: "8px",
         flexDirection: "column",
@@ -23924,7 +23928,7 @@ const Backlog = ({
         p: "2px",
         width: "100%",
         onClick: () => setOpenColumnInput(true),
-        children: [!openColumnInput && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Flex, {
+        children: [!openColumnInput && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Flex, {
           cursor: "pointer",
           alignItems: "center",
           gap: "2px",
@@ -23932,17 +23936,17 @@ const Backlog = ({
           borderRadius: "4px",
           p: "10px 14px",
           width: "fit-content",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Icon, {
-            as: react_icons_go__WEBPACK_IMPORTED_MODULE_10__.GoPlus,
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Icon, {
+            as: react_icons_go__WEBPACK_IMPORTED_MODULE_11__.GoPlus,
             size: "sm"
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.Text, {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.Text, {
             fontSize: "14px",
             whiteSpace: "nowrap",
             fontWeight: "600",
             color: "var(--zenboards-text-color)",
             children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Add Another List", "zenboards")
           })]
-        }), openColumnInput && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_components_AddColumnListForm__WEBPACK_IMPORTED_MODULE_4__["default"], {
+        }), openColumnInput && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_components_AddColumnListForm__WEBPACK_IMPORTED_MODULE_4__["default"], {
           columns: columns,
           setOpenColumnInput: setOpenColumnInput
         })]
@@ -23951,6 +23955,139 @@ const Backlog = ({
   });
 };
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (Backlog);
+
+/***/ }),
+
+/***/ "./dev_zenboards/containers/frontend/Pages/TaskViewCopy.js/scrum/scrumComponents/backlog/index.js":
+/*!********************************************************************************************************!*\
+  !*** ./dev_zenboards/containers/frontend/Pages/TaskViewCopy.js/scrum/scrumComponents/backlog/index.js ***!
+  \********************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/flex/flex.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/typography/text.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/button/button.js");
+/* harmony import */ var react_icons_go__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! react-icons/go */ "./node_modules/react-icons/go/index.mjs");
+/* harmony import */ var _components_SingleTaskItems_ListRow__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../components/SingleTaskItems/ListRow */ "./dev_zenboards/containers/frontend/Pages/TaskViewCopy.js/components/SingleTaskItems/ListRow.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__);
+
+
+
+
+
+
+
+const BacklogCard = () => {
+  const [openTaskInput, setOpenTaskInput] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
+  const [showCards, setShowCards] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(true);
+  const [newTask, setNewTask] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({
+    title: "",
+    assignees: [],
+    priority: "",
+    dueDate: null
+  });
+  const formatDate = d => {
+    if (!d) return "";
+    try {
+      const date = typeof d === "string" ? new Date(d) : d;
+      return date.toLocaleDateString(undefined, {
+        year: "numeric",
+        month: "short",
+        day: "numeric"
+      });
+    } catch {
+      return String(d);
+    }
+  };
+  const handleCreateSprint = e => {
+    e.preventDefault();
+  };
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
+    width: "100%",
+    alignItems: "flex-start",
+    gap: "4px",
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
+      borderRadius: "6px",
+      direction: "column",
+      width: "100%",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
+        alignItems: "center",
+        padding: "4px",
+        borderRadius: "4px",
+        height: "40px",
+        bg: "#f6f7f8",
+        width: "full",
+        justifyContent: "space-between",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
+          gap: "12px",
+          alignItems: "center",
+          width: "full",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Text, {
+            bg: "#e0e4e8",
+            padding: "4px 8px",
+            borderRadius: "4px",
+            color: "#586774",
+            m: 0,
+            fontSize: "0.75rem",
+            children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Backlog", "zenboards")
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Text, {
+            m: 0,
+            fontSize: "0.75rem",
+            children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)(`${0}`, "zenboards")
+          }), !openTaskInput && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Button, {
+            variant: "plain",
+            justifyContent: "flex-start",
+            gap: "4px",
+            minWidth: "auto",
+            height: "auto",
+            onClick: () => setOpenTaskInput(true),
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(react_icons_go__WEBPACK_IMPORTED_MODULE_7__.GoPlus, {}), " ", (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Add Task", "zenboards")]
+          })]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Button, {
+          gap: "4px",
+          minWidth: "auto",
+          height: "auto",
+          bg: "white",
+          color: "#454f59",
+          border: "1px solid #e0e4e8",
+          onClick: handleCreateSprint,
+          children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Create Sprint", "zenboards")
+        })]
+      }), openTaskInput && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_components_SingleTaskItems_ListRow__WEBPACK_IMPORTED_MODULE_2__["default"], {
+        formatDate: formatDate,
+        newTask: newTask,
+        setNewTask: setNewTask,
+        isBacklog: true
+        // setCurrentColumnId={setCurrentColumnId}
+        ,
+        column: {},
+        setOpenTaskInput: setOpenTaskInput
+      }), !openTaskInput && showCards && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Button, {
+        variant: "plain",
+        justifyContent: "flex-start",
+        gap: "4px",
+        minWidth: "auto",
+        height: "auto",
+        width: "fit-content",
+        padding: "4px 8px",
+        marginTop: "8px",
+        onClick: () => setOpenTaskInput(true),
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(react_icons_go__WEBPACK_IMPORTED_MODULE_7__.GoPlus, {}), " ", (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Add Task", "zenboards")]
+      })]
+    })
+  });
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (BacklogCard);
 
 /***/ }),
 
@@ -24290,6 +24427,7 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_11__.createSlice
   name: 'boards',
   initialState: {
     data: [],
+    scrumBoard: [],
     isDrawerOpen: false
   },
   reducers: {
@@ -24303,31 +24441,53 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_11__.createSlice
     .addCase(getAllBoards.fulfilled, (state, action) => {
       state.data = action.payload;
     }).addCase(getBoard.fulfilled, (state, action) => {
-      if (!state.data.length) {
-        state.data = [action.payload];
-        return;
-      }
-      state.data = state.data.map(item => {
-        if (Number(item.id) === Number(action.payload.id)) {
-          return {
-            ...item,
-            ...action.payload
-          };
+      const isScrumBoard = action.payload?.board_type === 'scrum';
+      const handleManageStateData = (data, payload) => {
+        if (!data.length) {
+          data = [payload];
+          return;
         }
-        return item;
-      });
+        data = data.map(item => {
+          if (Number(item.id) === Number(payload.id)) {
+            return {
+              ...item,
+              ...payload
+            };
+          }
+          return item;
+        });
+      };
+      if (isScrumBoard) {
+        handleManageStateData(state.scrumBoard, action.payload);
+        return;
+      } else handleManageStateData(state.data, action.payload);
     }).addCase(createBoard.fulfilled, (state, action) => {
-      const foundData = state.data.find(item => Number(item.id) === Number(action.payload.id));
-      if (!foundData) {
-        state.data = [...state.data, action.payload];
-        return;
-      }
-      state.data = state.data.map(item => {
-        if (Number(item.id) === Number(action.payload.id)) {
-          return action.payload;
+      const isScrumBoard = action.payload?.board_type === 'scrum';
+      const handleManageStateData = (data, payload) => {
+        const foundData = data.find(item => Number(item.id) === Number(payload.id));
+        if (!foundData) {
+          data = [...data, payload];
+          return;
         }
-        return item;
-      });
+        data = [...data, payload];
+      };
+      if (isScrumBoard) {
+        handleManageStateData(state.scrumBoard, action.payload);
+        return;
+      } else handleManageStateData(state.data, action.payload);
+
+      // const foundData = state.data.find(item => Number(item.id) === Number(action.payload.id));
+      // if (!foundData) {
+      //     state.data = [...state.data, action.payload];
+      //     return;
+      // }
+
+      // state.data = state.data.map(item => {
+      //     if (Number(item.id) === Number(action.payload.id)) {
+      //         return action.payload;
+      //     }
+      //     return item;
+      // });
     }).addCase(updateBoard.fulfilled, (state, action) => {
       state.data = state.data.map(item => Number(item?.id) === Number(action.payload.id) || Number(item?.id) === Number(action.payload.id) ? {
         ...item,
@@ -24480,6 +24640,8 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_11__.createSlice
     .addCase(_cards_cards__WEBPACK_IMPORTED_MODULE_4__.createCard.pending, (state, action) => {
       const cardData = action.meta.arg;
       const newCard = (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_0__.getInitialCardData)(cardData);
+      const isBacklogCard = cardData?.column_id === 0;
+      if (isBacklogCard) return;
       const boardId = Number(cardData?.board_id);
       const foundBoardIndex = state.data.findIndex(b => Number(b.id) === boardId);
       if (foundBoardIndex === -1) return;
@@ -24505,6 +24667,11 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_11__.createSlice
         boardId,
         cardData
       } = action.payload;
+      const isBacklogCard = cardData?.column_id === 0;
+      if (isBacklogCard) {
+        //manage backlog card here
+      }
+      ;
       const foundBoardIndex = state.data.findIndex(b => Number(b.id) === Number(boardId));
       if (foundBoardIndex === -1) return;
       const updatedColumns = state.data[foundBoardIndex].columns.map(column => {

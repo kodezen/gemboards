@@ -32,13 +32,14 @@ const CreateBoard = ({ onRequestClose, isOpen, project_id, folder_id, id = null 
     } else {
       dispatch(createBoard(values))
         .then(async ({ payload }) => {
+          await dispatch(addMemberToBoard({ board_id: payload.board_id, user_id: current_user_id }));
+          if (payload?.board_type) return;
           const columns = initialColumnData();
           await Promise.all(
             columns.map(col =>
               dispatch(createColumn({ ...col, board_id: payload.board_id }))
             )
           );
-          await dispatch(addMemberToBoard({ board_id: payload.board_id, user_id: current_user_id }));
         })
         .finally(() => {
           action.setSubmitting(false);

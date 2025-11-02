@@ -79,7 +79,7 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
             title: __('Scrum', 'zenboards'),
             desc: __('Plan and track work in sprints', 'zenboards'),
             value: 'scrum',
-            onclick: () => {
+            onclick: (pid) => {
                 setBoardID(0);
                 setProjectId(pid);
                 setOpenBoardModal(true);
@@ -234,7 +234,7 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
                                                 <Menu.Item
                                                     key={item.value}
                                                     value={item.value}
-                                                    onClick={item.value === 'kanban' ? () => item.onclick(project.id) : item.onclick}
+                                                    onClick={() => item.onclick(project.id)}
                                                     marginTop='6px'
                                                     disabled={item?.disabled}
                                                 >

@@ -6,6 +6,7 @@ import { SortableContext, verticalListSortingStrategy } from "@dnd-kit/sortable"
 import AddColumnListForm from "../../../components/AddColumnListForm";
 import SortableColumn from "../../../components/SortableColumn/SortableColumn";
 import { GoPlus } from "react-icons/go";
+import BacklogCard from "../backlog";
 
 
 /**
@@ -35,6 +36,8 @@ const Backlog = ({
                 alignItems="flex-start"
                 height="calc(100vh - 196px)"
             >
+                <BacklogCard
+                />
                 <DndContext
                     sensors={sensors}
                     onDragStart={handleDragStart}

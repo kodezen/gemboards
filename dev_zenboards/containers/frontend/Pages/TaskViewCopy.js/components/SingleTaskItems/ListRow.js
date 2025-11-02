@@ -17,6 +17,7 @@ const ListRow = ({
     setCurrentColumnId,
     column,
     setOpenTaskInput,
+    isBacklog = false
 }) => {
     const { boardId } = useParams();
     const dispatch = useDispatch();
@@ -29,18 +30,18 @@ const ListRow = ({
         <Formik
             enableReinitialize={true}
             initialValues={{
-                column_id: column?.id,
+                column_id: isBacklog ? 0 : column?.id,
                 slug: "",
                 title: "",
                 board_id: boardId,
                 id: `temp-${Date.now()}`,
                 sprint_id: 1,
-                sort_order: column.cards?.length + 1 ?? 1,
+                sort_order: isBacklog ? 1 : column?.cards?.length + 1 ?? 1,
                 due_date: ''
             }}
             onSubmit={onSubmitHandler}
         >
-            {({values, setFieldValue, isSubmitting, handleSubmit, ...rest}) => {
+            {({ values, setFieldValue, isSubmitting, handleSubmit, ...rest }) => {
                 return (
                     <Flex
                         role="row"
