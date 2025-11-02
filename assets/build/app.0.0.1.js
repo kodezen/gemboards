@@ -2024,7 +2024,7 @@ const ColumnCard = ({
   } = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_13__.useParams)();
   const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_12__.useDispatch)();
   const navigate = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_13__.useNavigate)();
-  const currentBoardMembers = boards?.data.find(item => parseInt(item.board_id) === parseInt(boardId))?.board_assignee || [];
+  const currentBoardMembers = boards?.data.find(item => parseInt(item.id) === parseInt(boardId))?.board_assignee || [];
   const handleAssigneeMemberToCard = member => {
     const userId = member?.ID || member?.id;
     dispatch((0,_ZBRedux_slices_BoardSlice_cardMember_cardMember__WEBPACK_IMPORTED_MODULE_6__.addMemberToCard)({
@@ -2273,6 +2273,7 @@ const ColumnCard = ({
   const dueDate = formCard?.due_date;
   const priorityValue = typeof formCard?.priority === 'string' ? formCard.priority : formCard?.priority?.name;
   const liveAssignees = Array.isArray(formCard?.assignee) ? formCard.assignee : assignee;
+  console.log(boardId, 'boardIdboardIdboardIdboardId');
   const data = {
     columns: [{
       header: "Name",
@@ -21020,9 +21021,6 @@ const ViewTask = ({
   const [uploadedPreviews, setUploadedPreviews] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]);
   const [isEditingDesc, setIsEditingDesc] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
   const [isOpenMoveCard, setIsOpenMoveCard] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
-  console.log({
-    isOpen
-  });
   const onDrawerClose = () => {
     navigate(`/boards/${cardData?.board_id}`);
     setIsOpen(false);
@@ -21051,9 +21049,6 @@ const ViewTask = ({
     };
     dispatch((0,_ZBRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_8__.updateCard)(payload)).finally(() => actions.setSubmitting(false));
   };
-  console.log({
-    cardData
-  });
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(_ZBComponents_Chakra_ReactModalDrawer__WEBPACK_IMPORTED_MODULE_12__["default"], {
     isOpen: isOpen,
     onRequestClose: onDrawerClose,

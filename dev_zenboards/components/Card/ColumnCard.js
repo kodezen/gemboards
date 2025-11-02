@@ -61,9 +61,9 @@ const ColumnCard = ({
 
   const dispatch = useDispatch();
   const navigate = useNavigate();
-
-  const currentBoardMembers = boards?.data.find((item) => parseInt(item.board_id) === parseInt(boardId))?.board_assignee || [];
-
+  
+  const currentBoardMembers = boards?.data.find((item) => parseInt(item.id) === parseInt(boardId))?.board_assignee || [];
+  
   const handleAssigneeMemberToCard = (member) => {
     const userId = member?.ID || member?.id;
     dispatch(addMemberToCard({ board_id: boardId, column_id: columnId, card_id: cardId, user_ids: [userId] }));
@@ -225,7 +225,7 @@ const ColumnCard = ({
     : formCard?.priority?.name;
 
   const liveAssignees = Array.isArray(formCard?.assignee) ? formCard.assignee : assignee;
-
+console.log(boardId, 'boardIdboardIdboardIdboardId');
   const data = {
     columns: [
       { header: "Name", accessor: "name", htmlWidth: "55%", textAlign: "left" },

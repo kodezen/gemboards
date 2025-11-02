@@ -534,7 +534,6 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, columnIndex, cardIndex })
     const [uploadedPreviews, setUploadedPreviews] = useState([]);
     const [isEditingDesc, setIsEditingDesc] = useState(false);
     const [isOpenMoveCard, setIsOpenMoveCard] = useState(false);
-    console.log({isOpen})
 
     const onDrawerClose = () => {
         navigate(`/boards/${cardData?.board_id}`);
@@ -569,7 +568,6 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, columnIndex, cardIndex })
         dispatch(updateCard(payload))
             .finally(() => actions.setSubmitting(false));
     };
-    console.log({cardData})
 
     return (
         <ReactModalDrawer
