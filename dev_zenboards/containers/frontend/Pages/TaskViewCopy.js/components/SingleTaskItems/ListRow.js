@@ -30,8 +30,8 @@ const ListRow = ({
             enableReinitialize={true}
             initialValues={{
                 column_id: column?.id,
-                card_slug: "",
-                card_title: "",
+                slug: "",
+                title: "",
                 board_id: boardId,
                 id: `temp-${Date.now()}`,
                 sprint_id: 1,
@@ -53,14 +53,14 @@ const ListRow = ({
                         <Box flexBasis="55%" flexShrink={0}>
                             <Flex align="center" justifyContent="space-between" gap="8px">
                                 <Input
-                                    name="card_title"
+                                    name="title"
                                     placeholder={__('Enter task name', 'zenboards')}
-                                    value={values.card_title}
+                                    value={values.title}
                                     size="xs"
                                     onChange={e => {
                                         const value = e.target.value;
-                                        setFieldValue('card_title', value);
-                                        setFieldValue('card_slug', generateSlug(value));
+                                        setFieldValue('title', value);
+                                        setFieldValue('slug', generateSlug(value));
                                     }}
                                 />
 
