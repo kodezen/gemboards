@@ -124,13 +124,16 @@ class Boards extends WP_REST_Controller {
 
 		$assignee_ids = [];
 
+		$has_not_assigned = false;
 		if ( ! empty( $request->get_param( 'assignee_ids' ) ) ) {
-			$assignee_ids = explode( ',', $request->get_param( 'assignee_ids' ) );
-			$assignee_ids = array_map( 'absint', $assignee_ids );
+			$assignee_ids     = explode( ',', $request->get_param( 'assignee_ids' ) );
+			$has_not_assigned = in_array( 'not-assigned', $assignee_ids, true );
+			$assignee_ids     = array_map( 'absint', $assignee_ids );
+			$assignee_ids     = array_filter( $assignee_ids );
 		}
 
 		foreach ( $columns as $column ) {
-			if ( empty( $assignee_ids ) ) {
+			if ( empty( $assignee_ids ) && ! $has_not_assigned ) {
 				$cards = ( new CardCollection( [
 					'per_page' => - 1,
 					'where'    => [
@@ -145,18 +148,21 @@ class Boards extends WP_REST_Controller {
 					]
 				] ) )->get_results();
 			} else {
-				$cards = CardCollection::get_cards_by_assignee( $assignee_ids, [
-					[
-						'key'   => 'column_id',
-						'value' => $column->get_id(),
-					],
-					[
-						'key'   => 'board_id',
-						'value' => $board->get_id(),
-					],
-				] );
+				$cards = [];
+				if ( ! empty( $assignee_ids ) ) {
+					$cards = CardCollection::get_cards_by_assignee( $assignee_ids, [
+						[
+							'key'   => 'column_id',
+							'value' => $column->get_id(),
+						],
+						[
+							'key'   => 'board_id',
+							'value' => $board->get_id(),
+						],
+					] );
+				}
 
-				if ( in_array( 'not-assigned', $cards ) ) {
+				if ( $has_not_assigned ) {
 					$cards = array_merge( $cards, CardCollection::get_cards_no_assignee( $board->get_id(), $column->get_id() ) );
 				}
 			}
