@@ -218,40 +218,38 @@ const SortableColumn = ({
 
   return (
     <Flex width="100%" alignItems="flex-start" gap={isListTab ? "4px" : "0px"}>
-      {isListTab && (
-        <>
-          <Icon
-            {...listeners}
-            aria-label="drag"
-            as={RxDragHandleDots2}
-            size="sm"
-            variant="ghost"
-            color="gray.500"
-            cursor="grab"
-            zIndex="10"
-            marginTop="12px"
-            _hover={{ bg: 'transparent', color: 'gray.700' }}
-            _active={{ cursor: 'grabbing' }}
-          />
+      <Icon
+        {...listeners}
+        aria-label="drag"
+        as={RxDragHandleDots2}
+        size="sm"
+        variant="ghost"
+        color="gray.500"
+        cursor="grab"
+        zIndex="10"
+        marginTop="12px"
+        _hover={{ bg: 'transparent', color: 'gray.700' }}
+        _active={{ cursor: 'grabbing' }}
+      />
 
-          <Button
-            onClick={() =>
-              setToggleOn((prev) => {
-                const newValue = !prev;
-                localStorage.setItem(getColumnToggleKey(column.id), newValue);
-                return newValue;
-              })
-            }
-            variant="plain"
-            minWidth="auto"
-            height="auto"
-            padding={1}
-            marginTop="6px"
-            _hover={{ bg: "var(--zenboards-secondary-color)" }}
-          >
-            {toggleOn ? <RiArrowUpSLine /> : <RiArrowDownSLine />}
-          </Button>
-        </>
+      {isListTab && (
+        <Button
+          onClick={() =>
+            setToggleOn((prev) => {
+              const newValue = !prev;
+              localStorage.setItem(getColumnToggleKey(column.id), newValue);
+              return newValue;
+            })
+          }
+          variant="plain"
+          minWidth="auto"
+          height="auto"
+          padding={1}
+          marginTop="6px"
+          _hover={{ bg: "var(--zenboards-secondary-color)" }}
+        >
+          {toggleOn ? <RiArrowUpSLine /> : <RiArrowDownSLine />}
+        </Button>
       )}
 
       <Flex

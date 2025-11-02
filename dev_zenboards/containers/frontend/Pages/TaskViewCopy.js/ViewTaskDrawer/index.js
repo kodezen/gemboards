@@ -518,6 +518,7 @@ import { loadingIcon } from '../../../../../../assets/icons';
 import MoveCardDropdown from './MoveCardDropdown';
 import ReactModalDrawer from '@ZBComponents/Chakra/ReactModalDrawer';
 import CustomDateDropdown from './CustomDateSelector';
+import ZBCustomDrawer from '@ZBComponents/Chakra/ZBDrawer/ZBCustomDrawer';
 
 const priorityOptions = [
     { value: 'high', label: <Text as="span" color="#C9372C" display="flex" alignItems="center" gap="6px"><CiFlag1 /> {__('High', 'zenboards')}</Text> },
@@ -576,10 +577,14 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, columnIndex, cardIndex })
         <ReactModalDrawer
             isOpen={isOpen}
             onRequestClose={onDrawerClose}
+            // ZBCustomDrawer
+            // open={isOpen}
+            // close={onDrawerClose}
             title={cardData?.title}
             size="lg"
             resize
             backdrop={false}
+            key={cardData?.task_id}
         >
             <Formik
                 enableReinitialize

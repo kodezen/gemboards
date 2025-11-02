@@ -83,6 +83,7 @@ const ZBCustomDrawer = ({
             <div
                 ref={drawerRef}
                 className={classNames}
+                key={key}
             >
                 {backdrop && (
                     <div

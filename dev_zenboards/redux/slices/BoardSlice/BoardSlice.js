@@ -212,9 +212,9 @@ const boardSlice = createSlice({
                 const columnData = action.meta.arg;
                 const newColumnData = getColumnData(columnData);
 
-                const foundBoard = state.data.find((item) => item.id === columnData.board_id);
+                const foundBoard = state.data.find((item) => Number(item.id) === Number(columnData.board_id));
                 if (!foundBoard) return;
-
+                
                 // Optimistically add the new column with a temporary ID
                 foundBoard.columns = [...foundBoard.columns, newColumnData];
             })

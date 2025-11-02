@@ -1,10 +1,10 @@
+import React from 'react';
 import { Box, Button, Flex, Input } from '@chakra-ui/react';
 import ItemBackground from '@ZBComponents/ItemBackground/ItemBackground';
 import { createColumn } from '@ZBRedux/slices/BoardSlice/columns/columns';
 import { generateSlug } from '@ZBUtils/helper';
 import { __ } from "@wordpress/i18n";
 import { Formik } from 'formik';
-import React from 'react';
 import { useDispatch } from 'react-redux';
 import { useParams } from 'react-router-dom';
 
@@ -17,7 +17,8 @@ const AddColumnListForm = ({columns, setOpenColumnInput}) => {
             actions.setSubmitting(false);
             actions.resetForm();
         })
-    }
+    };
+
     return (
         <Formik
             enableReinitialize={true}
@@ -27,7 +28,7 @@ const AddColumnListForm = ({columns, setOpenColumnInput}) => {
                 column_title: "",
                 column_slug: "",
                 column_color: "#388BFF",
-                column_icon: "A",
+                // column_icon: "A",
                 sort_order: columns.length + 1
             }}
             onSubmit={onSubmitHandler}
