@@ -7909,7 +7909,7 @@ const FolderMap = ({
     mt: 1,
     children: folderMap[project.id].map(folder => {
       var _folder$title;
-      const isBoard = !!folder?.board_id;
+      const isBoard = folder?.board_type;
       const boardsInFolder = boardMap[folder.id] || [];
       return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_16__.Box, {
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_17__.Flex, {
@@ -20439,6 +20439,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react_icons_ri__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(/*! react-icons/ri */ "./node_modules/react-icons/ri/index.mjs");
 /* harmony import */ var react_icons_go__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(/*! react-icons/go */ "./node_modules/react-icons/go/index.mjs");
 /* harmony import */ var react_icons_lu__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(/*! react-icons/lu */ "./node_modules/react-icons/lu/index.mjs");
+/* harmony import */ var react_icons_fi__WEBPACK_IMPORTED_MODULE_31__ = __webpack_require__(/*! react-icons/fi */ "./node_modules/react-icons/fi/index.mjs");
 /* harmony import */ var _assets_icons__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../../../../../../assets/icons */ "./assets/icons/index.js");
 /* harmony import */ var _MoveCardDropdown__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./MoveCardDropdown */ "./dev_zenboards/containers/frontend/Pages/TaskViewCopy.js/ViewTaskDrawer/MoveCardDropdown/index.js");
 /* harmony import */ var _ZBComponents_Chakra_ReactModalDrawer__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @ZBComponents/Chakra/ReactModalDrawer */ "./dev_zenboards/components/Chakra/ReactModalDrawer/index.js");
@@ -21168,6 +21169,44 @@ const ViewTask = ({
               children: "Add description..."
             })
           })]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_15__.Text, {
+          mt: 5,
+          mb: 2,
+          fontWeight: "600",
+          children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Attachments', 'zenboards')
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_23__.Button, {
+          leftIcon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(react_icons_fi__WEBPACK_IMPORTED_MODULE_31__.FiUploadCloud, {}),
+          borderWidth: "1px",
+          borderColor: "var(--zenboards-border-color)",
+          bg: "transparent",
+          onClick: () => document.getElementById('fileInput').click(),
+          children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Upload', 'zenboards')
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)("input", {
+          id: "fileInput",
+          type: "file",
+          multiple: true,
+          hidden: true,
+          onChange: e => Array.from(e.target.files).forEach(uploadFile)
+        }), uploadedPreviews.length > 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_22__.Flex, {
+          mt: 3,
+          wrap: "wrap",
+          gap: "10px",
+          children: uploadedPreviews.map((url, i) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_30__.Box, {
+            w: "100px",
+            h: "100px",
+            border: "1px solid #ddd",
+            borderRadius: "6px",
+            overflow: "hidden",
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)("img", {
+              src: url,
+              alt: "Attachment",
+              style: {
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover'
+              }
+            })
+          }, i))
         }), isOpenMoveCard && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(_MoveCardDropdown__WEBPACK_IMPORTED_MODULE_11__["default"], {
           currentBoard: currentBoard,
           setIsOpen: setIsOpenMoveCard,

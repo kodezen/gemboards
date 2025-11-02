@@ -703,7 +703,7 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, columnIndex, cardIndex })
                         </Flex>
 
                         {/* ATTACHMENTS */}
-                        {/* <Text mt={5} mb={2} fontWeight="600">{__('Attachments', 'zenboards')}</Text>
+                        <Text mt={5} mb={2} fontWeight="600">{__('Attachments', 'zenboards')}</Text>
                         <Button
                             leftIcon={<FiUploadCloud />}
                             borderWidth="1px"
@@ -729,7 +729,7 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, columnIndex, cardIndex })
                                     </Box>
                                 ))}
                             </Flex>
-                        )} */}
+                        )}
                         
                         {isOpenMoveCard && (
                             <MoveCardDropdown
