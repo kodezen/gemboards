@@ -5,16 +5,16 @@ import { useParams } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { Formik } from 'formik';
 import {
-//   getBoardInitialValue,
-//   handleAddTaskComment,
-//   handleCreateCard,
-//   handleCreateColumn,
+    //   getBoardInitialValue,
+    //   handleAddTaskComment,
+    //   handleCreateCard,
+    //   handleCreateColumn,
     handleDragEnd,
     // handleMoveCards,
-//   handleUpdateColumn,
-//   handleUpdateTaskPriority,
-//   moveCardWithinColumn,
-//   updateTaskCard
+    //   handleUpdateColumn,
+    //   handleUpdateTaskPriority,
+    //   moveCardWithinColumn,
+    //   updateTaskCard
 } from './helper.js';
 import { PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
 import { getBoard } from '@ZBRedux/slices/BoardSlice/BoardSlice';
@@ -32,6 +32,8 @@ import BoardTopBar from '@ZBComponents/TobBar/BoardTopBar.js';
 import { IoFilter } from "react-icons/io5";
 import { GiAncientColumns } from "react-icons/gi";
 import { FaList } from 'react-icons/fa6';
+import Backlog from './scrum/scrumComponents/TaskViewTabs/Backlog.js';
+import ActiveSprint from './scrum/scrumComponents/TaskViewTabs/ActiveSprint.js';
 
 
 const TaskViewCopy = () => {
@@ -51,7 +53,7 @@ const TaskViewCopy = () => {
     const matchedBoard = boards?.data.find((item) => parseInt(item.id) === parseInt(urlBoardId));
     const [columns, setColumns] = useState(matchedBoard?.columns ?? []);
     const allColumnsRef = useRef(matchedBoard?.columns ?? []);
-    
+
     useEffect(() => {
         setIsLoading(true);
         dispatch(getBoard(urlBoardId)).then(({ payload }) => {
@@ -105,7 +107,20 @@ const TaskViewCopy = () => {
         setColumns
     }
 
-    const tabs = [
+    const tabs = matchedBoard?.board_type === 'scrum' ? [
+        {
+            value: "backlog",
+            label: "Backlog",
+            // icon: <GiAncientColumns />,
+            content: <Backlog {...props} />
+        },
+        {
+            value: "active_sprint",
+            label: "Active Sprint",
+            // icon: <GiAncientColumns />,
+            content: <ActiveSprint {...props} />
+        },
+    ] : [
         {
             value: "List",
             label: "List",

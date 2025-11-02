@@ -6,7 +6,6 @@ import Select from 'react-select';
 import { TbAlignBoxTopCenter } from 'react-icons/tb';
 import IconColor from '@ZBComponents/IconColor';
 import { generateSlug } from '@ZBUtils/helper';
-import MarketingTag from '@ZBComponents/MarketingTag';
 
 const CreateBoardFormInner = () => {
 	const { values, setFieldValue } = useFormikContext();
@@ -29,7 +28,7 @@ const CreateBoardFormInner = () => {
 
 	const boardType = [
 		{ label: 'Kanban', value: 'kanban' },
-		{ label: <Text>{__('Scrum', 'zenboards')} <MarketingTag tag={__('Comming', 'zenboards')} /> </Text>, value: 'scrum', isDisabled: true },
+		{ label:__('Scrum', 'zenboards'), value: 'scrum', isDisabled: false },
 	]
 
 	return (

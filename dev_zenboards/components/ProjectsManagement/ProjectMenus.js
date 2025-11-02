@@ -76,13 +76,24 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
         },
         {
             icon: scrumIcon,
-            title: __('Scrum (Coming soon)', 'zenboards'),
+            title: __('Scrum', 'zenboards'),
             desc: __('Plan and track work in sprints', 'zenboards'),
             value: 'scrum',
-            tag: __('Comming Soon', 'zenboards'),
-            onclick: () => { },
-            disabled: true,
+            onclick: () => {
+                setBoardID(0);
+                setProjectId(pid);
+                setOpenBoardModal(true);
+             },
         },
+        // {
+        //     icon: scrumIcon,
+        //     title: __('Scrum (Coming soon)', 'zenboards'),
+        //     desc: __('Plan and track work in sprints', 'zenboards'),
+        //     value: 'scrum',
+        //     tag: __('Comming Soon', 'zenboards'),
+        //     onclick: () => { },
+        //     disabled: true,
+        // },
     ];
 
     useEffect(() => {
