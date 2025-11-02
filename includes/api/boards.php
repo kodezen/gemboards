@@ -58,6 +58,12 @@ class Boards extends WP_REST_Controller {
 							'required'    => true,
 							'description' => __( 'Board ID', 'zenboards' ),
 						],
+						'search'       => [
+							'type'        => 'string',
+							'required'    => false,
+							'default'     => '',
+							'description' => __( 'Search query.', 'zenboards' ),
+						],
 						'assignee_ids' => [
 							'type'        => 'string',
 							'required'    => false,
@@ -88,22 +94,24 @@ class Boards extends WP_REST_Controller {
 			return new WP_Error( 'not_found', __( 'Board not found', 'zenboards' ), [ 'status' => 404 ] );
 		}
 
-		$roles = new RoleCollection( [
-			'object_type' => 'project',
-			'object_id'   => $board->get_project_id(),
-			'user_id'     => get_current_user_id(),
-		] );
-		$roles = $roles->get_results();
-		$role  = reset( $roles );
-		if ( ! $role ) {
-			return new WP_Error(
-				'forbidden_action',
-				__( 'You do not have permission to perform this action.', 'zenboards' ),
-				[
-					'status' => 403,
-					'title'  => __( 'Access denied', 'zenboards' ),
-				]
-			);
+		if ( ! current_user_can( 'manage_options' ) ) {
+			$roles = new RoleCollection( [
+				'object_type' => 'project',
+				'object_id'   => $board->get_project_id(),
+				'user_id'     => get_current_user_id(),
+			] );
+			$roles = $roles->get_results();
+			$role  = reset( $roles );
+			if ( ! $role ) {
+				return new WP_Error(
+					'forbidden_action',
+					__( 'You do not have permission to perform this action.', 'zenboards' ),
+					[
+						'status' => 403,
+						'title'  => __( 'Access denied', 'zenboards' ),
+					]
+				);
+			}
 		}
 
 		/** @var Column[] $columns */
@@ -132,9 +140,15 @@ class Boards extends WP_REST_Controller {
 			$assignee_ids     = array_filter( $assignee_ids );
 		}
 
+		$search   = $request->get_param( 'search' );
+		$card_ids = [];
+		if ( ! empty( $search ) ) {
+			$card_ids = CardCollection::get_card_ids_for_board( $board->get_id(), $search );
+		}
+
 		foreach ( $columns as $column ) {
 			if ( empty( $assignee_ids ) && ! $has_not_assigned ) {
-				$cards = ( new CardCollection( [
+				$args = [
 					'per_page' => - 1,
 					'where'    => [
 						[
@@ -146,11 +160,19 @@ class Boards extends WP_REST_Controller {
 							'value' => $board->get_id(),
 						],
 					]
-				] ) )->get_results();
+				];
+				if ( ! empty( $card_ids ) ) {
+					$args['where'][] = [
+						'key'     => 'id',
+						'value'   => $card_ids,
+						'compare' => 'IN',
+					];
+				}
+				$cards = ( new CardCollection( $args ) )->get_results();
 			} else {
 				$cards = [];
 				if ( ! empty( $assignee_ids ) ) {
-					$cards = CardCollection::get_cards_by_assignee( $assignee_ids, [
+					$conditions = [
 						[
 							'key'   => 'column_id',
 							'value' => $column->get_id(),
@@ -159,11 +181,25 @@ class Boards extends WP_REST_Controller {
 							'key'   => 'board_id',
 							'value' => $board->get_id(),
 						],
-					] );
+					];
+					if ( ! empty( $card_ids ) ) {
+						$conditions[] = [
+							'key'     => 'id',
+							'value'   => $card_ids,
+							'compare' => 'IN',
+						];
+					}
+					$cards = CardCollection::get_cards_by_assignee( $assignee_ids, $conditions );
 				}
 
 				if ( $has_not_assigned ) {
-					$cards = array_merge( $cards, CardCollection::get_cards_no_assignee( $board->get_id(), $column->get_id() ) );
+					$no_assignee_cards = CardCollection::get_cards_no_assignee( $board->get_id(), $column->get_id() );
+					if ( ! empty( $card_ids ) ) {
+						$no_assignee_cards = array_filter( $no_assignee_cards, function ( $card ) use ( $card_ids ) {
+							return in_array( $card->get_id(), $card_ids, true );
+						} );
+					}
+					$cards = array_merge( $cards, $no_assignee_cards );
 				}
 			}
 
