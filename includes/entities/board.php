@@ -84,7 +84,8 @@ class Board extends AbstractEntity {
 						'key'   => 'board_id',
 						'value' => $this->get_id()
 					]
-				]
+				],
+				'orderby'  => 'sort_order'
 			] );
 			$this->columns      = $columns->get_results();
 			$this->read_columns = true;
