@@ -167,7 +167,7 @@ const SortableColumn = ({
       {
         header: "Name",
         accessor: "name",
-        htmlWidth: "55%",
+        htmlWidth: "50%",
         textAlign: "left",
         color: "#586774",
         fontWeight: "medium",
@@ -352,7 +352,10 @@ const SortableColumn = ({
         {showCards && (
           <>
             {isListTab && (column?.cards?.length ?? 0) > 0 && (
-              <ZBTable data={tableHeaderData} margin="0 !important" isBodyHide />
+              <ZBTable data={tableHeaderData}
+                // margin="0 0 0 -45px !important"
+                isBodyHide
+              />
             )}
 
             <SortableContext
