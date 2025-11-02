@@ -15,13 +15,15 @@ import { GoPlus } from "react-icons/go";
 import SortableColumn from "../SortableColumn/SortableColumn";
 import ItemBackground from "@ZBComponents/ItemBackground/ItemBackground";
 import AddColumnListForm from "../AddColumnListForm";
-import SortableListPlaceholder from "./SortableListPlaceholder";
+import SortableListPlaceholder from "../SortableListPlaceholder";
 
 /**
  * ListTab Component
  * Handles vertical column sorting and nested card sorting within columns.
  */
 const ListTab = ({
+    activeCard,
+    activeColumn,
     handleDragStart,
     sensors,
     handleDragEnd,

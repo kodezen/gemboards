@@ -1,6 +1,7 @@
 
 import { Box, Text, VStack } from '@chakra-ui/react';
 import { useSortable } from '@dnd-kit/sortable';
+import { __ } from '@wordpress/i18n';
 import React from 'react';
 
 const SortableListPlaceholder = ({ card, column }) => {
@@ -11,8 +12,9 @@ const SortableListPlaceholder = ({ card, column }) => {
 
     return (
         <Box
-            width={isCard ? '250px' : '256px'}
-            minHeight={isCard ? '100px' : 'auto'}
+            // width={isCard ? '250px' : '256px'}
+            // minHeight={isCard ? '100px' : 'auto'}
+            minHeight='40px'
             background="#fff"
             boxShadow="0px 4px 8px rgba(0,0,0,0.15)"
             padding="12px"
@@ -22,6 +24,7 @@ const SortableListPlaceholder = ({ card, column }) => {
             transition="transform 0.1s ease"
             display="flex"
             flexDirection="column"
+            // width='100%'
         >
             {/*  Column or Card title */}
             <Text
@@ -63,14 +66,15 @@ const SortableListPlaceholder = ({ card, column }) => {
                                 overflow="hidden"
                                 fontSize="13px"
                                 color="var(--zenboards-text-color)"
-                                minH={'100px'}
+                                // minH={'100px'}
+                                minH='40px'
                             >
                                 {c.title || 'Untitled Task'}
                             </Box>
                         ))
                     ) : (
                         <Text fontSize="12px" color="gray.500" textAlign="center">
-                            No cards
+                            {__('No cards' , 'zenboards')}
                         </Text>
                     )}
 
