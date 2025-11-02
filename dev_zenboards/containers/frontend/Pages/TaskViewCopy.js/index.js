@@ -119,97 +119,97 @@ const TaskViewCopy = () => {
             content: <GridTab {...props} />
         },
     ]
-    // const handleApplyFilters = async (filterValues) => {
-    //     const stage = filterValues?.stage || '';
-    //     const search = (filterValues?.search || '').trim();
-    //     const assignee_ids_arr = Array.isArray(filterValues?.assignee_ids)
-    //         ? filterValues.assignee_ids.map(String)
-    //         : (filterValues?.assignee_ids ? [String(filterValues.assignee_ids)] : []);
+    const handleApplyFilters = async (filterValues) => {
+        const stage = filterValues?.stage || '';
+        const search = (filterValues?.search || '').trim();
+        const assignee_ids_arr = Array.isArray(filterValues?.assignee_ids)
+            ? filterValues.assignee_ids.map(String)
+            : (filterValues?.assignee_ids ? [String(filterValues.assignee_ids)] : []);
 
-    //     let nextColumns = allColumnsRef.current || [];
+        let nextColumns = allColumnsRef.current || [];
 
-    //     if (stage) {
-    //         const stageMatches = (col) => {
-    //             const slug = (col.slug || col.title?.toLowerCase().replace(/\s+/g, '-') || '').trim();
-    //             return slug === stage;
-    //         };
-    //         nextColumns = nextColumns.filter(stageMatches);
-    //     }
+        if (stage) {
+            const stageMatches = (col) => {
+                const slug = (col.slug || col.title?.toLowerCase().replace(/\s+/g, '-') || '').trim();
+                return slug === stage;
+            };
+            nextColumns = nextColumns.filter(stageMatches);
+        }
 
-    //     if (search) {
-    //         const q = search.toLowerCase();
-    //         nextColumns = nextColumns.map(col => ({
-    //             ...col,
-    //             cards: (col.cards || []).filter(card =>
-    //                 String(card?.title || '').toLowerCase().includes(q) ||
-    //                 String(card?.description || '').toLowerCase().includes(q)
-    //             ),
-    //         }));
-    //     }
+        if (search) {
+            const q = search.toLowerCase();
+            nextColumns = nextColumns.map(col => ({
+                ...col,
+                cards: (col.cards || []).filter(card =>
+                    String(card?.title || '').toLowerCase().includes(q) ||
+                    String(card?.description || '').toLowerCase().includes(q)
+                ),
+            }));
+        }
 
-    //     if (assignee_ids_arr.length) {
-    //         const wantsUnassigned = assignee_ids_arr.includes('not-assigned');
-    //         const wantedIds = new Set(assignee_ids_arr.filter(x => x !== 'not-assigned'));
-    //         nextColumns = nextColumns.map(col => ({
-    //             ...col,
-    //             cards: (col.cards || []).filter(card => {
-    //                 const assignees = (card?.assignee || []).map(a => String(a.id));
-    //                 const hasWanted = assignees.some(id => wantedIds.has(id));
-    //                 const isUnassigned = !assignees.length;
-    //                 return (wantedIds.size ? hasWanted : true) || (wantsUnassigned && isUnassigned);
-    //             }),
-    //         }));
-    //     }
+        if (assignee_ids_arr.length) {
+            const wantsUnassigned = assignee_ids_arr.includes('not-assigned');
+            const wantedIds = new Set(assignee_ids_arr.filter(x => x !== 'not-assigned'));
+            nextColumns = nextColumns.map(col => ({
+                ...col,
+                cards: (col.cards || []).filter(card => {
+                    const assignees = (card?.assignee || []).map(a => String(a.id));
+                    const hasWanted = assignees.some(id => wantedIds.has(id));
+                    const isUnassigned = !assignees.length;
+                    return (wantedIds.size ? hasWanted : true) || (wantsUnassigned && isUnassigned);
+                }),
+            }));
+        }
 
-    //     setColumns(nextColumns);
+        setColumns(nextColumns);
 
-    //     dispatch(getBoard({
-    //         boardId: urlBoardId,
-    //         stage,
-    //         search,
-    //         assignee_ids: assignee_ids_arr.join(','),
-    //     })).then(({ payload }) => {
-    //         const fresh = payload?.columns || [];
-    //         allColumnsRef.current = fresh;
+        dispatch(getBoard({
+            boardId: urlBoardId,
+            stage,
+            search,
+            assignee_ids: assignee_ids_arr.join(','),
+        })).then(({ payload }) => {
+            const fresh = payload?.columns || [];
+            allColumnsRef.current = fresh;
 
-    //         let nc = fresh;
+            let nc = fresh;
 
-    //         if (stage) {
-    //             const stageMatches = (col) => {
-    //                 const slug = (col.slug || col.title?.toLowerCase().replace(/\s+/g, '-') || '').trim();
-    //                 return slug === stage;
-    //             };
-    //             nc = nc.filter(stageMatches);
-    //         }
+            if (stage) {
+                const stageMatches = (col) => {
+                    const slug = (col.slug || col.title?.toLowerCase().replace(/\s+/g, '-') || '').trim();
+                    return slug === stage;
+                };
+                nc = nc.filter(stageMatches);
+            }
 
-    //         if (search) {
-    //             const q = search.toLowerCase();
-    //             nc = nc.map(col => ({
-    //                 ...col,
-    //                 cards: (col.cards || []).filter(card =>
-    //                     String(card?.title || '').toLowerCase().includes(q) ||
-    //                     String(card?.description || '').toLowerCase().includes(q)
-    //                 ),
-    //             }));
-    //         }
+            if (search) {
+                const q = search.toLowerCase();
+                nc = nc.map(col => ({
+                    ...col,
+                    cards: (col.cards || []).filter(card =>
+                        String(card?.title || '').toLowerCase().includes(q) ||
+                        String(card?.description || '').toLowerCase().includes(q)
+                    ),
+                }));
+            }
 
-    //         if (assignee_ids_arr.length) {
-    //             const wantsUnassigned = assignee_ids_arr.includes('not-assigned');
-    //             const wantedIds = new Set(assignee_ids_arr.filter(x => x !== 'not-assigned'));
-    //             nc = nc.map(col => ({
-    //                 ...col,
-    //                 cards: (col.cards || []).filter(card => {
-    //                     const assignees = (card?.assignee || []).map(a => String(a.id));
-    //                     const hasWanted = assignees.some(id => wantedIds.has(id));
-    //                     const isUnassigned = !assignees.length;
-    //                     return (wantedIds.size ? hasWanted : true) || (wantsUnassigned && isUnassigned);
-    //                 }),
-    //             }));
-    //         }
+            if (assignee_ids_arr.length) {
+                const wantsUnassigned = assignee_ids_arr.includes('not-assigned');
+                const wantedIds = new Set(assignee_ids_arr.filter(x => x !== 'not-assigned'));
+                nc = nc.map(col => ({
+                    ...col,
+                    cards: (col.cards || []).filter(card => {
+                        const assignees = (card?.assignee || []).map(a => String(a.id));
+                        const hasWanted = assignees.some(id => wantedIds.has(id));
+                        const isUnassigned = !assignees.length;
+                        return (wantedIds.size ? hasWanted : true) || (wantsUnassigned && isUnassigned);
+                    }),
+                }));
+            }
 
-    //         setColumns(nc);
-    //     });
-    // };
+            setColumns(nc);
+        });
+    };
 
     return (
         <>
@@ -248,15 +248,15 @@ const TaskViewCopy = () => {
                         }
                     />
 
-                    {/* <TaskFilter
+                    <TaskFilter
                         open={isOpenTaskDrawer}
                         onClose={() => {
                             setIsOpenTaskDrawer(false)
                         }}
                         members={matchedBoard?.board_assignee || []}
                         columns={matchedBoard?.columns || []}
-                        // onApply={handleApplyFilters}
-                    /> */}
+                        onApply={handleApplyFilters}
+                    />
                 </>
             )}
         </>

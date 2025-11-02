@@ -5,8 +5,8 @@ import {
   AvatarFallback,
   AvatarImage,
   AvatarRoot,
-  CheckboxControl,
   CheckboxHiddenInput,
+  CheckboxControl,
   CheckboxLabel,
   CheckboxRoot,
   Flex,
@@ -15,9 +15,9 @@ import {
   Text,
 } from '@chakra-ui/react';
 import Dropdown from '@ZBComponents/Dropdown';
-//icons
 import { CiSearch } from "react-icons/ci";
 import { current_user_id, generateSlug } from '@ZBUtils/helper';
+import { Formik, Form } from 'formik';
 
 const DEBOUNCE_MS = 250;
 
@@ -26,14 +26,13 @@ const TaskFilter = ({
   onClose,
   members = [],
   columns = [],
-  onApply = () => {}
+  onApply = () => {},
 }) => {
   const [searchText, setSearchText] = useState('');
   const [stage, setStage] = useState('');
   const [assignedToMe, setAssignedToMe] = useState(false);
   const [notAssigned, setNotAssigned] = useState(false);
-  const [selectedAssignees, setSelectedAssignees] = useState([]); // array of string IDs
-
+  const [selectedAssignees, setSelectedAssignees] = useState([]);
 
   const assigneeOptions = useMemo(() => {
     return (members || []).map(m => ({
@@ -60,11 +59,7 @@ const TaskFilter = ({
   const firstRun = useRef(true);
 
   useEffect(() => {
-    if (firstRun.current) {
-      firstRun.current = false;
-      return;
-    }
-
+    if (firstRun.current) { firstRun.current = false; return; }
     if (debouncedTimer.current) clearTimeout(debouncedTimer.current);
     debouncedTimer.current = setTimeout(() => {
       onApply({
@@ -73,7 +68,6 @@ const TaskFilter = ({
         assignee_ids: computeAssigneeIds(),
       });
     }, DEBOUNCE_MS);
-
     return () => {
       if (debouncedTimer.current) clearTimeout(debouncedTimer.current);
     };
@@ -99,98 +93,107 @@ const TaskFilter = ({
       size="sm"
       suffix="task-filter"
     >
-      <Flex flexDirection="column" alignItems="center" width="100%" gap="24px">
-        <InputGroup flex="1" startElement={<CiSearch />}>
-          <Input
-            placeholder={__('Search cards, members, and more...', 'zenboards')}
-            value={searchText}
-            onChange={(e) => setSearchText(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter') {
-                onApply({
-                  search: e.currentTarget.value || '',
-                  stage: stage || '',
-                  assignee_ids: computeAssigneeIds(),
-                });
-              }
-            }}
-          />
-        </InputGroup>
+      <Formik
+        initialValues={{
+          filters: {
+            assignee_dropdown: selectedAssignees,
+            stage: stage || '',
+          },
+        }}
+        enableReinitialize
+        onSubmit={() => {}}
+      >
+        <Form>
+          <Flex flexDirection="column" alignItems="center" width="100%" gap="24px">
+            <InputGroup flex="1" startElement={<CiSearch />}>
+              <Input
+                placeholder={__('Search cards, members, and more...', 'zenboards')}
+                value={searchText}
+                onChange={(e) => setSearchText(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') {
+                    onApply({
+                      search: e.currentTarget.value || '',
+                      stage: stage || '',
+                      assignee_ids: computeAssigneeIds(),
+                    });
+                  }
+                }}
+              />
+            </InputGroup>
 
-        <Flex flexDirection="column" alignItems="flex-start" gap="12px" width="100%">
-          <Text color="gray.700" fontSize="16px" fontWeight="600">{__('Assignee', 'zenboards')}</Text>
+            <Flex flexDirection="column" alignItems="flex-start" gap="12px" width="100%">
+              <Text color="gray.700" fontSize="16px" fontWeight="600">
+                {__('Assignee', 'zenboards')}
+              </Text>
 
-          <Flex flexDirection="column" alignItems="flex-start" gap="8px" width="100%">
-            {/* {checkboxItems.map((item) => (
-                <CheckboxRoot key={item.id}>
-                    <CheckboxHiddenInput />
-                    <CheckboxControl />
-                    <CheckboxLabel display="flex" gap="8px" alignItems="center" fontSize="16px" fontWeight="500">
-                        <AvatarRoot size="xs">
-                            <AvatarFallback name={item.name} />
-                            <AvatarImage src={item.avatar} />
-                        </AvatarRoot>
-                        {item.label}
-                    </CheckboxLabel>
+              <Flex flexDirection="column" alignItems="flex-start" gap="8px" width="100%">
+                {/* {checkboxItems.map((item) => (
+                    <CheckboxRoot key={item.id}>
+                        <CheckboxHiddenInput />
+                        <CheckboxControl />
+                        <CheckboxLabel display="flex" gap="8px" alignItems="center" fontSize="16px" fontWeight="500">
+                            <AvatarRoot size="xs">
+                                <AvatarFallback name={item.name} />
+                                <AvatarImage src={item.avatar} />
+                            </AvatarRoot>
+                            {item.label}
+                        </CheckboxLabel>
+                    </CheckboxRoot>
+                ))} */}
+                <CheckboxRoot isChecked={notAssigned} onChange={toggleNotAssigned}>
+                  <CheckboxHiddenInput />
+                  <CheckboxControl />
+                  <CheckboxLabel display="flex" gap="8px" alignItems="center" fontSize="16px" fontWeight="500">
+                    <AvatarRoot size="xs">
+                      <AvatarFallback name={__('No assignee', 'zenboards')} />
+                    </AvatarRoot>
+                    {__('No assignee', 'zenboards')}
+                  </CheckboxLabel>
                 </CheckboxRoot>
-            ))} */}
-            <CheckboxRoot 
-            isChecked={notAssigned}
-            onChange={toggleNotAssigned}
-            >
-              <CheckboxHiddenInput />
-              <CheckboxControl />
-              <CheckboxLabel display="flex" gap="8px" alignItems="center" fontSize="16px" fontWeight="500">
-                <AvatarRoot size="xs">
-                  <AvatarFallback name={__('No assignee', 'zenboards')} />
-                </AvatarRoot>
-                {__('No assignee', 'zenboards')}
-              </CheckboxLabel>
-            </CheckboxRoot>
 
-            <CheckboxRoot 
-            isChecked={assignedToMe}
-            onChange={toggleAssignedToMe}
-            >
-              <CheckboxHiddenInput />
-              <CheckboxControl />
-              <CheckboxLabel display="flex" gap="8px" alignItems="center" fontSize="16px" fontWeight="500">
-                <AvatarRoot size="xs">
-                  <AvatarFallback name={__('Assigned to me', 'zenboards')} />
-                </AvatarRoot>
-                {__('Assigned to me', 'zenboards')}
-              </CheckboxLabel>
-            </CheckboxRoot>
+                <CheckboxRoot isChecked={assignedToMe} onChange={toggleAssignedToMe}>
+                  <CheckboxHiddenInput />
+                  <CheckboxControl />
+                  <CheckboxLabel display="flex" gap="8px" alignItems="center" fontSize="16px" fontWeight="500">
+                    <AvatarRoot size="xs">
+                      <AvatarFallback name={__('Assigned to me', 'zenboards')} />
+                    </AvatarRoot>
+                    {__('Assigned to me', 'zenboards')}
+                  </CheckboxLabel>
+                </CheckboxRoot>
 
-            <CheckboxRoot width="100%">
-              <CheckboxHiddenInput />
-              <CheckboxControl />
-              <CheckboxLabel width="100%">
-                <Dropdown
-                  width='100%'
-                  label={__('Additional assignees', 'zenboards')}
-                  name='filters.assignee_dropdown'
-                  options={assigneeOptions}
-                  isMulti={true}
-                  showClear={true}
-                  onChange={handleAssigneeDropdownChange}
-                />
-              </CheckboxLabel>
-            </CheckboxRoot>
+                <CheckboxRoot width="100%">
+                  <CheckboxHiddenInput />
+                  <CheckboxControl />
+                  <CheckboxLabel width="100%">
+                    <Dropdown
+                      width="100%"
+                      label={__('Additional assignees', 'zenboards')}
+                      name="filters.assignee_dropdown"
+                      options={assigneeOptions}
+                      isMulti
+                      showClear
+                      onChange={handleAssigneeDropdownChange}
+                    />
+                  </CheckboxLabel>
+                </CheckboxRoot>
+              </Flex>
+            </Flex>
+
+            <Dropdown
+              width="100%"
+              label={__('Stage', 'zenboards')}
+              name="filters.stage"
+              options={stageOptions}
+              isMulti={false}
+              showClear
+              _defaultValue={stage || undefined}
+              onChange={(value) => setStage(value || '')}
+            />
           </Flex>
-        </Flex>
-        
-        <Dropdown
-          width='100%'
-          label={__('Stage', 'zenboards')}
-          name='filters.stage'
-          options={stageOptions}
-          isMulti={false}
-          showClear={true}
-          _defaultValue={stage || undefined}
-          onChange={(value) => setStage(value || '')}
-        />
-      </Flex>
+        </Form>
+      </Formik>
     </ZBCustomDrawer>
   );
 };
