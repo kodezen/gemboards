@@ -3,7 +3,7 @@ import { Box, Icon, IconButton } from '@chakra-ui/react';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { useDndMonitor } from '@dnd-kit/core';
-import { makeRequest, useQuery } from '@ZBUtils/helper';
+import { API, makeRequest, namespace, useQuery } from '@ZBUtils/helper';
 import ColumnCard from '@ZBComponents/Card/ColumnCard';
 // import ViewTask from '@ZBContainers/frontend/Pages/TaskView/ViewTask';
 import { RxDragHandleDots2 } from 'react-icons/rx'; // drag handle icon
@@ -73,9 +73,12 @@ const SortableCard = ({
 
   useEffect(() => {
     if(Number(card?.task_id) === Number(task_id)) {
-      makeRequest('get_card', {
-        card_id: card?.id
-      }).then(res => {
+      // makeRequest('get_card', {
+      //   card_id: card?.id
+      // }).then(res => {
+      //   console.log({res})
+      // }) 
+      API.get(namespace + 'cards/' +card?.id).then(res => {
         console.log({res})
       }) 
     }

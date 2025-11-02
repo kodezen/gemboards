@@ -23,7 +23,6 @@ const Settings = () => {
   const dispatch = useDispatch();
   const isUserManageEverything = current_user_can?.manage_options;
 
-  // safer way: check match
   const tabMatch = locationQuery.search.match(/[?&]tab=([^&]+)/);
   const tab = tabMatch ? tabMatch[1] : 'boards-settings';
 
@@ -37,8 +36,12 @@ const Settings = () => {
     action.setSubmitting(true);
     await dispatch(updateSettings(values));
     dispatch(updateSettings(values)).then(({payload}) => {
-        action.setSubmitting(false)
-        window.location.href = site_url + "/" + payload?.settings?.path + "/settings";
+        action.setSubmitting(false);
+        const newPath = payload?.settings?.path || values.path;
+        const oldPath = settings?.path;
+        if (newPath !== oldPath) {
+          window.location.href = site_url + "/" + newPath + "/settings";
+        }
     });
   };
 

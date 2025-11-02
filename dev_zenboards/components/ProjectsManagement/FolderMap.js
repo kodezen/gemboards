@@ -164,7 +164,7 @@ const FolderMap = ({
 		folderMap[project.id]?.length > 0 && (
 			<Box ml={6} mt={1}>
 				{folderMap[project.id].map((folder) => {
-                    const isBoard = !!folder?.board_id;
+                    const isBoard = folder?.board_type;
 					const boardsInFolder = boardMap[folder.id] || [];
                     
 					return (

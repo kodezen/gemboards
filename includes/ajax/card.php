@@ -50,7 +50,7 @@ class Card extends AbstractAjaxHandler {
 				'callback'   => [ $this, 'get_card' ],
 				'permission' => 'manage_tasks',
 				'fields'     => [
-					'card_id' => 'integer',
+					'id' => 'integer',
 				]
 			],
 			'archive_card'       => [
@@ -230,11 +230,11 @@ class Card extends AbstractAjaxHandler {
 	}
 
 	public function get_card( $request ) {
-		$card_id = $request['card_id'] ?? 0;
+		$card_id = $request['id'] ?? 0;
 
 		if ( empty( $card_id ) ) {
 			wp_send_json_error( [
-				'message' => 'Card ID is required.'
+				'message' => __( 'Card ID is required.', 'zenboards' )
 			] );
 		}
 
@@ -393,6 +393,8 @@ class Card extends AbstractAjaxHandler {
 
 	private function get_card_data( \ZenBoards\Entities\Card $card ): array {
 		return array_merge( $card->get_data(), [
+			'id'         => $card->get_id(),
+			'title'      => get_the_title( $card->get_task_id() ),
 			'due_date'   => $card->get_due_date() ? $card->get_due_date()->format( 'Y-m-d' ) : null,
 			'updated_at' => $card->get_date_updated() ? $card->get_date_updated()->format( 'Y-m-d H:i:s' ) : null,
 		] );

@@ -3,8 +3,10 @@
 namespace ZenBoards\API;
 
 use ZenBoards\Classes\Exception\ZenboardsInvalidArgumentException;
+use ZenBoards\Classes\PermissionResolver;
 use ZenBoards\Collections\BoardCollection;
 use ZenBoards\Collections\CardCollection;
+use ZenBoards\Collections\RoleCollection;
 use ZenBoards\Entities\Board;
 use ZenBoards\Entities\Card;
 use ZenBoards\Entities\Column;
@@ -35,7 +37,7 @@ class Boards extends WP_REST_Controller {
 				[
 					'methods'             => WP_REST_Server::READABLE,
 					'callback'            => [ $this, 'get_items' ],
-					'permission_callback' => [ $this, 'can_view_boards' ],
+					'permission_callback' => 'is_user_logged_in',
 					'args'                => [],
 					'schema'              => [ $this, 'get_collection_schema' ],
 				],
@@ -49,7 +51,7 @@ class Boards extends WP_REST_Controller {
 				[
 					'methods'             => WP_REST_Server::READABLE,
 					'callback'            => [ $this, 'get_item' ],
-					'permission_callback' => [ $this, 'can_view_boards' ],
+					'permission_callback' => 'is_user_logged_in',
 					'args'                => [
 						'id'           => [
 							'type'        => 'integer',
@@ -69,21 +71,14 @@ class Boards extends WP_REST_Controller {
 	}
 
 	public function get_items( $request ) {
-		try {
-			$query = new BoardCollection( [
-				'per_page' => - 1,
-			] );
+		$boards = BoardCollection::get_boards_for_user();
 
-			$items = [];
-			/** @var Board $board */
-			foreach ( ( $query->get_results() ?? [] ) as $board ) {
-				$items[] = $this->get_board_array( $board );
-			}
-
-			return rest_ensure_response( $items );
-		} catch ( ZenboardsInvalidArgumentException $e ) {
-			return new WP_Error( $e->getCode(), $e->getMessage() );
+		$items = [];
+		foreach ( $boards as $board ) {
+			$items[] = $this->get_board_array( $board );
 		}
+
+		return rest_ensure_response( $items );
 	}
 
 	public function get_item( $request ) {
@@ -91,6 +86,24 @@ class Boards extends WP_REST_Controller {
 		$board    = Helper::get_board( $board_id );
 		if ( ! $board ) {
 			return new WP_Error( 'not_found', __( 'Board not found', 'zenboards' ), [ 'status' => 404 ] );
+		}
+
+		$roles = new RoleCollection( [
+			'object_type' => 'project',
+			'object_id'   => $board->get_project_id(),
+			'user_id'     => get_current_user_id(),
+		] );
+		$roles = $roles->get_results();
+		$role  = reset( $roles );
+		if ( ! $role ) {
+			return new WP_Error(
+				'forbidden_action',
+				__( 'You do not have permission to perform this action.', 'zenboards' ),
+				[
+					'status' => 403,
+					'title'  => __( 'Access denied', 'zenboards' ),
+				]
+			);
 		}
 
 		/** @var Column[] $columns */
@@ -276,7 +289,7 @@ class Boards extends WP_REST_Controller {
 		return rest_ensure_response( $response );
 	}
 
-	private function normalize_terms( $terms ) {
+	private function normalize_terms( $terms ): array {
 		return array_map( function ( $term ) {
 			return [
 				'id'   => (int) $term->term_id,
@@ -588,15 +601,6 @@ class Boards extends WP_REST_Controller {
 				],
 			],
 		];
-	}
-
-	public function can_view_boards( $request ): bool {
-		return is_user_logged_in();
-		// return current_user_can('administration') ?: new WP_Error(
-		//     'zenboards_forbidden',
-		//     __('You are not allowed to view boards.', 'zenboards'),
-		//     ['status' => 403]
-		// );
 	}
 
 	private function get_board_array( Board $board ): array {
