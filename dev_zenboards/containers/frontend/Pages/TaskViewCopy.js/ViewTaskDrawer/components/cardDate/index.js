@@ -1,20 +1,19 @@
-import { Button, Flex, Text } from '@chakra-ui/react';
+import React, { useState } from 'react';
+import { Button, Flex, Icon, Text } from '@chakra-ui/react';
 import { __ } from '@wordpress/i18n';
-import React from 'react';
 import { FaRegCalendarAlt } from 'react-icons/fa';
 import CustomDateDropdown from '../../CustomDateSelector';
-import { useState } from 'react';
 
 const CardDate = ({
     cardData,
 }) => {
-
     const [isOpenAddDate, setOpenAddDate] = useState(false);
     const [isOpenAddDateFromRight, setOpenAddDateFromRight] = useState(false);
+
     return (
         <Flex alignItems="center">
             <Flex gap={2} alignItems="center" minWidth="140px">
-                <FaRegCalendarAlt />
+                <Icon as={FaRegCalendarAlt} boxSize="16px" />
                 <Text
                     fontSize="14px"
                     fontWeight="600"

@@ -1456,6 +1456,12 @@ body {
 .zenboards-select--task-view-priority .zenboards-select__control {
   min-height: auto;
 }
+.zenboards-select--task-view-priority .zenboards-select__input-container {
+  padding-top: 0;
+  padding-bottom: 0;
+  margin: 0;
+  color: var(--zenboards-font-color);
+}
 .zenboards-select--task-view-priority-in-row {
   width: -moz-max-content;
   width: max-content;
