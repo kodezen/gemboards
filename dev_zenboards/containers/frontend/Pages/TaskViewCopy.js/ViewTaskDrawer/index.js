@@ -575,16 +575,17 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, columnIndex, cardIndex })
 
     return (
         <ReactModalDrawer
+            // ZBCustomDrawer
             isOpen={isOpen}
             onRequestClose={onDrawerClose}
-            // ZBCustomDrawer
             // open={isOpen}
             // close={onDrawerClose}
+            // resize={false} // Will add later
             title={cardData?.title}
             size="lg"
-            resize
             backdrop={false}
-            key={cardData?.task_id}
+            // key={`card-${cardData?.id}`}
+            // key={cardData?.id} 
         >
             <Formik
                 enableReinitialize

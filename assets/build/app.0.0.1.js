@@ -21070,17 +21070,21 @@ const ViewTask = ({
 
   // console.log({ cardData })
 
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(_ZBComponents_Chakra_ReactModalDrawer__WEBPACK_IMPORTED_MODULE_12__["default"], {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(_ZBComponents_Chakra_ReactModalDrawer__WEBPACK_IMPORTED_MODULE_12__["default"]
+  // ZBCustomDrawer
+  , {
     isOpen: isOpen,
     onRequestClose: onDrawerClose
-    // ZBCustomDrawer
     // open={isOpen}
     // close={onDrawerClose}
+    // resize={false} // Will add later
     ,
     title: cardData?.title,
     size: "lg",
-    resize: true,
-    backdrop: false,
+    backdrop: false
+    // key={`card-${cardData?.id}`}
+    // key={cardData?.id} 
+    ,
     children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(formik__WEBPACK_IMPORTED_MODULE_21__.Formik, {
       enableReinitialize: true,
       initialValues: {
@@ -21272,7 +21276,7 @@ const ViewTask = ({
         })]
       })
     })
-  }, cardData?.task_id);
+  });
 };
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (ViewTask);
 
