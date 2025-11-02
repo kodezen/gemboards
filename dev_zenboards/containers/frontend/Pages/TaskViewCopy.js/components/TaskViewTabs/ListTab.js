@@ -40,7 +40,7 @@ const ListTab = ({
                 padding="16px 12px 16px 16px"
                 gap="16px"
                 alignItems="flex-start"
-                height="calc(100vh - 196px)"
+                height="calc(100vh - 94px)"
             >
                 <DndContext
                     sensors={sensors}

@@ -22810,7 +22810,7 @@ const ListTab = ({
       padding: "16px 12px 16px 16px",
       gap: "16px",
       alignItems: "flex-start",
-      height: "calc(100vh - 196px)",
+      height: "calc(100vh - 94px)",
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_dnd_kit_core__WEBPACK_IMPORTED_MODULE_2__.DndContext, {
         sensors: sensors,
         onDragStart: handleDragStart
