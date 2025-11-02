@@ -15,6 +15,8 @@ const ZBTable = ({
     isBodyHide = false,
     cellBorderInline = '',
     margin="",
+    padding="",
+    width="",
     cellPadding="",
 }) => {
     return (
@@ -26,6 +28,8 @@ const ZBTable = ({
             stickyHeader={stickyHeader}
             interactive={interactive}
             margin={margin}
+            padding={padding}
+            width={width}
         >
             {caption && <Table.Caption>{caption}</Table.Caption>}
 
