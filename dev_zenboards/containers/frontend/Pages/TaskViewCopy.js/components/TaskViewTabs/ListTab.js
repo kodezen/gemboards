@@ -5,6 +5,7 @@ import {
     closestCenter,
     rectIntersection,
     DndContext,
+    DragOverlay,
 } from "@dnd-kit/core";
 import {
     SortableContext,
@@ -14,6 +15,7 @@ import { GoPlus } from "react-icons/go";
 import SortableColumn from "../SortableColumn/SortableColumn";
 import ItemBackground from "@ZBComponents/ItemBackground/ItemBackground";
 import AddColumnListForm from "../AddColumnListForm";
+import SortableListPlaceholder from "./SortableListPlaceholder";
 
 /**
  * ListTab Component
@@ -89,6 +91,16 @@ const ListTab = ({
                         setActiveColumn(null);
                     }}
                 >
+                     <DragOverlay dropAnimation={{ duration: 200, easing: "ease" }}>
+                                             {(activeCard || activeColumn) && (
+                                                 <SortableListPlaceholder
+                                                     card={activeCard}
+                                                     column={activeColumn}
+                                                     isOverlay
+                                                 />
+                                             )}
+                                         </DragOverlay>
+                     
                     {/* =============== Columns Sortable Context =============== */}
                     <SortableContext
                         items={columns.map((col) => `column-${col.id}`)}
@@ -109,8 +121,8 @@ const ListTab = ({
                             ))}
                     </SortableContext>
                 </DndContext>
-
                 {/* =============== Add Column Input Section =============== */}
+
                 <Flex
                     cursor="pointer"
                     gap="8px"
