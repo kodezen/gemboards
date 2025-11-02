@@ -219,23 +219,39 @@ const SortableColumn = ({
   return (
     <Flex width="100%" alignItems="flex-start" gap={isListTab ? "4px" : "0px"}>
       {isListTab && (
-        <Button
-          onClick={() =>
-            setToggleOn((prev) => {
-              const newValue = !prev;
-              localStorage.setItem(getColumnToggleKey(column.id), newValue);
-              return newValue;
-            })
-          }
-          variant="plain"
-          minWidth="auto"
-          height="auto"
-          padding={1}
-          marginTop="6px"
-          _hover={{ bg: "var(--zenboards-secondary-color)" }}
-        >
-          {toggleOn ? <RiArrowUpSLine /> : <RiArrowDownSLine />}
-        </Button>
+        <>
+          <Icon
+            {...listeners}
+            aria-label="drag"
+            as={RxDragHandleDots2}
+            size="sm"
+            variant="ghost"
+            color="gray.500"
+            cursor="grab"
+            zIndex="10"
+            marginTop="12px"
+            _hover={{ bg: 'transparent', color: 'gray.700' }}
+            _active={{ cursor: 'grabbing' }}
+          />
+
+          <Button
+            onClick={() =>
+              setToggleOn((prev) => {
+                const newValue = !prev;
+                localStorage.setItem(getColumnToggleKey(column.id), newValue);
+                return newValue;
+              })
+            }
+            variant="plain"
+            minWidth="auto"
+            height="auto"
+            padding={1}
+            marginTop="6px"
+            _hover={{ bg: "var(--zenboards-secondary-color)" }}
+          >
+            {toggleOn ? <RiArrowUpSLine /> : <RiArrowDownSLine />}
+          </Button>
+        </>
       )}
 
       <Flex
@@ -263,29 +279,34 @@ const SortableColumn = ({
           cursor="grab"
           padding={isListTab ? "4px" : "0px"}
           borderRadius="4px"
-          height={isListTab ? "40px" : "auto"}
+          height={isListTab ? "32px" : "auto"}
           bg={isListTab ? baseBg : ""}
         >
           <Flex align="center" gap="8px">
             {/* Drag handle icon — only this triggers drag */}
-            <Icon
-              {...listeners}
-              aria-label="drag"
-              as={RxDragHandleDots2}
-              size="sm"
-              variant="ghost"
-              color="gray.500"
-              cursor="grab"
-              zIndex="10"
-              _hover={{ bg: 'transparent', color: 'gray.700' }}
-              _active={{ cursor: 'grabbing' }}
-            />
+            {!isListTab && (
+              <Icon
+                {...listeners}
+                aria-label="drag"
+                as={RxDragHandleDots2}
+                size="sm"
+                variant="ghost"
+                color="gray.500"
+                cursor="grab"
+                zIndex="10"
+                _hover={{ bg: 'transparent', color: 'gray.700' }}
+                _active={{ cursor: 'grabbing' }}
+              />
+            )}
+
             <ZBEditableText
               value={column?.title || "Untitled"}
               onValueChange={(val) => { }}
               onSubmit={() => { }}
               placeholder={__("Click to edit", "zenboards")}
               fontWeight="500"
+              fontSize="12px"
+              lineHeight="16px"
               bg={editableBg}
               color={editableColor}
               hoveredBg={editableBgHovered}
@@ -361,13 +382,13 @@ const SortableColumn = ({
                 // This acts as a droppable area for empty columns
                 <Box
                   id={`dropzone-${column.id}`}
-                  // data-type="card-container"
-                  // data-column-id={column.id}
-                  // height="60px"
-                  // minH="60px"
-                  // border="2px dashed var(--zenboards-border-color)"
-                  // borderRadius="8px"
-                  // bg="rgba(255,255,255,0.1)"
+                // data-type="card-container"
+                // data-column-id={column.id}
+                // height="60px"
+                // minH="60px"
+                // border="2px dashed var(--zenboards-border-color)"
+                // borderRadius="8px"
+                // bg="rgba(255,255,255,0.1)"
                 />
               )}
 

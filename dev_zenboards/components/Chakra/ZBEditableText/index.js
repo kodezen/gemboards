@@ -27,6 +27,7 @@ const ZBEditableText = ({
     previewProps = {},
     hoveredBg,
     margin,
+    padding,
     ...restProps
 }) => {
     const [isValueChanged, setIsValueChanged] = useState(true);
@@ -60,6 +61,7 @@ const ZBEditableText = ({
             bg={bg}
             minHeight="auto"
             margin={margin}
+            padding={padding}
             gap="0px"
             _hover={{ bg: "transparent" }}
             disabled={disabled}
