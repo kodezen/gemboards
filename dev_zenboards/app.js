@@ -20,27 +20,14 @@ import './app.scss';
 import TaskViewCopy from '@ZBContainers/frontend/Pages/TaskViewCopy.js';
 
 const basePathName = () => {
-  const pathSegments = window.location.pathname.split('/');
-  const workspaceIndex = pathSegments.findIndex(segment => segment === 'workspace');
+    const pathSegments = window.location.pathname.split('/');
+    const cleanPath = path.startsWith("/") ? path.slice(1) : path;
+    const workspaceIndex = pathSegments.findIndex(segment => segment === cleanPath);
 
-  return workspaceIndex !== -1
-    ? '/' + pathSegments.slice(1, workspaceIndex + 1).join('/')
-    : '';
+    return workspaceIndex !== -1
+        ? '/' + pathSegments.slice(1, workspaceIndex + 1).join('/')
+        : '';
 }
-
-// const cleanPath = path.startsWith("/") ? path.slice(1) : path;
-// console.log({ cleanPath });
-// console.log({ path, site_url }, typeof path);
-
-// const basePathName = () => {
-//     const pathSegments = window.location.pathname.split('/');
-//     const cleanPath = path.startsWith("/") ? path.slice(1) : path;
-//     const workspaceIndex = pathSegments.findIndex(segment => segment === cleanPath);
-
-//     return workspaceIndex !== -1
-//         ? '/' + pathSegments.slice(1, workspaceIndex + 1).join('/')
-//         : '';
-// }
 
 const routes = createBrowserRouter(
   [
