@@ -2567,17 +2567,17 @@ const SortableCard = ({
       setIsOpenModal(false);
     }
   }, [task_id, isOpenModal]);
-  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
-    if (Number(card?.task_id) === Number(task_id)) {
-      (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_4__.makeRequest)('get_card', {
-        card_id: card?.id
-      }).then(res => {
-        console.log({
-          res
-        });
-      });
-    }
-  }, [task_id]);
+
+  // currently not used may be useful in future 
+  // useEffect(() => {
+  //   console.log("here")
+  //   if (Number(card?.task_id) === Number(task_id)) {
+  //     makeRequest('get_card', { card_id: card?.id }).then(res => {
+  //       console.log({ res });
+  //     });
+  //   }
+  // }, [task_id]);
+
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Box, {
     ref: setNodeRef,
     ...attributes,

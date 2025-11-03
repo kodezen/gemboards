@@ -63,14 +63,16 @@ const SortableCard = ({
       setIsOpenModal(false);
     }
   }, [task_id, isOpenModal]);
-
-  useEffect(() => {
-    if (Number(card?.task_id) === Number(task_id)) {
-      makeRequest('get_card', { card_id: card?.id }).then(res => {
-        console.log({ res });
-      });
-    }
-  }, [task_id]);
+  
+  // currently not used may be useful in future 
+  // useEffect(() => {
+  //   console.log("here")
+  //   if (Number(card?.task_id) === Number(task_id)) {
+  //     makeRequest('get_card', { card_id: card?.id }).then(res => {
+  //       console.log({ res });
+  //     });
+  //   }
+  // }, [task_id]);
 
   return (
     <Box
