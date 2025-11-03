@@ -26,7 +26,6 @@ class Database {
 		$prefix          = $wpdb->prefix;
 		$charset_collate = $wpdb->get_charset_collate();
 		Database\CreateBoardsTable::up( $prefix, $charset_collate );
-		Database\CreateSprintsTable::up( $prefix, $charset_collate );
 		Database\CreateColumnsTable::up( $prefix, $charset_collate );
 		Database\CreateCardsTable::up( $prefix, $charset_collate );
 		Database\CreateCardAssigneesTable::up( $prefix, $charset_collate );
