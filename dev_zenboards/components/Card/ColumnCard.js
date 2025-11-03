@@ -103,7 +103,7 @@ const ColumnCard = ({
   }, [searchQuery]);
 
   const tabView = localStorage.getItem("zenboard-board-type-view");
-  const isListTab = tabView === "List";
+  const isListTab = tabView === "List" || tabView === "backlog";
 
   const priorityOptions = [
     { value: 'high', label: <Text as="span" color="#C9372C" display="flex" alignItems="center" gap="6px" fontSize="14px"><CiFlag1 /> {__('High', 'zenboards')}</Text> },

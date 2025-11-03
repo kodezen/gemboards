@@ -403,11 +403,13 @@ const boardSlice = createSlice({
             .addCase(createCard.fulfilled, (state, action) => {
                 const { columnId, res: newCard, boardId, cardData } = action.payload;
 
-                const isBacklogCard = cardData?.column_id === 0;
+                const isBacklogCard = newCard?.column_id === 0;
 
                 if (isBacklogCard) {
-                    //manage backlog card here
+                    const foundBoard = state.scrumBoards.find(board => Number(board.id) === Number(boardId));
+                    if (!foundBoard) return;
 
+                    foundBoard.backlog_cards = [...foundBoard.backlog_cards, newCard];
                 };
 
                 const foundBoardIndex = state.data.findIndex(b => Number(b.id) === Number(boardId));

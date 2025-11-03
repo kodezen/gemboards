@@ -1,24 +1,26 @@
 import React from "react";
 import { __ } from "@wordpress/i18n";
-import { Box, Button, Flex, Icon, Text } from "@chakra-ui/react";
-import { closestCenter, DndContext, PointerSensor, rectIntersection, useSensor, useSensors } from "@dnd-kit/core";
+import { Box, Button, Flex, Text } from "@chakra-ui/react";
+import { closestCenter, DndContext, PointerSensor, useSensor, useSensors } from "@dnd-kit/core";
 import { arrayMove, SortableContext, verticalListSortingStrategy } from "@dnd-kit/sortable";
-import AddColumnListForm from "../../../components/AddColumnListForm";
-import SortableColumn from "../../../components/SortableColumn/SortableColumn";
 import { GoPlus } from "react-icons/go";
 import BacklogCard from "../backlog";
 import { useDispatch, useSelector } from "react-redux";
 import { useState } from "react";
 import { useCallback } from "react";
-import ListRow from "@ZBContainers/frontend/Pages/TaskView/SingleTaskItems/ListRow";
 import SortableCard from "@ZBComponents/Card/SortableCard";
+import { RiArrowDownSLine, RiArrowUpSLine } from "react-icons/ri";
+import ZBTable from "@ZBComponents/Chakra/ZBTable";
+import { updateCard } from "@ZBRedux/slices/BoardSlice/cards/cards";
+import { setTaskPriority } from "@ZBRedux/slices/BoardSlice/TaskDetailsActions/TaskDetailsActions";
+import ListRow from "../../../components/SingleTaskItems/ListRow";
 
 
 /**
  * ListTab Component
  * Handles vertical column sorting and nested card sorting within columns.
  */
-const Backlog = () => {
+export default function Backlog() {
     const { scrumBoards } = useSelector((state) => state.boards);
     const [openTaskInput, setOpenTaskInput] = useState(false);
     const [showCards, setShowCards] = useState(true);
@@ -41,6 +43,12 @@ const Backlog = () => {
     const boardId = window.location.pathname.split('/')[3];
     const currentBoard = scrumBoards?.find((item) => Number(item.id) === Number(boardId));
     const backlogCards = currentBoard?.backlog_cards ?? [];
+
+    const getColumnToggleKey = (id) => `zenboard-column-toggle-${id}`;
+    const [toggleOn, setToggleOn] = useState(() => {
+        const toggleState = localStorage.getItem(getColumnToggleKey(0));
+        return toggleState === null ? false : toggleState === "true";
+    });
 
     const handleDragStart = useCallback((event) => {
         setActiveId(event.active.id);
@@ -85,6 +93,91 @@ const Backlog = () => {
 
     }
 
+    const handleUpdateCardDate = (card, date) => {
+        const updatedTask = {
+            id: card.task_id,
+            title: card.title,
+            content: card.description,
+            excerpt: "",
+            card_data: {
+                board_id: card.board_id ?? currentBoard.id,
+                column_id: 0,
+                due_date: date,
+                sort_order: card.sort_order || 0,
+                sprint_id: card.sprint_id || 0,
+                archived: card.archived || false,
+            },
+        };
+
+        dispatch(updateCard(updatedTask));
+    };
+
+    const handleUpdateCardPriority = (card, priority) => {
+        dispatch(
+            setTaskPriority({
+                task_id: card.task_id,
+                priority,
+                board_id: currentBoard.id,
+                column_id: 0,
+            })
+        );
+    };
+
+
+    const tableHeaderData = {
+        columns: [
+            {
+                header: "Name",
+                accessor: "name",
+                htmlWidth: "55%",
+                textAlign: "left",
+                color: "#586774",
+                fontWeight: "medium",
+                background: "none",
+                borderInline: "none",
+                padding: "16px 7px !important",
+                textTransform: "none",
+            },
+            {
+                header: "Assignees",
+                accessor: "assignees",
+                htmlWidth: "15%",
+                textAlign: "left",
+                color: "#586774",
+                fontWeight: "medium",
+                background: "none",
+                borderInline: "none",
+                padding: "16px 7px !important",
+                textTransform: "none",
+            },
+            {
+                header: "Date",
+                accessor: "date",
+                htmlWidth: "15%",
+                textAlign: "left",
+                color: "#586774",
+                fontWeight: "medium",
+                background: "none",
+                borderInline: "none",
+                padding: "16px 7px !important",
+                textTransform: "none",
+            },
+            {
+                header: "Priority",
+                accessor: "priority",
+                htmlWidth: "15%",
+                textAlign: "left",
+                color: "#586774",
+                fontWeight: "medium",
+                background: "none",
+                borderInline: "none",
+                padding: "16px 7px !important",
+                textTransform: "none",
+            },
+        ],
+        rows: [{ name: "", assignees: "", date: "", priority: "" }],
+    };
+
     return (
         <Box overflowY="auto">
             <Flex
@@ -95,6 +188,24 @@ const Backlog = () => {
                 height="calc(100vh - 196px)"
             >
                 <Flex width="100%" alignItems="flex-start" gap="4px" >
+                    <Button
+                        onClick={() =>
+                            setToggleOn((prev) => {
+                                const newValue = !prev;
+                                localStorage.setItem(getColumnToggleKey(0), newValue);
+                                return newValue;
+                            })
+                        }
+                        variant="plain"
+                        minWidth="auto"
+                        height="auto"
+                        padding={1}
+                        marginTop="6px"
+                        _hover={{ bg: "var(--zenboards-secondary-color)" }}
+                    >
+                        {toggleOn ? <RiArrowUpSLine /> : <RiArrowDownSLine />}
+                    </Button>
+
                     <Flex
                         borderRadius="6px"
                         direction="column"
@@ -150,55 +261,57 @@ const Backlog = () => {
                             </Button>
                         </Flex>
 
-                        <DndContext
-                            sensors={sensors}
-                            onDragStart={handleDragStart}
-                            collisionDetection={closestCenter}
-                            onDragEnd={handleDragEnd}
-                        >
-                            {/* {currentBoard?.backlog_cards?.length  > 0 && (
-                        <ZBTable data={tableHeaderData} margin="0 !important" isBodyHide />
-                    )} */}
+                        {toggleOn && (<>
+                            {backlogCards?.length > 0 && (
+                                <ZBTable data={tableHeaderData} margin="0 !important" isBodyHide />
+                            )}
 
-                            <SortableContext
-                                id={`Sortable-${currentBoard.id}`}
-                                items={(backlogCards ?? []).map((c) => `card-${c.id}`)}
-                                strategy={verticalListSortingStrategy}
+                            <DndContext
+                                sensors={sensors}
+                                onDragStart={handleDragStart}
+                                collisionDetection={closestCenter}
+                                onDragEnd={handleDragEnd}
                             >
-                                {(backlogCards?.length ?? 0) > 0 ? (
-                                    backlogCards.map((card, cardIndex) => (
-                                        <SortableCard
-                                            key={card.id}
-                                            card={card}
-                                            columnId={currentBoard.id}
-                                            columnIndex={0}
-                                            cardIndex={cardIndex}
-                                            cards={backlogCards}
-                                            onReorder={handleCardReorder}
-                                            openCardId={openCardId}
-                                            setOpenCardId={setOpenCardId}
-                                        // onCardPriorityChange={(priority) =>
-                                        //     handleUpdateCardPriority(card, priority)
-                                        // }
-                                        // onCardDateChange={(date) => handleUpdateCardDate(card, date)}
+                                <SortableContext
+                                    id={`Sortable-${currentBoard.id}`}
+                                    items={(backlogCards ?? []).map((c) => `card-${c.id}`)}
+                                    strategy={verticalListSortingStrategy}
+                                >
+                                    {(backlogCards?.length ?? 0) > 0 ? (
+                                        backlogCards.map((card, cardIndex) => (
+                                            <SortableCard
+                                                key={card.id}
+                                                card={card}
+                                                columnId={currentBoard.id}
+                                                columnIndex={0}
+                                                cardIndex={cardIndex}
+                                                cards={backlogCards}
+                                                onReorder={handleCardReorder}
+                                                openCardId={openCardId}
+                                                setOpenCardId={setOpenCardId}
+                                                onCardPriorityChange={(priority) =>
+                                                    handleUpdateCardPriority(card, priority)
+                                                }
+                                                onCardDateChange={(date) => handleUpdateCardDate(card, date)}
+                                            />
+                                        ))
+                                    ) : (
+                                        // This acts as a droppable area for empty columns
+                                        <Box
+                                            id={`dropzone-${currentBoard.id}`}
+                                            data-type="card-container"
+                                            data-column-id={0}
+                                            height="60px"
+                                            minH="60px"
+                                            border="2px dashed var(--zenboards-border-color)"
+                                            borderRadius="8px"
+                                            bg="rgba(255,255,255,0.1)"
                                         />
-                                    ))
-                                ) : (
-                                    // This acts as a droppable area for empty columns
-                                    <Box
-                                        id={`dropzone-${currentBoard.id}`}
-                                        data-type="card-container"
-                                        data-column-id={column.id}
-                                        height="60px"
-                                        minH="60px"
-                                        border="2px dashed var(--zenboards-border-color)"
-                                        borderRadius="8px"
-                                        bg="rgba(255,255,255,0.1)"
-                                    />
-                                )}
+                                    )}
 
-                            </SortableContext>
-                        </DndContext>
+                                </SortableContext>
+                            </DndContext>
+                        </>)}
 
                         {/* Add new task row */}
                         {openTaskInput && (
@@ -206,9 +319,7 @@ const Backlog = () => {
                                 formatDate={formatDate}
                                 newTask={newTask}
                                 setNewTask={setNewTask}
-                                isBacklog={true}
-                                // setCurrentColumnId={setCurrentColumnId}
-                                column={{}}
+                                backlogCards={backlogCards}
                                 setOpenTaskInput={setOpenTaskInput}
                             />
                         )}
@@ -236,5 +347,3 @@ const Backlog = () => {
         </Box>
     );
 };
-
-export default Backlog;

@@ -35,10 +35,10 @@ const ListRow = ({
                         onChange={(e) => {
                             const value = e.target.value;
                             setNewTask((prev) => ({ ...prev, title: value }));
-                            setCurrentColumnId(column?.id);
+                            setCurrentColumnId(column?.id ?? 0);
                             setFieldValue('card_title', value);
                             setFieldValue('card_slug', generateSlug(value));
-                            setFieldValue('column_id', column?.id);
+                            setFieldValue('column_id', column?.id ?? 0);
                         }}
                         style={{
                             caretColor: 'var(--zenboards-primary-color)',
@@ -135,7 +135,7 @@ const ListRow = ({
                                             onClick={() => {
                                                 setNewTask(prev => ({ ...prev, priority: 'high' }));
                                                 setFieldValue('priority', 'high');
-                                                setFieldValue('column_id', column?.id);
+                                                setFieldValue('column_id', column?.id ?? 0);
                                             }}
                                         >
                                             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
@@ -201,7 +201,7 @@ const ListRow = ({
                                 setFieldValue('assignees', newTask?.assignees);
                                 setFieldValue('priority', newTask?.priority || null);
                                 setFieldValue('due_date', newTask?.dueDate || null);
-                                setFieldValue('column_id', column?.id);
+                                setFieldValue('column_id', column?.id ?? 0);
                                 handleSubmit();
                                 setOpenTaskInput(false);
                                 setNewTask({ title: '', assignees: [], priority: '', dueDate: null });

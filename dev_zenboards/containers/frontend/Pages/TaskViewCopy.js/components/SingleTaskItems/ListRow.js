@@ -15,9 +15,10 @@ const ListRow = ({
     setNewTask,
     formatDate,
     setCurrentColumnId,
-    column,
+    column = {},
     setOpenTaskInput,
-    isBacklog = false
+    isBacklog = false,
+    backlogCards = [],
 }) => {
     const { boardId } = useParams();
     const dispatch = useDispatch();
@@ -36,7 +37,7 @@ const ListRow = ({
                 board_id: boardId,
                 id: `temp-${Date.now()}`,
                 sprint_id: 1,
-                sort_order: isBacklog ? 1 : column?.cards?.length + 1 ?? 1,
+                sort_order: isBacklog ? backlogCards.length + 1 : column?.cards?.length + 1 ?? 1,
                 due_date: ''
             }}
             onSubmit={onSubmitHandler}
