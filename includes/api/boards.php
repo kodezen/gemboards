@@ -20,6 +20,7 @@ use WP_REST_Server;
 use WP_REST_Request;
 use WP_Error;
 use ZenBoards\Utils\Helper;
+use ZenBoardsPro\Collections\SprintCollection;
 
 class Boards extends WP_REST_Controller {
 	public static function init() {
@@ -272,6 +273,7 @@ class Boards extends WP_REST_Controller {
 
 
 			$response['backlog_cards'] = $this->get_card_data( $board_id, $cards );
+			$response['sprints']       = $this->get_sprints( $board_id );
 		}
 
 		$user_id = get_current_user_id();
@@ -721,5 +723,31 @@ class Boards extends WP_REST_Controller {
 		}
 
 		return $card_data;
+	}
+
+	private function get_sprints( int $board_id ): array {
+		if ( ! $board_id ) {
+			return [];
+		}
+
+		try {
+			$sprints = new SprintCollection( [
+				'per_page' => - 1,
+				'where'    => [
+					[
+						'key'   => 'board_id',
+						'value' => $board_id,
+					]
+				]
+			] );
+
+			return array_map( fn( $sprint ) => array_merge( $sprint->get_data(), [
+				'id'         => $sprint->get_id(),
+				'start_date' => $sprint->get_start_date() ? $sprint->get_start_date()->format( 'Y-m-d H:i:s' ) : null,
+				'end_date'   => $sprint->get_end_date() ? $sprint->get_end_date()->format( 'Y-m-d H:i:s' ) : null,
+			] ), $sprints->get_results() );
+		} catch ( ZenboardsInvalidArgumentException $e ) {
+			return [];
+		}
 	}
 }
