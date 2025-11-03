@@ -17,6 +17,7 @@ import MarketingTag from '@ZBComponents/MarketingTag';
 import { folderIcon, projectIcon, scrumIcon } from '../../../assets/icons';
 import { current_user_can } from '@ZBUtils/helper';
 import { reactRenderIcon } from '@ZBComponents/IconPicker/helper';
+import { showNotification } from '@ZBRedux/slices/notificationSlice/notificationSlice';
 
 const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
     const projects = useSelector(state => state.projects);
@@ -54,6 +55,11 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
 
     const handleDelete = (id) => {
         dispatch(deleteProject(id));
+        dispatch(showNotification({
+            message: __('Project deleted successful.', 'zenboards'),
+            isShow: true,
+            type: 'success',
+        }));
     };
 
     const menuOptions = [
