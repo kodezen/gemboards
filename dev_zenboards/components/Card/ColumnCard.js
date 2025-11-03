@@ -10,7 +10,7 @@ import SelectAndAddMembers from '@ZBComponents/SelectAndAddMembers';
 import { addMemberToCard, removeMemberFromCard } from '@ZBRedux/slices/BoardSlice/cardMember/cardMember';
 import AvatarGroupList from '@ZBComponents/AvatarGroup';
 import { areAllKeysFilled } from '../../containers/frontend/Pages/TaskView/helper.js';
-import CustomDateDropdown from '@ZBContainers/frontend/Pages/TaskView/ViewTask/CustomDateSelector';
+import CustomDateDropdown from '@ZBContainers/frontend/Pages/TaskViewCopy.js/ViewTaskDrawer/CustomDateSelector';
 import ZBTable from '@ZBComponents/Chakra/ZBTable';
 import Select from "react-select";
 import { useNavigate, useParams } from 'react-router-dom';
@@ -66,7 +66,7 @@ const ColumnCard = ({
   
   const handleAssigneeMemberToCard = (member) => {
     const userId = member?.ID || member?.id;
-    dispatch(addMemberToCard({ board_id: boardId, column_id: columnId, card_id: cardId, user_ids: [userId] }));
+    dispatch(addMemberToCard({ board_id: boardId, column_id: columnId, card_id: cardId, user_id: [userId] }));
 
     // Reflect in Formik immediately for dynamic UI
     const existing = Array.isArray(formCard?.assignee) ? formCard.assignee : [];
@@ -219,7 +219,7 @@ const ColumnCard = ({
     : formCard?.priority?.name;
 
   const liveAssignees = Array.isArray(formCard?.assignee) ? formCard.assignee : assignee;
-console.log(boardId, 'boardIdboardIdboardIdboardId');
+  
   const data = {
     columns: [
       { header: "", accessor: "drag", htmlWidth: "5%", textAlign: "center" },
@@ -314,32 +314,23 @@ console.log(boardId, 'boardIdboardIdboardIdboardId');
         ),
         date: (
           <>
-            {areAllKeysFilled(dueDate) ? (
-              <Box display="flex" alignItems="center" gap="4px" padding="4px 8px" bg="#E0E4E8" borderRadius="4px" width="fit-content">
-                <FaRegCalendarAlt />
-                <Text color="#161A1D" fontSize="12px" fontWeight="500">
-                  {formatDateTimeRange ? formatDateTimeRange(dueDate) : ''}
-                </Text>
-              </Box>
-            ) : (
-              <Button
-                fontSize="12px"
-                fontWeight={dueDate ? "700" : "400"}
-                color={dueDate ? "white" : "#738496"}
-                bg={dueDate ? "red" : "transparent"}
-                height="auto"
-                width="fit-content"
-                display="flex"
-                justifyContent={dueDate ? 'center' : 'flex-start'}
-                lineHeight="16px"
-                padding="8px 4px"
-                onClick={() => { setOpenAddDate(prev => !prev); }}
-                variant="plain"
-              >
-                <FaRegCalendarAlt />
-                <Text ml="4px">{dueDate ? dueDate : __("Set Dates", "zenboards")}</Text>
-              </Button>
-            )}
+            <Button
+              fontSize="12px"
+              fontWeight={dueDate ? "700" : "400"}
+              color={dueDate ? "#141A24" : "#738496"}
+              bg={"transparent"}
+              height="auto"
+              width="fit-content"
+              display="flex"
+              justifyContent={dueDate ? 'center' : 'flex-start'}
+              lineHeight="16px"
+              padding="8px 4px"
+              onClick={() => { setOpenAddDate(prev => !prev); }}
+              variant="plain"
+            >
+              {!dueDate && <FaRegCalendarAlt />}
+              <Text ml="4px">{dueDate ? dueDate : __("Set Dates", "zenboards")}</Text>
+            </Button>
 
             {(isOpenAddDate) && (
               <CustomDateDropdown
@@ -349,7 +340,8 @@ console.log(boardId, 'boardIdboardIdboardIdboardId');
                 cardData={formCard}
                 top={"45px"}
                 left={"-50%"}
-                setFieldValue={setFieldValue}
+                // setFieldValue={setFieldValue}
+                dropDownType={'listView'}
               />
             )}
           </>

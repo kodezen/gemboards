@@ -46,6 +46,7 @@ const CardDate = ({
                     cardData={cardData}
                     top={'13%'}
                     left={'34%'}
+                    dropDownType={'drawerView'}
                 />
             )}
         </Flex>
