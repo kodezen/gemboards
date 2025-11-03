@@ -392,11 +392,36 @@ class Card extends AbstractAjaxHandler {
 	}
 
 	private function get_card_data( \ZenBoards\Entities\Card $card ): array {
+		$attachments = array_map( function ( $attachment ) {
+			return [
+				'id'        => $attachment->get_id(),
+				'file_url'  => $attachment->get_file_url(),
+				'file_name' => $attachment->get_file_name(),
+				'file_type' => $attachment->get_file_type(),
+				'file_size' => $attachment->get_file_size(),
+				'date'      => $attachment->get_date_created_at(),
+			];
+		}, $card->get_attachments() );
+
+		$labels      = get_the_terms( $card->get_task_id(), ZENBOARDS_PLUGIN_SLUG . '_label' ) ?: [];
+		$labels_data = array_map( function ( $term ) {
+			return [
+				'id'         => (int) $term->term_id,
+				'name'       => $term->name,
+				'bg_color'   => get_term_meta( $term->term_id, 'bg_color', true ) ?: '#cccccc',
+				'text_color' => get_term_meta( $term->term_id, 'text_color', true ) ?: '#000000',
+			];
+		}, $labels );
+		$task        = $card->get_task();
+
 		return array_merge( $card->get_data(), [
-			'id'         => $card->get_id(),
-			'title'      => get_the_title( $card->get_task_id() ),
-			'due_date'   => $card->get_due_date() ? $card->get_due_date()->format( 'Y-m-d' ) : null,
-			'updated_at' => $card->get_date_updated() ? $card->get_date_updated()->format( 'Y-m-d H:i:s' ) : null,
+			'id'          => $card->get_id(),
+			'title'       => $task->post_title,
+			'description' => $task->post_content,
+			'attachments' => $attachments,
+			'labels'      => $labels_data,
+			'due_date'    => $card->get_due_date() ? $card->get_due_date()->format( 'Y-m-d' ) : null,
+			'updated_at'  => $card->get_date_updated() ? $card->get_date_updated()->format( 'Y-m-d H:i:s' ) : null,
 		] );
 	}
 }

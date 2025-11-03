@@ -58,6 +58,12 @@ class Boards extends WP_REST_Controller {
 							'required'    => true,
 							'description' => __( 'Board ID', 'zenboards' ),
 						],
+						'search'       => [
+							'type'        => 'string',
+							'required'    => false,
+							'default'     => '',
+							'description' => __( 'Search query.', 'zenboards' ),
+						],
 						'assignee_ids' => [
 							'type'        => 'string',
 							'required'    => false,
@@ -88,22 +94,24 @@ class Boards extends WP_REST_Controller {
 			return new WP_Error( 'not_found', __( 'Board not found', 'zenboards' ), [ 'status' => 404 ] );
 		}
 
-		$roles = new RoleCollection( [
-			'object_type' => 'project',
-			'object_id'   => $board->get_project_id(),
-			'user_id'     => get_current_user_id(),
-		] );
-		$roles = $roles->get_results();
-		$role  = reset( $roles );
-		if ( ! $role ) {
-			return new WP_Error(
-				'forbidden_action',
-				__( 'You do not have permission to perform this action.', 'zenboards' ),
-				[
-					'status' => 403,
-					'title'  => __( 'Access denied', 'zenboards' ),
-				]
-			);
+		if ( ! current_user_can( 'manage_options' ) ) {
+			$roles = new RoleCollection( [
+				'object_type' => 'project',
+				'object_id'   => $board->get_project_id(),
+				'user_id'     => get_current_user_id(),
+			] );
+			$roles = $roles->get_results();
+			$role  = reset( $roles );
+			if ( ! $role ) {
+				return new WP_Error(
+					'forbidden_action',
+					__( 'You do not have permission to perform this action.', 'zenboards' ),
+					[
+						'status' => 403,
+						'title'  => __( 'Access denied', 'zenboards' ),
+					]
+				);
+			}
 		}
 
 		/** @var Column[] $columns */
@@ -124,14 +132,23 @@ class Boards extends WP_REST_Controller {
 
 		$assignee_ids = [];
 
+		$has_not_assigned = false;
 		if ( ! empty( $request->get_param( 'assignee_ids' ) ) ) {
-			$assignee_ids = explode( ',', $request->get_param( 'assignee_ids' ) );
-			$assignee_ids = array_map( 'absint', $assignee_ids );
+			$assignee_ids     = explode( ',', $request->get_param( 'assignee_ids' ) );
+			$has_not_assigned = in_array( 'not-assigned', $assignee_ids, true );
+			$assignee_ids     = array_map( 'absint', $assignee_ids );
+			$assignee_ids     = array_filter( $assignee_ids );
+		}
+
+		$search   = $request->get_param( 'search' );
+		$card_ids = [];
+		if ( ! empty( $search ) ) {
+			$card_ids = CardCollection::get_card_ids_for_board( $board->get_id(), $search );
 		}
 
 		foreach ( $columns as $column ) {
-			if ( empty( $assignee_ids ) ) {
-				$cards = ( new CardCollection( [
+			if ( empty( $assignee_ids ) && ! $has_not_assigned ) {
+				$args = [
 					'per_page' => - 1,
 					'where'    => [
 						[
@@ -143,106 +160,47 @@ class Boards extends WP_REST_Controller {
 							'value' => $board->get_id(),
 						],
 					]
-				] ) )->get_results();
-			} else {
-				$cards = CardCollection::get_cards_by_assignee( $assignee_ids, [
-					[
-						'key'   => 'column_id',
-						'value' => $column->get_id(),
-					],
-					[
-						'key'   => 'board_id',
-						'value' => $board->get_id(),
-					],
-				] );
-
-				if ( in_array( 'not-assigned', $cards ) ) {
-					$cards = array_merge( $cards, CardCollection::get_cards_no_assignee( $board->get_id(), $column->get_id() ) );
-				}
-			}
-
-			$card_data = [];
-
-			/** @var Card[] $cards */
-			foreach ( $cards as $card ) {
-				$task_id = $card->get_task_id();
-				if ( empty( $task = $card->get_task() ) ) {
-					continue;
-				}
-
-				$task_description = apply_filters( 'the_content', $task->post_content );
-				$priority         = get_the_terms( $task_id, ZENBOARDS_PLUGIN_SLUG . '_priority' ) ?: [];
-				$labels           = get_the_terms( $task_id, ZENBOARDS_PLUGIN_SLUG . '_label' ) ?: [];
-
-				$priority_data = $this->normalize_terms( $priority );
-				$priority_data = reset( $priority_data ) ?? null;
-
-				$labels_data = array_map( function ( $term ) {
-					return [
-						'id'         => (int) $term->term_id,
-						'name'       => $term->name,
-						'bg_color'   => get_term_meta( $term->term_id, 'bg_color', true ) ?: '#cccccc',
-						'text_color' => get_term_meta( $term->term_id, 'text_color', true ) ?: '#000000',
-					];
-				}, $labels );
-
-				$attachments = array_map( function ( $attachment ) {
-					return [
-						'id'        => $attachment->get_id(),
-						'file_url'  => $attachment->get_file_url(),
-						'file_name' => $attachment->get_file_name(),
-						'file_type' => $attachment->get_file_type(),
-						'file_size' => $attachment->get_file_size(),
-						'date'      => $attachment->get_date_created_at(),
-					];
-				}, $card->get_attachments() );
-
-				$assignee_list = array_map( function ( $assignee ) {
-					return [
-						'id'     => $assignee->get_user_id(),
-						'name'   => get_the_author_meta( 'display_name', $assignee->get_user_id() ),
-						'avatar' => get_avatar_url( $assignee->get_user_id(), [ 'size' => 96 ] ),
-					];
-				}, $card->get_assignees() );
-
-				$checklist = array_map( function ( $checklist ) {
-					return [
-						'id'         => $checklist->get_id(),
-						'label'      => $checklist->get_label(),
-						'is_checked' => $checklist->is_checked(),
-						'sort_order' => $checklist->get_sort_order(),
-					];
-				}, $card->get_checklists() );
-
-				$comments     = get_comments( [ 'post_id' => $task_id, 'status' => 'approve' ] );
-				$comment_data = array_map( function ( $comment ) {
-					return [
-						'id'        => (int) $comment->comment_ID,
-						'content'   => $comment->comment_content,
-						'date_time' => get_comment_date( 'Y-m-d H:i', $comment ),
-						'author'    => $comment->comment_author,
-						'avatar'    => get_avatar_url( $comment->user_id, [ 'size' => 96 ] ),
-					];
-				}, $comments );
-
-				$card_data[] = [
-					'id'                   => $card->get_id(),
-					'column_id'            => $card->get_column_id(),
-					'board_id'             => $board_id,
-					'task_id'              => $card->get_task_id(),
-					'title'                => $task->post_title,
-					'description_rendered' => get_post_meta( $task_id, 'task_rendered', true ),
-					'description'          => $task_description,
-					'sort_order'           => $card->get_sort_order(),
-					'due_date'             => $card->get_due_date() ? $card->get_due_date()->format( 'Y-m-d' ) : '',
-					'assignee'             => $assignee_list,
-					'comments'             => $comment_data,
-					'activity'             => [],
-					'priority'             => $priority_data,
-					'labels'               => $labels_data,
-					'attachments'          => $attachments,
-					'checklist'            => $checklist,
 				];
+				if ( ! empty( $card_ids ) ) {
+					$args['where'][] = [
+						'key'     => 'id',
+						'value'   => $card_ids,
+						'compare' => 'IN',
+					];
+				}
+				$cards = ( new CardCollection( $args ) )->get_results();
+			} else {
+				$cards = [];
+				if ( ! empty( $assignee_ids ) ) {
+					$conditions = [
+						[
+							'key'   => 'column_id',
+							'value' => $column->get_id(),
+						],
+						[
+							'key'   => 'board_id',
+							'value' => $board->get_id(),
+						],
+					];
+					if ( ! empty( $card_ids ) ) {
+						$conditions[] = [
+							'key'     => 'id',
+							'value'   => $card_ids,
+							'compare' => 'IN',
+						];
+					}
+					$cards = CardCollection::get_cards_by_assignee( $assignee_ids, $conditions );
+				}
+
+				if ( $has_not_assigned ) {
+					$no_assignee_cards = CardCollection::get_cards_no_assignee( $board->get_id(), $column->get_id() );
+					if ( ! empty( $card_ids ) ) {
+						$no_assignee_cards = array_filter( $no_assignee_cards, function ( $card ) use ( $card_ids ) {
+							return in_array( $card->get_id(), $card_ids, true );
+						} );
+					}
+					$cards = array_merge( $cards, $no_assignee_cards );
+				}
 			}
 
 			$response['columns'][] = [
@@ -250,8 +208,69 @@ class Boards extends WP_REST_Controller {
 				'sort_order' => $column->get_sort_order(),
 				'board_id'   => $board_id,
 				'title'      => $column->get_title(),
-				'cards'      => $card_data,
+				'cards'      => $this->get_card_data( $board_id, $cards ),
 			];
+		}
+
+		if ( 'scrum' === $board->get_board_type() ) {
+			if ( empty( $assignee_ids ) && ! $has_not_assigned ) {
+				$args = [
+					'per_page' => - 1,
+					'where'    => [
+						[
+							'key'   => 'column_id',
+							'value' => 0,
+						],
+						[
+							'key'   => 'board_id',
+							'value' => $board->get_id(),
+						],
+					]
+				];
+				if ( ! empty( $card_ids ) ) {
+					$args['where'][] = [
+						'key'     => 'id',
+						'value'   => $card_ids,
+						'compare' => 'IN',
+					];
+				}
+				$cards = ( new CardCollection( $args ) )->get_results();
+			} else {
+				$cards = [];
+				if ( ! empty( $assignee_ids ) ) {
+					$conditions = [
+						[
+							'key'   => 'column_id',
+							'value' => $column->get_id(),
+						],
+						[
+							'key'   => 'board_id',
+							'value' => $board->get_id(),
+						],
+					];
+					if ( ! empty( $card_ids ) ) {
+						$conditions[] = [
+							'key'     => 'id',
+							'value'   => $card_ids,
+							'compare' => 'IN',
+						];
+					}
+					$cards = CardCollection::get_cards_by_assignee( $assignee_ids, $conditions );
+				}
+
+				if ( $has_not_assigned ) {
+					$no_assignee_cards = CardCollection::get_cards_no_assignee( $board->get_id(), $column->get_id() );
+					if ( ! empty( $card_ids ) ) {
+						$no_assignee_cards = array_filter( $no_assignee_cards, function ( $card ) use ( $card_ids ) {
+							return in_array( $card->get_id(), $card_ids, true );
+						} );
+					}
+					$cards = array_merge( $cards, $no_assignee_cards );
+				}
+			}
+
+
+			$response['backlog_cards'] = $this->get_card_data( $board_id, $cards );
 		}
 
 		$user_id = get_current_user_id();
@@ -609,5 +628,97 @@ class Boards extends WP_REST_Controller {
 			'created_at' => $board->get_date_created_at() ? $board->get_date_created_at()->format( 'Y-m-d H:i:s' ) : null,
 			'updated_at' => $board->get_date_updated_at() ? $board->get_date_updated_at()->format( 'Y-m-d H:i:s' ) : null,
 		] );
+	}
+
+	/**
+	 * @param int $board_id
+	 * @param Card[] $cards
+	 *
+	 * @return array
+	 */
+	private function get_card_data( int $board_id, array $cards = [] ): array {
+		$card_data = [];
+		foreach ( $cards as $card ) {
+			$task_id = $card->get_task_id();
+			if ( empty( $task = $card->get_task() ) ) {
+				continue;
+			}
+
+			$task_description = apply_filters( 'the_content', $task->post_content );
+			$priority         = get_the_terms( $task_id, ZENBOARDS_PLUGIN_SLUG . '_priority' ) ?: [];
+			$labels           = get_the_terms( $task_id, ZENBOARDS_PLUGIN_SLUG . '_label' ) ?: [];
+
+			$priority_data = $this->normalize_terms( $priority );
+			$priority_data = reset( $priority_data ) ?? null;
+
+			$labels_data = array_map( function ( $term ) {
+				return [
+					'id'         => (int) $term->term_id,
+					'name'       => $term->name,
+					'bg_color'   => get_term_meta( $term->term_id, 'bg_color', true ) ?: '#cccccc',
+					'text_color' => get_term_meta( $term->term_id, 'text_color', true ) ?: '#000000',
+				];
+			}, $labels );
+
+			$attachments = array_map( function ( $attachment ) {
+				return [
+					'id'        => $attachment->get_id(),
+					'file_url'  => $attachment->get_file_url(),
+					'file_name' => $attachment->get_file_name(),
+					'file_type' => $attachment->get_file_type(),
+					'file_size' => $attachment->get_file_size(),
+					'date'      => $attachment->get_date_created_at(),
+				];
+			}, $card->get_attachments() );
+
+			$assignee_list = array_map( function ( $assignee ) {
+				return [
+					'id'     => $assignee->get_user_id(),
+					'name'   => get_the_author_meta( 'display_name', $assignee->get_user_id() ),
+					'avatar' => get_avatar_url( $assignee->get_user_id(), [ 'size' => 96 ] ),
+				];
+			}, $card->get_assignees() );
+
+			$checklist = array_map( function ( $checklist ) {
+				return [
+					'id'         => $checklist->get_id(),
+					'label'      => $checklist->get_label(),
+					'is_checked' => $checklist->is_checked(),
+					'sort_order' => $checklist->get_sort_order(),
+				];
+			}, $card->get_checklists() );
+
+			$comments     = get_comments( [ 'post_id' => $task_id, 'status' => 'approve' ] );
+			$comment_data = array_map( function ( $comment ) {
+				return [
+					'id'        => (int) $comment->comment_ID,
+					'content'   => $comment->comment_content,
+					'date_time' => get_comment_date( 'Y-m-d H:i', $comment ),
+					'author'    => $comment->comment_author,
+					'avatar'    => get_avatar_url( $comment->user_id, [ 'size' => 96 ] ),
+				];
+			}, $comments );
+
+			$card_data[] = [
+				'id'                   => $card->get_id(),
+				'column_id'            => $card->get_column_id(),
+				'board_id'             => $board_id,
+				'task_id'              => $card->get_task_id(),
+				'title'                => $task->post_title,
+				'description_rendered' => get_post_meta( $task_id, 'task_rendered', true ),
+				'description'          => $task_description,
+				'sort_order'           => $card->get_sort_order(),
+				'due_date'             => $card->get_due_date() ? $card->get_due_date()->format( 'Y-m-d' ) : '',
+				'assignee'             => $assignee_list,
+				'comments'             => $comment_data,
+				'activity'             => [],
+				'priority'             => $priority_data,
+				'labels'               => $labels_data,
+				'attachments'          => $attachments,
+				'checklist'            => $checklist,
+			];
+		}
+
+		return $card_data;
 	}
 }
