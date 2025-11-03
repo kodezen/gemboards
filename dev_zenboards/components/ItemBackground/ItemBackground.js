@@ -8,6 +8,7 @@ import {
     Grid,
     IconButton,
     Text,
+    Separator,
 } from '@chakra-ui/react';
 import { __ } from '@wordpress/i18n';
 import IconPicker from '@ZBComponents/IconPicker/IconPicker';
@@ -111,14 +112,19 @@ const ItemBackground = ({ onColorChange, onIconChange, showIcons = true }) => {
                                         ))}
                                     </Grid>
 
-                                    {/* TODO: Icon name showing not the icon, need to fix it. */}
-                                    {/* <IconPicker
+                                    <HStack margin="16px 0">
+                                        <Separator flex="1" />
+                                        <Text flexShrink="0">Or</Text>
+                                        <Separator flex="1" />
+                                    </HStack>
+
+                                    <IconPicker
                                         onSelect={(iconName) => {
                                             setSelectedIcon(iconName);
                                             setSelectedLetter(null);
                                             onIconChange?.(iconName);
                                         }}
-                                    /> */}
+                                    />
                                 </>
                             ) : (
                                 null

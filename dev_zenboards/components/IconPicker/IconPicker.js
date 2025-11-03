@@ -39,7 +39,6 @@ const IconPicker = ({ onSelect }) => {
                 onChange={(e) => setSearch(e.target.value)}
                 style={{
                     marginBottom: 16,
-                    marginTop: 16,
                     width: "100%",
                     padding: 6,
                     borderRadius: 4,
@@ -47,7 +46,7 @@ const IconPicker = ({ onSelect }) => {
                 }}
             />
 
-            <Box maxH="220px" overflowY="auto" onScroll={handleScroll}>
+            <Box maxH="190px" overflowY="auto" onScroll={handleScroll}>
                 <Grid templateColumns="repeat(6, 1fr)" gap={'4px'} marginTop={'4px'}>
                     {iconsToShow.map((iconName) => {
                         const Icon = allIcons[iconName];
