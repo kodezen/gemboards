@@ -95,7 +95,12 @@ trait Card {
 
 		wp_cache_set( $cache_key, $id, 'zenboards_card_assignees', DAY_IN_SECONDS );
 
-		return self::get_assignee( $id );
+		$assignee = self::get_assignee( $id );
+		if ( ! $assignee || is_wp_error( $assignee ) ) {
+			return false;
+		}
+
+		return $assignee;
 	}
 
 	public static function get_checklist( int $id ) {
