@@ -25,7 +25,6 @@ class Folder extends AbstractAjaxHandler {
 					'project_id'   => 'integer',
 					'parent_id'    => 'integer',
 					'folder_title' => 'string',
-					'folder_slug'  => 'string',
 					'is_private'   => 'boolean',
 				]
 			],
@@ -57,7 +56,6 @@ class Folder extends AbstractAjaxHandler {
 		$project = $request['project_id'];
 		$parent  = $request['parent_id'] ?? null;
 		$title   = $request['folder_title'];
-		$slug    = $request['folder_slug'] ?? sanitize_title( $title );
 		$private = Helper::string_to_bool( $request['is_private'] );
 
 		if ( $id ) {
@@ -74,7 +72,6 @@ class Folder extends AbstractAjaxHandler {
 		$folder->set_project_id( $project );
 		$folder->set_parent_id( $parent );
 		$folder->set_title( $title );
-		$folder->set_slug( $slug );
 		$folder->set_is_private( $private );
 		$result = $folder->save();
 		if ( is_wp_error( $result ) ) {
