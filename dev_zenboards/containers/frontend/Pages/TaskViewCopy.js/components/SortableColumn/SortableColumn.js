@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Box, Button, Flex, Icon } from "@chakra-ui/react";
+import { Box, Button, Editable, Flex, Icon, IconButton } from "@chakra-ui/react";
 import { __ } from "@wordpress/i18n";
 import {
   SortableContext,
@@ -13,7 +13,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { deleteColumn } from "@ZBRedux/slices/BoardSlice/columns/columns";
 import { adjustOpacity } from "../../helper";
 import ZBEditableText from "@ZBComponents/Chakra/ZBEditableText";
-import { LuArchive } from "react-icons/lu";
+import { LuArchive, LuCheck, LuX } from "react-icons/lu";
 import { RiArrowDownSLine, RiArrowUpSLine } from "react-icons/ri";
 import { CiFlag1 } from "react-icons/ci";
 import { GoPlus } from "react-icons/go";
@@ -244,20 +244,32 @@ const SortableColumn = ({
               />
             )}
 
-            <ZBEditableText
-              value={column?.title || "Untitled"}
-              onValueChange={(val) => { }}
-              onSubmit={() => { }}
-              placeholder={__("Click to edit", "zenboards")}
-              fontWeight="500"
-              fontSize="12px"
-              lineHeight="16px"
-              bg={baseBg}
-              color={"#fff"}
-              hoveredBg={baseBg}
-              inputBg={baseBg}
-              isSubmitting={false}
-            />
+            <Editable.Root defaultValue={column?.title || "Click to edit"}>
+              <Editable.Preview
+                bg={baseBg}
+                color="#fff"
+                fontWeight="500"
+                fontSize="12px"
+                lineHeight="16px"
+                padding="4px"
+                borderRadius="4px"
+                minHeight="24px"
+              />
+              <Editable.Input
+                padding="4px"
+                minHeight="24px"
+                fontWeight="500"
+                fontSize="12px"
+                lineHeight="16px"
+              />
+              <Editable.Control>
+                <Editable.SubmitTrigger asChild>
+                  <IconButton variant="outline" size="xs" height='auto' padding={1}>
+                    <LuCheck />
+                  </IconButton>
+                </Editable.SubmitTrigger>
+              </Editable.Control>
+            </Editable.Root>
           </Flex>
 
           <Box display="flex" gap="4px" alignItems="center">
