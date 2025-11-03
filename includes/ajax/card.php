@@ -26,7 +26,7 @@ class Card extends AbstractAjaxHandler {
 					'board_id'    => 'integer',
 					'sprint_id'   => 'integer',
 					'description' => 'string',
-					'label'       => 'string',
+					'labels'      => 'string',
 					'sort_order'  => 'integer',
 					'due_date'    => 'string',
 					'priority'    => 'string',
@@ -159,8 +159,9 @@ class Card extends AbstractAjaxHandler {
 			wp_set_object_terms( $card->get_task_id(), [], 'zenboards_priority' );
 		}
 
-		if ( ! empty( $request['label'] ) ) {
-			wp_set_object_terms( $card->get_task_id(), $request['label'], 'zenboards_label' );
+		if ( ! empty( $request['labels'] ) ) {
+			$labels = explode( ',', $request['labels'] );
+			wp_set_object_terms( $card->get_task_id(), $labels, 'zenboards_label' );
 		} else {
 			wp_set_object_terms( $card->get_task_id(), [], 'zenboards_label' );
 		}
