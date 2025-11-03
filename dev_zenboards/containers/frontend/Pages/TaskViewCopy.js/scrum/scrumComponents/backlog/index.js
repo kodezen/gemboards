@@ -4,8 +4,14 @@ import { Box, Button, Flex, Text } from '@chakra-ui/react';
 import { useState } from 'react';
 import { GoPlus } from 'react-icons/go';
 import ListRow from '../../../components/SingleTaskItems/ListRow';
+import { useDispatch, useSelector } from 'react-redux';
+import { arrayMove, SortableContext, verticalListSortingStrategy } from '@dnd-kit/sortable';
+import { closestCenter, DndContext, PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
+import { useCallback } from 'react';
+import SortableCard from '@ZBComponents/Card/SortableCard';
 
 const BacklogCard = () => {
+    const { scrumBoards } = useSelector((state) => state.boards);
     const [openTaskInput, setOpenTaskInput] = useState(false);
     const [showCards, setShowCards] = useState(true);
     const [newTask, setNewTask] = useState({
@@ -14,6 +20,39 @@ const BacklogCard = () => {
         priority: "",
         dueDate: null,
     });
+    const [activeId, setActiveId] = useState(null);
+    const [openCardId, setOpenCardId] = useState(null);
+
+    const dispatch = useDispatch();
+    const pointerSensor = useSensor(PointerSensor, {
+        activationConstraint: {
+            distance: 8,
+        },
+    });
+    const sensors = useSensors(pointerSensor);
+    const boardId = window.location.pathname.split('/')[3];
+    const currentBoard = scrumBoards?.find((item) => Number(item.id) === Number(boardId));
+    const backlogCards = currentBoard?.backlog_cards ?? [];
+
+    const handleDragStart = useCallback((event) => {
+        setActiveId(event.active.id);
+    }, []);
+
+    const handleDragEnd = useCallback((event) => {
+        const { active, over } = event;
+
+        if (active.id !== over?.id) {
+            const oldIndex = backlogCards.findIndex(card => `card-${card.id}` === active.id);
+            const newIndex = backlogCards.findIndex(card => `card-${card.id}` === over.id);
+
+            if (oldIndex !== -1 && newIndex !== -1) {
+                const newCardOrder = arrayMove(backlogCards, oldIndex, newIndex);
+
+                // dispatch(reorderBacklogCards({ boardId: currentBoard.id, newCardOrder }));
+            }
+        }
+        setActiveId(null);
+    }, [backlogCards, currentBoard?.id]);
 
     const formatDate = (d) => {
         if (!d) return "";
@@ -31,6 +70,10 @@ const BacklogCard = () => {
 
     const handleCreateSprint = (e) => {
         e.preventDefault();
+
+    }
+
+    const handleCardReorder = () =>{
 
     }
 
@@ -90,53 +133,55 @@ const BacklogCard = () => {
                     </Button>
                 </Flex>
 
-                {/* Cards area */}
-                {/* {showCards && (
-                    <>
-                        {isListTab && (column?.cards?.length ?? 0) > 0 && (
-                            <ZBTable data={tableHeaderData} margin="0 !important" isBodyHide />
+                <DndContext
+                    sensors={sensors}
+                    onDragStart={handleDragStart}
+                    collisionDetection={closestCenter}
+                    onDragEnd={handleDragEnd}
+                >
+                    {/* {currentBoard?.backlog_cards?.length  > 0 && (
+                        <ZBTable data={tableHeaderData} margin="0 !important" isBodyHide />
+                    )} */}
+
+                    <SortableContext
+                        id={`Sortable-${currentBoard.id}`}
+                        items={(backlogCards ?? []).map((c) => `card-${c.id}`)}
+                        strategy={verticalListSortingStrategy}
+                    >
+                        {(backlogCards?.length ?? 0) > 0 ? (
+                            backlogCards.map((card, cardIndex) => (
+                                <SortableCard
+                                    key={card.id}
+                                    card={card}
+                                    columnId={currentBoard.id}
+                                    columnIndex={0}
+                                    cardIndex={cardIndex}
+                                    cards={backlogCards}
+                                    onReorder={handleCardReorder}
+                                    openCardId={openCardId}
+                                    setOpenCardId={setOpenCardId}
+                                // onCardPriorityChange={(priority) =>
+                                //     handleUpdateCardPriority(card, priority)
+                                // }
+                                // onCardDateChange={(date) => handleUpdateCardDate(card, date)}
+                                />
+                            ))
+                        ) : (
+                            // This acts as a droppable area for empty columns
+                            <Box
+                                id={`dropzone-${currentBoard.id}`}
+                                data-type="card-container"
+                                data-column-id={column.id}
+                                height="60px"
+                                minH="60px"
+                                border="2px dashed var(--zenboards-border-color)"
+                                borderRadius="8px"
+                                bg="rgba(255,255,255,0.1)"
+                            />
                         )}
 
-                        <SortableContext
-                            id={`Sortable-${column.id}`}
-                            items={(column?.cards ?? []).map((c) => `card-${c.id}`)}
-                            strategy={verticalListSortingStrategy}
-                        >
-                            {(column?.cards?.length ?? 0) > 0 ? (
-                                column.cards.map((card, cardIndex) => (
-                                    <SortableCard
-                                        key={card.id}
-                                        card={card}
-                                        columnId={column.id}
-                                        columnIndex={columnIndex}
-                                        cardIndex={cardIndex}
-                                        cards={column.cards}
-                                        onReorder={handleCardReorder}
-                                        openCardId={openCardId}
-                                        setOpenCardId={setOpenCardId}
-                                        onCardPriorityChange={(priority) =>
-                                            handleUpdateCardPriority(card, priority)
-                                        }
-                                        onCardDateChange={(date) => handleUpdateCardDate(card, date)}
-                                    />
-                                ))
-                            ) : (
-                                // This acts as a droppable area for empty columns
-                                <Box
-                                    id={`dropzone-${column.id}`}
-                                // data-type="card-container"
-                                // data-column-id={column.id}
-                                // height="60px"
-                                // minH="60px"
-                                // border="2px dashed var(--zenboards-border-color)"
-                                // borderRadius="8px"
-                                // bg="rgba(255,255,255,0.1)"
-                                />
-                            )}
-
-                        </SortableContext>
-                    </>
-                )} */}
+                    </SortableContext>
+                </DndContext>
 
                 {/* Add new task row */}
                 {openTaskInput && (

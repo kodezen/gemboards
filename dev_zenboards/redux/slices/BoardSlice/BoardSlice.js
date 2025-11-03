@@ -154,7 +154,7 @@ const boardSlice = createSlice({
     name: 'boards',
     initialState: {
         data: [],
-        scrumBoard: [],
+        scrumBoards: [],
         isDrawerOpen: false,
     },
     reducers: {
@@ -166,29 +166,36 @@ const boardSlice = createSlice({
         builder
             // board management
             .addCase(getAllBoards.fulfilled, (state, action) => {
+                state.scrumBoards = action.payload.filter(item => item.board_type === 'scrum');
                 state.data = action.payload;
             })
             .addCase(getBoard.fulfilled, (state, action) => {
                 const isScrumBoard = action.payload?.board_type === 'scrum';
 
-                const handleManageStateData = (data, payload) => {
-                    if (!data.length) {
-                        data = [payload];
+                if (isScrumBoard) {
+                    if (!state.scrumBoards.length) {
+                        state.scrumBoards = [action.payload];
                         return;
                     }
-                    data = data.map((item) => {
-                        if (Number(item.id) === Number(payload.id)) {
-                            return { ...item, ...payload };
+                    state.scrumBoards = state.scrumBoards.map((item) => {
+                        if (Number(item.id) === Number(action.payload.id)) {
+                            return { ...item, ...action.payload };
                         }
                         return item;
                     });
+                    return;
                 };
 
-                if (isScrumBoard) {
-                    handleManageStateData(state.scrumBoard, action.payload);
+                if (!state.data.length) {
+                    state.data = [action.payload];
                     return;
-                } else handleManageStateData(state.data, action.payload);
-
+                }
+                state.data = state.data.map((item) => {
+                    if (Number(item.id) === Number(action.payload.id)) {
+                        return { ...item, ...action.payload };
+                    }
+                    return item;
+                });
             })
             .addCase(createBoard.fulfilled, (state, action) => {
                 const isScrumBoard = action.payload?.board_type === 'scrum';
@@ -204,7 +211,7 @@ const boardSlice = createSlice({
                 };
 
                 if (isScrumBoard) {
-                    handleManageStateData(state.scrumBoard, action.payload);
+                    handleManageStateData(state.scrumBoards, action.payload);
                     return;
                 } else handleManageStateData(state.data, action.payload);
 
@@ -398,9 +405,9 @@ const boardSlice = createSlice({
 
                 const isBacklogCard = cardData?.column_id === 0;
 
-                if(isBacklogCard){
+                if (isBacklogCard) {
                     //manage backlog card here
-                    
+
                 };
 
                 const foundBoardIndex = state.data.findIndex(b => Number(b.id) === Number(boardId));

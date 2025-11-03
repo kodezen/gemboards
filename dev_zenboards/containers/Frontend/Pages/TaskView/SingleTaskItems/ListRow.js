@@ -15,7 +15,6 @@ const ListRow = ({
     setOpenTaskInput,
 }) => {
     const { values, setFieldValue, isSubmitting, handleSubmit } = useFormikContext();
-    console.log({values})
 
     return (
         <Flex
