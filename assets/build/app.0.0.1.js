@@ -24184,9 +24184,15 @@ function Backlog() {
       const oldIndex = backlogCards.findIndex(card => `card-${card.id}` === active.id);
       const newIndex = backlogCards.findIndex(card => `card-${card.id}` === over.id);
       if (oldIndex !== -1 && newIndex !== -1) {
-        const newCardOrder = (0,_dnd_kit_sortable__WEBPACK_IMPORTED_MODULE_3__.arrayMove)(backlogCards, oldIndex, newIndex);
-
-        // dispatch(reorderBacklogCards({ boardId: currentBoard.id, newCardOrder }));
+        let newCardOrder = (0,_dnd_kit_sortable__WEBPACK_IMPORTED_MODULE_3__.arrayMove)(backlogCards, oldIndex, newIndex);
+        newCardOrder = newCardOrder.map((card, index) => ({
+          ...card,
+          sort_order: index + 1
+        }));
+        dispatch((0,_ZBRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_7__.sortCardOrder)({
+          board_id: currentBoard.id,
+          cards: newCardOrder
+        }));
       }
     }
     setActiveId(null);
@@ -25028,31 +25034,30 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_11__.createSlice
       });
     }).addCase(createBoard.fulfilled, (state, action) => {
       const isScrumBoard = action.payload?.board_type === 'scrum';
-      const handleManageStateData = (data, payload) => {
-        const foundData = data.find(item => Number(item.id) === Number(payload.id));
+      if (isScrumBoard) {
+        const foundData = state.scrumBoards.find(item => Number(item.id) === Number(action.payload.id));
         if (!foundData) {
-          data = [...data, payload];
+          state.scrumBoards = [...state.scrumBoards, action.payload];
           return;
         }
-        data = [...data, payload];
-      };
-      if (isScrumBoard) {
-        handleManageStateData(state.scrumBoards, action.payload);
+        state.scrumBoards = state.scrumBoards.map(item => {
+          if (Number(item.id) === Number(action.payload.id)) {
+            return action.payload;
+          }
+          return item;
+        });
+      }
+      const foundData = state.data.find(item => Number(item.id) === Number(action.payload.id));
+      if (!foundData) {
+        state.data = [...state.data, action.payload];
         return;
-      } else handleManageStateData(state.data, action.payload);
-
-      // const foundData = state.data.find(item => Number(item.id) === Number(action.payload.id));
-      // if (!foundData) {
-      //     state.data = [...state.data, action.payload];
-      //     return;
-      // }
-
-      // state.data = state.data.map(item => {
-      //     if (Number(item.id) === Number(action.payload.id)) {
-      //         return action.payload;
-      //     }
-      //     return item;
-      // });
+      }
+      state.data = state.data.map(item => {
+        if (Number(item.id) === Number(action.payload.id)) {
+          return action.payload;
+        }
+        return item;
+      });
     }).addCase(updateBoard.fulfilled, (state, action) => {
       state.data = state.data.map(item => Number(item?.id) === Number(action.payload.id) || Number(item?.id) === Number(action.payload.id) ? {
         ...item,
@@ -25281,6 +25286,8 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_11__.createSlice
         board_id,
         cards
       } = action.meta.arg;
+      if (column_id === 0) return; //for backlog cards
+
       const board = state.data.find(b => Number(b.id) === Number(board_id));
       if (!board) return;
       const column = board.columns?.find(c => Number(c.id) === Number(column_id));
@@ -25320,6 +25327,14 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_11__.createSlice
         column_id,
         board_id
       } = action.payload;
+      // for backlog cards
+      if (column_id === 0) {
+        const board = state.scrumBoards.find(b => Number(b.id) === Number(board_id));
+        if (!board) return;
+        board.backlog_cards = board.backlog_cards.sort((a, b) => Number(a.sort_order) - Number(b.sort_order));
+        return;
+      }
+      ;
       const board = state.data.find(b => Number(b.id) === Number(board_id));
       if (!board) return;
       const column = board.columns?.find(c => Number(c.id) === Number(column_id));
@@ -25332,7 +25347,7 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_11__.createSlice
           sort_order: updatedOrder
         } : card;
       });
-      column.cards.sort((a, b) => Number(a.sort_order) - Number(b.sort_order));
+      column.cards = column.cards.sort((a, b) => Number(a.sort_order) - Number(b.sort_order));
       board.columns = board.columns.map(col => Number(col.id) === Number(column_id) ? column : col);
       state.data = state.data.map(b => Number(b.id) === Number(board_id) ? board : b);
     }).addCase(_cards_cards__WEBPACK_IMPORTED_MODULE_4__.sortCardOrder.rejected, (state, action) => {
@@ -25343,6 +25358,14 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_11__.createSlice
         column_id,
         prevCards
       } = rollback;
+
+      // for backlog cards
+      if (column_id === 0) {
+        const board = state.scrumBoards.find(b => Number(b.id) === Number(board_id));
+        if (!board) return;
+        board.backlog_cards = prevCards;
+        return;
+      }
       const board = state.data.find(b => Number(b.id) === Number(board_id));
       if (!board) return;
       const column = board.columns?.find(c => Number(c.id) === Number(column_id));
@@ -26191,7 +26214,7 @@ const moveCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThu
   }
 });
 const sortCardOrder = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('zenBoards/sortCardOrder', ({
-  column_id,
+  column_id = 0,
   cards,
   board_id
 }, thunkAPI) => {

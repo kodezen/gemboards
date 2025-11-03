@@ -11,10 +11,9 @@ import { useCallback } from "react";
 import SortableCard from "@ZBComponents/Card/SortableCard";
 import { RiArrowDownSLine, RiArrowUpSLine } from "react-icons/ri";
 import ZBTable from "@ZBComponents/Chakra/ZBTable";
-import { updateCard } from "@ZBRedux/slices/BoardSlice/cards/cards";
+import { sortCardOrder, updateCard } from "@ZBRedux/slices/BoardSlice/cards/cards";
 import { setTaskPriority } from "@ZBRedux/slices/BoardSlice/TaskDetailsActions/TaskDetailsActions";
 import ListRow from "../../../components/SingleTaskItems/ListRow";
-
 
 /**
  * ListTab Component
@@ -62,9 +61,9 @@ export default function Backlog() {
             const newIndex = backlogCards.findIndex(card => `card-${card.id}` === over.id);
 
             if (oldIndex !== -1 && newIndex !== -1) {
-                const newCardOrder = arrayMove(backlogCards, oldIndex, newIndex);
-
-                // dispatch(reorderBacklogCards({ boardId: currentBoard.id, newCardOrder }));
+                let newCardOrder = arrayMove(backlogCards, oldIndex, newIndex);
+                newCardOrder = newCardOrder.map((card, index) => ({ ...card, sort_order: index + 1 }));
+                dispatch(sortCardOrder({ board_id: currentBoard.id, cards: newCardOrder }));
             }
         }
         setActiveId(null);

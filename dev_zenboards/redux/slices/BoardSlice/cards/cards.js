@@ -150,7 +150,7 @@ export const moveCard = createAsyncThunk('zenBoards/moveCard', ({ column_id, car
   }
 })
 
-export const sortCardOrder = createAsyncThunk('zenBoards/sortCardOrder', ({ column_id, cards, board_id }, thunkAPI) => {
+export const sortCardOrder = createAsyncThunk('zenBoards/sortCardOrder', ({ column_id = 0, cards, board_id }, thunkAPI) => {
   try {
     return makeRequest('sort_cards', {cards})
       .then((res) => {
