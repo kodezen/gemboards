@@ -558,10 +558,11 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, columnIndex, cardIndex })
         const payload = {
             id: cardData.id,
             title: values.title,
-            content: values.description,
+            description: values.description,
             board_id: cardData.board_id,
             column_id: cardData.column_id,
             due_date: values.due_date,
+            labels: values.label,
             priority: values.priority,
             sort_order: cardData.sort_order,
         };
@@ -591,6 +592,7 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, columnIndex, cardIndex })
                     description: cardData?.description || '',
                     due_date: cardData?.due_date || '',
                     priority: cardData?.priority?.slug || '',
+                    labels: cardData?.label?.slug || '',
                 }}
                 onSubmit={onSubmitHandler}
             >

@@ -2567,17 +2567,17 @@ const SortableCard = ({
       setIsOpenModal(false);
     }
   }, [task_id, isOpenModal]);
-  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
-    if (Number(card?.task_id) === Number(task_id)) {
-      (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_4__.makeRequest)('get_card', {
-        card_id: card?.id
-      }).then(res => {
-        console.log({
-          res
-        });
-      });
-    }
-  }, [task_id]);
+
+  // currently not used may be useful in future 
+  // useEffect(() => {
+  //   console.log("here")
+  //   if (Number(card?.task_id) === Number(task_id)) {
+  //     makeRequest('get_card', { card_id: card?.id }).then(res => {
+  //       console.log({ res });
+  //     });
+  //   }
+  // }, [task_id]);
+
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Box, {
     ref: setNodeRef,
     ...attributes,
@@ -19511,22 +19511,332 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/flex/flex.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/button/button.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/typography/text.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/box/box.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/input/input.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/separator/separator.js");
-/* harmony import */ var formik__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! formik */ "./node_modules/formik/dist/formik.esm.js");
-/* harmony import */ var _ZBHooks_index__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @ZBHooks/index */ "./dev_zenboards/hooks/index.js");
-/* harmony import */ var react_icons_fi__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! react-icons/fi */ "./node_modules/react-icons/fi/index.mjs");
-/* harmony import */ var react_icons_ri__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! react-icons/ri */ "./node_modules/react-icons/ri/index.mjs");
-/* harmony import */ var react_icons_io__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! react-icons/io */ "./node_modules/react-icons/io/index.mjs");
-/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/dist/react-redux.mjs");
-/* harmony import */ var _ZBRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @ZBRedux/slices/notificationSlice/notificationSlice */ "./dev_zenboards/redux/slices/notificationSlice/notificationSlice.js");
-/* harmony import */ var _ZBRedux_slices_BoardSlice_TaskDetailsActions_TaskDetailsActions__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @ZBRedux/slices/BoardSlice/TaskDetailsActions/TaskDetailsActions */ "./dev_zenboards/redux/slices/BoardSlice/TaskDetailsActions/TaskDetailsActions.js");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__);
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/flex/flex.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/button/button.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/typography/text.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/box/box.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/input/input.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/separator/separator.js");
+/* harmony import */ var formik__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! formik */ "./node_modules/formik/dist/formik.esm.js");
+/* harmony import */ var react_icons_ri__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! react-icons/ri */ "./node_modules/react-icons/ri/index.mjs");
+/* harmony import */ var react_icons_io__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! react-icons/io */ "./node_modules/react-icons/io/index.mjs");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__);
+// import React, { useState } from 'react';
+// import { __ } from '@wordpress/i18n';
+// import { Box, Button, Flex, Input, Separator, Text } from '@chakra-ui/react';
+// import { Field, useFormikContext } from 'formik';
+// import { useClickOutside } from '@ZBHooks/index';
+// import { FiPlus } from 'react-icons/fi';
+// import { RiArrowLeftSLine } from 'react-icons/ri';
+// import { IoMdClose } from 'react-icons/io';
+// import { useDispatch } from 'react-redux';
+// import { showNotification } from '@ZBRedux/slices/notificationSlice/notificationSlice';
+// import { createLabel } from '@ZBRedux/slices/BoardSlice/TaskDetailsActions/TaskDetailsActions';
+
+// const LabelsFormInner = ({
+//     setIsOpen,
+//     setIsOpenForm,
+//     dropdownRef,
+//     cardData = {},
+//     boardLabels = [],
+//     selectedColor,
+//     setSelectedColor,
+//     toggleLabel,
+// }) => {
+//     useClickOutside(dropdownRef, () => {
+//         setIsOpen(false);
+//         setIsOpenForm(false);
+//     }); //custom_hook;
+//     const { setFieldValue, resetForm, setSubmitting, values } = useFormikContext();
+//     const [labelTitle, setLabelTitle] = useState('');
+
+//     const dispatch = useDispatch();
+
+//     const handleSave = () => {
+//         if (!labelTitle.trim()) {
+//             dispatch(showNotification({
+//                 message: __('Please enter a label title', 'zenboards'),
+//                 isShow: true,
+//                 type: 'error',
+//             }))
+//             return;
+//         }
+
+//         setFieldValue('column_id', cardData?.column_id);
+//         setFieldValue('board_id', cardData?.board_id);
+//         setFieldValue('task_id', cardData?.task_id);
+
+//         dispatch(createLabel({
+//             payloadData: {
+//                 name: labelTitle,
+//                 bg_color: values?.label?.bg_color,
+//                 text_color: values?.label?.text_color,
+//             },
+//             board_id: cardData?.board_id,
+//             column_id: cardData?.column_id,
+//             task_id: cardData?.task_id,
+//         }))
+//         .then(({payload : {res : {data}}}) => {
+//             const newLabel = {
+//                 name: data.name,
+//                 bg_color: data.meta.bg_color,
+//                 text_color: data.meta.text_color,
+//                 id: data.id,
+//             }
+//             setSelectedColor(newLabel);
+//             toggleLabel(data?.id);
+//         })
+//         .finally(() => {
+//             setLabelTitle('');
+//             setIsOpenForm(false);
+//             setIsOpen(true);
+//             resetForm();
+//             setSubmitting(false);
+//         });
+//     };
+
+//     return (
+//         <Flex
+//             width="300px"
+//             top="38%"
+//             position="absolute"
+//             zIndex="9999"
+//             alignItems="flex-start"
+//             flexDirection='column'
+//             padding="16px"
+//             bg="#FFF"
+//             borderRadius="md"
+//             boxShadow="md"
+//             ref={dropdownRef}
+//         >
+//             <Flex justifyContent="space-between" alignItems="center" width="100%" borderBottomWidth="1px" marginBottom="16px" paddingBottom="4px">
+//                 <Button
+//                     variant="plain"
+//                     padding={0}
+//                     minWidth="auto"
+//                     size="xs"
+//                     onClick={() => {
+//                         setIsOpenForm(false);
+//                         setIsOpen(true);
+//                     }}
+//                 >
+//                     <RiArrowLeftSLine />
+//                 </Button>
+
+//                 <Text color="#161A1D" fontSize="14px" fontWeight="500">
+//                     {__('Create Label', 'zenboards')}
+//                 </Text>
+
+//                 <Button
+//                     variant="plain"
+//                     padding={0}
+//                     minWidth="auto"
+//                     size="xs"
+//                     onClick={() => {
+//                         setIsOpenForm(false);
+//                         setIsOpen(false);
+//                     }}
+//                 >
+//                     <IoMdClose />
+//                 </Button>
+//             </Flex>
+
+//             <Box
+//                 flex="1"
+//                 h="32px"
+//                 borderRadius="md"
+//                 bg={selectedColor?.bg_color}
+//                 display="flex"
+//                 alignItems="center"
+//                 padding="4px 8px"
+//                 width="100%"
+//             >
+//                 <Text
+//                     fontSize="12px"
+//                     fontWeight="500"
+//                     color={selectedColor?.text_color}
+//                 >
+//                     {labelTitle || __('Label preview', 'zenboards')}
+//                 </Text>
+//             </Box>
+
+//             <Box padding="16px 0" width="100%">
+//                 <Text fontSize="14px" fontWeight="500" lineHeight="20px" marginBottom="5px">Title</Text>
+
+//                 <Field
+//                     as={Input}
+//                     name="label.name"
+//                     placeholder={__('Enter label name', 'zenboards')}
+//                     size="sm"
+//                     type="text"
+//                     defaultValue={labelTitle}
+//                     onBlur={(e) => setFieldValue('label.name', e.target.value)}
+//                     onChange={(e) => setLabelTitle(e.target.value)}
+//                 />
+//             </Box>
+
+//             <Separator width="100%" />
+
+//             <Box padding="16px 0">
+//                 <Text fontSize="14px" fontWeight="500" lineHeight="20px" marginBottom="5px">Colors</Text>
+
+//                 <Flex flexWrap='wrap' gap="4px" width="100%">
+//                     {boardLabels.map(color => (
+//                         <Box
+//                             key={color.id}
+//                             width="24px"
+//                             height="24px"
+//                             borderRadius="full"
+//                             bg={color?.bg_color}
+//                             cursor="pointer"
+//                             border={selectedColor?.id === color.id ? "2px solid #000" : "1px solid #fff"}
+//                             onClick={() => setSelectedColor(color)}
+//                             _hover={{
+//                                 transform: "scale(1.1)",
+//                                 transition: "transform 0.2s"
+//                             }}
+//                         />
+//                     ))}
+//                     {values?.label && (
+//                         <Box
+//                             width="24px"
+//                             height="24px"
+//                             borderRadius="full"
+//                             bg={values?.label?.bg_color}
+//                             cursor="pointer"
+//                             border={"2px solid #000"}
+//                             onClick={() => setSelectedColor(values?.label)}
+//                             _hover={{
+//                                 transform: "scale(1.1)",
+//                                 transition: "transform 0.2s"
+//                             }}
+//                         />
+//                     )}
+//                     <Button variant="outline" as="label"
+//                         onClick={() => setSelectedColor(null)} size="xs" p={0} borderRadius="full">
+//                         <FiPlus />
+//                         <Field
+//                             as={Input}
+//                             name="label.bg_color"
+//                             type="color"
+//                             aria-hidden="true"
+//                             hidden
+//                             tabIndex="-1"
+//                             onInput={(e) => {
+//                                 const bgColor = e.target.value;
+//                                 setFieldValue('label.text_color', getTextColor(bgColor).textColor);
+//                             }}
+//                         />
+//                     </Button>
+//                 </Flex>
+//             </Box>
+
+//             <Separator width="100%" />
+
+//             <Button
+//                 colorPalette="blue"
+//                 marginTop="16px"
+//                 onClick={handleSave}
+//                 size="xs"
+//             >
+//                 {__('Create', 'zenboards')}
+//             </Button>
+//         </Flex>
+//     );
+// };
+
+// export default LabelsFormInner;
+
+// /**
+//  * A utility to determine a dynamic, vibrant text color for a given background color.
+//  * The function analyzes the background color's hue and luminance to generate a
+//  * contrasting and visually appealing text color.
+//  *
+//  * @param {string} bgColor The background color in hexadecimal format (e.g., "#RRGGBB" or "RRGGBB").
+//  * @returns {Object} An object containing both the original background color and the calculated text color.
+//  * Returns { bgColor, textColor }. The colors are in uppercase hex format.
+//  */
+// function getTextColor(bgColor) {
+//     // Helper function to convert RGB to HSL
+//     function rgbToHsl(r, g, b) {
+//         r /= 255, g /= 255, b /= 255;
+//         const max = Math.max(r, g, b), min = Math.min(r, g, b);
+//         let h, s, l = (max + min) / 2;
+//         if (max === min) {
+//             h = s = 0; // achromatic
+//         } else {
+//             const d = max - min;
+//             s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+//             switch (max) {
+//                 case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+//                 case g: h = (b - r) / d + 2; break;
+//                 case b: h = (r - g) / d + 4; break;
+//             }
+//             h /= 6;
+//         }
+//         return [h, s, l];
+//     }
+
+//     // Helper function to convert HSL to RGB
+//     function hslToRgb(h, s, l) {
+//         let r, g, b;
+//         if (s === 0) {
+//             r = g = b = l; // achromatic
+//         } else {
+//             const hue2rgb = (p, q, t) => {
+//                 if (t < 0) t += 1;
+//                 if (t > 1) t -= 1;
+//                 if (t < 1 / 6) return p + (q - p) * 6 * t;
+//                 if (t < 1 / 2) return q;
+//                 if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
+//                 return p;
+//             };
+//             const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+//             const p = 2 * l - q;
+//             r = hue2rgb(p, q, h + 1 / 3);
+//             g = hue2rgb(p, q, h);
+//             b = hue2rgb(p, q, h - 1 / 3);
+//         }
+//         return [Math.round(r * 255), Math.round(g * 255), Math.round(b * 255)];
+//     }
+
+//     // Ensure the color code is valid and remove the '#' if present.
+//     const hexColor = bgColor.startsWith('#') ? bgColor.slice(1) : bgColor;
+//     if (hexColor.length !== 6) {
+//         console.error("Invalid hex color format. Please use 6 digits (e.g., 'FFFFFF').");
+//         return { bgColor: '', textColor: '' };
+//     }
+
+//     // Convert hex to RGB.
+//     const r = parseInt(hexColor.substring(0, 2), 16);
+//     const g = parseInt(hexColor.substring(2, 4), 16);
+//     const b = parseInt(hexColor.substring(4, 6), 16);
+
+//     // Convert RGB to HSL.
+//     let [h, s, l] = rgbToHsl(r, g, b);
+
+//     // Manipulate HSL values for a high-contrast, dynamic text color.
+//     // We'll flip the hue by 180 degrees (0.5 in HSL space).
+//     h = (h + 0.5) % 1;
+
+//     // We'll also flip the lightness to ensure contrast.
+//     // If the background is dark (l < 0.5), make the text light (e.g., 0.9).
+//     // If the background is light (l >= 0.5), make the text dark (e.g., 0.2).
+//     l = l < 0.5 ? 0.9 : 0.2;
+
+//     // Keep saturation high for vibrancy, unless the original is very low.
+//     s = Math.max(s, 0.7);
+
+//     // Convert the new HSL back to RGB.
+//     const [newR, newG, newB] = hslToRgb(h, s, l);
+
+//     // Convert the new RGB to a hex string.
+//     const toHex = (c) => `0${c.toString(16)}`.slice(-2).toUpperCase();
+//     const textColor = `#${toHex(newR)}${toHex(newG)}${toHex(newB)}`;
+
+//     return { bgColor: `#${hexColor.toUpperCase()}`, textColor };
+// }
 
 
 
@@ -19535,77 +19845,129 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-
-
-
-
+const availableColors = [{
+  id: 'color1',
+  bg_color: '#f4faf4',
+  text_color: '#4bce97'
+}, {
+  id: 'color2',
+  bg_color: '#fffbea',
+  text_color: '#f5cd47'
+}, {
+  id: 'color3',
+  bg_color: '#fff6f0',
+  text_color: '#faa53d'
+}, {
+  id: 'color4',
+  bg_color: '#fff4fa',
+  text_color: '#e774bb'
+}, {
+  id: 'color5',
+  bg_color: '#faf7ff',
+  text_color: '#9f8fef'
+}, {
+  id: 'color6',
+  bg_color: '#f3f9ff',
+  text_color: '#579dff'
+}, {
+  id: 'color7',
+  bg_color: '#f3fbfc',
+  text_color: '#60c6d2'
+}, {
+  id: 'color8',
+  bg_color: '#f7fbf3',
+  text_color: '#94c748'
+}, {
+  id: 'color9',
+  bg_color: '#fff5f5',
+  text_color: '#e96868'
+}, {
+  id: 'color10',
+  bg_color: '#fafafa',
+  text_color: '#d3d3d3'
+}, {
+  id: 'color11',
+  bg_color: '#f7f8f9',
+  text_color: '#6b778c'
+}, {
+  id: 'color12',
+  bg_color: '#fff6f6',
+  text_color: '#ff8b8b'
+}, {
+  id: 'color13',
+  bg_color: '#f9f6ff',
+  text_color: '#a382ff'
+}, {
+  id: 'color14',
+  bg_color: '#f3fbfc',
+  text_color: '#4dc2d1'
+}, {
+  id: 'color15',
+  bg_color: '#fff8f3',
+  text_color: '#ffaf66'
+}, {
+  id: 'color16',
+  bg_color: '#faf6ff',
+  text_color: '#d99bff'
+}, {
+  id: 'color17',
+  bg_color: '#f5fbff',
+  text_color: '#8ed1f7'
+}, {
+  id: 'color18',
+  bg_color: '#f7f8f9',
+  text_color: '#5d6b8a'
+}, {
+  id: 'color19',
+  bg_color: '#fffbee',
+  text_color: '#ffd351'
+}, {
+  id: 'color20',
+  bg_color: '#f5fbf4',
+  text_color: '#7bc86c'
+}];
 const LabelsFormInner = ({
   setIsOpen,
   setIsOpenForm,
   dropdownRef,
   cardData = {},
-  boardLabels = [],
-  selectedColor,
-  setSelectedColor,
-  toggleLabel
+  onCreateLabel
 }) => {
-  (0,_ZBHooks_index__WEBPACK_IMPORTED_MODULE_2__.useClickOutside)(dropdownRef, () => {
-    setIsOpen(false);
-    setIsOpenForm(false);
-  }); //custom_hook;
   const {
     setFieldValue,
-    resetForm,
-    setSubmitting,
-    values
-  } = (0,formik__WEBPACK_IMPORTED_MODULE_6__.useFormikContext)();
+    handleSubmit
+  } = (0,formik__WEBPACK_IMPORTED_MODULE_3__.useFormikContext)();
+  const [selectedColor, setSelectedColor] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(availableColors[0]);
   const [labelTitle, setLabelTitle] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('');
-  const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_7__.useDispatch)();
   const handleSave = () => {
     if (!labelTitle.trim()) {
-      dispatch((0,_ZBRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_3__.showNotification)({
-        message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Please enter a label title', 'zenboards'),
-        isShow: true,
-        type: 'error'
-      }));
+      alert((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Please enter a label title', 'zenboards'));
       return;
     }
+    const newLabel = {
+      id: Date.now(),
+      title: labelTitle.trim(),
+      bg_color: selectedColor.bg_color,
+      text_color: selectedColor.text_color,
+      board_id: cardData?.board_id || 12
+    };
+    setFieldValue('label.title', newLabel.title);
+    setFieldValue('label.id', newLabel.id);
+    setFieldValue('label.bg_color', newLabel.bg_color);
+    setFieldValue('label.text_color', newLabel.text_color);
+    setFieldValue('task_id', cardData?.task_id);
     setFieldValue('column_id', cardData?.column_id);
     setFieldValue('board_id', cardData?.board_id);
-    setFieldValue('task_id', cardData?.task_id);
-    dispatch((0,_ZBRedux_slices_BoardSlice_TaskDetailsActions_TaskDetailsActions__WEBPACK_IMPORTED_MODULE_4__.createLabel)({
-      payloadData: {
-        name: labelTitle,
-        bg_color: values?.label?.bg_color,
-        text_color: values?.label?.text_color
-      },
-      board_id: cardData?.board_id,
-      column_id: cardData?.column_id,
-      task_id: cardData?.task_id
-    })).then(({
-      payload: {
-        res: {
-          data
-        }
-      }
-    }) => {
-      const newLabel = {
-        name: data.name,
-        bg_color: data.meta.bg_color,
-        text_color: data.meta.text_color,
-        id: data.id
-      };
-      setSelectedColor(newLabel);
-      toggleLabel(data?.id);
-    }).finally(() => {
-      setLabelTitle('');
-      setIsOpenForm(false);
-      setIsOpen(true);
-      resetForm();
-      setSubmitting(false);
-    });
+    if (onCreateLabel) {
+      onCreateLabel(newLabel);
+    }
+    handleSubmit();
+    setLabelTitle('');
+    setSelectedColor(availableColors[0]);
+    setIsOpenForm(false);
+    setIsOpen(true);
   };
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Flex, {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
     width: "300px",
     top: "38%",
     position: "absolute",
@@ -19617,14 +19979,14 @@ const LabelsFormInner = ({
     borderRadius: "md",
     boxShadow: "md",
     ref: dropdownRef,
-    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Flex, {
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
       justifyContent: "space-between",
       alignItems: "center",
       width: "100%",
       borderBottomWidth: "1px",
       marginBottom: "16px",
       paddingBottom: "4px",
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Button, {
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Button, {
         variant: "plain",
         padding: 0,
         minWidth: "auto",
@@ -19633,13 +19995,13 @@ const LabelsFormInner = ({
           setIsOpenForm(false);
           setIsOpen(true);
         },
-        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(react_icons_ri__WEBPACK_IMPORTED_MODULE_10__.RiArrowLeftSLine, {})
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.Text, {
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(react_icons_ri__WEBPACK_IMPORTED_MODULE_6__.RiArrowLeftSLine, {})
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Text, {
         color: "#161A1D",
         fontSize: "14px",
         fontWeight: "500",
         children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Create Label', 'zenboards')
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Button, {
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Button, {
         variant: "plain",
         padding: 0,
         minWidth: "auto",
@@ -19648,9 +20010,9 @@ const LabelsFormInner = ({
           setIsOpenForm(false);
           setIsOpen(false);
         },
-        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(react_icons_io__WEBPACK_IMPORTED_MODULE_12__.IoMdClose, {})
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(react_icons_io__WEBPACK_IMPORTED_MODULE_8__.IoMdClose, {})
       })]
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.Box, {
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Box, {
       flex: "1",
       h: "32px",
       borderRadius: "md",
@@ -19659,93 +20021,58 @@ const LabelsFormInner = ({
       alignItems: "center",
       padding: "4px 8px",
       width: "100%",
-      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.Text, {
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Text, {
         fontSize: "12px",
         fontWeight: "500",
         color: selectedColor?.text_color,
         children: labelTitle || (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Label preview', 'zenboards')
       })
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.Box, {
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Box, {
       padding: "16px 0",
       width: "100%",
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.Text, {
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Text, {
         fontSize: "14px",
         fontWeight: "500",
         lineHeight: "20px",
         marginBottom: "5px",
         children: "Title"
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(formik__WEBPACK_IMPORTED_MODULE_6__.Field, {
-        as: _chakra_ui_react__WEBPACK_IMPORTED_MODULE_14__.Input,
-        name: "label.name",
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Input, {
         placeholder: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Enter label name', 'zenboards'),
         size: "sm",
-        type: "text",
-        defaultValue: labelTitle,
-        onBlur: e => setFieldValue('label.name', e.target.value),
+        value: labelTitle,
         onChange: e => setLabelTitle(e.target.value)
       })]
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_15__.Separator, {
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.Separator, {
       width: "100%"
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.Box, {
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Box, {
       padding: "16px 0",
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.Text, {
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Text, {
         fontSize: "14px",
         fontWeight: "500",
         lineHeight: "20px",
         marginBottom: "5px",
         children: "Colors"
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Flex, {
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
         flexWrap: "wrap",
         gap: "4px",
         width: "100%",
-        children: [boardLabels.map(color => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.Box, {
+        children: availableColors.map(color => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Box, {
           width: "24px",
           height: "24px",
           borderRadius: "full",
-          bg: color?.bg_color,
+          bg: color?.text_color,
           cursor: "pointer",
-          border: selectedColor?.id === color.id ? "2px solid #000" : "1px solid #fff",
+          border: selectedColor?.id === color.id ? "3px solid #000" : "1px solid #E2E8F0",
           onClick: () => setSelectedColor(color),
           _hover: {
             transform: "scale(1.1)",
             transition: "transform 0.2s"
           }
-        }, color.id)), values?.label && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.Box, {
-          width: "24px",
-          height: "24px",
-          borderRadius: "full",
-          bg: values?.label?.bg_color,
-          cursor: "pointer",
-          border: "2px solid #000",
-          onClick: () => setSelectedColor(values?.label),
-          _hover: {
-            transform: "scale(1.1)",
-            transition: "transform 0.2s"
-          }
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Button, {
-          variant: "outline",
-          as: "label",
-          onClick: () => setSelectedColor(null),
-          size: "xs",
-          p: 0,
-          borderRadius: "full",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(react_icons_fi__WEBPACK_IMPORTED_MODULE_16__.FiPlus, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(formik__WEBPACK_IMPORTED_MODULE_6__.Field, {
-            as: _chakra_ui_react__WEBPACK_IMPORTED_MODULE_14__.Input,
-            name: "label.bg_color",
-            type: "color",
-            "aria-hidden": "true",
-            hidden: true,
-            tabIndex: "-1",
-            onInput: e => {
-              const bgColor = e.target.value;
-              setFieldValue('label.text_color', getTextColor(bgColor).textColor);
-            }
-          })]
-        })]
+        }, color.id))
       })]
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_15__.Separator, {
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.Separator, {
       width: "100%"
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Button, {
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Button, {
       colorPalette: "blue",
       marginTop: "16px",
       onClick: handleSave,
@@ -19755,110 +20082,6 @@ const LabelsFormInner = ({
   });
 };
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (LabelsFormInner);
-
-/**
- * A utility to determine a dynamic, vibrant text color for a given background color.
- * The function analyzes the background color's hue and luminance to generate a
- * contrasting and visually appealing text color.
- *
- * @param {string} bgColor The background color in hexadecimal format (e.g., "#RRGGBB" or "RRGGBB").
- * @returns {Object} An object containing both the original background color and the calculated text color.
- * Returns { bgColor, textColor }. The colors are in uppercase hex format.
- */
-function getTextColor(bgColor) {
-  // Helper function to convert RGB to HSL
-  function rgbToHsl(r, g, b) {
-    r /= 255, g /= 255, b /= 255;
-    const max = Math.max(r, g, b),
-      min = Math.min(r, g, b);
-    let h,
-      s,
-      l = (max + min) / 2;
-    if (max === min) {
-      h = s = 0; // achromatic
-    } else {
-      const d = max - min;
-      s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
-      switch (max) {
-        case r:
-          h = (g - b) / d + (g < b ? 6 : 0);
-          break;
-        case g:
-          h = (b - r) / d + 2;
-          break;
-        case b:
-          h = (r - g) / d + 4;
-          break;
-      }
-      h /= 6;
-    }
-    return [h, s, l];
-  }
-
-  // Helper function to convert HSL to RGB
-  function hslToRgb(h, s, l) {
-    let r, g, b;
-    if (s === 0) {
-      r = g = b = l; // achromatic
-    } else {
-      const hue2rgb = (p, q, t) => {
-        if (t < 0) t += 1;
-        if (t > 1) t -= 1;
-        if (t < 1 / 6) return p + (q - p) * 6 * t;
-        if (t < 1 / 2) return q;
-        if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
-        return p;
-      };
-      const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
-      const p = 2 * l - q;
-      r = hue2rgb(p, q, h + 1 / 3);
-      g = hue2rgb(p, q, h);
-      b = hue2rgb(p, q, h - 1 / 3);
-    }
-    return [Math.round(r * 255), Math.round(g * 255), Math.round(b * 255)];
-  }
-
-  // Ensure the color code is valid and remove the '#' if present.
-  const hexColor = bgColor.startsWith('#') ? bgColor.slice(1) : bgColor;
-  if (hexColor.length !== 6) {
-    console.error("Invalid hex color format. Please use 6 digits (e.g., 'FFFFFF').");
-    return {
-      bgColor: '',
-      textColor: ''
-    };
-  }
-
-  // Convert hex to RGB.
-  const r = parseInt(hexColor.substring(0, 2), 16);
-  const g = parseInt(hexColor.substring(2, 4), 16);
-  const b = parseInt(hexColor.substring(4, 6), 16);
-
-  // Convert RGB to HSL.
-  let [h, s, l] = rgbToHsl(r, g, b);
-
-  // Manipulate HSL values for a high-contrast, dynamic text color.
-  // We'll flip the hue by 180 degrees (0.5 in HSL space).
-  h = (h + 0.5) % 1;
-
-  // We'll also flip the lightness to ensure contrast.
-  // If the background is dark (l < 0.5), make the text light (e.g., 0.9).
-  // If the background is light (l >= 0.5), make the text dark (e.g., 0.2).
-  l = l < 0.5 ? 0.9 : 0.2;
-
-  // Keep saturation high for vibrancy, unless the original is very low.
-  s = Math.max(s, 0.7);
-
-  // Convert the new HSL back to RGB.
-  const [newR, newG, newB] = hslToRgb(h, s, l);
-
-  // Convert the new RGB to a hex string.
-  const toHex = c => `0${c.toString(16)}`.slice(-2).toUpperCase();
-  const textColor = `#${toHex(newR)}${toHex(newG)}${toHex(newB)}`;
-  return {
-    bgColor: `#${hexColor.toUpperCase()}`,
-    textColor
-  };
-}
 
 /***/ }),
 
@@ -19897,14 +20120,13 @@ const LabelsSelector = ({
   setIsOpenForm,
   dropdownRef,
   searchTerm = '',
-  boardLabels = [],
-  cardLabels = [],
+  filteredLabels = [],
+  selectedLabels = [],
   setSearchTerm = () => {},
-  toggleLabel = () => {},
-  setSelectedColor = () => {}
+  toggleLabel = () => {}
 }) => {
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Flex, {
-    width: "300px",
+    width: "100%",
     top: "38%",
     position: "absolute",
     zIndex: "9999",
@@ -19929,7 +20151,7 @@ const LabelsSelector = ({
       maxH: "200px",
       overflowY: "auto",
       width: "100%",
-      children: boardLabels.map(label => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Flex, {
+      children: filteredLabels.map(label => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Flex, {
         justifyContent: "space-between",
         alignItems: "center",
         p: 2,
@@ -19942,10 +20164,8 @@ const LabelsSelector = ({
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.CheckboxRoot, {
             size: "xs",
             cursor: "pointer",
-            checked: cardLabels.some(l => l.id === label.id),
-            onCheckedChange: e => {
-              toggleLabel(label.id);
-            },
+            checked: selectedLabels.some(l => l.id === label.id),
+            onCheckedChange: () => toggleLabel(label.id),
             colorPalette: "blue",
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.CheckboxHiddenInput, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.CheckboxControl, {})]
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Box, {
@@ -19960,7 +20180,7 @@ const LabelsSelector = ({
               fontWeight: "400",
               lineHeight: "16px",
               color: label?.text_color,
-              children: label?.name
+              children: label?.title
             })
           })]
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(react_icons_go__WEBPACK_IMPORTED_MODULE_9__.GoPencil, {
@@ -19980,7 +20200,6 @@ const LabelsSelector = ({
       onClick: () => {
         setIsOpenForm(true);
         setIsOpen(false);
-        setSelectedColor(boardLabels[0]);
       },
       children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Create New Label', 'zenboards')
     })]
@@ -20005,15 +20224,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/flex/flex.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/box/box.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/flex/flex.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/box/box.js");
 /* harmony import */ var _LabelsFormInner__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./LabelsFormInner */ "./dev_zenboards/containers/frontend/Pages/TaskViewCopy.js/ViewTaskDrawer/Labels/LabelsFormInner.js");
 /* harmony import */ var _LabelsSelector__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./LabelsSelector */ "./dev_zenboards/containers/frontend/Pages/TaskViewCopy.js/ViewTaskDrawer/Labels/LabelsSelector.js");
-/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/dist/react-redux.mjs");
+/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/dist/react-redux.mjs");
 /* harmony import */ var _ZBHooks_index__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @ZBHooks/index */ "./dev_zenboards/hooks/index.js");
-/* harmony import */ var _ZBRedux_slices_BoardSlice_TaskDetailsActions_TaskDetailsActions__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @ZBRedux/slices/BoardSlice/TaskDetailsActions/TaskDetailsActions */ "./dev_zenboards/redux/slices/BoardSlice/TaskDetailsActions/TaskDetailsActions.js");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__);
 
 
 
@@ -20026,72 +20244,51 @@ __webpack_require__.r(__webpack_exports__);
 const Labels = ({
   cardData = {}
 }) => {
-  const boards = (0,react_redux__WEBPACK_IMPORTED_MODULE_7__.useSelector)(state => state.boards);
+  const boards = (0,react_redux__WEBPACK_IMPORTED_MODULE_6__.useSelector)(state => state.boards);
   const currentBoard = boards.data.find(board => board.board_id === cardData?.board_id);
-  const [selectedColor, setSelectedColor] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null);
+  const [selectedLabels, setSelectedLabels] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(cardData?.labels || []);
+  const [allLabels, setAllLabels] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(currentBoard?.labels || []); // Track all available labels
   const [isOpen, setIsOpen] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
   const [isOpenForm, setIsOpenForm] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
   const [searchTerm, setSearchTerm] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('');
   const dropdownRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(null);
-  const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_7__.useDispatch)();
-  const cardLabels = cardData?.labels || [];
-  const boardLabels = currentBoard?.labels || [];
   const toggleLabel = labelId => {
-    const isLabelSelected = cardLabels.some(l => l.id === labelId);
-    let newSelectedLabels;
-    if (isLabelSelected) {
-      newSelectedLabels = cardLabels.filter(l => l.id !== labelId);
-    } else {
-      const labelToAdd = currentBoard?.labels?.find(l => l.id === labelId);
-      if (labelToAdd) {
-        newSelectedLabels = [...cardLabels, labelToAdd];
-      } else {
-        newSelectedLabels = cardLabels;
-      }
-    }
-    dispatch((0,_ZBRedux_slices_BoardSlice_TaskDetailsActions_TaskDetailsActions__WEBPACK_IMPORTED_MODULE_5__.updateTaskLabels)({
-      task_id: cardData.task_id,
-      payloadData: {
-        id: cardData.task_id,
-        zenboards_label: newSelectedLabels.map(label => label.id),
-        content: cardData.description || '',
-        title: cardData.title || ''
-      },
-      column_id: cardData.column_id,
-      board_id: cardData.board_id
-    }));
+    setSelectedLabels(prev => prev.some(l => l.id === labelId) ? prev.filter(l => l.id !== labelId) : [...prev, allLabels.find(l => l.id === labelId)]);
   };
-  (0,_ZBHooks_index__WEBPACK_IMPORTED_MODULE_4__.useClickOutside)(dropdownRef, () => setIsOpen(false));
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Flex, {
+  const handleCreateLabel = newLabel => {
+    setAllLabels(prev => [...prev, newLabel]);
+    setSelectedLabels(prev => [...prev, newLabel]);
+  };
+  const filteredLabels = allLabels?.filter(label => label.title.toLowerCase().includes(searchTerm.toLowerCase()));
+  (0,_ZBHooks_index__WEBPACK_IMPORTED_MODULE_4__.useClickOutside)(dropdownRef, () => {
+    setIsOpen(false);
+    setIsOpenForm(false);
+  });
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Flex, {
     flexDirection: "column",
     justifyContent: "center",
     position: "relative",
+    width: "100%",
     gap: "8px",
-    flexGrow: 1,
-    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Flex, {
-      alignItems: "center",
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Flex, {
       gap: "8px",
       flexWrap: "wrap",
-      flexGrow: 1,
-      children: [cardLabels.map(label => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Box, {
+      children: [selectedLabels.map(label => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Box, {
         bg: label.bg_color,
         color: label.text_color,
         borderRadius: "md",
-        padding: "2px 8px",
+        lineHeight: "16px",
+        padding: "8px 4px",
         fontSize: "12px",
         fontWeight: "500",
         cursor: "pointer",
         onClick: () => setIsOpen(!isOpen),
-        children: label?.name
-      }, label.id)), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Box
-      // variant="outline"
-      , {
+        children: label.title
+      }, label.id)), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Box, {
         onClick: () => {
           setIsOpen(!isOpen);
-        }
-        // size="xs"
-        // bg="var(--zenboards-secondary-color)"
-        ,
+        },
+        bg: "var(--zenboards-secondary-color)",
         fontSize: "12px",
         fontWeight: "500",
         color: "#A2ADB9",
@@ -20101,26 +20298,23 @@ const Labels = ({
         cursor: "pointer",
         children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Add label', 'zenboards')
       })]
-    }), isOpen && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_LabelsSelector__WEBPACK_IMPORTED_MODULE_3__["default"], {
+    }), isOpen && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_LabelsSelector__WEBPACK_IMPORTED_MODULE_3__["default"], {
       setIsOpen: setIsOpen,
       setIsOpenForm: setIsOpenForm,
-      setSelectedColor: setSelectedColor,
       searchTerm: searchTerm,
-      boardLabels: boardLabels,
-      cardLabels: cardLabels,
+      filteredLabels: filteredLabels,
+      selectedLabels: selectedLabels,
       setSearchTerm: setSearchTerm,
       toggleLabel: toggleLabel,
       dropdownRef: dropdownRef
-    }), isOpenForm && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_LabelsFormInner__WEBPACK_IMPORTED_MODULE_2__["default"], {
+    }), isOpenForm && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_LabelsFormInner__WEBPACK_IMPORTED_MODULE_2__["default"], {
       isOpen: isOpenForm,
       setIsOpen: setIsOpen,
       setIsOpenForm: setIsOpenForm,
       dropdownRef: dropdownRef,
       cardData: cardData,
-      selectedColor: selectedColor,
-      setSelectedColor: setSelectedColor,
-      boardLabels: boardLabels,
-      toggleLabel: toggleLabel
+      board_colors: currentBoard?.labels || [],
+      onCreateLabel: handleCreateLabel
     })]
   });
 };
@@ -20217,7 +20411,7 @@ const MoveCardDropdown = ({
     zIndex: "9999",
     bg: "#FFF",
     borderRadius: "8px",
-    boxShadow: "0px 1px 2px rgba(0, 0, 0, 0.1), 0px 1px 1px rgba(0, 0, 0, 0.06)",
+    boxShadow: "var(--zenboards-box-shadow)",
     children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Flex, {
       width: "100%",
       justifyContent: "space-between",
@@ -20451,13 +20645,13 @@ const CardDate = ({
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Button, {
       fontSize: "12px",
       fontWeight: cardData?.due_date ? "700" : "500",
-      color: cardData?.due_date ? "white" : "#A2ADB9",
-      bg: cardData?.due_date ? "red" : "transparent",
+      color: cardData?.due_date ? "#141A24" : "#A2ADB9",
+      bg: "transparent",
       height: "auto",
       width: "100px",
       maxWidth: "100px",
       display: "flex",
-      justifyContent: cardData?.due_date ? 'center' : 'flex-start',
+      justifyContent: 'flex-start',
       lineHeight: "16px",
       padding: "8px 4px",
       flexGrow: 1,
@@ -21142,10 +21336,11 @@ const ViewTask = ({
     const payload = {
       id: cardData.id,
       title: values.title,
-      content: values.description,
+      description: values.description,
       board_id: cardData.board_id,
       column_id: cardData.column_id,
       due_date: values.due_date,
+      labels: values.label,
       priority: values.priority,
       sort_order: cardData.sort_order
     };
@@ -21172,7 +21367,8 @@ const ViewTask = ({
         title: cardData?.title || '',
         description: cardData?.description || '',
         due_date: cardData?.due_date || '',
-        priority: cardData?.priority?.[0]?.slug || ''
+        priority: cardData?.priority?.slug || '',
+        labels: cardData?.label?.slug || ''
       },
       onSubmit: onSubmitHandler,
       children: ({
@@ -24851,6 +25047,26 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_11__.createSlice
       if (checklistItem) {
         checklistItem.is_checked = is_checked;
       }
+    }).addCase(_TaskDetailsActions_TaskDetailsActions__WEBPACK_IMPORTED_MODULE_9__.setTaskPriority.fulfilled, (state, action) => {
+      const {
+        board_id,
+        column_id,
+        task_id,
+        priority
+      } = action.payload;
+      const board = state.data.find(b => Number(b.id) === Number(board_id));
+      if (!board) return;
+      const column = board.columns.find(c => Number(c.id) === Number(column_id));
+      if (!column) return;
+      const card = column.cards.find(c => Number(c.task_id) === Number(task_id));
+      if (!card) return;
+      card.priority = typeof priority === 'object' ? {
+        ...priority
+      } : priority != null ? {
+        id: priority,
+        name: String(priority),
+        slug: String(priority)
+      } : null;
     }).addCase(_TaskDetailsActions_TaskDetailsActions__WEBPACK_IMPORTED_MODULE_9__.deleteLabel.fulfilled, (state, action) => {
       const {
         res,
@@ -24959,7 +25175,8 @@ const setTaskPriority = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createA
         res,
         board_id: priorityData.board_id,
         column_id: priorityData.column_id,
-        task_id: priorityData.task_id
+        task_id: priorityData.task_id,
+        priority: priorityData.priority
       };
     });
   } catch (error) {
@@ -26883,6 +27100,7 @@ const getColumnData = data => {
     id: data.id,
     title: data.column_title,
     slug: data.column_slug,
+    color: data.column_color,
     sort_order: data.sort_order
   };
 };

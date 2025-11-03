@@ -1,84 +1,73 @@
 import React, { useRef, useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { Box, Flex, } from '@chakra-ui/react';
+import {
+  Box,
+  Button,
+  Flex,
+} from '@chakra-ui/react';
+import { FiPlus } from "react-icons/fi";
 import LabelsFormInner from './LabelsFormInner';
 import LabelsSelector from './LabelsSelector';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 import { useClickOutside } from '@ZBHooks/index';
-import { updateTaskLabels } from '@ZBRedux/slices/BoardSlice/TaskDetailsActions/TaskDetailsActions';
 
 const Labels = ({ cardData = {} }) => {
   const boards = useSelector((state) => state.boards);
   const currentBoard = boards.data.find((board) => board.board_id === cardData?.board_id);
 
-  const [selectedColor, setSelectedColor] = useState(null);
+  const [selectedLabels, setSelectedLabels] = useState(cardData?.labels || []);
+  const [allLabels, setAllLabels] = useState(currentBoard?.labels || []); // Track all available labels
   const [isOpen, setIsOpen] = useState(false);
   const [isOpenForm, setIsOpenForm] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
   const dropdownRef = useRef(null);
 
-  const dispatch = useDispatch();
-
-  const cardLabels = cardData?.labels || [];
-  const boardLabels = currentBoard?.labels || [];
-
   const toggleLabel = (labelId) => {
-    const isLabelSelected = cardLabels.some((l) => l.id === labelId);
-    let newSelectedLabels;
-
-    if (isLabelSelected) {
-      newSelectedLabels = cardLabels.filter((l) => l.id !== labelId);
-    } else {
-      const labelToAdd = currentBoard?.labels?.find((l) => l.id === labelId);
-      if (labelToAdd) {
-        newSelectedLabels = [...cardLabels, labelToAdd];
-      } else {
-        newSelectedLabels = cardLabels;
-      }
-    }
-    
-
-    dispatch(updateTaskLabels({
-      task_id: cardData.task_id,
-      payloadData: {
-        id: cardData.task_id,
-        zenboards_label: newSelectedLabels.map(label => label.id),
-        content: cardData.description || '',
-        title: cardData.title || '',
-      },
-      column_id: cardData.column_id,
-      board_id: cardData.board_id,
-    }));
+    setSelectedLabels((prev) =>
+      prev.some((l) => l.id === labelId)
+        ? prev.filter((l) => l.id !== labelId)
+        : [...prev, allLabels.find((l) => l.id === labelId)]
+    );
   };
 
-  useClickOutside(dropdownRef, () => setIsOpen(false));
+  const handleCreateLabel = (newLabel) => {
+    setAllLabels((prev) => [...prev, newLabel]);
+    
+    setSelectedLabels((prev) => [...prev, newLabel]);
+  };
+
+  const filteredLabels = allLabels?.filter((label) =>
+    label.title.toLowerCase().includes(searchTerm.toLowerCase())
+  );
+
+  useClickOutside(dropdownRef, () => {
+    setIsOpen(false);
+    setIsOpenForm(false);
+  });
 
   return (
-    <Flex flexDirection="column" justifyContent="center" position="relative" gap="8px" flexGrow={1}>
-      <Flex alignItems="center" gap="8px" flexWrap="wrap" flexGrow={1}>
-        {cardLabels.map((label) => (
+    <Flex flexDirection="column" justifyContent="center" position="relative" width="100%" gap="8px">
+      <Flex gap="8px" flexWrap="wrap">
+        {selectedLabels.map((label) => (
           <Box
             key={label.id}
             bg={label.bg_color}
             color={label.text_color}
             borderRadius="md"
-            padding="2px 8px"
+            lineHeight="16px"
+            padding="8px 4px"
             fontSize="12px"
             fontWeight="500"
             cursor="pointer"
             onClick={() => setIsOpen(!isOpen)}
           >
-            {label?.name}
+            {label.title}
           </Box>
         ))}
 
         <Box
-          // variant="outline"
-          onClick={() => {
-            setIsOpen(!isOpen)
-          }}
-          // size="xs"
-          // bg="var(--zenboards-secondary-color)"
+          onClick={() => {setIsOpen(!isOpen)}}
+          bg="var(--zenboards-secondary-color)"
           fontSize="12px"
           fontWeight="500"
           color="#A2ADB9"
@@ -87,37 +76,31 @@ const Labels = ({ cardData = {} }) => {
           flexGrow={1}
           cursor="pointer"
         >
-          {/* <FiPlus /> */}{__('Add label', 'zenboards')}
+          {__('Add label', 'zenboards')}
         </Box>
       </Flex>
 
-      {isOpen && (
-        <LabelsSelector
-          setIsOpen={setIsOpen}
-          setIsOpenForm={setIsOpenForm}
-          setSelectedColor={setSelectedColor}
-          searchTerm={searchTerm}
-          boardLabels={boardLabels}
-          cardLabels={cardLabels}
-          setSearchTerm={setSearchTerm}
-          toggleLabel={toggleLabel}
-          dropdownRef={dropdownRef}
-        />
-      )}
+      {isOpen && <LabelsSelector
+        setIsOpen={setIsOpen}
+        setIsOpenForm={setIsOpenForm}
+        searchTerm={searchTerm}
+        filteredLabels={filteredLabels}
+        selectedLabels={selectedLabels}
+        setSearchTerm={setSearchTerm}
+        toggleLabel={toggleLabel}
+        dropdownRef={dropdownRef}
+      />}
 
-      {isOpenForm && (
-        <LabelsFormInner
-          isOpen={isOpenForm}
-          setIsOpen={setIsOpen}
-          setIsOpenForm={setIsOpenForm}
-          dropdownRef={dropdownRef}
-          cardData={cardData}
-          selectedColor={selectedColor}
-          setSelectedColor={setSelectedColor}
-          boardLabels={boardLabels}
-          toggleLabel={toggleLabel}
-        />
-      )}
+      {isOpenForm && <LabelsFormInner
+        isOpen={isOpenForm}
+        setIsOpen={setIsOpen}
+        setIsOpenForm={setIsOpenForm}
+        dropdownRef={dropdownRef}
+        cardData={cardData}
+        board_colors={currentBoard?.labels || []}
+        onCreateLabel={handleCreateLabel}
+      />}
+
     </Flex>
   );
 };
