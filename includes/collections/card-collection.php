@@ -84,4 +84,52 @@ class CardCollection extends AbstractCollection {
 			]
 		] ) )->get_results() ?? [] );
 	}
+
+	/**
+	 * @param int $board_id
+	 * @param string $search
+	 *
+	 * @return Int[]
+	 */
+	public static function get_card_ids_for_board( int $board_id, string $search = '' ): array {
+		if ( ! $board_id ) {
+			return [];
+		}
+
+		$cache_key   = 'zenboards_card_ids_for_board_' . $board_id . '_' . $search;
+		$cache_group = 'zenboards_cards';
+		$has_cache   = wp_cache_get( $cache_key, $cache_group );
+
+		$card_ids = [];
+		if ( is_array( $has_cache ) ) {
+			$card_ids = $has_cache;
+		}
+
+		if ( ! empty( $search ) ) {
+			$search = '%' . $search . '%';
+		}
+
+		if ( empty( $card_ids ) ) {
+			global $wpdb;
+			$results  = $wpdb->get_results(
+				$wpdb->prepare(
+					"SELECT
+							card.id
+						FROM
+							wp_posts AS post
+							INNER JOIN wp_zenboards_cards card ON post.ID = card.task_id AND card.board_id = %d
+						WHERE
+							post.post_title LIKE %s
+							OR post.post_content LIKE %s",
+					$board_id,
+					$search,
+					$search,
+				)
+			);
+			$card_ids = array_map( fn( $result ) => absint( $result->id ), $results );
+			wp_cache_set( $cache_key, $card_ids, $cache_group );
+		}
+
+		return $card_ids;
+	}
 }
