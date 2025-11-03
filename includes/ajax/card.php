@@ -311,7 +311,7 @@ class Card extends AbstractAjaxHandler {
 		}
 		do_action( 'zenboards/card/user_assigned', $card_id, $user_id );
 
-		$user = get_user( $has_assigned->get_user_id() );
+		$user = get_user( $card_assignee->get_user_id() );
 		wp_send_json_success( [
 			'id'     => $user->ID,
 			'name'   => $user->display_name,
