@@ -590,7 +590,7 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, columnIndex, cardIndex })
                     title: cardData?.title || '',
                     description: cardData?.description || '',
                     due_date: cardData?.due_date || '',
-                    priority: cardData?.priority?.[0]?.slug || '',
+                    priority: cardData?.priority?.slug || '',
                 }}
                 onSubmit={onSubmitHandler}
             >

@@ -267,6 +267,7 @@ export const getColumnData = (data) => {
 		id: data.id,
 		title: data.column_title,
 		slug: data.column_slug,
+		color: data.column_color,
 		sort_order: data.sort_order,
 	};
 }

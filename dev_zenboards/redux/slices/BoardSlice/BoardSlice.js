@@ -8,7 +8,7 @@ import { addMemberToBoard, getMemberListOfBoard, removeMemberFromBoard } from ".
 import { addMemberToCard, removeMemberFromCard } from "./cardMember/cardMember";
 import { addTaskComment } from "./comments/comments";
 import { addCheckListInCard, deleteCheckListInCard, toggleCheckListItem } from "./checkList/checkList";
-import { createLabel, deleteLabel, updateTaskLabels } from "./TaskDetailsActions/TaskDetailsActions";
+import { setTaskPriority, createLabel, deleteLabel, updateTaskLabels } from "./TaskDetailsActions/TaskDetailsActions";
 import { deleteProject } from "../projectSlice/projectSlice";
 
 export const getAllWpUsers = createAsyncThunk('zenBoards/getAllWpUsers', async (_, thunkAPI) => {
@@ -766,6 +766,20 @@ const boardSlice = createSlice({
                     checklistItem.is_checked = is_checked;
                 }
 
+            })
+            .addCase(setTaskPriority.fulfilled, (state, action) => {
+                const { board_id, column_id, task_id, priority } = action.payload;
+                const board = state.data.find(b => Number(b.id) === Number(board_id));
+                if (!board) return;
+                const column = board.columns.find(c => Number(c.id) === Number(column_id));
+                if (!column) return;
+                const card = column.cards.find(c => Number(c.task_id) === Number(task_id));
+                if (!card) return;
+                card.priority = typeof priority === 'object'
+                    ? { ...priority }
+                    : priority != null
+                    ? { id: priority, name: String(priority), slug: String(priority) }
+                    : null;
             })
             .addCase(deleteLabel.fulfilled, (state, action) => {
                 const { res, board_id, label_id } = action.payload;
