@@ -66,7 +66,7 @@ const ColumnCard = ({
   
   const handleAssigneeMemberToCard = (member) => {
     const userId = member?.ID || member?.id;
-    dispatch(addMemberToCard({ board_id: boardId, column_id: columnId, card_id: cardId, user_id: [userId] }));
+    dispatch(addMemberToCard({ board_id: boardId, column_id: columnId, card_id: cardId, user_id: userId }));
 
     // Reflect in Formik immediately for dynamic UI
     const existing = Array.isArray(formCard?.assignee) ? formCard.assignee : [];

@@ -2031,7 +2031,7 @@ const ColumnCard = ({
       board_id: boardId,
       column_id: columnId,
       card_id: cardId,
-      user_id: [userId]
+      user_id: userId
     }));
 
     // Reflect in Formik immediately for dynamic UI
