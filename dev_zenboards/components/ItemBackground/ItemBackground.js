@@ -9,6 +9,7 @@ import {
     IconButton,
     Text,
     Separator,
+    Button,
 } from '@chakra-ui/react';
 import { __ } from '@wordpress/i18n';
 import IconPicker from '@ZBComponents/IconPicker/IconPicker';
@@ -37,22 +38,24 @@ const ItemBackground = ({ onColorChange, onIconChange, showIcons = true }) => {
         }
         return <Text fontWeight="500">{selectedLetter}</Text>;
     };
-
+    
     return (
         <Popover.Root positioning={{ placement: 'bottom-start' }}>
             <Popover.Trigger asChild>
-                <IconButton
+                <Button
                     size="sm"
                     variant="plain"
                     background={bgColor}
                     borderRadius="4px"
                     color="var(--zenboards-secondary-color)"
-                    padding="2px 8px"
+                    padding="2px"
                     fontWeight="500"
                     fontSize="16px"
+                    minWidth="2rem"
+                    height="2rem"
                 >
                     {showIcons && <ButtonContent />}
-                </IconButton>
+                </Button>
             </Popover.Trigger>
 
             <Portal>

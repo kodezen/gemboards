@@ -11,6 +11,8 @@ import { useParams } from 'react-router-dom';
 const AddColumnListForm = ({columns, setOpenColumnInput}) => {
     const dispatch = useDispatch();
     const { boardId } = useParams();
+    const tabView = localStorage.getItem("zenboard-board-type-view");
+    const isListTab = tabView === "List";
 
     const onSubmitHandler = (values, actions) => {
         dispatch(createColumn(values)).then(() => {
@@ -29,15 +31,14 @@ const AddColumnListForm = ({columns, setOpenColumnInput}) => {
                 column_title: "",
                 column_slug: "",
                 column_color: "#388BFF",
-                // column_icon: "A",
                 sort_order: columns.length + 1
             }}
             onSubmit={onSubmitHandler}
         >
             {({ values, setFieldValue, isSubmitting, handleSubmit}) => {
                 return (
-                    <Box bg="#F6F7F8" p="3" borderRadius="md" w="100%">
-                        <Flex gap="2" alignItems="flex-start" mb="2">
+                    <Box bg="var(--zenboards-secondary-color)" p="3" borderRadius="md" w={isListTab ? "100%" : "256px"}>
+                        <Flex gap="2" alignItems="center" mb="3">
                             <ItemBackground
                                 onColorChange={(color) =>
                                     setFieldValue("column_color", color)
@@ -50,9 +51,10 @@ const AddColumnListForm = ({columns, setOpenColumnInput}) => {
                                 name="column_title"
                                 bg="#FFF"
                                 isRequired
-                                mb="2"
+                                height="32px"
+                                padding={2}
                                 color="black"
-                                borderColor="gray.600"
+                                borderColor="var(--zenboards-border-color)"
                                 _placeholder={{ color: "gray.400" }}
                                 _focus={{ borderColor: "blue.400" }}
                                 onChange={(e) => {
