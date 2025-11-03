@@ -132,25 +132,25 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
                         alignItems="center"
                         justifyContent="space-between"
                         marginTop={array.length > 1 && index !== 0 ? "12px" : "0px"}
-                        onClick={() => toggleProject(project.id)}
+                        onClick={() => toggleProject(project?.id)}
                         cursor="pointer"
                     >
                         <Flex gap={2} alignItems="center">
                             <Button
                                 size="xs"
                                 variant="plain"
-                                background={project.color}
+                                background={project?.color}
                                 borderRadius="4px"
                                 fontSize="10px"
                                 fontWeight="600"
                                 lineHeight="14px"
                                 color="var(--zenboards-secondary-color)"
                             >
-                                {__(project.icon, 'zenboards')}
+                                {__(project?.icon, 'zenboards')}
                             </Button>
                             {toggleOpen && (
                                 <Text fontSize="14px" fontWeight="500" lineHeight="20px">
-                                    {project.title}
+                                    {project?.title}
                                 </Text>
                             )}
                         </Flex>
@@ -165,7 +165,7 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
                                         icon: <LuPencil />,
                                         styles: { fontWeight: '600' },
                                         onClick: () => {
-                                            setId(project.id);
+                                            setId(project?.id);
                                             setOpenModal(true);
                                         },
                                     },
@@ -178,7 +178,7 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
                                             fontWeight: '600',
                                             _hover: { bg: 'bg.error', color: 'fg.error' },
                                         },
-                                        onClick: () => handleDelete(project.id),
+                                        onClick: () => handleDelete(project?.id),
                                     },
                                 ]}
                             />
@@ -202,7 +202,7 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
                                         outline={'none'}
                                         onClick={(e) => {
                                             e.stopPropagation()
-                                            setProjectId(project.id)
+                                            setProjectId(project?.id)
                                         }}
                                         // _hover={{
                                         //     background: "#f4f4f5",
@@ -223,7 +223,7 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
                                                 <Menu.Item
                                                     key={item.value}
                                                     value={item.value}
-                                                    onClick={item.value === 'kanban' ? () => item.onclick(project.id) : item.onclick}
+                                                    onClick={item.value === 'kanban' ? () => item.onclick(project?.id) : item.onclick}
                                                     marginTop='6px'
                                                     disabled={item?.disabled}
                                                 >
