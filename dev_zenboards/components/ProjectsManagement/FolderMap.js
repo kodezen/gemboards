@@ -62,7 +62,7 @@ const FolderMap = ({
 			const boardsInFolder = boardMap[folderId] || [];
 			if (boardsInFolder.length > 0) {
 				await Promise.all(
-					boardsInFolder.map((b) => dispatch(deleteBoard(b.board_id)))
+					boardsInFolder.map((b) => dispatch(deleteBoard(b.id)))
 				);
 			}
 			dispatch(deleteFolder(folderId));
@@ -82,14 +82,14 @@ const FolderMap = ({
 				icon: <LuPencil />,
 				onClick: () => {
 					setOpenBoardModal(true);
-					setBoardID(board.board_id);
+					setBoardID(board.id);
 				},
 			},
 			{
 				label: __('Copy Link', 'zenboards'),
 				icon: <GoLink />,
 				onClick: () =>
-					copyToClipboard(`${site_url}/workspace/boards/${board.board_id}`),
+					copyToClipboard(`${site_url}/workspace/boards/${board.id}`),
 			},
 			{
 				label: __('Color', 'zenboards'),
@@ -119,7 +119,7 @@ const FolderMap = ({
 				label: __('Delete', 'zenboards'),
 				icon: <FaRegTrashAlt />,
 				styles: { color: 'fg.error', fontWeight: '600' },
-				onClick: () => handleBoardDelete(board.board_id),
+				onClick: () => handleBoardDelete(board.id),
 			},
 		],
 		[handleBoardDelete, setBoardID, setOpenBoardModal]
@@ -131,7 +131,7 @@ const FolderMap = ({
 				label: __('Update', 'zenboards'),
 				icon: <LuPencil />,
 				onClick: () => {
-					if (folder?.board_id) {
+					if (folder?.id) {
 						setProjectId(project.id);
 						setOpenBoardModal(true);
 					} else {
@@ -168,7 +168,7 @@ const FolderMap = ({
 					const boardsInFolder = boardMap[folder.id] || [];
                     
 					return (
-                        <Box key={folder.id || folder.board_id}>
+                        <Box key={folder.id || folder.id}>
 							<Flex
 								justifyContent="space-between"
 								alignItems="center"
@@ -179,7 +179,7 @@ const FolderMap = ({
 									e.stopPropagation();
 									e.preventDefault();
 									isBoard
-										? navigate(`/boards/${folder.board_id}`)
+										? navigate(`/boards/${folder.id}`)
 										: toggleFolder(folder.id);
 								}}
 							>
@@ -210,7 +210,7 @@ const FolderMap = ({
 											_hover={{ bg: 'gray.100' }}
 											borderRadius={2}
 											cursor="pointer"
-											onClick={() => navigate(`/boards/${board.board_id}`)}
+											onClick={() => navigate(`/boards/${board.id}`)}
 										>
 											<Flex alignItems="center" gap={2} p={2}>
 												<Box p={1} borderRadius={1} color={board.icon_color}>

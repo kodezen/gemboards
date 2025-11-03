@@ -63,7 +63,7 @@ const ZBEditableText = ({
             margin={margin}
             padding={padding}
             gap="0px"
-            _hover={{ bg: "transparent" }}
+            _hover={{ bg: hoveredBg ?? "transparent" }}
             disabled={disabled}
             {...editableProps}
             {...restProps}
