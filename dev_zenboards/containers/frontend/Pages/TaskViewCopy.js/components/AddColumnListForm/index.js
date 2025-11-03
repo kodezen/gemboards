@@ -42,7 +42,7 @@ const AddColumnListForm = ({columns, setOpenColumnInput}) => {
                                 onColorChange={(color) =>
                                     setFieldValue("column_color", color)
                                 }
-                                onIconChange={(icon) => setFieldValue("column_icon", icon)}
+                                showIcons={false}
                             />
 
                             <Input

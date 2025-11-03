@@ -58,7 +58,7 @@ const ZBTable = ({
                     {data?.rows.map((row, rowIndex) => (
                         <Table.Row key={rowIndex} _hover={{bg:"#F6F7F8"}}>
                             {data?.columns.map((column, colIndex) => (
-                                <Table.Cell key={colIndex} textAlign={column.textAlign || textAlign} borderInline={cellBorderInline} padding={cellPadding} position={"relative"}>
+                                <Table.Cell key={colIndex} padding="8px 0 8px 8px" textAlign={column.textAlign || textAlign} borderInline={cellBorderInline} padding={cellPadding} position={"relative"}>
                                     {row[column.accessor]}
                                 </Table.Cell>
                             ))}

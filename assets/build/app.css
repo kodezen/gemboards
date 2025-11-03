@@ -365,7 +365,7 @@ body.zenboards-drawer-open--start-xs {
   transition: margin 0.3s ease;
 }
 body.zenboards-drawer-open--start-sm {
-  margin-right: 430px;
+  margin-right: 406px;
   transition: margin 0.3s ease;
 }
 body.zenboards-drawer-open--start-md {
@@ -424,7 +424,7 @@ body.zenboards-drawer-open--start-md {
   top: 0;
   bottom: 0;
   background: #fff;
-  width: 400px;
+  width: 400px !important;
   transition: transform 0.3s ease;
   display: flex;
   flex-direction: column;

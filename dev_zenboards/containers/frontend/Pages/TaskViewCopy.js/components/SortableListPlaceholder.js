@@ -1,14 +1,11 @@
 
-import { Box, Text, VStack } from '@chakra-ui/react';
-import { useSortable } from '@dnd-kit/sortable';
-import { __ } from '@wordpress/i18n';
 import React from 'react';
+import { Box, Text, VStack } from '@chakra-ui/react';
+import { __ } from '@wordpress/i18n';
 
 const SortableListPlaceholder = ({ card, column }) => {
     const isCard = !!card;
     const title = isCard ? card?.title : column?.title;
-    const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: card ? `card-${card?.id}` : `column-${column?.id}` });
-    console.log({ attributes, listeners, setNodeRef, transform, transition, isDragging })
 
     return (
         <Box

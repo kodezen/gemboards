@@ -93,16 +93,16 @@ const ListTab = ({
                         setActiveColumn(null);
                     }}
                 >
-                     <DragOverlay dropAnimation={{ duration: 200, easing: "ease" }}>
-                                             {(activeCard || activeColumn) && (
-                                                 <SortableListPlaceholder
-                                                     card={activeCard}
-                                                     column={activeColumn}
-                                                     isOverlay
-                                                 />
-                                             )}
-                                         </DragOverlay>
-                     
+                    <DragOverlay dropAnimation={{ duration: 200, easing: "ease" }}>
+                        {(activeCard || activeColumn) && (
+                            <SortableListPlaceholder
+                                card={activeCard}
+                                column={activeColumn}
+                                isOverlay
+                            />
+                        )}
+                    </DragOverlay>
+
                     {/* =============== Columns Sortable Context =============== */}
                     <SortableContext
                         items={columns.map((col) => `column-${col.id}`)}
@@ -159,8 +159,8 @@ const ListTab = ({
                     )}
 
                     {openColumnInput && (
-                        <AddColumnListForm 
-                            columns={columns} 
+                        <AddColumnListForm
+                            columns={columns}
                             setOpenColumnInput={setOpenColumnInput}
                         />
                     )}

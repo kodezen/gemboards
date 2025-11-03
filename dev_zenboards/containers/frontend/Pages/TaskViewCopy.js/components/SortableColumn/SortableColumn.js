@@ -1,5 +1,5 @@
-import React, { useState, useMemo, useRef, useDeferredValue } from "react";
-import { Box, Button, Flex, Icon, Text } from "@chakra-ui/react";
+import React, { useState } from "react";
+import { Box, Button, Editable, Flex, Icon, IconButton } from "@chakra-ui/react";
 import { __ } from "@wordpress/i18n";
 import {
   SortableContext,
@@ -11,9 +11,9 @@ import SortableCard from "@ZBComponents/Card/SortableCard";
 import ZBMenu from "@ZBComponents/Chakra/ZBMenu";
 import { useDispatch, useSelector } from "react-redux";
 import { deleteColumn } from "@ZBRedux/slices/BoardSlice/columns/columns";
-import { adjustColor, generatePastelColor } from "../../helper";
+import { adjustOpacity } from "../../helper";
 import ZBEditableText from "@ZBComponents/Chakra/ZBEditableText";
-import { LuArchive } from "react-icons/lu";
+import { LuArchive, LuCheck, LuX } from "react-icons/lu";
 import { RiArrowDownSLine, RiArrowUpSLine } from "react-icons/ri";
 import { CiFlag1 } from "react-icons/ci";
 import { GoPlus } from "react-icons/go";
@@ -24,6 +24,7 @@ import { useParams } from "react-router-dom";
 import ListRow from "../SingleTaskItems/ListRow";
 import GridRow from "../SingleTaskItems/GridRow";
 import { RxDragHandleDots2 } from "react-icons/rx";
+import { tableHeaderData } from "./helper";
 
 const SortableColumn = ({
   index: columnIndex,
@@ -37,11 +38,10 @@ const SortableColumn = ({
   const { boardId } = useParams();
   const boards = useSelector((state) => state.boards);
   const currentBoard = boards?.data?.find(
-    (item) => Number(item?.board_id) === Number(boardId)
+    (item) => Number(item?.id) === Number(boardId)
   );
 
   const dispatch = useDispatch();
-  const colorRef = useRef(generatePastelColor(String(column?.id)));
 
   /** DnD setup for the column itself */
   const {
@@ -59,11 +59,7 @@ const SortableColumn = ({
     },
   });
 
-  const baseBg = column?.column_color || colorRef.current;
-  const editableBg = useMemo(() => adjustColor(baseBg, -6), [baseBg]);
-  const editableBgHovered = useMemo(() => adjustColor(baseBg, -12), [baseBg]);
-  const editableColor = useMemo(() => adjustColor(baseBg, -50), [baseBg]);
-
+  const baseBg = column?.color;
   const getColumnToggleKey = (id) => `zenboard-column-toggle-${id}`;
   const tabView = localStorage.getItem("zenboard-board-type-view") || "Grid";
   const isListTab = tabView === "List";
@@ -82,7 +78,7 @@ const SortableColumn = ({
   });
 
   const handleDeleteColumn = (column_id) => {
-    dispatch(deleteColumn({ column_id, board_id: currentBoard.board_id }));
+    dispatch(deleteColumn({ column_id, board_id: currentBoard?.id }));
   };
 
   const handleCardReorder = (newCards) => {
@@ -162,60 +158,6 @@ const SortableColumn = ({
     }
   };
 
-  const tableHeaderData = {
-    columns: [
-      {
-        header: "Name",
-        accessor: "name",
-        htmlWidth: "50%",
-        textAlign: "left",
-        color: "#586774",
-        fontWeight: "medium",
-        background: "none",
-        borderInline: "none",
-        padding: "16px 7px !important",
-        textTransform: "none",
-      },
-      {
-        header: "Assignees",
-        accessor: "assignees",
-        htmlWidth: "15%",
-        textAlign: "left",
-        color: "#586774",
-        fontWeight: "medium",
-        background: "none",
-        borderInline: "none",
-        padding: "16px 7px !important",
-        textTransform: "none",
-      },
-      {
-        header: "Date",
-        accessor: "date",
-        htmlWidth: "15%",
-        textAlign: "left",
-        color: "#586774",
-        fontWeight: "medium",
-        background: "none",
-        borderInline: "none",
-        padding: "16px 7px !important",
-        textTransform: "none",
-      },
-      {
-        header: "Priority",
-        accessor: "priority",
-        htmlWidth: "15%",
-        textAlign: "left",
-        color: "#586774",
-        fontWeight: "medium",
-        background: "none",
-        borderInline: "none",
-        padding: "16px 7px !important",
-        textTransform: "none",
-      },
-    ],
-    rows: [{ name: "", assignees: "", date: "", priority: "" }],
-  };
-
   return (
     <Flex
       width="100%"
@@ -231,6 +173,7 @@ const SortableColumn = ({
     >
       {isListTab && (
         <>
+          {/* Drag handle icon — only this triggers drag */}
           <Icon
             {...listeners}
             aria-label="drag"
@@ -270,12 +213,11 @@ const SortableColumn = ({
         direction="column"
         gap={isListTab ? "0px" : "8px"}
         width={tabView === "Grid" ? "256px" : "100%"}
-        bg={isListTab ? "" : baseBg}
+        bg={tabView === "Grid" ? adjustOpacity(baseBg, 0.06) : "transparent"}
       >
         {/* Column header */}
         <Box
           {...attributes}
-          // {...listeners}
           display="flex"
           justifyContent={!isListTab && "space-between"}
           alignItems="center"
@@ -283,7 +225,7 @@ const SortableColumn = ({
           padding={isListTab ? "4px" : "0px"}
           borderRadius="4px"
           height={isListTab ? "32px" : "auto"}
-          bg={isListTab ? baseBg : ""}
+          bg={adjustOpacity(baseBg, 0.06)}
         >
           <Flex align="center" gap="8px">
             {/* Drag handle icon — only this triggers drag */}
@@ -302,19 +244,32 @@ const SortableColumn = ({
               />
             )}
 
-            <ZBEditableText
-              value={column?.title || "Untitled"}
-              onValueChange={(val) => { }}
-              onSubmit={() => { }}
-              placeholder={__("Click to edit", "zenboards")}
-              fontWeight="500"
-              fontSize="12px"
-              lineHeight="16px"
-              bg={editableBg}
-              color={editableColor}
-              hoveredBg={editableBgHovered}
-              isSubmitting={false}
-            />
+            <Editable.Root defaultValue={column?.title || "Click to edit"}>
+              <Editable.Preview
+                bg={baseBg}
+                color="#fff"
+                fontWeight="500"
+                fontSize="12px"
+                lineHeight="16px"
+                padding="4px"
+                borderRadius="4px"
+                minHeight="24px"
+              />
+              <Editable.Input
+                padding="4px"
+                minHeight="24px"
+                fontWeight="500"
+                fontSize="12px"
+                lineHeight="16px"
+              />
+              <Editable.Control>
+                <Editable.SubmitTrigger asChild>
+                  <IconButton variant="outline" size="xs" height='auto' padding={1}>
+                    <LuCheck />
+                  </IconButton>
+                </Editable.SubmitTrigger>
+              </Editable.Control>
+            </Editable.Root>
           </Flex>
 
           <Box display="flex" gap="4px" alignItems="center">

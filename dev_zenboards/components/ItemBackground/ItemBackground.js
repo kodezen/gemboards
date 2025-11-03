@@ -1,139 +1,134 @@
 import { useState } from 'react';
 import {
     Box,
-    Button,
     HStack,
     Popover,
     Circle,
-    Input,
     Portal,
-    Flex,
     Grid,
     IconButton,
+    Text,
+    Separator,
 } from '@chakra-ui/react';
 import { __ } from '@wordpress/i18n';
-import { useFormikContext } from 'formik';
+import IconPicker from '@ZBComponents/IconPicker/IconPicker';
+import * as FaIcons from "react-icons/fa";
+import * as MdIcons from "react-icons/md";
 
 const colors = [
-    '#22A06B',
-    '#6B38EC',
-    '#388BFF',
-    '#E2483D',
-    '#CD519D',
-    '#000',
-    '#EA580C',
-    '#E2B203',
-    '#0891B2',
-    '#E0E4E8',
+    '#F43F5E', '#0EA5E9', '#10B981', '#8B5CF6', '#F59E0B', '#64748B',
+    '#1E293B', '#A855F7', '#14B8A6', '#F87171', '#C084FC', '#60A5FA',
+    '#4ADE80', '#FACC15', '#FB923C', '#94A3B8', '#18181B', '#F5F5F5',
 ];
 
-const ItemBackground = ({onColorChange, onIconChange}) => {
+const allIcons = { ...FaIcons, ...MdIcons };
+
+const ItemBackground = ({ onColorChange, onIconChange, showIcons = true }) => {
     const [bgColor, setBgColor] = useState('#388BFF');
-    const [letter, setLetter] = useState('M');
+    const [selectedLetter, setSelectedLetter] = useState('M');
+    const [selectedIcon, setSelectedIcon] = useState(null);
 
     const letters = Array.from({ length: 26 }, (_, i) => String.fromCharCode(65 + i));
 
+    const ButtonContent = () => {
+        if (selectedIcon && allIcons[selectedIcon]) {
+            const IconComponent = allIcons[selectedIcon];
+            return <IconComponent size={18} />;
+        }
+        return <Text fontWeight="500">{selectedLetter}</Text>;
+    };
+
     return (
-        <Popover.Root
-            positioning={{
-                placement: 'bottom-start',
-            }}
-        >
+        <Popover.Root positioning={{ placement: 'bottom-start' }}>
             <Popover.Trigger asChild>
                 <IconButton
                     size="sm"
                     variant="plain"
                     background={bgColor}
-                    borderRadius=" 4px"
-                    fontWeight=" 500"
-                    fontSize="16px"
-                    color='var(--zenboards-secondary-color)'
+                    borderRadius="4px"
+                    color="var(--zenboards-secondary-color)"
                     padding="2px 8px"
+                    fontWeight="500"
+                    fontSize="16px"
                 >
-                    {__(letter, 'zenboards')}
+                    {showIcons && <ButtonContent />}
                 </IconButton>
             </Popover.Trigger>
+
             <Portal>
                 <Popover.Positioner>
                     <Popover.Content style={{ zIndex: 9999 }} spaceY="20px">
                         <Popover.Arrow />
-                        <Popover.Body>
+                        <Popover.Body marginTop="0 !important">
                             <Popover.Title fontWeight="medium" color="#586774">
                                 {__('Color', 'zenboards')}
                             </Popover.Title>
 
-                            <HStack
-                                spacing={2}
-                                paddingBlock={'16px'}
-                                wrap="wrap"
-                            >
+                            <HStack spacing={2} paddingBlock="16px" wrap="wrap">
                                 {colors.map((color, index) => (
                                     <Box
                                         key={index}
                                         p="2px"
                                         borderRadius="full"
-                                        tabIndex={0}
                                         bg={bgColor === color ? color : 'transparent'}
                                     >
                                         <Circle
                                             size="20px"
-                                            bg={color || '#6B38EC'}
+                                            bg={color}
                                             cursor="pointer"
-                                            display={'absolute'}
-                                            border="2px solid #FFFF"
-                                            onClick={() =>{
+                                            border="2px solid #fff"
+                                            onClick={() => {
                                                 setBgColor(color);
-                                                onColorChange(color);
+                                                onColorChange?.(color);
                                             }}
                                         />
                                     </Box>
                                 ))}
                             </HStack>
 
-                            {/* <Flex
-                                justifyContent={'space-between'}
-                                gap={'4px'}
-                            >
-                                <Input placeholder="Search" size="xs" />
-                                <Button
-                                    variant="plain"
-                                    border={'1px solid #CCE0FF'}
-                                    color={'#0C66E4'}
-                                    borderRadius={'4px'}
-                                    size={'xs'}
-                                >
-                                    {__('Upload', 'zenboards')}
-                                </Button>
-                            </Flex> */}
+                            {showIcons ? (
+                                <>
+                                    <Grid templateColumns="repeat(7, 1fr)" gap={'4px'} marginTop={'4px'}>
+                                        {letters.map((letter) => (
+                                            <Box
+                                                key={letter}
+                                                as="button"
+                                                border="1px solid"
+                                                borderColor="gray.300"
+                                                borderRadius="md"
+                                                textAlign="center"
+                                                fontSize="14px"
+                                                p="4px"
+                                                bg={selectedLetter === letter && !selectedIcon ? bgColor : 'transparent'}
+                                                _hover={{ bg: 'gray.100' }}
+                                                onClick={() => {
+                                                    setSelectedLetter(letter);
+                                                    setSelectedIcon(null);
+                                                    onIconChange?.(letter);
+                                                }}
+                                            >
+                                                {__(letter, 'zenboards')}
+                                            </Box>
+                                        ))}
+                                    </Grid>
 
-                            <Grid
-                                templateColumns="repeat(7, 1fr)"
-                                gap={'4px'}
-                                marginTop={'4px'}
-                            >
-                                {letters.map((letterItem, index) => (
-                                    <Box
-                                        key={index}
-                                        as="button"
-                                        border="1px solid"
-                                        borderColor="gray.300"
-                                        borderRadius="md"
-                                        textAlign="center"
-                                        fontSize="14px"
-                                        padding={'6px'}
-                                        onClick={() => {
-                                            setLetter(letterItem);
-                                            onIconChange(letterItem);
+                                    <HStack margin="16px 0">
+                                        <Separator flex="1" />
+                                        <Text flexShrink="0">Or</Text>
+                                        <Separator flex="1" />
+                                    </HStack>
+
+                                    <IconPicker
+                                        onSelect={(iconName) => {
+                                            setSelectedIcon(iconName);
+                                            setSelectedLetter(null);
+                                            onIconChange?.(iconName);
                                         }}
-                                        bg={letter === letterItem ? bgColor : "transparent"}
-                                        _hover={{
-                                            bg: "gray.100",
-                                        }}
-                                    >
-                                        {__(letterItem, 'zenboards')}
-                                    </Box>
-                                ))}
-                            </Grid>
+                                    />
+                                </>
+                            ) : (
+                                null
+                            )}
                         </Popover.Body>
                     </Popover.Content>
                 </Popover.Positioner>
