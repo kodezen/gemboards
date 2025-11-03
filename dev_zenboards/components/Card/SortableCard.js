@@ -1,13 +1,14 @@
 import React, { useEffect, useState } from 'react';
-import { Box, Icon, IconButton } from '@chakra-ui/react';
+import { Box } from '@chakra-ui/react';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { useDndMonitor } from '@dnd-kit/core';
 import { API, makeRequest, namespace, useQuery } from '@ZBUtils/helper';
 import ColumnCard from '@ZBComponents/Card/ColumnCard';
-// import ViewTask from '@ZBContainers/frontend/Pages/TaskView/ViewTask';
-import { RxDragHandleDots2 } from 'react-icons/rx'; // drag handle icon
 import ViewTask from '@ZBContainers/frontend/Pages/TaskViewCopy.js/ViewTaskDrawer';
+import { Formik } from 'formik';
+import { useDispatch } from 'react-redux';
+import { setTaskPriority } from '@ZBRedux/slices/BoardSlice/TaskDetailsActions/TaskDetailsActions'; // <-- adjust if path differs
 
 const SortableCard = ({
   card,
@@ -38,19 +39,11 @@ const SortableCard = ({
     },
   });
 
+  const dispatch = useDispatch();
+
   const [isOpenModal, setIsOpenModal] = useState(false);
   const [isSorting, setIsSorting] = useState(false);
-  const [cardData, setCardData] = useState(false);
-  // console.log({card,
-  // columnId,
-  // cardIndex,
-  // columnIndex,
-  // openCardId,
-  // setOpenCardId,
-  // onCardPriorityChange,
-  // onCardDateChange, isOpenModal})
 
-  // Monitor DnD state for UI disablement
   useDndMonitor({
     onDragStart: () => setIsSorting(true),
     onDragEnd: () => setIsSorting(false),
@@ -72,18 +65,12 @@ const SortableCard = ({
   }, [task_id, isOpenModal]);
 
   useEffect(() => {
-    if(Number(card?.task_id) === Number(task_id)) {
-      // makeRequest('get_card', {
-      //   card_id: card?.id
-      // }).then(res => {
-      //   console.log({res})
-      // }) 
-      API.get(namespace + 'cards/' +card?.id).then(res => {
-        console.log({res})
-      }) 
+    if (Number(card?.task_id) === Number(task_id)) {
+      makeRequest('get_card', { card_id: card?.id }).then(res => {
+        console.log({ res });
+      });
     }
   }, [task_id]);
-
 
   return (
     <Box
@@ -97,29 +84,45 @@ const SortableCard = ({
         position: 'relative',
       }}
     >
+      <Formik
+        initialValues={card || {}}
+        enableReinitialize
+        onSubmit={(values) => {
+          if (values?.task_id && values?.priority) {
+            dispatch(
+              setTaskPriority({
+                task_id: values.task_id,
+                priority: values.priority,    
+                board_id: card?.board_id,
+                column_id: columnId,
+              })
+            );
+          }
+        }}
+      >
+        <ColumnCard
+          taskId={card.task_id}
+          cardIndex={cardIndex}
+          columnIndex={columnIndex}
+          title={card.title}
+          cardData={card}
+          date_time={card.date_time}
+          assignee={card.assignee}
+          columnId={columnId}
+          cardId={card.id}
+          openCardId={openCardId}
+          setOpenCardId={setOpenCardId}
+          disableAssigneeEdit={isSorting}
+          priority={card.priority}
+          due_date={card.due_date}
+          disablePriorityEdit={isSorting}
+          disableDateEdit={isSorting}
+          onPriorityChange={onCardPriorityChange}
+          onDateChange={onCardDateChange}
+          listeners={listeners}
+        />
+      </Formik>
 
-      <ColumnCard
-        taskId={card.task_id}
-        cardIndex={cardIndex}
-        columnIndex={columnIndex}
-        title={card.title}
-        date_time={card.date_time}
-        assignee={card.assignee}
-        columnId={columnId}
-        cardId={card.id}
-        openCardId={openCardId}
-        setOpenCardId={setOpenCardId}
-        disableAssigneeEdit={isSorting}
-        priority={card.priority}
-        due_date={card.due_date}
-        disablePriorityEdit={isSorting}
-        disableDateEdit={isSorting}
-        onPriorityChange={onCardPriorityChange}
-        onDateChange={onCardDateChange}
-        listeners={listeners}
-      />
-
-      {/* Card details modal */}
       <ViewTask
         key={`task-modal-${card.id}`}
         cardIndex={cardIndex}

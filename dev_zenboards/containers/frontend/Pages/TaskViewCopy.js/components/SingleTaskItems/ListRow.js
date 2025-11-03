@@ -65,7 +65,6 @@ const ListRow = ({
                                     }}
                                 />
 
-
                                 <Flex align="center" gap="6px">
                                     {/* Rgiht now commented. Will be used later */}
                                     {/* Assignees picker button */}

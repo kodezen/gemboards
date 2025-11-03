@@ -1,33 +1,29 @@
 import { useState } from 'react';
-import {
-    Box,
-    Button,
-    HStack,
-    Popover,
-    Circle,
-    Input,
-    Portal,
-    Flex,
-    Grid,
-    IconButton,
-} from '@chakra-ui/react';
+import { Box, HStack, Popover, Circle, Portal, Grid, IconButton, } from '@chakra-ui/react';
 import { __ } from '@wordpress/i18n';
-import { useFormikContext } from 'formik';
 
 const colors = [
-    '#22A06B',
-    '#6B38EC',
-    '#388BFF',
-    '#E2483D',
-    '#CD519D',
-    '#000',
-    '#EA580C',
-    '#E2B203',
-    '#0891B2',
-    '#E0E4E8',
+    '#F43F5E',
+    '#0EA5E9',
+    '#10B981',
+    '#8B5CF6',
+    '#F59E0B',
+    '#64748B',
+    '#1E293B',
+    '#A855F7',
+    '#14B8A6',
+    '#F87171',
+    '#C084FC',
+    '#60A5FA',
+    '#4ADE80',
+    '#FACC15',
+    '#FB923C',
+    '#94A3B8',
+    '#18181B',
+    '#F5F5F5',
 ];
 
-const ItemBackground = ({onColorChange, onIconChange}) => {
+const ItemBackground = ({onColorChange, onIconChange, showIcons = true}) => {
     const [bgColor, setBgColor] = useState('#388BFF');
     const [letter, setLetter] = useState('M');
 
@@ -50,14 +46,14 @@ const ItemBackground = ({onColorChange, onIconChange}) => {
                     color='var(--zenboards-secondary-color)'
                     padding="2px 8px"
                 >
-                    {__(letter, 'zenboards')}
+                    {showIcons && __(letter, 'zenboards')}
                 </IconButton>
             </Popover.Trigger>
             <Portal>
                 <Popover.Positioner>
                     <Popover.Content style={{ zIndex: 9999 }} spaceY="20px">
                         <Popover.Arrow />
-                        <Popover.Body>
+                        <Popover.Body marginTop="0 !important">
                             <Popover.Title fontWeight="medium" color="#586774">
                                 {__('Color', 'zenboards')}
                             </Popover.Title>
@@ -90,50 +86,38 @@ const ItemBackground = ({onColorChange, onIconChange}) => {
                                 ))}
                             </HStack>
 
-                            {/* <Flex
-                                justifyContent={'space-between'}
-                                gap={'4px'}
-                            >
-                                <Input placeholder="Search" size="xs" />
-                                <Button
-                                    variant="plain"
-                                    border={'1px solid #CCE0FF'}
-                                    color={'#0C66E4'}
-                                    borderRadius={'4px'}
-                                    size={'xs'}
+                            {showIcons ? (
+                                <Grid
+                                    templateColumns="repeat(7, 1fr)"
+                                    gap={'4px'}
+                                    marginTop={'4px'}
                                 >
-                                    {__('Upload', 'zenboards')}
-                                </Button>
-                            </Flex> */}
-
-                            <Grid
-                                templateColumns="repeat(7, 1fr)"
-                                gap={'4px'}
-                                marginTop={'4px'}
-                            >
-                                {letters.map((letterItem, index) => (
-                                    <Box
-                                        key={index}
-                                        as="button"
-                                        border="1px solid"
-                                        borderColor="gray.300"
-                                        borderRadius="md"
-                                        textAlign="center"
-                                        fontSize="14px"
-                                        padding={'6px'}
-                                        onClick={() => {
-                                            setLetter(letterItem);
-                                            onIconChange(letterItem);
-                                        }}
-                                        bg={letter === letterItem ? bgColor : "transparent"}
-                                        _hover={{
-                                            bg: "gray.100",
-                                        }}
-                                    >
-                                        {__(letterItem, 'zenboards')}
-                                    </Box>
-                                ))}
-                            </Grid>
+                                    {letters.map((letterItem, index) => (
+                                        <Box
+                                            key={index}
+                                            as="button"
+                                            border="1px solid"
+                                            borderColor="gray.300"
+                                            borderRadius="md"
+                                            textAlign="center"
+                                            fontSize="14px"
+                                            padding={'6px'}
+                                            onClick={() => {
+                                                setLetter(letterItem);
+                                                onIconChange(letterItem);
+                                            }}
+                                            bg={letter === letterItem ? bgColor : "transparent"}
+                                            _hover={{
+                                                bg: "gray.100",
+                                            }}
+                                        >
+                                            {__(letterItem, 'zenboards')}
+                                        </Box>
+                                    ))}
+                                </Grid>
+                            ) : (
+                                null
+                            )}
                         </Popover.Body>
                     </Popover.Content>
                 </Popover.Positioner>

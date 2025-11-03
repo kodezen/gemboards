@@ -247,9 +247,9 @@ const boardSlice = createSlice({
                 const columnData = action.meta.arg;
                 const newColumnData = getColumnData(columnData);
 
-                const foundBoard = state.data.find((item) => item.id === columnData.board_id);
+                const foundBoard = state.data.find((item) => Number(item.id) === Number(columnData.board_id));
                 if (!foundBoard) return;
-
+                
                 // Optimistically add the new column with a temporary ID
                 foundBoard.columns = [...foundBoard.columns, newColumnData];
             })
@@ -367,10 +367,10 @@ const boardSlice = createSlice({
             .addCase(deleteColumn.fulfilled, (state, action) => {
                 const { board_id, column_id } = action.payload;
 
-                const foundBoard = state.data.find((item) => item.id === board_id);
+                const foundBoard = state.data.find((item) => Number(item.id) === Number(board_id));
                 if (!foundBoard) return;
 
-                foundBoard.columns = foundBoard.columns.filter((item) => item.id !== column_id);
+                foundBoard.columns = foundBoard.columns.filter((item) => Number(item.id) !== Number(column_id));
             })
             // Card Management
             .addCase(createCard.pending, (state, action) => {

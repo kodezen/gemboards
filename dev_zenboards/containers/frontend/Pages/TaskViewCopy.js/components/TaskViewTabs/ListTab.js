@@ -5,6 +5,7 @@ import {
     closestCenter,
     rectIntersection,
     DndContext,
+    DragOverlay,
 } from "@dnd-kit/core";
 import {
     SortableContext,
@@ -14,12 +15,15 @@ import { GoPlus } from "react-icons/go";
 import SortableColumn from "../SortableColumn/SortableColumn";
 import ItemBackground from "@ZBComponents/ItemBackground/ItemBackground";
 import AddColumnListForm from "../AddColumnListForm";
+import SortableListPlaceholder from "../SortableListPlaceholder";
 
 /**
  * ListTab Component
  * Handles vertical column sorting and nested card sorting within columns.
  */
 const ListTab = ({
+    activeCard,
+    activeColumn,
     handleDragStart,
     sensors,
     handleDragEnd,
@@ -40,7 +44,7 @@ const ListTab = ({
                 padding="16px 12px 16px 16px"
                 gap="16px"
                 alignItems="flex-start"
-                height="calc(100vh - 196px)"
+                height="calc(100vh - 94px)"
             >
                 <DndContext
                     sensors={sensors}
@@ -89,6 +93,16 @@ const ListTab = ({
                         setActiveColumn(null);
                     }}
                 >
+                    <DragOverlay dropAnimation={{ duration: 200, easing: "ease" }}>
+                        {(activeCard || activeColumn) && (
+                            <SortableListPlaceholder
+                                card={activeCard}
+                                column={activeColumn}
+                                isOverlay
+                            />
+                        )}
+                    </DragOverlay>
+
                     {/* =============== Columns Sortable Context =============== */}
                     <SortableContext
                         items={columns.map((col) => `column-${col.id}`)}
@@ -109,8 +123,8 @@ const ListTab = ({
                             ))}
                     </SortableContext>
                 </DndContext>
-
                 {/* =============== Add Column Input Section =============== */}
+
                 <Flex
                     cursor="pointer"
                     gap="8px"
@@ -145,8 +159,8 @@ const ListTab = ({
                     )}
 
                     {openColumnInput && (
-                        <AddColumnListForm 
-                            columns={columns} 
+                        <AddColumnListForm
+                            columns={columns}
                             setOpenColumnInput={setOpenColumnInput}
                         />
                     )}
