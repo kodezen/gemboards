@@ -4,7 +4,7 @@ import { Box, Button, Flex, Text } from "@chakra-ui/react";
 import { closestCenter, DndContext, PointerSensor, useSensor, useSensors } from "@dnd-kit/core";
 import { arrayMove, SortableContext, verticalListSortingStrategy } from "@dnd-kit/sortable";
 import { GoPlus } from "react-icons/go";
-import BacklogCard from "../backlog";
+import BacklogCard from "../BacklogSprints";
 import { useDispatch, useSelector } from "react-redux";
 import { useState } from "react";
 import { useCallback } from "react";
@@ -14,6 +14,8 @@ import ZBTable from "@ZBComponents/Chakra/ZBTable";
 import { sortCardOrder, updateCard } from "@ZBRedux/slices/BoardSlice/cards/cards";
 import { setTaskPriority } from "@ZBRedux/slices/BoardSlice/TaskDetailsActions/TaskDetailsActions";
 import ListRow from "../../../components/SingleTaskItems/ListRow";
+import BacklogSprints from "../BacklogSprints";
+import CreateSprint from "../BacklogSprints/CreataSprint";
 
 /**
  * ListTab Component
@@ -22,6 +24,7 @@ import ListRow from "../../../components/SingleTaskItems/ListRow";
 export default function Backlog() {
     const { scrumBoards } = useSelector((state) => state.boards);
     const [openTaskInput, setOpenTaskInput] = useState(false);
+    const [openSprintModal, setOpenSprintModal] = useState(false);
     const [showCards, setShowCards] = useState(true);
     const [newTask, setNewTask] = useState({
         title: "",
@@ -82,11 +85,6 @@ export default function Backlog() {
             return String(d);
         }
     };
-
-    const handleCreateSprint = (e) => {
-        e.preventDefault();
-
-    }
 
     const handleCardReorder = () => {
 
@@ -254,7 +252,7 @@ export default function Backlog() {
                                 bg="white"
                                 color="#454f59"
                                 border="1px solid #e0e4e8"
-                                onClick={handleCreateSprint}
+                                onClick={() => setOpenSprintModal(true)}
                             >
                                 {__("Create Sprint", "zenboards")}
                             </Button>
@@ -341,7 +339,16 @@ export default function Backlog() {
                     </Flex>
                 </Flex>
 
+                <BacklogSprints />
 
+                {/* sprint Modal */}
+                {openSprintModal && (
+                    <CreateSprint
+                        isOpen={openSprintModal}
+                        onClose={() => setOpenSprintModal(false)}
+                        currentBoard={currentBoard}
+                    />
+                )}
             </Flex>
         </Box>
     );

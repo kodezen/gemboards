@@ -25,3 +25,45 @@ export const responsiveContent = {
     minW: { base: "100%", md: "100%", lg: "680px", xl: "700px" },
     maxW: { base: "100%", md: "100%", lg: "680px", xl: "700px" }
 };
+
+export const ZBInput = {
+    border: "1px solid #E0E4E8",
+    height: "36px",
+    width: "100%",
+    padding: "0 8px",
+    borderRadius: "4px",
+    margin: "0",
+    background: "transparent !important",
+    color: "#141A24 !important",
+    _hover: {
+        border: "1px solid #E0E4E8 !important",
+        boxShadow: "none !important",
+        outline: "none !important"
+    },
+    _focus: {
+        border: "1px solid #E0E4E8 !important",
+        boxShadow: "none !important",
+        outline: "none !important"
+    },
+};
+
+export const ZBTextarea = {
+    border: "1px solid #E0E4E8",
+    height: "100px",
+    width: "100%",
+    padding: "12px",
+    borderRadius: "4px",
+    margin: "0",
+    background: "transparent !important",
+    color: "#141A24 !important",
+    _hover: {
+        border: "1px solid #E0E4E8 !important",
+        boxShadow: "none !important",
+        outline: "none !important"
+    },
+    _focus: {
+        border: "1px solid #E0E4E8 !important",
+        boxShadow: "none !important",
+        outline: "none !important"
+    },
+}

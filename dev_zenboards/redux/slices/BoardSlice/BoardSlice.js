@@ -10,6 +10,7 @@ import { addTaskComment } from "./comments/comments";
 import { addCheckListInCard, deleteCheckListInCard, toggleCheckListItem } from "./checkList/checkList";
 import { createLabel, deleteLabel, updateTaskLabels } from "./TaskDetailsActions/TaskDetailsActions";
 import { deleteProject } from "../projectSlice/projectSlice";
+import { createSprint } from "./sprints/sprints";
 
 export const getAllWpUsers = createAsyncThunk('zenBoards/getAllWpUsers', async (_, thunkAPI) => {
     if (current_user_id === "0" || !current_user_id) return;
@@ -894,6 +895,14 @@ const boardSlice = createSlice({
                     }
                     return label
                 });
+            })
+
+            // manage backlog sprints
+            .addCase(createSprint.fulfilled, (state, action) => {
+                const { res, board_id } = action.payload;
+
+                const board = state.scrumBoards.find(b => Number(b.id) === Number(board_id));
+                if (!board) return;
             })
     },
 })
