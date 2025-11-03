@@ -183,7 +183,7 @@ const SortableColumn = ({
             color="gray.500"
             cursor="grab"
             zIndex="10"
-            marginTop="12px"
+            marginTop="6px"
             _hover={{ bg: 'transparent', color: 'gray.700' }}
             _active={{ cursor: 'grabbing' }}
           />
@@ -199,7 +199,6 @@ const SortableColumn = ({
             minWidth="auto"
             height="auto"
             padding={1}
-            marginTop="6px"
             _hover={{ bg: "var(--zenboards-secondary-color)" }}
           >
             {toggleOn ? <RiArrowUpSLine /> : <RiArrowDownSLine />}
