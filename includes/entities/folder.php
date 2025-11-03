@@ -14,7 +14,6 @@ class Folder extends AbstractEntity {
 		'project_id' => 0,
 		'parent_id'  => null,
 		'title'      => '',
-		'slug'       => '',
 		'is_private' => false,
 		'created_at' => '',
 		'updated_at' => '',
@@ -30,10 +29,6 @@ class Folder extends AbstractEntity {
 
 	public function get_title( string $context = 'view' ) {
 		return $this->get_prop( 'title', $context );
-	}
-
-	public function get_slug( string $context = 'view' ) {
-		return $this->get_prop( 'slug', $context );
 	}
 
 	protected function get_is_private( string $context = 'view' ) {
@@ -62,10 +57,6 @@ class Folder extends AbstractEntity {
 
 	public function set_title( string $value ) {
 		$this->set_prop( 'title', $value );
-	}
-
-	public function set_slug( string $value ) {
-		$this->set_prop( 'slug', $value );
 	}
 
 	public function set_is_private( bool $value ) {

@@ -208,6 +208,7 @@ class Boards extends WP_REST_Controller {
 				'sort_order' => $column->get_sort_order(),
 				'board_id'   => $board_id,
 				'title'      => $column->get_title(),
+				'color'      => $column->get_color(),
 				'cards'      => $this->get_card_data( $board_id, $cards ),
 			];
 		}
