@@ -2,12 +2,17 @@ import React from 'react';
 import { __ } from '@wordpress/i18n';
 import ReactModalFormik from '@ZBComponents/Modal/ReactFormikModal';
 import FormInner from './FormInner';
+import { useDispatch } from 'react-redux';
+import { createSprint } from '@ZBRedux/slices/BoardSlice/sprints/sprints';
 
 const CreateSprint = ({
     isOpen = false,
     onClose,
     currentBoard
 }) => {
+
+    const dispatch = useDispatch();
+
     return (
         <ReactModalFormik
             onRequestClose={onClose}
@@ -27,6 +32,7 @@ const CreateSprint = ({
                     goal: ""
                 },
                 onSubmit: (values, { setSubmitting }) => {
+                    dispatch(createSprint({board_id: currentBoard?.id, ...values}));
                     console.log(values);
                     setSubmitting(false);
                 },

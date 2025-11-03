@@ -339,7 +339,9 @@ export default function Backlog() {
                     </Flex>
                 </Flex>
 
-                <BacklogSprints />
+                <BacklogSprints
+                    currentBoard={currentBoard}
+                />
 
                 {/* sprint Modal */}
                 {openSprintModal && (

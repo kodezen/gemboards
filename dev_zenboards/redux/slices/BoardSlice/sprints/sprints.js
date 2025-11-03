@@ -26,4 +26,22 @@ export const createSprint = createAsyncThunk('zenBoards/createSprint', ({board_i
         );
         return thunkAPI.rejectWithValue(error.message);
     }
-})
+});
+
+export const getAllSprints = createAsyncThunk('zenBoards/getAllSprints', ({board_id, project_id}, thunkAPI) => {
+    try {
+        return API.get(`zenboards-pro/v1/sprints?project_id=${project_id}`)
+            .then((res) => {
+                return {res: res.data, board_id, project_id};
+            })
+    } catch (error) {
+        thunkAPI.dispatch(
+            showNotification({
+                message: error,
+                isShow: true,
+                type: 'error',
+            })
+        );
+        return thunkAPI.rejectWithValue(error.message);
+    }
+});

@@ -9,9 +9,17 @@ import { arrayMove, SortableContext, verticalListSortingStrategy } from '@dnd-ki
 import { closestCenter, DndContext, PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
 import { useCallback } from 'react';
 import SortableCard from '@ZBComponents/Card/SortableCard';
+import { useEffect } from 'react';
+import { getAllSprints } from '@ZBRedux/slices/BoardSlice/sprints/sprints';
 
-export default function BacklogSprints () {
+export default function BacklogSprints ({currentBoard}) {
     const { scrumBoards } = useSelector((state) => state.boards);
+
+    const dispatch = useDispatch();
+
+    useEffect(() =>{
+        dispatch(getAllSprints({board_id: currentBoard?.id, project_id: currentBoard?.project_id}));
+    },[])
 
     return (
         <Flex width="100%" alignItems="flex-start" gap="4px" >
