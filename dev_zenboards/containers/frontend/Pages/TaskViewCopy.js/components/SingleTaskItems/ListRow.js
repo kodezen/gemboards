@@ -17,6 +17,7 @@ const ListRow = ({
     column = {},
     setOpenTaskInput,
     isBacklog = false,
+    isBacklogSprint = false,
     backlogCards = [],
 }) => {
     const { boardId } = useParams();
@@ -35,7 +36,7 @@ const ListRow = ({
                 title: "",
                 board_id: boardId,
                 id: `temp-${Date.now()}`,
-                sprint_id: 1,
+                sprint_id: isBacklogSprint ? column?.id : 0,
                 sort_order: isBacklog ? backlogCards.length + 1 : column?.cards?.length + 1 ?? 1,
                 due_date: ''
             }}

@@ -24,6 +24,7 @@ import { useParams } from "react-router-dom";
 import ListRow from "../SingleTaskItems/ListRow";
 import GridRow from "../SingleTaskItems/GridRow";
 import { RxDragHandleDots2 } from "react-icons/rx";
+import { primaryBtn } from "../../../../../../../assets/scss/chakra";
 
 const SortableColumn = ({
   index: columnIndex,
@@ -35,8 +36,8 @@ const SortableColumn = ({
   setOpenCardId,
 }) => {
   const { boardId } = useParams();
-  const boards = useSelector((state) => state.boards);
-  const currentBoard = boards?.data?.find(
+  const {data: kanabanBoards, scrumBoards} = useSelector((state) => state.boards);
+  const currentBoard = [...kanabanBoards, ...scrumBoards].find(
     (item) => Number(item?.id) === Number(boardId)
   );
 
@@ -277,7 +278,7 @@ const SortableColumn = ({
           {...attributes}
           // {...listeners}
           display="flex"
-          justifyContent={!isListTab && "space-between"}
+          justifyContent={"space-between"}
           alignItems="center"
           cursor="grab"
           padding={isListTab ? "4px" : "0px"}
@@ -285,70 +286,87 @@ const SortableColumn = ({
           height={isListTab ? "32px" : "auto"}
           bg={isListTab ? baseBg : ""}
         >
-          <Flex align="center" gap="8px">
-            {/* Drag handle icon — only this triggers drag */}
-            {!isListTab && (
-              <Icon
-                {...listeners}
-                aria-label="drag"
-                as={RxDragHandleDots2}
-                size="sm"
-                variant="ghost"
-                color="gray.500"
-                cursor="grab"
-                zIndex="10"
-                _hover={{ bg: 'transparent', color: 'gray.700' }}
-                _active={{ cursor: 'grabbing' }}
-              />
-            )}
+          <Flex
+            justifyContent={!isListTab && "space-between"}
+            alignItems="center"
+          >
+            <Flex align="center" gap="8px">
+              {/* Drag handle icon — only this triggers drag */}
+              {!isListTab && (
+                <Icon
+                  {...listeners}
+                  aria-label="drag"
+                  as={RxDragHandleDots2}
+                  size="sm"
+                  variant="ghost"
+                  color="gray.500"
+                  cursor="grab"
+                  zIndex="10"
+                  _hover={{ bg: 'transparent', color: 'gray.700' }}
+                  _active={{ cursor: 'grabbing' }}
+                />
+              )}
 
-            <ZBEditableText
-              value={column?.title || "Untitled"}
-              onValueChange={(val) => { }}
-              onSubmit={() => { }}
-              placeholder={__("Click to edit", "zenboards")}
-              fontWeight="500"
-              fontSize="12px"
-              lineHeight="16px"
-              bg={editableBg}
-              color={editableColor}
-              hoveredBg={editableBgHovered}
-              isSubmitting={false}
-            />
+              <ZBEditableText
+                value={column?.title || "Untitled"}
+                onValueChange={(val) => { }}
+                onSubmit={() => { }}
+                placeholder={__("Click to edit", "zenboards")}
+                fontWeight="500"
+                fontSize="12px"
+                lineHeight="16px"
+                bg={editableBg}
+                color={editableColor}
+                hoveredBg={editableBgHovered}
+                isSubmitting={false}
+              />
+            </Flex>
+
+            <Box display="flex" gap="4px" alignItems="center">
+              <ZBMenu
+                btnStyles={{ bg: "transparent" }}
+                items={[
+                  {
+                    label: __("Delete", "zenboards"),
+                    value: "delete",
+                    icon: <LuArchive />,
+                    styles: {
+                      color: "fg.error",
+                      fontWeight: "600",
+                      _hover: { bg: "bg.error", color: "fg.error" },
+                    },
+                    onClick: () => handleDeleteColumn(column?.id),
+                  },
+                ]}
+              />
+
+              {!openTaskInput && (
+                <Button
+                  variant="plain"
+                  justifyContent="flex-start"
+                  gap="4px"
+                  minWidth="auto"
+                  height="auto"
+                  padding={tabView !== "List" && 0}
+                  onClick={() => setOpenTaskInput(true)}
+                >
+                  <GoPlus /> {tabView === "List" && __("Add Task", "zenboards")}
+                </Button>
+              )}
+            </Box>
           </Flex>
 
-          <Box display="flex" gap="4px" alignItems="center">
-            <ZBMenu
-              btnStyles={{ bg: "transparent" }}
-              items={[
-                {
-                  label: __("Delete", "zenboards"),
-                  value: "delete",
-                  icon: <LuArchive />,
-                  styles: {
-                    color: "fg.error",
-                    fontWeight: "600",
-                    _hover: { bg: "bg.error", color: "fg.error" },
-                  },
-                  onClick: () => handleDeleteColumn(column?.id),
-                },
-              ]}
-            />
+          {tabView === "backlog" && (
+            <Button {...primaryBtn} size="sm" height="24px !important" padding="0 12px !important"
+              onClick={(e) => {
+                e.stopPropagation;
 
-            {!openTaskInput && (
-              <Button
-                variant="plain"
-                justifyContent="flex-start"
-                gap="4px"
-                minWidth="auto"
-                height="auto"
-                padding={tabView !== "List" && 0}
-                onClick={() => setOpenTaskInput(true)}
-              >
-                <GoPlus /> {tabView === "List" && __("Add Task", "zenboards")}
-              </Button>
-            )}
-          </Box>
+              }}
+            >
+              {column.is_active && __("Complete sprint", "zenboards")}
+              {!column.is_active && !column.is_completed && __('Start sprint', 'zenboards')}
+            </Button>
+          )}
         </Box>
 
         {/* Cards area */}
@@ -409,6 +427,8 @@ const SortableColumn = ({
               formatDate={formatDate}
               newTask={newTask}
               setNewTask={setNewTask}
+              isBacklog={tabView === "backlog" ? true : false}
+              isBacklogSprint={tabView === "backlog" ? true : false}
               setCurrentColumnId={setCurrentColumnId}
               column={column}
               setOpenTaskInput={setOpenTaskInput}

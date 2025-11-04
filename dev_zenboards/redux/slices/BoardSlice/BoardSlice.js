@@ -405,6 +405,18 @@ const boardSlice = createSlice({
                 const { columnId, res: newCard, boardId, cardData } = action.payload;
 
                 const isBacklogCard = newCard?.column_id === 0;
+                const isBacklogSprintCard = newCard?.column_id === 0 && newCard?.sprint_id;
+
+                if (isBacklogSprintCard) {
+                    const foundBoard = state.scrumBoards.find(board => Number(board.id) === Number(boardId));
+                    if (!foundBoard) return;
+                    
+                    const foundSprint = foundBoard.sprints.find(sprint => Number(sprint.id) === Number(newCard.sprint_id));
+                    if (!foundSprint) return;
+                    
+                    foundSprint.card = [...foundSprint.card, newCard];
+                    return;
+                };
 
                 if (isBacklogCard) {
                     const foundBoard = state.scrumBoards.find(board => Number(board.id) === Number(boardId));
@@ -436,6 +448,9 @@ const boardSlice = createSlice({
             })
             .addCase(createCard.rejected, (state, action) => {
                 const cardData = action.meta.arg;
+
+                if (cardData?.column_id === 0) return;
+
                 const boardId = Number(cardData.board_id);
                 const foundBoardIndex = state.data.findIndex(b => Number(b.id) === boardId);
                 if (foundBoardIndex === -1) return;
@@ -495,6 +510,18 @@ const boardSlice = createSlice({
             })
             .addCase(sortCardOrder.fulfilled, (state, action) => {
                 const { res, cards, column_id, board_id } = action.payload;
+                //for backlog sprints cards
+                if (column_id === 0 && res?.sprint_id) {
+                    const foundBoard = state.scrumBoards.find(board => Number(board.id) === Number(board_id))
+                    if (!foundBoard) return;
+
+                    const foundSprint = foundBoard.sprints.find(sprint => Number(sprint.id) === Number(res.sprint_id));
+                    if (!foundSprint) return;
+                    
+                    foundSprint.cards = foundSprint.cards.sort((a, b) => Number(a.sort_order) - Number(b.sort_order));
+                    return;
+                };
+
                 // for backlog cards
                 if (column_id === 0) {
                     const board = state.scrumBoards.find(
