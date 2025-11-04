@@ -21520,7 +21520,9 @@ const ViewTask = ({
             cursor: "text",
             flex: "1",
             children: values.description ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(_ZBComponents_Mention_MentionParser__WEBPACK_IMPORTED_MODULE_4__["default"], {
-              htmlString: values.description
+              htmlString: values.description,
+              color: "gray.400",
+              fontSize: "14px"
             }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_16__.Text, {
               color: "gray.400",
               fontSize: "14px",

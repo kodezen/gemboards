@@ -701,7 +701,7 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, columnIndex, cardIndex })
                             ) : (
                                 <Box onClick={() => setIsEditingDesc(true)} cursor="text" flex="1">
                                     {values.description ? (
-                                        <MentionParser htmlString={values.description} />
+                                        <MentionParser htmlString={values.description} color="gray.400" fontSize="14px" />
                                     ) : (
                                         <Text color="gray.400" fontSize="14px">Add description...</Text>
                                     )}
