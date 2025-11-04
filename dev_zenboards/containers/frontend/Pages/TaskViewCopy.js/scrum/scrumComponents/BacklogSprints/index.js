@@ -1,15 +1,13 @@
 import React from 'react';
 import { __ } from '@wordpress/i18n';
-import { Box, Button, Flex, Icon, Text } from '@chakra-ui/react';
-import { useDispatch, useSelector } from 'react-redux';
+import { Flex,} from '@chakra-ui/react';
+import { useDispatch } from 'react-redux';
 import { useEffect } from 'react';
 import { getAllSprints } from '@ZBRedux/slices/BoardSlice/sprints/sprints';
 import { closestCenter, DndContext, DragOverlay, rectIntersection } from '@dnd-kit/core';
 import SortableListPlaceholder from '../../../components/SortableListPlaceholder';
 import { SortableContext, verticalListSortingStrategy } from '@dnd-kit/sortable';
 import SortableColumn from '../../../components/SortableColumn/SortableColumn';
-import { GoPlus } from 'react-icons/go';
-import AddColumnListForm from '../../../components/AddColumnListForm';
 
 export default function BacklogSprints(props) {
     const {
@@ -125,46 +123,6 @@ export default function BacklogSprints(props) {
             </DndContext>
             {/* =============== Add Column Input Section =============== */}
 
-            <Flex
-                cursor="pointer"
-                gap="8px"
-                flexDirection="column"
-                alignItems="flex-start"
-                justifyContent="center"
-                borderRadius="4px"
-                p="2px"
-                width="100%"
-                onClick={() => setOpenColumnInput(true)}
-            >
-                {!openColumnInput && (
-                    <Flex
-                        cursor="pointer"
-                        alignItems="center"
-                        gap="2px"
-                        border="1px dashed var(--zenboards-border-color)"
-                        borderRadius="4px"
-                        p="10px 14px"
-                        width="fit-content"
-                    >
-                        <Icon as={GoPlus} size="sm" />
-                        <Text
-                            fontSize="14px"
-                            whiteSpace="nowrap"
-                            fontWeight="600"
-                            color="var(--zenboards-text-color)"
-                        >
-                            {__("Add Another List", "zenboards")}
-                        </Text>
-                    </Flex>
-                )}
-
-                {openColumnInput && (
-                    <AddColumnListForm
-                        columns={columns}
-                        setOpenColumnInput={setOpenColumnInput}
-                    />
-                )}
-            </Flex>
         </Flex>
         // </Box>
         // </Flex>

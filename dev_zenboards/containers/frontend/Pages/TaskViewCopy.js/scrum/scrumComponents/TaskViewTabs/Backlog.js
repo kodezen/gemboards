@@ -210,7 +210,7 @@ export default function Backlog({
             <Flex
                 direction="column"
                 padding="16px 12px 16px 16px"
-                gap="16px"
+                gap="36px"
                 alignItems="flex-start"
                 height="calc(100vh - 196px)"
             >

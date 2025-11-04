@@ -37,7 +37,7 @@ const SortableColumn = ({
   setOpenCardId,
 }) => {
   const { boardId } = useParams();
-  const {data: kanabanBoards, scrumBoards} = useSelector((state) => state.boards);
+  const { data: kanabanBoards, scrumBoards } = useSelector((state) => state.boards);
   const currentBoard = [...kanabanBoards, ...scrumBoards].find(
     (item) => Number(item?.id) === Number(boardId)
   );
@@ -225,33 +225,33 @@ const SortableColumn = ({
           padding={isListTab ? "4px" : "0px"}
           borderRadius="4px"
           height={isListTab ? "32px" : "auto"}
-          bg={adjustOpacity(baseBg, 0.06)}
+          bg={tabView === "backlog" ? "#DCFFF1" : adjustOpacity(baseBg, 0.06)}
         >
           <Flex
             justifyContent={!isListTab && "space-between"}
             alignItems="center"
+            gap="8px"
           >
-            <Flex align="center" gap="8px">
-              {/* Drag handle icon — only this triggers drag */}
-              {!isListTab && (
-                <Icon
-                  {...listeners}
-                  aria-label="drag"
-                  as={RxDragHandleDots2}
-                  size="sm"
-                  variant="ghost"
-                  color="gray.500"
-                  cursor="grab"
-                  zIndex="10"
-                  _hover={{ bg: 'transparent', color: 'gray.700' }}
-                  _active={{ cursor: 'grabbing' }}
-                />
-              )}
+            {/* Drag handle icon — only this triggers drag */}
+            {!isListTab && (
+              <Icon
+                {...listeners}
+                aria-label="drag"
+                as={RxDragHandleDots2}
+                size="sm"
+                variant="ghost"
+                color="gray.500"
+                cursor="grab"
+                zIndex="10"
+                _hover={{ bg: 'transparent', color: 'gray.700' }}
+                _active={{ cursor: 'grabbing' }}
+              />
+            )}
 
             <Editable.Root defaultValue={column?.title || "Click to edit"}>
               <Editable.Preview
-                bg={baseBg}
-                color="#fff"
+                bg={tabView === "backlog" ? "#BAF3DB" : baseBg}
+                color={tabView === "backlog" ? "#1F845A" : "#FFFFFF"}
                 fontWeight="500"
                 fontSize="12px"
                 lineHeight="16px"
@@ -274,8 +274,41 @@ const SortableColumn = ({
                 </Editable.SubmitTrigger>
               </Editable.Control>
             </Editable.Root>
-          </Flex>
 
+            <Box display="flex" gap="4px" alignItems="center">
+              <ZBMenu
+                btnStyles={{ bg: "transparent" }}
+                items={[
+                  {
+                    label: __("Delete", "zenboards"),
+                    value: "delete",
+                    icon: <LuArchive />,
+                    styles: {
+                      color: "fg.error",
+                      fontWeight: "600",
+                      _hover: { bg: "bg.error", color: "fg.error" },
+                    },
+                    onClick: () => handleDeleteColumn(column?.id),
+                  },
+                ]}
+              />
+
+              {!openTaskInput && (
+                <Button
+                  variant="plain"
+                  justifyContent="flex-start"
+                  gap="4px"
+                  minWidth="auto"
+                  height="auto"
+                  padding={tabView !== "List" && 0}
+                  onClick={() => setOpenTaskInput(true)}
+                >
+                  <GoPlus /> {tabView === "List" && __("Add Task", "zenboards")}
+                </Button>
+              )}
+            </Box>
+          </Flex>
+              
           {tabView === "backlog" && (
             <Button {...primaryBtn} size="sm" height="24px !important" padding="0 12px !important"
               onClick={(e) => {
