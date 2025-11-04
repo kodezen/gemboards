@@ -129,6 +129,7 @@ export default function Backlog({
                 priority,
                 board_id: matchedBoard.id,
                 column_id: 0,
+                sprint_id: 0,
             })
         );
     };

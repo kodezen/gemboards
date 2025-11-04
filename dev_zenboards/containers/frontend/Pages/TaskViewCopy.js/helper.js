@@ -191,7 +191,8 @@ export const handleUpdateTaskPriority = async (dispatch, values, resetForm, setS
     task_id: values.task_id,
     priority: values.priority,
     board_id: values.board_id,
-    column_id: values.column_id
+    column_id: values.column_id,
+    sprint_id: values.sprint_id
   };
   dispatch(setTaskPriority(priorityData)).finally(() => {
     resetForm();

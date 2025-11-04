@@ -109,6 +109,7 @@ const SortableColumn = ({
         priority,
         board_id: currentBoard.board_id,
         column_id: column.id,
+        sprint_id: card.sprint_id || 0,
       })
     );
   };

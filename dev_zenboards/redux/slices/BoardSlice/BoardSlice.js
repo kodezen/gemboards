@@ -414,7 +414,7 @@ const boardSlice = createSlice({
                     const foundSprint = foundBoard.sprints.find(sprint => Number(sprint.id) === Number(newCard.sprint_id));
                     if (!foundSprint) return;
 
-                    foundSprint.card = [...foundSprint.card, newCard];
+                    foundSprint.cards = [...foundSprint.cards, newCard];
                     return;
                 };
 
@@ -725,7 +725,18 @@ const boardSlice = createSlice({
                 column.cards = column.cards.filter(card => card.id !== cardId);
             })
             .addCase(archiveCard.fulfilled, (state, action) => {
-                const { res, cardId, columnId, boardId } = action.payload;
+                const { res, cardId, columnId, boardId, sprintId } = action.payload;
+
+                if (columnId === 0) {
+                    const board = state.scrumBoards.find(b => Number(b.id) === Number(boardId));
+                    if (!board) return;
+
+                    const column = board.sprints.find(c => Number(c.id) === Number(sprintId));
+                    if (!column) return;
+
+                    column.cards = column.cards.filter(card => Number(card.id) !== Number(cardId));
+                    return;
+                }
 
                 const board = state.data.find(b => Number(b.id) === Number(boardId));
                 if (!board) return;
@@ -737,6 +748,18 @@ const boardSlice = createSlice({
             })
             .addCase(updateCard.fulfilled, (state, action) => {
                 const { data, cardData } = action.payload;
+
+                //for backlog sprint cards
+                if (cardData.column_id === 0) {
+                    const board = state.scrumBoards.find(b => Number(b.id) === Number(cardData.board_id));
+                    if (!board) return;
+
+                    const column = board.sprints.find(c => Number(c.id) === Number(cardData.sprint_id));
+                    if (!column) return;
+
+                    column.cards = column.cards.map(c => (Number(c.task_id)) === Number(data.task_id) ? { ...c, ...data } : c);
+                    return;
+                }
 
                 const board = state.data.find(b => Number(b.id) === Number(cardData.id));
                 if (!board) return;
@@ -876,18 +899,60 @@ const boardSlice = createSlice({
 
             })
             .addCase(setTaskPriority.fulfilled, (state, action) => {
-                const { board_id, column_id, task_id, priority } = action.payload;
+                const { board_id, column_id, task_id, priority, sprint_id } = action.payload;
+
+                //for sprint cards
+                if (column_id === 0 && sprint_id !== 0) {
+                    const board = state.scrumBoards.find(b => Number(b.id) === Number(board_id));
+                    if (!board) return;
+
+                    const column = board.sprints.find(c => Number(c.id) === Number(sprint_id));
+                    if (!column) return;
+
+                    const card = column.cards.find(c => Number(c.task_id) === Number(task_id));
+                    if (!card) return;
+
+                    card.priority = typeof priority === 'object'
+                        ? { ...priority }
+                        : priority != null
+                            ? { id: priority, name: String(priority), slug: String(priority) }
+                            : null;
+                    return;
+                }
+
+                //for backlog cards
+                if (column_id === 0) {
+                    const board = state.scrumBoards.find(b => Number(b.id) === Number(board_id));
+                    if (!board) return;
+
+                    const column = board.backlog_cards.find(c => Number(c.id) === Number(sprint_id));
+                    if (!column) return;
+
+                    const card = column.cards.find(c => Number(c.task_id) === Number(task_id));
+                    if (!card) return;
+
+                    card.priority = typeof priority === 'object'
+                        ? { ...priority }
+                        : priority != null
+                            ? { id: priority, name: String(priority), slug: String(priority) }
+                            : null;
+                    return;
+                }
+
                 const board = state.data.find(b => Number(b.id) === Number(board_id));
                 if (!board) return;
+
                 const column = board.columns.find(c => Number(c.id) === Number(column_id));
                 if (!column) return;
+
                 const card = column.cards.find(c => Number(c.task_id) === Number(task_id));
                 if (!card) return;
+
                 card.priority = typeof priority === 'object'
                     ? { ...priority }
                     : priority != null
-                    ? { id: priority, name: String(priority), slug: String(priority) }
-                    : null;
+                        ? { id: priority, name: String(priority), slug: String(priority) }
+                        : null;
             })
             .addCase(deleteLabel.fulfilled, (state, action) => {
                 const { res, board_id, label_id } = action.payload;

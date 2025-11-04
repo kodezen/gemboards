@@ -2280,7 +2280,8 @@ const ColumnCard = ({
       onClick: () => dispatch((0,_ZBRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_4__.archiveCard)({
         columnId,
         cardId,
-        boardId
+        boardId,
+        sprintId: cardData?.sprint_id
       }))
     }, {
       label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Delete", "zenboards"),
@@ -2639,7 +2640,8 @@ const SortableCard = ({
             task_id: values.task_id,
             priority: values.priority,
             board_id: card?.board_id,
-            column_id: columnId
+            column_id: columnId,
+            sprint_id: card?.sprint_id
           }));
         }
       },
@@ -22436,7 +22438,8 @@ const SortableColumn = ({
       task_id: card.task_id,
       priority,
       board_id: currentBoard.board_id,
-      column_id: column.id
+      column_id: column.id,
+      sprint_id: card.sprint_id || 0
     }));
   };
   const handleUpdateCardDate = (card, date) => {
@@ -23657,7 +23660,8 @@ const handleUpdateTaskPriority = async (dispatch, values, resetForm, setSubmitti
     task_id: values.task_id,
     priority: values.priority,
     board_id: values.board_id,
-    column_id: values.column_id
+    column_id: values.column_id,
+    sprint_id: values.sprint_id
   };
   dispatch((0,_ZBRedux_slices_BoardSlice_TaskDetailsActions_TaskDetailsActions__WEBPACK_IMPORTED_MODULE_4__.setTaskPriority)(priorityData)).finally(() => {
     resetForm();
@@ -24900,7 +24904,8 @@ function Backlog({
       task_id: card.task_id,
       priority,
       board_id: matchedBoard.id,
-      column_id: 0
+      column_id: 0,
+      sprint_id: 0
     }));
   };
   const tableHeaderData = {
@@ -25718,7 +25723,7 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_12__.createSlice
         if (!foundBoard) return;
         const foundSprint = foundBoard.sprints.find(sprint => Number(sprint.id) === Number(newCard.sprint_id));
         if (!foundSprint) return;
-        foundSprint.card = [...foundSprint.card, newCard];
+        foundSprint.cards = [...foundSprint.cards, newCard];
         return;
       }
       ;
@@ -26006,8 +26011,17 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_12__.createSlice
         res,
         cardId,
         columnId,
-        boardId
+        boardId,
+        sprintId
       } = action.payload;
+      if (columnId === 0) {
+        const board = state.scrumBoards.find(b => Number(b.id) === Number(boardId));
+        if (!board) return;
+        const column = board.sprints.find(c => Number(c.id) === Number(sprintId));
+        if (!column) return;
+        column.cards = column.cards.filter(card => Number(card.id) !== Number(cardId));
+        return;
+      }
       const board = state.data.find(b => Number(b.id) === Number(boardId));
       if (!board) return;
       const column = board.columns.find(c => Number(c.id) === Number(columnId));
@@ -26018,6 +26032,19 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_12__.createSlice
         data,
         cardData
       } = action.payload;
+
+      //for backlog sprint cards
+      if (cardData.column_id === 0) {
+        const board = state.scrumBoards.find(b => Number(b.id) === Number(cardData.board_id));
+        if (!board) return;
+        const column = board.sprints.find(c => Number(c.id) === Number(cardData.sprint_id));
+        if (!column) return;
+        column.cards = column.cards.map(c => Number(c.task_id) === Number(data.task_id) ? {
+          ...c,
+          ...data
+        } : c);
+        return;
+      }
       const board = state.data.find(b => Number(b.id) === Number(cardData.id));
       if (!board) return;
       const column = board.columns.find(c => Number(c.id) === Number(cardData.column_id));
@@ -26161,8 +26188,45 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_12__.createSlice
         board_id,
         column_id,
         task_id,
-        priority
+        priority,
+        sprint_id
       } = action.payload;
+
+      //for sprint cards
+      if (column_id === 0 && sprint_id !== 0) {
+        const board = state.scrumBoards.find(b => Number(b.id) === Number(board_id));
+        if (!board) return;
+        const column = board.sprints.find(c => Number(c.id) === Number(sprint_id));
+        if (!column) return;
+        const card = column.cards.find(c => Number(c.task_id) === Number(task_id));
+        if (!card) return;
+        card.priority = typeof priority === 'object' ? {
+          ...priority
+        } : priority != null ? {
+          id: priority,
+          name: String(priority),
+          slug: String(priority)
+        } : null;
+        return;
+      }
+
+      //for backlog cards
+      if (column_id === 0) {
+        const board = state.scrumBoards.find(b => Number(b.id) === Number(board_id));
+        if (!board) return;
+        const column = board.backlog_cards.find(c => Number(c.id) === Number(sprint_id));
+        if (!column) return;
+        const card = column.cards.find(c => Number(c.task_id) === Number(task_id));
+        if (!card) return;
+        card.priority = typeof priority === 'object' ? {
+          ...priority
+        } : priority != null ? {
+          id: priority,
+          name: String(priority),
+          slug: String(priority)
+        } : null;
+        return;
+      }
       const board = state.data.find(b => Number(b.id) === Number(board_id));
       if (!board) return;
       const column = board.columns.find(c => Number(c.id) === Number(column_id));
@@ -26296,7 +26360,8 @@ const setTaskPriority = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createA
         board_id: priorityData.board_id,
         column_id: priorityData.column_id,
         task_id: priorityData.task_id,
-        priority: priorityData.priority
+        priority: priorityData.priority,
+        sprint_id: priorityData.sprint_id
       };
     });
   } catch (error) {
@@ -26694,7 +26759,8 @@ const deleteCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncT
 const archiveCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('zenBoards/archiveCard', ({
   columnId,
   cardId,
-  boardId
+  boardId,
+  sprintId
 }, thunkAPI) => {
   try {
     return (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_0__.makeRequest)('archive_card', {
@@ -26709,7 +26775,8 @@ const archiveCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsync
         res,
         cardId,
         columnId,
-        boardId
+        boardId,
+        sprintId
       };
     });
   } catch (error) {

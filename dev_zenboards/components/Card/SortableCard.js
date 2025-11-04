@@ -97,6 +97,7 @@ const SortableCard = ({
                 priority: values.priority,    
                 board_id: card?.board_id,
                 column_id: columnId,
+                sprint_id: card?.sprint_id
               })
             );
           }

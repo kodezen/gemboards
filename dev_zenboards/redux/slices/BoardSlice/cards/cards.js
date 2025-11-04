@@ -100,7 +100,7 @@ export const deleteCard = createAsyncThunk('zenBoards/deleteCard', ({ columnId, 
   }
 })
 
-export const archiveCard = createAsyncThunk('zenBoards/archiveCard', ({ columnId, cardId, boardId }, thunkAPI) => {
+export const archiveCard = createAsyncThunk('zenBoards/archiveCard', ({ columnId, cardId, boardId, sprintId }, thunkAPI) => {
   try {
     return makeRequest('archive_card', { card_id: cardId })
       .then((res) => {
@@ -111,7 +111,7 @@ export const archiveCard = createAsyncThunk('zenBoards/archiveCard', ({ columnId
             type: 'success',
           })
         );
-        return { res, cardId, columnId, boardId };
+        return { res, cardId, columnId, boardId, sprintId };
       })
   } catch (error) {
     thunkAPI.dispatch(
