@@ -156,7 +156,6 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 		);
 	};
 
-
 	return (
 		<Flex flexDirection="column" gap="24px">
 			<Flex direction="column" gap="6px" width="100%">

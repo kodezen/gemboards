@@ -64,7 +64,7 @@ const FolderMap = ({
 			const boardsInFolder = boardMap[folderId] || [];
 			if (boardsInFolder.length > 0) {
 				await Promise.all(
-					boardsInFolder.map((b) => dispatch(deleteBoard(b.board_id)))
+					boardsInFolder.map((b) => dispatch(deleteBoard(b.id)))
 				);
 			}
 			dispatch(deleteFolder(folderId));
@@ -133,7 +133,7 @@ const FolderMap = ({
 				label: __('Update', 'zenboards'),
 				icon: <LuPencil />,
 				onClick: () => {
-					if (folder?.board_id) {
+					if (folder?.id) {
 						setProjectId(project.id);
 						setOpenBoardModal(true);
 					} else {
@@ -170,7 +170,7 @@ const FolderMap = ({
 					const boardsInFolder = boardMap[folder.id] || [];
                     
 					return (
-                        <Box key={folder.id || folder.board_id}>
+                        <Box key={folder.id || folder.id}>
 							<Flex
 								justifyContent="space-between"
 								alignItems="center"

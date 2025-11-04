@@ -5,28 +5,29 @@ import { showNotification } from "@ZBRedux/slices/notificationSlice/notification
 
 export const setTaskPriority = createAsyncThunk('zenBoards/setTaskPriority', (priorityData, thunkAPI) => {
     try {
-        return makeRequest('set_task_priority', {task_id: priorityData.task_id, priority: priorityData.priority})
-            .then((res) => {
-                thunkAPI.dispatch(
-                    showNotification({
-                        message: __('Priority updated successfully', 'zenboards'),
-                        isShow: true,
-                        type: 'success',
-                    })
-                );
-                return {res, board_id: priorityData.board_id, column_id: priorityData.column_id, task_id: priorityData.task_id};
-            })
-    } catch (error) {
+      return makeRequest('set_task_priority', {task_id: priorityData.task_id, priority: priorityData.priority})
+      .then((res) => {
         thunkAPI.dispatch(
             showNotification({
-                message: error,
-                isShow: true,
-                type: 'error',
+            message: __('Priority updated successfully', 'zenboards'),
+            isShow: true,
+            type: 'success',
             })
         );
-        return thunkAPI.rejectWithValue(error.message);
+        return {res,board_id: priorityData.board_id,column_id: priorityData.column_id,task_id: priorityData.task_id,priority: priorityData.priority};
+    });
+    } catch (error) {
+      thunkAPI.dispatch(
+        showNotification({
+            message: error,
+            isShow: true,
+            type: 'error',
+        })
+    );
+      return thunkAPI.rejectWithValue(error.message);
     }
-})
+  }
+);
 
 export const updateTaskLabels = createAsyncThunk('zenBoards/updateTaskLabels', (labelsData, thunkAPI) => {
     const {payloadData, column_id, task_id, board_id} = labelsData;

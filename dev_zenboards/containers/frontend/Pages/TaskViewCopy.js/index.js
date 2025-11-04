@@ -132,6 +132,7 @@ const TaskViewCopy = () => {
             content: <GridTab {...props} />
         },
     ]
+    
     const handleApplyFilters = async (filterValues) => {
         const stage = filterValues?.stage || '';
         const search = (filterValues?.search || '').trim();

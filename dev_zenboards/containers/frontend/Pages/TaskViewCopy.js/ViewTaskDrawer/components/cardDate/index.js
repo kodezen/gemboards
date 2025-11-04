@@ -26,13 +26,13 @@ const CardDate = ({
             <Button
                 fontSize="12px"
                 fontWeight={cardData?.due_date ? "700" : "500"}
-                color={cardData?.due_date ? "white" : "#A2ADB9"}
-                bg={cardData?.due_date ? "red" : "transparent"}
+                color={cardData?.due_date ? "#141A24" : "#A2ADB9"}
+                bg={"transparent"}
                 height="auto"
                 width="100px"
                 maxWidth="100px"
                 display="flex"
-                justifyContent={cardData?.due_date ? 'center' : 'flex-start'}
+                justifyContent={'flex-start'}
                 lineHeight="16px"
                 padding="8px 4px"
                 flexGrow={1}
@@ -46,6 +46,7 @@ const CardDate = ({
                     cardData={cardData}
                     top={'13%'}
                     left={'34%'}
+                    dropDownType={'drawerView'}
                 />
             )}
         </Flex>

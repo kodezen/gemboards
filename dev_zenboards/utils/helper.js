@@ -267,6 +267,7 @@ export const getColumnData = (data) => {
 		id: data.id,
 		title: data.column_title,
 		slug: data.column_slug,
+		color: data.column_color,
 		sort_order: data.sort_order,
 	};
 }
@@ -381,18 +382,21 @@ export const initialColumnData = () => {
 			id: `temp-${Date.now()}`,
 			column_title: __('To Do', 'zenboards'),
 			column_slug: 'to-do',
+			column_color: '#141A24',
 			sort_order: 1,
 		},
 		{
 			id: `temp-${Date.now()}`,
 			column_title: __('In Progress', 'zenboards'),
 			column_slug: 'in-progress',
+			column_color: '#EA580C',
 			sort_order: 2,
 		},
 		{
 			id: `temp-${Date.now()}`,
 			column_title: __('Done', 'zenboards'),
 			column_slug: 'done',
+			column_color: '#22A06B',
 			sort_order: 3,
 		},
 	]

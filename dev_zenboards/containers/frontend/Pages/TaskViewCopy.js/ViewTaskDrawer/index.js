@@ -558,10 +558,11 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, columnIndex, cardIndex })
         const payload = {
             id: cardData.id,
             title: values.title,
-            content: values.description,
+            description: values.description,
             board_id: cardData.board_id,
             column_id: cardData.column_id,
             due_date: values.due_date,
+            labels: values.label,
             priority: values.priority,
             sort_order: cardData.sort_order,
         };
@@ -590,7 +591,8 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, columnIndex, cardIndex })
                     title: cardData?.title || '',
                     description: cardData?.description || '',
                     due_date: cardData?.due_date || '',
-                    priority: cardData?.priority?.[0]?.slug || '',
+                    priority: cardData?.priority?.slug || '',
+                    labels: cardData?.label?.slug || '',
                 }}
                 onSubmit={onSubmitHandler}
             >
@@ -699,7 +701,7 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, columnIndex, cardIndex })
                             ) : (
                                 <Box onClick={() => setIsEditingDesc(true)} cursor="text" flex="1">
                                     {values.description ? (
-                                        <MentionParser htmlString={values.description} />
+                                        <MentionParser htmlString={values.description} color="gray.400" fontSize="14px" />
                                     ) : (
                                         <Text color="gray.400" fontSize="14px">Add description...</Text>
                                     )}

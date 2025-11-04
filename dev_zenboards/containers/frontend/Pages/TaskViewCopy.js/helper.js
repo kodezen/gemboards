@@ -259,7 +259,7 @@ export const handleUpdateColumn = (dispatch, values, setSubmitting, resetForm) =
     board_id: values.board_id,
     column_title: values.column_title,
     column_slug: values.column_slug,
-    sort_order: values.sort_order
+    sort_order: values.sort_order,
   }
   // Update column via backend
   dispatch(updateColumn(updatedColumnData)).finally(() => {
@@ -275,7 +275,6 @@ export const handleCreateColumn = (dispatch, setOpenColumnInput, setColumns, col
     column_title: values.column_title,
     column_slug: values.column_slug,
     column_color: values.column_color,
-    column_icon: values.column_icon,
     sort_order: columns.length + 1
   }
   // Create the new column in backend, append to UI on success
@@ -481,8 +480,6 @@ export const handleDragEnd = (
 
 };
 
-
-
 export const generatePastelColor = (seed) => {
   let hash = 0;
   const str = String(seed);
@@ -509,4 +506,23 @@ export const adjustColor = (hslColor, diff = -12) => {
     let newLightness = Math.min(95, Math.max(0, parseInt(p1) + diff));
     return `${newLightness}%)`;
   });
+};
+
+export const adjustOpacity = (color, opacity) => {
+  if (color?.startsWith('#')) {
+    const hex = color.replace('#', '');
+    const r = parseInt(hex.substring(0, 2), 16);
+    const g = parseInt(hex.substring(2, 4), 16);
+    const b = parseInt(hex.substring(4, 6), 16);
+    return `rgba(${r}, ${g}, ${b}, ${opacity})`;
+  }
+  
+  if (color?.startsWith('rgb')) {
+    const values = color.match(/\d+\.?\d*/g);
+    if (values) {
+      return `rgba(${values[0]}, ${values[1]}, ${values[2]}, ${opacity})`;
+    }
+  }
+  
+  return color;
 };

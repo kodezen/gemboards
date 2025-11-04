@@ -71,7 +71,7 @@ const MoveCardDropdown = ({
             zIndex="9999"
             bg="#FFF"
             borderRadius="8px"
-            boxShadow="0px 1px 2px rgba(0, 0, 0, 0.1), 0px 1px 1px rgba(0, 0, 0, 0.06)"
+            boxShadow="var(--zenboards-box-shadow)"
         >
             <Flex width="100%" justifyContent="space-between" alignItems="center">
                 <Text fontSize="1rem" fontWeight="600">

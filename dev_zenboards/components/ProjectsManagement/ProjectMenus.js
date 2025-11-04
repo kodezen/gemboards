@@ -16,6 +16,8 @@ import { LuPencil } from 'react-icons/lu';
 import MarketingTag from '@ZBComponents/MarketingTag';
 import { folderIcon, projectIcon, scrumIcon } from '../../../assets/icons';
 import { current_user_can } from '@ZBUtils/helper';
+import { reactRenderIcon } from '@ZBComponents/IconPicker/helper';
+import { showNotification } from '@ZBRedux/slices/notificationSlice/notificationSlice';
 
 const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
     const projects = useSelector(state => state.projects);
@@ -53,6 +55,11 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
 
     const handleDelete = (id) => {
         dispatch(deleteProject(id));
+        dispatch(showNotification({
+            message: __('Project deleted successful.', 'zenboards'),
+            isShow: true,
+            type: 'success',
+        }));
     };
 
     const menuOptions = [
@@ -133,7 +140,7 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
             
             {(!current_user_can.manage_options && projects.data?.length === 0) && (
                 <Text fontSize="14px" fontWeight="500" lineHeight="16px" textAlign="center">
-                    {__('You don’t have any projects assigned yet.', 'zenboards')}
+                    {__(`You don't have any projects assigned yet.`, 'zenboards')}
                 </Text>
             )}
 
@@ -143,25 +150,26 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
                         alignItems="center"
                         justifyContent="space-between"
                         marginTop={array.length > 1 && index !== 0 ? "12px" : "0px"}
-                        onClick={() => toggleProject(project.id)}
+                        onClick={() => toggleProject(project?.id)}
                         cursor="pointer"
                     >
                         <Flex gap={2} alignItems="center">
                             <Button
                                 size="xs"
                                 variant="plain"
-                                background={project.color}
+                                background={project?.color}
                                 borderRadius="4px"
                                 fontSize="10px"
                                 fontWeight="600"
                                 lineHeight="14px"
                                 color="var(--zenboards-secondary-color)"
+                                padding="2px 8px"
                             >
-                                {__(project.icon, 'zenboards')}
+                                {reactRenderIcon(project?.icon)}
                             </Button>
                             {toggleOpen && (
                                 <Text fontSize="14px" fontWeight="500" lineHeight="20px">
-                                    {project.title}
+                                    {project?.title}
                                 </Text>
                             )}
                         </Flex>
@@ -176,7 +184,7 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
                                         icon: <LuPencil />,
                                         styles: { fontWeight: '600' },
                                         onClick: () => {
-                                            setId(project.id);
+                                            setId(project?.id);
                                             setOpenModal(true);
                                         },
                                     },
@@ -189,7 +197,7 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
                                             fontWeight: '600',
                                             _hover: { bg: 'bg.error', color: 'fg.error' },
                                         },
-                                        onClick: () => handleDelete(project.id),
+                                        onClick: () => handleDelete(project?.id),
                                     },
                                 ]}
                             />
@@ -213,11 +221,8 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
                                         outline={'none'}
                                         onClick={(e) => {
                                             e.stopPropagation()
-                                            setProjectId(project.id)
+                                            setProjectId(project?.id)
                                         }}
-                                        // _hover={{
-                                        //     background: "#f4f4f5",
-                                        // }}
                                     >
                                         <GoPlus />
                                     </Button>
