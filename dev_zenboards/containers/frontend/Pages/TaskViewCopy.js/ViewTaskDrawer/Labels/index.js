@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { Box, Flex, Button, IconButton, Separator, Text, Input } from '@chakra-ui/react';
+import { Box, Flex, Button, IconButton, Separator, Text, Input, Checkbox } from '@chakra-ui/react';
 import { useDispatch, useSelector } from 'react-redux';
 import { API, namespace } from '@ZBUtils/helper';
 import { GoPencil, GoTrash } from 'react-icons/go';
@@ -108,7 +108,7 @@ const Labels = ({ cardData = {} }) => {
       >
         {/* {label?.name} */}
       </Box>
-      
+
       <Button
         onClick={() => setIsOpen(!isOpen)}
         size="xs"
@@ -143,37 +143,52 @@ const Labels = ({ cardData = {} }) => {
           <Flex flexDirection="column" gap="8px" maxH="200px" overflowY="auto" width="100%">
             {labels && labels.length > 0 ? (
               labels.map((label) => (
-                <Flex
-                  key={label.id}
-                  alignItems="center"
-                  justifyContent="space-between"
-                  bg={label.meta?.bg_color || '#f0f0f0'}
-                  p="6px"
-                  borderRadius="4px"
-                >
-                  <Text
-                    fontSize="14px"
-                    fontWeight="500"
-                    color={label.meta?.text_color || '#000'}
-                  >
-                    {label.name}
-                  </Text>
-                  <Flex gap="4px">
-                    <IconButton
-                      size="xs"
-                      aria-label="Edit"
-                      icon={<GoPencil />}
-                      onClick={() => handleEditClick(label)}
-                    />
-                    <IconButton
-                      size="xs"
-                      aria-label="Delete"
-                      icon={<GoTrash />}
-                      colorScheme="red"
-                      onClick={() => handleDelete(label.id)}
-                    />
-                  </Flex>
-                </Flex>
+                <>
+                  <Checkbox.Root>
+                    <Checkbox.HiddenInput />
+                    <Checkbox.Control />
+                    <Checkbox.Label>
+                      <Flex gap="4px">
+                        <Flex
+                          key={label.id}
+                          alignItems="center"
+                          justifyContent="space-between"
+                          bg={label.meta?.bg_color || '#f0f0f0'}
+                          p="6px"
+                          borderRadius="4px"
+                        >
+                          <Text
+                            fontSize="14px"
+                            fontWeight="500"
+                            color={label.meta?.text_color || '#000'}
+                          >
+                            {label.name}
+                          </Text>
+                        </Flex>
+
+                        <Flex gap="4px">
+                          <Button
+                            size="xs"
+                            variant="plain"
+                            aria-label="Edit"
+                            onClick={() => handleEditClick(label)}
+                            >
+                            <GoPencil />
+                          </Button>
+                          <Button
+                            size="xs"
+                            variant="plain"
+                            aria-label="Delete"
+                            colorScheme="red"
+                            onClick={() => handleDelete(label.id)}
+                          >
+                            <GoTrash />
+                          </Button>
+                        </Flex>
+                      </Flex>
+                    </Checkbox.Label>
+                  </Checkbox.Root>
+                </>
               ))
             ) : (
               <Text fontSize="12px" color="gray.500">
