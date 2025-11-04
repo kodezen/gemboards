@@ -168,7 +168,7 @@ const FolderMap = ({
 					const boardsInFolder = boardMap[folder.id] || [];
                     
 					return (
-                        <Box key={folder.id || folder.id}>
+						<Box key={folder.id}>
 							<Flex
 								justifyContent="space-between"
 								alignItems="center"
