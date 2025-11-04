@@ -25784,8 +25784,16 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_12__.createSlice
         res,
         cardId,
         columnId,
-        boardId
+        boardId,
+        sprintId
       } = action.payload;
+      if (columnId === 0) {
+        const board = state.scrumBoards.find(b => Number(b.id) === Number(boardId));
+        if (!board) return;
+        const column = board.sprints.find(c => Number(c.id) === Number(sprintId));
+        if (!column) return;
+        column.cards = column.cards.filter(card => card.id !== cardId);
+      }
       const board = state.data.find(b => Number(b.id) === Number(boardId));
       if (!board) return;
       const column = board.columns.find(c => Number(c.id) === Number(columnId));
@@ -26431,7 +26439,8 @@ const updateCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncT
 const deleteCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('zenBoards/deleteCard', ({
   columnId,
   cardId,
-  boardId
+  boardId,
+  sprintId
 }, thunkAPI) => {
   try {
     return (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_0__.makeRequest)('delete_card', {
@@ -26446,7 +26455,8 @@ const deleteCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncT
         res,
         cardId,
         columnId,
-        boardId
+        boardId,
+        sprintId
       };
     });
   } catch (error) {

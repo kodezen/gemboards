@@ -75,7 +75,7 @@ export const updateCard = createAsyncThunk('zenBoards/updateCard', async (cardDa
 );
 
 
-export const deleteCard = createAsyncThunk('zenBoards/deleteCard', ({ columnId, cardId, boardId }, thunkAPI) => {
+export const deleteCard = createAsyncThunk('zenBoards/deleteCard', ({ columnId, cardId, boardId, sprintId }, thunkAPI) => {
   try {
     return makeRequest('delete_card', { card_id: cardId })
       .then((res) => {
@@ -86,7 +86,7 @@ export const deleteCard = createAsyncThunk('zenBoards/deleteCard', ({ columnId, 
             type: 'success',
           })
         );
-        return { res, cardId, columnId, boardId };
+        return { res, cardId, columnId, boardId, sprintId };
       })
   } catch (error) {
     thunkAPI.dispatch(

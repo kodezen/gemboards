@@ -207,7 +207,7 @@ const boardSlice = createSlice({
                         state.scrumBoards = [...state.scrumBoards, action.payload];
                         return;
                     }
-    
+
                     state.scrumBoards = state.scrumBoards.map(item => {
                         if (Number(item.id) === Number(action.payload.id)) {
                             return action.payload;
@@ -410,10 +410,10 @@ const boardSlice = createSlice({
                 if (isBacklogSprintCard) {
                     const foundBoard = state.scrumBoards.find(board => Number(board.id) === Number(boardId));
                     if (!foundBoard) return;
-                    
+
                     const foundSprint = foundBoard.sprints.find(sprint => Number(sprint.id) === Number(newCard.sprint_id));
                     if (!foundSprint) return;
-                    
+
                     foundSprint.card = [...foundSprint.card, newCard];
                     return;
                 };
@@ -517,7 +517,7 @@ const boardSlice = createSlice({
 
                     const foundSprint = foundBoard.sprints.find(sprint => Number(sprint.id) === Number(res.sprint_id));
                     if (!foundSprint) return;
-                    
+
                     foundSprint.cards = foundSprint.cards.sort((a, b) => Number(a.sort_order) - Number(b.sort_order));
                     return;
                 };
@@ -704,7 +704,17 @@ const boardSlice = createSlice({
                 delete state.lastMove;
             })
             .addCase(deleteCard.fulfilled, (state, action) => {
-                const { res, cardId, columnId, boardId } = action.payload;
+                const { res, cardId, columnId, boardId, sprintId } = action.payload;
+
+                if (columnId === 0) {
+                    const board = state.scrumBoards.find(b => Number(b.id) === Number(boardId));
+                    if (!board) return;
+
+                    const column = board.sprints.find(c => Number(c.id) === Number(sprintId));
+                    if (!column) return;
+
+                    column.cards = column.cards.filter(card => card.id !== cardId);
+                }
 
                 const board = state.data.find(b => Number(b.id) === Number(boardId));
                 if (!board) return;
