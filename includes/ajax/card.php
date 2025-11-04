@@ -20,14 +20,16 @@ class Card extends AbstractAjaxHandler {
 				'callback'   => [ $this, 'create_card' ],
 				'permission' => 'manage_tasks',
 				'fields'     => [
-					'id'         => 'integer',
-					'title'      => 'string',
-					'column_id'  => 'integer',
-					'board_id'   => 'integer',
-					'sprint_id'  => 'integer',
-					'sort_order' => 'integer',
-					'due_date'   => 'string',
-					'priority'   => 'string',
+					'id'          => 'integer',
+					'title'       => 'string',
+					'column_id'   => 'integer',
+					'board_id'    => 'integer',
+					'sprint_id'   => 'integer',
+					'description' => 'string',
+					'labels'      => 'string',
+					'sort_order'  => 'integer',
+					'due_date'    => 'string',
+					'priority'    => 'string',
 				]
 			],
 			'move_card'          => [
@@ -94,29 +96,18 @@ class Card extends AbstractAjaxHandler {
 	}
 
 	public function create_card( $request ) {
-		$id         = $request['id'] ?? 0;
-		$column_id  = $request['column_id'] ?? 0;
-		$title      = $request['title'] ?? '';
-		$board_id   = $request['board_id'] ?? 0;
-		$sort_order = $request['sort_order'] ?? 1;
-		$sprint_id  = $request['sprint_id'] ?? 0; // Optional sprint ID
-		$due_date   = $request['due_date'] ?? '';
+		$id          = $request['id'] ?? 0;
+		$column_id   = $request['column_id'] ?? 0;
+		$title       = $request['title'] ?? '';
+		$board_id    = $request['board_id'] ?? 0;
+		$sort_order  = $request['sort_order'] ?? 1;
+		$sprint_id   = $request['sprint_id'] ?? 0; // Optional sprint ID
+		$due_date    = $request['due_date'] ?? '';
+		$description = $request['description'] ?? '';
 
 		if ( empty( $title ) || empty( $column_id ) || empty( $board_id ) || empty( $sort_order ) ) {
 			wp_send_json_error( [
 				'message' => __( 'Title, Column Id, Board Id and Sort Order fields are required.', 'zenboards' )
-			] );
-		}
-
-		$task_id = wp_insert_post( [
-			'post_title'  => $title,
-			'post_type'   => Helper::BOARD_TASK_POST_TYPE,
-			'post_status' => 'publish',
-			'post_author' => get_current_user_id(),
-		] );
-		if ( is_wp_error( $task_id ) ) {
-			wp_send_json_error( [
-				'message' => $task_id->get_error_message()
 			] );
 		}
 
@@ -127,10 +118,27 @@ class Card extends AbstractAjaxHandler {
 					'message' => __( 'Invalid card id.', 'zenboards' ),
 				] );
 			}
+			wp_update_post( [
+				'ID'           => $card->get_task_id(),
+				'post_title'   => $title,
+				'post_content' => $description,
+			] );
 		} else {
-			$card = new \ZenBoards\Entities\Card();
+			$card    = new \ZenBoards\Entities\Card();
+			$task_id = wp_insert_post( [
+				'post_title'   => $title,
+				'post_content' => $description,
+				'post_type'    => Helper::BOARD_TASK_POST_TYPE,
+				'post_status'  => 'publish',
+				'post_author'  => get_current_user_id(),
+			] );
+			if ( is_wp_error( $task_id ) ) {
+				wp_send_json_error( [
+					'message' => $task_id->get_error_message()
+				] );
+			}
+			$card->set_task_id( $task_id );
 		}
-		$card->set_task_id( $task_id );
 		$card->set_column_id( $column_id );
 		$card->set_board_id( $board_id );
 		$card->set_sprint_id( $sprint_id );
@@ -147,6 +155,15 @@ class Card extends AbstractAjaxHandler {
 
 		if ( ! empty( $request['priority'] ) ) {
 			wp_set_object_terms( $card->get_task_id(), $request['priority'], 'zenboards_priority' );
+		} else {
+			wp_set_object_terms( $card->get_task_id(), [], 'zenboards_priority' );
+		}
+
+		if ( ! empty( $request['labels'] ) ) {
+			$labels = explode( ',', $request['labels'] );
+			wp_set_object_terms( $card->get_task_id(), $labels, 'zenboards_label' );
+		} else {
+			wp_set_object_terms( $card->get_task_id(), [], 'zenboards_label' );
 		}
 
 		do_action( 'zenboards/card/created', $card );
