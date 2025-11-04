@@ -21,8 +21,23 @@ import CreateSprint from "../BacklogSprints/CreataSprint";
  * ListTab Component
  * Handles vertical column sorting and nested card sorting within columns.
  */
-export default function Backlog() {
-    const { scrumBoards } = useSelector((state) => state.boards);
+export default function Backlog({
+    handleDragStart: handleSprintDragStart,
+    sensors: sprintSensors,
+    handleDragEnd: handleSprintDragEnd,
+    setActiveColumn,
+    setActiveCard,
+    columns,
+    openCardId: sprintOpenCardId,
+    setOpenCardId: setSprintOpenCardId,
+    activeCard,
+    activeColumn,
+    setOpenColumnInput,
+    openColumnInput,
+    setCurrentColumnId,
+    setColumns,
+    matchedBoard,
+}) {
     const [openTaskInput, setOpenTaskInput] = useState(false);
     const [openSprintModal, setOpenSprintModal] = useState(false);
     const [showCards, setShowCards] = useState(true);
@@ -42,9 +57,7 @@ export default function Backlog() {
         },
     });
     const sensors = useSensors(pointerSensor);
-    const boardId = window.location.pathname.split('/')[3];
-    const currentBoard = scrumBoards?.find((item) => Number(item.id) === Number(boardId));
-    const backlogCards = currentBoard?.backlog_cards ?? [];
+    const backlogCards = matchedBoard?.backlog_cards ?? [];
 
     const getColumnToggleKey = (id) => `zenboard-column-toggle-${id}`;
     const [toggleOn, setToggleOn] = useState(() => {
@@ -66,11 +79,11 @@ export default function Backlog() {
             if (oldIndex !== -1 && newIndex !== -1) {
                 let newCardOrder = arrayMove(backlogCards, oldIndex, newIndex);
                 newCardOrder = newCardOrder.map((card, index) => ({ ...card, sort_order: index + 1 }));
-                dispatch(sortCardOrder({ board_id: currentBoard.id, cards: newCardOrder }));
+                dispatch(sortCardOrder({ board_id: matchedBoard.id, cards: newCardOrder }));
             }
         }
         setActiveId(null);
-    }, [backlogCards, currentBoard?.id]);
+    }, [backlogCards, matchedBoard?.id]);
 
     const formatDate = (d) => {
         if (!d) return "";
@@ -97,7 +110,7 @@ export default function Backlog() {
             content: card.description,
             excerpt: "",
             card_data: {
-                board_id: card.board_id ?? currentBoard.id,
+                board_id: card.board_id ?? matchedBoard.id,
                 column_id: 0,
                 due_date: date,
                 sort_order: card.sort_order || 0,
@@ -114,12 +127,11 @@ export default function Backlog() {
             setTaskPriority({
                 task_id: card.task_id,
                 priority,
-                board_id: currentBoard.id,
+                board_id: matchedBoard.id,
                 column_id: 0,
             })
         );
     };
-
 
     const tableHeaderData = {
         columns: [
@@ -173,6 +185,24 @@ export default function Backlog() {
             },
         ],
         rows: [{ name: "", assignees: "", date: "", priority: "" }],
+    };
+
+    const backLogSprintProps = {
+        handleSprintDragEnd,
+        handleSprintDragStart,
+        sprintSensors,
+        setActiveColumn,
+        setActiveCard,
+        sprintOpenCardId,
+        setSprintOpenCardId,
+        activeCard,
+        activeColumn,
+        setOpenColumnInput,
+        openColumnInput,
+        setCurrentColumnId,
+        setColumns,
+        matchedBoard,
+        columns
     };
 
     return (
@@ -270,7 +300,7 @@ export default function Backlog() {
                                 onDragEnd={handleDragEnd}
                             >
                                 <SortableContext
-                                    id={`Sortable-${currentBoard.id}`}
+                                    id={`Sortable-${matchedBoard.id}`}
                                     items={(backlogCards ?? []).map((c) => `card-${c.id}`)}
                                     strategy={verticalListSortingStrategy}
                                 >
@@ -279,7 +309,7 @@ export default function Backlog() {
                                             <SortableCard
                                                 key={card.id}
                                                 card={card}
-                                                columnId={currentBoard.id}
+                                                columnId={matchedBoard.id}
                                                 columnIndex={0}
                                                 cardIndex={cardIndex}
                                                 cards={backlogCards}
@@ -295,7 +325,7 @@ export default function Backlog() {
                                     ) : (
                                         // This acts as a droppable area for empty columns
                                         <Box
-                                            id={`dropzone-${currentBoard.id}`}
+                                            id={`dropzone-${matchedBoard.id}`}
                                             data-type="card-container"
                                             data-column-id={0}
                                             height="60px"
@@ -341,7 +371,7 @@ export default function Backlog() {
                 </Flex>
 
                 <BacklogSprints
-                    currentBoard={currentBoard}
+                    {...backLogSprintProps}
                 />
 
                 {/* sprint Modal */}
@@ -349,7 +379,7 @@ export default function Backlog() {
                     <CreateSprint
                         isOpen={openSprintModal}
                         onClose={() => setOpenSprintModal(false)}
-                        currentBoard={currentBoard}
+                        currentBoard={matchedBoard}
                     />
                 )}
             </Flex>

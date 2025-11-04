@@ -7,8 +7,6 @@ import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
 
 const FormInner = () => {
-    const { setFieldValue, values } = useFormikContext();
-
     return (
         <Flex direction="column" gap={4} >
             <Flex direction="column" gap={2}>

@@ -3,7 +3,6 @@ import { __ } from '@wordpress/i18n';
 import { Button, Flex } from '@chakra-ui/react';
 import { useParams } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
-import { Formik } from 'formik';
 import {
     //   getBoardInitialValue,
     //   handleAddTaskComment,
@@ -21,13 +20,10 @@ import { getBoard } from '@ZBRedux/slices/BoardSlice/BoardSlice';
 import { getMemberListOfBoard } from '@ZBRedux/slices/BoardSlice/boardMember/boardMember';
 import TaskFilter from './components/TaskFilter';
 import AvatarGroupList from '@ZBComponents/AvatarGroup';
-import AddMembers from '@ZBComponents/AddMembers/index.js';
 import TaskSkeleton from '@ZBComponents/Skeletons/TasksSkeleton';
-import { addCheckListInCard } from '@ZBRedux/slices/BoardSlice/checkList/checkList';
 import ZBTabs from '@ZBComponents/Chakra/Tabs';
 import ListTab from './components/TaskViewTabs/ListTab.js';
 import GridTab from './components/TaskViewTabs/GridTab.js';
-import BoardTopBar from '@ZBComponents/TobBar/BoardTopBar.js';
 //icons
 import { IoFilter } from "react-icons/io5";
 import { GiAncientColumns } from "react-icons/gi";
@@ -37,7 +33,7 @@ import ActiveSprint from './scrum/scrumComponents/TaskViewTabs/ActiveSprint.js';
 
 
 const TaskViewCopy = () => {
-    const {data: kanabanBoards, scrumBoards} = useSelector((state) => state.boards);
+    const { data: kanabanBoards, scrumBoards } = useSelector((state) => state.boards);
     const [isLoading, setIsLoading] = useState(false);
     const [activeCard, setActiveCard] = useState(null);
     const [activeColumn, setActiveColumn] = useState(null);
@@ -51,13 +47,15 @@ const TaskViewCopy = () => {
     const { boardId: urlBoardId } = useParams();
 
     const matchedBoard = [...kanabanBoards, ...scrumBoards].find((item) => parseInt(item.id) === parseInt(urlBoardId));
-    const [columns, setColumns] = useState(matchedBoard?.columns ?? []);
-    const allColumnsRef = useRef(matchedBoard?.columns ?? []);
+    const isScrumBoard = matchedBoard?.board_type === 'scrum';
+    const matchedColumns = isScrumBoard ? matchedBoard?.sprints ?? [] : matchedBoard?.columns ?? []; 
+    const [columns, setColumns] = useState(matchedColumns);
+    const allColumnsRef = useRef(matchedColumns);
 
     useEffect(() => {
         setIsLoading(true);
         dispatch(getBoard(urlBoardId)).then(({ payload }) => {
-            const incoming = payload?.columns || [];
+            const incoming = isScrumBoard ? payload?.sprints ?? [] : payload?.columns || [];
             allColumnsRef.current = incoming;
             setColumns(incoming);
             dispatch(getMemberListOfBoard(urlBoardId)).then(() => {
@@ -77,26 +75,25 @@ const TaskViewCopy = () => {
         const { id } = active;
 
         // Card overlay
-        const foundCard = matchedBoard?.columns
+        const foundCard = matchedColumns
             .flatMap((col) => col.cards)
             .find((card) => `card-${card.id}` === id);
 
         if (foundCard) setActiveCard(foundCard);
 
         if (String(id).startsWith('column-')) {
-            const col = matchedBoard?.columns.find((c) => `column-${c.id}` === String(id));
+            const col = matchedColumns.find((c) => `column-${c.id}` === String(id));
             if (col) setActiveColumn(col);
         }
     };
 
-    // 
     const props = {
         handleDragStart,
         sensors,
-        handleDragEnd: (event) => handleDragEnd(event, setActiveCard, matchedBoard?.columns, dispatch, setColumns, urlBoardId),
+        handleDragEnd: (event) => handleDragEnd(event, setActiveCard, matchedColumns, dispatch, setColumns, urlBoardId),
         setActiveColumn,
         setActiveCard,
-        columns: matchedBoard?.columns ?? [],
+        columns: matchedColumns,
         openCardId,
         setOpenCardId,
         activeCard,
@@ -104,10 +101,11 @@ const TaskViewCopy = () => {
         setOpenColumnInput,
         openColumnInput,
         setCurrentColumnId,
-        setColumns
+        setColumns,
+        matchedBoard
     }
 
-    const tabs = matchedBoard?.board_type === 'scrum' ? [
+    const tabs = isScrumBoard ? [
         {
             value: "backlog",
             label: "Backlog",
