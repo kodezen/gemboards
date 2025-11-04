@@ -7,6 +7,7 @@ import { GoPencil, GoTrash } from 'react-icons/go';
 import { RiArrowLeftSLine } from 'react-icons/ri';
 import { IoMdClose } from 'react-icons/io';
 import { availableColors } from './helper';
+import { useFormikContext } from 'formik';
 
 const Labels = ({ cardData = {} }) => {
   const dispatch = useDispatch();
@@ -21,6 +22,7 @@ const Labels = ({ cardData = {} }) => {
   const [labelTitle, setLabelTitle] = useState('');
   const [selectedColor, setSelectedColor] = useState(availableColors[0]);
   const [loading, setLoading] = useState(false);
+  const { values, setFieldValue } = useFormikContext();
 
   const cardLabels = cardData?.labels || [];
   const boardLabels = currentBoard?.labels || [];
@@ -144,7 +146,23 @@ const Labels = ({ cardData = {} }) => {
             {labels && labels.length > 0 ? (
               labels.map((label) => (
                 <>
-                  <Checkbox.Root>
+                  <Checkbox.Root
+                    checked={values.labels.find(item => item.slug === label.slug) }
+                    onCheckedChange={(e) => {
+                      if (e.checked) {
+                        setFieldValue("labels", [
+                          ...values.labels, {
+                            name: label.name,
+                            slug: label.slug,
+                          }
+                        ])
+                      } else {
+                        setFieldValue("labels", [
+                          ...values.labels.filter(item => item.slug !== label.slug) 
+                        ])
+                      }
+                    }}
+                  >
                     <Checkbox.HiddenInput />
                     <Checkbox.Control />
                     <Checkbox.Label>

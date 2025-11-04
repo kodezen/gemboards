@@ -321,7 +321,7 @@ export function formatTimeAMPM(date) {
  */
 
 export const handleSliceError = (thunkAPI, error) => {
-	if (error.status === 401 || error.status === 403) {
+	if (error?.status === 401 || error?.status === 403) {
 		thunkAPI.dispatch(
 			showNotification({
 				message: 'Please login to access to See content',
@@ -332,13 +332,13 @@ export const handleSliceError = (thunkAPI, error) => {
 	} else {
 		thunkAPI.dispatch(
 			showNotification({
-				message: error?.response.data.message || error?.message,
+				message: error?.response?.data?.message || error?.message,
 				isShow: true,
 				type: "error",
 			})
 		);
 	}
-	return thunkAPI.rejectWithValue(error.message);
+	return thunkAPI.rejectWithValue(error?.message);
 };
 
 /**
