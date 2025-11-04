@@ -745,6 +745,7 @@ class Boards extends WP_REST_Controller {
 				'id'         => $sprint->get_id(),
 				'start_date' => $sprint->get_start_date() ? $sprint->get_start_date()->format( 'Y-m-d H:i:s' ) : null,
 				'end_date'   => $sprint->get_end_date() ? $sprint->get_end_date()->format( 'Y-m-d H:i:s' ) : null,
+				'cards' => $this->get_card_data( $board_id, $sprint->get_cards() ),
 			] ), $sprints->get_results() );
 		} catch ( ZenboardsInvalidArgumentException $e ) {
 			return [];
