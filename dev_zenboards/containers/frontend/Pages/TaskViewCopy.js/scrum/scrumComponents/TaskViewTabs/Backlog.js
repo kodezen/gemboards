@@ -316,6 +316,7 @@ export default function Backlog() {
                                 formatDate={formatDate}
                                 newTask={newTask}
                                 setNewTask={setNewTask}
+                                isBacklog={true}
                                 backlogCards={backlogCards}
                                 setOpenTaskInput={setOpenTaskInput}
                             />

@@ -168,7 +168,7 @@ const boardSlice = createSlice({
             // board management
             .addCase(getAllBoards.fulfilled, (state, action) => {
                 state.scrumBoards = action.payload.filter(item => item.board_type === 'scrum');
-                state.data = action.payload;
+                state.data = action.payload.filter(item => item.board_type !== 'scrum');
             })
             .addCase(getBoard.fulfilled, (state, action) => {
                 const isScrumBoard = action.payload?.board_type === 'scrum';
@@ -411,6 +411,7 @@ const boardSlice = createSlice({
                     if (!foundBoard) return;
 
                     foundBoard.backlog_cards = [...foundBoard.backlog_cards, newCard];
+                    return;
                 };
 
                 const foundBoardIndex = state.data.findIndex(b => Number(b.id) === Number(boardId));
@@ -903,6 +904,8 @@ const boardSlice = createSlice({
 
                 const board = state.scrumBoards.find(b => Number(b.id) === Number(board_id));
                 if (!board) return;
+
+                board.sprints = [...board.sprints, res];
             })
     },
 })

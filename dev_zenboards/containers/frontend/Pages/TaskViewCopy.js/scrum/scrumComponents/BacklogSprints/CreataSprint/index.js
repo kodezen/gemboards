@@ -32,9 +32,11 @@ const CreateSprint = ({
                     goal: ""
                 },
                 onSubmit: (values, { setSubmitting }) => {
-                    dispatch(createSprint({board_id: currentBoard?.id, ...values}));
-                    console.log(values);
-                    setSubmitting(false);
+                    dispatch(createSprint({board_id: currentBoard?.id, ...values}))
+                    .finally(() => {
+                        onClose();
+                        setSubmitting(false);
+                    });
                 },
             }}
         >

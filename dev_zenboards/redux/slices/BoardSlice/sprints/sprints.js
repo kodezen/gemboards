@@ -1,9 +1,9 @@
 import { __ } from "@wordpress/i18n";
 import { createAsyncThunk } from "@reduxjs/toolkit";
-import { API, makeRequest } from "@ZBUtils/helper";
+import { API } from "@ZBUtils/helper";
 import { showNotification } from "@ZBRedux/slices/notificationSlice/notificationSlice";
 
-export const createSprint = createAsyncThunk('zenBoards/createSprint', ({board_id, ...formData}, thunkAPI) => {
+export const createSprint = createAsyncThunk('zenBoards/createSprint', (formData, thunkAPI) => {
     try {
         return API.post('zenboards-pro/v1/sprints', formData)
             .then((res) => {
@@ -14,7 +14,7 @@ export const createSprint = createAsyncThunk('zenBoards/createSprint', ({board_i
                         type: 'success',
                     })
                 );
-                return {res: res.data, board_id: board_id};
+                return {res: res.data, board_id: formData.board_id};
             })
     } catch (error) {
         thunkAPI.dispatch(
@@ -30,7 +30,7 @@ export const createSprint = createAsyncThunk('zenBoards/createSprint', ({board_i
 
 export const getAllSprints = createAsyncThunk('zenBoards/getAllSprints', ({board_id, project_id}, thunkAPI) => {
     try {
-        return API.get(`zenboards-pro/v1/sprints?project_id=${project_id}`)
+        return API.get(`zenboards-pro/v1/sprints?project_id=${project_id}&board_id=${board_id}`)
             .then((res) => {
                 return {res: res.data, board_id, project_id};
             })

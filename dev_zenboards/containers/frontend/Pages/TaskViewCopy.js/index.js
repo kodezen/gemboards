@@ -37,7 +37,7 @@ import ActiveSprint from './scrum/scrumComponents/TaskViewTabs/ActiveSprint.js';
 
 
 const TaskViewCopy = () => {
-    const boards = useSelector((state) => state.boards);
+    const {data: kanabanBoards, scrumBoards} = useSelector((state) => state.boards);
     const [isLoading, setIsLoading] = useState(false);
     const [activeCard, setActiveCard] = useState(null);
     const [activeColumn, setActiveColumn] = useState(null);
@@ -50,7 +50,7 @@ const TaskViewCopy = () => {
     const dispatch = useDispatch();
     const { boardId: urlBoardId } = useParams();
 
-    const matchedBoard = boards?.data.find((item) => parseInt(item.id) === parseInt(urlBoardId));
+    const matchedBoard = [...kanabanBoards, ...scrumBoards].find((item) => parseInt(item.id) === parseInt(urlBoardId));
     const [columns, setColumns] = useState(matchedBoard?.columns ?? []);
     const allColumnsRef = useRef(matchedBoard?.columns ?? []);
 

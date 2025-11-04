@@ -5,7 +5,6 @@ import { CiFlag1 } from 'react-icons/ci';
 import { Formik } from 'formik';
 import { generateSlug, plugin_root_url } from '@ZBUtils/helper';
 import { FiFlag } from 'react-icons/fi';
-import { TbUrgent } from 'react-icons/tb';
 import { useParams } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 import { createCard } from '@ZBRedux/slices/BoardSlice/cards/cards';

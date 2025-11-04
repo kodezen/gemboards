@@ -7910,6 +7910,8 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
+//icons
+
 
 
 
@@ -7933,7 +7935,11 @@ const FolderMap = ({
   const {
     folders
   } = (0,react_redux__WEBPACK_IMPORTED_MODULE_8__.useSelector)(state => state.projects);
-  const boards = (0,react_redux__WEBPACK_IMPORTED_MODULE_8__.useSelector)(state => state.boards);
+  const {
+    data: kanabanBoards,
+    scrumBoards
+  } = (0,react_redux__WEBPACK_IMPORTED_MODULE_8__.useSelector)(state => state.boards);
+  const boards = [...kanabanBoards, ...scrumBoards];
   const {
     folderMap,
     boardMap
@@ -7945,7 +7951,7 @@ const FolderMap = ({
     }, {});
     const boardMap = {};
     const boardsWithoutFolders = [];
-    boards.data.forEach(board => {
+    boards.forEach(board => {
       if (board.folder_id) {
         var _board$folder_id;
         (boardMap[_board$folder_id = board.folder_id] || (boardMap[_board$folder_id] = [])).push(board);
@@ -7961,7 +7967,7 @@ const FolderMap = ({
       folderMap,
       boardMap
     };
-  }, [folders, boards.data]);
+  }, [folders, boards]);
   const handleDeleteFolder = (0,react__WEBPACK_IMPORTED_MODULE_0__.useCallback)(async folderId => {
     const boardsInFolder = boardMap[folderId] || [];
     if (boardsInFolder.length > 0) {
@@ -21717,7 +21723,6 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-
 const ListRow = ({
   newTask,
   setNewTask,
@@ -23750,7 +23755,10 @@ __webpack_require__.r(__webpack_exports__);
 
 const TaskViewCopy = () => {
   var _matchedBoard$columns, _matchedBoard$columns2, _matchedBoard$columns3;
-  const boards = (0,react_redux__WEBPACK_IMPORTED_MODULE_18__.useSelector)(state => state.boards);
+  const {
+    data: kanabanBoards,
+    scrumBoards
+  } = (0,react_redux__WEBPACK_IMPORTED_MODULE_18__.useSelector)(state => state.boards);
   const [isLoading, setIsLoading] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
   const [activeCard, setActiveCard] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null);
   const [activeColumn, setActiveColumn] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null);
@@ -23763,7 +23771,7 @@ const TaskViewCopy = () => {
   const {
     boardId: urlBoardId
   } = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_19__.useParams)();
-  const matchedBoard = boards?.data.find(item => parseInt(item.id) === parseInt(urlBoardId));
+  const matchedBoard = [...kanabanBoards, ...scrumBoards].find(item => parseInt(item.id) === parseInt(urlBoardId));
   const [columns, setColumns] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)((_matchedBoard$columns = matchedBoard?.columns) !== null && _matchedBoard$columns !== void 0 ? _matchedBoard$columns : []);
   const allColumnsRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)((_matchedBoard$columns2 = matchedBoard?.columns) !== null && _matchedBoard$columns2 !== void 0 ? _matchedBoard$columns2 : []);
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
@@ -24158,9 +24166,10 @@ const CreateSprint = ({
         dispatch((0,_ZBRedux_slices_BoardSlice_sprints_sprints__WEBPACK_IMPORTED_MODULE_4__.createSprint)({
           board_id: currentBoard?.id,
           ...values
-        }));
-        console.log(values);
-        setSubmitting(false);
+        })).finally(() => {
+          onClose();
+          setSubmitting(false);
+        });
       }
     },
     children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_FormInner__WEBPACK_IMPORTED_MODULE_3__["default"], {})
@@ -24185,22 +24194,11 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/flex/flex.js");
-/* harmony import */ var _components_SingleTaskItems_ListRow__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../components/SingleTaskItems/ListRow */ "./dev_zenboards/containers/frontend/Pages/TaskViewCopy.js/components/SingleTaskItems/ListRow.js");
-/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/dist/react-redux.mjs");
-/* harmony import */ var _dnd_kit_sortable__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @dnd-kit/sortable */ "./node_modules/@dnd-kit/sortable/dist/sortable.esm.js");
-/* harmony import */ var _dnd_kit_core__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @dnd-kit/core */ "./node_modules/@dnd-kit/core/dist/core.esm.js");
-/* harmony import */ var _ZBComponents_Card_SortableCard__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @ZBComponents/Card/SortableCard */ "./dev_zenboards/components/Card/SortableCard.js");
-/* harmony import */ var _ZBRedux_slices_BoardSlice_sprints_sprints__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @ZBRedux/slices/BoardSlice/sprints/sprints */ "./dev_zenboards/redux/slices/BoardSlice/sprints/sprints.js");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__);
-
-
-
-
-
-
-
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/flex/flex.js");
+/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/dist/react-redux.mjs");
+/* harmony import */ var _ZBRedux_slices_BoardSlice_sprints_sprints__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @ZBRedux/slices/BoardSlice/sprints/sprints */ "./dev_zenboards/redux/slices/BoardSlice/sprints/sprints.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__);
 
 
 
@@ -24213,15 +24211,15 @@ function BacklogSprints({
 }) {
   const {
     scrumBoards
-  } = (0,react_redux__WEBPACK_IMPORTED_MODULE_8__.useSelector)(state => state.boards);
-  const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_8__.useDispatch)();
+  } = (0,react_redux__WEBPACK_IMPORTED_MODULE_4__.useSelector)(state => state.boards);
+  const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_4__.useDispatch)();
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
-    dispatch((0,_ZBRedux_slices_BoardSlice_sprints_sprints__WEBPACK_IMPORTED_MODULE_6__.getAllSprints)({
+    dispatch((0,_ZBRedux_slices_BoardSlice_sprints_sprints__WEBPACK_IMPORTED_MODULE_2__.getAllSprints)({
       board_id: currentBoard?.id,
       project_id: currentBoard?.project_id
     }));
   }, []);
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Flex, {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Flex, {
     width: "100%",
     alignItems: "flex-start",
     gap: "4px"
@@ -24726,6 +24724,7 @@ function Backlog() {
             formatDate: formatDate,
             newTask: newTask,
             setNewTask: setNewTask,
+            isBacklog: true,
             backlogCards: backlogCards,
             setOpenTaskInput: setOpenTaskInput
           }), !openTaskInput && showCards && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_15__.Button, {
@@ -25106,7 +25105,7 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_12__.createSlice
     // board management
     .addCase(getAllBoards.fulfilled, (state, action) => {
       state.scrumBoards = action.payload.filter(item => item.board_type === 'scrum');
-      state.data = action.payload;
+      state.data = action.payload.filter(item => item.board_type !== 'scrum');
     }).addCase(getBoard.fulfilled, (state, action) => {
       const isScrumBoard = action.payload?.board_type === 'scrum';
       if (isScrumBoard) {
@@ -25349,6 +25348,7 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_12__.createSlice
         const foundBoard = state.scrumBoards.find(board => Number(board.id) === Number(boardId));
         if (!foundBoard) return;
         foundBoard.backlog_cards = [...foundBoard.backlog_cards, newCard];
+        return;
       }
       ;
       const foundBoardIndex = state.data.findIndex(b => Number(b.id) === Number(boardId));
@@ -25828,6 +25828,7 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_12__.createSlice
       } = action.payload;
       const board = state.scrumBoards.find(b => Number(b.id) === Number(board_id));
       if (!board) return;
+      board.sprints = [...board.sprints, res];
     });
   }
 });
@@ -26663,10 +26664,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-const createSprint = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('zenBoards/createSprint', ({
-  board_id,
-  ...formData
-}, thunkAPI) => {
+const createSprint = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('zenBoards/createSprint', (formData, thunkAPI) => {
   try {
     return _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_1__.API.post('zenboards-pro/v1/sprints', formData).then(res => {
       thunkAPI.dispatch((0,_ZBRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_2__.showNotification)({
@@ -26676,7 +26674,7 @@ const createSprint = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyn
       }));
       return {
         res: res.data,
-        board_id: board_id
+        board_id: formData.board_id
       };
     });
   } catch (error) {
@@ -26693,7 +26691,7 @@ const getAllSprints = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsy
   project_id
 }, thunkAPI) => {
   try {
-    return _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_1__.API.get(`zenboards-pro/v1/sprints?project_id=${project_id}`).then(res => {
+    return _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_1__.API.get(`zenboards-pro/v1/sprints?project_id=${project_id}&board_id=${board_id}`).then(res => {
       return {
         res: res.data,
         board_id,

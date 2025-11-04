@@ -8,6 +8,7 @@ import { deleteBoard } from '@ZBRedux/slices/BoardSlice/BoardSlice';
 import { deleteFolder } from '@ZBRedux/slices/projectSlice/folderActions';
 import { copyToClipboard, site_url } from '@ZBUtils/helper';
 
+//icons
 import { GoLink } from 'react-icons/go';
 import { TbAlignBoxTopCenter, TbDroplet } from 'react-icons/tb';
 import { LuCopy, LuPencil } from 'react-icons/lu';
@@ -31,7 +32,8 @@ const FolderMap = ({
 	const navigate = useNavigate();
 
 	const { folders } = useSelector((state) => state.projects);
-	const boards = useSelector((state) => state.boards);
+	const {data: kanabanBoards, scrumBoards} = useSelector((state) => state.boards);
+	const boards = [...kanabanBoards, ...scrumBoards];
 
     const { folderMap, boardMap } = useMemo(() => {
         const folderMap = folders.reduce((acc, folder) => {
@@ -42,7 +44,7 @@ const FolderMap = ({
         const boardMap = {};
         const boardsWithoutFolders = [];
 
-        boards.data.forEach((board) => {
+        boards.forEach((board) => {
             if (board.folder_id) {
                 (boardMap[board.folder_id] ||= []).push(board);
             } else {
@@ -55,7 +57,7 @@ const FolderMap = ({
         });
 
         return { folderMap, boardMap };
-    }, [folders, boards.data]);
+    }, [folders, boards]);
 
 	const handleDeleteFolder = useCallback(
 		async (folderId) => {
