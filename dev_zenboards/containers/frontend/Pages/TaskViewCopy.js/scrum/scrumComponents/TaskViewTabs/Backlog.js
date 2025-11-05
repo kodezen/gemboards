@@ -4,7 +4,6 @@ import { Box, Button, Flex, Text } from "@chakra-ui/react";
 import { closestCenter, DndContext, PointerSensor, useSensor, useSensors } from "@dnd-kit/core";
 import { arrayMove, SortableContext, verticalListSortingStrategy } from "@dnd-kit/sortable";
 import { GoPlus } from "react-icons/go";
-import BacklogCard from "../BacklogSprints";
 import { useDispatch, useSelector } from "react-redux";
 import { useState } from "react";
 import { useCallback } from "react";
@@ -15,32 +14,31 @@ import { sortCardOrder, updateCard } from "@ZBRedux/slices/BoardSlice/cards/card
 import { setTaskPriority } from "@ZBRedux/slices/BoardSlice/TaskDetailsActions/TaskDetailsActions";
 import ListRow from "../../../components/SingleTaskItems/ListRow";
 import BacklogSprints from "../BacklogSprints";
-import CreateSprint from "../BacklogSprints/CreataSprint";
+import CreateSprint from "../BacklogSprints/CreateSprint";
+import { tableHeaderData } from "../helper";
+import { useParams } from "react-router-dom";
+import { useRef } from "react";
+import { useEffect } from "react";
+import { getBoard } from "@ZBRedux/slices/BoardSlice/BoardSlice";
+import { getMemberListOfBoard } from "@ZBRedux/slices/BoardSlice/boardMember/boardMember";
+import { handleDragEnd as handleSprintDragEnd } from "../../../helper";
 
 /**
  * ListTab Component
  * Handles vertical column sorting and nested card sorting within columns.
  */
-export default function Backlog({
-    handleDragStart: handleSprintDragStart,
-    sensors: sprintSensors,
-    handleDragEnd: handleSprintDragEnd,
-    setActiveColumn,
-    setActiveCard,
-    columns,
-    openCardId: sprintOpenCardId,
-    setOpenCardId: setSprintOpenCardId,
-    activeCard,
-    activeColumn,
-    setOpenColumnInput,
-    openColumnInput,
-    setCurrentColumnId,
-    setColumns,
-    matchedBoard,
-}) {
+export default function Backlog() {
+    const { scrumBoards } = useSelector((state) => state.boards);
+    const [isLoading, setIsLoading] = useState(false);
+    const [activeCard, setActiveCard] = useState(null);
+    const [activeColumn, setActiveColumn] = useState(null);
+    const [openColumnInput, setOpenColumnInput] = useState(false);
+    const [isOpenTaskDrawer, setIsOpenTaskDrawer] = useState(false);
+    const [OpenMemberDrawer, setOpenMemberDrawer] = useState(false); // tod: work on task filter
+    const [currentColumnId, setCurrentColumnId] = useState(null);
+    const [sprintOpenCardId, setSprintOpenCardId] = useState(null);
     const [openTaskInput, setOpenTaskInput] = useState(false);
     const [openSprintModal, setOpenSprintModal] = useState(false);
-    const [showCards, setShowCards] = useState(true);
     const [newTask, setNewTask] = useState({
         title: "",
         assignees: [],
@@ -51,17 +49,56 @@ export default function Backlog({
     const [openCardId, setOpenCardId] = useState(null);
 
     const dispatch = useDispatch();
-    const pointerSensor = useSensor(PointerSensor, {
+    const { boardId: urlBoardId } = useParams();
+    const sensors = useSensors(useSensor(PointerSensor, {
         activationConstraint: {
             distance: 8,
         },
-    });
-    const sensors = useSensors(pointerSensor);
+    }));
+    const sprintSensors = useSensors(
+        useSensor(PointerSensor, {
+            activationConstraint: { distance: 5 },
+        })
+    );
+
+    const matchedBoard = scrumBoards.find((item) => parseInt(item.id) === parseInt(urlBoardId));
     const backlogCards = matchedBoard?.backlog_cards ?? [];
+    const matchedSprints = matchedBoard?.sprints ?? [];
+    const [columns, setColumns] = useState(matchedSprints);
+    const allColumnsRef = useRef(matchedSprints);
+
+    useEffect(() => {
+        setIsLoading(true);
+        dispatch(getBoard(urlBoardId)).then(({ payload }) => {
+            const incoming = payload?.sprints || [];
+            allColumnsRef.current = incoming;
+            setColumns(incoming);
+            dispatch(getMemberListOfBoard(urlBoardId)).then(() => {
+                setIsLoading(false);
+            });
+        });
+    }, [urlBoardId]);
+
+    const handleSprintDragStart = (event) => {
+        const { active } = event;
+        const { id } = active;
+
+        // Card overlay
+        const foundCard = matchedSprints
+            .flatMap((col) => col.cards)
+            .find((card) => `card-${card.id}` === id);
+
+        if (foundCard) setActiveCard(foundCard);
+
+        if (String(id).startsWith('column-')) {
+            const col = matchedSprints.find((c) => `column-${c.id}` === String(id));
+            if (col) setActiveColumn(col);
+        }
+    };
 
     const getColumnToggleKey = (id) => `zenboard-column-toggle-${id}`;
     const [toggleOn, setToggleOn] = useState(() => {
-        const toggleState = localStorage.getItem(getColumnToggleKey(0));
+        const toggleState = localStorage.getItem(getColumnToggleKey(`backlog-${matchedBoard.id}`));
         return toggleState === null ? false : toggleState === "true";
     });
 
@@ -134,62 +171,8 @@ export default function Backlog({
         );
     };
 
-    const tableHeaderData = {
-        columns: [
-            {
-                header: "Name",
-                accessor: "name",
-                htmlWidth: "55%",
-                textAlign: "left",
-                color: "#586774",
-                fontWeight: "medium",
-                background: "none",
-                borderInline: "none",
-                padding: "16px 7px !important",
-                textTransform: "none",
-            },
-            {
-                header: "Assignees",
-                accessor: "assignees",
-                htmlWidth: "15%",
-                textAlign: "left",
-                color: "#586774",
-                fontWeight: "medium",
-                background: "none",
-                borderInline: "none",
-                padding: "16px 7px !important",
-                textTransform: "none",
-            },
-            {
-                header: "Date",
-                accessor: "date",
-                htmlWidth: "15%",
-                textAlign: "left",
-                color: "#586774",
-                fontWeight: "medium",
-                background: "none",
-                borderInline: "none",
-                padding: "16px 7px !important",
-                textTransform: "none",
-            },
-            {
-                header: "Priority",
-                accessor: "priority",
-                htmlWidth: "15%",
-                textAlign: "left",
-                color: "#586774",
-                fontWeight: "medium",
-                background: "none",
-                borderInline: "none",
-                padding: "16px 7px !important",
-                textTransform: "none",
-            },
-        ],
-        rows: [{ name: "", assignees: "", date: "", priority: "" }],
-    };
-
     const backLogSprintProps = {
-        handleSprintDragEnd,
+        handleSprintDragEnd: (event) => handleSprintDragEnd(event, setActiveCard, matchedSprints, dispatch, setColumns, urlBoardId),
         handleSprintDragStart,
         sprintSensors,
         setActiveColumn,
@@ -220,7 +203,7 @@ export default function Backlog({
                         onClick={() =>
                             setToggleOn((prev) => {
                                 const newValue = !prev;
-                                localStorage.setItem(getColumnToggleKey(0), newValue);
+                                localStorage.setItem(getColumnToggleKey(`backlog-${matchedBoard.id}`), newValue);
                                 return newValue;
                             })
                         }
@@ -354,7 +337,7 @@ export default function Backlog({
                             />
                         )}
 
-                        {!openTaskInput && showCards && (
+                        {!openTaskInput && (
                             <Button
                                 variant="plain"
                                 justifyContent="flex-start"

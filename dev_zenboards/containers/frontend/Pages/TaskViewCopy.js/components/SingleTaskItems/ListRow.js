@@ -31,7 +31,7 @@ const ListRow = ({
         <Formik
             enableReinitialize={true}
             initialValues={{
-                column_id: isBacklog ? 0 : column?.id,
+                column_id: column?.id,
                 slug: "",
                 title: "",
                 board_id: boardId,

@@ -12,10 +12,8 @@ import ZBMenu from "@ZBComponents/Chakra/ZBMenu";
 import { useDispatch, useSelector } from "react-redux";
 import { deleteColumn } from "@ZBRedux/slices/BoardSlice/columns/columns";
 import { adjustOpacity } from "../../helper";
-import ZBEditableText from "@ZBComponents/Chakra/ZBEditableText";
-import { LuArchive, LuCheck, LuX } from "react-icons/lu";
+import { LuArchive, LuCheck } from "react-icons/lu";
 import { RiArrowDownSLine, RiArrowUpSLine } from "react-icons/ri";
-import { CiFlag1 } from "react-icons/ci";
 import { GoPlus } from "react-icons/go";
 import ZBTable from "@ZBComponents/Chakra/ZBTable";
 import { setTaskPriority } from "@ZBRedux/slices/BoardSlice/TaskDetailsActions/TaskDetailsActions";
@@ -63,7 +61,7 @@ const SortableColumn = ({
   const baseBg = column?.color;
   const getColumnToggleKey = (id) => `zenboard-column-toggle-${id}`;
   const tabView = localStorage.getItem("zenboard-board-type-view") || "Grid" || "active_sprint";
-  const isListTab = tabView === "List" || tabView === "backlog";
+  const isListTab = tabView === "List";
   const [toggleOn, setToggleOn] = useState(() => {
     const toggleState = localStorage.getItem(getColumnToggleKey(column.id));
     return toggleState === null ? false : toggleState === "true";

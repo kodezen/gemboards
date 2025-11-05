@@ -46,23 +46,27 @@ const TaskViewCopy = () => {
     const dispatch = useDispatch();
     const { boardId: urlBoardId } = useParams();
 
+    const tabView = localStorage.getItem("zenboard-board-type-view") || "backlog";
+    const isBacklogTab = tabView === "backlog";
+
     const matchedBoard = [...kanabanBoards, ...scrumBoards].find((item) => parseInt(item.id) === parseInt(urlBoardId));
     const isScrumBoard = matchedBoard?.board_type === 'scrum';
-    const matchedColumns = isScrumBoard ? matchedBoard?.sprints ?? [] : matchedBoard?.columns ?? []; 
+    const matchedColumns = matchedBoard?.columns ?? [];
     const [columns, setColumns] = useState(matchedColumns);
     const allColumnsRef = useRef(matchedColumns);
 
     useEffect(() => {
+        if(isBacklogTab) return;
         setIsLoading(true);
         dispatch(getBoard(urlBoardId)).then(({ payload }) => {
-            const incoming = isScrumBoard ? payload?.sprints ?? [] : payload?.columns || [];
+            const incoming = payload?.columns || [];
             allColumnsRef.current = incoming;
             setColumns(incoming);
             dispatch(getMemberListOfBoard(urlBoardId)).then(() => {
                 setIsLoading(false);
             });
         });
-    }, [urlBoardId]);
+    }, [urlBoardId, isBacklogTab]);
 
     const sensors = useSensors(
         useSensor(PointerSensor, {
@@ -132,7 +136,7 @@ const TaskViewCopy = () => {
             content: <GridTab {...props} />
         },
     ]
-    
+
     const handleApplyFilters = async (filterValues) => {
         const stage = filterValues?.stage || '';
         const search = (filterValues?.search || '').trim();
