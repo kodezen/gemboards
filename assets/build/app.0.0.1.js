@@ -8220,7 +8220,7 @@ const FolderMap = ({
                 e.stopPropagation();
                 e.preventDefault();
                 toggleFolder(folder?.id);
-                navigate(`/projects/${project.id}/folders/${folder.title}`);
+                navigate(`/projects/${project?.id}/folders/${folder?.title?.trim().replace(/\s+/g, '-')}`);
               },
               children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Flex, {
                 alignItems: "center",
