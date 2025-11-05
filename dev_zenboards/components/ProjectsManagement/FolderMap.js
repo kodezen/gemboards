@@ -27,13 +27,16 @@ const FolderMap = ({
     openFolders,
     setBoardID,
 }) => {
-    console.log({openProjects});
+    console.log({ openFolders, openProjects });
     const navigate = useNavigate();
     const dispatch = useDispatch();
     const { projectId, folderTitle } = useParams();
     const projects = useSelector(state => state.projects.data);
     const folders = useSelector(state => state.projects.folders);
     const boards = useSelector(state => state.boards.data);
+    // console.log(projects,
+    //     folders,
+    //     boards);
 
     const isProject = projects.find(project => Number(project.id) === Number(projectId));
 
@@ -49,7 +52,7 @@ const FolderMap = ({
         const boardsInFolder = boards.filter(
             board => Number(board.folder_id) === Number(folderId)
         );
-        
+
         if (boardsInFolder.length > 0) {
             await Promise.all(
                 boardsInFolder.map((board) => dispatch(deleteBoard(board.id)))
@@ -69,13 +72,13 @@ const FolderMap = ({
                     {projectBoards.length > 0 && (
                         <>
                             {projectBoards.map((board, index) => (
-                                <Flex 
-                                    key={index} 
-                                    justifyContent="space-between" 
-                                    alignItems="center" 
-                                    pr={4} 
-                                    _hover={{ bg: 'gray.100' }} 
-                                    borderRadius={2} 
+                                <Flex
+                                    key={index}
+                                    justifyContent="space-between"
+                                    alignItems="center"
+                                    pr={4}
+                                    _hover={{ bg: 'gray.100' }}
+                                    borderRadius={2}
                                     cursor="pointer"
                                     onClick={() => {
                                         navigate(`/boards/${board.id}`);
@@ -118,7 +121,7 @@ const FolderMap = ({
                                                 tag: __('Coming Soon', 'zenboards'),
                                                 styles: { fontWeight: '500' },
                                                 disabled: true,
-                                                onClick: () => {},
+                                                onClick: () => { },
                                             },
                                             {
                                                 label: __('Favorite', 'zenboards'),
@@ -127,7 +130,7 @@ const FolderMap = ({
                                                 tag: __('Coming Soon', 'zenboards'),
                                                 styles: { fontWeight: '500' },
                                                 disabled: true,
-                                                onClick: () => {},
+                                                onClick: () => { },
                                             },
                                             {
                                                 label: __('Duplicate', 'zenboards'),
@@ -136,7 +139,7 @@ const FolderMap = ({
                                                 tag: __('Coming Soon', 'zenboards'),
                                                 styles: { fontWeight: '500' },
                                                 disabled: true,
-                                                onClick: () => {},
+                                                onClick: () => { },
                                             },
                                             {
                                                 label: __('Archive', 'zenboards'),
@@ -145,7 +148,7 @@ const FolderMap = ({
                                                 tag: __('Coming Soon', 'zenboards'),
                                                 styles: { fontWeight: '500' },
                                                 disabled: true,
-                                                onClick: () => {},
+                                                onClick: () => { },
                                             },
                                             {
                                                 label: __('Delete', 'zenboards'),
@@ -172,21 +175,24 @@ const FolderMap = ({
                             {projectFolders.map((folder, index) => {
                                 const folderBoards = boards.filter(
                                     board => Number(board.project_id) === Number(project.id) && Number(board.folder_id) === Number(folder.id)
+                                    // board => Number(board.project_id) === Number(project.id) && Number(board.folder_id) !== 0
                                 );
+                                console.log({folderBoards});
+                                // const sliceURL = folder?.title?.trim().replace(/\s+/g, '-');
 
                                 return (
                                     <Box key={index}>
-                                        <Flex 
-                                            justifyContent="space-between" 
-                                            alignItems="center" 
-                                            pr={4} 
-                                            _hover={{ bg: 'gray.100' }} 
+                                        <Flex
+                                            justifyContent="space-between"
+                                            alignItems="center"
+                                            pr={4}
+                                            _hover={{ bg: 'gray.100' }}
                                             borderRadius={2}
                                             onClick={(e) => {
                                                 e.stopPropagation();
                                                 e.preventDefault();
-                                                toggleFolder(folder?.id);
-                                                navigate(`/projects/${project?.id}/folders/${folder?.title?.trim().replace(/\s+/g, '-')}`);
+                                                toggleFolder(folder?.project_id);
+                                                navigate(`/projects/${project?.id}/folders/${folder?.title}`);
                                             }}
                                         >
                                             <Flex alignItems="center" gap={2} padding={2} cursor="pointer">
@@ -226,8 +232,9 @@ const FolderMap = ({
                                                         styles: { fontWeight: '600' },
                                                         onClick: () => {
                                                             setProjectId(project.id);
-                                                            setFolderId(folder.id);
+                                                            setFolderId(folder.project_id);
                                                             setOpenBoardModal(true);
+                                                            console.log({ folder, project });
                                                         },
                                                     },
                                                     {
@@ -246,105 +253,109 @@ const FolderMap = ({
                                                 ]}
                                             />
                                         </Flex>
-
-                                        {openFolders.includes(folder.id) && folderBoards.length > 0 && (
+                                        {console.log(openFolders.includes(folder.project_id), folderBoards)}
+                                        {openFolders.includes(folder.project_id) && folderBoards.length > 0 && (
                                             <Box ml={4} mt={1}>
-                                                {folderBoards.map((board, boardIndex) => (
-                                                    <Flex 
-                                                        key={boardIndex} 
-                                                        justifyContent="space-between" 
-                                                        alignItems="center" 
-                                                        pr={4} 
-                                                        _hover={{ bg: 'gray.100' }} 
-                                                        borderRadius={2} 
-                                                        cursor="pointer"
-                                                        onClick={() => {
-                                                            navigate(`/boards/${board.id}`);
-                                                        }}
-                                                    >
-                                                        <Flex alignItems="center" gap={2} padding={2}>
-                                                            <Box padding={1} borderRadius={1} color={board.icon_color}>
-                                                                <TbAlignBoxTopCenter size={20} />
-                                                            </Box>
-                                                            <Text fontSize="0.875rem" margin={0} fontWeight="500">
-                                                                {board.title}
-                                                            </Text>
+                                                {console.log("1")}
+                                                {folderBoards.map((board, boardIndex) => {
+                                                    console.log({openFolders, board, folderBoards});
+                                                    return (
+                                                        <Flex
+                                                            key={boardIndex}
+                                                            justifyContent="space-between"
+                                                            alignItems="center"
+                                                            pr={4}
+                                                            _hover={{ bg: 'gray.100' }}
+                                                            borderRadius={2}
+                                                            cursor="pointer"
+                                                            onClick={() => {
+                                                                navigate(`/boards/${board.id}`);
+                                                            }}
+                                                        >
+                                                            <Flex alignItems="center" gap={2} padding={2}>
+                                                                <Box padding={1} borderRadius={1} color={board.icon_color}>
+                                                                    <TbAlignBoxTopCenter size={20} />
+                                                                </Box>
+                                                                <Text fontSize="0.875rem" margin={0} fontWeight="500">
+                                                                    {board.title}
+                                                                </Text>
+                                                            </Flex>
+                                                            <ZBMenu
+                                                                variant="ghost"
+                                                                items={[
+                                                                    {
+                                                                        label: __('Update', 'zenboards'),
+                                                                        value: 'update',
+                                                                        icon: <LuPencil />,
+                                                                        styles: { fontWeight: '500' },
+                                                                        onClick: () => {
+                                                                            setOpenBoardModal(true);
+                                                                            setBoardID(board.id);
+                                                                        },
+                                                                    },
+                                                                    {
+                                                                        label: __('Copy Link', 'zenboards'),
+                                                                        value: 'copy-link',
+                                                                        icon: <GoLink />,
+                                                                        styles: { fontWeight: '500' },
+                                                                        onClick: () => {
+                                                                            copyToClipboard(site_url + `/workspace/boards/${board.id}`);
+                                                                        },
+                                                                    },
+                                                                    {
+                                                                        label: __('Color', 'zenboards'),
+                                                                        value: 'color',
+                                                                        icon: <TbDroplet />,
+                                                                        tag: __('Coming Soon', 'zenboards'),
+                                                                        styles: { fontWeight: '500' },
+                                                                        disabled: true,
+                                                                        onClick: () => { },
+                                                                    },
+                                                                    {
+                                                                        label: __('Favorite', 'zenboards'),
+                                                                        value: 'favorite',
+                                                                        icon: <FaRegStar />,
+                                                                        tag: __('Coming Soon', 'zenboards'),
+                                                                        styles: { fontWeight: '500' },
+                                                                        disabled: true,
+                                                                        onClick: () => { },
+                                                                    },
+                                                                    {
+                                                                        label: __('Duplicate', 'zenboards'),
+                                                                        value: 'duplicate',
+                                                                        icon: <LuCopy />,
+                                                                        tag: __('Coming Soon', 'zenboards'),
+                                                                        styles: { fontWeight: '500' },
+                                                                        disabled: true,
+                                                                        onClick: () => { },
+                                                                    },
+                                                                    {
+                                                                        label: __('Archive', 'zenboards'),
+                                                                        value: 'archive',
+                                                                        icon: <HiOutlineArchive />,
+                                                                        tag: __('Coming Soon', 'zenboards'),
+                                                                        styles: { fontWeight: '500' },
+                                                                        disabled: true,
+                                                                        onClick: () => { },
+                                                                    },
+                                                                    {
+                                                                        label: __('Delete', 'zenboards'),
+                                                                        value: 'delete',
+                                                                        icon: <FaRegTrashAlt />,
+                                                                        styles: {
+                                                                            color: 'fg.error',
+                                                                            fontWeight: '600',
+                                                                            _hover: { bg: 'bg.error', color: 'fg.error' },
+                                                                        },
+                                                                        onClick: () => {
+                                                                            handleDeleteBoard(board.id);
+                                                                        },
+                                                                    },
+                                                                ]}
+                                                            />
                                                         </Flex>
-                                                        <ZBMenu
-                                                            variant="ghost"
-                                                            items={[
-                                                                {
-                                                                    label: __('Update', 'zenboards'),
-                                                                    value: 'update',
-                                                                    icon: <LuPencil />,
-                                                                    styles: { fontWeight: '500' },
-                                                                    onClick: () => {
-                                                                        setOpenBoardModal(true);
-                                                                        setBoardID(board.id);
-                                                                    },
-                                                                },
-                                                                {
-                                                                    label: __('Copy Link', 'zenboards'),
-                                                                    value: 'copy-link',
-                                                                    icon: <GoLink />,
-                                                                    styles: { fontWeight: '500' },
-                                                                    onClick: () => {
-                                                                        copyToClipboard(site_url + `/workspace/boards/${board.id}`);
-                                                                    },
-                                                                },
-                                                                {
-                                                                    label: __('Color', 'zenboards'),
-                                                                    value: 'color',
-                                                                    icon: <TbDroplet />,
-                                                                    tag: __('Coming Soon', 'zenboards'),
-                                                                    styles: { fontWeight: '500' },
-                                                                    disabled: true,
-                                                                    onClick: () => {},
-                                                                },
-                                                                {
-                                                                    label: __('Favorite', 'zenboards'),
-                                                                    value: 'favorite',
-                                                                    icon: <FaRegStar />,
-                                                                    tag: __('Coming Soon', 'zenboards'),
-                                                                    styles: { fontWeight: '500' },
-                                                                    disabled: true,
-                                                                    onClick: () => {},
-                                                                },
-                                                                {
-                                                                    label: __('Duplicate', 'zenboards'),
-                                                                    value: 'duplicate',
-                                                                    icon: <LuCopy />,
-                                                                    tag: __('Coming Soon', 'zenboards'),
-                                                                    styles: { fontWeight: '500' },
-                                                                    disabled: true,
-                                                                    onClick: () => {},
-                                                                },
-                                                                {
-                                                                    label: __('Archive', 'zenboards'),
-                                                                    value: 'archive',
-                                                                    icon: <HiOutlineArchive />,
-                                                                    tag: __('Coming Soon', 'zenboards'),
-                                                                    styles: { fontWeight: '500' },
-                                                                    disabled: true,
-                                                                    onClick: () => {},
-                                                                },
-                                                                {
-                                                                    label: __('Delete', 'zenboards'),
-                                                                    value: 'delete',
-                                                                    icon: <FaRegTrashAlt />,
-                                                                    styles: {
-                                                                        color: 'fg.error',
-                                                                        fontWeight: '600',
-                                                                        _hover: { bg: 'bg.error', color: 'fg.error' },
-                                                                    },
-                                                                    onClick: () => {
-                                                                        handleDeleteBoard(board.id);
-                                                                    },
-                                                                },
-                                                            ]}
-                                                        />
-                                                    </Flex>
-                                                ))}
+                                                    )
+                                                })}
                                             </Box>
                                         )}
                                     </Box>

@@ -54,6 +54,7 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
     };
 
     const toggleFolder = (folderId) => {
+        console.log({folderId});
         setOpenFolders((prev) => {
             const newOpenFolders = prev.includes(folderId) ? prev.filter((id) => id !== folderId) : [...prev, folderId];
             localStorage.setItem('zenboards_open_folders', JSON.stringify(newOpenFolders));
