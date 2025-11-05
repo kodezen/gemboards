@@ -186,7 +186,7 @@ const FolderMap = ({
                                                 e.stopPropagation();
                                                 e.preventDefault();
                                                 toggleFolder(folder?.id);
-                                                navigate(`/projects/${project.id}/folders/${folder.title}`);
+                                                navigate(`/projects/${project?.id}/folders/${folder?.title?.trim().replace(/\s+/g, '-')}`);
                                             }}
                                         >
                                             <Flex alignItems="center" gap={2} padding={2} cursor="pointer">
