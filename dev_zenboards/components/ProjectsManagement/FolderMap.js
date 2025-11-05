@@ -27,7 +27,7 @@ const FolderMap = ({
     openFolders,
     setBoardID,
 }) => {
-    console.log({ openFolders, openProjects });
+    // console.log({ openFolders, openProjects });
     const navigate = useNavigate();
     const dispatch = useDispatch();
     const { projectId, folderTitle } = useParams();
@@ -174,10 +174,10 @@ const FolderMap = ({
                         <>
                             {projectFolders.map((folder, index) => {
                                 const folderBoards = boards.filter(
-                                    // board => Number(board.project_id) === Number(project.id) && Number(board.folder_id) === Number(folder.id)
-                                    board => Number(board.project_id) === Number(project.id) && Number(board.folder_id) !== 0
+                                    board => Number(board.project_id) === Number(project.id) && Number(board.folder_id) === Number(folder.id)
+                                    // board => Number(board.project_id) === Number(project.id) && Number(board.folder_id) !== 0
                                 );
-                                console.log({folderBoards});
+                                console.log({folderBoards, folder});
                                 // const sliceURL = folder?.title?.trim().replace(/\s+/g, '-');
 
                                 return (
@@ -191,7 +191,7 @@ const FolderMap = ({
                                             onClick={(e) => {
                                                 e.stopPropagation();
                                                 e.preventDefault();
-                                                toggleFolder(folder?.project_id);
+                                                toggleFolder(folder?.id);
                                                 navigate(`/projects/${project?.id}/folders/${folder?.title}`);
                                             }}
                                         >
@@ -232,7 +232,8 @@ const FolderMap = ({
                                                         styles: { fontWeight: '600' },
                                                         onClick: () => {
                                                             setProjectId(project.id);
-                                                            setFolderId(folder.project_id);
+                                                            setFolderId(folder.id);
+                                                            // setFolderId(folder.project_id);
                                                             setOpenBoardModal(true);
                                                             console.log({ folder, project });
                                                         },
@@ -253,10 +254,10 @@ const FolderMap = ({
                                                 ]}
                                             />
                                         </Flex>
-                                        {console.log(openFolders.includes(folder.project_id), folderBoards)}
-                                        {openFolders.includes(folder.project_id) && folderBoards.length > 0 && (
+                                        {/* {console.log(openFolders.includes(folder.id), folderBoards)} */}
+                                        {openFolders.includes(folder.id) && folderBoards.length > 0 && (
                                             <Box ml={4} mt={1}>
-                                                {console.log("1")}
+                                                {/* {console.log("1")} */}
                                                 {folderBoards.map((board, boardIndex) => {
                                                     console.log({openFolders, board, folderBoards});
                                                     return (

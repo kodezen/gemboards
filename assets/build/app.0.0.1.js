@@ -6997,6 +6997,9 @@ const CreateBoard = ({
   id = null
 }) => {
   const boards = (0,react_redux__WEBPACK_IMPORTED_MODULE_9__.useSelector)(state => state.boards);
+  console.log("CreateBoard", {
+    folder_id
+  });
   const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_9__.useDispatch)();
   const onSubmitHandler = (values, action) => {
     if (id || values.board_id) {
@@ -7035,6 +7038,9 @@ const CreateBoard = ({
   const getInitialValues = (id = null, data = null) => {
     if (id && data) {
       const boardData = data.find(item => parseInt(item?.board_id) === parseInt(id));
+      console.log("CreateBoard", {
+        boardData
+      });
       if (boardData) {
         return {
           id: boardData.board_id,
@@ -8064,10 +8070,7 @@ const FolderMap = ({
   openFolders,
   setBoardID
 }) => {
-  console.log({
-    openFolders,
-    openProjects
-  });
+  // console.log({ openFolders, openProjects });
   const navigate = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_7__.useNavigate)();
   const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_8__.useDispatch)();
   const {
@@ -8211,11 +8214,12 @@ const FolderMap = ({
         }, index))
       }), projectFolders.length > 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.Fragment, {
         children: projectFolders.map((folder, index) => {
-          const folderBoards = boards.filter(
-          // board => Number(board.project_id) === Number(project.id) && Number(board.folder_id) === Number(folder.id)
-          board => Number(board.project_id) === Number(project.id) && Number(board.folder_id) !== 0);
+          const folderBoards = boards.filter(board => Number(board.project_id) === Number(project.id) && Number(board.folder_id) === Number(folder.id)
+          // board => Number(board.project_id) === Number(project.id) && Number(board.folder_id) !== 0
+          );
           console.log({
-            folderBoards
+            folderBoards,
+            folder
           });
           // const sliceURL = folder?.title?.trim().replace(/\s+/g, '-');
 
@@ -8231,7 +8235,7 @@ const FolderMap = ({
               onClick: e => {
                 e.stopPropagation();
                 e.preventDefault();
-                toggleFolder(folder?.project_id);
+                toggleFolder(folder?.id);
                 navigate(`/projects/${project?.id}/folders/${folder?.title}`);
               },
               children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Flex, {
@@ -8277,7 +8281,8 @@ const FolderMap = ({
                   },
                   onClick: () => {
                     setProjectId(project.id);
-                    setFolderId(folder.project_id);
+                    setFolderId(folder.id);
+                    // setFolderId(folder.project_id);
                     setOpenBoardModal(true);
                     console.log({
                       folder,
@@ -8301,10 +8306,10 @@ const FolderMap = ({
                   }
                 }]
               })]
-            }), console.log(openFolders.includes(folder.project_id), folderBoards), openFolders.includes(folder.project_id) && folderBoards.length > 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Box, {
+            }), openFolders.includes(folder.id) && folderBoards.length > 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Box, {
               ml: 4,
               mt: 1,
-              children: [console.log("1"), folderBoards.map((board, boardIndex) => {
+              children: folderBoards.map((board, boardIndex) => {
                 console.log({
                   openFolders,
                   board,
@@ -8420,7 +8425,7 @@ const FolderMap = ({
                     }]
                   })]
                 }, boardIndex);
-              })]
+              })
             })]
           }, index);
         })
