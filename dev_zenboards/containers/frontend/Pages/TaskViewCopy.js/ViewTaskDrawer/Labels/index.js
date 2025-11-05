@@ -1,124 +1,352 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { Box, Flex, } from '@chakra-ui/react';
-import LabelsFormInner from './LabelsFormInner';
-import LabelsSelector from './LabelsSelector';
+import { Box, Flex, Button, IconButton, Separator, Text, Input, Checkbox } from '@chakra-ui/react';
 import { useDispatch, useSelector } from 'react-redux';
-import { useClickOutside } from '@ZBHooks/index';
-import { updateTaskLabels } from '@ZBRedux/slices/BoardSlice/TaskDetailsActions/TaskDetailsActions';
+import { API, namespace } from '@ZBUtils/helper';
+import { GoPencil, GoTrash } from 'react-icons/go';
+import { RiArrowLeftSLine } from 'react-icons/ri';
+import { IoMdClose } from 'react-icons/io';
+import { availableColors } from './helper';
+import { useFormikContext } from 'formik';
 
 const Labels = ({ cardData = {} }) => {
+  const dispatch = useDispatch();
   const boards = useSelector((state) => state.boards);
   const currentBoard = boards.data.find((board) => board.board_id === cardData?.board_id);
-
-  const [selectedColor, setSelectedColor] = useState(null);
   const [isOpen, setIsOpen] = useState(false);
   const [isOpenForm, setIsOpenForm] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
   const dropdownRef = useRef(null);
-
-  const dispatch = useDispatch();
+  const [labels, setLabels] = useState([]);
+  const [editingLabel, setEditingLabel] = useState(null);
+  const [labelTitle, setLabelTitle] = useState('');
+  const [selectedColor, setSelectedColor] = useState(availableColors[0]);
+  const [loading, setLoading] = useState(false);
+  const { values, setFieldValue } = useFormikContext();
 
   const cardLabels = cardData?.labels || [];
   const boardLabels = currentBoard?.labels || [];
 
-  const toggleLabel = (labelId) => {
-    const isLabelSelected = cardLabels.some((l) => l.id === labelId);
-    let newSelectedLabels;
-
-    if (isLabelSelected) {
-      newSelectedLabels = cardLabels.filter((l) => l.id !== labelId);
-    } else {
-      const labelToAdd = currentBoard?.labels?.find((l) => l.id === labelId);
-      if (labelToAdd) {
-        newSelectedLabels = [...cardLabels, labelToAdd];
-      } else {
-        newSelectedLabels = cardLabels;
-      }
+  const fetchLabels = async () => {
+    try {
+      const response = await API.get(namespace + 'zenboards_label');
+      const labelData = Array.isArray(response) ? response : response?.data || [];
+      setLabels(labelData);
+    } catch (error) {
+      console.error('Error fetching labels:', error);
     }
-    
-
-    dispatch(updateTaskLabels({
-      task_id: cardData.task_id,
-      payloadData: {
-        id: cardData.task_id,
-        zenboards_label: newSelectedLabels.map(label => label.id),
-        content: cardData.description || '',
-        title: cardData.title || '',
-      },
-      column_id: cardData.column_id,
-      board_id: cardData.board_id,
-    }));
   };
 
-  useClickOutside(dropdownRef, () => setIsOpen(false));
+  useEffect(() => {
+    fetchLabels();
+  }, []);
+
+  const saveLabel = async () => {
+    if (!labelTitle.trim()) return;
+
+    setLoading(true);
+    try {
+      const payload = {
+        name: labelTitle,
+        meta: {
+          bg_color: selectedColor?.bg_color || availableColors[0].bg_color,
+          text_color: selectedColor?.text_color || availableColors[0].text_color,
+        },
+      };
+
+      if (editingLabel) {
+        await API.put(`${namespace}zenboards_label/${editingLabel.id}`, payload);
+      } else {
+        await API.post(namespace + 'zenboards_label', payload);
+      }
+
+      setLabelTitle('');
+      setSelectedColor(availableColors[0]);
+      setEditingLabel(null);
+      setIsOpenForm(false);
+      setIsOpen(true);
+
+      await fetchLabels();
+    } catch (error) {
+      console.error('Error saving label:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleDelete = async (labelId) => {
+    try {
+      await API.delete(`${namespace}zenboards_label/${labelId}?force=true`);
+      setLabels(labels.filter((l) => l.id !== labelId));
+    } catch (error) {
+      console.error('Error deleting label:', error);
+    }
+  };
+
+  const handleEditClick = (label) => {
+    setEditingLabel(label);
+    setLabelTitle(label.name);
+    setSelectedColor({
+      bg_color: label.meta?.bg_color || '#f0f0f0',
+      text_color: label.meta?.text_color || '#000000',
+    });
+    setIsOpenForm(true);
+    setIsOpen(false);
+  };
 
   return (
-    <Flex flexDirection="column" justifyContent="center" position="relative" gap="8px" flexGrow={1}>
-      <Flex alignItems="center" gap="8px" flexWrap="wrap" flexGrow={1}>
-        {cardLabels.map((label) => (
-          <Box
-            key={label.id}
-            bg={label.bg_color}
-            color={label.text_color}
-            borderRadius="md"
-            padding="2px 8px"
-            fontSize="12px"
-            fontWeight="500"
-            cursor="pointer"
-            onClick={() => setIsOpen(!isOpen)}
-          >
-            {label?.name}
-          </Box>
-        ))}
+    <>
+      {/* Selected label */}
+      <Box
+        // key={label.id}
+        // bg={label.bg_color}
+        // color={label.text_color}
+        borderRadius="md"
+        padding="2px 8px"
+        fontSize="12px"
+        fontWeight="500"
+        cursor="pointer"
+      // onClick={() => setIsOpen(!isOpen)}
+      >
+        {/* {label?.name} */}
+      </Box>
 
-        <Box
-          // variant="outline"
-          onClick={() => {
-            setIsOpen(!isOpen)
-          }}
-          // size="xs"
-          // bg="var(--zenboards-secondary-color)"
-          fontSize="12px"
-          fontWeight="500"
-          color="#A2ADB9"
-          lineHeight="16px"
-          padding="8px 4px"
-          flexGrow={1}
-          cursor="pointer"
-        >
-          {/* <FiPlus /> */}{__('Add label', 'zenboards')}
-        </Box>
-      </Flex>
+      <Button
+        onClick={() => setIsOpen(!isOpen)}
+        size="xs"
+        bg="var(--zenboards-secondary-color)"
+        fontSize="12px"
+        fontWeight="500"
+        color="#A2ADB9"
+        lineHeight="16px"
+        padding="8px 4px"
+        flexGrow={1}
+        cursor="pointer"
+      >
+        {__('Add label', 'zenboards')}
+      </Button>
 
       {isOpen && (
-        <LabelsSelector
-          setIsOpen={setIsOpen}
-          setIsOpenForm={setIsOpenForm}
-          setSelectedColor={setSelectedColor}
-          searchTerm={searchTerm}
-          boardLabels={boardLabels}
-          cardLabels={cardLabels}
-          setSearchTerm={setSearchTerm}
-          toggleLabel={toggleLabel}
-          dropdownRef={dropdownRef}
-        />
+        <Flex
+          width="300px"
+          top="24%"
+          left="160px"
+          position="absolute"
+          zIndex="9999"
+          alignItems="center"
+          flexDirection="column"
+          gap="8px"
+          padding="4px"
+          bg="#FFF"
+          borderRadius="md"
+          boxShadow="md"
+          ref={dropdownRef}
+        >
+          <Flex flexDirection="column" gap="8px" maxH="200px" overflowY="auto" width="100%">
+            {labels && labels.length > 0 ? (
+              labels.map((label) => (
+                <>
+                  <Checkbox.Root
+                    checked={values.labels.find(item => item.slug === label.slug) }
+                    onCheckedChange={(e) => {
+                      if (e.checked) {
+                        setFieldValue("labels", [
+                          ...values.labels, {
+                            name: label.name,
+                            slug: label.slug,
+                          }
+                        ])
+                      } else {
+                        setFieldValue("labels", [
+                          ...values.labels.filter(item => item.slug !== label.slug) 
+                        ])
+                      }
+                    }}
+                  >
+                    <Checkbox.HiddenInput />
+                    <Checkbox.Control />
+                    <Checkbox.Label>
+                      <Flex gap="4px">
+                        <Flex
+                          key={label.id}
+                          alignItems="center"
+                          justifyContent="space-between"
+                          bg={label.meta?.bg_color || '#f0f0f0'}
+                          p="6px"
+                          borderRadius="4px"
+                        >
+                          <Text
+                            fontSize="14px"
+                            fontWeight="500"
+                            color={label.meta?.text_color || '#000'}
+                          >
+                            {label.name}
+                          </Text>
+                        </Flex>
+
+                        <Flex gap="4px">
+                          <Button
+                            size="xs"
+                            variant="plain"
+                            aria-label="Edit"
+                            onClick={() => handleEditClick(label)}
+                            >
+                            <GoPencil />
+                          </Button>
+                          <Button
+                            size="xs"
+                            variant="plain"
+                            aria-label="Delete"
+                            colorScheme="red"
+                            onClick={() => handleDelete(label.id)}
+                          >
+                            <GoTrash />
+                          </Button>
+                        </Flex>
+                      </Flex>
+                    </Checkbox.Label>
+                  </Checkbox.Root>
+                </>
+              ))
+            ) : (
+              <Text fontSize="12px" color="gray.500">
+                No labels found
+              </Text>
+            )}
+          </Flex>
+
+          <Separator width="100%" />
+
+          <Button
+            w="full"
+            colorPalette="blue"
+            size="xs"
+            onClick={() => {
+              setIsOpenForm(true);
+              setIsOpen(false);
+              setEditingLabel(null);
+              setLabelTitle('');
+            }}
+          >
+            {__('Create New Label', 'zenboards')}
+          </Button>
+        </Flex>
       )}
 
       {isOpenForm && (
-        <LabelsFormInner
-          isOpen={isOpenForm}
-          setIsOpen={setIsOpen}
-          setIsOpenForm={setIsOpenForm}
-          dropdownRef={dropdownRef}
-          cardData={cardData}
-          selectedColor={selectedColor}
-          setSelectedColor={setSelectedColor}
-          boardLabels={boardLabels}
-          toggleLabel={toggleLabel}
-        />
+        <Flex
+          width="300px"
+          top="24%"
+          left="160px"
+          position="absolute"
+          zIndex="9999"
+          alignItems="flex-start"
+          flexDirection="column"
+          padding="16px"
+          bg="#FFF"
+          borderRadius="md"
+          boxShadow="md"
+          ref={dropdownRef}
+        >
+          <Flex justifyContent="space-between" alignItems="center" width="100%" borderBottomWidth="1px" marginBottom="16px" paddingBottom="4px">
+            <Button
+              variant="plain"
+              padding={0}
+              minWidth="auto"
+              size="xs"
+              onClick={() => {
+                setIsOpenForm(false);
+                setIsOpen(true);
+                setEditingLabel(null);
+              }}
+            >
+              <RiArrowLeftSLine />
+            </Button>
+
+            <Text color="#161A1D" fontSize="14px" fontWeight="500">
+              {editingLabel ? __('Edit Label', 'zenboards') : __('Create Label', 'zenboards')}
+            </Text>
+
+            <Button
+              variant="plain"
+              padding={0}
+              minWidth="auto"
+              size="xs"
+              onClick={() => {
+                setIsOpenForm(false);
+                setIsOpen(false);
+                setEditingLabel(null);
+              }}
+            >
+              <IoMdClose />
+            </Button>
+          </Flex>
+
+          <Box
+            flex="1"
+            h="32px"
+            borderRadius="md"
+            bg={selectedColor?.bg_color}
+            display="flex"
+            alignItems="center"
+            padding="4px 8px"
+            width="100%"
+          >
+            <Text fontSize="12px" fontWeight="500" color={selectedColor?.text_color}>
+              {labelTitle || __('Label preview', 'zenboards')}
+            </Text>
+          </Box>
+
+          {/* Label name */}
+          <Box padding="16px 0" width="100%">
+            <Text fontSize="14px" fontWeight="500" lineHeight="20px" marginBottom="5px">
+              Title
+            </Text>
+
+            <Input
+              placeholder={__('Enter label name', 'zenboards')}
+              size="sm"
+              value={labelTitle}
+              onChange={(e) => setLabelTitle(e.target.value)}
+            />
+          </Box>
+
+          <Separator width="100%" />
+
+          {/* Colors */}
+          <Box padding="16px 0">
+            <Text fontSize="14px" fontWeight="500" lineHeight="20px" marginBottom="5px">
+              Colors
+            </Text>
+
+            <Flex flexWrap="wrap" gap="4px" width="100%">
+              {availableColors.map((color) => (
+                <Box
+                  key={color.id}
+                  width="24px"
+                  height="24px"
+                  borderRadius="full"
+                  bg={color.bg_color}
+                  cursor="pointer"
+                  border={selectedColor?.bg_color === color.bg_color ? '3px solid #000' : '1px solid #E2E8F0'}
+                  onClick={() => setSelectedColor(color)}
+                  _hover={{
+                    transform: 'scale(1.1)',
+                    transition: 'transform 0.2s',
+                  }}
+                />
+              ))}
+            </Flex>
+          </Box>
+
+          <Separator width="100%" />
+
+          <Button colorPalette="blue" marginTop="16px" onClick={saveLabel} size="xs" isLoading={loading}>
+            {editingLabel ? __('Update', 'zenboards') : __('Create', 'zenboards')}
+          </Button>
+        </Flex>
       )}
-    </Flex>
+    </>
   );
 };
 
