@@ -390,7 +390,7 @@ const boardSlice = createSlice({
                     if (!foundSprint) return;
 
                     if (foundSprint.is_active) {
-                        const foundColumn = foundSprint.columns.find(column => Number(column.id) === Number(cardData.column_id));
+                        const foundColumn = foundBoard.columns.find(column => Number(column.id) === Number(cardData.column_id));
                         if (!foundColumn) return;
 
                         foundColumn.cards = [...(foundColumn.cards || []), newCard];
@@ -867,16 +867,31 @@ const boardSlice = createSlice({
             .addCase(updateCard.fulfilled, (state, action) => {
                 const { data, cardData } = action.payload;
 
-                //for backlog sprint cards
-                if (cardData.column_id === 0) {
+                //for backlog cards
+                if (cardData.sprint_id === 0) {
                     const board = state.scrumBoards.find(b => Number(b.id) === Number(cardData.board_id));
                     if (!board) return;
 
-                    const column = board.sprints.find(c => Number(c.id) === Number(cardData.sprint_id));
-                    if (!column) return;
-
-                    column.cards = column.cards.map(c => (Number(c.task_id)) === Number(data.task_id) ? { ...c, ...data } : c);
+                    board.backlog_cards = column.backlog_cards.map(c => (Number(c.task_id)) === Number(data.task_id) ? { ...c, ...data } : c);
                     return;
+                }
+
+                //for sprint cards
+                if(cardData.sprint_id !== 0) {
+                    const board = state.scrumBoards.find(b => Number(b.id) === Number(cardData.board_id));
+                    if (!board) return;
+
+                    const foundSprint = board.sprints.find(c => Number(c.id) === Number(cardData.sprint_id));
+                    if (!foundSprint) return;
+
+                    if (foundSprint.is_active) {
+                        const foundColumn = foundBoard.columns.find(c => Number(c.id) === Number(cardData.column_id));
+                        if (!foundColumn) return;
+
+                        foundColumn.cards = foundColumn.cards.map(c => (Number(c.task_id)) === Number(data.task_id) ? { ...c, ...data } : c);
+                    }
+
+                    foundSprint.cards = foundSprint.cards.map(c => (Number(c.task_id)) === Number(data.task_id) ? { ...c, ...data } : c);
                 }
 
                 const board = state.data.find(b => Number(b.id) === Number(cardData.id));
