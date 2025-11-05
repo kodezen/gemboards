@@ -365,7 +365,7 @@ body.zenboards-drawer-open--start-xs {
   transition: margin 0.3s ease;
 }
 body.zenboards-drawer-open--start-sm {
-  margin-right: 430px;
+  margin-right: 406px;
   transition: margin 0.3s ease;
 }
 body.zenboards-drawer-open--start-md {
@@ -381,6 +381,7 @@ body.zenboards-drawer-open--start-md {
   opacity: 0;
   visibility: hidden;
   transition: all 0.3s ease;
+  z-index: 999;
 }
 .zenboards-drawer--open {
   opacity: 1;
@@ -394,6 +395,24 @@ body.zenboards-drawer-open--start-md {
 .zenboards-drawer--open.zenboards-drawer--end .zenboards-drawer__panel {
   transform: translateX(0);
 }
+.zenboards-drawer--xs .zenboards-drawer__panel {
+  width: 320px;
+}
+.zenboards-drawer--sm .zenboards-drawer__panel {
+  width: 448px;
+}
+.zenboards-drawer--md .zenboards-drawer__panel {
+  width: 512px;
+}
+.zenboards-drawer--lg .zenboards-drawer__panel {
+  width: 672px;
+}
+.zenboards-drawer--xl .zenboards-drawer__panel {
+  width: 896px;
+}
+.zenboards-drawer--full .zenboards-drawer__panel {
+  width: 100vw;
+}
 .zenboards-drawer__overlay {
   position: fixed;
   inset: 0;
@@ -405,7 +424,7 @@ body.zenboards-drawer-open--start-md {
   top: 0;
   bottom: 0;
   background: #fff;
-  width: 400px;
+  width: 400px !important;
   transition: transform 0.3s ease;
   display: flex;
   flex-direction: column;
@@ -1183,9 +1202,9 @@ h2.react-datepicker__current-month {
   vertical-align: -0.125em;
 }
 
-/*!**************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/containers/Frontend/Pages/TaskView/ViewTask/components/assignee/styles.scss ***!
-  \**************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*!***************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/containers/frontend/Pages/TaskViewCopy.js/ViewTaskDrawer/components/assignee/styles.scss ***!
+  \***************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
 .zenboards-avatar .zenboards-avatar-btn {
   visibility: hidden;
 }
@@ -1193,7 +1212,7 @@ h2.react-datepicker__current-month {
   visibility: visible;
 }
 /*!*********************************************************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/containers/Frontend/Pages/TaskView/styles.scss ***!
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/containers/frontend/Pages/TaskView/styles.scss ***!
   \*********************************************************************************************************************************************************************************************************************************************************************************************************************/
 
 /*!*************************************************************************************************************************************************************************************************************************************************************************************************!*\
@@ -1456,9 +1475,11 @@ body {
 .zenboards-select--task-view-priority .zenboards-select__control {
   min-height: auto;
 }
-.zenboards-select--task-view-priority-in-row {
-  width: -moz-max-content;
-  width: max-content;
+.zenboards-select--task-view-priority .zenboards-select__input-container {
+  padding-top: 0;
+  padding-bottom: 0;
+  margin: 0;
+  color: var(--zenboards-font-color);
 }
 .zenboards-select--task-view-priority-in-row .zenboards-select__indicator-separator, .zenboards-select--task-view-priority-in-row .zenboards-select__dropdown-indicator, .zenboards-select--task-view-priority-in-row .zenboards-select__indicators {
   display: none;

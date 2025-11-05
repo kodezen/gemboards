@@ -2,17 +2,17 @@ import { createAsyncThunk, createSlice, current } from "@reduxjs/toolkit";
 import { API, current_user_id, getColumnData, getInitialCardData, makeRequest, namespace, rest_url } from "@ZBUtils/helper";
 import { showNotification } from "../notificationSlice/notificationSlice";
 import { __ } from "@wordpress/i18n";
-import { createColumn, deleteColumn, updateColumn } from "./columns/columns";
-import { archiveCard, createCard, deleteCard, updateCard } from "./cards/cards";
+import { createColumn, deleteColumn, sortColumn, updateColumn } from "./columns/columns";
+import { archiveCard, createCard, deleteCard, moveCard, sortCardOrder, updateCard } from "./cards/cards";
 import { addMemberToBoard, getMemberListOfBoard, removeMemberFromBoard } from "./boardMember/boardMember";
 import { addMemberToCard, removeMemberFromCard } from "./cardMember/cardMember";
 import { addTaskComment } from "./comments/comments";
 import { addCheckListInCard, deleteCheckListInCard, toggleCheckListItem } from "./checkList/checkList";
-import { createLabel, deleteLabel, updateTaskLabels } from "./TaskDetailsActions/TaskDetailsActions";
+import { setTaskPriority, createLabel, deleteLabel, updateTaskLabels } from "./TaskDetailsActions/TaskDetailsActions";
 import { deleteProject } from "../projectSlice/projectSlice";
 
 export const getAllWpUsers = createAsyncThunk('zenBoards/getAllWpUsers', async (_, thunkAPI) => {
-    if(current_user_id === "0" || !current_user_id) return;
+    if (current_user_id === "0" || !current_user_id) return;
     try {
         const response = await API.get(`${rest_url}wp/v2/users`);
         return response.data;
@@ -29,7 +29,7 @@ export const getAllWpUsers = createAsyncThunk('zenBoards/getAllWpUsers', async (
 })
 
 export const getAllBoards = createAsyncThunk('zenBoards/getAllBoards', async (_, thunkAPI) => {
-    if(current_user_id === "0" || !current_user_id) return;
+    if (current_user_id === "0" || !current_user_id) return;
     try {
         const response = await API.get(`${namespace}boards`)
         return response.data;
@@ -50,12 +50,12 @@ export const getBoard = createAsyncThunk('zenBoards/getBoard', async (params, th
     try {
         const boardId = typeof params === 'object' ? params.boardId : params;
         const filters = typeof params === 'object' ? params : {};
-        
+
         let queryParams = '';
         if (filters.stage) queryParams += `&stage=${filters.stage}`;
         if (filters.search) queryParams += `&search=${filters.search}`;
         if (filters.assignee_ids) queryParams += `&assignee_ids=${filters.assignee_ids}`;
-        
+
         const url = `${namespace}boards/${boardId}${queryParams ? '?' + queryParams.substring(1) : ''}`;
         const response = await API.get(url);
         return response.data;
@@ -173,7 +173,7 @@ const boardSlice = createSlice({
                     return;
                 }
                 state.data = state.data.map((item) => {
-                    if (Number(item.board_id) === Number(action.payload.board_id)) {
+                    if (Number(item.id) === Number(action.payload.id)) {
                         return { ...item, ...action.payload };
                     }
                     return item;
@@ -193,54 +193,35 @@ const boardSlice = createSlice({
                     return item;
                 });
             })
-            // .addCase(updateBoard.fulfilled, (state, action) => {
-            //     state.data = state.data.map((item) => {
-            //         if (Number(item.id) === Number(action.payload.id)) {
-            //             return { ...item, ...action.payload };
-            //         }
-            //         return item;
-            //     });
-            // })
             .addCase(updateBoard.fulfilled, (state, action) => {
-                const currentData = current(state.data);
-                const updated = currentData.map((item) => 
-                    Number(item?.id) === Number(action.payload.id) || Number(item?.board_id) === Number(action.payload.id)
-                        ? { ...item, ...action.payload, id: item.id }
+                state.data = state.data.map((item) =>
+                    Number(item?.id) === Number(action.payload.id) || Number(item?.id) === Number(action.payload.id)
+                        ? { ...item, ...action.payload, id: action.payload.id }
                         : item
                 );
-
-                state.data = updated;
             })
             .addCase(deleteBoard.fulfilled, (state, action) => {
-                state.data = state.data.filter((item) => item.board_id !== action.payload);
+                state.data = state.data.filter((item) => item.id !== action.payload);
             })
             .addCase(deleteProject.fulfilled, (state, action) => {
                 const deletedProjectId = action.payload;
                 state.data = state.data.filter((board) => Number(board.project_id) !== Number(deletedProjectId));
             })
-
-            // column management
-            /**
-             * create column instantly without waiting for the ajax response
-            */
+            // Column management
             .addCase(createColumn.pending, (state, action) => {
                 const columnData = action.meta.arg;
                 const newColumnData = getColumnData(columnData);
 
-                const foundBoard = state.data.find((item) => item.board_id === columnData.board_id);
+                const foundBoard = state.data.find((item) => Number(item.id) === Number(columnData.board_id));
                 if (!foundBoard) return;
-
+                
                 // Optimistically add the new column with a temporary ID
                 foundBoard.columns = [...foundBoard.columns, newColumnData];
             })
-
-            /**
-             * replace temporary column with actual column data after successful creation
-             */
             .addCase(createColumn.fulfilled, (state, action) => {
                 const { res, tempId } = action.payload;
 
-                const foundBoard = state.data.find((item) => item.board_id === res.board_id);
+                const foundBoard = state.data.find((item) => item.id === res.id);
                 if (!foundBoard) return;
 
                 // Replace the optimistically added column with the server response
@@ -251,26 +232,94 @@ const boardSlice = createSlice({
                     return column;
                 });
             })
-
-            /**
-             * remove temporary column if creation failed
-             */
             .addCase(createColumn.rejected, (state, action) => {
                 const columnData = action.meta.arg;
                 const newColumnData = getColumnData(columnData);
 
-                const foundBoard = state.data.find((item) => item.board_id === columnData.board_id);
+                const foundBoard = state.data.find((item) => item.id === columnData.board_id);
                 if (!foundBoard) return;
 
                 // Rollback: remove the column that was added optimistically
                 foundBoard.columns = foundBoard.columns.filter((column) => column.id !== newColumnData.id);
             })
+            .addCase(sortColumn.pending, (state, action) => {
+                const { board_id, column_id, sort_order } = action.meta.arg;
 
+                const board = state.data.find(b => Number(b.id) === Number(board_id));
+                if (!board) return;
 
+                // Save original state for rollback
+                state.lastSort = {
+                    board_id,
+                    prevColumns: [...board.columns.map(c => ({ ...c }))],
+                };
+
+                // Update sort_order optimistically
+                board.columns = board.columns.map(col => {
+                    if (Number(col.id) === Number(column_id)) {
+                        return { ...col, sort_order };
+                    }
+                    return col;
+                });
+
+                // Apply optimistic visual reordering
+                board.columns.sort((a, b) => Number(a.sort_order) - Number(b.sort_order));
+
+                // Update global board data
+                state.data = state.data.map(b =>
+                    Number(b.board_id) === Number(board_id) ? board : b
+                );
+            })
+            .addCase(sortColumn.fulfilled, (state, action) => {
+                const { board_id, sort_order, column_id } = action.payload;
+
+                const foundBoard = state.data.find(
+                    (item) => Number(item?.id) === Number(board_id)
+                );
+
+                if (!foundBoard) return;
+
+                // Update sort_order for the matched column
+                foundBoard.columns = foundBoard.columns.map((column) => {
+                    if (Number(column?.id) === Number(column_id)) {
+                        return { ...column, sort_order };
+                    }
+                    return column;
+                });
+
+                // 🔥 Sort columns based on sort_order
+                foundBoard.columns = [...foundBoard.columns].sort(
+                    (a, b) => Number(a.sort_order) - Number(b.sort_order)
+                );
+
+                // Update state immutably
+                state.data = state.data.map((board) =>
+                    Number(board.board_id) === Number(board_id) ? foundBoard : board
+                );
+            })
+            .addCase(sortColumn.rejected, (state, action) => {
+                const rollback = state.lastSort;
+                if (!rollback) return;
+
+                const { board_id, prevColumns } = rollback;
+                const board = state.data.find(b => Number(b.id) === Number(board_id));
+                if (!board) return;
+
+                // Restore previous column arrangement
+                board.columns = prevColumns;
+
+                // Cleanup rollback info
+                delete state.lastSort;
+
+                // Update state immutably
+                state.data = state.data.map(b =>
+                    Number(b.id) === Number(board_id) ? board : b
+                );
+            })
             .addCase(updateColumn.fulfilled, (state, action) => {
                 const { board_id, res } = action.payload;
 
-                const foundBoard = state.data.find((item) => item.board_id === board_id);
+                const foundBoard = state.data.find((item) => item.id === board_id);
                 if (!foundBoard) return;
 
                 foundBoard.columns = foundBoard.columns.map((item) => {
@@ -283,88 +332,283 @@ const boardSlice = createSlice({
             .addCase(deleteColumn.fulfilled, (state, action) => {
                 const { board_id, column_id } = action.payload;
 
-                const foundBoard = state.data.find((item) => item.board_id === board_id);
+                const foundBoard = state.data.find((item) => Number(item.id) === Number(board_id));
                 if (!foundBoard) return;
 
-                foundBoard.columns = foundBoard.columns.filter((item) => item.id !== column_id);
+                foundBoard.columns = foundBoard.columns.filter((item) => Number(item.id) !== Number(column_id));
             })
-
-            // card management
-            /**
-             * create card instantly without waiting for the ajax response
-             */
+            // Card Management
             .addCase(createCard.pending, (state, action) => {
                 const cardData = action.meta.arg;
-                const newCard = getInitialCardData(cardData); // Local format of the card
+                const newCard = getInitialCardData(cardData);
 
-                const foundBoard = state.data.find(b => b.board_id === cardData.board_id);
-                if (!foundBoard) return;
+                const boardId = Number(cardData?.board_id);
+                const foundBoardIndex = state.data.findIndex(b => Number(b.id) === boardId);
+                if (foundBoardIndex === -1) return;
 
-                // Add the new card to the specific column
-                foundBoard.columns = foundBoard.columns.map((column) => {
+                const updatedColumns = state.data[foundBoardIndex].columns.map(column => {
                     if (Number(column.id) === Number(cardData.column_id)) {
                         return {
                             ...column,
-                            cards: [...(column.cards ?? []), newCard],
+                            cards: [...(column.cards || []), newCard],
                         };
                     }
                     return column;
                 });
-            })
 
-            /**
-             * update card when the ajax response will be fulfilled
-             */
+                // Replace board immutably
+                state.data[foundBoardIndex] = {
+                    ...state.data[foundBoardIndex],
+                    columns: updatedColumns,
+                };
+            })
             .addCase(createCard.fulfilled, (state, action) => {
                 const { columnId, res: newCard, boardId, cardData } = action.payload;
 
-                const foundBoard = state.data.find(b => b.board_id === boardId);
-                if (!foundBoard) return;
+                const foundBoardIndex = state.data.findIndex(b => Number(b.id) === Number(boardId));
+                if (foundBoardIndex === -1) return;
 
-                // Replace the temporary card (matched by id) with the real card
-                foundBoard.columns = foundBoard.columns.map((column) => {
+                const updatedColumns = state.data[foundBoardIndex].columns.map(column => {
                     if (Number(column.id) === Number(columnId)) {
                         return {
                             ...column,
-                            cards: column.cards.map((card) => {
-                                if (card.id === cardData.id) {
-                                    return { ...card, ...newCard }; // Ensure title and id is mapped
-                                }
-                                return card;
-                            }),
+                            cards: column.cards.map(card =>
+                                card.id === cardData.id ? { ...card, ...newCard } : card
+                            ),
                         };
                     }
                     return column;
                 });
-            })
 
-            /**
-             * remove card when the ajax response will be rejected. just makes a fallback
-             */
+                state.data[foundBoardIndex] = {
+                    ...state.data[foundBoardIndex],
+                    columns: updatedColumns,
+                };
+            })
             .addCase(createCard.rejected, (state, action) => {
                 const cardData = action.meta.arg;
-                const tempId = cardData.id;
+                const boardId = Number(cardData.board_id);
+                const foundBoardIndex = state.data.findIndex(b => Number(b.id) === boardId);
+                if (foundBoardIndex === -1) return;
 
-                const foundBoard = state.data.find(b => b.board_id === cardData.board_id);
-                if (!foundBoard) return;
-
-                // Remove the temporary card from the column
-                foundBoard.columns = foundBoard.columns.map((column) => {
+                const updatedColumns = state.data[foundBoardIndex].columns.map(column => {
                     if (Number(column.id) === Number(cardData.column_id)) {
                         return {
                             ...column,
-                            cards: column.cards.filter(card => card.id !== tempId),
+                            cards: column.cards.filter(card => card.id !== cardData.id),
                         };
                     }
                     return column;
                 });
+
+                state.data[foundBoardIndex] = {
+                    ...state.data[foundBoardIndex],
+                    columns: updatedColumns,
+                };
             })
+            .addCase(sortCardOrder.pending, (state, action) => {
+                const { column_id, board_id, cards } = action.meta.arg;
 
+                const board = state.data.find(b => Number(b.id) === Number(board_id));
+                if (!board) return;
 
+                const column = board.columns?.find(c => Number(c.id) === Number(column_id));
+                if (!column) return;
+
+                // Save original order for rollback
+                state.lastCardSort = {
+                    board_id,
+                    column_id,
+                    prevCards: [...column.cards.map(c => ({ ...c }))],
+                };
+
+                // Create a map for quick reordering
+                const sortMap = new Map(cards.map(c => [Number(c.card_id), Number(c.sort_order)]));
+
+                // Optimistically update local card order
+                column.cards = column.cards.map(card => {
+                    const newOrder = sortMap.get(Number(card.id));
+                    return newOrder !== undefined ? { ...card, sort_order: newOrder } : card;
+                });
+
+                // Sort visually
+                column.cards.sort((a, b) => Number(a.sort_order) - Number(b.sort_order));
+
+                // Commit updated column to board
+                board.columns = board.columns.map(col =>
+                    Number(col.id) === Number(column_id) ? column : col
+                );
+
+                state.data = state.data.map(b =>
+                    Number(b.id) === Number(board_id) ? board : b
+                );
+            })
+            .addCase(sortCardOrder.fulfilled, (state, action) => {
+                const { res, cards, column_id, board_id } = action.payload;
+                const board = state.data.find(
+                    (b) => Number(b.id) === Number(board_id)
+                );
+                if (!board) return;
+
+                const column = board.columns?.find(
+                    (c) => Number(c.id) === Number(column_id)
+                );
+                if (!column) return;
+
+                const sortMap = new Map(cards.map(c => [Number(c.card_id), Number(c.sort_order)]));
+
+                column.cards = column.cards.map(card => {
+                    const updatedOrder = sortMap.get(Number(card.id));
+                    return updatedOrder !== undefined
+                        ? { ...card, sort_order: updatedOrder }
+                        : card;
+                });
+
+                column.cards.sort((a, b) => Number(a.sort_order) - Number(b.sort_order));
+
+                board.columns = board.columns.map(col =>
+                    Number(col.id) === Number(column_id) ? column : col
+                );
+
+                state.data = state.data.map(b =>
+                    Number(b.id) === Number(board_id) ? board : b
+                );
+            })
+            .addCase(sortCardOrder.rejected, (state, action) => {
+                const rollback = state.lastCardSort;
+                if (!rollback) return;
+
+                const { board_id, column_id, prevCards } = rollback;
+
+                const board = state.data.find(b => Number(b.id) === Number(board_id));
+                if (!board) return;
+
+                const column = board.columns?.find(c => Number(c.id) === Number(column_id));
+                if (!column) return;
+
+                // Restore previous card order
+                column.cards = prevCards;
+
+                // Clean rollback data
+                delete state.lastCardSort;
+
+                // Commit back to state
+                board.columns = board.columns.map(col =>
+                    Number(col.id) === Number(column_id) ? column : col
+                );
+
+                state.data = state.data.map(b =>
+                    Number(b.id) === Number(board_id) ? board : b
+                );
+            })
+            .addCase(moveCard.pending, (state, action) => {
+                const { card_id, column_id, board_id, prevColumnId } = action.meta.arg;
+                const board = state.data.find(b => Number(b.id) === Number(board_id));
+                if (!board) return;
+
+                // find source column
+                const sourceColumn = board.columns.find(c =>
+                    c.cards.some(card => Number(card.id) === Number(card_id))
+                );
+                if (!sourceColumn) return;
+
+                // save original position for rollback
+                const originalColumnId = sourceColumn.id;
+                const cardToMove = sourceColumn.cards.find(c => Number(c.id) === Number(card_id));
+                if (!cardToMove) return;
+
+                // remove from source
+                sourceColumn.cards = sourceColumn.cards.filter(c => Number(c.id) !== Number(card_id));
+
+                // find destination
+                const destColumn = board.columns.find(c => Number(c.id) === Number(column_id));
+                if (!destColumn) return;
+
+                // add temporarily to new column
+                destColumn.cards = [...(destColumn.cards || []), { ...cardToMove, column_id }];
+
+                // track rollback info
+                state.lastMove = {
+                    card: cardToMove,
+                    from: originalColumnId,
+                    to: column_id,
+                    board_id,
+                };
+            })
+            .addCase(moveCard.fulfilled, (state, action) => {
+                const { res, card_id, column_id, board_id } = action.payload;
+
+                const board = state.data.find(b => Number(b.id) === Number(board_id));
+                if (!board) return;
+
+                let fullCardData = null;
+                for (const col of board.columns) {
+                    const foundCard = col.cards.find(c => Number(c.id) === Number(card_id));
+                    if (foundCard) {
+                        fullCardData = { ...foundCard };
+                        break;
+                    }
+                }
+
+                if (!fullCardData) {
+                    console.warn(`Card ${card_id} not found in any column`);
+                    return;
+                }
+
+                board.columns = board.columns.map(col => ({
+                    ...col,
+                    cards: col.cards.filter(card => Number(card.id) !== Number(card_id))
+                }));
+
+                const targetColumn = board.columns.find(col => Number(col.id) === Number(column_id));
+                if (!targetColumn) return;
+
+                const movedCard = {
+                    ...fullCardData,
+                    ...res,
+                    id: Number(card_id),
+                    column_id: Number(column_id),
+                };
+
+                targetColumn.cards = [...(targetColumn.cards || []), movedCard];
+
+                targetColumn.cards.sort((a, b) => Number(a.sort_order) - Number(b.sort_order));
+
+                board.columns = board.columns.map(col =>
+                    Number(col.id) === Number(column_id) ? targetColumn : col
+                );
+
+                state.data = state.data.map(b =>
+                    Number(b.id) === Number(board_id) ? board : b
+                );
+            })
+            .addCase(moveCard.rejected, (state, action) => {
+                const rollback = state.lastMove;
+                if (!rollback) return;
+
+                const { card, from, to, board_id } = rollback;
+                const board = state.data.find(b => Number(b.id) === Number(board_id));
+                if (!board) return;
+
+                // remove from destination
+                const destColumn = board.columns.find(c => Number(c.id) === Number(to));
+                if (destColumn) {
+                    destColumn.cards = destColumn.cards.filter(c => Number(c.id) !== Number(card.id));
+                }
+
+                // reinsert back to original column
+                const sourceColumn = board.columns.find(c => Number(c.id) === Number(from));
+                if (sourceColumn) {
+                    sourceColumn.cards = [...sourceColumn.cards, card];
+                }
+
+                // cleanup rollback
+                delete state.lastMove;
+            })
             .addCase(deleteCard.fulfilled, (state, action) => {
                 const { res, cardId, columnId, boardId } = action.payload;
 
-                const board = state.data.find(b => Number(b.board_id) === Number(boardId));
+                const board = state.data.find(b => Number(b.id) === Number(boardId));
                 if (!board) return;
 
                 const column = board.columns.find(c => Number(c.id) === Number(columnId));
@@ -372,11 +616,10 @@ const boardSlice = createSlice({
 
                 column.cards = column.cards.filter(card => card.id !== cardId);
             })
-
             .addCase(archiveCard.fulfilled, (state, action) => {
                 const { res, cardId, columnId, boardId } = action.payload;
 
-                const board = state.data.find(b => Number(b.board_id) === Number(boardId));
+                const board = state.data.find(b => Number(b.id) === Number(boardId));
                 if (!board) return;
 
                 const column = board.columns.find(c => Number(c.id) === Number(columnId));
@@ -384,14 +627,13 @@ const boardSlice = createSlice({
 
                 column.cards = column.cards.filter(card => card.id !== cardId);
             })
-
             .addCase(updateCard.fulfilled, (state, action) => {
                 const { data, cardData } = action.payload;
 
-                const board = state.data.find(b => Number(b.board_id) === Number(cardData.card_data.board_id));
+                const board = state.data.find(b => Number(b.id) === Number(cardData.id));
                 if (!board) return;
 
-                const column = board.columns.find(c => Number(c.id) === Number(cardData.card_data.column_id));
+                const column = board.columns.find(c => Number(c.id) === Number(cardData.column_id));
                 if (!column) return;
 
                 const card = column.cards.find(c => c.task_id === data.task_id);
@@ -399,33 +641,27 @@ const boardSlice = createSlice({
 
                 Object.assign(card, data); // shallow merge of updated fields
             })
-
-
-            /**
-             * Board Member management
-             */
+            // board management
             .addCase(addMemberToBoard.fulfilled, (state, action) => {
                 const { res, board_id } = action.payload;
 
-                const board = state.data.find(b => Number(b.board_id) === Number(board_id));
+                const board = state.data.find(b => Number(b.id) === Number(board_id));
                 if (!board) return;
 
                 board.board_assignee = [res, ...(board.board_assignee ?? [])];
             })
-
             .addCase(removeMemberFromBoard.fulfilled, (state, action) => {
                 const { res, board_id } = action.payload;
 
-                const board = state.data.find(b => Number(b.board_id) === Number(board_id));
+                const board = state.data.find(b => Number(b.id) === Number(board_id));
                 if (!board) return;
 
                 board.board_assignee = board.board_assignee.filter(item => item.id !== res.user_id);
             })
-
             .addCase(getMemberListOfBoard.fulfilled, (state, action) => {
                 const { res, board_id } = action.payload;
 
-                const board = state.data.find(b => Number(b.board_id) === Number(board_id));
+                const board = state.data.find(b => Number(b.id) === Number(board_id));
                 if (!board) return;
 
                 const mergedMembers = [
@@ -442,15 +678,11 @@ const boardSlice = createSlice({
 
                 board.board_assignee = uniqueMembers;
             })
-
-
-            /**
-             * add Card Member management
-             */
+            // card management
             .addCase(addMemberToCard.fulfilled, (state, action) => {
                 const { res, board_id, column_id, card_id } = action.payload;
 
-                const board = state.data.find(b => Number(b.board_id) === Number(board_id));
+                const board = state.data.find(b => Number(b.id) === Number(board_id));
                 if (!board) return;
 
                 const column = board.columns.find(c => Number(c.id) === Number(column_id));
@@ -461,14 +693,10 @@ const boardSlice = createSlice({
 
                 card.assignee = [...(card?.assignee ?? []), res];
             })
-
-            /**
-              * remove Card Member management
-              */
             .addCase(removeMemberFromCard.fulfilled, (state, action) => {
                 const { res, board_id, column_id, card_id } = action.payload;
 
-                const board = state.data.find(b => Number(b.board_id) === Number(board_id));
+                const board = state.data.find(b => Number(b.id) === Number(board_id));
                 if (!board) return;
 
                 const column = board.columns.find(c => Number(c.id) === Number(column_id));
@@ -479,14 +707,11 @@ const boardSlice = createSlice({
 
                 card.assignee = card.assignee.filter(assignee => assignee.id !== res.user_id);
             })
-
-            /**
-             * comment management
-             */
+            // task management
             .addCase(addTaskComment.fulfilled, (state, action) => {
                 const { res, board_id, column_id, task_id } = action.payload;
 
-                const board = state.data.find(b => Number(b.board_id) === Number(board_id));
+                const board = state.data.find(b => Number(b.id) === Number(board_id));
                 if (!board) return;
 
                 const column = board.columns.find(c => Number(c.id) === Number(column_id));
@@ -497,14 +722,10 @@ const boardSlice = createSlice({
 
                 card.comments = [...card.comments, res];
             })
-            /**
-             * checklist
-             * adding checkList in to card
-             */
             .addCase(addCheckListInCard.fulfilled, (state, action) => {
                 const { res, board_id, column_id, task_id } = action.payload;
 
-                const board = state.data.find(b => Number(b.board_id) === Number(board_id));
+                const board = state.data.find(b => Number(b.id) === Number(board_id));
                 if (!board) return;
 
                 const column = board.columns.find(c => Number(c.id) === Number(column_id));
@@ -514,14 +735,10 @@ const boardSlice = createSlice({
                 if (!card) return;
                 card.checklist = [...card.checklist, res];
             })
-            /**
-             * checklist
-             * removed checklist from card
-             */
             .addCase(deleteCheckListInCard.fulfilled, (state, action) => {
                 const { res, board_id, column_id, task_id, checklist_id } = action.payload;
 
-                const board = state.data.find(b => Number(b.board_id) === Number(board_id));
+                const board = state.data.find(b => Number(b.id) === Number(board_id));
                 if (!board) return;
 
                 const column = board.columns.find(c => Number(c.id) === Number(column_id));
@@ -532,14 +749,10 @@ const boardSlice = createSlice({
 
                 card.checklist = card.checklist.filter(checkList => Number(checkList?.id) !== Number(checklist_id));
             })
-            /**
-             * checklist
-             * toggling checklist from card that is_checked or not
-             */
             .addCase(toggleCheckListItem.fulfilled, (state, action) => {
                 const { res, board_id, column_id, task_id, checklist_id, is_checked } = action.payload;
 
-                const board = state.data.find(b => Number(b.board_id) === Number(board_id));
+                const board = state.data.find(b => Number(b.id) === Number(board_id));
                 if (!board) return;
 
                 const column = board.columns.find(c => Number(c.id) === Number(column_id));
@@ -554,26 +767,32 @@ const boardSlice = createSlice({
                 }
 
             })
-            /**
-             * labels
-             * Delete label from board
-             */
+            .addCase(setTaskPriority.fulfilled, (state, action) => {
+                const { board_id, column_id, task_id, priority } = action.payload;
+                const board = state.data.find(b => Number(b.id) === Number(board_id));
+                if (!board) return;
+                const column = board.columns.find(c => Number(c.id) === Number(column_id));
+                if (!column) return;
+                const card = column.cards.find(c => Number(c.task_id) === Number(task_id));
+                if (!card) return;
+                card.priority = typeof priority === 'object'
+                    ? { ...priority }
+                    : priority != null
+                    ? { id: priority, name: String(priority), slug: String(priority) }
+                    : null;
+            })
             .addCase(deleteLabel.fulfilled, (state, action) => {
                 const { res, board_id, label_id } = action.payload;
 
-                const board = state.data.find(b => Number(b.board_id) === Number(board_id));
+                const board = state.data.find(b => Number(b.id) === Number(board_id));
                 if (!board) return;
 
                 board.labels = board.labels.filter(label => Number(label.id) !== Number(label_id));
             })
-            /**
-             * labels
-             * Create label into board
-             */
             .addCase(createLabel.fulfilled, (state, action) => {
                 const { res, board_id, column_id, task_id } = action.payload;
 
-                const board = state.data.find(b => Number(b.board_id) === Number(board_id));
+                const board = state.data.find(b => Number(b.id) === Number(board_id));
                 if (!board) return;
 
                 board.labels = [...board.labels, res];
@@ -586,15 +805,10 @@ const boardSlice = createSlice({
 
                 card.labels = [...card.labels, res];
             })
-            /**
-             * labels
-             * Handles pending state for task label updates
-             * Optimistically updates UI by applying label changes before API confirmation
-             */
             .addCase(updateTaskLabels.pending, (state, action) => {
                 const { board_id, column_id, task_id, payloadData: { zenboards_label } } = action.meta.arg;
 
-                const board = state.data.find(b => Number(b.board_id) === Number(board_id));
+                const board = state.data.find(b => Number(b.id) === Number(board_id));
                 if (!board) return;
 
                 const column = board.columns.find(c => Number(c.id) === Number(column_id));
@@ -607,15 +821,10 @@ const boardSlice = createSlice({
 
                 card.labels = newLabels;
             })
-            /**
-             * labels
-            * Handles successful completion of task label update
-            * Reconciles optimistic update with actual API response data
-             */
             .addCase(updateTaskLabels.fulfilled, (state, action) => {
                 const { res, board_id, column_id, task_id } = action.payload;
 
-                const board = state.data.find(b => Number(b.board_id) === Number(board_id));
+                const board = state.data.find(b => Number(b.id) === Number(board_id));
                 if (!board) return;
 
                 const column = board.columns.find(c => Number(c.id) === Number(column_id));

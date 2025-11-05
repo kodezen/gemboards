@@ -4,7 +4,7 @@ import { Box, Button, Flex, Icon, Input, Text } from '@chakra-ui/react';
 import { DndContext } from '@dnd-kit/core';
 import { SortableContext, verticalListSortingStrategy } from '@dnd-kit/sortable';
 import { GoPlus } from 'react-icons/go';
-import SortableColumn from '../SortableColumn';
+import SortableColumn from '../SortableColumn.js';
 import { generateSlug } from '@ZBUtils/helper';
 import { useFormikContext } from 'formik';
 import ItemBackground from '@ZBComponents/ItemBackground/ItemBackground';
@@ -23,6 +23,7 @@ const ListTab = ({
     setCurrentColumnId,
     setColumns
 }) => {
+    console.log({columns})
     const { setFieldValue, handleSubmit } = useFormikContext();
     
     return (
@@ -41,10 +42,10 @@ const ListTab = ({
                     }}
                 >
                     <SortableContext
-                        items={columns.map(col => `column-${col.id}`)}
+                        items={columns?.length > 0 && columns?.map(col => `column-${col.id}`)}
                         strategy={verticalListSortingStrategy}
                     >
-                        {columns.map((column, index) => (
+                        {columns?.length > 0 && columns?.map((column, index) => (
                             <SortableColumn
                                 key={column?.id}
                                 index={index}

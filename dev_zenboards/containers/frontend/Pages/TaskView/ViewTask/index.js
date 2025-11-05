@@ -17,7 +17,7 @@ import Select from 'react-select';
 import Checklist from './Checklist';
 import CheckListPopover from './Checklist/CheckListPopover';
 import ZBDrawer from '@ZBComponents/Chakra/ZBDrawer';
-import { useFormikContext } from 'formik';
+import { Formik, useFormikContext } from 'formik';
 import ZBTabs from '@ZBComponents/Chakra/Tabs';
 
 //icons
@@ -47,7 +47,7 @@ const ViewTask = ({
     columnIndex
 }) => {
     const boards = useSelector((state) => state.boards);
-    const { setFieldValue, handleSubmit } = useFormikContext();
+    // const { setFieldValue, handleSubmit } = useFormikContext();
     const [filteredMembers, setFilteredMembers] = useState([]);
     const [tabValue, setTabValue] = useState('all');
     const [isOpenAddMembersFromRight, setOpenAddMembersFromRight] = useState(false);
@@ -127,7 +127,7 @@ const ViewTask = ({
         navigate(`/boards/${cardData?.board_id}`);
         setIsOpen(false);
     }
-    
+
     return (
         <>
             <ZBDrawer
@@ -142,303 +142,316 @@ const ViewTask = ({
                 close={onDrawerClose}
                 title={cardData?.title}
             >
-                <Heading fontSize="24px" fontWeight="600" color="var(--zenboards-text-color)" paddingBottom={6}>
-                    {__(cardData?.title, "zenboards")}
-                </Heading>
-
-                <Flex direction="column" gap={2} marginBottom={4}>
-                    <Flex alignItems="center">
-                        <Flex gap={2} alignItems="center" minWidth="140px">
-                            {loadingIcon}
-                            <Text fontSize="14px" fontWeight="600" color="var(--zenboards-text-color)">
-                                {__("Status", "zenboards")}
-                            </Text>
-                        </Flex>
-
-                        <Button bg="#E0E4E8" color="var(--zenboards-text-color)" padding="4px 8px" height="auto" display="flex" gap={1} alignItems="center" fontSize="12px" onClick={() => setIsOpenMoveCard(true)}>
-                            {currentBoard?.columns?.find(column => column?.id === cardData?.column_id)?.title ? (
-                                __(capitalizeFirstLetter(currentBoard?.columns?.find(column => column?.id === cardData?.column_id)?.title), "zenboards")
-                            ) : (
-                                __("Move card", "zenboards")
-                            )}
-                            <Icon as={RiArrowDownSLine} size="sm" />
-                        </Button>
-                    </Flex>
-                    {/* Assignee */}
-                    <Assignee 
-                        cardData={cardData}
-                        setOpenAddMembersFromRight={setOpenAddMembersFromRight}
-                        setOpenAddMembers={setOpenAddMembers}
-                        removeAction={handleRemoveMember}
-                    />
-                    {/* Date */}
-                    <CardDate 
-                        setOpenAddDate={setOpenAddDate}
-                        setOpenAddDateFromRight={setOpenAddDateFromRight}
-                        cardData={cardData}
-                    />
-
-                    <Flex alignItems="center">
-                        <Flex gap={2} alignItems="center" minWidth="140px">
-                            <CiFlag1 />
-                            <Text fontSize="14px" fontWeight="600" color="var(--zenboards-text-color)">
-                                {__("Priority", "zenboards")}
-                            </Text>
-                        </Flex>
-
-                        <Select
-                            name="board_type"
-                            options={priorityOptions}
-                            placeholder={
-                                <Text as="span" color="#454F59" display="flex" alignItems="center" gap="6px" fontSize="14px">
-                                    <CiFlag1 /> {__('Select Priority', 'zenboards')}
-                                </Text>
-                            }
-                            className="zenboards-select zenboards-select--width-full zenboards-select--transparent zenboards-select--task-view-priority"
-                            classNamePrefix="zenboards-select"
-                            defaultValue={priorityOptions.find(opt => opt.value === (taskPriority.length > 0 ? taskPriority[0].value : ''))}
-                            onChange={(e) => {
-                                setFieldValue('priority', e.value)
-                                setFieldValue('column_id', cardData?.column_id);
-                                setFieldValue('task_id', cardData?.task_id);
-                                handleSubmit();
-                            }}
-                        />
-                    </Flex>
-
-                    <Flex alignItems="center">
-                        <Flex gap={2} alignItems="center" minWidth="140px">
-                            <GoTag />
-                            <Text fontSize="14px" fontWeight="600" color="var(--zenboards-text-color)">
-                                {__("Label", "zenboards")}
-                            </Text>
-                        </Flex>
-
-                        <Labels cardData={cardData} />
-                    </Flex>
-
-                    <Flex alignItems="flex-start">
-                        <Flex gap={2} alignItems="center" minWidth="140px">
-                            <LuPencilLine />
-                            <Text fontSize="14px" fontWeight="600" color="var(--zenboards-text-color)">
-                                {__("Description", "zenboards")}
-                            </Text>
-                        </Flex>
-
-                        {(isEditingDesc || !cardData.description) ? (
-                            <Box
-                                id="dropZone"
-                                onDragOver={(e) => e.preventDefault()}
-                                onDrop={(e) => {
-                                    e.preventDefault();
-                                    const files = Array.from(e.dataTransfer.files);
-                                    files.forEach(uploadFile);
-                                }}
-                                onPaste={e => {
-                                    const items = e.clipboardData.items;
-                                    for (const item of items) {
-                                        if (item.kind === 'file') {
-                                            const file = item.getAsFile();
-                                            if (file) uploadFile(file);
-                                        }
-                                    }
-                                }}
-                                width="100%"
-                            >
-                                <Textarea
-                                    autoFocus
-                                    outline="none"
-                                    border="none"
-                                    padding="0"
-                                    placeholder="Add more detailed description..."
-                                    name='task_description'
-                                    defaultValue={cardData.description}
-                                    onBlur={(e) => {
-                                        setFieldValue(`columns[${columnIndex}].cards[${cardIndex}].description`, e.target.value);
-                                        setFieldValue('task_id', cardData.task_id);
-                                        handleSubmit();
-                                        setIsEditingDesc(false);
-                                    }}
-                                />
-                            </Box>
-                        ) : (
-                            <>
-                                <Text
-                                    fontSize="14px"
-                                    color="#454F59"
-                                    fontWeight="400"
-                                    width="100%"
-                                    onClick={() => setIsEditingDesc(true)}
-                                >
-                                    <MentionParser htmlString={cardData?.description ?? ''} />
-                                </Text>
-                            </>
-                        )}
-                    </Flex>
-                </Flex>
-
-                <Text color="#161A1D" fontSize="14px" fontWeight="600">
-                    {__("Attachments", "zenboards")}
-                </Text>
-
-                <Button onClick={() => { setOpenAttachmentModal(true) }} display="flex" gap={1} alignItems="center" borderWidth="1px" borderColor="var(--zenboards-border-color)" bg="transparent" color="var(--zenboards-font-color)" width="100%" marginTop="12px">
-                    <FiUploadCloud /> {__("Upload", "zenboards")}
-                </Button>
-
-                {cardData?.attachments && cardData.attachments.length > 0 && (
-                    cardData.attachments?.map((attachment, index) => {
-                        const isImage = /\.(jpg|jpeg|png|gif|webp)$/i.test(attachment.file_name || attachment.file_url);
+                <Formik
+                    enableReinitialize={true}
+                    initialValues={{}}
+                    onSubmit={() => { }}
+                >
+                    {({ setFieldValue, handleSubmit }) => {
                         return (
-                            <Box
-                                key={index}
-                                height="100px"
-                                width="120px"
-                                border="1px solid #E2E8F0"
-                                borderRadius="8px"
-                                overflow="hidden"
-                                display="flex"
-                                alignItems="center"
-                                justifyContent="center"
-                                bg="#F7FAFC"
-                                mt={2}
-                            >
-                                {isImage ? (
-                                    <Image
-                                        src={attachment.file_url}
-                                        alt={attachment.file_name || `Attachment ${index + 1}`}
-                                        objectFit="cover"
+                            <>
+                                <Heading fontSize="24px" fontWeight="600" color="var(--zenboards-text-color)" paddingBottom={6}>
+                                    {__(cardData?.title, "zenboards")}
+                                </Heading>
+
+                                <Flex direction="column" gap={2} marginBottom={4}>
+                                    <Flex alignItems="center">
+                                        <Flex gap={2} alignItems="center" minWidth="140px">
+                                            {loadingIcon}
+                                            <Text fontSize="14px" fontWeight="600" color="var(--zenboards-text-color)">
+                                                {__("Status", "zenboards")}
+                                            </Text>
+                                        </Flex>
+
+                                        <Button bg="#E0E4E8" color="var(--zenboards-text-color)" padding="4px 8px" height="auto" display="flex" gap={1} alignItems="center" fontSize="12px" onClick={() => setIsOpenMoveCard(true)}>
+                                            {currentBoard?.columns?.find(column => column?.id === cardData?.column_id)?.title ? (
+                                                __(capitalizeFirstLetter(currentBoard?.columns?.find(column => column?.id === cardData?.column_id)?.title), "zenboards")
+                                            ) : (
+                                                __("Move card", "zenboards")
+                                            )}
+                                            <Icon as={RiArrowDownSLine} size="sm" />
+                                        </Button>
+                                    </Flex>
+                                    {/* // Assignee  */}
+                                    <Assignee
+                                        cardData={cardData}
+                                        setOpenAddMembersFromRight={setOpenAddMembersFromRight}
+                                        setOpenAddMembers={setOpenAddMembers}
+                                        removeAction={handleRemoveMember}
                                     />
-                                ) : (
-                                    <Text fontSize="12px" p={2} textAlign="center" color="#4A5568">
-                                        📄 {attachment.file_name || `File ${index + 1}`}
-                                    </Text>
-                                )}
-                            </Box>
-                        );
-                    })
-                )}
+                                    {/* //  Date  */}
+                                    <CardDate
+                                        setOpenAddDate={setOpenAddDate}
+                                        setOpenAddDateFromRight={setOpenAddDateFromRight}
+                                        cardData={cardData}
+                                    />
 
-                {cardData?.attachments && cardData.attachments.length > 0 && (
-                    <Wrap spacing="10px" mt={2}>
-                        {uploadedPreviews.map((url, index) => (
-                            <WrapItem key={index}>
-                                <Box position="relative" width="80px" height="80px">
-                                    {/* Remove button // after this ui will be updated */}
-                                    <Box
-                                        position="absolute"
-                                        top="0"
-                                        right="0"
-                                        bg="blackAlpha.700"
-                                        color="white"
-                                        borderRadius="full"
-                                        p="2px"
-                                        cursor="pointer"
-                                        zIndex="1"
-                                        onClick={() => {
-                                            const updatedPreviews = [...uploadedPreviews];
-                                            updatedPreviews.splice(index, 1);
-                                            setUploadedPreviews(updatedPreviews);
-                                        }}
-                                    >
-                                        ✕
-                                    </Box>
-                                    {/\.(jpg|jpeg|png|gif|webp)$/i.test(url) ? (
-                                        <Image
-                                            src={url}
-                                            alt={`uploaded-${index}`}
-                                            boxSize="80px"
-                                            objectFit="cover"
-                                            rounded="md"
-                                            border="1px solid #ccc"
+                                    <Flex alignItems="center">
+                                        <Flex gap={2} alignItems="center" minWidth="140px">
+                                            <CiFlag1 />
+                                            <Text fontSize="14px" fontWeight="600" color="var(--zenboards-text-color)">
+                                                {__("Priority", "zenboards")}
+                                            </Text>
+                                        </Flex>
+
+                                        <Select
+                                            name="board_type"
+                                            options={priorityOptions}
+                                            placeholder={
+                                                <Text as="span" color="#454F59" display="flex" alignItems="center" gap="6px" fontSize="14px">
+                                                    <CiFlag1 /> {__('Select Priority', 'zenboards')}
+                                                </Text>
+                                            }
+                                            className="zenboards-select zenboards-select--width-full zenboards-select--transparent zenboards-select--task-view-priority"
+                                            classNamePrefix="zenboards-select"
+                                            defaultValue={priorityOptions.find(opt => opt.value === (taskPriority.length > 0 ? taskPriority[0].value : ''))}
+                                            onChange={(e) => {
+                                                setFieldValue('priority', e.value)
+                                                setFieldValue('column_id', cardData?.column_id);
+                                                setFieldValue('task_id', cardData?.task_id);
+                                                handleSubmit();
+                                            }}
                                         />
-                                    ) : (
-                                        <Box
-                                            display="flex"
-                                            flexDirection="column"
-                                            alignItems="center"
-                                            justifyContent="center"
-                                            boxSize="80px"
-                                            border="1px solid #ccc"
-                                            borderRadius="md"
-                                            bg="gray.100"
-                                            p={2}
-                                            textAlign="center"
-                                        >
-                                            <Box fontSize="20px">📄</Box>
-                                            <Box fontSize="10px" noOfLines={2}>
-                                                {uploadedPreviews[index]?.name || 'File'}
+                                    </Flex>
+
+                                    <Flex alignItems="center">
+                                        <Flex gap={2} alignItems="center" minWidth="140px">
+                                            <GoTag />
+                                            <Text fontSize="14px" fontWeight="600" color="var(--zenboards-text-color)">
+                                                {__("Label", "zenboards")}
+                                            </Text>
+                                        </Flex>
+
+                                        <Labels cardData={cardData} />
+                                    </Flex>
+
+                                    <Flex alignItems="flex-start">
+                                        <Flex gap={2} alignItems="center" minWidth="140px">
+                                            <LuPencilLine />
+                                            <Text fontSize="14px" fontWeight="600" color="var(--zenboards-text-color)">
+                                                {__("Description", "zenboards")}
+                                            </Text>
+                                        </Flex>
+
+                                        {(isEditingDesc || !cardData.description) ? (
+                                            <Box
+                                                id="dropZone"
+                                                onDragOver={(e) => e.preventDefault()}
+                                                onDrop={(e) => {
+                                                    e.preventDefault();
+                                                    const files = Array.from(e.dataTransfer.files);
+                                                    files.forEach(uploadFile);
+                                                }}
+                                                onPaste={e => {
+                                                    const items = e.clipboardData.items;
+                                                    for (const item of items) {
+                                                        if (item.kind === 'file') {
+                                                            const file = item.getAsFile();
+                                                            if (file) uploadFile(file);
+                                                        }
+                                                    }
+                                                }}
+                                                width="100%"
+                                            >
+                                                <Textarea
+                                                    autoFocus
+                                                    outline="none"
+                                                    border="none"
+                                                    padding="0"
+                                                    placeholder="Add more detailed description..."
+                                                    name='task_description'
+                                                    defaultValue={cardData.description}
+                                                    onBlur={(e) => {
+                                                        setFieldValue(`columns[${columnIndex}].cards[${cardIndex}].description`, e.target.value);
+                                                        setFieldValue('task_id', cardData.task_id);
+                                                        handleSubmit();
+                                                        setIsEditingDesc(false);
+                                                    }}
+                                                />
                                             </Box>
-                                        </Box>
-                                    )}
-                                </Box>
-                            </WrapItem>
-                        ))}
-                    </Wrap>
-                )}
+                                        ) : (
+                                            <>
+                                                <Text
+                                                    fontSize="14px"
+                                                    color="#454F59"
+                                                    fontWeight="400"
+                                                    width="100%"
+                                                    onClick={() => setIsEditingDesc(true)}
+                                                >
+                                                    <MentionParser htmlString={cardData?.description ?? ''} />
+                                                </Text>
+                                            </>
+                                        )}
+                                    </Flex>
+                                </Flex>
 
-                <Text color="#161A1D" fontSize="14px" fontWeight="600" m="16px 0 12px 0">
-                    {__("Add Checklist", "zenboards")}
-                </Text>
+                                <Text color="#161A1D" fontSize="14px" fontWeight="600">
+                                    {__("Attachments", "zenboards")}
+                                </Text>
 
-                {!cardData?.checklist.length > 0 && (
-                    <Button onClick={() => setOpenChecklistPopover(true)} display="flex" gap={1} alignItems="center" border="1px solid var(--zenboards-border-color)" bg="transparent" color="var(--zenboards-font-color)" width="100%">
-                        <CiSquareCheck /> {__("Add Checklist", "zenboards")}
-                    </Button>
-                )}
+                                <Button onClick={() => { setOpenAttachmentModal(true) }} display="flex" gap={1} alignItems="center" borderWidth="1px" borderColor="var(--zenboards-border-color)" bg="transparent" color="var(--zenboards-font-color)" width="100%" marginTop="12px">
+                                    <FiUploadCloud /> {__("Upload", "zenboards")}
+                                </Button>
 
-                {cardData?.checklist.length > 0 && (
-                    <Checklist
-                        cardData={cardData}
-                    />
-                )}
+                                {cardData?.attachments && cardData.attachments.length > 0 && (
+                                    cardData.attachments?.map((attachment, index) => {
+                                        const isImage = /\.(jpg|jpeg|png|gif|webp)$/i.test(attachment.file_name || attachment.file_url);
+                                        return (
+                                            <Box
+                                                key={index}
+                                                height="100px"
+                                                width="120px"
+                                                border="1px solid #E2E8F0"
+                                                borderRadius="8px"
+                                                overflow="hidden"
+                                                display="flex"
+                                                alignItems="center"
+                                                justifyContent="center"
+                                                bg="#F7FAFC"
+                                                mt={2}
+                                            >
+                                                {isImage ? (
+                                                    <Image
+                                                        src={attachment.file_url}
+                                                        alt={attachment.file_name || `Attachment ${index + 1}`}
+                                                        objectFit="cover"
+                                                    />
+                                                ) : (
+                                                    <Text fontSize="12px" p={2} textAlign="center" color="#4A5568">
+                                                        📄 {attachment.file_name || `File ${index + 1}`}
+                                                    </Text>
+                                                )}
+                                            </Box>
+                                        );
+                                    })
+                                )}
 
-                <ZBTabs
-                    tabs={tabsData}
-                    defaultValue="all"
-                    onValueChange={({ value }) => setTabValue(value)}
-                />
+                                {cardData?.attachments && cardData.attachments.length > 0 && (
+                                    <Wrap spacing="10px" mt={2}>
+                                        {uploadedPreviews.map((url, index) => (
+                                            <WrapItem key={index}>
+                                                <Box position="relative" width="80px" height="80px">
+                                                    <Box
+                                                        position="absolute"
+                                                        top="0"
+                                                        right="0"
+                                                        bg="blackAlpha.700"
+                                                        color="white"
+                                                        borderRadius="full"
+                                                        p="2px"
+                                                        cursor="pointer"
+                                                        zIndex="1"
+                                                        onClick={() => {
+                                                            const updatedPreviews = [...uploadedPreviews];
+                                                            updatedPreviews.splice(index, 1);
+                                                            setUploadedPreviews(updatedPreviews);
+                                                        }}
+                                                    >
+                                                        ✕
+                                                    </Box>
+                                                    {/\.(jpg|jpeg|png|gif|webp)$/i.test(url) ? (
+                                                        <Image
+                                                            src={url}
+                                                            alt={`uploaded-${index}`}
+                                                            boxSize="80px"
+                                                            objectFit="cover"
+                                                            rounded="md"
+                                                            border="1px solid #ccc"
+                                                        />
+                                                    ) : (
+                                                        <Box
+                                                            display="flex"
+                                                            flexDirection="column"
+                                                            alignItems="center"
+                                                            justifyContent="center"
+                                                            boxSize="80px"
+                                                            border="1px solid #ccc"
+                                                            borderRadius="md"
+                                                            bg="gray.100"
+                                                            p={2}
+                                                            textAlign="center"
+                                                        >
+                                                            <Box fontSize="20px">📄</Box>
+                                                            <Box fontSize="10px" noOfLines={2}>
+                                                                {uploadedPreviews[index]?.name || 'File'}
+                                                            </Box>
+                                                        </Box>
+                                                    )}
+                                                </Box>
+                                            </WrapItem>
+                                        ))}
+                                    </Wrap>
+                                )}
 
-                {(isOpenAddMembers || isOpenAddMembersFromRight) && (
-                    <SelectAndAddMembers
-                        members={filteredMembers}
-                        setSearchQuery={setSearchQuery}
-                        assignees={cardData?.assignee}
-                        setIsOpen={isOpenAddMembers ? setOpenAddMembers : setOpenAddMembersFromRight}
-                        suffix={isOpenAddMembers ? 'task-modal' : 'task-modal-right'}
-                        addAction={handleAddMember}
-                        removeAction={handleRemoveMember}
-                    />
-                )}
+                                <Text color="#161A1D" fontSize="14px" fontWeight="600" m="16px 0 12px 0">
+                                    {__("Add Checklist", "zenboards")}
+                                </Text>
 
-                {isOpenMoveCard && <MoveCardDropdown
-                    currentBoard={currentBoard}
-                    setIsOpen={setIsOpenMoveCard}
-                    allBoards={boards?.data}
-                    cardData={cardData}
-                />}
+                                {!cardData?.checklist.length > 0 && (
+                                    <Button onClick={() => setOpenChecklistPopover(true)} display="flex" gap={1} alignItems="center" border="1px solid var(--zenboards-border-color)" bg="transparent" color="var(--zenboards-font-color)" width="100%">
+                                        <CiSquareCheck /> {__("Add Checklist", "zenboards")}
+                                    </Button>
+                                )}
 
-                {(isOpenAddDate || isOpenAddDateFromRight) && (
-                    <CustomDateDropdown
-                        setIsOpen={isOpenAddDate ? setOpenAddDate : setOpenAddDateFromRight}
-                        columnIndex={columnIndex}
-                        cardIndex={cardIndex}
-                        cardData={cardData}
-                    />
-                )}
+                                {cardData?.checklist.length > 0 && (
+                                    <Checklist
+                                        cardData={cardData}
+                                    />
+                                )}
 
-                {/* checklist pop over */}
-                <CheckListPopover
-                    isOpen={isOpenChecklistPopover}
-                    onClose={() => setOpenChecklistPopover(false)}
-                    cardData={cardData}
-                />
+                                <ZBTabs
+                                    tabs={tabsData}
+                                    defaultValue="all"
+                                    onValueChange={({ value }) => setTabValue(value)}
+                                />
 
-                {/* Attachments Modal */}
-                <AttachmentsModal
-                    isOpen={openAttachmentModal}
-                    onClose={() => setOpenAttachmentModal(false)}
-                    onFileUpload={uploadFile}
-                />
+                                {(isOpenAddMembers || isOpenAddMembersFromRight) && (
+                                    <SelectAndAddMembers
+                                        members={filteredMembers}
+                                        setSearchQuery={setSearchQuery}
+                                        assignees={cardData?.assignee}
+                                        setIsOpen={isOpenAddMembers ? setOpenAddMembers : setOpenAddMembersFromRight}
+                                        suffix={isOpenAddMembers ? 'task-modal' : 'task-modal-right'}
+                                        addAction={handleAddMember}
+                                        removeAction={handleRemoveMember}
+                                    />
+                                )}
+
+                                {isOpenMoveCard && <MoveCardDropdown
+                                    currentBoard={currentBoard}
+                                    setIsOpen={setIsOpenMoveCard}
+                                    allBoards={boards?.data}
+                                    cardData={cardData}
+                                />}
+
+                                {(isOpenAddDate || isOpenAddDateFromRight) && (
+                                    <CustomDateDropdown
+                                        setIsOpen={isOpenAddDate ? setOpenAddDate : setOpenAddDateFromRight}
+                                        columnIndex={columnIndex}
+                                        cardIndex={cardIndex}
+                                        cardData={cardData}
+                                    />
+                                )}
+
+                                {/* checklist pop over  */}
+                                <CheckListPopover
+                                    isOpen={isOpenChecklistPopover}
+                                    onClose={() => setOpenChecklistPopover(false)}
+                                    cardData={cardData}
+                                />
+
+
+                                {/* </>Attachments Modal   */}
+                                <AttachmentsModal
+                                    isOpen={openAttachmentModal}
+                                    onClose={() => setOpenAttachmentModal(false)}
+                                    onFileUpload={uploadFile}
+                                />
+                            </>
+                        )
+                    }}
+                </Formik>
+
             </ZBDrawer>
         </>
     );

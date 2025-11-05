@@ -18,14 +18,17 @@ export const getProjects = createAsyncThunk('zenBoards/getProjects', async (_, t
 export const deleteProject = createAsyncThunk('zenBoards/deleteProject', async (id, thunkAPI) => {
     try {
         const state = thunkAPI.getState();
-        const foldersDelete = state?.projects?.folders?.filter(folder => Number(folder?.project_id) === Number(id));
-        const boardsDelete = state?.boards?.data?.filter(board => Number(board?.project_id) === Number(id));
+        const foldersDelete = state.projects.folders.filter(folder => Number(folder?.id) === Number(id));
+        const boardsDelete = state.boards.data.filter(board => Number(board?.id) === Number(id));
+        console.log({foldersDelete,boardsDelete});
 
         for (const board of boardsDelete) {
-            await makeRequest('delete_board', { id: board.board_id });
+            console.log({board});
+            await makeRequest('delete_board', { id: board.id });
         }
 
         for (const folder of foldersDelete) {
+            console.log({folder});
             await makeRequest('delete_folder', { id: folder.id });
         }
 
@@ -68,8 +71,8 @@ const tasksSlice = createSlice({
             })
             .addCase(deleteProject.fulfilled, (state, action) => {
                 const deletedProjectId = action.payload;
-                state.data = state?.data?.filter(item => Number(item?.id) !== Number(deletedProjectId));
-                state.folders = state?.folders?.filter(folder => Number(folder?.project_id) !== Number(deletedProjectId));
+                state.data = state.data.filter(item => Number(item?.id) !== Number(deletedProjectId));
+                state.folders = state.folders.filter(folder => Number(folder?.project_id) !== Number(deletedProjectId));
             })
             // Folder
             .addCase(createFolder.fulfilled, (state, action) => {

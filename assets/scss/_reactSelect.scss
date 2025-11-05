@@ -144,11 +144,17 @@
             &__control {
                 min-height: auto;
             }
+            &__input-container {
+                padding-top: 0;
+                padding-bottom: 0;
+                margin: 0;
+                color: var(--zenboards-font-color);
+            }
         }
     }
     
     &--task-view-priority-in-row {
-        width: max-content;
+        // width: max-content;
         .zenboards-select {
             &__indicator-separator, &__dropdown-indicator, &__indicators {
                 display: none;

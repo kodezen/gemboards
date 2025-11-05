@@ -4,7 +4,7 @@ import { Box, Button, Flex, Icon, Input, Text } from '@chakra-ui/react';
 import { DndContext } from '@dnd-kit/core';
 import { horizontalListSortingStrategy, SortableContext } from '@dnd-kit/sortable';
 import { GoPlus } from 'react-icons/go';
-import SortableColumn from '../SortableColumn';
+import SortableColumn from '../SortableColumn.js';
 import { generateSlug } from '@ZBUtils/helper';
 import { useFormikContext } from 'formik';
 

@@ -267,6 +267,7 @@ export const getColumnData = (data) => {
 		id: data.id,
 		title: data.column_title,
 		slug: data.column_slug,
+		color: data.column_color,
 		sort_order: data.sort_order,
 	};
 }
@@ -320,7 +321,7 @@ export function formatTimeAMPM(date) {
  */
 
 export const handleSliceError = (thunkAPI, error) => {
-	if (error.status === 401 || error.status === 403) {
+	if (error?.status === 401 || error?.status === 403) {
 		thunkAPI.dispatch(
 			showNotification({
 				message: 'Please login to access to See content',
@@ -331,13 +332,13 @@ export const handleSliceError = (thunkAPI, error) => {
 	} else {
 		thunkAPI.dispatch(
 			showNotification({
-				message: error?.response.data.message || error?.message,
+				message: error?.response?.data?.message || error?.message,
 				isShow: true,
 				type: "error",
 			})
 		);
 	}
-	return thunkAPI.rejectWithValue(error.message);
+	return thunkAPI.rejectWithValue(error?.message);
 };
 
 /**
@@ -381,18 +382,21 @@ export const initialColumnData = () => {
 			id: `temp-${Date.now()}`,
 			column_title: __('To Do', 'zenboards'),
 			column_slug: 'to-do',
+			column_color: '#141A24',
 			sort_order: 1,
 		},
 		{
 			id: `temp-${Date.now()}`,
 			column_title: __('In Progress', 'zenboards'),
 			column_slug: 'in-progress',
+			column_color: '#EA580C',
 			sort_order: 2,
 		},
 		{
 			id: `temp-${Date.now()}`,
 			column_title: __('Done', 'zenboards'),
 			column_slug: 'done',
+			column_color: '#22A06B',
 			sort_order: 3,
 		},
 	]

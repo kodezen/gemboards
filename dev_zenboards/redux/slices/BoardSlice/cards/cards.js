@@ -4,10 +4,9 @@ import { __ } from "@wordpress/i18n";
 import { showNotification } from "@ZBRedux/slices/notificationSlice/notificationSlice";
 
 export const createCard = createAsyncThunk('zenBoards/createCard', async (cardData, thunkAPI) => {
-  const { id, title, slug, ...restCardData } = cardData;
+  const { id, ...restCardData } = cardData;
   try {
-    const res = await API.post(`${namespace}zenboards_task`, { card_data: { ...restCardData }, title, slug, content: '', excerpt: '' });
-
+    const res = await makeRequest('create_card', {...restCardData});
     thunkAPI.dispatch(
       showNotification({
         message: __('Card created successfully', 'zenboards'),
@@ -17,7 +16,7 @@ export const createCard = createAsyncThunk('zenBoards/createCard', async (cardDa
     );
 
     return {
-      res: {...res.data.card_data, title: res.data.title.raw, slug: res.data.slug, description: res.data.content.raw},
+      res: {...restCardData, ...res},
       columnId: cardData.column_id,
       boardId: cardData.board_id,
       cardData,
@@ -42,7 +41,7 @@ export const createCard = createAsyncThunk('zenBoards/createCard', async (cardDa
 
 export const updateCard = createAsyncThunk('zenBoards/updateCard', async (cardData, thunkAPI) => {
   try {
-    const res = await API.put(`${namespace}zenboards_task/${parseInt(cardData.id)}`, cardData);
+    const res = await makeRequest('create_card', {...cardData});
 
     thunkAPI.dispatch(
       showNotification({
@@ -53,7 +52,7 @@ export const updateCard = createAsyncThunk('zenBoards/updateCard', async (cardDa
     );
 
     return {
-      data: {...res.data.card_data, title: res.data.title.raw, slug: res.data.slug, description: res.data.content.raw},
+      data: {...cardData, ...res},
       cardData,
     };
   } catch (error) {
