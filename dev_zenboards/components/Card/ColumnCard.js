@@ -340,7 +340,6 @@ const ColumnCard = ({
                 cardData={formCard}
                 top={"45px"}
                 left={"-50%"}
-                // setFieldValue={setFieldValue}
                 dropDownType={'listView'}
               />
             )}
@@ -361,8 +360,6 @@ const ColumnCard = ({
               value={priorityOptions.find(opt => opt.value === priorityValue) || null}
               onChange={(e) => {
                 setFieldValue('priority', e.value);
-                setFieldValue('column_id', columnId);
-                setFieldValue('task_id', taskId);
                 handleSubmit();
               }}
             />
