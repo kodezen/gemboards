@@ -97,7 +97,7 @@ const TaskViewCopy = () => {
         handleDragEnd: (event) => handleDragEnd(event, setActiveCard, matchedColumns, dispatch, setColumns, urlBoardId),
         setActiveColumn,
         setActiveCard,
-        columns: matchedColumns,
+        columns,
         openCardId,
         setOpenCardId,
         activeCard,

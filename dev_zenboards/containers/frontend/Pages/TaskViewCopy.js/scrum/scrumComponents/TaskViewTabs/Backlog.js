@@ -68,6 +68,7 @@ export default function Backlog() {
     const allColumnsRef = useRef(matchedSprints);
 
     useEffect(() => {
+        if(matchedBoard && matchedBoard?.sprints) return;
         setIsLoading(true);
         dispatch(getBoard(urlBoardId)).then(({ payload }) => {
             const incoming = payload?.sprints || [];
