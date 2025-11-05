@@ -20521,7 +20521,8 @@ const MoveCardDropdown = ({
               column_id: option.value
             });
             dispatch((0,_ZBRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_3__.moveCard)({
-              column_id: option.value,
+              column_id: isBacklog ? 0 : option.value,
+              sprint_id: isBacklog ? option.value : 0,
               card_id: cardData.id,
               board_id: parseInt(cardData.board_id)
             }));
@@ -26259,8 +26260,46 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_12__.createSlice
         card_id,
         column_id,
         board_id,
-        prevColumnId
+        prevColumnId,
+        sprint_id
       } = action.meta.arg;
+
+      //for backlog sprints cards
+      if (column_id === 0 && sprint_id) {
+        const foundBoard = state.scrumBoards.find(board => Number(board.id) === Number(board_id));
+        if (!foundBoard) return;
+
+        // find source column
+        const sourceColumn = foundBoard.sprints.find(c => c.cards.some(card => Number(card.id) === Number(card_id)));
+        if (!sourceColumn) return;
+        const cardToMove = sourceColumn.cards.find(c => Number(c.id) === Number(card_id));
+        if (!cardToMove) return;
+
+        // find destination
+        const destSprint = foundBoard.sprints.find(s => Number(s.id) === Number(sprint_id));
+        if (!destSprint) return;
+
+        // add temporarily to new column
+        destSprint.cards = [...(destSprint.cards || []), {
+          ...cardToMove,
+          sprint_id
+        }];
+
+        // remove from source
+        sourceColumn.cards = sourceColumn.cards.filter(c => Number(c.id) !== Number(card_id));
+
+        // track rollback info
+        state.lastMove = {
+          card: cardToMove,
+          from: prevColumnId,
+          to: sprint_id,
+          board_id
+        };
+        return;
+      }
+
+      //for backlog cards
+      if (column_id === 0) return;
       const board = state.data.find(b => Number(b.id) === Number(board_id));
       if (!board) return;
 
@@ -26298,8 +26337,46 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_12__.createSlice
         res,
         card_id,
         column_id,
-        board_id
+        board_id,
+        sprint_id
       } = action.payload;
+
+      //for backlog sprints cards
+      if (column_id === 0 && sprint_id) {
+        const foundBoard = state.scrumBoards.find(board => Number(board.id) === Number(board_id));
+        if (!foundBoard) return;
+
+        // find source column
+        const sourceColumn = foundBoard.sprints.find(c => c.cards.some(card => Number(card.id) === Number(card_id)));
+        if (!sourceColumn) return;
+        const cardToMove = sourceColumn.cards.find(c => Number(c.id) === Number(card_id));
+        if (!cardToMove) return;
+
+        // find destination
+        const destSprint = foundBoard.sprints.find(s => Number(s.id) === Number(sprint_id));
+        if (!destSprint) return;
+
+        // add temporarily to new column
+        destSprint.cards = [...(destSprint.cards || []), {
+          ...cardToMove,
+          sprint_id
+        }];
+
+        // remove from source
+        sourceColumn.cards = sourceColumn.cards.filter(c => Number(c.id) !== Number(card_id));
+
+        // track rollback info
+        state.lastMove = {
+          card: cardToMove,
+          from: prevColumnId,
+          to: sprint_id,
+          board_id
+        };
+        return;
+      }
+
+      //for backlog cards
+      if (column_id === 0) return;
       const board = state.data.find(b => Number(b.id) === Number(board_id));
       if (!board) return;
       let fullCardData = null;
@@ -27163,12 +27240,14 @@ const archiveCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsync
 const moveCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('zenBoards/moveCard', ({
   column_id,
   card_id,
-  board_id
+  board_id,
+  sprint_id
 }, thunkAPI) => {
   try {
     return (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_0__.makeRequest)('move_card', {
       card_id,
-      column_id
+      column_id,
+      sprint_id
     }).then(res => {
       thunkAPI.dispatch((0,_ZBRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_2__.showNotification)({
         message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Card moved successfully', 'zenboards'),

@@ -107,7 +107,8 @@ const MoveCardDropdown = ({
                                 column_id: option.value
                             })
                             dispatch(moveCard({
-                                column_id: option.value,
+                                column_id: isBacklog ? 0 : option.value,
+                                sprint_id: isBacklog ? option.value : 0,
                                 card_id: cardData.id,
                                 board_id: parseInt(cardData.board_id),
                             }))
