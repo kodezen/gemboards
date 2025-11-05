@@ -160,6 +160,7 @@ class Folder extends AbstractAjaxHandler {
 
 	private function get_folder_data( \ZenBoards\Entities\Folder $folder ): array {
 		return array_merge( $folder->get_data(), [
+			'id'         => $folder->get_id(),
 			'created_at' => $folder->get_date_created() ? $folder->get_date_created()->format( 'Y-m-d' ) : null,
 			'updated_at' => $folder->get_date_updated() ? $folder->get_date_updated()->format( 'Y-m-d' ) : null
 		] );
