@@ -8633,150 +8633,155 @@ const ProjectMenus = ({
           borderRadius: '24px'
         }
       },
-      children: projects.data?.length > 0 && projects.data.map((project, index, array) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.Fragment, {
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_16__.Flex, {
-          alignItems: "center",
-          justifyContent: "space-between",
-          marginTop: array.length > 1 && index !== 0 ? "12px" : "0px",
-          onClick: () => {
-            navigate("/projects/" + project?.id);
-            toggleProject(project?.id);
-          },
-          cursor: "pointer",
+      children: projects.data?.length > 0 && projects.data.map((project, index, array) => {
+        console.log({
+          project
+        });
+        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.Fragment, {
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_16__.Flex, {
-            gap: 2,
             alignItems: "center",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_18__.Button, {
-              size: "xs",
-              variant: "plain",
-              background: project?.color,
-              borderRadius: "4px",
-              fontSize: "10px",
-              fontWeight: "600",
-              lineHeight: "14px",
-              color: "var(--zenboards-secondary-color)",
-              padding: "2px 8px",
-              children: (0,_ZBComponents_IconPicker_helper__WEBPACK_IMPORTED_MODULE_10__.reactRenderIcon)(project?.icon)
-            }), toggleOpen && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_17__.Text, {
-              fontSize: "14px",
-              fontWeight: "500",
-              lineHeight: "20px",
-              children: project?.title
-            })]
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_16__.Flex, {
-            gap: 2,
-            alignItems: "center",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_ZBComponents_Chakra_ZBMenu__WEBPACK_IMPORTED_MODULE_3__["default"], {
-              variant: "ghost",
-              items: [{
-                label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Update', 'zenboards'),
-                value: 'update',
-                icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(react_icons_lu__WEBPACK_IMPORTED_MODULE_21__.LuPencil, {}),
-                styles: {
-                  fontWeight: '600'
-                },
-                onClick: () => {
-                  setId(project?.id);
-                  setOpenModal(true);
-                }
-              }, {
-                label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Delete', 'zenboards'),
-                value: 'delete',
-                icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(react_icons_fa__WEBPACK_IMPORTED_MODULE_22__.FaRegTrashAlt, {}),
-                styles: {
-                  color: 'fg.error',
-                  fontWeight: '600',
-                  _hover: {
-                    bg: 'bg.error',
-                    color: 'fg.error'
-                  }
-                },
-                onClick: () => handleDelete(project?.id)
-              }]
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_23__.MenuRoot, {
-              positioning: {
-                placement: 'right-start',
-                gutter: 8,
-                offset: {
-                  crossAxis: 8
-                },
-                flip: false
-              },
-              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_23__.MenuTrigger, {
-                asChild: true,
-                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_18__.Button, {
-                  "aria-label": "Add project",
-                  variant: "plain",
-                  size: "xs",
-                  padding: "4px",
-                  minWidth: "auto",
-                  height: "auto",
-                  outline: 'none',
-                  onClick: e => {
-                    e.stopPropagation();
-                    setProjectId(project?.id);
+            justifyContent: "space-between",
+            marginTop: array.length > 1 && index !== 0 ? "12px" : "0px",
+            onClick: () => {
+              navigate("/projects/" + project?.id);
+              toggleProject(project?.id);
+            },
+            cursor: "pointer",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_16__.Flex, {
+              gap: 2,
+              alignItems: "center",
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_18__.Button, {
+                size: "xs",
+                variant: "plain",
+                background: project?.color,
+                borderRadius: "4px",
+                fontSize: "10px",
+                fontWeight: "600",
+                lineHeight: "14px",
+                color: "var(--zenboards-secondary-color)",
+                padding: "2px 8px",
+                children: (0,_ZBComponents_IconPicker_helper__WEBPACK_IMPORTED_MODULE_10__.reactRenderIcon)(project?.icon)
+              }), toggleOpen && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_17__.Text, {
+                fontSize: "14px",
+                fontWeight: "500",
+                lineHeight: "20px",
+                children: project?.title
+              })]
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_16__.Flex, {
+              gap: 2,
+              alignItems: "center",
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_ZBComponents_Chakra_ZBMenu__WEBPACK_IMPORTED_MODULE_3__["default"], {
+                variant: "ghost",
+                items: [{
+                  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Update', 'zenboards'),
+                  value: 'update',
+                  icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(react_icons_lu__WEBPACK_IMPORTED_MODULE_21__.LuPencil, {}),
+                  styles: {
+                    fontWeight: '600'
                   },
-                  children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(react_icons_go__WEBPACK_IMPORTED_MODULE_19__.GoPlus, {})
-                })
-              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_24__.Portal, {
-                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_23__.MenuPositioner, {
-                  children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_23__.MenuContent, {
-                    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_17__.Text, {
-                      color: "var(--zenboards-text-color)",
-                      fontSize: "12px",
-                      fontWeight: "500",
-                      padding: '4px',
-                      children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Create', 'zenboards')
-                    }), menuOptions.map(item => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_23__.MenuItem, {
-                      value: item.value,
-                      onClick: item.value === 'kanban' ? () => item.onclick(project?.id) : item.onclick,
-                      marginTop: "6px",
-                      disabled: item?.disabled,
-                      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_16__.Flex, {
-                        gap: "8px",
-                        alignItems: "flex-start",
-                        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_25__.Icon, {
-                          size: "sm",
-                          children: item.icon
-                        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_16__.Flex, {
-                          direction: "column",
-                          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_17__.Text, {
-                            as: "span",
-                            color: "var(--zenboards-font-black)",
-                            "font-size": "14px",
-                            fontWeight: "500",
-                            lineHeight: "20px",
-                            children: [item.title, item?.tag && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_ZBComponents_MarketingTag__WEBPACK_IMPORTED_MODULE_7__["default"], {
-                              tag: item.tag
-                            })]
-                          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_17__.Text, {
-                            as: "span",
-                            color: "var(--zenboards-font-color)",
-                            fontSize: "12px",
-                            fontWeight: "400",
-                            lineHeight: "16px",
-                            children: item?.desc
-                          })]
-                        })]
-                      })
-                    }, item.value))]
+                  onClick: () => {
+                    setId(project?.id);
+                    setOpenModal(true);
+                  }
+                }, {
+                  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Delete', 'zenboards'),
+                  value: 'delete',
+                  icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(react_icons_fa__WEBPACK_IMPORTED_MODULE_22__.FaRegTrashAlt, {}),
+                  styles: {
+                    color: 'fg.error',
+                    fontWeight: '600',
+                    _hover: {
+                      bg: 'bg.error',
+                      color: 'fg.error'
+                    }
+                  },
+                  onClick: () => handleDelete(project?.id)
+                }]
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_23__.MenuRoot, {
+                positioning: {
+                  placement: 'right-start',
+                  gutter: 8,
+                  offset: {
+                    crossAxis: 8
+                  },
+                  flip: false
+                },
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_23__.MenuTrigger, {
+                  asChild: true,
+                  children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_18__.Button, {
+                    "aria-label": "Add project",
+                    variant: "plain",
+                    size: "xs",
+                    padding: "4px",
+                    minWidth: "auto",
+                    height: "auto",
+                    outline: 'none',
+                    onClick: e => {
+                      e.stopPropagation();
+                      setProjectId(project?.id);
+                    },
+                    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(react_icons_go__WEBPACK_IMPORTED_MODULE_19__.GoPlus, {})
                   })
-                })
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_24__.Portal, {
+                  children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_23__.MenuPositioner, {
+                    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_23__.MenuContent, {
+                      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_17__.Text, {
+                        color: "var(--zenboards-text-color)",
+                        fontSize: "12px",
+                        fontWeight: "500",
+                        padding: '4px',
+                        children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Create', 'zenboards')
+                      }), menuOptions.map(item => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_23__.MenuItem, {
+                        value: item.value,
+                        onClick: item.value === 'kanban' ? () => item.onclick(project?.id) : item.onclick,
+                        marginTop: "6px",
+                        disabled: item?.disabled,
+                        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_16__.Flex, {
+                          gap: "8px",
+                          alignItems: "flex-start",
+                          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_25__.Icon, {
+                            size: "sm",
+                            children: item.icon
+                          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_16__.Flex, {
+                            direction: "column",
+                            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_17__.Text, {
+                              as: "span",
+                              color: "var(--zenboards-font-black)",
+                              "font-size": "14px",
+                              fontWeight: "500",
+                              lineHeight: "20px",
+                              children: [item.title, item?.tag && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_ZBComponents_MarketingTag__WEBPACK_IMPORTED_MODULE_7__["default"], {
+                                tag: item.tag
+                              })]
+                            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_17__.Text, {
+                              as: "span",
+                              color: "var(--zenboards-font-color)",
+                              fontSize: "12px",
+                              fontWeight: "400",
+                              lineHeight: "16px",
+                              children: item?.desc
+                            })]
+                          })]
+                        })
+                      }, item.value))]
+                    })
+                  })
+                })]
               })]
             })]
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_FolderMap__WEBPACK_IMPORTED_MODULE_6__["default"], {
+            openProjects: openProjects,
+            project: project,
+            setProjectId: setProjectId,
+            setOpenBoardModal: setOpenBoardModal,
+            setFolderId: setFolderId,
+            setOpenFolderModal: setOpenFolderModal,
+            toggleFolder: toggleFolder,
+            openFolders: openFolders,
+            setBoardID: setBoardID
           })]
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_FolderMap__WEBPACK_IMPORTED_MODULE_6__["default"], {
-          openProjects: openProjects,
-          project: project,
-          setProjectId: setProjectId,
-          setOpenBoardModal: setOpenBoardModal,
-          setFolderId: setFolderId,
-          setOpenFolderModal: setOpenFolderModal,
-          toggleFolder: toggleFolder,
-          openFolders: openFolders,
-          setBoardID: setBoardID
-        })]
-      }))
+        });
+      })
     }), openFolderModal && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_CreateFolder__WEBPACK_IMPORTED_MODULE_4__["default"], {
       openModal: openFolderModal,
       onRequestClose: closeFolderModal,
@@ -26120,14 +26125,24 @@ const getProjects = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsync
 const deleteProject = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('zenBoards/deleteProject', async (id, thunkAPI) => {
   try {
     const state = thunkAPI.getState();
-    const foldersDelete = state.projects.folders.filter(folder => Number(folder?.project_id) === Number(id));
+    const foldersDelete = state.projects.folders.filter(folder => Number(folder?.id) === Number(id));
     const boardsDelete = state.boards.data.filter(board => Number(board?.id) === Number(id));
+    console.log({
+      foldersDelete,
+      boardsDelete
+    });
     for (const board of boardsDelete) {
+      console.log({
+        board
+      });
       await (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_0__.makeRequest)('delete_board', {
-        id: board.board_id
+        id: board.id
       });
     }
     for (const folder of foldersDelete) {
+      console.log({
+        folder
+      });
       await (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_0__.makeRequest)('delete_folder', {
         id: folder.id
       });
