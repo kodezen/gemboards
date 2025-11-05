@@ -2405,9 +2405,7 @@ const ColumnCard = ({
           cardIndex: cardIndex,
           cardData: formCard,
           top: "45px",
-          left: "-50%"
-          // setFieldValue={setFieldValue}
-          ,
+          left: "-50%",
           dropDownType: 'listView'
         })]
       }),
@@ -2429,8 +2427,6 @@ const ColumnCard = ({
           value: priorityOptions.find(opt => opt.value === priorityValue) || null,
           onChange: e => {
             setFieldValue('priority', e.value);
-            setFieldValue('column_id', columnId);
-            setFieldValue('task_id', taskId);
             handleSubmit();
           }
         })
@@ -2494,18 +2490,19 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/box/box.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/box/box.js");
 /* harmony import */ var _dnd_kit_sortable__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @dnd-kit/sortable */ "./node_modules/@dnd-kit/sortable/dist/sortable.esm.js");
 /* harmony import */ var _dnd_kit_utilities__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @dnd-kit/utilities */ "./node_modules/@dnd-kit/utilities/dist/utilities.esm.js");
 /* harmony import */ var _dnd_kit_core__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @dnd-kit/core */ "./node_modules/@dnd-kit/core/dist/core.esm.js");
 /* harmony import */ var _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @ZBUtils/helper */ "./dev_zenboards/utils/helper.js");
 /* harmony import */ var _ZBComponents_Card_ColumnCard__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @ZBComponents/Card/ColumnCard */ "./dev_zenboards/components/Card/ColumnCard.js");
 /* harmony import */ var _ZBContainers_frontend_Pages_TaskViewCopy_js_ViewTaskDrawer__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @ZBContainers/frontend/Pages/TaskViewCopy.js/ViewTaskDrawer */ "./dev_zenboards/containers/frontend/Pages/TaskViewCopy.js/ViewTaskDrawer/index.js");
-/* harmony import */ var formik__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! formik */ "./node_modules/formik/dist/formik.esm.js");
-/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/dist/react-redux.mjs");
+/* harmony import */ var formik__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! formik */ "./node_modules/formik/dist/formik.esm.js");
+/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/dist/react-redux.mjs");
 /* harmony import */ var _ZBRedux_slices_BoardSlice_TaskDetailsActions_TaskDetailsActions__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @ZBRedux/slices/BoardSlice/TaskDetailsActions/TaskDetailsActions */ "./dev_zenboards/redux/slices/BoardSlice/TaskDetailsActions/TaskDetailsActions.js");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__);
+/* harmony import */ var _ZBRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @ZBRedux/slices/BoardSlice/cards/cards */ "./dev_zenboards/redux/slices/BoardSlice/cards/cards.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__);
 
 
 
@@ -2517,6 +2514,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
  // <-- adjust if path differs
+
 
 const SortableCard = ({
   card,
@@ -2547,7 +2545,7 @@ const SortableCard = ({
       }
     }
   });
-  const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_9__.useDispatch)();
+  const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_10__.useDispatch)();
   const [isOpenModal, setIsOpenModal] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
   const [isSorting, setIsSorting] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
   (0,_dnd_kit_core__WEBPACK_IMPORTED_MODULE_3__.useDndMonitor)({
@@ -2578,7 +2576,7 @@ const SortableCard = ({
   //   }
   // }, [task_id]);
 
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Box, {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.Box, {
     ref: setNodeRef,
     ...attributes,
     style: {
@@ -2588,20 +2586,24 @@ const SortableCard = ({
       cursor: isDragging ? 'grabbing' : 'default',
       position: 'relative'
     },
-    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(formik__WEBPACK_IMPORTED_MODULE_11__.Formik, {
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(formik__WEBPACK_IMPORTED_MODULE_12__.Formik, {
       initialValues: card || {},
       enableReinitialize: true,
       onSubmit: values => {
-        if (values?.task_id && values?.priority) {
-          dispatch((0,_ZBRedux_slices_BoardSlice_TaskDetailsActions_TaskDetailsActions__WEBPACK_IMPORTED_MODULE_7__.setTaskPriority)({
-            task_id: values.task_id,
-            priority: values.priority,
-            board_id: card?.board_id,
-            column_id: columnId
-          }));
-        }
+        const payload = {
+          id: card.id,
+          title: values.title,
+          description: values.description,
+          board_id: card.board_id,
+          column_id: card.column_id,
+          due_date: values.due_date ? values.due_date : "",
+          labels: values.labels.length === 0 ? "" : values.labels,
+          priority: values.priority,
+          sort_order: card.sort_order
+        };
+        dispatch((0,_ZBRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_8__.updateCard)(payload));
       },
-      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_ZBComponents_Card_ColumnCard__WEBPACK_IMPORTED_MODULE_5__["default"], {
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_ZBComponents_Card_ColumnCard__WEBPACK_IMPORTED_MODULE_5__["default"], {
         taskId: card.task_id,
         cardIndex: cardIndex,
         columnIndex: columnIndex,
@@ -2622,7 +2624,7 @@ const SortableCard = ({
         onDateChange: onCardDateChange,
         listeners: listeners
       })
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_ZBContainers_frontend_Pages_TaskViewCopy_js_ViewTaskDrawer__WEBPACK_IMPORTED_MODULE_6__["default"], {
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_ZBContainers_frontend_Pages_TaskViewCopy_js_ViewTaskDrawer__WEBPACK_IMPORTED_MODULE_6__["default"], {
       cardIndex: cardIndex,
       columnIndex: columnIndex,
       isOpen: Number(isOpenModal) === Number(card.task_id),
@@ -8521,10 +8523,12 @@ const ProjectMenus = ({
     title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Folder', 'zenboards'),
     desc: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Organize tasks and files', 'zenboards'),
     value: 'folder',
-    tag: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Coming Soon', 'zenboards'),
-    // onclick: () => { setOpenFolderModal(true) }
-    onclick: () => {},
-    disabled: true
+    // tag: __('Coming Soon', 'zenboards'),
+    onclick: () => {
+      setOpenFolderModal(true);
+    }
+    // onclick: () => { },
+    // disabled: true,
   }, {
     icon: _assets_icons__WEBPACK_IMPORTED_MODULE_8__.projectIcon,
     title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Kanban', 'zenboards'),
@@ -8586,11 +8590,7 @@ const ProjectMenus = ({
         justifyContent: "space-between",
         marginTop: array.length > 1 && index !== 0 ? "12px" : "0px",
         onClick: () => {
-          navigate("/projects/" + project?.id, {
-            state: {
-              project
-            }
-          });
+          navigate("/projects/" + project?.id);
           toggleProject(project?.id);
         },
         cursor: "pointer",
@@ -8889,6 +8889,9 @@ const ProjectView = () => {
   const {
     projectId
   } = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_2__.useParams)();
+  console.log({
+    projectId
+  });
   const projects = (0,react_redux__WEBPACK_IMPORTED_MODULE_3__.useSelector)(state => state.projects.data);
   const folders = (0,react_redux__WEBPACK_IMPORTED_MODULE_3__.useSelector)(state => state.projects.folders);
   const boards = (0,react_redux__WEBPACK_IMPORTED_MODULE_3__.useSelector)(state => state.boards);
@@ -19645,25 +19648,17 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/flex/flex.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/typography/text.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/button/button.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/input/input.js");
-/* harmony import */ var react_datepicker__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! react-datepicker */ "./node_modules/react-datepicker/dist/index.es.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/flex/flex.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/typography/text.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/button/button.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/input/input.js");
+/* harmony import */ var react_datepicker__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! react-datepicker */ "./node_modules/react-datepicker/dist/index.es.js");
 /* harmony import */ var react_datepicker_dist_react_datepicker_css__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! react-datepicker/dist/react-datepicker.css */ "./node_modules/react-datepicker/dist/react-datepicker.css");
 /* harmony import */ var _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @ZBUtils/helper */ "./dev_zenboards/utils/helper.js");
-/* harmony import */ var formik__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! formik */ "./node_modules/formik/dist/formik.esm.js");
-/* harmony import */ var _helper_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./helper.js */ "./dev_zenboards/containers/frontend/Pages/TaskViewCopy.js/ViewTaskDrawer/helper.js");
-/* harmony import */ var react_icons_ri__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! react-icons/ri */ "./node_modules/react-icons/ri/index.mjs");
-/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/dist/react-redux.mjs");
-/* harmony import */ var _ZBRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @ZBRedux/slices/BoardSlice/cards/cards */ "./dev_zenboards/redux/slices/BoardSlice/cards/cards.js");
-/* harmony import */ var _ZBRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @ZBRedux/slices/notificationSlice/notificationSlice */ "./dev_zenboards/redux/slices/notificationSlice/notificationSlice.js");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__);
-
-
-
-
+/* harmony import */ var formik__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! formik */ "./node_modules/formik/dist/formik.esm.js");
+/* harmony import */ var react_icons_ri__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! react-icons/ri */ "./node_modules/react-icons/ri/index.mjs");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__);
 
 
 
@@ -19675,7 +19670,6 @@ __webpack_require__.r(__webpack_exports__);
 
 const CustomDateDropdown = ({
   setIsOpen,
-  cardData,
   top,
   left,
   dropDownType
@@ -19684,83 +19678,13 @@ const CustomDateDropdown = ({
     setFieldValue,
     handleSubmit,
     values
-  } = (0,formik__WEBPACK_IMPORTED_MODULE_8__.useFormikContext)();
-  const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_9__.useDispatch)();
+  } = (0,formik__WEBPACK_IMPORTED_MODULE_5__.useFormikContext)();
   const [startDate] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(new Date());
-  const [endDate, setEndDate] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(cardData?.due_date ? new Date(cardData.due_date) : null);
-  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
-    if (cardData?.due_date) {
-      setEndDate(new Date(cardData.due_date));
-    }
-  }, [cardData?.due_date]);
   const handleSave = async () => {
-    const formattedStart = (0,_helper_js__WEBPACK_IMPORTED_MODULE_4__.combineDateTimeToISO)({
-      dateParam: (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_3__.formatDateForTaskDetails)(startDate),
-      time: (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_3__.formatTimeAMPM)(startDate)
-    });
-
-    // const formattedEnd = combineDateTimeToISO({
-    // 	dateParam: formatDateForTaskDetails(endDate || new Date()),
-    // 	time: formatTimeAMPM(endDate || new Date()),
-    // });
-    const formattedEnd = (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_3__.formatDateForTaskDetails)(endDate || new Date());
-    setFieldValue('due_date', formattedEnd);
-    if (dropDownType === 'listView') {
-      console.log(values);
-      try {
-        var _ref, _ref2, _cardData$id;
-        await (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_3__.makeRequest)('create_card', {
-          id: (_ref = (_ref2 = (_cardData$id = cardData?.id) !== null && _cardData$id !== void 0 ? _cardData$id : cardData?.task_id) !== null && _ref2 !== void 0 ? _ref2 : values?.task_id) !== null && _ref !== void 0 ? _ref : values?.id,
-          due_date: formattedEnd,
-          title: values?.title,
-          board_id: values?.board_id,
-          column_id: values?.column_id,
-          sort_order: values?.sort_order
-        });
-        dispatch((0,_ZBRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_6__.showNotification)({
-          message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Due date saved successfully', 'zenboards'),
-          isShow: true,
-          type: 'success'
-        }));
-      } catch (error) {
-        dispatch((0,_ZBRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_6__.showNotification)({
-          message: error?.message || (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Failed to save due date', 'zenboards'),
-          isShow: true,
-          type: 'error'
-        }));
-      }
-    } else if (dropDownType === 'drawerView') {
-      handleSubmit();
-    }
+    handleSubmit();
     setIsOpen(false);
   };
-  const handleRemove = async () => {
-    setFieldValue('due_date', '');
-    if (dropDownType === 'listView') {
-      try {
-        var _ref3, _ref4, _cardData$id2;
-        await (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_3__.makeRequest)('create_card', {
-          id: (_ref3 = (_ref4 = (_cardData$id2 = cardData?.id) !== null && _cardData$id2 !== void 0 ? _cardData$id2 : cardData?.task_id) !== null && _ref4 !== void 0 ? _ref4 : values?.task_id) !== null && _ref3 !== void 0 ? _ref3 : values?.id,
-          due_date: '' // clearing the date
-        });
-        dispatch((0,_ZBRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_6__.showNotification)({
-          message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Due date removed', 'zenboards'),
-          isShow: true,
-          type: 'success'
-        }));
-      } catch (error) {
-        dispatch((0,_ZBRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_6__.showNotification)({
-          message: error?.message || (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Failed to remove due date', 'zenboards'),
-          isShow: true,
-          type: 'error'
-        }));
-      }
-    } else if (dropDownType === 'drawerView') {
-      handleSubmit();
-    }
-    setIsOpen(false);
-  };
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Flex, {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Flex, {
     flexDirection: "column",
     gap: "8px",
     width: "268px",
@@ -19773,59 +19697,61 @@ const CustomDateDropdown = ({
     zIndex: "9999",
     bg: "#FFF",
     boxShadow: "0 0 1px 0 rgba(20, 26, 36, 0.30), 0 4px 8px 0 rgba(20, 26, 36, 0.10)",
-    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Flex, {
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Flex, {
       justifyContent: "space-between",
       alignItems: "center",
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.Text, {
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Text, {
         fontSize: "14px",
         fontWeight: "600",
         children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Select Due Date', 'zenboards')
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.Button, {
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Button, {
         variant: "ghost",
         padding: "2px",
         size: "xs",
         onClick: () => setIsOpen(false),
-        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(react_icons_ri__WEBPACK_IMPORTED_MODULE_13__.RiCloseLargeLine, {})
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(react_icons_ri__WEBPACK_IMPORTED_MODULE_9__.RiCloseLargeLine, {})
       })]
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(react_datepicker__WEBPACK_IMPORTED_MODULE_14__["default"], {
-      selected: endDate,
-      onChange: date => setEndDate(date),
+    }), console.log({
+      values
+    }, values?.due_date && !isNaN(new Date(values.due_date)) ? new Date(values.due_date) : null), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(react_datepicker__WEBPACK_IMPORTED_MODULE_10__["default"], {
+      selected: values?.due_date && !isNaN(new Date(values.due_date)) ? new Date(values.due_date) : null,
+      onChange: date => setFieldValue('due_date', (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_3__.formatDateForTaskDetails)(date)),
       minDate: startDate,
       dateFormat: "yyyy-MM-dd",
       inline: true
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Flex, {
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Flex, {
       gap: "4px",
       flexDirection: "column",
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.Text, {
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Text, {
         fontSize: "14px",
         fontWeight: "600",
         children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Due Date', 'zenboards')
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Flex, {
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Flex, {
         gap: "4px",
-        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_15__.Input, {
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.Input, {
           width: "50%",
-          value: (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_3__.formatDateForTaskDetails)(endDate),
+          value: values?.due_date && !isNaN(new Date(values.due_date)) ? (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_3__.formatDateForTaskDetails)(new Date(values.due_date)) : '',
           readOnly: true,
           placeholder: "YYYY-MM-DD"
         })
       })]
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Flex, {
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Flex, {
       gap: "4px",
       alignItems: "center",
       flexDirection: "column",
       width: "100%",
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.Button, {
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Button, {
         width: "100%",
         size: "xs",
         variant: "solid",
         bg: "var(--zenboards-primary-color)",
         onClick: handleSave,
         children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Save', 'zenboards')
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.Button, {
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Button, {
         width: "100%",
         size: "xs",
         variant: "outline",
-        onClick: handleRemove,
+        onClick: () => setFieldValue('due_date', ''),
         children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Remove', 'zenboards')
       })]
     })]
@@ -20087,16 +20013,17 @@ const Labels = ({
         width: "100%",
         children: labels && labels.length > 0 ? labels.map(label => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.Fragment, {
           children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.CheckboxRoot, {
-            checked: values.labels.find(item => item.slug === label.slug),
+            checked: (Array.isArray(values.labels) ? values.labels.map(l => l.slug) : String(values.labels || '').split(',').filter(Boolean)).includes(label.slug),
             onCheckedChange: e => {
-              if (e.checked) {
-                setFieldValue("labels", [...values.labels, {
-                  name: label.name,
-                  slug: label.slug
-                }]);
+              const isChecked = e.checked;
+              const currentSlugs = values.labels.map(item => item.slug);
+              let updatedSlugs;
+              if (isChecked) {
+                updatedSlugs = [...new Set([...currentSlugs, label.slug])];
               } else {
-                setFieldValue("labels", [...values.labels.filter(item => item.slug !== label.slug)]);
+                updatedSlugs = currentSlugs.filter(slug => slug !== label.slug);
               }
+              setFieldValue("labels", updatedSlugs.join(','));
             },
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.CheckboxHiddenInput, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.CheckboxControl, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.CheckboxLabel, {
               children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Flex, {
@@ -20623,42 +20550,6 @@ const CardDate = ({
   });
 };
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (CardDate);
-
-/***/ }),
-
-/***/ "./dev_zenboards/containers/frontend/Pages/TaskViewCopy.js/ViewTaskDrawer/helper.js":
-/*!******************************************************************************************!*\
-  !*** ./dev_zenboards/containers/frontend/Pages/TaskViewCopy.js/ViewTaskDrawer/helper.js ***!
-  \******************************************************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   combineDateTimeToISO: () => (/* binding */ combineDateTimeToISO)
-/* harmony export */ });
-function combineDateTimeToISO({
-  dateParam,
-  time
-}) {
-  if (!dateParam || !time) return '';
-
-  // Extract time parts
-  const [rawTime, period] = time.split(' ');
-  let [hours, minutes] = rawTime.split(':').map(Number);
-
-  // Convert to 24-hour format
-  if (period === 'PM' && hours !== 12) hours += 12;
-  if (period === 'AM' && hours === 12) hours = 0;
-
-  // Build local ISO-like string with fixed offset (+06:00)
-  const date = new Date(`${dateParam}T${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:00`);
-
-  // Format to 'YYYY-MM-DDTHH:mm:ss+06:00'
-  const pad = n => String(n).padStart(2, '0');
-  const isoString = `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}` + `T${pad(hours)}:${pad(minutes)}:00+06:00`;
-  return isoString;
-}
 
 /***/ }),
 
@@ -21292,8 +21183,8 @@ const ViewTask = ({
       description: values.description,
       board_id: cardData.board_id,
       column_id: cardData.column_id,
-      due_date: values.due_date,
-      labels: values.labels,
+      due_date: values.due_date ? values.due_date : "",
+      labels: values.labels.length === 0 ? "" : values.labels,
       priority: values.priority,
       sort_order: cardData.sort_order
     };

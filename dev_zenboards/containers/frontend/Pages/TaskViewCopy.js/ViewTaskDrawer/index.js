@@ -563,7 +563,7 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, columnIndex, cardIndex })
             description: values.description,
             board_id: cardData.board_id,
             column_id: cardData.column_id,
-            due_date: values.due_date,
+            due_date: values.due_date ? values.due_date : "",
             labels: values.labels.length === 0 ? "" : values.labels,
             priority: values.priority,
             sort_order: cardData.sort_order,

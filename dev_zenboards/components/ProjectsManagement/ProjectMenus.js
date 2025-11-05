@@ -76,10 +76,10 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
             title: __('Folder', 'zenboards'),
             desc: __('Organize tasks and files', 'zenboards'),
             value: 'folder',
-            tag: __('Coming Soon', 'zenboards'),
-            // onclick: () => { setOpenFolderModal(true) }
-            onclick: () => { },
-            disabled: true,
+            // tag: __('Coming Soon', 'zenboards'),
+            onclick: () => { setOpenFolderModal(true) }
+            // onclick: () => { },
+            // disabled: true,
         },
         {
             icon: projectIcon,
@@ -145,7 +145,7 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
                         justifyContent="space-between"
                         marginTop={array.length > 1 && index !== 0 ? "12px" : "0px"}
                         onClick={() => {
-                            navigate("/projects/" + project?.id, { state: { project } })
+                            navigate("/projects/" + project?.id)
                             toggleProject(project?.id)
                         }}
                         cursor="pointer"
