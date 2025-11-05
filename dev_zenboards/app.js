@@ -18,6 +18,8 @@ import Notification from '@ZBComponents/Notification';
 
 import './app.scss';
 import TaskViewCopy from '@ZBContainers/frontend/Pages/TaskViewCopy.js';
+import ProjectView from '@ZBComponents/ProjectsManagement/components/ProjectView';
+import FolderView from '@ZBComponents/ProjectsManagement/components/FolderView';
 
 const basePathName = () => {
     const pathSegments = window.location.pathname.split('/');
@@ -47,6 +49,14 @@ const routes = createBrowserRouter(
         {
           path: 'boards/:boardId',
           element: <PrivateRoutes><TaskViewCopy /></PrivateRoutes>,
+        },
+        {
+          path: 'projects/:projectId',
+          element: <PrivateRoutes><ProjectView /></PrivateRoutes>,
+        },
+        {
+          path: 'projects/:projectId/folders/:folderTitle',
+          element: <PrivateRoutes><FolderView /></PrivateRoutes>,
         },
         {
           path: 'profile',

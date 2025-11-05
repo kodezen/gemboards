@@ -97,7 +97,7 @@ const Labels = ({ cardData = {} }) => {
   return (
     <>
       {/* Selected label */}
-      <Box
+      {/* <Box
         // key={label.id}
         // bg={label.bg_color}
         // color={label.text_color}
@@ -108,8 +108,8 @@ const Labels = ({ cardData = {} }) => {
         cursor="pointer"
       // onClick={() => setIsOpen(!isOpen)}
       >
-        {/* {label?.name} */}
-      </Box>
+        {label?.name} 
+      </Box> */}
 
       <Button
         onClick={() => setIsOpen(!isOpen)}
@@ -121,6 +121,7 @@ const Labels = ({ cardData = {} }) => {
         lineHeight="16px"
         padding="8px 4px"
         flexGrow={1}
+        justifyContent="flex-start"
         cursor="pointer"
       >
         {__('Add label', 'zenboards')}
