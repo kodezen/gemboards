@@ -18,12 +18,19 @@ import { folderIcon, projectIcon, scrumIcon } from '../../../assets/icons';
 import { current_user_can } from '@ZBUtils/helper';
 import { reactRenderIcon } from '@ZBComponents/IconPicker/helper';
 import { showNotification } from '@ZBRedux/slices/notificationSlice/notificationSlice';
+import { useNavigate } from 'react-router-dom';
 
 const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
     const projects = useSelector(state => state.projects);
-
-    const [openFolders, setOpenFolders] = useState([]);
-    const [openProjects, setOpenProjects] = useState([projects?.data.length > 0 ? projects?.data[0]?.id : null]);
+    const navigate = useNavigate();
+    const [openFolders, setOpenFolders] = useState(() => {
+        const saved = localStorage.getItem('zenboards_open_folders');
+        return saved ? JSON.parse(saved) : [];
+    });
+    const [openProjects, setOpenProjects] = useState(() => {
+        const saved = localStorage.getItem('zenboards_open_projects');
+        return saved ? JSON.parse(saved) : [];
+    });
     const [openFolderModal, setOpenFolderModal] = useState(false);
     const [openBoardModal, setOpenBoardModal] = useState(false);
     const [boardID, setBoardID] = useState(null);
@@ -38,19 +45,19 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
     const dispatch = useDispatch();
 
     const toggleProject = (projectId) => {
-        // For single-project expansion:
-        // setOpenProjects(openProjects === projectId ? null : projectId);
-
-        // For multi-project expansion:
-        setOpenProjects((prev) =>
-            prev.includes(projectId) ? prev.filter((id) => id !== projectId) : [...prev, projectId]
-        );
+        setOpenProjects((prev) => {
+            const newOpenProjects = prev.includes(projectId) ? prev.filter((id) => id !== projectId) : [...prev, projectId];
+            localStorage.setItem('zenboards_open_projects', JSON.stringify(newOpenProjects));
+            return newOpenProjects;
+        });
     };
 
     const toggleFolder = (folderId) => {
-        setOpenFolders((prev) =>
-            prev.includes(folderId) ? prev.filter((id) => id !== folderId) : [...prev, folderId]
-        );
+        setOpenFolders((prev) => {
+            const newOpenFolders = prev.includes(folderId) ? prev.filter((id) => id !== folderId) : [...prev, folderId];
+            localStorage.setItem('zenboards_open_folders', JSON.stringify(newOpenFolders));
+            return newOpenFolders;
+        });
     };
 
     const handleDelete = (id) => {
@@ -91,12 +98,6 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
             disabled: true,
         },
     ];
-
-    useEffect(() => {
-        if (projects.data?.length > 0) {
-            setOpenProjects([projects.data[0]?.id])
-        }
-    }, [projects.data])
 
     return (
         <>
@@ -139,7 +140,10 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
                         alignItems="center"
                         justifyContent="space-between"
                         marginTop={array.length > 1 && index !== 0 ? "12px" : "0px"}
-                        onClick={() => toggleProject(project?.id)}
+                        onClick={() => {
+                            navigate("/projects/" + project?.id)
+                            toggleProject(project?.id)
+                        }}
                         cursor="pointer"
                     >
                         <Flex gap={2} alignItems="center">

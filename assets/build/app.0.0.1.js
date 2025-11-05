@@ -8016,608 +8016,23 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/box/box.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/flex/flex.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/typography/text.js");
 /* harmony import */ var _ZBComponents_Chakra_ZBMenu__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @ZBComponents/Chakra/ZBMenu */ "./dev_zenboards/components/Chakra/ZBMenu/index.js");
 /* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! react-router-dom */ "./node_modules/react-router/dist/development/chunk-DQRVZFIR.mjs");
 /* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/dist/react-redux.mjs");
 /* harmony import */ var _ZBRedux_slices_BoardSlice_BoardSlice__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @ZBRedux/slices/BoardSlice/BoardSlice */ "./dev_zenboards/redux/slices/BoardSlice/BoardSlice.js");
+/* harmony import */ var react_icons_go__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! react-icons/go */ "./node_modules/react-icons/go/index.mjs");
+/* harmony import */ var react_icons_tb__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! react-icons/tb */ "./node_modules/react-icons/tb/index.mjs");
+/* harmony import */ var react_icons_lu__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! react-icons/lu */ "./node_modules/react-icons/lu/index.mjs");
+/* harmony import */ var react_icons_fa6__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! react-icons/fa6 */ "./node_modules/react-icons/fa6/index.mjs");
+/* harmony import */ var react_icons_hi__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! react-icons/hi */ "./node_modules/react-icons/hi/index.mjs");
+/* harmony import */ var react_icons_fa__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! react-icons/fa */ "./node_modules/react-icons/fa/index.mjs");
 /* harmony import */ var _ZBRedux_slices_projectSlice_folderActions__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @ZBRedux/slices/projectSlice/folderActions */ "./dev_zenboards/redux/slices/projectSlice/folderActions.js");
 /* harmony import */ var _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @ZBUtils/helper */ "./dev_zenboards/utils/helper.js");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__);
-// import React, { useMemo, useCallback } from 'react';
-// import { __ } from '@wordpress/i18n';
-// import { Box, Flex, Text } from '@chakra-ui/react';
-// import { useNavigate } from 'react-router-dom';
-// import { useDispatch, useSelector } from 'react-redux';
-// import ZBMenu from '@ZBComponents/Chakra/ZBMenu';
-// import { deleteBoard } from '@ZBRedux/slices/BoardSlice/BoardSlice';
-// import { deleteFolder } from '@ZBRedux/slices/projectSlice/folderActions';
-// import { copyToClipboard, site_url } from '@ZBUtils/helper';
-
-// import { GoLink } from 'react-icons/go';
-// import { TbAlignBoxTopCenter, TbDroplet } from 'react-icons/tb';
-// import { LuCopy, LuPencil } from 'react-icons/lu';
-// import { FaPlus, FaRegStar } from 'react-icons/fa6';
-// import { HiOutlineArchive } from 'react-icons/hi';
-// import { FaRegTrashAlt } from 'react-icons/fa';
-// import { folderIcon } from '../../../assets/staticIcons';
-
-// const FolderMap = ({
-// 	openProjects,
-// 	project,
-// 	setProjectId,
-// 	setOpenBoardModal,
-// 	setFolderId,
-// 	setOpenFolderModal,
-// 	toggleFolder,
-// 	openFolders,
-// 	setBoardID,
-// }) => {
-// 	const dispatch = useDispatch();
-// 	const navigate = useNavigate();
-
-// 	const { folders } = useSelector((state) => state.projects);
-// 	const boards = useSelector((state) => state.boards);
-
-//     const { folderMap, boardMap } = useMemo(() => {
-//         const folderMap = folders.reduce((acc, folder) => {
-//             (acc[folder.project_id] ||= []).push(folder);
-//             return acc;
-//         }, {});
-
-//         const boardMap = {};
-//         const boardsWithoutFolders = [];
-
-//         boards.data.forEach((board) => {
-//             if (board.folder_id) {
-//                 (boardMap[board.folder_id] ||= []).push(board);
-//             } else {
-//                 boardsWithoutFolders.push(board);
-//             }
-//         });
-
-//         boardsWithoutFolders.forEach((b) => {
-//             (folderMap[b.project_id] ||= []).push(b);
-//         });
-
-//         return { folderMap, boardMap };
-//     }, [folders, boards.data]);
-
-// 	const handleDeleteFolder = useCallback(
-// 		async (folderId) => {
-// 			const boardsInFolder = boardMap[folderId] || [];
-// 			if (boardsInFolder.length > 0) {
-// 				await Promise.all(
-// 					boardsInFolder.map((b) => dispatch(deleteBoard(b.id)))
-// 				);
-// 			}
-// 			dispatch(deleteFolder(folderId));
-// 		},
-// 		[boardMap, dispatch]
-// 	);
-
-// 	const handleBoardDelete = useCallback(
-// 		(id) => dispatch(deleteBoard(id)),
-// 		[dispatch]
-// 	);
-
-// 	const getBoardMenu = useCallback(
-// 		(board) => [
-// 			{
-// 				label: __('Update', 'zenboards'),
-// 				icon: <LuPencil />,
-// 				onClick: () => {
-// 					setOpenBoardModal(true);
-// 					setBoardID(board.id);
-// 				},
-// 			},
-// 			{
-// 				label: __('Copy Link', 'zenboards'),
-// 				icon: <GoLink />,
-// 				onClick: () =>
-// 					copyToClipboard(`${site_url}/workspace/boards/${board.id}`),
-// 			},
-// 			{
-// 				label: __('Color', 'zenboards'),
-// 				icon: <TbDroplet />,
-// 				tag: __('Coming Soon', 'zenboards'),
-// 				disabled: true,
-// 			},
-// 			{
-// 				label: __('Favorite', 'zenboards'),
-// 				icon: <FaRegStar />,
-// 				tag: __('Coming Soon', 'zenboards'),
-// 				disabled: true,
-// 			},
-// 			{
-// 				label: __('Duplicate', 'zenboards'),
-// 				icon: <LuCopy />,
-// 				tag: __('Coming Soon', 'zenboards'),
-// 				disabled: true,
-// 			},
-// 			{
-// 				label: __('Archive', 'zenboards'),
-// 				icon: <HiOutlineArchive />,
-// 				tag: __('Coming Soon', 'zenboards'),
-// 				disabled: true,
-// 			},
-// 			{
-// 				label: __('Delete', 'zenboards'),
-// 				icon: <FaRegTrashAlt />,
-// 				styles: { color: 'fg.error', fontWeight: '600' },
-// 				onClick: () => handleBoardDelete(board.id),
-// 			},
-// 		],
-// 		[handleBoardDelete, setBoardID, setOpenBoardModal]
-// 	);
-
-// 	const getFolderMenu = useCallback(
-// 		(folder) => [
-// 			{
-// 				label: __('Update', 'zenboards'),
-// 				icon: <LuPencil />,
-// 				onClick: () => {
-// 					if (folder?.id) {
-// 						setProjectId(project.id);
-// 						setOpenBoardModal(true);
-// 					} else {
-// 						setFolderId(folder.id);
-// 						setOpenFolderModal(true);
-// 					}
-// 				},
-// 			},
-// 			{
-// 				label: __('Create Board', 'zenboards'),
-// 				icon: <FaPlus />,
-// 				onClick: () => {
-// 					setProjectId(project.id);
-// 					setFolderId(folder.id);
-// 					setOpenBoardModal(true);
-// 				},
-// 			},
-// 			{
-// 				label: __('Delete', 'zenboards'),
-// 				icon: <FaRegTrashAlt />,
-// 				styles: { color: 'fg.error', fontWeight: '600' },
-// 				onClick: () => handleDeleteFolder(folder.id),
-// 			},
-// 		],
-// 		[ project.id, setFolderId, setOpenFolderModal, setProjectId, setOpenBoardModal, handleDeleteFolder ]
-// 	);
-
-// 	return (
-// 		openProjects.includes(project.id) &&
-// 		folderMap[project.id]?.length > 0 && (
-// 			<Box ml={6} mt={1}>
-// 				{folderMap[project.id].map((folder) => {
-//                     const isBoard = folder?.board_type;
-// 					const boardsInFolder = boardMap[folder.id] || [];
-
-// 					return (
-// 						<Box key={folder.id}>
-// 							<Flex
-// 								justifyContent="space-between"
-// 								alignItems="center"
-// 								pr={4}
-// 								_hover={{ bg: 'gray.100' }}
-// 								borderRadius={2}
-// 								onClick={(e) => {
-// 									e.stopPropagation();
-// 									e.preventDefault();
-// 									isBoard
-// 										? navigate(`/boards/${folder.id}`)
-// 										: toggleFolder(folder.id);
-// 								}}
-// 							>
-// 								<Flex alignItems="center" gap={2} p={2} cursor="pointer">
-// 									<Box p={1} borderRadius={1} color={folder?.icon_color}>
-// 										{isBoard ? (
-// 											<TbAlignBoxTopCenter size={20} />
-// 										) : (folderIcon())}
-// 									</Box>
-// 									<Text fontSize="0.875rem" fontWeight="500">
-// 										{folder.title ?? folder?.board_title}
-// 									</Text>
-// 								</Flex>
-// 								<ZBMenu
-// 									variant="ghost"
-// 									items={isBoard ? getBoardMenu(folder) : getFolderMenu(folder)}
-// 								/>
-// 							</Flex>
-
-// 							{openFolders.includes(folder.id) && boardsInFolder.length > 0 && (
-// 								<Box ml={4} mt={1}>
-// 									{boardsInFolder.map((board) => (
-// 										<Flex
-// 											key={board.id}
-// 											justifyContent="space-between"
-// 											alignItems="center"
-// 											pr={4}
-// 											_hover={{ bg: 'gray.100' }}
-// 											borderRadius={2}
-// 											cursor="pointer"
-// 											onClick={() => navigate(`/boards/${board.id}`)}
-// 										>
-// 											<Flex alignItems="center" gap={2} p={2}>
-// 												<Box p={1} borderRadius={1} color={board.icon_color}>
-// 													<TbAlignBoxTopCenter size={20} />
-// 												</Box>
-// 												<Text fontSize="0.875rem" fontWeight="500">
-// 													{board.board_title}
-// 												</Text>
-// 											</Flex>
-// 											<ZBMenu variant="ghost" items={getBoardMenu(board)} />
-// 										</Flex>
-// 									))}
-// 								</Box>
-// 							)}
-// 						</Box>
-// 					);
-// 				})}
-// 			</Box>
-// 		)
-// 	);
-// };
-
-// export default FolderMap;
-
-// import React from 'react';
-// import { __ } from '@wordpress/i18n';
-// import { Box, Flex, Text } from '@chakra-ui/react';
-// import ZBMenu from '@ZBComponents/Chakra/ZBMenu';
-// import { useNavigate } from 'react-router-dom';
-// import { useDispatch, useSelector } from 'react-redux';
-// import { deleteBoard } from '@ZBRedux/slices/BoardSlice/BoardSlice';
-
-// //icons
-// import { GoLink } from 'react-icons/go';
-// import { TbAlignBoxTopCenter, TbDroplet } from 'react-icons/tb';
-// import { LuCopy, LuPencil } from 'react-icons/lu';
-// import { FaPlus, FaRegStar } from 'react-icons/fa6';
-// import { HiOutlineArchive } from 'react-icons/hi';
-// import { FaRegTrashAlt } from 'react-icons/fa';
-// import { deleteFolder } from '@ZBRedux/slices/projectSlice/folderActions';
-// import { copyToClipboard, site_url } from '@ZBUtils/helper';
-
-// const FolderMap = ({
-//     openProjects,
-//     project,
-//     setProjectId,
-//     setOpenBoardModal,
-//     setFolderId,
-//     setOpenFolderModal,
-//     toggleFolder,
-//     openFolders,
-//     setBoardID,
-// }) => {
-//     const { folders } = useSelector(state => state.projects);
-//     const boards = useSelector(state => state.boards);
-
-//     const navigate = useNavigate();
-//     const dispatch = useDispatch();
-
-//     // Precompute folder mapping for efficiency
-//     const folderMap = folders.reduce((acc, folder) => {
-//         if (!acc[folder.project_id]) acc[folder.project_id] = [];
-//         acc[folder.project_id].push(folder);
-//         return acc;
-//     }, {});
-
-//     // Precompute board mapping
-//     const boardMap = boards.data.reduce((acc, board) => {
-//         if (board.folder_id) {
-//             // normal: group by folder_id
-//             if (!acc[board.folder_id]) acc[board.folder_id] = [];
-//             acc[board.folder_id].push(board);
-//         } else {
-//             // no folder_id -> push into folderMap under project_id
-//             if (!folderMap[board.project_id]) folderMap[board.project_id] = [];
-//             folderMap[board.project_id].push(board);
-//         }
-//         return acc;
-//     }, {});
-
-//     const handleDeleteFolder = async (id) => {
-// 		// console.log({id});
-// 		// console.log(boards.data, boardMap[id]);
-//         if (Array.isArray(boardMap[id]) && boardMap[id].length > 0) {
-// 			console.log("object 1");
-//             await Promise.all(boardMap[id].map((board) => dispatch(deleteBoard(board.id))))
-// 			.then(() => dispatch(deleteFolder(id)))
-//             return;
-//         }
-// 		console.log("object 2");
-//         // dispatch(deleteFolder(id));
-//     };
-
-//     const handleDeleteBoard = (id) => {
-//         dispatch(deleteBoard(id));
-//     };
-
-//     return (
-//         <>
-//             {openProjects.includes(project.id) && folderMap[project.id]?.length > 0 && (
-//                 <Box ml={6} mt={1}>
-//                     {folderMap[project.id].map((folder) => {
-//                         return (
-//                             <Box key={folder?.id || folder?.id}>
-//                                 <Flex justifyContent="space-between" alignItems={'center'} pr={4} _hover={{ bg: 'gray.100' }} borderRadius={2} onClick={(e) => {
-//                                     e.stopPropagation();
-//                                     e.preventDefault();
-//                                     if (folder?.id) {
-//                                         navigate(`/boards/${folder?.id}`);
-//                                         return;
-//                                     }
-//                                     toggleFolder(folder?.id)
-//                                 }}>
-//                                     <Flex alignItems="center" gap={2} padding={2} cursor="pointer">
-//                                         {folder?.id ? (
-//                                             <Box padding={1} borderRadius={1} color={folder?.icon_color}>
-//                                                 <TbAlignBoxTopCenter size={20} />
-//                                             </Box>
-//                                         ) : (
-//                                             <svg
-//                                                 xmlns="http://www.w3.org/2000/svg"
-//                                                 width="16"
-//                                                 height="13"
-//                                                 viewBox="0 0 16 13"
-//                                                 fill="none"
-//                                             >
-//                                                 <path
-//                                                     d="M0.666687 11V2.33333C0.666687 1.8029 0.877552 1.29434 1.25262 0.919266C1.6277 0.544193 2.13625 0.333328 2.66669 0.333328H5.28648L5.41083 0.337234C5.69891 0.355182 5.98008 0.435529 6.23505 0.572912C6.5265 0.729982 6.77495 0.956567 6.95705 1.23307H6.9564L7.49286 2.02669L7.49676 2.0332L6.94012 2.39973L6.91929 2.41341L7.49676 2.0332C7.55808 2.12632 7.64184 2.20279 7.74025 2.2552C7.83859 2.30757 7.94851 2.33438 8.05992 2.33333H13.3334C13.8638 2.33333 14.3723 2.54419 14.7474 2.91927C15.1225 3.29434 15.3334 3.8029 15.3334 4.33333V11C15.3334 11.5304 15.1225 12.039 14.7474 12.4141C14.3723 12.7891 13.8638 13 13.3334 13H2.66669C2.13625 13 1.6277 12.7891 1.25262 12.4141C0.877552 12.039 0.666687 11.5304 0.666687 11ZM5.84768 1.9733L5.84312 1.96679L6.39976 1.60026L5.84768 1.9733ZM2.00002 11C2.00002 11.1768 2.07031 11.3463 2.19533 11.4713C2.32036 11.5964 2.48988 11.6667 2.66669 11.6667H13.3334C13.5102 11.6667 13.6797 11.5964 13.8047 11.4713C13.9297 11.3463 14 11.1768 14 11V4.33333C14 4.15652 13.9297 3.987 13.8047 3.86197C13.6797 3.73695 13.5102 3.66666 13.3334 3.66666H8.06643V3.66601C7.73427 3.66814 7.40655 3.58845 7.1133 3.43229C6.82027 3.27622 6.57096 3.04932 6.38739 2.77278L5.84768 1.9733L6.41929 1.58658L5.84312 1.96679C5.78246 1.87469 5.69995 1.7991 5.60288 1.74674C5.5301 1.70752 5.45073 1.68207 5.36916 1.67187L5.28648 1.66666H2.66669C2.48988 1.66666 2.32036 1.73695 2.19533 1.86197C2.07031 1.987 2.00002 2.15652 2.00002 2.33333V11Z"
-//                                                     fill="#738496"
-//                                                 />
-//                                             </svg>
-//                                         )}
-//                                         <Text fontSize="0.875rem" margin={0} fontWeight="500">
-//                                             {folder.title ?? folder?.board_title}
-//                                         </Text>
-//                                     </Flex>
-//                                     {folder?.id ? (
-//                                         <ZBMenu
-//                                             variant="ghost"
-//                                             items={[
-//                                                 {
-//                                                     label: __('Update', 'zenboards'),
-//                                                     value: 'update',
-//                                                     icon: <LuPencil />,
-//                                                     styles: { fontWeight: '500' },
-//                                                     onClick: () => {
-//                                                         setOpenBoardModal(true)
-//                                                         setBoardID(folder?.id)
-//                                                     },
-//                                                 },
-//                                                 {
-//                                                     label: __('Copy Link', 'zenboards'),
-//                                                     value: 'copy-link',
-//                                                     icon: <GoLink />,
-//                                                     styles: { fontWeight: '500' },
-//                                                     onClick: () => {
-//                                                         copyToClipboard(site_url + `/workspace/boards/${folder?.id}`)
-//                                                     },
-//                                                 },
-//                                                 {
-//                                                     label: __('Color', 'zenboards'),
-//                                                     value: 'color',
-//                                                     icon: <TbDroplet />,
-//                                                     tag: __('Comming Soon', 'zenboards'),
-//                                                     styles: { fontWeight: '500' },
-//                                                     disabled: true,
-//                                                     onClick: () => {
-
-//                                                     },
-//                                                 },
-//                                                 {
-//                                                     label: __('Favorite', 'zenboards'),
-//                                                     value: 'favorite',
-//                                                     icon: <FaRegStar />,
-//                                                     tag: __('Comming Soon', 'zenboards'),
-//                                                     styles: { fontWeight: '500' },
-//                                                     disabled: true,
-//                                                     onClick: () => {
-
-//                                                     },
-//                                                 },
-//                                                 {
-//                                                     label: __('Duplicate', 'zenboards'),
-//                                                     value: 'duplicate',
-//                                                     icon: <LuCopy />,
-//                                                     tag: __('Comming Soon', 'zenboards'),
-//                                                     styles: { fontWeight: '500' },
-//                                                     disabled: true,
-//                                                     onClick: () => {
-
-//                                                     },
-//                                                 },
-//                                                 {
-//                                                     label: __('Archive', 'zenboards'),
-//                                                     value: 'archive',
-//                                                     icon: <HiOutlineArchive />,
-//                                                     tag: __('Comming Soon', 'zenboards'),
-//                                                     styles: { fontWeight: '500' },
-//                                                     disabled: true,
-//                                                     onClick: () => {
-//                                                     },
-//                                                 },
-//                                                 {
-//                                                     label: __('Delete', 'zenboards'),
-//                                                     value: 'delete',
-//                                                     icon: <FaRegTrashAlt />,
-//                                                     styles: {
-//                                                         color: 'fg.error',
-//                                                         fontWeight: '600',
-//                                                         _hover: { bg: 'bg.error', color: 'fg.error' },
-//                                                     },
-//                                                     onClick: (e) => {
-//                                                         dispatch(deleteBoard(folder.id));
-//                                                     },
-//                                                 },
-//                                             ]}
-//                                         />
-//                                     ) : (
-//                                         <ZBMenu
-//                                             variant="ghost"
-//                                             items={[
-//                                                 {
-//                                                     label: __('Update', 'zenboards'),
-//                                                     value: 'update',
-//                                                     icon: <LuPencil />,
-//                                                     styles: { fontWeight: '600' },
-//                                                     onClick: () => {
-//                                                         if (folder?.id) {
-//                                                             setProjectId(project.id);
-//                                                             setOpenBoardModal(true);
-//                                                             return;
-//                                                         }
-//                                                         setFolderId(folder.id);
-//                                                         setOpenFolderModal(true);
-//                                                     },
-//                                                 },
-//                                                 {
-//                                                     label: __('Create Board', 'zenboards'),
-//                                                     value: 'create',
-//                                                     icon: <FaPlus />,
-//                                                     styles: { fontWeight: '600' },
-//                                                     onClick: () => {
-//                                                         setProjectId(project.id);
-//                                                         setFolderId(folder.id);
-//                                                         setOpenBoardModal(true);
-//                                                     },
-//                                                 },
-//                                                 {
-//                                                     label: __('Delete', 'zenboards'),
-//                                                     value: 'delete',
-//                                                     icon: <FaRegTrashAlt />,
-//                                                     styles: {
-//                                                         color: 'fg.error',
-//                                                         fontWeight: '600',
-//                                                         _hover: { bg: 'bg.error', color: 'fg.error' },
-//                                                     },
-//                                                     onClick: () => {
-//                                                         // if (!folder?.id) {
-//                                                         //     handleDeleteFolder(folder.id);
-//                                                         //     return;
-//                                                         // } else {
-//                                                         //     handleDeleteFolder(folder.id);
-//                                                         //     handleDeleteBoard(folder?.id);
-//                                                         // }
-// 														console.log({folder})
-// 														handleDeleteFolder(folder.project_id);
-//                                                     },
-//                                                 },
-//                                             ]}
-//                                         />
-//                                     )}
-
-//                                 </Flex>
-//                                 {openFolders.includes(folder.id) && boardMap[folder.id]?.length > 0 && (
-//                                     <Box ml={4} mt={1}>
-//                                         {boardMap[folder.id].map((board) => (
-//                                             <Flex key={board.id} justifyContent="space-between" alignItems={'center'} pr={4} _hover={{ bg: 'gray.100' }} borderRadius={2} cursor="pointer"
-//                                                 onClick={() => {
-//                                                     navigate(`/boards/${board.id}`);
-//                                                 }}
-//                                             >
-//                                                 <Flex
-//                                                     alignItems="center"
-//                                                     gap={2}
-//                                                     padding={2}
-//                                                 >
-//                                                     <Box padding={1} borderRadius={1} color={board.icon_color}>
-//                                                         <TbAlignBoxTopCenter size={20} />
-//                                                     </Box>
-//                                                     <Text fontSize="0.875rem" margin={0} fontWeight="500">
-//                                                         {board.board_title}
-//                                                     </Text>
-//                                                 </Flex>
-
-//                                                 <ZBMenu
-//                                                     variant="ghost"
-//                                                     items={[
-//                                                         {
-//                                                             label: __('Update', 'zenboards'),
-//                                                             value: 'update',
-//                                                             icon: <LuPencil />,
-//                                                             styles: { fontWeight: '500' },
-//                                                             onClick: () => {
-//                                                             },
-//                                                         },
-//                                                         {
-//                                                             label: __('Copy Link', 'zenboards'),
-//                                                             value: 'copy-link',
-//                                                             icon: <GoLink />,
-//                                                             styles: { fontWeight: '500' },
-//                                                             onClick: () => {
-
-//                                                             },
-//                                                         },
-//                                                         {
-//                                                             label: __('Color', 'zenboards'),
-//                                                             value: 'color',
-//                                                             icon: <TbDroplet />,
-//                                                             styles: { fontWeight: '500' },
-//                                                             onClick: () => {
-
-//                                                             },
-//                                                         },
-//                                                         {
-//                                                             label: __('Favorite', 'zenboards'),
-//                                                             value: 'favorite',
-//                                                             icon: <FaRegStar />,
-//                                                             styles: { fontWeight: '500' },
-//                                                             onClick: () => {
-
-//                                                             },
-//                                                         },
-//                                                         {
-//                                                             label: __('Duplicate', 'zenboards'),
-//                                                             value: 'duplicate',
-//                                                             icon: <LuCopy />,
-//                                                             styles: { fontWeight: '500' },
-//                                                             onClick: () => {
-
-//                                                             },
-//                                                         },
-//                                                         {
-//                                                             label: __('Archive', 'zenboards'),
-//                                                             value: 'archive',
-//                                                             icon: <HiOutlineArchive />,
-//                                                             styles: { fontWeight: '500' },
-//                                                             onClick: () => {
-
-//                                                             },
-//                                                         },
-//                                                         // {
-//                                                         //     label: __('Delete', 'zenboards'),
-//                                                         //     value: 'delete',
-//                                                         //     icon: <FaRegTrashAlt />,
-//                                                         //     styles: {
-//                                                         //         color: 'fg.error',
-//                                                         //         fontWeight: '600',
-//                                                         //         _hover: { bg: 'bg.error', color: 'fg.error' },
-//                                                         //     },
-//                                                         //     onClick: () => {
-//                                                         //         setOpenBoardModal(true)
-//                                                         //         setBoardID(board)
-//                                                         //     },
-//                                                         // },
-//                                                     ]}
-//                                                 />
-//                                             </Flex>
-//                                         ))}
-//                                     </Box>
-//                                 )}
-//                             </Box>
-//                         )
-//                     })}
-//                 </Box>
-//             )}
-//         </>
-//     );
-// };
-
-// export default FolderMap;
-
 
 
 
@@ -8650,35 +8065,341 @@ const FolderMap = ({
   console.log({
     openProjects
   });
+  const navigate = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_7__.useNavigate)();
+  const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_8__.useDispatch)();
   const {
     projectId,
     folderTitle
   } = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_7__.useParams)();
   const projects = (0,react_redux__WEBPACK_IMPORTED_MODULE_8__.useSelector)(state => state.projects.data);
-  const projectFolders = (0,react_redux__WEBPACK_IMPORTED_MODULE_8__.useSelector)(state => state.projects.folders);
-  // const isProject = projects.find(project => Number(project.id) === Number(projectId));
-  // const isFolder = folders.find(
-  //     f => Number(f.project_id) === Number(projectId) && f.title === folderTitle
-  // );
-
+  const folders = (0,react_redux__WEBPACK_IMPORTED_MODULE_8__.useSelector)(state => state.projects.folders);
+  const boards = (0,react_redux__WEBPACK_IMPORTED_MODULE_8__.useSelector)(state => state.boards.data);
   const isProject = projects.find(project => Number(project.id) === Number(projectId));
-  const IsProjectFolders = projectFolders.filter(folder => Number(folder.project_id) === Number(projectId));
-
-  // console.log({ isProject, isFolder }, "/projects/" + isProject?.id + "/folders/" + isFolder?.title);
-
+  const projectFolders = folders.filter(folder => Number(folder.project_id) === Number(project.id));
+  const projectBoards = boards.filter(board => Number(board.project_id) === Number(project.id) && Number(board.folder_id) === 0);
+  const handleDeleteFolder = async folderId => {
+    const boardsInFolder = boards.filter(board => Number(board.folder_id) === Number(folderId));
+    if (boardsInFolder.length > 0) {
+      await Promise.all(boardsInFolder.map(board => dispatch((0,_ZBRedux_slices_BoardSlice_BoardSlice__WEBPACK_IMPORTED_MODULE_3__.deleteBoard)(board.id))));
+    }
+    dispatch((0,_ZBRedux_slices_projectSlice_folderActions__WEBPACK_IMPORTED_MODULE_4__.deleteFolder)(folderId));
+  };
+  const handleDeleteBoard = id => {
+    dispatch((0,_ZBRedux_slices_BoardSlice_BoardSlice__WEBPACK_IMPORTED_MODULE_3__.deleteBoard)(id));
+  };
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.Fragment, {
-    children: openProjects.includes(project.id) && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.Fragment, {
-      children: IsProjectFolders.length > 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("ul", {
-        children: projectFolders.map((folder, index) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("li", {
-          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("button", {
-            onClick: () => {
-              toggleFolder(folder?.id);
-              navigate(`/projects/${projectId}/folders/${folder.title}`);
-            },
-            children: folder.title
-          })
+    children: openProjects.includes(project.id) && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Box, {
+      ml: 6,
+      mt: 1,
+      children: [projectBoards.length > 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.Fragment, {
+        children: projectBoards.map((board, index) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Flex, {
+          justifyContent: "space-between",
+          alignItems: "center",
+          pr: 4,
+          _hover: {
+            bg: 'gray.100'
+          },
+          borderRadius: 2,
+          cursor: "pointer",
+          onClick: () => {
+            navigate(`/boards/${board.id}`);
+          },
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Flex, {
+            alignItems: "center",
+            gap: 2,
+            padding: 2,
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Box, {
+              padding: 1,
+              borderRadius: 1,
+              color: board?.icon_color,
+              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(react_icons_tb__WEBPACK_IMPORTED_MODULE_11__.TbAlignBoxTopCenter, {
+                size: 20
+              })
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.Text, {
+              fontSize: "0.875rem",
+              margin: 0,
+              fontWeight: "500",
+              children: board.title
+            })]
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZBComponents_Chakra_ZBMenu__WEBPACK_IMPORTED_MODULE_2__["default"], {
+            variant: "ghost",
+            items: [{
+              label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Update', 'zenboards'),
+              value: 'update',
+              icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(react_icons_lu__WEBPACK_IMPORTED_MODULE_13__.LuPencil, {}),
+              styles: {
+                fontWeight: '500'
+              },
+              onClick: () => {
+                setOpenBoardModal(true);
+                setBoardID(board.id);
+              }
+            }, {
+              label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Copy Link', 'zenboards'),
+              value: 'copy-link',
+              icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(react_icons_go__WEBPACK_IMPORTED_MODULE_14__.GoLink, {}),
+              styles: {
+                fontWeight: '500'
+              },
+              onClick: () => {
+                (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_5__.copyToClipboard)(_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_5__.site_url + `/workspace/boards/${board.id}`);
+              }
+            }, {
+              label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Color', 'zenboards'),
+              value: 'color',
+              icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(react_icons_tb__WEBPACK_IMPORTED_MODULE_11__.TbDroplet, {}),
+              tag: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Coming Soon', 'zenboards'),
+              styles: {
+                fontWeight: '500'
+              },
+              disabled: true,
+              onClick: () => {}
+            }, {
+              label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Favorite', 'zenboards'),
+              value: 'favorite',
+              icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(react_icons_fa6__WEBPACK_IMPORTED_MODULE_15__.FaRegStar, {}),
+              tag: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Coming Soon', 'zenboards'),
+              styles: {
+                fontWeight: '500'
+              },
+              disabled: true,
+              onClick: () => {}
+            }, {
+              label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Duplicate', 'zenboards'),
+              value: 'duplicate',
+              icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(react_icons_lu__WEBPACK_IMPORTED_MODULE_13__.LuCopy, {}),
+              tag: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Coming Soon', 'zenboards'),
+              styles: {
+                fontWeight: '500'
+              },
+              disabled: true,
+              onClick: () => {}
+            }, {
+              label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Archive', 'zenboards'),
+              value: 'archive',
+              icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(react_icons_hi__WEBPACK_IMPORTED_MODULE_16__.HiOutlineArchive, {}),
+              tag: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Coming Soon', 'zenboards'),
+              styles: {
+                fontWeight: '500'
+              },
+              disabled: true,
+              onClick: () => {}
+            }, {
+              label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Delete', 'zenboards'),
+              value: 'delete',
+              icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(react_icons_fa__WEBPACK_IMPORTED_MODULE_17__.FaRegTrashAlt, {}),
+              styles: {
+                color: 'fg.error',
+                fontWeight: '600',
+                _hover: {
+                  bg: 'bg.error',
+                  color: 'fg.error'
+                }
+              },
+              onClick: () => {
+                handleDeleteBoard(board.id);
+              }
+            }]
+          })]
         }, index))
-      })
+      }), projectFolders.length > 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.Fragment, {
+        children: projectFolders.map((folder, index) => {
+          const folderBoards = boards.filter(board => Number(board.project_id) === Number(project.id) && Number(board.folder_id) === Number(folder.id));
+          return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Box, {
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Flex, {
+              justifyContent: "space-between",
+              alignItems: "center",
+              pr: 4,
+              _hover: {
+                bg: 'gray.100'
+              },
+              borderRadius: 2,
+              onClick: e => {
+                e.stopPropagation();
+                e.preventDefault();
+                toggleFolder(folder?.id);
+                navigate(`/projects/${project.id}/folders/${folder.title}`);
+              },
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Flex, {
+                alignItems: "center",
+                gap: 2,
+                padding: 2,
+                cursor: "pointer",
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("svg", {
+                  xmlns: "http://www.w3.org/2000/svg",
+                  width: "16",
+                  height: "13",
+                  viewBox: "0 0 16 13",
+                  fill: "none",
+                  children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("path", {
+                    d: "M0.666687 11V2.33333C0.666687 1.8029 0.877552 1.29434 1.25262 0.919266C1.6277 0.544193 2.13625 0.333328 2.66669 0.333328H5.28648L5.41083 0.337234C5.69891 0.355182 5.98008 0.435529 6.23505 0.572912C6.5265 0.729982 6.77495 0.956567 6.95705 1.23307H6.9564L7.49286 2.02669L7.49676 2.0332L6.94012 2.39973L6.91929 2.41341L7.49676 2.0332C7.55808 2.12632 7.64184 2.20279 7.74025 2.2552C7.83859 2.30757 7.94851 2.33438 8.05992 2.33333H13.3334C13.8638 2.33333 14.3723 2.54419 14.7474 2.91927C15.1225 3.29434 15.3334 3.8029 15.3334 4.33333V11C15.3334 11.5304 15.1225 12.039 14.7474 12.4141C14.3723 12.7891 13.8638 13 13.3334 13H2.66669C2.13625 13 1.6277 12.7891 1.25262 12.4141C0.877552 12.039 0.666687 11.5304 0.666687 11ZM5.84768 1.9733L5.84312 1.96679L6.39976 1.60026L5.84768 1.9733ZM2.00002 11C2.00002 11.1768 2.07031 11.3463 2.19533 11.4713C2.32036 11.5964 2.48988 11.6667 2.66669 11.6667H13.3334C13.5102 11.6667 13.6797 11.5964 13.8047 11.4713C13.9297 11.3463 14 11.1768 14 11V4.33333C14 4.15652 13.9297 3.987 13.8047 3.86197C13.6797 3.73695 13.5102 3.66666 13.3334 3.66666H8.06643V3.66601C7.73427 3.66814 7.40655 3.58845 7.1133 3.43229C6.82027 3.27622 6.57096 3.04932 6.38739 2.77278L5.84768 1.9733L6.41929 1.58658L5.84312 1.96679C5.78246 1.87469 5.69995 1.7991 5.60288 1.74674C5.5301 1.70752 5.45073 1.68207 5.36916 1.67187L5.28648 1.66666H2.66669C2.48988 1.66666 2.32036 1.73695 2.19533 1.86197C2.07031 1.987 2.00002 2.15652 2.00002 2.33333V11Z",
+                    fill: "#738496"
+                  })
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.Text, {
+                  fontSize: "0.875rem",
+                  margin: 0,
+                  fontWeight: "500",
+                  children: folder.title
+                })]
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZBComponents_Chakra_ZBMenu__WEBPACK_IMPORTED_MODULE_2__["default"], {
+                variant: "ghost",
+                items: [{
+                  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Update', 'zenboards'),
+                  value: 'update',
+                  icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(react_icons_lu__WEBPACK_IMPORTED_MODULE_13__.LuPencil, {}),
+                  styles: {
+                    fontWeight: '600'
+                  },
+                  onClick: () => {
+                    setFolderId(folder.id);
+                    setOpenFolderModal(true);
+                  }
+                }, {
+                  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Create Board', 'zenboards'),
+                  value: 'create',
+                  icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(react_icons_fa6__WEBPACK_IMPORTED_MODULE_15__.FaPlus, {}),
+                  styles: {
+                    fontWeight: '600'
+                  },
+                  onClick: () => {
+                    setProjectId(project.id);
+                    setFolderId(folder.id);
+                    setOpenBoardModal(true);
+                  }
+                }, {
+                  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Delete', 'zenboards'),
+                  value: 'delete',
+                  icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(react_icons_fa__WEBPACK_IMPORTED_MODULE_17__.FaRegTrashAlt, {}),
+                  styles: {
+                    color: 'fg.error',
+                    fontWeight: '600',
+                    _hover: {
+                      bg: 'bg.error',
+                      color: 'fg.error'
+                    }
+                  },
+                  onClick: () => {
+                    handleDeleteFolder(folder.id);
+                  }
+                }]
+              })]
+            }), openFolders.includes(folder.id) && folderBoards.length > 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Box, {
+              ml: 4,
+              mt: 1,
+              children: folderBoards.map((board, boardIndex) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Flex, {
+                justifyContent: "space-between",
+                alignItems: "center",
+                pr: 4,
+                _hover: {
+                  bg: 'gray.100'
+                },
+                borderRadius: 2,
+                cursor: "pointer",
+                onClick: () => {
+                  navigate(`/boards/${board.id}`);
+                },
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Flex, {
+                  alignItems: "center",
+                  gap: 2,
+                  padding: 2,
+                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Box, {
+                    padding: 1,
+                    borderRadius: 1,
+                    color: board.icon_color,
+                    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(react_icons_tb__WEBPACK_IMPORTED_MODULE_11__.TbAlignBoxTopCenter, {
+                      size: 20
+                    })
+                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.Text, {
+                    fontSize: "0.875rem",
+                    margin: 0,
+                    fontWeight: "500",
+                    children: board.title
+                  })]
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZBComponents_Chakra_ZBMenu__WEBPACK_IMPORTED_MODULE_2__["default"], {
+                  variant: "ghost",
+                  items: [{
+                    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Update', 'zenboards'),
+                    value: 'update',
+                    icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(react_icons_lu__WEBPACK_IMPORTED_MODULE_13__.LuPencil, {}),
+                    styles: {
+                      fontWeight: '500'
+                    },
+                    onClick: () => {
+                      setOpenBoardModal(true);
+                      setBoardID(board.id);
+                    }
+                  }, {
+                    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Copy Link', 'zenboards'),
+                    value: 'copy-link',
+                    icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(react_icons_go__WEBPACK_IMPORTED_MODULE_14__.GoLink, {}),
+                    styles: {
+                      fontWeight: '500'
+                    },
+                    onClick: () => {
+                      (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_5__.copyToClipboard)(_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_5__.site_url + `/workspace/boards/${board.id}`);
+                    }
+                  }, {
+                    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Color', 'zenboards'),
+                    value: 'color',
+                    icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(react_icons_tb__WEBPACK_IMPORTED_MODULE_11__.TbDroplet, {}),
+                    tag: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Coming Soon', 'zenboards'),
+                    styles: {
+                      fontWeight: '500'
+                    },
+                    disabled: true,
+                    onClick: () => {}
+                  }, {
+                    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Favorite', 'zenboards'),
+                    value: 'favorite',
+                    icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(react_icons_fa6__WEBPACK_IMPORTED_MODULE_15__.FaRegStar, {}),
+                    tag: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Coming Soon', 'zenboards'),
+                    styles: {
+                      fontWeight: '500'
+                    },
+                    disabled: true,
+                    onClick: () => {}
+                  }, {
+                    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Duplicate', 'zenboards'),
+                    value: 'duplicate',
+                    icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(react_icons_lu__WEBPACK_IMPORTED_MODULE_13__.LuCopy, {}),
+                    tag: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Coming Soon', 'zenboards'),
+                    styles: {
+                      fontWeight: '500'
+                    },
+                    disabled: true,
+                    onClick: () => {}
+                  }, {
+                    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Archive', 'zenboards'),
+                    value: 'archive',
+                    icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(react_icons_hi__WEBPACK_IMPORTED_MODULE_16__.HiOutlineArchive, {}),
+                    tag: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Coming Soon', 'zenboards'),
+                    styles: {
+                      fontWeight: '500'
+                    },
+                    disabled: true,
+                    onClick: () => {}
+                  }, {
+                    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Delete', 'zenboards'),
+                    value: 'delete',
+                    icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(react_icons_fa__WEBPACK_IMPORTED_MODULE_17__.FaRegTrashAlt, {}),
+                    styles: {
+                      color: 'fg.error',
+                      fontWeight: '600',
+                      _hover: {
+                        bg: 'bg.error',
+                        color: 'fg.error'
+                      }
+                    },
+                    onClick: () => {
+                      handleDeleteBoard(board.id);
+                    }
+                  }]
+                })]
+              }, boardIndex))
+            })]
+          }, index);
+        })
+      })]
     })
   });
 };
@@ -8703,24 +8424,25 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
 /* harmony import */ var _ZBRedux_slices_projectSlice_projectSlice__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @ZBRedux/slices/projectSlice/projectSlice */ "./dev_zenboards/redux/slices/projectSlice/projectSlice.js");
 /* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/dist/react-redux.mjs");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/flex/flex.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/typography/text.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/button/button.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/menu/menu.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@ark-ui/react/dist/components/portal/portal.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/icon/icon.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/flex/flex.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/typography/text.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/button/button.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/menu/menu.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@ark-ui/react/dist/components/portal/portal.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/icon/icon.js");
 /* harmony import */ var _ZBComponents_Chakra_ZBMenu__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @ZBComponents/Chakra/ZBMenu */ "./dev_zenboards/components/Chakra/ZBMenu/index.js");
 /* harmony import */ var _CreateFolder__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./CreateFolder */ "./dev_zenboards/components/ProjectsManagement/CreateFolder/index.js");
 /* harmony import */ var _CreateBoard__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./CreateBoard */ "./dev_zenboards/components/ProjectsManagement/CreateBoard/index.js");
-/* harmony import */ var react_icons_go__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! react-icons/go */ "./node_modules/react-icons/go/index.mjs");
+/* harmony import */ var react_icons_go__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! react-icons/go */ "./node_modules/react-icons/go/index.mjs");
 /* harmony import */ var _FolderMap__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./FolderMap */ "./dev_zenboards/components/ProjectsManagement/FolderMap.js");
-/* harmony import */ var react_icons_fa__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! react-icons/fa */ "./node_modules/react-icons/fa/index.mjs");
-/* harmony import */ var react_icons_lu__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! react-icons/lu */ "./node_modules/react-icons/lu/index.mjs");
+/* harmony import */ var react_icons_fa__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! react-icons/fa */ "./node_modules/react-icons/fa/index.mjs");
+/* harmony import */ var react_icons_lu__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! react-icons/lu */ "./node_modules/react-icons/lu/index.mjs");
 /* harmony import */ var _ZBComponents_MarketingTag__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @ZBComponents/MarketingTag */ "./dev_zenboards/components/MarketingTag/index.js");
 /* harmony import */ var _assets_icons__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../../assets/icons */ "./assets/icons/index.js");
 /* harmony import */ var _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @ZBUtils/helper */ "./dev_zenboards/utils/helper.js");
 /* harmony import */ var _ZBComponents_IconPicker_helper__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @ZBComponents/IconPicker/helper */ "./dev_zenboards/components/IconPicker/helper.js");
 /* harmony import */ var _ZBRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @ZBRedux/slices/notificationSlice/notificationSlice */ "./dev_zenboards/redux/slices/notificationSlice/notificationSlice.js");
+/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! react-router-dom */ "./node_modules/react-router/dist/development/chunk-DQRVZFIR.mjs");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__);
 
@@ -8744,14 +8466,22 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
+
 const ProjectMenus = ({
   setId,
   setOpenModal,
   toggleOpen
 }) => {
   const projects = (0,react_redux__WEBPACK_IMPORTED_MODULE_13__.useSelector)(state => state.projects);
-  const [openFolders, setOpenFolders] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]);
-  const [openProjects, setOpenProjects] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([projects?.data.length > 0 ? projects?.data[0]?.id : null]);
+  const navigate = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_14__.useNavigate)();
+  const [openFolders, setOpenFolders] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(() => {
+    const saved = localStorage.getItem('zenboards_open_folders');
+    return saved ? JSON.parse(saved) : [];
+  });
+  const [openProjects, setOpenProjects] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(() => {
+    const saved = localStorage.getItem('zenboards_open_projects');
+    return saved ? JSON.parse(saved) : [];
+  });
   const [openFolderModal, setOpenFolderModal] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
   const [openBoardModal, setOpenBoardModal] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
   const [boardID, setBoardID] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null);
@@ -8763,14 +8493,18 @@ const ProjectMenus = ({
   };
   const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_13__.useDispatch)();
   const toggleProject = projectId => {
-    // For single-project expansion:
-    // setOpenProjects(openProjects === projectId ? null : projectId);
-
-    // For multi-project expansion:
-    setOpenProjects(prev => prev.includes(projectId) ? prev.filter(id => id !== projectId) : [...prev, projectId]);
+    setOpenProjects(prev => {
+      const newOpenProjects = prev.includes(projectId) ? prev.filter(id => id !== projectId) : [...prev, projectId];
+      localStorage.setItem('zenboards_open_projects', JSON.stringify(newOpenProjects));
+      return newOpenProjects;
+    });
   };
   const toggleFolder = folderId => {
-    setOpenFolders(prev => prev.includes(folderId) ? prev.filter(id => id !== folderId) : [...prev, folderId]);
+    setOpenFolders(prev => {
+      const newOpenFolders = prev.includes(folderId) ? prev.filter(id => id !== folderId) : [...prev, folderId];
+      localStorage.setItem('zenboards_open_folders', JSON.stringify(newOpenFolders));
+      return newOpenFolders;
+    });
   };
   const handleDelete = id => {
     dispatch((0,_ZBRedux_slices_projectSlice_projectSlice__WEBPACK_IMPORTED_MODULE_2__.deleteProject)(id));
@@ -8807,26 +8541,21 @@ const ProjectMenus = ({
     onclick: () => {},
     disabled: true
   }];
-  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
-    if (projects.data?.length > 0) {
-      setOpenProjects([projects.data[0]?.id]);
-    }
-  }, [projects.data]);
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.Fragment, {
-    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_14__.Flex, {
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_15__.Flex, {
       justify: "space-between",
       align: "center",
       gap: 1,
       paddingTop: "16px",
       paddingBottom: "8px",
       mb: 1,
-      children: [toggleOpen && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_15__.Text, {
+      children: [toggleOpen && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_16__.Text, {
         fontSize: "12px",
         fontWeight: "500",
         lineHeight: "16px",
         p: 1,
         children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('PROJECT', 'zenboards')
-      }), _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_9__.current_user_can.manage_options && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_16__.Button, {
+      }), _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_9__.current_user_can.manage_options && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_17__.Button, {
         "aria-label": "Add project",
         variant: "plain",
         size: "xs",
@@ -8834,31 +8563,34 @@ const ProjectMenus = ({
         minWidth: "auto",
         height: "auto",
         onClick: () => setOpenModal(true),
-        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(react_icons_go__WEBPACK_IMPORTED_MODULE_17__.GoPlus, {})
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(react_icons_go__WEBPACK_IMPORTED_MODULE_18__.GoPlus, {})
       })]
-    }), _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_9__.current_user_can.manage_options && projects.data?.length === 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_15__.Text, {
+    }), _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_9__.current_user_can.manage_options && projects.data?.length === 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_16__.Text, {
       fontSize: "14px",
       fontWeight: "500",
       lineHeight: "16px",
       textAlign: "center",
       children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Add projects to see the available list here.', 'zenboards')
-    }), !_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_9__.current_user_can.manage_options && projects.data?.length === 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_15__.Text, {
+    }), !_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_9__.current_user_can.manage_options && projects.data?.length === 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_16__.Text, {
       fontSize: "14px",
       fontWeight: "500",
       lineHeight: "16px",
       textAlign: "center",
       children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)(`You don't have any projects assigned yet.`, 'zenboards')
     }), projects.data?.length > 0 && projects.data.map((project, index, array) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.Fragment, {
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_14__.Flex, {
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_15__.Flex, {
         alignItems: "center",
         justifyContent: "space-between",
         marginTop: array.length > 1 && index !== 0 ? "12px" : "0px",
-        onClick: () => toggleProject(project?.id),
+        onClick: () => {
+          navigate("/projects/" + project?.id);
+          toggleProject(project?.id);
+        },
         cursor: "pointer",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_14__.Flex, {
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_15__.Flex, {
           gap: 2,
           alignItems: "center",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_16__.Button, {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_17__.Button, {
             size: "xs",
             variant: "plain",
             background: project?.color,
@@ -8869,13 +8601,13 @@ const ProjectMenus = ({
             color: "var(--zenboards-secondary-color)",
             padding: "2px 8px",
             children: (0,_ZBComponents_IconPicker_helper__WEBPACK_IMPORTED_MODULE_10__.reactRenderIcon)(project?.icon)
-          }), toggleOpen && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_15__.Text, {
+          }), toggleOpen && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_16__.Text, {
             fontSize: "14px",
             fontWeight: "500",
             lineHeight: "20px",
             children: project?.title
           })]
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_14__.Flex, {
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_15__.Flex, {
           gap: 2,
           alignItems: "center",
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_ZBComponents_Chakra_ZBMenu__WEBPACK_IMPORTED_MODULE_3__["default"], {
@@ -8883,7 +8615,7 @@ const ProjectMenus = ({
             items: [{
               label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Update', 'zenboards'),
               value: 'update',
-              icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(react_icons_lu__WEBPACK_IMPORTED_MODULE_18__.LuPencil, {}),
+              icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(react_icons_lu__WEBPACK_IMPORTED_MODULE_19__.LuPencil, {}),
               styles: {
                 fontWeight: '600'
               },
@@ -8894,7 +8626,7 @@ const ProjectMenus = ({
             }, {
               label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Delete', 'zenboards'),
               value: 'delete',
-              icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(react_icons_fa__WEBPACK_IMPORTED_MODULE_19__.FaRegTrashAlt, {}),
+              icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(react_icons_fa__WEBPACK_IMPORTED_MODULE_20__.FaRegTrashAlt, {}),
               styles: {
                 color: 'fg.error',
                 fontWeight: '600',
@@ -8905,7 +8637,7 @@ const ProjectMenus = ({
               },
               onClick: () => handleDelete(project?.id)
             }]
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_20__.MenuRoot, {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_21__.MenuRoot, {
             positioning: {
               placement: 'right-start',
               gutter: 8,
@@ -8914,9 +8646,9 @@ const ProjectMenus = ({
               },
               flip: false
             },
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_20__.MenuTrigger, {
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_21__.MenuTrigger, {
               asChild: true,
-              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_16__.Button, {
+              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_17__.Button, {
                 "aria-label": "Add project",
                 variant: "plain",
                 size: "xs",
@@ -8928,31 +8660,31 @@ const ProjectMenus = ({
                   e.stopPropagation();
                   setProjectId(project?.id);
                 },
-                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(react_icons_go__WEBPACK_IMPORTED_MODULE_17__.GoPlus, {})
+                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(react_icons_go__WEBPACK_IMPORTED_MODULE_18__.GoPlus, {})
               })
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_21__.Portal, {
-              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_20__.MenuPositioner, {
-                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_20__.MenuContent, {
-                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_15__.Text, {
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_22__.Portal, {
+              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_21__.MenuPositioner, {
+                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_21__.MenuContent, {
+                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_16__.Text, {
                     color: "var(--zenboards-text-color)",
                     fontSize: "12px",
                     fontWeight: "500",
                     padding: '4px',
                     children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Create', 'zenboards')
-                  }), menuOptions.map(item => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_20__.MenuItem, {
+                  }), menuOptions.map(item => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_21__.MenuItem, {
                     value: item.value,
                     onClick: item.value === 'kanban' ? () => item.onclick(project?.id) : item.onclick,
                     marginTop: "6px",
                     disabled: item?.disabled,
-                    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_14__.Flex, {
+                    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_15__.Flex, {
                       gap: "8px",
                       alignItems: "flex-start",
-                      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_22__.Icon, {
+                      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_23__.Icon, {
                         size: "sm",
                         children: item.icon
-                      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_14__.Flex, {
+                      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_15__.Flex, {
                         direction: "column",
-                        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_15__.Text, {
+                        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_16__.Text, {
                           as: "span",
                           color: "var(--zenboards-font-black)",
                           "font-size": "14px",
@@ -8961,7 +8693,7 @@ const ProjectMenus = ({
                           children: [item.title, item?.tag && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_ZBComponents_MarketingTag__WEBPACK_IMPORTED_MODULE_7__["default"], {
                             tag: item.tag
                           })]
-                        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_15__.Text, {
+                        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_16__.Text, {
                           as: "span",
                           color: "var(--zenboards-font-color)",
                           fontSize: "12px",
