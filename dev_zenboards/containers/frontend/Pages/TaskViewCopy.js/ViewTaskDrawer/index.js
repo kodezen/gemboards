@@ -489,6 +489,8 @@
 
 // export default ViewTask;
 
+
+
 import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import {
@@ -562,7 +564,7 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, columnIndex, cardIndex })
             board_id: cardData.board_id,
             column_id: cardData.column_id,
             due_date: values.due_date,
-            labels: values.label,
+            labels: values.labels,
             priority: values.priority,
             sort_order: cardData.sort_order,
         };
@@ -573,17 +575,11 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, columnIndex, cardIndex })
 
     return (
         <ReactModalDrawer
-            // ZBCustomDrawer
             isOpen={isOpen}
             onRequestClose={onDrawerClose}
-            // open={isOpen}
-            // close={onDrawerClose}
-            // resize={false} // Will add later
             title={cardData?.title}
             size="lg"
             backdrop={false}
-            // key={`card-${cardData?.id}`}
-            // key={cardData?.id} 
         >
             <Formik
                 enableReinitialize
@@ -592,7 +588,7 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, columnIndex, cardIndex })
                     description: cardData?.description || '',
                     due_date: cardData?.due_date || '',
                     priority: cardData?.priority?.slug || '',
-                    labels: cardData?.label?.slug || '',
+                    labels: cardData?.labels || [],
                 }}
                 onSubmit={onSubmitHandler}
             >
@@ -671,7 +667,9 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, columnIndex, cardIndex })
                                     {__('Label', 'zenboards')}
                                 </Text>
                             </Flex>
-                            <Labels cardData={cardData} />
+                            <Labels 
+                                cardData={cardData}
+                            />
                         </Flex>
 
                         {/* DESCRIPTION */}
@@ -743,8 +741,7 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, columnIndex, cardIndex })
                                 allBoards={boards?.data}
                                 cardData={cardData}
                             />
-                        )
-                        }
+                        )}
                     </>
                 )}
             </Formik>
