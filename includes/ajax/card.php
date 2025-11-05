@@ -191,9 +191,9 @@ class Card extends AbstractAjaxHandler {
 		if ( $column_id ) {
 			$card->set_column_id( $column_id );
 		}
-		if ( $sprint_id ) {
-			$card->set_sprint_id( $sprint_id );
-		}
+
+		$card->set_sprint_id( $sprint_id );
+
 		$result = $card->save();
 		if ( is_wp_error( $result ) ) {
 			wp_send_json_error( [

@@ -3,7 +3,6 @@
 namespace ZenBoards\API;
 
 use ZenBoards\Classes\Exception\ZenboardsInvalidArgumentException;
-use ZenBoards\Classes\PermissionResolver;
 use ZenBoards\Collections\BoardCollection;
 use ZenBoards\Collections\CardCollection;
 use ZenBoards\Collections\RoleCollection;
@@ -17,7 +16,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 use WP_REST_Controller;
 use WP_REST_Server;
-use WP_REST_Request;
 use WP_Error;
 use ZenBoards\Utils\Helper;
 use ZenBoardsPro\Collections\SprintCollection;
@@ -123,6 +121,7 @@ class Boards extends WP_REST_Controller {
 			return [
 				'id'         => $term->term_id,
 				'name'       => $term->name,
+				'slug'       => $term->slug,
 				'bg_color'   => get_term_meta( $term->term_id, 'bg_color', true ) ?: '#cccccc',
 				'text_color' => get_term_meta( $term->term_id, 'text_color', true ) ?: '#000000',
 			];
@@ -220,10 +219,6 @@ class Boards extends WP_REST_Controller {
 					'per_page' => - 1,
 					'where'    => [
 						[
-							'key'   => 'column_id',
-							'value' => 0,
-						],
-						[
 							'key'   => 'sprint_id',
 							'value' => 0,
 						],
@@ -245,6 +240,10 @@ class Boards extends WP_REST_Controller {
 				$cards = [];
 				if ( ! empty( $assignee_ids ) ) {
 					$conditions = [
+						[
+							'key'   => 'sprint_id',
+							'value' => 0,
+						],
 						[
 							'key'   => 'board_id',
 							'value' => $board->get_id(),
@@ -270,7 +269,6 @@ class Boards extends WP_REST_Controller {
 					$cards = array_merge( $cards, $no_assignee_cards );
 				}
 			}
-
 
 			$response['backlog_cards'] = $this->get_card_data( $board_id, $cards );
 			$response['sprints']       = $this->get_sprints( $board_id );
@@ -658,6 +656,7 @@ class Boards extends WP_REST_Controller {
 				return [
 					'id'         => (int) $term->term_id,
 					'name'       => $term->name,
+					'slug'       => $term->slug,
 					'bg_color'   => get_term_meta( $term->term_id, 'bg_color', true ) ?: '#cccccc',
 					'text_color' => get_term_meta( $term->term_id, 'text_color', true ) ?: '#000000',
 				];
