@@ -224,10 +224,6 @@ class Boards extends WP_REST_Controller {
 							'value' => 0,
 						],
 						[
-							'key'   => 'sprint_id',
-							'value' => 0,
-						],
-						[
 							'key'   => 'board_id',
 							'value' => $board->get_id(),
 						],
@@ -245,6 +241,10 @@ class Boards extends WP_REST_Controller {
 				$cards = [];
 				if ( ! empty( $assignee_ids ) ) {
 					$conditions = [
+						[
+							'key'   => 'column_id',
+							'value' => $column->get_id(),
+						],
 						[
 							'key'   => 'board_id',
 							'value' => $board->get_id(),
@@ -707,7 +707,6 @@ class Boards extends WP_REST_Controller {
 				'column_id'            => $card->get_column_id(),
 				'board_id'             => $board_id,
 				'task_id'              => $card->get_task_id(),
-				'sprint_id'            => $card->get_sprint_id(),
 				'title'                => $task->post_title,
 				'description_rendered' => get_post_meta( $task_id, 'task_rendered', true ),
 				'description'          => $task_description,
@@ -746,7 +745,7 @@ class Boards extends WP_REST_Controller {
 				'id'         => $sprint->get_id(),
 				'start_date' => $sprint->get_start_date() ? $sprint->get_start_date()->format( 'Y-m-d H:i:s' ) : null,
 				'end_date'   => $sprint->get_end_date() ? $sprint->get_end_date()->format( 'Y-m-d H:i:s' ) : null,
-				'cards'      => $this->get_card_data( $board_id, $sprint->get_cards() ),
+				'cards' => $this->get_card_data( $board_id, $sprint->get_cards() ),
 			] ), $sprints->get_results() );
 		} catch ( ZenboardsInvalidArgumentException $e ) {
 			return [];
