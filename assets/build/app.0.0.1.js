@@ -25238,6 +25238,13 @@ function Backlog() {
       });
     });
   }, [urlBoardId]);
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    if (!matchedBoard?.sprints?.length) return;
+    if (matchedSprints !== allColumnsRef.current) {
+      allColumnsRef.current = matchedSprints;
+      setColumns(matchedSprints);
+    }
+  }, [matchedSprints?.length]);
   const handleSprintDragStart = event => {
     const {
       active

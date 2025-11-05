@@ -33,7 +33,7 @@ export default function BacklogSprints(props) {
 
     useEffect(() => {
         dispatch(getAllSprints({ board_id: matchedBoard?.id, project_id: matchedBoard?.project_id }));
-    }, [])
+    }, []);
 
     return (
         <Flex width="100%" alignItems="flex-start" gap="4px" direction="column">
