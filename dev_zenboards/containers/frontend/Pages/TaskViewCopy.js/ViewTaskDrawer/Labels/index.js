@@ -147,22 +147,29 @@ const Labels = ({ cardData = {} }) => {
               labels.map((label) => (
                 <>
                   <Checkbox.Root
-                    checked={values.labels.find(item => item.slug === label.slug) }
+                    checked={
+                      (
+                        Array.isArray(values.labels)
+                          ? values.labels.map(l => l.slug)
+                          : String(values.labels || '').split(',').filter(Boolean)
+                      ).includes(label.slug)
+                    }
                     onCheckedChange={(e) => {
-                      if (e.checked) {
-                        setFieldValue("labels", [
-                          ...values.labels, {
-                            name: label.name,
-                            slug: label.slug,
-                          }
-                        ])
+                      const isChecked = e.checked;
+                      const currentSlugs = values.labels.map(item => item.slug);
+
+                      let updatedSlugs;
+
+                      if (isChecked) {
+                        updatedSlugs = [...new Set([...currentSlugs, label.slug])];
                       } else {
-                        setFieldValue("labels", [
-                          ...values.labels.filter(item => item.slug !== label.slug) 
-                        ])
+                        updatedSlugs = currentSlugs.filter(slug => slug !== label.slug);
                       }
+
+                      setFieldValue("labels", updatedSlugs.join(','));
                     }}
                   >
+
                     <Checkbox.HiddenInput />
                     <Checkbox.Control />
                     <Checkbox.Label>
@@ -190,7 +197,7 @@ const Labels = ({ cardData = {} }) => {
                             variant="plain"
                             aria-label="Edit"
                             onClick={() => handleEditClick(label)}
-                            >
+                          >
                             <GoPencil />
                           </Button>
                           <Button

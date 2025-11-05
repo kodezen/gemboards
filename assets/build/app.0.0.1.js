@@ -2597,7 +2597,7 @@ const SortableCard = ({
           board_id: card.board_id,
           column_id: card.column_id,
           due_date: values.due_date,
-          labels: values.labels,
+          labels: values.labels.length === 0 ? "" : values.labels,
           priority: values.priority,
           sort_order: card.sort_order
         };
@@ -20060,16 +20060,17 @@ const Labels = ({
         width: "100%",
         children: labels && labels.length > 0 ? labels.map(label => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.Fragment, {
           children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.CheckboxRoot, {
-            checked: values.labels.find(item => item.slug === label.slug),
+            checked: (Array.isArray(values.labels) ? values.labels.map(l => l.slug) : String(values.labels || '').split(',').filter(Boolean)).includes(label.slug),
             onCheckedChange: e => {
-              if (e.checked) {
-                setFieldValue("labels", [...values.labels, {
-                  name: label.name,
-                  slug: label.slug
-                }]);
+              const isChecked = e.checked;
+              const currentSlugs = values.labels.map(item => item.slug);
+              let updatedSlugs;
+              if (isChecked) {
+                updatedSlugs = [...new Set([...currentSlugs, label.slug])];
               } else {
-                setFieldValue("labels", [...values.labels.filter(item => item.slug !== label.slug)]);
+                updatedSlugs = currentSlugs.filter(slug => slug !== label.slug);
               }
+              setFieldValue("labels", updatedSlugs.join(','));
             },
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.CheckboxHiddenInput, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.CheckboxControl, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.CheckboxLabel, {
               children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Flex, {
@@ -21230,7 +21231,7 @@ const ViewTask = ({
       board_id: cardData.board_id,
       column_id: cardData.column_id,
       due_date: values.due_date,
-      labels: values.labels,
+      labels: values.labels.length === 0 ? "" : values.labels,
       priority: values.priority,
       sort_order: cardData.sort_order
     };

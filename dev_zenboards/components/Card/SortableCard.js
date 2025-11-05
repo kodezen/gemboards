@@ -98,7 +98,7 @@ const SortableCard = ({
               board_id: card.board_id,
               column_id: card.column_id,
               due_date: values.due_date,
-              labels: values.labels,
+              labels: values.labels.length === 0 ? "" : values.labels,
               priority: values.priority,
               sort_order: card.sort_order,
           };
