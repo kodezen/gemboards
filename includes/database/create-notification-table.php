@@ -21,7 +21,7 @@ class CreateNotificationTable {
                 meta          longtext,
 				created_at    TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
                 PRIMARY KEY (id),
-				KEY idx_ntf (from_user_id, board_id, task_id, event_type(50), object_id)
+				KEY idx_ntf (from_user_id, event_type(50), object_id)
 		) $charset_collate;";
 		dbDelta( $sql );
 	}
