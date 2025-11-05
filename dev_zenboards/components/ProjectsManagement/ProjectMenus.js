@@ -19,6 +19,7 @@ import { current_user_can } from '@ZBUtils/helper';
 import { reactRenderIcon } from '@ZBComponents/IconPicker/helper';
 import { showNotification } from '@ZBRedux/slices/notificationSlice/notificationSlice';
 import { useNavigate } from 'react-router-dom';
+import ProjectView from './components/ProjectView';
 
 const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
     const projects = useSelector(state => state.projects);
@@ -75,7 +76,10 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
             title: __('Folder', 'zenboards'),
             desc: __('Organize tasks and files', 'zenboards'),
             value: 'folder',
-            onclick: () => { setOpenFolderModal(true) }
+            tag: __('Coming Soon', 'zenboards'),
+            // onclick: () => { setOpenFolderModal(true) }
+            onclick: () => { },
+            disabled: true,
         },
         {
             icon: projectIcon,
@@ -93,7 +97,7 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
             title: __('Scrum (Coming soon)', 'zenboards'),
             desc: __('Plan and track work in sprints', 'zenboards'),
             value: 'scrum',
-            tag: __('Comming Soon', 'zenboards'),
+            tag: __('Coming Soon', 'zenboards'),
             onclick: () => { },
             disabled: true,
         },
@@ -141,7 +145,7 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
                         justifyContent="space-between"
                         marginTop={array.length > 1 && index !== 0 ? "12px" : "0px"}
                         onClick={() => {
-                            navigate("/projects/" + project?.id)
+                            navigate("/projects/" + project?.id, { state: { project } })
                             toggleProject(project?.id)
                         }}
                         cursor="pointer"

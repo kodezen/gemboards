@@ -19,8 +19,6 @@ const ProjectView = () => {
     //     f => Number(f.project_id) === Number(projectId) && f.title === folderId
     // ); 
 
-    // console.log({ isProject });
-
     return (
         <div>
             {isProject ? (
@@ -31,8 +29,7 @@ const ProjectView = () => {
                 <>Project not found</>
             )}
 
-
-            {projectFolders.length > 0 ? (
+            {projectFolders.length > 0 && (
                 <ul>
                     {projectFolders.map((folder, index) => (
                         <li key={index}>
@@ -46,8 +43,6 @@ const ProjectView = () => {
                         </li>
                     ))}
                 </ul>
-            ) : (
-                <p>No folders found for this project.</p>
             )}
         </div>
     );
