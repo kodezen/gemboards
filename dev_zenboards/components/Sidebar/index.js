@@ -44,50 +44,52 @@ const ZBSidebar = ({ toggleOpen }) => {
 
   return (
     <>
-      <Flex direction="column" padding="20px 16px 0 16px" width={toggleOpen ? "264px" : "64px"} borderRight="1px solid var(--zenboards-border-color)">
-        {toggleOpen && (
-          <Text fontSize="12px" fontWeight="500" lineHeight="16px" p={1} mb={1}>
-            {__(' MAIN', 'zenboards')}
-          </Text>
-        )}
+      <Flex direction="column" width={toggleOpen ? "264px" : "64px"} borderRight="1px solid var(--zenboards-border-color)">
+        <Box padding="20px 16px 16px 16px">
+          {toggleOpen && (
+            <Text fontSize="12px" fontWeight="500" lineHeight="16px" p={1} mb={1}>
+              {__(' MAIN', 'zenboards')}
+            </Text>
+          )}
 
-        {mainItems.map((item, index, array) => {
-          if (activeRoutePath === item.url) item.isActive = true;
-          else item.isActive = false;
+          {mainItems.map((item, index, array) => {
+            if (activeRoutePath === item.url) item.isActive = true;
+            else item.isActive = false;
 
-          return (
-            <Button
-              onClick={() => navigate(item.url)}
-              _hover={{ bg: "gray.50" }}
-              key={item?.index}
-              size="sm"
-              fontWeight="500"
-              variant="plain"
-              display="flex"
-              justifyContent="space-between"
-              gap={3}
-              width="100%"
-              padding="8px"
-              height="auto"
-              marginBottom={index === array.length - 1 ? "0px" : "4px"}
-              color={!toggleOpen && item.isActive ? "var(--zenboards-primary-color)" : "var(--zenboards-font-color)"}
-            >
-              {toggleOpen ? (
-                <>
-                  <Flex gap={1}>
-                    {item.icon && <item.icon />}
-                    <Text fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-color)">
-                      {__(item?.title, "zenboards")}
-                    </Text>
-                  </Flex>
-                  {item?.isActive && <IoIosArrowForward />}
-                </>
-              ) : (
-                item.icon && <item.icon />
-              )}
-            </Button>
-          )
-        })}
+            return (
+              <Button
+                onClick={() => navigate(item.url)}
+                _hover={{ bg: "gray.50" }}
+                key={item?.index}
+                size="sm"
+                fontWeight="500"
+                variant="plain"
+                display="flex"
+                justifyContent="space-between"
+                gap={3}
+                width="100%"
+                padding="8px"
+                height="auto"
+                marginBottom={index === array.length - 1 ? "0px" : "4px"}
+                color={!toggleOpen && item.isActive ? "var(--zenboards-primary-color)" : "var(--zenboards-font-color)"}
+              >
+                {toggleOpen ? (
+                  <>
+                    <Flex gap={1}>
+                      {item.icon && <item.icon />}
+                      <Text fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-color)">
+                        {__(item?.title, "zenboards")}
+                      </Text>
+                    </Flex>
+                    {item?.isActive && <IoIosArrowForward />}
+                  </>
+                ) : (
+                  item.icon && <item.icon />
+                )}
+              </Button>
+            )
+          })}
+        </Box>
 
         {toggleOpen && <CreateProject toggleOpen={toggleOpen} />}
       </Flex>

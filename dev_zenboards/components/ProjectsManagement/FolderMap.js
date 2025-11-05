@@ -174,8 +174,8 @@ const FolderMap = ({
                         <>
                             {projectFolders.map((folder, index) => {
                                 const folderBoards = boards.filter(
-                                    board => Number(board.project_id) === Number(project.id) && Number(board.folder_id) === Number(folder.id)
-                                    // board => Number(board.project_id) === Number(project.id) && Number(board.folder_id) !== 0
+                                    // board => Number(board.project_id) === Number(project.id) && Number(board.folder_id) === Number(folder.id)
+                                    board => Number(board.project_id) === Number(project.id) && Number(board.folder_id) !== 0
                                 );
                                 console.log({folderBoards});
                                 // const sliceURL = folder?.title?.trim().replace(/\s+/g, '-');
