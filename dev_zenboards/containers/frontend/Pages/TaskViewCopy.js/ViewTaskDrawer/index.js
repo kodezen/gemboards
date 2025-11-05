@@ -65,7 +65,7 @@
 //     const dispatch = useDispatch();
 //     const navigate = useNavigate();
 
-//     const currentBoard = boards?.data.find((item) => parseInt(item.board_id) === cardData?.board_id);
+//     const currentBoard = boards.find((item) => parseInt(item.board_id) === cardData?.board_id);
 //     const currentBoardMembers = currentBoard?.board_assignee;
 
 //     const tabsData = [
@@ -450,7 +450,7 @@
 //                                 {/* {isOpenMoveCard && <MoveCardDropdown
 //                                     currentBoard={currentBoard}
 //                                     setIsOpen={setIsOpenMoveCard}
-//                                     allBoards={boards?.data}
+//                                     allBoards={boards}
 //                                     cardData={cardData}
 //                                 />} */}
 
@@ -528,11 +528,12 @@ const priorityOptions = [
     { value: 'low', label: <Text as="span" color="#454F59" display="flex" alignItems="center" gap="6px"><CiFlag1 /> {__('Low', 'zenboards')}</Text> },
 ];
 
-const ViewTask = ({ isOpen, setIsOpen, card: cardData, columnIndex, cardIndex }) => {
+const ViewTask = ({ isOpen, setIsOpen, card: cardData, columnIndex, cardIndex, isBacklog }) => {
     const dispatch = useDispatch();
     const navigate = useNavigate();
-    const boards = useSelector((state) => state.boards);
-    const currentBoard = boards?.data.find((b) => Number(b.id) === Number(cardData?.board_id));
+    const { data: kanabanBoards, scrumBoards } = useSelector((state) => state.boards);
+    const boards = [...kanabanBoards, ...scrumBoards];
+    const currentBoard = boards.find((b) => Number(b.id) === Number(cardData?.board_id));
 
     const [uploadedPreviews, setUploadedPreviews] = useState([]);
     const [isEditingDesc, setIsEditingDesc] = useState(false);
@@ -667,7 +668,7 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, columnIndex, cardIndex })
                                     {__('Label', 'zenboards')}
                                 </Text>
                             </Flex>
-                            <Labels 
+                            <Labels
                                 cardData={cardData}
                             />
                         </Flex>
@@ -738,8 +739,9 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, columnIndex, cardIndex })
                             <MoveCardDropdown
                                 currentBoard={currentBoard}
                                 setIsOpen={setIsOpenMoveCard}
-                                allBoards={boards?.data}
+                                allBoards={boards}
                                 cardData={cardData}
+                                isBacklog={isBacklog}
                             />
                         )}
                     </>

@@ -398,6 +398,8 @@ const SortableColumn = ({
             />
           ))}
 
+          
+
         {!openTaskInput && showCards && (
           <Button
             variant="plain"

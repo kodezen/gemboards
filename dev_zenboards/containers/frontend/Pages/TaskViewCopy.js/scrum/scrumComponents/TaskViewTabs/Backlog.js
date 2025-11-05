@@ -313,6 +313,7 @@ export default function Backlog({
                                                 columnId={matchedBoard.id}
                                                 columnIndex={0}
                                                 cardIndex={cardIndex}
+                                                isBacklog={true}
                                                 cards={backlogCards}
                                                 onReorder={handleCardReorder}
                                                 openCardId={openCardId}

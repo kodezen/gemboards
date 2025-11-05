@@ -281,7 +281,7 @@ const FolderMap = ({
 
 
     // Precompute board mapping
-    const boardMap = boards.data.reduce((acc, board) => {
+    const boardMap = boards.reduce((acc, board) => {
         if (board.folder_id) {
             // normal: group by folder_id
             if (!acc[board.folder_id]) acc[board.folder_id] = [];

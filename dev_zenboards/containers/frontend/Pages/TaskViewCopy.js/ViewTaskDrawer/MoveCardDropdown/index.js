@@ -13,6 +13,7 @@ const MoveCardDropdown = ({
     setIsOpen,
     allBoards = [],
     cardData = {},
+    isBacklog = false
 }) => {
     const dispatch = useDispatch();
 
@@ -23,12 +24,14 @@ const MoveCardDropdown = ({
     //     label: board.board_title,
     // }));
 
-    const stageOptions = currentBoard?.columns?.map((column) => ({
+
+    const currentColumns = isBacklog ? currentBoard?.sprints : currentBoard?.columns;
+    const stageOptions = currentColumns?.map((column) => ({
         value: column.id,
         label: column.title,
     }));
 
-    const currentColumn = currentBoard?.columns?.find((column) => column.id === cardData.column_id);
+    const currentColumn = currentColumns?.find((column) => column.id === cardData.column_id);
         const [cardStagePosition, setCardStagePosition] = useState({
             column_id: "",
             sort_order: 0 
@@ -38,7 +41,7 @@ const MoveCardDropdown = ({
         if (!cardStagePosition?.column_id || !currentBoard) return;
 
         const columnId = Number(cardStagePosition.column_id);
-        const targetColumn = currentBoard?.columns?.find(
+        const targetColumn = currentColumns?.find(
             (col) => Number(col.id) === columnId
         );
 

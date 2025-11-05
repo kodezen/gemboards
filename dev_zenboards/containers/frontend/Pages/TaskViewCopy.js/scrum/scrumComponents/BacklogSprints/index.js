@@ -8,6 +8,7 @@ import { closestCenter, DndContext, DragOverlay, rectIntersection } from '@dnd-k
 import SortableListPlaceholder from '../../../components/SortableListPlaceholder';
 import { SortableContext, verticalListSortingStrategy } from '@dnd-kit/sortable';
 import SortableColumn from '../../../components/SortableColumn/SortableColumn';
+import SprintSortableColumn from '../../../components/SortableColumn/SprintSortableColumn';
 
 export default function BacklogSprints(props) {
     const {
@@ -108,7 +109,7 @@ export default function BacklogSprints(props) {
                 >
                     {columns.length > 0 &&
                         columns.map((column, index) => (
-                            <SortableColumn
+                            <SprintSortableColumn
                                 key={column?.id}
                                 index={index}
                                 column={column}

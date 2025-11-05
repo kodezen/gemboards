@@ -40,9 +40,10 @@ const ColumnCard = ({
   openCardId,
   setOpenCardId,
   disableAssigneeEdit = false,
-  listeners
+  listeners,
 }) => {
-  const boards = useSelector((state) => state.boards);
+  const {data: kanabanBoard, scrumBoards} = useSelector((state) => state.boards);
+  const boards = [...kanabanBoard, ...scrumBoards];
   const { boardId: urlBoardId } = useParams();
 
   const { values, setFieldValue, handleSubmit } = useFormikContext();
@@ -62,7 +63,7 @@ const ColumnCard = ({
   const dispatch = useDispatch();
   const navigate = useNavigate();
   
-  const currentBoardMembers = boards?.data.find((item) => parseInt(item.id) === parseInt(boardId))?.board_assignee || [];
+  const currentBoardMembers = boards.find((item) => parseInt(item.id) === parseInt(boardId))?.board_assignee || [];
   
   const handleAssigneeMemberToCard = (member) => {
     const userId = member?.ID || member?.id;

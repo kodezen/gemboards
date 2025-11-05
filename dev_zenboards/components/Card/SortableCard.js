@@ -19,6 +19,7 @@ const SortableCard = ({
   setOpenCardId,
   onCardPriorityChange,
   onCardDateChange,
+  isBacklog,
 }) => {
   // Initialize useSortable with proper data
   const {
@@ -123,7 +124,7 @@ const SortableCard = ({
           onPriorityChange={onCardPriorityChange}
           onDateChange={onCardDateChange}
           listeners={listeners}
-        />
+          />
       </Formik>
 
       <ViewTask
@@ -133,6 +134,7 @@ const SortableCard = ({
         isOpen={Number(isOpenModal) === Number(card.task_id)}
         setIsOpen={setIsOpenModal}
         card={card}
+        isBacklog={isBacklog}
       />
     </Box>
   );
