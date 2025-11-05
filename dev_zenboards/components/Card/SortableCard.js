@@ -9,6 +9,7 @@ import ViewTask from '@ZBContainers/frontend/Pages/TaskViewCopy.js/ViewTaskDrawe
 import { Formik } from 'formik';
 import { useDispatch } from 'react-redux';
 import { setTaskPriority } from '@ZBRedux/slices/BoardSlice/TaskDetailsActions/TaskDetailsActions'; // <-- adjust if path differs
+import { updateCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
 
 const SortableCard = ({
   card,
@@ -90,16 +91,19 @@ const SortableCard = ({
         initialValues={card || {}}
         enableReinitialize
         onSubmit={(values) => {
-          if (values?.task_id && values?.priority) {
-            dispatch(
-              setTaskPriority({
-                task_id: values.task_id,
-                priority: values.priority,    
-                board_id: card?.board_id,
-                column_id: columnId,
-              })
-            );
-          }
+          const payload = {
+              id: card.id,
+              title: values.title,
+              description: values.description,
+              board_id: card.board_id,
+              column_id: card.column_id,
+              due_date: values.due_date,
+              labels: values.labels,
+              priority: values.priority,
+              sort_order: card.sort_order,
+          };
+  
+          dispatch(updateCard(payload));
         }}
       >
         <ColumnCard
