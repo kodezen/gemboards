@@ -10,15 +10,16 @@ import { deleteColumn } from '@ZBRedux/slices/BoardSlice/columns/columns';
 import { setTaskPriority } from '@ZBRedux/slices/BoardSlice/TaskDetailsActions/TaskDetailsActions';
 import { updateCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
 import { Box, Button, Editable, Flex, Icon, IconButton } from '@chakra-ui/react';
-import { RxDragHandleDots2 } from 'react-icons/rx';
-import { RiArrowDownSLine, RiArrowUpSLine } from 'react-icons/ri';
-import { LuArchive, LuCheck } from 'react-icons/lu';
 import ZBMenu from '@ZBComponents/Chakra/ZBMenu';
-import { GoPlus } from 'react-icons/go';
 import { primaryBtn } from '../../../../../../../assets/scss/chakra';
 import ZBTable from '@ZBComponents/Chakra/ZBTable';
 import SortableCard from '@ZBComponents/Card/SortableCard';
 import ListRow from '../SingleTaskItems/ListRow';
+// icons
+import { RiArrowDownSLine, RiArrowUpSLine } from 'react-icons/ri';
+import { RxDragHandleDots2 } from 'react-icons/rx';
+import { LuArchive, LuCheck } from 'react-icons/lu';
+import { GoPlus } from 'react-icons/go';
 
 export default function SprintSortableColumn({
     index: columnIndex,

@@ -3,12 +3,11 @@ import { Box } from '@chakra-ui/react';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { useDndMonitor } from '@dnd-kit/core';
-import { API, makeRequest, namespace, useQuery } from '@ZBUtils/helper';
+import {  useQuery } from '@ZBUtils/helper';
 import ColumnCard from '@ZBComponents/Card/ColumnCard';
 import ViewTask from '@ZBContainers/frontend/Pages/TaskViewCopy.js/ViewTaskDrawer';
 import { Formik } from 'formik';
 import { useDispatch } from 'react-redux';
-import { setTaskPriority } from '@ZBRedux/slices/BoardSlice/TaskDetailsActions/TaskDetailsActions'; // <-- adjust if path differs
 import { updateCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
 
 const SortableCard = ({

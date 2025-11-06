@@ -54,7 +54,6 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
     };
 
     const toggleFolder = (folderId) => {
-        console.log({ folderId });
         setOpenFolders((prev) => {
             const newOpenFolders = prev.includes(folderId) ? prev.filter((id) => id !== folderId) : [...prev, folderId];
             localStorage.setItem('zenboards_open_folders', JSON.stringify(newOpenFolders));
@@ -165,7 +164,6 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
                 }}
             >
                 {projects.data?.length > 0 && projects.data.map((project, index, array) => {
-                    console.log({project});
                     return (
                         <>
                             <Flex

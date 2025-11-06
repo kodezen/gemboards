@@ -33,6 +33,7 @@ const SortableColumn = ({
   setCurrentColumnId,
   openCardId,
   setOpenCardId,
+  sprints,
 }) => {
   const { boardId } = useParams();
   const { data: kanabanBoards, scrumBoards } = useSelector((state) => state.boards);
@@ -212,7 +213,7 @@ const SortableColumn = ({
         direction="column"
         gap={isListTab ? "0px" : "8px"}
         width={(tabView === "Grid" || tabView === "active_sprint") ? "256px" : "100%"}
-        bg={tabView === "Grid" ? adjustOpacity(baseBg, 0.06) : "transparent"}
+        bg={(tabView === "Grid" || tabView === "active_sprint") ? adjustOpacity(baseBg, 0.06) : "transparent"}
       >
         {/* Column header */}
         <Box
@@ -393,6 +394,7 @@ const SortableColumn = ({
               setCurrentColumnId={setCurrentColumnId}
               column={column}
               setOpenTaskInput={setOpenTaskInput}
+              sprints={sprints}
             />
           ))}
 

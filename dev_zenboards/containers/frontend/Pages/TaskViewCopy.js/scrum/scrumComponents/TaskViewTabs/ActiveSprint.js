@@ -27,6 +27,7 @@ const ActiveSprint = ({
     openColumnInput,
     setCurrentColumnId,
     setColumns,
+    matchedBoard,
 }) => {
     return (
         <Box overflowX="auto" overflowY="hidden">
@@ -111,6 +112,7 @@ const ActiveSprint = ({
                                     columns={columns}
                                     openCardId={openCardId}
                                     setOpenCardId={setOpenCardId}
+                                    sprints={matchedBoard?.sprints}
                                 />
                             ))}
                     </SortableContext>

@@ -56,7 +56,7 @@ const TaskViewCopy = () => {
     const allColumnsRef = useRef(matchedColumns);
 
     useEffect(() => {
-        if(isBacklogTab) return;
+        if (isBacklogTab) return;
         setIsLoading(true);
         dispatch(getBoard(urlBoardId)).then(({ payload }) => {
             const incoming = payload?.columns || [];
@@ -67,6 +67,14 @@ const TaskViewCopy = () => {
             });
         });
     }, [urlBoardId, isBacklogTab]);
+
+    useEffect(() => {
+        if (!matchedBoard?.columns?.length) return;
+        if (matchedColumns !== allColumnsRef.current) {
+            allColumnsRef.current = matchedColumns;
+            setColumns(matchedColumns);
+        }
+    }, [matchedColumns?.length]);
 
     const sensors = useSensors(
         useSensor(PointerSensor, {
