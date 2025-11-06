@@ -10,6 +10,7 @@ import { addMemberToBoard } from '@ZBRedux/slices/BoardSlice/boardMember/boardMe
 
 const CreateBoard = ({ onRequestClose, isOpen, project_id, folder_id, id = null }) => {
   const boards = useSelector(state => state.boards);
+  console.log("CreateBoard", {folder_id});
 
   const dispatch = useDispatch();
 
@@ -51,6 +52,7 @@ const CreateBoard = ({ onRequestClose, isOpen, project_id, folder_id, id = null 
   const getInitialValues = (id = null, data = null) => {
     if (id && data) {
       const boardData = data.find((item) => parseInt(item?.board_id) === parseInt(id));
+      console.log("CreateBoard", {boardData});
       if (boardData) {
         return {
           id: boardData.board_id,
