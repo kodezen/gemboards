@@ -262,7 +262,7 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
                                                         <Menu.Item
                                                             key={item.value}
                                                             value={item.value}
-                                                            onClick={item.value === 'kanban' ? () => item.onclick(project?.id) : item.onclick}
+                                                            onClick={() => item.onclick(project?.id)}
                                                             marginTop='6px'
                                                             disabled={item?.disabled}
                                                         >

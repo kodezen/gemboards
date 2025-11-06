@@ -4,7 +4,6 @@ import { useNavigate, useParams } from 'react-router-dom';
 
 const ProjectView = () => {
     const { projectId } = useParams();
-    console.log({projectId});
     const projects = useSelector(state => state.projects.data);
     const folders = useSelector(state => state.projects.folders);
     const boards = useSelector(state => state.boards);

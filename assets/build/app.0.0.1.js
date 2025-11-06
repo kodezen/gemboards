@@ -8779,7 +8779,7 @@ const ProjectMenus = ({
                         children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Create', 'zenboards')
                       }), menuOptions.map(item => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_23__.MenuItem, {
                         value: item.value,
-                        onClick: item.value === 'kanban' ? () => item.onclick(project?.id) : item.onclick,
+                        onClick: () => item.onclick(project?.id),
                         marginTop: "6px",
                         disabled: item?.disabled,
                         children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_16__.Flex, {
@@ -8990,9 +8990,6 @@ const ProjectView = () => {
   const {
     projectId
   } = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_2__.useParams)();
-  console.log({
-    projectId
-  });
   const projects = (0,react_redux__WEBPACK_IMPORTED_MODULE_3__.useSelector)(state => state.projects.data);
   const folders = (0,react_redux__WEBPACK_IMPORTED_MODULE_3__.useSelector)(state => state.projects.folders);
   const boards = (0,react_redux__WEBPACK_IMPORTED_MODULE_3__.useSelector)(state => state.boards);
@@ -21837,6 +21834,7 @@ const GridRow = ({
     boardId
   } = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_7__.useParams)();
   const isActiveSprint = localStorage.getItem("zenboard-board-type-view") === "active_sprint";
+  const filteredSprint = sprints && sprints.length > 0 && sprints?.filter(sprint => sprint.is_active && !sprint.is_completed);
   const onSubmitHandler = (values, actions) => {
     actions.setSubmitting(true);
     if (isActiveSprint && values.sprint_id === 0) {
@@ -21856,7 +21854,7 @@ const GridRow = ({
       title: "",
       board_id: boardId,
       id: `temp-${Date.now()}`,
-      sprint_id: sprints && sprints.length === 1 ? sprints[0].id : 0,
+      sprint_id: filteredSprint && filteredSprint.length === 1 ? filteredSprint[0].id : 0,
       sort_order: (_ref = column.cards?.length + 1) !== null && _ref !== void 0 ? _ref : 1,
       due_date: ''
     },
@@ -21917,12 +21915,12 @@ const GridRow = ({
               setOpenTaskInput(false);
             },
             children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Close', 'zenboards')
-          }), sprints && sprints.length > 1 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(react_select__WEBPACK_IMPORTED_MODULE_12__["default"], {
+          }), filteredSprint && filteredSprint.length > 1 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(react_select__WEBPACK_IMPORTED_MODULE_12__["default"], {
             className: "zenboards-select",
             classNamePrefix: "zenboards-select",
             isSearchable: true,
             isClearable: true,
-            options: sprints.filter(sprint => !sprint.is_completed && sprint.is_active).map(sprint => ({
+            options: filteredSprint.filter(sprint => !sprint.is_completed && sprint.is_active).map(sprint => ({
               value: sprint.id,
               label: sprint.title
             })),
@@ -21957,13 +21955,13 @@ const GridRow = ({
               color: "#FDB022",
               m: 0,
               children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Without selecting sprint, the task will be added to the backlog.', 'zenboards')
-            }), sprints && sprints.length > 1 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(react_select__WEBPACK_IMPORTED_MODULE_12__["default"], {
+            }), filteredSprint && filteredSprint.length > 1 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(react_select__WEBPACK_IMPORTED_MODULE_12__["default"], {
               className: "zenboards-select",
               classNamePrefix: "zenboards-select",
               isSearchable: true,
               isClearable: true,
               menuPlacement: "auto",
-              options: sprints.filter(s => !s.is_completed).map(s => ({
+              options: filteredSprint.filter(s => !s.is_completed).map(s => ({
                 value: s.id,
                 label: s.title
               })),

@@ -25,6 +25,7 @@ const GridRow = ({
     const { boardId } = useParams();
 
     const isActiveSprint = localStorage.getItem("zenboard-board-type-view") === "active_sprint";
+    const filteredSprint = sprints && sprints.length > 0 && sprints?.filter(sprint => sprint.is_active && !sprint.is_completed);
 
     const onSubmitHandler = (values, actions) => {
         actions.setSubmitting(true);
@@ -50,7 +51,7 @@ const GridRow = ({
                 title: "",
                 board_id: boardId,
                 id: `temp-${Date.now()}`,
-                sprint_id: sprints && sprints.length === 1 ? sprints[0].id : 0,
+                sprint_id: filteredSprint && filteredSprint.length === 1 ? filteredSprint[0].id : 0,
                 sort_order: column.cards?.length + 1 ?? 1,
                 due_date: ''
             }}
@@ -103,13 +104,13 @@ const GridRow = ({
                                 {__('Close', 'zenboards')}
                             </Button>
 
-                            {sprints && sprints.length > 1 && (
+                            {filteredSprint && filteredSprint.length > 1 && (
                                 <Select
                                     className='zenboards-select'
                                     classNamePrefix='zenboards-select'
                                     isSearchable={true}
                                     isClearable={true}
-                                    options={sprints.filter(sprint => !sprint.is_completed && sprint.is_active).map(sprint => ({ value: sprint.id, label: sprint.title }))}
+                                    options={filteredSprint.filter(sprint => !sprint.is_completed && sprint.is_active).map(sprint => ({ value: sprint.id, label: sprint.title }))}
                                     onChange={(option) => {
                                         setFieldValue('sprint_id', option.value);
                                     }}
@@ -139,14 +140,14 @@ const GridRow = ({
                                     )}
                                 </Text>
 
-                                {sprints && sprints.length > 1 && (
+                                {filteredSprint && filteredSprint.length > 1 && (
                                     <Select
                                         className="zenboards-select"
                                         classNamePrefix="zenboards-select"
                                         isSearchable
                                         isClearable
                                         menuPlacement="auto"
-                                        options={sprints
+                                        options={filteredSprint
                                             .filter((s) => !s.is_completed)
                                             .map((s) => ({
                                                 value: s.id,
