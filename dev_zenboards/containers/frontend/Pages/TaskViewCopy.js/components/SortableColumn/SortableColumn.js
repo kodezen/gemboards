@@ -10,7 +10,7 @@ import { CSS } from "@dnd-kit/utilities";
 import SortableCard from "@ZBComponents/Card/SortableCard";
 import ZBMenu from "@ZBComponents/Chakra/ZBMenu";
 import { useDispatch, useSelector } from "react-redux";
-import { deleteColumn } from "@ZBRedux/slices/BoardSlice/columns/columns";
+import { deleteColumn, updateColumn } from "@ZBRedux/slices/BoardSlice/columns/columns";
 import { adjustOpacity } from "../../helper";
 import { LuArchive, LuCheck } from "react-icons/lu";
 import { RiArrowDownSLine, RiArrowUpSLine } from "react-icons/ri";
@@ -159,6 +159,14 @@ const SortableColumn = ({
     }
   };
 
+  const handleUpdateColumnTitle = (titleVal) => {
+    const {cards, ...restCol} = column;
+    dispatch(updateColumn({
+        ...restCol,
+        column_title: titleVal
+    }));
+  }
+
   return (
     <Flex
       width="100%"
@@ -265,6 +273,7 @@ const SortableColumn = ({
                 fontWeight="500"
                 fontSize="12px"
                 lineHeight="16px"
+                onBlur={e => handleUpdateColumnTitle(e.target.value)}
               />
               <Editable.Control>
                 <Editable.SubmitTrigger asChild>
@@ -387,7 +396,7 @@ const SortableColumn = ({
             />
           ))}
 
-          
+
 
         {!openTaskInput && showCards && (
           <Button

@@ -22567,6 +22567,16 @@ const SortableColumn = ({
       return String(d);
     }
   };
+  const handleUpdateColumnTitle = titleVal => {
+    const {
+      cards,
+      ...restCol
+    } = column;
+    dispatch((0,_ZBRedux_slices_BoardSlice_columns_columns__WEBPACK_IMPORTED_MODULE_6__.updateColumn)({
+      ...restCol,
+      column_title: titleVal
+    }));
+  };
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_18__.Flex, {
     width: "100%",
     alignItems: "flex-start",
@@ -22663,7 +22673,8 @@ const SortableColumn = ({
               minHeight: "24px",
               fontWeight: "500",
               fontSize: "12px",
-              lineHeight: "16px"
+              lineHeight: "16px",
+              onBlur: e => handleUpdateColumnTitle(e.target.value)
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_24__.EditableControl, {
               children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_24__.EditableSubmitTrigger, {
                 asChild: true,
@@ -26261,6 +26272,15 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_12__.createSlice
         board_id,
         res
       } = action.payload;
+      const foundScrumBoard = state.scrumBoards.find(item => Number(item.id) === Number(board_id));
+      if (foundScrumBoard) {
+        const foundColumn = foundScrumBoard.columns.find(item => Number(item.id) === Number(res.id));
+        if (!foundColumn) return;
+
+        // TODO: In the future, expand to support full column updates
+        foundColumn.title = res.title;
+        return;
+      }
       const foundBoard = state.data.find(item => item.id === board_id);
       if (!foundBoard) return;
       foundBoard.columns = foundBoard.columns.map(item => {

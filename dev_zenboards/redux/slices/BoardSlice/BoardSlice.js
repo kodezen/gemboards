@@ -355,6 +355,16 @@ const boardSlice = createSlice({
             .addCase(updateColumn.fulfilled, (state, action) => {
                 const { board_id, res } = action.payload;
 
+                const foundScrumBoard = state.scrumBoards.find((item) => Number(item.id) === Number(board_id));
+                if (foundScrumBoard) {
+                    const foundColumn = foundScrumBoard.columns.find((item) => Number(item.id) === Number(res.id));
+                    if (!foundColumn) return;
+
+                    // TODO: In the future, expand to support full column updates
+                    foundColumn.title = res.title;
+                    return;
+                }
+
                 const foundBoard = state.data.find((item) => item.id === board_id);
                 if (!foundBoard) return;
 
@@ -382,7 +392,7 @@ const boardSlice = createSlice({
                 const isBacklogCard = cardData?.sprint_id === 0;
                 if (isBacklogCard) return;
 
-                if(cardData.sprint_id){
+                if (cardData.sprint_id) {
                     const foundBoard = state.scrumBoards.find(board => Number(board.id) === Number(boardId));
                     if (!foundBoard) return;
 
@@ -440,14 +450,14 @@ const boardSlice = createSlice({
                     const foundSprint = foundBoard.sprints.find(sprint => Number(sprint.id) === Number(newCard.sprint_id));
                     if (!foundSprint) return;
 
-                    if(foundSprint?.is_active){
+                    if (foundSprint?.is_active) {
                         const foundColumn = foundBoard.columns.find(column => Number(column.id) === Number(columnId));
                         if (!foundColumn) return;
 
-                        foundColumn.cards = foundColumn.cards.map(card => card.id === cardData.id ? {...card, ...newCard} : card);
+                        foundColumn.cards = foundColumn.cards.map(card => card.id === cardData.id ? { ...card, ...newCard } : card);
                     }
 
-                    foundSprint.cards = foundSprint.cards.map(card => card.id === cardData.id ? {...card, ...newCard} : card);
+                    foundSprint.cards = foundSprint.cards.map(card => card.id === cardData.id ? { ...card, ...newCard } : card);
                     return;
                 };
 
@@ -658,14 +668,14 @@ const boardSlice = createSlice({
 
                     const cardToMove = sourceColumn.cards.find(c => Number(c.id) === Number(card_id));
                     if (!cardToMove) return;
-                    
+
                     // find destination
                     const destSprint = foundBoard.sprints.find(s => Number(s.id) === Number(sprint_id));
                     if (!destSprint) return;
-                    
+
                     // add temporarily to new column
                     destSprint.cards = [...(destSprint.cards || []), { ...cardToMove, sprint_id }];
-                    
+
                     // remove from source
                     sourceColumn.cards = sourceColumn.cards.filter(c => Number(c.id) !== Number(card_id));
 
@@ -717,7 +727,7 @@ const boardSlice = createSlice({
             .addCase(moveCard.fulfilled, (state, action) => {
                 const { res, card_id, column_id, board_id, sprint_id } = action.payload;
 
-                              //for backlog sprints cards
+                //for backlog sprints cards
                 if (column_id === 0 && sprint_id) {
                     const foundBoard = state.scrumBoards.find(board => Number(board.id) === Number(board_id))
                     if (!foundBoard) return;
@@ -730,14 +740,14 @@ const boardSlice = createSlice({
 
                     const cardToMove = sourceColumn.cards.find(c => Number(c.id) === Number(card_id));
                     if (!cardToMove) return;
-                    
+
                     // find destination
                     const destSprint = foundBoard.sprints.find(s => Number(s.id) === Number(sprint_id));
                     if (!destSprint) return;
-                    
+
                     // add temporarily to new column
                     destSprint.cards = [...(destSprint.cards || []), { ...cardToMove, sprint_id }];
-                    
+
                     // remove from source
                     sourceColumn.cards = sourceColumn.cards.filter(c => Number(c.id) !== Number(card_id));
 
@@ -877,7 +887,7 @@ const boardSlice = createSlice({
                 }
 
                 //for sprint cards
-                if(cardData.sprint_id !== 0) {
+                if (cardData.sprint_id !== 0) {
                     const board = state.scrumBoards.find(b => Number(b.id) === Number(cardData.board_id));
                     if (!board) return;
 
