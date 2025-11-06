@@ -308,18 +308,7 @@ const SortableColumn = ({
               )}
             </Box>
           </Flex>
-              
-          {tabView === "backlog" && (
-            <Button {...primaryBtn} size="sm" height="24px !important" padding="0 12px !important"
-              onClick={(e) => {
-                e.stopPropagation;
 
-              }}
-            >
-              {column.is_active && __("Complete sprint", "zenboards")}
-              {!column.is_active && !column.is_completed && __('Start sprint', 'zenboards')}
-            </Button>
-          )}
         </Box>
 
         {/* Cards area */}

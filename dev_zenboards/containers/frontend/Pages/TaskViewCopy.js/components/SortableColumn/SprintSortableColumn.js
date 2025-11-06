@@ -20,6 +20,7 @@ import { RiArrowDownSLine, RiArrowUpSLine } from 'react-icons/ri';
 import { RxDragHandleDots2 } from 'react-icons/rx';
 import { LuArchive, LuCheck } from 'react-icons/lu';
 import { GoPlus } from 'react-icons/go';
+import { updateSprint } from '@ZBRedux/slices/BoardSlice/sprints/sprints';
 
 export default function SprintSortableColumn({
     index: columnIndex,
@@ -151,6 +152,14 @@ export default function SprintSortableColumn({
         }
     };
 
+    function handleUpdateColumnTitle(nextValue) {
+        const {cards, ...restCol} = column;
+        dispatch(updateSprint({
+            ...restCol,
+            title: nextValue
+        }));
+    }
+
     return (
         <Flex
             width="100%"
@@ -250,10 +259,13 @@ export default function SprintSortableColumn({
                                 fontWeight="500"
                                 fontSize="12px"
                                 lineHeight="16px"
+                                onBlur={(e) => {
+                                    handleUpdateColumnTitle(e.target.value);
+                                }}
                             />
                             <Editable.Control>
                                 <Editable.SubmitTrigger asChild>
-                                    <IconButton variant="outline" size="xs" height='auto' padding={1}>
+                                    <IconButton variant="outline" size="xs" height='auto' padding={1} >
                                         <LuCheck />
                                     </IconButton>
                                 </Editable.SubmitTrigger>

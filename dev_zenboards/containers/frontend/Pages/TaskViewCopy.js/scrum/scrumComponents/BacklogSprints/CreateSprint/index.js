@@ -83,15 +83,6 @@ const CreateSprint = ({
                         return;
                     }
 
-                    // if (values?.id) {
-                    //     dispatch(updateSprint(values))
-                    //         .finally(() => {
-                    //             onClose();
-                    //             setSubmitting(false);
-                    //         });
-                    //     return;
-                    // }
-
                     dispatch(createSprint(values))
                         .finally(() => {
                             onClose();
