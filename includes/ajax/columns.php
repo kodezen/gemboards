@@ -201,7 +201,7 @@ class Columns extends AbstractAjaxHandler {
 
 	private function get_column_data( Column $column ): array {
 		return array_merge( $column->get_data(), [
-			'updated_at' => $column->get_date_updated() ? $column->get_date_updated()->format( 'Y-m-d' ) : null
+			'id' => $column->get_id(),
 		] );
 	}
 }
