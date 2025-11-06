@@ -29,6 +29,7 @@ export default function SprintSortableColumn({
     setCurrentColumnId,
     openCardId,
     setOpenCardId,
+    setOpenSprintModal,
 }) {
     const { boardId } = useParams();
     const { data: kanabanBoards, scrumBoards } = useSelector((state) => state.boards);
@@ -295,7 +296,8 @@ export default function SprintSortableColumn({
                     <Button {...primaryBtn} size="sm" height="24px !important" padding="0 12px !important"
                         onClick={(e) => {
                             e.stopPropagation;
-
+                            setOpenSprintModal(true);
+                            setCurrentColumnId(column.id);
                         }}
                     >
                         {column.is_active && __("Complete sprint", "zenboards")}

@@ -28,11 +28,18 @@ export const createSprint = createAsyncThunk('zenBoards/createSprint', (formData
     }
 });
 
-export const getAllSprints = createAsyncThunk('zenBoards/getAllSprints', ({board_id, project_id}, thunkAPI) => {
+export const startSprint = createAsyncThunk('zenBoards/startSprint', (formData, thunkAPI) => {
     try {
-        return API.get(`zenboards-pro/v1/sprints?project_id=${project_id}&board_id=${board_id}`)
+        return API.post(`zenboards-pro/v1/sprints/${formData.id}/start`, formData)
             .then((res) => {
-                return {res: res.data, board_id, project_id};
+                thunkAPI.dispatch(
+                    showNotification({
+                        message: __('Sprint started', 'zenboards'),
+                        isShow: true,
+                        type: 'success',
+                    })
+                );
+                return {sprint_id: formData.id, board_id: formData.board_id};
             })
     } catch (error) {
         thunkAPI.dispatch(

@@ -68,7 +68,7 @@ export default function Backlog() {
     const allColumnsRef = useRef(matchedSprints);
 
     useEffect(() => {
-        if (matchedBoard && matchedBoard?.sprints) return;
+        if (matchedBoard && matchedSprints.length > 0) return;
         setIsLoading(true);
         dispatch(getBoard(urlBoardId)).then(({ payload }) => {
             const incoming = payload?.sprints || [];
@@ -82,11 +82,11 @@ export default function Backlog() {
 
     useEffect(() => {
         if (!matchedBoard?.sprints?.length) return;
-        if (matchedSprints !== allColumnsRef.current) {            
+        if (JSON.stringify(matchedSprints) !== JSON.stringify(allColumnsRef.current)) {
             allColumnsRef.current = matchedSprints;
             setColumns(matchedSprints);
         }
-    },[matchedSprints?.length]);
+    }, [matchedSprints]);
 
     const handleSprintDragStart = (event) => {
         const { active } = event;
@@ -195,7 +195,8 @@ export default function Backlog() {
         setCurrentColumnId,
         setColumns,
         matchedBoard,
-        columns
+        columns,
+        setOpenSprintModal
     };
 
     return (
@@ -373,6 +374,7 @@ export default function Backlog() {
                     <CreateSprint
                         isOpen={openSprintModal}
                         onClose={() => setOpenSprintModal(false)}
+                        currentColumnId={currentColumnId}
                         currentBoard={matchedBoard}
                     />
                 )}

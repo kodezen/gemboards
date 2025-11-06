@@ -22860,7 +22860,8 @@ function SprintSortableColumn({
   setColumns,
   setCurrentColumnId,
   openCardId,
-  setOpenCardId
+  setOpenCardId,
+  setOpenSprintModal
 }) {
   var _column$cards, _column$cards$length;
   const {
@@ -23113,6 +23114,8 @@ function SprintSortableColumn({
           padding: "0 12px !important",
           onClick: e => {
             e.stopPropagation;
+            setOpenSprintModal(true);
+            setCurrentColumnId(column.id);
           },
           children: [column.is_active && (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Complete sprint", "zenboards"), !column.is_active && !column.is_completed && (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Start sprint', 'zenboards')]
         })]
@@ -24882,33 +24885,84 @@ __webpack_require__.r(__webpack_exports__);
 const CreateSprint = ({
   isOpen = false,
   onClose,
-  currentBoard
+  currentBoard,
+  currentColumnId = null
 }) => {
   const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_6__.useDispatch)();
+  const currentSprint = currentBoard?.sprints.find(column => Number(column.id) === Number(currentColumnId));
+  const getInitialValues = () => {
+    if (currentSprint) {
+      const {
+        cards,
+        ...restSprint
+      } = currentSprint;
+      return {
+        ...restSprint,
+        start_date: new Date(restSprint.start_date.replace(' ', 'T')),
+        end_date: new Date(restSprint.end_date.replace(' ', 'T'))
+      };
+    }
+    return {
+      project_id: currentBoard?.project_id,
+      board_id: currentBoard?.id,
+      title: "",
+      start_date: "",
+      end_date: "",
+      goal: ""
+    };
+  };
+  const title = currentSprint && !currentSprint?.is_active && !currentSprint?.is_completed ? (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Start Sprint', 'zenboards') : currentSprint && currentSprint?.is_active && !currentSprint?.is_completed ? (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Complete Sprint', 'zenboards') : (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Create Sprint', 'zenboards');
+  const submitButtonLabel = currentSprint && !currentSprint?.is_active && !currentSprint?.is_completed ? (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Start', 'zenboards') : currentSprint && currentSprint?.is_active && !currentSprint?.is_completed ? (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Complete', 'zenboards') : (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Create', 'zenboards');
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_ZBComponents_Modal_ReactFormikModal__WEBPACK_IMPORTED_MODULE_2__["default"], {
     onRequestClose: onClose,
     isOpen: isOpen,
-    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Create Sprint', 'zenboards'),
-    submitButtonLabel: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Create', 'zenboards'),
+    title: title,
+    submitButtonLabel: submitButtonLabel,
     isEnabledFooter: true,
     isLargeAvailable: false,
     isEnabledResize: false,
     size: "small",
     formik: {
-      initialValues: {
-        project_id: currentBoard?.project_id,
-        title: "",
-        start_date: "",
-        end_date: "",
-        goal: ""
-      },
+      initialValues: getInitialValues(),
       onSubmit: (values, {
         setSubmitting
       }) => {
-        dispatch((0,_ZBRedux_slices_BoardSlice_sprints_sprints__WEBPACK_IMPORTED_MODULE_4__.createSprint)({
-          board_id: currentBoard?.id,
-          ...values
-        })).finally(() => {
+        if (!values?.title) {
+          dispatch(showNotification({
+            message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Sprint title is required', 'zenboards'),
+            isShow: true,
+            type: 'error'
+          }));
+          return;
+        }
+        ;
+        if (!values?.start_date || !values?.end_date) {
+          dispatch(showNotification({
+            message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Start and end date is required', 'zenboards'),
+            isShow: true,
+            type: 'error'
+          }));
+          return;
+        }
+        ;
+        if (values?.id && !values?.is_active && !values?.is_completed) {
+          dispatch((0,_ZBRedux_slices_BoardSlice_sprints_sprints__WEBPACK_IMPORTED_MODULE_4__.startSprint)(values)).finally(() => {
+            onClose();
+            setSubmitting(false);
+          });
+          return;
+        }
+
+        // if (values?.id) {
+        //     dispatch(updateSprint(values))
+        //         .finally(() => {
+        //             onClose();
+        //             setSubmitting(false);
+        //         });
+        //     return;
+        // }
+
+        dispatch((0,_ZBRedux_slices_BoardSlice_sprints_sprints__WEBPACK_IMPORTED_MODULE_4__.createSprint)(values)).finally(() => {
           onClose();
           setSubmitting(false);
         });
@@ -24936,19 +24990,13 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/flex/flex.js");
-/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/dist/react-redux.mjs");
-/* harmony import */ var _ZBRedux_slices_BoardSlice_sprints_sprints__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @ZBRedux/slices/BoardSlice/sprints/sprints */ "./dev_zenboards/redux/slices/BoardSlice/sprints/sprints.js");
-/* harmony import */ var _dnd_kit_core__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @dnd-kit/core */ "./node_modules/@dnd-kit/core/dist/core.esm.js");
-/* harmony import */ var _components_SortableListPlaceholder__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../components/SortableListPlaceholder */ "./dev_zenboards/containers/frontend/Pages/TaskViewCopy.js/components/SortableListPlaceholder.js");
-/* harmony import */ var _dnd_kit_sortable__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @dnd-kit/sortable */ "./node_modules/@dnd-kit/sortable/dist/sortable.esm.js");
-/* harmony import */ var _components_SortableColumn_SortableColumn__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../../components/SortableColumn/SortableColumn */ "./dev_zenboards/containers/frontend/Pages/TaskViewCopy.js/components/SortableColumn/SortableColumn.js");
-/* harmony import */ var _components_SortableColumn_SprintSortableColumn__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../../components/SortableColumn/SprintSortableColumn */ "./dev_zenboards/containers/frontend/Pages/TaskViewCopy.js/components/SortableColumn/SprintSortableColumn.js");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__);
-
-
-
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/flex/flex.js");
+/* harmony import */ var _dnd_kit_core__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @dnd-kit/core */ "./node_modules/@dnd-kit/core/dist/core.esm.js");
+/* harmony import */ var _components_SortableListPlaceholder__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../components/SortableListPlaceholder */ "./dev_zenboards/containers/frontend/Pages/TaskViewCopy.js/components/SortableListPlaceholder.js");
+/* harmony import */ var _dnd_kit_sortable__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @dnd-kit/sortable */ "./node_modules/@dnd-kit/sortable/dist/sortable.esm.js");
+/* harmony import */ var _components_SortableColumn_SprintSortableColumn__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../components/SortableColumn/SprintSortableColumn */ "./dev_zenboards/containers/frontend/Pages/TaskViewCopy.js/components/SortableColumn/SprintSortableColumn.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__);
 
 
 
@@ -24974,21 +25022,15 @@ function BacklogSprints(props) {
     setCurrentColumnId,
     setColumns,
     matchedBoard,
-    columns = []
+    columns = [],
+    setOpenSprintModal
   } = props;
-  const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_9__.useDispatch)();
-  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
-    dispatch((0,_ZBRedux_slices_BoardSlice_sprints_sprints__WEBPACK_IMPORTED_MODULE_2__.getAllSprints)({
-      board_id: matchedBoard?.id,
-      project_id: matchedBoard?.project_id
-    }));
-  }, []);
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Flex, {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Flex, {
     width: "100%",
     alignItems: "flex-start",
     gap: "4px",
     direction: "column",
-    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_dnd_kit_core__WEBPACK_IMPORTED_MODULE_3__.DndContext, {
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_dnd_kit_core__WEBPACK_IMPORTED_MODULE_2__.DndContext, {
       sensors: sprintSensors,
       onDragStart: handleSprintDragStart
       /** 
@@ -25002,7 +25044,7 @@ function BacklogSprints(props) {
         // Dragging a column → detect only other columns
         if (activeType === "column") {
           const columnTargets = args.droppableContainers.filter(entry => entry?.data?.current?.type === "column");
-          return (0,_dnd_kit_core__WEBPACK_IMPORTED_MODULE_3__.closestCenter)({
+          return (0,_dnd_kit_core__WEBPACK_IMPORTED_MODULE_2__.closestCenter)({
             ...args,
             droppableContainers: columnTargets
           });
@@ -25011,14 +25053,14 @@ function BacklogSprints(props) {
         // Dragging a card → detect cards and columns (for cross-column moves)
         if (activeType === "card") {
           const validTargets = args.droppableContainers.filter(entry => entry?.data?.current?.type === "card" || entry?.data?.current?.type === "column");
-          return (0,_dnd_kit_core__WEBPACK_IMPORTED_MODULE_3__.closestCenter)({
+          return (0,_dnd_kit_core__WEBPACK_IMPORTED_MODULE_2__.closestCenter)({
             ...args,
             droppableContainers: validTargets
           });
         }
 
         // Default fallback
-        return (0,_dnd_kit_core__WEBPACK_IMPORTED_MODULE_3__.rectIntersection)(args);
+        return (0,_dnd_kit_core__WEBPACK_IMPORTED_MODULE_2__.rectIntersection)(args);
       },
       onDragEnd: event => {
         handleSprintDragEnd(event);
@@ -25028,34 +25070,32 @@ function BacklogSprints(props) {
         setActiveCard(null);
         setActiveColumn(null);
       },
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_dnd_kit_core__WEBPACK_IMPORTED_MODULE_3__.DragOverlay, {
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_dnd_kit_core__WEBPACK_IMPORTED_MODULE_2__.DragOverlay, {
         dropAnimation: {
           duration: 200,
           easing: "ease"
         },
-        children: (activeCard || activeColumn) && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_components_SortableListPlaceholder__WEBPACK_IMPORTED_MODULE_4__["default"], {
+        children: (activeCard || activeColumn) && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_components_SortableListPlaceholder__WEBPACK_IMPORTED_MODULE_3__["default"], {
           card: activeCard,
           column: activeColumn,
           isOverlay: true
         })
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_dnd_kit_sortable__WEBPACK_IMPORTED_MODULE_5__.SortableContext, {
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_dnd_kit_sortable__WEBPACK_IMPORTED_MODULE_4__.SortableContext, {
         items: columns.map(col => `column-${col.id}`),
-        strategy: _dnd_kit_sortable__WEBPACK_IMPORTED_MODULE_5__.verticalListSortingStrategy,
-        children: columns.length > 0 && columns.map((column, index) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_components_SortableColumn_SprintSortableColumn__WEBPACK_IMPORTED_MODULE_7__["default"], {
+        strategy: _dnd_kit_sortable__WEBPACK_IMPORTED_MODULE_4__.verticalListSortingStrategy,
+        children: columns.length > 0 && columns.map((column, index) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_components_SortableColumn_SprintSortableColumn__WEBPACK_IMPORTED_MODULE_5__["default"], {
           index: index,
           column: column,
           columns: columns,
           setColumns: setColumns,
           setCurrentColumnId: setCurrentColumnId,
           openCardId: sprintOpenCardId,
-          setOpenCardId: setSprintOpenCardId
+          setOpenCardId: setSprintOpenCardId,
+          setOpenSprintModal: setOpenSprintModal
         }, column?.id))
       })]
     })
-  })
-  // </Box>
-  // </Flex>
-  ;
+  });
 }
 ;
 
@@ -25344,7 +25384,7 @@ function Backlog() {
   const [columns, setColumns] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(matchedSprints);
   const allColumnsRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(matchedSprints);
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
-    if (matchedBoard && matchedBoard?.sprints) return;
+    if (matchedBoard && matchedSprints.length > 0) return;
     setIsLoading(true);
     dispatch((0,_ZBRedux_slices_BoardSlice_BoardSlice__WEBPACK_IMPORTED_MODULE_12__.getBoard)(urlBoardId)).then(({
       payload
@@ -25359,11 +25399,11 @@ function Backlog() {
   }, [urlBoardId]);
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     if (!matchedBoard?.sprints?.length) return;
-    if (matchedSprints !== allColumnsRef.current) {
+    if (JSON.stringify(matchedSprints) !== JSON.stringify(allColumnsRef.current)) {
       allColumnsRef.current = matchedSprints;
       setColumns(matchedSprints);
     }
-  }, [matchedSprints?.length]);
+  }, [matchedSprints]);
   const handleSprintDragStart = event => {
     const {
       active
@@ -25466,7 +25506,8 @@ function Backlog() {
     setCurrentColumnId,
     setColumns,
     matchedBoard,
-    columns
+    columns,
+    setOpenSprintModal
   };
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_18__.Box, {
     overflowY: "auto",
@@ -25609,6 +25650,7 @@ function Backlog() {
       }), openSprintModal && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(_BacklogSprints_CreateSprint__WEBPACK_IMPORTED_MODULE_10__["default"], {
         isOpen: openSprintModal,
         onClose: () => setOpenSprintModal(false),
+        currentColumnId: currentColumnId,
         currentBoard: matchedBoard
       })]
     })
@@ -27000,6 +27042,16 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_12__.createSlice
       const board = state.scrumBoards.find(b => Number(b.id) === Number(board_id));
       if (!board) return;
       board.sprints = [...board.sprints, res];
+    }).addCase(_sprints_sprints__WEBPACK_IMPORTED_MODULE_11__.startSprint.fulfilled, (state, action) => {
+      const {
+        sprint_id,
+        board_id
+      } = action.payload;
+      const board = state.scrumBoards.find(b => Number(b.id) === Number(board_id));
+      if (!board) return;
+      const sprint = board.sprints.find(s => Number(s.id) === Number(sprint_id));
+      if (!sprint) return;
+      sprint.is_active = true;
     });
   }
 });
@@ -27832,7 +27884,7 @@ const addTaskComment = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAs
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   createSprint: () => (/* binding */ createSprint),
-/* harmony export */   getAllSprints: () => (/* binding */ getAllSprints)
+/* harmony export */   startSprint: () => (/* binding */ startSprint)
 /* harmony export */ });
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__);
@@ -27865,16 +27917,17 @@ const createSprint = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyn
     return thunkAPI.rejectWithValue(error.message);
   }
 });
-const getAllSprints = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('zenBoards/getAllSprints', ({
-  board_id,
-  project_id
-}, thunkAPI) => {
+const startSprint = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('zenBoards/startSprint', (formData, thunkAPI) => {
   try {
-    return _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_1__.API.get(`zenboards-pro/v1/sprints?project_id=${project_id}&board_id=${board_id}`).then(res => {
+    return _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_1__.API.post(`zenboards-pro/v1/sprints/${formData.id}/start`, formData).then(res => {
+      thunkAPI.dispatch((0,_ZBRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_2__.showNotification)({
+        message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Sprint started', 'zenboards'),
+        isShow: true,
+        type: 'success'
+      }));
       return {
-        res: res.data,
-        board_id,
-        project_id
+        sprint_id: formData.id,
+        board_id: formData.board_id
       };
     });
   } catch (error) {

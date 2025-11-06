@@ -2,12 +2,9 @@ import React from 'react';
 import { __ } from '@wordpress/i18n';
 import { Flex,} from '@chakra-ui/react';
 import { useDispatch } from 'react-redux';
-import { useEffect } from 'react';
-import { getAllSprints } from '@ZBRedux/slices/BoardSlice/sprints/sprints';
 import { closestCenter, DndContext, DragOverlay, rectIntersection } from '@dnd-kit/core';
 import SortableListPlaceholder from '../../../components/SortableListPlaceholder';
 import { SortableContext, verticalListSortingStrategy } from '@dnd-kit/sortable';
-import SortableColumn from '../../../components/SortableColumn/SortableColumn';
 import SprintSortableColumn from '../../../components/SortableColumn/SprintSortableColumn';
 
 export default function BacklogSprints(props) {
@@ -26,25 +23,12 @@ export default function BacklogSprints(props) {
         setCurrentColumnId,
         setColumns,
         matchedBoard,
-        columns = []
+        columns = [],
+        setOpenSprintModal
     } = props;
-
-    const dispatch = useDispatch();
-
-    useEffect(() => {
-        dispatch(getAllSprints({ board_id: matchedBoard?.id, project_id: matchedBoard?.project_id }));
-    }, []);
 
     return (
         <Flex width="100%" alignItems="flex-start" gap="4px" direction="column">
-            {/* <Box overflowY="auto">
-            <Flex
-                direction="column"
-                padding="16px 12px 16px 16px"
-                gap="16px"
-                alignItems="flex-start"
-                height="calc(100vh - 94px)"
-            > */}
             <DndContext
                 sensors={sprintSensors}
                 onDragStart={handleSprintDragStart}
@@ -118,6 +102,7 @@ export default function BacklogSprints(props) {
                                 setCurrentColumnId={setCurrentColumnId}
                                 openCardId={sprintOpenCardId}
                                 setOpenCardId={setSprintOpenCardId}
+                                setOpenSprintModal={setOpenSprintModal}
                             />
                         ))}
                 </SortableContext>
@@ -125,7 +110,5 @@ export default function BacklogSprints(props) {
             {/* =============== Add Column Input Section =============== */}
 
         </Flex>
-        // </Box>
-        // </Flex>
     );
 };
