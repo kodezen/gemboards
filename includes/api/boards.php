@@ -146,7 +146,27 @@ class Boards extends WP_REST_Controller {
 			$card_ids = CardCollection::get_card_ids_for_board( $board->get_id(), $search );
 		}
 
+		$active_sprint_ids = [];
+		if ( 'scrum' === $board->get_board_type() ) {
+			$active_sprints    = new SprintCollection( [
+				'per_page' => - 1,
+				'fields'   => 'ids',
+				'where'    => [
+					[
+						'key'   => 'board_id',
+						'value' => 2,
+					],
+					[
+						'key'   => 'is_active',
+						'value' => 1,
+					],
+				]
+			] );
+			$active_sprint_ids = $active_sprints->get_results();
+		}
+
 		foreach ( $columns as $column ) {
+			$cards = [];
 			if ( empty( $assignee_ids ) && ! $has_not_assigned ) {
 				$args = [
 					'per_page' => - 1,
@@ -168,9 +188,22 @@ class Boards extends WP_REST_Controller {
 						'compare' => 'IN',
 					];
 				}
-				$cards = ( new CardCollection( $args ) )->get_results();
+
+				if ( 'scrum' === $board->get_board_type() && ! empty( $active_sprint_ids ) ) {
+					$args['where'][] = [
+						'key'     => 'sprint_id',
+						'value'   => $active_sprint_ids,
+						'compare' => 'IN',
+					];
+				}
+
+				if ( 'scrum' !== $board->get_board_type() || ( 'scrum' === $board->get_board_type() && ! empty( $active_sprint_ids ) ) ) {
+					try {
+						$cards = ( new CardCollection( $args ) )->get_results();
+					} catch ( ZenboardsInvalidArgumentException $e ) {
+					}
+				}
 			} else {
-				$cards = [];
 				if ( ! empty( $assignee_ids ) ) {
 					$conditions = [
 						[
@@ -189,14 +222,29 @@ class Boards extends WP_REST_Controller {
 							'compare' => 'IN',
 						];
 					}
-					$cards = CardCollection::get_cards_by_assignee( $assignee_ids, $conditions );
+					if ( 'scrum' === $board->get_board_type() && ! empty( $active_sprint_ids ) ) {
+						$args['where'][] = [
+							'key'     => 'sprint_id',
+							'value'   => $active_sprint_ids,
+							'compare' => 'IN',
+						];
+					}
+
+					if ( 'scrum' !== $board->get_board_type() || ( 'scrum' === $board->get_board_type() && ! empty( $active_sprint_ids ) ) ) {
+						$cards = CardCollection::get_cards_by_assignee( $assignee_ids, $conditions );
+					}
 				}
 
-				if ( $has_not_assigned ) {
+				if ( $has_not_assigned && ( 'scrum' !== $board->get_board_type() || ( 'scrum' === $board->get_board_type() && ! empty( $active_sprint_ids ) ) ) ) {
 					$no_assignee_cards = CardCollection::get_cards_no_assignee( $board->get_id(), $column->get_id() );
 					if ( ! empty( $card_ids ) ) {
 						$no_assignee_cards = array_filter( $no_assignee_cards, function ( $card ) use ( $card_ids ) {
 							return in_array( $card->get_id(), $card_ids, true );
+						} );
+					}
+					if ( 'scrum' === $board->get_board_type() && ! empty( $active_sprint_ids ) ) {
+						$no_assignee_cards = array_filter( $no_assignee_cards, function ( $card ) use ( $active_sprint_ids ) {
+							return in_array( $card->get_sprint_id(), $active_sprint_ids, true );
 						} );
 					}
 					$cards = array_merge( $cards, $no_assignee_cards );
