@@ -423,7 +423,7 @@ const boardSlice = createSlice({
                 const { columnId, res: newCard, boardId, cardData } = action.payload;
 
                 const isBacklogCard = newCard?.sprint_id === 0;
-                const isBacklogSprintCard = newCard?.sprint_id;
+                const isBacklogSprintCard = newCard?.sprint_id !== 0;
 
                 if (isBacklogCard) {
                     const foundBoard = state.scrumBoards.find(board => Number(board.id) === Number(boardId));

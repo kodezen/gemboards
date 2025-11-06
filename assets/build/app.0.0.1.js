@@ -21862,9 +21862,7 @@ const GridRow = ({
     },
     onSubmit: onSubmitHandler,
     children: ({
-      values,
       setFieldValue,
-      isSubmitting,
       handleSubmit
     }) => {
       return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Flex, {
@@ -21924,7 +21922,7 @@ const GridRow = ({
             classNamePrefix: "zenboards-select",
             isSearchable: true,
             isClearable: true,
-            options: sprints.filter(sprint => !sprint.is_completed).map(sprint => ({
+            options: sprints.filter(sprint => !sprint.is_completed && sprint.is_active).map(sprint => ({
               value: sprint.id,
               label: sprint.title
             })),
@@ -26292,7 +26290,7 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_12__.createSlice
         cardData
       } = action.payload;
       const isBacklogCard = newCard?.sprint_id === 0;
-      const isBacklogSprintCard = newCard?.sprint_id;
+      const isBacklogSprintCard = newCard?.sprint_id !== 0;
       if (isBacklogCard) {
         const foundBoard = state.scrumBoards.find(board => Number(board.id) === Number(boardId));
         if (!foundBoard) return;

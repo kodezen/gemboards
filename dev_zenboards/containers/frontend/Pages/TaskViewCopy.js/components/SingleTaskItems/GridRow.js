@@ -56,7 +56,7 @@ const GridRow = ({
             }}
             onSubmit={onSubmitHandler}
         >
-            {({ values, setFieldValue, isSubmitting, handleSubmit }) => {
+            {({ setFieldValue, handleSubmit }) => {
                 return (
                     <Flex direction="column" alignItems="start" gap="8px" width="100%">
 
@@ -109,7 +109,7 @@ const GridRow = ({
                                     classNamePrefix='zenboards-select'
                                     isSearchable={true}
                                     isClearable={true}
-                                    options={sprints.filter(sprint => !sprint.is_completed).map(sprint => ({ value: sprint.id, label: sprint.title }))}
+                                    options={sprints.filter(sprint => !sprint.is_completed && sprint.is_active).map(sprint => ({ value: sprint.id, label: sprint.title }))}
                                     onChange={(option) => {
                                         setFieldValue('sprint_id', option.value);
                                     }}
