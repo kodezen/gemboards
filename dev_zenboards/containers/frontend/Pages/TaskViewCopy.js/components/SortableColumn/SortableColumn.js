@@ -228,7 +228,7 @@ const SortableColumn = ({
         >
           <Flex align="center" gap="8px">
             {/* Drag handle icon — only this triggers drag */}
-            {!isListTab && (
+            {/* {!isListTab && (
               <Icon
                 {...listeners}
                 aria-label="drag"
@@ -241,7 +241,7 @@ const SortableColumn = ({
                 _hover={{ bg: 'transparent', color: 'gray.700' }}
                 _active={{ cursor: 'grabbing' }}
               />
-            )}
+            )} */}
 
             <Editable.Root defaultValue={column?.title || "Click to edit"}>
               <Editable.Preview

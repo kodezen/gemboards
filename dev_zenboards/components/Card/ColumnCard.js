@@ -153,8 +153,13 @@ const ColumnCard = ({
         </Button>
       </Flex>
     ) : (
-      <Flex align="center" gap="8px" w="full">
-        {!isListTab && (
+      <Flex align="center" gap="8px" w="full" {...listeners}
+        cursor={"pointer"}
+        onMouseDown={(e) => e.currentTarget.style.cursor = 'grabbing'}
+        onMouseUp={(e) => e.currentTarget.style.cursor = 'pointer'}
+        onMouseLeave={(e) => e.currentTarget.style.cursor = 'pointer'}
+      >
+        {/* {!isListTab && (
           <Button
             {...listeners}
             aria-label="drag"
@@ -172,8 +177,8 @@ const ColumnCard = ({
           >
             <RxDragHandleDots2 />
           </Button>
-        )}
-        <Text fontSize={"sm"} fontWeight="normal" color="var(--zenboards-text-color)">{titleDraft}</Text>
+        )} */}
+        <Text fontSize={"sm"} fontWeight="normal" color="var(--zenboards-text-color)" userSelect="none">{titleDraft}</Text>
       </Flex>
     )
   );
@@ -222,33 +227,33 @@ const ColumnCard = ({
   
   const data = {
     columns: [
-      { header: "", accessor: "drag", htmlWidth: "1%", textAlign: "center" },
-      { header: "Name", accessor: "name", htmlWidth: "54%", textAlign: "left" },
+      // { header: "", accessor: "drag", htmlWidth: "1%", textAlign: "center" },
+      { header: "Name", accessor: "name", htmlWidth: "55%", textAlign: "left" },
       { header: "Assignees", accessor: "assignees", htmlWidth: "15%", textAlign: "left" },
       { header: "Date", accessor: "date", htmlWidth: "15%", textAlign: "left" },
       { header: "Priority", accessor: "priority", htmlWidth: "15%", textAlign: "left" },
     ],
     rows: [
       {
-        drag: (
-          <Button
-            {...listeners}
-            aria-label="drag"
-            // as={RxDragHandleDots2}
-            size="sm"
-            variant="plain"
-            minW="auto"
-            height={"auto"}
-            padding={0}
-            color="var(--zenboards-text-color)"
-            cursor="grab"
-            zIndex="10"
-            _hover={{ bg: 'transparent', color: 'gray.700' }}
-            _active={{ cursor: 'grabbing' }}
-          >
-            <RxDragHandleDots2 />
-          </Button>
-        ),
+        // drag: (
+        //   <Button
+        //     {...listeners}
+        //     aria-label="drag"
+        //     // as={RxDragHandleDots2}
+        //     size="sm"
+        //     variant="plain"
+        //     minW="auto"
+        //     height={"auto"}
+        //     padding={0}
+        //     color="var(--zenboards-text-color)"
+        //     cursor="grab"
+        //     zIndex="10"
+        //     _hover={{ bg: 'transparent', color: 'gray.700' }}
+        //     _active={{ cursor: 'grabbing' }}
+        //   >
+        //     <RxDragHandleDots2 />
+        //   </Button>
+        // ),
         name: (
           <Box
             display="flex"
@@ -376,8 +381,8 @@ const ColumnCard = ({
           data={data}
           cellBorderInline={"none"}
           cellPadding={"8px"}
-          margin={"0 0 0 -36px !important"}
-          width='calc(100% + 36px)'
+          margin={"0 0 0 -0px !important"}
+          width='calc(100% + 0px)'
           isHeaderHide={true}
         />
       ) : (
@@ -388,7 +393,7 @@ const ColumnCard = ({
           border="1px solid #ffffff"
           display="flex"
           flexDirection="column"
-          boxShadow="0px 0px 1px 0px rgba(20, 26, 36, 0.20), 0px 1px 2px 0px rgba(20, 26, 36, 0.10)"
+          boxShadow="var(--zenboards-box-shadow)"
         >
           <Flex
             padding="16px"
