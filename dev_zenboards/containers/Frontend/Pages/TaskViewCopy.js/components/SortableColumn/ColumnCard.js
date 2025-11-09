@@ -8,7 +8,6 @@ import { useDispatch, useSelector } from 'react-redux';
 import { archiveCard, deleteCard, updateCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
 import SelectAndAddMembers from '@ZBComponents/SelectAndAddMembers';
 import { addMemberToCard, removeMemberFromCard } from '@ZBRedux/slices/BoardSlice/cardMember/cardMember';
-import AvatarGroupList from '@ZBComponents/AvatarGroup';
 // import { areAllKeysFilled } from '../../containers/frontend/Pages/TaskView/helper.js';
 // import CustomDateDropdown from '@ZBContainers/frontend/Pages/TaskViewCopy.js/ViewTaskDrawer/CustomDateSelector';
 import ZBTable from '@ZBComponents/Chakra/ZBTable';
@@ -414,12 +413,94 @@ const ColumnCard = ({
                     </Flex>
 
                     <Flex
-                        justifyContent="flex-end"
+                        justifyContent="space-between"
                         alignItems="center"
                         padding="8px"
+                        gap="12px"
                     >
-                        {/* ✅ Avatar list now uses Formik's live assignees */}
-                        <AvatarGroupList avatars={liveAssignees} isAssignable={true} fontSize='16px' />
+                        {/* Date selector */}
+                        <Box>
+                            <Button
+                                fontSize="12px"
+                                fontWeight={dueDate ? "700" : "400"}
+                                color={dueDate ? "#141A24" : "#738496"}
+                                bg={"transparent"}
+                                height="auto"
+                                width="fit-content"
+                                display="flex"
+                                justifyContent={dueDate ? 'center' : 'flex-start'}
+                                lineHeight="16px"
+                                padding="8px 4px"
+                                onClick={() => { setOpenAddDate(prev => !prev); }}
+                                variant="plain"
+                            >
+                                {!dueDate && <FaRegCalendarAlt />}
+                                <Text ml="4px">{dueDate ? dueDate : __("Set Dates", "zenboards")}</Text>
+                            </Button>
+
+                            {(isOpenAddDate) && (
+                                <CustomDateDropdown
+                                    setIsOpen={setOpenAddDate}
+                                    columnIndex={columnIndex}
+                                    cardIndex={cardIndex}
+                                    cardData={formCard}
+                                    top={"100%"}
+                                    left={"0"}
+                                    dropDownType={'listView'}
+                                />
+                            )}
+                        </Box>
+                        {/* Assignees (interactive, Formik live) */}
+                        <Box>
+                            <AvatarGroup size="xs" stacking="last-on-top">
+                                {liveAssignees && liveAssignees?.length > 0 ? liveAssignees.map((item) => (
+                                    <Avatar.Root size="xs" key={item.name || item.id} position="relative" className="zenboards-avatar">
+                                        <Avatar.Fallback name={item.name} />
+                                        <Avatar.Image src={item?.src ? item?.src : plugin_root_url + "/assets/images/avatar_placeholder.png"} />
+                                        {!disableAssigneeEdit && (
+                                            <Button
+                                                position="absolute"
+                                                top="-3px"
+                                                left="-3px"
+                                                bg="white"
+                                                borderRadius="50%"
+                                                padding="2px"
+                                                width={'12px'}
+                                                minWidth={'12px'}
+                                                height={'12px'}
+                                                border={'1px solid var(--zenboards-border-color)'}
+                                                cursor={'pointer'}
+                                                className='zenboards-avatar-btn'
+                                                onClick={() => handleRemoveMember(item)}
+                                            >
+                                                <Icon as={RiCloseLargeLine} color='red' w={'8px'} height={'8px'} />
+                                            </Button>
+                                        )}
+                                    </Avatar.Root>
+                                )) : "..."}
+                                {!disableAssigneeEdit && (
+                                    <Avatar.Root size="xs" onClick={() => setOpenAddMembers(true)} cursor="pointer">
+                                        <Avatar.Fallback>
+                                            <Icon as={GoPlus} fontSize="20px" />
+                                        </Avatar.Fallback>
+                                    </Avatar.Root>
+                                )}
+                            </AvatarGroup>
+
+                            {(openAddMembers) && (
+                                <SelectAndAddMembers
+                                    members={filteredMembers}
+                                    setSearchQuery={setSearchQuery}
+                                    assignees={liveAssignees}
+                                    setIsOpen={setOpenAddMembers}
+                                    suffix={openAddMembers ? 'task-modal' : 'task-modal-right'}
+                                    addAction={handleAssigneeMemberToCard}
+                                    removeAction={handleRemoveMember}
+                                    top={"100%"}
+                                    left={"3%"}
+                                />
+                            )}
+                        </Box>
                     </Flex>
                 </Box>
             )}
