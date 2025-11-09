@@ -7,7 +7,8 @@ import {
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-import SortableCard from "@ZBComponents/Card/SortableCard";
+// import SortableCard from "@ZBComponents/Card/SortableCard";
+import SortableCard from "./SortableCard";
 import ZBMenu from "@ZBComponents/Chakra/ZBMenu";
 import { useDispatch, useSelector } from "react-redux";
 import { deleteColumn } from "@ZBRedux/slices/BoardSlice/columns/columns";
@@ -65,11 +66,13 @@ const SortableColumn = ({
   const isListTab = tabView === "List";
   const [toggleOn, setToggleOn] = useState(() => {
     const toggleState = localStorage.getItem(getColumnToggleKey(column.id));
-    return toggleState === null ? false : toggleState === "true";
+    return toggleState === null ? true : toggleState === "true";
   });
+
   const showCards = !isListTab || toggleOn;
 
   const [openTaskInput, setOpenTaskInput] = useState(false);
+
   const [newTask, setNewTask] = useState({
     title: "",
     assignees: [],

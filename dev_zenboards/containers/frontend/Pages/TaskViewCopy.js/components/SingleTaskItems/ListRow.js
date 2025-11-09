@@ -209,6 +209,7 @@ const ListRow = ({
                                     >
                                         {__('Cancel', 'zenboards')}
                                     </Button>
+                                    
                                     <Button
                                         size="xs"
                                         bg="var(--zenboards-primary-color)"

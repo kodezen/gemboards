@@ -153,11 +153,12 @@ const ColumnCard = ({
         </Button>
       </Flex>
     ) : (
-      <Flex align="center" gap="8px" w="full" {...listeners}
-        cursor={"pointer"}
-        onMouseDown={(e) => e.currentTarget.style.cursor = 'grabbing'}
-        onMouseUp={(e) => e.currentTarget.style.cursor = 'pointer'}
-        onMouseLeave={(e) => e.currentTarget.style.cursor = 'pointer'}
+      <Flex align="center" gap="8px" w="full" 
+        // {...listeners}
+        // cursor={"pointer"}
+        // onMouseDown={(e) => e.currentTarget.style.cursor = 'grabbing'}
+        // onMouseUp={(e) => e.currentTarget.style.cursor = 'pointer'}
+        // onMouseLeave={(e) => e.currentTarget.style.cursor = 'pointer'}
       >
         {/* {!isListTab && (
           <Button
@@ -394,6 +395,7 @@ const ColumnCard = ({
           display="flex"
           flexDirection="column"
           boxShadow="var(--zenboards-box-shadow)"
+          {...listeners}
         >
           <Flex
             padding="16px"
