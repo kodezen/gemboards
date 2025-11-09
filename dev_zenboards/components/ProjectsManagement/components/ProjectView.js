@@ -4,6 +4,8 @@ import { RiArrowDownSLine, RiArrowUpSLine } from 'react-icons/ri';
 import { useSelector } from 'react-redux';
 import { useNavigate, useParams } from 'react-router-dom';
 import { __ } from "@wordpress/i18n";
+import { CiFolderOn } from 'react-icons/ci';
+import { MdOutlineChecklist } from 'react-icons/md';
 
 const ProjectView = () => {
     const { projectId } = useParams();
@@ -77,7 +79,7 @@ const ProjectView = () => {
                                 _hover={{ bg: "var(--zenboards-secondary-color)" }}
                                 onClick={() => navigate(`/boards/${board.id}`)}
                             >
-                                {board?.title}
+                                <MdOutlineChecklist /> {board?.title}
                             </Button>
                         </Flex>
                     ))}
@@ -124,7 +126,8 @@ const ProjectView = () => {
                                                 // navigate(`/projects/${projectId}/folders/${folder?.id}`)
                                             }
                                         >
-                                            {folder.title}
+                                            <CiFolderOn />
+                                            {folder?.title}
                                         </Button>
                                     </Flex>
 
@@ -137,7 +140,6 @@ const ProjectView = () => {
                                                         variant="plain"
                                                         minWidth="auto"
                                                         _hover={{ bg: "var(--zenboards-secondary-color)" }}
-                                                        minWidth="auto"
                                                         height="auto"
                                                         p={0}
                                                         marginLeft="36px"
@@ -145,7 +147,7 @@ const ProjectView = () => {
                                                             navigate(`/boards/${board.id}`)
                                                         }
                                                     >
-                                                        {board?.title}
+                                                        <MdOutlineChecklist /> {board?.title}
                                                     </Button>
                                                 ))}
                                             </>

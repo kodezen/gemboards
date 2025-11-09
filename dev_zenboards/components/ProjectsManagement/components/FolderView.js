@@ -3,6 +3,7 @@ import { Box, Button, Flex, Text } from '@chakra-ui/react';
 import { useSelector } from 'react-redux';
 import { useParams, useNavigate } from 'react-router-dom';
 import { __ } from "@wordpress/i18n";
+import { MdOutlineChecklist } from 'react-icons/md';
 
 const FolderView = () => {
     const { projectId, folderTitle } = useParams();
@@ -47,7 +48,7 @@ const FolderView = () => {
                                     navigate(`/boards/${board.id}`)
                                 }
                             >
-                                {board?.title}
+                                <MdOutlineChecklist /> {board?.title}
                             </Button>
                         </Flex>
                     ))}
