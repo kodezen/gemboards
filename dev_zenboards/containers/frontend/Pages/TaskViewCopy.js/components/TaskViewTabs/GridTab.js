@@ -38,7 +38,7 @@ const GridTab = ({
     setColumns,
 }) => {
     return (
-        <Box overflowX="auto" overflowY="hidden">
+        <Box overflow="auto">
             <Flex
                 padding="16px 12px 16px 16px"
                 gap="8px"
