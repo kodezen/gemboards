@@ -1,6 +1,8 @@
 import React from 'react';
+import { Box, Button, Flex, Text } from '@chakra-ui/react';
 import { useSelector } from 'react-redux';
 import { useParams, useNavigate } from 'react-router-dom';
+import { __ } from "@wordpress/i18n";
 
 const FolderView = () => {
     const { projectId, folderTitle } = useParams();
@@ -15,7 +17,7 @@ const FolderView = () => {
             folder.title === folderTitle
     );
 
-    if (!currentFolder) return <p>Folder not found.</p>;
+    if (!currentFolder) return <Text fontSize="16px" fontWeight="400" color="var(--zenboards-font-color)">{__("Folder not found.", "zenboards")}</Text>;
 
     const folderBoards = boards.filter(
         board =>
@@ -24,31 +26,36 @@ const FolderView = () => {
     );
 
     return (
-        <>
-            <h2>Folder: {currentFolder.title}</h2>
-            <p>Created at: {currentFolder.created_at}</p>
+        <Box p={6}>
+            <Text fontSize="24px" fontWeight="400" color="var(--zenboards-font-black)">{currentFolder?.title}</Text>
+            <Text fontSize="16px" fontWeight="400" color="var(--zenboards-font-color)">{__("Created at:", "zenboards")} {currentFolder?.created_at}</Text>
 
             {folderBoards.length > 0 ? (
                 <>
-                    <h3>Boards in this folder:</h3>
-                    <ul>
-                        {folderBoards.map((board, index) => (
-                            <li key={index}>
-                                <button
-                                    onClick={() =>
-                                        navigate(`/boards/${board.id}`)
-                                    }
-                                >
-                                    {board.title}
-                                </button>
-                            </li>
-                        ))}
-                    </ul>
+                    <Text fontSize="16px" fontWeight="400" color="var(--zenboards-font-black)" mt={6} mb={4}>{__("Boards in this folder", "zenboards")}</Text>
+                    
+                    {folderBoards.map((board, index) => (
+                        <Flex direction="column" alignItems="flex-start" gap={2} key={index}>
+                            <Button
+                                key={index}
+                                variant="plain"
+                                minWidth="auto"
+                                height="auto"
+                                p={0}
+                                _hover={{ bg: "var(--zenboards-secondary-color)" }}
+                                onClick={() =>
+                                    navigate(`/boards/${board.id}`)
+                                }
+                            >
+                                {board?.title}
+                            </Button>
+                        </Flex>
+                    ))}
                 </>
             ) : (
-                <p>No boards found for this folder or project.</p>
+                <Text fontSize="16px" fontWeight="400" color="var(--zenboards-font-color)" mt={6}>{__("No boards found for this folder.", "zenboards")}</Text>
             )}
-        </>
+        </Box>
     );
 };
 
