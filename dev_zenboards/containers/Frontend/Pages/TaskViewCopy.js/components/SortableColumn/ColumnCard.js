@@ -229,7 +229,7 @@ const ColumnCard = ({
     return (
         <>
             {isListTab ? (
-                <Table.ScrollArea>
+                <>
                     <Table.Root size="sm">
                         <Table.Body>
                             <Table.Row>
@@ -353,7 +353,7 @@ const ColumnCard = ({
                             </Table.Row>
                         </Table.Body>
                     </Table.Root>
-                </Table.ScrollArea>
+                </>
             ) : (
                 <Box
                     cursor="pointer"
