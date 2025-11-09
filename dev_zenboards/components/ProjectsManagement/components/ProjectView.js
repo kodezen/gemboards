@@ -118,7 +118,7 @@ const ProjectView = () => {
                                             height="auto"
                                             p={0}
                                             onClick={() =>
-                                                navigate(`/projects/${projectId}/folders/${folder?.title}`)
+                                                navigate(`/projects/${projectId}/folders/${folder?.id}`)
                                             }
                                         >
                                             {folder.title}

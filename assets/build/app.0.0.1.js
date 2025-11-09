@@ -8216,7 +8216,7 @@ const FolderMap = ({
                 e.stopPropagation();
                 e.preventDefault();
                 toggleFolder(folder?.id);
-                navigate(`/projects/${project?.id}/folders/${folder?.title}`);
+                navigate(`/projects/${project?.id}/folders/${folder?.id}`);
                 // TODO
                 // navigate(`/projects/${project?.id}/folders/${folder?.slug}`);
               },
@@ -9009,7 +9009,7 @@ const ProjectView = () => {
                 minWidth: "auto",
                 height: "auto",
                 p: 0,
-                onClick: () => navigate(`/projects/${projectId}/folders/${folder?.title}`),
+                onClick: () => navigate(`/projects/${projectId}/folders/${folder?.id}`),
                 children: folder.title
               })]
             }), isOpen && (folderBoards.length > 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.Fragment, {

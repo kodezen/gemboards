@@ -192,7 +192,7 @@ const FolderMap = ({
                                                 e.stopPropagation();
                                                 e.preventDefault();
                                                 toggleFolder(folder?.id);
-                                                navigate(`/projects/${project?.id}/folders/${folder?.title}`);
+                                                navigate(`/projects/${project?.id}/folders/${folder?.id}`);
                                                 // TODO
                                                 // navigate(`/projects/${project?.id}/folders/${folder?.slug}`);
                                             }}
