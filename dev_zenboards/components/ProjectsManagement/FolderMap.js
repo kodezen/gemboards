@@ -177,7 +177,7 @@ const FolderMap = ({
                                     board => Number(board.project_id) === Number(project.id) && Number(board.folder_id) === Number(folder.id)
                                     // board => Number(board.project_id) === Number(project.id) && Number(board.folder_id) !== 0
                                 );
-                                console.log({folderBoards, folder});
+                                console.log({folderBoards, folder}, `/projects/${project?.id}/folders/${folder?.id}`);
                                 // const sliceURL = folder?.title?.trim().replace(/\s+/g, '-');
 
                                 return (
@@ -192,9 +192,9 @@ const FolderMap = ({
                                                 e.stopPropagation();
                                                 e.preventDefault();
                                                 toggleFolder(folder?.id);
-                                                navigate(`/projects/${project?.id}/folders/${folder?.id}`);
-                                                // TODO
-                                                // navigate(`/projects/${project?.id}/folders/${folder?.slug}`);
+                                                navigate(`/projects/${project?.id}/folders/${folder?.title}`);
+                                                // TODO: NEED TO SHOW IT WITH ID
+                                                // navigate(`/projects/${project?.id}/folders/${folder?.id}`);
                                             }}
                                         >
                                             <Flex alignItems="center" gap={2} padding={2} cursor="pointer">
@@ -261,7 +261,7 @@ const FolderMap = ({
                                             <Box ml={4} mt={1}>
                                                 {/* {console.log("1")} */}
                                                 {folderBoards.map((board, boardIndex) => {
-                                                    console.log({openFolders, board, folderBoards});
+                                                    // console.log({openFolders, board, folderBoards});
                                                     return (
                                                         <Flex
                                                             key={boardIndex}

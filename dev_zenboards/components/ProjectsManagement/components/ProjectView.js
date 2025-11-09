@@ -91,6 +91,7 @@ const ProjectView = () => {
                     <Flex direction="column" alignItems="flex-start" gap={2}>
                         {projectFolders.map(folder => {
                             const isOpen = isFolderOpen(folder.id);
+                            // console.log({folder});
 
                             const folderBoards = boards.filter(
                                 board =>
@@ -118,7 +119,9 @@ const ProjectView = () => {
                                             height="auto"
                                             p={0}
                                             onClick={() =>
-                                                navigate(`/projects/${projectId}/folders/${folder?.id}`)
+                                                navigate(`/projects/${projectId}/folders/${folder?.title}`)
+                                                // TODO: NEED TO SHOW IT WITH ID
+                                                // navigate(`/projects/${projectId}/folders/${folder?.id}`)
                                             }
                                         >
                                             {folder.title}

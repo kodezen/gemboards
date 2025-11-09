@@ -8200,7 +8200,7 @@ const FolderMap = ({
           console.log({
             folderBoards,
             folder
-          });
+          }, `/projects/${project?.id}/folders/${folder?.id}`);
           // const sliceURL = folder?.title?.trim().replace(/\s+/g, '-');
 
           return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Box, {
@@ -8216,9 +8216,9 @@ const FolderMap = ({
                 e.stopPropagation();
                 e.preventDefault();
                 toggleFolder(folder?.id);
-                navigate(`/projects/${project?.id}/folders/${folder?.id}`);
-                // TODO
-                // navigate(`/projects/${project?.id}/folders/${folder?.slug}`);
+                navigate(`/projects/${project?.id}/folders/${folder?.title}`);
+                // TODO: NEED TO SHOW IT WITH ID
+                // navigate(`/projects/${project?.id}/folders/${folder?.id}`);
               },
               children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Flex, {
                 alignItems: "center",
@@ -8292,11 +8292,7 @@ const FolderMap = ({
               ml: 4,
               mt: 1,
               children: folderBoards.map((board, boardIndex) => {
-                console.log({
-                  openFolders,
-                  board,
-                  folderBoards
-                });
+                // console.log({openFolders, board, folderBoards});
                 return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Flex, {
                   justifyContent: "space-between",
                   alignItems: "center",
@@ -8513,9 +8509,7 @@ const ProjectMenus = ({
     });
   };
   const toggleFolder = folderId => {
-    console.log({
-      folderId
-    });
+    // console.log({ folderId });
     setOpenFolders(prev => {
       const newOpenFolders = prev.includes(folderId) ? prev.filter(id => id !== folderId) : [...prev, folderId];
       localStorage.setItem('zenboards_open_folders', JSON.stringify(newOpenFolders));
@@ -8990,6 +8984,8 @@ const ProjectView = () => {
         gap: 2,
         children: projectFolders.map(folder => {
           const isOpen = isFolderOpen(folder.id);
+          // console.log({folder});
+
           const folderBoards = boards.filter(board => Number(board.project_id) === Number(projectId) && Number(board.folder_id) === Number(folder.id));
           return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)((react__WEBPACK_IMPORTED_MODULE_0___default().Fragment), {
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Flex, {
@@ -9009,7 +9005,10 @@ const ProjectView = () => {
                 minWidth: "auto",
                 height: "auto",
                 p: 0,
-                onClick: () => navigate(`/projects/${projectId}/folders/${folder?.id}`),
+                onClick: () => navigate(`/projects/${projectId}/folders/${folder?.title}`)
+                // TODO: NEED TO SHOW IT WITH ID
+                // navigate(`/projects/${projectId}/folders/${folder?.id}`)
+                ,
                 children: folder.title
               })]
             }), isOpen && (folderBoards.length > 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.Fragment, {
