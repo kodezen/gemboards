@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { Box, Button, Flex, Text, Input, Icon } from '@chakra-ui/react';
+import { Box, Button, Flex, Text, Input, Icon, Table } from '@chakra-ui/react';
 import { Avatar, AvatarGroup } from "@chakra-ui/react"
 import { copyToClipboard, formatDateTimeRange, plugin_root_url, site_url } from '@ZBUtils/helper';
 import ZBMenu from '@ZBComponents/Chakra/ZBMenu';
@@ -226,166 +226,134 @@ const ColumnCard = ({
 
     const liveAssignees = Array.isArray(formCard?.assignee) ? formCard.assignee : assignee;
 
-    const data = {
-        columns: [
-            // { header: "", accessor: "drag", htmlWidth: "1%", textAlign: "center" },
-            { header: "Name", accessor: "name", htmlWidth: "55%", textAlign: "left" },
-            { header: "Assignees", accessor: "assignees", htmlWidth: "15%", textAlign: "left" },
-            { header: "Date", accessor: "date", htmlWidth: "15%", textAlign: "left" },
-            { header: "Priority", accessor: "priority", htmlWidth: "15%", textAlign: "left" },
-        ],
-        rows: [
-            {
-                // drag: (
-                //   <Button
-                //     {...listeners}
-                //     aria-label="drag"
-                //     // as={RxDragHandleDots2}
-                //     size="sm"
-                //     variant="plain"
-                //     minW="auto"
-                //     height={"auto"}
-                //     padding={0}
-                //     color="var(--zenboards-text-color)"
-                //     cursor="grab"
-                //     zIndex="10"
-                //     _hover={{ bg: 'transparent', color: 'gray.700' }}
-                //     _active={{ cursor: 'grabbing' }}
-                //   >
-                //     <RxDragHandleDots2 />
-                //   </Button>
-                // ),
-                name: (
-                    <Box
-                        display="flex"
-                        alignItems="center"
-                        justifyContent={"space-between"}
-                        onClick={() => {
-                            if (isEditingTitle) return;
-                            setOpenCardId(null);
-                            navigate(`/boards/${boardId}/?task_id=${taskId}&title=${(titleDraft || '').toLocaleLowerCase().replace(/\s+/g, '_')}`);
-                        }}
-                    >
-                        {columnTile}
-                        {columnMenu}
-                    </Box>
-                ),
-                assignees: (
-                    <>
-                        <AvatarGroup size="xs" stacking="last-on-top">
-                            {assignee && assignee?.length > 0 ? assignee.map((item) => (
-                                <Avatar.Root size="xs" key={item.name || item.id} position="relative" className="zenboards-avatar">
-                                    <Avatar.Fallback name={item.name} />
-                                    <Avatar.Image src={item?.src ? item?.src : plugin_root_url + "/assets/images/avatar_placeholder.png"} />
-                                    <Button
-                                        position="absolute"
-                                        top="-3px"
-                                        left="-3px"
-                                        bg="white"
-                                        borderRadius="50%"
-                                        padding="2px"
-                                        width={'12px'}
-                                        minWidth={'12px'}
-                                        height={'12px'}
-                                        border={'1px solid var(--zenboards-border-color)'}
-                                        cursor={'pointer'}
-                                        className='zenboards-avatar-btn'
-                                        onClick={() => handleRemoveMember(item)}
-                                    >
-                                        <Icon as={RiCloseLargeLine} color='red' w={'8px'} height={'8px'} />
-                                    </Button>
-                                </Avatar.Root>
-                            )) : "..."}
-                            <Avatar.Root size="xs" onClick={() => setOpenAddMembers(true)} cursor="pointer">
-                                <Avatar.Fallback>
-                                    <Icon as={GoPlus} fontSize="20px" />
-                                </Avatar.Fallback>
-                            </Avatar.Root>
-                        </AvatarGroup>
-
-                        {(openAddMembers) && (
-                            <SelectAndAddMembers
-                                members={filteredMembers}
-                                setSearchQuery={setSearchQuery}
-                                assignees={assignee}
-                                setIsOpen={setOpenAddMembers}
-                                suffix={openAddMembers ? 'task-modal' : 'task-modal-right'}
-                                addAction={handleAssigneeMemberToCard}
-                                removeAction={handleRemoveMember}
-                                top={"90%"}
-                                left={"-60%"}
-                            />
-                        )}
-                    </>
-                ),
-                date: (
-                    <>
-                        <Button
-                            fontSize="12px"
-                            fontWeight={dueDate ? "700" : "400"}
-                            color={dueDate ? "#141A24" : "#738496"}
-                            bg={"transparent"}
-                            height="auto"
-                            width="fit-content"
-                            display="flex"
-                            justifyContent={dueDate ? 'center' : 'flex-start'}
-                            lineHeight="16px"
-                            padding="8px 4px"
-                            onClick={() => { setOpenAddDate(prev => !prev); }}
-                            variant="plain"
-                        >
-                            {!dueDate && <FaRegCalendarAlt />}
-                            <Text ml="4px">{dueDate ? dueDate : __("Set Dates", "zenboards")}</Text>
-                        </Button>
-
-                        {(isOpenAddDate) && (
-                            <CustomDateDropdown
-                                setIsOpen={setOpenAddDate}
-                                columnIndex={columnIndex}
-                                cardIndex={cardIndex}
-                                cardData={formCard}
-                                top={"45px"}
-                                left={"-50%"}
-                                dropDownType={'listView'}
-                            />
-                        )}
-                    </>
-                ),
-                priority: (
-                    <>
-                        <Select
-                            name="priority"
-                            options={priorityOptions}
-                            placeholder={
-                                <Text as="span" color="#454F59" display="flex" alignItems="center" gap="6px" fontSize="14px">
-                                    <CiFlag1 /> {__('Select Priority', 'zenboards')}
-                                </Text>
-                            }
-                            className="zenboards-select zenboards-select--width-full zenboards-select--transparent zenboards-select--task-view-priority-in-row"
-                            classNamePrefix="zenboards-select"
-                            value={priorityOptions.find(opt => opt.value === priorityValue) || null}
-                            onChange={(e) => {
-                                setFieldValue('priority', e.value);
-                                handleSubmit();
-                            }}
-                        />
-                    </>
-                ),
-            }
-        ]
-    };
-
     return (
         <>
             {isListTab ? (
-                <ZBTable
-                    data={data}
-                    cellBorderInline={"none"}
-                    cellPadding={"8px"}
-                    margin={"0 0 0 -0px !important"}
-                    width='calc(100% + 0px)'
-                    isHeaderHide={true}
-                />
+                <Table.ScrollArea>
+                    <Table.Root size="sm">
+                        <Table.Body>
+                            <Table.Row>
+                                <Table.Cell htmlWidth="55%">
+                                    <Box
+                                        display="flex"
+                                        alignItems="center"
+                                        justifyContent={"space-between"}
+                                        onClick={() => {
+                                            if (isEditingTitle) return;
+                                            setOpenCardId(null);
+                                            navigate(`/boards/${boardId}/?task_id=${taskId}&title=${(titleDraft || '').toLocaleLowerCase().replace(/\s+/g, '_')}`);
+                                        }}
+                                    >
+                                        {columnTile}
+                                        {columnMenu}
+                                    </Box>
+                                </Table.Cell>
+
+                                <Table.Cell htmlWidth="15%">
+                                    <>
+                                        <AvatarGroup size="xs" stacking="last-on-top">
+                                            {assignee && assignee?.length > 0 ? assignee.map((item) => (
+                                                <Avatar.Root size="xs" key={item.name || item.id} position="relative" className="zenboards-avatar">
+                                                    <Avatar.Fallback name={item.name} />
+                                                    <Avatar.Image src={item?.src ? item?.src : plugin_root_url + "/assets/images/avatar_placeholder.png"} />
+                                                    <Button
+                                                        position="absolute"
+                                                        top="-3px"
+                                                        left="-3px"
+                                                        bg="white"
+                                                        borderRadius="50%"
+                                                        padding="2px"
+                                                        width={'12px'}
+                                                        minWidth={'12px'}
+                                                        height={'12px'}
+                                                        border={'1px solid var(--zenboards-border-color)'}
+                                                        cursor={'pointer'}
+                                                        className='zenboards-avatar-btn'
+                                                        onClick={() => handleRemoveMember(item)}
+                                                    >
+                                                        <Icon as={RiCloseLargeLine} color='red' w={'8px'} height={'8px'} />
+                                                    </Button>
+                                                </Avatar.Root>
+                                            )) : "..."}
+                                            <Avatar.Root size="xs" onClick={() => setOpenAddMembers(true)} cursor="pointer">
+                                                <Avatar.Fallback>
+                                                    <Icon as={GoPlus} fontSize="20px" />
+                                                </Avatar.Fallback>
+                                            </Avatar.Root>
+                                        </AvatarGroup>
+
+                                        {(openAddMembers) && (
+                                            <SelectAndAddMembers
+                                                members={filteredMembers}
+                                                setSearchQuery={setSearchQuery}
+                                                assignees={assignee}
+                                                setIsOpen={setOpenAddMembers}
+                                                suffix={openAddMembers ? 'task-modal' : 'task-modal-right'}
+                                                addAction={handleAssigneeMemberToCard}
+                                                removeAction={handleRemoveMember}
+                                                top={"90%"}
+                                                left={"-60%"}
+                                            />
+                                        )}
+                                    </>
+                                </Table.Cell>
+
+                                <Table.Cell htmlWidth="15%">
+                                    <>
+                                        <Button
+                                            fontSize="12px"
+                                            fontWeight={dueDate ? "700" : "400"}
+                                            color={dueDate ? "#141A24" : "#738496"}
+                                            bg={"transparent"}
+                                            height="auto"
+                                            width="fit-content"
+                                            display="flex"
+                                            justifyContent={dueDate ? 'center' : 'flex-start'}
+                                            lineHeight="16px"
+                                            padding="8px 4px"
+                                            onClick={() => { setOpenAddDate(prev => !prev); }}
+                                            variant="plain"
+                                        >
+                                            {!dueDate && <FaRegCalendarAlt />}
+                                            <Text ml="4px">{dueDate ? dueDate : __("Set Dates", "zenboards")}</Text>
+                                        </Button>
+
+                                        {(isOpenAddDate) && (
+                                            <CustomDateDropdown
+                                                setIsOpen={setOpenAddDate}
+                                                columnIndex={columnIndex}
+                                                cardIndex={cardIndex}
+                                                cardData={formCard}
+                                                top={"45px"}
+                                                left={"-50%"}
+                                                dropDownType={'listView'}
+                                            />
+                                        )}
+                                    </>
+                                </Table.Cell>
+
+                                <Table.Cell htmlWidth="15%">
+                                    <Select
+                                        name="priority"
+                                        options={priorityOptions}
+                                        placeholder={
+                                            <Text as="span" color="#454F59" display="flex" alignItems="center" gap="6px" fontSize="14px">
+                                                <CiFlag1 /> {__('Select Priority', 'zenboards')}
+                                            </Text>
+                                        }
+                                        className="zenboards-select zenboards-select--width-full zenboards-select--transparent zenboards-select--task-view-priority-in-row"
+                                        classNamePrefix="zenboards-select"
+                                        value={priorityOptions.find(opt => opt.value === priorityValue) || null}
+                                        onChange={(e) => {
+                                            setFieldValue('priority', e.value);
+                                            handleSubmit();
+                                        }}
+                                    />
+                                </Table.Cell>
+                            </Table.Row>
+                        </Table.Body>
+                    </Table.Root>
+                </Table.ScrollArea>
             ) : (
                 <Box
                     cursor="pointer"

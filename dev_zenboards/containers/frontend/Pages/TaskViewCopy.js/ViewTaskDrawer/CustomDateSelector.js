@@ -12,7 +12,7 @@ const CustomDateDropdown = ({ setIsOpen, top, left, dropDownType }) => {
 
 
 	const handleSave = async() => {
-		handleSubmit();
+		if (dropDownType !== 'create-task') handleSubmit();
 		setIsOpen(false);
 	};
 
