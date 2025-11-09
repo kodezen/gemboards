@@ -8614,9 +8614,6 @@ const ProjectMenus = ({
         }
       },
       children: projects.data?.length > 0 && projects.data.map((project, index, array) => {
-        console.log({
-          project
-        });
         return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.Fragment, {
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_16__.Flex, {
             alignItems: "center",
@@ -21233,7 +21230,15 @@ const ViewTask = ({
     onRequestClose: onDrawerClose,
     title: cardData?.title,
     size: "lg",
-    backdrop: false,
+    backdrop: false
+    // ZBDrawer
+    // open={isOpen}
+    // onOpenChange={onDrawerClose}
+    // closeOnInteractOutside={true}
+    // title={cardData?.title}
+    // size="lg"
+    // backdrop={false}
+    ,
     children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(formik__WEBPACK_IMPORTED_MODULE_21__.Formik, {
       enableReinitialize: true,
       initialValues: {
@@ -21428,7 +21433,7 @@ const ViewTask = ({
         })]
       })
     })
-  });
+  }, cardData?.id);
 };
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (ViewTask);
 
@@ -23018,6 +23023,7 @@ const SortableColumn = ({
       gap: isListTab ? "0px" : "8px",
       width: tabView === "Grid" ? "256px" : "100%",
       bg: tabView === "Grid" ? (0,_helper__WEBPACK_IMPORTED_MODULE_7__.adjustOpacity)(baseBg, 0.06) : "transparent",
+      ...listeners,
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_23__.Box, {
         ...attributes,
         display: "flex",
@@ -23114,7 +23120,14 @@ const SortableColumn = ({
             openCardId: openCardId,
             setOpenCardId: setOpenCardId,
             onCardPriorityChange: priority => handleUpdateCardPriority(card, priority),
-            onCardDateChange: date => handleUpdateCardDate(card, date)
+            onCardDateChange: date => handleUpdateCardDate(card, date),
+            formatDate: formatDate,
+            newTask: newTask,
+            setNewTask: setNewTask,
+            setCurrentColumnId: setCurrentColumnId,
+            column: column,
+            setOpenTaskInput: setOpenTaskInput,
+            openTaskInput: openTaskInput
           }, card.id)) :
           /*#__PURE__*/
           // This acts as a droppable area for empty columns

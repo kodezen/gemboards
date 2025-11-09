@@ -580,6 +580,14 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, columnIndex, cardIndex })
             title={cardData?.title}
             size="lg"
             backdrop={false}
+            // ZBDrawer
+            // open={isOpen}
+            // onOpenChange={onDrawerClose}
+            // closeOnInteractOutside={true}
+            // title={cardData?.title}
+            // size="lg"
+            // backdrop={false}
+            key={cardData?.id}
         >
             <Formik
                 enableReinitialize

@@ -154,7 +154,7 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
                 }}
             >
                 {projects.data?.length > 0 && projects.data.map((project, index, array) => {
-                    console.log({project});
+
                     return (
                         <>
                             <Flex

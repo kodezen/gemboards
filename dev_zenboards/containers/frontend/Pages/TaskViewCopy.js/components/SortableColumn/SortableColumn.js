@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Box, Button, Editable, Flex, Icon, IconButton } from "@chakra-ui/react";
+import { Box, Button, Editable, Flex, Icon, IconButton, Text } from "@chakra-ui/react";
 import { __ } from "@wordpress/i18n";
 import {
   SortableContext,
@@ -190,6 +190,7 @@ const SortableColumn = ({
             _hover={{ bg: 'transparent', color: 'gray.700' }}
             _active={{ cursor: 'grabbing' }}
           />
+
           <Button
             onClick={() =>
               setToggleOn((prev) => {
@@ -216,6 +217,7 @@ const SortableColumn = ({
         gap={isListTab ? "0px" : "8px"}
         width={tabView === "Grid" ? "256px" : "100%"}
         bg={tabView === "Grid" ? adjustOpacity(baseBg, 0.06) : "transparent"}
+        {...listeners}
       >
         {/* Column header */}
         <Box
@@ -339,6 +341,14 @@ const SortableColumn = ({
                       handleUpdateCardPriority(card, priority)
                     }
                     onCardDateChange={(date) => handleUpdateCardDate(card, date)}
+
+                    formatDate={formatDate}
+                    newTask={newTask}
+                    setNewTask={setNewTask}
+                    setCurrentColumnId={setCurrentColumnId}
+                    column={column}
+                    setOpenTaskInput={setOpenTaskInput}
+                    openTaskInput={openTaskInput}
                   />
                 ))
               ) : (
