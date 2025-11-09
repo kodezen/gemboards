@@ -75,8 +75,8 @@ class RewriteRules {
 		);
 
 		add_rewrite_rule(
-			"^$path/projects/([0-9]+)/folders/([a-zA-Z0-9-_]+)/?$",
-			'index.php?zenboards_app_route=projects&project_id=$matches[1]&folder_title=$matches[2]',
+			"^$path/projects/([0-9]+)/folders/([0-9]+)/?$",
+			'index.php?zenboards_app_route=projects&project_id=$matches[1]&folder_id=$matches[2]',
 			'top'
 		);
 

@@ -6,8 +6,6 @@ use ZenBoards\Classes\AbstractAjaxHandler;
 use ZenBoards\Classes\Exception\ZenboardsException;
 use ZenBoards\Classes\Exception\ZenboardsInvalidArgumentException;
 use ZenBoards\Collections\FolderCollection;
-use ZenBoards\WpOrm\DB;
-use ZenBoards\Schemas\FolderSchema;
 use ZenBoards\Utils\Helper;
 
 if ( ! defined( "ABSPATH" ) ) {
