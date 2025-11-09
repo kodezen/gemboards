@@ -193,6 +193,8 @@ const FolderMap = ({
                                                 e.preventDefault();
                                                 toggleFolder(folder?.id);
                                                 navigate(`/projects/${project?.id}/folders/${folder?.title}`);
+                                                // TODO
+                                                // navigate(`/projects/${project?.id}/folders/${folder?.slug}`);
                                             }}
                                         >
                                             <Flex alignItems="center" gap={2} padding={2} cursor="pointer">

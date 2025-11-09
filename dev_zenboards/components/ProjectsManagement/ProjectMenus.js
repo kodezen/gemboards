@@ -7,19 +7,18 @@ import ZBMenu from '@ZBComponents/Chakra/ZBMenu';
 import { useState } from 'react';
 import CreateFolder from './CreateFolder';
 import CreateBoard from './CreateBoard';
+import MarketingTag from '@ZBComponents/MarketingTag';
+import { current_user_can } from '@ZBUtils/helper';
+import { reactRenderIcon } from '@ZBComponents/IconPicker/helper';
+import { showNotification } from '@ZBRedux/slices/notificationSlice/notificationSlice';
+import { useNavigate } from 'react-router-dom';
 
 //icons
 import { GoPlus } from 'react-icons/go';
 import FolderMap from './FolderMap';
 import { FaRegTrashAlt } from 'react-icons/fa';
 import { LuPencil } from 'react-icons/lu';
-import MarketingTag from '@ZBComponents/MarketingTag';
 import { folderIcon, projectIcon, scrumIcon } from '../../../assets/icons';
-import { current_user_can } from '@ZBUtils/helper';
-import { reactRenderIcon } from '@ZBComponents/IconPicker/helper';
-import { showNotification } from '@ZBRedux/slices/notificationSlice/notificationSlice';
-import { useNavigate } from 'react-router-dom';
-import ProjectView from './components/ProjectView';
 
 const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
     const projects = useSelector(state => state.projects);
@@ -154,7 +153,6 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
                 }}
             >
                 {projects.data?.length > 0 && projects.data.map((project, index, array) => {
-
                     return (
                         <>
                             <Flex
@@ -166,6 +164,7 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
                                     toggleProject(project?.id)
                                 }}
                                 cursor="pointer"
+                                padding="0px 16px 0px 0px"
                             >
                                 <Flex gap={2} alignItems="center">
                                     <Button
