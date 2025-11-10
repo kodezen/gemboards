@@ -7,8 +7,7 @@ import { API, makeRequest, namespace, useQuery } from '@ZBUtils/helper';
 // import ColumnCard from '@ZBComponents/Card/ColumnCard';
 import { Formik } from 'formik';
 import { useDispatch } from 'react-redux';
-import { setTaskPriority } from '@ZBRedux/slices/BoardSlice/TaskDetailsActions/TaskDetailsActions'; // <-- adjust if path differs
-import { updateCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
+import { createCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
 import ViewTask from '../../ViewTaskDrawer';
 import ColumnCard from './ColumnCard';
 
@@ -104,7 +103,7 @@ const SortableCard = ({
                         sort_order: card.sort_order,
                     };
 
-                    dispatch(updateCard(payload));
+                    dispatch(createCard(payload));
                 }}
             >
                 <ColumnCard
