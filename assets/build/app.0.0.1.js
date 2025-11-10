@@ -19865,8 +19865,12 @@ const CustomDateDropdown = ({
     handleSubmit,
     values
   } = (0,formik__WEBPACK_IMPORTED_MODULE_5__.useFormikContext)();
-  const [startDate] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(new Date());
+  const initial = values?.due_date && !isNaN(new Date(values.due_date)) ? new Date(values.due_date) : null;
+  const [tempDate, setTempDate] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(initial);
   const handleSave = async () => {
+    if (tempDate) {
+      setFieldValue('due_date', (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_3__.formatDateForTaskDetails)(tempDate));
+    }
     if (dropDownType !== 'create-task') handleSubmit();
     setIsOpen(false);
   };
@@ -19897,12 +19901,10 @@ const CustomDateDropdown = ({
         onClick: () => setIsOpen(false),
         children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(react_icons_ri__WEBPACK_IMPORTED_MODULE_9__.RiCloseLargeLine, {})
       })]
-    }), console.log({
-      values
-    }, values?.due_date && !isNaN(new Date(values.due_date)) ? new Date(values.due_date) : null), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(react_datepicker__WEBPACK_IMPORTED_MODULE_10__["default"], {
-      selected: values?.due_date && !isNaN(new Date(values.due_date)) ? new Date(values.due_date) : null,
-      onChange: date => setFieldValue('due_date', (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_3__.formatDateForTaskDetails)(date)),
-      minDate: startDate,
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(react_datepicker__WEBPACK_IMPORTED_MODULE_10__["default"], {
+      selected: tempDate,
+      onChange: date => setTempDate(date) // ✅ local state only
+      ,
       dateFormat: "yyyy-MM-dd",
       inline: true
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Flex, {
@@ -19916,7 +19918,7 @@ const CustomDateDropdown = ({
         gap: "4px",
         children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.Input, {
           width: "50%",
-          value: values?.due_date && !isNaN(new Date(values.due_date)) ? (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_3__.formatDateForTaskDetails)(new Date(values.due_date)) : '',
+          value: tempDate ? (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_3__.formatDateForTaskDetails)(tempDate) : '',
           readOnly: true,
           placeholder: "YYYY-MM-DD"
         })
@@ -19937,7 +19939,10 @@ const CustomDateDropdown = ({
         width: "100%",
         size: "xs",
         variant: "outline",
-        onClick: () => setFieldValue('due_date', ''),
+        onClick: () => {
+          setTempDate(null);
+          setFieldValue('due_date', "");
+        },
         children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Remove', 'zenboards')
       })]
     })]
@@ -23215,7 +23220,7 @@ const ColumnCard = ({
             variant: "plain",
             children: [!dueDate && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(react_icons_fa__WEBPACK_IMPORTED_MODULE_29__.FaRegCalendarAlt, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.Text, {
               ml: "4px",
-              children: dueDate ? dueDate : (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Set Dates", "zenboards")
+              children: dueDate ? dueDate : ""
             })]
           }), isOpenAddDate && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_ViewTaskDrawer_CustomDateSelector_js__WEBPACK_IMPORTED_MODULE_8__["default"], {
             setIsOpen: setOpenAddDate,

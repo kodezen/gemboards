@@ -403,7 +403,7 @@ const ColumnCard = ({
                                 variant="plain"
                             >
                                 {!dueDate && <FaRegCalendarAlt />}
-                                <Text ml="4px">{dueDate ? dueDate : __("Set Dates", "zenboards")}</Text>
+                                <Text ml="4px">{dueDate ? dueDate : ""}</Text>
                             </Button>
 
                             {(isOpenAddDate) && (
