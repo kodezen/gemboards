@@ -8055,7 +8055,8 @@ const FolderMap = ({
   const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_8__.useDispatch)();
   const {
     projectId,
-    folderTitle
+    folderTitle,
+    boardId
   } = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_7__.useParams)();
   const projects = (0,react_redux__WEBPACK_IMPORTED_MODULE_8__.useSelector)(state => state.projects.data);
   const folders = (0,react_redux__WEBPACK_IMPORTED_MODULE_8__.useSelector)(state => state.projects.folders);
@@ -8079,17 +8080,19 @@ const FolderMap = ({
   };
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.Fragment, {
     children: openProjects.includes(project.id) && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Box, {
-      ml: 6,
+      ml: 2,
       mt: 1,
       children: [projectBoards.length > 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.Fragment, {
         children: projectBoards.map((board, index) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Flex, {
           justifyContent: "space-between",
           alignItems: "center",
           pr: 4,
-          _hover: {
-            bg: 'gray.100'
-          },
           borderRadius: 2,
+          bg: Number(board.id) === Number(boardId) ? 'var(--zenboards-primary-light)' : 'transparent',
+          _hover: {
+            bg: Number(board.id) === Number(boardId) ? 'var(--zenboards-primary-light)' : 'var(--zenboards-secondary-color)'
+          },
+          width: "calc(100% - 16px)",
           cursor: "pointer",
           onClick: () => {
             navigate(`/boards/${board.id}`);
@@ -8208,9 +8211,11 @@ const FolderMap = ({
               justifyContent: "space-between",
               alignItems: "center",
               pr: 4,
+              bg: folderTitle === folder.title ? 'var(--zenboards-primary-light)' : 'transparent',
               _hover: {
-                bg: 'gray.100'
+                bg: folderTitle === folder.title ? 'var(--zenboards-primary-light)' : 'var(--zenboards-secondary-color)'
               },
+              width: "calc(100% - 16px)",
               borderRadius: 2,
               onClick: e => {
                 e.stopPropagation();
@@ -8297,14 +8302,16 @@ const FolderMap = ({
                   justifyContent: "space-between",
                   alignItems: "center",
                   pr: 4,
-                  _hover: {
-                    bg: 'gray.100'
-                  },
                   borderRadius: 2,
                   cursor: "pointer",
                   onClick: () => {
                     navigate(`/boards/${board.id}`);
                   },
+                  bg: Number(board.id) === Number(boardId) ? 'var(--zenboards-primary-light)' : 'transparent',
+                  _hover: {
+                    bg: Number(board.id) === Number(boardId) ? 'var(--zenboards-primary-light)' : 'var(--zenboards-secondary-color)'
+                  },
+                  width: "calc(100% - 16px)",
                   children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Flex, {
                     alignItems: "center",
                     gap: 2,
@@ -9099,7 +9106,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
 /* harmony import */ var _ZBRedux_slices_projectSlice_projectSlice__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @ZBRedux/slices/projectSlice/projectSlice */ "./dev_zenboards/redux/slices/projectSlice/projectSlice.js");
-/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/dist/react-redux.mjs");
+/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/dist/react-redux.mjs");
 /* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/flex/flex.js");
 /* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/typography/text.js");
 /* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/button/button.js");
@@ -9114,7 +9121,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @ZBUtils/helper */ "./dev_zenboards/utils/helper.js");
 /* harmony import */ var _ZBComponents_IconPicker_helper__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @ZBComponents/IconPicker/helper */ "./dev_zenboards/components/IconPicker/helper.js");
 /* harmony import */ var _ZBRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @ZBRedux/slices/notificationSlice/notificationSlice */ "./dev_zenboards/redux/slices/notificationSlice/notificationSlice.js");
-/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! react-router-dom */ "./node_modules/react-router/dist/development/chunk-DQRVZFIR.mjs");
+/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! react-router-dom */ "./node_modules/react-router/dist/development/chunk-DQRVZFIR.mjs");
 /* harmony import */ var react_icons_go__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! react-icons/go */ "./node_modules/react-icons/go/index.mjs");
 /* harmony import */ var _FolderMap__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./FolderMap */ "./dev_zenboards/components/ProjectsManagement/FolderMap.js");
 /* harmony import */ var react_icons_fa__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! react-icons/fa */ "./node_modules/react-icons/fa/index.mjs");
@@ -9149,8 +9156,12 @@ const ProjectMenus = ({
   setOpenModal,
   toggleOpen
 }) => {
-  const projects = (0,react_redux__WEBPACK_IMPORTED_MODULE_13__.useSelector)(state => state.projects);
-  const navigate = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_14__.useNavigate)();
+  const {
+    projectId: project_ID
+  } = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_13__.useParams)();
+  const projects = (0,react_redux__WEBPACK_IMPORTED_MODULE_14__.useSelector)(state => state.projects);
+  const navigate = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_13__.useNavigate)();
+  const location = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_13__.useLocation)();
   const [openFolders, setOpenFolders] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(() => {
     const saved = localStorage.getItem('zenboards_open_folders');
     return saved ? JSON.parse(saved) : [];
@@ -9168,7 +9179,7 @@ const ProjectMenus = ({
     setOpenFolderModal(false);
     setFolderId(null);
   };
-  const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_13__.useDispatch)();
+  const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_14__.useDispatch)();
   const toggleProject = projectId => {
     setOpenProjects(prev => {
       const newOpenProjects = prev.includes(projectId) ? prev.filter(id => id !== projectId) : [...prev, projectId];
@@ -9285,8 +9296,14 @@ const ProjectMenus = ({
               navigate("/projects/" + project?.id);
               toggleProject(project?.id);
             },
-            cursor: "pointer",
-            padding: "0px 16px 0px 0px",
+            cursor: "pointer"
+            // padding="0px 16px 0px 0px"
+            ,
+            width: "calc(100% - 16px)",
+            bg: location.pathname === `/projects/${project?.id}` ? 'blue.100' : 'transparent',
+            _hover: {
+              bg: location.pathname === `/projects/${project?.id}` ? 'blue.200' : 'gray.100'
+            },
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_15__.Flex, {
               gap: 2,
               alignItems: "center",

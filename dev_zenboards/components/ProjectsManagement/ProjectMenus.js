@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { __ } from '@wordpress/i18n';
 import { deleteProject } from '@ZBRedux/slices/projectSlice/projectSlice';
 import { useDispatch, useSelector } from 'react-redux';
@@ -11,7 +11,7 @@ import MarketingTag from '@ZBComponents/MarketingTag';
 import { current_user_can } from '@ZBUtils/helper';
 import { reactRenderIcon } from '@ZBComponents/IconPicker/helper';
 import { showNotification } from '@ZBRedux/slices/notificationSlice/notificationSlice';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
 
 //icons
 import { GoPlus } from 'react-icons/go';
@@ -21,8 +21,10 @@ import { LuPencil } from 'react-icons/lu';
 import { folderIcon, projectIcon, scrumIcon } from '../../../assets/icons';
 
 const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
+    const { projectId: project_ID } = useParams();
     const projects = useSelector(state => state.projects);
     const navigate = useNavigate();
+    const location = useLocation();
     const [openFolders, setOpenFolders] = useState(() => {
         const saved = localStorage.getItem('zenboards_open_folders');
         return saved ? JSON.parse(saved) : [];
@@ -164,7 +166,12 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
                                     toggleProject(project?.id)
                                 }}
                                 cursor="pointer"
-                                padding="0px 16px 0px 0px"
+                                // padding="0px 16px 0px 0px"
+                                width="calc(100% - 16px)"
+                                bg={location.pathname === `/projects/${project?.id}` ? 'blue.100' : 'transparent'}
+                                _hover={{
+                                    bg: location.pathname === `/projects/${project?.id}` ? 'blue.200' : 'gray.100',
+                                }}
                             >
                                 <Flex gap={2} alignItems="center">
                                     <Button

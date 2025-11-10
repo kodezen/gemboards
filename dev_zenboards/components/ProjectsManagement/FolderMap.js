@@ -30,7 +30,7 @@ const FolderMap = ({
     // console.log({ openFolders, openProjects });
     const navigate = useNavigate();
     const dispatch = useDispatch();
-    const { projectId, folderTitle } = useParams();
+    const { projectId, folderTitle, boardId } = useParams();
     const projects = useSelector(state => state.projects.data);
     const folders = useSelector(state => state.projects.folders);
     const boards = useSelector(state => state.boards.data);
@@ -68,7 +68,7 @@ const FolderMap = ({
     return (
         <>
             {openProjects.includes(project.id) && (
-                <Box ml={6} mt={1}>
+                <Box ml={2} mt={1}>
                     {projectBoards.length > 0 && (
                         <>
                             {projectBoards.map((board, index) => (
@@ -77,8 +77,10 @@ const FolderMap = ({
                                     justifyContent="space-between"
                                     alignItems="center"
                                     pr={4}
-                                    _hover={{ bg: 'gray.100' }}
                                     borderRadius={2}
+                                    bg={Number(board.id) === Number(boardId) ? 'var(--zenboards-primary-light)' : 'transparent'}
+                                    _hover={{ bg: Number(board.id) === Number(boardId) ? 'var(--zenboards-primary-light)' : 'var(--zenboards-secondary-color)' }}
+                                    width="calc(100% - 16px)"
                                     cursor="pointer"
                                     onClick={() => {
                                         navigate(`/boards/${board.id}`);
@@ -186,7 +188,9 @@ const FolderMap = ({
                                             justifyContent="space-between"
                                             alignItems="center"
                                             pr={4}
-                                            _hover={{ bg: 'gray.100' }}
+                                            bg={folderTitle === folder.title ? 'var(--zenboards-primary-light)' : 'transparent'}
+                                            _hover={{ bg: folderTitle === folder.title ? 'var(--zenboards-primary-light)' : 'var(--zenboards-secondary-color)' }}
+                                            width="calc(100% - 16px)"
                                             borderRadius={2}
                                             onClick={(e) => {
                                                 e.stopPropagation();
@@ -268,12 +272,14 @@ const FolderMap = ({
                                                             justifyContent="space-between"
                                                             alignItems="center"
                                                             pr={4}
-                                                            _hover={{ bg: 'gray.100' }}
                                                             borderRadius={2}
                                                             cursor="pointer"
                                                             onClick={() => {
                                                                 navigate(`/boards/${board.id}`);
                                                             }}
+                                                            bg={Number(board.id) === Number(boardId) ? 'var(--zenboards-primary-light)' : 'transparent'}
+                                                            _hover={{ bg: Number(board.id) === Number(boardId) ? 'var(--zenboards-primary-light)' : 'var(--zenboards-secondary-color)' }}
+                                                            width="calc(100% - 16px)"
                                                         >
                                                             <Flex alignItems="center" gap={2} padding={2}>
                                                                 <Box padding={1} borderRadius={1} color={board.icon_color}>
