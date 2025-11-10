@@ -27,7 +27,6 @@ import { addCheckListInCard } from '@ZBRedux/slices/BoardSlice/checkList/checkLi
 import ZBTabs from '@ZBComponents/Chakra/Tabs';
 import ListTab from './components/TaskViewTabs/ListTab.js';
 import GridTab from './components/TaskViewTabs/GridTab.js';
-import BoardTopBar from '@ZBComponents/TobBar/BoardTopBar.js';
 //icons
 import { IoFilter } from "react-icons/io5";
 import { GiAncientColumns } from "react-icons/gi";
@@ -218,8 +217,6 @@ const TaskViewCopy = () => {
                 <TaskSkeleton />
             ) : (
                 <>
-                    {/* <BoardTopBar /> */}
-
                     <ZBTabs
                         tabs={tabs}
                         // tabs={[]}
