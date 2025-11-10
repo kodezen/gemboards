@@ -20132,6 +20132,22 @@ const Labels = ({
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     fetchLabels();
   }, []);
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    const handleClickOutside = event => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        setIsOpen(false);
+        setIsOpenForm(false);
+      }
+    };
+    if (isOpen || isOpenForm) {
+      document.addEventListener('mousedown', handleClickOutside);
+    } else {
+      document.removeEventListener('mousedown', handleClickOutside);
+    }
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [isOpen, isOpenForm]);
   const saveLabel = async () => {
     if (!labelTitle.trim()) return;
     setLoading(true);
@@ -20189,7 +20205,7 @@ const Labels = ({
       gap: "6px",
       wrap: "wrap",
       mb: "6px",
-      children: selectedLabelObjs.length > 0 ? selectedLabelObjs.map(l => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Flex, {
+      children: selectedLabelObjs.length > 0 && selectedLabelObjs.map(l => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Flex, {
         align: "center",
         px: "8px",
         py: "2px",
@@ -20201,11 +20217,7 @@ const Labels = ({
           color: l?.meta?.text_color || l?.text_color || '#000',
           children: l.name
         })
-      }, l.id)) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Text, {
-        fontSize: "12px",
-        color: "gray.500",
-        children: "No labels selected"
-      })
+      }, l.id))
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Button, {
       onClick: () => setIsOpen(!isOpen),
       size: "xs",
@@ -20241,8 +20253,9 @@ const Labels = ({
         width: "100%",
         children: (labels && labels.length > 0 ? labels : boardLabels).length > 0 ? (labels && labels.length > 0 ? labels : boardLabels).map(label => {
           const isChecked = selectedSlugs.includes(label.slug);
+          console.log(isChecked, label.slug, selectedSlugs);
           return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.CheckboxRoot, {
-            isChecked: isChecked,
+            defaultChecked: isChecked,
             onChange: e => {
               const next = e.target.checked ? Array.from(new Set([...selectedSlugs, label.slug])) : selectedSlugs.filter(s => s !== label.slug);
               setFieldValue('labels', next);
@@ -20303,7 +20316,7 @@ const Labels = ({
       })]
     }), isOpenForm && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Flex, {
       width: "300px",
-      top: "24%",
+      top: "31%",
       left: "160px",
       position: "absolute",
       zIndex: "9999",

@@ -41,6 +41,24 @@ const Labels = ({ cardData = {} }) => {
     fetchLabels();
   }, []);
 
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        setIsOpen(false);
+        setIsOpenForm(false);
+      }
+    };
+
+    if (isOpen || isOpenForm) {
+      document.addEventListener('mousedown', handleClickOutside);
+    } else {
+      document.removeEventListener('mousedown', handleClickOutside);
+    }
+
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [isOpen, isOpenForm]);
   const saveLabel = async () => {
     if (!labelTitle.trim()) return;
 
@@ -106,7 +124,7 @@ const Labels = ({ cardData = {} }) => {
     <>
       {/* Selected label */}
       <Flex gap="6px" wrap="wrap" mb="6px">
-        {selectedLabelObjs.length > 0 ? (
+        {selectedLabelObjs.length > 0 && (
           selectedLabelObjs.map(l => (
             <Flex
               key={l.id}
@@ -121,8 +139,6 @@ const Labels = ({ cardData = {} }) => {
               </Text>
             </Flex>
           ))
-        ) : (
-          <Text fontSize="12px" color="gray.500">No labels selected</Text>
         )}
       </Flex>
 
@@ -162,10 +178,11 @@ const Labels = ({ cardData = {} }) => {
             {(labels && labels.length > 0 ? labels : boardLabels).length > 0 ? (
               (labels && labels.length > 0 ? labels : boardLabels).map((label) => {
                 const isChecked = selectedSlugs.includes(label.slug);
+                console.log(isChecked, label.slug, selectedSlugs);
                 return (
                   <Checkbox.Root
                     key={label.id}
-                    isChecked={isChecked}
+                    defaultChecked={isChecked}
                     onChange={(e) => {
                       const next = e.target.checked
                         ? Array.from(new Set([...selectedSlugs, label.slug]))
@@ -245,7 +262,7 @@ const Labels = ({ cardData = {} }) => {
       {isOpenForm && (
         <Flex
           width="300px"
-          top="24%"
+          top="31%"
           left="160px"
           position="absolute"
           zIndex="9999"
