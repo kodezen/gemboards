@@ -64,6 +64,7 @@ const ProjectBreadcrumbs = () => {
                         fontWeight="400" fontSize="14px" lineHeight="20px" color="var(--zenboards-font-color)" padding="4px 12px" height="auto"
                         onClick={() =>
                             navigate(`/projects/${currentProject?.id}/folders/${encodeURIComponent(currentFolder?.title)}`)
+                            // navigate(`/projects/${currentProject?.id}/folders/${encodeURIComponent(currentFolder?.id)}`)
                         }
                     >
                         {currentFolder?.title}

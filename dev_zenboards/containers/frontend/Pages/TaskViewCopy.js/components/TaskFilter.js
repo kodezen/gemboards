@@ -3,7 +3,6 @@ import { __ } from '@wordpress/i18n';
 import ZBCustomDrawer from '@ZBComponents/Chakra/ZBDrawer/ZBCustomDrawer';
 import {
   AvatarFallback,
-  AvatarImage,
   AvatarRoot,
   CheckboxHiddenInput,
   CheckboxControl,
