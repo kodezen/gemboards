@@ -15,12 +15,7 @@ import { __ } from '@wordpress/i18n';
 import IconPicker from '@ZBComponents/IconPicker/IconPicker';
 import * as FaIcons from "react-icons/fa";
 import * as MdIcons from "react-icons/md";
-
-const colors = [
-    '#F43F5E', '#0EA5E9', '#10B981', '#8B5CF6', '#F59E0B', '#64748B',
-    '#1E293B', '#A855F7', '#14B8A6', '#F87171', '#C084FC', '#60A5FA',
-    '#4ADE80', '#FACC15', '#FB923C', '#94A3B8', '#18181B', '#F5F5F5',
-];
+import { kodeZenCustomColors } from '@ZBUtils/helper';
 
 const allIcons = { ...FaIcons, ...MdIcons };
 
@@ -68,7 +63,7 @@ const ItemBackground = ({ onColorChange, onIconChange, showIcons = true }) => {
                             </Popover.Title>
 
                             <HStack spacing={2} paddingBlock="16px" wrap="wrap">
-                                {colors.map((color, index) => (
+                                {kodeZenCustomColors.map((color, index) => (
                                     <Box
                                         key={index}
                                         p="2px"

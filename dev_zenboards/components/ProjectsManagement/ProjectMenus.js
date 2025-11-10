@@ -1,17 +1,16 @@
-import React, { useEffect } from 'react';
+import React, { useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { deleteProject } from '@ZBRedux/slices/projectSlice/projectSlice';
 import { useDispatch, useSelector } from 'react-redux';
 import { Box, Button, Flex, Icon, Menu, Portal, Text } from '@chakra-ui/react';
 import ZBMenu from '@ZBComponents/Chakra/ZBMenu';
-import { useState } from 'react';
 import CreateFolder from './CreateFolder';
 import CreateBoard from './CreateBoard';
 import MarketingTag from '@ZBComponents/MarketingTag';
 import { current_user_can } from '@ZBUtils/helper';
 import { reactRenderIcon } from '@ZBComponents/IconPicker/helper';
 import { showNotification } from '@ZBRedux/slices/notificationSlice/notificationSlice';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 
 //icons
 import { GoPlus } from 'react-icons/go';
@@ -19,10 +18,12 @@ import FolderMap from './FolderMap';
 import { FaRegTrashAlt } from 'react-icons/fa';
 import { LuPencil } from 'react-icons/lu';
 import { folderIcon, projectIcon, scrumIcon } from '../../../assets/icons';
+import { plusIcon } from '../../../assets/staticIcons';
 
 const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
     const projects = useSelector(state => state.projects);
     const navigate = useNavigate();
+    const location = useLocation();
     const [openFolders, setOpenFolders] = useState(() => {
         const saved = localStorage.getItem('zenboards_open_folders');
         return saved ? JSON.parse(saved) : [];
@@ -121,7 +122,7 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
                         height="auto"
                         onClick={() => setOpenModal(true)}
                     >
-                        <GoPlus />
+                        {plusIcon()}
                     </Button>
                 )}
             </Flex>
@@ -158,28 +159,34 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
                             <Flex
                                 alignItems="center"
                                 justifyContent="space-between"
+                                width="calc(100% - 16px)"
+                                borderRadius="4px"
+                                bg={location.pathname === `/projects/${project?.id}` ? 'var(--zenboards-primary-light)' : 'transparent'}
                                 marginTop={array.length > 1 && index !== 0 ? "12px" : "0px"}
+                                mb={2}
+                                padding="6px 8px"
                                 onClick={() => {
                                     navigate("/projects/" + project?.id)
                                     toggleProject(project?.id)
                                 }}
+                                _hover={{
+                                    bg: location.pathname === `/projects/${project?.id}` ? 'var(--zenboards-primary-light)' : 'var(--zenboards-secondary-color)',
+                                }}
                                 cursor="pointer"
-                                padding="0px 16px 0px 0px"
                             >
                                 <Flex gap={2} alignItems="center">
-                                    <Button
-                                        size="xs"
-                                        variant="plain"
-                                        background={project?.color}
-                                        borderRadius="4px"
-                                        fontSize="10px"
-                                        fontWeight="600"
-                                        lineHeight="14px"
-                                        color="var(--zenboards-secondary-color)"
-                                        padding="2px 8px"
+                                    <Text 
+                                        background={project?.color} 
+                                        fontSize="10px" 
+                                        fontWeight="600" 
+                                        lineHeight="14px" 
+                                        color="var(--zenboards-secondary-color)" 
+                                        borderRadius="4px" boxSize="20px" 
+                                        padding="3px 6px"
                                     >
                                         {reactRenderIcon(project?.icon)}
-                                    </Button>
+                                    </Text>
+
                                     {toggleOpen && (
                                         <Text fontSize="14px" fontWeight="500" lineHeight="20px">
                                             {project?.title}
@@ -190,12 +197,12 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
                                 <Flex gap={2} alignItems="center">
                                     <ZBMenu
                                         variant="ghost"
+                                        btnStyles={{height: "auto"}}
                                         items={[
                                             {
                                                 label: __('Update', 'zenboards'),
                                                 value: 'update',
                                                 icon: <LuPencil />,
-                                                styles: { fontWeight: '600' },
                                                 onClick: () => {
                                                     setId(project?.id);
                                                     setOpenModal(true);
@@ -207,7 +214,6 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
                                                 icon: <FaRegTrashAlt />,
                                                 styles: {
                                                     color: 'fg.error',
-                                                    fontWeight: '600',
                                                     _hover: { bg: 'bg.error', color: 'fg.error' },
                                                 },
                                                 onClick: () => handleDelete(project?.id),
