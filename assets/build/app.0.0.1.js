@@ -23111,8 +23111,8 @@ const ColumnCard = ({
                   suffix: openAddMembers ? 'task-modal' : 'task-modal-right',
                   addAction: handleAssigneeMemberToCard,
                   removeAction: handleRemoveMember,
-                  top: "90%",
-                  left: "-60%"
+                  top: "100%",
+                  left: "56%"
                 })]
               })
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_23__.TableCell, {
@@ -23143,7 +23143,7 @@ const ColumnCard = ({
                   cardIndex: cardIndex,
                   cardData: formCard,
                   top: "45px",
-                  left: "-50%",
+                  left: "60%",
                   dropDownType: 'listView'
                 })]
               })

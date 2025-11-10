@@ -291,8 +291,8 @@ const ColumnCard = ({
                                                 suffix={openAddMembers ? 'task-modal' : 'task-modal-right'}
                                                 addAction={handleAssigneeMemberToCard}
                                                 removeAction={handleRemoveMember}
-                                                top={"90%"}
-                                                left={"-60%"}
+                                                top={"100%"}
+                                                left={"56%"}
                                             />
                                         )}
                                     </>
@@ -325,7 +325,7 @@ const ColumnCard = ({
                                                 cardIndex={cardIndex}
                                                 cardData={formCard}
                                                 top={"45px"}
-                                                left={"-50%"}
+                                                left={"60%"}
                                                 dropDownType={'listView'}
                                             />
                                         )}
