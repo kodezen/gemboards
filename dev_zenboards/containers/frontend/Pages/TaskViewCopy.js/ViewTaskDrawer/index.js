@@ -521,6 +521,8 @@ import MoveCardDropdown from './MoveCardDropdown';
 import ReactModalDrawer from '@ZBComponents/Chakra/ReactModalDrawer';
 import CustomDateDropdown from './CustomDateSelector';
 import ZBCustomDrawer from '@ZBComponents/Chakra/ZBDrawer/ZBCustomDrawer';
+import ZBTabs from '@ZBComponents/Chakra/Tabs';
+import RenderTabContent from './RenderTabContent';
 
 const priorityOptions = [
     { value: 'high', label: <Text as="span" color="#C9372C" display="flex" alignItems="center" gap="6px"><CiFlag1 /> {__('High', 'zenboards')}</Text> },
@@ -533,10 +535,27 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, columnIndex, cardIndex })
     const navigate = useNavigate();
     const boards = useSelector((state) => state.boards);
     const currentBoard = boards?.data.find((b) => Number(b.id) === Number(cardData?.board_id));
-
     const [uploadedPreviews, setUploadedPreviews] = useState([]);
     const [isEditingDesc, setIsEditingDesc] = useState(false);
     const [isOpenMoveCard, setIsOpenMoveCard] = useState(false);
+
+    const tabsData = [
+        {
+            label: __("All", "zenboards"),
+            value: "all",
+            content: <RenderTabContent data={[...cardData?.comments ?? [], ...cardData?.activity ?? []]} isComment={false} isActivity={false} cardData={cardData} />
+        },
+        {
+            label: __("Comments", "zenboards"),
+            value: "comments",
+            content: <RenderTabContent data={cardData?.comments ?? []} isComment={true} cardData={cardData} />
+        },
+        // {
+        //     label: __("Activity", "zenboards"),
+        //     value: "activity",
+        //     content: <RenderTabContent data={cardData?.activity ?? []} isActivity={true} />
+        // },
+    ]
 
     const onDrawerClose = () => {
         navigate(`/boards/${cardData?.board_id}`);
@@ -641,9 +660,7 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, columnIndex, cardIndex })
                         {/* <Assignee cardData={cardData} /> */}
 
                         {/* DATE */}
-                        <CardDate
-                            cardData={cardData}
-                        />
+                        <CardDate cardData={cardData} />
 
                         {/* PRIORITY */}
                         <Flex alignItems="center" mt={2}>
@@ -675,9 +692,7 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, columnIndex, cardIndex })
                                     {__('Label', 'zenboards')}
                                 </Text>
                             </Flex>
-                            <Labels 
-                                cardData={cardData}
-                            />
+                            <Labels cardData={cardData} />
                         </Flex>
 
                         {/* DESCRIPTION */}
@@ -720,7 +735,7 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, columnIndex, cardIndex })
                             {__("Attachments", "zenboards")}
                         </Text>
 
-                        <Button onClick={() => document.getElementById('fileInput').click()} display="flex" gap={1} alignItems="center" border="1px solid var(--zenboards-border-color)" bg="transparent" color="var(--zenboards-font-color)" width="100%" marginTop="12px">
+                        <Button onClick={() => document.getElementById('fileInput').click()} display="flex" gap={1} alignItems="center" border="1px solid var(--zenboards-border-color)" bg="transparent" color="var(--zenboards-font-color)" width="100%" margin="12px 0">
                             <FiUploadCloud /> {__("Upload", "zenboards")}
                         </Button>
 
@@ -750,6 +765,12 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, columnIndex, cardIndex })
                                 cardData={cardData}
                             />
                         )}
+
+                        <ZBTabs
+                            tabs={tabsData}
+                            defaultValue="all"
+                            onValueChange={({ value }) => setTabValue(value)}
+                        />
                     </>
                 )}
             </Formik>
