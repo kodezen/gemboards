@@ -110,8 +110,9 @@ const ListRow = ({
                                 />
 
                                 <Flex align="center" gap="6px" position={"relative"}>
+                                    {/* Moght need this in future */}
                                     {/* Assignees picker */}
-                                    <AvatarGroup size="xs" stacking="last-on-top">
+                                    {/* <AvatarGroup size="xs" stacking="last-on-top">
                                         {values?.assignees && values.assignees.length > 0 ? values.assignees.map((item) => (
                                             <Avatar.Root size="xs" key={item.name || item.id} position="relative" className="zenboards-avatar">
                                                 <Avatar.Fallback name={item.name} />
@@ -156,9 +157,6 @@ const ListRow = ({
                                             setIsOpen={setOpenAddMembers}
                                             suffix={openAddMembers ? 'task-modal' : 'task-modal-right'}
                                             addAction={(member) => {
-                                                console.log('member', member);  
-                                                console.log('values', values);
-                                                console.log('newTask', newTask);
                                                 const userId = member?.ID || member?.id;
                                                 const existing = Array.isArray(newTask?.assignees) ? newTask.assignees : [];
                                                 const already = existing.some(a => (a?.ID || a?.id) === userId);
@@ -184,7 +182,7 @@ const ListRow = ({
                                             top="125%"
                                             left="0%"
                                         />
-                                    )}
+                                    )} */}
 
                                     {/* Date picker */}
                                     <Box position="relative">
