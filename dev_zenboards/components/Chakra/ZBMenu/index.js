@@ -1,4 +1,4 @@
-import { Button, Icon, Menu, Portal, Text } from "@chakra-ui/react"
+import { Box, Button, Flex, Icon, Menu, Portal, Text } from "@chakra-ui/react"
 import { BsThreeDots } from "react-icons/bs";
 import { __ } from '@wordpress/i18n';
 import MarketingTag from "@ZBComponents/MarketingTag";
@@ -8,7 +8,7 @@ const ZBMenu = ({
     items = [],
     btnStyles = {},
     positioning = {},
-    variant = 'plain'
+    variant = 'plain',
 }) => {
     return (
         <Menu.Root positioning={positioning}>
@@ -40,9 +40,24 @@ const ZBMenu = ({
                                 cursor={item?.disabled ? "no-drop" : "pointer"}
                                 {...item.styles}
                             >
-                                {item?.icon}
-                                {__(item?.label, 'zenboards')}
-                                {item?.tag && <MarketingTag tag={item.tag} />}
+                                {item?.desc ? (
+                                    <Flex gap={2}>
+                                        {item?.icon}
+                                        <Flex direction="column" gap="2px">
+                                            <Box>
+                                                {__(item?.label, 'zenboards')}
+                                                {item?.tag && <MarketingTag tag={item.tag} />}
+                                            </Box>
+                                            {item?.desc && item?.desc}
+                                        </Flex>
+                                    </Flex>
+                                ) : (
+                                    <>
+                                        {item?.icon}
+                                        {__(item?.label, 'zenboards')}
+                                        {item?.tag && <MarketingTag tag={item.tag} />}
+                                    </>
+                                )}
                             </Menu.Item>
                         )}
                     </Menu.Content>
