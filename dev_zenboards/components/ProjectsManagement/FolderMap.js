@@ -112,7 +112,6 @@ const FolderMap = ({
                                                 label: __('Update', 'zenboards'),
                                                 value: 'update',
                                                 icon: <LuPencil />,
-                                                styles: { fontWeight: '500' },
                                                 onClick: () => {
                                                     setOpenBoardModal(true);
                                                     setBoardID(board.id);
@@ -122,7 +121,6 @@ const FolderMap = ({
                                                 label: __('Copy Link', 'zenboards'),
                                                 value: 'copy-link',
                                                 icon: <GoLink />,
-                                                styles: { fontWeight: '500' },
                                                 onClick: () => {
                                                     copyToClipboard(site_url + `/workspace/boards/${board.id}`);
                                                 },
@@ -132,7 +130,6 @@ const FolderMap = ({
                                                 value: 'color',
                                                 icon: <TbDroplet />,
                                                 tag: __('Coming Soon', 'zenboards'),
-                                                styles: { fontWeight: '500' },
                                                 disabled: true,
                                                 onClick: () => { },
                                             },
@@ -141,7 +138,6 @@ const FolderMap = ({
                                                 value: 'favorite',
                                                 icon: <FaRegStar />,
                                                 tag: __('Coming Soon', 'zenboards'),
-                                                styles: { fontWeight: '500' },
                                                 disabled: true,
                                                 onClick: () => { },
                                             },
@@ -150,7 +146,6 @@ const FolderMap = ({
                                                 value: 'duplicate',
                                                 icon: <LuCopy />,
                                                 tag: __('Coming Soon', 'zenboards'),
-                                                styles: { fontWeight: '500' },
                                                 disabled: true,
                                                 onClick: () => { },
                                             },
@@ -159,7 +154,6 @@ const FolderMap = ({
                                                 value: 'archive',
                                                 icon: <HiOutlineArchive />,
                                                 tag: __('Coming Soon', 'zenboards'),
-                                                styles: { fontWeight: '500' },
                                                 disabled: true,
                                                 onClick: () => { },
                                             },
@@ -169,7 +163,6 @@ const FolderMap = ({
                                                 icon: <FaRegTrashAlt />,
                                                 styles: {
                                                     color: 'fg.error',
-                                                    fontWeight: '600',
                                                     _hover: { bg: 'bg.error', color: 'fg.error' },
                                                 },
                                                 onClick: () => {
@@ -229,7 +222,6 @@ const FolderMap = ({
                                                         label: __('Update', 'zenboards'),
                                                         value: 'update',
                                                         icon: <LuPencil />,
-                                                        styles: { fontWeight: '600' },
                                                         onClick: () => {
                                                             setFolderId(folder.id);
                                                             setOpenFolderModal(true);
@@ -239,7 +231,6 @@ const FolderMap = ({
                                                         label: __('Create Board', 'zenboards'),
                                                         value: 'create',
                                                         icon: <FaPlus />,
-                                                        styles: { fontWeight: '600' },
                                                         onClick: () => {
                                                             setProjectId(project.id);
                                                             setFolderId(folder.id);
@@ -254,7 +245,6 @@ const FolderMap = ({
                                                         icon: <FaRegTrashAlt />,
                                                         styles: {
                                                             color: 'fg.error',
-                                                            fontWeight: '600',
                                                             _hover: { bg: 'bg.error', color: 'fg.error' },
                                                         },
                                                         onClick: () => {
@@ -312,7 +302,6 @@ const FolderMap = ({
                                                                         label: __('Update', 'zenboards'),
                                                                         value: 'update',
                                                                         icon: <LuPencil />,
-                                                                        styles: { fontWeight: '500' },
                                                                         onClick: () => {
                                                                             setOpenBoardModal(true);
                                                                             setBoardID(board.id);
@@ -322,7 +311,6 @@ const FolderMap = ({
                                                                         label: __('Copy Link', 'zenboards'),
                                                                         value: 'copy-link',
                                                                         icon: <GoLink />,
-                                                                        styles: { fontWeight: '500' },
                                                                         onClick: () => {
                                                                             copyToClipboard(site_url + `/workspace/boards/${board.id}`);
                                                                         },
@@ -332,7 +320,6 @@ const FolderMap = ({
                                                                         value: 'color',
                                                                         icon: <TbDroplet />,
                                                                         tag: __('Coming Soon', 'zenboards'),
-                                                                        styles: { fontWeight: '500' },
                                                                         disabled: true,
                                                                         onClick: () => { },
                                                                     },
@@ -341,7 +328,6 @@ const FolderMap = ({
                                                                         value: 'favorite',
                                                                         icon: <FaRegStar />,
                                                                         tag: __('Coming Soon', 'zenboards'),
-                                                                        styles: { fontWeight: '500' },
                                                                         disabled: true,
                                                                         onClick: () => { },
                                                                     },
@@ -350,7 +336,6 @@ const FolderMap = ({
                                                                         value: 'duplicate',
                                                                         icon: <LuCopy />,
                                                                         tag: __('Coming Soon', 'zenboards'),
-                                                                        styles: { fontWeight: '500' },
                                                                         disabled: true,
                                                                         onClick: () => { },
                                                                     },
@@ -359,7 +344,6 @@ const FolderMap = ({
                                                                         value: 'archive',
                                                                         icon: <HiOutlineArchive />,
                                                                         tag: __('Coming Soon', 'zenboards'),
-                                                                        styles: { fontWeight: '500' },
                                                                         disabled: true,
                                                                         onClick: () => { },
                                                                     },
@@ -369,7 +353,6 @@ const FolderMap = ({
                                                                         icon: <FaRegTrashAlt />,
                                                                         styles: {
                                                                             color: 'fg.error',
-                                                                            fontWeight: '600',
                                                                             _hover: { bg: 'bg.error', color: 'fg.error' },
                                                                         },
                                                                         onClick: () => {

@@ -1350,6 +1350,9 @@ body {
   --zenboards-font-color: #586774;
   --zenboards-box-shadow: 0px 0px 1px 0px rgba(20, 26, 36, 0.20), 0px 1px 2px 0px rgba(20, 26, 36, 0.10);
 }
+:root h1, :root h2, :root h3, :root h4, :root h5, :root h6, :root p, :root span, :root div, :root a, :root button, :root input, :root textarea {
+  font-family: var(--zenboards-primary-font);
+}
 
 .zenboards-select {
   font-size: 14px;

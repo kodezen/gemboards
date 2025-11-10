@@ -18,6 +18,7 @@ import FolderMap from './FolderMap';
 import { FaRegTrashAlt } from 'react-icons/fa';
 import { LuPencil } from 'react-icons/lu';
 import { folderIcon, projectIcon, scrumIcon } from '../../../assets/icons';
+import { plusIcon } from '../../../assets/staticIcons';
 
 const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
     const projects = useSelector(state => state.projects);
@@ -121,7 +122,7 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
                         height="auto"
                         onClick={() => setOpenModal(true)}
                     >
-                        <GoPlus />
+                        {plusIcon()}
                     </Button>
                 )}
             </Flex>
@@ -202,7 +203,6 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
                                                 label: __('Update', 'zenboards'),
                                                 value: 'update',
                                                 icon: <LuPencil />,
-                                                styles: { fontWeight: '600' },
                                                 onClick: () => {
                                                     setId(project?.id);
                                                     setOpenModal(true);
@@ -214,7 +214,6 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
                                                 icon: <FaRegTrashAlt />,
                                                 styles: {
                                                     color: 'fg.error',
-                                                    fontWeight: '600',
                                                     _hover: { bg: 'bg.error', color: 'fg.error' },
                                                 },
                                                 onClick: () => handleDelete(project?.id),

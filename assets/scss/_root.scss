@@ -10,4 +10,7 @@
     --zenboards-font-black: #141A24;
     --zenboards-font-color: #586774;
     --zenboards-box-shadow: 0px 0px 1px 0px rgba(20, 26, 36, 0.20), 0px 1px 2px 0px rgba(20, 26, 36, 0.10);
+    h1, h2, h3, h4, h5, h6, p, span, div, a, button, input, textarea {
+        font-family: var(--zenboards-primary-font);
+    }
 }
