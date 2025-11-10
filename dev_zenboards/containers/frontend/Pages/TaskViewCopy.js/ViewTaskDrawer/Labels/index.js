@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { Box, Flex, Button, IconButton, Separator, Text, Input, Checkbox } from '@chakra-ui/react';
+import { Box, Flex, Button, Separator, Text, Input, Checkbox } from '@chakra-ui/react';
 import { useDispatch, useSelector } from 'react-redux';
 import { API, namespace } from '@ZBUtils/helper';
 import { GoPencil, GoTrash } from 'react-icons/go';
@@ -87,29 +87,44 @@ const Labels = ({ cardData = {} }) => {
     setEditingLabel(label);
     setLabelTitle(label.name);
     setSelectedColor({
-      bg_color: label.meta?.bg_color || '#f0f0f0',
-      text_color: label.meta?.text_color || '#000000',
+      bg_color: label.meta?.bg_color || label.bg_color || '#f0f0f0',
+      text_color: label.meta?.text_color || label.text_color || '#000000',
     });
     setIsOpenForm(true);
     setIsOpen(false);
   };
 
+  const toSlugs = (val) => {
+    if (Array.isArray(val)) return val.map(v => (typeof v === 'string' ? v : v?.slug)).filter(Boolean);
+    return String(val || '').split(',').map(s => s.trim()).filter(Boolean);
+  };
+
+  const selectedSlugs = toSlugs(values.labels || cardLabels?.map(l => l.slug));
+  const selectedLabelObjs = (labels?.length ? labels : boardLabels).filter(l => selectedSlugs.includes(l.slug));
+
   return (
     <>
       {/* Selected label */}
-      {/* <Box
-        // key={label.id}
-        // bg={label.bg_color}
-        // color={label.text_color}
-        borderRadius="md"
-        padding="2px 8px"
-        fontSize="12px"
-        fontWeight="500"
-        cursor="pointer"
-      // onClick={() => setIsOpen(!isOpen)}
-      >
-        {label?.name} 
-      </Box> */}
+      <Flex gap="6px" wrap="wrap" mb="6px">
+        {selectedLabelObjs.length > 0 ? (
+          selectedLabelObjs.map(l => (
+            <Flex
+              key={l.id}
+              align="center"
+              px="8px"
+              py="2px"
+              borderRadius="md"
+              bg={l?.meta?.bg_color || l?.bg_color || '#f0f0f0'}
+            >
+              <Text fontSize="12px" fontWeight="500" color={l?.meta?.text_color || l?.text_color || '#000'}>
+                {l.name}
+              </Text>
+            </Flex>
+          ))
+        ) : (
+          <Text fontSize="12px" color="gray.500">No labels selected</Text>
+        )}
+      </Flex>
 
       <Button
         onClick={() => setIsOpen(!isOpen)}
@@ -144,78 +159,64 @@ const Labels = ({ cardData = {} }) => {
           ref={dropdownRef}
         >
           <Flex flexDirection="column" gap="8px" maxH="200px" overflowY="auto" width="100%">
-            {labels && labels.length > 0 ? (
-              labels.map((label) => (
-                <>
+            {(labels && labels.length > 0 ? labels : boardLabels).length > 0 ? (
+              (labels && labels.length > 0 ? labels : boardLabels).map((label) => {
+                const isChecked = selectedSlugs.includes(label.slug);
+                return (
                   <Checkbox.Root
-                    checked={
-                      (
-                        Array.isArray(values.labels)
-                          ? values.labels.map(l => l.slug)
-                          : String(values.labels || '').split(',').filter(Boolean)
-                      ).includes(label.slug)
-                    }
-                    onCheckedChange={(e) => {
-                      const isChecked = e.checked;
-                      const currentSlugs = values.labels.map(item => item.slug);
-
-                      let updatedSlugs;
-
-                      if (isChecked) {
-                        updatedSlugs = [...new Set([...currentSlugs, label.slug])];
-                      } else {
-                        updatedSlugs = currentSlugs.filter(slug => slug !== label.slug);
-                      }
-
-                      setFieldValue("labels", updatedSlugs.join(','));
+                    key={label.id}
+                    isChecked={isChecked}
+                    onChange={(e) => {
+                      const next = e.target.checked
+                        ? Array.from(new Set([...selectedSlugs, label.slug]))
+                        : selectedSlugs.filter(s => s !== label.slug);
+                      setFieldValue('labels', next);
                     }}
                   >
-
                     <Checkbox.HiddenInput />
                     <Checkbox.Control />
                     <Checkbox.Label>
-                      <Flex gap="4px">
-                        <Flex
-                          key={label.id}
-                          alignItems="center"
-                          justifyContent="space-between"
-                          bg={label.meta?.bg_color || '#f0f0f0'}
-                          p="6px"
-                          borderRadius="4px"
+                    <Flex gap="4px">
+                      <Flex
+                        alignItems="center"
+                        justifyContent="space-between"
+                        bg={label.meta?.bg_color || label.bg_color || '#f0f0f0'}
+                        p="6px"
+                        borderRadius="4px"
+                      >
+                        <Text
+                          fontSize="14px"
+                          fontWeight="500"
+                          color={label.meta?.text_color || label.text_color || '#000'}
                         >
-                          <Text
-                            fontSize="14px"
-                            fontWeight="500"
-                            color={label.meta?.text_color || '#000'}
-                          >
-                            {label.name}
-                          </Text>
-                        </Flex>
-
-                        <Flex gap="4px">
-                          <Button
-                            size="xs"
-                            variant="plain"
-                            aria-label="Edit"
-                            onClick={() => handleEditClick(label)}
-                          >
-                            <GoPencil />
-                          </Button>
-                          <Button
-                            size="xs"
-                            variant="plain"
-                            aria-label="Delete"
-                            colorScheme="red"
-                            onClick={() => handleDelete(label.id)}
-                          >
-                            <GoTrash />
-                          </Button>
-                        </Flex>
+                          {label.name}
+                        </Text>
                       </Flex>
+
+                      <Flex gap="4px">
+                        <Button
+                          size="xs"
+                          variant="plain"
+                          aria-label="Edit"
+                          onClick={() => handleEditClick(label)}
+                        >
+                          <GoPencil />
+                        </Button>
+                        <Button
+                          size="xs"
+                          variant="plain"
+                          aria-label="Delete"
+                          colorScheme="red"
+                          onClick={() => handleDelete(label.id)}
+                        >
+                          <GoTrash />
+                        </Button>
+                      </Flex>
+                    </Flex>
                     </Checkbox.Label>
                   </Checkbox.Root>
-                </>
-              ))
+                );
+              })
             ) : (
               <Text fontSize="12px" color="gray.500">
                 No labels found
