@@ -37,7 +37,7 @@ const AssignedToMe = () => {
   }
 
   return (
-    <Table.Root variant='unstyled' border='1px solid var(--zenboards-border-color)'>
+    <Table.Root variant='unstyled' border='1px solid var(--zenboards-border-color)' maxW={{base: "100%", sm: "100%", md: "100%", xl: "1024px"}} >
       <Table.Header>
         <Table.Row border='1px solid var(--zenboards-border-color)'>
           <Table.Cell
@@ -178,7 +178,6 @@ const AssignedToMe = () => {
           ))}
       </Table.Body>
     </Table.Root>
-
   );
 };
 

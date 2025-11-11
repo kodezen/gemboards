@@ -3,13 +3,12 @@ import { Button, Flex, Text } from '@chakra-ui/react';
 import { useSelector } from 'react-redux';
 import { useNavigate, useParams } from 'react-router-dom';
 import { __ } from "@wordpress/i18n";
-import CardView from './CardView';
 import MarketingTag from '@ZBComponents/MarketingTag';
 import NoData from '@ZBComponents/NoData';
 import { RiArrowDownSLine, RiArrowUpSLine } from 'react-icons/ri';
 import { CiFolderOn } from 'react-icons/ci';
 import { MdOutlineChecklist } from 'react-icons/md';
-import { settingsContent } from '../../../../assets/scss/chakra';
+import BoxView from '@ZBComponents/BoxView/BoxView';
 
 const ProjectView = () => {
     const { projectId } = useParams();
@@ -63,15 +62,15 @@ const ProjectView = () => {
                 />
             ) : (
                 <Flex flexWrap="wrap" gap={4} p={4} width={{base: "100%", sm: "100%", md: "100%", xl: "1024px"}} margin="0 auto">
-                    <CardView title={__("Recently open", "zenboards")}>
+                    <BoxView title={__("Recently open", "zenboards")}>
                         <MarketingTag tag={__('Coming Soon', 'zenboards')} />
-                    </CardView>
+                    </BoxView>
 
-                    <CardView title={__("Bookmark", "zenboards")}>
+                    <BoxView title={__("Bookmark", "zenboards")}>
                         <MarketingTag tag={__('Coming Soon', 'zenboards')} />
-                    </CardView>
+                    </BoxView>
 
-                    <CardView title={__("List", "zenboards")}>
+                    <BoxView title={__("List", "zenboards")}>
                         {projectBoards.length > 0 ? (
                             <>
                                 <Text fontSize="16px" fontWeight="400" color="var(--zenboards-font-color)" mb={4}>
@@ -171,11 +170,11 @@ const ProjectView = () => {
                                 </Flex>
                             </>
                         )}
-                    </CardView>
+                    </BoxView>
 
-                    <CardView title={__("Status overview", "zenboards")}>
+                    <BoxView title={__("Status overview", "zenboards")}>
                         <MarketingTag tag={__('Coming Soon', 'zenboards')} />
-                    </CardView>
+                    </BoxView>
                 </Flex>
             )}
         </>

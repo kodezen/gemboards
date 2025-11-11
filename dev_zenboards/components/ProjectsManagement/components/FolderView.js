@@ -4,9 +4,9 @@ import { useSelector } from 'react-redux';
 import { useParams, useNavigate } from 'react-router-dom';
 import { __ } from "@wordpress/i18n";
 import MarketingTag from '@ZBComponents/MarketingTag';
-import CardView from './CardView';
 import NoData from '@ZBComponents/NoData';
 import { MdOutlineChecklist } from 'react-icons/md';
+import BoxView from '@ZBComponents/BoxView/BoxView';
 
 const FolderView = () => {
     const { projectId, folderId } = useParams();
@@ -33,15 +33,15 @@ const FolderView = () => {
         <>
             {folderBoards.length > 0 ? (
                 <Flex flexWrap="wrap" gap={4} p={4}>
-                    <CardView title={__("Recently open", "zenboards")}>
+                    <BoxView title={__("Recently open", "zenboards")}>
                         <MarketingTag tag={__('Coming Soon', 'zenboards')} />
-                    </CardView>
+                    </BoxView>
 
-                    <CardView title={__("Bookmark", "zenboards")}>
+                    <BoxView title={__("Bookmark", "zenboards")}>
                         <MarketingTag tag={__('Coming Soon', 'zenboards')} />
-                    </CardView>
+                    </BoxView>
 
-                    <CardView title={__("List", "zenboards")}>
+                    <BoxView title={__("List", "zenboards")}>
                         {folderBoards.map((board, index) => (
                             <Flex direction="column" alignItems="flex-start" gap={2} key={index}>
                                 <Button
@@ -59,11 +59,11 @@ const FolderView = () => {
                                 </Button>
                             </Flex>
                         ))}
-                    </CardView>
+                    </BoxView>
 
-                    <CardView title={__("Status overview", "zenboards")}>
+                    <BoxView title={__("Status overview", "zenboards")}>
                         <MarketingTag tag={__('Coming Soon', 'zenboards')} />
-                    </CardView>
+                    </BoxView>
                 </Flex>
             ) : (
                 <NoData
