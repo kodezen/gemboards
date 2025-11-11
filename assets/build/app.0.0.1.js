@@ -22335,10 +22335,11 @@ const ListRow = ({
                   size: "xs",
                   color: "var(--zenboards-text-color)",
                   borderRadius: "4px",
+                  height: "auto",
+                  padding: 1,
                   border: "1px solid var(--zenboards-border-color)",
-                  bg: "#fff",
+                  bg: "transparent",
                   onClick: () => setOpenAddDate(p => !p),
-                  leftIcon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(react_icons_fi__WEBPACK_IMPORTED_MODULE_14__.FiCalendar, {}),
                   children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(react_icons_fi__WEBPACK_IMPORTED_MODULE_14__.FiCalendar, {})
                 }), openAddDate && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ViewTaskDrawer_CustomDateSelector_js__WEBPACK_IMPORTED_MODULE_5__["default"], {
                   setIsOpen: setOpenAddDate,

@@ -191,13 +191,15 @@ const ListRow = ({
                                             size="xs"
                                             color="var(--zenboards-text-color)"
                                             borderRadius="4px"
+                                            height="auto"
+                                            padding={1}
                                             border="1px solid var(--zenboards-border-color)"
-                                            bg="#fff"
+                                            bg="transparent"
                                             onClick={() => setOpenAddDate((p) => !p)}
-                                            leftIcon={<FiCalendar />}
                                         >
                                             <FiCalendar />
                                         </Button>
+                                        
                                         {openAddDate && (
                                             <CustomDateDropdown
                                                 setIsOpen={setOpenAddDate}
@@ -221,9 +223,6 @@ const ListRow = ({
                                                 border="1px solid var(--zenboards-border-color)"
                                                 bg="transparent"
                                             >
-                                                {/* {newTask?.priority
-                                        ? newTask?.priority.charAt(0).toUpperCase() + newTask?.priority.slice(1)
-                                        : <FiFlag />} */}
                                                 <FiFlag />
                                             </Button>
                                         </Menu.Trigger>
