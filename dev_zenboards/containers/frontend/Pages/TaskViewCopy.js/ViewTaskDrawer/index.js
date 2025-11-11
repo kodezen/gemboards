@@ -20,7 +20,7 @@ import {
     ajax_url, zenboards_nonce, capitalizeFirstLetter
 } from '@ZBUtils/helper';
 import { CiFlag1 } from 'react-icons/ci';
-import { RiArrowDownSLine } from 'react-icons/ri';
+import { RiArrowDownSLine, RiArrowRightSLine } from 'react-icons/ri';
 import { GoTag } from 'react-icons/go';
 import { LuPencilLine } from 'react-icons/lu';
 import { FiUploadCloud } from 'react-icons/fi';
@@ -98,6 +98,10 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, }) => {
             .finally(() => actions.setSubmitting(false));
     };
 
+    const currentProject = projects?.find(
+        (p) => Number(p.id) === Number(currentBoard?.project_id)
+    );
+
     return (
         <Drawer.Root open={isOpen} onOpenChange={onDrawerClose} size="lg">
             <Portal>
@@ -121,7 +125,13 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, }) => {
 
                                     <Drawer.Header padding="12px 24px" borderBottom="1px solid var(--zenboards-border-color)">
                                         <Drawer.Title fontSize="14px" fontWeight="400" lineHeight="20px" color="var(--zenboards-font-color)" padding="0 12px 8px 0">
-                                            {__(values?.title, "zenboards")}
+                                            {currentProject ? (
+                                                <>
+                                                    {__("Project", "zenboards")} <Icon as={RiArrowRightSLine} boxSize="16px" margin="0 12px" /> {currentProject?.title}
+                                                </>
+                                            ) : (
+                                                <>No project found</>
+                                            )}
                                         </Drawer.Title>
                                     </Drawer.Header>
 
