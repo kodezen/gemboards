@@ -442,6 +442,7 @@ class Card extends AbstractAjaxHandler {
 			return [
 				'id'         => (int) $term->term_id,
 				'name'       => $term->name,
+				'slug'       => $term->slug,
 				'bg_color'   => get_term_meta( $term->term_id, 'bg_color', true ) ?: '#cccccc',
 				'text_color' => get_term_meta( $term->term_id, 'text_color', true ) ?: '#000000',
 			];
