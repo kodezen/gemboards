@@ -1,11 +1,12 @@
 import React from 'react';
-import { Box, Button, Flex, Text } from '@chakra-ui/react';
+import { Button, Flex, Text } from '@chakra-ui/react';
 import { useSelector } from 'react-redux';
 import { useParams, useNavigate } from 'react-router-dom';
 import { __ } from "@wordpress/i18n";
-import { MdOutlineChecklist } from 'react-icons/md';
 import MarketingTag from '@ZBComponents/MarketingTag';
 import CardView from './CardView';
+import NoData from '@ZBComponents/NoData';
+import { MdOutlineChecklist } from 'react-icons/md';
 
 const FolderView = () => {
     const { projectId, folderTitle } = useParams();
@@ -65,7 +66,10 @@ const FolderView = () => {
                     </CardView>
                 </Flex>
             ) : (
-                <Text fontSize="16px" fontWeight="400" color="var(--zenboards-font-color)" p={4}>{__("No boards found for this folder.", "zenboards")}</Text>
+                <NoData
+                    title={__('No item found!', 'zencommunity')}
+                    subTitle={__('No boards found for this folder.', 'zencommunity')}
+                />
             )}
         </>
     );
