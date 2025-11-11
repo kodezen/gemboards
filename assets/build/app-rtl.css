@@ -1483,6 +1483,9 @@ body {
   margin: 0;
   color: var(--zenboards-font-color);
 }
+.zenboards-select--task-view-priority-in-row {
+  background: transparent;
+}
 .zenboards-select--task-view-priority-in-row .zenboards-select__indicator-separator, .zenboards-select--task-view-priority-in-row .zenboards-select__dropdown-indicator, .zenboards-select--task-view-priority-in-row .zenboards-select__indicators {
   display: none;
 }
@@ -1494,6 +1497,7 @@ body {
 }
 .zenboards-select--task-view-priority-in-row .zenboards-select__control {
   min-height: auto;
+  background: transparent;
 }
 
 .zenboards-notification {

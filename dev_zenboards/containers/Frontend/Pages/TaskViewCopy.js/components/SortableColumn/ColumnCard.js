@@ -18,7 +18,7 @@ import { useFormikContext } from 'formik';
 //icons
 import { MdOutlineEdit } from "react-icons/md";
 import { HiOutlineDuplicate } from "react-icons/hi";
-import { IoShareOutline, IoShuffle } from "react-icons/io5";
+import { IoCalendarOutline, IoShareOutline, IoShuffle } from "react-icons/io5";
 import { LuArchive, LuCheck } from "react-icons/lu";
 import { FaRegTrashCan } from "react-icons/fa6";
 import { FaRegCalendarAlt } from "react-icons/fa";
@@ -188,9 +188,8 @@ const ColumnCard = ({
         <ZBMenu
             btnStyles={{
                 color: "var(--zenboards-text-color)",
-                bg: "#fff",
+                bg: "transparent",
                 height: "auto",
-                _hover: { bg: "var(--zenboards-border-color)", color: "var(--zenboards-text-color)" },
                 padding: "4px",
             }}
             positioning={{ placement: "bottom-end" }}
@@ -233,7 +232,7 @@ const ColumnCard = ({
         <>
             {isListTab ? (
                 <>
-                    <Table.Root size="sm">
+                    <Table.Root size="sm" interactive>
                         <Table.Body>
                             <Table.Row>
                                 <Table.Cell htmlWidth="55%">
@@ -305,20 +304,20 @@ const ColumnCard = ({
                                     <>
                                         <Button
                                             fontSize="12px"
-                                            fontWeight={dueDate ? "700" : "400"}
-                                            color={dueDate ? "#141A24" : "#738496"}
+                                            // fontWeight={dueDate ? "700" : "400"}
+                                            // color={dueDate ? "#141A24" : "#738496"}
                                             bg={"transparent"}
                                             height="auto"
                                             width="fit-content"
                                             display="flex"
                                             justifyContent={dueDate ? 'center' : 'flex-start'}
                                             lineHeight="16px"
-                                            padding="8px 4px"
+                                            padding="0px"
                                             onClick={() => { setOpenAddDate(prev => !prev); }}
                                             variant="plain"
                                         >
-                                            {!dueDate && <FaRegCalendarAlt />}
-                                            <Text ml="4px">{dueDate ? dueDate : __("Set Dates", "zenboards")}</Text>
+                                            {!dueDate && <Icon as={IoCalendarOutline} boxSize="16px" />}
+                                            <Text>{dueDate ? dueDate : __("Set Dates", "zenboards")}</Text>
                                         </Button>
 
                                         {(isOpenAddDate) && (
@@ -366,7 +365,6 @@ const ColumnCard = ({
                     display="flex"
                     flexDirection="column"
                     boxShadow="var(--zenboards-box-shadow)"
-
                 >
                     <Flex
                         padding="16px"
@@ -452,7 +450,7 @@ const ColumnCard = ({
                                 {!disableAssigneeEdit && (
                                     <Avatar.Root size="xs" onClick={() => setOpenAddMembers(true)} cursor="pointer">
                                         <Avatar.Fallback>
-                                            <Icon as={GoPlus} fontSize="20px" />
+                                            <Icon as={GoPlus} fontSize="16px" />
                                         </Avatar.Fallback>
                                     </Avatar.Root>
                                 )}
