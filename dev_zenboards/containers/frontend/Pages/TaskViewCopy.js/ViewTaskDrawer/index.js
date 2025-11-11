@@ -1,7 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import {
-    Box, Button, Flex, Text, Textarea, Heading, Icon
+    Box, Button, Flex, Text, Textarea, Heading, Icon,
+    Drawer,
+    Portal,
+    CloseButton
 } from '@chakra-ui/react';
 import { useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
@@ -91,200 +94,216 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, columnIndex, cardIndex })
         })
     };
 
-
     return (
-        <ReactModalDrawer
-            isOpen={isOpen}
-            onRequestClose={onDrawerClose}
-            title={cardData?.title}
-            size="lg"
-            backdrop={false}
-            key={cardData?.id}
-        >
-            <Formik
-                enableReinitialize
-                initialValues={{
-                    ...cardData
-                }}
-                onSubmit={onSubmitHandler}
-            >
-                {({ values, setFieldValue, handleSubmit }) => (
-                    <>
-                        <AutoSave />
+        <Drawer.Root open={isOpen} onOpenChange={(e) => {
+            e.preventDefault()
+            onDrawerClose()
+        }} size="lg">
+            <Portal>
+                <Drawer.Backdrop />
+                <Drawer.Positioner>
+                    <Drawer.Content>
+                        <Formik
+                            enableReinitialize
+                            initialValues={{
+                                ...cardData
+                            }}
+                            onSubmit={onSubmitHandler}
+                        >
+                            {({ values, setFieldValue, handleSubmit }) => (
+                                <>
+                                    <AutoSave />
 
-                        <Heading fontSize="24px" fontWeight="600" color="var(--zenboards-text-color)" paddingBottom={6}>
-                            {__(values?.title, "zenboards")}
-                        </Heading>
+                                    <Drawer.Header padding="12px 24px" borderBottom="1px solid var(--zenboards-border-color)">
+                                        <Drawer.Title fontSize="14px" fontWeight="400" lineHeight="20px" color="var(--zenboards-font-color)" padding="0 12px 8px 0">
+                                            {__(values?.title, "zenboards")}
+                                        </Drawer.Title>
+                                    </Drawer.Header>
 
-                        {/* STATUS */}
-                        <Flex alignItems="center" mb={2}>
-                            <Flex gap={2} alignItems="center" minW="140px">
-                                <Icon boxSize="16px">{loadingIcon}</Icon>
-                                <Text fontSize="14px" fontWeight="600" color="var(--zenboards-text-color)">
-                                    {__('Stage', 'zenboards')}
-                                </Text>
-                            </Flex>
+                                    <Heading fontSize="24px" fontWeight="600" color="var(--zenboards-font-black)" p={6}>
+                                        {__(values?.title, "zenboards")}
+                                    </Heading>
 
-                            <Button
-                                bg="#E0E4E8"
-                                color="var(--zenboards-text-color)"
-                                padding="4px 8px"
-                                height="auto"
-                                display="flex"
-                                gap={1}
-                                alignItems="center"
-                                fontSize="12px"
-                                onClick={() => setIsOpenMoveCard(true)}
-                            >
-                                {currentBoard?.columns?.find(column => column?.id === cardData?.column_id)?.title ? (
-                                    __(capitalizeFirstLetter(currentBoard?.columns?.find(column => column?.id === cardData?.column_id)?.title), "zenboards")
-                                ) : (
-                                    __("Move card", "zenboards")
-                                )}
-                                <Icon as={RiArrowDownSLine} size="sm" />
-                            </Button>
-                        </Flex>
+                                    <Drawer.Body p="0 24px 24px 24px">
+                                        {/* STATUS */}
+                                        <Flex alignItems="center" mb={2}>
+                                            <Flex gap={2} alignItems="center" minW="140px">
+                                                <Icon boxSize="16px">{loadingIcon}</Icon>
+                                                <Text fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-black)">
+                                                    {__('Stage', 'zenboards')}
+                                                </Text>
+                                            </Flex>
 
-                        {/* ASSIGNEE */}
-                        {/* <Assignee cardData={cardData} /> */}
+                                            <Button
+                                                bg="#E0E4E8"
+                                                color="var(--zenboards-text-color)"
+                                                padding="4px 8px"
+                                                height="auto"
+                                                display="flex"
+                                                gap={1}
+                                                alignItems="center"
+                                                fontSize="12px"
+                                                onClick={() => setIsOpenMoveCard(true)}
+                                            >
+                                                {currentBoard?.columns?.find(column => column?.id === cardData?.column_id)?.title ? (
+                                                    __(capitalizeFirstLetter(currentBoard?.columns?.find(column => column?.id === cardData?.column_id)?.title), "zenboards")
+                                                ) : (
+                                                    __("Move card", "zenboards")
+                                                )}
+                                                <Icon as={RiArrowDownSLine} size="sm" />
+                                            </Button>
+                                        </Flex>
 
-                        {/* DATE */}
-                        <CardDate cardData={cardData} />
+                                        {/* ASSIGNEE */}
+                                        {/* <Assignee cardData={cardData} /> */}
 
-                        {/* PRIORITY */}
-                        <Flex alignItems="center" mt={2}>
-                            <Flex gap={2} alignItems="center" minW="140px">
-                                <Icon as={CiFlag1} boxSize="16px" />
-                                <Text fontSize="14px" fontWeight="600" color="var(--zenboards-text-color)">
-                                    {__('Priority', 'zenboards')}
-                                </Text>
-                            </Flex>
+                                        {/* DATE */}
+                                        <CardDate cardData={cardData} />
 
-                            <Select
-                                name="priority"
-                                options={priorityOptions}
-                                placeholder={__('Select Priority', 'zenboards')}
-                                classNamePrefix="zenboards-select"
-                                className="zenboards-select zenboards-select--transparent zenboards-select--task-view-priority"
-                                defaultValue={priorityOptions.find(opt => opt.value === values.priority)}
-                                onChange={(e) => {
-                                    setFieldValue('priority', e.value);
-                                }}
-                            />
-                        </Flex>
+                                        {/* PRIORITY */}
+                                        <Flex alignItems="center" mt={2}>
+                                            <Flex gap={2} alignItems="center" minW="140px">
+                                                <Icon as={CiFlag1} boxSize="16px" />
+                                                <Text fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-black)">
+                                                    {__('Priority', 'zenboards')}
+                                                </Text>
+                                            </Flex>
 
-                        {/* LABELS */}
-                        <Flex alignItems="center" mt={3}>
-                            <Flex gap={2} alignItems="center" minW="140px">
-                                <Icon as={GoTag} boxSize="16px" />
-                                <Text fontSize="14px" fontWeight="600" color="var(--zenboards-text-color)">
-                                    {__('Label', 'zenboards')}
-                                </Text>
-                            </Flex>
-                            <Labels cardData={cardData} />
-                        </Flex>
+                                            <Select
+                                                name="priority"
+                                                options={priorityOptions}
+                                                placeholder={__('Select Priority', 'zenboards')}
+                                                classNamePrefix="zenboards-select"
+                                                className="zenboards-select zenboards-select--transparent zenboards-select--task-view-priority"
+                                                defaultValue={priorityOptions.find(opt => opt.value === values.priority)}
+                                                onChange={(e) => {
+                                                    setFieldValue('priority', e.value);
+                                                }}
+                                            />
+                                        </Flex>
 
-                        {/* DESCRIPTION */}
-                        <Flex alignItems="flex-start" mt={3}>
-                            <Flex gap={2} alignItems="center" minWidth="140px">
-                                <Icon as={LuPencilLine} boxSize="16px" />
-                                <Text fontSize="14px" fontWeight="600" color="var(--zenboards-text-color)">
-                                    {__("Description", "zenboards")}
-                                </Text>
-                            </Flex>
+                                        {/* LABELS */}
+                                        <Flex alignItems="center" mt={3}>
+                                            <Flex gap={2} alignItems="center" minW="140px">
+                                                <Icon as={GoTag} boxSize="16px" />
+                                                <Text fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-black)">
+                                                    {__('Label', 'zenboards')}
+                                                </Text>
+                                            </Flex>
+                                            <Labels cardData={cardData} />
+                                        </Flex>
 
-                            {isEditingDesc ? (
-                                <Textarea
-                                    autoFocus
-                                    name="description"
-                                    value={values.description}
-                                    onChange={(e) => setFieldValue('description', e.target.value)}
-                                    onBlur={() => {
-                                        setIsEditingDesc(false);
-                                    }}
-                                    placeholder="Add a detailed description..."
-                                    border="1px solid var(--zenboards-border-color)"
-                                    borderRadius="6px"
-                                    p={2}
-                                    minH="80px"
-                                />
-                            ) : (
-                                <Box onClick={() => setIsEditingDesc(true)} cursor="text" flex="1">
-                                    {values.description ? (
-                                        <MentionParser htmlString={values.description} color="gray.400" fontSize="14px" />
-                                    ) : (
-                                        <Text color="gray.400" fontSize="14px">Add description...</Text>
-                                    )}
-                                </Box>
-                            )}
-                        </Flex>
+                                        {/* DESCRIPTION */}
+                                        <Flex alignItems="flex-start" mt={3}>
+                                            <Flex gap={2} alignItems="center" minWidth="140px">
+                                                <Icon as={LuPencilLine} boxSize="16px" />
+                                                <Text fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-black)">
+                                                    {__("Description", "zenboards")}
+                                                </Text>
+                                            </Flex>
 
-                        {/* ATTACHMENTS */}
-                        <Text color="var(--zenboards-text-color)" fontSize="16px" fontWeight="600" mt={4}>
-                            {__("Attachments", "zenboards")}
-                        </Text>
-
-                        <Button onClick={() => document.getElementById('fileInput').click()} display="flex" gap={1} alignItems="center" border="1px solid var(--zenboards-border-color)" bg="transparent" color="var(--zenboards-font-color)" width="100%" margin="12px 0">
-                            <FiUploadCloud /> {__("Upload", "zenboards")}
-                        </Button>
-
-                        <input
-                            id="fileInput"
-                            type="file"
-                            multiple
-                            hidden
-                            onChange={(e) => Array.from(e.target.files).forEach(uploadFile)}
-                        />
-                        <Flex gap="10px">
-                            {values?.attachments.length > 0 && (
-                                <Flex mt={3} wrap="wrap" gap="10px">
-                                    {values?.attachments.map((item, i) => (
-                                        <Box key={i} w="100px" h="100px" border="1px solid #ddd" borderRadius="6px" overflow="hidden" display={'flex'} alignItems={'center'} justifyContent={'center'}>
-                                            {item.file_type.includes("image/") ? (
-                                                <img src={item.file_url} alt="Attachment" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                                            {isEditingDesc ? (
+                                                <Textarea
+                                                    autoFocus
+                                                    name="description"
+                                                    value={values.description}
+                                                    onChange={(e) => setFieldValue('description', e.target.value)}
+                                                    onBlur={() => {
+                                                        setIsEditingDesc(false);
+                                                    }}
+                                                    placeholder="Add a detailed description..."
+                                                    border="1px solid var(--zenboards-border-color)"
+                                                    borderRadius="6px"
+                                                    p={2}
+                                                    minH="80px"
+                                                />
                                             ) : (
-                                                <Icon margin={'auto'} as={FaRegFileAlt} width={'40px'} height={'40px'} />
+                                                <Box onClick={() => setIsEditingDesc(true)} cursor="text" flex="1">
+                                                    {values.description ? (
+                                                        <MentionParser htmlString={values.description} color="gray.400" fontSize="14px" />
+                                                    ) : (
+                                                        <Text color="gray.400" fontSize="14px">Add description...</Text>
+                                                    )}
+                                                </Box>
                                             )}
-                                        </Box>
-                                    ))}
-                                </Flex>
-                            )}
-                            {uploadedPreviews.length > 0 && (
-                                <Flex mt={3} wrap="wrap" gap="10px">
-                                    {uploadedPreviews.map((url, i) => (
-                                        <Box key={i} w="100px" h="100px" border="1px solid #ddd" borderRadius="6px" overflow="hidden" display={'flex'} alignItems={'center'} justifyContent={'center'}>
-                                            {(item.file_type.includes(".jpg") ||
-                                                item.file_type.includes(".jpeg") ||
-                                                item.file_type.includes(".png")) ? (
-                                                <img src={url} alt="Attachment" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                                            ) : (
-                                                <Icon margin={'auto'} as={FaRegFileAlt} width={'40px'} height={'40px'} />
+                                        </Flex>
+
+                                        {/* ATTACHMENTS */}
+                                        <Text color="var(--zenboards-font-black)" fontSize="16px" fontWeight="500" lineHeight="24px" mt={4}>
+                                            {__("Attachments", "zenboards")}
+                                        </Text>
+
+                                        <Button onClick={() => document.getElementById('fileInput').click()} display="flex" gap={1} alignItems="center" border="1px solid var(--zenboards-border-color)" bg="transparent" color="var(--zenboards-font-color)" width="100%" margin="12px 0">
+                                            <FiUploadCloud /> {__("Upload", "zenboards")}
+                                        </Button>
+
+                                        <input
+                                            id="fileInput"
+                                            type="file"
+                                            multiple
+                                            hidden
+                                            onChange={(e) => Array.from(e.target.files).forEach(uploadFile)}
+                                        />
+                                        <Flex gap="10px">
+                                            {values?.attachments.length > 0 && (
+                                                <Flex mt={3} wrap="wrap" gap="10px">
+                                                    {values?.attachments.map((item, i) => (
+                                                        <Box key={i} w="100px" h="100px" border="1px solid #ddd" borderRadius="6px" overflow="hidden" display={'flex'} alignItems={'center'} justifyContent={'center'}>
+                                                            {item.file_type.includes("image/") ? (
+                                                                <img src={item.file_url} alt="Attachment" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                                                            ) : (
+                                                                <Icon margin={'auto'} as={FaRegFileAlt} width={'40px'} height={'40px'} />
+                                                            )}
+                                                        </Box>
+                                                    ))}
+                                                </Flex>
                                             )}
-                                        </Box>
-                                    ))}
-                                </Flex>
+
+                                            {uploadedPreviews.length > 0 && (
+                                                <Flex mt={3} wrap="wrap" gap="10px">
+                                                    {uploadedPreviews.map((url, i) => (
+                                                        <Box key={i} w="100px" h="100px" border="1px solid #ddd" borderRadius="6px" overflow="hidden" display={'flex'} alignItems={'center'} justifyContent={'center'}>
+                                                            {(item.file_type.includes(".jpg") ||
+                                                                item.file_type.includes(".jpeg") ||
+                                                                item.file_type.includes(".png")) ? (
+                                                                <img src={url} alt="Attachment" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                                                            ) : (
+                                                                <Icon margin={'auto'} as={FaRegFileAlt} width={'40px'} height={'40px'} />
+                                                            )}
+                                                        </Box>
+                                                    ))}
+                                                </Flex>
+                                            )}
+                                        </Flex>
+
+                                        {isOpenMoveCard && (
+                                            <MoveCardDropdown
+                                                currentBoard={currentBoard}
+                                                setIsOpen={setIsOpenMoveCard}
+                                                allBoards={boards?.data}
+                                                cardData={cardData}
+                                            />
+                                        )}
+
+                                        <ZBTabs
+                                            tabs={tabsData}
+                                            defaultValue="all"
+                                            onValueChange={({ value }) => setTabValue(value)}
+                                        />
+                                    </Drawer.Body>
+                                </>
                             )}
-                        </Flex>
+                        </Formik>
+                        <Drawer.CloseTrigger asChild>
+                            <CloseButton onClick={onDrawerClose} size="xs" border="1px solid var(--zenboards-border-color)" top="10px" right="24px" />
+                        </Drawer.CloseTrigger>
+                    </Drawer.Content>
+                </Drawer.Positioner>
+            </Portal>
+        </Drawer.Root>
 
-                        {isOpenMoveCard && (
-                            <MoveCardDropdown
-                                currentBoard={currentBoard}
-                                setIsOpen={setIsOpenMoveCard}
-                                allBoards={boards?.data}
-                                cardData={cardData}
-                            />
-                        )}
 
-                        <ZBTabs
-                            tabs={tabsData}
-                            defaultValue="all"
-                            onValueChange={({ value }) => setTabValue(value)}
-                        />
-                    </>
-                )}
-            </Formik>
-        </ReactModalDrawer>
-    );
+    )
 };
 
 export default ViewTask;
