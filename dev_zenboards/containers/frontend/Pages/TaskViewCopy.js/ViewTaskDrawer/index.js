@@ -1,36 +1,28 @@
 import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import {
-    Box, Button, Flex, Text, Textarea, Heading, Icon,
-    Drawer,
-    Portal,
-    CloseButton
+    Box, Button, Flex, Text, Textarea, Heading, Icon, Drawer, Portal, CloseButton
 } from '@chakra-ui/react';
 import { useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { Formik } from 'formik';
 import axios from 'axios';
 import Select from 'react-select';
-import ZBDrawer from '@ZBComponents/Chakra/ZBDrawer';
 import AutoSave from '@ZBComponents/Formik/AutoSave';
 import MentionParser from '@ZBComponents/Mention/MentionParser';
 import Labels from './Labels';
-import Assignee from './components/assignee';
 import CardDate from './components/cardDate';
 import { updateCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
 import {
-    ajax_url, zenboards_nonce, current_user_id, capitalizeFirstLetter
+    ajax_url, zenboards_nonce, capitalizeFirstLetter
 } from '@ZBUtils/helper';
 import { CiFlag1 } from 'react-icons/ci';
-import { RiArrowDownSLine } from 'react-icons/ri';
+import { RiArrowDownSLine, RiArrowRightSLine } from 'react-icons/ri';
 import { GoTag } from 'react-icons/go';
 import { LuPencilLine } from 'react-icons/lu';
 import { FiUploadCloud } from 'react-icons/fi';
 import { loadingIcon } from '../../../../../../assets/icons';
 import MoveCardDropdown from './MoveCardDropdown';
-import ReactModalDrawer from '@ZBComponents/Chakra/ReactModalDrawer';
-import CustomDateDropdown from './CustomDateSelector';
-import ZBCustomDrawer from '@ZBComponents/Chakra/ZBDrawer/ZBCustomDrawer';
 import ZBTabs from '@ZBComponents/Chakra/Tabs';
 import RenderTabContent from './RenderTabContent';
 import { FaRegFileAlt } from 'react-icons/fa';
@@ -41,9 +33,10 @@ const priorityOptions = [
     { value: 'low', label: <Text as="span" color="#454F59" display="flex" alignItems="center" gap="6px"><CiFlag1 /> {__('Low', 'zenboards')}</Text> },
 ];
 
-const ViewTask = ({ isOpen, setIsOpen, card: cardData, columnIndex, cardIndex }) => {
+const ViewTask = ({ isOpen, setIsOpen, card: cardData, }) => {
     const dispatch = useDispatch();
     const navigate = useNavigate();
+    const projects = useSelector(state => state.projects.data);
     const boards = useSelector((state) => state.boards);
     const currentBoard = boards?.data.find((b) => Number(b.id) === Number(cardData?.board_id));
     const [uploadedPreviews, setUploadedPreviews] = useState([]);
@@ -94,11 +87,19 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, columnIndex, cardIndex })
         })
     };
 
+    const currentProject = projects?.find(
+        (p) => Number(p.id) === Number(currentBoard?.project_id)
+    );
+
     return (
-        <Drawer.Root open={isOpen} onOpenChange={(e) => {
-            e.preventDefault()
-            onDrawerClose()
-        }} size="lg">
+        <Drawer.Root 
+            open={isOpen} 
+            onOpenChange={(e) => {
+                e.preventDefault()
+                onDrawerClose()
+            }} 
+            size="lg"
+        >
             <Portal>
                 <Drawer.Backdrop />
                 <Drawer.Positioner>
@@ -116,7 +117,13 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, columnIndex, cardIndex })
 
                                     <Drawer.Header padding="12px 24px" borderBottom="1px solid var(--zenboards-border-color)">
                                         <Drawer.Title fontSize="14px" fontWeight="400" lineHeight="20px" color="var(--zenboards-font-color)" padding="0 12px 8px 0">
-                                            {__(values?.title, "zenboards")}
+                                            {currentProject ? (
+                                                <>
+                                                    {__("Project", "zenboards")} <Icon as={RiArrowRightSLine} boxSize="16px" margin="0 12px" /> {currentProject?.title}
+                                                </>
+                                            ) : (
+                                                <>No project found</>
+                                            )}
                                         </Drawer.Title>
                                     </Drawer.Header>
 
@@ -301,8 +308,6 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, columnIndex, cardIndex })
                 </Drawer.Positioner>
             </Portal>
         </Drawer.Root>
-
-
     )
 };
 

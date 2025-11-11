@@ -18,7 +18,7 @@ import { useFormikContext } from 'formik';
 //icons
 import { MdOutlineEdit } from "react-icons/md";
 import { HiOutlineDuplicate } from "react-icons/hi";
-import { IoShareOutline, IoShuffle } from "react-icons/io5";
+import { IoCalendarOutline, IoShareOutline, IoShuffle } from "react-icons/io5";
 import { LuArchive, LuCheck } from "react-icons/lu";
 import { FaRegTrashCan } from "react-icons/fa6";
 import { FaRegCalendarAlt } from "react-icons/fa";
@@ -154,7 +154,7 @@ const ColumnCard = ({
             </Flex>
         ) : (
             <Flex align="center" gap="8px" w="full"
-            {...listeners}
+                {...listeners}
             // cursor={"pointer"}
             // onMouseDown={(e) => e.currentTarget.style.cursor = 'grabbing'}
             // onMouseUp={(e) => e.currentTarget.style.cursor = 'pointer'}
@@ -188,31 +188,33 @@ const ColumnCard = ({
         <ZBMenu
             btnStyles={{
                 color: "var(--zenboards-text-color)",
-                bg: "#fff",
+                bg: "transparent",
                 height: "auto",
-                _hover: { bg: "var(--zenboards-border-color)", color: "var(--zenboards-text-color)" },
                 padding: "4px",
             }}
             positioning={{ placement: "bottom-end" }}
             items={[
-                { label: __("Edit", "zenboards"), value: "edit", icon: <MdOutlineEdit />, styles: { fontWeight: '600' }, onClick: () => setIsEditingTitle(true) },
-                { label: __("Duplicate", "zenboards"), value: "duplicate", icon: <HiOutlineDuplicate />, tag: __('Comming Soon', 'zenboards'), disabled: true, styles: { fontWeight: '600' } },
+                {
+                    label: __("Edit", "zenboards"), value: "edit", icon: <MdOutlineEdit />,
+                    onClick: () => setIsEditingTitle(true)
+                },
+                { label: __("Duplicate", "zenboards"), value: "duplicate", icon: <HiOutlineDuplicate />, tag: __('Coming Soon', 'zenboards'), disabled: true, },
                 {
                     label: __("Share", "zenboards"),
                     value: "share",
                     icon: <IoShareOutline />,
-                    styles: { fontWeight: '600' },
+
                     onClick: () => {
                         copyToClipboard(site_url + `/workspace/boards/${boardId}/?task_id=${taskId}&title=${(titleDraft || '').toLocaleLowerCase().replace(/\s+/g, '_')}`)
                     },
                 },
-                { label: __("Move", "zenboards"), value: "move", icon: <IoShuffle />, styles: { fontWeight: '600' } },
-                { label: __("Archive", "zenboards"), value: "archive", icon: <LuArchive />, tag: __('Comming Soon', 'zenboards'), disabled: true, styles: { fontWeight: '600' }, onClick: () => dispatch(archiveCard({ columnId, cardId, boardId })) },
+                { label: __("Move", "zenboards"), value: "move", icon: <IoShuffle />, },
+                { label: __("Archive", "zenboards"), value: "archive", icon: <LuArchive />, tag: __('Coming Soon', 'zenboards'), disabled: true, onClick: () => dispatch(archiveCard({ columnId, cardId, boardId })) },
                 {
                     label: __("Delete", "zenboards"),
                     value: "delete",
                     icon: <FaRegTrashCan />,
-                    styles: { color: 'fg.error', fontWeight: '600', _hover: { bg: 'bg.error', color: 'fg.error' } },
+                    styles: { color: 'fg.error', _hover: { bg: 'bg.error', color: 'fg.error' } },
                     onClick: () => dispatch(deleteCard({ columnId, cardId, boardId })),
                 },
             ]}
@@ -230,7 +232,7 @@ const ColumnCard = ({
         <>
             {isListTab ? (
                 <>
-                    <Table.Root size="sm">
+                    <Table.Root size="sm" interactive>
                         <Table.Body>
                             <Table.Row>
                                 <Table.Cell htmlWidth="55%">
@@ -302,20 +304,18 @@ const ColumnCard = ({
                                     <>
                                         <Button
                                             fontSize="12px"
-                                            fontWeight={dueDate ? "700" : "400"}
-                                            color={dueDate ? "#141A24" : "#738496"}
                                             bg={"transparent"}
                                             height="auto"
                                             width="fit-content"
                                             display="flex"
                                             justifyContent={dueDate ? 'center' : 'flex-start'}
                                             lineHeight="16px"
-                                            padding="8px 4px"
+                                            padding="0px"
                                             onClick={() => { setOpenAddDate(prev => !prev); }}
                                             variant="plain"
                                         >
-                                            {!dueDate && <FaRegCalendarAlt />}
-                                            <Text ml="4px">{dueDate ? dueDate : __("Set Dates", "zenboards")}</Text>
+                                            {!dueDate && <Icon as={IoCalendarOutline} boxSize="16px" />}
+                                            <Text>{dueDate ? dueDate : __("Set Dates", "zenboards")}</Text>
                                         </Button>
 
                                         {(isOpenAddDate) && (
@@ -363,7 +363,6 @@ const ColumnCard = ({
                     display="flex"
                     flexDirection="column"
                     boxShadow="var(--zenboards-box-shadow)"
-                    
                 >
                     <Flex
                         padding="16px"
@@ -449,7 +448,7 @@ const ColumnCard = ({
                                 {!disableAssigneeEdit && (
                                     <Avatar.Root size="xs" onClick={() => setOpenAddMembers(true)} cursor="pointer">
                                         <Avatar.Fallback>
-                                            <Icon as={GoPlus} fontSize="20px" />
+                                            <Icon as={GoPlus} fontSize="16px" />
                                         </Avatar.Fallback>
                                     </Avatar.Root>
                                 )}

@@ -55,7 +55,7 @@ const routes = createBrowserRouter(
           element: <PrivateRoutes><ProjectView /></PrivateRoutes>,
         },
         {
-          path: 'projects/:projectId/folders/:folderTitle',
+          path: 'projects/:projectId/folders/:folderId',
           element: <PrivateRoutes><FolderView /></PrivateRoutes>,
         },
         {

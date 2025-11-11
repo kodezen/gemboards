@@ -155,6 +155,7 @@
     
     &--task-view-priority-in-row {
         // width: max-content;
+        background: transparent;
         .zenboards-select {
             &__indicator-separator, &__dropdown-indicator, &__indicators {
                 display: none;
@@ -168,6 +169,7 @@
             }
             &__control {
                 min-height: auto;
+                background: transparent;
             }
         }
     }

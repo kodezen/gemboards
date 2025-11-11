@@ -28,21 +28,15 @@ const FolderMap = ({
     openFolders,
     setBoardID,
 }) => {
-    // console.log({ openFolders, openProjects });
     const navigate = useNavigate();
     const dispatch = useDispatch();
-    const { projectId, folderTitle, boardId } = useParams();
+    const { projectId, folderId, boardId } = useParams();
     const projects = useSelector(state => state.projects.data);
     const folders = useSelector(state => state.projects.folders);
     const boards = useSelector(state => state.boards.data);
-    // console.log(projects,
-    //     folders,
-    //     boards);
-
-    const isProject = projects.find(project => Number(project.id) === Number(projectId));
 
     const projectFolders = folders.filter(
-        folder => Number(folder.project_id) === Number(project.id)
+        folder => Number(folder?.project_id) === Number(project.id)
     );
 
     const projectBoards = boards.filter(
@@ -51,7 +45,7 @@ const FolderMap = ({
 
     const handleDeleteFolder = async (folderId) => {
         const boardsInFolder = boards.filter(
-            board => Number(board.folder_id) === Number(folderId)
+            board => Number(board?.folder_id) === Number(folderId)
         );
 
         if (boardsInFolder.length > 0) {
@@ -180,19 +174,16 @@ const FolderMap = ({
                         <>
                             {projectFolders.map((folder, index) => {
                                 const folderBoards = boards.filter(
-                                    board => Number(board.project_id) === Number(project.id) && Number(board.folder_id) === Number(folder.id)
-                                    // board => Number(board.project_id) === Number(project.id) && Number(board.folder_id) !== 0
+                                    board => Number(board.project_id) === Number(project.id) && Number(board.folder_id) === Number(folder?.id)
                                 );
-                                console.log({ folderBoards, folder }, `/projects/${project?.id}/folders/${folder?.id}`);
-                                // const sliceURL = folder?.title?.trim().replace(/\s+/g, '-');
 
                                 return (
                                     <Box key={index}>
                                         <Flex
                                             justifyContent="space-between"
                                             alignItems="center"
-                                            bg={folderTitle === folder.title ? 'var(--zenboards-primary-light)' : 'transparent'}
-                                            color={folderTitle === folder.title ? 'var(--zenboards-primary-color)' : 'var(--zenboards-font-black)'}
+                                            bg={folderId === folder?.id ? 'var(--zenboards-primary-light)' : 'transparent'}
+                                            color={folderId === folder?.id ? 'var(--zenboards-primary-color)' : 'var(--zenboards-font-black)'}
                                             width="calc(100% - 16px)"
                                             borderRadius="4px"
                                             mb={2}
@@ -201,11 +192,9 @@ const FolderMap = ({
                                                 e.stopPropagation();
                                                 e.preventDefault();
                                                 toggleFolder(folder?.id);
-                                                navigate(`/projects/${project?.id}/folders/${folder?.title}`);
-                                                // TODO: NEED TO SHOW IT WITH ID
-                                                // navigate(`/projects/${project?.id}/folders/${folder?.id}`);
+                                                navigate(`/projects/${project?.id}/folders/${folder?.id}`);
                                             }}
-                                            _hover={{ bg: folderTitle === folder.title ? 'var(--zenboards-primary-light)' : 'var(--zenboards-secondary-color)' }}
+                                            _hover={{ bg: folderId === folder?.id ? 'var(--zenboards-primary-light)' : 'var(--zenboards-secondary-color)' }}
                                         >
                                             <Flex alignItems="center" gap={2} cursor="pointer">
                                                 <Icon as={folderIcon} boxSize="16px" />
@@ -223,7 +212,7 @@ const FolderMap = ({
                                                         value: 'update',
                                                         icon: <LuPencil />,
                                                         onClick: () => {
-                                                            setFolderId(folder.id);
+                                                            setFolderId(folder?.id);
                                                             setOpenFolderModal(true);
                                                         },
                                                     },
@@ -233,10 +222,9 @@ const FolderMap = ({
                                                         icon: <FaPlus />,
                                                         onClick: () => {
                                                             setProjectId(project.id);
-                                                            setFolderId(folder.id);
-                                                            // setFolderId(folder.project_id);
+                                                            setFolderId(folder?.id);
+                                                            // setFolderId(folder?.project_id);
                                                             setOpenBoardModal(true);
-                                                            console.log({ folder, project });
                                                         },
                                                     },
                                                     {
@@ -248,19 +236,16 @@ const FolderMap = ({
                                                             _hover: { bg: 'bg.error', color: 'fg.error' },
                                                         },
                                                         onClick: () => {
-                                                            handleDeleteFolder(folder.id);
+                                                            handleDeleteFolder(folder?.id);
                                                         },
                                                     },
                                                 ]}
                                             />
                                         </Flex>
 
-                                        {/* {console.log(openFolders.includes(folder.id), folderBoards)} */}
-                                        {openFolders.includes(folder.id) && folderBoards.length > 0 && (
+                                        {openFolders.includes(folder?.id) && folderBoards.length > 0 && (
                                             <Box ml={4} mt={1}>
-                                                {/* {console.log("1")} */}
                                                 {folderBoards.map((board, boardIndex) => {
-                                                    // console.log({openFolders, board, folderBoards});
                                                     return (
                                                         <Flex
                                                             key={boardIndex}
