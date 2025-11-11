@@ -14,11 +14,7 @@ const CardDate = ({
         <Flex alignItems="center">
             <Flex gap={2} alignItems="center" minWidth="140px">
                 <Icon as={FaRegCalendarAlt} boxSize="16px" />
-                <Text
-                    fontSize="14px"
-                    fontWeight="600"
-                    color="var(--zenboards-text-color)"
-                >
+                <Text fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-black)">
                     {__("Date", "zenboards")}
                 </Text>
             </Flex>
