@@ -20983,8 +20983,7 @@ const ViewTask = ({
             onSubmit: onSubmitHandler,
             children: ({
               values,
-              setFieldValue,
-              handleSubmit
+              setFieldValue
             }) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.Fragment, {
               children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_ZBComponents_Formik_AutoSave__WEBPACK_IMPORTED_MODULE_2__["default"], {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_18__.DrawerHeader, {
                 padding: "12px 24px",
@@ -25394,13 +25393,20 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_11__.createSlice
         data,
         cardData
       } = action.payload;
-      const board = state.data.find(b => Number(b.id) === Number(cardData.id));
+      const board = state.data.find(b => Number(b.id) === Number(cardData.board_id));
       if (!board) return;
       const column = board.columns.find(c => Number(c.id) === Number(cardData.column_id));
       if (!column) return;
-      const card = column.cards.find(c => c.task_id === data.task_id);
-      if (!card) return;
-      Object.assign(card, data); // shallow merge of updated fields
+      column.cards = column.cards.map(c => {
+        if (Number(c.task_id) === Number(data.task_id)) {
+          return {
+            ...c,
+            ...cardData,
+            ...data
+          };
+        }
+        return c;
+      });
     })
     // board management
     .addCase(_boardMember_boardMember__WEBPACK_IMPORTED_MODULE_5__.addMemberToBoard.fulfilled, (state, action) => {

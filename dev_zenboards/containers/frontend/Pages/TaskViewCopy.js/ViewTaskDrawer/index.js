@@ -108,7 +108,7 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, }) => {
                             }}
                             onSubmit={onSubmitHandler}
                         >
-                            {({ values, setFieldValue, handleSubmit }) => (
+                            {({ values, setFieldValue }) => (
                                 <>
                                     <AutoSave />
 
