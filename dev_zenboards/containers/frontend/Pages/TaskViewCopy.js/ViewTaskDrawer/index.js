@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import {
     Box, Button, Flex, Text, Textarea, Heading, Icon, Drawer, Portal, CloseButton
@@ -94,10 +94,7 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, }) => {
     return (
         <Drawer.Root 
             open={isOpen} 
-            onOpenChange={(e) => {
-                e.preventDefault()
-                onDrawerClose()
-            }} 
+            onOpenChange={() => onDrawerClose()} 
             size="lg"
         >
             <Portal>
