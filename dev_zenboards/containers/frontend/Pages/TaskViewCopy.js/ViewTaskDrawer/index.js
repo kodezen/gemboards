@@ -267,9 +267,9 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, }) => {
                                                 <Flex mt={3} wrap="wrap" gap="10px">
                                                     {uploadedPreviews.map((url, i) => (
                                                         <Box key={i} w="100px" h="100px" border="1px solid #ddd" borderRadius="6px" overflow="hidden" display={'flex'} alignItems={'center'} justifyContent={'center'}>
-                                                            {(item.file_type.includes(".jpg") ||
-                                                                item.file_type.includes(".jpeg") ||
-                                                                item.file_type.includes(".png")) ? (
+                                                            {(url?.includes(".jpg") ||
+                                                                url?.includes(".jpeg") ||
+                                                                url?.includes(".png")) ? (
                                                                 <img src={url} alt="Attachment" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                                                             ) : (
                                                                 <Icon margin={'auto'} as={FaRegFileAlt} width={'40px'} height={'40px'} />
