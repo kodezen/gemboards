@@ -154,7 +154,7 @@ const ColumnCard = ({
             </Flex>
         ) : (
             <Flex align="center" gap="8px" w="full"
-            {...listeners}
+                {...listeners}
             // cursor={"pointer"}
             // onMouseDown={(e) => e.currentTarget.style.cursor = 'grabbing'}
             // onMouseUp={(e) => e.currentTarget.style.cursor = 'pointer'}
@@ -195,24 +195,27 @@ const ColumnCard = ({
             }}
             positioning={{ placement: "bottom-end" }}
             items={[
-                { label: __("Edit", "zenboards"), value: "edit", icon: <MdOutlineEdit />, styles: { fontWeight: '600' }, onClick: () => setIsEditingTitle(true) },
-                { label: __("Duplicate", "zenboards"), value: "duplicate", icon: <HiOutlineDuplicate />, tag: __('Comming Soon', 'zenboards'), disabled: true, styles: { fontWeight: '600' } },
+                {
+                    label: __("Edit", "zenboards"), value: "edit", icon: <MdOutlineEdit />,
+                    onClick: () => setIsEditingTitle(true)
+                },
+                { label: __("Duplicate", "zenboards"), value: "duplicate", icon: <HiOutlineDuplicate />, tag: __('Coming Soon', 'zenboards'), disabled: true, },
                 {
                     label: __("Share", "zenboards"),
                     value: "share",
                     icon: <IoShareOutline />,
-                    styles: { fontWeight: '600' },
+
                     onClick: () => {
                         copyToClipboard(site_url + `/workspace/boards/${boardId}/?task_id=${taskId}&title=${(titleDraft || '').toLocaleLowerCase().replace(/\s+/g, '_')}`)
                     },
                 },
-                { label: __("Move", "zenboards"), value: "move", icon: <IoShuffle />, styles: { fontWeight: '600' } },
-                { label: __("Archive", "zenboards"), value: "archive", icon: <LuArchive />, tag: __('Comming Soon', 'zenboards'), disabled: true, styles: { fontWeight: '600' }, onClick: () => dispatch(archiveCard({ columnId, cardId, boardId })) },
+                { label: __("Move", "zenboards"), value: "move", icon: <IoShuffle />, },
+                { label: __("Archive", "zenboards"), value: "archive", icon: <LuArchive />, tag: __('Coming Soon', 'zenboards'), disabled: true, onClick: () => dispatch(archiveCard({ columnId, cardId, boardId })) },
                 {
                     label: __("Delete", "zenboards"),
                     value: "delete",
                     icon: <FaRegTrashCan />,
-                    styles: { color: 'fg.error', fontWeight: '600', _hover: { bg: 'bg.error', color: 'fg.error' } },
+                    styles: { color: 'fg.error', _hover: { bg: 'bg.error', color: 'fg.error' } },
                     onClick: () => dispatch(deleteCard({ columnId, cardId, boardId })),
                 },
             ]}
@@ -363,7 +366,7 @@ const ColumnCard = ({
                     display="flex"
                     flexDirection="column"
                     boxShadow="var(--zenboards-box-shadow)"
-                    
+
                 >
                     <Flex
                         padding="16px"
