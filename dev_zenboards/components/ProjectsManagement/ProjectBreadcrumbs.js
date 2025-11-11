@@ -1,9 +1,11 @@
 import React, { useMemo } from 'react';
 import { Button, Flex, Icon, Text } from '@chakra-ui/react';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate, useParams } from 'react-router-dom';
 import { __ } from "@wordpress/i18n";
 import { IoIosArrowForward } from 'react-icons/io';
+import { showNotification } from '@ZBRedux/slices/notificationSlice/notificationSlice';
+import { copyToClipboard } from '@ZBUtils/helper';
 
 const ProjectBreadcrumbs = () => {
     const { projectId, boardId, folderId } = useParams();
@@ -11,6 +13,7 @@ const ProjectBreadcrumbs = () => {
     const projects = useSelector(state => state.projects.data);
     const folders = useSelector(state => state.projects.folders);
     const boards = useSelector(state => state.boards.data || []);
+    const dispatch = useDispatch();
 
     const currentBoard = useMemo(() => {
         if (!boardId) return null;
@@ -46,43 +49,61 @@ const ProjectBreadcrumbs = () => {
         return <Text>{__("Project not found.", "zenboards")}</Text>;
     }
 
+    const handleCopyLink = () => {
+        copyToClipboard(window.location.href);
+
+        dispatch(
+            showNotification({
+                message: __("Link copied to clipboard", "zencommunity"),
+                isShow: true,
+                type: "success",
+            })
+        );
+    };
+
     return (
-        <Flex alignItems="center" flexWrap="wrap" borderBottom="1px solid var(--zenboards-border-color)" padding="8px 0px" mb="8px">
-            <Button
-                variant="link"
-                fontWeight="400" fontSize="14px" lineHeight="20px" color="var(--zenboards-font-color)" padding="4px 12px" height="auto"
-                onClick={() => navigate(`/projects/${currentProject?.id}`)}
-            >
-                {currentProject?.title}
+        <Flex justifyContent="space-between" borderBottom="1px solid var(--zenboards-border-color)" padding="8px 16px 8px 6px" mb="8px" width="100%">
+            <Flex alignItems="center" flexWrap="wrap">
+                <Button
+                    variant="link"
+                    fontWeight="400" fontSize="14px" lineHeight="20px" color="var(--zenboards-font-color)" padding="4px 12px" height="auto"
+                    onClick={() => navigate(`/projects/${currentProject?.id}`)}
+                >
+                    {currentProject?.title}
+                </Button>
+
+                {currentFolder && (
+                    <>
+                        <Icon as={IoIosArrowForward} size="sm" />
+                        <Button
+                            variant="link"
+                            fontWeight="400" fontSize="14px" lineHeight="20px" color="var(--zenboards-font-color)" padding="4px 12px" height="auto"
+                            onClick={() =>
+                                navigate(`/projects/${currentProject?.id}/folders/${encodeURIComponent(currentFolder?.id)}`)
+                            }
+                        >
+                            {currentFolder?.title}
+                        </Button>
+                    </>
+                )}
+
+                {currentBoard && (
+                    <>
+                        <Icon as={IoIosArrowForward} size="sm" />
+                        <Button
+                            variant="link"
+                            fontWeight="400" fontSize="14px" lineHeight="20px" color="var(--zenboards-font-color)" padding="4px 12px" height="auto"
+                            onClick={() => navigate(`/boards/${currentBoard?.id}`)}
+                        >
+                            {currentBoard?.title}
+                        </Button>
+                    </>
+                )}
+            </Flex>
+
+            <Button size="xs" bg="var(--zenboards-primary-color)" onClick={handleCopyLink}>
+                {__("Share", "zenboards")}
             </Button>
-
-            {currentFolder && (
-                <>
-                    <Icon as={IoIosArrowForward} size="sm" />
-                    <Button
-                        variant="link"
-                        fontWeight="400" fontSize="14px" lineHeight="20px" color="var(--zenboards-font-color)" padding="4px 12px" height="auto"
-                        onClick={() =>
-                            navigate(`/projects/${currentProject?.id}/folders/${encodeURIComponent(currentFolder?.id)}`)
-                        }
-                    >
-                        {currentFolder?.title}
-                    </Button>
-                </>
-            )}
-
-            {currentBoard && (
-                <>
-                    <Icon as={IoIosArrowForward} size="sm" />
-                    <Button
-                        variant="link"
-                        fontWeight="400" fontSize="14px" lineHeight="20px" color="var(--zenboards-font-color)" padding="4px 12px" height="auto"
-                        onClick={() => navigate(`/boards/${currentBoard?.id}`)}
-                    >
-                        {currentBoard?.title}
-                    </Button>
-                </>
-            )}
         </Flex>
     );
 };
@@ -90,7 +111,7 @@ const ProjectBreadcrumbs = () => {
 export default ProjectBreadcrumbs;
 
 
-// old code, it was declared in the TopBar component before. 
+// old code, it was declared in the TopBar component before.
 
 // import React, { useState } from 'react';
 // import { __ } from '@wordpress/i18n';
