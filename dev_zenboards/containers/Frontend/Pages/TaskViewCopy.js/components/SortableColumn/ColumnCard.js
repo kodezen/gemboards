@@ -304,8 +304,6 @@ const ColumnCard = ({
                                     <>
                                         <Button
                                             fontSize="12px"
-                                            // fontWeight={dueDate ? "700" : "400"}
-                                            // color={dueDate ? "#141A24" : "#738496"}
                                             bg={"transparent"}
                                             height="auto"
                                             width="fit-content"

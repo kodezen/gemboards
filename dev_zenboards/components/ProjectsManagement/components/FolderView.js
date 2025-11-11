@@ -4,6 +4,8 @@ import { useSelector } from 'react-redux';
 import { useParams, useNavigate } from 'react-router-dom';
 import { __ } from "@wordpress/i18n";
 import { MdOutlineChecklist } from 'react-icons/md';
+import MarketingTag from '@ZBComponents/MarketingTag';
+import CardView from './CardView';
 
 const FolderView = () => {
     const { projectId, folderTitle } = useParams();
@@ -27,36 +29,45 @@ const FolderView = () => {
     );
 
     return (
-        <Box p={6}>
-            <Text fontSize="24px" fontWeight="400" color="var(--zenboards-font-black)">{currentFolder?.title}</Text>
-            <Text fontSize="16px" fontWeight="400" color="var(--zenboards-font-color)">{__("Created at:", "zenboards")} {currentFolder?.created_at}</Text>
-
+        <>
             {folderBoards.length > 0 ? (
-                <>
-                    <Text fontSize="16px" fontWeight="400" color="var(--zenboards-font-black)" mt={6} mb={4}>{__("Boards in this folder", "zenboards")}</Text>
-                    
-                    {folderBoards.map((board, index) => (
-                        <Flex direction="column" alignItems="flex-start" gap={2} key={index}>
-                            <Button
-                                key={index}
-                                variant="plain"
-                                minWidth="auto"
-                                height="auto"
-                                p={0}
-                                _hover={{ bg: "var(--zenboards-secondary-color)" }}
-                                onClick={() =>
-                                    navigate(`/boards/${board.id}`)
-                                }
-                            >
-                                <MdOutlineChecklist /> {board?.title}
-                            </Button>
-                        </Flex>
-                    ))}
-                </>
+                <Flex flexWrap="wrap" gap={4} p={4}>
+                    <CardView title={__("Recently open", "zenboards")}>
+                        <MarketingTag tag={__('Coming Soon', 'zenboards')} />
+                    </CardView>
+
+                    <CardView title={__("Bookmark", "zenboards")}>
+                        <MarketingTag tag={__('Coming Soon', 'zenboards')} />
+                    </CardView>
+
+                    <CardView title={__("List", "zenboards")}>
+                        {folderBoards.map((board, index) => (
+                            <Flex direction="column" alignItems="flex-start" gap={2} key={index}>
+                                <Button
+                                    key={index}
+                                    variant="plain"
+                                    minWidth="auto"
+                                    height="auto"
+                                    p={0}
+                                    _hover={{ bg: "var(--zenboards-secondary-color)" }}
+                                    onClick={() =>
+                                        navigate(`/boards/${board.id}`)
+                                    }
+                                >
+                                    <MdOutlineChecklist /> {board?.title}
+                                </Button>
+                            </Flex>
+                        ))}
+                    </CardView>
+
+                    <CardView title={__("Status overview", "zenboards")}>
+                        <MarketingTag tag={__('Coming Soon', 'zenboards')} />
+                    </CardView>
+                </Flex>
             ) : (
-                <Text fontSize="16px" fontWeight="400" color="var(--zenboards-font-color)" mt={6}>{__("No boards found for this folder.", "zenboards")}</Text>
+                <Text fontSize="16px" fontWeight="400" color="var(--zenboards-font-color)" p={4}>{__("No boards found for this folder.", "zenboards")}</Text>
             )}
-        </Box>
+        </>
     );
 };
 

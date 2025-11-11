@@ -162,7 +162,6 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
                                 width="calc(100% - 16px)"
                                 borderRadius="4px"
                                 bg={location.pathname === `/projects/${project?.id}` ? 'var(--zenboards-primary-light)' : 'transparent'}
-                                marginTop={array.length > 1 && index !== 0 ? "12px" : "0px"}
                                 mb={2}
                                 padding="6px 8px"
                                 onClick={() => {

@@ -6,6 +6,8 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { __ } from "@wordpress/i18n";
 import { CiFolderOn } from 'react-icons/ci';
 import { MdOutlineChecklist } from 'react-icons/md';
+import CardView from './CardView';
+import MarketingTag from '@ZBComponents/MarketingTag';
 
 const ProjectView = () => {
     const { projectId } = useParams();
@@ -51,119 +53,131 @@ const ProjectView = () => {
     );
 
     return (
-        <Box p={6}>
-            <Text fontSize="24px" fontWeight="400" color="var(--zenboards-font-black)">
-                {currentProject?.title}
-            </Text>
-
-            {projectBoards.length === 0 && projectFolders.length === 0 && (
-                <Text fontSize="16px" fontWeight="400" color="var(--zenboards-font-color)" mt={6} mb={4}>
+        <>            
+            {projectBoards.length === 0 && projectFolders.length === 0 ? (
+                <Text fontSize="16px" fontWeight="400" color="var(--zenboards-font-color)" p={4}>
                     {__("No folders or boards found for this project.", "zenboards")}
                 </Text>
-            )}
+            ) : (
+                <Flex flexWrap="wrap" gap={4} p={4}>
+                    <CardView title={__("Recently open", "zenboards")}>
+                        <MarketingTag tag={__('Coming Soon', 'zenboards')} />
+                    </CardView>
 
-            {projectBoards.length > 0 && (
-                <>
-                    <Text fontSize="16px" fontWeight="400" color="var(--zenboards-font-color)" mt={6} mb={4}>
-                        {__("Boards directly under this project", "zenboards")}
-                    </Text>
+                    <CardView title={__("Bookmark", "zenboards")}>
+                        <MarketingTag tag={__('Coming Soon', 'zenboards')} />
+                    </CardView>
 
-                    {projectBoards.map(board => (
-                        <Flex direction="column" alignItems="flex-start" gap={2}>
-                            <Button
-                                key={board.id}
-                                variant="plain"
-                                minWidth="auto"
-                                height="auto"
-                                p={0}
-                                _hover={{ bg: "var(--zenboards-secondary-color)" }}
-                                onClick={() => navigate(`/boards/${board.id}`)}
-                            >
-                                <MdOutlineChecklist /> {board?.title}
-                            </Button>
-                        </Flex>
-                    ))}
-                </>
-            )}
+                    <CardView title={__("List", "zenboards")}>
+                        {projectBoards.length > 0 && (
+                            <>
+                                <Text fontSize="16px" fontWeight="400" color="var(--zenboards-font-color)" mb={4}>
+                                    {__("Boards directly under this project", "zenboards")}
+                                </Text>
 
-            {projectFolders.length > 0 && (
-                <>
-                    <Text fontSize="16px" fontWeight="400" color="var(--zenboards-font-black)" mt={6} mb={4}>{__("Folders", "zenboards")}</Text>
-
-                    <Flex direction="column" alignItems="flex-start" gap={2}>
-                        {projectFolders.map(folder => {
-                            const isOpen = isFolderOpen(folder.id);
-                            // console.log({folder});
-
-                            const folderBoards = boards.filter(
-                                board =>
-                                    Number(board.project_id) === Number(projectId) &&
-                                    Number(board.folder_id) === Number(folder.id)
-                            );
-
-                            return (
-                                <React.Fragment key={folder.id} >
-                                    <Flex gap={1}>
+                                {projectBoards.map(board => (
+                                    <Flex direction="column" alignItems="flex-start" gap={2}>
                                         <Button
-                                            variant="plain"
-                                            minWidth="auto"
-                                            height="auto"
-                                            padding={1}
-                                            _hover={{ bg: "var(--zenboards-secondary-color)" }}
-                                            onClick={() => toggleFolder(folder?.id)}
-                                        >
-                                            {isOpen ? <RiArrowUpSLine /> : <RiArrowDownSLine />}
-                                        </Button>
-
-                                        <Button
+                                            key={board.id}
                                             variant="plain"
                                             minWidth="auto"
                                             height="auto"
                                             p={0}
-                                            onClick={() =>
-                                                navigate(`/projects/${projectId}/folders/${folder?.title}`)
-                                                // TODO: NEED TO SHOW IT WITH ID
-                                                // navigate(`/projects/${projectId}/folders/${folder?.id}`)
-                                            }
+                                            _hover={{ bg: "var(--zenboards-secondary-color)" }}
+                                            onClick={() => navigate(`/boards/${board.id}`)}
                                         >
-                                            <CiFolderOn />
-                                            {folder?.title}
+                                            <MdOutlineChecklist /> {board?.title}
                                         </Button>
                                     </Flex>
+                                ))}
+                            </>
+                        )}
 
-                                    {isOpen && (
-                                        folderBoards.length > 0 ? (
-                                            <>
-                                                {folderBoards.map(board => (
+                        {projectFolders.length > 0 && (
+                            <>
+                                <Text fontSize="16px" fontWeight="400" color="var(--zenboards-font-black)" mt={6} mb={4}>{__("Folders", "zenboards")}</Text>
+
+                                <Flex direction="column" alignItems="flex-start" gap={2}>
+                                    {projectFolders.map(folder => {
+                                        const isOpen = isFolderOpen(folder.id);
+                                        // console.log({folder});
+
+                                        const folderBoards = boards.filter(
+                                            board =>
+                                                Number(board.project_id) === Number(projectId) &&
+                                                Number(board.folder_id) === Number(folder.id)
+                                        );
+
+                                        return (
+                                            <React.Fragment key={folder.id} >
+                                                <Flex gap={1}>
                                                     <Button
-                                                        key={board.id}
                                                         variant="plain"
                                                         minWidth="auto"
+                                                        height="auto"
+                                                        padding={1}
                                                         _hover={{ bg: "var(--zenboards-secondary-color)" }}
+                                                        onClick={() => toggleFolder(folder?.id)}
+                                                    >
+                                                        {isOpen ? <RiArrowUpSLine /> : <RiArrowDownSLine />}
+                                                    </Button>
+
+                                                    <Button
+                                                        variant="plain"
+                                                        minWidth="auto"
                                                         height="auto"
                                                         p={0}
-                                                        marginLeft="36px"
                                                         onClick={() =>
-                                                            navigate(`/boards/${board.id}`)
+                                                            navigate(`/projects/${projectId}/folders/${folder?.title}`)
+                                                            // TODO: NEED TO SHOW IT WITH ID
+                                                            // navigate(`/projects/${projectId}/folders/${folder?.id}`)
                                                         }
                                                     >
-                                                        <MdOutlineChecklist /> {board?.title}
+                                                        <CiFolderOn />
+                                                        {folder?.title}
                                                     </Button>
-                                                ))}
-                                            </>
-                                        ) : (
-                                            <Text fontSize="14px" fontWeight="400" color="var(--zenboards-font-color)" marginLeft="36px">
-                                                {__("No boards found for this folder.", "zenboards")}
-                                            </Text>
-                                        )
-                                    )}
-                                </React.Fragment>
-                            );
-                        })}
-                    </Flex>
-                </>
+                                                </Flex>
+
+                                                {isOpen && (
+                                                    folderBoards.length > 0 ? (
+                                                        <>
+                                                            {folderBoards.map(board => (
+                                                                <Button
+                                                                    key={board.id}
+                                                                    variant="plain"
+                                                                    minWidth="auto"
+                                                                    _hover={{ bg: "var(--zenboards-secondary-color)" }}
+                                                                    height="auto"
+                                                                    p={0}
+                                                                    marginLeft="36px"
+                                                                    onClick={() =>
+                                                                        navigate(`/boards/${board.id}`)
+                                                                    }
+                                                                >
+                                                                    <MdOutlineChecklist /> {board?.title}
+                                                                </Button>
+                                                            ))}
+                                                        </>
+                                                    ) : (
+                                                        <Text fontSize="14px" fontWeight="400" color="var(--zenboards-font-color)" marginLeft="36px">
+                                                            {__("No boards found for this folder.", "zenboards")}
+                                                        </Text>
+                                                    )
+                                                )}
+                                            </React.Fragment>
+                                        );
+                                    })}
+                                </Flex>
+                            </>
+                        )}
+                    </CardView>
+
+                    <CardView title={__("Status overview", "zenboards")}>
+                        <MarketingTag tag={__('Coming Soon', 'zenboards')} />
+                    </CardView>
+                </Flex>
             )}
-        </Box>
+        </>
     );
 };
 
