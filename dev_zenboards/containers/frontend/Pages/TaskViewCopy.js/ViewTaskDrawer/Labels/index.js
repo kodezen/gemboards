@@ -30,7 +30,7 @@ const Labels = ({ cardData = {} }) => {
   const [selectedColor, setSelectedColor] = useState(availableColors[0]);
   const [loading, setLoading] = useState(false);
 
-  const { values, setFieldValue } = useFormikContext();
+  const { values, setFieldValue, isSubmitting } = useFormikContext();
   const dropdownRef = useRef(null);
   const boardLabels = currentBoard?.labels || [];
 
@@ -132,7 +132,6 @@ const Labels = ({ cardData = {} }) => {
     setFieldValue('labels', updated);
   };
 
-
   const resetFormState = () => {
     setLabelTitle('');
     setSelectedColor(availableColors[0]);
@@ -211,6 +210,9 @@ const Labels = ({ cardData = {} }) => {
                     checked={isChecked}
                     onChange={(e) =>
                       toggleLabel(e.target.checked, label)
+                    }
+                    disabled={
+                      isSubmitting
                     }
                   >
                     <Checkbox.HiddenInput />
