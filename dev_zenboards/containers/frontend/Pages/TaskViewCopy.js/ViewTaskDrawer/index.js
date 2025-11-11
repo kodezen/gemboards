@@ -45,11 +45,6 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, }) => {
     const [isEditingDesc, setIsEditingDesc] = useState(false);
     const [isOpenMoveCard, setIsOpenMoveCard] = useState(false);
 
-    const currentProject = projects.find(
-        project => Number(project.id) === Number(projectId)
-    );
-    console.log({currentProject});
-
     const tabsData = [
         {
             label: __("All", "zenboards"),
