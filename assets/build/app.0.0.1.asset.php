@@ -1,1 +1,1 @@
-<?php return array('dependencies' => array('lodash', 'moment', 'react', 'react-dom', 'react-jsx-runtime', 'wp-i18n'), 'version' => '6fac9b4aa856fe5129c2');
+<?php return array('dependencies' => array('lodash', 'moment', 'react', 'react-dom', 'react-jsx-runtime', 'wp-i18n'), 'version' => '0d8218013f9e3b2fd352');

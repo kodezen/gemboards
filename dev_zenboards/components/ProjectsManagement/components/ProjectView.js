@@ -9,6 +9,7 @@ import NoData from '@ZBComponents/NoData';
 import { RiArrowDownSLine, RiArrowUpSLine } from 'react-icons/ri';
 import { CiFolderOn } from 'react-icons/ci';
 import { MdOutlineChecklist } from 'react-icons/md';
+import { settingsContent } from '../../../../assets/scss/chakra';
 
 const ProjectView = () => {
     const { projectId } = useParams();
@@ -61,7 +62,7 @@ const ProjectView = () => {
                     subTitle={__('No folders or boards found for this project.', 'zencommunity')}
                 />
             ) : (
-                <Flex flexWrap="wrap" gap={4} p={4}>
+                <Flex flexWrap="wrap" gap={4} p={4} width={{base: "100%", sm: "100%", md: "100%", xl: "1024px"}} margin="0 auto">
                     <CardView title={__("Recently open", "zenboards")}>
                         <MarketingTag tag={__('Coming Soon', 'zenboards')} />
                     </CardView>
