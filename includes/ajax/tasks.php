@@ -137,31 +137,26 @@ class Tasks extends AbstractAjaxHandler {
 	}
 
 	public function add_task_comment( $request ) {
-
 		$task_comment_user_id = get_current_user_id();
-		if ( ! $task_comment_user_id ) {
-			wp_send_json_error( [ 'message' => 'Login required' ], 401 );
-		}
 
-		$task_comment_post_id = (int) ( $request['task_id'] ?? 0 );
+		$task_comment_post_id = $request['task_id'] ?? 0;
 		$task_comment_content = wp_kses_post( (string) ( $request['comment'] ?? '' ) );
 		$task_comment_type    = 'task_comment';
 
-		if ( ! $task_comment_post_id || $task_comment_content === '' ) {
-			wp_send_json_error( [ 'message' => 'task_id & comment required' ], 400 );
+		if ( ! $task_comment_post_id || empty( $task_comment_content ) ) {
+			wp_send_json_error( [ 'message' => __( 'task_id & comment required', 'zenboards' ) ], 400 );
 		}
 
 		if ( ! get_post( $task_comment_post_id ) ) {
-			wp_send_json_error( [ 'message' => 'Invalid task_id' ], 404 );
+			wp_send_json_error( [ 'message' => __( 'Invalid task_id', 'zenboards' ) ], 404 );
 		}
 
 		if ( ! comments_open( $task_comment_post_id ) ) {
-			wp_send_json_error( [ 'message' => 'Comments closed' ], 403 );
+			wp_send_json_error( [ 'message' => __( 'Comments closed', 'zenboards' ) ], 403 );
 		}
 
 		$task_comment_user = get_userdata( $task_comment_user_id );
-
-		$task_comment_data = [
+		$task_comment_id   = wp_insert_comment( [
 			'comment_post_ID'      => $task_comment_post_id,
 			'comment_content'      => $task_comment_content,
 			'user_id'              => $task_comment_user_id,
@@ -174,17 +169,14 @@ class Tasks extends AbstractAjaxHandler {
 			'comment_date_gmt'     => current_time( 'mysql', true ),
 			'comment_agent'        => $_SERVER['HTTP_USER_AGENT'] ?? '',
 			'comment_author_IP'    => $_SERVER['REMOTE_ADDR'] ?? '',
-		];
-
-		$task_comment_id = wp_insert_comment( wp_slash( $task_comment_data ) );
+		] );
 		if ( ! $task_comment_id ) {
-			wp_send_json_error( [ 'message' => 'Failed to save' ], 500 );
+			wp_send_json_error( [ 'message' => __( 'Failed to save', 'zenboards' ) ], 500 );
 		}
 
 		$obj = get_comment( $task_comment_id );
-
 		wp_send_json_success( [
-			'id'        => (int) $task_comment_id,
+			'id'        => $task_comment_id,
 			'task_id'   => $task_comment_post_id,
 			'user_id'   => $task_comment_user_id,
 			'name'      => get_comment_author( $task_comment_id ),
@@ -198,33 +190,35 @@ class Tasks extends AbstractAjaxHandler {
 
 	public function edit_task_comment( $request ) {
 		$user_id    = get_current_user_id();
-		$comment_id = intval( $request['comment_id'] );
-		$comment    = sanitize_text_field( $request['comment'] );
-
-		if ( ! $comment_id || empty( $comment ) ) {
-			wp_send_json_error( [ 'message' => 'Comment ID and content are required.' ], 400 );
+		$comment_id = $request['comment_id'] ?? 0;
+		if ( ! $comment_id ) {
+			wp_send_json_error( [ 'message' => __( 'Comment ID is required.', 'zenboards' ) ], 400 );
+		}
+		$comment = $request['comment'] ?? '';
+		if ( empty( $comment ) ) {
+			wp_send_json_error( [ 'message' => __( 'Comment content is required.', 'zenboards' ) ], 400 );
 		}
 
-		$db       = new DB( Helper::BOARD_COMMENTS_TABLE_NAME );
-		$existing = $db->where( 'id', '=', $comment_id )->first();
-
+		$existing = get_comment( $comment_id );
 		if ( ! $existing || $existing->user_id != $user_id ) {
-			wp_send_json_error( [ 'message' => 'Unauthorized to edit this comment.' ], 403 );
+			wp_send_json_error( [ 'message' => __( 'Unauthorized to edit this comment.', 'zenboards' ) ], 403 );
 		}
 
-		$updated = ( new DB( Helper::BOARD_COMMENTS_TABLE_NAME ) )
-			->where( 'id', '=', $comment_id )
-			->update( [ 'comment' => $comment ] );
-
-		if ( $updated ) {
-			wp_send_json_success( [
-				'id'      => $comment_id,
-				'comment' => $comment,
-				'date'    => current_time( 'mysql' ),
-			] );
-		} else {
-			wp_send_json_error( [ 'message' => 'Failed to update comment.' ], 500 );
+		$updated = wp_update_comment( [
+			'comment_ID'      => $comment_id,
+			'comment_content' => $comment,
+		] );
+		if ( ! $updated ) {
+			wp_send_json_error( [ 'message' => __( 'Failed to update comment.', 'zenboards' ) ], 500 );
+		} else if ( is_wp_error( $updated ) ) {
+			wp_send_json_error( [ 'message' => $updated->get_error_message() ], 500 );
 		}
+
+		wp_send_json_success( [
+			'id'      => $comment_id,
+			'comment' => $comment,
+			'date'    => current_time( 'mysql' ),
+		] );
 	}
 
 	public function upload_task_attachment( $request ) {
@@ -275,36 +269,31 @@ class Tasks extends AbstractAjaxHandler {
 
 	public function delete_task_comment( $request ) {
 		$user_id    = get_current_user_id();
-		$comment_id = intval( $request['comment_id'] );
+		$comment_id = $request['comment_id'] ?? 0;
 
 		if ( ! $comment_id ) {
-			wp_send_json_error( [ 'message' => 'Comment ID is required.' ], 400 );
+			wp_send_json_error( [ 'message' => __( 'Comment ID is required.', 'zenboards' ) ], 400 );
 		}
 
-		$db       = new DB( Helper::BOARD_COMMENTS_TABLE_NAME );
-		$existing = $db->where( 'id', '=', $comment_id )->first();
-
+		$existing = get_comment( $comment_id );
 		if ( ! $existing || $existing->user_id != $user_id ) {
-			wp_send_json_error( [ 'message' => 'Unauthorized to delete this comment.' ], 403 );
+			wp_send_json_error( [ 'message' => __( 'Unauthorized to delete this comment.', 'zenboards' ) ], 403 );
 		}
 
-		$deleted = ( new DB( Helper::BOARD_COMMENTS_TABLE_NAME ) )
-			->where( 'id', '=', $comment_id )
-			->delete();
-
+		$deleted = wp_delete_comment( $comment_id, true );
 		if ( $deleted ) {
-			wp_send_json_success( [ 'message' => 'Comment deleted successfully.' ] );
-		} else {
-			wp_send_json_error( [ 'message' => 'Failed to delete comment.' ], 500 );
+			wp_send_json_success( [ 'message' => __( 'Comment deleted successfully.', 'zenboards' ) ] );
 		}
+
+		wp_send_json_error( [ 'message' => __( 'Failed to delete comment.', 'zenboards' ) ], 500 );
 	}
 
 	public function update_task_title( $request ) {
-		$task_id = intval( $request['task_id'] );
-		$title   = sanitize_text_field( $request['title'] );
+		$task_id = $request['task_id'];
+		$title   = $request['title'];
 
 		if ( ! $task_id || empty( $title ) ) {
-			wp_send_json_error( [ 'message' => 'Task ID and title are required.' ], 400 );
+			wp_send_json_error( [ 'message' => __( 'Task ID and title are required.', 'zenboards' ) ], 400 );
 		}
 
 		try {
@@ -314,10 +303,9 @@ class Tasks extends AbstractAjaxHandler {
 			] );
 
 			if ( $updated ) {
-				wp_send_json_success( [ 'message' => 'Task title updated successfully.' ] );
-			} else {
-				wp_send_json_error( [ 'message' => 'Failed to update task title.' ], 500 );
+				wp_send_json_success( [ 'message' => __( 'Task title updated successfully.', 'zenboards' ) ] );
 			}
+			wp_send_json_error( [ 'message' => __( 'Failed to update task title.', 'zenboards' ) ], 500 );
 		} catch ( \Exception $e ) {
 			wp_send_json_error( [ 'message' => 'Failed to update task title: ' . $e->getMessage() ] );
 		}
