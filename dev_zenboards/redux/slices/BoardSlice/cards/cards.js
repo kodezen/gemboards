@@ -4,9 +4,10 @@ import { __ } from "@wordpress/i18n";
 import { showNotification } from "@ZBRedux/slices/notificationSlice/notificationSlice";
 
 export const createCard = createAsyncThunk('zenBoards/createCard', async (cardData, thunkAPI) => {
-  const { id, ...restCardData } = cardData;
+  // const { id, ...restCardData } = cardData;
   try {
-    const res = await makeRequest('create_card', {...restCardData});
+    if (cardData?.labels && cardData?.labels.length > 0) cardData.labels = cardData?.labels?.map(item => item.slug);
+    const res = await makeRequest('create_card', { ...cardData });
     thunkAPI.dispatch(
       showNotification({
         message: __('Card created successfully', 'zenboards'),
@@ -16,7 +17,7 @@ export const createCard = createAsyncThunk('zenBoards/createCard', async (cardDa
     );
 
     return {
-      res: {...restCardData, ...res},
+      res: { ...cardData, ...res },
       columnId: cardData.column_id,
       boardId: cardData.board_id,
       cardData,
@@ -41,7 +42,8 @@ export const createCard = createAsyncThunk('zenBoards/createCard', async (cardDa
 
 export const updateCard = createAsyncThunk('zenBoards/updateCard', async (cardData, thunkAPI) => {
   try {
-    const res = await makeRequest('create_card', {...cardData});
+    if (cardData?.labels && cardData?.labels.length > 0) cardData.labels = cardData?.labels?.map(item => item.slug);
+    const res = await makeRequest('create_card', { ...cardData });
 
     thunkAPI.dispatch(
       showNotification({
@@ -52,7 +54,7 @@ export const updateCard = createAsyncThunk('zenBoards/updateCard', async (cardDa
     );
 
     return {
-      data: {...cardData, ...res},
+      data: res,
       cardData,
     };
   } catch (error) {
@@ -136,7 +138,7 @@ export const moveCard = createAsyncThunk('zenBoards/moveCard', ({ column_id, car
             type: 'success',
           })
         );
-        return { res, card_id, column_id, board_id};
+        return { res, card_id, column_id, board_id };
       })
   } catch (error) {
     thunkAPI.dispatch(
@@ -152,9 +154,9 @@ export const moveCard = createAsyncThunk('zenBoards/moveCard', ({ column_id, car
 
 export const sortCardOrder = createAsyncThunk('zenBoards/sortCardOrder', ({ column_id, cards, board_id }, thunkAPI) => {
   try {
-    return makeRequest('sort_cards', {cards})
+    return makeRequest('sort_cards', { cards })
       .then((res) => {
-        return { res, cards, column_id, board_id};
+        return { res, cards, column_id, board_id };
       })
   } catch (error) {
     thunkAPI.dispatch(

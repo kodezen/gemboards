@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { __ } from '@wordpress/i18n';
-import { Outlet } from 'react-router-dom';
+import { Outlet, useLocation } from 'react-router-dom';
 import { Box, Flex } from '@chakra-ui/react';
 import Notification from '@ZBComponents/Notification';
 import ZBSidebar from '@ZBComponents/Sidebar';
 import TopBar from '@ZBComponents/TobBar';
+import ProjectBreadcrumbs from '@ZBComponents/ProjectsManagement/ProjectBreadcrumbs';
 
 const Frontend = () => {
     const [toggleOpen, setToggleOpen] = useState(() => {
@@ -12,8 +13,9 @@ const Frontend = () => {
         return sideBarToggle ? JSON.parse(sideBarToggle) : true;
     });
     // todo: if needed will use it.
-    // const location = useLocation();
+    const location = useLocation();
     // const hideSideBar = location.pathname === "/login/" || location.pathname === "/login"
+    const hideProjectBreadcrumbs = location.pathname === "/settings/" || location.pathname === "/";
 
     useEffect(() => (
         localStorage.setItem("ZBSBOpen", JSON.stringify(toggleOpen))
@@ -27,6 +29,7 @@ const Frontend = () => {
                 <ZBSidebar toggleOpen={toggleOpen} />
 
                 <Box flex="1" bg="#fff" overflow="hidden">
+                    {!hideProjectBreadcrumbs && <ProjectBreadcrumbs />}
                     <Outlet />
                 </Box>
             </Flex>

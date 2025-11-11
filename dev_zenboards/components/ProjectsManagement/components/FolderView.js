@@ -1,102 +1,77 @@
-// import React from 'react';
-// import { useSelector } from 'react-redux';
-// import { useParams, useNavigate } from 'react-router-dom';
-
-// const FolderView = () => {
-//     // const { projectId, folderTitle } = useParams();
-//     // const projects = useSelector(state => state.projects.data);
-//     // const folders = useSelector(state => state.projects.folders);
-//     // const boards = useSelector(state => state.boards);
-//     // const navigate = useNavigate();
-
-//     // const isProject = projects.find(project => Number(project.id) === Number(projectId));
-
-//     // const isFolder = folders.find(
-//     //     f => Number(f.project_id) === Number(projectId) && f.title === folderTitle
-//     // );
-
-//     // console.log({ isProject, isFolder }, useParams());
-
-//     const { projectId } = useParams();
-//     const navigate = useNavigate();
-
-//     const projects = useSelector(state => state.projects.data);
-//     const folders = useSelector(state => state.projects.folders);
-
-//     // 1️⃣ Find the selected project
-//     const currentProject = projects.find(
-//         project => Number(project.id) === Number(projectId)
-//     );
-
-//     // 2️⃣ Filter folders that belong to this project
-//     const projectFolders = folders.filter(
-//         folder => Number(folder.project_id) === Number(projectId)
-//     );
-
-//     return (
-//         <div style={{ padding: "1rem" }}>
-//             <h2>
-//                 Project: <span style={{ color: currentProject.color }}>{currentProject.title}</span>
-//             </h2>
-
-//             {projectFolders.length > 0 ? (
-//                 <ul>
-//                     {projectFolders.map((folder, index) => (
-//                         <li key={index}>
-//                             <button
-//                                 style={{
-//                                     background: "none",
-//                                     border: "1px solid #ccc",
-//                                     borderRadius: "8px",
-//                                     padding: "8px 12px",
-//                                     cursor: "pointer",
-//                                     marginTop: "8px"
-//                                 }}
-//                                 onClick={() =>
-//                                     navigate(`/project/${projectId}/folder/${folder.title}`)
-//                                 }
-//                             >
-//                                 {folder.title}
-//                             </button>
-//                         </li>
-//                     ))}
-//                 </ul>
-//             ) : (
-//                 <p>No folders found for this project.</p>
-//             )}
-//         </div>
-//     );
-// };
-
-// export default FolderView;
-
-
 import React from 'react';
+import { Button, Flex, Text } from '@chakra-ui/react';
 import { useSelector } from 'react-redux';
 import { useParams, useNavigate } from 'react-router-dom';
+import { __ } from "@wordpress/i18n";
+import MarketingTag from '@ZBComponents/MarketingTag';
+import NoData from '@ZBComponents/NoData';
+import { MdOutlineChecklist } from 'react-icons/md';
+import BoxView from '@ZBComponents/BoxView/BoxView';
 
 const FolderView = () => {
-    const { projectId, folderTitle } = useParams();
+    const { projectId, folderId } = useParams();
     const projects = useSelector(state => state.projects.data);
     const folders = useSelector(state => state.projects.folders);
-    const boards = useSelector(state => state.boards);
+    const boards = useSelector(state => state.boards.data || []);
     const navigate = useNavigate();
 
-    const isProject = projects.find(project => Number(project.id) === Number(projectId));
-
-    const currentFolder = folders.find(
+    const currentFolder = folders?.find(
         folder =>
             Number(folder.project_id) === Number(projectId) &&
-            folder.title === folderTitle
+            Number(folder.id) === Number(folderId)
     );
 
-    if (!currentFolder) return <p>Folder not found.</p>;
+    if (!currentFolder) return <Text fontSize="16px" fontWeight="400" color="var(--zenboards-font-color)">{__("Folder not found.", "zenboards")}</Text>;
+
+    const folderBoards = boards.filter(
+        board =>
+            Number(board.project_id) === Number(projectId) &&
+            Number(board.folder_id) === Number(currentFolder.id)
+    );
 
     return (
-        <div>
-            {currentFolder.title}
-            {currentFolder.created_at}
-        </div>
+        <>
+            {folderBoards.length > 0 ? (
+                <Flex flexWrap="wrap" gap={4} p={4}>
+                    <BoxView title={__("Recently open", "zenboards")}>
+                        <MarketingTag tag={__('Coming Soon', 'zenboards')} />
+                    </BoxView>
+
+                    <BoxView title={__("Bookmark", "zenboards")}>
+                        <MarketingTag tag={__('Coming Soon', 'zenboards')} />
+                    </BoxView>
+
+                    <BoxView title={__("List", "zenboards")}>
+                        {folderBoards.map((board, index) => (
+                            <Flex direction="column" alignItems="flex-start" gap={2} key={index}>
+                                <Button
+                                    key={index}
+                                    variant="plain"
+                                    minWidth="auto"
+                                    height="auto"
+                                    p={0}
+                                    _hover={{ bg: "var(--zenboards-secondary-color)" }}
+                                    onClick={() =>
+                                        navigate(`/boards/${board.id}`)
+                                    }
+                                >
+                                    <MdOutlineChecklist /> {board?.title}
+                                </Button>
+                            </Flex>
+                        ))}
+                    </BoxView>
+
+                    <BoxView title={__("Status overview", "zenboards")}>
+                        <MarketingTag tag={__('Coming Soon', 'zenboards')} />
+                    </BoxView>
+                </Flex>
+            ) : (
+                <NoData
+                    title={__('No item found!', 'zencommunity')}
+                    subTitle={__('No boards found for this folder.', 'zencommunity')}
+                />
+            )}
+        </>
     );
 };
 

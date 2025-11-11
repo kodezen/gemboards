@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Box, Button, Editable, Flex, Icon, IconButton } from "@chakra-ui/react";
+import { Box, Button, Editable, Flex, Icon, IconButton, Text } from "@chakra-ui/react";
 import { __ } from "@wordpress/i18n";
 import {
   SortableContext,
@@ -7,7 +7,8 @@ import {
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-import SortableCard from "@ZBComponents/Card/SortableCard";
+// import SortableCard from "@ZBComponents/Card/SortableCard";
+import SortableCard from "./SortableCard";
 import ZBMenu from "@ZBComponents/Chakra/ZBMenu";
 import { useDispatch, useSelector } from "react-redux";
 import { deleteColumn } from "@ZBRedux/slices/BoardSlice/columns/columns";
@@ -65,11 +66,13 @@ const SortableColumn = ({
   const isListTab = tabView === "List";
   const [toggleOn, setToggleOn] = useState(() => {
     const toggleState = localStorage.getItem(getColumnToggleKey(column.id));
-    return toggleState === null ? false : toggleState === "true";
+    return toggleState === null ? true : toggleState === "true";
   });
+
   const showCards = !isListTab || toggleOn;
 
   const [openTaskInput, setOpenTaskInput] = useState(false);
+
   const [newTask, setNewTask] = useState({
     title: "",
     assignees: [],
@@ -187,6 +190,7 @@ const SortableColumn = ({
             _hover={{ bg: 'transparent', color: 'gray.700' }}
             _active={{ cursor: 'grabbing' }}
           />
+
           <Button
             onClick={() =>
               setToggleOn((prev) => {
@@ -213,6 +217,7 @@ const SortableColumn = ({
         gap={isListTab ? "0px" : "8px"}
         width={tabView === "Grid" ? "256px" : "100%"}
         bg={tabView === "Grid" ? adjustOpacity(baseBg, 0.06) : "transparent"}
+        {...listeners}
       >
         {/* Column header */}
         <Box
@@ -228,7 +233,7 @@ const SortableColumn = ({
         >
           <Flex align="center" gap="8px">
             {/* Drag handle icon — only this triggers drag */}
-            {!isListTab && (
+            {/* {!isListTab && (
               <Icon
                 {...listeners}
                 aria-label="drag"
@@ -241,7 +246,7 @@ const SortableColumn = ({
                 _hover={{ bg: 'transparent', color: 'gray.700' }}
                 _active={{ cursor: 'grabbing' }}
               />
-            )}
+            )} */}
 
             <Editable.Root defaultValue={column?.title || "Click to edit"}>
               <Editable.Preview
@@ -336,6 +341,14 @@ const SortableColumn = ({
                       handleUpdateCardPriority(card, priority)
                     }
                     onCardDateChange={(date) => handleUpdateCardDate(card, date)}
+
+                    formatDate={formatDate}
+                    newTask={newTask}
+                    setNewTask={setNewTask}
+                    setCurrentColumnId={setCurrentColumnId}
+                    column={column}
+                    setOpenTaskInput={setOpenTaskInput}
+                    openTaskInput={openTaskInput}
                   />
                 ))
               ) : (

@@ -3,36 +3,20 @@ import { __ } from '@wordpress/i18n';
 import { Button, Flex } from '@chakra-ui/react';
 import { useParams } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
-import { Formik } from 'formik';
-import {
-//   getBoardInitialValue,
-//   handleAddTaskComment,
-//   handleCreateCard,
-//   handleCreateColumn,
-    handleDragEnd,
-    // handleMoveCards,
-//   handleUpdateColumn,
-//   handleUpdateTaskPriority,
-//   moveCardWithinColumn,
-//   updateTaskCard
-} from './helper.js';
+import { handleDragEnd } from './helper.js';
 import { PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
 import { getBoard } from '@ZBRedux/slices/BoardSlice/BoardSlice';
 import { getMemberListOfBoard } from '@ZBRedux/slices/BoardSlice/boardMember/boardMember';
 import TaskFilter from './components/TaskFilter';
 import AvatarGroupList from '@ZBComponents/AvatarGroup';
-import AddMembers from '@ZBComponents/AddMembers/index.js';
 import TaskSkeleton from '@ZBComponents/Skeletons/TasksSkeleton';
-import { addCheckListInCard } from '@ZBRedux/slices/BoardSlice/checkList/checkList';
 import ZBTabs from '@ZBComponents/Chakra/Tabs';
 import ListTab from './components/TaskViewTabs/ListTab.js';
 import GridTab from './components/TaskViewTabs/GridTab.js';
-import BoardTopBar from '@ZBComponents/TobBar/BoardTopBar.js';
 //icons
 import { IoFilter } from "react-icons/io5";
 import { GiAncientColumns } from "react-icons/gi";
 import { FaList } from 'react-icons/fa6';
-
 
 const TaskViewCopy = () => {
     const boards = useSelector((state) => state.boards);
@@ -218,11 +202,8 @@ const TaskViewCopy = () => {
                 <TaskSkeleton />
             ) : (
                 <>
-                    {/* <BoardTopBar /> */}
-
                     <ZBTabs
                         tabs={tabs}
-                        // tabs={[]}
                         defaultValue="List"
                         localStorageKey="zenboard-board-type-view"
                         externalItem={
@@ -241,7 +222,7 @@ const TaskViewCopy = () => {
                                 boardId={urlBoardId}
                                 /> */}
 
-                                <Button variant="outline" size="sm" onClick={() => setIsOpenTaskDrawer(true)}>
+                                <Button variant="outline" size="sm" onClick={() => setIsOpenTaskDrawer(!isOpenTaskDrawer)}>
                                     <IoFilter />
                                     {__('Filter', 'zenboards')}
                                 </Button>
@@ -252,7 +233,7 @@ const TaskViewCopy = () => {
                     <TaskFilter
                         open={isOpenTaskDrawer}
                         onClose={() => {
-                            setIsOpenTaskDrawer(false)
+                            setIsOpenTaskDrawer(!isOpenTaskDrawer)
                         }}
                         members={matchedBoard?.board_assignee || []}
                         columns={matchedBoard?.columns || []}

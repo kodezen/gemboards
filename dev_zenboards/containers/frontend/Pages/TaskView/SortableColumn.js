@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useRef, useDeferredValue } from 'react';
-import { Box, Button, Flex, Text, } from '@chakra-ui/react';
+import { Box, Button, Flex, Table, Text, } from '@chakra-ui/react';
 import { __ } from '@wordpress/i18n';
 import {
   SortableContext,
@@ -277,7 +277,18 @@ const SortableColumn = ({
         {showCards && (
           <>
             {isListTab && (column?.cards?.length ?? 0) > 0 && (
-              <ZBTable data={tableHeaderData} margin="0 !important" isBodyHide />
+              <Table.ScrollArea>
+                <Table.Root size="sm">
+                  <Table.Header>
+                    <Table.Row>
+                      <Table.ColumnHeader htmlWidth="55%">{__("Name", "zenboards")}</Table.ColumnHeader>
+                      <Table.ColumnHeader htmlWidth="15%">{__("Assignees", "zenboards")}</Table.ColumnHeader>
+                      <Table.ColumnHeader htmlWidth="15%">{__("Date", "zenboards")}</Table.ColumnHeader>
+                      <Table.ColumnHeader htmlWidth="15%">{__("Priority", "zenboards")}</Table.ColumnHeader>
+                    </Table.Row>
+                  </Table.Header>
+                </Table.Root>
+              </Table.ScrollArea>
             )}
 
             {column?.cards && (

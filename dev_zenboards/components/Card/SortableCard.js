@@ -9,7 +9,7 @@ import ViewTask from '@ZBContainers/frontend/Pages/TaskViewCopy.js/ViewTaskDrawe
 import { Formik } from 'formik';
 import { useDispatch } from 'react-redux';
 import { setTaskPriority } from '@ZBRedux/slices/BoardSlice/TaskDetailsActions/TaskDetailsActions'; // <-- adjust if path differs
-import { updateCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
+import { createCard, updateCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
 
 const SortableCard = ({
   card,
@@ -64,7 +64,7 @@ const SortableCard = ({
       setIsOpenModal(false);
     }
   }, [task_id, isOpenModal]);
-  
+
   // currently not used may be useful in future 
   // useEffect(() => {
   //   console.log("here")
@@ -92,18 +92,22 @@ const SortableCard = ({
         enableReinitialize
         onSubmit={(values) => {
           const payload = {
-              id: card.id,
-              title: values.title,
-              description: values.description,
-              board_id: card.board_id,
-              column_id: card.column_id,
-              due_date: values.due_date ? values.due_date : "",
-              labels: values.labels.length === 0 ? "" : values.labels,
-              priority: values.priority,
-              sort_order: card.sort_order,
+            id: card.id,
+            title: values.title,
+            description: values.description,
+            board_id: card.board_id,
+            column_id: card.column_id,
+            due_date: values.due_date ? values.due_date : "",
+            labels: values.labels.length === 0 ? "" : values.labels,
+            priority: values.priority,
+            sort_order: card.sort_order,
           };
-  
-          dispatch(updateCard(payload));
+
+          if (payload.id) {
+            dispatch(updateCard(payload));
+          } else {
+            dispatch(createCard(payload));
+          }
         }}
       >
         <ColumnCard

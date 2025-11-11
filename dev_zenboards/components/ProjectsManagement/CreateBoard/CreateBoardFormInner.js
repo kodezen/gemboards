@@ -1,27 +1,15 @@
 import React from 'react';
-import { Box, Text, Flex, Input, Textarea, Tag, HStack } from '@chakra-ui/react';
+import { Box, Text, Flex, Input, Textarea, Tag, HStack, Icon } from '@chakra-ui/react';
 import { Field, useFormikContext } from 'formik';
 import { __ } from '@wordpress/i18n';
 import Select from 'react-select';
-import { TbAlignBoxTopCenter } from 'react-icons/tb';
 import IconColor from '@ZBComponents/IconColor';
-import { generateSlug } from '@ZBUtils/helper';
+import { generateSlug, kodeZenCustomColors } from '@ZBUtils/helper';
 import MarketingTag from '@ZBComponents/MarketingTag';
+import { boardIcon } from '../../../../assets/staticIcons';
 
 const CreateBoardFormInner = () => {
 	const { values, setFieldValue } = useFormikContext();
-	const colors = [
-		'#22A06B',
-		'#6B38EC',
-		'#388BFF',
-		'#E2483D',
-		'#CD519D',
-		'#000',
-		'#EA580C',
-		'#E2B203',
-		'#0891B2',
-		'#E0E4E8',
-	];
 
 	const handleIconColorSaveHandler = (icon) => {
 		setFieldValue('board_icon_color', icon);
@@ -46,12 +34,12 @@ const CreateBoardFormInner = () => {
 						padding="8px"
 					>
 						<IconColor
-							colors={colors}
+							colors={kodeZenCustomColors}
 							textTitle="Colors"
 							defaultTextColor='var(--zenboards-primary-color)'
 							textColorSaveHandler={handleIconColorSaveHandler}
 						>
-							<TbAlignBoxTopCenter size={20} />
+							<Icon as={boardIcon} boxSize="16px" />
 						</IconColor>
 					</Box>
 

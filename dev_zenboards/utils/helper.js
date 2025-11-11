@@ -366,14 +366,13 @@ export const handleSliceSuccess = (thunkAPI, message) => {
 	);
 };
 
-export const copyToClipboard = (copyText) => {
-	const tempInput = document.createElement('input');
-	tempInput.value = copyText;
-	document.body.appendChild(tempInput);
-	tempInput.select();
+export const copyToClipboard = (text) => {
+	const textArea = document.createElement("textarea");
+	textArea.value = text;
+	document.body.appendChild(textArea);
+	textArea.select();
 	document.execCommand('copy');
-	document.body.removeChild(tempInput);
-	notification(__('copied', 'zenboards'), 'success')
+	document.body.removeChild(textArea);
 };
 
 export const initialColumnData = () => {
@@ -538,3 +537,9 @@ export const baseURL = (path) => {
 
 	return `${cleanSiteUrl}${cleanCommunityPath}${path}`;
 };
+
+export const kodeZenCustomColors = [
+	'#F43F5E', '#0EA5E9', '#10B981', '#8B5CF6', '#F59E0B', '#64748B',
+	'#1E293B', '#A855F7', '#14B8A6', '#F87171', '#C084FC', '#60A5FA',
+	'#4ADE80', '#FACC15', '#FB923C', '#94A3B8', '#18181B', '#F5F5F5',
+];
