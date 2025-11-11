@@ -30,6 +30,7 @@ import CustomDateDropdown from './CustomDateSelector';
 import ZBCustomDrawer from '@ZBComponents/Chakra/ZBDrawer/ZBCustomDrawer';
 import ZBTabs from '@ZBComponents/Chakra/Tabs';
 import RenderTabContent from './RenderTabContent';
+import { FaRegFileAlt } from 'react-icons/fa';
 
 const priorityOptions = [
     { value: 'high', label: <Text as="span" color="#C9372C" display="flex" alignItems="center" gap="6px"><CiFlag1 /> {__('High', 'zenboards')}</Text> },
@@ -234,16 +235,36 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, columnIndex, cardIndex })
                             hidden
                             onChange={(e) => Array.from(e.target.files).forEach(uploadFile)}
                         />
-
-                        {uploadedPreviews.length > 0 && (
-                            <Flex mt={3} wrap="wrap" gap="10px">
-                                {uploadedPreviews.map((url, i) => (
-                                    <Box key={i} w="100px" h="100px" border="1px solid #ddd" borderRadius="6px" overflow="hidden">
-                                        <img src={url} alt="Attachment" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                                    </Box>
-                                ))}
-                            </Flex>
-                        )}
+                        <Flex gap="10px">
+                            {values?.attachments.length > 0 && (
+                                <Flex mt={3} wrap="wrap" gap="10px">
+                                    {values?.attachments.map((item, i) => (
+                                        <Box key={i} w="100px" h="100px" border="1px solid #ddd" borderRadius="6px" overflow="hidden" display={'flex'} alignItems={'center'} justifyContent={'center'}>
+                                            {item.file_type.includes("image/") ? (
+                                                <img src={item.file_url} alt="Attachment" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                                            ) : (
+                                                <Icon margin={'auto'} as={FaRegFileAlt} width={'40px'} height={'40px'} />
+                                            )}
+                                        </Box>
+                                    ))}
+                                </Flex>
+                            )}
+                            {uploadedPreviews.length > 0 && (
+                                <Flex mt={3} wrap="wrap" gap="10px">
+                                    {uploadedPreviews.map((url, i) => (
+                                        <Box key={i} w="100px" h="100px" border="1px solid #ddd" borderRadius="6px" overflow="hidden" display={'flex'} alignItems={'center'} justifyContent={'center'}>
+                                            {(item.file_type.includes(".jpg") ||
+                                                item.file_type.includes(".jpeg") ||
+                                                item.file_type.includes(".png")) ? (
+                                                <img src={url} alt="Attachment" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                                            ) : (
+                                                <Icon margin={'auto'} as={FaRegFileAlt} width={'40px'} height={'40px'} />
+                                            )}
+                                        </Box>
+                                    ))}
+                                </Flex>
+                            )}
+                        </Flex>
 
                         {isOpenMoveCard && (
                             <MoveCardDropdown
