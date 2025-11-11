@@ -20058,13 +20058,13 @@ const Labels = ({
   cardData = {}
 }) => {
   const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_5__.useDispatch)();
-  const boards = (0,react_redux__WEBPACK_IMPORTED_MODULE_5__.useSelector)(state => state.boards);
-  const currentBoard = boards.data.find(board => board.board_id === cardData?.board_id);
-  const [isOpen, setIsOpen] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
-  const [isOpenForm, setIsOpenForm] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
-  const [searchTerm, setSearchTerm] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('');
-  const dropdownRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(null);
+  const {
+    data: boards
+  } = (0,react_redux__WEBPACK_IMPORTED_MODULE_5__.useSelector)(state => state.boards);
+  const currentBoard = boards.find(b => b.board_id === cardData?.board_id);
   const [labels, setLabels] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]);
+  const [isOpen, setIsOpen] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
+  const [isFormOpen, setIsFormOpen] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
   const [editingLabel, setEditingLabel] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null);
   const [labelTitle, setLabelTitle] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('');
   const [selectedColor, setSelectedColor] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(_helper__WEBPACK_IMPORTED_MODULE_3__.availableColors[0]);
@@ -20073,94 +20073,101 @@ const Labels = ({
     values,
     setFieldValue
   } = (0,formik__WEBPACK_IMPORTED_MODULE_6__.useFormikContext)();
-  const cardLabels = cardData?.labels || [];
+  const dropdownRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(null);
   const boardLabels = currentBoard?.labels || [];
-  const fetchLabels = async () => {
+  const fetchLabels = (0,react__WEBPACK_IMPORTED_MODULE_0__.useCallback)(async () => {
     try {
-      const response = await _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_2__.API.get(_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_2__.namespace + 'zenboards_label');
-      const labelData = Array.isArray(response) ? response : response?.data || [];
+      const res = await _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_2__.API.get(`${_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_2__.namespace}zenboards_label`);
+      const labelData = Array.isArray(res) ? res : res?.data || [];
       setLabels(labelData);
-    } catch (error) {
-      console.error('Error fetching labels:', error);
+    } catch (e) {
+      console.error('Error fetching labels:', e);
     }
-  };
-  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
-    fetchLabels();
   }, []);
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
-    const handleClickOutside = event => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+    fetchLabels();
+  }, [fetchLabels]);
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    const handleOutsideClick = e => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
         setIsOpen(false);
-        setIsOpenForm(false);
+        setIsFormOpen(false);
       }
     };
-    if (isOpen || isOpenForm) {
-      document.addEventListener('mousedown', handleClickOutside);
-    } else {
-      document.removeEventListener('mousedown', handleClickOutside);
-    }
-    return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
-    };
-  }, [isOpen, isOpenForm]);
-  const saveLabel = async () => {
+    if (isOpen || isFormOpen) document.addEventListener('mousedown', handleOutsideClick);
+    return () => document.removeEventListener('mousedown', handleOutsideClick);
+  }, [isOpen, isFormOpen]);
+  const handleSave = async () => {
     if (!labelTitle.trim()) return;
     setLoading(true);
+    const payload = {
+      name: labelTitle,
+      meta: {
+        bg_color: selectedColor.bg_color,
+        text_color: selectedColor.text_color
+      }
+    };
     try {
-      const payload = {
-        name: labelTitle,
-        meta: {
-          bg_color: selectedColor?.bg_color || _helper__WEBPACK_IMPORTED_MODULE_3__.availableColors[0].bg_color,
-          text_color: selectedColor?.text_color || _helper__WEBPACK_IMPORTED_MODULE_3__.availableColors[0].text_color
-        }
-      };
       if (editingLabel) {
         await _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_2__.API.put(`${_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_2__.namespace}zenboards_label/${editingLabel.id}`, payload);
       } else {
-        await _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_2__.API.post(_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_2__.namespace + 'zenboards_label', payload);
+        await _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_2__.API.post(`${_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_2__.namespace}zenboards_label`, payload);
       }
-      setLabelTitle('');
-      setSelectedColor(_helper__WEBPACK_IMPORTED_MODULE_3__.availableColors[0]);
-      setEditingLabel(null);
-      setIsOpenForm(false);
-      setIsOpen(true);
       await fetchLabels();
-    } catch (error) {
-      console.error('Error saving label:', error);
+      resetFormState();
+      setIsOpen(true);
+    } catch (e) {
+      console.error('Error saving label:', e);
     } finally {
       setLoading(false);
     }
   };
-  const handleDelete = async labelId => {
+  const handleDelete = async id => {
     try {
-      await _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_2__.API.delete(`${_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_2__.namespace}zenboards_label/${labelId}?force=true`);
-      setLabels(labels.filter(l => l.id !== labelId));
-    } catch (error) {
-      console.error('Error deleting label:', error);
+      await _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_2__.API.delete(`${_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_2__.namespace}zenboards_label/${id}?force=true`);
+      setLabels(prev => prev.filter(l => l.id !== id));
+    } catch (e) {
+      console.error('Error deleting label:', e);
     }
   };
-  const handleEditClick = label => {
+  const handleEdit = label => {
     setEditingLabel(label);
     setLabelTitle(label.name);
     setSelectedColor({
       bg_color: label.meta?.bg_color || label.bg_color || '#f0f0f0',
       text_color: label.meta?.text_color || label.text_color || '#000000'
     });
-    setIsOpenForm(true);
+    setIsFormOpen(true);
     setIsOpen(false);
   };
-  const toSlugs = val => {
-    if (Array.isArray(val)) return val.map(v => typeof v === 'string' ? v : v?.slug).filter(Boolean);
-    return String(val || '').split(',').map(s => s.trim()).filter(Boolean);
+  const toggleLabel = (checked, label) => {
+    const current = Array.isArray(values.labels) ? values.labels : [];
+    const normalized = current.filter(l => l && typeof l === 'object' && l.id).map(l => ({
+      id: l.id,
+      name: l.name,
+      slug: l.slug,
+      meta: l.meta || {},
+      bg_color: l.bg_color,
+      text_color: l.text_color
+    }));
+    const exists = normalized.some(l => Number(l.id) === Number(label.id));
+    const updated = checked ? exists ? normalized : [...normalized, label] : normalized.filter(l => Number(l.id) !== Number(label.id));
+    setFieldValue('labels', updated);
   };
-  const selectedSlugs = toSlugs(values.labels || cardLabels?.map(l => l.slug));
-  const selectedLabelObjs = (labels?.length ? labels : boardLabels).filter(l => selectedSlugs.includes(l.slug));
+  const resetFormState = () => {
+    setLabelTitle('');
+    setSelectedColor(_helper__WEBPACK_IMPORTED_MODULE_3__.availableColors[0]);
+    setEditingLabel(null);
+    setIsFormOpen(false);
+  };
+  const mergedLabels = labels.length ? labels : boardLabels;
+  const selectedLabels = values.labels || [];
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.Fragment, {
     children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Flex, {
-      gap: "6px",
       wrap: "wrap",
+      gap: "6px",
       mb: "6px",
-      children: selectedLabelObjs.length > 0 && selectedLabelObjs.map(l => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Flex, {
+      children: selectedLabels.map(l => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Flex, {
         align: "center",
         px: "8px",
         py: "2px",
@@ -20170,64 +20177,59 @@ const Labels = ({
           fontSize: "12px",
           fontWeight: "500",
           color: l?.meta?.text_color || l?.text_color || '#000',
-          children: l.name
+          children: l?.name
         })
-      }, l.id))
+      }, l?.id))
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Button, {
-      onClick: () => setIsOpen(!isOpen),
+      onClick: () => {
+        setIsOpen(o => !o);
+        setIsFormOpen(false);
+      },
       size: "xs",
       bg: "var(--zenboards-secondary-color)",
+      color: "#A2ADB9",
       fontSize: "12px",
       fontWeight: "500",
-      color: "#A2ADB9",
-      lineHeight: "16px",
       padding: "8px 4px",
-      flexGrow: 1,
       justifyContent: "flex-start",
-      cursor: "pointer",
       children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Add label', 'zenboards')
     }), isOpen && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Flex, {
-      width: "300px",
+      ref: dropdownRef,
+      position: "absolute",
       top: "24%",
       left: "160px",
-      position: "absolute",
-      zIndex: "9999",
-      alignItems: "center",
-      flexDirection: "column",
-      gap: "8px",
-      padding: "4px",
+      width: "300px",
       bg: "#FFF",
       borderRadius: "md",
       boxShadow: "md",
-      ref: dropdownRef,
+      flexDir: "column",
+      gap: "8px",
+      p: "4px",
+      zIndex: "1000",
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Flex, {
-        flexDirection: "column",
+        flexDir: "column",
         gap: "8px",
         maxH: "200px",
         overflowY: "auto",
-        width: "100%",
-        children: (labels && labels.length > 0 ? labels : boardLabels).length > 0 ? (labels && labels.length > 0 ? labels : boardLabels).map(label => {
-          const isChecked = selectedSlugs.includes(label.slug);
-          console.log(isChecked, label.slug, selectedSlugs);
+        children: mergedLabels.length ? mergedLabels.map(label => {
+          const isChecked = selectedLabels.some(l => Number(l?.id) === Number(label?.id));
           return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.CheckboxRoot, {
-            defaultChecked: isChecked,
-            onChange: e => {
-              const next = e.target.checked ? Array.from(new Set([...selectedSlugs, label.slug])) : selectedSlugs.filter(s => s !== label.slug);
-              setFieldValue('labels', next);
-            },
+            checked: isChecked,
+            onChange: e => toggleLabel(e.target.checked, label),
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.CheckboxHiddenInput, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.CheckboxControl, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.CheckboxLabel, {
               children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Flex, {
+                justify: "space-between",
+                align: "center",
                 gap: "4px",
                 children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Flex, {
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  bg: label.meta?.bg_color || label.bg_color || '#f0f0f0',
+                  align: "center",
+                  bg: label.meta?.bg_color || label.bg_color,
                   p: "6px",
                   borderRadius: "4px",
                   children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Text, {
                     fontSize: "14px",
                     fontWeight: "500",
-                    color: label.meta?.text_color || label.text_color || '#000',
+                    color: label.meta?.text_color || label.text_color,
                     children: label.name
                   })
                 }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Flex, {
@@ -20235,13 +20237,11 @@ const Labels = ({
                   children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Button, {
                     size: "xs",
                     variant: "plain",
-                    "aria-label": "Edit",
-                    onClick: () => handleEditClick(label),
+                    onClick: () => handleEdit(label),
                     children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(react_icons_go__WEBPACK_IMPORTED_MODULE_11__.GoPencil, {})
                   }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Button, {
                     size: "xs",
                     variant: "plain",
-                    "aria-label": "Delete",
                     colorScheme: "red",
                     onClick: () => handleDelete(label.id),
                     children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(react_icons_go__WEBPACK_IMPORTED_MODULE_11__.GoTrash, {})
@@ -20253,135 +20253,112 @@ const Labels = ({
         }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Text, {
           fontSize: "12px",
           color: "gray.500",
-          children: "No labels found"
+          children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('No labels found', 'zenboards')
         })
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.Separator, {
-        width: "100%"
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Button, {
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.Separator, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Button, {
         w: "full",
-        colorPalette: "blue",
         size: "xs",
+        colorPalette: "blue",
         onClick: () => {
-          setIsOpenForm(true);
+          setIsFormOpen(true);
           setIsOpen(false);
           setEditingLabel(null);
           setLabelTitle('');
         },
         children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Create New Label', 'zenboards')
       })]
-    }), isOpenForm && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Flex, {
-      width: "300px",
+    }), isFormOpen && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Flex, {
+      ref: dropdownRef,
+      position: "absolute",
       top: "31%",
       left: "160px",
-      position: "absolute",
-      zIndex: "9999",
-      alignItems: "flex-start",
-      flexDirection: "column",
-      padding: "16px",
+      width: "300px",
       bg: "#FFF",
       borderRadius: "md",
       boxShadow: "md",
-      ref: dropdownRef,
+      flexDir: "column",
+      p: "16px",
+      zIndex: "1000",
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Flex, {
-        justifyContent: "space-between",
-        alignItems: "center",
-        width: "100%",
+        justify: "space-between",
+        align: "center",
         borderBottomWidth: "1px",
-        marginBottom: "16px",
-        paddingBottom: "4px",
+        mb: "16px",
+        pb: "4px",
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Button, {
           variant: "plain",
-          padding: 0,
-          minWidth: "auto",
           size: "xs",
           onClick: () => {
-            setIsOpenForm(false);
+            resetFormState();
             setIsOpen(true);
-            setEditingLabel(null);
           },
           children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(react_icons_ri__WEBPACK_IMPORTED_MODULE_13__.RiArrowLeftSLine, {})
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Text, {
-          color: "#161A1D",
           fontSize: "14px",
           fontWeight: "500",
           children: editingLabel ? (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Edit Label', 'zenboards') : (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Create Label', 'zenboards')
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Button, {
           variant: "plain",
-          padding: 0,
-          minWidth: "auto",
           size: "xs",
           onClick: () => {
-            setIsOpenForm(false);
+            resetFormState();
             setIsOpen(false);
-            setEditingLabel(null);
           },
           children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(react_icons_io__WEBPACK_IMPORTED_MODULE_14__.IoMdClose, {})
         })]
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_15__.Box, {
-        flex: "1",
-        h: "32px",
+        bg: selectedColor.bg_color,
         borderRadius: "md",
-        bg: selectedColor?.bg_color,
-        display: "flex",
-        alignItems: "center",
-        padding: "4px 8px",
-        width: "100%",
+        px: "8px",
+        py: "4px",
+        mb: "16px",
         children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Text, {
           fontSize: "12px",
-          fontWeight: "500",
-          color: selectedColor?.text_color,
+          color: selectedColor.text_color,
           children: labelTitle || (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Label preview', 'zenboards')
         })
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_15__.Box, {
-        padding: "16px 0",
-        width: "100%",
+        mb: "16px",
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Text, {
           fontSize: "14px",
           fontWeight: "500",
-          lineHeight: "20px",
-          marginBottom: "5px",
-          children: "Title"
+          mb: "5px",
+          children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Title', 'zenboards')
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_16__.Input, {
-          placeholder: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Enter label name', 'zenboards'),
           size: "sm",
           value: labelTitle,
-          onChange: e => setLabelTitle(e.target.value)
+          onChange: e => setLabelTitle(e.target.value),
+          placeholder: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Enter label name', 'zenboards')
         })]
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.Separator, {
-        width: "100%"
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_15__.Box, {
-        padding: "16px 0",
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Text, {
           fontSize: "14px",
           fontWeight: "500",
-          lineHeight: "20px",
-          marginBottom: "5px",
-          children: "Colors"
+          mb: "5px",
+          children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Colors', 'zenboards')
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Flex, {
-          flexWrap: "wrap",
+          wrap: "wrap",
           gap: "4px",
-          width: "100%",
           children: _helper__WEBPACK_IMPORTED_MODULE_3__.availableColors.map(color => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_15__.Box, {
-            width: "24px",
-            height: "24px",
+            w: "24px",
+            h: "24px",
             borderRadius: "full",
-            bg: color.bg_color,
             cursor: "pointer",
-            border: selectedColor?.bg_color === color.bg_color ? '3px solid #000' : '1px solid #E2E8F0',
+            bg: color.bg_color,
+            border: selectedColor.bg_color === color.bg_color ? '3px solid #000' : '1px solid #E2E8F0',
             onClick: () => setSelectedColor(color),
             _hover: {
               transform: 'scale(1.1)',
-              transition: 'transform 0.2s'
+              transition: '0.2s'
             }
           }, color.id))
         })]
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.Separator, {
-        width: "100%"
+        my: "16px"
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Button, {
-        colorPalette: "blue",
-        marginTop: "16px",
-        onClick: saveLabel,
         size: "xs",
+        colorPalette: "blue",
+        onClick: handleSave,
         isLoading: loading,
         children: editingLabel ? (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Update', 'zenboards') : (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Create', 'zenboards')
       })]
@@ -21053,495 +21030,6 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _RenderTabContent__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ./RenderTabContent */ "./dev_zenboards/containers/frontend/Pages/TaskViewCopy.js/ViewTaskDrawer/RenderTabContent.js");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__);
-// import React, { useEffect, useState } from 'react';
-// import { __ } from '@wordpress/i18n';
-// import MentionParser from '@ZBComponents/Mention/MentionParser';
-// import { Box, Button, Flex, Image, Text, Textarea, Wrap, WrapItem, Heading, Icon } from '@chakra-ui/react';
-// import { ajax_url, capitalizeFirstLetter, current_user_id, zenboards_nonce } from '@ZBUtils/helper';
-// import { useNavigate } from 'react-router-dom';
-// import RenderTabContent from './RenderTabContent';
-// import CustomDateDropdown from './CustomDateSelector';
-// import { useDispatch, useSelector } from 'react-redux';
-// import SelectAndAddMembers from '@ZBComponents/SelectAndAddMembers';
-// import { addMemberToCard, removeMemberFromCard } from '@ZBRedux/slices/BoardSlice/cardMember/cardMember';
-// import MoveCardDropdown from './MoveCardDropdown';
-// import Labels from './Labels';
-// import axios from 'axios';
-// import AttachmentsModal from './AttachmentsModal';
-// import Select from 'react-select';
-// import Checklist from './Checklist';
-// import CheckListPopover from './Checklist/CheckListPopover';
-// import ZBDrawer from '@ZBComponents/Chakra/ZBDrawer';
-// import { Formik } from 'formik';
-// import ZBTabs from '@ZBComponents/Chakra/Tabs';
-
-// //icons
-// import { LuPencilLine } from "react-icons/lu";
-// import { FaRegCalendarAlt } from "react-icons/fa";
-// import { FiUploadCloud } from "react-icons/fi";
-// import { GoTag } from "react-icons/go";
-// import { loadingIcon } from "../../../../../../assets/icons";
-// import { CiFlag1 } from 'react-icons/ci';
-// import { IoIosArrowDown } from 'react-icons/io';
-// import { CiSquareCheck } from "react-icons/ci";
-// import Assignee from './components/assignee';
-// import CardDate from './components/cardDate';
-// import { RiArrowDownSLine } from 'react-icons/ri';
-// import AutoSave from '@ZBComponents/Formik/AutoSave';
-// import { updateCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
-
-// const priorityOptions = [
-//     { value: 'high', label: <Text as="span" color="#C9372C" display="flex" alignItems="center" gap="6px" fontSize="14px" fontWeight="500"><CiFlag1 /> {__('High', 'zenboards')}</Text> },
-//     { value: 'medium', label: <Text as="span" color="#E2B203" display="flex" alignItems="center" gap="6px" fontSize="14px" fontWeight="500"><CiFlag1 /> {__('Medium', 'zenboards')}</Text> },
-//     { value: 'low', label: <Text as="span" color="#454F59" display="flex" alignItems="center" gap="6px" fontSize="14px" fontWeight="500"><CiFlag1 /> {__('Low', 'zenboards')}</Text> },
-// ];
-
-// const ViewTask = ({
-//     isOpen,
-//     setIsOpen,
-//     card: cardData,
-//     cardIndex,
-//     columnIndex
-// }) => {
-//     const boards = useSelector((state) => state.boards);
-//     // const { setFieldValue, handleSubmit } = useFormikContext();
-//     const [filteredMembers, setFilteredMembers] = useState([]);
-//     const [tabValue, setTabValue] = useState('all');
-//     const [isOpenAddMembersFromRight, setOpenAddMembersFromRight] = useState(false);
-//     const [isOpenAddDateFromRight, setOpenAddDateFromRight] = useState(false);
-//     const [isOpenAddMembers, setOpenAddMembers] = useState(false);
-//     const [isOpenMoveCard, setIsOpenMoveCard] = useState(false);
-//     const [isEditingDesc, setIsEditingDesc] = useState(false);
-//     const [isOpenAddDate, setOpenAddDate] = useState(false);
-//     const [searchQuery, setSearchQuery] = useState(false);
-//     const [isOpenChecklistPopover, setOpenChecklistPopover] = useState(false);
-//     const [openAttachmentModal, setOpenAttachmentModal] = useState(false);
-
-//     const dispatch = useDispatch();
-//     const navigate = useNavigate();
-
-//     const currentBoard = boards?.data.find((item) => parseInt(item.board_id) === cardData?.board_id);
-//     const currentBoardMembers = currentBoard?.board_assignee;
-
-//     const tabsData = [
-//         {
-//             label: __("All", "zenboards"),
-//             value: "all",
-//             content: <RenderTabContent data={[...cardData?.comments ?? [], ...cardData?.activity ?? []]} isComment={false} isActivity={false} cardData={cardData} />
-//         },
-//         {
-//             label: __("Comments", "zenboards"),
-//             value: "comments",
-//             content: <RenderTabContent data={cardData?.comments ?? []} isComment={true} cardData={cardData} />
-//         },
-//         // {
-//         //     label: __("Activity", "zenboards"),
-//         //     value: "activity",
-//         //     content: <RenderTabContent data={cardData?.activity ?? []} isActivity={true} />
-//         // },
-//     ]
-
-//     const handleAddMember = (member) => {
-//         const memberData = { board_id: cardData.board_id, column_id: cardData?.column_id, card_id: cardData.id, user_id: member?.ID || member?.id };
-//         dispatch(addMemberToCard(memberData));
-//     }
-
-//     const handleRemoveMember = (member) => {
-//         const memberData = { board_id: cardData.board_id, column_id: cardData?.column_id, card_id: cardData.id, user_id: member?.ID || member?.id };
-//         dispatch(removeMemberFromCard(memberData));
-//     }
-
-//     useEffect(() => {
-//         if (searchQuery) {
-//             const filteredMembers = currentBoardMembers.filter((member) => member?.name.toLowerCase().includes(searchQuery.toLowerCase()));
-//             setFilteredMembers(filteredMembers);
-//         } else setFilteredMembers(currentBoardMembers);
-//     }, [searchQuery, currentBoardMembers]);
-
-//     const isCurrentUserInThisTask = cardData?.assignee?.find((member) => member?.id === parseInt(current_user_id));
-//     const [uploadedPreviews, setUploadedPreviews] = useState([]);
-
-//     // Drag and Drop upload and Control + V upload all files
-//     const uploadFile = async (file) => {
-//         const formData = new FormData();
-//         formData.append('action', `zenboards/upload_task_attachment`);
-//         formData.append('task_id', cardData.task_id);
-//         formData.append('file', file);
-//         formData.append('security', zenboards_nonce);
-
-//         const response = await axios.post(ajax_url, formData);
-//         if (response.data?.success && response?.data?.data?.file_url) {
-//             setUploadedPreviews(prev => [...prev, response?.data?.data?.file_url]);
-//         }
-//     };
-
-//     const taskPriority = cardData?.priority?.length > 0 ? cardData?.priority?.map(p => ({
-//         name: capitalizeFirstLetter(p.name),
-//         value: p.slug,
-//     })) : [];
-
-//     const onDrawerClose = () => {
-//         navigate(`/boards/${cardData?.board_id}`);
-//         setIsOpen(false);
-//     }
-
-//     console.log({cardData})
-
-//     const onSubmitHandler = (values, actions) => {
-//         console.log({values})
-//         const updatedTask = {
-//             card_data: values,
-//             id: cardData.task_id,
-//             title: cardData.title,
-//             content: cardData.description,
-//             excerpt: "",
-//         }
-
-//         // Update card via backend
-//         dispatch(updateCard({ ...updatedTask, id: values.task_id })).finally(() => {
-//             actions?.setSubmitting(false);
-//         })
-//     }
-
-//     return (
-//         <>
-//             <ZBDrawer
-//                 size="lg"
-//                 backdrop={false}
-//                 open={isOpen}
-//                 onOpenChange={() => {
-//                     setIsOpen(!isOpen);
-//                     // navigate(`/boards/${cardData?.board_id}`)
-//                 }}
-//                 closeOnInteractOutside={false}
-//                 close={onDrawerClose}
-//                 title={cardData?.title}
-//             >
-//                 <Formik
-//                     enableReinitialize={true}
-//                     initialValues={{
-//                         // board_id: cardData.board_id,
-//                         // column_id: cardData.column_id,
-//                         // due_date: cardData?.due_date ? cardData?.due_date : "",
-//                         // sort_order: cardData?.sort_order ?? 0,
-//                         // sprint_id: cardData?.sprint_id ?? 0,
-//                         // archived: cardData?.archived ?? false,
-//                     }}
-//                     onSubmit={onSubmitHandler}
-//                 >
-//                     {({ values, setFieldValue, handleSubmit }) => {
-//                         // console.log({values})
-//                         return (
-//                             <>
-//                                 <AutoSave />
-//                                 <Heading fontSize="24px" fontWeight="600" color="var(--zenboards-text-color)" paddingBottom={6}>
-//                                     {__(cardData?.title, "zenboards")}
-//                                 </Heading>
-
-//                                 <Flex direction="column" gap={2} marginBottom={4}>
-//                                     <Flex alignItems="center">
-//                                         <Flex gap={2} alignItems="center" minWidth="140px">
-//                                             {loadingIcon}
-//                                             <Text fontSize="14px" fontWeight="600" color="var(--zenboards-text-color)">
-//                                                 {__("Status", "zenboards")}
-//                                             </Text>
-//                                         </Flex>
-
-//                                         <Button bg="#E0E4E8" color="var(--zenboards-text-color)" padding="4px 8px" height="auto" display="flex" gap={1} alignItems="center" fontSize="12px" onClick={() => setIsOpenMoveCard(true)}>
-//                                             {currentBoard?.columns?.find(column => column?.id === cardData?.column_id)?.title ? (
-//                                                 __(capitalizeFirstLetter(currentBoard?.columns?.find(column => column?.id === cardData?.column_id)?.title), "zenboards")
-//                                             ) : (
-//                                                 __("Move card", "zenboards")
-//                                             )}
-//                                             <Icon as={RiArrowDownSLine} size="sm" />
-//                                         </Button>
-//                                     </Flex>
-//                                     {/* // Assignee  */}
-//                                     <Assignee
-//                                         cardData={cardData}
-//                                         setOpenAddMembersFromRight={setOpenAddMembersFromRight}
-//                                         setOpenAddMembers={setOpenAddMembers}
-//                                         removeAction={handleRemoveMember}
-//                                     />
-//                                     {/* //  Date  */}
-//                                     <CardDate
-//                                         setOpenAddDate={setOpenAddDate}
-//                                         setOpenAddDateFromRight={setOpenAddDateFromRight}
-//                                         cardData={cardData}
-//                                     />
-
-//                                     <Flex alignItems="center">
-//                                         <Flex gap={2} alignItems="center" minWidth="140px">
-//                                             <CiFlag1 />
-//                                             <Text fontSize="14px" fontWeight="600" color="var(--zenboards-text-color)">
-//                                                 {__("Priority", "zenboards")}
-//                                             </Text>
-//                                         </Flex>
-
-//                                         <Select
-//                                             name="board_type"
-//                                             options={priorityOptions}
-//                                             placeholder={
-//                                                 <Text as="span" color="#454F59" display="flex" alignItems="center" gap="6px" fontSize="14px">
-//                                                     <CiFlag1 /> {__('Select Priority', 'zenboards')}
-//                                                 </Text>
-//                                             }
-//                                             className="zenboards-select zenboards-select--width-full zenboards-select--transparent zenboards-select--task-view-priority"
-//                                             classNamePrefix="zenboards-select"
-//                                             defaultValue={priorityOptions.find(opt => opt.value === (taskPriority.length > 0 ? taskPriority[0].value : ''))}
-//                                             onChange={(e) => {
-//                                                 setFieldValue('priority', e.value)
-//                                                 // setFieldValue('column_id', cardData?.column_id);
-//                                                 // setFieldValue('task_id', cardData?.task_id);
-//                                                 handleSubmit();
-//                                             }}
-//                                         />
-//                                     </Flex>
-
-//                                     <Flex alignItems="center">
-//                                         <Flex gap={2} alignItems="center" minWidth="140px">
-//                                             <GoTag />
-//                                             <Text fontSize="14px" fontWeight="600" color="var(--zenboards-text-color)">
-//                                                 {__("Label", "zenboards")}
-//                                             </Text>
-//                                         </Flex>
-
-//                                         <Labels cardData={cardData} />
-//                                     </Flex>
-
-//                                     <Flex alignItems="flex-start">
-//                                         <Flex gap={2} alignItems="center" minWidth="140px">
-//                                             <LuPencilLine />
-//                                             <Text fontSize="14px" fontWeight="600" color="var(--zenboards-text-color)">
-//                                                 {__("Description", "zenboards")}
-//                                             </Text>
-//                                         </Flex>
-
-//                                         {(isEditingDesc || !cardData.description) ? (
-//                                             <Box
-//                                                 id="dropZone"
-//                                                 onDragOver={(e) => e.preventDefault()}
-//                                                 onDrop={(e) => {
-//                                                     e.preventDefault();
-//                                                     const files = Array.from(e.dataTransfer.files);
-//                                                     files.forEach(uploadFile);
-//                                                 }}
-//                                                 onPaste={e => {
-//                                                     const items = e.clipboardData.items;
-//                                                     for (const item of items) {
-//                                                         if (item.kind === 'file') {
-//                                                             const file = item.getAsFile();
-//                                                             if (file) uploadFile(file);
-//                                                         }
-//                                                     }
-//                                                 }}
-//                                                 width="100%"
-//                                             >
-//                                                 <Textarea
-//                                                     autoFocus
-//                                                     outline="none"
-//                                                     border="none"
-//                                                     padding="0"
-//                                                     placeholder="Add more detailed description..."
-//                                                     name='task_description'
-//                                                     defaultValue={cardData.description}
-//                                                     onBlur={(e) => {
-//                                                         setFieldValue(`description`, e.target.value);
-//                                                         setFieldValue('task_id', cardData.task_id);
-//                                                         handleSubmit();
-//                                                         setIsEditingDesc(false);
-//                                                     }}
-//                                                 />
-//                                             </Box>
-//                                         ) : (
-//                                             <>
-//                                                 <Text
-//                                                     fontSize="14px"
-//                                                     color="#454F59"
-//                                                     fontWeight="400"
-//                                                     width="100%"
-//                                                     onClick={() => setIsEditingDesc(true)}
-//                                                 >
-//                                                     <MentionParser htmlString={cardData?.description ?? ''} />
-//                                                 </Text>
-//                                             </>
-//                                         )}
-//                                     </Flex>
-//                                 </Flex>
-
-//                                 <Text color="#161A1D" fontSize="14px" fontWeight="600">
-//                                     {__("Attachments", "zenboards")}
-//                                 </Text>
-
-//                                 <Button onClick={() => { setOpenAttachmentModal(true) }} display="flex" gap={1} alignItems="center" borderWidth="1px" borderColor="var(--zenboards-border-color)" bg="transparent" color="var(--zenboards-font-color)" width="100%" marginTop="12px">
-//                                     <FiUploadCloud /> {__("Upload", "zenboards")}
-//                                 </Button>
-
-//                                 {/* {cardData?.attachments && cardData.attachments.length > 0 && (
-//                                     cardData.attachments?.map((attachment, index) => {
-//                                         const isImage = /\.(jpg|jpeg|png|gif|webp)$/i.test(attachment.file_name || attachment.file_url);
-//                                         return (
-//                                             <Box
-//                                                 key={index}
-//                                                 height="100px"
-//                                                 width="120px"
-//                                                 border="1px solid #E2E8F0"
-//                                                 borderRadius="8px"
-//                                                 overflow="hidden"
-//                                                 display="flex"
-//                                                 alignItems="center"
-//                                                 justifyContent="center"
-//                                                 bg="#F7FAFC"
-//                                                 mt={2}
-//                                             >
-//                                                 {isImage ? (
-//                                                     <Image
-//                                                         src={attachment.file_url}
-//                                                         alt={attachment.file_name || `Attachment ${index + 1}`}
-//                                                         objectFit="cover"
-//                                                     />
-//                                                 ) : (
-//                                                     <Text fontSize="12px" p={2} textAlign="center" color="#4A5568">
-//                                                         📄 {attachment.file_name || `File ${index + 1}`}
-//                                                     </Text>
-//                                                 )}
-//                                             </Box>
-//                                         );
-//                                     })
-//                                 )} */}
-
-//                                 {/* {cardData?.attachments && cardData.attachments.length > 0 && (
-//                                     <Wrap spacing="10px" mt={2}>
-//                                         {uploadedPreviews.map((url, index) => (
-//                                             <WrapItem key={index}>
-//                                                 <Box position="relative" width="80px" height="80px">
-//                                                     <Box
-//                                                         position="absolute"
-//                                                         top="0"
-//                                                         right="0"
-//                                                         bg="blackAlpha.700"
-//                                                         color="white"
-//                                                         borderRadius="full"
-//                                                         p="2px"
-//                                                         cursor="pointer"
-//                                                         zIndex="1"
-//                                                         onClick={() => {
-//                                                             const updatedPreviews = [...uploadedPreviews];
-//                                                             updatedPreviews.splice(index, 1);
-//                                                             setUploadedPreviews(updatedPreviews);
-//                                                         }}
-//                                                     >
-//                                                         ✕
-//                                                     </Box>
-//                                                     {/\.(jpg|jpeg|png|gif|webp)$/i.test(url) ? (
-//                                                         <Image
-//                                                             src={url}
-//                                                             alt={`uploaded-${index}`}
-//                                                             boxSize="80px"
-//                                                             objectFit="cover"
-//                                                             rounded="md"
-//                                                             border="1px solid #ccc"
-//                                                         />
-//                                                     ) : (
-//                                                         <Box
-//                                                             display="flex"
-//                                                             flexDirection="column"
-//                                                             alignItems="center"
-//                                                             justifyContent="center"
-//                                                             boxSize="80px"
-//                                                             border="1px solid #ccc"
-//                                                             borderRadius="md"
-//                                                             bg="gray.100"
-//                                                             p={2}
-//                                                             textAlign="center"
-//                                                         >
-//                                                             <Box fontSize="20px">📄</Box>
-//                                                             <Box fontSize="10px" noOfLines={2}>
-//                                                                 {uploadedPreviews[index]?.name || 'File'}
-//                                                             </Box>
-//                                                         </Box>
-//                                                     )}
-//                                                 </Box>
-//                                             </WrapItem>
-//                                         ))}
-//                                     </Wrap>
-//                                 )} */}
-
-//                                 <Text color="#161A1D" fontSize="14px" fontWeight="600" m="16px 0 12px 0">
-//                                     {__("Add Checklist", "zenboards")}
-//                                 </Text>
-
-//                                 {/* {!cardData?.checklist.length > 0 && (
-//                                     <Button onClick={() => setOpenChecklistPopover(true)} display="flex" gap={1} alignItems="center" border="1px solid var(--zenboards-border-color)" bg="transparent" color="var(--zenboards-font-color)" width="100%">
-//                                         <CiSquareCheck /> {__("Add Checklist", "zenboards")}
-//                                     </Button>
-//                                 )} */}
-
-//                                 {/* {cardData?.checklist.length > 0 && (
-//                                     <Checklist
-//                                         cardData={cardData}
-//                                     />
-//                                 )} */}
-
-//                                 {/* <ZBTabs
-//                                     tabs={tabsData}
-//                                     defaultValue="all"
-//                                     onValueChange={({ value }) => setTabValue(value)}
-//                                 /> */}
-
-//                                 {/* {(isOpenAddMembers || isOpenAddMembersFromRight) && (
-//                                     <SelectAndAddMembers
-//                                         members={filteredMembers}
-//                                         setSearchQuery={setSearchQuery}
-//                                         assignees={cardData?.assignee}
-//                                         setIsOpen={isOpenAddMembers ? setOpenAddMembers : setOpenAddMembersFromRight}
-//                                         suffix={isOpenAddMembers ? 'task-modal' : 'task-modal-right'}
-//                                         addAction={handleAddMember}
-//                                         removeAction={handleRemoveMember}
-//                                     />
-//                                 )} */}
-
-//                                 {/* {isOpenMoveCard && <MoveCardDropdown
-//                                     currentBoard={currentBoard}
-//                                     setIsOpen={setIsOpenMoveCard}
-//                                     allBoards={boards?.data}
-//                                     cardData={cardData}
-//                                 />} */}
-
-//                                 {/* {(isOpenAddDate || isOpenAddDateFromRight) && (
-//                                     <CustomDateDropdown
-//                                         setIsOpen={isOpenAddDate ? setOpenAddDate : setOpenAddDateFromRight}
-//                                         columnIndex={columnIndex}
-//                                         cardIndex={cardIndex}
-//                                         cardData={cardData}
-//                                     />
-//                                 )} */}
-
-//                                 {/* checklist pop over  */}
-//                                 {/* <CheckListPopover
-//                                     isOpen={isOpenChecklistPopover}
-//                                     onClose={() => setOpenChecklistPopover(false)}
-//                                     cardData={cardData}
-//                                 /> */}
-
-//                                 {/* </>Attachments Modal   */}
-//                                 {/* <AttachmentsModal
-//                                     isOpen={openAttachmentModal}
-//                                     onClose={() => setOpenAttachmentModal(false)}
-//                                     onFileUpload={uploadFile}
-//                                 /> */}
-//                             </>
-//                         )
-//                     }}
-//                 </Formik>
-
-//             </ZBDrawer>
-//         </>
-//     );
-// };
-
-// export default ViewTask;
-
 
 
 
@@ -21657,41 +21145,27 @@ const ViewTask = ({
     }
   };
   const onSubmitHandler = (values, actions) => {
-    const payload = {
-      id: cardData.id,
-      title: values.title,
-      description: values.description,
-      board_id: cardData.board_id,
-      column_id: cardData.column_id,
-      due_date: values.due_date ? values.due_date : "",
-      labels: values.labels.length === 0 ? "" : values.labels,
-      priority: values.priority,
-      sort_order: cardData.sort_order
-    };
-    dispatch((0,_ZBRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_8__.updateCard)(payload)).finally(() => actions.setSubmitting(false));
+    actions.setSubmitting(true);
+    dispatch((0,_ZBRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_8__.updateCard)(values)).then(({
+      payload
+    }) => {
+      actions.setValues({
+        ...values,
+        ...payload.data
+      });
+      actions.setSubmitting(false);
+    });
   };
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsx)(_ZBComponents_Chakra_ReactModalDrawer__WEBPACK_IMPORTED_MODULE_12__["default"], {
     isOpen: isOpen,
     onRequestClose: onDrawerClose,
     title: cardData?.title,
     size: "lg",
-    backdrop: false
-    // ZBDrawer
-    // open={isOpen}
-    // onOpenChange={onDrawerClose}
-    // closeOnInteractOutside={true}
-    // title={cardData?.title}
-    // size="lg"
-    // backdrop={false}
-    ,
+    backdrop: false,
     children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsx)(formik__WEBPACK_IMPORTED_MODULE_23__.Formik, {
       enableReinitialize: true,
       initialValues: {
-        title: cardData?.title || '',
-        description: cardData?.description || '',
-        due_date: cardData?.due_date || '',
-        priority: cardData?.priority?.slug || '',
-        labels: cardData?.labels || []
+        ...cardData
       },
       onSubmit: onSubmitHandler,
       children: ({
@@ -26613,6 +26087,7 @@ __webpack_require__.r(__webpack_exports__);
 const createCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('zenBoards/createCard', async (cardData, thunkAPI) => {
   // const { id, ...restCardData } = cardData;
   try {
+    if (cardData?.labels && cardData?.labels.length > 0) cardData.labels = cardData?.labels?.map(item => item.slug);
     const res = await (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_0__.makeRequest)('create_card', {
       ...cardData
     });
@@ -26646,6 +26121,7 @@ const createCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncT
 });
 const updateCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('zenBoards/updateCard', async (cardData, thunkAPI) => {
   try {
+    if (cardData?.labels && cardData?.labels.length > 0) cardData.labels = cardData?.labels?.map(item => item.slug);
     const res = await (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_0__.makeRequest)('create_card', {
       ...cardData
     });
@@ -26655,10 +26131,7 @@ const updateCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncT
       type: 'success'
     }));
     return {
-      data: {
-        ...cardData,
-        ...res
-      },
+      data: res,
       cardData
     };
   } catch (error) {
