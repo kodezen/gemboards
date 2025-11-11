@@ -8170,26 +8170,20 @@ const FolderMap = ({
   openFolders,
   setBoardID
 }) => {
-  // console.log({ openFolders, openProjects });
   const navigate = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_8__.useNavigate)();
   const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_9__.useDispatch)();
   const {
     projectId,
-    folderTitle,
+    folderId,
     boardId
   } = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_8__.useParams)();
   const projects = (0,react_redux__WEBPACK_IMPORTED_MODULE_9__.useSelector)(state => state.projects.data);
   const folders = (0,react_redux__WEBPACK_IMPORTED_MODULE_9__.useSelector)(state => state.projects.folders);
   const boards = (0,react_redux__WEBPACK_IMPORTED_MODULE_9__.useSelector)(state => state.boards.data);
-  // console.log(projects,
-  //     folders,
-  //     boards);
-
-  const isProject = projects.find(project => Number(project.id) === Number(projectId));
-  const projectFolders = folders.filter(folder => Number(folder.project_id) === Number(project.id));
+  const projectFolders = folders.filter(folder => Number(folder?.project_id) === Number(project.id));
   const projectBoards = boards.filter(board => Number(board.project_id) === Number(project.id) && Number(board.folder_id) === 0);
   const handleDeleteFolder = async folderId => {
-    const boardsInFolder = boards.filter(board => Number(board.folder_id) === Number(folderId));
+    const boardsInFolder = boards.filter(board => Number(board?.folder_id) === Number(folderId));
     if (boardsInFolder.length > 0) {
       await Promise.all(boardsInFolder.map(board => dispatch((0,_ZBRedux_slices_BoardSlice_BoardSlice__WEBPACK_IMPORTED_MODULE_3__.deleteBoard)(board.id))));
     }
@@ -8303,21 +8297,13 @@ const FolderMap = ({
         }, index))
       }), projectFolders.length > 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.Fragment, {
         children: projectFolders.map((folder, index) => {
-          const folderBoards = boards.filter(board => Number(board.project_id) === Number(project.id) && Number(board.folder_id) === Number(folder.id)
-          // board => Number(board.project_id) === Number(project.id) && Number(board.folder_id) !== 0
-          );
-          console.log({
-            folderBoards,
-            folder
-          }, `/projects/${project?.id}/folders/${folder?.id}`);
-          // const sliceURL = folder?.title?.trim().replace(/\s+/g, '-');
-
+          const folderBoards = boards.filter(board => Number(board.project_id) === Number(project.id) && Number(board.folder_id) === Number(folder?.id));
           return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Box, {
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.Flex, {
               justifyContent: "space-between",
               alignItems: "center",
-              bg: folderTitle === folder.title ? 'var(--zenboards-primary-light)' : 'transparent',
-              color: folderTitle === folder.title ? 'var(--zenboards-primary-color)' : 'var(--zenboards-font-black)',
+              bg: folderId === folder?.id ? 'var(--zenboards-primary-light)' : 'transparent',
+              color: folderId === folder?.id ? 'var(--zenboards-primary-color)' : 'var(--zenboards-font-black)',
               width: "calc(100% - 16px)",
               borderRadius: "4px",
               mb: 2,
@@ -8326,12 +8312,10 @@ const FolderMap = ({
                 e.stopPropagation();
                 e.preventDefault();
                 toggleFolder(folder?.id);
-                navigate(`/projects/${project?.id}/folders/${folder?.title}`);
-                // TODO: NEED TO SHOW IT WITH ID
-                // navigate(`/projects/${project?.id}/folders/${folder?.id}`);
+                navigate(`/projects/${project?.id}/folders/${folder?.id}`);
               },
               _hover: {
-                bg: folderTitle === folder.title ? 'var(--zenboards-primary-light)' : 'var(--zenboards-secondary-color)'
+                bg: folderId === folder?.id ? 'var(--zenboards-primary-light)' : 'var(--zenboards-secondary-color)'
               },
               children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.Flex, {
                 alignItems: "center",
@@ -8356,7 +8340,7 @@ const FolderMap = ({
                   value: 'update',
                   icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(react_icons_lu__WEBPACK_IMPORTED_MODULE_14__.LuPencil, {}),
                   onClick: () => {
-                    setFolderId(folder.id);
+                    setFolderId(folder?.id);
                     setOpenFolderModal(true);
                   }
                 }, {
@@ -8365,13 +8349,9 @@ const FolderMap = ({
                   icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(react_icons_fa6__WEBPACK_IMPORTED_MODULE_17__.FaPlus, {}),
                   onClick: () => {
                     setProjectId(project.id);
-                    setFolderId(folder.id);
-                    // setFolderId(folder.project_id);
+                    setFolderId(folder?.id);
+                    // setFolderId(folder?.project_id);
                     setOpenBoardModal(true);
-                    console.log({
-                      folder,
-                      project
-                    });
                   }
                 }, {
                   label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Delete', 'zenboards'),
@@ -8385,15 +8365,14 @@ const FolderMap = ({
                     }
                   },
                   onClick: () => {
-                    handleDeleteFolder(folder.id);
+                    handleDeleteFolder(folder?.id);
                   }
                 }]
               })]
-            }), openFolders.includes(folder.id) && folderBoards.length > 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Box, {
+            }), openFolders.includes(folder?.id) && folderBoards.length > 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Box, {
               ml: 4,
               mt: 1,
               children: folderBoards.map((board, boardIndex) => {
-                // console.log({openFolders, board, folderBoards});
                 return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.Flex, {
                   justifyContent: "space-between",
                   alignItems: "center",
@@ -8549,7 +8528,7 @@ const ProjectBreadcrumbs = () => {
     if (!boardId) return null;
     return boards.find(board => Number(board.id) === Number(boardId));
   }, [boardId, boards]);
-  const resolvedProjectId = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => {
+  const singleProjectId = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => {
     if (projectId) return Number(projectId);
     return currentBoard ? Number(currentBoard.project_id) : null;
   }, [projectId, currentBoard]);
@@ -8558,12 +8537,12 @@ const ProjectBreadcrumbs = () => {
     if (currentBoard) {
       return folders.find(folder => Number(folder.id) === Number(currentBoard.folder_id));
     }
-    if (!isNaN(Number(folderId))) {
+    if (Number(folderId)) {
       return folders.find(folder => Number(folder.id) === Number(folderId));
     }
     return folders.find(folder => folder.title.toLowerCase() === decodeURIComponent(folderId).toLowerCase());
   }, [folderId, currentBoard, folders]);
-  const currentProject = projects.find(project => Number(project.id) === resolvedProjectId);
+  const currentProject = projects.find(project => Number(project.id) === singleProjectId);
   if (!currentProject) {
     return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Text, {
       children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Project not found.", "zenboards")
@@ -8597,9 +8576,7 @@ const ProjectBreadcrumbs = () => {
         color: "var(--zenboards-font-color)",
         padding: "4px 12px",
         height: "auto",
-        onClick: () => navigate(`/projects/${currentProject?.id}/folders/${encodeURIComponent(currentFolder?.title)}`)
-        // navigate(`/projects/${currentProject?.id}/folders/${encodeURIComponent(currentFolder?.id)}`)
-        ,
+        onClick: () => navigate(`/projects/${currentProject?.id}/folders/${encodeURIComponent(currentFolder?.id)}`),
         children: currentFolder?.title
       })]
     }), currentBoard && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.Fragment, {
@@ -8622,7 +8599,7 @@ const ProjectBreadcrumbs = () => {
 };
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (ProjectBreadcrumbs);
 
-// old code, it was declared in the TopBar before. 
+// old code, it was declared in the TopBar component before. 
 
 // import React, { useState } from 'react';
 // import { __ } from '@wordpress/i18n';
@@ -9566,13 +9543,13 @@ __webpack_require__.r(__webpack_exports__);
 const FolderView = () => {
   const {
     projectId,
-    folderTitle
+    folderId
   } = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_6__.useParams)();
   const projects = (0,react_redux__WEBPACK_IMPORTED_MODULE_7__.useSelector)(state => state.projects.data);
   const folders = (0,react_redux__WEBPACK_IMPORTED_MODULE_7__.useSelector)(state => state.projects.folders);
   const boards = (0,react_redux__WEBPACK_IMPORTED_MODULE_7__.useSelector)(state => state.boards.data || []);
   const navigate = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_6__.useNavigate)();
-  const currentFolder = folders?.find(folder => Number(folder.project_id) === Number(projectId) && folder.title === folderTitle);
+  const currentFolder = folders?.find(folder => Number(folder.project_id) === Number(projectId) && Number(folder.id) === Number(folderId));
   if (!currentFolder) return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Text, {
     fontSize: "16px",
     fontWeight: "400",
@@ -9719,7 +9696,7 @@ const ProjectView = () => {
         })
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)(_CardView__WEBPACK_IMPORTED_MODULE_2__["default"], {
         title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("List", "zenboards"),
-        children: [projectBoards.length > 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.Fragment, {
+        children: [projectBoards.length > 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.Fragment, {
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Text, {
             fontSize: "16px",
             fontWeight: "400",
@@ -9735,13 +9712,16 @@ const ProjectView = () => {
               minWidth: "auto",
               height: "auto",
               p: 0,
-              _hover: {
-                bg: "var(--zenboards-secondary-color)"
-              },
               onClick: () => navigate(`/boards/${board.id}`),
               children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(react_icons_md__WEBPACK_IMPORTED_MODULE_11__.MdOutlineChecklist, {}), " ", board?.title]
             }, board.id)
           }))]
+        }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Text, {
+          fontSize: "16px",
+          fontWeight: "400",
+          color: "var(--zenboards-font-color)",
+          mb: 4,
+          children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("No direct boards found under this project", "zenboards")
         }), projectFolders.length > 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.Fragment, {
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Text, {
             fontSize: "16px",
@@ -9756,8 +9736,6 @@ const ProjectView = () => {
             gap: 2,
             children: projectFolders.map(folder => {
               const isOpen = isFolderOpen(folder.id);
-              // console.log({folder});
-
               const folderBoards = boards.filter(board => Number(board.project_id) === Number(projectId) && Number(board.folder_id) === Number(folder.id));
               return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)((react__WEBPACK_IMPORTED_MODULE_0___default().Fragment), {
                 children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Flex, {
@@ -9767,9 +9745,6 @@ const ProjectView = () => {
                     minWidth: "auto",
                     height: "auto",
                     padding: 1,
-                    _hover: {
-                      bg: "var(--zenboards-secondary-color)"
-                    },
                     onClick: () => toggleFolder(folder?.id),
                     children: isOpen ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(react_icons_ri__WEBPACK_IMPORTED_MODULE_12__.RiArrowUpSLine, {}) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(react_icons_ri__WEBPACK_IMPORTED_MODULE_12__.RiArrowDownSLine, {})
                   }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Button, {
@@ -9777,19 +9752,13 @@ const ProjectView = () => {
                     minWidth: "auto",
                     height: "auto",
                     p: 0,
-                    onClick: () => navigate(`/projects/${projectId}/folders/${folder?.title}`)
-                    // TODO: NEED TO SHOW IT WITH ID
-                    // navigate(`/projects/${projectId}/folders/${folder?.id}`)
-                    ,
+                    onClick: () => navigate(`/projects/${projectId}/folders/${folder?.id}`),
                     children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(react_icons_ci__WEBPACK_IMPORTED_MODULE_13__.CiFolderOn, {}), folder?.title]
                   })]
                 }), isOpen && (folderBoards.length > 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.Fragment, {
                   children: folderBoards.map(board => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Button, {
                     variant: "plain",
                     minWidth: "auto",
-                    _hover: {
-                      bg: "var(--zenboards-secondary-color)"
-                    },
                     height: "auto",
                     p: 0,
                     marginLeft: "36px",
@@ -304745,7 +304714,7 @@ const routes = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_19__.createBrowserRo
       children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_18__.jsx)(_ZBComponents_ProjectsManagement_components_ProjectView__WEBPACK_IMPORTED_MODULE_16__["default"], {})
     })
   }, {
-    path: 'projects/:projectId/folders/:folderTitle',
+    path: 'projects/:projectId/folders/:folderId',
     element: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_18__.jsx)(_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_8__.PrivateRoutes, {
       children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_18__.jsx)(_ZBComponents_ProjectsManagement_components_FolderView__WEBPACK_IMPORTED_MODULE_17__["default"], {})
     })

@@ -9,7 +9,7 @@ import NoData from '@ZBComponents/NoData';
 import { MdOutlineChecklist } from 'react-icons/md';
 
 const FolderView = () => {
-    const { projectId, folderTitle } = useParams();
+    const { projectId, folderId } = useParams();
     const projects = useSelector(state => state.projects.data);
     const folders = useSelector(state => state.projects.folders);
     const boards = useSelector(state => state.boards.data || []);
@@ -18,7 +18,7 @@ const FolderView = () => {
     const currentFolder = folders?.find(
         folder =>
             Number(folder.project_id) === Number(projectId) &&
-            folder.title === folderTitle
+            Number(folder.id) === Number(folderId)
     );
 
     if (!currentFolder) return <Text fontSize="16px" fontWeight="400" color="var(--zenboards-font-color)">{__("Folder not found.", "zenboards")}</Text>;

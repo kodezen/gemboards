@@ -17,7 +17,7 @@ const ProjectBreadcrumbs = () => {
         return boards.find(board => Number(board.id) === Number(boardId));
     }, [boardId, boards]);
 
-    const resolvedProjectId = useMemo(() => {
+    const singleProjectId = useMemo(() => {
         if (projectId) return Number(projectId);
         return currentBoard ? Number(currentBoard.project_id) : null;
     }, [projectId, currentBoard]);
@@ -29,7 +29,7 @@ const ProjectBreadcrumbs = () => {
             return folders.find(folder => Number(folder.id) === Number(currentBoard.folder_id));
         }
 
-        if (!isNaN(Number(folderId))) {
+        if (Number(folderId)) {
             return folders.find(folder => Number(folder.id) === Number(folderId));
         }
 
@@ -39,7 +39,7 @@ const ProjectBreadcrumbs = () => {
     }, [folderId, currentBoard, folders]);
 
     const currentProject = projects.find(
-        project => Number(project.id) === resolvedProjectId
+        project => Number(project.id) === singleProjectId
     );
 
     if (!currentProject) {
@@ -63,8 +63,7 @@ const ProjectBreadcrumbs = () => {
                         variant="link"
                         fontWeight="400" fontSize="14px" lineHeight="20px" color="var(--zenboards-font-color)" padding="4px 12px" height="auto"
                         onClick={() =>
-                            navigate(`/projects/${currentProject?.id}/folders/${encodeURIComponent(currentFolder?.title)}`)
-                            // navigate(`/projects/${currentProject?.id}/folders/${encodeURIComponent(currentFolder?.id)}`)
+                            navigate(`/projects/${currentProject?.id}/folders/${encodeURIComponent(currentFolder?.id)}`)
                         }
                     >
                         {currentFolder?.title}
@@ -91,7 +90,7 @@ const ProjectBreadcrumbs = () => {
 export default ProjectBreadcrumbs;
 
 
-// old code, it was declared in the TopBar before. 
+// old code, it was declared in the TopBar component before. 
 
 // import React, { useState } from 'react';
 // import { __ } from '@wordpress/i18n';

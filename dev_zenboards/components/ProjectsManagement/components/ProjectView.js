@@ -71,7 +71,7 @@ const ProjectView = () => {
                     </CardView>
 
                     <CardView title={__("List", "zenboards")}>
-                        {projectBoards.length > 0 && (
+                        {projectBoards.length > 0 ? (
                             <>
                                 <Text fontSize="16px" fontWeight="400" color="var(--zenboards-font-color)" mb={4}>
                                     {__("Boards directly under this project", "zenboards")}
@@ -85,7 +85,6 @@ const ProjectView = () => {
                                             minWidth="auto"
                                             height="auto"
                                             p={0}
-                                            _hover={{ bg: "var(--zenboards-secondary-color)" }}
                                             onClick={() => navigate(`/boards/${board.id}`)}
                                         >
                                             <MdOutlineChecklist /> {board?.title}
@@ -93,6 +92,10 @@ const ProjectView = () => {
                                     </Flex>
                                 ))}
                             </>
+                        ) : (
+                            <Text fontSize="16px" fontWeight="400" color="var(--zenboards-font-color)" mb={4}>
+                                {__("No direct boards found under this project", "zenboards")}
+                            </Text>
                         )}
 
                         {projectFolders.length > 0 && (
@@ -102,7 +105,6 @@ const ProjectView = () => {
                                 <Flex direction="column" alignItems="flex-start" gap={2}>
                                     {projectFolders.map(folder => {
                                         const isOpen = isFolderOpen(folder.id);
-                                        // console.log({folder});
 
                                         const folderBoards = boards.filter(
                                             board =>
@@ -118,7 +120,6 @@ const ProjectView = () => {
                                                         minWidth="auto"
                                                         height="auto"
                                                         padding={1}
-                                                        _hover={{ bg: "var(--zenboards-secondary-color)" }}
                                                         onClick={() => toggleFolder(folder?.id)}
                                                     >
                                                         {isOpen ? <RiArrowUpSLine /> : <RiArrowDownSLine />}
@@ -130,9 +131,7 @@ const ProjectView = () => {
                                                         height="auto"
                                                         p={0}
                                                         onClick={() =>
-                                                            navigate(`/projects/${projectId}/folders/${folder?.title}`)
-                                                            // TODO: NEED TO SHOW IT WITH ID
-                                                            // navigate(`/projects/${projectId}/folders/${folder?.id}`)
+                                                            navigate(`/projects/${projectId}/folders/${folder?.id}`)
                                                         }
                                                     >
                                                         <CiFolderOn />
@@ -148,7 +147,6 @@ const ProjectView = () => {
                                                                     key={board.id}
                                                                     variant="plain"
                                                                     minWidth="auto"
-                                                                    _hover={{ bg: "var(--zenboards-secondary-color)" }}
                                                                     height="auto"
                                                                     p={0}
                                                                     marginLeft="36px"
