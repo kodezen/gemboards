@@ -6,7 +6,7 @@ import { generateSlug } from '@ZBUtils/helper';
 import { useDispatch } from 'react-redux';
 import { useParams } from 'react-router-dom';
 import { createCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
-import { IoFlagSharp } from 'react-icons/io5';
+import { IoCloseSharp, IoFlagSharp } from 'react-icons/io5';
 import ResizeAbleTextArea from '@ZBComponents/ResizeAbleTextArea';
 import CustomDateDropdown from '../../ViewTaskDrawer/CustomDateSelector';
 import { FiCalendar } from 'react-icons/fi';
@@ -83,7 +83,7 @@ const GridRow = ({
                                     justifyContent="flex-start"
                                     onClick={() => setOpenAddDate((p) => !p)}
                                 >
-                                    <FiCalendar /> {__('Add date', 'zenboards')}
+                                    {values?.due_date ? <><FiCalendar /> {values?.due_date}</> : <><FiCalendar /> {__('Add date', 'zenboards')}</>}
                                 </Button>
 
                                 {openAddDate && (
@@ -110,7 +110,7 @@ const GridRow = ({
                                         width="100%"
                                         justifyContent="flex-start"
                                     >
-                                        <IoFlagSharp /> {__('Add priority', 'zenboards')}
+                                        {values?.priority ? <><IoFlagSharp /> <Text textTransform="capitalize">{values?.priority}</Text></> : <><IoFlagSharp /> {__('Add priority', 'zenboards')}</>}
                                     </Button>
                                 </Menu.Trigger>
 
@@ -160,7 +160,7 @@ const GridRow = ({
                                 </Portal>
                             </Menu.Root>
 
-                            <Button
+                            {/* <Button
                                 aria-label="Member"
                                 variant="outline"
                                 size="xs"
@@ -174,7 +174,7 @@ const GridRow = ({
                                 onClick={() => setOpenAddMembers(true)}
                             >
                                 <MdPersonAddAlt1 /> {__('Add member', 'zenboards')}
-                            </Button>
+                            </Button> */}
 
                             {openAddMembers && (
                                 <SelectAndAddMembers
@@ -214,25 +214,6 @@ const GridRow = ({
                             <Flex alignItems="center" gap="8px" mt={2}>
                                 <Button
                                     size="xs"
-                                    bg="var(--zenboards-border-color)"
-                                    color="var(--zenboards-font-black)"
-                                    lineHeight="16px"
-                                    fontSize="12px"
-                                    fontWeight="500"
-                                    height="auto"
-                                    padding="4px 8px"
-                                    boxShadow="0 0 0 1px #CBD1D7 inset;"
-                                    onClick={(e) => {
-                                        e.stopPropagation();
-                                        setOpenTaskInput(false);
-                                        setNewTask({ title: '', assignees: [], priority: '', dueDate: null });
-                                    }}
-                                >
-                                    {__('Cancel', 'zenboards')}
-                                </Button>
-
-                                <Button
-                                    size="xs"
                                     bg="var(--zenboards-primary-color)"
                                     color="#FFF"
                                     lineHeight="16px"
@@ -252,6 +233,26 @@ const GridRow = ({
                                     }}
                                 >
                                     {__('Save', 'zenboards')}
+                                </Button>
+
+                                <Button
+                                    size="xs"
+                                    bg="transparent"
+                                    color="var(--zenboards-font-black)"
+                                    lineHeight="16px"
+                                    fontSize="12px"
+                                    fontWeight="500"
+                                    height="auto"
+                                    padding="5px"
+                                    onClick={(e) => {
+                                        e.stopPropagation();
+                                        setOpenTaskInput(false);
+                                        setNewTask({ title: '', assignees: [], priority: '', dueDate: null });
+                                    }}
+                                    border="1px solid var(--zenboards-border-color)"
+                                    _hover={{bg: "var(--zenboards-border-color)", border: "1px solid var(--zenboards-border-color)"}}
+                                >
+                                    <IoCloseSharp />
                                 </Button>
                             </Flex>
                         </Flex>
