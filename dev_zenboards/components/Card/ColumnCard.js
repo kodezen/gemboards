@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { Box, Button, Flex, Text, Input, Icon, Table, Image } from '@chakra-ui/react';
+import { Box, Button, Flex, Text, Input, Icon, Table, Image, Menu, Portal } from '@chakra-ui/react';
 import { Avatar, AvatarGroup } from "@chakra-ui/react"
 import { copyToClipboard, plugin_root_url, site_url } from '@ZBUtils/helper';
 import ZBMenu from '@ZBComponents/Chakra/ZBMenu';
@@ -304,35 +304,59 @@ const ColumnCard = ({
                                 </Table.Cell>
 
                                 <Table.Cell htmlWidth="15%">
-                                    <Select
-                                        name="priority"
-                                        options={priorityOptions}
-                                        placeholder={
-                                            <Text as="span" color="#454F59" display="flex" alignItems="center" gap="6px" fontSize="14px">
-                                                <IoFlagSharp /> {__('Select Priority', 'zenboards')}
-                                            </Text>
-                                        }
-                                        className="zenboards-select zenboards-select--width-full zenboards-select--transparent zenboards-select--task-view-priority-in-row"
-                                        classNamePrefix="zenboards-select"
-                                        value={priorityOptions.find(opt => opt.value === priorityValue) || null}
-                                        onChange={(e) => {
-                                            setFieldValue('priority', e.value);
-                                            handleSubmit();
-                                        }}
-                                    />
+                                    <Menu.Root>
+                                        <Menu.Trigger asChild>
+                                            <Button
+                                                variant="outline"
+                                                size="xs"
+                                                color="var(--zenboards-font-color)"
+                                                borderRadius="4px"
+                                                height="auto"
+                                                minWidth="auto"
+                                                padding={1}
+                                                border="none"
+                                                justifyContent="flex-start"
+                                            >
+                                                {priorityOptions.find(opt => opt.value === priorityValue)?.label || (
+                                                    <>
+                                                        <IoFlagSharp /> {__('Select Priority', 'zenboards')}
+                                                    </>
+                                                )}
+                                            </Button>
+                                        </Menu.Trigger>
+                                        <Portal>
+                                            <Menu.Positioner>
+                                                <Menu.Content>
+                                                    {priorityOptions.map((option) => (
+                                                        <Menu.Item
+                                                            key={option.value}
+                                                            value={option.value}
+                                                            onClick={() => {
+                                                                setFieldValue('priority', option.value);
+                                                                handleSubmit();
+                                                            }}
+                                                        >
+                                                            {option.label}
+                                                        </Menu.Item>
+                                                    ))}
+                                                </Menu.Content>
+                                            </Menu.Positioner>
+                                        </Portal>
+                                    </Menu.Root>
                                 </Table.Cell>
                             </Table.Row>
                         </Table.Body>
                     </Table.Root>
                 </>
             ) : (
-                <Box
+                <Flex
                     cursor="pointer"
                     bg="#ffffff"
                     borderRadius="4px"
                     border="1px solid #ffffff"
-                    display="flex"
-                    flexDirection="column"
+                    direction="column"
+                    gap="6px"
+                    padding="6px 12px"
                     boxShadow="var(--zenboards-box-shadow)"
                     {...listeners}
                 >
@@ -391,8 +415,8 @@ const ColumnCard = ({
                                 width="auto"
                                 minWidth="auto"
                                 height="auto"
+                                border="none"
                                 justifyContent="flex-start"
-                                border={'1px solid var(--zenboards-border-color)'}
                                 onClick={() => setOpenAddMembers(true)}
                             >
                                 <MdPersonAddAlt1 />
@@ -407,14 +431,53 @@ const ColumnCard = ({
                             color="var(--zenboards-font-color)"
                             borderRadius="4px"
                             height="auto"
+                            minWidth="auto"
                             padding={1}
                             border="none"
                             justifyContent="flex-start"
                         >
-                            <FiCalendar /> {dueDate ? dueDate : ""}
+                            {dueDate ? <><FiCalendar /> {dueDate}</> : <FiCalendar />}
                         </Button>
+
+                        <Menu.Root>
+                            <Menu.Trigger asChild>
+                                <Button
+                                    variant="outline"
+                                    size="xs"
+                                    color="var(--zenboards-font-color)"
+                                    borderRadius="4px"
+                                    height="auto"
+                                    minWidth="auto"
+                                    padding={1}
+                                    border="none"
+                                    justifyContent="flex-start"
+                                >
+                                    {priorityOptions.find(opt => opt.value === priorityValue)?.label || (
+                                        <IoFlagSharp />
+                                    )}
+                                </Button>
+                            </Menu.Trigger>
+                            <Portal>
+                                <Menu.Positioner>
+                                    <Menu.Content>
+                                        {priorityOptions.map((option) => (
+                                            <Menu.Item
+                                                key={option.value}
+                                                value={option.value}
+                                                onClick={() => {
+                                                    setFieldValue('priority', option.value);
+                                                    handleSubmit();
+                                                }}
+                                            >
+                                                {option.label}
+                                            </Menu.Item>
+                                        ))}
+                                    </Menu.Content>
+                                </Menu.Positioner>
+                            </Portal>
+                        </Menu.Root>
                     </Flex >
-                </Box >
+                </Flex >
             )}
 
             {openAddMembers && (
