@@ -8,7 +8,7 @@ import { Link } from 'react-router-dom';
 import { generatePath } from './helper';
 import { RiNotificationOffLine } from 'react-icons/ri';
 import { checkDouble } from '../../../assets/staticIcons';
-import ZenComTooltip from '@ZBComponents/ZenComTooltip';
+import ZenBoardsTooltip from '@ZBComponents/ZenBoardsTooltip';
 import { useDispatch, useSelector } from 'react-redux';
 import { showNotification } from '@ZBRedux/slices/notificationSlice/notificationSlice';
 import { fetchAllNotifications, fetchMembersForNotification, markNotificationAsRead } from '@ZBRedux/slices/userNotificationSlice/userNotificationSlice';
@@ -131,9 +131,9 @@ const UserNotification = () => {
                             border={'none'}
                             onClick={handlerMarkAllAsRead}
                         >
-                            <ZenComTooltip position="left" variant='black' content={__("Mark all as read", "zenboards")} >
+                            <ZenBoardsTooltip position="left" variant='black' content={__("Mark all as read", "zenboards")} >
                                 <Icon size="sm">{checkDouble()}</Icon>
-                            </ZenComTooltip>
+                            </ZenBoardsTooltip>
                         </Button>
                     </Flex>
                     

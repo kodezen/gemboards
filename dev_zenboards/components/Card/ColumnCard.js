@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { Box, Button, Flex, Text, Input, Icon, Table, Image, Menu, Portal } from '@chakra-ui/react';
+import { Button, Flex, Text, Input, Icon, Table, Menu, Portal } from '@chakra-ui/react';
 import { Avatar, AvatarGroup } from "@chakra-ui/react"
 import { copyToClipboard, plugin_root_url, site_url, sliceString } from '@ZBUtils/helper';
 import ZBMenu from '@ZBComponents/Chakra/ZBMenu';
@@ -9,25 +9,21 @@ import { archiveCard, deleteCard, updateCard } from '@ZBRedux/slices/BoardSlice/
 import SelectAndAddMembers from '@ZBComponents/SelectAndAddMembers';
 import { addMemberToCard, removeMemberFromCard } from '@ZBRedux/slices/BoardSlice/cardMember/cardMember';
 import CustomDateDropdown from '@ZBContainers/frontend/Pages/TaskViewCopy.js/ViewTaskDrawer/CustomDateSelector';
-import Select from "react-select";
 import { useNavigate, useParams } from 'react-router-dom';
 import { useFormikContext } from 'formik';
+import ResizeAbleTextArea from '@ZBComponents/ResizeAbleTextArea';
+import ZenBoardsTooltip from '@ZBComponents/ZenBoardsTooltip';
 
 //icons
 import { MdOutlineEdit, MdPersonAddAlt1 } from "react-icons/md";
 import { HiOutlineDuplicate } from "react-icons/hi";
 import { IoCalendarOutline, IoFlagSharp, IoShareOutline, IoShuffle } from "react-icons/io5";
-import { LuArchive, LuCheck } from "react-icons/lu";
+import { LuArchive } from "react-icons/lu";
 import { FaRegTrashCan } from "react-icons/fa6";
-import { FaRegCalendarAlt } from "react-icons/fa";
-import { CiFlag1 } from 'react-icons/ci';
-import { RxDragHandleDots2 } from 'react-icons/rx';
-import { GoPlus } from 'react-icons/go';
 import { RiCloseLargeLine } from 'react-icons/ri';
 import { FiCalendar } from 'react-icons/fi';
 
 import "./styles.scss";
-import ResizeAbleTextArea from '@ZBComponents/ResizeAbleTextArea';
 
 const ColumnCard = ({
     cardData,
@@ -165,9 +161,17 @@ const ColumnCard = ({
                 )}
             </>
         ) : (
-            <Flex align="center" gap="8px" w="full">
-                <Text fontSize={"sm"} fontWeight="normal" color="var(--zenboards-text-color)" userSelect="none">{sliceString(titleDraft, 45, "...")}</Text>
-            </Flex>
+            titleDraft && titleDraft.length > 45 ? (
+                <ZenBoardsTooltip content={titleDraft} suffix="board-title">
+                    <Text fontSize={"sm"} fontWeight="normal" color="var(--zenboards-text-color)" userSelect="none">
+                        {sliceString(titleDraft, 45, "...")}
+                    </Text>
+                </ZenBoardsTooltip>
+            ) : (
+                <Text fontSize={"sm"} fontWeight="normal" color="var(--zenboards-text-color)" userSelect="none">
+                    {titleDraft}
+                </Text>
+            )
         )
     );
 
