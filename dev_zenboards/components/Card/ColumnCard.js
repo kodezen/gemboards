@@ -227,7 +227,6 @@ const ColumnCard = ({
         : formCard?.priority?.name;
 
     const liveAssignees = Array.isArray(formCard?.assignee) ? formCard.assignee : assignee;
-    console.log(liveAssignees.length);
 
     return (
         <>
@@ -383,11 +382,11 @@ const ColumnCard = ({
                         <Box onClick={() => setOpenAddMembers(true)}>
                             <AvatarGroup size="xs" stacking="last-on-top">
                                 {liveAssignees && liveAssignees?.length > 0 ? liveAssignees.map((item) => (
-                                    <Avatar.Root 
-                                    size="xs" 
-                                    key={item.name || item.id} 
-                                    position="relative" 
-                                    className="zenboards-avatar"
+                                    <Avatar.Root
+                                        size="xs"
+                                        key={item.name || item.id}
+                                        position="relative"
+                                        className="zenboards-avatar"
                                     >
                                         <Avatar.Fallback name={item.name} />
                                         <Avatar.Image src={item?.src ? item?.src : plugin_root_url + "/assets/images/avatar_placeholder.png"} />
