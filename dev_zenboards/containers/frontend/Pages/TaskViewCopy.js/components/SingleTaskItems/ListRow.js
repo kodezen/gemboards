@@ -1,19 +1,16 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { Avatar, AvatarGroup, Box, Button, Flex, Icon, Input, Menu, Portal, Text } from '@chakra-ui/react';
+import { Avatar, AvatarGroup, Box, Button, Flex, Input, Menu, Portal, Text } from '@chakra-ui/react';
 import { CiFlag1 } from 'react-icons/ci';
 import { Formik } from 'formik';
 import { generateSlug, plugin_root_url } from '@ZBUtils/helper';
 import { FiFlag } from 'react-icons/fi';
-import { TbUrgent } from 'react-icons/tb';
 import { useParams } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { createCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
 import SelectAndAddMembers from '@ZBComponents/SelectAndAddMembers';
 import CustomDateDropdown from '../../ViewTaskDrawer/CustomDateSelector.js';
-import { FiUserPlus, FiCalendar } from 'react-icons/fi';
-import { GoPlus } from 'react-icons/go';
-import { RiCloseLargeLine } from 'react-icons/ri';
+import { FiCalendar } from 'react-icons/fi';
 
 const ListRow = ({
     newTask,

@@ -1,20 +1,15 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { __ } from '@wordpress/i18n';
-import { Avatar, AvatarGroup, Box, Button, Flex, Icon, Input, Menu, Portal, Text } from '@chakra-ui/react';
+import { Box, Button, Flex, Menu, Portal, Text } from '@chakra-ui/react';
 import { Formik } from 'formik';
 import { generateSlug } from '@ZBUtils/helper';
 import { useDispatch } from 'react-redux';
 import { useParams } from 'react-router-dom';
 import { createCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
-import { IoIosClose } from 'react-icons/io';
-import { IoCloseSharp, IoFlagSharp } from 'react-icons/io5';
+import { IoFlagSharp } from 'react-icons/io5';
 import ResizeAbleTextArea from '@ZBComponents/ResizeAbleTextArea';
 import CustomDateDropdown from '../../ViewTaskDrawer/CustomDateSelector';
-import { FiCalendar, FiFlag } from 'react-icons/fi';
-import { CiFlag1 } from 'react-icons/ci';
-import { useMemo } from 'react';
-import { RiCloseLargeLine } from 'react-icons/ri';
-import { GoPlus } from 'react-icons/go';
+import { FiCalendar } from 'react-icons/fi';
 import { MdPersonAddAlt1 } from 'react-icons/md';
 
 const GridRow = ({

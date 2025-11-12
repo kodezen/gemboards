@@ -1202,6 +1202,29 @@ h2.react-datepicker__current-month {
   vertical-align: -0.125em;
 }
 
+/*!**************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/components/Card/styles.scss ***!
+  \**************************************************************************************************************************************************************************************************************************************************************************************************/
+.zenboards-avatar {
+  position: relative;
+  display: inline-block;
+}
+
+.zenboards-avatar .zenboards-avatar-btn {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(4px);
+  transition: opacity 160ms ease, transform 160ms ease, visibility 0ms linear 160ms;
+  pointer-events: none;
+}
+
+.zenboards-avatar:hover .zenboards-avatar-btn {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  transition: opacity 160ms ease, transform 160ms ease, visibility 0ms linear 0ms;
+  pointer-events: auto;
+}
 /*!*********************************************************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/containers/frontend/Pages/TaskView/styles.scss ***!
   \*********************************************************************************************************************************************************************************************************************************************************************************************************************/
