@@ -32,7 +32,7 @@ const FolderView = () => {
     return (
         <>
             {folderBoards.length > 0 ? (
-                <Flex flexWrap="wrap" gap={4} p={4}>
+                <Flex flexWrap="wrap" gap={4} p={4} width={{base: "100%", sm: "100%", md: "100%", xl: "1024px"}} margin="0 auto">
                     <BoxView title={__("Recently open", "zenboards")}>
                         <MarketingTag tag={__('Coming Soon', 'zenboards')} />
                     </BoxView>
