@@ -2007,8 +2007,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/button/button.js");
 /* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/table/table.js");
 /* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/icon/icon.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/menu/menu.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@ark-ui/react/dist/components/portal/portal.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/menu/menu.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@ark-ui/react/dist/components/portal/portal.js");
 /* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/avatar/avatar.js");
 /* harmony import */ var _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @ZBUtils/helper */ "./dev_zenboards/utils/helper.js");
 /* harmony import */ var _ZBComponents_Chakra_ZBMenu__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @ZBComponents/Chakra/ZBMenu */ "./dev_zenboards/components/Chakra/ZBMenu/index.js");
@@ -2024,9 +2024,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react_icons_io5__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! react-icons/io5 */ "./node_modules/react-icons/io5/index.mjs");
 /* harmony import */ var react_icons_lu__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! react-icons/lu */ "./node_modules/react-icons/lu/index.mjs");
 /* harmony import */ var react_icons_fa6__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! react-icons/fa6 */ "./node_modules/react-icons/fa6/index.mjs");
-/* harmony import */ var react_icons_go__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(/*! react-icons/go */ "./node_modules/react-icons/go/index.mjs");
 /* harmony import */ var react_icons_ri__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(/*! react-icons/ri */ "./node_modules/react-icons/ri/index.mjs");
-/* harmony import */ var react_icons_fi__WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(/*! react-icons/fi */ "./node_modules/react-icons/fi/index.mjs");
+/* harmony import */ var react_icons_fi__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(/*! react-icons/fi */ "./node_modules/react-icons/fi/index.mjs");
 /* harmony import */ var _styles_scss__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./styles.scss */ "./dev_zenboards/components/Card/styles.scss");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__);
@@ -2326,51 +2325,54 @@ const ColumnCard = ({
               })
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_22__.TableCell, {
               htmlWidth: "15%",
-              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.Fragment, {
-                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_23__.AvatarGroup, {
+              children: assignee && assignee?.length > 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_23__.AvatarGroup, {
+                size: "xs",
+                stacking: "last-on-top",
+                children: assignee && assignee?.length > 0 && assignee.map(item => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_23__.AvatarRoot, {
+                  className: "zenboards-avatar",
+                  boxSize: 6,
                   size: "xs",
-                  stacking: "last-on-top",
-                  children: [assignee && assignee?.length > 0 ? assignee.map(item => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_23__.AvatarRoot, {
-                    size: "xs",
-                    position: "relative",
-                    className: "zenboards-avatar",
-                    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_23__.AvatarFallback, {
-                      name: item.name
-                    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_23__.AvatarImage, {
-                      src: item?.src ? item?.src : _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_2__.plugin_root_url + "/assets/images/avatar_placeholder.png"
-                    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_17__.Button, {
-                      position: "absolute",
-                      top: "-3px",
-                      left: "-3px",
-                      bg: "white",
-                      borderRadius: "50%",
-                      padding: "2px",
-                      width: '12px',
-                      minWidth: '12px',
-                      height: '12px',
-                      border: '1px solid var(--zenboards-border-color)',
-                      cursor: 'pointer',
-                      className: "zenboards-avatar-btn",
-                      onClick: () => handleRemoveMember(item),
-                      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_24__.Icon, {
-                        as: react_icons_ri__WEBPACK_IMPORTED_MODULE_25__.RiCloseLargeLine,
-                        color: "red",
-                        w: '8px',
-                        height: '8px'
-                      })
-                    })]
-                  }, item.name || item.id)) : "...", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_23__.AvatarRoot, {
-                    size: "xs",
-                    onClick: () => setOpenAddMembers(true),
-                    cursor: "pointer",
-                    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_23__.AvatarFallback, {
-                      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_24__.Icon, {
-                        as: react_icons_go__WEBPACK_IMPORTED_MODULE_26__.GoPlus,
-                        fontSize: "20px"
-                      })
+                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_23__.AvatarFallback, {
+                    name: item.name || item.id
+                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_23__.AvatarImage, {
+                    src: item?.src ? item?.src : _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_2__.plugin_root_url + "/assets/images/avatar_placeholder.png",
+                    boxSize: "24px",
+                    onClick: () => setOpenAddMembers(true)
+                  }), !disableAssigneeEdit && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_17__.Button, {
+                    position: "absolute",
+                    bottom: "-2px",
+                    right: "-4px",
+                    bg: "red",
+                    color: "#fff",
+                    borderRadius: "50%",
+                    padding: "2px",
+                    width: "auto",
+                    minWidth: "auto",
+                    height: "auto",
+                    border: '1px solid var(--zenboards-border-color)',
+                    className: "zenboards-avatar-btn",
+                    onClick: () => handleRemoveMember(item),
+                    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_24__.Icon, {
+                      as: react_icons_ri__WEBPACK_IMPORTED_MODULE_25__.RiCloseLargeLine,
+                      color: "#fff",
+                      boxSize: "8px"
                     })
                   })]
-                })
+                }, item.name || item.id))
+              }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_17__.Button, {
+                "aria-label": "Member",
+                variant: "outline",
+                size: "xs",
+                color: "var(--zenboards-font-color)",
+                borderRadius: "50%",
+                padding: "4px",
+                width: "auto",
+                minWidth: "auto",
+                height: "auto",
+                border: "none",
+                justifyContent: "flex-start",
+                onClick: () => setOpenAddMembers(true),
+                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(react_icons_md__WEBPACK_IMPORTED_MODULE_19__.MdPersonAddAlt1, {})
               })
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_22__.TableCell, {
               htmlWidth: "15%",
@@ -2396,8 +2398,8 @@ const ColumnCard = ({
               })
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_22__.TableCell, {
               htmlWidth: "15%",
-              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_27__.MenuRoot, {
-                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_27__.MenuTrigger, {
+              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_26__.MenuRoot, {
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_26__.MenuTrigger, {
                   asChild: true,
                   children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_17__.Button, {
                     variant: "outline",
@@ -2413,10 +2415,10 @@ const ColumnCard = ({
                       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(react_icons_io5__WEBPACK_IMPORTED_MODULE_14__.IoFlagSharp, {}), " ", (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Select Priority', 'zenboards')]
                     })
                   })
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_28__.Portal, {
-                  children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_27__.MenuPositioner, {
-                    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_27__.MenuContent, {
-                      children: priorityOptions.map(option => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_27__.MenuItem, {
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_27__.Portal, {
+                  children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_26__.MenuPositioner, {
+                    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_26__.MenuContent, {
+                      children: priorityOptions.map(option => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_26__.MenuItem, {
                         value: option.value,
                         onClick: () => {
                           setFieldValue('priority', option.value);
@@ -2455,37 +2457,41 @@ const ColumnCard = ({
         alignItems: "flex-end",
         flexWrap: "wrap",
         gap: 1,
-        children: [liveAssignees && liveAssignees?.length > 0 ? liveAssignees.map(item => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_23__.AvatarRoot, {
-          className: "zenboards-avatar",
-          boxSize: 6,
+        children: [liveAssignees && liveAssignees?.length > 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_23__.AvatarGroup, {
           size: "xs",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_23__.AvatarFallback, {
-            name: "Uchiha Chan"
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_23__.AvatarImage, {
-            src: item?.src ? item?.src : _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_2__.plugin_root_url + "/assets/images/avatar_placeholder.png",
-            boxSize: "24px",
-            onClick: () => setOpenAddMembers(true)
-          }), !disableAssigneeEdit && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_17__.Button, {
-            position: "absolute",
-            bottom: "-2px",
-            right: "-4px",
-            bg: "red",
-            color: "#fff",
-            borderRadius: "50%",
-            padding: "2px",
-            width: "auto",
-            minWidth: "auto",
-            height: "auto",
-            border: '1px solid var(--zenboards-border-color)',
-            className: "zenboards-avatar-btn",
-            onClick: () => handleRemoveMember(item),
-            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_24__.Icon, {
-              as: react_icons_ri__WEBPACK_IMPORTED_MODULE_25__.RiCloseLargeLine,
+          stacking: "last-on-top",
+          children: liveAssignees && liveAssignees?.length > 0 && liveAssignees.map(item => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_23__.AvatarRoot, {
+            className: "zenboards-avatar",
+            boxSize: 6,
+            size: "xs",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_23__.AvatarFallback, {
+              name: item.name || item.id
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_23__.AvatarImage, {
+              src: item?.src ? item?.src : _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_2__.plugin_root_url + "/assets/images/avatar_placeholder.png",
+              boxSize: "24px",
+              onClick: () => setOpenAddMembers(true)
+            }), !disableAssigneeEdit && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_17__.Button, {
+              position: "absolute",
+              bottom: "-2px",
+              right: "-4px",
+              bg: "red",
               color: "#fff",
-              boxSize: "8px"
-            })
-          })]
-        }, item.name || item.id)) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_17__.Button, {
+              borderRadius: "50%",
+              padding: "2px",
+              width: "auto",
+              minWidth: "auto",
+              height: "auto",
+              border: '1px solid var(--zenboards-border-color)',
+              className: "zenboards-avatar-btn",
+              onClick: () => handleRemoveMember(item),
+              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_24__.Icon, {
+                as: react_icons_ri__WEBPACK_IMPORTED_MODULE_25__.RiCloseLargeLine,
+                color: "#fff",
+                boxSize: "8px"
+              })
+            })]
+          }, item.name || item.id))
+        }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_17__.Button, {
           "aria-label": "Member",
           variant: "outline",
           size: "xs",
@@ -2513,10 +2519,10 @@ const ColumnCard = ({
           border: "none",
           justifyContent: "flex-start",
           children: dueDate ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.Fragment, {
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(react_icons_fi__WEBPACK_IMPORTED_MODULE_29__.FiCalendar, {}), " ", dueDate]
-          }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(react_icons_fi__WEBPACK_IMPORTED_MODULE_29__.FiCalendar, {})
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_27__.MenuRoot, {
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_27__.MenuTrigger, {
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(react_icons_fi__WEBPACK_IMPORTED_MODULE_28__.FiCalendar, {}), " ", dueDate]
+          }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(react_icons_fi__WEBPACK_IMPORTED_MODULE_28__.FiCalendar, {})
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_26__.MenuRoot, {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_26__.MenuTrigger, {
             asChild: true,
             children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_17__.Button, {
               variant: "outline",
@@ -2530,10 +2536,10 @@ const ColumnCard = ({
               justifyContent: "flex-start",
               children: priorityOptions.find(opt => opt.value === priorityValue)?.label || /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(react_icons_io5__WEBPACK_IMPORTED_MODULE_14__.IoFlagSharp, {})
             })
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_28__.Portal, {
-            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_27__.MenuPositioner, {
-              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_27__.MenuContent, {
-                children: priorityOptions.map(option => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_27__.MenuItem, {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_27__.Portal, {
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_26__.MenuPositioner, {
+              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_26__.MenuContent, {
+                children: priorityOptions.map(option => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_26__.MenuItem, {
                   value: option.value,
                   onClick: () => {
                     setFieldValue('priority', option.value);
