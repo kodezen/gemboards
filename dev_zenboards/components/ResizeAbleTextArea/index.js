@@ -17,6 +17,8 @@ const ResizeAbleTextArea = ({
     style,
     name,
     bg = "#fff",
+    onKeyDown,
+    autoFocus,
     ...props
 }) => {
     const textareaRef = useRef(null);
@@ -53,6 +55,8 @@ const ResizeAbleTextArea = ({
             minRows={minRows}
             maxH={maxHeight}
             style={style}
+            onKeyDown={onKeyDown}
+            autoFocus={autoFocus}
             {...props}
             css={{
                 '&::-webkit-scrollbar': {

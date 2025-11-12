@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { Box, Button, Flex, Text, Input, Icon, Table, Image, Menu, Portal } from '@chakra-ui/react';
 import { Avatar, AvatarGroup } from "@chakra-ui/react"
-import { copyToClipboard, plugin_root_url, site_url } from '@ZBUtils/helper';
+import { copyToClipboard, plugin_root_url, site_url, sliceString } from '@ZBUtils/helper';
 import ZBMenu from '@ZBComponents/Chakra/ZBMenu';
 import { useDispatch, useSelector } from 'react-redux';
 import { archiveCard, deleteCard, updateCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
@@ -27,6 +27,7 @@ import { RiCloseLargeLine } from 'react-icons/ri';
 import { FiCalendar } from 'react-icons/fi';
 
 import "./styles.scss";
+import ResizeAbleTextArea from '@ZBComponents/ResizeAbleTextArea';
 
 const ColumnCard = ({
     cardData,
@@ -128,58 +129,44 @@ const ColumnCard = ({
 
     const columnTile = (
         isEditingTitle ? (
-            <Flex align="center" gap="8px" w="full">
-                <Input
-                    size="sm"
-                    value={titleDraft}
-                    focusRing={"none"}
-                    onChange={(e) => setTitleDraft(e.target.value)}
-                    onKeyDown={(e) => {
-                        if (e.key === 'Enter') handleDone();
-                        if (e.key === 'Escape') { setIsEditingTitle(false); setTitleDraft(formCard?.title ?? title ?? ''); }
-                    }}
-                    autoFocus
-                />
-                <Button
-                    aria-label="Priority"
-                    size="xs"
-                    color="var(--zenboards-text-color)"
-                    borderRadius="4px"
-                    border="1px solid #E0E4E8"
-                    bg="#fff"
-                    onClick={handleDone}
-                >
-                    <LuCheck />
-                </Button>
-            </Flex>
+            <>
+                {isListTab ? (
+                    <Input
+                        name="title"
+                        placeholder={__('Enter task name', 'zenboards')}
+                        value={titleDraft}
+                        size="xs"
+                        onChange={(e) => setTitleDraft(e.target.value)}
+                        onKeyDown={(e) => {
+                            if (e.key === 'Enter') handleDone();
+                            if (e.key === 'Escape') { setIsEditingTitle(false); setTitleDraft(formCard?.title ?? title ?? ''); }
+                        }}
+                        autoFocus
+                        border="none"
+                        maxHeight="26px"
+                        style={{ caretColor: 'var(--zenboards-primary-color)', outlineColor: 'transparent' }}
+                    />
+                ) : (
+                    <ResizeAbleTextArea
+                        name="title"
+                        placeholder={__('Enter task name', 'zenboards')}
+                        value={titleDraft}
+                        size="xs"
+                        onChange={(e) => setTitleDraft(e.target.value)}
+                        onKeyDown={(e) => {
+                            if (e.key === 'Enter') handleDone();
+                            if (e.key === 'Escape') { setIsEditingTitle(false); setTitleDraft(formCard?.title ?? title ?? ''); }
+                        }}
+                        autoFocus
+                        border="none"
+                        maxHeight="200px"
+                        style={{ caretColor: 'var(--zenboards-primary-color)', outlineColor: 'transparent' }}
+                    />
+                )}
+            </>
         ) : (
-            <Flex align="center" gap="8px" w="full"
-            // {...listeners}
-            // cursor={"pointer"}
-            // onMouseDown={(e) => e.currentTarget.style.cursor = 'grabbing'}
-            // onMouseUp={(e) => e.currentTarget.style.cursor = 'pointer'}
-            // onMouseLeave={(e) => e.currentTarget.style.cursor = 'pointer'}
-            >
-                {/* {!isListTab && (
-          <Button
-            {...listeners}
-            aria-label="drag"
-            // as={RxDragHandleDots2}
-            size="sm"
-            variant="plain"
-            minW="auto"
-            height={"auto"}
-            padding={0}
-            color="var(--zenboards-text-color)"
-            cursor="grab"
-            zIndex="10"
-            _hover={{ bg: 'transparent', color: 'gray.700' }}
-            _active={{ cursor: 'grabbing' }}
-          >
-            <RxDragHandleDots2 />
-          </Button>
-        )} */}
-                <Text fontSize={"sm"} fontWeight="normal" color="var(--zenboards-text-color)" userSelect="none">{titleDraft}</Text>
+            <Flex align="center" gap="8px" w="full">
+                <Text fontSize={"sm"} fontWeight="normal" color="var(--zenboards-text-color)" userSelect="none">{sliceString(titleDraft, 45, "...")}</Text>
             </Flex>
         )
     );
@@ -246,7 +233,24 @@ const ColumnCard = ({
                                         }}
                                     >
                                         {columnTile}
-                                        {columnMenu}
+                                        {isEditingTitle ? (
+                                            <Button
+                                                size="xs"
+                                                bg="var(--zenboards-primary-color)"
+                                                color="#FFF"
+                                                lineHeight="16px"
+                                                fontSize="12px"
+                                                fontWeight="500"
+                                                height="auto"
+                                                padding="4px 8px"
+                                                ml="8px"
+                                                onClick={handleDone}
+                                            >
+                                                {__('Update', 'zenboards')}
+                                            </Button>
+                                        ) : (
+                                            columnMenu
+                                        )}
                                     </Flex>
                                 </Table.Cell>
 
@@ -382,6 +386,7 @@ const ColumnCard = ({
                     <Flex
                         alignItems="flex-start"
                         justifyContent="space-between"
+                        direction={isEditingTitle ? "column" : "row"}
                         onClick={() => {
                             if (isEditingTitle) return;
                             setOpenCardId(null);
@@ -389,7 +394,24 @@ const ColumnCard = ({
                         }}
                     >
                         {columnTile}
-                        {columnMenu}
+                        {isEditingTitle ? (
+                            <Button
+                                size="xs"
+                                bg="var(--zenboards-primary-color)"
+                                color="#FFF"
+                                lineHeight="16px"
+                                fontSize="12px"
+                                fontWeight="500"
+                                height="auto"
+                                padding="4px 8px"
+                                m="8px 0"
+                                onClick={handleDone}
+                            >
+                                {__('Update', 'zenboards')}
+                            </Button>
+                        ) : (
+                            columnMenu
+                        )}
                     </Flex>
 
                     <Flex alignItems="flex-end" flexWrap="wrap" gap={1}>
