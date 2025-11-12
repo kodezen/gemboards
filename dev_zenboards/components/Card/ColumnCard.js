@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { Box, Button, Flex, Text, Input, Icon, Table } from '@chakra-ui/react';
+import { Box, Button, Flex, Text, Input, Icon, Table, Image } from '@chakra-ui/react';
 import { Avatar, AvatarGroup } from "@chakra-ui/react"
 import { copyToClipboard, plugin_root_url, site_url } from '@ZBUtils/helper';
 import ZBMenu from '@ZBComponents/Chakra/ZBMenu';
@@ -16,7 +16,7 @@ import { useFormikContext } from 'formik';
 //icons
 import { MdOutlineEdit, MdPersonAddAlt1 } from "react-icons/md";
 import { HiOutlineDuplicate } from "react-icons/hi";
-import { IoCalendarOutline, IoShareOutline, IoShuffle } from "react-icons/io5";
+import { IoCalendarOutline, IoFlagSharp, IoShareOutline, IoShuffle } from "react-icons/io5";
 import { LuArchive, LuCheck } from "react-icons/lu";
 import { FaRegTrashCan } from "react-icons/fa6";
 import { FaRegCalendarAlt } from "react-icons/fa";
@@ -106,9 +106,9 @@ const ColumnCard = ({
     const isListTab = tabView === "List";
 
     const priorityOptions = [
-        { value: 'high', label: <Text as="span" color="#C9372C" display="flex" alignItems="center" gap="6px" fontSize="14px"><CiFlag1 /> {__('High', 'zenboards')}</Text> },
-        { value: 'medium', label: <Text as="span" color="#E2B203" display="flex" alignItems="center" gap="6px" fontSize="14px"><CiFlag1 /> {__('Medium', 'zenboards')}</Text> },
-        { value: 'low', label: <Text as="span" color="#454F59" display="flex" alignItems="center" gap="6px" fontSize="14px"><CiFlag1 /> {__('Low', 'zenboards')}</Text> },
+        { value: 'high', label: <Text as="span" display="flex" alignItems="center" gap="6px" fontSize="14px"><IoFlagSharp color="#C9372C" /> {__('High', 'zenboards')}</Text> },
+        { value: 'medium', label: <Text as="span" display="flex" alignItems="center" gap="6px" fontSize="14px"><IoFlagSharp color="#E2B203" /> {__('Medium', 'zenboards')}</Text> },
+        { value: 'low', label: <Text as="span" display="flex" alignItems="center" gap="6px" fontSize="14px"><IoFlagSharp color="#454F59" /> {__('Low', 'zenboards')}</Text> },
     ];
 
     function handleDone() {
@@ -282,53 +282,25 @@ const ColumnCard = ({
                                                 </Avatar.Fallback>
                                             </Avatar.Root>
                                         </AvatarGroup>
-
-                                        {(openAddMembers) && (
-                                            <SelectAndAddMembers
-                                                members={filteredMembers}
-                                                setSearchQuery={setSearchQuery}
-                                                assignees={assignee}
-                                                setIsOpen={setOpenAddMembers}
-                                                suffix={openAddMembers ? 'task-modal' : 'task-modal-right'}
-                                                addAction={handleAssigneeMemberToCard}
-                                                removeAction={handleRemoveMember}
-                                                top={"100%"}
-                                                left={"56%"}
-                                            />
-                                        )}
                                     </>
                                 </Table.Cell>
 
                                 <Table.Cell htmlWidth="15%">
-                                    <>
-                                        <Button
-                                            fontSize="12px"
-                                            bg={"transparent"}
-                                            height="auto"
-                                            width="fit-content"
-                                            display="flex"
-                                            justifyContent={dueDate ? 'center' : 'flex-start'}
-                                            lineHeight="16px"
-                                            padding="0px"
-                                            onClick={() => { setOpenAddDate(prev => !prev); }}
-                                            variant="plain"
-                                        >
-                                            {!dueDate && <Icon as={IoCalendarOutline} boxSize="16px" />}
-                                            <Text>{dueDate ? dueDate : __("Set Dates", "zenboards")}</Text>
-                                        </Button>
-
-                                        {(isOpenAddDate) && (
-                                            <CustomDateDropdown
-                                                setIsOpen={setOpenAddDate}
-                                                columnIndex={columnIndex}
-                                                cardIndex={cardIndex}
-                                                cardData={formCard}
-                                                top={"45px"}
-                                                left={"60%"}
-                                                dropDownType={'listView'}
-                                            />
-                                        )}
-                                    </>
+                                    <Button
+                                        fontSize="12px"
+                                        bg={"transparent"}
+                                        height="auto"
+                                        width="fit-content"
+                                        display="flex"
+                                        justifyContent={dueDate ? 'center' : 'flex-start'}
+                                        lineHeight="16px"
+                                        padding="0px"
+                                        onClick={() => { setOpenAddDate(prev => !prev); }}
+                                        variant="plain"
+                                    >
+                                        {!dueDate && <Icon as={IoCalendarOutline} boxSize="16px" />}
+                                        <Text>{dueDate ? dueDate : __("Set Dates", "zenboards")}</Text>
+                                    </Button>
                                 </Table.Cell>
 
                                 <Table.Cell htmlWidth="15%">
@@ -337,7 +309,7 @@ const ColumnCard = ({
                                         options={priorityOptions}
                                         placeholder={
                                             <Text as="span" color="#454F59" display="flex" alignItems="center" gap="6px" fontSize="14px">
-                                                <CiFlag1 /> {__('Select Priority', 'zenboards')}
+                                                <IoFlagSharp /> {__('Select Priority', 'zenboards')}
                                             </Text>
                                         }
                                         className="zenboards-select zenboards-select--width-full zenboards-select--transparent zenboards-select--task-view-priority-in-row"
@@ -377,104 +349,98 @@ const ColumnCard = ({
                         {columnMenu}
                     </Flex>
 
-                    <Flex flexWrap="wrap" gap={1}>
+                    <Flex alignItems="flex-end" flexWrap="wrap" gap={1}>
                         {/* Assignees (interactive, Formik live) */}
-                        <Box onClick={() => setOpenAddMembers(true)}>
-                            <AvatarGroup size="xs" stacking="last-on-top">
-                                {liveAssignees && liveAssignees?.length > 0 ? liveAssignees.map((item) => (
-                                    <Avatar.Root
-                                        size="xs"
-                                        key={item.name || item.id}
-                                        position="relative"
-                                        className="zenboards-avatar"
-                                    >
-                                        <Avatar.Fallback name={item.name} />
-                                        <Avatar.Image src={item?.src ? item?.src : plugin_root_url + "/assets/images/avatar_placeholder.png"} />
-                                        {!disableAssigneeEdit && (
-                                            <Button
-                                                position="absolute"
-                                                bottom="0px"
-                                                right="0px"
-                                                bg="red"
-                                                color="#fff"
-                                                borderRadius="50%"
-                                                padding="2px"
-                                                width="auto"
-                                                minWidth="auto"
-                                                height="auto"
-                                                border={'1px solid var(--zenboards-border-color)'}
-                                                className='zenboards-avatar-btn'
-                                                onClick={() => handleRemoveMember(item)}
-                                            >
-                                                <Icon as={RiCloseLargeLine} color='#fff' boxSize="8px" />
-                                            </Button>
-                                        )}
-                                    </Avatar.Root>
-                                )) : (
+                        {liveAssignees && liveAssignees?.length > 0 ? liveAssignees.map((item) => (
+                            <Avatar.Root
+                                key={item.name || item.id}
+                                className="zenboards-avatar"
+                                boxSize={6}
+                                size="xs"
+                            >
+                                <Avatar.Fallback name="Uchiha Chan" />
+                                <Avatar.Image src={item?.src ? item?.src : plugin_root_url + "/assets/images/avatar_placeholder.png"} boxSize="24px" onClick={() => setOpenAddMembers(true)} />
+                                {!disableAssigneeEdit && (
                                     <Button
-                                        aria-label="Member"
-                                        variant="outline"
-                                        size="xs"
-                                        color="var(--zenboards-font-color)"
+                                        position="absolute"
+                                        bottom="-2px"
+                                        right="-4px"
+                                        bg="red"
+                                        color="#fff"
                                         borderRadius="50%"
-                                        padding="4px"
+                                        padding="2px"
                                         width="auto"
                                         minWidth="auto"
                                         height="auto"
-                                        justifyContent="flex-start"
                                         border={'1px solid var(--zenboards-border-color)'}
-                                        onClick={() => setOpenAddMembers(true)}
+                                        className='zenboards-avatar-btn'
+                                        onClick={() => handleRemoveMember(item)}
                                     >
-                                        <MdPersonAddAlt1 />
+                                        <Icon as={RiCloseLargeLine} color='#fff' boxSize="8px" />
                                     </Button>
                                 )}
-                            </AvatarGroup>
-
-                            {(openAddMembers) && (
-                                <SelectAndAddMembers
-                                    members={filteredMembers}
-                                    setSearchQuery={setSearchQuery}
-                                    assignees={liveAssignees}
-                                    setIsOpen={setOpenAddMembers}
-                                    suffix={openAddMembers ? 'task-modal' : 'task-modal-right'}
-                                    addAction={handleAssigneeMemberToCard}
-                                    removeAction={handleRemoveMember}
-                                    top={"100%"}
-                                    left={"3%"}
-                                />
-                            )}
-                        </Box>
-
-                        {/* Date selector */}
-                        <Box>
+                            </Avatar.Root>
+                        )) : (
                             <Button
-                                onClick={() => { setOpenAddDate(prev => !prev); }}
+                                aria-label="Member"
                                 variant="outline"
                                 size="xs"
                                 color="var(--zenboards-font-color)"
-                                borderRadius="4px"
+                                borderRadius="50%"
+                                padding="4px"
+                                width="auto"
+                                minWidth="auto"
                                 height="auto"
-                                padding={1}
-                                border="none"
                                 justifyContent="flex-start"
+                                border={'1px solid var(--zenboards-border-color)'}
+                                onClick={() => setOpenAddMembers(true)}
                             >
-                                <FiCalendar /> {dueDate ? dueDate : ""}
+                                <MdPersonAddAlt1 />
                             </Button>
+                        )}
 
-                            {(isOpenAddDate) && (
-                                <CustomDateDropdown
-                                    setIsOpen={setOpenAddDate}
-                                    columnIndex={columnIndex}
-                                    cardIndex={cardIndex}
-                                    cardData={formCard}
-                                    top={"100%"}
-                                    left={"0"}
-                                    dropDownType={'listView'}
-                                />
-                            )}
-                        </Box>
-                    </Flex>
-                </Box>
+                        {/* Date selector */}
+                        <Button
+                            onClick={() => { setOpenAddDate(prev => !prev); }}
+                            variant="outline"
+                            size="xs"
+                            color="var(--zenboards-font-color)"
+                            borderRadius="4px"
+                            height="auto"
+                            padding={1}
+                            border="none"
+                            justifyContent="flex-start"
+                        >
+                            <FiCalendar /> {dueDate ? dueDate : ""}
+                        </Button>
+                    </Flex >
+                </Box >
+            )}
+
+            {openAddMembers && (
+                <SelectAndAddMembers
+                    members={filteredMembers}
+                    setSearchQuery={setSearchQuery}
+                    assignees={liveAssignees}
+                    setIsOpen={setOpenAddMembers}
+                    suffix={openAddMembers ? 'task-modal' : 'task-modal-right'}
+                    addAction={handleAssigneeMemberToCard}
+                    removeAction={handleRemoveMember}
+                    top={"100%"}
+                    left={isListTab ? "56%" : "3%"}
+                />
+            )}
+
+            {isOpenAddDate && (
+                <CustomDateDropdown
+                    setIsOpen={setOpenAddDate}
+                    columnIndex={columnIndex}
+                    cardIndex={cardIndex}
+                    cardData={formCard}
+                    top={isListTab ? "100%" : "45%"}
+                    left={isListTab ? "60%" : "0"}
+                    dropDownType={'listView'}
+                />
             )}
         </>
     );
