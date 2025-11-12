@@ -355,13 +355,13 @@ const SortableColumn = ({
                 // This acts as a droppable area for empty columns
                 <Box
                   id={`dropzone-${column.id}`}
-                // data-type="card-container"
-                // data-column-id={column.id}
-                // height="60px"
-                // minH="60px"
-                // border="2px dashed var(--zenboards-border-color)"
-                // borderRadius="8px"
-                // bg="rgba(255,255,255,0.1)"
+                  data-type="card-container"
+                  data-column-id={column.id}
+                  height="60px"
+                  minH="60px"
+                  border="2px dashed var(--zenboards-border-color)"
+                  borderRadius="8px"
+                  bg="rgba(255,255,255,0.1)"
                 />
               )}
 

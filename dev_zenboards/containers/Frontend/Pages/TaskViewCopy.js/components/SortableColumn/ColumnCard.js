@@ -154,7 +154,7 @@ const ColumnCard = ({
             </Flex>
         ) : (
             <Flex align="center" gap="8px" w="full"
-                {...listeners}
+            // {...listeners}
             // cursor={"pointer"}
             // onMouseDown={(e) => e.currentTarget.style.cursor = 'grabbing'}
             // onMouseUp={(e) => e.currentTarget.style.cursor = 'pointer'}
@@ -363,6 +363,7 @@ const ColumnCard = ({
                     display="flex"
                     flexDirection="column"
                     boxShadow="var(--zenboards-box-shadow)"
+                    {...listeners}
                 >
                     <Flex
                         padding="16px"
