@@ -267,6 +267,7 @@ const ColumnCard = ({
                                                     className="zenboards-avatar"
                                                     boxSize={6}
                                                     size="xs"
+                                                    cursor="pointer"
                                                 >
                                                     <Avatar.Fallback name={item.name || item.id} />
                                                     <Avatar.Image src={item?.src ? item?.src : plugin_root_url + "/assets/images/avatar_placeholder.png"} boxSize="24px" onClick={() => setOpenAddMembers(true)} />
@@ -325,8 +326,7 @@ const ColumnCard = ({
                                         onClick={() => { setOpenAddDate(prev => !prev); }}
                                         variant="plain"
                                     >
-                                        {!dueDate && <Icon as={IoCalendarOutline} boxSize="16px" />}
-                                        <Text>{dueDate ? dueDate : __("Set Dates", "zenboards")}</Text>
+                                        {dueDate ? <><FiCalendar /> {dueDate}</> : <><FiCalendar /> {__("Set Dates", "zenboards")}</>}
                                     </Button>
                                 </Table.Cell>
 

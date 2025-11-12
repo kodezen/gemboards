@@ -11,6 +11,7 @@ import { createCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
 import SelectAndAddMembers from '@ZBComponents/SelectAndAddMembers';
 import CustomDateDropdown from '../../ViewTaskDrawer/CustomDateSelector.js';
 import { FiCalendar } from 'react-icons/fi';
+import { IoCloseSharp } from 'react-icons/io5';
 
 const ListRow = ({
     newTask,
@@ -82,7 +83,7 @@ const ListRow = ({
             initialValues={initialValues}
             onSubmit={onSubmitHandler}
         >
-            {({values, setFieldValue, isSubmitting, handleSubmit, ...rest}) => {
+            {({ values, setFieldValue, isSubmitting, handleSubmit, ...rest }) => {
                 return (
                     <Flex
                         role="row"
@@ -104,6 +105,9 @@ const ListRow = ({
                                         setFieldValue('title', value);
                                         setFieldValue('slug', generateSlug(value));
                                     }}
+                                    border="none"
+                                    maxHeight="26px"
+                                    style={{ caretColor: 'var(--zenboards-primary-color)', outlineColor: 'transparent' }}
                                 />
 
                                 <Flex align="center" gap="6px" position={"relative"}>
@@ -196,7 +200,7 @@ const ListRow = ({
                                         >
                                             <FiCalendar />
                                         </Button>
-                                        
+
                                         {openAddDate && (
                                             <CustomDateDropdown
                                                 setIsOpen={setOpenAddDate}
@@ -276,24 +280,13 @@ const ListRow = ({
                                     {/* Actions */}
                                     <Button
                                         size="xs"
-                                        bg="var(--zenboards-border-color)"
-                                        color="#454F59"
-                                        onClick={(e) => {
-                                            e.stopPropagation();
-                                            setOpenTaskInput(false);
-                                            setNewTask({ title: '', assignees: [], priority: '', dueDate: null });
-                                        }}
-                                        padding="2px 8px"
-                                        height="auto"
-                                        boxShadow="0 0 0 1px #CBD1D7 inset;"
-                                    >
-                                        {__('Cancel', 'zenboards')}
-                                    </Button>
-                                    
-                                    <Button
-                                        size="xs"
                                         bg="var(--zenboards-primary-color)"
                                         color="#FFF"
+                                        lineHeight="16px"
+                                        fontSize="12px"
+                                        fontWeight="500"
+                                        height="auto"
+                                        padding="4px 8px"
                                         isDisabled={isSubmitting}
                                         loading={isSubmitting}
                                         onClick={() => {
@@ -305,10 +298,28 @@ const ListRow = ({
                                             setOpenTaskInput(false);
                                             setNewTask({ title: '', assignees: [], priority: '', dueDate: null });
                                         }}
-                                        padding="2px 8px"
-                                        height="auto"
                                     >
                                         {__('Save', 'zenboards')}
+                                    </Button>
+
+                                    <Button
+                                        size="xs"
+                                        bg="transparent"
+                                        color="var(--zenboards-font-black)"
+                                        lineHeight="16px"
+                                        fontSize="12px"
+                                        fontWeight="500"
+                                        height="auto"
+                                        padding="5px"
+                                        onClick={(e) => {
+                                            e.stopPropagation();
+                                            setOpenTaskInput(false);
+                                            setNewTask({ title: '', assignees: [], priority: '', dueDate: null });
+                                        }}
+                                        border="1px solid var(--zenboards-border-color)"
+                                        _hover={{ bg: "var(--zenboards-border-color)", border: "1px solid var(--zenboards-border-color)" }}
+                                    >
+                                        <IoCloseSharp />
                                     </Button>
                                 </Flex>
                             </Flex>
