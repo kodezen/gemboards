@@ -236,8 +236,7 @@ const ColumnCard = ({
                         <Table.Body>
                             <Table.Row>
                                 <Table.Cell htmlWidth="55%">
-                                    <Box
-                                        display="flex"
+                                    <Flex
                                         alignItems="center"
                                         justifyContent={"space-between"}
                                         onClick={() => {
@@ -248,7 +247,7 @@ const ColumnCard = ({
                                     >
                                         {columnTile}
                                         {columnMenu}
-                                    </Box>
+                                    </Flex>
                                 </Table.Cell>
 
                                 <Table.Cell htmlWidth="15%">
@@ -367,7 +366,7 @@ const ColumnCard = ({
                 >
                     <Flex
                         padding="16px"
-                        alignItems="center"
+                        alignItems="flex-start"
                         justifyContent="space-between"
                         borderBottom="1px solid var(--zenboards-border-color)"
                         onClick={() => {
@@ -418,6 +417,7 @@ const ColumnCard = ({
                                 />
                             )}
                         </Box>
+                        
                         {/* Assignees (interactive, Formik live) */}
                         <Box>
                             <AvatarGroup size="xs" stacking="last-on-top">
