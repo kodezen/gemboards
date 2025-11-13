@@ -333,6 +333,20 @@ const SortableColumn = ({
                     openTaskInput={openTaskInput}
                   />
                 ))
+              ) : column.cards.length === 0 ? (
+                <Button
+                  variant="plain"
+                  justifyContent="flex-start"
+                  gap="4px"
+                  minWidth="auto"
+                  height="auto"
+                  width={isListTab ? "fit-content" : "auto"}
+                  padding="4px 8px"
+                  marginTop={isListTab ? "8px" : "0px"}
+                  onClick={() => setOpenTaskInput(true)}
+                >
+                  <GoPlus /> {__("Add Task", "zenboards")}
+                </Button>
               ) : (
                 // This acts as a droppable area for empty columns
                 <Box
@@ -372,7 +386,7 @@ const SortableColumn = ({
             />
           ))}
 
-        {!openTaskInput && showCards && (
+        {!openTaskInput && showCards && column?.cards?.length !== 0 && (
           <Button
             variant="plain"
             justifyContent="flex-start"
