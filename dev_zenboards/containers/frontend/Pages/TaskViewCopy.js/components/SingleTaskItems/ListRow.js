@@ -8,10 +8,12 @@ import { FiFlag } from 'react-icons/fi';
 import { useParams } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { createCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
-import SelectAndAddMembers from '@ZBComponents/SelectAndAddMembers';
 import CustomDateDropdown from '../../ViewTaskDrawer/CustomDateSelector.js';
 import { FiCalendar } from 'react-icons/fi';
 import { IoCloseSharp } from 'react-icons/io5';
+import { showNotification } from '@ZBRedux/slices/notificationSlice/notificationSlice.js';
+import { addMemberToCard } from '@ZBRedux/slices/BoardSlice/cardMember/cardMember.js';
+import SelectAndAddMembers from '@ZBComponents/SelectAndAddMembers/index.js';
 
 const ListRow = ({
     newTask,
@@ -24,19 +26,9 @@ const ListRow = ({
     const { boardId } = useParams();
     const dispatch = useDispatch();
     const boards = useSelector((state) => state.boards);
-    const [openAddMembers, setOpenAddMembers] = useState(false);
     const [openAddDate, setOpenAddDate] = useState(false);
-    const [searchQuery, setSearchQuery] = useState('');
-    const [filteredMembers, setFilteredMembers] = useState([]);
 
     const currentBoardMembers = boards?.data.find((item) => parseInt(item.id) === parseInt(boardId))?.board_assignee || [];
-
-    useEffect(() => {
-        if (searchQuery) {
-            const res = currentBoardMembers.filter((member) => member?.name?.toLowerCase().includes(searchQuery.toLowerCase()));
-            setFilteredMembers(res);
-        } else setFilteredMembers(currentBoardMembers);
-    }, [searchQuery, currentBoardMembers]);
 
     const addAssigneeLocal = (member) => {
         const userId = member?.ID || member?.id;
@@ -59,7 +51,39 @@ const ListRow = ({
     };
     const onSubmitHandler = (values, actions) => {
         actions.setSubmitting(true)
-        dispatch(createCard(values)).finally(() => actions.setSubmitting(false))
+        if (!values.title) {
+            dispatch(showNotification({
+                message: __("Title Missing!", "zencommunity"),
+                isShow: true,
+                type: "error",
+            }))
+            actions.setSubmitting(false)
+            return;
+        }
+        const { assignees, ...rest } = values;
+        dispatch(createCard(rest)).then(async ({ payload }) => {
+            if (payload.res.id) {
+
+                const addPromises = assignees.map(item =>
+                    dispatch(
+                        addMemberToCard({
+                            board_id: payload.boardId,
+                            column_id: payload.columnId,
+                            card_id: payload.res.id,
+                            user_id: item.id,
+                        })
+                    ))
+                await Promise.all(addPromises);
+                actions.setSubmitting(false)
+                setNewTask({ title: '', assignees: [], priority: '', dueDate: null });
+                setOpenTaskInput(false);
+            } else {
+                actions.setSubmitting(false)
+                setNewTask({ title: '', assignees: [], priority: '', dueDate: null });
+                setOpenTaskInput(false);
+            }
+
+        })
     }
 
     const initialValues = useMemo(() => ({
@@ -70,9 +94,7 @@ const ListRow = ({
         id: `temp-${Date.now()}`,
         sprint_id: 1,
         sort_order: column?.cards?.length + 1 ?? 1,
-        assignees: Array.isArray(newTask?.assignees)
-            ? newTask.assignees.map(a => ({ ...a, avatar: a?.avatar || a?.src }))
-            : [],
+        assignees: [],
         priority: newTask?.priority || '',
         due_date: newTask?.dueDate || ''
     }), [column?.id, boardId, column?.cards?.length]);
@@ -111,79 +133,16 @@ const ListRow = ({
                                 />
 
                                 <Flex align="center" gap="6px" position={"relative"}>
-                                    {/* Moght need this in future */}
-                                    {/* Assignees picker */}
-                                    {/* <AvatarGroup size="xs" stacking="last-on-top">
-                                        {values?.assignees && values.assignees.length > 0 ? values.assignees.map((item) => (
-                                            <Avatar.Root size="xs" key={item.name || item.id} position="relative" className="zenboards-avatar">
-                                                <Avatar.Fallback name={item.name} />
-                                                <Avatar.Image src={(item?.avatar || item?.src) ? (item?.avatar || item?.src) : plugin_root_url + "/assets/images/avatar_placeholder.png"} />
-                                                <Button
-                                                    position="absolute"
-                                                    top="-3px"
-                                                    left="-3px"
-                                                    bg="white"
-                                                    borderRadius="50%"
-                                                    padding="2px"
-                                                    width={'12px'}
-                                                    minWidth={'12px'}
-                                                    height={'12px'}
-                                                    border={'1px solid var(--zenboards-border-color)'}
-                                                    cursor={'pointer'}
-                                                    className='zenboards-avatar-btn'
-                                                    onClick={() => {
-                                                        const userId = item?.ID || item?.id;
-                                                        const nextLocal = (newTask?.assignees || []).filter(a => (a?.ID || a?.id) !== userId);
-                                                        setNewTask(prev => ({ ...prev, assignees: nextLocal }));
-                                                        const nextFormik = (values?.assignees || []).filter(a => (a?.ID || a?.id) !== userId);
-                                                        setFieldValue('assignees', nextFormik);
-                                                    }}
-                                                >
-                                                    <Icon as={RiCloseLargeLine} color='red' w={'8px'} height={'8px'} />
-                                                </Button>
-                                            </Avatar.Root>
-                                        )) : "..."}
-                                        <Avatar.Root size="xs" onClick={() => setOpenAddMembers(true)} cursor="pointer">
-                                            <Avatar.Fallback>
-                                                <Icon as={GoPlus} fontSize="20px" />
-                                            </Avatar.Fallback>
-                                        </Avatar.Root>
-                                    </AvatarGroup>
-
-                                    {openAddMembers && (
-                                        <SelectAndAddMembers
-                                            members={filteredMembers}
-                                            setSearchQuery={setSearchQuery}
-                                            assignees={values?.assignees}
-                                            setIsOpen={setOpenAddMembers}
-                                            suffix={openAddMembers ? 'task-modal' : 'task-modal-right'}
-                                            addAction={(member) => {
-                                                const userId = member?.ID || member?.id;
-                                                const existing = Array.isArray(newTask?.assignees) ? newTask.assignees : [];
-                                                const already = existing.some(a => (a?.ID || a?.id) === userId);
-                                                const memberObj = { id: userId, name: member?.name, avatar: member?.avatar };
-                                                const nextLocal = already ? existing : [...existing, memberObj];
-                                                setNewTask(prev => ({ ...prev, assignees: nextLocal }));
-
-                                                const existingFormik = Array.isArray(values?.assignees) ? values.assignees : [];
-                                                const alreadyFormik = existingFormik.some(a => (a?.ID || a?.id) === userId);
-                                                const nextFormik = alreadyFormik ? existingFormik : [...existingFormik, memberObj];
-                                                setFieldValue('assignees', nextFormik);
-                                            }}
-                                            removeAction={(member) => {
-                                                const userId = member?.ID || member?.id;
-                                                const existing = Array.isArray(newTask?.assignees) ? newTask.assignees : [];
-                                                const nextLocal = existing.filter(a => (a?.ID || a?.id) !== userId);
-                                                setNewTask(prev => ({ ...prev, assignees: nextLocal }));
-
-                                                const existingFormik = Array.isArray(values?.assignees) ? values.assignees : [];
-                                                const nextFormik = existingFormik.filter(a => (a?.ID || a?.id) !== userId);
-                                                setFieldValue('assignees', nextFormik);
-                                            }}
-                                            top="125%"
-                                            left="0%"
-                                        />
-                                    )} */}
+                                    <SelectAndAddMembers
+                                        assignees={values?.assignees}
+                                        btnTitle=''
+                                        addAction={(member) => {
+                                            setFieldValue('assignees', [...values.assignees, member]);
+                                        }}
+                                        removeAction={(member) => {
+                                            setFieldValue('assignees', values.assignees.filter(item => Number(item.id) !== Number(member.id)));
+                                        }}
+                                    />
 
                                     {/* Date picker */}
                                     <Box position="relative">
@@ -290,7 +249,6 @@ const ListRow = ({
                                         isDisabled={isSubmitting}
                                         loading={isSubmitting}
                                         onClick={() => {
-                                            setFieldValue('assignees', newTask?.assignees);
                                             setFieldValue('priority', newTask?.priority || null);
                                             setFieldValue('due_date', newTask?.dueDate || null);
                                             setFieldValue('column_id', column?.id);
@@ -328,12 +286,17 @@ const ListRow = ({
                         {/* Assignees (15%) */}
                         <Box flexBasis="15%" flexShrink={0} position="relative">
                             <AvatarGroup size="sm" max={4}>
-                                {(values?.assignees || []).map((member) => (
-                                    <Avatar
-                                        key={member?.ID || member?.id}
-                                        name={member?.name || 'User'}
-                                        src={member?.src ? member.src : `${plugin_root_url}/assets/images/avatar_placeholder.png`}
-                                    />
+                                {(values?.assignees || [])?.map((member) => (
+                                    <Avatar.Root
+                                        key={member.name || member.id}
+                                        className="zenboards-avatar"
+                                        boxSize={6}
+                                        size="xs"
+                                        cursor="pointer"
+                                    >
+                                        <Avatar.Fallback name={member.name || member.id} />
+                                        <Avatar.Image src={member?.src ? member?.src : member.avatar ?? plugin_root_url + "/assets/images/avatar_placeholder.png"} boxSize="24px" onClick={() => setOpenAddMembers(true)} />
+                                    </Avatar.Root>
                                 ))}
                             </AvatarGroup>
                         </Box>

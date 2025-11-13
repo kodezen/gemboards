@@ -41,35 +41,35 @@ const SelectAndAddMembers = ({
     }, []);
 
     const isAssigned = (memberId) => {
-        return assignees.some(assignee => assignee.id === memberId);
+        return assignees.some(assignee => Number(assignee.id) === Number(memberId));
     };
 
-    const nonAssignedMembers = totalWPUsers.filter(member => !assignees.some(assignee => assignee.id === member.id));
-    const isHaveAssigned = totalWPUsers.some(member => assignees.some(assignee => assignee.id === member.id));
+    // const nonAssignedMembers = totalWPUsers.filter(member => !assignees.some(assignee => assignee.id === member.id));
+    // const isHaveAssigned = totalWPUsers.some(member => assignees.some(assignee => assignee.id === member.id));
 
-    const renderSwitch = () => {
-        switch (suffix) {
-            case 'board-card':
-                return '350px'
-            case 'column-card':
-                return '42px';
-            case 'task-modal':
-                return '156px';
-            case 'task-modal-right':
-                return '220px';
-            default:
-                return '350px';
-        }
-    }
+    // const renderSwitch = () => {
+    //     switch (suffix) {
+    //         case 'board-card':
+    //             return '350px'
+    //         case 'column-card':
+    //             return '42px';
+    //         case 'task-modal':
+    //             return '156px';
+    //         case 'task-modal-right':
+    //             return '220px';
+    //         default:
+    //             return '350px';
+    //     }
+    // }
 
-    const headingLabel =
-        (['task-modal', 'task-modal-right'].includes(suffix) && isHaveAssigned)
-            ? __("Card Members", "zenboards")
-            : (['task-modal', 'task-modal-right'].includes(suffix))
-                ? __("Board Members", "zenboards")
-                : (suffix === 'column-card' && isHaveAssigned)
-                    ? __("Card Members", "zenboards")
-                    : __("Select Users", "zenboards");
+    // const headingLabel =
+    //     (['task-modal', 'task-modal-right'].includes(suffix) && isHaveAssigned)
+    //         ? __("Card Members", "zenboards")
+    //         : (['task-modal', 'task-modal-right'].includes(suffix))
+    //             ? __("Board Members", "zenboards")
+    //             : (suffix === 'column-card' && isHaveAssigned)
+    //                 ? __("Card Members", "zenboards")
+    //                 : __("Select Users", "zenboards");
 
     return (
         <Box position={'relative'}>
@@ -132,7 +132,8 @@ const SelectAndAddMembers = ({
                         <Separator width="100%" />
 
                         {loading ? (
-                            <Spinner />
+                            // <Spinner />
+                            'loading'
                         ) : (
                             <Flex flexDirection="column" gap="4px" maxHeight="236px" overflowY="auto" padding="6px 12px" onClick={(e) => e.stopPropagation()}>
                                 {totalWPUsers.length > 0 ?
@@ -160,7 +161,7 @@ const SelectAndAddMembers = ({
                                                                     fontWeight="400"
                                                                     color="var(--zenboards-font-color)"
                                                                 >
-                                                                    {__(member.name, "zenboards")}
+                                                                    {member.name}
                                                                 </Text>
                                                             </Flex>
                                                         </Checkbox.Label>

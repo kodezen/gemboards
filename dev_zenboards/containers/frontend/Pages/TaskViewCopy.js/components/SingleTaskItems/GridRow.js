@@ -41,7 +41,7 @@ const GridRow = ({
         const { assignees, ...rest } = values;
         dispatch(createCard(rest)).then(async ({ payload }) => {
             if (payload.res.id) {
-                const responses = [];
+
                 const addPromises = assignees.map(item =>
                     dispatch(
                         addMemberToCard({
@@ -51,14 +51,16 @@ const GridRow = ({
                             user_id: item.id,
                         })
                     ))
-                const results = await Promise.all(addPromises);
-                responses = results.map(r => r.payload ?? r);
+                await Promise.all(addPromises);
                 actions.setSubmitting(false)
+                setNewTask({ title: '', assignees: [], priority: '', dueDate: null });
+                setOpenTaskInput(false);
+            } else {
+                actions.setSubmitting(false)
+                setNewTask({ title: '', assignees: [], priority: '', dueDate: null });
+                setOpenTaskInput(false);
             }
 
-            actions.setSubmitting(false)
-            setNewTask({ title: '', assignees: [], priority: '', dueDate: null });
-            setOpenTaskInput(false);
         })
     }
 
@@ -70,9 +72,7 @@ const GridRow = ({
         id: `temp-${Date.now()}`,
         sprint_id: 1,
         sort_order: column?.cards?.length + 1 ?? 1,
-        assignees: Array.isArray(newTask?.assignees)
-            ? newTask.assignees.map(a => ({ ...a, avatar: a?.avatar || a?.src }))
-            : [],
+        assignees: [],
         priority: newTask?.priority || '',
         due_date: newTask?.dueDate || ''
     }), [column?.id, boardId, column?.cards?.length]);
@@ -197,9 +197,6 @@ const GridRow = ({
 
                             <SelectAndAddMembers
                                 assignees={values?.assignees}
-                                setIsOpen={setOpenAddMembers}
-                                isOpen={openAddMembers}
-                                suffix={openAddMembers ? 'task-modal' : 'task-modal-right'}
                                 addAction={(member) => {
                                     setFieldValue('assignees', [...values.assignees, member]);
                                 }}
@@ -220,7 +217,6 @@ const GridRow = ({
                                     padding="4px 8px"
                                     isDisabled={!newTask.title}
                                     onClick={() => {
-                                        setFieldValue('assignees', newTask.assignees);
                                         setFieldValue('priority', newTask.priority || null);
                                         setFieldValue('due_date', newTask.dueDate || null);
                                         setFieldValue('column_id', column?.id);

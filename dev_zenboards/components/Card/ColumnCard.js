@@ -420,6 +420,7 @@ const ColumnCard = ({
 
                     <Flex alignItems="flex-end" flexWrap="wrap" gap={1}>
                         {/* Assignees (interactive, Formik live) */}
+                        
                         {liveAssignees && liveAssignees?.length > 0 ? (
                             <AvatarGroup size="xs" stacking="last-on-top">
                                 {liveAssignees && liveAssignees?.length > 0 && liveAssignees.map((item) => (
