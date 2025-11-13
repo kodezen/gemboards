@@ -1,6 +1,6 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useRef } from 'react';
 import { __ } from '@wordpress/i18n';
-import { AvatarFallback, AvatarImage, AvatarRoot, Box, Button, Flex, Input, Spinner, Text } from '@chakra-ui/react';
+import { Avatar, Box, Button, Checkbox, Flex, Icon, Input, Separator, Spinner, Text } from '@chakra-ui/react';
 //icons
 import { RiCloseLargeLine } from "react-icons/ri";
 import { CiSearch } from "react-icons/ci";
@@ -27,9 +27,7 @@ const SelectAndAddMembers = ({
     };
 
     const nonAssignedMembers = members.filter(member => !assignees.some(assignee => assignee.id === member.id));
-
     const isHaveAssigned = members.some(member => assignees.some(assignee => assignee.id === member.id));
-
 
     const renderSwitch = () => {
         switch (suffix) {
@@ -58,84 +56,99 @@ const SelectAndAddMembers = ({
     return (
         <Flex
             flexDirection="column"
-            gap="8px"
+            // gap="8px"
             width="230px"
             borderRadius="4px"
-            padding="12px"
-            borderWidth="1px"
             position="absolute"
             top={top ? top : renderSwitch()}
             left={left ? left : "164px"}
             zIndex="9999"
             bg="#FFF"
-            boxShadow="0 0 1px 0 rgba(20, 26, 36, 0.30), 0 4px 8px 0 rgba(20, 26, 36, 0.10)"
+            boxShadow="var(--zenboards-box-shadow)"
             onClick={(e) => e.stopPropagation()}
             ref={containerRef}
         >
 
-            <Flex justifyContent="space-between" alignItems="center">
+            {/* <Flex justifyContent="space-between" alignItems="center">
                 <Text fontSize="14px" fontWeight="600">{__("Select Members", "zenboards")}</Text>
                 <Button variant="ghost" padding="2px" size="xs" onClick={() => setIsOpen(false)}>
                     <RiCloseLargeLine />
                 </Button>
-            </Flex>
+            </Flex> */}
             <Box
-                width="100%"
-                border="1px solid"
-                borderColor="gray.200"
+                width="calc(100% - 8px)"
+                border="1px solid var(--zenboards-border-color)"
                 display="flex"
                 alignItems="center"
-                borderRadius="md"
+                borderRadius="4px"
                 onClick={(e) => e.stopPropagation()}
+                height="28px"
+                margin="4px auto"
             >
-                <Box ml={3}>
-                    <CiSearch />
-                </Box>
+                {/* <Box ml={3}> */}
+                <Icon as={CiSearch} ml={3} boxSize="16px" />
+                {/* </Box> */}
                 <Input
                     // value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     width="100%"
-                    placeholder="Search members"
+                    placeholder="Search..."
                     bg="white"
                     border="none"
                     _focus={{
                         outline: "none",
                     }}
+                    padding="6px 8px"
+                    height="16px"
                 />
             </Box>
 
-            <Flex flexDirection="column" gap="8px">
+            <Separator width="100%" />
+
+            {/* <Flex flexDirection="column" gap="8px">
                 <Text fontSize="14px" fontWeight="600">{headingLabel}</Text>
 
-                {loading ? <Spinner /> :
-                    <Flex flexDirection="column" gap="4px" maxHeight="236px" overflowY="auto" onClick={(e) => e.stopPropagation()}>
-                        {nonAssignedMembers.length > 0 ? nonAssignedMembers?.map((member) => (
-                            <Flex width="100%" justifyContent="space-between" alignItems="center" cursor="pointer" _hover={{ bg: "gray.100" }} padding="4px" borderRadius="4px">
-                                <Flex gap="8px" onClick={() => addAction(member)} alignItems="center" width="100%">
-                                    <AvatarRoot size="xs" key={member.id}>
-                                        <AvatarFallback name={member.name} />
-                                        <AvatarImage src={member.avatar} />
-                                    </AvatarRoot>
-                                    <Text
-                                        fontSize="14px"
-                                        fontWeight="600"
-                                        color="#161A1D"
-                                    >
-                                        {__(member.name, "zenboards")}
-                                    </Text>
-                                </Flex>
-                                {isAssigned(member.id) && <Button _hover={{ bg: "gray.200" }} variant="ghost" padding="2px" size="xs" onClick={() => removeAction(member)}>
+            </Flex> */}
+
+            {loading ? (
+                <Spinner />
+            ) : (
+                <Flex flexDirection="column" gap="4px" maxHeight="236px" overflowY="auto" padding="6px 12px" onClick={(e) => e.stopPropagation()}>
+                    {nonAssignedMembers.length > 0 ? nonAssignedMembers?.map((member) => (
+                        <Flex width="100%" justifyContent="space-between" alignItems="center" cursor="pointer">
+                            <Checkbox.Root>
+                                <Checkbox.HiddenInput />
+                                <Checkbox.Control />
+                                <Checkbox.Label>
+                                    <Flex gap="8px" onClick={() => addAction(member)} alignItems="center" width="100%">
+                                        <Avatar.Root size="xs" key={member.id} boxSize="24px">
+                                            <Avatar.Fallback name={member.name} />
+                                            <Avatar.Image src={member.avatar} />
+                                        </Avatar.Root>
+                                        <Text
+                                            fontSize="14px"
+                                            fontWeight="400"
+                                            color="var(--zenboards-font-color)"
+                                        >
+                                            {__(member.name, "zenboards")}
+                                        </Text>
+                                    </Flex>
+                                </Checkbox.Label>
+                            </Checkbox.Root>
+
+                            {isAssigned(member.id) && (
+                                <Button _hover={{ bg: "gray.200" }} variant="ghost" padding="2px" size="xs" onClick={() => removeAction(member)}>
                                     <RiCloseLargeLine />
-                                </Button>}
-                            </Flex>
-                        )) : (
-                            <Text fontSize="14px" fontWeight="500" color="#161A1D">
-                                {__("No members found", "zenboards")}
-                            </Text>
-                        )}
-                    </Flex>
-                }
-            </Flex>
+                                </Button>
+                            )}
+                        </Flex>
+                    )) : (
+                        <Text fontSize="14px" fontWeight="400" color="var(--zenboards-font-color)">
+                            {__("No members found", "zenboards")}
+                        </Text>
+                    )}
+                </Flex>
+            )}
         </Flex>
     );
 };
