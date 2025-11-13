@@ -11132,7 +11132,9 @@ __webpack_require__.r(__webpack_exports__);
 const UserNotification = () => {
   const [open, isOpen] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(false);
   const {
-    records: notifications
+    records: {
+      data: notifications
+    }
   } = (0,react_redux__WEBPACK_IMPORTED_MODULE_13__.useSelector)(state => state.userNotifications);
   const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_13__.useDispatch)();
   const notificationContainerRef = (0,react__WEBPACK_IMPORTED_MODULE_1__.useRef)(null);
@@ -11149,7 +11151,7 @@ const UserNotification = () => {
     handler: fetchNotifications,
     timer: 50000
   });
-  const unread = notifications.length > 0 && notifications.filter(item => !item?.is_read).length;
+  const unread = notifications?.length > 0 && notifications?.filter(item => !item?.is_read).length;
   const handleMenuTgogle = () => {
     setItemSelected(!itemSelected);
   };
@@ -11182,7 +11184,7 @@ const UserNotification = () => {
       size: "xs",
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(react_icons_io__WEBPACK_IMPORTED_MODULE_16__.IoMdNotificationsOutline, {
         size: 20
-      }), unread !== 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_17__.Text, {
+      }), Number(unread) !== 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_17__.Text, {
         as: "span",
         position: "absolute",
         top: "-2px",
@@ -11261,7 +11263,7 @@ const UserNotification = () => {
             width: "40%"
           })]
         })]
-      }, i)) : notifications?.length > 0 ? notifications.map((item, index) => {
+      }, i)) : notifications?.length > 0 ? notifications?.map((item, index) => {
         const boardID = item?.board_id;
         const taskID = item?.task_id;
         const taskTitle = item?.meta?.post_title;
@@ -11279,7 +11281,7 @@ const UserNotification = () => {
           gap: "10px",
           marginBottom: "16px",
           padding: "0 12px",
-          children: [avatarUrl && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_21__.AvatarRoot, {
+          children: [item?.meta?.user?.avatar_url && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_21__.AvatarRoot, {
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_21__.AvatarFallback, {
               name: avatarName !== null && avatarName !== void 0 ? avatarName : ""
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_21__.AvatarImage, {
@@ -27114,7 +27116,7 @@ const userNotificationSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_1__.c
     }).addCase(markNotificationAsRead.fulfilled, (state, {
       payload
     }) => {
-      state.records = state.records.map(item => {
+      state.records.data = state.records.data.map(item => {
         if (parseInt(item.id) === parseInt(payload.notification_id)) {
           return {
             ...item,
