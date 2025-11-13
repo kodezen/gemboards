@@ -10,6 +10,7 @@ const ZenBoardsTooltip = ({
     disabled = false,
     variant = "light-blue",
     delay = 150,
+    showDelay = 1000,
     suffix,
 }) => {
     const [visible, setVisible] = useState(false);
@@ -18,12 +19,15 @@ const ZenBoardsTooltip = ({
 
     const showTooltip = () => {
         if (!shouldShow) return;
-        
+
         if (timeoutRef.current) {
             clearTimeout(timeoutRef.current);
-            timeoutRef.current = null;
         }
-        setVisible(true);
+
+        timeoutRef.current = setTimeout(() => {
+            setVisible(true);
+            timeoutRef.current = null;
+        }, showDelay);
     };
 
     const hideTooltip = () => {
@@ -71,7 +75,8 @@ const ZenBoardsTooltip = ({
             {children}
             {shouldShow && visible && (
                 <div 
-                    className={`zenboards-tooltip__box zenboards-tooltip__variant--${variant} zenboards-tooltip__box--${position}`}
+                      className={`zenboards-tooltip__box zenboards-tooltip__variant--${variant} zenboards-tooltip__box--${position} ${visible ? 'zenboards-tooltip__box--visible' : ''}`}
+
                     onMouseEnter={handleTooltipMouseEnter}
                     onMouseLeave={handleTooltipMouseLeave}
                 >
