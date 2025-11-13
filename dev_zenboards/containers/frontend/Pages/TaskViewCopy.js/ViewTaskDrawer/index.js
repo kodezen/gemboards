@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import {
-    Box, Button, Flex, Text, Textarea, Heading, Icon, Drawer, Portal, CloseButton
+    Box, Button, Flex, Text, Textarea, Heading, Icon, Drawer, Portal, CloseButton,
+    Menu
 } from '@chakra-ui/react';
 import { useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
@@ -27,11 +28,12 @@ import ZBTabs from '@ZBComponents/Chakra/Tabs';
 import RenderTabContent from './RenderTabContent';
 import { FaRegFileAlt } from 'react-icons/fa';
 import { IoMdCloseCircle } from 'react-icons/io';
+import { IoFlagSharp } from 'react-icons/io5';
 
 const priorityOptions = [
-    { value: 'high', label: <Text as="span" color="#C9372C" display="flex" alignItems="center" gap="6px"><CiFlag1 /> {__('High', 'zenboards')}</Text> },
-    { value: 'medium', label: <Text as="span" color="#E2B203" display="flex" alignItems="center" gap="6px"><CiFlag1 /> {__('Medium', 'zenboards')}</Text> },
-    { value: 'low', label: <Text as="span" color="#454F59" display="flex" alignItems="center" gap="6px"><CiFlag1 /> {__('Low', 'zenboards')}</Text> },
+    { value: 'high', label: <Text as="span" display="flex" alignItems="center" gap="6px" fontSize="14px"><IoFlagSharp color="#C9372C" /> {__('High', 'zenboards')}</Text> },
+    { value: 'medium', label: <Text as="span" display="flex" alignItems="center" gap="6px" fontSize="14px"><IoFlagSharp color="#E2B203" /> {__('Medium', 'zenboards')}</Text> },
+    { value: 'low', label: <Text as="span" display="flex" alignItems="center" gap="6px" fontSize="14px"><IoFlagSharp color="#454F59" /> {__('Low', 'zenboards')}</Text> },
 ];
 
 const ViewTask = ({ isOpen, setIsOpen, card: cardData, }) => {

@@ -172,7 +172,6 @@ const Labels = ({ cardData = {} }) => {
         color="#A2ADB9"
         fontSize="12px"
         fontWeight="500"
-        ml={selectedLabels.length > 0 && "6px"}
         padding="8px 4px"
         justifyContent="flex-start"
       >

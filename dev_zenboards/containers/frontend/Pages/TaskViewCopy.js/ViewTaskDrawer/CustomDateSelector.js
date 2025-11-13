@@ -45,7 +45,7 @@ const CustomDateDropdown = ({ setIsOpen, top, left, dropDownType }) => {
                     {__('Due Date', 'zenboards')}
                 </Text>
                 <Input
-                    value={formatDateForTaskDetails(values.due_date)}
+                    value={formatDateForTaskDetails(values?.due_date)}
                     readOnly
                     placeholder={__('No date added', 'zenboards')}
                     border="none"
@@ -58,7 +58,7 @@ const CustomDateDropdown = ({ setIsOpen, top, left, dropDownType }) => {
             </Flex>
 
             <DatePicker
-                selected={values.due_date}
+                selected={values?.due_date}
                 onChange={(date) => handleSave(date)}
                 dateFormat="yyyy-MM-dd"
                 inline
