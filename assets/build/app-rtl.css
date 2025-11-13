@@ -259,9 +259,16 @@ body.ReactModal__Body--open {
   font-size: 14px;
   white-space: nowrap;
   z-index: 100;
-  transition: opacity 0.2s;
   background: var(--tooltip-bg);
   color: var(--tooltip-color);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  opacity: 0;
+  pointer-events: none;
+}
+.zenboards-tooltip__box.zenboards-tooltip__box--visible {
+  opacity: 1;
+  transform: translateX(50%) translateY(0);
+  pointer-events: auto;
 }
 .zenboards-tooltip__box--top {
   bottom: 100%;
