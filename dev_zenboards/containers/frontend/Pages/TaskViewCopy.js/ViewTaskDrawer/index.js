@@ -85,7 +85,11 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, }) => {
 
     const onSubmitHandler = (values, actions) => {
         actions.setSubmitting(true)
-        dispatch(updateCard(values)).then(({ payload }) => {
+        dispatch(updateCard({
+            ...values,
+            labels: values?.labels.length > 0 ? values?.labels : "",
+            due_date: values?.due_date ? values?.due_date : "",
+        })).then(({ payload }) => {
             actions.setValues({ ...values, ...payload.data })
             actions.setSubmitting(false)
         })
