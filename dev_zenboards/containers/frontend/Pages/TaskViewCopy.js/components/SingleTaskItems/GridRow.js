@@ -218,7 +218,6 @@ const GridRow = ({
                                     isDisabled={!newTask.title}
                                     onClick={() => {
                                         setFieldValue('priority', newTask.priority || null);
-                                        setFieldValue('due_date', newTask.dueDate || null);
                                         setFieldValue('column_id', column?.id);
                                         handleSubmit();
                                     }}
