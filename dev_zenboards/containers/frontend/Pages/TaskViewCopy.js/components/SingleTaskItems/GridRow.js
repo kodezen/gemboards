@@ -193,8 +193,6 @@ const GridRow = ({
                                 </Portal>
                             </Menu.Root>
 
-
-
                             <SelectAndAddMembers
                                 assignees={values?.assignees}
                                 addAction={(member) => {

@@ -8,6 +8,7 @@ import {
   Text,
   Input,
   Checkbox,
+  Icon,
 } from '@chakra-ui/react';
 import { useDispatch, useSelector } from 'react-redux';
 import { API, namespace } from '@ZBUtils/helper';
@@ -143,27 +144,22 @@ const Labels = ({ cardData = {} }) => {
   const selectedLabels = values.labels || [];
 
   return (
-    <>
-      <Flex wrap="wrap" gap="6px" mb="6px">
-        {selectedLabels.map((l) => (
-          <Flex
-            key={l?.id}
-            align="center"
-            px="8px"
-            py="2px"
-            borderRadius="md"
-            bg={l?.meta?.bg_color || l?.bg_color || '#f0f0f0'}
-          >
-            <Text
-              fontSize="12px"
-              fontWeight="500"
-              color={l?.meta?.text_color || l?.text_color || '#000'}
-            >
-              {l?.name}
-            </Text>
-          </Flex>
-        ))}
-      </Flex>
+    <Flex wrap="wrap" gap="6px" mb="6px">
+      {selectedLabels.map((l) => (
+        <Text
+          fontSize="12px"
+          fontWeight="500"
+          color={l?.meta?.text_color || l?.text_color || '#000'}
+          key={l?.id}
+          align="center"
+          padding="4px 8px"
+          borderRadius="4px"
+          lineHeight="20px"
+          bg={l?.meta?.bg_color || l?.bg_color || '#f0f0f0'}
+        >
+          {l?.name}
+        </Text>
+      ))}
 
       {/* Trigger Button */}
       <Button
@@ -176,6 +172,7 @@ const Labels = ({ cardData = {} }) => {
         color="#A2ADB9"
         fontSize="12px"
         fontWeight="500"
+        ml={selectedLabels.length > 0 && "6px"}
         padding="8px 4px"
         justifyContent="flex-start"
       >
@@ -198,7 +195,7 @@ const Labels = ({ cardData = {} }) => {
           p="4px"
           zIndex="1000"
         >
-          <Flex flexDir="column" gap="8px" maxH="200px" overflowY="auto">
+          <Flex flexDir="column" gap="8px" maxH="200px" overflowY="auto" width="100%">
             {mergedLabels.length ? (
               mergedLabels.map((label) => {
                 const isChecked = selectedLabels.some(
@@ -214,40 +211,49 @@ const Labels = ({ cardData = {} }) => {
                     disabled={
                       isSubmitting
                     }
+                    size="sm"
+                    colorPalette="blue"
+
                   >
                     <Checkbox.HiddenInput />
                     <Checkbox.Control />
-                    <Checkbox.Label>
-                      <Flex justify="space-between" align="center" gap="4px">
-                        <Flex
+                    <Checkbox.Label width="100%">
+                      <Flex justify="space-between" align="center" gap="4px" width="100%">
+                        <Text
+                          fontSize="12px"
+                          fontWeight="500"
+                          color={label.meta?.text_color || label.text_color}
                           align="center"
-                          bg={label.meta?.bg_color || label.bg_color}
-                          p="6px"
+                          padding="4px 8px"
                           borderRadius="4px"
+                          lineHeight="20px"
+                          bg={label.meta?.bg_color || label.bg_color}
                         >
-                          <Text
-                            fontSize="14px"
-                            fontWeight="500"
-                            color={label.meta?.text_color || label.text_color}
-                          >
-                            {label.name}
-                          </Text>
-                        </Flex>
+                          {label.name}
+                        </Text>
+
                         <Flex gap="4px">
                           <Button
                             size="xs"
                             variant="plain"
                             onClick={() => handleEdit(label)}
+                            border="1px solid var(--zenboards-border-color)"
+                            padding="4px"
+                            height="24px"
+                            minWidth="24px"
                           >
-                            <GoPencil />
+                            <Icon as={GoPencil} color="var(--zenboards-font-black)" boxSize="16px" />
                           </Button>
                           <Button
                             size="xs"
                             variant="plain"
-                            colorScheme="red"
                             onClick={() => handleDelete(label.id)}
+                            border="1px solid var(--zenboards-border-color)"
+                            padding="4px"
+                            height="24px"
+                            minWidth="24px"
                           >
-                            <GoTrash />
+                            <Icon as={GoTrash} color="var(--zenboards-font-black)" boxSize="16px" />
                           </Button>
                         </Flex>
                       </Flex>
@@ -393,7 +399,7 @@ const Labels = ({ cardData = {} }) => {
           </Button>
         </Flex>
       )}
-    </>
+    </Flex>
   );
 };
 
