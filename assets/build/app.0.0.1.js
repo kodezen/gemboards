@@ -20484,20 +20484,18 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/box/box.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/flex/flex.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/button/button.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/icon/icon.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/box/box.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/flex/flex.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/button/button.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/icon/icon.js");
 /* harmony import */ var _dnd_kit_core__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @dnd-kit/core */ "./node_modules/@dnd-kit/core/dist/core.esm.js");
 /* harmony import */ var _dnd_kit_sortable__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @dnd-kit/sortable */ "./node_modules/@dnd-kit/sortable/dist/sortable.esm.js");
-/* harmony import */ var react_icons_go__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! react-icons/go */ "./node_modules/react-icons/go/index.mjs");
+/* harmony import */ var react_icons_go__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! react-icons/go */ "./node_modules/react-icons/go/index.mjs");
 /* harmony import */ var _SortableColumn_SortableColumn__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../SortableColumn/SortableColumn */ "./dev_zenboards/containers/frontend/Pages/TaskViewCopy.js/components/SortableColumn/SortableColumn.js");
 /* harmony import */ var _SortableCardPlacholder__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../SortableCardPlacholder */ "./dev_zenboards/containers/frontend/Pages/TaskViewCopy.js/components/SortableCardPlacholder.js");
-/* harmony import */ var _ZBComponents_ItemBackground_ItemBackground__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @ZBComponents/ItemBackground/ItemBackground */ "./dev_zenboards/components/ItemBackground/ItemBackground.js");
-/* harmony import */ var _AddColumnListForm__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../AddColumnListForm */ "./dev_zenboards/containers/frontend/Pages/TaskViewCopy.js/components/AddColumnListForm/index.js");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__);
-
+/* harmony import */ var _AddColumnListForm__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../AddColumnListForm */ "./dev_zenboards/containers/frontend/Pages/TaskViewCopy.js/components/AddColumnListForm/index.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__);
 
 
 
@@ -20529,10 +20527,10 @@ const GridTab = ({
   setCurrentColumnId,
   setColumns
 }) => {
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Box, {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Box, {
     overflowX: "auto",
     overflowY: "auto",
-    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Flex, {
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Flex, {
       padding: "16px 12px 16px 16px",
       gap: "8px",
       alignItems: "flex-start",
@@ -20540,7 +20538,7 @@ const GridTab = ({
       height: "calc(100vh - 108px)"
       // height="calc(100vh - 154px)" // use this after adding board top bar
       ,
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_dnd_kit_core__WEBPACK_IMPORTED_MODULE_2__.DndContext, {
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_dnd_kit_core__WEBPACK_IMPORTED_MODULE_2__.DndContext, {
         sensors: sensors,
         onDragStart: handleDragStart
         /** 
@@ -20580,20 +20578,20 @@ const GridTab = ({
           setActiveCard(null);
           setActiveColumn(null);
         },
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_dnd_kit_core__WEBPACK_IMPORTED_MODULE_2__.DragOverlay, {
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_dnd_kit_core__WEBPACK_IMPORTED_MODULE_2__.DragOverlay, {
           dropAnimation: {
             duration: 200,
             easing: "ease"
           },
-          children: (activeCard || activeColumn) && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_SortableCardPlacholder__WEBPACK_IMPORTED_MODULE_5__["default"], {
+          children: (activeCard || activeColumn) && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_SortableCardPlacholder__WEBPACK_IMPORTED_MODULE_5__["default"], {
             card: activeCard,
             column: activeColumn,
             isOverlay: true
           })
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_dnd_kit_sortable__WEBPACK_IMPORTED_MODULE_3__.SortableContext, {
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_dnd_kit_sortable__WEBPACK_IMPORTED_MODULE_3__.SortableContext, {
           items: columns.map(col => `column-${col.id}`),
           strategy: _dnd_kit_sortable__WEBPACK_IMPORTED_MODULE_3__.horizontalListSortingStrategy,
-          children: columns.length > 0 && columns.map((column, index) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_SortableColumn_SortableColumn__WEBPACK_IMPORTED_MODULE_4__["default"], {
+          children: columns.length > 0 && columns.map((column, index) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_SortableColumn_SortableColumn__WEBPACK_IMPORTED_MODULE_4__["default"], {
             index: index,
             setCurrentColumnId: setCurrentColumnId,
             column: column,
@@ -20603,7 +20601,7 @@ const GridTab = ({
             setOpenCardId: setOpenCardId
           }, column?.id))
         })]
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Flex, {
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Flex, {
         cursor: "pointer",
         gap: "8px",
         flexDirection: "column",
@@ -20613,7 +20611,7 @@ const GridTab = ({
         p: "2px",
         width: "100%",
         onClick: () => setOpenColumnInput(true),
-        children: [!openColumnInput && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.Button, {
+        children: [!openColumnInput && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Button, {
           width: "fit-content",
           alignItems: "center",
           gap: "2px",
@@ -20621,11 +20619,11 @@ const GridTab = ({
           border: "1px dashed var(--zenboards-border-color)",
           borderRadius: "4px",
           variant: "4px",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.Icon, {
-            as: react_icons_go__WEBPACK_IMPORTED_MODULE_13__.GoPlus,
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.Icon, {
+            as: react_icons_go__WEBPACK_IMPORTED_MODULE_12__.GoPlus,
             size: "sm"
           }), " ", (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Add stage", "zenboards")]
-        }), openColumnInput && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_AddColumnListForm__WEBPACK_IMPORTED_MODULE_7__["default"], {
+        }), openColumnInput && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_AddColumnListForm__WEBPACK_IMPORTED_MODULE_6__["default"], {
           columns: columns,
           setOpenColumnInput: setOpenColumnInput
         })]

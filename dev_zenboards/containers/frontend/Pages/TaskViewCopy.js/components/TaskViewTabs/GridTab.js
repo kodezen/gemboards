@@ -1,6 +1,6 @@
 import React from "react";
 import { __ } from "@wordpress/i18n";
-import { Box, Button, Flex, Icon, Text } from "@chakra-ui/react";
+import { Box, Button, Flex, Icon } from "@chakra-ui/react";
 import {
     closestCenter,
     rectIntersection,
@@ -14,7 +14,6 @@ import {
 import { GoPlus } from "react-icons/go";
 import SortableColumn from "../SortableColumn/SortableColumn";
 import SortableCardPlaceholder from "../SortableCardPlacholder";
-import ItemBackground from "@ZBComponents/ItemBackground/ItemBackground";
 import AddColumnListForm from "../AddColumnListForm";
 
 /**
