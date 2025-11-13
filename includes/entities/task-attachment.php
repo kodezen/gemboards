@@ -59,15 +59,15 @@ class TaskAttachment extends AbstractEntity {
 		$this->set_prop( 'file_url', $value );
 	}
 
-	public function set_file_name( string $value ) {
+	public function set_file_name( ?string $value ) {
 		$this->set_prop( 'file_name', $value );
 	}
 
-	public function set_file_type( string $value ) {
+	public function set_file_type( ?string $value ) {
 		$this->set_prop( 'file_type', $value );
 	}
 
-	public function set_file_size( string $value ) {
+	public function set_file_size( ?string $value ) {
 		$this->set_prop( 'file_size', $value );
 	}
 }
