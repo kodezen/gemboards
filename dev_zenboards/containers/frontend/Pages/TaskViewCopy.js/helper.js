@@ -375,6 +375,7 @@ export const handleDragEnd = (
     // detect the real destination column
     let actualDestinationColumnId = destinationColumnId;
 
+
     // if over a column (empty or not), trust columnId
     if (overType === "column" && over?.data?.current?.columnId) {
       actualDestinationColumnId = String(over.data.current.columnId);
@@ -398,7 +399,7 @@ export const handleDragEnd = (
       (c) => Number(c.id) === Number(sourceColumnId)
     );
     const destIndex = newColumns.findIndex(
-      (c) => Number(c.id) === Number(destinationColumnId)
+      (c) => Number(c.id) === Number(actualDestinationColumnId)
     );
     if (sourceIndex === -1 || destIndex === -1) return;
 
@@ -517,13 +518,13 @@ export const adjustOpacity = (color, opacity) => {
     const b = parseInt(hex.substring(4, 6), 16);
     return `rgba(${r}, ${g}, ${b}, ${opacity})`;
   }
-  
+
   if (color?.startsWith('rgb')) {
     const values = color.match(/\d+\.?\d*/g);
     if (values) {
       return `rgba(${values[0]}, ${values[1]}, ${values[2]}, ${opacity})`;
     }
   }
-  
+
   return color;
 };

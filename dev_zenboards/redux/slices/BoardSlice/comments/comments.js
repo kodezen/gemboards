@@ -4,8 +4,9 @@ import { makeRequest } from "@ZBUtils/helper";
 import { showNotification } from "@ZBRedux/slices/notificationSlice/notificationSlice";
 
 export const addTaskComment = createAsyncThunk('zenBoards/addTaskComment', (commentData, thunkAPI) => {
+    const { task_id, comment, column_id, board_id } = commentData;
     try {
-        return makeRequest('add_task_comment', {task_id: commentData.task_id, comment: commentData.comment})
+        return makeRequest('add_task_comment', { task_id, comment })
             .then((res) => {
                 thunkAPI.dispatch(
                     showNotification({
@@ -14,7 +15,59 @@ export const addTaskComment = createAsyncThunk('zenBoards/addTaskComment', (comm
                         type: 'success',
                     })
                 );
-                return {res, board_id: commentData.board_id, column_id: commentData.column_id, task_id: commentData.task_id};
+                return { res, column_id, board_id };
+            })
+    } catch (error) {
+        thunkAPI.dispatch(
+            showNotification({
+                message: error,
+                isShow: true,
+                type: 'error',
+            })
+        );
+        return thunkAPI.rejectWithValue(error.message);
+    }
+})
+
+export const updateTaskComment = createAsyncThunk('zenBoards/updateTaskComment', (commentData, thunkAPI) => {
+    const { comment_id, comment, task_id, column_id, board_id } = commentData;
+    try {
+        return makeRequest('edit_task_comment', { comment_id, comment })
+            .then((res) => {
+                thunkAPI.dispatch(
+                    showNotification({
+                        message: __('Comment updated successfully', 'zenboards'),
+                        isShow: true,
+                        type: 'success',
+                    })
+                );
+                return { comment_id, comment, task_id, column_id, board_id };
+            })
+    } catch (error) {
+        thunkAPI.dispatch(
+            showNotification({
+                message: error,
+                isShow: true,
+                type: 'error',
+            })
+        );
+        return thunkAPI.rejectWithValue(error.message);
+    }
+})
+
+export const deleteTaskComment = createAsyncThunk('zenBoards/deleteTaskComment', (commentData, thunkAPI) => {
+    const { comment_id, task_id, column_id, board_id } = commentData;
+    try {
+        return makeRequest('delete_task_comment', { comment_id })
+            .then((res) => {
+                thunkAPI.dispatch(
+                    showNotification({
+                        message: __('Comment updated successfully', 'zenboards'),
+                        isShow: true,
+                        type: 'success',
+                    })
+                );
+                return { comment_id, task_id, column_id, board_id };
             })
     } catch (error) {
         thunkAPI.dispatch(

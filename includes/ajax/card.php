@@ -2,6 +2,7 @@
 
 namespace ZenBoards\Ajax;
 
+use WP_Error;
 use ZenBoards\Classes\AbstractAjaxHandler;
 use ZenBoards\Classes\Exception\ZenboardsException;
 use ZenBoards\entities\CardAssignee;
@@ -30,6 +31,7 @@ class Card extends AbstractAjaxHandler {
 					'sort_order'  => 'integer',
 					'due_date'    => 'string',
 					'priority'    => 'string',
+					'assignees'   => 'string',
 				]
 			],
 			'move_card'          => [
@@ -166,6 +168,18 @@ class Card extends AbstractAjaxHandler {
 			wp_set_object_terms( $card->get_task_id(), [], 'zenboards_label' );
 		}
 
+		if ( ! empty( $request['assignees'] ) ) {
+			$assignees = explode( ',', $request['assignees'] );
+			$assignees = array_map( 'trim', $assignees );
+			$assignees = array_map( 'absint', $assignees );
+
+			if ( ! empty( $assignees ) ) {
+				foreach ( $assignees as $assignee ) {
+					$this->assign_user_in_card( absint( $assignee ), $card->get_id() );
+				}
+			}
+		}
+
 		do_action( 'zenboards/card/created', $card );
 		wp_send_json_success( $this->get_card_data( $card ) );
 	}
@@ -296,25 +310,34 @@ class Card extends AbstractAjaxHandler {
 		// $user_ids = json_decode($request['user_ids']) ?? [];
 		$user_id = (int) $request['user_id'] ?? 0;
 
+		$result = $this->assign_user_in_card( $user_id, $card_id );
+		if ( is_wp_error( $result ) ) {
+			wp_send_json_error( [
+				'message' => $result->get_error_message()
+			] );
+		}
+
+		$user = get_user( $user_id );
+		wp_send_json_success( [
+			'id'     => $user->ID,
+			'name'   => $user->display_name,
+			'avatar' => get_avatar_url( $user->ID ),
+		] );
+	}
+
+	private function assign_user_in_card( int $user_id, int $card_id ) {
 		if ( empty( $card_id ) || empty( $user_id ) ) {
-			wp_send_json_error( [ 'message' => __( 'Card ID and user_id integer are required.', 'zenboards' ) ] );
+			return new WP_Error( 'invalid_request', __( 'Card ID and user_id integer are required.', 'zenboards' ) );
 		}
 
 		$has_assigned = Helper::get_user_assignee( $card_id, $user_id );
 		if ( $has_assigned ) {
-			$user = get_user( $has_assigned->get_user_id() );
-			wp_send_json_success( [
-				'id'     => $user->ID,
-				'name'   => $user->display_name,
-				'avatar' => get_avatar_url( $user->ID ),
-			] );
+			return true;
 		}
 
 		$card = Helper::get_card( $card_id );
 		if ( ! $card ) {
-			wp_send_json_error( [
-				'message' => __( 'Invalid card id', 'zenboards' )
-			] );
+			return new WP_Error( 'invalid_card_id', __( 'Invalid card id', 'zenboards' ) );
 		}
 
 		$card_assignee = new CardAssignee();
@@ -322,18 +345,12 @@ class Card extends AbstractAjaxHandler {
 		$card_assignee->set_user_id( $user_id );
 		$result = $card_assignee->save();
 		if ( is_wp_error( $result ) ) {
-			wp_send_json_error( [
-				'message' => $result->get_error_message()
-			] );
+			/** @var WP_Error $result */
+			return $result;
 		}
 		do_action( 'zenboards/card/user_assigned', $card_id, $user_id );
 
-		$user = get_user( $card_assignee->get_user_id() );
-		wp_send_json_success( [
-			'id'     => $user->ID,
-			'name'   => $user->display_name,
-			'avatar' => get_avatar_url( $user->ID ),
-		] );
+		return true;
 	}
 
 	public function remove_card_users( $request ) {
@@ -425,6 +442,7 @@ class Card extends AbstractAjaxHandler {
 			return [
 				'id'         => (int) $term->term_id,
 				'name'       => $term->name,
+				'slug'       => $term->slug,
 				'bg_color'   => get_term_meta( $term->term_id, 'bg_color', true ) ?: '#cccccc',
 				'text_color' => get_term_meta( $term->term_id, 'text_color', true ) ?: '#000000',
 			];

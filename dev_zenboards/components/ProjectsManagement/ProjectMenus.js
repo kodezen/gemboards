@@ -1,29 +1,28 @@
-import React, { useEffect } from 'react';
+import React, { useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { deleteProject } from '@ZBRedux/slices/projectSlice/projectSlice';
 import { useDispatch, useSelector } from 'react-redux';
-import { Box, Button, Flex, Icon, Menu, Portal, Text } from '@chakra-ui/react';
+import { Box, Button, Flex, Text } from '@chakra-ui/react';
 import ZBMenu from '@ZBComponents/Chakra/ZBMenu';
-import { useState } from 'react';
 import CreateFolder from './CreateFolder';
 import CreateBoard from './CreateBoard';
+import { current_user_can } from '@ZBUtils/helper';
+import { reactRenderIcon } from '@ZBComponents/IconPicker/helper';
+import { showNotification } from '@ZBRedux/slices/notificationSlice/notificationSlice';
+import { useLocation, useNavigate } from 'react-router-dom';
 
 //icons
 import { GoPlus } from 'react-icons/go';
 import FolderMap from './FolderMap';
 import { FaRegTrashAlt } from 'react-icons/fa';
 import { LuPencil } from 'react-icons/lu';
-import MarketingTag from '@ZBComponents/MarketingTag';
 import { folderIcon, projectIcon, scrumIcon } from '../../../assets/icons';
-import { current_user_can } from '@ZBUtils/helper';
-import { reactRenderIcon } from '@ZBComponents/IconPicker/helper';
-import { showNotification } from '@ZBRedux/slices/notificationSlice/notificationSlice';
-import { useNavigate } from 'react-router-dom';
-import ProjectView from './components/ProjectView';
+import { plusIcon } from '../../../assets/staticIcons';
 
 const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
     const projects = useSelector(state => state.projects);
     const navigate = useNavigate();
+    const location = useLocation();
     const [openFolders, setOpenFolders] = useState(() => {
         const saved = localStorage.getItem('zenboards_open_folders');
         return saved ? JSON.parse(saved) : [];
@@ -70,48 +69,41 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
         }));
     };
 
-    const menuOptions = [
+    const getCreateMenuItems = (itemId) => [
         {
             icon: folderIcon,
-            title: __('Folder', 'zenboards'),
+            label: __('Folder', 'zenboards'),
             desc: __('Organize tasks and files', 'zenboards'),
             value: 'folder',
-            // tag: __('Coming Soon', 'zenboards'),
-            onclick: () => { setOpenFolderModal(true) }
-            // onclick: () => { },
-            // disabled: true,
+            styles: { marginBottom: '10px' },
+            onClick: () => {
+                setProjectId(itemId);
+                setOpenFolderModal(true);
+            }
         },
         {
             icon: projectIcon,
-            title: __('Kanban', 'zenboards'),
+            label: __('Kanban', 'zenboards'),
             desc: __('Manage workflow with boards', 'zenboards'),
             value: 'kanban',
-            onclick: (pid) => {
+            styles: { marginBottom: '10px' },
+            onClick: () => {
                 setBoardID(0);
-                setProjectId(pid);
+                setProjectId(itemId);
                 setOpenBoardModal(true);
-            },
+            }
         },
         {
             icon: scrumIcon,
-            title: __('Scrum', 'zenboards'),
+            label: __('Scrum', 'zenboards'),
             desc: __('Plan and track work in sprints', 'zenboards'),
             value: 'scrum',
             onclick: (pid) => {
                 setBoardID(0);
                 setProjectId(pid);
                 setOpenBoardModal(true);
-             },
-        },
-        // {
-        //     icon: scrumIcon,
-        //     title: __('Scrum (Coming soon)', 'zenboards'),
-        //     desc: __('Plan and track work in sprints', 'zenboards'),
-        //     value: 'scrum',
-        //     tag: __('Comming Soon', 'zenboards'),
-        //     onclick: () => { },
-        //     disabled: true,
-        // },
+            },
+        }
     ];
 
     return (
@@ -132,7 +124,7 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
                         height="auto"
                         onClick={() => setOpenModal(true)}
                     >
-                        <GoPlus />
+                        {plusIcon()}
                     </Button>
                 )}
             </Flex>
@@ -165,31 +157,37 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
             >
                 {projects.data?.length > 0 && projects.data.map((project, index, array) => {
                     return (
-                        <>
+                        <React.Fragment key={project?.id}>
                             <Flex
                                 alignItems="center"
                                 justifyContent="space-between"
-                                marginTop={array.length > 1 && index !== 0 ? "12px" : "0px"}
+                                width="calc(100% - 16px)"
+                                borderRadius="4px"
+                                bg={location.pathname === `/projects/${project?.id}` ? 'var(--zenboards-primary-light)' : 'transparent'}
+                                mb={2}
+                                padding="6px 8px"
                                 onClick={() => {
                                     navigate("/projects/" + project?.id)
                                     toggleProject(project?.id)
                                 }}
+                                _hover={{
+                                    bg: location.pathname === `/projects/${project?.id}` ? 'var(--zenboards-primary-light)' : 'var(--zenboards-secondary-color)',
+                                }}
                                 cursor="pointer"
                             >
                                 <Flex gap={2} alignItems="center">
-                                    <Button
-                                        size="xs"
-                                        variant="plain"
+                                    <Text
                                         background={project?.color}
-                                        borderRadius="4px"
                                         fontSize="10px"
                                         fontWeight="600"
                                         lineHeight="14px"
                                         color="var(--zenboards-secondary-color)"
-                                        padding="2px 8px"
+                                        borderRadius="4px" boxSize="20px"
+                                        padding="3px 6px"
                                     >
                                         {reactRenderIcon(project?.icon)}
-                                    </Button>
+                                    </Text>
+
                                     {toggleOpen && (
                                         <Text fontSize="14px" fontWeight="500" lineHeight="20px">
                                             {project?.title}
@@ -200,12 +198,12 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
                                 <Flex gap={2} alignItems="center">
                                     <ZBMenu
                                         variant="ghost"
+                                        btnStyles={{ height: "auto" }}
                                         items={[
                                             {
                                                 label: __('Update', 'zenboards'),
                                                 value: 'update',
                                                 icon: <LuPencil />,
-                                                styles: { fontWeight: '600' },
                                                 onClick: () => {
                                                     setId(project?.id);
                                                     setOpenModal(true);
@@ -217,7 +215,6 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
                                                 icon: <FaRegTrashAlt />,
                                                 styles: {
                                                     color: 'fg.error',
-                                                    fontWeight: '600',
                                                     _hover: { bg: 'bg.error', color: 'fg.error' },
                                                 },
                                                 onClick: () => handleDelete(project?.id),
@@ -225,81 +222,17 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
                                         ]}
                                     />
 
-                                    <Menu.Root
+                                    <ZBMenu
+                                        open={plusIcon()}
+                                        variant="plain"
                                         positioning={{
                                             placement: 'right-start',
                                             gutter: 8,
                                             offset: { crossAxis: 8 },
                                             flip: false,
                                         }}
-                                    >
-                                        <Menu.Trigger asChild>
-                                            <Button
-                                                aria-label="Add project"
-                                                variant="plain"
-                                                size="xs"
-                                                padding="4px"
-                                                minWidth="auto"
-                                                height="auto"
-                                                outline={'none'}
-                                                onClick={(e) => {
-                                                    e.stopPropagation()
-                                                    setProjectId(project?.id)
-                                                }}
-                                            >
-                                                <GoPlus />
-                                            </Button>
-                                        </Menu.Trigger>
-
-                                        <Portal>
-                                            <Menu.Positioner>
-                                                <Menu.Content>
-                                                    <Text color="var(--zenboards-text-color)" fontSize="12px" fontWeight="500" padding={'4px'}>
-                                                        {__('Create', 'zenboards')}
-                                                    </Text>
-
-                                                    {menuOptions.map((item) => (
-                                                        <Menu.Item
-                                                            key={item.value}
-                                                            value={item.value}
-                                                            onClick={() => item.onclick(project?.id)}
-                                                            marginTop='6px'
-                                                            disabled={item?.disabled}
-                                                        >
-                                                            <Flex gap='8px' alignItems="flex-start">
-                                                                <Icon size="sm">{item.icon}</Icon>
-                                                                <Flex direction="column">
-                                                                    <Text
-                                                                        as="span"
-                                                                        color="var(--zenboards-font-black)"
-                                                                        font-size="14px"
-                                                                        fontWeight="500"
-                                                                        lineHeight="20px"
-                                                                    >
-                                                                        {item.title}
-                                                                        {item?.tag && (
-                                                                            <MarketingTag
-                                                                                tag={item.tag}
-                                                                            />
-                                                                        )}
-                                                                    </Text>
-                                                                    <Text
-                                                                        as="span"
-                                                                        color="var(--zenboards-font-color)"
-                                                                        fontSize="12px"
-                                                                        fontWeight="400"
-                                                                        lineHeight="16px"
-                                                                    >
-                                                                        {item?.desc}
-                                                                    </Text>
-                                                                </Flex>
-                                                            </Flex>
-                                                        </Menu.Item>
-                                                    ))}
-                                                </Menu.Content>
-                                            </Menu.Positioner>
-                                        </Portal>
-                                    </Menu.Root>
+                                        items={getCreateMenuItems(project?.id)}
+                                    />
                                 </Flex>
                             </Flex>
 
@@ -314,7 +247,7 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
                                 openFolders={openFolders}
                                 setBoardID={setBoardID}
                             />
-                        </>
+                        </React.Fragment>
                     )
                 })}
             </Box>

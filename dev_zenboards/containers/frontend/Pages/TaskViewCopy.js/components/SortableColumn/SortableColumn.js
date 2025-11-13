@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Box, Button, Editable, Flex, Icon, IconButton } from "@chakra-ui/react";
+import { Box, Button, Editable, Flex, Icon, IconButton, Text } from "@chakra-ui/react";
 import { __ } from "@wordpress/i18n";
 import {
   SortableContext,
@@ -12,7 +12,7 @@ import ZBMenu from "@ZBComponents/Chakra/ZBMenu";
 import { useDispatch, useSelector } from "react-redux";
 import { deleteColumn, updateColumn } from "@ZBRedux/slices/BoardSlice/columns/columns";
 import { adjustOpacity } from "../../helper";
-import { LuArchive, LuCheck } from "react-icons/lu";
+import { LuArchive, LuCheck, LuX } from "react-icons/lu";
 import { RiArrowDownSLine, RiArrowUpSLine } from "react-icons/ri";
 import { GoPlus } from "react-icons/go";
 import ZBTable from "@ZBComponents/Chakra/ZBTable";
@@ -65,11 +65,13 @@ const SortableColumn = ({
   const isListTab = tabView === "List";
   const [toggleOn, setToggleOn] = useState(() => {
     const toggleState = localStorage.getItem(getColumnToggleKey(column.id));
-    return toggleState === null ? false : toggleState === "true";
+    return toggleState === null ? true : toggleState === "true";
   });
+
   const showCards = !isListTab || toggleOn;
 
   const [openTaskInput, setOpenTaskInput] = useState(false);
+
   const [newTask, setNewTask] = useState({
     title: "",
     assignees: [],
@@ -196,6 +198,7 @@ const SortableColumn = ({
             _hover={{ bg: 'transparent', color: 'gray.700' }}
             _active={{ cursor: 'grabbing' }}
           />
+
           <Button
             onClick={() =>
               setToggleOn((prev) => {
@@ -241,7 +244,7 @@ const SortableColumn = ({
             gap="8px"
           >
             {/* Drag handle icon — only this triggers drag */}
-            {!isListTab && (
+            {/* {!isListTab && (
               <Icon
                 {...listeners}
                 aria-label="drag"
@@ -254,7 +257,7 @@ const SortableColumn = ({
                 _hover={{ bg: 'transparent', color: 'gray.700' }}
                 _active={{ cursor: 'grabbing' }}
               />
-            )}
+            )} */}
 
             <Editable.Root defaultValue={column?.title || "Click to edit"}>
               <Editable.Preview
@@ -351,19 +354,27 @@ const SortableColumn = ({
                       handleUpdateCardPriority(card, priority)
                     }
                     onCardDateChange={(date) => handleUpdateCardDate(card, date)}
+
+                    formatDate={formatDate}
+                    newTask={newTask}
+                    setNewTask={setNewTask}
+                    setCurrentColumnId={setCurrentColumnId}
+                    column={column}
+                    setOpenTaskInput={setOpenTaskInput}
+                    openTaskInput={openTaskInput}
                   />
                 ))
               ) : (
                 // This acts as a droppable area for empty columns
                 <Box
                   id={`dropzone-${column.id}`}
-                // data-type="card-container"
-                // data-column-id={column.id}
-                // height="60px"
-                // minH="60px"
-                // border="2px dashed var(--zenboards-border-color)"
-                // borderRadius="8px"
-                // bg="rgba(255,255,255,0.1)"
+                  data-type="card-container"
+                  data-column-id={column.id}
+                  height="60px"
+                  minH="60px"
+                  border="2px dashed var(--zenboards-border-color)"
+                  borderRadius="8px"
+                  bg="rgba(255,255,255,0.1)"
                 />
               )}
 

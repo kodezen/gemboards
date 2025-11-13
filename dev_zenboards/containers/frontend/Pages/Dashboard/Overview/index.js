@@ -47,18 +47,14 @@ const Overview = () => {
   }
 
   return (
-    <Flex {...settingsContent} gap={6} width="1072px">
+    <Flex direction="column" gap={6} width={{base: "100%", sm: "100%", md: "100%", xl: "1024px"}} margin="0 auto" padding="16px">
       <AllTasks dashboardOverview={dashboard?.overview} />
 
-      <Flex gap={4}>
-        <Box flex={1} border='1px solid var(--zenboards-border-color)' borderRadius='6px'>
+      <Flex flexWrap="wrap" gap={4}>
           <StatusOverview statusOverview={dashboard?.statusOverview}/>
-        </Box>
-        
-        <Box flex={1} border='1px solid var(--zenboards-border-color)' borderRadius='6px' >
           <Sprint />
-        </Box>
       </Flex>
+
       <TaskThisWeek />
     </Flex>
   );

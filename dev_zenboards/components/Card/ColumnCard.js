@@ -1,422 +1,560 @@
 import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { Box, Button, Flex, Text, Input, Icon } from '@chakra-ui/react';
+import { Button, Flex, Text, Input, Icon, Table, Menu, Portal } from '@chakra-ui/react';
 import { Avatar, AvatarGroup } from "@chakra-ui/react"
-import { copyToClipboard, plugin_root_url, site_url } from '@ZBUtils/helper';
+import { copyToClipboard, plugin_root_url, site_url, sliceString } from '@ZBUtils/helper';
 import ZBMenu from '@ZBComponents/Chakra/ZBMenu';
 import { useDispatch, useSelector } from 'react-redux';
 import { archiveCard, deleteCard, updateCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
 import SelectAndAddMembers from '@ZBComponents/SelectAndAddMembers';
 import { addMemberToCard, removeMemberFromCard } from '@ZBRedux/slices/BoardSlice/cardMember/cardMember';
-import AvatarGroupList from '@ZBComponents/AvatarGroup';
 import CustomDateDropdown from '@ZBContainers/frontend/Pages/TaskViewCopy.js/ViewTaskDrawer/CustomDateSelector';
-import ZBTable from '@ZBComponents/Chakra/ZBTable';
-import Select from "react-select";
 import { useNavigate, useParams } from 'react-router-dom';
 import { useFormikContext } from 'formik';
+import ResizeAbleTextArea from '@ZBComponents/ResizeAbleTextArea';
+import ZenBoardsTooltip from '@ZBComponents/ZenBoardsTooltip';
 
 //icons
-import { MdOutlineEdit } from "react-icons/md";
+import { MdOutlineEdit, MdPersonAddAlt1 } from "react-icons/md";
 import { HiOutlineDuplicate } from "react-icons/hi";
-import { IoShareOutline, IoShuffle } from "react-icons/io5";
-import { LuArchive, LuCheck } from "react-icons/lu";
+import { IoCalendarOutline, IoFlagSharp, IoShareOutline, IoShuffle } from "react-icons/io5";
+import { LuArchive } from "react-icons/lu";
 import { FaRegTrashCan } from "react-icons/fa6";
-import { FaRegCalendarAlt } from "react-icons/fa";
-import { CiFlag1 } from 'react-icons/ci';
-import { RxDragHandleDots2 } from 'react-icons/rx';
-import { GoPlus } from 'react-icons/go';
 import { RiCloseLargeLine } from 'react-icons/ri';
+import { FiCalendar } from 'react-icons/fi';
+
+import "./styles.scss";
 
 const ColumnCard = ({
-  cardData,
-  title,
-  assignee = [],
-  columnId,
-  cardId,
-  taskId,
-  cardIndex,
-  columnIndex,
-  openCardId,
-  setOpenCardId,
-  disableAssigneeEdit = false,
-  listeners,
+    cardData,
+    title,
+    assignee = [],
+    columnId,
+    cardId,
+    taskId,
+    cardIndex,
+    columnIndex,
+    openCardId,
+    setOpenCardId,
+    disableAssigneeEdit = false,
+    listeners,
 }) => {
-  const {data: kanabanBoard, scrumBoards} = useSelector((state) => state.boards);
-  const boards = [...kanabanBoard, ...scrumBoards];
-  const { boardId: urlBoardId } = useParams();
+    const { data: kanabanBoard, scrumBoards } = useSelector((state) => state.boards);
+    const boards = [...kanabanBoard, ...scrumBoards];
+    const { values, setFieldValue, handleSubmit } = useFormikContext();
+    const formCard = values || {};
 
-  const { values, setFieldValue, handleSubmit } = useFormikContext();
-  const formCard = values || {};
+    const [isEditingTitle, setIsEditingTitle] = useState(false);
+    const [titleDraft, setTitleDraft] = useState(title);
+    useEffect(() => setTitleDraft(formCard?.title ?? title ?? ''), [formCard?.title, title]);
 
-  const [isEditingTitle, setIsEditingTitle] = useState(false);
-  const [titleDraft, setTitleDraft] = useState(title);
-  useEffect(() => setTitleDraft(formCard?.title ?? title ?? ''), [formCard?.title, title]);
+    const [searchQuery, setSearchQuery] = useState('');
+    const [filteredMembers, setFilteredMembers] = useState([]);
+    const [isOpenAddDate, setOpenAddDate] = useState(false);
+    const [openAddMembers, setOpenAddMembers] = useState(false);
 
-  const [searchQuery, setSearchQuery] = useState('');
-  const [filteredMembers, setFilteredMembers] = useState([]);
-  const [isOpenAddDate, setOpenAddDate] = useState(false);
-  const [openAddMembers, setOpenAddMembers] = useState(false);
+    const { boardId } = useParams();
 
-  const { boardId } = useParams();
+    const dispatch = useDispatch();
+    const navigate = useNavigate();
 
-  const dispatch = useDispatch();
-  const navigate = useNavigate();
-  
-  const currentBoardMembers = boards.find((item) => parseInt(item.id) === parseInt(boardId))?.board_assignee || [];
-  
-  const handleAssigneeMemberToCard = (member) => {
-    const userId = member?.ID || member?.id;
-    dispatch(addMemberToCard({ board_id: boardId, column_id: columnId, card_id: cardId, user_id: userId }));
+    const currentBoardMembers = boards?.data.find((item) => parseInt(item.id) === parseInt(boardId))?.board_assignee || [];
 
-    // Reflect in Formik immediately for dynamic UI
-    const existing = Array.isArray(formCard?.assignee) ? formCard.assignee : [];
-    const already = existing.some(a => (a?.ID || a?.id) === userId);
-    const memberObj = {
-      id: userId,
-      name: member?.name,
-      src: member?.src,
+    const handleAssigneeMemberToCard = (member) => {
+        const userId = member?.ID || member?.id;
+        dispatch(addMemberToCard({ board_id: boardId, column_id: columnId, card_id: cardId, user_id: userId }));
+
+        // Reflect in Formik immediately for dynamic UI
+        const existing = Array.isArray(formCard?.assignee) ? formCard.assignee : [];
+        const already = existing.some(a => (a?.ID || a?.id) === userId);
+        const memberObj = {
+            id: userId,
+            name: member?.name,
+            src: member?.src,
+        };
+        const next = already ? existing : [...existing, memberObj];
+
+        setFieldValue('assignee', next);
+        setFieldValue('task_id', taskId);
     };
-    const next = already ? existing : [...existing, memberObj];
 
-    setFieldValue('assignee', next);
-    setFieldValue('task_id', taskId);
-  };
+    const handleRemoveMember = (member) => {
+        const userId = member?.ID || member?.id;
+        dispatch(removeMemberFromCard({ board_id: boardId, column_id: columnId, card_id: cardId, user_id: userId }));
 
-  const handleRemoveMember = (member) => {
-    const userId = member?.ID || member?.id;
-    dispatch(removeMemberFromCard({ board_id: boardId, column_id: columnId, card_id: cardId, user_id: userId }));
+        const existing = Array.isArray(formCard?.assignee) ? formCard.assignee : [];
+        const next = existing.filter(a => (a?.ID || a?.id) !== userId);
+        setFieldValue('assignee', next);
+        setFieldValue('task_id', taskId);
+        // handleSubmit(); // optional
+    };
 
-    const existing = Array.isArray(formCard?.assignee) ? formCard.assignee : [];
-    const next = existing.filter(a => (a?.ID || a?.id) !== userId);
-    setFieldValue('assignee', next);
-    setFieldValue('task_id', taskId);
-    // handleSubmit(); // optional
-  };
+    const shouldRender = openCardId === cardId && !disableAssigneeEdit;
 
-  const shouldRender = openCardId === cardId && !disableAssigneeEdit;
+    useEffect(() => {
+        if (searchQuery) {
+            const filteredMembers = currentBoardMembers.filter((member) => member?.name?.toLowerCase().includes(searchQuery.toLowerCase()));
+            setFilteredMembers(filteredMembers);
+        } else setFilteredMembers(currentBoardMembers);
+    }, [searchQuery]);
 
-  useEffect(() => {
-    if (searchQuery) {
-      const filteredMembers = currentBoardMembers.filter((member) => member?.name?.toLowerCase().includes(searchQuery.toLowerCase()));
-      setFilteredMembers(filteredMembers);
-    } else setFilteredMembers(currentBoardMembers);
-  }, [searchQuery]);
+    const tabView = localStorage.getItem("zenboard-board-type-view");
+    const isListTab = tabView === "List" || tabView === "backlog";
 
-  const tabView = localStorage.getItem("zenboard-board-type-view");
-  const isListTab = tabView === "List" || tabView === "backlog";
+    const priorityOptions = [
+        { value: 'high', label: <Text as="span" display="flex" alignItems="center" gap="6px" fontSize="14px"><IoFlagSharp color="#C9372C" /> {__('High', 'zenboards')}</Text> },
+        { value: 'medium', label: <Text as="span" display="flex" alignItems="center" gap="6px" fontSize="14px"><IoFlagSharp color="#E2B203" /> {__('Medium', 'zenboards')}</Text> },
+        { value: 'low', label: <Text as="span" display="flex" alignItems="center" gap="6px" fontSize="14px"><IoFlagSharp color="#454F59" /> {__('Low', 'zenboards')}</Text> },
+    ];
 
-  const priorityOptions = [
-    { value: 'high', label: <Text as="span" color="#C9372C" display="flex" alignItems="center" gap="6px" fontSize="14px"><CiFlag1 /> {__('High', 'zenboards')}</Text> },
-    { value: 'medium', label: <Text as="span" color="#E2B203" display="flex" alignItems="center" gap="6px" fontSize="14px"><CiFlag1 /> {__('Medium', 'zenboards')}</Text> },
-    { value: 'low', label: <Text as="span" color="#454F59" display="flex" alignItems="center" gap="6px" fontSize="14px"><CiFlag1 /> {__('Low', 'zenboards')}</Text> },
-  ];
+    function handleDone() {
+        const trimmed = (titleDraft ?? '').trim();
+        if (!trimmed) { setIsEditingTitle(false); return; }
 
-  function handleDone() {
-    const trimmed = (titleDraft ?? '').trim();
-    if (!trimmed) { setIsEditingTitle(false); return; }
+        setFieldValue('title', trimmed);
+        dispatch(updateCard({
+            id: taskId,
+            board_id: boardId,
+            column_id: columnId,
+            title: trimmed,
+        }));
 
-    setFieldValue('title', trimmed);
-    dispatch(updateCard({
-      id: taskId,
-      board_id: boardId,
-      column_id: columnId,
-      title: trimmed,
-    }));
+        setIsEditingTitle(false);
+    }
 
-    setIsEditingTitle(false);
-  }
-
-  const columnTile = (
-    isEditingTitle ? (
-      <Flex align="center" gap="8px" w="full">
-        <Input
-          size="sm"
-          value={titleDraft}
-          focusRing={"none"}
-          onChange={(e) => setTitleDraft(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter') handleDone();
-            if (e.key === 'Escape') { setIsEditingTitle(false); setTitleDraft(formCard?.title ?? title ?? ''); }
-          }}
-          autoFocus
-        />
-        <Button
-          aria-label="Priority"
-          size="xs"
-          color="var(--zenboards-text-color)"
-          borderRadius="4px"
-          border="1px solid #E0E4E8"
-          bg="#fff"
-          onClick={handleDone}
-        >
-          <LuCheck />
-        </Button>
-      </Flex>
-    ) : (
-      <Flex align="center" gap="8px" w="full">
-        {!isListTab && (
-          <Button
-            {...listeners}
-            aria-label="drag"
-            // as={RxDragHandleDots2}
-            size="sm"
-            variant="plain"
-            minW="auto"
-            height={"auto"}
-            padding={0}
-            color="var(--zenboards-text-color)"
-            cursor="grab"
-            zIndex="10"
-            _hover={{ bg: 'transparent', color: 'gray.700' }}
-            _active={{ cursor: 'grabbing' }}
-          >
-            <RxDragHandleDots2 />
-          </Button>
-        )}
-        <Text fontSize={"sm"} fontWeight="normal" color="var(--zenboards-text-color)">{titleDraft}</Text>
-      </Flex>
-    )
-  );
-
-  const columnMenu = (
-    <ZBMenu
-      btnStyles={{
-        color: "var(--zenboards-text-color)",
-        bg: "#fff",
-        height: "auto",
-        _hover: { bg: "var(--zenboards-border-color)", color: "var(--zenboards-text-color)" },
-        padding: "4px",
-      }}
-      positioning={{ placement: "bottom-end" }}
-      items={[
-        { label: __("Edit", "zenboards"), value: "edit", icon: <MdOutlineEdit />, styles: { fontWeight: '600' }, onClick: () => setIsEditingTitle(true) },
-        { label: __("Duplicate", "zenboards"), value: "duplicate", icon: <HiOutlineDuplicate />, tag: __('Comming Soon', 'zenboards'), disabled: true, styles: { fontWeight: '600' } },
-        {
-          label: __("Share", "zenboards"),
-          value: "share",
-          icon: <IoShareOutline />,
-          styles: { fontWeight: '600' },
-          onClick: () => {
-            copyToClipboard(site_url + `/workspace/boards/${boardId}/?task_id=${taskId}&title=${(titleDraft || '').toLocaleLowerCase().replace(/\s+/g, '_')}`)
-          },
-        },
-        { label: __("Move", "zenboards"), value: "move", icon: <IoShuffle />, styles: { fontWeight: '600' } },
-        { label: __("Archive", "zenboards"), value: "archive", icon: <LuArchive />, tag: __('Comming Soon', 'zenboards'), disabled: true, styles: { fontWeight: '600' }, onClick: () => dispatch(archiveCard({ columnId, cardId, boardId, sprintId: cardData?.sprint_id })) },
-        {
-          label: __("Delete", "zenboards"),
-          value: "delete",
-          icon: <FaRegTrashCan />,
-          styles: { color: 'fg.error', fontWeight: '600', _hover: { bg: 'bg.error', color: 'fg.error' } },
-          onClick: () => dispatch(deleteCard({ columnId, cardId, boardId })),
-        },
-      ]}
-    />
-  );
-
-  const dueDate = formCard?.due_date;
-  const priorityValue = typeof formCard?.priority === 'string'
-    ? formCard.priority
-    : formCard?.priority?.name;
-
-  const liveAssignees = Array.isArray(formCard?.assignee) ? formCard.assignee : assignee;
-  
-  const data = {
-    columns: [
-      { header: "", accessor: "drag", htmlWidth: "1%", textAlign: "center" },
-      { header: "Name", accessor: "name", htmlWidth: "54%", textAlign: "left" },
-      { header: "Assignees", accessor: "assignees", htmlWidth: "15%", textAlign: "left" },
-      { header: "Date", accessor: "date", htmlWidth: "15%", textAlign: "left" },
-      { header: "Priority", accessor: "priority", htmlWidth: "15%", textAlign: "left" },
-    ],
-    rows: [
-      {
-        drag: (
-          <Button
-            {...listeners}
-            aria-label="drag"
-            // as={RxDragHandleDots2}
-            size="sm"
-            variant="plain"
-            minW="auto"
-            height={"auto"}
-            padding={0}
-            color="var(--zenboards-text-color)"
-            cursor="grab"
-            zIndex="10"
-            _hover={{ bg: 'transparent', color: 'gray.700' }}
-            _active={{ cursor: 'grabbing' }}
-          >
-            <RxDragHandleDots2 />
-          </Button>
-        ),
-        name: (
-          <Box
-            display="flex"
-            alignItems="center"
-            justifyContent={"space-between"}
-            onClick={() => {
-              if (isEditingTitle) return;
-              setOpenCardId(null);
-              navigate(`/boards/${boardId}/?task_id=${taskId}&title=${(titleDraft || '').toLocaleLowerCase().replace(/\s+/g, '_')}`);
-            }}
-          >
-            {columnTile}
-            {columnMenu}
-          </Box>
-        ),
-        assignees: (
-          <>
-            <AvatarGroup size="xs" stacking="last-on-top">
-              {assignee && assignee?.length > 0 ? assignee.map((item) => (
-                <Avatar.Root size="xs" key={item.name || item.id} position="relative" className="zenboards-avatar">
-                  <Avatar.Fallback name={item.name} />
-                  <Avatar.Image src={item?.src ? item?.src : plugin_root_url + "/assets/images/avatar_placeholder.png"} />
-                  <Button
-                    position="absolute"
-                    top="-3px"
-                    left="-3px"
-                    bg="white"
-                    borderRadius="50%"
-                    padding="2px"
-                    width={'12px'}
-                    minWidth={'12px'}
-                    height={'12px'}
-                    border={'1px solid var(--zenboards-border-color)'}
-                    cursor={'pointer'}
-                    className='zenboards-avatar-btn'
-                    onClick={() => handleRemoveMember(item)}
-                  >
-                    <Icon as={RiCloseLargeLine} color='red' w={'8px'} height={'8px'} />
-                  </Button>
-                </Avatar.Root>
-              )) : "..."}
-              <Avatar.Root size="xs" onClick={() => setOpenAddMembers(true)} cursor="pointer">
-                <Avatar.Fallback>
-                  <Icon as={GoPlus} fontSize="20px" />
-                </Avatar.Fallback>
-              </Avatar.Root>
-            </AvatarGroup>
-
-            {(openAddMembers) && (
-              <SelectAndAddMembers
-                members={filteredMembers}
-                setSearchQuery={setSearchQuery}
-                assignees={assignee}
-                setIsOpen={setOpenAddMembers}
-                suffix={openAddMembers ? 'task-modal' : 'task-modal-right'}
-                addAction={handleAssigneeMemberToCard}
-                removeAction={handleRemoveMember}
-                top={"90%"}
-                left={"-60%"}
-              />
-            )}
-          </>
-        ),
-        date: (
-          <>
-            <Button
-              fontSize="12px"
-              fontWeight={dueDate ? "700" : "400"}
-              color={dueDate ? "#141A24" : "#738496"}
-              bg={"transparent"}
-              height="auto"
-              width="fit-content"
-              display="flex"
-              justifyContent={dueDate ? 'center' : 'flex-start'}
-              lineHeight="16px"
-              padding="8px 4px"
-              onClick={() => { setOpenAddDate(prev => !prev); }}
-              variant="plain"
-            >
-              {!dueDate && <FaRegCalendarAlt />}
-              <Text ml="4px">{dueDate ? dueDate : __("Set Dates", "zenboards")}</Text>
-            </Button>
-
-            {(isOpenAddDate) && (
-              <CustomDateDropdown
-                setIsOpen={setOpenAddDate}
-                columnIndex={columnIndex}
-                cardIndex={cardIndex}
-                cardData={formCard}
-                top={"45px"}
-                left={"-50%"}
-                dropDownType={'listView'}
-              />
-            )}
-          </>
-        ),
-        priority: (
-          <>
-            <Select
-              name="priority"
-              options={priorityOptions}
-              placeholder={
-                <Text as="span" color="#454F59" display="flex" alignItems="center" gap="6px" fontSize="14px">
-                  <CiFlag1 /> {__('Select Priority', 'zenboards')}
+    const columnTile = (
+        isEditingTitle ? (
+            <>
+                {isListTab ? (
+                    <Input
+                        name="title"
+                        placeholder={__('Enter task name', 'zenboards')}
+                        value={titleDraft}
+                        size="xs"
+                        onChange={(e) => setTitleDraft(e.target.value)}
+                        onKeyDown={(e) => {
+                            if (e.key === 'Enter') handleDone();
+                            if (e.key === 'Escape') { setIsEditingTitle(false); setTitleDraft(formCard?.title ?? title ?? ''); }
+                        }}
+                        autoFocus
+                        border="none"
+                        maxHeight="26px"
+                        style={{ caretColor: 'var(--zenboards-primary-color)', outlineColor: 'transparent' }}
+                    />
+                ) : (
+                    <ResizeAbleTextArea
+                        name="title"
+                        placeholder={__('Enter task name', 'zenboards')}
+                        value={titleDraft}
+                        size="xs"
+                        onChange={(e) => setTitleDraft(e.target.value)}
+                        onKeyDown={(e) => {
+                            if (e.key === 'Enter') handleDone();
+                            if (e.key === 'Escape') { setIsEditingTitle(false); setTitleDraft(formCard?.title ?? title ?? ''); }
+                        }}
+                        autoFocus
+                        border="none"
+                        maxHeight="200px"
+                        style={{ caretColor: 'var(--zenboards-primary-color)', outlineColor: 'transparent' }}
+                    />
+                )}
+            </>
+        ) : (
+            titleDraft && titleDraft.length > 45 ? (
+                <ZenBoardsTooltip content={titleDraft} suffix="board-title">
+                    <Text fontSize={"sm"} fontWeight="normal" color="var(--zenboards-text-color)" userSelect="none">
+                        {sliceString(titleDraft, 45, "...")}
+                    </Text>
+                </ZenBoardsTooltip>
+            ) : (
+                <Text fontSize={"sm"} fontWeight="normal" color="var(--zenboards-text-color)" userSelect="none">
+                    {titleDraft}
                 </Text>
-              }
-              className="zenboards-select zenboards-select--width-full zenboards-select--transparent zenboards-select--task-view-priority-in-row"
-              classNamePrefix="zenboards-select"
-              value={priorityOptions.find(opt => opt.value === priorityValue) || null}
-              onChange={(e) => {
-                setFieldValue('priority', e.value);
-                handleSubmit();
-              }}
-            />
-          </>
-        ),
-      }
-    ]
-  };
+            )
+        )
+    );
 
-  return (
-    <>
-      {isListTab ? (
-        <ZBTable
-          data={data}
-          cellBorderInline={"none"}
-          cellPadding={"8px"}
-          margin={"0 0 0 -36px !important"}
-          width='calc(100% + 36px)'
-          isHeaderHide={true}
-        />
-      ) : (
-        <Box
-          cursor="pointer"
-          bg="#ffffff"
-          borderRadius="4px"
-          border="1px solid #ffffff"
-          display="flex"
-          flexDirection="column"
-          boxShadow="0px 0px 1px 0px rgba(20, 26, 36, 0.20), 0px 1px 2px 0px rgba(20, 26, 36, 0.10)"
-        >
-          <Flex
-            padding="16px"
-            alignItems="center"
-            justifyContent="space-between"
-            borderBottom="1px solid var(--zenboards-border-color)"
-            onClick={() => {
-              if (isEditingTitle) return;
-              setOpenCardId(null);
-              navigate(`/boards/${boardId}/?task_id=${taskId}&title=${(titleDraft || '').toLocaleLowerCase().replace(/\s+/g, '_')}`);
+    const columnMenu = (
+        <ZBMenu
+            btnStyles={{
+                color: "var(--zenboards-text-color)",
+                bg: "transparent",
+                height: "auto",
+                padding: "4px",
             }}
-          >
-            {columnTile}
-            {columnMenu}
-          </Flex>
+            positioning={{ placement: "bottom-end" }}
+            items={[
+                {
+                    label: __("Edit", "zenboards"), value: "edit", icon: <MdOutlineEdit />,
+                    onClick: () => setIsEditingTitle(true)
+                },
+                { label: __("Duplicate", "zenboards"), value: "duplicate", icon: <HiOutlineDuplicate />, tag: __('Coming Soon', 'zenboards'), disabled: true, },
+                {
+                    label: __("Share", "zenboards"),
+                    value: "share",
+                    icon: <IoShareOutline />,
 
-          <Flex
-            justifyContent="flex-end"
-            alignItems="center"
-            padding="8px"
-          >
-            {/* ✅ Avatar list now uses Formik's live assignees */}
-            <AvatarGroupList avatars={liveAssignees} isAssignable={true} fontSize='16px' />
-          </Flex>
-        </Box>
-      )}
-    </>
-  );
+                    onClick: () => {
+                        copyToClipboard(site_url + `/workspace/boards/${boardId}/?task_id=${taskId}&title=${(titleDraft || '').toLocaleLowerCase().replace(/\s+/g, '_')}`)
+                    },
+                },
+                { label: __("Move", "zenboards"), value: "move", icon: <IoShuffle />, },
+                { label: __("Archive", "zenboards"), value: "archive", icon: <LuArchive />, tag: __('Coming Soon', 'zenboards'), disabled: true, onClick: () => dispatch(archiveCard({ columnId, cardId, boardId })) },
+                {
+                    label: __("Delete", "zenboards"),
+                    value: "delete",
+                    icon: <FaRegTrashCan />,
+                    styles: { color: 'fg.error', _hover: { bg: 'bg.error', color: 'fg.error' } },
+                    onClick: () => dispatch(deleteCard({ columnId, cardId, boardId })),
+                },
+            ]}
+        />
+    );
+
+    const dueDate = formCard?.due_date;
+    const priorityValue = typeof formCard?.priority === 'string'
+        ? formCard.priority
+        : formCard?.priority?.name;
+
+    const liveAssignees = Array.isArray(formCard?.assignee) ? formCard.assignee : assignee;
+
+    return (
+        <>
+            {isListTab ? (
+                <>
+                    <Table.Root size="sm" interactive>
+                        <Table.Body>
+                            <Table.Row>
+                                <Table.Cell htmlWidth="55%">
+                                    <Flex
+                                        alignItems="center"
+                                        justifyContent={"space-between"}
+                                        onClick={() => {
+                                            if (isEditingTitle) return;
+                                            setOpenCardId(null);
+                                            navigate(`/boards/${boardId}/?task_id=${taskId}&title=${(titleDraft || '').toLocaleLowerCase().replace(/\s+/g, '_')}`);
+                                        }}
+                                    >
+                                        {columnTile}
+                                        {isEditingTitle ? (
+                                            <Button
+                                                size="xs"
+                                                bg="var(--zenboards-primary-color)"
+                                                color="#FFF"
+                                                lineHeight="16px"
+                                                fontSize="12px"
+                                                fontWeight="500"
+                                                height="auto"
+                                                padding="4px 8px"
+                                                ml="8px"
+                                                onClick={handleDone}
+                                            >
+                                                {__('Update', 'zenboards')}
+                                            </Button>
+                                        ) : (
+                                            columnMenu
+                                        )}
+                                    </Flex>
+                                </Table.Cell>
+
+                                <Table.Cell htmlWidth="15%">
+                                    {assignee && assignee?.length > 0 ? (
+                                        <AvatarGroup size="xs" stacking="last-on-top">
+                                            {assignee && assignee?.length > 0 && assignee.map((item) => (
+                                                <Avatar.Root
+                                                    key={item.name || item.id}
+                                                    className="zenboards-avatar"
+                                                    boxSize={6}
+                                                    size="xs"
+                                                    cursor="pointer"
+                                                >
+                                                    <Avatar.Fallback name={item.name || item.id} />
+                                                    <Avatar.Image src={item?.src ? item?.src : plugin_root_url + "/assets/images/avatar_placeholder.png"} boxSize="24px" onClick={() => setOpenAddMembers(true)} />
+                                                    {!disableAssigneeEdit && (
+                                                        <Button
+                                                            position="absolute"
+                                                            bottom="-2px"
+                                                            right="-4px"
+                                                            bg="red"
+                                                            color="#fff"
+                                                            borderRadius="50%"
+                                                            padding="2px"
+                                                            width="auto"
+                                                            minWidth="auto"
+                                                            height="auto"
+                                                            border={'1px solid var(--zenboards-border-color)'}
+                                                            className='zenboards-avatar-btn'
+                                                            onClick={() => handleRemoveMember(item)}
+                                                        >
+                                                            <Icon as={RiCloseLargeLine} color='#fff' boxSize="8px" />
+                                                        </Button>
+                                                    )}
+                                                </Avatar.Root>
+                                            ))}
+                                        </AvatarGroup>
+                                    ) : (
+                                        <Button
+                                            aria-label="Member"
+                                            variant="outline"
+                                            size="xs"
+                                            color="var(--zenboards-font-color)"
+                                            borderRadius="50%"
+                                            padding="4px"
+                                            width="auto"
+                                            minWidth="auto"
+                                            height="auto"
+                                            border="none"
+                                            justifyContent="flex-start"
+                                            onClick={() => setOpenAddMembers(true)}
+                                        >
+                                            <MdPersonAddAlt1 />
+                                        </Button>
+                                    )}
+                                </Table.Cell>
+
+                                <Table.Cell htmlWidth="15%">
+                                    <Button
+                                        fontSize="12px"
+                                        bg={"transparent"}
+                                        height="auto"
+                                        width="fit-content"
+                                        display="flex"
+                                        justifyContent={dueDate ? 'center' : 'flex-start'}
+                                        lineHeight="16px"
+                                        padding="0px"
+                                        onClick={() => { setOpenAddDate(prev => !prev); }}
+                                        variant="plain"
+                                    >
+                                        {dueDate ? <><FiCalendar /> {dueDate}</> : <><FiCalendar /> {__("Set Dates", "zenboards")}</>}
+                                    </Button>
+                                </Table.Cell>
+
+                                <Table.Cell htmlWidth="15%">
+                                    <Menu.Root>
+                                        <Menu.Trigger asChild>
+                                            <Button
+                                                variant="outline"
+                                                size="xs"
+                                                color="var(--zenboards-font-color)"
+                                                borderRadius="4px"
+                                                height="auto"
+                                                minWidth="auto"
+                                                padding={1}
+                                                border="none"
+                                                justifyContent="flex-start"
+                                            >
+                                                {priorityOptions.find(opt => opt.value === priorityValue)?.label || (
+                                                    <>
+                                                        <IoFlagSharp /> {__('Select Priority', 'zenboards')}
+                                                    </>
+                                                )}
+                                            </Button>
+                                        </Menu.Trigger>
+                                        <Portal>
+                                            <Menu.Positioner>
+                                                <Menu.Content>
+                                                    {priorityOptions.map((option) => (
+                                                        <Menu.Item
+                                                            key={option.value}
+                                                            value={option.value}
+                                                            onClick={() => {
+                                                                setFieldValue('priority', option.value);
+                                                                handleSubmit();
+                                                            }}
+                                                        >
+                                                            {option.label}
+                                                        </Menu.Item>
+                                                    ))}
+                                                </Menu.Content>
+                                            </Menu.Positioner>
+                                        </Portal>
+                                    </Menu.Root>
+                                </Table.Cell>
+                            </Table.Row>
+                        </Table.Body>
+                    </Table.Root>
+                </>
+            ) : (
+                <Flex
+                    cursor="pointer"
+                    bg="#ffffff"
+                    borderRadius="4px"
+                    border="1px solid #ffffff"
+                    direction="column"
+                    gap="6px"
+                    padding="6px 12px"
+                    boxShadow="var(--zenboards-box-shadow)"
+                    {...listeners}
+                >
+                    <Flex
+                        alignItems="flex-start"
+                        justifyContent="space-between"
+                        direction={isEditingTitle ? "column" : "row"}
+                        onClick={() => {
+                            if (isEditingTitle) return;
+                            setOpenCardId(null);
+                            navigate(`/boards/${boardId}/?task_id=${taskId}&title=${(titleDraft || '').toLocaleLowerCase().replace(/\s+/g, '_')}`);
+                        }}
+                    >
+                        {columnTile}
+                        {isEditingTitle ? (
+                            <Button
+                                size="xs"
+                                bg="var(--zenboards-primary-color)"
+                                color="#FFF"
+                                lineHeight="16px"
+                                fontSize="12px"
+                                fontWeight="500"
+                                height="auto"
+                                padding="4px 8px"
+                                m="8px 0"
+                                onClick={handleDone}
+                            >
+                                {__('Update', 'zenboards')}
+                            </Button>
+                        ) : (
+                            columnMenu
+                        )}
+                    </Flex>
+
+                    <Flex alignItems="flex-end" flexWrap="wrap" gap={1}>
+                        {/* Assignees (interactive, Formik live) */}
+                        {liveAssignees && liveAssignees?.length > 0 ? (
+                            <AvatarGroup size="xs" stacking="last-on-top">
+                                {liveAssignees && liveAssignees?.length > 0 && liveAssignees.map((item) => (
+                                    <Avatar.Root
+                                        key={item.name || item.id}
+                                        className="zenboards-avatar"
+                                        boxSize={6}
+                                        size="xs"
+                                    >
+                                        <Avatar.Fallback name={item.name || item.id} />
+                                        <Avatar.Image src={item?.src ? item?.src : plugin_root_url + "/assets/images/avatar_placeholder.png"} boxSize="24px" onClick={() => setOpenAddMembers(true)} />
+                                        {!disableAssigneeEdit && (
+                                            <Button
+                                                position="absolute"
+                                                bottom="-2px"
+                                                right="-4px"
+                                                bg="red"
+                                                color="#fff"
+                                                borderRadius="50%"
+                                                padding="2px"
+                                                width="auto"
+                                                minWidth="auto"
+                                                height="auto"
+                                                border={'1px solid var(--zenboards-border-color)'}
+                                                className='zenboards-avatar-btn'
+                                                onClick={() => handleRemoveMember(item)}
+                                            >
+                                                <Icon as={RiCloseLargeLine} color='#fff' boxSize="8px" />
+                                            </Button>
+                                        )}
+                                    </Avatar.Root>
+                                ))}
+                            </AvatarGroup>
+                        ) : (
+                            <Button
+                                aria-label="Member"
+                                variant="outline"
+                                size="xs"
+                                color="var(--zenboards-font-color)"
+                                borderRadius="50%"
+                                padding="4px"
+                                width="auto"
+                                minWidth="auto"
+                                height="auto"
+                                border="none"
+                                justifyContent="flex-start"
+                                onClick={() => setOpenAddMembers(true)}
+                            >
+                                <MdPersonAddAlt1 />
+                            </Button>
+                        )}
+
+                        {/* Date selector */}
+                        <Button
+                            onClick={() => { setOpenAddDate(prev => !prev); }}
+                            variant="outline"
+                            size="xs"
+                            color="var(--zenboards-font-color)"
+                            borderRadius="4px"
+                            height="auto"
+                            minWidth="auto"
+                            padding={1}
+                            border="none"
+                            justifyContent="flex-start"
+                        >
+                            {dueDate ? <><FiCalendar /> {dueDate}</> : <FiCalendar />}
+                        </Button>
+
+                        <Menu.Root>
+                            <Menu.Trigger asChild>
+                                <Button
+                                    variant="outline"
+                                    size="xs"
+                                    color="var(--zenboards-font-color)"
+                                    borderRadius="4px"
+                                    height="auto"
+                                    minWidth="auto"
+                                    padding={1}
+                                    border="none"
+                                    justifyContent="flex-start"
+                                >
+                                    {priorityOptions.find(opt => opt.value === priorityValue)?.label || (
+                                        <IoFlagSharp />
+                                    )}
+                                </Button>
+                            </Menu.Trigger>
+                            <Portal>
+                                <Menu.Positioner>
+                                    <Menu.Content>
+                                        {priorityOptions.map((option) => (
+                                            <Menu.Item
+                                                key={option.value}
+                                                value={option.value}
+                                                onClick={() => {
+                                                    setFieldValue('priority', option.value);
+                                                    handleSubmit();
+                                                }}
+                                            >
+                                                {option.label}
+                                            </Menu.Item>
+                                        ))}
+                                    </Menu.Content>
+                                </Menu.Positioner>
+                            </Portal>
+                        </Menu.Root>
+                    </Flex >
+                </Flex >
+            )}
+
+            {openAddMembers && (
+                <SelectAndAddMembers
+                    members={filteredMembers}
+                    setSearchQuery={setSearchQuery}
+                    assignees={liveAssignees}
+                    setIsOpen={setOpenAddMembers}
+                    suffix={openAddMembers ? 'task-modal' : 'task-modal-right'}
+                    addAction={handleAssigneeMemberToCard}
+                    removeAction={handleRemoveMember}
+                    top={"100%"}
+                    left={isListTab ? "56%" : "3%"}
+                />
+            )}
+
+            {isOpenAddDate && (
+                <CustomDateDropdown
+                    setIsOpen={setOpenAddDate}
+                    columnIndex={columnIndex}
+                    cardIndex={cardIndex}
+                    cardData={formCard}
+                    top={isListTab ? "100%" : "45%"}
+                    left={isListTab ? "60%" : "0"}
+                    dropDownType={'listView'}
+                />
+            )}
+        </>
+    );
 };
 
 export default ColumnCard;

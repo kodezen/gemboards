@@ -3,18 +3,7 @@ import { __ } from '@wordpress/i18n';
 import { Button, Flex } from '@chakra-ui/react';
 import { useParams } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
-import {
-    //   getBoardInitialValue,
-    //   handleAddTaskComment,
-    //   handleCreateCard,
-    //   handleCreateColumn,
-    handleDragEnd,
-    // handleMoveCards,
-    //   handleUpdateColumn,
-    //   handleUpdateTaskPriority,
-    //   moveCardWithinColumn,
-    //   updateTaskCard
-} from './helper.js';
+import { handleDragEnd } from './helper.js';
 import { PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
 import { getBoard } from '@ZBRedux/slices/BoardSlice/BoardSlice';
 import { getMemberListOfBoard } from '@ZBRedux/slices/BoardSlice/boardMember/boardMember';
@@ -30,7 +19,6 @@ import { GiAncientColumns } from "react-icons/gi";
 import { FaList } from 'react-icons/fa6';
 import Backlog from './scrum/scrumComponents/TaskViewTabs/Backlog.js';
 import ActiveSprint from './scrum/scrumComponents/TaskViewTabs/ActiveSprint.js';
-
 
 const TaskViewCopy = () => {
     const { data: kanabanBoards, scrumBoards } = useSelector((state) => state.boards);
@@ -243,11 +231,8 @@ const TaskViewCopy = () => {
                 <TaskSkeleton />
             ) : (
                 <>
-                    {/* <BoardTopBar /> */}
-
                     <ZBTabs
                         tabs={tabs}
-                        // tabs={[]}
                         defaultValue="List"
                         localStorageKey="zenboard-board-type-view"
                         externalItem={
@@ -266,7 +251,7 @@ const TaskViewCopy = () => {
                                 boardId={urlBoardId}
                                 /> */}
 
-                                <Button variant="outline" size="sm" onClick={() => setIsOpenTaskDrawer(true)}>
+                                <Button variant="outline" size="sm" onClick={() => setIsOpenTaskDrawer(!isOpenTaskDrawer)}>
                                     <IoFilter />
                                     {__('Filter', 'zenboards')}
                                 </Button>
@@ -277,7 +262,7 @@ const TaskViewCopy = () => {
                     <TaskFilter
                         open={isOpenTaskDrawer}
                         onClose={() => {
-                            setIsOpenTaskDrawer(false)
+                            setIsOpenTaskDrawer(!isOpenTaskDrawer)
                         }}
                         members={matchedBoard?.board_assignee || []}
                         columns={matchedBoard?.columns || []}

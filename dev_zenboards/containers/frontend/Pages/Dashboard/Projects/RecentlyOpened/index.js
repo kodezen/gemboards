@@ -5,6 +5,8 @@ import { LuSquareKanban } from "react-icons/lu";
 import { FaRegFolder } from "react-icons/fa6";
 import { LuFileX2 } from "react-icons/lu";
 import { API, namespace } from "@ZBUtils/helper";
+import BoxView from '@ZBComponents/BoxView/BoxView';
+import MarketingTag from '@ZBComponents/MarketingTag';
 
 const RecentlyOpened = () => {
   const [data, setData] = useState([]);
@@ -40,61 +42,50 @@ const RecentlyOpened = () => {
   }
 
   return (
-    <Flex
-      border='1px solid var(--zenboards-border-color)'
-      flexDirection='column'
-      borderRadius='6px'
-      height='100%'
-    >
-      <Text
-        borderBottom="1px solid var(--zenboards-border-color)"
-        fontWeight='500'
-        padding={4}
-      >
-        {__('Recently open', 'zenboards')}
-      </Text>
-
-      {data.length > 0 ? (
-        <Box height='100%'>
-          {data.map((item, index) => (
-            <Flex key={index} padding='12px 0px 12px 16px' flexDir='column' gap={3}>
-              <Flex alignItems='center' gap={2}>
-                <LuSquareKanban />
-                <Text fontSize='0.875rem'>{__('Board', 'zenboards')}</Text>
-                <Box color='var(--zenboards-gray-color)'>•</Box>
-                <Text fontSize='0.75rem' color='var(--zenboards-gray-color)'>
-                  {item.title}
-                </Text>
+    <>
+      <BoxView title={__("Recently open", "zenboards")}>
+        {data.length > 0 ? (
+          <>
+            {data.map((item, index) => (
+              <Flex key={index} padding='12px 0px 12px 16px' flexDir='column' gap={3}>
+                <Flex alignItems='center' gap={2}>
+                  <LuSquareKanban />
+                  <Text fontSize='0.875rem'>{__('Board', 'zenboards')}</Text>
+                  <Box color='var(--zenboards-gray-color)'>•</Box>
+                  <Text fontSize='0.75rem' color='var(--zenboards-gray-color)'>
+                    {item.title}
+                  </Text>
+                </Flex>
               </Flex>
-            </Flex>
-          ))}
-        </Box>
-      ) : (
-        <Box height='100%'>
-          <Flex
-            flexDirection='column'
-            justifyContent='center'
-            alignItems='center'
-            padding='24px 16px'
-            gap={4}
-            height='100%'
-          >
-            <LuFileX2 size={30} />
-            <Text fontWeight='600'>
-              {__('No recently opened items', 'zenboards')}
-            </Text>
-            <Text
-              textAlign='center'
-              paddingInline={4}
-              fontSize='0.875rem'
-              color='var(--zenboards-gray-color)'
+            ))}
+          </>
+        ) : (
+          <>
+            <Flex
+              flexDirection='column'
+              justifyContent='center'
+              alignItems='center'
+              padding='24px 16px'
+              gap={4}
+              height='100%'
             >
-              {__('You haven’t opened any items yet. Start by opening one to see it here.', 'zenboards')}
-            </Text>
-          </Flex>
-        </Box>
-      )}
-    </Flex>
+              <LuFileX2 size={30} />
+              <Text fontWeight='600'>
+                {__('No recently opened items', 'zenboards')}
+              </Text>
+              <Text
+                textAlign='center'
+                paddingInline={4}
+                fontSize='0.875rem'
+                color='var(--zenboards-gray-color)'
+              >
+                {__('You haven’t opened any items yet. Start by opening one to see it here.', 'zenboards')}
+              </Text>
+            </Flex>
+          </>
+        )}
+      </BoxView>
+    </>
   );
 };
 

@@ -6,7 +6,7 @@ import { createColumn, deleteColumn, sortColumn, updateColumn } from "./columns/
 import { archiveCard, createCard, deleteCard, moveCard, sortCardOrder, updateCard } from "./cards/cards";
 import { addMemberToBoard, getMemberListOfBoard, removeMemberFromBoard } from "./boardMember/boardMember";
 import { addMemberToCard, removeMemberFromCard } from "./cardMember/cardMember";
-import { addTaskComment } from "./comments/comments";
+import { addTaskComment, deleteTaskComment, updateTaskComment } from "./comments/comments";
 import { addCheckListInCard, deleteCheckListInCard, toggleCheckListItem } from "./checkList/checkList";
 import { setTaskPriority, createLabel, deleteLabel, updateTaskLabels } from "./TaskDetailsActions/TaskDetailsActions";
 import { deleteProject } from "../projectSlice/projectSlice";
@@ -904,16 +904,20 @@ const boardSlice = createSlice({
                     foundSprint.cards = foundSprint.cards.map(c => (Number(c.task_id)) === Number(data.task_id) ? { ...c, ...data } : c);
                 }
 
-                const board = state.data.find(b => Number(b.id) === Number(cardData.id));
+                const board = state.data.find(b => Number(b.id) === Number(cardData.board_id));
                 if (!board) return;
 
                 const column = board.columns.find(c => Number(c.id) === Number(cardData.column_id));
                 if (!column) return;
 
-                const card = column.cards.find(c => c.task_id === data.task_id);
-                if (!card) return;
-
-                Object.assign(card, data); // shallow merge of updated fields
+                column.cards = column.cards.map(c => {
+                    if (Number(c.task_id) === Number(data.task_id)) {
+                        return {
+                            ...c, ...cardData, ...data
+                        }
+                    }
+                    return c;
+                });
             })
             // board management
             .addCase(addMemberToBoard.fulfilled, (state, action) => {
@@ -983,7 +987,27 @@ const boardSlice = createSlice({
             })
             // task management
             .addCase(addTaskComment.fulfilled, (state, action) => {
-                const { res, board_id, column_id, task_id } = action.payload;
+                const { res, board_id, column_id } = action.payload;
+
+                const board = state.data.find(b => Number(b.id) === Number(board_id));
+                if (!board) return;
+
+                const column = board.columns.find(c => Number(c.id) === Number(column_id));
+                if (!column) return;
+
+                const card = column.cards.find(c => Number(c.task_id) === Number(res.task_id));
+                if (!card) return;
+
+                card.comments = [...card.comments, {
+                    author: res?.author,
+                    avatar: res?.avatar,
+                    content: res?.content,
+                    id: res?.id,
+                    date_time: res?.date,
+                }];
+            })
+            .addCase(updateTaskComment.fulfilled, (state, action) => {
+                const { comment_id, comment, task_id, board_id, column_id } = action.payload;
 
                 const board = state.data.find(b => Number(b.id) === Number(board_id));
                 if (!board) return;
@@ -994,7 +1018,29 @@ const boardSlice = createSlice({
                 const card = column.cards.find(c => Number(c.task_id) === Number(task_id));
                 if (!card) return;
 
-                card.comments = [...card.comments, res];
+                card.comments = card.comments.map(item => {
+                    if (Number(item.id) === Number(comment_id)) {
+                        return {
+                            ...item,
+                            content: comment,
+                        }
+                    }
+                    return item;
+                })
+            })
+            .addCase(deleteTaskComment.fulfilled, (state, action) => {
+                const { comment_id, task_id, board_id, column_id } = action.payload;
+
+                const board = state.data.find(b => Number(b.id) === Number(board_id));
+                if (!board) return;
+
+                const column = board.columns.find(c => Number(c.id) === Number(column_id));
+                if (!column) return;
+
+                const card = column.cards.find(c => Number(c.task_id) === Number(task_id));
+                if (!card) return;
+
+                card.comments = card.comments.filter(item => (Number(item.id) !== Number(comment_id)))
             })
             .addCase(addCheckListInCard.fulfilled, (state, action) => {
                 const { res, board_id, column_id, task_id } = action.payload;

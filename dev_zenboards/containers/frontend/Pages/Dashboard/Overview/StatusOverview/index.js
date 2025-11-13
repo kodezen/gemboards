@@ -1,5 +1,6 @@
 import { Flex, Text, Box } from '@chakra-ui/react';
 import { __ } from '@wordpress/i18n';
+import BoxView from '@ZBComponents/BoxView/BoxView';
 import React from 'react';
 import { Cell, Pie, PieChart, Tooltip, Legend } from 'recharts';
 
@@ -10,7 +11,7 @@ const COLORS_MAP = {
 };
 
 const StatusOverview = ({ statusOverview }) => {
-  
+
   const data = statusOverview?.map(item => ({
     name: item.title,
     value: parseInt(item.card_count),
@@ -90,51 +91,41 @@ const StatusOverview = ({ statusOverview }) => {
   };
 
   return (
-    <Flex flexDirection="column" gap={4}>
-      <Text
-        borderBottom="1px solid var(--zenboards-border-color)"
-        fontWeight="500"
-        padding={4}
-      >
-        {__('Status overview', 'zenboards')}
-      </Text>
+    <BoxView title={__("Status overview", "zenboards")} width="calc(50% - 8px)">
+      <PieChart width={400} height={400}>
+        <Pie
+          data={data}
+          cx={120}
+          cy={200}
+          innerRadius={80}
+          outerRadius={100}
+          fill="#8884d8"
+          paddingAngle={0}
+          dataKey="value"
+          stroke="#fff"
+          strokeWidth={0}
+          isAnimationActive={false}
+          startAngle={90}
+          endAngle={-270}
+          label={renderCenterLabel}
+        >
+          {data?.map((entry, index) => (
+            <Cell
+              key={`cell-${index}`}
+              fill={COLORS_MAP[entry.name] || '#ccc'}
+            />
+          ))}
+        </Pie>
 
-      <Flex>
-        <PieChart width={400} height={400}>
-          <Pie
-            data={data}
-            cx={120}
-            cy={200}
-            innerRadius={80}
-            outerRadius={100}
-            fill="#8884d8"
-            paddingAngle={0}
-            dataKey="value"
-            stroke="#fff"
-            strokeWidth={0}
-            isAnimationActive={false}
-            startAngle={90}
-            endAngle={-270}
-            label={renderCenterLabel}
-          >
-            {data?.map((entry, index) => (
-              <Cell
-                key={`cell-${index}`}
-                fill={COLORS_MAP[entry.name] || '#ccc'}
-              />
-            ))}
-          </Pie>
-
-          <Tooltip content={<CustomTooltip />} />
-          <Legend
-            layout="vertical"
-            verticalAlign="middle"
-            align="right"
-            content={renderLegend}
-          />
-        </PieChart>
-      </Flex>
-    </Flex>
+        <Tooltip content={<CustomTooltip />} />
+        <Legend
+          layout="vertical"
+          verticalAlign="middle"
+          align="right"
+          content={renderLegend}
+        />
+      </PieChart>
+    </BoxView>
   );
 };
 

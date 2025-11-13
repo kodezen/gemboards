@@ -1,14 +1,16 @@
 import React, { useState, useRef, useEffect } from 'react';
+
 import "./styles.scss";
 
-const ZenComTooltip = ({
+const ZenBoardsTooltip = ({
     children,
     content,
     position = 'top',
     showArrow = true,
     disabled = false,
     variant = "light-blue",
-    delay = 150 
+    delay = 150,
+    suffix,
 }) => {
     const [visible, setVisible] = useState(false);
     const timeoutRef = useRef(null);
@@ -55,25 +57,30 @@ const ZenComTooltip = ({
         };
     }, []);
 
+    const classNames = [
+        "zenboards-tooltip",
+        suffix && `zenboards-tooltip--${suffix}`
+    ].filter(Boolean).join(" ")
+
     return (
         <div
-            className="zencom-tooltip"
+            className={classNames}
             onMouseEnter={showTooltip}
             onMouseLeave={hideTooltip}
         >
             {children}
             {shouldShow && visible && (
                 <div 
-                    className={`zencom-tooltip__box zencom-tooltip__variant--${variant} zencom-tooltip__box--${position}`}
+                    className={`zenboards-tooltip__box zenboards-tooltip__variant--${variant} zenboards-tooltip__box--${position}`}
                     onMouseEnter={handleTooltipMouseEnter}
                     onMouseLeave={handleTooltipMouseLeave}
                 >
                     {content}
-                    {showArrow && <div className={`zencom-tooltip__arrow zencom-tooltip__arrow--${position}`} />}
+                    {showArrow && <div className={`zenboards-tooltip__arrow zenboards-tooltip__arrow--${position}`} />}
                 </div>
             )}
         </div>
     );
 };
 
-export default ZenComTooltip;
+export default ZenBoardsTooltip;
