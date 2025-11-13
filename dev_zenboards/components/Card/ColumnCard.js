@@ -225,7 +225,7 @@ const ColumnCard = ({
                 <>
                     <Table.Root size="sm" interactive>
                         <Table.Body>
-                            <Table.Row>
+                            <Table.Row {...listeners}>
                                 <Table.Cell htmlWidth="55%">
                                     <Flex
                                         alignItems="center"
