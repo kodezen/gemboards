@@ -213,6 +213,7 @@ const SortableColumn = ({
         direction="column"
         gap={isListTab ? "0px" : "8px"}
         width={tabView === "Grid" ? "256px" : "100%"}
+        mb={tabView === "Grid" ? "40px" : "0px"}
         bg={tabView === "Grid" ? adjustOpacity(baseBg, 0.06) : "transparent"}
         {...listeners}
       >
@@ -229,22 +230,6 @@ const SortableColumn = ({
           bg={adjustOpacity(baseBg, 0.06)}
         >
           <Flex align="center" gap="8px">
-            {/* Drag handle icon — only this triggers drag */}
-            {/* {!isListTab && (
-              <Icon
-                {...listeners}
-                aria-label="drag"
-                as={RxDragHandleDots2}
-                size="sm"
-                variant="ghost"
-                color="gray.500"
-                cursor="grab"
-                zIndex="10"
-                _hover={{ bg: 'transparent', color: 'gray.700' }}
-                _active={{ cursor: 'grabbing' }}
-              />
-            )} */}
-
             <Editable.Root defaultValue={column?.title || "Click to edit"}>
               <Editable.Preview
                 bg={baseBg}
@@ -361,7 +346,6 @@ const SortableColumn = ({
                   bg="rgba(255,255,255,0.1)"
                 />
               )}
-
             </SortableContext>
           </>
         )}

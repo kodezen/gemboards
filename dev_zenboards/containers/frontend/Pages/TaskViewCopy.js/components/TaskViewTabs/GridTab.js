@@ -43,8 +43,7 @@ const GridTab = ({
                 gap="8px"
                 alignItems="flex-start"
                 w="fit-content"
-                height="calc(100vh - 108px)"
-            // height="calc(100vh - 154px)" // use this after adding board top bar
+                height="calc(100vh - 168px)"
             >
                 <DndContext
                     sensors={sensors}

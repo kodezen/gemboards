@@ -64,7 +64,7 @@ const ZenBoardsTooltip = ({
     const classNames = [
         "zenboards-tooltip",
         suffix && `zenboards-tooltip--${suffix}`
-    ].filter(Boolean).join(" ")
+    ].filter(Boolean).join(" ");
 
     return (
         <div
@@ -75,8 +75,7 @@ const ZenBoardsTooltip = ({
             {children}
             {shouldShow && visible && (
                 <div 
-                      className={`zenboards-tooltip__box zenboards-tooltip__variant--${variant} zenboards-tooltip__box--${position} ${visible ? 'zenboards-tooltip__box--visible' : ''}`}
-
+                    className={`zenboards-tooltip__box zenboards-tooltip__variant--${variant} zenboards-tooltip__box--${position} ${visible ? 'zenboards-tooltip__box--visible' : ''}`}
                     onMouseEnter={handleTooltipMouseEnter}
                     onMouseLeave={handleTooltipMouseLeave}
                 >
