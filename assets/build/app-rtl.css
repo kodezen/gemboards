@@ -1519,6 +1519,36 @@ body {
   background: transparent;
 }
 
+.react-datepicker {
+  border: none;
+  padding: 0px;
+}
+.react-datepicker__header {
+  background: transparent;
+  border: none;
+}
+.react-datepicker__navigation--next {
+  left: 12px;
+}
+.react-datepicker__navigation--previous {
+  right: 12px;
+}
+.react-datepicker__month {
+  margin: 0;
+}
+.react-datepicker__month-container {
+  width: 100%;
+}
+.react-datepicker__current-month {
+  font-weight: 500;
+}
+.react-datepicker__day--selected {
+  background: var(--zenboards-primary-color);
+}
+.react-datepicker__day--selected:hover {
+  background: var(--zenboards-primary-color) !important;
+}
+
 .zenboards-notification {
   display: flex;
   align-items: center;

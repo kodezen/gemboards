@@ -1,0 +1,29 @@
+.react-datepicker {
+    border: none;
+    padding: 0px;
+    &__header {
+        background: transparent;
+        border: none;
+    }
+    &__navigation--next {
+        right: 12px;
+    }
+    &__navigation--previous {
+        left: 12px;
+    }
+    &__month {
+        margin: 0;
+    }
+    &__month-container {
+        width: 100%;
+    }
+    &__current-month {
+        font-weight: 500;
+    }
+    &__day--selected {
+        background: var(--zenboards-primary-color);
+        &:hover {
+            background: var(--zenboards-primary-color) !important;
+        }
+    }
+}

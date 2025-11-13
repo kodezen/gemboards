@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { Button, Flex, Input, Text } from '@chakra-ui/react';
+import { Button, Flex, Input, Separator, Text } from '@chakra-ui/react';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
 import { formatDateForTaskDetails } from '@ZBUtils/helper';
@@ -30,10 +30,9 @@ const CustomDateDropdown = ({ setIsOpen, top, left, dropDownType }) => {
     return (
         <Flex
             flexDirection="column"
-            gap="8px"
             width="268px"
             borderRadius="4px"
-            padding="12px"
+            padding="12px 0"
             borderWidth="1px"
             position="absolute"
             top={top ?? '270px'}
@@ -43,49 +42,66 @@ const CustomDateDropdown = ({ setIsOpen, top, left, dropDownType }) => {
             boxShadow="var(--zenboards-box-shadow)"
             ref={containerRef}
         >
-            {/* Date Picker */}
+            <Flex alignItems="center" justifyContent="space-between" gap="4px" height="auto" borderBottom="1px solid var(--zenboards-border-color)" padding="0 12px 16px 12px" mb={4}>
+                <Text
+                    fontSize="14px"
+                    fontWeight="500"
+                    lineHeight="16px"
+                >
+                    {__('Due Date', 'zenboards')}
+                </Text>
+                <Input
+                    value={tempDate ? formatDateForTaskDetails(tempDate) : ''}
+                    readOnly
+                    placeholder={__('No date added', 'zenboards')}
+                    border="none"
+                    padding="0"
+                    textAlign="end"
+                    height="auto"
+                    width="50%"
+                    style={{ caretColor: 'var(--zenboards-primary-color)', outlineColor: 'transparent' }}
+                />
+            </Flex>
+
             <DatePicker
                 selected={tempDate}
-                onChange={(date) => setTempDate(date)}      // ✅ local state only
+                onChange={(date) => setTempDate(date)}
                 dateFormat="yyyy-MM-dd"
                 inline
             />
 
-            {/* Due Date */}
-            <Flex gap="4px" flexDirection="column">
-                <Text fontSize="14px" fontWeight="600">
-                    {__('Due Date', 'zenboards')}
-                </Text>
-                <Flex gap="4px">
-                    <Input
-                        width="50%"
-                        value={tempDate ? formatDateForTaskDetails(tempDate) : ''}
-                        readOnly
-                        placeholder="YYYY-MM-DD"
-                    />
-                </Flex>
-            </Flex>
+            <Separator width="100%" m="16px 0" />
 
-            <Flex gap="4px" alignItems="center" flexDirection="column" width="100%">
+            <Flex gap="12px" alignItems="center" width="100%" padding="0 12px">
                 <Button
-                    width="100%"
+                    width="calc(50% - 6px)"
+                    variant="plain"
                     size="xs"
-                    variant="solid"
-                    bg="var(--zenboards-primary-color)"
-                    onClick={handleSave}
-                >
-                    {__('Save', 'zenboards')}
-                </Button>
-                <Button
-                    width="100%"
-                    size="xs"
-                    variant="outline"
+                    fontSize="12px"
+                    fontWeight="500"
+                    lineHeight="16px"
+                    padding="8px 10px"
+                    border="1px solid var(--zenboards-border-color)"
                     onClick={() => {
                         setTempDate(null);
                         setFieldValue('due_date', "");
                     }}
                 >
                     {__('Remove', 'zenboards')}
+                </Button>
+
+                <Button
+                    width="calc(50% - 6px)"
+                    size="xs"
+                    fontSize="12px"
+                    fontWeight="500"
+                    lineHeight="16px"
+                    padding="8px 10px"
+                    bg="var(--zenboards-primary-color)"
+                    color="#fff"
+                    onClick={handleSave}
+                >
+                    {__('Save', 'zenboards')}
                 </Button>
             </Flex>
         </Flex>
