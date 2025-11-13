@@ -11,6 +11,9 @@ import ResizeAbleTextArea from '@ZBComponents/ResizeAbleTextArea';
 import CustomDateDropdown from '../../ViewTaskDrawer/CustomDateSelector';
 import { FiCalendar } from 'react-icons/fi';
 import { MdPersonAddAlt1 } from 'react-icons/md';
+import SelectAndAddMembers from '@ZBComponents/SelectAndAddMembers';
+import { addMemberToCard } from '@ZBRedux/slices/BoardSlice/cardMember/cardMember';
+import { showNotification } from '@ZBRedux/slices/notificationSlice/notificationSlice';
 
 const GridRow = ({
     newTask,
@@ -24,9 +27,39 @@ const GridRow = ({
     const dispatch = useDispatch();
     const [openAddDate, setOpenAddDate] = useState(false);
     const [openAddMembers, setOpenAddMembers] = useState(false);
-    const onSubmitHandler = (values, actions) => {
+    const onSubmitHandler = async (values, actions) => {
         actions.setSubmitting(true)
-        dispatch(createCard(values)).finally(() => actions.setSubmitting(false))
+        if (!values.title) {
+            dispatch(showNotification({
+                message: __("Title Missing!", "zencommunity"),
+                isShow: true,
+                type: "error",
+            }))
+            actions.setSubmitting(false)
+            return;
+        }
+        const { assignees, ...rest } = values;
+        dispatch(createCard(rest)).then(async ({ payload }) => {
+            if (payload.res.id) {
+                const responses = [];
+                const addPromises = assignees.map(item =>
+                    dispatch(
+                        addMemberToCard({
+                            board_id: payload.boardId,
+                            column_id: payload.columnId,
+                            card_id: payload.res.id,
+                            user_id: item.id,
+                        })
+                    ))
+                const results = await Promise.all(addPromises);
+                responses = results.map(r => r.payload ?? r);
+                actions.setSubmitting(false)
+            }
+
+            actions.setSubmitting(false)
+            setNewTask({ title: '', assignees: [], priority: '', dueDate: null });
+            setOpenTaskInput(false);
+        })
     }
 
     const initialValues = useMemo(() => ({
@@ -160,56 +193,20 @@ const GridRow = ({
                                 </Portal>
                             </Menu.Root>
 
-                            {/* <Button
-                                aria-label="Member"
-                                variant="outline"
-                                size="xs"
-                                color="var(--zenboards-font-color)"
-                                borderRadius="4px"
-                                height="auto"
-                                padding={1}
-                                border="none"
-                                width="100%"
-                                justifyContent="flex-start"
-                                onClick={() => setOpenAddMembers(true)}
-                            >
-                                <MdPersonAddAlt1 /> {__('Add member', 'zenboards')}
-                            </Button> */}
 
-                            {openAddMembers && (
-                                <SelectAndAddMembers
-                                    members={filteredMembers}
-                                    setSearchQuery={setSearchQuery}
-                                    assignees={values?.assignees}
-                                    setIsOpen={setOpenAddMembers}
-                                    suffix={openAddMembers ? 'task-modal' : 'task-modal-right'}
-                                    addAction={(member) => {
-                                        const userId = member?.ID || member?.id;
-                                        const existing = Array.isArray(newTask?.assignees) ? newTask.assignees : [];
-                                        const already = existing.some(a => (a?.ID || a?.id) === userId);
-                                        const memberObj = { id: userId, name: member?.name, avatar: member?.avatar };
-                                        const nextLocal = already ? existing : [...existing, memberObj];
-                                        setNewTask(prev => ({ ...prev, assignees: nextLocal }));
 
-                                        const existingFormik = Array.isArray(values?.assignees) ? values.assignees : [];
-                                        const alreadyFormik = existingFormik.some(a => (a?.ID || a?.id) === userId);
-                                        const nextFormik = alreadyFormik ? existingFormik : [...existingFormik, memberObj];
-                                        setFieldValue('assignees', nextFormik);
-                                    }}
-                                    removeAction={(member) => {
-                                        const userId = member?.ID || member?.id;
-                                        const existing = Array.isArray(newTask?.assignees) ? newTask.assignees : [];
-                                        const nextLocal = existing.filter(a => (a?.ID || a?.id) !== userId);
-                                        setNewTask(prev => ({ ...prev, assignees: nextLocal }));
-
-                                        const existingFormik = Array.isArray(values?.assignees) ? values.assignees : [];
-                                        const nextFormik = existingFormik.filter(a => (a?.ID || a?.id) !== userId);
-                                        setFieldValue('assignees', nextFormik);
-                                    }}
-                                    top="125%"
-                                    left="0%"
-                                />
-                            )}
+                            <SelectAndAddMembers
+                                assignees={values?.assignees}
+                                setIsOpen={setOpenAddMembers}
+                                isOpen={openAddMembers}
+                                suffix={openAddMembers ? 'task-modal' : 'task-modal-right'}
+                                addAction={(member) => {
+                                    setFieldValue('assignees', [...values.assignees, member]);
+                                }}
+                                removeAction={(member) => {
+                                    setFieldValue('assignees', values.assignees.filter(item => Number(item.id) !== Number(member.id)));
+                                }}
+                            />
 
                             <Flex alignItems="center" gap="8px" mt={2}>
                                 <Button
@@ -228,8 +225,6 @@ const GridRow = ({
                                         setFieldValue('due_date', newTask.dueDate || null);
                                         setFieldValue('column_id', column?.id);
                                         handleSubmit();
-                                        setOpenTaskInput(false);
-                                        setNewTask({ title: '', assignees: [], priority: '', dueDate: null });
                                     }}
                                 >
                                     {__('Save', 'zenboards')}
@@ -250,7 +245,7 @@ const GridRow = ({
                                         setNewTask({ title: '', assignees: [], priority: '', dueDate: null });
                                     }}
                                     border="1px solid var(--zenboards-border-color)"
-                                    _hover={{bg: "var(--zenboards-border-color)", border: "1px solid var(--zenboards-border-color)"}}
+                                    _hover={{ bg: "var(--zenboards-border-color)", border: "1px solid var(--zenboards-border-color)" }}
                                 >
                                     <IoCloseSharp />
                                 </Button>
