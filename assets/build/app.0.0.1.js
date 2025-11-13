@@ -9891,8 +9891,6 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/checkbox/checkbox.js");
 /* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/avatar/avatar.js");
 /* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/typography/text.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/button/button.js");
-/* harmony import */ var react_icons_ri__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! react-icons/ri */ "./node_modules/react-icons/ri/index.mjs");
 /* harmony import */ var react_icons_ci__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! react-icons/ci */ "./node_modules/react-icons/ci/index.mjs");
 /* harmony import */ var _ZBHooks_index__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @ZBHooks/index */ "./dev_zenboards/hooks/index.js");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
@@ -9941,9 +9939,7 @@ const SelectAndAddMembers = ({
   };
   const headingLabel = ['task-modal', 'task-modal-right'].includes(suffix) && isHaveAssigned ? (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Card Members", "zenboards") : ['task-modal', 'task-modal-right'].includes(suffix) ? (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Board Members", "zenboards") : suffix === 'column-card' && isHaveAssigned ? (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Card Members", "zenboards") : (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Select Users", "zenboards");
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
-    flexDirection: "column"
-    // gap="8px"
-    ,
+    flexDirection: "column",
     width: "230px",
     borderRadius: "4px",
     position: "absolute",
@@ -9967,9 +9963,7 @@ const SelectAndAddMembers = ({
         as: react_icons_ci__WEBPACK_IMPORTED_MODULE_7__.CiSearch,
         ml: 3,
         boxSize: "16px"
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Input
-      // value={searchQuery}
-      , {
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Input, {
         onChange: e => setSearchQuery(e.target.value),
         width: "100%",
         placeholder: "Search...",
@@ -9990,45 +9984,42 @@ const SelectAndAddMembers = ({
       overflowY: "auto",
       padding: "6px 12px",
       onClick: e => e.stopPropagation(),
-      children: nonAssignedMembers.length > 0 ? nonAssignedMembers?.map(member => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
-        width: "100%",
-        justifyContent: "space-between",
-        alignItems: "center",
-        cursor: "pointer",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.CheckboxRoot, {
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.CheckboxHiddenInput, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.CheckboxControl, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.CheckboxLabel, {
-            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
-              gap: "8px",
-              onClick: () => addAction(member),
-              alignItems: "center",
-              width: "100%",
-              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.AvatarRoot, {
-                size: "xs",
-                boxSize: "24px",
-                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.AvatarFallback, {
-                  name: member.name
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.AvatarImage, {
-                  src: member.avatar
+      children: members.length > 0 ? members?.map(member => {
+        const assigned = isAssigned(member.id);
+        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
+          width: "100%",
+          justifyContent: "space-between",
+          alignItems: "center",
+          cursor: "pointer",
+          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.CheckboxRoot, {
+            checked: assigned,
+            onCheckedChange: () => assigned ? removeAction(member) : addAction(member),
+            colorPalette: "blue",
+            size: "sm",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.CheckboxHiddenInput, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.CheckboxControl, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.CheckboxLabel, {
+              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
+                gap: "8px",
+                alignItems: "center",
+                width: "100%",
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.AvatarRoot, {
+                  size: "xs",
+                  boxSize: "24px",
+                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.AvatarFallback, {
+                    name: member.name
+                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.AvatarImage, {
+                    src: member.avatar
+                  })]
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.Text, {
+                  fontSize: "14px",
+                  fontWeight: "400",
+                  color: "var(--zenboards-font-color)",
+                  children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)(member.name, "zenboards")
                 })]
-              }, member.id), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.Text, {
-                fontSize: "14px",
-                fontWeight: "400",
-                color: "var(--zenboards-font-color)",
-                children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)(member.name, "zenboards")
-              })]
-            })
-          })]
-        }), isAssigned(member.id) && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_14__.Button, {
-          _hover: {
-            bg: "gray.200"
-          },
-          variant: "ghost",
-          padding: "2px",
-          size: "xs",
-          onClick: () => removeAction(member),
-          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(react_icons_ri__WEBPACK_IMPORTED_MODULE_15__.RiCloseLargeLine, {})
-        })]
-      })) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.Text, {
+              })
+            })]
+          })
+        }, member.id);
+      }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.Text, {
         fontSize: "14px",
         fontWeight: "400",
         color: "var(--zenboards-font-color)",

@@ -56,7 +56,6 @@ const SelectAndAddMembers = ({
     return (
         <Flex
             flexDirection="column"
-            // gap="8px"
             width="230px"
             borderRadius="4px"
             position="absolute"
@@ -68,13 +67,6 @@ const SelectAndAddMembers = ({
             onClick={(e) => e.stopPropagation()}
             ref={containerRef}
         >
-
-            {/* <Flex justifyContent="space-between" alignItems="center">
-                <Text fontSize="14px" fontWeight="600">{__("Select Members", "zenboards")}</Text>
-                <Button variant="ghost" padding="2px" size="xs" onClick={() => setIsOpen(false)}>
-                    <RiCloseLargeLine />
-                </Button>
-            </Flex> */}
             <Box
                 width="calc(100% - 8px)"
                 border="1px solid var(--zenboards-border-color)"
@@ -85,11 +77,8 @@ const SelectAndAddMembers = ({
                 height="28px"
                 margin="4px auto"
             >
-                {/* <Box ml={3}> */}
                 <Icon as={CiSearch} ml={3} boxSize="16px" />
-                {/* </Box> */}
                 <Input
-                    // value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     width="100%"
                     placeholder="Search..."
@@ -105,44 +94,41 @@ const SelectAndAddMembers = ({
 
             <Separator width="100%" />
 
-            {/* <Flex flexDirection="column" gap="8px">
-                <Text fontSize="14px" fontWeight="600">{headingLabel}</Text>
-
-            </Flex> */}
-
             {loading ? (
                 <Spinner />
             ) : (
                 <Flex flexDirection="column" gap="4px" maxHeight="236px" overflowY="auto" padding="6px 12px" onClick={(e) => e.stopPropagation()}>
-                    {nonAssignedMembers.length > 0 ? nonAssignedMembers?.map((member) => (
-                        <Flex width="100%" justifyContent="space-between" alignItems="center" cursor="pointer">
-                            <Checkbox.Root>
-                                <Checkbox.HiddenInput />
-                                <Checkbox.Control />
-                                <Checkbox.Label>
-                                    <Flex gap="8px" onClick={() => addAction(member)} alignItems="center" width="100%">
-                                        <Avatar.Root size="xs" key={member.id} boxSize="24px">
-                                            <Avatar.Fallback name={member.name} />
-                                            <Avatar.Image src={member.avatar} />
-                                        </Avatar.Root>
-                                        <Text
-                                            fontSize="14px"
-                                            fontWeight="400"
-                                            color="var(--zenboards-font-color)"
-                                        >
-                                            {__(member.name, "zenboards")}
-                                        </Text>
-                                    </Flex>
-                                </Checkbox.Label>
-                            </Checkbox.Root>
-
-                            {isAssigned(member.id) && (
-                                <Button _hover={{ bg: "gray.200" }} variant="ghost" padding="2px" size="xs" onClick={() => removeAction(member)}>
-                                    <RiCloseLargeLine />
-                                </Button>
-                            )}
-                        </Flex>
-                    )) : (
+                    {members.length > 0 ? members?.map((member) => {
+                        const assigned = isAssigned(member.id);
+                        return (
+                            <Flex key={member.id} width="100%" justifyContent="space-between" alignItems="center" cursor="pointer">
+                                <Checkbox.Root
+                                    checked={assigned}
+                                    onCheckedChange={() => assigned ? removeAction(member) : addAction(member)}
+                                    colorPalette="blue"
+                                    size="sm"
+                                >
+                                    <Checkbox.HiddenInput />
+                                    <Checkbox.Control />
+                                    <Checkbox.Label>
+                                        <Flex gap="8px" alignItems="center" width="100%">
+                                            <Avatar.Root size="xs" boxSize="24px">
+                                                <Avatar.Fallback name={member.name} />
+                                                <Avatar.Image src={member.avatar} />
+                                            </Avatar.Root>
+                                            <Text
+                                                fontSize="14px"
+                                                fontWeight="400"
+                                                color="var(--zenboards-font-color)"
+                                            >
+                                                {__(member.name, "zenboards")}
+                                            </Text>
+                                        </Flex>
+                                    </Checkbox.Label>
+                                </Checkbox.Root>
+                            </Flex>
+                        );
+                    }) : (
                         <Text fontSize="14px" fontWeight="400" color="var(--zenboards-font-color)">
                             {__("No members found", "zenboards")}
                         </Text>
