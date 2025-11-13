@@ -107,7 +107,7 @@ const RenderItem = ({
           )}
         </Flex>
 
-        {/* <Flex gap="12px" alignItems="center">
+        <Flex gap="12px" alignItems="center">
           {commentOptions.map((item, index) => (
             <Button
               key={index}
@@ -121,10 +121,10 @@ const RenderItem = ({
               padding={'4px'}
               height={'20px'}
             >
-              {__(item.label, "zenboards")}
+              {item.label}
             </Button>
           ))}
-        </Flex> */}
+        </Flex>
       </Flex>
     </Flex>
   )
