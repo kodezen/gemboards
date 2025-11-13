@@ -10,10 +10,17 @@
         font-size: 14px;
         white-space: nowrap;
         z-index: 100;
-        transition: opacity 0.2s;
-
         background: var(--tooltip-bg);
         color: var(--tooltip-color);
+        transition: opacity 0.2s ease, transform 0.2s ease;
+        opacity: 0;
+        pointer-events: none;
+
+        &.zenboards-tooltip__box--visible {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+            pointer-events: auto;
+        }
 
         &--top {
             bottom: 100%;
@@ -115,6 +122,7 @@
                 width: 256px;
                 white-space: wrap;
                 word-break: break-all;
+
                 &--top {
                     left: 58%;
                 }

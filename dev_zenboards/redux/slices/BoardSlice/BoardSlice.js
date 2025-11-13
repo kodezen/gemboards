@@ -14,7 +14,7 @@ import { deleteProject } from "../projectSlice/projectSlice";
 export const getAllWpUsers = createAsyncThunk('zenBoards/getAllWpUsers', async (_, thunkAPI) => {
     if (current_user_id === "0" || !current_user_id) return;
     try {
-        const response = await API.get(`${rest_url}wp/v2/users`);
+        const response = await API.get(`${rest_url}wp/v2/users?page=1&per_page=100`);
         return response.data;
     } catch (error) {
         thunkAPI.dispatch(

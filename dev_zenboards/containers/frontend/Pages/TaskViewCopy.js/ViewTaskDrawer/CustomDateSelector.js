@@ -1,24 +1,20 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { Button, Flex, Input, Text } from '@chakra-ui/react';
+import { Button, Flex, Input, Separator, Text } from '@chakra-ui/react';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
 import { formatDateForTaskDetails } from '@ZBUtils/helper';
 import { useFormikContext } from 'formik';
-import { RiCloseLargeLine } from "react-icons/ri";
+import { useClickOutside } from '@ZBHooks/index';
 
 const CustomDateDropdown = ({ setIsOpen, top, left, dropDownType }) => {
+    const containerRef = useRef(null);
+    useClickOutside(containerRef, () => setIsOpen(false));
     const { setFieldValue, handleSubmit, values } = useFormikContext();
 
-    const initial = values?.due_date && !isNaN(new Date(values.due_date))
-        ? new Date(values.due_date)
-        : null;
-
-    const [tempDate, setTempDate] = useState(initial);
-
-    const handleSave = async () => {
-        if (tempDate) {
-            setFieldValue('due_date', formatDateForTaskDetails(tempDate));
+    const handleSave = async (date) => {
+        if (date) {
+            setFieldValue('due_date', formatDateForTaskDetails(date));
         }
 
         if (dropDownType !== 'create-task') handleSubmit();
@@ -28,76 +24,77 @@ const CustomDateDropdown = ({ setIsOpen, top, left, dropDownType }) => {
     return (
         <Flex
             flexDirection="column"
-            gap="8px"
             width="268px"
             borderRadius="4px"
-            padding="12px"
+            padding="12px 0"
             borderWidth="1px"
             position="absolute"
             top={top ?? '270px'}
             left={left ?? '270px'}
             zIndex="9999"
             bg="#FFF"
-            boxShadow="0 0 1px 0 rgba(20, 26, 36, 0.30), 0 4px 8px 0 rgba(20, 26, 36, 0.10)"
+            boxShadow="var(--zenboards-box-shadow)"
+            ref={containerRef}
         >
-            {/* Header */}
-            <Flex justifyContent="space-between" alignItems="center">
-                <Text fontSize="14px" fontWeight="600">
-                    {__('Select Due Date', 'zenboards')}
-                </Text>
-                <Button
-                    variant="ghost"
-                    padding="2px"
-                    size="xs"
-                    onClick={() => setIsOpen(false)}
+            <Flex alignItems="center" justifyContent="space-between" gap="4px" height="auto" borderBottom="1px solid var(--zenboards-border-color)" padding="0 12px 16px 12px" mb={4}>
+                <Text
+                    fontSize="14px"
+                    fontWeight="500"
+                    lineHeight="16px"
                 >
-                    <RiCloseLargeLine />
-                </Button>
+                    {__('Due Date', 'zenboards')}
+                </Text>
+                <Input
+                    value={formatDateForTaskDetails(values?.due_date)}
+                    readOnly
+                    placeholder={__('No date added', 'zenboards')}
+                    border="none"
+                    padding="0"
+                    textAlign="end"
+                    height="auto"
+                    width="50%"
+                    style={{ caretColor: 'var(--zenboards-primary-color)', outlineColor: 'transparent' }}
+                />
             </Flex>
 
-            {/* Date Picker */}
             <DatePicker
-                selected={tempDate}
-                onChange={(date) => setTempDate(date)}      // ✅ local state only
+                selected={values?.due_date}
+                onChange={(date) => handleSave(date)}
                 dateFormat="yyyy-MM-dd"
                 inline
             />
 
-            {/* Due Date */}
-            <Flex gap="4px" flexDirection="column">
-                <Text fontSize="14px" fontWeight="600">
-                    {__('Due Date', 'zenboards')}
-                </Text>
-                <Flex gap="4px">
-                    <Input
-                        width="50%"
-                        value={tempDate ? formatDateForTaskDetails(tempDate) : ''}
-                        readOnly
-                        placeholder="YYYY-MM-DD"
-                    />
-                </Flex>
-            </Flex>
+            <Separator width="100%" m="16px 0" />
 
-            <Flex gap="4px" alignItems="center" flexDirection="column" width="100%">
+            <Flex gap="12px" alignItems="center" width="100%" padding="0 12px">
                 <Button
-                    width="100%"
+                    width="calc(50% - 6px)"
+                    variant="plain"
                     size="xs"
-                    variant="solid"
-                    bg="var(--zenboards-primary-color)"
-                    onClick={handleSave}
-                >
-                    {__('Save', 'zenboards')}
-                </Button>
-                <Button
-                    width="100%"
-                    size="xs"
-                    variant="outline"
+                    fontSize="12px"
+                    fontWeight="500"
+                    lineHeight="16px"
+                    padding="8px 10px"
+                    border="1px solid var(--zenboards-border-color)"
                     onClick={() => {
-                        setTempDate(null);
                         setFieldValue('due_date', "");
                     }}
                 >
                     {__('Remove', 'zenboards')}
+                </Button>
+
+                <Button
+                    width="calc(50% - 6px)"
+                    size="xs"
+                    fontSize="12px"
+                    fontWeight="500"
+                    lineHeight="16px"
+                    padding="8px 10px"
+                    bg="var(--zenboards-primary-color)"
+                    color="#fff"
+                    onClick={handleSave}
+                >
+                    {__('Save', 'zenboards')}
                 </Button>
             </Flex>
         </Flex>

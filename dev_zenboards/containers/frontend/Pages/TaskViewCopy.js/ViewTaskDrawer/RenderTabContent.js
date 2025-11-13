@@ -107,24 +107,26 @@ const RenderItem = ({
           )}
         </Flex>
 
-        {/* <Flex gap="12px" alignItems="center">
-          {commentOptions.map((item, index) => (
-            <Button
-              key={index}
-              bg={'transparent'}
-              border={'none'}
-              fontSize="0.75rem"
-              fontWeight="600"
-              color="#161A1D"
-              cursor={"pointer"}
-              onClick={item.onClick}
-              padding={'4px'}
-              height={'20px'}
-            >
-              {__(item.label, "zenboards")}
-            </Button>
-          ))}
-        </Flex> */}
+        {isComment && (
+          <Flex gap="12px" alignItems="center">
+            {commentOptions.map((item, index) => (
+              <Button
+                key={index}
+                bg={'transparent'}
+                border={'none'}
+                fontSize="0.75rem"
+                fontWeight="600"
+                color="#161A1D"
+                cursor={"pointer"}
+                onClick={item.onClick}
+                padding={'4px'}
+                height={'20px'}
+              >
+                {item.label}
+              </Button>
+            ))}
+          </Flex>
+        )}
       </Flex>
     </Flex>
   )
