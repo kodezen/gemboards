@@ -51,7 +51,7 @@ const TopBar = ({ setToggleOpen, toggleOpen }) => {
                 </Flex>
 
                 {/* Center - Search */}
-                <Box
+                {/* <Box
                     border="1px solid var(--zenboards-border-color)"
                     display="flex"
                     alignItems="center"
@@ -70,7 +70,7 @@ const TopBar = ({ setToggleOpen, toggleOpen }) => {
                         width="360px"
                         height="36px"
                     />
-                </Box>
+                </Box> */}
 
                 {/* Right side - Notifications and Profile */}
                 <HStack gap={'12px'}>
