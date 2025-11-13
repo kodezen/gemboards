@@ -58,7 +58,7 @@ const ColumnCard = ({
     const dispatch = useDispatch();
     const navigate = useNavigate();
 
-    const currentBoardMembers = boards?.data.find((item) => parseInt(item.id) === parseInt(boardId))?.board_assignee || [];
+    const currentBoardMembers = boards?.find((item) => parseInt(item.id) === parseInt(boardId))?.board_assignee || [];
 
     const handleAssigneeMemberToCard = (member) => {
         const userId = member?.ID || member?.id;

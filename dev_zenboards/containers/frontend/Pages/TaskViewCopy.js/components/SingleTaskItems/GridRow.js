@@ -25,13 +25,18 @@ const GridRow = ({
 }) => {
     const [isOpen, setIsOpen] = useState(false);
 
-    const dispatch = useDispatch();
     const [openAddDate, setOpenAddDate] = useState(false);
     const [openAddMembers, setOpenAddMembers] = useState(false);
+    const dispatch = useDispatch();
+    const { boardId } = useParams();
+    
     const onSubmitHandler = (values, actions) => {
         actions.setSubmitting(true)
         dispatch(createCard(values)).finally(() => actions.setSubmitting(false))
     }
+
+    const isActiveSprint = localStorage.getItem("zenboard-board-type-view") === "active_sprint";
+    const filteredSprint = sprints && sprints.length > 0 && sprints?.filter(sprint => sprint.is_active && !sprint.is_completed);
 
     const initialValues = useMemo(() => ({
         column_id: column?.id,

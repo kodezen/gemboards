@@ -12,7 +12,9 @@ const ProjectBreadcrumbs = () => {
     const navigate = useNavigate();
     const projects = useSelector(state => state.projects.data);
     const folders = useSelector(state => state.projects.folders);
-    const boards = useSelector(state => state.boards.data || []);
+    const {data: kanabanBoards, scrumBoards} = useSelector(state => state.boards);
+    const boards = [...kanabanBoards, ...scrumBoards];
+
     const dispatch = useDispatch();
 
     const currentBoard = useMemo(() => {
