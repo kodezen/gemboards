@@ -46,8 +46,8 @@ const ItemBackground = ({ onColorChange, onIconChange, showIcons = true }) => {
                     padding="2px"
                     fontWeight="500"
                     fontSize="16px"
-                    minWidth="2rem"
-                    height="2rem"
+                    minWidth="24px"
+                    height="24px"
                 >
                     {showIcons && <ButtonContent />}
                 </Button>

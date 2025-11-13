@@ -137,25 +137,17 @@ const ListTab = ({
                     onClick={() => setOpenColumnInput(true)}
                 >
                     {!openColumnInput && (
-                        <Flex
-                            cursor="pointer"
+                        <Button
+                            width="fit-content"
                             alignItems="center"
                             gap="2px"
+                            p="6px 10px"
                             border="1px dashed var(--zenboards-border-color)"
                             borderRadius="4px"
-                            p="10px 14px"
-                            width="fit-content"
+                            variant="4px"
                         >
-                            <Icon as={GoPlus} size="sm" />
-                            <Text
-                                fontSize="14px"
-                                whiteSpace="nowrap"
-                                fontWeight="600"
-                                color="var(--zenboards-text-color)"
-                            >
-                                {__("Add Another List", "zenboards")}
-                            </Text>
-                        </Flex>
+                            <Icon as={GoPlus} size="sm" /> {__("Add stage", "zenboards")}
+                        </Button>
                     )}
 
                     {openColumnInput && (
