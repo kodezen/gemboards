@@ -6,7 +6,6 @@ import {
     Circle,
     Portal,
     Grid,
-    IconButton,
     Text,
     Separator,
     Button,
@@ -20,7 +19,11 @@ import { kodeZenCustomColors } from '@ZBUtils/helper';
 const allIcons = { ...FaIcons, ...MdIcons };
 
 const ItemBackground = ({ onColorChange, onIconChange, showIcons = true }) => {
-    const [bgColor, setBgColor] = useState('#388BFF');
+    const [bgColor, setBgColor] = useState(() => {
+        const randomColor = kodeZenCustomColors[Math.floor(Math.random() * kodeZenCustomColors.length)];
+        return randomColor || '#388BFF';
+    });
+
     const [selectedLetter, setSelectedLetter] = useState('M');
     const [selectedIcon, setSelectedIcon] = useState(null);
 

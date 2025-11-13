@@ -162,7 +162,7 @@ const ColumnCard = ({
             </>
         ) : (
             titleDraft && titleDraft.length > 45 ? (
-                <ZenBoardsTooltip content={titleDraft} suffix="board-title">
+                <ZenBoardsTooltip content={titleDraft} delay={100} suffix="board-title">
                     <Text fontSize={"sm"} fontWeight="normal" color="var(--zenboards-text-color)" userSelect="none">
                         {sliceString(titleDraft, 45, "...")}
                     </Text>
