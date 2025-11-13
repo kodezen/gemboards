@@ -12,15 +12,9 @@ const CustomDateDropdown = ({ setIsOpen, top, left, dropDownType }) => {
     useClickOutside(containerRef, () => setIsOpen(false));
     const { setFieldValue, handleSubmit, values } = useFormikContext();
 
-    const initial = values?.due_date && !isNaN(new Date(values.due_date))
-        ? new Date(values.due_date)
-        : null;
-
-    const [tempDate, setTempDate] = useState(initial);
-
-    const handleSave = async () => {
-        if (tempDate) {
-            setFieldValue('due_date', formatDateForTaskDetails(tempDate));
+    const handleSave = async (date) => {
+        if (date) {
+            setFieldValue('due_date', formatDateForTaskDetails(date));
         }
 
         if (dropDownType !== 'create-task') handleSubmit();
@@ -51,7 +45,7 @@ const CustomDateDropdown = ({ setIsOpen, top, left, dropDownType }) => {
                     {__('Due Date', 'zenboards')}
                 </Text>
                 <Input
-                    value={tempDate ? formatDateForTaskDetails(tempDate) : ''}
+                    value={formatDateForTaskDetails(values.due_date)}
                     readOnly
                     placeholder={__('No date added', 'zenboards')}
                     border="none"
@@ -64,8 +58,8 @@ const CustomDateDropdown = ({ setIsOpen, top, left, dropDownType }) => {
             </Flex>
 
             <DatePicker
-                selected={tempDate}
-                onChange={(date) => setTempDate(date)}
+                selected={values.due_date}
+                onChange={(date) => handleSave(date)}
                 dateFormat="yyyy-MM-dd"
                 inline
             />
@@ -83,7 +77,6 @@ const CustomDateDropdown = ({ setIsOpen, top, left, dropDownType }) => {
                     padding="8px 10px"
                     border="1px solid var(--zenboards-border-color)"
                     onClick={() => {
-                        setTempDate(null);
                         setFieldValue('due_date', "");
                     }}
                 >
