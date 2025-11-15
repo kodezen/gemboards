@@ -11,8 +11,9 @@ const CustomDateDropdown = ({ setIsOpen, top, left, dropDownType }) => {
     const containerRef = useRef(null);
     useClickOutside(containerRef, () => setIsOpen(false));
     const { setFieldValue, handleSubmit, values } = useFormikContext();
+    const [date, setData] = useState("")
 
-    const handleSave = async (date) => {
+    const handleSave = async () => {
         if (date) {
             setFieldValue('due_date', formatDateForTaskDetails(date));
         }
@@ -59,7 +60,7 @@ const CustomDateDropdown = ({ setIsOpen, top, left, dropDownType }) => {
 
             <DatePicker
                 selected={values?.due_date}
-                onChange={(date) => handleSave(date)}
+                onChange={(date) => setData(date)}
                 dateFormat="yyyy-MM-dd"
                 inline
             />

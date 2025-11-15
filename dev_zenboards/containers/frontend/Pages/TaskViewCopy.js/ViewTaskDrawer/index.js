@@ -11,8 +11,8 @@ import axios from 'axios';
 import Select from 'react-select';
 import AutoSave from '@ZBComponents/Formik/AutoSave';
 import MentionParser from '@ZBComponents/Mention/MentionParser';
-import Labels from './Labels';
-import CardDate from './components/cardDate';
+import Labels from './Labels/index';
+import CardDate from './components/cardDate/index';
 import { updateCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
 import {
     ajax_url, zenboards_nonce, capitalizeFirstLetter
@@ -23,7 +23,7 @@ import { GoTag } from 'react-icons/go';
 import { LuPencilLine } from 'react-icons/lu';
 import { FiUploadCloud } from 'react-icons/fi';
 import { loadingIcon } from '../../../../../../assets/icons';
-import MoveCardDropdown from './MoveCardDropdown';
+import MoveCardDropdown from './MoveCardDropdown/index';
 import ZBTabs from '@ZBComponents/Chakra/Tabs';
 import RenderTabContent from './RenderTabContent';
 import { FaRegFileAlt } from 'react-icons/fa';
@@ -125,7 +125,6 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, }) => {
                                     formData.append('id', id);
 
                                     const response = await axios.post(ajax_url, formData);
-                                    console.log({ response })
                                     if (response.data?.success) {
                                         setFieldValue('attachments', values.attachments.filter(item => Number(item.id) !== Number(id)))
                                         setUploadedPreviews(prev => prev.length > 0 && prev.filter(item => Number(item.id) !== Number(id)))
