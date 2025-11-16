@@ -86,7 +86,7 @@ const ZBTabs = ({
                                 fontWeight: "500",
                             }}
                         >
-                            <Icon boxSize="16px">{tab?.icon}</Icon>
+                            {tab?.icon && <Icon boxSize="16px">{tab?.icon}</Icon>}
                             {tab?.label}
                         </Tabs.Trigger>
                     ))}

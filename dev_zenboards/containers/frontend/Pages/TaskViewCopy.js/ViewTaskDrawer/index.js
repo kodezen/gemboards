@@ -270,6 +270,7 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, }) => {
                                                 hidden
                                                 onChange={(e) => Array.from(e.target.files).forEach(uploadFile)}
                                             />
+                                            
                                             <Flex gap="10px">
                                                 {values?.attachments.length > 0 && (
                                                     <Flex mt={3} wrap="wrap" gap="10px">

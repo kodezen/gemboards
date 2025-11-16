@@ -2588,7 +2588,7 @@ const ZBTabs = ({
           color: "var(--zenboards-primary-color)",
           fontWeight: "500"
         },
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Icon, {
+        children: [tab?.icon && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Icon, {
           boxSize: "16px",
           children: tab?.icon
         }), tab?.label]
