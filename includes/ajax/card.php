@@ -181,7 +181,17 @@ class Card extends AbstractAjaxHandler {
 		}
 
 		do_action( 'zenboards/card/created', $card );
-		wp_send_json_success( $this->get_card_data( $card ) );
+
+		$assignee_list = array_map( function ( $assignee ) {
+			return [
+				'id'     => $assignee->get_user_id(),
+				'name'   => get_the_author_meta( 'display_name', $assignee->get_user_id() ),
+				'avatar' => get_avatar_url( $assignee->get_user_id(), [ 'size' => 96 ] ),
+			];
+		}, $card->get_assignees() );
+		wp_send_json_success( array_merge( $this->get_card_data( $card ), [
+			'assignees' => $assignee_list
+		] ) );
 	}
 
 	public function move_card( $request ) {
