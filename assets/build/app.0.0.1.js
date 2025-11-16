@@ -23182,7 +23182,7 @@ function Backlog() {
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_22__.Text, {
                 m: 0,
                 fontSize: "0.75rem",
-                children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)(`${0}`, "zenboards")
+                children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)(`${backlogCards?.length}`, "zenboards")
               }), !openTaskInput && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_20__.Button, {
                 variant: "plain",
                 justifyContent: "flex-start",
@@ -24635,9 +24635,7 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_12__.createSlice
       if (column_id === 0) {
         const board = state.scrumBoards.find(b => Number(b.id) === Number(board_id));
         if (!board) return;
-        const column = board.backlog_cards.find(c => Number(c.id) === Number(sprint_id));
-        if (!column) return;
-        const card = column.cards.find(c => Number(c.task_id) === Number(task_id));
+        const card = board.backlog_cards.find(c => Number(c.task_id) === Number(task_id));
         if (!card) return;
         card.priority = typeof priority === 'object' ? {
           ...priority

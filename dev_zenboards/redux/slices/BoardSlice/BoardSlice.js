@@ -1126,10 +1126,7 @@ const boardSlice = createSlice({
                     const board = state.scrumBoards.find(b => Number(b.id) === Number(board_id));
                     if (!board) return;
 
-                    const column = board.backlog_cards.find(c => Number(c.id) === Number(sprint_id));
-                    if (!column) return;
-
-                    const card = column.cards.find(c => Number(c.task_id) === Number(task_id));
+                    const card = board.backlog_cards.find(c => Number(c.task_id) === Number(task_id));
                     if (!card) return;
 
                     card.priority = typeof priority === 'object'

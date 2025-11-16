@@ -253,7 +253,7 @@ export default function Backlog() {
                                 </Text>
                                 {/* todo: backlog count */}
                                 <Text m={0} fontSize="0.75rem">
-                                    {__(`${0}`, "zenboards")}
+                                    {__(`${backlogCards?.length}`, "zenboards")}
                                 </Text>
 
                                 {!openTaskInput && (
