@@ -194,7 +194,20 @@ const Labels = ({ cardData = {} }) => {
           p="4px"
           zIndex="1000"
         >
-          <Flex flexDir="column" gap="8px" maxH="200px" overflowY="auto" width="100%">
+          <Flex flexDir="column" gap="8px" maxH="200px" overflowY="auto" width="100%"
+            css={{
+              '&::-webkit-scrollbar': {
+                width: '4px',
+              },
+              '&::-webkit-scrollbar-track': {
+                width: '6px',
+              },
+              '&::-webkit-scrollbar-thumb': {
+                background: "gray.600",
+                borderRadius: '24px',
+              },
+            }}
+          >
             {mergedLabels.length ? (
               mergedLabels.map((label) => {
                 const isChecked = selectedLabels.some(
