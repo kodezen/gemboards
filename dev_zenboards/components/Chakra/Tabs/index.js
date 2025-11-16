@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Flex, Tabs } from "@chakra-ui/react";
+import { Flex, Icon, Tabs } from "@chakra-ui/react";
 
 const ZBTabs = ({
     variant = "unstyled",
@@ -49,13 +49,19 @@ const ZBTabs = ({
                 <Flex justifyContent="space-between" alignItems="center" borderBottom="1px solid var(--zenboards-border-color)" position="relative" padding="0 16px">
                     <Tabs.List borderBottomWidth="0">
                         {tabs.map((tab) => (
-                            <Tabs.Trigger key={tab.value} value={tab.value}
+                            <Tabs.Trigger
+                                key={tab.value}
+                                value={tab.value}
+                                fontSIze="14px"
+                                fontWeight="400"
+                                color="var(--zenboards-font-color)"
                                 _selected={{
                                     borderBottom: "2px solid var(--zenboards-primary-color)",
-                                    color: "var(--zenboards-primary-color)"
+                                    color: "var(--zenboards-primary-color)",
+                                    fontWeight: "500",
                                 }}
                             >
-                                {tab?.icon}
+                                <Icon boxSize="16px">{tab?.icon}</Icon>
                                 {tab?.label}
                             </Tabs.Trigger>
                         ))}
@@ -68,13 +74,19 @@ const ZBTabs = ({
             ) : (
                 <Tabs.List borderBottomWidth="0">
                     {tabs.map((tab) => (
-                        <Tabs.Trigger key={tab.value} value={tab.value}
+                        <Tabs.Trigger
+                            key={tab.value}
+                            value={tab.value}
+                            fontSIze="14px"
+                            fontWeight="400"
+                            color="var(--zenboards-font-color)"
                             _selected={{
                                 borderBottom: "2px solid var(--zenboards-primary-color)",
-                                color: "var(--zenboards-primary-color)"
+                                color: "var(--zenboards-primary-color)",
+                                fontWeight: "500",
                             }}
                         >
-                            {tab?.icon}
+                            <Icon boxSize="16px">{tab?.icon}</Icon>
                             {tab?.label}
                         </Tabs.Trigger>
                     ))}

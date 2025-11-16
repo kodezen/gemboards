@@ -1,16 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import {
-    Box, Button, useRecipe, Flex,
-    Text
+    Button, useRecipe, Text, Icon
 } from '@chakra-ui/react';
 import { useDispatch, useSelector } from 'react-redux';
-import { Formik } from 'formik';
-
-import {
-    getBoardsInitialValue,
-    initialColumnData
-} from './helper';
+import { initialColumnData } from './helper';
 import {
     createBoard,
     getAllBoards,
@@ -18,8 +12,6 @@ import {
     updateBoard
 } from '@ZBRedux/slices/BoardSlice/BoardSlice';
 import { createColumn } from '@ZBRedux/slices/BoardSlice/columns/columns';
-import MyTasksTabContiner from './MyTasksTabContiner';
-import DashboardFormInner from './DashboardFormInner';
 import { IoFilter } from "react-icons/io5";
 import { LuSquareKanban } from "react-icons/lu";
 import ZBTabs from '@ZBComponents/Chakra/Tabs';
@@ -80,7 +72,7 @@ const Dashboard = () => {
         {
             value: "overview",
             label: "Overview",
-            icon: <LuChartColumnBig size={18} />,
+            icon: <LuChartColumnBig/>,
             content: <>
                 <Overview />
             </>
@@ -88,7 +80,7 @@ const Dashboard = () => {
         {
             value: "projects",
             label: "Projects",
-            icon: <LuSquareKanban size={18} />,
+            icon: <LuSquareKanban/>,
             content: <>
                 <Project />
             </>
@@ -97,33 +89,12 @@ const Dashboard = () => {
 
     return (
         <>
-            {/* <Formik
-                enableReinitialize
-                initialValues={getBoardsInitialValue(id, boards.data)}
-                onSubmit={handleSubmit}
-            >
-                <DashboardFormInner 
-                    boards={boards}
-                    layout={layout}
-                    setLayout={setLayout}
-                    templateColumns={templateColumns}
-                    dataFetching={dataFetching}
-                    defaultBorderStyles={defaultBorderStyles}
-                    setId={setId}
-                    isOpenCardId={isOpenCardId}
-                    setIsOpenCardId={setIsOpenCardId}
-                />
-            </Formik> */}
-            {/* <MyTasksTabContiner /> */}
-            {/* <DashboardFormInner/> */}
-
-            <Text padding="14px 20px" fontSize='0.875rem' fontWeight='500' color='var(--zenboards-gray-color)' borderBottom='1px solid var(--zenboards-border-color)'>{__('Dashboard', 'zenboards')}</Text>
+            <Text padding="14px 20px" fontSize='14px' fontWeight='500' color='#454F59' lineHeight='20px' borderBottom='1px solid var(--zenboards-border-color)'>{__('Dashboard', 'zenboards')}</Text>
 
             <ZBTabs
                 headerStyles={{ height: "48px" }}
                 tabs={tabs}
                 defaultValue="overview"
-                // localStorageKey="zenboard-board-type-view"
                 tabSelectedStyle={{ color: "var(--zenboards-primary-color)" }}
                 tabHoverStyle={{ color: "var(--zenboards-primary-color)" }}
                 externalItem={
@@ -131,12 +102,16 @@ const Dashboard = () => {
                         <MarketingTag tag={__('Coming Soon', 'zenboards')} />
                         <Button
                             variant="outline"
-                            Button mb="4px 0"
-                            height="auto"
-                            padding="4px"
+                            fontSize="12px"
+                            fontWeight="500"
+                            lineHeight="16px"
+                            height="32px"
+                            marginTop="4px"
+                            padding="4px 8px"
+                            size="xs"
                         // onClick={() => setIsOpenTaskDrawer(true)}
                         >
-                            <IoFilter />
+                            <Icon as={IoFilter} boxSize="16px" />
                             {__('Filter', 'zenboards')}
                         </Button>
                     </>
