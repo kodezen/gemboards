@@ -228,20 +228,6 @@ export default function SprintSortableColumn({
                         alignItems="center"
                         gap="8px"
                     >
-
-                        <Icon
-                            {...listeners}
-                            aria-label="drag"
-                            as={RxDragHandleDots2}
-                            size="sm"
-                            variant="ghost"
-                            color="gray.500"
-                            cursor="grab"
-                            zIndex="10"
-                            _hover={{ bg: 'transparent', color: 'gray.700' }}
-                            _active={{ cursor: 'grabbing' }}
-                        />
-
                         <Editable.Root defaultValue={column?.title || "Click to edit"}>
                             <Editable.Preview
                                 bg="#BAF3DB"

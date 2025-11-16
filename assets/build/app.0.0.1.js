@@ -7116,9 +7116,6 @@ const CreateBoard = ({
   id = null
 }) => {
   const boards = (0,react_redux__WEBPACK_IMPORTED_MODULE_9__.useSelector)(state => state.boards);
-  console.log("CreateBoard", {
-    folder_id
-  });
   const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_9__.useDispatch)();
   const onSubmitHandler = (values, action) => {
     if (id || values.board_id) {
@@ -9335,9 +9332,9 @@ const ProjectMenus = ({
     label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Scrum', 'zenboards'),
     desc: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Plan and track work in sprints', 'zenboards'),
     value: 'scrum',
-    onclick: pid => {
+    onClick: () => {
       setBoardID(0);
-      setProjectId(pid);
+      setProjectId(itemId);
       setOpenBoardModal(true);
     }
   }];
@@ -23412,23 +23409,7 @@ function SprintSortableColumn({
           justifyContent: "space-between",
           alignItems: "center",
           gap: "8px",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_18__.Icon, {
-            ...listeners,
-            "aria-label": "drag",
-            as: react_icons_rx__WEBPACK_IMPORTED_MODULE_19__.RxDragHandleDots2,
-            size: "sm",
-            variant: "ghost",
-            color: "gray.500",
-            cursor: "grab",
-            zIndex: "10",
-            _hover: {
-              bg: 'transparent',
-              color: 'gray.700'
-            },
-            _active: {
-              cursor: 'grabbing'
-            }
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_23__.EditableRoot, {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_23__.EditableRoot, {
             defaultValue: column?.title || "Click to edit",
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_23__.EditablePreview, {
               bg: "#BAF3DB",
@@ -25273,7 +25254,7 @@ const CreateSprint = ({
 }) => {
   const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_6__.useDispatch)();
   const currentSprint = currentBoard?.sprints.find(column => Number(column.id) === Number(currentColumnId));
-  const getInitialValues = () => {
+  const getInitialValues = sprintId => {
     if (currentSprint) {
       const {
         cards,
@@ -26675,7 +26656,13 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_12__.createSlice
       const newCard = (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_0__.getInitialCardData)(cardData);
       const boardId = Number(cardData?.board_id);
       const isBacklogCard = cardData?.sprint_id === 0;
-      if (isBacklogCard) return;
+      if (isBacklogCard) {
+        const foundBoard = state.scrumBoards.find(board => Number(board.id) === Number(boardId));
+        if (!foundBoard) return;
+        foundBoard.backlogCards = [...(foundBoard.backlogCards || []), newCard];
+        return;
+      }
+      ;
       if (cardData.sprint_id) {
         const foundBoard = state.scrumBoards.find(board => Number(board.id) === Number(boardId));
         if (!foundBoard) return;
@@ -26763,7 +26750,13 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_12__.createSlice
     }).addCase(_cards_cards__WEBPACK_IMPORTED_MODULE_4__.createCard.rejected, (state, action) => {
       const cardData = action.meta.arg;
       const boardId = Number(cardData.board_id);
-      if (cardData?.sprint_id === 0) return;
+      if (cardData?.sprint_id === 0) {
+        const foundBoard = state.scrumBoards.find(board => Number(board.id) === Number(boardId));
+        if (!foundBoard) return;
+        foundBoard.backlog_cards = foundBoard.backlog_cards.filter(card => card.id !== cardData.id);
+        return;
+      }
+      ;
       if (cardData.sprintId) {
         const foundBoard = state.scrumBoards.find(board => Number(board.id) === Number(boardId));
         if (!foundBoard) return;

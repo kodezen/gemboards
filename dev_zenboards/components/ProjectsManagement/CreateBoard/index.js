@@ -10,7 +10,6 @@ import { addMemberToBoard } from '@ZBRedux/slices/BoardSlice/boardMember/boardMe
 
 const CreateBoard = ({ onRequestClose, isOpen, project_id, folder_id, id = null }) => {
   const boards = useSelector(state => state.boards);
-  console.log("CreateBoard", {folder_id});
 
   const dispatch = useDispatch();
 

@@ -15,8 +15,8 @@ const CreateSprint = ({
     const dispatch = useDispatch();
 
     const currentSprint = currentBoard?.sprints.find(column => Number(column.id) === Number(currentColumnId));
-
-    const getInitialValues = () => {
+    
+    const getInitialValues = (sprintId) => {
         if (currentSprint) {
             const { cards, ...restSprint } = currentSprint;
             return {

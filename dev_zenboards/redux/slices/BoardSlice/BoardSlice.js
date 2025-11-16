@@ -390,7 +390,13 @@ const boardSlice = createSlice({
                 const boardId = Number(cardData?.board_id);
 
                 const isBacklogCard = cardData?.sprint_id === 0;
-                if (isBacklogCard) return;
+                if (isBacklogCard) {
+                    const foundBoard = state.scrumBoards.find(board => Number(board.id) === Number(boardId));
+                    if (!foundBoard) return;
+
+                    foundBoard.backlogCards = [...(foundBoard.backlogCards || []), newCard];
+                    return;
+                };
 
                 if (cardData.sprint_id) {
                     const foundBoard = state.scrumBoards.find(board => Number(board.id) === Number(boardId));
@@ -485,7 +491,13 @@ const boardSlice = createSlice({
                 const cardData = action.meta.arg;
                 const boardId = Number(cardData.board_id);
 
-                if (cardData?.sprint_id === 0) return;
+                if (cardData?.sprint_id === 0) {
+                    const foundBoard = state.scrumBoards.find(board => Number(board.id) === Number(boardId));
+                    if (!foundBoard) return;
+
+                    foundBoard.backlog_cards = foundBoard.backlog_cards.filter(card => card.id !== cardData.id);
+                    return;
+                };
 
                 if (cardData.sprintId) {
                     const foundBoard = state.scrumBoards.find(board => Number(board.id) === Number(boardId));
