@@ -131,7 +131,7 @@ const TaskFilter = ({
                     </InputGroup>
 
                     <Flex flexDirection="column" alignItems="flex-start" gap="12px" width="100%">
-                      <Text color="gray.700" fontSize="16px" fontWeight="600">
+                      <Text color="var(--zenboards-font-black)" fontSize="14px" fontWeight="500">
                         {__('Assignee', 'zenboards')}
                       </Text>
 
@@ -143,7 +143,9 @@ const TaskFilter = ({
                             <AvatarRoot size="xs">
                               <AvatarFallback name={__('No assignee', 'zenboards')} />
                             </AvatarRoot>
-                            {__('No assignee', 'zenboards')}
+                            <Text color="var(--zenboards-font-black)" fontSize="14px" fontWeight="500">
+                              {__('No assignee', 'zenboards')}
+                            </Text>
                           </CheckboxLabel>
                         </CheckboxRoot>
 
@@ -154,7 +156,9 @@ const TaskFilter = ({
                             <AvatarRoot size="xs">
                               <AvatarFallback name={__('Assigned to me', 'zenboards')} />
                             </AvatarRoot>
-                            {__('Assigned to me', 'zenboards')}
+                            <Text color="var(--zenboards-font-black)" fontSize="14px" fontWeight="500">
+                              {__('Assigned to me', 'zenboards')}
+                            </Text>
                           </CheckboxLabel>
                         </CheckboxRoot>
 
