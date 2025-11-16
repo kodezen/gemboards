@@ -138,7 +138,20 @@ const SelectAndAddMembers = ({
                         // <Spinner />
                         'loading'
                     ) : (
-                        <Flex flexDirection="column" gap="4px" maxHeight="236px" overflowY="auto" padding="6px 12px" onClick={(e) => e.stopPropagation()}>
+                        <Flex flexDirection="column" gap="4px" maxHeight="236px" overflowY="auto" padding="6px 12px" onClick={(e) => e.stopPropagation()}
+                            css={{
+                                '&::-webkit-scrollbar': {
+                                    width: '4px',
+                                },
+                                '&::-webkit-scrollbar-track': {
+                                    width: '6px',
+                                },
+                                '&::-webkit-scrollbar-thumb': {
+                                    background: "gray.600",
+                                    borderRadius: '24px',
+                                },
+                            }}
+                        >
                             {totalWPUsers.length > 0 ?
                                 totalWPUsers?.filter((user) => user?.name?.toLowerCase()?.includes(searchQuery?.toLowerCase()))
                                     .map((member) => {
