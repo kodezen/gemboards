@@ -113,7 +113,7 @@ const ColumnCard = ({
 
         setFieldValue('title', trimmed);
         dispatch(updateCard({
-            id: taskId,
+            id: cardId,
             board_id: boardId,
             column_id: columnId,
             title: trimmed,
