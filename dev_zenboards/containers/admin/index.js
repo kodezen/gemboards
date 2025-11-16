@@ -29,7 +29,7 @@ const AdminSettings = () => {
   }
 
   return (
-    <Box className="zencommunity-settings">
+    <Box className="zenboards-settings">
       {!settings ? (
         <AdminSettingsSkeleton />
       ) : (
@@ -72,14 +72,16 @@ const AdminSettings = () => {
                       color={' var(--zencom-font-color)'}
                       margin={0}
                     >
-                      {settings?.name + " " + __("Settings", "zencommunity")}
+                      {settings?.title + " " + __("Settings", "zencommunity")}
                     </Text>
                   </Box>
                   <Button onClick={submitForm} disabled={!dirty || isSubmitting} loading={isSubmitting}
                     {...primaryBtn}
                   >{__("Save changes", "zencommunity")}</Button>
                 </Box>
+
                 <AdminSettingsForm />
+
                 {is_pro_active && (
                   <Box
                     width={{ base: "100%", sm: "100%", md: "100%", xl: "900px" }}

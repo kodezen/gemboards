@@ -12,7 +12,7 @@ import CheckBoxAndSwitch from '@ZBComponents/CheckBoxAndSwitch';
 import { showNotification } from '@ZBRedux/slices/notificationSlice/notificationSlice';
 import { updateSettings } from '@ZBRedux/slices/settingSlice/settingSlice';
 import ZBLabel from '@ZBComponents/Chakra/Labels';
-import { settingsContent } from '../../../../assets/scss/chakra';
+import { primaryBtn, settingsContent } from '../../../../assets/scss/chakra';
 import SettingsUploadImage from '@ZBComponents/SettingUploadImage';
 
 const radioItems = [
@@ -111,99 +111,127 @@ const AdminSettingsForm = () => {
         }
     }, [values?.path, setFieldValue]);
 
+    const handleSiteLogoUpload = async (file) => {
+        try {
+            const res = await mediaFileUploader("site_logo", file);
+            dispatch(updateCommunitySettings({
+                media_ids: [res?.id]
+            }))
+        } catch (error) {
+            // eslint-disable-next-line
+            console.error("Upload failed:", error);
+        }
+    };
+
     return (
-        <Flex
-            {...settingsContent}
-        >
-            <Flex flexDirection="column" gap="16px">
-                <Box width="100%" padding="24px" gap="24px" display="flex" flexDirection="column" alignItems="center" bg="#FFF" borderRadius="4px" border="1px" borderColor="gray.200" boxShadow="var(--zencom-shadow)">
-                    <Box width="100%"
-                        //  padding='24px'
-                        gap="24px"
-                        display="flex"
-                        flexDirection="column"
-                        alignItems="center"
-                        bg="#FFF"
-                        borderRadius="4px"
-                        border="1px"
-                        borderColor="gray.200"
-                        boxShadow="var(--zenboards-shadow)"
-                    >
-                        {/* Upload Photo */}
-                        <Flex
-                            w="100%"
-                            flexDirection='column'
-                            gap={7}
-                        >
-                            <ZBLabel
-                                label={__('Site logo', 'zenboards')}
-                                fontSize="14px" fontWeight="500" margin='0'
-                            />
+        <Flex {...settingsContent}>
+            <Flex flexDirection="column" gap="16px" padding="24px" bg="#FFF" borderRadius="4px" border="1px solid var(--zenboards-border-color)" boxShadow="var(--zencom-shadow)">
+                <Flex w="100%" flexDirection='column'>
+                    <Flex direction="column" gap={1}>
+                        <Text fontSize="14px" fontWeight="500" margin='0'>
+                            {__('Site logo', 'zenboards')}
+                        </Text>
 
-                            <ZBLabel
-                                label={__('Upload logo with recommended 180x180px size.', 'zenboards')}
-                                fontSize="14px" color="#586774" fontWeight="400"
-                                margin='0'
-                            />
-
-                            <SettingsUploadImage
-                                // title=''
-                                // subtitle=''
-                                name="logo"
-                                value={values?.logo}
-                                saveValueHandler={(img) => setFieldValue('logo', img)}
-                            />
-                        </Flex>
-
-                        <Flex justifyContent="space-between" alignItems="center" width="100%">
-                            <Flex flexDirection="column" gap="4px" alignItems="flex-start">
-                                <ZBLabel type='basic' label={__("Zenboard title", "zenboards")} margin='0' />
-                                <ZBLabel type='simple' label={__("This title will appear in meta tags and email notifications.", "zenboards")} margin='0' />
-                            </Flex>
-                            <Input
-                                width="224px"
-                                padding="10px"
-                                border="1px solid #CBD1D7"
-                                borderRadius="4px"
-                                placeholder={__("Zenboard title", "zenboards")}
-                                value={values.title || ""}
-                                onChange={(e) => setFieldValue("title", e.target.value)} />
-                        </Flex>
-
-                        <Flex justifyContent="space-between" alignItems="center" width="100%">
-                            <Flex flexDirection="column" gap="4px" alignItems="flex-start">
-                                <ZBLabel type='basic' label={__("Zenboard path", "zenboards")} margin='0' />
-                                <ZBLabel type='simple' label={__("This title will appear in meta tags and email notifications.", "zenboards")} margin='0' />
-                            </Flex>
-
-                            <Input
-                                width="224px" padding="10px" border="1px solid #CBD1D7" borderRadius="4px" placeholder={__("Zenboard path", "zenboards")}
-                                value={values.path || ""}
-                                onChange={(e) => {
-                                    const newPath = e.target.value;
-                                    setFieldValue("path", newPath);
-                                    window.ZenBoardsGlobal.path = newPath;
-                                }}
-                            />
-                        </Flex>
-                    </Box>
-                    <Flex justifyContent="space-between" alignItems="start" width="100%">
-                        <Flex flexDirection="column" gap="4px" alignItems="flex-start" width="100%">
-                            <ZBLabel type='basic' margin='0' label={__("Notification position", "zencommunity")} />
-                            <ZBLabel type='simple' margin='0' label={__("Set your in app notification position", "zencommunity")} />
-                        </Flex>
-
-                        <Select
-                            className="zen-com-select zen-com-select--300"
-                            classNamePrefix="zen-com-select"
-                            options={notificationPositions}
-                            value={notificationPositions.find(option => values?.notification_position?.includes(option.value))}
-                            onChange={(option) => {
-                                setFieldValue('notification_position', option.value)
-                            }}
-                        />
+                        <Text fontSize="14px" color="#586774" fontWeight="400" margin='0'>
+                            {__('Upload logo with recommended 180x180px size.', 'zenboards')}
+                        </Text>
                     </Flex>
-                </Box>
+
+                    <FileUpload.Root
+                        mt="16px"
+                        maxFiles={1}
+                        onFileChange={(details) => {
+                            const file = details.acceptedFiles?.[0];
+                            if (file) {
+                                handleSiteLogoUpload(file);
+                                const imageUrl = URL.createObjectURL(file);
+                                setSiteLogoPreview(imageUrl);
+                            } else {
+                                setSiteLogoPreview(null);
+                            }
+                        }}
+                    >
+                        <FileUpload.HiddenInput />
+                        <FileUpload.Trigger asChild>
+                            <Button
+                                {...primaryBtn}
+                                borderRadius="4px"
+                                color="white"
+                                p="2px 8px"
+                                size="sm"
+                            >
+                                {siteLogo ? __('Change', 'zencommunity') : __('Upload', 'zencommunity')}
+                            </Button>
+                        </FileUpload.Trigger>
+                    </FileUpload.Root>
+                </Flex>
+
+                <Flex justifyContent="space-between" alignItems="center" width="100%">
+                    <Flex flexDirection="column" gap="4px" alignItems="flex-start">
+                        <Text fontSize="14px" color="var(--zenboards-font-black)" fontWeight="500" margin='0'>
+                            {__("Zenboard title", "zenboards")}
+                        </Text>
+                        <Text fontSize="14px" color="#586774" fontWeight="400" margin='0'>
+                            {__("This title will appear in meta tags and email notifications.", "zenboards")}
+                        </Text>
+                    </Flex>
+                    <Input
+                        width="224px"
+                        padding="10px"
+                        border="1px solid #CBD1D7"
+                        borderRadius="4px"
+                        placeholder={__("Zenboard title", "zenboards")}
+                        value={values.title || ""}
+                        onChange={(e) => setFieldValue("title", e.target.value)}
+                    />
+                </Flex>
+
+                <Flex justifyContent="space-between" alignItems="center" width="100%">
+                    <Flex flexDirection="column" gap="4px" alignItems="flex-start">
+                        <Text fontSize="14px" color="var(--zenboards-font-black)" fontWeight="500" margin='0'>
+                            {__("Zenboard path", "zenboards")}
+                        </Text>
+                        <Text fontSize="14px" color="#586774" fontWeight="400" margin='0'>
+                            {__("This title will appear in meta tags and email notifications.", "zenboards")}
+                        </Text>
+                    </Flex>
+
+                    <Input
+                        width="224px" padding="10px" border="1px solid #CBD1D7" borderRadius="4px" placeholder={__("Zenboard path", "zenboards")}
+                        value={values.path || ""}
+                        onChange={(e) => {
+                            const newPath = e.target.value;
+                            setFieldValue("path", newPath);
+                            window.ZenBoardsGlobal.path = newPath;
+                        }}
+                    />
+                </Flex>
+
+                <Checkbox
+                    title={__("Enable load on entire site", "zencommunity")}
+                    name='load_on_entire_site'
+                />
+
+                <Flex justifyContent="space-between" alignItems="start" width="100%">
+                    <Flex flexDirection="column" gap="4px" alignItems="flex-start" width="100%">
+                        <Text fontSize="14px" color="var(--zenboards-font-black)" fontWeight="500" margin='0'>
+                            {__("Notification position", "zenboards")}
+                        </Text>
+                        <Text fontSize="14px" color="#586774" fontWeight="400" margin='0'>
+                            {__("Set your in app notification position", "zenboards")}
+                        </Text>
+                    </Flex>
+
+                    <Select
+                        className="zenboards-select zenboards-select--300"
+                        classNamePrefix="zenboards-select"
+                        options={notificationPositions}
+                        value={notificationPositions.find(option => values?.notification_position?.includes(option.value))}
+                        onChange={(option) => {
+                            setFieldValue('notification_position', option.value)
+                        }}
+                    />
+                </Flex>
             </Flex>
         </Flex>
     );
