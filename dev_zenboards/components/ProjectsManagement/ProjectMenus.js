@@ -112,7 +112,7 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
                         {__('PROJECT', 'zenboards')}
                     </Text>
                 )}
-                {current_user_can.manage_options && (
+                {current_user_can?.manage_options && (
                     <Button
                         aria-label="Add project"
                         variant="plain"
