@@ -17,7 +17,7 @@ import ZenBoardsTooltip from '@ZBComponents/ZenBoardsTooltip';
 //icons
 import { MdOutlineEdit, MdPersonAddAlt1 } from "react-icons/md";
 import { HiOutlineDuplicate } from "react-icons/hi";
-import { IoCalendarOutline, IoFlagSharp, IoShareOutline, IoShuffle } from "react-icons/io5";
+import { IoFlagSharp, IoShareOutline, IoShuffle } from "react-icons/io5";
 import { LuArchive } from "react-icons/lu";
 import { FaRegTrashCan } from "react-icons/fa6";
 import { RiCloseLargeLine } from 'react-icons/ri';
@@ -161,7 +161,7 @@ const ColumnCard = ({
             </>
         ) : (
             titleDraft && titleDraft.length > 45 ? (
-                <ZenBoardsTooltip content={titleDraft} suffix="board-title">
+                <ZenBoardsTooltip content={titleDraft} delay={100} suffix="board-title">
                     <Text fontSize={"sm"} fontWeight="normal" color="var(--zenboards-text-color)" userSelect="none">
                         {sliceString(titleDraft, 45, "...")}
                     </Text>
@@ -224,7 +224,7 @@ const ColumnCard = ({
                 <>
                     <Table.Root size="sm" interactive>
                         <Table.Body>
-                            <Table.Row>
+                            <Table.Row {...listeners}>
                                 <Table.Cell htmlWidth="55%">
                                     <Flex
                                         alignItems="center"
@@ -419,6 +419,7 @@ const ColumnCard = ({
 
                     <Flex alignItems="flex-end" flexWrap="wrap" gap={1}>
                         {/* Assignees (interactive, Formik live) */}
+                        
                         {liveAssignees && liveAssignees?.length > 0 ? (
                             <AvatarGroup size="xs" stacking="last-on-top">
                                 {liveAssignees && liveAssignees?.length > 0 && liveAssignees.map((item) => (

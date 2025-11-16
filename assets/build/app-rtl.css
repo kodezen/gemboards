@@ -259,9 +259,16 @@ body.ReactModal__Body--open {
   font-size: 14px;
   white-space: nowrap;
   z-index: 100;
-  transition: opacity 0.2s;
   background: var(--tooltip-bg);
   color: var(--tooltip-color);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  opacity: 0;
+  pointer-events: none;
+}
+.zenboards-tooltip__box.zenboards-tooltip__box--visible {
+  opacity: 1;
+  transform: translateX(50%) translateY(0);
+  pointer-events: auto;
 }
 .zenboards-tooltip__box--top {
   bottom: 100%;
@@ -352,6 +359,35 @@ body.ReactModal__Body--open {
   \*****************************************************************************************************************************************************************************************************************************************************************************************************/
 .zencom-mention-parser__image img {
   width: 100%;
+}
+/*!*************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/components/Tab/styles.scss ***!
+  \*************************************************************************************************************************************************************************************************************************************************************************************************/
+.zenboards-tab-trigger--active {
+  color: var(--zenboards-primary-color);
+  font-weight: 600;
+}
+.zenboards-tab-trigger--active::before {
+  background: var(--zenboards-primary-color);
+}
+/*!********************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/components/MyTasksTab/styles.scss ***!
+  \********************************************************************************************************************************************************************************************************************************************************************************************************/
+.zenboards-task-card-list .zenbaords-task-card {
+  border-bottom: 1px solid #e2e8f0;
+  padding: 16px;
+  background: white;
+  margin-bottom: 16px;
+}
+.zenboards-task-card-list .zenbaords-task-card:last-child {
+  border-bottom: none;
+}
+/*!***************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/components/CheckBoxAndSwitch/styles.scss ***!
+  \***************************************************************************************************************************************************************************************************************************************************************************************************************/
+.zenboards-checkbox-switch__control:is(:checked, [data-checked], [aria-checked=true], [data-state=checked]) {
+  background: var(--zenboards-primary-color);
+  border: 0;
 }
 /*!*************************************************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/components/Chakra/ZBDrawer/styles.scss ***!
@@ -451,6 +487,92 @@ body.zenboards-drawer-open--start-md {
   \*************************************************************************************************************************************************************************************************************************************************************************************************************/
 .zenboards-drawer--task-filter .zenboards-drawer__panel {
   border-right: 1px solid var(--zenboards-border-color);
+}
+/*!****************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/components/Formik/styles/switchfield.scss ***!
+  \****************************************************************************************************************************************************************************************************************************************************************************************************************/
+.zen-boards-cb-switch {
+  position: relative;
+  display: inline-block;
+  width: 36px;
+  height: 16px;
+}
+.zen-boards-cb-switch input[type=checkbox] {
+  width: 0;
+  height: 0;
+  opacity: 0;
+}
+.zen-boards-cb-switch .zen-boards-cb-slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  right: 0;
+  left: 0;
+  bottom: 0;
+  background: #CBD1D7;
+  transition: 0.4s;
+  border-radius: 12.5px;
+  height: 16px;
+  width: 32px;
+}
+.zen-boards-cb-switch .zen-boards-cb-slider:before {
+  content: "";
+  position: absolute;
+  height: 18px;
+  width: 18px;
+  background: #fff;
+  right: 0px;
+  bottom: -1px;
+  border-radius: 50%;
+  transition: 0.2s;
+  border: 1px solid #CBD1D7;
+  box-shadow: 0px 2px 4px rgba(20, 26, 36, 0.1), 0px 0px 1px rgba(20, 26, 36, 0.3);
+}
+
+.zen-boards-cb-switch input:checked + .zen-boards-cb-slider {
+  background: var(--zenboards-primary-color);
+}
+
+.zen-boards-cb-switch input:checked + .zen-boards-cb-slider:before {
+  transform: translateX(-16px);
+}
+/*!***********************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/components/Formik/styles/styles.scss ***!
+  \***********************************************************************************************************************************************************************************************************************************************************************************************************/
+.zen-boards-cb-wrap {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+}
+
+.zen-boards-cb {
+  height: 16px;
+}
+.zen-boards-cb--reverse {
+  flex-direction: row-reverse;
+}
+.zen-boards-cb--center {
+  align-items: center;
+}
+.zen-boards-cb--mt6 {
+  margin-top: 24px;
+}
+.zen-boards-cb--mb6 {
+  margin-bottom: 24px;
+}
+.zen-boards-cb--mtb6 {
+  margin: 24px 0;
+}
+.zen-boards-cb--justify-center {
+  justify-content: center;
+}
+/*!***********************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/components/Formik/styles/suffix.scss ***!
+  \***********************************************************************************************************************************************************************************************************************************************************************************************************/
+.zen-boards-cb--role-permission, .zen-boards-cb--addons {
+  gap: 0;
 }
 /*!*********************************************************************************************************************************************************************************************************************************************!*\
   !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[2].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[2].use[2]!./node_modules/react-datepicker/dist/react-datepicker.css ***!
@@ -1234,125 +1356,6 @@ h2.react-datepicker__current-month {
   transition: opacity 160ms ease, transform 160ms ease, visibility 0ms linear 0ms;
   pointer-events: auto;
 }
-/*!*********************************************************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/containers/frontend/Pages/TaskView/styles.scss ***!
-  \*********************************************************************************************************************************************************************************************************************************************************************************************************************/
-
-/*!*************************************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/components/Tab/styles.scss ***!
-  \*************************************************************************************************************************************************************************************************************************************************************************************************/
-.zenboards-tab-trigger--active {
-  color: var(--zenboards-primary-color);
-  font-weight: 600;
-}
-.zenboards-tab-trigger--active::before {
-  background: var(--zenboards-primary-color);
-}
-/*!********************************************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/components/MyTasksTab/styles.scss ***!
-  \********************************************************************************************************************************************************************************************************************************************************************************************************/
-.zenboards-task-card-list .zenbaords-task-card {
-  border-bottom: 1px solid #e2e8f0;
-  padding: 16px;
-  background: white;
-  margin-bottom: 16px;
-}
-.zenboards-task-card-list .zenbaords-task-card:last-child {
-  border-bottom: none;
-}
-/*!***************************************************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/components/CheckBoxAndSwitch/styles.scss ***!
-  \***************************************************************************************************************************************************************************************************************************************************************************************************************/
-.zenboards-checkbox-switch__control:is(:checked, [data-checked], [aria-checked=true], [data-state=checked]) {
-  background: var(--zenboards-primary-color);
-  border: 0;
-}
-/*!****************************************************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/components/Formik/styles/switchfield.scss ***!
-  \****************************************************************************************************************************************************************************************************************************************************************************************************************/
-.zen-boards-cb-switch {
-  position: relative;
-  display: inline-block;
-  width: 36px;
-  height: 16px;
-}
-.zen-boards-cb-switch input[type=checkbox] {
-  width: 0;
-  height: 0;
-  opacity: 0;
-}
-.zen-boards-cb-switch .zen-boards-cb-slider {
-  position: absolute;
-  cursor: pointer;
-  top: 0;
-  right: 0;
-  left: 0;
-  bottom: 0;
-  background: #CBD1D7;
-  transition: 0.4s;
-  border-radius: 12.5px;
-  height: 16px;
-  width: 32px;
-}
-.zen-boards-cb-switch .zen-boards-cb-slider:before {
-  content: "";
-  position: absolute;
-  height: 18px;
-  width: 18px;
-  background: #fff;
-  right: 0px;
-  bottom: -1px;
-  border-radius: 50%;
-  transition: 0.2s;
-  border: 1px solid #CBD1D7;
-  box-shadow: 0px 2px 4px rgba(20, 26, 36, 0.1), 0px 0px 1px rgba(20, 26, 36, 0.3);
-}
-
-.zen-boards-cb-switch input:checked + .zen-boards-cb-slider {
-  background: var(--zenboards-primary-color);
-}
-
-.zen-boards-cb-switch input:checked + .zen-boards-cb-slider:before {
-  transform: translateX(-16px);
-}
-/*!***********************************************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/components/Formik/styles/styles.scss ***!
-  \***********************************************************************************************************************************************************************************************************************************************************************************************************/
-.zen-boards-cb-wrap {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
-  width: 100%;
-}
-
-.zen-boards-cb {
-  height: 16px;
-}
-.zen-boards-cb--reverse {
-  flex-direction: row-reverse;
-}
-.zen-boards-cb--center {
-  align-items: center;
-}
-.zen-boards-cb--mt6 {
-  margin-top: 24px;
-}
-.zen-boards-cb--mb6 {
-  margin-bottom: 24px;
-}
-.zen-boards-cb--mtb6 {
-  margin: 24px 0;
-}
-.zen-boards-cb--justify-center {
-  justify-content: center;
-}
-/*!***********************************************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/components/Formik/styles/suffix.scss ***!
-  \***********************************************************************************************************************************************************************************************************************************************************************************************************/
-.zen-boards-cb--role-permission, .zen-boards-cb--addons {
-  gap: 0;
-}
 /*!*******************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/app.scss ***!
   \*******************************************************************************************************************************************************************************************************************************************************************************/
@@ -1486,7 +1489,8 @@ body {
   font-weight: 500;
 }
 .zenboards-select--task-view-priority {
-  width: 300px;
+  width: 200px;
+  font-size: 12px;
 }
 .zenboards-select--task-view-priority .zenboards-select__indicator-separator, .zenboards-select--task-view-priority .zenboards-select__dropdown-indicator, .zenboards-select--task-view-priority .zenboards-select__indicators {
   display: none;
@@ -1506,6 +1510,14 @@ body {
   margin: 0;
   color: var(--zenboards-font-color);
 }
+.zenboards-select--task-view-priority .zenboards-select__option {
+  margin: 0;
+  width: 100%;
+}
+.zenboards-select--task-view-priority .zenboards-select__menu-list {
+  padding-bottom: 0;
+  padding-top: 0;
+}
 .zenboards-select--task-view-priority-in-row {
   background: transparent;
 }
@@ -1521,6 +1533,36 @@ body {
 .zenboards-select--task-view-priority-in-row .zenboards-select__control {
   min-height: auto;
   background: transparent;
+}
+
+.react-datepicker {
+  border: none;
+  padding: 0px;
+}
+.react-datepicker__header {
+  background: transparent;
+  border: none;
+}
+.react-datepicker__navigation--next {
+  left: 12px;
+}
+.react-datepicker__navigation--previous {
+  right: 12px;
+}
+.react-datepicker__month {
+  margin: 0;
+}
+.react-datepicker__month-container {
+  width: 100%;
+}
+.react-datepicker__current-month {
+  font-weight: 500;
+}
+.react-datepicker__day--selected {
+  background: var(--zenboards-primary-color);
+}
+.react-datepicker__day--selected:hover {
+  background: var(--zenboards-primary-color) !important;
 }
 
 .zenboards-notification {

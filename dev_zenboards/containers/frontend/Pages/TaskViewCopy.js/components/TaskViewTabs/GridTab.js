@@ -1,6 +1,6 @@
 import React from "react";
 import { __ } from "@wordpress/i18n";
-import { Box, Flex, Icon, Text } from "@chakra-ui/react";
+import { Box, Button, Flex, Icon } from "@chakra-ui/react";
 import {
     closestCenter,
     rectIntersection,
@@ -14,7 +14,6 @@ import {
 import { GoPlus } from "react-icons/go";
 import SortableColumn from "../SortableColumn/SortableColumn";
 import SortableCardPlaceholder from "../SortableCardPlacholder";
-import ItemBackground from "@ZBComponents/ItemBackground/ItemBackground";
 import AddColumnListForm from "../AddColumnListForm";
 
 /**
@@ -44,8 +43,7 @@ const GridTab = ({
                 gap="8px"
                 alignItems="flex-start"
                 w="fit-content"
-                height="calc(100vh - 108px)"
-                // height="calc(100vh - 154px)" // use this after adding board top bar
+                height="calc(100vh - 168px)"
             >
                 <DndContext
                     sensors={sensors}
@@ -139,30 +137,22 @@ const GridTab = ({
                     onClick={() => setOpenColumnInput(true)}
                 >
                     {!openColumnInput && (
-                        <Flex
+                        <Button
                             width="fit-content"
                             alignItems="center"
                             gap="2px"
                             p="6px 10px"
                             border="1px dashed var(--zenboards-border-color)"
                             borderRadius="4px"
-                            cursor="pointer"
+                            variant="4px"
                         >
-                            <Icon as={GoPlus} size="sm" />
-                            <Text
-                                fontSize="14px"
-                                whiteSpace="nowrap"
-                                fontWeight="600"
-                                color="var(--zenboards-text-color)"
-                            >
-                                {__("Add Another List", "zenboards")}
-                            </Text>
-                        </Flex>
+                            <Icon as={GoPlus} size="sm" /> {__("Add stage", "zenboards")}
+                        </Button>
                     )}
 
                     {openColumnInput && (
-                        <AddColumnListForm 
-                            columns={columns} 
+                        <AddColumnListForm
+                            columns={columns}
                             setOpenColumnInput={setOpenColumnInput}
                         />
                     )}

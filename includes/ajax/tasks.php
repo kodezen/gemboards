@@ -3,6 +3,7 @@
 namespace ZenBoards\Ajax;
 
 use ZenBoards\Classes\AbstractAjaxHandler;
+use ZenBoards\Classes\Exception\ZenboardsException;
 use ZenBoards\WpOrm\DB;
 use ZenBoards\Utils\Helper;
 
@@ -47,6 +48,14 @@ class Tasks extends AbstractAjaxHandler {
 				'callback'   => [ $this, 'upload_task_attachment' ],
 				'permission' => 'manage_tasks',
 				'fields'     => [
+					'task_id' => 'integer',
+				],
+			],
+			'delete_task_attachment' => [
+				'callback'   => [ $this, 'delete_task_attachment' ],
+				'permission' => 'manage_tasks',
+				'fields'     => [
+					'id'      => 'integer',
 					'task_id' => 'integer',
 				],
 			],
@@ -264,6 +273,36 @@ class Tasks extends AbstractAjaxHandler {
 			] );
 		} catch ( \Exception $e ) {
 			wp_send_json_error( [ 'message' => 'Failed to upload: ' . $e->getMessage() ] );
+		}
+	}
+
+	public function delete_task_attachment( $request ) {
+		if ( ! isset( $request['id'] ) ) {
+			wp_send_json_error( [ 'message' => __( 'Task Attachment ID is required.', 'zenboards' ) ], 400 );
+		}
+
+		if ( ! isset( $request['task_id'] ) ) {
+			wp_send_json_error( [ 'message' => __( 'Task ID is required.', 'zenboards' ) ], 400 );
+		}
+
+		$task_attachment = Helper::get_task_attachment( $request['id'] );
+		if ( ! $task_attachment ) {
+			wp_send_json_error( [
+				'message' => __( 'Invalid Task Attachment ID.', 'zenboards' ),
+			] );
+		}
+
+		try {
+			$result = $task_attachment->delete();
+			if ( ! $result ) {
+				wp_send_json_error( [ 'message' => __( 'Failed to delete attachment.', 'zenboards' ) ] );
+			}
+
+			wp_send_json_success( [
+				'message' => __( 'Task Attachment successfully deleted.', 'zenboards' ),
+			] );
+		} catch ( ZenboardsException $e ) {
+			wp_send_json_error( [ 'message' => $e->getMessage() ] );
 		}
 	}
 

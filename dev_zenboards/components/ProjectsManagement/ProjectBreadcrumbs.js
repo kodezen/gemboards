@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { Button, Flex, Icon, Text } from '@chakra-ui/react';
+import { Button, Flex, Icon, Skeleton, Text } from '@chakra-ui/react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate, useParams } from 'react-router-dom';
 import { __ } from "@wordpress/i18n";
@@ -48,7 +48,7 @@ const ProjectBreadcrumbs = () => {
     );
 
     if (!currentProject) {
-        return <Text>{__("Project not found.", "zenboards")}</Text>;
+        return <Skeleton height="5" width="50%" />;
     }
 
     const handleCopyLink = () => {
