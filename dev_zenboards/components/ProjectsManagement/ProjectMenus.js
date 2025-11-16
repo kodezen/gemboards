@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { deleteProject } from '@ZBRedux/slices/projectSlice/projectSlice';
 import { useDispatch, useSelector } from 'react-redux';
-import { Box, Button, Flex, Text } from '@chakra-ui/react';
+import { Box, Button, Flex, Icon, Text } from '@chakra-ui/react';
 import ZBMenu from '@ZBComponents/Chakra/ZBMenu';
 import CreateFolder from './CreateFolder';
 import CreateBoard from './CreateBoard';
@@ -10,10 +10,10 @@ import { current_user_can } from '@ZBUtils/helper';
 import { reactRenderIcon } from '@ZBComponents/IconPicker/helper';
 import { showNotification } from '@ZBRedux/slices/notificationSlice/notificationSlice';
 import { useLocation, useNavigate } from 'react-router-dom';
+import FolderMap from './FolderMap';
 
 //icons
 import { GoPlus } from 'react-icons/go';
-import FolderMap from './FolderMap';
 import { FaRegTrashAlt } from 'react-icons/fa';
 import { LuPencil } from 'react-icons/lu';
 import { folderIcon, projectIcon, scrumIcon } from '../../../assets/icons';
@@ -99,7 +99,7 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
             desc: __('Plan and track work in sprints', 'zenboards'),
             value: 'scrum',
             tag: __('Coming Soon', 'zenboards'),
-            onClick: () => {},
+            onClick: () => { },
             disabled: true
         }
     ];
@@ -108,7 +108,7 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
         <>
             <Flex justify="space-between" align="center" gap={1} padding=" 0 16px 8px 16px" mb={1}>
                 {toggleOpen && (
-                    <Text fontSize="12px" fontWeight="500" lineHeight="16px" p={1}>
+                    <Text fontSize="12px" fontWeight="500" lineHeight="16px" color="#738496" p={1}>
                         {__('PROJECT', 'zenboards')}
                     </Text>
                 )}
@@ -120,17 +120,37 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
                         padding="4px"
                         minWidth="auto"
                         height="auto"
+                        _hover={{bg: "var(--zenboards-secondary-color)"}}
                         onClick={() => setOpenModal(true)}
                     >
-                        {plusIcon()}
+                        <Icon as={GoPlus} color="var(--zenboards-font-black)" boxSize="16px" /> 
                     </Button>
                 )}
             </Flex>
 
             {(current_user_can.manage_options && projects.data?.length === 0) && (
-                <Text fontSize="14px" fontWeight="500" lineHeight="16px" textAlign="center" padding=" 0 16px 0px 16px">
-                    {__('Add projects to see the available list here.', 'zenboards')}
-                </Text>
+                <>
+                    {current_user_can.manage_options && (
+                        <Button
+                            aria-label="Add project"
+                            variant="plain"
+                            size="xs"
+                            padding="8px 10px"
+                            width="calc(100% - 32px)"
+                            height="auto"
+                            fontSize="12px"
+                            fontWeight="500"
+                            lineHeight="16px"
+                            color="var(--zenboards-font-black)"
+                            justifyContent="flex-start"
+                            ml={4}
+                            _hover={{bg: "var(--zenboards-secondary-color)"}}
+                            onClick={() => setOpenModal(true)}
+                        >
+                            <Icon as={GoPlus} boxSize="16px" /> {__('Create project', 'zenboards')}
+                        </Button>
+                    )}
+                </>
             )}
 
             {(!current_user_can.manage_options && projects.data?.length === 0) && (
@@ -174,13 +194,13 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
                                 cursor="pointer"
                             >
                                 <Flex gap={2} alignItems="center">
-                                    <Text 
-                                        background={project?.color} 
-                                        fontSize="10px" 
-                                        fontWeight="600" 
-                                        lineHeight="14px" 
-                                        color="var(--zenboards-secondary-color)" 
-                                        borderRadius="4px" boxSize="20px" 
+                                    <Text
+                                        background={project?.color}
+                                        fontSize="10px"
+                                        fontWeight="600"
+                                        lineHeight="14px"
+                                        color="var(--zenboards-secondary-color)"
+                                        borderRadius="4px" boxSize="20px"
                                         padding="3px 6px"
                                     >
                                         {reactRenderIcon(project?.icon)}
@@ -196,7 +216,7 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
                                 <Flex gap={2} alignItems="center">
                                     <ZBMenu
                                         variant="ghost"
-                                        btnStyles={{height: "auto"}}
+                                        btnStyles={{ height: "auto" }}
                                         items={[
                                             {
                                                 label: __('Update', 'zenboards'),
