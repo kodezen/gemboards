@@ -14,7 +14,6 @@ class Assets {
 		add_action( 'admin_enqueue_scripts', [ $self, 'enqueue_admin_assets' ] );
 	}
 
-
 	public function frontend_scripts() {
 		$route = get_query_var( 'zenboards_app_route' );
 		if ( empty( $route ) ) {
@@ -81,30 +80,30 @@ class Assets {
 		] );
 	}
 
-	public function enqueue_admin_assets() : void {
-		// $screen = get_current_screen();
-		// if ($screen->id === 'toplevel_page_zenboards-settings') {
-			
-			if ( ! did_action( 'wp_enqueue_media' ) ) {
-				wp_enqueue_media();
-			}
-
-			wp_enqueue_style( 'zenboards-app-style', ZENBOARDS_ASSETS_URI . 'build/admin.css', array(), filemtime( ZENBOARDS_ASSETS_DIR_PATH . 'build/admin.css' ), 'all' );
-
-			wp_enqueue_style( 'zenboards-settings-style', ZENBOARDS_ASSETS_URI . 'build/admin.css', array( 'wp-components' ), filemtime( ZENBOARDS_ASSETS_DIR_PATH . 'build/admin.css' ), 'all' );
-
-			$dependencies = include ZENBOARDS_ASSETS_DIR_PATH . sprintf( 'build/admin.%s.asset.php', ZENBOARDS_VERSION );
-
-			wp_enqueue_script(
-				'zenboards-settings-scripts',
-				ZENBOARDS_ASSETS_URI . sprintf( 'build/admin.%s.js', ZENBOARDS_VERSION ),
-				$dependencies['dependencies'],
-				$dependencies['version'],
-				true
-			);
-			
-			wp_localize_script( 'zenboards-settings-scripts', 'ZenBoardsGlobal', $this->get_scripts_data() );
+	public function enqueue_admin_assets(): void {
+		$screen = get_current_screen();
+		if ( 'toplevel_page_zenboards-settings' !== $screen->id ) {
+			return;
 		}
-	
 
+		if ( ! did_action( 'wp_enqueue_media' ) ) {
+			wp_enqueue_media();
+		}
+
+		wp_enqueue_style( 'zenboards-app-style', ZENBOARDS_ASSETS_URI . 'build/admin.css', array(), filemtime( ZENBOARDS_ASSETS_DIR_PATH . 'build/admin.css' ) );
+
+		wp_enqueue_style( 'zenboards-settings-style', ZENBOARDS_ASSETS_URI . 'build/admin.css', array( 'wp-components' ), filemtime( ZENBOARDS_ASSETS_DIR_PATH . 'build/admin.css' ) );
+
+		$dependencies = include ZENBOARDS_ASSETS_DIR_PATH . sprintf( 'build/admin.%s.asset.php', ZENBOARDS_VERSION );
+
+		wp_enqueue_script(
+			'zenboards-settings-scripts',
+			ZENBOARDS_ASSETS_URI . sprintf( 'build/admin.%s.js', ZENBOARDS_VERSION ),
+			$dependencies['dependencies'],
+			$dependencies['version'],
+			true
+		);
+
+		wp_localize_script( 'zenboards-settings-scripts', 'ZenBoardsGlobal', $this->get_scripts_data() );
+	}
 }
