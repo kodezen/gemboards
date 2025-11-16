@@ -159,8 +159,7 @@ const GridRow = ({
                                                 }}
                                                 display="flex"
                                             >
-                                                <IoFlagSharp color="#C9372C" />
-                                                <Text as="span">{__('High', 'zenboards')}</Text>
+                                                <Text as="span" display="flex" alignItems="center" gap="6px" fontSize="14px"><IoFlagSharp color="#C9372C" /> {__('High', 'zenboards')}</Text>
                                             </Menu.Item>
 
                                             <Menu.Item
@@ -172,8 +171,7 @@ const GridRow = ({
                                                 }}
                                                 display="flex"
                                             >
-                                                <IoFlagSharp color="#E2B203" />
-                                                <Text as="span">{__('Medium', 'zenboards')}</Text>
+                                                <Text as="span" display="flex" alignItems="center" gap="6px" fontSize="14px"><IoFlagSharp color="#E2B203" /> {__('Medium', 'zenboards')}</Text>
                                             </Menu.Item>
 
                                             <Menu.Item
@@ -185,8 +183,7 @@ const GridRow = ({
                                                 }}
                                                 display="flex"
                                             >
-                                                <IoFlagSharp color="#454F59" />
-                                                <Text as="span">{__('Low', 'zenboards')}</Text>
+                                                <Text as="span" display="flex" alignItems="center" gap="6px" fontSize="14px"><IoFlagSharp color="#454F59" /> {__('Low', 'zenboards')}</Text>
                                             </Menu.Item>
                                         </Menu.Content>
                                     </Menu.Positioner>
@@ -194,6 +191,8 @@ const GridRow = ({
                             </Menu.Root>
 
                             <SelectAndAddMembers
+                                btnBorder='1px solid transparent'
+                                margin="-6px 0 0 0"
                                 assignees={values?.assignees}
                                 addAction={(member) => {
                                     setFieldValue('assignees', [...values.assignees, member]);

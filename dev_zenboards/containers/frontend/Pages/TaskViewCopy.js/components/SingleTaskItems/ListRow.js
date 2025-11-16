@@ -10,7 +10,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { createCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
 import CustomDateDropdown from '../../ViewTaskDrawer/CustomDateSelector.js';
 import { FiCalendar } from 'react-icons/fi';
-import { IoCloseSharp } from 'react-icons/io5';
+import { IoCloseSharp, IoFlagSharp } from 'react-icons/io5';
 import { showNotification } from '@ZBRedux/slices/notificationSlice/notificationSlice.js';
 import { addMemberToCard } from '@ZBRedux/slices/BoardSlice/cardMember/cardMember.js';
 import SelectAndAddMembers from '@ZBComponents/SelectAndAddMembers/index.js';
@@ -134,8 +134,8 @@ const ListRow = ({
 
                                 <Flex align="center" gap="6px" position={"relative"}>
                                     <SelectAndAddMembers
-                                        assignees={values?.assignees}
                                         btnTitle=''
+                                        assignees={values?.assignees}
                                         addAction={(member) => {
                                             setFieldValue('assignees', [...values.assignees, member]);
                                         }}
@@ -148,13 +148,13 @@ const ListRow = ({
                                     <Box position="relative">
                                         <Button
                                             aria-label="Date"
+                                            variant="outline"
                                             size="xs"
                                             color="var(--zenboards-text-color)"
                                             borderRadius="4px"
                                             height="auto"
                                             padding={1}
                                             border="1px solid var(--zenboards-border-color)"
-                                            bg="transparent"
                                             onClick={() => setOpenAddDate((p) => !p)}
                                         >
                                             <FiCalendar />
@@ -175,13 +175,13 @@ const ListRow = ({
                                         <Menu.Trigger asChild>
                                             <Button
                                                 aria-label="Priority"
+                                                variant="outline"
                                                 size="xs"
                                                 color="var(--zenboards-text-color)"
                                                 borderRadius="4px"
                                                 height="auto"
                                                 padding={1}
                                                 border="1px solid var(--zenboards-border-color)"
-                                                bg="transparent"
                                             >
                                                 <FiFlag />
                                             </Button>
@@ -198,10 +198,7 @@ const ListRow = ({
                                                             setFieldValue('column_id', column?.id);
                                                         }}
                                                     >
-                                                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
-                                                            <CiFlag1 />
-                                                            <Text as="span" color="#C9372C">{__('High', 'zenboards')}</Text>
-                                                        </span>
+                                                        <Text as="span" display="flex" alignItems="center" gap="6px" fontSize="14px"><IoFlagSharp color="#C9372C" /> {__('High', 'zenboards')}</Text>
                                                     </Menu.Item>
 
                                                     <Menu.Item
@@ -212,10 +209,7 @@ const ListRow = ({
                                                             setFieldValue('column_id', column?.id);
                                                         }}
                                                     >
-                                                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
-                                                            <CiFlag1 />
-                                                            <Text as="span" color="#E2B203">{__('Medium', 'zenboards')}</Text>
-                                                        </span>
+                                                        <Text as="span" display="flex" alignItems="center" gap="6px" fontSize="14px"><IoFlagSharp color="#E2B203" /> {__('Medium', 'zenboards')}</Text>
                                                     </Menu.Item>
 
                                                     <Menu.Item
@@ -226,10 +220,7 @@ const ListRow = ({
                                                             setFieldValue('column_id', column?.id);
                                                         }}
                                                     >
-                                                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
-                                                            <CiFlag1 />
-                                                            <Text as="span" color="#454F59">{__('Low', 'zenboards')}</Text>
-                                                        </span>
+                                                        <Text as="span" display="flex" alignItems="center" gap="6px" fontSize="14px"><IoFlagSharp color="#454F59" /> {__('Low', 'zenboards')}</Text>
                                                     </Menu.Item>
                                                 </Menu.Content>
                                             </Menu.Positioner>

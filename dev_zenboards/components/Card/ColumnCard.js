@@ -15,7 +15,7 @@ import ResizeAbleTextArea from '@ZBComponents/ResizeAbleTextArea';
 import ZenBoardsTooltip from '@ZBComponents/ZenBoardsTooltip';
 
 //icons
-import { MdOutlineEdit, MdPersonAddAlt1 } from "react-icons/md";
+import { MdOutlineEdit } from "react-icons/md";
 import { HiOutlineDuplicate } from "react-icons/hi";
 import { IoFlagSharp, IoShareOutline, IoShuffle } from "react-icons/io5";
 import { LuArchive } from "react-icons/lu";
@@ -34,31 +34,24 @@ const ColumnCard = ({
     taskId,
     cardIndex,
     columnIndex,
-    openCardId,
     setOpenCardId,
     disableAssigneeEdit = false,
     listeners
 }) => {
     const boards = useSelector((state) => state.boards);
     const { boardId: urlBoardId } = useParams();
-
     const { values, setFieldValue, handleSubmit } = useFormikContext();
     const formCard = values || {};
-
     const [isEditingTitle, setIsEditingTitle] = useState(false);
     const [titleDraft, setTitleDraft] = useState(title);
     useEffect(() => setTitleDraft(formCard?.title ?? title ?? ''), [formCard?.title, title]);
-
     const [searchQuery, setSearchQuery] = useState('');
     const [filteredMembers, setFilteredMembers] = useState([]);
     const [isOpenAddDate, setOpenAddDate] = useState(false);
     const [openAddMembers, setOpenAddMembers] = useState(false);
-
     const { boardId } = useParams();
-
     const dispatch = useDispatch();
     const navigate = useNavigate();
-
     const currentBoardMembers = boards?.data.find((item) => parseInt(item.id) === parseInt(boardId))?.board_assignee || [];
 
     const handleAssigneeMemberToCard = (member) => {
@@ -89,8 +82,6 @@ const ColumnCard = ({
         setFieldValue('task_id', taskId);
         // handleSubmit(); // optional
     };
-
-    const shouldRender = openCardId === cardId && !disableAssigneeEdit;
 
     useEffect(() => {
         if (searchQuery) {
@@ -217,8 +208,6 @@ const ColumnCard = ({
         ? formCard.priority
         : formCard?.priority?.name;
 
-    const liveAssignees = Array.isArray(formCard?.assignee) ? formCard.assignee : assignee;
-
     return (
         <>
             {isListTab ? (
@@ -259,9 +248,9 @@ const ColumnCard = ({
                                 </Table.Cell>
 
                                 <Table.Cell htmlWidth="15%">
-                                    {assignee && assignee?.length > 0 ? (
+                                    {values?.assignee && values?.assignee?.length > 0 && (
                                         <AvatarGroup size="xs" stacking="last-on-top">
-                                            {assignee && assignee?.length > 0 && assignee.map((item) => (
+                                            {values?.assignee && values?.assignee?.length > 0 && values?.assignee.map((item) => (
                                                 <Avatar.Root
                                                     key={item.name || item.id}
                                                     className="zenboards-avatar"
@@ -293,24 +282,25 @@ const ColumnCard = ({
                                                 </Avatar.Root>
                                             ))}
                                         </AvatarGroup>
-                                    ) : (
-                                        <Button
-                                            aria-label="Member"
-                                            variant="outline"
-                                            size="xs"
-                                            color="var(--zenboards-font-color)"
-                                            borderRadius="50%"
-                                            padding="4px"
-                                            width="auto"
-                                            minWidth="auto"
-                                            height="auto"
-                                            border="none"
-                                            justifyContent="flex-start"
-                                            onClick={() => setOpenAddMembers(true)}
-                                        >
-                                            <MdPersonAddAlt1 />
-                                        </Button>
                                     )}
+
+                                    <SelectAndAddMembers
+                                        btnTitle=''
+                                        btnBorder='1px solid transparent'
+                                        assignees={values?.assignee}
+                                        addAction={(member) => {
+                                            dispatch(updateCard({
+                                                ...cardData,
+                                                assignee: [...values?.assignee, member]
+                                            }));
+                                        }}
+                                        removeAction={(member) => {
+                                            dispatch(updateCard({
+                                                ...cardData,
+                                                assignee: values.assignee.filter(item => Number(item.id) !== Number(member.id))
+                                            }));
+                                        }}
+                                    />
                                 </Table.Cell>
 
                                 <Table.Cell htmlWidth="15%">
@@ -420,15 +410,15 @@ const ColumnCard = ({
 
                     <Flex alignItems="flex-end" flexWrap="wrap" gap={1}>
                         {/* Assignees (interactive, Formik live) */}
-                        
-                        {liveAssignees && liveAssignees?.length > 0 ? (
+                        {values?.assignee && values?.assignee?.length > 0 && (
                             <AvatarGroup size="xs" stacking="last-on-top">
-                                {liveAssignees && liveAssignees?.length > 0 && liveAssignees.map((item) => (
+                                {values?.assignee && values?.assignee?.length > 0 && values?.assignee.map((item) => (
                                     <Avatar.Root
                                         key={item.name || item.id}
                                         className="zenboards-avatar"
                                         boxSize={6}
                                         size="xs"
+                                        cursor="pointer"
                                     >
                                         <Avatar.Fallback name={item.name || item.id} />
                                         <Avatar.Image src={item?.src ? item?.src : plugin_root_url + "/assets/images/avatar_placeholder.png"} boxSize="24px" onClick={() => setOpenAddMembers(true)} />
@@ -454,24 +444,25 @@ const ColumnCard = ({
                                     </Avatar.Root>
                                 ))}
                             </AvatarGroup>
-                        ) : (
-                            <Button
-                                aria-label="Member"
-                                variant="outline"
-                                size="xs"
-                                color="var(--zenboards-font-color)"
-                                borderRadius="50%"
-                                padding="4px"
-                                width="auto"
-                                minWidth="auto"
-                                height="auto"
-                                border="none"
-                                justifyContent="flex-start"
-                                onClick={() => setOpenAddMembers(true)}
-                            >
-                                <MdPersonAddAlt1 />
-                            </Button>
                         )}
+
+                        <SelectAndAddMembers
+                            btnTitle=''
+                            btnBorder='1px solid transparent'
+                            assignees={values?.assignee}
+                            addAction={(member) => {
+                                dispatch(updateCard({
+                                    ...cardData,
+                                    assignee: [...values?.assignee, member]
+                                }));
+                            }}
+                            removeAction={(member) => {
+                                dispatch(updateCard({
+                                    ...cardData,
+                                    assignee: values.assignee.filter(item => Number(item.id) !== Number(member.id))
+                                }));
+                            }}
+                        />
 
                         {/* Date selector */}
                         <Button
@@ -528,20 +519,6 @@ const ColumnCard = ({
                         </Menu.Root>
                     </Flex >
                 </Flex >
-            )}
-
-            {openAddMembers && (
-                <SelectAndAddMembers
-                    members={filteredMembers}
-                    setSearchQuery={setSearchQuery}
-                    assignees={liveAssignees}
-                    setIsOpen={setOpenAddMembers}
-                    suffix={openAddMembers ? 'task-modal' : 'task-modal-right'}
-                    addAction={handleAssigneeMemberToCard}
-                    removeAction={handleRemoveMember}
-                    top={"100%"}
-                    left={isListTab ? "56%" : "3%"}
-                />
             )}
 
             {isOpenAddDate && (

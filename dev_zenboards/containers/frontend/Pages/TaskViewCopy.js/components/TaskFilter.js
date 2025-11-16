@@ -136,19 +136,6 @@ const TaskFilter = ({
                       </Text>
 
                       <Flex flexDirection="column" alignItems="flex-start" gap="8px" width="100%">
-                        {/* {checkboxItems.map((item) => (
-                    <CheckboxRoot key={item.id}>
-                        <CheckboxHiddenInput />
-                        <CheckboxControl />
-                        <CheckboxLabel display="flex" gap="8px" alignItems="center" fontSize="16px" fontWeight="500">
-                            <AvatarRoot size="xs">
-                                <AvatarFallback name={item.name} />
-                                <AvatarImage src={item.avatar} />
-                            </AvatarRoot>
-                            {item.label}
-                        </CheckboxLabel>
-                    </CheckboxRoot>
-                ))} */}
                         <CheckboxRoot isChecked={notAssigned} onChange={toggleNotAssigned}>
                           <CheckboxHiddenInput />
                           <CheckboxControl />
