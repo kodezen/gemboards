@@ -1564,6 +1564,14 @@ body {
 .react-datepicker__day--selected:hover {
   background: var(--zenboards-primary-color) !important;
 }
+.react-datepicker__day--keyboard-selected {
+  background: var(--zenboards-primary-color);
+  color: #fff;
+}
+.react-datepicker__day--keyboard-selected:hover {
+  color: #fff;
+  background: var(--zenboards-primary-color) !important;
+}
 
 .zenboards-notification {
   display: flex;
