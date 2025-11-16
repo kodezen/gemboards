@@ -15,7 +15,7 @@ import { useEffect } from 'react';
 import { getSettings, updateSettings, updateZenboardSettings } from '@ZBRedux/slices/settingSlice/settingSlice';
 import { useDispatch, useSelector } from 'react-redux';
 import { current_user_can, site_url } from '@ZBUtils/helper';
-import ZenBoardSettings from './Tabs/ZenBoardSettings';
+import ZenBoardSettings from './Tabs/ZenboardSettings';
 
 const Settings = () => {
   const settings = useSelector((state) => state?.settings.data);
@@ -27,21 +27,21 @@ const Settings = () => {
   const tab = tabMatch ? tabMatch[1] : 'boards-settings';
 
   useEffect(() => {
-    if(isUserManageEverything){
+    if (isUserManageEverything) {
       dispatch(getSettings());
     }
-  },[isUserManageEverything])
+  }, [isUserManageEverything])
 
   const onSubmit = async (values, action) => {
     action.setSubmitting(true);
     await dispatch(updateSettings(values));
-    dispatch(updateSettings(values)).then(({payload}) => {
-        action.setSubmitting(false);
-        const newPath = payload?.settings?.path || values.path;
-        const oldPath = settings?.path;
-        if (newPath !== oldPath) {
-          window.location.href = site_url + "/" + newPath + "/settings";
-        }
+    dispatch(updateSettings(values)).then(({ payload }) => {
+      action.setSubmitting(false);
+      const newPath = payload?.settings?.path || values.path;
+      const oldPath = settings?.path;
+      if (newPath !== oldPath) {
+        window.location.href = site_url + "/" + newPath + "/settings";
+      }
     });
   };
 
@@ -55,22 +55,22 @@ const Settings = () => {
       gap="24px"
     >
       <LeftBar />
-        {tab === 'my-settings' && <MySettings />}
-        {tab === 'users-role' && <UsersRole />}
-        <Formik 
-          enableReinitialize 
-          initialValues={settings} 
-          onSubmit={onSubmit}
-          >
-          {() => (
-            <>
-              {tab === 'permission' && <Permission />}
-              {tab === 'notification' && <Notifications />}
-              {tab === 'boards-settings' && <ZenBoardSettings />}
-            </>
-          )}
-        </Formik>
-        {/* {tab === 'trash' && <Trash />}
+      {tab === 'my-settings' && <MySettings />}
+      {tab === 'users-role' && <UsersRole />}
+      <Formik
+        enableReinitialize
+        initialValues={settings}
+        onSubmit={onSubmit}
+      >
+        {() => (
+          <>
+            {tab === 'permission' && <Permission />}
+            {tab === 'notification' && <Notifications />}
+            {tab === 'boards-settings' && <ZenBoardSettings />}
+          </>
+        )}
+      </Formik>
+      {/* {tab === 'trash' && <Trash />}
         {tab === 'add-ons' && <Addons />} */}
     </Flex>
   );

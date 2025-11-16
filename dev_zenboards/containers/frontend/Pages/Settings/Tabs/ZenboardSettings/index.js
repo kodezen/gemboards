@@ -9,7 +9,7 @@ import SettingsUploadImage from '@ZBComponents/SettingUploadImage';
 
 const ZenBoardSettings = () => {
     const { setFieldValue, values, dirty, handleSubmit } = useFormikContext();
-    
+
     return (
         <>
             <Flex {...settingsContent} boxShadow="var(--zenboards-shadow)">
@@ -95,7 +95,6 @@ const ZenBoardSettings = () => {
                     </Box>
                 </Flex>
             </Flex>
-
         </>
     );
 };
