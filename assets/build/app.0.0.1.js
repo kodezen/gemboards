@@ -1544,7 +1544,6 @@ const ColumnCard = ({
     const next = existing.filter(a => (a?.ID || a?.id) !== userId);
     setFieldValue('assignee', next);
     setFieldValue('task_id', taskId);
-    // handleSubmit(); // optional
   };
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     if (searchQuery) {
@@ -1731,6 +1730,7 @@ const ColumnCard = ({
   });
   const dueDate = formCard?.due_date;
   const priorityValue = typeof formCard?.priority === 'string' ? formCard.priority : formCard?.priority?.name;
+  const hasAssignees = values?.assignee && values?.assignee?.length > 0;
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.Fragment, {
     children: [isListTab ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.Fragment, {
       children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_22__.TableRoot, {
@@ -1765,10 +1765,12 @@ const ColumnCard = ({
               })
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_22__.TableCell, {
               htmlWidth: "15%",
-              children: [values?.assignee && values?.assignee?.length > 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_25__.AvatarGroup, {
+              children: [hasAssignees ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_25__.AvatarGroup, {
                 size: "xs",
                 stacking: "last-on-top",
-                children: values?.assignee && values?.assignee?.length > 0 && values?.assignee.map(item => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_25__.AvatarRoot, {
+                onClick: () => setOpenAddMembers(true),
+                cursor: "pointer",
+                children: values.assignee.map(item => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_25__.AvatarRoot, {
                   className: "zenboards-avatar",
                   boxSize: 6,
                   size: "xs",
@@ -1777,12 +1779,11 @@ const ColumnCard = ({
                     name: item.name || item.id
                   }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_25__.AvatarImage, {
                     src: item?.src ? item?.src : _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_2__.plugin_root_url + "/assets/images/avatar_placeholder.png",
-                    boxSize: "24px",
-                    onClick: () => setOpenAddMembers(true)
+                    boxSize: "24px"
                   }), !disableAssigneeEdit && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_24__.Button, {
                     position: "absolute",
-                    bottom: "-2px",
-                    right: "-4px",
+                    top: "-4px",
+                    left: "-4px",
                     bg: "red",
                     color: "#fff",
                     borderRadius: "50%",
@@ -1792,7 +1793,10 @@ const ColumnCard = ({
                     height: "auto",
                     border: '1px solid var(--zenboards-border-color)',
                     className: "zenboards-avatar-btn",
-                    onClick: () => handleRemoveMember(item),
+                    onClick: e => {
+                      e.stopPropagation();
+                      handleRemoveMember(item);
+                    },
                     children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_26__.Icon, {
                       as: react_icons_ri__WEBPACK_IMPORTED_MODULE_27__.RiCloseLargeLine,
                       color: "#fff",
@@ -1800,22 +1804,40 @@ const ColumnCard = ({
                     })
                   })]
                 }, item.name || item.id))
-              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_ZBComponents_SelectAndAddMembers__WEBPACK_IMPORTED_MODULE_5__["default"], {
+              }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_ZBComponents_SelectAndAddMembers__WEBPACK_IMPORTED_MODULE_5__["default"], {
                 btnTitle: "",
                 btnBorder: "1px solid transparent",
                 assignees: values?.assignee,
                 addAction: member => {
                   dispatch((0,_ZBRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_4__.updateCard)({
                     ...cardData,
-                    assignee: [...values?.assignee, member]
+                    assignee: [...(values?.assignee || []), member]
                   }));
                 },
                 removeAction: member => {
                   dispatch((0,_ZBRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_4__.updateCard)({
                     ...cardData,
-                    assignee: values.assignee.filter(item => Number(item.id) !== Number(member.id))
+                    assignee: (values?.assignee || []).filter(item => Number(item.id) !== Number(member.id))
                   }));
                 }
+              }), openAddMembers && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_ZBComponents_SelectAndAddMembers__WEBPACK_IMPORTED_MODULE_5__["default"], {
+                btnTitle: "",
+                btnBorder: "1px solid transparent",
+                assignees: values?.assignee,
+                addAction: member => {
+                  dispatch((0,_ZBRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_4__.updateCard)({
+                    ...cardData,
+                    assignee: [...(values?.assignee || []), member]
+                  }));
+                },
+                removeAction: member => {
+                  dispatch((0,_ZBRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_4__.updateCard)({
+                    ...cardData,
+                    assignee: (values?.assignee || []).filter(item => Number(item.id) !== Number(member.id))
+                  }));
+                },
+                isOpen: openAddMembers,
+                onClose: () => setOpenAddMembers(false)
               })]
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_22__.TableCell, {
               htmlWidth: "15%",
@@ -1912,10 +1934,12 @@ const ColumnCard = ({
         alignItems: "flex-end",
         flexWrap: "wrap",
         gap: 1,
-        children: [values?.assignee && values?.assignee?.length > 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_25__.AvatarGroup, {
+        children: [hasAssignees && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_25__.AvatarGroup, {
           size: "xs",
           stacking: "last-on-top",
-          children: values?.assignee && values?.assignee?.length > 0 && values?.assignee.map(item => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_25__.AvatarRoot, {
+          onClick: () => setOpenAddMembers(true),
+          cursor: "pointer",
+          children: values.assignee.map(item => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_25__.AvatarRoot, {
             className: "zenboards-avatar",
             boxSize: 6,
             size: "xs",
@@ -1924,12 +1948,11 @@ const ColumnCard = ({
               name: item.name || item.id
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_25__.AvatarImage, {
               src: item?.src ? item?.src : _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_2__.plugin_root_url + "/assets/images/avatar_placeholder.png",
-              boxSize: "24px",
-              onClick: () => setOpenAddMembers(true)
+              boxSize: "24px"
             }), !disableAssigneeEdit && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_24__.Button, {
               position: "absolute",
-              bottom: "-2px",
-              right: "-4px",
+              top: "-4px",
+              left: "-4px",
               bg: "red",
               color: "#fff",
               borderRadius: "50%",
@@ -1939,7 +1962,10 @@ const ColumnCard = ({
               height: "auto",
               border: '1px solid var(--zenboards-border-color)',
               className: "zenboards-avatar-btn",
-              onClick: () => handleRemoveMember(item),
+              onClick: e => {
+                e.stopPropagation();
+                handleRemoveMember(item);
+              },
               children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_26__.Icon, {
                 as: react_icons_ri__WEBPACK_IMPORTED_MODULE_27__.RiCloseLargeLine,
                 color: "#fff",
@@ -1947,22 +1973,40 @@ const ColumnCard = ({
               })
             })]
           }, item.name || item.id))
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_ZBComponents_SelectAndAddMembers__WEBPACK_IMPORTED_MODULE_5__["default"], {
+        }), !hasAssignees && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_ZBComponents_SelectAndAddMembers__WEBPACK_IMPORTED_MODULE_5__["default"], {
           btnTitle: "",
           btnBorder: "1px solid transparent",
           assignees: values?.assignee,
           addAction: member => {
             dispatch((0,_ZBRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_4__.updateCard)({
               ...cardData,
-              assignee: [...values?.assignee, member]
+              assignee: [...(values?.assignee || []), member]
             }));
           },
           removeAction: member => {
             dispatch((0,_ZBRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_4__.updateCard)({
               ...cardData,
-              assignee: values.assignee.filter(item => Number(item.id) !== Number(member.id))
+              assignee: (values?.assignee || []).filter(item => Number(item.id) !== Number(member.id))
             }));
           }
+        }), openAddMembers && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_ZBComponents_SelectAndAddMembers__WEBPACK_IMPORTED_MODULE_5__["default"], {
+          btnTitle: "",
+          btnBorder: "1px solid transparent",
+          assignees: values?.assignee,
+          addAction: member => {
+            dispatch((0,_ZBRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_4__.updateCard)({
+              ...cardData,
+              assignee: [...(values?.assignee || []), member]
+            }));
+          },
+          removeAction: member => {
+            dispatch((0,_ZBRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_4__.updateCard)({
+              ...cardData,
+              assignee: (values?.assignee || []).filter(item => Number(item.id) !== Number(member.id))
+            }));
+          },
+          isOpen: openAddMembers,
+          onClose: () => setOpenAddMembers(false)
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_24__.Button, {
           onClick: () => {
             setOpenAddDate(prev => !prev);
@@ -9088,7 +9132,6 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-
 const SelectAndAddMembers = ({
   members = [],
   assignees = [],
@@ -9099,12 +9142,23 @@ const SelectAndAddMembers = ({
   btnTitle = (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Add member', 'zenboards'),
   btnIcon = react_icons_md__WEBPACK_IMPORTED_MODULE_5__.MdPersonAddAlt1,
   btnBorder = "1px solid var(--zenboards-border-color)",
-  margin = ""
+  margin = "",
+  isOpen: controlledIsOpen,
+  onClose: controlledOnClose
 }) => {
   const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_6__.useDispatch)();
   const containerRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(null);
-  const [open, setOpen] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
-  (0,_ZBHooks_index__WEBPACK_IMPORTED_MODULE_2__.useClickOutside)(containerRef, () => setOpen(false));
+  const [internalOpen, setInternalOpen] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
+  const isControlled = controlledIsOpen !== undefined;
+  const open = isControlled ? controlledIsOpen : internalOpen;
+  const setOpen = isControlled ? controlledOnClose : setInternalOpen;
+  (0,_ZBHooks_index__WEBPACK_IMPORTED_MODULE_2__.useClickOutside)(containerRef, () => {
+    if (isControlled && controlledOnClose) {
+      controlledOnClose();
+    } else {
+      setInternalOpen(false);
+    }
+  });
   const [searchQuery, setSearchQuery] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)("");
   const [totalWPUsers, setTotalWPUsers] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(members !== null && members !== void 0 ? members : []);
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
@@ -9125,38 +9179,10 @@ const SelectAndAddMembers = ({
   const isAssigned = memberId => {
     return assignees.some(assignee => Number(assignee.id) === Number(memberId));
   };
-
-  // const nonAssignedMembers = totalWPUsers.filter(member => !assignees.some(assignee => assignee.id === member.id));
-  // const isHaveAssigned = totalWPUsers.some(member => assignees.some(assignee => assignee.id === member.id));
-
-  // const renderSwitch = () => {
-  //     switch (suffix) {
-  //         case 'board-card':
-  //             return '350px'
-  //         case 'column-card':
-  //             return '42px';
-  //         case 'task-modal':
-  //             return '156px';
-  //         case 'task-modal-right':
-  //             return '220px';
-  //         default:
-  //             return '350px';
-  //     }
-  // }
-
-  // const headingLabel =
-  //     (['task-modal', 'task-modal-right'].includes(suffix) && isHaveAssigned)
-  //         ? __("Card Members", "zenboards")
-  //         : (['task-modal', 'task-modal-right'].includes(suffix))
-  //             ? __("Board Members", "zenboards")
-  //             : (suffix === 'column-card' && isHaveAssigned)
-  //                 ? __("Card Members", "zenboards")
-  //                 : __("Select Users", "zenboards");
-
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Box, {
     position: 'relative',
     margin: margin,
-    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Button, {
+    children: [!isControlled && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Button, {
       "aria-label": "Member",
       variant: "outline",
       size: "xs",
@@ -9168,7 +9194,7 @@ const SelectAndAddMembers = ({
       minW: "auto",
       width: "100%",
       justifyContent: "flex-start",
-      onClick: () => setOpen(true),
+      onClick: () => setInternalOpen(true),
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Icon, {
         as: btnIcon
       }), " ", btnTitle !== "" && btnTitle]
@@ -9212,9 +9238,7 @@ const SelectAndAddMembers = ({
         })]
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.Separator, {
         width: "100%"
-      }), loading ?
-      // <Spinner />
-      'loading' : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Flex, {
+      }), loading ? 'loading' : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Flex, {
         flexDirection: "column",
         gap: "4px",
         maxHeight: "236px",

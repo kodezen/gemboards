@@ -80,7 +80,6 @@ const ColumnCard = ({
         const next = existing.filter(a => (a?.ID || a?.id) !== userId);
         setFieldValue('assignee', next);
         setFieldValue('task_id', taskId);
-        // handleSubmit(); // optional
     };
 
     useEffect(() => {
@@ -208,6 +207,8 @@ const ColumnCard = ({
         ? formCard.priority
         : formCard?.priority?.name;
 
+    const hasAssignees = values?.assignee && values?.assignee?.length > 0;
+
     return (
         <>
             {isListTab ? (
@@ -248,9 +249,14 @@ const ColumnCard = ({
                                 </Table.Cell>
 
                                 <Table.Cell htmlWidth="15%">
-                                    {values?.assignee && values?.assignee?.length > 0 && (
-                                        <AvatarGroup size="xs" stacking="last-on-top">
-                                            {values?.assignee && values?.assignee?.length > 0 && values?.assignee.map((item) => (
+                                    {hasAssignees ? (
+                                        <AvatarGroup
+                                            size="xs"
+                                            stacking="last-on-top"
+                                            onClick={() => setOpenAddMembers(true)}
+                                            cursor="pointer"
+                                        >
+                                            {values.assignee.map((item) => (
                                                 <Avatar.Root
                                                     key={item.name || item.id}
                                                     className="zenboards-avatar"
@@ -259,12 +265,15 @@ const ColumnCard = ({
                                                     cursor="pointer"
                                                 >
                                                     <Avatar.Fallback name={item.name || item.id} />
-                                                    <Avatar.Image src={item?.src ? item?.src : plugin_root_url + "/assets/images/avatar_placeholder.png"} boxSize="24px" onClick={() => setOpenAddMembers(true)} />
+                                                    <Avatar.Image
+                                                        src={item?.src ? item?.src : plugin_root_url + "/assets/images/avatar_placeholder.png"}
+                                                        boxSize="24px"
+                                                    />
                                                     {!disableAssigneeEdit && (
                                                         <Button
                                                             position="absolute"
-                                                            bottom="-2px"
-                                                            right="-4px"
+                                                            top="-4px"
+                                                            left="-4px"
                                                             bg="red"
                                                             color="#fff"
                                                             borderRadius="50%"
@@ -274,7 +283,10 @@ const ColumnCard = ({
                                                             height="auto"
                                                             border={'1px solid var(--zenboards-border-color)'}
                                                             className='zenboards-avatar-btn'
-                                                            onClick={() => handleRemoveMember(item)}
+                                                            onClick={(e) => {
+                                                                e.stopPropagation();
+                                                                handleRemoveMember(item);
+                                                            }}
                                                         >
                                                             <Icon as={RiCloseLargeLine} color='#fff' boxSize="8px" />
                                                         </Button>
@@ -282,25 +294,47 @@ const ColumnCard = ({
                                                 </Avatar.Root>
                                             ))}
                                         </AvatarGroup>
+                                    ) : (
+                                        <SelectAndAddMembers
+                                            btnTitle=''
+                                            btnBorder='1px solid transparent'
+                                            assignees={values?.assignee}
+                                            addAction={(member) => {
+                                                dispatch(updateCard({
+                                                    ...cardData,
+                                                    assignee: [...(values?.assignee || []), member]
+                                                }));
+                                            }}
+                                            removeAction={(member) => {
+                                                dispatch(updateCard({
+                                                    ...cardData,
+                                                    assignee: (values?.assignee || []).filter(item => Number(item.id) !== Number(member.id))
+                                                }));
+                                            }}
+                                        />
                                     )}
 
-                                    <SelectAndAddMembers
-                                        btnTitle=''
-                                        btnBorder='1px solid transparent'
-                                        assignees={values?.assignee}
-                                        addAction={(member) => {
-                                            dispatch(updateCard({
-                                                ...cardData,
-                                                assignee: [...values?.assignee, member]
-                                            }));
-                                        }}
-                                        removeAction={(member) => {
-                                            dispatch(updateCard({
-                                                ...cardData,
-                                                assignee: values.assignee.filter(item => Number(item.id) !== Number(member.id))
-                                            }));
-                                        }}
-                                    />
+                                    {openAddMembers && (
+                                        <SelectAndAddMembers
+                                            btnTitle=''
+                                            btnBorder='1px solid transparent'
+                                            assignees={values?.assignee}
+                                            addAction={(member) => {
+                                                dispatch(updateCard({
+                                                    ...cardData,
+                                                    assignee: [...(values?.assignee || []), member]
+                                                }));
+                                            }}
+                                            removeAction={(member) => {
+                                                dispatch(updateCard({
+                                                    ...cardData,
+                                                    assignee: (values?.assignee || []).filter(item => Number(item.id) !== Number(member.id))
+                                                }));
+                                            }}
+                                            isOpen={openAddMembers}
+                                            onClose={() => setOpenAddMembers(false)}
+                                        />
+                                    )}
                                 </Table.Cell>
 
                                 <Table.Cell htmlWidth="15%">
@@ -409,10 +443,14 @@ const ColumnCard = ({
                     </Flex>
 
                     <Flex alignItems="flex-end" flexWrap="wrap" gap={1}>
-                        {/* Assignees (interactive, Formik live) */}
-                        {values?.assignee && values?.assignee?.length > 0 && (
-                            <AvatarGroup size="xs" stacking="last-on-top">
-                                {values?.assignee && values?.assignee?.length > 0 && values?.assignee.map((item) => (
+                        {hasAssignees && (
+                            <AvatarGroup
+                                size="xs"
+                                stacking="last-on-top"
+                                onClick={() => setOpenAddMembers(true)}
+                                cursor="pointer"
+                            >
+                                {values.assignee.map((item) => (
                                     <Avatar.Root
                                         key={item.name || item.id}
                                         className="zenboards-avatar"
@@ -421,12 +459,15 @@ const ColumnCard = ({
                                         cursor="pointer"
                                     >
                                         <Avatar.Fallback name={item.name || item.id} />
-                                        <Avatar.Image src={item?.src ? item?.src : plugin_root_url + "/assets/images/avatar_placeholder.png"} boxSize="24px" onClick={() => setOpenAddMembers(true)} />
+                                        <Avatar.Image
+                                            src={item?.src ? item?.src : plugin_root_url + "/assets/images/avatar_placeholder.png"}
+                                            boxSize="24px"
+                                        />
                                         {!disableAssigneeEdit && (
                                             <Button
                                                 position="absolute"
-                                                bottom="-2px"
-                                                right="-4px"
+                                                top="-4px"
+                                                left="-4px"
                                                 bg="red"
                                                 color="#fff"
                                                 borderRadius="50%"
@@ -436,7 +477,10 @@ const ColumnCard = ({
                                                 height="auto"
                                                 border={'1px solid var(--zenboards-border-color)'}
                                                 className='zenboards-avatar-btn'
-                                                onClick={() => handleRemoveMember(item)}
+                                                onClick={(e) => {
+                                                    e.stopPropagation();
+                                                    handleRemoveMember(item);
+                                                }}
                                             >
                                                 <Icon as={RiCloseLargeLine} color='#fff' boxSize="8px" />
                                             </Button>
@@ -446,23 +490,47 @@ const ColumnCard = ({
                             </AvatarGroup>
                         )}
 
-                        <SelectAndAddMembers
-                            btnTitle=''
-                            btnBorder='1px solid transparent'
-                            assignees={values?.assignee}
-                            addAction={(member) => {
-                                dispatch(updateCard({
-                                    ...cardData,
-                                    assignee: [...values?.assignee, member]
-                                }));
-                            }}
-                            removeAction={(member) => {
-                                dispatch(updateCard({
-                                    ...cardData,
-                                    assignee: values.assignee.filter(item => Number(item.id) !== Number(member.id))
-                                }));
-                            }}
-                        />
+                        {!hasAssignees && (
+                            <SelectAndAddMembers
+                                btnTitle=''
+                                btnBorder='1px solid transparent'
+                                assignees={values?.assignee}
+                                addAction={(member) => {
+                                    dispatch(updateCard({
+                                        ...cardData,
+                                        assignee: [...(values?.assignee || []), member]
+                                    }));
+                                }}
+                                removeAction={(member) => {
+                                    dispatch(updateCard({
+                                        ...cardData,
+                                        assignee: (values?.assignee || []).filter(item => Number(item.id) !== Number(member.id))
+                                    }));
+                                }}
+                            />
+                        )}
+
+                        {openAddMembers && (
+                            <SelectAndAddMembers
+                                btnTitle=''
+                                btnBorder='1px solid transparent'
+                                assignees={values?.assignee}
+                                addAction={(member) => {
+                                    dispatch(updateCard({
+                                        ...cardData,
+                                        assignee: [...(values?.assignee || []), member]
+                                    }));
+                                }}
+                                removeAction={(member) => {
+                                    dispatch(updateCard({
+                                        ...cardData,
+                                        assignee: (values?.assignee || []).filter(item => Number(item.id) !== Number(member.id))
+                                    }));
+                                }}
+                                isOpen={openAddMembers}
+                                onClose={() => setOpenAddMembers(false)}
+                            />
+                        )}
 
                         {/* Date selector */}
                         <Button

@@ -1,8 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { Avatar, Box, Button, Checkbox, Flex, Icon, Input, Separator, Spinner, Text } from '@chakra-ui/react';
+import { Avatar, Box, Button, Checkbox, Flex, Icon, Input, Separator, Text } from '@chakra-ui/react';
 //icons
-import { RiCloseLargeLine } from "react-icons/ri";
 import { CiSearch } from "react-icons/ci";
 import { useClickOutside } from '@ZBHooks/index';
 import { getAllWpUsers } from '@ZBRedux/slices/BoardSlice/BoardSlice';
@@ -19,12 +18,25 @@ const SelectAndAddMembers = ({
     btnTitle = __('Add member', 'zenboards'),
     btnIcon = MdPersonAddAlt1,
     btnBorder = "1px solid var(--zenboards-border-color)",
-    margin = ""
+    margin = "",
+    isOpen: controlledIsOpen,
+    onClose: controlledOnClose
 }) => {
     const dispatch = useDispatch();
     const containerRef = useRef(null);
-    const [open, setOpen] = useState(false);
-    useClickOutside(containerRef, () => setOpen(false));
+    const [internalOpen, setInternalOpen] = useState(false);
+    const isControlled = controlledIsOpen !== undefined;
+    const open = isControlled ? controlledIsOpen : internalOpen;
+    const setOpen = isControlled ? controlledOnClose : setInternalOpen;
+    
+    useClickOutside(containerRef, () => {
+        if (isControlled && controlledOnClose) {
+            controlledOnClose();
+        } else {
+            setInternalOpen(false);
+        }
+    });
+    
     const [searchQuery, setSearchQuery] = useState("");
     const [totalWPUsers, setTotalWPUsers] = useState(members ?? []);
 
@@ -46,51 +58,26 @@ const SelectAndAddMembers = ({
         return assignees.some(assignee => Number(assignee.id) === Number(memberId));
     };
 
-    // const nonAssignedMembers = totalWPUsers.filter(member => !assignees.some(assignee => assignee.id === member.id));
-    // const isHaveAssigned = totalWPUsers.some(member => assignees.some(assignee => assignee.id === member.id));
-
-    // const renderSwitch = () => {
-    //     switch (suffix) {
-    //         case 'board-card':
-    //             return '350px'
-    //         case 'column-card':
-    //             return '42px';
-    //         case 'task-modal':
-    //             return '156px';
-    //         case 'task-modal-right':
-    //             return '220px';
-    //         default:
-    //             return '350px';
-    //     }
-    // }
-
-    // const headingLabel =
-    //     (['task-modal', 'task-modal-right'].includes(suffix) && isHaveAssigned)
-    //         ? __("Card Members", "zenboards")
-    //         : (['task-modal', 'task-modal-right'].includes(suffix))
-    //             ? __("Board Members", "zenboards")
-    //             : (suffix === 'column-card' && isHaveAssigned)
-    //                 ? __("Card Members", "zenboards")
-    //                 : __("Select Users", "zenboards");
-
     return (
         <Box position={'relative'} margin={margin}>
-            <Button
-                aria-label="Member"
-                variant="outline"
-                size="xs"
-                color="var(--zenboards-font-color)"
-                borderRadius="4px"
-                height="auto"
-                padding={1}
-                border={btnBorder}
-                minW="auto"
-                width="100%"
-                justifyContent="flex-start"
-                onClick={() => setOpen(true)}
-            >
-                <Icon as={btnIcon} /> {btnTitle !== "" && btnTitle}
-            </Button>
+            {!isControlled && (
+                <Button
+                    aria-label="Member"
+                    variant="outline"
+                    size="xs"
+                    color="var(--zenboards-font-color)"
+                    borderRadius="4px"
+                    height="auto"
+                    padding={1}
+                    border={btnBorder}
+                    minW="auto"
+                    width="100%"
+                    justifyContent="flex-start"
+                    onClick={() => setInternalOpen(true)}
+                >
+                    <Icon as={btnIcon} /> {btnTitle !== "" && btnTitle}
+                </Button>
+            )}
 
             {open && (
                 <Flex
@@ -135,7 +122,6 @@ const SelectAndAddMembers = ({
                     <Separator width="100%" />
 
                     {loading ? (
-                        // <Spinner />
                         'loading'
                     ) : (
                         <Flex flexDirection="column" gap="4px" maxHeight="236px" overflowY="auto" padding="6px 12px" onClick={(e) => e.stopPropagation()}
