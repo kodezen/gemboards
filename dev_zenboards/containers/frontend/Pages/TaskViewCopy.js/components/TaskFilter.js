@@ -13,6 +13,7 @@ import {
   Text,
   Dialog,
   Portal,
+  CloseButton,
 } from '@chakra-ui/react';
 import Dropdown from '@ZBComponents/Dropdown';
 import { CiSearch } from "react-icons/ci";
@@ -95,6 +96,10 @@ const TaskFilter = ({
               margin: 0,
             }}
           >
+            <Dialog.Header p="24px 24px 0 24px">
+              <Dialog.Title fontSize="16px" fontWeight="500" lineHeight="24px" color="var(--zenboards-font-black)">{__('Filter', 'zenboards')}</Dialog.Title>
+            </Dialog.Header>
+
             <Dialog.Body p={6}>
               <Formik
                 initialValues={{
@@ -198,6 +203,10 @@ const TaskFilter = ({
                 </Form>
               </Formik>
             </Dialog.Body>
+
+            <Dialog.CloseTrigger asChild>
+              <CloseButton size="xs" top="20px" right="24px" />
+            </Dialog.CloseTrigger>
           </Dialog.Content>
         </Dialog.Positioner>
       </Portal>
