@@ -371,7 +371,7 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData }) => {
                                             <ZBTabs
                                                 tabs={tabsData}
                                                 defaultValue="all"
-                                                onValueChange={({ value }) => setTabValue(value)}
+                                                // onValueChange={({ value }) => setTabValue(value)}
                                             />
                                         </Drawer.Body>
                                     </>

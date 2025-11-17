@@ -18269,10 +18269,8 @@ const ViewTask = ({
                     cardData: cardData
                   }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_ZBComponents_Chakra_Tabs__WEBPACK_IMPORTED_MODULE_10__["default"], {
                     tabs: tabsData,
-                    defaultValue: "all",
-                    onValueChange: ({
-                      value
-                    }) => setTabValue(value)
+                    defaultValue: "all"
+                    // onValueChange={({ value }) => setTabValue(value)}
                   })]
                 })]
               });
