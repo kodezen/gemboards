@@ -1,12 +1,11 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { __ } from '@wordpress/i18n';
 import {
-    Box, Button, Flex, Text, Textarea, Heading, Icon, Drawer, Portal, CloseButton,
-    Skeleton,
+    Box, Button, Flex, Text, Textarea, Heading, Icon, Drawer, Portal, CloseButton, Skeleton, AvatarGroup, Avatar,
 } from '@chakra-ui/react';
 import { useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
-import { Formik } from 'formik';
+import { Formik, useFormikContext } from 'formik';
 import axios from 'axios';
 import Select from 'react-select';
 import AutoSave from '@ZBComponents/Formik/AutoSave';
@@ -15,11 +14,12 @@ import Labels from './Labels/index';
 import CardDate from './components/cardDate/index';
 import { moveCard, updateCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
 import {
-    ajax_url, zenboards_nonce, capitalizeFirstLetter, useQuery
+    ajax_url, zenboards_nonce, capitalizeFirstLetter, useQuery,
+    plugin_root_url
 } from '@ZBUtils/helper';
 import { CiFlag1 } from 'react-icons/ci';
-import { RiArrowDownSLine, RiArrowRightSLine } from 'react-icons/ri';
-import { GoTag } from 'react-icons/go';
+import { RiArrowDownSLine, RiArrowRightSLine, RiCloseLargeLine } from 'react-icons/ri';
+import { GoPerson, GoTag } from 'react-icons/go';
 import { LuPencilLine } from 'react-icons/lu';
 import { FiUploadCloud } from 'react-icons/fi';
 import { loadingIcon } from '../../../../../../assets/icons';
@@ -30,6 +30,8 @@ import { FaRegFileAlt } from 'react-icons/fa';
 import { IoMdCloseCircle } from 'react-icons/io';
 import { IoFlagSharp } from 'react-icons/io5';
 import { CustomOption, CustomSingleValue, PriorityPlaceholder } from '@ZBComponents/ZenSelect';
+import SelectAndAddMembers from '@ZBComponents/SelectAndAddMembers';
+import { MdPersonAddAlt1 } from 'react-icons/md';
 
 const priorityOptions = [
     { value: 'high', label: <Text as="span" display="flex" alignItems="center" gap="6px" fontSize="14px"><IoFlagSharp color="#C9372C" /> {__('High', 'zenboards')}</Text> },
@@ -37,7 +39,7 @@ const priorityOptions = [
     { value: 'low', label: <Text as="span" display="flex" alignItems="center" gap="6px" fontSize="14px"><IoFlagSharp color="#454F59" /> {__('Low', 'zenboards')}</Text> },
 ];
 
-const ViewTask = ({ isOpen, setIsOpen, card: cardData }) => {
+const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = false, }) => {
     const dispatch = useDispatch();
     const navigate = useNavigate();
     const projects = useSelector(state => state.projects.data);
@@ -165,6 +167,8 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData }) => {
                                     }
                                 };
 
+                                const hasAssignees = values?.assignee && values?.assignee?.length > 0;
+
                                 return (
                                     <>
                                         <AutoSave />
@@ -232,7 +236,82 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData }) => {
                                             </Flex>
 
                                             {/* ASSIGNEE */}
-                                            {/* <Assignee cardData={cardData} /> */}
+                                            <Flex alignItems="center" mb={2}>
+                                                <Flex gap={2} alignItems="center" minW="140px">
+                                                    <Icon boxSize="16px"><GoPerson /></Icon>
+                                                    <Text fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-black)">
+                                                        {__('Assignee', 'zenboards')}
+                                                    </Text>
+                                                </Flex>
+
+                                                <SelectAndAddMembers
+                                                    btnTitle={
+                                                        <>
+                                                            {hasAssignees ? (
+                                                                <AvatarGroup
+                                                                    size="xs"
+                                                                    stacking="last-on-top"
+                                                                    onClick={() => setOpenAddMembers(true)}
+                                                                    cursor="pointer"
+                                                                >
+                                                                    {values.assignee.map((item) => (
+                                                                        <Avatar.Root
+                                                                            key={item.name || item.id}
+                                                                            className="zenboards-avatar"
+                                                                            boxSize={6}
+                                                                            size="xs"
+                                                                            cursor="pointer"
+                                                                        >
+                                                                            <Avatar.Fallback name={item.name || item.id} />
+                                                                            <Avatar.Image
+                                                                                src={item?.src ? item?.src : plugin_root_url + "/assets/images/avatar_placeholder.png"}
+                                                                                boxSize="24px"
+                                                                            />
+                                                                            {!disableAssigneeEdit && (
+                                                                                <Button
+                                                                                    position="absolute"
+                                                                                    top="-4px"
+                                                                                    left="-4px"
+                                                                                    bg="red"
+                                                                                    color="#fff"
+                                                                                    borderRadius="50%"
+                                                                                    padding="2px"
+                                                                                    width="auto"
+                                                                                    minWidth="auto"
+                                                                                    height="auto"
+                                                                                    border={'1px solid var(--zenboards-border-color)'}
+                                                                                    className='zenboards-avatar-btn'
+                                                                                    onClick={(e) => {
+                                                                                        e.stopPropagation();
+                                                                                        handleRemoveMember(item);
+                                                                                    }}
+                                                                                >
+                                                                                    <Icon as={RiCloseLargeLine} color='#fff' boxSize="8px" />
+                                                                                </Button>
+                                                                            )}
+                                                                        </Avatar.Root>
+                                                                    ))}
+                                                                </AvatarGroup>
+                                                            ) : <MdPersonAddAlt1 />}
+                                                        </>
+                                                    }
+                                                    btnIcon=""
+                                                    btnBorder='1px solid transparent'
+                                                    assignees={values?.assignee}
+                                                    addAction={(member) => {
+                                                        dispatch(updateCard({
+                                                            ...cardData,
+                                                            assignee: [...(values?.assignee || []), member]
+                                                        }));
+                                                    }}
+                                                    removeAction={(member) => {
+                                                        dispatch(updateCard({
+                                                            ...cardData,
+                                                            assignee: (values?.assignee || []).filter(item => Number(item.id) !== Number(member.id))
+                                                        }));
+                                                    }}
+                                                />
+                                            </Flex>
 
                                             {/* DATE */}
                                             <CardDate cardData={cardData} />
@@ -372,7 +451,7 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData }) => {
                                             <ZBTabs
                                                 tabs={tabsData}
                                                 defaultValue="all"
-                                                // onValueChange={({ value }) => setTabValue(value)}
+                                            // onValueChange={({ value }) => setTabValue(value)}
                                             />
                                         </Drawer.Body>
                                     </>
