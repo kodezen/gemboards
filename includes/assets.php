@@ -2,6 +2,8 @@
 
 namespace ZenBoards;
 
+use ZenBoards\Utils\Helper;
+
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
@@ -16,7 +18,7 @@ class Assets {
 
 	public function frontend_scripts() {
 		$route = get_query_var( 'zenboards_app_route' );
-		if ( empty( $route ) ) {
+		if ( empty( $route ) && ! Helper::get_settings( 'load_on_entire_site', false ) ) {
 			return;
 		}
 

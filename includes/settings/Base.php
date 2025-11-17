@@ -19,10 +19,12 @@ class Base {
 
 	public static function get_settings_default_data() {
 		return apply_filters( 'zenboards/admin/settings_default_data', [
-			'title'         => 'ZenBoard',
-			'path'          => 'workspace',
-			'logo'          => null,
-			'permissions'   => [
+			'title'                 => 'ZenBoard',
+			'path'                  => 'workspace',
+			'logo'                  => null,
+			'load_on_entire_site'   => false,
+			'notification_position' => 'top-right',
+			'permissions'           => [
 				'invite_members'       => [
 					'guest'   => false,
 					'member'  => false,
@@ -96,7 +98,7 @@ class Base {
 					'admin'   => true,
 				],
 			],
-			'notifications' => [
+			'notifications'         => [
 				'assign_tasks'   => [
 					'zenboards' => true,
 					'email'     => true,

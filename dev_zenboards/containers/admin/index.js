@@ -60,7 +60,7 @@ const AdminSettings = () => {
                     gap={'10px'}
                   >
                     <Image
-                      src={`${site_url}${settings?.site_logo}`}
+                      src={`${site_url}${settings?.logo}`}
                       alt="site_logo"
                       width="36px"
                       objectFit="cover"
