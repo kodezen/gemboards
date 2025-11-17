@@ -1230,6 +1230,7 @@ const boardSlice = createSlice({
                 const sprint = board.sprints.find(s => Number(s.id) === Number(sprint_id));
                 if (!sprint) return;
 
+                board.columns[0].cards.push(...sprint.cards);
                 sprint.is_active = true;
             })
             .addCase(updateSprint.fulfilled, (state, action) => {

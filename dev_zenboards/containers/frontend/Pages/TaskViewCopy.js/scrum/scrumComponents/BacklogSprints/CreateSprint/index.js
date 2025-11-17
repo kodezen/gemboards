@@ -4,19 +4,21 @@ import ReactModalFormik from '@ZBComponents/Modal/ReactFormikModal';
 import FormInner from './FormInner';
 import { useDispatch } from 'react-redux';
 import { createSprint, startSprint } from '@ZBRedux/slices/BoardSlice/sprints/sprints';
+import { showNotification } from '@ZBRedux/slices/notificationSlice/notificationSlice';
 
 const CreateSprint = ({
     isOpen = false,
     onClose,
     currentBoard,
     currentColumnId = null,
+    isUpdateAction = false
 }) => {
 
     const dispatch = useDispatch();
 
     const currentSprint = currentBoard?.sprints.find(column => Number(column.id) === Number(currentColumnId));
     
-    const getInitialValues = (sprintId) => {
+    const getInitialValues = () => {
         if (currentSprint) {
             const { cards, ...restSprint } = currentSprint;
             return {
