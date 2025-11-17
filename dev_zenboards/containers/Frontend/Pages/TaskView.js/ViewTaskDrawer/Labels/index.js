@@ -144,21 +144,26 @@ const Labels = ({ cardData = {} }) => {
   const selectedLabels = values.labels || [];
 
   return (
-    <Flex wrap="wrap" gap="6px" mb="6px">
+    <Flex wrap="wrap" gap="6px">
       {selectedLabels.map((l) => (
-        <Text
+        <Button
+          onClick={() => {
+            setIsOpen((o) => !o);
+            setIsFormOpen(false);
+          }}
+          size="xs"
+          color={l?.meta?.text_color || l?.text_color || '#000'}
+          bg={l?.meta?.bg_color || l?.bg_color || '#f0f0f0'}
+          key={l?.id}
           fontSize="12px"
           fontWeight="500"
-          color={l?.meta?.text_color || l?.text_color || '#000'}
-          key={l?.id}
-          align="center"
           padding="4px 8px"
-          borderRadius="4px"
-          lineHeight="20px"
-          bg={l?.meta?.bg_color || l?.bg_color || '#f0f0f0'}
+          lineHeight="16px"
+          height="auto"
+          justifyContent="flex-start"
         >
           {l?.name}
-        </Text>
+        </Button>
       ))}
 
       {/* Trigger Button */}
@@ -172,7 +177,9 @@ const Labels = ({ cardData = {} }) => {
         color="#A2ADB9"
         fontSize="12px"
         fontWeight="500"
-        padding="8px 4px"
+        padding="4px 8px"
+        lineHeight="16px"
+        height="auto"
         justifyContent="flex-start"
       >
         {__('Add label', 'zenboards')}
@@ -183,7 +190,7 @@ const Labels = ({ cardData = {} }) => {
         <Flex
           ref={dropdownRef}
           position="absolute"
-          top="24%"
+          top="32%"
           left="160px"
           width="300px"
           bg="#FFF"
@@ -303,7 +310,7 @@ const Labels = ({ cardData = {} }) => {
         <Flex
           ref={dropdownRef}
           position="absolute"
-          top="31%"
+          top="32%"
           left="160px"
           width="300px"
           bg="#FFF"

@@ -16658,9 +16658,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
 /* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/flex/flex.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/typography/text.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/button/button.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/checkbox/checkbox.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/button/button.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/checkbox/checkbox.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/typography/text.js");
 /* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/icon/icon.js");
 /* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/separator/separator.js");
 /* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/box/box.js");
@@ -16797,18 +16797,22 @@ const Labels = ({
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Flex, {
     wrap: "wrap",
     gap: "6px",
-    mb: "6px",
-    children: [selectedLabels.map(l => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Text, {
+    children: [selectedLabels.map(l => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Button, {
+      onClick: () => {
+        setIsOpen(o => !o);
+        setIsFormOpen(false);
+      },
+      size: "xs",
+      color: l?.meta?.text_color || l?.text_color || '#000',
+      bg: l?.meta?.bg_color || l?.bg_color || '#f0f0f0',
       fontSize: "12px",
       fontWeight: "500",
-      color: l?.meta?.text_color || l?.text_color || '#000',
-      align: "center",
       padding: "4px 8px",
-      borderRadius: "4px",
-      lineHeight: "20px",
-      bg: l?.meta?.bg_color || l?.bg_color || '#f0f0f0',
+      lineHeight: "16px",
+      height: "auto",
+      justifyContent: "flex-start",
       children: l?.name
-    }, l?.id)), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Button, {
+    }, l?.id)), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Button, {
       onClick: () => {
         setIsOpen(o => !o);
         setIsFormOpen(false);
@@ -16818,13 +16822,15 @@ const Labels = ({
       color: "#A2ADB9",
       fontSize: "12px",
       fontWeight: "500",
-      padding: "8px 4px",
+      padding: "4px 8px",
+      lineHeight: "16px",
+      height: "auto",
       justifyContent: "flex-start",
       children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Add label', 'zenboards')
     }), isOpen && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Flex, {
       ref: dropdownRef,
       position: "absolute",
-      top: "24%",
+      top: "32%",
       left: "160px",
       width: "300px",
       bg: "#FFF",
@@ -16854,20 +16860,20 @@ const Labels = ({
         },
         children: mergedLabels.length ? mergedLabels.map(label => {
           const isChecked = selectedLabels.some(l => Number(l?.id) === Number(label?.id));
-          return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.CheckboxRoot, {
+          return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.CheckboxRoot, {
             checked: isChecked,
             onChange: e => toggleLabel(e.target.checked, label),
             disabled: isSubmitting,
             size: "sm",
             colorPalette: "blue",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.CheckboxHiddenInput, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.CheckboxControl, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.CheckboxLabel, {
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.CheckboxHiddenInput, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.CheckboxControl, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.CheckboxLabel, {
               width: "100%",
               children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Flex, {
                 justify: "space-between",
                 align: "center",
                 gap: "4px",
                 width: "100%",
-                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Text, {
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Text, {
                   fontSize: "12px",
                   fontWeight: "500",
                   color: label.meta?.text_color || label.text_color,
@@ -16879,7 +16885,7 @@ const Labels = ({
                   children: label.name
                 }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Flex, {
                   gap: "4px",
-                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Button, {
+                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Button, {
                     size: "xs",
                     variant: "plain",
                     onClick: () => handleEdit(label),
@@ -16892,7 +16898,7 @@ const Labels = ({
                       color: "var(--zenboards-font-black)",
                       boxSize: "16px"
                     })
-                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Button, {
+                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Button, {
                     size: "xs",
                     variant: "plain",
                     onClick: () => handleDelete(label.id),
@@ -16910,12 +16916,12 @@ const Labels = ({
               })
             })]
           }, label.id);
-        }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Text, {
+        }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Text, {
           fontSize: "12px",
           color: "gray.500",
           children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('No labels found', 'zenboards')
         })
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.Separator, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Button, {
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.Separator, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Button, {
         w: "full",
         size: "xs",
         colorPalette: "blue",
@@ -16930,7 +16936,7 @@ const Labels = ({
     }), isFormOpen && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Flex, {
       ref: dropdownRef,
       position: "absolute",
-      top: "31%",
+      top: "32%",
       left: "160px",
       width: "300px",
       bg: "#FFF",
@@ -16945,7 +16951,7 @@ const Labels = ({
         borderBottomWidth: "1px",
         mb: "16px",
         pb: "4px",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Button, {
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Button, {
           variant: "plain",
           size: "xs",
           onClick: () => {
@@ -16953,11 +16959,11 @@ const Labels = ({
             setIsOpen(true);
           },
           children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(react_icons_ri__WEBPACK_IMPORTED_MODULE_14__.RiArrowLeftSLine, {})
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Text, {
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Text, {
           fontSize: "14px",
           fontWeight: "500",
           children: editingLabel ? (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Edit Label', 'zenboards') : (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Create Label', 'zenboards')
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Button, {
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Button, {
           variant: "plain",
           size: "xs",
           onClick: () => {
@@ -16972,14 +16978,14 @@ const Labels = ({
         px: "8px",
         py: "4px",
         mb: "16px",
-        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Text, {
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Text, {
           fontSize: "12px",
           color: selectedColor.text_color,
           children: labelTitle || (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Label preview', 'zenboards')
         })
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_16__.Box, {
         mb: "16px",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Text, {
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Text, {
           fontSize: "14px",
           fontWeight: "500",
           mb: "5px",
@@ -16991,7 +16997,7 @@ const Labels = ({
           placeholder: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Enter label name', 'zenboards')
         })]
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_16__.Box, {
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Text, {
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Text, {
           fontSize: "14px",
           fontWeight: "500",
           mb: "5px",
@@ -17015,7 +17021,7 @@ const Labels = ({
         })]
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.Separator, {
         my: "16px"
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Button, {
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Button, {
         size: "xs",
         colorPalette: "blue",
         onClick: handleSave,
@@ -17446,6 +17452,238 @@ const RenderTabContent = ({
 };
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (RenderTabContent);
 
+// import React, { useState } from 'react';
+// import { __ } from '@wordpress/i18n';
+// import {
+//   AvatarFallback,
+//   AvatarImage,
+//   AvatarRoot,
+//   Button,
+//   Flex,
+//   Text,
+//   Textarea
+// } from '@chakra-ui/react';
+// import { useFormikContext } from 'formik';
+// import { useDispatch } from 'react-redux';
+// import { addTaskComment, deleteTaskComment, updateTaskComment } from '@ZBRedux/slices/BoardSlice/comments/comments';
+
+// const RenderItem = ({
+//   item,
+//   isComment,
+//   cardData,
+//   isActivity, 
+//   data
+// }) => {
+//   const [editComment, setEditComment] = useState({
+//     id: null,
+//     content: ''
+//   })
+
+//   const { values, setSubmitting } = useFormikContext();
+//   const dispatch = useDispatch();
+//   const commentOptions = [
+//     {
+//       label: editComment?.id ? __("Update", "zenboards") : __("Edit", "zenboards"),
+//       value: "edit",
+//       onClick: () => {
+//         if (editComment?.id) {
+//           dispatch(updateTaskComment({
+//             comment: editComment.content,
+//             comment_id: editComment.id,
+//             task_id: values.task_id,
+//             column_id: values?.column_id,
+//             board_id: values?.board_id
+//           }));
+//           setEditComment({
+//             id: null,
+//             content: ''
+//           })
+//           setSubmitting(false);
+//         } else {
+//           setEditComment({
+//             id: item.id,
+//             content: item.content,
+//           })
+//         }
+//       }
+//     },
+//     // {
+//     //   label: __("Reply", "zenboards"),
+//     //   value: "reply"
+//     // },
+//     {
+//       label: __("Delete", "zenboards"),
+//       value: "delete",
+//       onClick: () => {
+//         dispatch(deleteTaskComment({
+//           comment_id: item.id,
+//           task_id: values?.task_id,
+//           column_id: values?.column_id,
+//           board_id: values?.board_id
+//         }))
+//       }
+//     },
+//   ]
+//   console.log({isComment, isActivity, data, cardData});
+//   return (
+//     <Flex gap="8px" width="100%" alignItems="start" key={item.id}>
+//       <AvatarRoot size="xs">
+//         <AvatarFallback name={item.name || item.author} />
+//         <AvatarImage src={item?.avatar} />
+//       </AvatarRoot>
+//       <Flex flexDirection="column" gap="4px" w={'100%'}>
+
+//         {/* <Flex direction="column" bg="gray.100" padding="8px" borderRadius="4px" gap="4px">
+//           <Flex gap="12px">
+//             <Text fontSize="1rem" fontWeight="600" color="#000">
+//               {__(item.name, "zenboards")}
+//             </Text>
+//             <Text fontSize="12px" fontWeight="400" color="#161A1D">
+//               {__(item.date, "zenboards")}
+//             </Text>
+//           </Flex>
+
+//           {editComment?.id ? (
+//             <Textarea
+//               bg={'white'}
+//               border={'1px solid var(--zenboards-border-color)'}
+//               outline={'none'}
+//               placeholder="write a comment..."
+//               value={editComment.content}
+//               onChange={(e) => setEditComment({
+//                 id: item.id,
+//                 content: e.target.value
+//               })}
+//             />
+//           ) : (
+//             <Text fontSize="14px" fontWeight="400" color="#161A1D">
+//               {__(item.content, "zenboards")}
+//             </Text>
+//           )}
+//         </Flex> */}
+
+//         {editComment?.id ? (
+//             <Textarea
+//               bg={'white'}
+//               border={'1px solid var(--zenboards-border-color)'}
+//               outline={'none'}
+//               placeholder="write a comment..."
+//               value={editComment.content}
+//               onChange={(e) => setEditComment({
+//                 id: item.id,
+//                 content: e.target.value
+//               })}
+//             />
+//           ) : (
+//             <Text fontSize="14px" fontWeight="400" color="#161A1D">
+//               {__(item.content, "zenboards")}
+//             </Text>
+//           )}
+
+//         {isComment && (
+//           <Flex gap="12px" alignItems="center">
+//             {commentOptions.map((item, index) => (
+//               <Button
+//                 key={index}
+//                 bg={'transparent'}
+//                 border={'none'}
+//                 fontSize="0.75rem"
+//                 fontWeight="600"
+//                 color="#161A1D"
+//                 cursor={"pointer"}
+//                 onClick={item.onClick}
+//                 padding={'4px'}
+//                 height={'20px'}
+//               >
+//                 {item.label}
+//               </Button>
+//             ))}
+//           </Flex>
+//         )}
+//       </Flex>
+//     </Flex>
+//   )
+// };
+
+// const RenderInput = () => {
+//   const { values } = useFormikContext();
+//   const [inputValue, setInputValue] = useState("");
+//   const dispatch = useDispatch();
+//   const handleSubmitComment = async () => {
+//     dispatch(addTaskComment({
+//       task_id: values.task_id,
+//       comment: inputValue,
+//       column_id: values?.column_id,
+//       board_id: values?.board_id
+//     })).then(({ payload }) => {
+//       setInputValue("")
+//     })
+//   }
+//   return (
+//     <Flex gap="8px" width="100%" alignItems="start">
+//       <AvatarRoot size="xs">
+//         <AvatarFallback name="John Wick" />
+//         <AvatarImage src="https://shorturl.at/8dfzr" />
+//       </AvatarRoot>
+//       <Flex flexDirection="column" gap="8px" alignItems="flex-end" width="100%">
+//         <Textarea
+//           bg={'white'}
+//           border={'1px solid var(--zenboards-border-color)'}
+//           outline={'none'}
+//           placeholder="write a comment..."
+//           value={inputValue}
+//           onChange={(e) => setInputValue(e.target.value)}
+//         />
+//         <Flex gap="8px" alignItems="center">
+//           <Button size="xs" variant="solid" bg="var(--zenboards-primary-color)"
+//             onClick={handleSubmitComment}
+//           >
+//             {__("Comment", "zenboards")}
+//           </Button>
+//           <Button size="xs" variant="outline">
+//             {__("Cancel", "zenboards")}
+//           </Button>
+//         </Flex>
+//       </Flex>
+//     </Flex>
+//   )
+// };
+
+// const RenderTabContent = ({
+//   data = [],
+//   isComment,
+//   isActivity,
+//   cardData
+// }) => {
+//   const { setFieldValue, handleSubmit, setSubmitting } = useFormikContext();
+
+//   const shouldRenderInput = isComment || (!isComment && !isActivity);
+
+//   return (
+//     <Flex flexDirection="column" gap={isActivity ? "12px" : "16px"} width="100%" alignItems="flex-start" onClick={(e) => e.stopPropagation()} mt={4}>
+//       {shouldRenderInput && <RenderInput cardData={cardData} setFieldValue={setFieldValue} handleSubmit={handleSubmit} setSubmitting={setSubmitting} />}
+
+//       {isActivity && <Text fontSize="14px" fontWeight="600">{__(`Activity history`, "zenboards")}</Text>}
+//       {isComment && <Text fontSize="14px" fontWeight="600">{__(`Comment ${data?.length}`, "zenboards")}</Text>}
+//       {!isComment && !isActivity && <Text fontSize="14px" fontWeight="600">{__(`All activities`, "zenboards")}</Text>}
+
+//       {data.map((item) => (
+//         <RenderItem
+//           key={item.id}
+//           item={item}
+//           isComment={isComment}
+//           cardData={cardData}
+//           setFieldValue={setFieldValue}
+//           handleSubmit={handleSubmit}
+//           setSubmitting={setSubmitting}
+//         />
+//       ))}
+//     </Flex>
+//   );
+// };
+
+// export default RenderTabContent;
+
 /***/ }),
 
 /***/ "./dev_zenboards/containers/Frontend/Pages/TaskView.js/ViewTaskDrawer/components/cardDate/index.js":
@@ -17674,6 +17912,7 @@ const ViewTask = ({
     content: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_RenderTabContent__WEBPACK_IMPORTED_MODULE_11__["default"], {
       data: (_cardData$comments2 = cardData?.comments) !== null && _cardData$comments2 !== void 0 ? _cardData$comments2 : [],
       isComment: true,
+      isActivity: false,
       cardData: cardData
     })
   }

@@ -56,7 +56,7 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, }) => {
         {
             label: __("Comments", "zenboards"),
             value: "comments",
-            content: <RenderTabContent data={cardData?.comments ?? []} isComment={true} cardData={cardData} />
+            content: <RenderTabContent data={cardData?.comments ?? []} isComment={true} isActivity={false} cardData={cardData} />
         },
         // {
         //     label: __("Activity", "zenboards"),
