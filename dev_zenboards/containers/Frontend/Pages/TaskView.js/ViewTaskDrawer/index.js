@@ -2,6 +2,7 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { __ } from '@wordpress/i18n';
 import {
     Box, Button, Flex, Text, Textarea, Heading, Icon, Drawer, Portal, CloseButton,
+    Skeleton,
 } from '@chakra-ui/react';
 import { useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
@@ -175,7 +176,7 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData }) => {
                                                         {__("Project", "zenboards")} <Icon as={RiArrowRightSLine} boxSize="16px" margin="0 12px" /> {currentProject?.title}
                                                     </>
                                                 ) : (
-                                                    <>No project found</>
+                                                    <Skeleton height="5" width="50%" />
                                                 )}
                                             </Drawer.Title>
                                         </Drawer.Header>
