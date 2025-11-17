@@ -39,7 +39,11 @@ const GridRow = ({
             return;
         }
         const { assignees, ...rest } = values;
-        dispatch(createCard(rest)).then(async ({ payload }) => {
+        dispatch(createCard({
+            ...rest,
+            labels: rest?.labels?.length > 0 ? rest?.labels : "",
+            due_date: rest?.due_date ? rest?.due_date : "",
+        })).then(async ({ payload }) => {
             if (payload.res.id) {
 
                 const addPromises = assignees.map(item =>
@@ -60,7 +64,6 @@ const GridRow = ({
                 setNewTask({ title: '', assignees: [], priority: '', dueDate: null });
                 setOpenTaskInput(false);
             }
-
         })
     }
 

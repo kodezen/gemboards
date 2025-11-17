@@ -5,28 +5,28 @@ import { ChakraProvider } from '@chakra-ui/react';
 import { theme } from '@ZBUtils/theme';
 import store from '@ZBRedux/store';
 import { path, PrivateRoutes } from '@ZBUtils/helper';
-import Frontend from '@ZBContainers/Frontend';
-import Profile from '@ZBContainers/Frontend/Pages/Profile';
-import Dashboard from '@ZBContainers/Frontend/Pages/Dashboard';
-import Settings from '@ZBContainers/Frontend/Pages/Settings';
-import Login from '@ZBContainers/Frontend/Pages/Auth/Login';
-import ResetPassword from '@ZBContainers/Frontend/Pages/Auth/ResetPassword';
+import Frontend from '@ZBContainers/frontend';
+import Profile from '@ZBContainers/frontend/Pages/Profile';
+import Dashboard from '@ZBContainers/frontend/Pages/Dashboard';
+import Settings from '@ZBContainers/frontend/Pages/Settings';
+import Login from '@ZBContainers/frontend/Pages/Auth/Login';
+import ResetPassword from '@ZBContainers/frontend/Pages/Auth/ResetPassword';
 import ErrorPage from '@ZBComponents/ErrorPage';
 import Notification from '@ZBComponents/Notification';
 import ProjectView from '@ZBComponents/ProjectsManagement/components/ProjectView';
 import FolderView from '@ZBComponents/ProjectsManagement/components/FolderView';
-import TaskView from '@ZBContainers/Frontend/Pages/TaskView.js';
+import TaskView from '@ZBContainers/frontend/Pages/TaskView.js';
 
 import './app.scss';
 
 const basePathName = () => {
-    const pathSegments = window.location.pathname.split('/');
-    const cleanPath = path.startsWith("/") ? path.slice(1) : path;
-    const workspaceIndex = pathSegments.findIndex(segment => segment === cleanPath);
+  const pathSegments = window.location.pathname.split('/');
+  const cleanPath = path.startsWith("/") ? path.slice(1) : path;
+  const workspaceIndex = pathSegments.findIndex(segment => segment === cleanPath);
 
-    return workspaceIndex !== -1
-        ? '/' + pathSegments.slice(1, workspaceIndex + 1).join('/')
-        : '';
+  return workspaceIndex !== -1
+    ? '/' + pathSegments.slice(1, workspaceIndex + 1).join('/')
+    : '';
 }
 
 const routes = createBrowserRouter(
