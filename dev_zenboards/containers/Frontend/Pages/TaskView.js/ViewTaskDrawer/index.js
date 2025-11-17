@@ -1,12 +1,11 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { __ } from '@wordpress/i18n';
 import {
     Box, Button, Flex, Text, Textarea, Heading, Icon, Drawer, Portal, CloseButton,
-    Menu
 } from '@chakra-ui/react';
 import { useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
-import { Formik, useFormikContext } from 'formik';
+import { Formik } from 'formik';
 import axios from 'axios';
 import Select from 'react-select';
 import AutoSave from '@ZBComponents/Formik/AutoSave';
@@ -15,7 +14,7 @@ import Labels from './Labels/index';
 import CardDate from './components/cardDate/index';
 import { moveCard, updateCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
 import {
-    ajax_url, zenboards_nonce, capitalizeFirstLetter
+    ajax_url, zenboards_nonce, capitalizeFirstLetter, useQuery
 } from '@ZBUtils/helper';
 import { CiFlag1 } from 'react-icons/ci';
 import { RiArrowDownSLine, RiArrowRightSLine } from 'react-icons/ri';
@@ -58,11 +57,6 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData }) => {
             value: "comments",
             content: <RenderTabContent data={cardData?.comments ?? []} isComment={true} isActivity={false} cardData={cardData} />
         },
-        // {
-        //     label: __("Activity", "zenboards"),
-        //     value: "activity",
-        //     content: <RenderTabContent data={cardData?.activity ?? []} isActivity={true} />
-        // },
     ]
 
     const onDrawerClose = () => {
@@ -137,7 +131,6 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData }) => {
     return (
         <Drawer.Root
             open={isOpen}
-            // onOpenChange={onDrawerClose}
             onOpenChange={(details) => {
                 if (!details.open) {
                     onDrawerClose();
@@ -393,6 +386,35 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData }) => {
             </Portal>
         </Drawer.Root>
     )
+};
+
+export const ViewTaskDetails = () => {
+    const query = useQuery();
+    const taskId = query.get('task_id');
+    const boards = useSelector(state => state.boards.data);
+
+    const card = useMemo(() => {
+        if (!taskId || !boards) return null;
+        for (const board of boards) {
+            if (board.columns) {
+                for (const column of board.columns) {
+                    const cardFound = column.cards?.find(c => String(c.task_id) === String(taskId));
+                    if (cardFound) return cardFound;
+                }
+            }
+        }
+        return null;
+    }, [taskId, boards]);
+
+    const [isOpen, setIsOpen] = useState(!!card);
+
+    useEffect(() => {
+        setIsOpen(!!card);
+    }, [card]);
+
+    if (!card) return null;
+
+    return <ViewTask isOpen={isOpen} setIsOpen={setIsOpen} card={card} />;
 };
 
 export default ViewTask;

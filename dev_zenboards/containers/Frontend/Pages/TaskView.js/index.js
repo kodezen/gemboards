@@ -13,6 +13,7 @@ import TaskSkeleton from '@ZBComponents/Skeletons/TasksSkeleton';
 import ZBTabs from '@ZBComponents/Chakra/Tabs';
 import ListTab from './components/TaskViewTabs/ListTab.js';
 import GridTab from './components/TaskViewTabs/GridTab.js';
+import { ViewTaskDetails } from './ViewTaskDrawer/index.js';
 //icons
 import { IoFilter } from "react-icons/io5";
 import { GiAncientColumns } from "react-icons/gi";
@@ -251,6 +252,8 @@ const TaskView = () => {
                     />
                 </>
             )}
+
+            <ViewTaskDetails />
         </>
     );
 };
