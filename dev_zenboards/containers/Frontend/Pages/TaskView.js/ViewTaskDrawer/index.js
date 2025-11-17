@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { __ } from '@wordpress/i18n';
 import {
     Box, Button, Flex, Text, Textarea, Heading, Icon, Drawer, Portal, CloseButton,
@@ -37,7 +37,7 @@ const priorityOptions = [
     { value: 'low', label: <Text as="span" display="flex" alignItems="center" gap="6px" fontSize="14px"><IoFlagSharp color="#454F59" /> {__('Low', 'zenboards')}</Text> },
 ];
 
-const ViewTask = ({ isOpen, setIsOpen, card: cardData, }) => {
+const ViewTask = ({ isOpen, setIsOpen, card: cardData }) => {
     const dispatch = useDispatch();
     const navigate = useNavigate();
     const projects = useSelector(state => state.projects.data);
@@ -82,7 +82,6 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, }) => {
             setUploadedPreviews((prev) => prev.length > 0 ? [...prev, { url: response.data.data.file_url, id: response.data.data.id }] : [{ url: response.data.data.file_url, id: response.data.data.id }]);
         }
     };
-
 
     const onSubmitHandler = (values, actions) => {
         actions.setSubmitting(true)
@@ -138,7 +137,12 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, }) => {
     return (
         <Drawer.Root
             open={isOpen}
-            onOpenChange={() => onDrawerClose()}
+            // onOpenChange={onDrawerClose}
+            onOpenChange={(details) => {
+                if (!details.open) {
+                    onDrawerClose();
+                }
+            }}
             size="lg"
         >
             <Portal>
@@ -166,6 +170,7 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, }) => {
                                         setUploadedPreviews(prev => prev.length > 0 && prev.filter(item => Number(item.id) !== Number(id)))
                                     }
                                 };
+
                                 return (
                                     <>
                                         <AutoSave />

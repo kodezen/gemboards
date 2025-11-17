@@ -2145,16 +2145,27 @@ const SortableCard = ({
   });
   const location = (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_4__.useQuery)();
   const task_id = (_Number = Number(location.get('task_id'))) !== null && _Number !== void 0 ? _Number : null;
+
+  // useEffect(() => {
+  //     if (task_id) {
+  //         // Only open if not already open
+  //         if (Number(isOpenModal) !== Number(task_id)) {
+  //             setIsOpenModal(task_id);
+  //         }
+  //     } else if (isOpenModal) {
+  //         setIsOpenModal(false);
+  //     }
+  // }, [task_id, isOpenModal]);
+
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
-    if (task_id) {
-      // Only open if not already open
-      if (Number(isOpenModal) !== Number(task_id)) {
+    if (task_id && Number(task_id) === Number(card.task_id)) {
+      if (!isOpenModal) {
         setIsOpenModal(task_id);
       }
-    } else if (isOpenModal) {
+    } else if (!task_id && isOpenModal) {
       setIsOpenModal(false);
     }
-  }, [task_id, isOpenModal]);
+  }, [task_id]);
 
   // currently not used may be useful in future 
   // useEffect(() => {
@@ -17989,8 +18000,14 @@ const ViewTask = ({
     setPositionOptions(options);
   }, [cardStagePosition?.column_id, currentBoard]);
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_19__.DrawerRoot, {
-    open: isOpen,
-    onOpenChange: () => onDrawerClose(),
+    open: isOpen
+    // onOpenChange={onDrawerClose}
+    ,
+    onOpenChange: details => {
+      if (!details.open) {
+        onDrawerClose();
+      }
+    },
     size: "lg",
     children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_20__.Portal, {
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_19__.DrawerBackdrop, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_19__.DrawerPositioner, {

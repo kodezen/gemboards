@@ -53,16 +53,26 @@ const SortableCard = ({
     const location = useQuery();
     const task_id = Number(location.get('task_id')) ?? null;
 
+    // useEffect(() => {
+    //     if (task_id) {
+    //         // Only open if not already open
+    //         if (Number(isOpenModal) !== Number(task_id)) {
+    //             setIsOpenModal(task_id);
+    //         }
+    //     } else if (isOpenModal) {
+    //         setIsOpenModal(false);
+    //     }
+    // }, [task_id, isOpenModal]);
+
     useEffect(() => {
-        if (task_id) {
-            // Only open if not already open
-            if (Number(isOpenModal) !== Number(task_id)) {
+        if (task_id && Number(task_id) === Number(card.task_id)) {
+            if (!isOpenModal) {
                 setIsOpenModal(task_id);
             }
-        } else if (isOpenModal) {
+        } else if (!task_id && isOpenModal) {
             setIsOpenModal(false);
         }
-    }, [task_id, isOpenModal]);
+    }, [task_id]);
 
     // currently not used may be useful in future 
     // useEffect(() => {
