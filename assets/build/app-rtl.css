@@ -1,17 +1,1743 @@
-.zen-zenboards-ccb-switch{display:inline-block;height:16px;position:relative;width:36px}.zen-zenboards-ccb-switch input[type=checkbox]{height:0;opacity:0;width:0}.zen-zenboards-ccb-switch .zen-zenboards-ccb-slider{background:#cbd1d7;border-radius:12.5px;bottom:0;cursor:pointer;height:16px;right:0;position:absolute;left:0;top:0;transition:.4s;width:32px}.zen-zenboards-ccb-switch .zen-zenboards-ccb-slider:before{background:#fff;border:1px solid #cbd1d7;border-radius:50%;bottom:-1px;box-shadow:0 2px 4px rgba(20,26,36,.1),0 0 1px rgba(20,26,36,.3);content:"";height:18px;right:0;position:absolute;transition:.2s;width:18px}.zen-zenboards-ccb-switch input:checked+.zen-zenboards-ccb-slider{background:var(--zenboards-primary-color)}.zen-zenboards-ccb-switch input:checked+.zen-zenboards-ccb-slider:before{transform:translateX(-16px)}
-.zenboards-dd{background:transparent;border:none;border:1px solid var(--menu-border-color);border-radius:4px;cursor:pointer;padding:2px 6px!important;position:relative}.zenboards-dd:focus,.zenboards-dd:hover{background:none!important;border:1px solid var(--menu-border-focus)!important;color:none}.zenboards-dd__lists .zenboards-more-options{background:#fff;border-radius:4px;box-shadow:var(--zencom-shadow);margin:0;min-width:175px;padding:8px 8px 4px;position:relative;z-index:99999}.zenboards-dd__lists .zenboards-more-options svg{height:16px;width:16px}.zenboards-dd__lists .zenboards-more-options__item{border-radius:6px;cursor:pointer;list-style:none;margin-bottom:0}.zenboards-dd__lists .zenboards-more-options__item a,.zenboards-dd__lists .zenboards-more-options__item button{background:transparent;border:none;border-radius:6px;color:var(--zencom-font-color);cursor:pointer;display:flex;justify-content:flex-start;padding:8px 10px;width:100%}.zenboards-dd__lists .zenboards-more-options__item a:hover,.zenboards-dd__lists .zenboards-more-options__item button:hover{background:var(--zencom-secondary-color);border-radius:4px}.zenboards-dd__lists .zenboards-more-options__item .chakra-separator{margin:4px 0}.zenboards-dd__lists .zenboards-more-options__remover{color:var(--zencom-warning)!important}.zenboards-dd-variant--transparent{--menu-border-color:transparent}.zenboards-dd-variant--transparent:focus,.zenboards-dd-variant--transparent:hover{--menu-border-focus:transparent}.zenboards-dd-variant--default{--menu-border-color:var(--zencom-border-color)}.zenboards-dd-variant--default:focus,.zenboards-dd-variant--default:hover{--menu-border-focus:var(--zencom-primary-color)}
-body.ReactModal__Body--open{overflow:hidden}.zenboards-modal-overlay{align-items:center;background:rgba(41,42,46,.28);bottom:0;display:flex;justify-content:center;right:0;overflow-y:scroll;position:fixed;left:0;top:0;z-index:9999}.zenboards-modal-overlay--top{align-items:flex-start;padding-top:20px}.zenboards-modal-overlay--bottom{align-items:flex-end;padding-bottom:20px}.zenboards-modal-overlay--center{align-items:center}.zenboards-modal{background:#fff;border-radius:8px;height:-moz-fit-content;height:fit-content;margin:0 auto;position:relative;transition:all .8s ease}.zenboards-modal--small{width:600px}.zenboards-modal--medium{width:1020px}.zenboards-modal--large{min-height:100vh;width:calc(100vw - 17px)}.zenboards-modal__head{align-items:center;border-bottom:1px solid var(--zenboards-border-color);display:flex;flex-direction:row;gap:10px;justify-content:space-between;padding:20px 24px}.zenboards-modal__head .zenboards-modal-buttons{align-items:center;display:flex;gap:8px}.zenboards-modal__head .zenboards-modal-buttons button{align-items:center;background:#fff;border:1px solid var(--zenboards-border-color)!important;border-radius:4px;color:#111;cursor:pointer;display:flex;font-size:16px;justify-content:center;padding:8px;transition:all .3s ease}.zenboards-modal__head .zenboards-modal-buttons button:hover{border-color:var(--zenboards-primary-color)!important}.zenboards-modal__head .zenboards-modal-buttons button:hover .academy-icon--close{transition:all .3s ease}.zenboards-modal__head .zenboards-modal-buttons button:hover .academy-icon--close:before{color:var(--zenboards-primary-color)}.zenboards-modal__content{background:#fff;padding:24px}.zenboards-modal__footer{background:#fff;border-top:1px solid var(--zenboards-border-color);display:flex;gap:16px;justify-content:flex-end;margin:0 24px;padding:20px 0}.zenboards-modal__content{-ms-overflow-style:none;overflow-y:scroll;scrollbar-width:none}.zenboards-modal__content::-webkit-scrollbar{display:none}@media (max-width:480px){.zenboards-modal--large,.zenboards-modal--medium,.zenboards-modal--small{padding-top:18px;width:calc(100vw - 12px)}.zenboards-modal--large .zenboards-modal__head .zenboards-modal-buttons .academy-dropdown-menu,.zenboards-modal--medium .zenboards-modal__head .zenboards-modal-buttons .academy-dropdown-menu,.zenboards-modal--small .zenboards-modal__head .zenboards-modal-buttons .academy-dropdown-menu{display:none}}
-.zenboards-modal--create-board .zenboards-modal__content,.zenboards-modal--create-projects .zenboards-modal__content{overflow-y:visible}
-.zenboards-tooltip{display:inline-block;position:relative;z-index:1}.zenboards-tooltip__box{background:var(--tooltip-bg);border-radius:4px;color:var(--tooltip-color);font-size:14px;opacity:0;padding:8px 10px;pointer-events:none;position:absolute;transition:opacity .2s ease,transform .2s ease;white-space:nowrap;z-index:100}.zenboards-tooltip__box.zenboards-tooltip__box--visible{opacity:1;pointer-events:auto;transform:translateX(50%) translateY(0)}.zenboards-tooltip__box--top{bottom:100%;right:50%;margin-bottom:8px;transform:translateX(50%)}.zenboards-tooltip__box--right{right:100%;margin-right:8px;top:50%;transform:translateY(-50%)}.zenboards-tooltip__box--custom-1{bottom:90%;right:90%;transform:translateX(90%)}.zenboards-tooltip__box--bottom{right:50%;margin-top:8px;top:100%;transform:translateX(50%)}.zenboards-tooltip__box--left{margin-left:8px;left:100%;top:50%;transform:translateY(-50%)}.zenboards-tooltip__arrow{border-style:solid;height:0;position:absolute;width:0}.zenboards-tooltip__arrow--top{border-color:var(--tooltip-bg) transparent transparent transparent;border-width:5px 5px 0;right:50%;top:100%;transform:translateX(50%)}.zenboards-tooltip__arrow--right{border-color:transparent transparent transparent var(--tooltip-bg);border-width:5px 0 5px 5px;right:-5px;top:50%;transform:translateY(-50%)}.zenboards-tooltip__arrow--bottom{border-color:transparent transparent var(--tooltip-bg) transparent;border-width:0 5px 5px;bottom:100%;right:50%;transform:translateX(50%)}.zenboards-tooltip__arrow--left{border-color:transparent var(--tooltip-bg) transparent transparent;border-width:5px 5px 5px 0;left:-5px;top:50%;transform:translateY(-50%)}.zenboards-tooltip__variant--light-blue{--tooltip-bg:var(--zenboards-primary-color);--tooltip-color:#fff}.zenboards-tooltip__variant--white{--tooltip-bg:#fff;--tooltip-color:var(--zenboards-font-black)}.zenboards-tooltip__variant--black{--tooltip-bg:var(--zenboards-font-black);--tooltip-color:#fff}.zenboards-tooltip--board-title .zenboards-tooltip__box{white-space:wrap;width:256px;word-break:break-all}.zenboards-tooltip--board-title .zenboards-tooltip__box--top{right:58%}
-.zencom-mention-parser__image img{width:100%}
-.zenboards-tab-trigger--active{color:var(--zenboards-primary-color);font-weight:600}.zenboards-tab-trigger--active:before{background:var(--zenboards-primary-color)}
-.zenboards-task-card-list .zenbaords-task-card{background:#fff;border-bottom:1px solid #e2e8f0;margin-bottom:16px;padding:16px}.zenboards-task-card-list .zenbaords-task-card:last-child{border-bottom:none}
-.zenboards-checkbox-switch__control:is(:checked,[data-checked],[aria-checked=true],[data-state=checked]){background:var(--zenboards-primary-color);border:0}
-body.zenboards-drawer-open--end-xs{margin-left:300px;transition:margin .3s ease}body.zenboards-drawer-open--end-sm{margin-left:406px;transition:margin .3s ease}body.zenboards-drawer-open--end-md{margin-left:495px;transition:margin .3s ease}body.zenboards-drawer-open--start-xs{margin-right:300px;transition:margin .3s ease}body.zenboards-drawer-open--start-sm{margin-left:406px;transition:margin .3s ease}body.zenboards-drawer-open--start-md{margin-left:495px;transition:margin .3s ease}.zenboards-drawer{bottom:0;opacity:0;position:fixed;top:0;transition:all .3s ease;visibility:hidden;width:0;z-index:999}.zenboards-drawer--open{opacity:1;visibility:visible;width:auto}.zenboards-drawer--end .zenboards-drawer__panel{left:0;transform:translateX(-100%)}.zenboards-drawer--open.zenboards-drawer--end .zenboards-drawer__panel{transform:translateX(0)}.zenboards-drawer--xs .zenboards-drawer__panel{width:320px}.zenboards-drawer--sm .zenboards-drawer__panel{width:448px}.zenboards-drawer--md .zenboards-drawer__panel{width:512px}.zenboards-drawer--lg .zenboards-drawer__panel{width:672px}.zenboards-drawer--xl .zenboards-drawer__panel{width:896px}.zenboards-drawer--full .zenboards-drawer__panel{width:100vw}.zenboards-drawer__overlay{background:rgba(0,0,0,.4);inset:0;position:fixed;transition:opacity .3s ease}.zenboards-drawer__panel{background:#fff;bottom:0;display:flex;flex-direction:column;position:fixed;top:0;transition:transform .3s ease;width:400px!important}.zenboards-drawer__trigger{background:#0073aa;border:none;border-radius:4px;color:#fff;cursor:pointer;padding:10px 18px}
-.zenboards-drawer--task-filter .zenboards-drawer__panel{border-right:1px solid var(--zenboards-border-color)}
-.zen-boards-cb-switch{display:inline-block;height:16px;position:relative;width:36px}.zen-boards-cb-switch input[type=checkbox]{height:0;opacity:0;width:0}.zen-boards-cb-switch .zen-boards-cb-slider{background:#cbd1d7;border-radius:12.5px;bottom:0;cursor:pointer;height:16px;right:0;position:absolute;left:0;top:0;transition:.4s;width:32px}.zen-boards-cb-switch .zen-boards-cb-slider:before{background:#fff;border:1px solid #cbd1d7;border-radius:50%;bottom:-1px;box-shadow:0 2px 4px rgba(20,26,36,.1),0 0 1px rgba(20,26,36,.3);content:"";height:18px;right:0;position:absolute;transition:.2s;width:18px}.zen-boards-cb-switch input:checked+.zen-boards-cb-slider{background:var(--zenboards-primary-color)}.zen-boards-cb-switch input:checked+.zen-boards-cb-slider:before{transform:translateX(-16px)}
-.zen-boards-cb-wrap{align-items:flex-start;display:flex;gap:16px;justify-content:space-between;width:100%}.zen-boards-cb{height:16px}.zen-boards-cb--reverse{flex-direction:row-reverse}.zen-boards-cb--center{align-items:center}.zen-boards-cb--mt6{margin-top:24px}.zen-boards-cb--mb6{margin-bottom:24px}.zen-boards-cb--mtb6{margin:24px 0}.zen-boards-cb--justify-center{justify-content:center}
-.zen-boards-cb--addons,.zen-boards-cb--role-permission{gap:0}
-@charset "UTF-8";.react-datepicker__month-read-view--down-arrow,.react-datepicker__month-year-read-view--down-arrow,.react-datepicker__navigation-icon:before,.react-datepicker__year-read-view--down-arrow{border-color:#ccc;border-style:solid;border-width:3px 0 0 3px;content:"";display:block;height:9px;position:absolute;top:6px;width:9px}.react-datepicker-wrapper{border:0;display:inline-block;padding:0}.react-datepicker{background-color:#fff;border:1px solid #aeaeae;border-radius:.3rem;color:#000;display:inline-block;font-family:Helvetica Neue,helvetica,arial,sans-serif;font-size:.8rem;line-height:normal;position:relative}.react-datepicker--time-only .react-datepicker__time-container{border-right:0}.react-datepicker--time-only .react-datepicker__time,.react-datepicker--time-only .react-datepicker__time-box{border-bottom-right-radius:.3rem;border-bottom-left-radius:.3rem}.react-datepicker-popper{line-height:0;z-index:1}.react-datepicker-popper .react-datepicker__triangle{stroke:#aeaeae}.react-datepicker-popper[data-placement^=bottom] .react-datepicker__triangle{fill:#f0f0f0;color:#f0f0f0}.react-datepicker-popper[data-placement^=top] .react-datepicker__triangle{fill:#fff;color:#fff}.react-datepicker__header{background-color:#f0f0f0;border-bottom:1px solid #aeaeae;border-top-right-radius:.3rem;padding:8px 0;position:relative;text-align:center}.react-datepicker__header--time{padding-bottom:8px;padding-right:5px;padding-left:5px}.react-datepicker__header--time:not(.react-datepicker__header--time--only){border-top-right-radius:0}.react-datepicker__header:not(.react-datepicker__header--has-time-select){border-top-left-radius:.3rem}.react-datepicker__month-dropdown-container--scroll,.react-datepicker__month-dropdown-container--select,.react-datepicker__month-year-dropdown-container--scroll,.react-datepicker__month-year-dropdown-container--select,.react-datepicker__year-dropdown-container--scroll,.react-datepicker__year-dropdown-container--select{display:inline-block;margin:0 15px}.react-datepicker-time__header,.react-datepicker-year-header,.react-datepicker__current-month{color:#000;font-size:.944rem;font-weight:700;margin-top:0}h2.react-datepicker__current-month{margin:0;padding:0}.react-datepicker-time__header{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.react-datepicker__navigation{align-items:center;background:none;border:none;cursor:pointer;display:flex;height:32px;justify-content:center;overflow:hidden;padding:0;position:absolute;text-align:center;text-indent:-999em;top:2px;width:32px;z-index:1}.react-datepicker__navigation--previous{right:2px}.react-datepicker__navigation--next{left:2px}.react-datepicker__navigation--next--with-time:not(.react-datepicker__navigation--next--with-today-button){left:85px}.react-datepicker__navigation--years{display:block;margin-right:auto;margin-left:auto;position:relative;top:0}.react-datepicker__navigation--years-previous{top:4px}.react-datepicker__navigation--years-upcoming{top:-4px}.react-datepicker__navigation:hover :before{border-color:#a6a6a6}.react-datepicker__navigation-icon{font-size:20px;position:relative;top:-1px;width:0}.react-datepicker__navigation-icon--next{right:-2px}.react-datepicker__navigation-icon--next:before{right:-7px;transform:rotate(-45deg)}.react-datepicker__navigation-icon--previous{left:-2px}.react-datepicker__navigation-icon--previous:before{left:-7px;transform:rotate(-225deg)}.react-datepicker__month-container{float:right}.react-datepicker__year{margin:.4rem;text-align:center}.react-datepicker__year-wrapper{display:flex;flex-wrap:wrap;max-width:180px}.react-datepicker__year .react-datepicker__year-text{display:inline-block;margin:2px;width:4rem}.react-datepicker__month{margin:.4rem;text-align:center}.react-datepicker__month .react-datepicker__month-text,.react-datepicker__month .react-datepicker__quarter-text{display:inline-block;margin:2px;width:4rem}.react-datepicker__input-time-container{clear:both;float:right;margin:5px 15px 10px 0;text-align:right;width:100%}.react-datepicker__input-time-container .react-datepicker-time__caption,.react-datepicker__input-time-container .react-datepicker-time__input-container{display:inline-block}.react-datepicker__input-time-container .react-datepicker-time__input-container .react-datepicker-time__input{display:inline-block;margin-right:10px}.react-datepicker__input-time-container .react-datepicker-time__input-container .react-datepicker-time__input input{width:auto}.react-datepicker__input-time-container .react-datepicker-time__input-container .react-datepicker-time__input input[type=time]::-webkit-inner-spin-button,.react-datepicker__input-time-container .react-datepicker-time__input-container .react-datepicker-time__input input[type=time]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.react-datepicker__input-time-container .react-datepicker-time__input-container .react-datepicker-time__input input[type=time]{-moz-appearance:textfield}.react-datepicker__input-time-container .react-datepicker-time__input-container .react-datepicker-time__delimiter{display:inline-block;margin-right:5px}.react-datepicker__time-container{border-right:1px solid #aeaeae;float:left;width:85px}.react-datepicker__time-container--with-today-button{border:1px solid #aeaeae;border-radius:.3rem;display:inline;position:absolute;left:-87px;top:0}.react-datepicker__time-container .react-datepicker__time{background:#fff;border-bottom-left-radius:.3rem;position:relative}.react-datepicker__time-container .react-datepicker__time .react-datepicker__time-box{border-bottom-left-radius:.3rem;margin:0 auto;overflow-x:hidden;text-align:center;width:85px}.react-datepicker__time-container .react-datepicker__time .react-datepicker__time-box ul.react-datepicker__time-list{box-sizing:content-box;height:calc(195px + .85rem);list-style:none;margin:0;overflow-y:scroll;padding-right:0;padding-left:0;width:100%}.react-datepicker__time-container .react-datepicker__time .react-datepicker__time-box ul.react-datepicker__time-list li.react-datepicker__time-list-item{height:30px;padding:5px 10px;white-space:nowrap}.react-datepicker__time-container .react-datepicker__time .react-datepicker__time-box ul.react-datepicker__time-list li.react-datepicker__time-list-item:hover{background-color:#f0f0f0;cursor:pointer}.react-datepicker__time-container .react-datepicker__time .react-datepicker__time-box ul.react-datepicker__time-list li.react-datepicker__time-list-item--selected{background-color:#216ba5;color:#fff;font-weight:700}.react-datepicker__time-container .react-datepicker__time .react-datepicker__time-box ul.react-datepicker__time-list li.react-datepicker__time-list-item--selected:hover{background-color:#216ba5}.react-datepicker__time-container .react-datepicker__time .react-datepicker__time-box ul.react-datepicker__time-list li.react-datepicker__time-list-item--disabled{color:#ccc}.react-datepicker__time-container .react-datepicker__time .react-datepicker__time-box ul.react-datepicker__time-list li.react-datepicker__time-list-item--disabled:hover{background-color:transparent;cursor:default}.react-datepicker__week-number{color:#ccc;display:inline-block;line-height:1.7rem;margin:.166rem;text-align:center;width:1.7rem}.react-datepicker__week-number.react-datepicker__week-number--clickable{cursor:pointer}.react-datepicker__week-number.react-datepicker__week-number--clickable:not(.react-datepicker__week-number--selected):hover{background-color:#f0f0f0;border-radius:.3rem}.react-datepicker__week-number--selected{background-color:#216ba5;border-radius:.3rem;color:#fff}.react-datepicker__week-number--selected:hover{background-color:#1d5d90}.react-datepicker__day-names{margin-bottom:-8px;white-space:nowrap}.react-datepicker__week{white-space:nowrap}.react-datepicker__day,.react-datepicker__day-name,.react-datepicker__time-name{color:#000;display:inline-block;line-height:1.7rem;margin:.166rem;text-align:center;width:1.7rem}.react-datepicker__day,.react-datepicker__month-text,.react-datepicker__quarter-text,.react-datepicker__year-text{cursor:pointer}.react-datepicker__day:not([aria-disabled=true]):hover,.react-datepicker__month-text:not([aria-disabled=true]):hover,.react-datepicker__quarter-text:not([aria-disabled=true]):hover,.react-datepicker__year-text:not([aria-disabled=true]):hover{background-color:#f0f0f0;border-radius:.3rem}.react-datepicker__day--today,.react-datepicker__month-text--today,.react-datepicker__quarter-text--today,.react-datepicker__year-text--today{font-weight:700}.react-datepicker__day--highlighted,.react-datepicker__month-text--highlighted,.react-datepicker__quarter-text--highlighted,.react-datepicker__year-text--highlighted{background-color:#3dcc4a;border-radius:.3rem;color:#fff}.react-datepicker__day--highlighted:not([aria-disabled=true]):hover,.react-datepicker__month-text--highlighted:not([aria-disabled=true]):hover,.react-datepicker__quarter-text--highlighted:not([aria-disabled=true]):hover,.react-datepicker__year-text--highlighted:not([aria-disabled=true]):hover{background-color:#32be3f}.react-datepicker__day--highlighted-custom-1,.react-datepicker__month-text--highlighted-custom-1,.react-datepicker__quarter-text--highlighted-custom-1,.react-datepicker__year-text--highlighted-custom-1{color:#f0f}.react-datepicker__day--highlighted-custom-2,.react-datepicker__month-text--highlighted-custom-2,.react-datepicker__quarter-text--highlighted-custom-2,.react-datepicker__year-text--highlighted-custom-2{color:green}.react-datepicker__day--holidays,.react-datepicker__month-text--holidays,.react-datepicker__quarter-text--holidays,.react-datepicker__year-text--holidays{background-color:#ff6803;border-radius:.3rem;color:#fff;position:relative}.react-datepicker__day--holidays .overlay,.react-datepicker__month-text--holidays .overlay,.react-datepicker__quarter-text--holidays .overlay,.react-datepicker__year-text--holidays .overlay{background-color:#333;border-radius:4px;bottom:100%;color:#fff;right:50%;opacity:0;padding:4px;position:absolute;transform:translateX(50%);transition:visibility 0s,opacity .3s ease-in-out;visibility:hidden;white-space:nowrap}.react-datepicker__day--holidays:not([aria-disabled=true]):hover,.react-datepicker__month-text--holidays:not([aria-disabled=true]):hover,.react-datepicker__quarter-text--holidays:not([aria-disabled=true]):hover,.react-datepicker__year-text--holidays:not([aria-disabled=true]):hover{background-color:#cf5300}.react-datepicker__day--holidays:hover .overlay,.react-datepicker__month-text--holidays:hover .overlay,.react-datepicker__quarter-text--holidays:hover .overlay,.react-datepicker__year-text--holidays:hover .overlay{opacity:1;visibility:visible}.react-datepicker__day--in-range,.react-datepicker__day--in-selecting-range,.react-datepicker__day--selected,.react-datepicker__month-text--in-range,.react-datepicker__month-text--in-selecting-range,.react-datepicker__month-text--selected,.react-datepicker__quarter-text--in-range,.react-datepicker__quarter-text--in-selecting-range,.react-datepicker__quarter-text--selected,.react-datepicker__year-text--in-range,.react-datepicker__year-text--in-selecting-range,.react-datepicker__year-text--selected{background-color:#216ba5;border-radius:.3rem;color:#fff}.react-datepicker__day--in-range:not([aria-disabled=true]):hover,.react-datepicker__day--in-selecting-range:not([aria-disabled=true]):hover,.react-datepicker__day--selected:not([aria-disabled=true]):hover,.react-datepicker__month-text--in-range:not([aria-disabled=true]):hover,.react-datepicker__month-text--in-selecting-range:not([aria-disabled=true]):hover,.react-datepicker__month-text--selected:not([aria-disabled=true]):hover,.react-datepicker__quarter-text--in-range:not([aria-disabled=true]):hover,.react-datepicker__quarter-text--in-selecting-range:not([aria-disabled=true]):hover,.react-datepicker__quarter-text--selected:not([aria-disabled=true]):hover,.react-datepicker__year-text--in-range:not([aria-disabled=true]):hover,.react-datepicker__year-text--in-selecting-range:not([aria-disabled=true]):hover,.react-datepicker__year-text--selected:not([aria-disabled=true]):hover{background-color:#1d5d90}.react-datepicker__day--keyboard-selected,.react-datepicker__month-text--keyboard-selected,.react-datepicker__quarter-text--keyboard-selected,.react-datepicker__year-text--keyboard-selected{background-color:#bad9f1;border-radius:.3rem;color:#000}.react-datepicker__day--keyboard-selected:not([aria-disabled=true]):hover,.react-datepicker__month-text--keyboard-selected:not([aria-disabled=true]):hover,.react-datepicker__quarter-text--keyboard-selected:not([aria-disabled=true]):hover,.react-datepicker__year-text--keyboard-selected:not([aria-disabled=true]):hover{background-color:#1d5d90}.react-datepicker__day--in-selecting-range:not(.react-datepicker__day--in-range,.react-datepicker__month-text--in-range,.react-datepicker__quarter-text--in-range,.react-datepicker__year-text--in-range),.react-datepicker__month-text--in-selecting-range:not(.react-datepicker__day--in-range,.react-datepicker__month-text--in-range,.react-datepicker__quarter-text--in-range,.react-datepicker__year-text--in-range),.react-datepicker__quarter-text--in-selecting-range:not(.react-datepicker__day--in-range,.react-datepicker__month-text--in-range,.react-datepicker__quarter-text--in-range,.react-datepicker__year-text--in-range),.react-datepicker__year-text--in-selecting-range:not(.react-datepicker__day--in-range,.react-datepicker__month-text--in-range,.react-datepicker__quarter-text--in-range,.react-datepicker__year-text--in-range){background-color:rgba(33,107,165,.5)}.react-datepicker__month--selecting-range .react-datepicker__day--in-range:not(.react-datepicker__day--in-selecting-range,.react-datepicker__month-text--in-selecting-range,.react-datepicker__quarter-text--in-selecting-range,.react-datepicker__year-text--in-selecting-range),.react-datepicker__month--selecting-range .react-datepicker__month-text--in-range:not(.react-datepicker__day--in-selecting-range,.react-datepicker__month-text--in-selecting-range,.react-datepicker__quarter-text--in-selecting-range,.react-datepicker__year-text--in-selecting-range),.react-datepicker__month--selecting-range .react-datepicker__quarter-text--in-range:not(.react-datepicker__day--in-selecting-range,.react-datepicker__month-text--in-selecting-range,.react-datepicker__quarter-text--in-selecting-range,.react-datepicker__year-text--in-selecting-range),.react-datepicker__month--selecting-range .react-datepicker__year-text--in-range:not(.react-datepicker__day--in-selecting-range,.react-datepicker__month-text--in-selecting-range,.react-datepicker__quarter-text--in-selecting-range,.react-datepicker__year-text--in-selecting-range),.react-datepicker__year--selecting-range .react-datepicker__day--in-range:not(.react-datepicker__day--in-selecting-range,.react-datepicker__month-text--in-selecting-range,.react-datepicker__quarter-text--in-selecting-range,.react-datepicker__year-text--in-selecting-range),.react-datepicker__year--selecting-range .react-datepicker__month-text--in-range:not(.react-datepicker__day--in-selecting-range,.react-datepicker__month-text--in-selecting-range,.react-datepicker__quarter-text--in-selecting-range,.react-datepicker__year-text--in-selecting-range),.react-datepicker__year--selecting-range .react-datepicker__quarter-text--in-range:not(.react-datepicker__day--in-selecting-range,.react-datepicker__month-text--in-selecting-range,.react-datepicker__quarter-text--in-selecting-range,.react-datepicker__year-text--in-selecting-range),.react-datepicker__year--selecting-range .react-datepicker__year-text--in-range:not(.react-datepicker__day--in-selecting-range,.react-datepicker__month-text--in-selecting-range,.react-datepicker__quarter-text--in-selecting-range,.react-datepicker__year-text--in-selecting-range){background-color:#f0f0f0;color:#000}.react-datepicker__day--disabled,.react-datepicker__month-text--disabled,.react-datepicker__quarter-text--disabled,.react-datepicker__year-text--disabled{color:#ccc;cursor:default}.react-datepicker__day--disabled .overlay,.react-datepicker__month-text--disabled .overlay,.react-datepicker__quarter-text--disabled .overlay,.react-datepicker__year-text--disabled .overlay{background-color:#333;border-radius:4px;bottom:70%;color:#fff;right:50%;opacity:0;padding:4px;position:absolute;transform:translateX(50%);transition:visibility 0s,opacity .3s ease-in-out;visibility:hidden;white-space:nowrap}.react-datepicker__input-container{display:inline-block;position:relative;width:100%}.react-datepicker__input-container .react-datepicker__calendar-icon{box-sizing:content-box;padding:.5rem;position:absolute}.react-datepicker__view-calendar-icon input{padding:6px 25px 5px 10px}.react-datepicker__month-read-view,.react-datepicker__month-year-read-view,.react-datepicker__year-read-view{border:1px solid transparent;border-radius:.3rem;position:relative}.react-datepicker__month-read-view:hover,.react-datepicker__month-year-read-view:hover,.react-datepicker__year-read-view:hover{cursor:pointer}.react-datepicker__month-read-view:hover .react-datepicker__month-read-view--down-arrow,.react-datepicker__month-read-view:hover .react-datepicker__year-read-view--down-arrow,.react-datepicker__month-year-read-view:hover .react-datepicker__month-read-view--down-arrow,.react-datepicker__month-year-read-view:hover .react-datepicker__year-read-view--down-arrow,.react-datepicker__year-read-view:hover .react-datepicker__month-read-view--down-arrow,.react-datepicker__year-read-view:hover .react-datepicker__year-read-view--down-arrow{border-top-color:#b3b3b3}.react-datepicker__month-read-view--down-arrow,.react-datepicker__month-year-read-view--down-arrow,.react-datepicker__year-read-view--down-arrow{left:-16px;top:0;transform:rotate(-135deg)}.react-datepicker__month-dropdown,.react-datepicker__month-year-dropdown,.react-datepicker__year-dropdown{background-color:#f0f0f0;border:1px solid #aeaeae;border-radius:.3rem;right:25%;position:absolute;text-align:center;top:30px;width:50%;z-index:1}.react-datepicker__month-dropdown:hover,.react-datepicker__month-year-dropdown:hover,.react-datepicker__year-dropdown:hover{cursor:pointer}.react-datepicker__month-dropdown--scrollable,.react-datepicker__month-year-dropdown--scrollable,.react-datepicker__year-dropdown--scrollable{height:150px;overflow-y:scroll}.react-datepicker__month-option,.react-datepicker__month-year-option,.react-datepicker__year-option{display:block;line-height:20px;margin-right:auto;margin-left:auto;width:100%}.react-datepicker__month-option:first-of-type,.react-datepicker__month-year-option:first-of-type,.react-datepicker__year-option:first-of-type{border-top-right-radius:.3rem;border-top-left-radius:.3rem}.react-datepicker__month-option:last-of-type,.react-datepicker__month-year-option:last-of-type,.react-datepicker__year-option:last-of-type{border-bottom-right-radius:.3rem;border-bottom-left-radius:.3rem;-webkit-user-select:none;-moz-user-select:none;user-select:none}.react-datepicker__month-option:hover,.react-datepicker__month-year-option:hover,.react-datepicker__year-option:hover{background-color:#ccc}.react-datepicker__month-option:hover .react-datepicker__navigation--years-upcoming,.react-datepicker__month-year-option:hover .react-datepicker__navigation--years-upcoming,.react-datepicker__year-option:hover .react-datepicker__navigation--years-upcoming{border-bottom-color:#b3b3b3}.react-datepicker__month-option:hover .react-datepicker__navigation--years-previous,.react-datepicker__month-year-option:hover .react-datepicker__navigation--years-previous,.react-datepicker__year-option:hover .react-datepicker__navigation--years-previous{border-top-color:#b3b3b3}.react-datepicker__month-option--selected,.react-datepicker__month-year-option--selected,.react-datepicker__year-option--selected{right:15px;position:absolute}.react-datepicker__close-icon{background-color:transparent;border:0;cursor:pointer;display:table-cell;height:100%;outline:0;padding:0 0 0 6px;position:absolute;left:0;top:0;vertical-align:middle}.react-datepicker__close-icon:after{background-color:#216ba5;border-radius:50%;color:#fff;content:"×";cursor:pointer;display:table-cell;font-size:12px;height:16px;line-height:1;padding:2px;text-align:center;vertical-align:middle;width:16px}.react-datepicker__close-icon--disabled{cursor:default}.react-datepicker__close-icon--disabled:after{background-color:#ccc;cursor:default}.react-datepicker__today-button{background:#f0f0f0;border-top:1px solid #aeaeae;clear:right;cursor:pointer;font-weight:700;padding:5px 0;text-align:center}.react-datepicker__portal{align-items:center;background-color:rgba(0,0,0,.8);display:flex;height:100vh;justify-content:center;right:0;position:fixed;top:0;width:100vw;z-index:2147483647}.react-datepicker__portal .react-datepicker__day,.react-datepicker__portal .react-datepicker__day-name,.react-datepicker__portal .react-datepicker__time-name{line-height:3rem;width:3rem}@media (max-height:550px),(max-width:400px){.react-datepicker__portal .react-datepicker__day,.react-datepicker__portal .react-datepicker__day-name,.react-datepicker__portal .react-datepicker__time-name{line-height:2rem;width:2rem}}.react-datepicker__portal .react-datepicker-time__header,.react-datepicker__portal .react-datepicker__current-month{font-size:1.44rem}.react-datepicker__children-container{height:auto;margin:.4rem;padding-right:.2rem;padding-left:.2rem;width:13.8rem}.react-datepicker__aria-live{border:0;clip-path:circle(0);height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute;white-space:nowrap;width:1px}.react-datepicker__calendar-icon{height:1em;vertical-align:-.125em;width:1em}
-.zenboards-avatar{display:inline-block;position:relative}.zenboards-avatar .zenboards-avatar-btn{opacity:0;pointer-events:none;transform:translateY(4px);transition:opacity .16s ease,transform .16s ease,visibility 0ms linear .16s;visibility:hidden}.zenboards-avatar:hover .zenboards-avatar-btn{opacity:1;pointer-events:auto;transform:translateY(0);transition:opacity .16s ease,transform .16s ease,visibility 0ms linear 0ms;visibility:visible}
-body{background:#fff}:root{--zenboards-primary-font:"Inter",sans-serif;--zenboards-primary-color:#388bff;--zenboards-primary-light:#e9f2ff;--zenboards-text-color:#161a1d;--zenboards-border-color:#e0e4e8;--zenboards-blue-2:#1123de;--zenboards-secondary-color:#f6f7f8;--zenboards-gray-color:#738496;--zenboards-font-black:#141a24;--zenboards-font-color:#586774;--zenboards-box-shadow:0px 0px 1px 0px rgba(20,26,36,.2),0px 1px 2px 0px rgba(20,26,36,.1)}:root a,:root button,:root div,:root h1,:root h2,:root h3,:root h4,:root h5,:root h6,:root input,:root p,:root span,:root textarea{font-family:var(--zenboards-primary-font)}.zenboards-select{font-size:14px}.zenboards-select--width-full{width:100%}.zenboards-select--120{width:120px}.zenboards-select--136{width:136px}.zenboards-select--140{width:140px}.zenboards-select--150{width:150px}.zenboards-select--164{width:164px}.zenboards-select--214{width:214px}.zenboards-select--200{width:200px}.zenboards-select--250{width:250px}.zenboards-select--300{width:300px}.zenboards-select .zenboards-select{font-size:14px}.zenboards-select .zenboards-select__control{background:#fff;border:1px solid var(--zenboards-border-color);border-radius:4px;box-shadow:none}.zenboards-select .zenboards-select__control .zenboards-select__input-container .zenboards-select__input{box-shadow:none;height:100%;min-height:unset}.zenboards-select .zenboards-select__menu{background:#fff;box-shadow:0 0 1px 0 rgba(20,26,36,.3),0 8px 16px 0 rgba(20,26,36,.1);min-width:100%;padding:4px}.zenboards-select .zenboards-select__option{border-radius:4px;color:var(--zenboards-font-color);cursor:pointer;margin:8px auto;white-space:nowrap;width:calc(100% - 16px)}.zenboards-select .zenboards-select__option:active,.zenboards-select .zenboards-select__option:hover{background:var(--zenboards-primary-color)!important;-webkit-tap-highlight-color:none!important}.zenboards-select .zenboards-select__option--is-focused{background:var(--zenboards-primary-color)!important;color:#fff!important}.zenboards-select .zenboards-select__option--is-focused span{color:#fff!important}.zenboards-select .zenboards-select__option--is-selected{background:var(--zenboards-primary-color)!important;color:#fff!important}.zenboards-select .zenboards-select__option--is-selected span{color:#fff!important}.zenboards-select .zenboards-select__multi-value{background:var(--zenboards-primary-color)!important}.zenboards-select .zenboards-select__multi-value__label{color:#fff!important}.zenboards-select .zenboards-select__multi-value__remove{color:#e2483d}.zenboards-select .zenboards-select__single-value{color:#141a24}.zenboards-select--transparent .zenboards-select__control{border:none}.zenboards-select--transparent .zenboards-select__placeholder{color:var(--zenboards-font-color);font-size:14px;font-weight:500}.zenboards-select--transparent .zenboards-select__indicator-separator{display:none}.zenboards-select--transparent .zenboards-select__dropdown-indicator{color:var(--zenboards-font-color);font-weight:500;padding:8px 0 8px 8px}.zenboards-select--task-view-priority{font-size:12px;width:200px}.zenboards-select--task-view-priority .zenboards-select__dropdown-indicator,.zenboards-select--task-view-priority .zenboards-select__indicator-separator,.zenboards-select--task-view-priority .zenboards-select__indicators{display:none}.zenboards-select--task-view-priority .zenboards-select__value-container{padding:0}.zenboards-select--task-view-priority .zenboards-select__control{min-height:auto}.zenboards-select--task-view-priority .zenboards-select__input-container{color:var(--zenboards-font-color);margin:0;padding-bottom:0;padding-top:0}.zenboards-select--task-view-priority .zenboards-select__option{margin:0;width:100%}.zenboards-select--task-view-priority .zenboards-select__menu-list{padding-bottom:0;padding-top:0}.zenboards-select--task-view-priority-in-row{background:transparent}.zenboards-select--task-view-priority-in-row .zenboards-select__dropdown-indicator,.zenboards-select--task-view-priority-in-row .zenboards-select__indicator-separator,.zenboards-select--task-view-priority-in-row .zenboards-select__indicators{display:none}.zenboards-select--task-view-priority-in-row .zenboards-select__value-container{padding:0}.zenboards-select--task-view-priority-in-row .zenboards-select__control{background:transparent;min-height:auto}.react-datepicker{border:none;padding:0}.react-datepicker__header{background:transparent;border:none}.react-datepicker__navigation--next{left:12px}.react-datepicker__navigation--previous{right:12px}.react-datepicker__month{margin:0}.react-datepicker__month-container{width:100%}.react-datepicker__current-month{font-weight:500}.react-datepicker__day--selected{background:var(--zenboards-primary-color)}.react-datepicker__day--selected:hover{background:var(--zenboards-primary-color)!important}.react-datepicker__day--keyboard-selected{background:var(--zenboards-primary-color);color:#fff}.react-datepicker__day--keyboard-selected:hover{background:var(--zenboards-primary-color)!important;color:#fff}.zenboards-notification{align-items:center;background:#fff;border-radius:4px;box-shadow:0 12px 72px -8px rgba(16,24,40,.25);display:flex;gap:20px;justify-content:space-between;min-width:300px;padding:10px 16px;z-index:99999999}.zenboards-notification--dashboard{position:fixed;left:50px;top:10%}.zenboards-notification--dashboard .zenboards-btn{padding:4px}.zenboards-notification--success{background:#00ad6b;color:#fff}.zenboards-notification--info{background:#7b68ee;color:#fff}.zenboards-notification--warning{background:#fdb022;color:#fff}.zenboards-notification--error{background:#ff4d4d;color:#fff}.zenboards-notification .zenboards-icon{font-size:24px}.zenboards-notification .zenboards-icon:not(.zenboards-icon--close){align-items:center;border-radius:50%;border-style:solid;border-width:1px;display:flex;justify-content:center;padding:3px}.zenboards-notification .zenboards-icon--check{border-color:#4caf50}.zenboards-notification .zenboards-icon--check:before{color:#4caf50;font-size:8px}.zenboards-notification .zenboards-icon--success{background:#f0faf6;border:1px solid #91dcbf}.zenboards-notification .zenboards-icon--info{background:#f2f0fd;border:1px solid #c6bef8}.zenboards-notification .zenboards-icon--warning{background:#fff7e9;border:1px solid #fedda0}.zenboards-notification .zenboards-icon--error{background:#ffeded;border:1px solid #ffb2b2}.zenboards-notification .zenboards-icon--notification{font-size:25px}.zenboards-notification .zenboards-icon--notification:before{color:#ff9800}.zenboards-notification .zenboards-icon--information{font-size:22px}.zenboards-notification .zenboards-icon--information:before{color:#2196f3}.zenboards-notification .zenboards-icon--information-error{font-size:22px}.zenboards-notification .zenboards-icon--information-error:before{color:#f44336}.zenboards-notification .zenboards-btn{padding:12px 0}.zenboards-notification .zenboards-btn--close-notification{padding:0}.zenboards-notification .zenboards-btn .zenboards-icon--close{background:transparent}.zenboards-notification .zenboards-btn .zenboards-icon--close:before{color:#fff}.zenboards-notification__message{align-items:center;display:flex;font-size:14px;font-weight:400;gap:10px;line-height:21px;margin:0;padding:5px 0 5px 24px}
+/*!***************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/components/CustomSwitch/switchfield.scss ***!
+  \***************************************************************************************************************************************************************************************************************************************************************************************************************/
+.zen-zenboards-ccb-switch {
+  position: relative;
+  display: inline-block;
+  width: 36px;
+  height: 16px;
+}
+.zen-zenboards-ccb-switch input[type=checkbox] {
+  width: 0;
+  height: 0;
+  opacity: 0;
+}
+.zen-zenboards-ccb-switch .zen-zenboards-ccb-slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  right: 0;
+  left: 0;
+  bottom: 0;
+  background: #CBD1D7;
+  transition: 0.4s;
+  border-radius: 12.5px;
+  height: 16px;
+  width: 32px;
+}
+.zen-zenboards-ccb-switch .zen-zenboards-ccb-slider:before {
+  content: "";
+  position: absolute;
+  height: 18px;
+  width: 18px;
+  background: #fff;
+  right: 0px;
+  bottom: -1px;
+  border-radius: 50%;
+  transition: 0.2s;
+  border: 1px solid #CBD1D7;
+  box-shadow: 0px 2px 4px rgba(20, 26, 36, 0.1), 0px 0px 1px rgba(20, 26, 36, 0.3);
+}
+
+.zen-zenboards-ccb-switch input:checked + .zen-zenboards-ccb-slider {
+  background: var(--zenboards-primary-color);
+}
+
+.zen-zenboards-ccb-switch input:checked + .zen-zenboards-ccb-slider:before {
+  transform: translateX(-16px);
+}
+/*!***********************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/components/ZenBoardsMenu/styles.scss ***!
+  \***********************************************************************************************************************************************************************************************************************************************************************************************************/
+.zenboards-dd {
+  position: relative;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  background: transparent;
+  padding: 2px 6px !important;
+  border-radius: 4px;
+  border: 1px solid var(--menu-border-color);
+}
+.zenboards-dd:focus, .zenboards-dd:hover {
+  border: 1px solid var(--menu-border-focus) !important;
+  background: none !important;
+  color: none;
+}
+.zenboards-dd__lists .zenboards-more-options {
+  position: relative;
+  min-width: 175px;
+  z-index: 99999;
+  border-radius: 4px;
+  background: #fff;
+  margin: 0;
+  padding: 8px 8px 4px 8px;
+  box-shadow: var(--zencom-shadow);
+}
+.zenboards-dd__lists .zenboards-more-options svg {
+  width: 16px;
+  height: 16px;
+}
+.zenboards-dd__lists .zenboards-more-options__item {
+  cursor: pointer;
+  margin-bottom: 0;
+  border-radius: 6px;
+  list-style: none;
+}
+.zenboards-dd__lists .zenboards-more-options__item a,
+.zenboards-dd__lists .zenboards-more-options__item button {
+  display: flex;
+  justify-content: flex-start;
+  background: transparent;
+  cursor: pointer;
+  border: none;
+  width: 100%;
+  border-radius: 6px;
+  padding: 8px 10px 8px 10px;
+  color: var(--zencom-font-color);
+}
+.zenboards-dd__lists .zenboards-more-options__item a:hover,
+.zenboards-dd__lists .zenboards-more-options__item button:hover {
+  background: var(--zencom-secondary-color);
+  border-radius: 4px;
+}
+.zenboards-dd__lists .zenboards-more-options__item .chakra-separator {
+  margin: 4px 0;
+}
+.zenboards-dd__lists .zenboards-more-options__remover {
+  color: var(--zencom-warning) !important;
+}
+.zenboards-dd-variant--transparent {
+  --menu-border-color: transparent;
+}
+.zenboards-dd-variant--transparent:focus, .zenboards-dd-variant--transparent:hover {
+  --menu-border-focus: transparent;
+}
+.zenboards-dd-variant--default {
+  --menu-border-color: var(--zencom-border-color);
+}
+.zenboards-dd-variant--default:focus, .zenboards-dd-variant--default:hover {
+  --menu-border-focus: var(--zencom-primary-color);
+}
+/*!***************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/components/Modal/styles.scss ***!
+  \***************************************************************************************************************************************************************************************************************************************************************************************************/
+body.ReactModal__Body--open {
+  overflow: hidden;
+}
+
+.zenboards-modal-overlay {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  bottom: 0;
+  background: rgba(41, 42, 46, 0.28);
+  overflow-y: scroll;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+.zenboards-modal-overlay--top {
+  align-items: flex-start;
+  padding-top: 20px;
+}
+.zenboards-modal-overlay--bottom {
+  align-items: flex-end;
+  padding-bottom: 20px;
+}
+.zenboards-modal-overlay--center {
+  align-items: center;
+}
+
+.zenboards-modal {
+  position: relative;
+  background: #fff;
+  border-radius: 8px;
+  transition: all ease 0.8s;
+  margin: 0 auto;
+  height: -moz-fit-content;
+  height: fit-content;
+}
+.zenboards-modal--small {
+  width: 600px;
+}
+.zenboards-modal--medium {
+  width: 1020px;
+}
+.zenboards-modal--large {
+  width: calc(100vw - 17px);
+  min-height: 100vh;
+}
+.zenboards-modal__head {
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  flex-direction: row;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--zenboards-border-color);
+}
+.zenboards-modal__head .zenboards-modal-buttons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.zenboards-modal__head .zenboards-modal-buttons button {
+  padding: 8px;
+  background: #fff;
+  color: #111;
+  border: 1px solid var(--zenboards-border-color) !important;
+  border-radius: 4px;
+  display: flex;
+  transition: all 0.3s ease;
+  justify-content: center;
+  align-items: center;
+  font-size: 16px;
+  cursor: pointer;
+}
+.zenboards-modal__head .zenboards-modal-buttons button:hover {
+  border-color: var(--zenboards-primary-color) !important;
+}
+.zenboards-modal__head .zenboards-modal-buttons button:hover .academy-icon--close {
+  transition: all 0.3s ease;
+}
+.zenboards-modal__head .zenboards-modal-buttons button:hover .academy-icon--close::before {
+  color: var(--zenboards-primary-color);
+}
+.zenboards-modal__content {
+  background: #fff;
+  padding: 24px;
+}
+.zenboards-modal__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 16px;
+  margin: 0 24px;
+  padding: 20px 0;
+  border-top: 1px solid var(--zenboards-border-color);
+  background: #fff;
+}
+
+.zenboards-modal__content {
+  -ms-overflow-style: none; /* for Internet Explorer, Edge */
+  scrollbar-width: none; /* for Firefox */
+  overflow-y: scroll;
+}
+.zenboards-modal__content::-webkit-scrollbar {
+  display: none; /* for Chrome, Safari, and Opera */
+}
+
+@media all and (max-width: 480px) {
+  .zenboards-modal--small, .zenboards-modal--medium, .zenboards-modal--large {
+    width: calc(100vw - 12px);
+    padding-top: 18px;
+  }
+  .zenboards-modal--small .zenboards-modal__head .zenboards-modal-buttons .academy-dropdown-menu, .zenboards-modal--medium .zenboards-modal__head .zenboards-modal-buttons .academy-dropdown-menu, .zenboards-modal--large .zenboards-modal__head .zenboards-modal-buttons .academy-dropdown-menu {
+    display: none;
+  }
+}
+/*!***************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/components/Modal/suffix.scss ***!
+  \***************************************************************************************************************************************************************************************************************************************************************************************************/
+.zenboards-modal--create-board .zenboards-modal__content, .zenboards-modal--create-projects .zenboards-modal__content {
+  overflow-y: visible;
+}
+/*!**************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/components/ZenBoardsTooltip/styles.scss ***!
+  \**************************************************************************************************************************************************************************************************************************************************************************************************************/
+.zenboards-tooltip {
+  display: inline-block;
+  position: relative;
+  z-index: 1;
+}
+.zenboards-tooltip__box {
+  position: absolute;
+  padding: 8px 10px;
+  border-radius: 4px;
+  font-size: 14px;
+  white-space: nowrap;
+  z-index: 100;
+  background: var(--tooltip-bg);
+  color: var(--tooltip-color);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  opacity: 0;
+  pointer-events: none;
+}
+.zenboards-tooltip__box.zenboards-tooltip__box--visible {
+  opacity: 1;
+  transform: translateX(50%) translateY(0);
+  pointer-events: auto;
+}
+.zenboards-tooltip__box--top {
+  bottom: 100%;
+  right: 50%;
+  transform: translateX(50%);
+  margin-bottom: 8px;
+}
+.zenboards-tooltip__box--right {
+  top: 50%;
+  right: 100%;
+  transform: translateY(-50%);
+  margin-right: 8px;
+}
+.zenboards-tooltip__box--custom-1 {
+  bottom: 90%;
+  right: 90%;
+  transform: translateX(90%);
+}
+.zenboards-tooltip__box--bottom {
+  top: 100%;
+  right: 50%;
+  transform: translateX(50%);
+  margin-top: 8px;
+}
+.zenboards-tooltip__box--left {
+  top: 50%;
+  left: 100%;
+  transform: translateY(-50%);
+  margin-left: 8px;
+}
+.zenboards-tooltip__arrow {
+  width: 0;
+  height: 0;
+  position: absolute;
+  border-style: solid;
+}
+.zenboards-tooltip__arrow--top {
+  top: 100%;
+  right: 50%;
+  border-width: 5px 5px 0 5px;
+  border-color: var(--tooltip-bg) transparent transparent transparent;
+  transform: translateX(50%);
+}
+.zenboards-tooltip__arrow--right {
+  top: 50%;
+  right: -5px;
+  border-width: 5px 0 5px 5px;
+  border-color: transparent transparent transparent var(--tooltip-bg);
+  transform: translateY(-50%);
+}
+.zenboards-tooltip__arrow--bottom {
+  bottom: 100%;
+  right: 50%;
+  border-width: 0 5px 5px 5px;
+  border-color: transparent transparent var(--tooltip-bg) transparent;
+  transform: translateX(50%);
+}
+.zenboards-tooltip__arrow--left {
+  top: 50%;
+  left: -5px;
+  border-width: 5px 5px 5px 0;
+  border-color: transparent var(--tooltip-bg) transparent transparent;
+  transform: translateY(-50%);
+}
+.zenboards-tooltip__variant--light-blue {
+  --tooltip-bg: var(--zenboards-primary-color);
+  --tooltip-color: #fff;
+}
+.zenboards-tooltip__variant--white {
+  --tooltip-bg: #fff;
+  --tooltip-color: var(--zenboards-font-black);
+}
+.zenboards-tooltip__variant--black {
+  --tooltip-bg: var(--zenboards-font-black);
+  --tooltip-color: #fff;
+}
+
+.zenboards-tooltip--board-title .zenboards-tooltip__box {
+  width: 256px;
+  white-space: wrap;
+  word-break: break-all;
+}
+.zenboards-tooltip--board-title .zenboards-tooltip__box--top {
+  right: 58%;
+}
+/*!*****************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/components/Mention/styles.scss ***!
+  \*****************************************************************************************************************************************************************************************************************************************************************************************************/
+.zencom-mention-parser__image img {
+  width: 100%;
+}
+/*!*************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/components/Tab/styles.scss ***!
+  \*************************************************************************************************************************************************************************************************************************************************************************************************/
+.zenboards-tab-trigger--active {
+  color: var(--zenboards-primary-color);
+  font-weight: 600;
+}
+.zenboards-tab-trigger--active::before {
+  background: var(--zenboards-primary-color);
+}
+/*!********************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/components/MyTasksTab/styles.scss ***!
+  \********************************************************************************************************************************************************************************************************************************************************************************************************/
+.zenboards-task-card-list .zenbaords-task-card {
+  border-bottom: 1px solid #e2e8f0;
+  padding: 16px;
+  background: white;
+  margin-bottom: 16px;
+}
+.zenboards-task-card-list .zenbaords-task-card:last-child {
+  border-bottom: none;
+}
+/*!***************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/components/CheckBoxAndSwitch/styles.scss ***!
+  \***************************************************************************************************************************************************************************************************************************************************************************************************************/
+.zenboards-checkbox-switch__control:is(:checked, [data-checked], [aria-checked=true], [data-state=checked]) {
+  background: var(--zenboards-primary-color);
+  border: 0;
+}
+/*!*************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/components/Chakra/ZBDrawer/styles.scss ***!
+  \*************************************************************************************************************************************************************************************************************************************************************************************************************/
+body.zenboards-drawer-open--end-xs {
+  margin-left: 300px;
+  transition: margin 0.3s ease;
+}
+body.zenboards-drawer-open--end-sm {
+  margin-left: 406px;
+  transition: margin 0.3s ease;
+}
+body.zenboards-drawer-open--end-md {
+  margin-left: 495px;
+  transition: margin 0.3s ease;
+}
+
+body.zenboards-drawer-open--start-xs {
+  margin-right: 300px;
+  transition: margin 0.3s ease;
+}
+body.zenboards-drawer-open--start-sm {
+  margin-left: 406px;
+  transition: margin 0.3s ease;
+}
+body.zenboards-drawer-open--start-md {
+  margin-left: 495px;
+  transition: margin 0.3s ease;
+}
+
+.zenboards-drawer {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  z-index: 999;
+}
+.zenboards-drawer--open {
+  opacity: 1;
+  visibility: visible;
+  width: auto;
+}
+.zenboards-drawer--end .zenboards-drawer__panel {
+  left: 0;
+  transform: translateX(-100%);
+}
+.zenboards-drawer--open.zenboards-drawer--end .zenboards-drawer__panel {
+  transform: translateX(0);
+}
+.zenboards-drawer--xs .zenboards-drawer__panel {
+  width: 320px;
+}
+.zenboards-drawer--sm .zenboards-drawer__panel {
+  width: 448px;
+}
+.zenboards-drawer--md .zenboards-drawer__panel {
+  width: 512px;
+}
+.zenboards-drawer--lg .zenboards-drawer__panel {
+  width: 672px;
+}
+.zenboards-drawer--xl .zenboards-drawer__panel {
+  width: 896px;
+}
+.zenboards-drawer--full .zenboards-drawer__panel {
+  width: 100vw;
+}
+.zenboards-drawer__overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  transition: opacity 0.3s ease;
+}
+.zenboards-drawer__panel {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  background: #fff;
+  width: 400px !important;
+  transition: transform 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+.zenboards-drawer__trigger {
+  padding: 10px 18px;
+  background: #0073aa;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  border-radius: 4px;
+}
+/*!*************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/components/Chakra/ZBDrawer/suffix.scss ***!
+  \*************************************************************************************************************************************************************************************************************************************************************************************************************/
+.zenboards-drawer--task-filter .zenboards-drawer__panel {
+  border-right: 1px solid var(--zenboards-border-color);
+}
+/*!****************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/components/Formik/styles/switchfield.scss ***!
+  \****************************************************************************************************************************************************************************************************************************************************************************************************************/
+.zen-boards-cb-switch {
+  position: relative;
+  display: inline-block;
+  width: 36px;
+  height: 16px;
+}
+.zen-boards-cb-switch input[type=checkbox] {
+  width: 0;
+  height: 0;
+  opacity: 0;
+}
+.zen-boards-cb-switch .zen-boards-cb-slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  right: 0;
+  left: 0;
+  bottom: 0;
+  background: #CBD1D7;
+  transition: 0.4s;
+  border-radius: 12.5px;
+  height: 16px;
+  width: 32px;
+}
+.zen-boards-cb-switch .zen-boards-cb-slider:before {
+  content: "";
+  position: absolute;
+  height: 18px;
+  width: 18px;
+  background: #fff;
+  right: 0px;
+  bottom: -1px;
+  border-radius: 50%;
+  transition: 0.2s;
+  border: 1px solid #CBD1D7;
+  box-shadow: 0px 2px 4px rgba(20, 26, 36, 0.1), 0px 0px 1px rgba(20, 26, 36, 0.3);
+}
+
+.zen-boards-cb-switch input:checked + .zen-boards-cb-slider {
+  background: var(--zenboards-primary-color);
+}
+
+.zen-boards-cb-switch input:checked + .zen-boards-cb-slider:before {
+  transform: translateX(-16px);
+}
+/*!***********************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/components/Formik/styles/styles.scss ***!
+  \***********************************************************************************************************************************************************************************************************************************************************************************************************/
+.zen-boards-cb-wrap {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+}
+
+.zen-boards-cb {
+  height: 16px;
+}
+.zen-boards-cb--reverse {
+  flex-direction: row-reverse;
+}
+.zen-boards-cb--center {
+  align-items: center;
+}
+.zen-boards-cb--mt6 {
+  margin-top: 24px;
+}
+.zen-boards-cb--mb6 {
+  margin-bottom: 24px;
+}
+.zen-boards-cb--mtb6 {
+  margin: 24px 0;
+}
+.zen-boards-cb--justify-center {
+  justify-content: center;
+}
+/*!***********************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/components/Formik/styles/suffix.scss ***!
+  \***********************************************************************************************************************************************************************************************************************************************************************************************************/
+.zen-boards-cb--role-permission, .zen-boards-cb--addons {
+  gap: 0;
+}
+/*!*********************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[2].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[2].use[2]!./node_modules/react-datepicker/dist/react-datepicker.css ***!
+  \*********************************************************************************************************************************************************************************************************************************************/
+@charset "UTF-8";
+.react-datepicker__navigation-icon::before, .react-datepicker__year-read-view--down-arrow,
+.react-datepicker__month-read-view--down-arrow,
+.react-datepicker__month-year-read-view--down-arrow {
+  border-color: #ccc;
+  border-style: solid;
+  border-width: 3px 0 0 3px;
+  content: "";
+  display: block;
+  height: 9px;
+  position: absolute;
+  top: 6px;
+  width: 9px;
+}
+.react-datepicker-wrapper {
+  display: inline-block;
+  padding: 0;
+  border: 0;
+}
+
+.react-datepicker {
+  font-family: "Helvetica Neue", helvetica, arial, sans-serif;
+  font-size: 0.8rem;
+  background-color: #fff;
+  color: #000;
+  border: 1px solid #aeaeae;
+  border-radius: 0.3rem;
+  display: inline-block;
+  position: relative;
+  line-height: initial;
+}
+
+.react-datepicker--time-only .react-datepicker__time-container {
+  border-right: 0;
+}
+.react-datepicker--time-only .react-datepicker__time,
+.react-datepicker--time-only .react-datepicker__time-box {
+  border-bottom-right-radius: 0.3rem;
+  border-bottom-left-radius: 0.3rem;
+}
+
+.react-datepicker-popper {
+  z-index: 1;
+  line-height: 0;
+}
+.react-datepicker-popper .react-datepicker__triangle {
+  stroke: #aeaeae;
+}
+.react-datepicker-popper[data-placement^=bottom] .react-datepicker__triangle {
+  fill: #f0f0f0;
+  color: #f0f0f0;
+}
+.react-datepicker-popper[data-placement^=top] .react-datepicker__triangle {
+  fill: #fff;
+  color: #fff;
+}
+
+.react-datepicker__header {
+  text-align: center;
+  background-color: #f0f0f0;
+  border-bottom: 1px solid #aeaeae;
+  border-top-right-radius: 0.3rem;
+  padding: 8px 0;
+  position: relative;
+}
+.react-datepicker__header--time {
+  padding-bottom: 8px;
+  padding-right: 5px;
+  padding-left: 5px;
+}
+.react-datepicker__header--time:not(.react-datepicker__header--time--only) {
+  border-top-right-radius: 0;
+}
+.react-datepicker__header:not(.react-datepicker__header--has-time-select) {
+  border-top-left-radius: 0.3rem;
+}
+
+.react-datepicker__year-dropdown-container--select,
+.react-datepicker__month-dropdown-container--select,
+.react-datepicker__month-year-dropdown-container--select,
+.react-datepicker__year-dropdown-container--scroll,
+.react-datepicker__month-dropdown-container--scroll,
+.react-datepicker__month-year-dropdown-container--scroll {
+  display: inline-block;
+  margin: 0 15px;
+}
+
+.react-datepicker__current-month,
+.react-datepicker-time__header,
+.react-datepicker-year-header {
+  margin-top: 0;
+  color: #000;
+  font-weight: bold;
+  font-size: 0.944rem;
+}
+
+h2.react-datepicker__current-month {
+  padding: 0;
+  margin: 0;
+}
+
+.react-datepicker-time__header {
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.react-datepicker__navigation {
+  align-items: center;
+  background: none;
+  display: flex;
+  justify-content: center;
+  text-align: center;
+  cursor: pointer;
+  position: absolute;
+  top: 2px;
+  padding: 0;
+  border: none;
+  z-index: 1;
+  height: 32px;
+  width: 32px;
+  text-indent: -999em;
+  overflow: hidden;
+}
+.react-datepicker__navigation--previous {
+  right: 2px;
+}
+.react-datepicker__navigation--next {
+  left: 2px;
+}
+.react-datepicker__navigation--next--with-time:not(.react-datepicker__navigation--next--with-today-button) {
+  left: 85px;
+}
+.react-datepicker__navigation--years {
+  position: relative;
+  top: 0;
+  display: block;
+  margin-right: auto;
+  margin-left: auto;
+}
+.react-datepicker__navigation--years-previous {
+  top: 4px;
+}
+.react-datepicker__navigation--years-upcoming {
+  top: -4px;
+}
+.react-datepicker__navigation:hover *::before {
+  border-color: rgb(165.75, 165.75, 165.75);
+}
+
+.react-datepicker__navigation-icon {
+  position: relative;
+  top: -1px;
+  font-size: 20px;
+  width: 0;
+}
+.react-datepicker__navigation-icon--next {
+  right: -2px;
+}
+.react-datepicker__navigation-icon--next::before {
+  transform: rotate(-45deg);
+  right: -7px;
+}
+.react-datepicker__navigation-icon--previous {
+  left: -2px;
+}
+.react-datepicker__navigation-icon--previous::before {
+  transform: rotate(-225deg);
+  left: -7px;
+}
+
+.react-datepicker__month-container {
+  float: right;
+}
+
+.react-datepicker__year {
+  margin: 0.4rem;
+  text-align: center;
+}
+.react-datepicker__year-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  max-width: 180px;
+}
+.react-datepicker__year .react-datepicker__year-text {
+  display: inline-block;
+  width: 4rem;
+  margin: 2px;
+}
+
+.react-datepicker__month {
+  margin: 0.4rem;
+  text-align: center;
+}
+.react-datepicker__month .react-datepicker__month-text,
+.react-datepicker__month .react-datepicker__quarter-text {
+  display: inline-block;
+  width: 4rem;
+  margin: 2px;
+}
+
+.react-datepicker__input-time-container {
+  clear: both;
+  width: 100%;
+  float: right;
+  margin: 5px 15px 10px 0;
+  text-align: right;
+}
+.react-datepicker__input-time-container .react-datepicker-time__caption {
+  display: inline-block;
+}
+.react-datepicker__input-time-container .react-datepicker-time__input-container {
+  display: inline-block;
+}
+.react-datepicker__input-time-container .react-datepicker-time__input-container .react-datepicker-time__input {
+  display: inline-block;
+  margin-right: 10px;
+}
+.react-datepicker__input-time-container .react-datepicker-time__input-container .react-datepicker-time__input input {
+  width: auto;
+}
+.react-datepicker__input-time-container .react-datepicker-time__input-container .react-datepicker-time__input input[type=time]::-webkit-inner-spin-button,
+.react-datepicker__input-time-container .react-datepicker-time__input-container .react-datepicker-time__input input[type=time]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.react-datepicker__input-time-container .react-datepicker-time__input-container .react-datepicker-time__input input[type=time] {
+  -moz-appearance: textfield;
+}
+.react-datepicker__input-time-container .react-datepicker-time__input-container .react-datepicker-time__delimiter {
+  margin-right: 5px;
+  display: inline-block;
+}
+
+.react-datepicker__time-container {
+  float: left;
+  border-right: 1px solid #aeaeae;
+  width: 85px;
+}
+.react-datepicker__time-container--with-today-button {
+  display: inline;
+  border: 1px solid #aeaeae;
+  border-radius: 0.3rem;
+  position: absolute;
+  left: -87px;
+  top: 0;
+}
+.react-datepicker__time-container .react-datepicker__time {
+  position: relative;
+  background: white;
+  border-bottom-left-radius: 0.3rem;
+}
+.react-datepicker__time-container .react-datepicker__time .react-datepicker__time-box {
+  width: 85px;
+  overflow-x: hidden;
+  margin: 0 auto;
+  text-align: center;
+  border-bottom-left-radius: 0.3rem;
+}
+.react-datepicker__time-container .react-datepicker__time .react-datepicker__time-box ul.react-datepicker__time-list {
+  list-style: none;
+  margin: 0;
+  height: calc(195px + 1.7rem / 2);
+  overflow-y: scroll;
+  padding-left: 0;
+  padding-right: 0;
+  width: 100%;
+  box-sizing: content-box;
+}
+.react-datepicker__time-container .react-datepicker__time .react-datepicker__time-box ul.react-datepicker__time-list li.react-datepicker__time-list-item {
+  height: 30px;
+  padding: 5px 10px;
+  white-space: nowrap;
+}
+.react-datepicker__time-container .react-datepicker__time .react-datepicker__time-box ul.react-datepicker__time-list li.react-datepicker__time-list-item:hover {
+  cursor: pointer;
+  background-color: #f0f0f0;
+}
+.react-datepicker__time-container .react-datepicker__time .react-datepicker__time-box ul.react-datepicker__time-list li.react-datepicker__time-list-item--selected {
+  background-color: #216ba5;
+  color: white;
+  font-weight: bold;
+}
+.react-datepicker__time-container .react-datepicker__time .react-datepicker__time-box ul.react-datepicker__time-list li.react-datepicker__time-list-item--selected:hover {
+  background-color: #216ba5;
+}
+.react-datepicker__time-container .react-datepicker__time .react-datepicker__time-box ul.react-datepicker__time-list li.react-datepicker__time-list-item--disabled {
+  color: #ccc;
+}
+.react-datepicker__time-container .react-datepicker__time .react-datepicker__time-box ul.react-datepicker__time-list li.react-datepicker__time-list-item--disabled:hover {
+  cursor: default;
+  background-color: transparent;
+}
+
+.react-datepicker__week-number {
+  color: #ccc;
+  display: inline-block;
+  width: 1.7rem;
+  line-height: 1.7rem;
+  text-align: center;
+  margin: 0.166rem;
+}
+.react-datepicker__week-number.react-datepicker__week-number--clickable {
+  cursor: pointer;
+}
+.react-datepicker__week-number.react-datepicker__week-number--clickable:not(.react-datepicker__week-number--selected):hover {
+  border-radius: 0.3rem;
+  background-color: #f0f0f0;
+}
+.react-datepicker__week-number--selected {
+  border-radius: 0.3rem;
+  background-color: #216ba5;
+  color: #fff;
+}
+.react-datepicker__week-number--selected:hover {
+  background-color: rgb(28.75, 93.2196969697, 143.75);
+}
+
+.react-datepicker__day-names {
+  white-space: nowrap;
+  margin-bottom: -8px;
+}
+
+.react-datepicker__week {
+  white-space: nowrap;
+}
+
+.react-datepicker__day-name,
+.react-datepicker__day,
+.react-datepicker__time-name {
+  color: #000;
+  display: inline-block;
+  width: 1.7rem;
+  line-height: 1.7rem;
+  text-align: center;
+  margin: 0.166rem;
+}
+
+.react-datepicker__day,
+.react-datepicker__month-text,
+.react-datepicker__quarter-text,
+.react-datepicker__year-text {
+  cursor: pointer;
+}
+.react-datepicker__day:not([aria-disabled=true]):hover,
+.react-datepicker__month-text:not([aria-disabled=true]):hover,
+.react-datepicker__quarter-text:not([aria-disabled=true]):hover,
+.react-datepicker__year-text:not([aria-disabled=true]):hover {
+  border-radius: 0.3rem;
+  background-color: #f0f0f0;
+}
+.react-datepicker__day--today,
+.react-datepicker__month-text--today,
+.react-datepicker__quarter-text--today,
+.react-datepicker__year-text--today {
+  font-weight: bold;
+}
+.react-datepicker__day--highlighted,
+.react-datepicker__month-text--highlighted,
+.react-datepicker__quarter-text--highlighted,
+.react-datepicker__year-text--highlighted {
+  border-radius: 0.3rem;
+  background-color: #3dcc4a;
+  color: #fff;
+}
+.react-datepicker__day--highlighted:not([aria-disabled=true]):hover,
+.react-datepicker__month-text--highlighted:not([aria-disabled=true]):hover,
+.react-datepicker__quarter-text--highlighted:not([aria-disabled=true]):hover,
+.react-datepicker__year-text--highlighted:not([aria-disabled=true]):hover {
+  background-color: rgb(49.8551020408, 189.6448979592, 62.5632653061);
+}
+.react-datepicker__day--highlighted-custom-1,
+.react-datepicker__month-text--highlighted-custom-1,
+.react-datepicker__quarter-text--highlighted-custom-1,
+.react-datepicker__year-text--highlighted-custom-1 {
+  color: magenta;
+}
+.react-datepicker__day--highlighted-custom-2,
+.react-datepicker__month-text--highlighted-custom-2,
+.react-datepicker__quarter-text--highlighted-custom-2,
+.react-datepicker__year-text--highlighted-custom-2 {
+  color: green;
+}
+.react-datepicker__day--holidays,
+.react-datepicker__month-text--holidays,
+.react-datepicker__quarter-text--holidays,
+.react-datepicker__year-text--holidays {
+  position: relative;
+  border-radius: 0.3rem;
+  background-color: #ff6803;
+  color: #fff;
+}
+.react-datepicker__day--holidays .overlay,
+.react-datepicker__month-text--holidays .overlay,
+.react-datepicker__quarter-text--holidays .overlay,
+.react-datepicker__year-text--holidays .overlay {
+  position: absolute;
+  bottom: 100%;
+  right: 50%;
+  transform: translateX(50%);
+  background-color: #333;
+  color: #fff;
+  padding: 4px;
+  border-radius: 4px;
+  white-space: nowrap;
+  visibility: hidden;
+  opacity: 0;
+  transition: visibility 0s, opacity 0.3s ease-in-out;
+}
+.react-datepicker__day--holidays:not([aria-disabled=true]):hover,
+.react-datepicker__month-text--holidays:not([aria-disabled=true]):hover,
+.react-datepicker__quarter-text--holidays:not([aria-disabled=true]):hover,
+.react-datepicker__year-text--holidays:not([aria-disabled=true]):hover {
+  background-color: rgb(207, 82.9642857143, 0);
+}
+.react-datepicker__day--holidays:hover .overlay,
+.react-datepicker__month-text--holidays:hover .overlay,
+.react-datepicker__quarter-text--holidays:hover .overlay,
+.react-datepicker__year-text--holidays:hover .overlay {
+  visibility: visible;
+  opacity: 1;
+}
+.react-datepicker__day--selected, .react-datepicker__day--in-selecting-range, .react-datepicker__day--in-range,
+.react-datepicker__month-text--selected,
+.react-datepicker__month-text--in-selecting-range,
+.react-datepicker__month-text--in-range,
+.react-datepicker__quarter-text--selected,
+.react-datepicker__quarter-text--in-selecting-range,
+.react-datepicker__quarter-text--in-range,
+.react-datepicker__year-text--selected,
+.react-datepicker__year-text--in-selecting-range,
+.react-datepicker__year-text--in-range {
+  border-radius: 0.3rem;
+  background-color: #216ba5;
+  color: #fff;
+}
+.react-datepicker__day--selected:not([aria-disabled=true]):hover, .react-datepicker__day--in-selecting-range:not([aria-disabled=true]):hover, .react-datepicker__day--in-range:not([aria-disabled=true]):hover,
+.react-datepicker__month-text--selected:not([aria-disabled=true]):hover,
+.react-datepicker__month-text--in-selecting-range:not([aria-disabled=true]):hover,
+.react-datepicker__month-text--in-range:not([aria-disabled=true]):hover,
+.react-datepicker__quarter-text--selected:not([aria-disabled=true]):hover,
+.react-datepicker__quarter-text--in-selecting-range:not([aria-disabled=true]):hover,
+.react-datepicker__quarter-text--in-range:not([aria-disabled=true]):hover,
+.react-datepicker__year-text--selected:not([aria-disabled=true]):hover,
+.react-datepicker__year-text--in-selecting-range:not([aria-disabled=true]):hover,
+.react-datepicker__year-text--in-range:not([aria-disabled=true]):hover {
+  background-color: rgb(28.75, 93.2196969697, 143.75);
+}
+.react-datepicker__day--keyboard-selected,
+.react-datepicker__month-text--keyboard-selected,
+.react-datepicker__quarter-text--keyboard-selected,
+.react-datepicker__year-text--keyboard-selected {
+  border-radius: 0.3rem;
+  background-color: rgb(186.25, 217.0833333333, 241.25);
+  color: rgb(0, 0, 0);
+}
+.react-datepicker__day--keyboard-selected:not([aria-disabled=true]):hover,
+.react-datepicker__month-text--keyboard-selected:not([aria-disabled=true]):hover,
+.react-datepicker__quarter-text--keyboard-selected:not([aria-disabled=true]):hover,
+.react-datepicker__year-text--keyboard-selected:not([aria-disabled=true]):hover {
+  background-color: rgb(28.75, 93.2196969697, 143.75);
+}
+.react-datepicker__day--in-selecting-range:not(.react-datepicker__day--in-range,
+.react-datepicker__month-text--in-range,
+.react-datepicker__quarter-text--in-range,
+.react-datepicker__year-text--in-range),
+.react-datepicker__month-text--in-selecting-range:not(.react-datepicker__day--in-range,
+.react-datepicker__month-text--in-range,
+.react-datepicker__quarter-text--in-range,
+.react-datepicker__year-text--in-range),
+.react-datepicker__quarter-text--in-selecting-range:not(.react-datepicker__day--in-range,
+.react-datepicker__month-text--in-range,
+.react-datepicker__quarter-text--in-range,
+.react-datepicker__year-text--in-range),
+.react-datepicker__year-text--in-selecting-range:not(.react-datepicker__day--in-range,
+.react-datepicker__month-text--in-range,
+.react-datepicker__quarter-text--in-range,
+.react-datepicker__year-text--in-range) {
+  background-color: rgba(33, 107, 165, 0.5);
+}
+.react-datepicker__month--selecting-range .react-datepicker__day--in-range:not(.react-datepicker__day--in-selecting-range,
+.react-datepicker__month-text--in-selecting-range,
+.react-datepicker__quarter-text--in-selecting-range,
+.react-datepicker__year-text--in-selecting-range), .react-datepicker__year--selecting-range .react-datepicker__day--in-range:not(.react-datepicker__day--in-selecting-range,
+.react-datepicker__month-text--in-selecting-range,
+.react-datepicker__quarter-text--in-selecting-range,
+.react-datepicker__year-text--in-selecting-range),
+.react-datepicker__month--selecting-range .react-datepicker__month-text--in-range:not(.react-datepicker__day--in-selecting-range,
+.react-datepicker__month-text--in-selecting-range,
+.react-datepicker__quarter-text--in-selecting-range,
+.react-datepicker__year-text--in-selecting-range),
+.react-datepicker__year--selecting-range .react-datepicker__month-text--in-range:not(.react-datepicker__day--in-selecting-range,
+.react-datepicker__month-text--in-selecting-range,
+.react-datepicker__quarter-text--in-selecting-range,
+.react-datepicker__year-text--in-selecting-range),
+.react-datepicker__month--selecting-range .react-datepicker__quarter-text--in-range:not(.react-datepicker__day--in-selecting-range,
+.react-datepicker__month-text--in-selecting-range,
+.react-datepicker__quarter-text--in-selecting-range,
+.react-datepicker__year-text--in-selecting-range),
+.react-datepicker__year--selecting-range .react-datepicker__quarter-text--in-range:not(.react-datepicker__day--in-selecting-range,
+.react-datepicker__month-text--in-selecting-range,
+.react-datepicker__quarter-text--in-selecting-range,
+.react-datepicker__year-text--in-selecting-range),
+.react-datepicker__month--selecting-range .react-datepicker__year-text--in-range:not(.react-datepicker__day--in-selecting-range,
+.react-datepicker__month-text--in-selecting-range,
+.react-datepicker__quarter-text--in-selecting-range,
+.react-datepicker__year-text--in-selecting-range),
+.react-datepicker__year--selecting-range .react-datepicker__year-text--in-range:not(.react-datepicker__day--in-selecting-range,
+.react-datepicker__month-text--in-selecting-range,
+.react-datepicker__quarter-text--in-selecting-range,
+.react-datepicker__year-text--in-selecting-range) {
+  background-color: #f0f0f0;
+  color: #000;
+}
+.react-datepicker__day--disabled,
+.react-datepicker__month-text--disabled,
+.react-datepicker__quarter-text--disabled,
+.react-datepicker__year-text--disabled {
+  cursor: default;
+  color: #ccc;
+}
+.react-datepicker__day--disabled .overlay,
+.react-datepicker__month-text--disabled .overlay,
+.react-datepicker__quarter-text--disabled .overlay,
+.react-datepicker__year-text--disabled .overlay {
+  position: absolute;
+  bottom: 70%;
+  right: 50%;
+  transform: translateX(50%);
+  background-color: #333;
+  color: #fff;
+  padding: 4px;
+  border-radius: 4px;
+  white-space: nowrap;
+  visibility: hidden;
+  opacity: 0;
+  transition: visibility 0s, opacity 0.3s ease-in-out;
+}
+
+.react-datepicker__input-container {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+}
+.react-datepicker__input-container .react-datepicker__calendar-icon {
+  position: absolute;
+  padding: 0.5rem;
+  box-sizing: content-box;
+}
+
+.react-datepicker__view-calendar-icon input {
+  padding: 6px 25px 5px 10px;
+}
+
+.react-datepicker__year-read-view,
+.react-datepicker__month-read-view,
+.react-datepicker__month-year-read-view {
+  border: 1px solid transparent;
+  border-radius: 0.3rem;
+  position: relative;
+}
+.react-datepicker__year-read-view:hover,
+.react-datepicker__month-read-view:hover,
+.react-datepicker__month-year-read-view:hover {
+  cursor: pointer;
+}
+.react-datepicker__year-read-view:hover .react-datepicker__year-read-view--down-arrow,
+.react-datepicker__year-read-view:hover .react-datepicker__month-read-view--down-arrow,
+.react-datepicker__month-read-view:hover .react-datepicker__year-read-view--down-arrow,
+.react-datepicker__month-read-view:hover .react-datepicker__month-read-view--down-arrow,
+.react-datepicker__month-year-read-view:hover .react-datepicker__year-read-view--down-arrow,
+.react-datepicker__month-year-read-view:hover .react-datepicker__month-read-view--down-arrow {
+  border-top-color: rgb(178.5, 178.5, 178.5);
+}
+.react-datepicker__year-read-view--down-arrow,
+.react-datepicker__month-read-view--down-arrow,
+.react-datepicker__month-year-read-view--down-arrow {
+  transform: rotate(-135deg);
+  left: -16px;
+  top: 0;
+}
+
+.react-datepicker__year-dropdown,
+.react-datepicker__month-dropdown,
+.react-datepicker__month-year-dropdown {
+  background-color: #f0f0f0;
+  position: absolute;
+  width: 50%;
+  right: 25%;
+  top: 30px;
+  z-index: 1;
+  text-align: center;
+  border-radius: 0.3rem;
+  border: 1px solid #aeaeae;
+}
+.react-datepicker__year-dropdown:hover,
+.react-datepicker__month-dropdown:hover,
+.react-datepicker__month-year-dropdown:hover {
+  cursor: pointer;
+}
+.react-datepicker__year-dropdown--scrollable,
+.react-datepicker__month-dropdown--scrollable,
+.react-datepicker__month-year-dropdown--scrollable {
+  height: 150px;
+  overflow-y: scroll;
+}
+
+.react-datepicker__year-option,
+.react-datepicker__month-option,
+.react-datepicker__month-year-option {
+  line-height: 20px;
+  width: 100%;
+  display: block;
+  margin-right: auto;
+  margin-left: auto;
+}
+.react-datepicker__year-option:first-of-type,
+.react-datepicker__month-option:first-of-type,
+.react-datepicker__month-year-option:first-of-type {
+  border-top-right-radius: 0.3rem;
+  border-top-left-radius: 0.3rem;
+}
+.react-datepicker__year-option:last-of-type,
+.react-datepicker__month-option:last-of-type,
+.react-datepicker__month-year-option:last-of-type {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+  border-bottom-right-radius: 0.3rem;
+  border-bottom-left-radius: 0.3rem;
+}
+.react-datepicker__year-option:hover,
+.react-datepicker__month-option:hover,
+.react-datepicker__month-year-option:hover {
+  background-color: #ccc;
+}
+.react-datepicker__year-option:hover .react-datepicker__navigation--years-upcoming,
+.react-datepicker__month-option:hover .react-datepicker__navigation--years-upcoming,
+.react-datepicker__month-year-option:hover .react-datepicker__navigation--years-upcoming {
+  border-bottom-color: rgb(178.5, 178.5, 178.5);
+}
+.react-datepicker__year-option:hover .react-datepicker__navigation--years-previous,
+.react-datepicker__month-option:hover .react-datepicker__navigation--years-previous,
+.react-datepicker__month-year-option:hover .react-datepicker__navigation--years-previous {
+  border-top-color: rgb(178.5, 178.5, 178.5);
+}
+.react-datepicker__year-option--selected,
+.react-datepicker__month-option--selected,
+.react-datepicker__month-year-option--selected {
+  position: absolute;
+  right: 15px;
+}
+
+.react-datepicker__close-icon {
+  cursor: pointer;
+  background-color: transparent;
+  border: 0;
+  outline: 0;
+  padding: 0 0 0 6px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  display: table-cell;
+  vertical-align: middle;
+}
+.react-datepicker__close-icon::after {
+  cursor: pointer;
+  background-color: #216ba5;
+  color: #fff;
+  border-radius: 50%;
+  height: 16px;
+  width: 16px;
+  padding: 2px;
+  font-size: 12px;
+  line-height: 1;
+  text-align: center;
+  display: table-cell;
+  vertical-align: middle;
+  content: "×";
+}
+.react-datepicker__close-icon--disabled {
+  cursor: default;
+}
+.react-datepicker__close-icon--disabled::after {
+  cursor: default;
+  background-color: #ccc;
+}
+
+.react-datepicker__today-button {
+  background: #f0f0f0;
+  border-top: 1px solid #aeaeae;
+  cursor: pointer;
+  text-align: center;
+  font-weight: bold;
+  padding: 5px 0;
+  clear: right;
+}
+
+.react-datepicker__portal {
+  position: fixed;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.8);
+  right: 0;
+  top: 0;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+  z-index: 2147483647;
+}
+.react-datepicker__portal .react-datepicker__day-name,
+.react-datepicker__portal .react-datepicker__day,
+.react-datepicker__portal .react-datepicker__time-name {
+  width: 3rem;
+  line-height: 3rem;
+}
+@media (max-width: 400px), (max-height: 550px) {
+  .react-datepicker__portal .react-datepicker__day-name,
+  .react-datepicker__portal .react-datepicker__day,
+  .react-datepicker__portal .react-datepicker__time-name {
+    width: 2rem;
+    line-height: 2rem;
+  }
+}
+.react-datepicker__portal .react-datepicker__current-month,
+.react-datepicker__portal .react-datepicker-time__header {
+  font-size: 1.44rem;
+}
+
+.react-datepicker__children-container {
+  width: 13.8rem;
+  margin: 0.4rem;
+  padding-left: 0.2rem;
+  padding-right: 0.2rem;
+  height: auto;
+}
+
+.react-datepicker__aria-live {
+  position: absolute;
+  clip-path: circle(0);
+  border: 0;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  width: 1px;
+  white-space: nowrap;
+}
+
+.react-datepicker__calendar-icon {
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.125em;
+}
+
+/*!**************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/components/Card/styles.scss ***!
+  \**************************************************************************************************************************************************************************************************************************************************************************************************/
+.zenboards-avatar {
+  position: relative;
+  display: inline-block;
+}
+
+.zenboards-avatar .zenboards-avatar-btn {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(4px);
+  transition: opacity 160ms ease, transform 160ms ease, visibility 0ms linear 160ms;
+  pointer-events: none;
+}
+
+.zenboards-avatar:hover .zenboards-avatar-btn {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  transition: opacity 160ms ease, transform 160ms ease, visibility 0ms linear 0ms;
+  pointer-events: auto;
+}
+/*!*******************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/app.scss ***!
+  \*******************************************************************************************************************************************************************************************************************************************************************************/
+body {
+  background: #fff;
+}
+
+:root {
+  --zenboards-primary-font: "Inter", sans-serif;
+  --zenboards-primary-color: #388BFF;
+  --zenboards-primary-light: #E9F2FF;
+  --zenboards-text-color: #161A1D;
+  --zenboards-border-color: #E0E4E8;
+  --zenboards-blue-2: #1123DE;
+  --zenboards-secondary-color: #F6F7F8;
+  --zenboards-gray-color: #738496;
+  --zenboards-font-black: #141A24;
+  --zenboards-font-color: #586774;
+  --zenboards-box-shadow: 0px 0px 1px 0px rgba(20, 26, 36, 0.20), 0px 1px 2px 0px rgba(20, 26, 36, 0.10);
+}
+:root h1, :root h2, :root h3, :root h4, :root h5, :root h6, :root p, :root span, :root div, :root a, :root button, :root input, :root textarea {
+  font-family: var(--zenboards-primary-font);
+}
+
+.zenboards-select {
+  font-size: 14px;
+}
+.zenboards-select--width-full {
+  width: 100%;
+}
+.zenboards-select--120 {
+  width: 120px;
+}
+.zenboards-select--136 {
+  width: 136px;
+}
+.zenboards-select--140 {
+  width: 140px;
+}
+.zenboards-select--150 {
+  width: 150px;
+}
+.zenboards-select--164 {
+  width: 164px;
+}
+.zenboards-select--214 {
+  width: 214px;
+}
+.zenboards-select--200 {
+  width: 200px;
+}
+.zenboards-select--250 {
+  width: 250px;
+}
+.zenboards-select--300 {
+  width: 300px;
+}
+.zenboards-select .zenboards-select {
+  font-size: 14px;
+}
+.zenboards-select .zenboards-select__control {
+  border: 1px solid var(--zenboards-border-color);
+  background: #FFF;
+  border-radius: 4px;
+  box-shadow: none;
+}
+.zenboards-select .zenboards-select__control .zenboards-select__input-container .zenboards-select__input {
+  box-shadow: none;
+  height: 100%;
+  min-height: unset;
+}
+.zenboards-select .zenboards-select__menu {
+  background: #fff;
+  min-width: 100%;
+  box-shadow: 0 0 1px 0 rgba(20, 26, 36, 0.3), 0 8px 16px 0 rgba(20, 26, 36, 0.1);
+  padding: 4px;
+}
+.zenboards-select .zenboards-select__option {
+  color: var(--zenboards-font-color);
+  cursor: pointer;
+  white-space: nowrap;
+  width: calc(100% - 16px);
+  margin: 8px auto;
+  border-radius: 4px;
+}
+.zenboards-select .zenboards-select__option:hover, .zenboards-select .zenboards-select__option:active {
+  background: var(--zenboards-primary-color) !important;
+  -webkit-tap-highlight-color: none !important;
+}
+.zenboards-select .zenboards-select__option--is-focused {
+  background: var(--zenboards-primary-color) !important;
+  color: #fff !important;
+}
+.zenboards-select .zenboards-select__option--is-focused span {
+  color: #fff !important;
+}
+.zenboards-select .zenboards-select__option--is-selected {
+  background: var(--zenboards-primary-color) !important;
+  color: #fff !important;
+}
+.zenboards-select .zenboards-select__option--is-selected span {
+  color: #fff !important;
+}
+.zenboards-select .zenboards-select__multi-value {
+  background: var(--zenboards-primary-color) !important;
+}
+.zenboards-select .zenboards-select__multi-value__label {
+  color: #fff !important;
+}
+.zenboards-select .zenboards-select__multi-value__remove {
+  color: #E2483D;
+}
+.zenboards-select .zenboards-select__single-value {
+  color: #141A24;
+}
+
+.zenboards-select--transparent .zenboards-select__control {
+  border: none;
+}
+.zenboards-select--transparent .zenboards-select__placeholder {
+  font-size: 14px;
+  color: var(--zenboards-font-color);
+  font-weight: 500;
+}
+.zenboards-select--transparent .zenboards-select__indicator-separator {
+  display: none;
+}
+.zenboards-select--transparent .zenboards-select__dropdown-indicator {
+  padding: 8px 0 8px 8px;
+  color: var(--zenboards-font-color);
+  font-weight: 500;
+}
+.zenboards-select--task-view-priority {
+  width: auto;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+}
+.zenboards-select--task-view-priority .zenboards-select__control {
+  color: var(--zenboards-font-black);
+  border: none;
+  min-height: auto;
+  padding: 0;
+}
+.zenboards-select--task-view-priority .zenboards-select__value-container {
+  padding: 0;
+}
+.zenboards-select--task-view-priority .zenboards-select__indicator-separator {
+  display: none;
+}
+.zenboards-select--task-view-priority .zenboards-select__indicator {
+  padding: 0;
+  margin-right: 4px;
+}
+.zenboards-select--task-view-priority .zenboards-select__input-container {
+  padding: 0;
+  margin: 0;
+}
+.zenboards-select--task-view-priority .zenboards-select__single-value {
+  margin: 0;
+}
+.zenboards-select--task-view-priority .zenboards-select__placeholder {
+  font-size: 14px;
+  color: var(--zenboards-font-color);
+  font-weight: 500;
+}
+.zenboards-select--task-view-priority .zenboards-select__dropdown-indicator {
+  display: none;
+}
+.zenboards-select--task-view-priority .zenboards-select__option {
+  width: 100%;
+}
+.zenboards-select--task-view-priority .zenboards-select__menu {
+  padding: 0 4px;
+  white-space: nowrap;
+  width: -moz-fit-content;
+  width: fit-content;
+}
+.zenboards-select--task-view-priority .zenboards-select__menu-list {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.zenboards-select--clear {
+  width: auto;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+}
+.zenboards-select--clear .zenboards-select__control {
+  background: var(--zenboards-border-color);
+  color: var(--zenboards-font-black);
+  border: none;
+  min-height: auto;
+  padding: 4px 8px;
+}
+.zenboards-select--clear .zenboards-select__value-container {
+  padding: 0;
+}
+.zenboards-select--clear .zenboards-select__indicator-separator {
+  display: none;
+}
+.zenboards-select--clear .zenboards-select__indicator {
+  padding: 0;
+  margin-right: 4px;
+}
+.zenboards-select--clear .zenboards-select__input-container {
+  padding: 0;
+  margin: 0;
+}
+.zenboards-select--clear .zenboards-select__single-value {
+  margin: 0;
+}
+.zenboards-select--clear .zenboards-select__placeholder {
+  font-size: 14px;
+  color: var(--zenboards-font-color);
+  font-weight: 500;
+}
+.zenboards-select--clear .zenboards-select__dropdown-indicator {
+  padding: 0;
+  color: var(--zenboards-font-color);
+  font-weight: 500;
+}
+.zenboards-select--clear .zenboards-select__option {
+  width: 100%;
+}
+.zenboards-select--clear .zenboards-select__menu {
+  padding: 0 4px;
+  white-space: nowrap;
+  width: -moz-fit-content;
+  width: fit-content;
+}
+.zenboards-select--clear .zenboards-select__menu-list {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.react-datepicker {
+  border: none;
+  padding: 0px;
+}
+.react-datepicker__header {
+  background: transparent;
+  border: none;
+}
+.react-datepicker__navigation--next {
+  left: 12px;
+}
+.react-datepicker__navigation--previous {
+  right: 12px;
+}
+.react-datepicker__month {
+  margin: 0;
+}
+.react-datepicker__month-container {
+  width: 100%;
+}
+.react-datepicker__current-month {
+  font-weight: 500;
+}
+.react-datepicker__day--selected {
+  background: var(--zenboards-primary-color);
+}
+.react-datepicker__day--selected:hover {
+  background: var(--zenboards-primary-color) !important;
+}
+.react-datepicker__day--keyboard-selected {
+  background: var(--zenboards-primary-color);
+  color: #fff;
+}
+.react-datepicker__day--keyboard-selected:hover {
+  color: #fff;
+  background: var(--zenboards-primary-color) !important;
+}
+
+.zenboards-notification {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 10px 16px;
+  box-shadow: 0px 12px 72px -8px rgba(16, 24, 40, 0.25);
+  border-radius: 4px;
+  background: #FFF;
+  min-width: 300px;
+  z-index: 99999999;
+}
+.zenboards-notification--dashboard {
+  position: fixed;
+  left: 50px;
+  top: 10%;
+}
+.zenboards-notification--dashboard .zenboards-btn {
+  padding: 4px;
+}
+.zenboards-notification--success {
+  background: #00AD6B;
+  color: #fff;
+}
+.zenboards-notification--info {
+  background: #7B68EE;
+  color: #fff;
+}
+.zenboards-notification--warning {
+  background: #FDB022;
+  color: #fff;
+}
+.zenboards-notification--error {
+  background: #FF4D4D;
+  color: #fff;
+}
+.zenboards-notification .zenboards-icon {
+  font-size: 24px;
+}
+.zenboards-notification .zenboards-icon:not(.zenboards-icon--close) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-width: 1px;
+  border-radius: 50%;
+  border-style: solid;
+  padding: 3px;
+}
+.zenboards-notification .zenboards-icon--check {
+  border-color: #4CAF50;
+}
+.zenboards-notification .zenboards-icon--check::before {
+  font-size: 8px;
+  color: #4CAF50;
+}
+.zenboards-notification .zenboards-icon--success {
+  border: 1px solid #91dcbf;
+  background: #F0FAF6;
+}
+.zenboards-notification .zenboards-icon--info {
+  border: 1px solid #C6BEF8;
+  background: #F2F0FD;
+}
+.zenboards-notification .zenboards-icon--warning {
+  border: 1px solid #FEDDA0;
+  background: #FFF7E9;
+}
+.zenboards-notification .zenboards-icon--error {
+  border: 1px solid #FFB2B2;
+  background: #FFEDED;
+}
+.zenboards-notification .zenboards-icon--notification {
+  font-size: 25px;
+}
+.zenboards-notification .zenboards-icon--notification::before {
+  color: #FF9800;
+}
+.zenboards-notification .zenboards-icon--information {
+  font-size: 22px;
+}
+.zenboards-notification .zenboards-icon--information::before {
+  color: #2196F3;
+}
+.zenboards-notification .zenboards-icon--information-error {
+  font-size: 22px;
+}
+.zenboards-notification .zenboards-icon--information-error::before {
+  color: #F44336;
+}
+.zenboards-notification .zenboards-btn {
+  padding: 12px 0;
+}
+.zenboards-notification .zenboards-btn--close-notification {
+  padding: 0;
+}
+.zenboards-notification .zenboards-btn .zenboards-icon--close {
+  background: transparent;
+}
+.zenboards-notification .zenboards-btn .zenboards-icon--close::before {
+  color: #fff;
+}
+.zenboards-notification__message {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 0 5px 24px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 21px;
+  margin: 0;
+}

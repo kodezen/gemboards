@@ -7,18 +7,19 @@ import { handleDragEnd } from './helper.js';
 import { PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
 import { getBoard } from '@ZBRedux/slices/BoardSlice/BoardSlice';
 import { getMemberListOfBoard } from '@ZBRedux/slices/BoardSlice/boardMember/boardMember';
-import TaskFilter from './components/TaskFilter';
+import TaskFilter from './components/TaskFilter.js';
 import AvatarGroupList from '@ZBComponents/AvatarGroup';
 import TaskSkeleton from '@ZBComponents/Skeletons/TasksSkeleton';
 import ZBTabs from '@ZBComponents/Chakra/Tabs';
 import ListTab from './components/TaskViewTabs/ListTab.js';
 import GridTab from './components/TaskViewTabs/GridTab.js';
+import { ViewTaskDetails } from './ViewTaskDrawer/index.js';
 //icons
 import { IoFilter } from "react-icons/io5";
 import { GiAncientColumns } from "react-icons/gi";
 import { FaList } from 'react-icons/fa6';
 
-const TaskViewCopy = () => {
+const TaskView = () => {
     const boards = useSelector((state) => state.boards);
     const [isLoading, setIsLoading] = useState(false);
     const [activeCard, setActiveCard] = useState(null);
@@ -251,8 +252,10 @@ const TaskViewCopy = () => {
                     />
                 </>
             )}
+
+            <ViewTaskDetails />
         </>
     );
 };
 
-export default TaskViewCopy;
+export default TaskView;

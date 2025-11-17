@@ -8,14 +8,14 @@ import { useDispatch, useSelector } from 'react-redux';
 import { archiveCard, deleteCard, updateCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
 import SelectAndAddMembers from '@ZBComponents/SelectAndAddMembers';
 import { addMemberToCard, removeMemberFromCard } from '@ZBRedux/slices/BoardSlice/cardMember/cardMember';
-import CustomDateDropdown from '@ZBContainers/frontend/Pages/TaskViewCopy.js/ViewTaskDrawer/CustomDateSelector';
+import CustomDateDropdown from '@ZBContainers/frontend/Pages/TaskView.js/ViewTaskDrawer/CustomDateSelector';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useFormikContext } from 'formik';
 import ResizeAbleTextArea from '@ZBComponents/ResizeAbleTextArea';
 import ZenBoardsTooltip from '@ZBComponents/ZenBoardsTooltip';
 
 //icons
-import { MdOutlineEdit } from "react-icons/md";
+import { MdOutlineEdit, MdPersonAddAlt1 } from "react-icons/md";
 import { HiOutlineDuplicate } from "react-icons/hi";
 import { IoFlagSharp, IoShareOutline, IoShuffle } from "react-icons/io5";
 import { LuArchive } from "react-icons/lu";
@@ -249,92 +249,73 @@ const ColumnCard = ({
                                 </Table.Cell>
 
                                 <Table.Cell htmlWidth="15%">
-                                    {hasAssignees ? (
-                                        <AvatarGroup
-                                            size="xs"
-                                            stacking="last-on-top"
-                                            onClick={() => setOpenAddMembers(true)}
-                                            cursor="pointer"
-                                        >
-                                            {values.assignee.map((item) => (
-                                                <Avatar.Root
-                                                    key={item.name || item.id}
-                                                    className="zenboards-avatar"
-                                                    boxSize={6}
-                                                    size="xs"
-                                                    cursor="pointer"
-                                                >
-                                                    <Avatar.Fallback name={item.name || item.id} />
-                                                    <Avatar.Image
-                                                        src={item?.src ? item?.src : plugin_root_url + "/assets/images/avatar_placeholder.png"}
-                                                        boxSize="24px"
-                                                    />
-                                                    {!disableAssigneeEdit && (
-                                                        <Button
-                                                            position="absolute"
-                                                            top="-4px"
-                                                            left="-4px"
-                                                            bg="red"
-                                                            color="#fff"
-                                                            borderRadius="50%"
-                                                            padding="2px"
-                                                            width="auto"
-                                                            minWidth="auto"
-                                                            height="auto"
-                                                            border={'1px solid var(--zenboards-border-color)'}
-                                                            className='zenboards-avatar-btn'
-                                                            onClick={(e) => {
-                                                                e.stopPropagation();
-                                                                handleRemoveMember(item);
-                                                            }}
-                                                        >
-                                                            <Icon as={RiCloseLargeLine} color='#fff' boxSize="8px" />
-                                                        </Button>
-                                                    )}
-                                                </Avatar.Root>
-                                            ))}
-                                        </AvatarGroup>
-                                    ) : (
-                                        <SelectAndAddMembers
-                                            btnTitle=''
-                                            btnBorder='1px solid transparent'
-                                            assignees={values?.assignee}
-                                            addAction={(member) => {
-                                                dispatch(updateCard({
-                                                    ...cardData,
-                                                    assignee: [...(values?.assignee || []), member]
-                                                }));
-                                            }}
-                                            removeAction={(member) => {
-                                                dispatch(updateCard({
-                                                    ...cardData,
-                                                    assignee: (values?.assignee || []).filter(item => Number(item.id) !== Number(member.id))
-                                                }));
-                                            }}
-                                        />
-                                    )}
-
-                                    {openAddMembers && (
-                                        <SelectAndAddMembers
-                                            btnTitle=''
-                                            btnBorder='1px solid transparent'
-                                            assignees={values?.assignee}
-                                            addAction={(member) => {
-                                                dispatch(updateCard({
-                                                    ...cardData,
-                                                    assignee: [...(values?.assignee || []), member]
-                                                }));
-                                            }}
-                                            removeAction={(member) => {
-                                                dispatch(updateCard({
-                                                    ...cardData,
-                                                    assignee: (values?.assignee || []).filter(item => Number(item.id) !== Number(member.id))
-                                                }));
-                                            }}
-                                            isOpen={openAddMembers}
-                                            onClose={() => setOpenAddMembers(false)}
-                                        />
-                                    )}
+                                    <SelectAndAddMembers
+                                        btnTitle={
+                                            <>
+                                                {hasAssignees ? (
+                                                    <AvatarGroup
+                                                        size="xs"
+                                                        stacking="last-on-top"
+                                                        onClick={() => setOpenAddMembers(true)}
+                                                        cursor="pointer"
+                                                    >
+                                                        {values.assignee.map((item) => (
+                                                            <Avatar.Root
+                                                                key={item.name || item.id}
+                                                                className="zenboards-avatar"
+                                                                boxSize={6}
+                                                                size="xs"
+                                                                cursor="pointer"
+                                                            >
+                                                                <Avatar.Fallback name={item.name || item.id} />
+                                                                <Avatar.Image
+                                                                    src={item?.src ? item?.src : plugin_root_url + "/assets/images/avatar_placeholder.png"}
+                                                                    boxSize="24px"
+                                                                />
+                                                                {!disableAssigneeEdit && (
+                                                                    <Button
+                                                                        position="absolute"
+                                                                        top="-4px"
+                                                                        left="-4px"
+                                                                        bg="red"
+                                                                        color="#fff"
+                                                                        borderRadius="50%"
+                                                                        padding="2px"
+                                                                        width="auto"
+                                                                        minWidth="auto"
+                                                                        height="auto"
+                                                                        border={'1px solid var(--zenboards-border-color)'}
+                                                                        className='zenboards-avatar-btn'
+                                                                        onClick={(e) => {
+                                                                            e.stopPropagation();
+                                                                            handleRemoveMember(item);
+                                                                        }}
+                                                                    >
+                                                                        <Icon as={RiCloseLargeLine} color='#fff' boxSize="8px" />
+                                                                    </Button>
+                                                                )}
+                                                            </Avatar.Root>
+                                                        ))}
+                                                    </AvatarGroup>
+                                                ) : <MdPersonAddAlt1 />}
+                                            </>
+                                        }
+                                        btnIcon=""
+                                        btnBorder='1px solid transparent'
+                                        assignees={values?.assignee}
+                                        addAction={(member) => {
+                                            dispatch(updateCard({
+                                                ...cardData,
+                                                assignee: [...(values?.assignee || []), member]
+                                            }));
+                                        }}
+                                        removeAction={(member) => {
+                                            dispatch(updateCard({
+                                                ...cardData,
+                                                assignee: (values?.assignee || []).filter(item => Number(item.id) !== Number(member.id))
+                                            }));
+                                        }}
+                                    />
                                 </Table.Cell>
 
                                 <Table.Cell htmlWidth="15%">
@@ -443,94 +424,73 @@ const ColumnCard = ({
                     </Flex>
 
                     <Flex alignItems="flex-end" flexWrap="wrap" gap={1}>
-                        {hasAssignees && (
-                            <AvatarGroup
-                                size="xs"
-                                stacking="last-on-top"
-                                onClick={() => setOpenAddMembers(true)}
-                                cursor="pointer"
-                            >
-                                {values.assignee.map((item) => (
-                                    <Avatar.Root
-                                        key={item.name || item.id}
-                                        className="zenboards-avatar"
-                                        boxSize={6}
-                                        size="xs"
-                                        cursor="pointer"
-                                    >
-                                        <Avatar.Fallback name={item.name || item.id} />
-                                        <Avatar.Image
-                                            src={item?.src ? item?.src : plugin_root_url + "/assets/images/avatar_placeholder.png"}
-                                            boxSize="24px"
-                                        />
-                                        {!disableAssigneeEdit && (
-                                            <Button
-                                                position="absolute"
-                                                top="-4px"
-                                                left="-4px"
-                                                bg="red"
-                                                color="#fff"
-                                                borderRadius="50%"
-                                                padding="2px"
-                                                width="auto"
-                                                minWidth="auto"
-                                                height="auto"
-                                                border={'1px solid var(--zenboards-border-color)'}
-                                                className='zenboards-avatar-btn'
-                                                onClick={(e) => {
-                                                    e.stopPropagation();
-                                                    handleRemoveMember(item);
-                                                }}
-                                            >
-                                                <Icon as={RiCloseLargeLine} color='#fff' boxSize="8px" />
-                                            </Button>
-                                        )}
-                                    </Avatar.Root>
-                                ))}
-                            </AvatarGroup>
-                        )}
-
-                        {!hasAssignees && (
-                            <SelectAndAddMembers
-                                btnTitle=''
-                                btnBorder='1px solid transparent'
-                                assignees={values?.assignee}
-                                addAction={(member) => {
-                                    dispatch(updateCard({
-                                        ...cardData,
-                                        assignee: [...(values?.assignee || []), member]
-                                    }));
-                                }}
-                                removeAction={(member) => {
-                                    dispatch(updateCard({
-                                        ...cardData,
-                                        assignee: (values?.assignee || []).filter(item => Number(item.id) !== Number(member.id))
-                                    }));
-                                }}
-                            />
-                        )}
-
-                        {openAddMembers && (
-                            <SelectAndAddMembers
-                                btnTitle=''
-                                btnBorder='1px solid transparent'
-                                assignees={values?.assignee}
-                                addAction={(member) => {
-                                    dispatch(updateCard({
-                                        ...cardData,
-                                        assignee: [...(values?.assignee || []), member]
-                                    }));
-                                }}
-                                removeAction={(member) => {
-                                    dispatch(updateCard({
-                                        ...cardData,
-                                        assignee: (values?.assignee || []).filter(item => Number(item.id) !== Number(member.id))
-                                    }));
-                                }}
-                                isOpen={openAddMembers}
-                                onClose={() => setOpenAddMembers(false)}
-                            />
-                        )}
+                        <SelectAndAddMembers
+                            btnTitle={
+                                <>
+                                    {hasAssignees ? (
+                                        <AvatarGroup
+                                            size="xs"
+                                            stacking="last-on-top"
+                                            onClick={() => setOpenAddMembers(true)}
+                                            cursor="pointer"
+                                        >
+                                            {values.assignee.map((item) => (
+                                                <Avatar.Root
+                                                    key={item.name || item.id}
+                                                    className="zenboards-avatar"
+                                                    boxSize={6}
+                                                    size="xs"
+                                                    cursor="pointer"
+                                                >
+                                                    <Avatar.Fallback name={item.name || item.id} />
+                                                    <Avatar.Image
+                                                        src={item?.src ? item?.src : plugin_root_url + "/assets/images/avatar_placeholder.png"}
+                                                        boxSize="24px"
+                                                    />
+                                                    {!disableAssigneeEdit && (
+                                                        <Button
+                                                            position="absolute"
+                                                            top="-4px"
+                                                            left="-4px"
+                                                            bg="red"
+                                                            color="#fff"
+                                                            borderRadius="50%"
+                                                            padding="2px"
+                                                            width="auto"
+                                                            minWidth="auto"
+                                                            height="auto"
+                                                            border={'1px solid var(--zenboards-border-color)'}
+                                                            className='zenboards-avatar-btn'
+                                                            onClick={(e) => {
+                                                                e.stopPropagation();
+                                                                handleRemoveMember(item);
+                                                            }}
+                                                        >
+                                                            <Icon as={RiCloseLargeLine} color='#fff' boxSize="8px" />
+                                                        </Button>
+                                                    )}
+                                                </Avatar.Root>
+                                            ))}
+                                        </AvatarGroup>
+                                    ) : <MdPersonAddAlt1 />}
+                                </>
+                            }
+                            btnIcon=""
+                            btnBorder='1px solid transparent'
+                            assignees={values?.assignee}
+                            addAction={(member) => {
+                                dispatch(updateCard({
+                                    ...cardData,
+                                    assignee: [...(values?.assignee || []), member]
+                                }));
+                            }}
+                            removeAction={(member) => {
+                                dispatch(updateCard({
+                                    ...cardData,
+                                    assignee: (values?.assignee || []).filter(item => Number(item.id) !== Number(member.id))
+                                }));
+                            }}
+                        />
 
                         {/* Date selector */}
                         <Button

@@ -17,26 +17,11 @@ const SelectAndAddMembers = ({
     suffix = 'board-card',
     btnTitle = __('Add member', 'zenboards'),
     btnIcon = MdPersonAddAlt1,
-    btnBorder = "1px solid var(--zenboards-border-color)",
-    margin = "",
-    isOpen: controlledIsOpen,
-    onClose: controlledOnClose
 }) => {
     const dispatch = useDispatch();
     const containerRef = useRef(null);
-    const [internalOpen, setInternalOpen] = useState(false);
-    const isControlled = controlledIsOpen !== undefined;
-    const open = isControlled ? controlledIsOpen : internalOpen;
-    const setOpen = isControlled ? controlledOnClose : setInternalOpen;
-    
-    useClickOutside(containerRef, () => {
-        if (isControlled && controlledOnClose) {
-            controlledOnClose();
-        } else {
-            setInternalOpen(false);
-        }
-    });
-    
+    const [open, setOpen] = useState(false);
+    useClickOutside(containerRef, () => setOpen(false));
     const [searchQuery, setSearchQuery] = useState("");
     const [totalWPUsers, setTotalWPUsers] = useState(members ?? []);
 
@@ -59,126 +44,112 @@ const SelectAndAddMembers = ({
     };
 
     return (
-        <Box position={'relative'} margin={margin}>
-            {!isControlled && (
-                <Button
-                    aria-label="Member"
-                    variant="outline"
-                    size="xs"
-                    color="var(--zenboards-font-color)"
-                    borderRadius="4px"
-                    height="auto"
-                    padding={1}
-                    border={btnBorder}
-                    minW="auto"
-                    width="100%"
-                    justifyContent="flex-start"
-                    onClick={() => setInternalOpen(true)}
-                >
-                    <Icon as={btnIcon} /> {btnTitle !== "" && btnTitle}
-                </Button>
-            )}
-
-            {open && (
-                <Flex
-                    flexDirection="column"
-                    width="230px"
-                    borderRadius="4px"
-                    position="absolute"
-                    top={'36px'}
-                    left={'0px'}
-                    zIndex="9999"
-                    bg="#FFF"
-                    boxShadow="var(--zenboards-box-shadow)"
-                    onClick={(e) => e.stopPropagation()}
-                    ref={containerRef}
-                >
-                    <Box
-                        width="calc(100% - 8px)"
-                        border="1px solid var(--zenboards-border-color)"
-                        display="flex"
-                        alignItems="center"
+        <Box position={'relative'}>
+            <Button
+                aria-label="Member"
+                variant="outline"
+                size="xs"
+                color="var(--zenboards-font-color)"
+                borderRadius="4px"
+                height="auto"
+                padding={1}
+                border="none"
+                width="100%"
+                justifyContent="flex-start"
+                onClick={() => setOpen(true)}
+            >
+                {btnIcon && <Icon as={btnIcon} />} {btnTitle}
+            </Button>
+            {
+                open && (
+                    <Flex
+                        flexDirection="column"
+                        width="230px"
                         borderRadius="4px"
+                        position="absolute"
+                        top={'20px'}
+                        left={'50px'}
+                        zIndex="9999"
+                        bg="#FFF"
+                        boxShadow="var(--zenboards-box-shadow)"
                         onClick={(e) => e.stopPropagation()}
-                        height="28px"
-                        margin="4px auto"
+                        ref={containerRef}
                     >
-                        <Icon as={CiSearch} ml={3} boxSize="16px" />
-                        <Input
-                            onChange={(e) => setSearchQuery(e.target.value)}
-                            width="100%"
-                            placeholder="Search..."
-                            value={searchQuery}
-                            bg="white"
-                            border="none"
-                            _focus={{
-                                outline: "none",
-                            }}
-                            padding="6px 8px"
-                            height="16px"
-                        />
-                    </Box>
-
-                    <Separator width="100%" />
-
-                    {loading ? (
-                        'loading'
-                    ) : (
-                        <Flex flexDirection="column" gap="4px" maxHeight="236px" overflowY="auto" padding="6px 12px" onClick={(e) => e.stopPropagation()}
-                            css={{
-                                '&::-webkit-scrollbar': {
-                                    width: '4px',
-                                },
-                                '&::-webkit-scrollbar-track': {
-                                    width: '6px',
-                                },
-                                '&::-webkit-scrollbar-thumb': {
-                                    background: "gray.600",
-                                    borderRadius: '24px',
-                                },
-                            }}
+                        <Box
+                            width="calc(100% - 8px)"
+                            border="1px solid var(--zenboards-border-color)"
+                            display="flex"
+                            alignItems="center"
+                            borderRadius="4px"
+                            onClick={(e) => e.stopPropagation()}
+                            height="28px"
+                            margin="4px auto"
                         >
-                            {totalWPUsers.length > 0 ?
-                                totalWPUsers?.filter((user) => user?.name?.toLowerCase()?.includes(searchQuery?.toLowerCase()))
-                                    .map((member) => {
-                                        const assigned = isAssigned(member.id);
-                                        return (
-                                            <Flex key={member.id} width="100%" justifyContent="space-between" alignItems="center" cursor="pointer">
-                                                <Checkbox.Root
-                                                    checked={assigned}
-                                                    onCheckedChange={() => assigned ? removeAction(member) : addAction(member)}
-                                                    colorPalette="blue"
-                                                    size="sm"
-                                                >
-                                                    <Checkbox.HiddenInput />
-                                                    <Checkbox.Control />
-                                                    <Checkbox.Label>
-                                                        <Flex gap="8px" alignItems="center" width="100%">
-                                                            <Avatar.Root size="xs" boxSize="24px">
-                                                                <Avatar.Fallback name={member.name} />
-                                                                <Avatar.Image src={member.avatar} />
-                                                            </Avatar.Root>
-                                                            <Text
-                                                                fontSize="14px"
-                                                                fontWeight="400"
-                                                                color="var(--zenboards-font-color)"
-                                                            >
-                                                                {member.name}
-                                                            </Text>
-                                                        </Flex>
-                                                    </Checkbox.Label>
-                                                </Checkbox.Root>
-                                            </Flex>
-                                        );
-                                    }) : (
-                                    <Text fontSize="14px" fontWeight="400" color="var(--zenboards-font-color)">
-                                        {__("No members found", "zenboards")}
-                                    </Text>
-                                )}
-                        </Flex>
-                    )}
-                </Flex>
-            )}
+                            <Icon as={CiSearch} ml={3} boxSize="16px" />
+                            <Input
+                                onChange={(e) => setSearchQuery(e.target.value)}
+                                width="100%"
+                                placeholder="Search..."
+                                value={searchQuery}
+                                bg="white"
+                                border="none"
+                                _focus={{
+                                    outline: "none",
+                                }}
+                                padding="6px 8px"
+                                height="16px"
+                            />
+                        </Box>
+
+                        <Separator width="100%" />
+
+                        {loading ? (
+                            // <Spinner />
+                            'loading'
+                        ) : (
+                            <Flex flexDirection="column" gap="4px" maxHeight="236px" overflowY="auto" padding="6px 12px" onClick={(e) => e.stopPropagation()}>
+                                {totalWPUsers.length > 0 ?
+                                    totalWPUsers?.filter((user) => user?.name?.toLowerCase()?.includes(searchQuery?.toLowerCase()))
+                                        .map((member) => {
+                                            const assigned = isAssigned(member.id);
+                                            return (
+                                                <Flex key={member.id} width="100%" justifyContent="space-between" alignItems="center" cursor="pointer">
+                                                    <Checkbox.Root
+                                                        checked={assigned}
+                                                        onCheckedChange={() => assigned ? removeAction(member) : addAction(member)}
+                                                        colorPalette="blue"
+                                                        size="sm"
+                                                    >
+                                                        <Checkbox.HiddenInput />
+                                                        <Checkbox.Control />
+                                                        <Checkbox.Label>
+                                                            <Flex gap="8px" alignItems="center" width="100%">
+                                                                <Avatar.Root size="xs" boxSize="24px">
+                                                                    <Avatar.Fallback name={member.name} />
+                                                                    <Avatar.Image src={member.avatar} />
+                                                                </Avatar.Root>
+                                                                <Text
+                                                                    fontSize="14px"
+                                                                    fontWeight="400"
+                                                                    color="var(--zenboards-font-color)"
+                                                                >
+                                                                    {member.name}
+                                                                </Text>
+                                                            </Flex>
+                                                        </Checkbox.Label>
+                                                    </Checkbox.Root>
+                                                </Flex>
+                                            );
+                                        }) : (
+                                        <Text fontSize="14px" fontWeight="400" color="var(--zenboards-font-color)">
+                                            {__("No members found", "zenboards")}
+                                        </Text>
+                                    )}
+                            </Flex>
+                        )}
+                    </Flex>
+                )
+            }
         </Box>
     );
 };

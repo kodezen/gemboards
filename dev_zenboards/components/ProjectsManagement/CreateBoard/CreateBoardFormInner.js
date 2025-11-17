@@ -85,7 +85,7 @@ const CreateBoardFormInner = () => {
 
 				<Select
 					value={boardType.find(item => item?.value === values?.board_type)}
-					onChange={(opt) => 
+					onChange={(opt) =>
 						setFieldValue("board_type", opt?.value)
 					}
 					options={boardType}
