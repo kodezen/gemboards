@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { __ } from '@wordpress/i18n';
 import {
     Box, Button, Flex, Text, Textarea, Heading, Icon, Drawer, Portal, CloseButton,
@@ -13,7 +13,7 @@ import AutoSave from '@ZBComponents/Formik/AutoSave';
 import MentionParser from '@ZBComponents/Mention/MentionParser';
 import Labels from './Labels/index';
 import CardDate from './components/cardDate/index';
-import { updateCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
+import { moveCard, updateCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
 import {
     ajax_url, zenboards_nonce, capitalizeFirstLetter
 } from '@ZBUtils/helper';
@@ -29,6 +29,7 @@ import RenderTabContent from './RenderTabContent';
 import { FaRegFileAlt } from 'react-icons/fa';
 import { IoMdCloseCircle } from 'react-icons/io';
 import { IoFlagSharp } from 'react-icons/io5';
+import { CustomOption, CustomSingleValue, PriorityPlaceholder } from '@ZBComponents/ZenSelect';
 
 const priorityOptions = [
     { value: 'high', label: <Text as="span" display="flex" alignItems="center" gap="6px" fontSize="14px"><IoFlagSharp color="#C9372C" /> {__('High', 'zenboards')}</Text> },
@@ -99,6 +100,41 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, }) => {
         (p) => Number(p.id) === Number(currentBoard?.project_id)
     );
 
+    const [positionOptions, setPositionOptions] = useState([]);
+
+    const stageOptions = currentBoard?.columns?.map((column) => ({
+        value: column.id,
+        label: column.title,
+    }));
+
+    const currentColumn = currentBoard?.columns?.find((column) => column.id === cardData.column_id);
+    const [cardStagePosition, setCardStagePosition] = useState({
+        column_id: "",
+        sort_order: 0
+    });
+
+    useEffect(() => {
+        if (!cardStagePosition?.column_id || !currentBoard) return;
+
+        const columnId = Number(cardStagePosition.column_id);
+        const targetColumn = currentBoard?.columns?.find(
+            (col) => Number(col.id) === columnId
+        );
+
+        if (!targetColumn) {
+            setPositionOptions([]);
+            return;
+        }
+
+        const totalCards = targetColumn.cards?.length ?? 0;
+        const options = Array.from({ length: totalCards + 1 }, (_, i) => ({
+            value: i + 1,
+            label: i + 1,
+        }));
+
+        setPositionOptions(options);
+    }, [cardStagePosition?.column_id, currentBoard]);
+
     return (
         <Drawer.Root
             open={isOpen}
@@ -160,24 +196,40 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, }) => {
                                                     </Text>
                                                 </Flex>
 
-                                                <Button
-                                                    bg="#E0E4E8"
-                                                    color="var(--zenboards-text-color)"
-                                                    padding="4px 8px"
-                                                    height="auto"
-                                                    display="flex"
-                                                    gap={1}
-                                                    alignItems="center"
-                                                    fontSize="12px"
-                                                    onClick={() => setIsOpenMoveCard(true)}
-                                                >
-                                                    {currentBoard?.columns?.find(column => column?.id === cardData?.column_id)?.title ? (
-                                                        __(capitalizeFirstLetter(currentBoard?.columns?.find(column => column?.id === cardData?.column_id)?.title), "zenboards")
-                                                    ) : (
-                                                        __("Move card", "zenboards")
-                                                    )}
-                                                    <Icon as={RiArrowDownSLine} size="sm" />
-                                                </Button>
+                                                <Select
+                                                    name='move_task.column_id'
+                                                    options={stageOptions}
+                                                    placeholder={<>
+                                                        {currentBoard?.columns?.find(column => column?.id === cardData?.column_id)?.title ? (
+                                                            __(capitalizeFirstLetter(currentBoard?.columns?.find(column => column?.id === cardData?.column_id)?.title), "zenboards")
+                                                        ) : (
+                                                            __("Move card", "zenboards")
+                                                        )}
+                                                        <Icon as={RiArrowDownSLine} size="sm" />
+                                                    </>}
+                                                    className="zenboards-select"
+                                                    classNamePrefix="zenboards-select"
+                                                    components={{
+                                                        Option: CustomOption,
+                                                        SingleValue: CustomSingleValue,
+                                                        Placeholder: PriorityPlaceholder
+                                                    }}
+                                                    onChange={(option) => {
+                                                        setCardStagePosition({
+                                                            ...cardStagePosition,
+                                                            column_id: option.value
+                                                        })
+                                                        dispatch(moveCard({
+                                                            column_id: option.value,
+                                                            card_id: cardData.id,
+                                                            board_id: parseInt(cardData.board_id),
+                                                        }))
+                                                    }}
+                                                    defaultValue={{
+                                                        value: currentColumn?.id,
+                                                        label: currentColumn?.title,
+                                                    }}
+                                                />
                                             </Flex>
 
                                             {/* ASSIGNEE */}
@@ -270,7 +322,7 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, }) => {
                                                 hidden
                                                 onChange={(e) => Array.from(e.target.files).forEach(uploadFile)}
                                             />
-                                            
+
                                             <Flex gap="10px">
                                                 {values?.attachments.length > 0 && (
                                                     <Flex mt={3} wrap="wrap" gap="10px">
