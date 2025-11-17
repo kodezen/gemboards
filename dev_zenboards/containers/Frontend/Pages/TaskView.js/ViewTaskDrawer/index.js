@@ -81,13 +81,14 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
     };
 
     const onSubmitHandler = (values, actions) => {
+        const { labels, due_date, ...rest } = values;
         actions.setSubmitting(true)
         dispatch(updateCard({
-            ...values,
-            labels: values?.labels.length > 0 ? values?.labels : "",
-            due_date: values?.due_date ? values?.due_date : "",
+            ...rest,
+            labels: labels.length > 0 ? labels : "",
+            due_date: due_date ? due_date : "",
         })).then(({ payload }) => {
-            actions.setValues({ ...values, ...payload.data })
+            actions.setValues({ ...values, labels, due_date, ...payload.data })
             actions.setSubmitting(false)
         })
     };
@@ -148,7 +149,8 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
                         <Formik
                             enableReinitialize
                             initialValues={{
-                                ...cardData
+                                ...cardData,
+                                // assignees: cardData?.assignees ?? cardData?.assignee ?? []
                             }}
                             onSubmit={onSubmitHandler}
                         >
@@ -193,7 +195,7 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
                                             textAlign="start"
                                             defaultValue={values?.title ?? ""}
                                             value={values?.title ?? ""}
-                                            onValueChange={({value}) => setFieldValue("title", value || "")}
+                                            onValueChange={({ value }) => setFieldValue("title", value || "")}
                                             style={{ caretColor: 'var(--zenboards-primary-color)' }}
                                         >
                                             <Editable.Preview width="100%" />
@@ -247,7 +249,7 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
                                             </Flex>
 
                                             {/* ASSIGNEE */}
-                                            <Flex alignItems="center" mb={2}>
+                                            {/* <Flex alignItems="center" mb={2}>
                                                 <Flex gap={2} alignItems="center" minW="140px">
                                                     <Icon boxSize="16px"><GoPerson /></Icon>
                                                     <Text fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-black)">
@@ -322,7 +324,7 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
                                                         }));
                                                     }}
                                                 />
-                                            </Flex>
+                                            </Flex> */}
 
                                             {/* DATE */}
                                             <CardDate cardData={cardData} />
