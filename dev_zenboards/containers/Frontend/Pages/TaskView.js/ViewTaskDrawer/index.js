@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { __ } from '@wordpress/i18n';
 import {
-    Box, Button, Flex, Text, Textarea, Heading, Icon, Drawer, Portal, CloseButton, Skeleton, AvatarGroup, Avatar,
+    Box, Button, Flex, Text, Textarea, Heading, Icon, Drawer, Portal, CloseButton, Skeleton, AvatarGroup, Avatar, Editable,
 } from '@chakra-ui/react';
 import { useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
@@ -185,9 +185,20 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
                                             </Drawer.Title>
                                         </Drawer.Header>
 
-                                        <Heading fontSize="24px" fontWeight="600" color="var(--zenboards-font-black)" p={6}>
-                                            {__(values?.title, "zenboards")}
-                                        </Heading>
+                                        <Editable.Root
+                                            fontSize="24px"
+                                            fontWeight="600"
+                                            color="var(--zenboards-font-black)"
+                                            p={6}
+                                            textAlign="start"
+                                            defaultValue={values?.title ?? ""}
+                                            value={values?.title ?? ""}
+                                            onValueChange={({value}) => setFieldValue("title", value || "")}
+                                            style={{ caretColor: 'var(--zenboards-primary-color)' }}
+                                        >
+                                            <Editable.Preview width="100%" />
+                                            <Editable.Input autoComplete="off" border="none" outline="none" />
+                                        </Editable.Root>
 
                                         <Drawer.Body p="0 24px 24px 24px">
                                             {/* STATUS */}
