@@ -17832,8 +17832,8 @@ const ViewTask = ({
                           size: "sm"
                         })]
                       }),
-                      className: "zenboards-select",
                       classNamePrefix: "zenboards-select",
+                      className: "zenboards-select zenboards-select--clear",
                       components: {
                         Option: _ZBComponents_ZenSelect__WEBPACK_IMPORTED_MODULE_12__.CustomOption,
                         SingleValue: _ZBComponents_ZenSelect__WEBPACK_IMPORTED_MODULE_12__.CustomSingleValue,
@@ -17879,7 +17879,7 @@ const ViewTask = ({
                       options: priorityOptions,
                       placeholder: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Select Priority', 'zenboards'),
                       classNamePrefix: "zenboards-select",
-                      className: "zenboards-select zenboards-select--transparent zenboards-select--task-view-priority",
+                      className: "zenboards-select zenboards-select--task-view-priority",
                       defaultValue: priorityOptions.find(opt => opt.value === values.priority),
                       onChange: e => {
                         setFieldValue('priority', e.value);

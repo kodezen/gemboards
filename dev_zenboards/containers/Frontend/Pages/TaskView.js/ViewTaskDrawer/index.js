@@ -207,8 +207,8 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, }) => {
                                                         )}
                                                         <Icon as={RiArrowDownSLine} size="sm" />
                                                     </>}
-                                                    className="zenboards-select"
                                                     classNamePrefix="zenboards-select"
+                                                    className="zenboards-select zenboards-select--clear"
                                                     components={{
                                                         Option: CustomOption,
                                                         SingleValue: CustomSingleValue,
@@ -252,7 +252,7 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, }) => {
                                                     options={priorityOptions}
                                                     placeholder={__('Select Priority', 'zenboards')}
                                                     classNamePrefix="zenboards-select"
-                                                    className="zenboards-select zenboards-select--transparent zenboards-select--task-view-priority"
+                                                    className="zenboards-select zenboards-select--task-view-priority"
                                                     defaultValue={priorityOptions.find(opt => opt.value === values.priority)}
                                                     onChange={(e) => {
                                                         setFieldValue('priority', e.value);
