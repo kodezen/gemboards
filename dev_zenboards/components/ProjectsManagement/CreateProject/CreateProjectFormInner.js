@@ -165,6 +165,8 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 
 				<Flex gap="12px" alignItems="center">
 					<ItemBackground
+						defaultIcon={values.icon}
+						defaultColor={values.color}
 						onColorChange={(color) => setFieldValue('color', color)}
 						onIconChange={(icon) => setFieldValue('icon', icon)}
 					/>
