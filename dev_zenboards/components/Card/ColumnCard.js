@@ -25,6 +25,8 @@ import { FiCalendar } from 'react-icons/fi';
 
 import "./styles.scss";
 import ColumnCardTitle from './Components/ColumnCardTitle';
+import ColumnCardPriority from './Components/ColumnCardPriority';
+import ColumnCardAddMember from './Components/ColumnCardAddMember';
 
 const ColumnCard = ({
     cardData,
@@ -240,76 +242,18 @@ const ColumnCard = ({
                                         columnMenu={columnMenu}
                                         columnTile={columnTile}
                                         setIsEditingTitle={setIsEditingTitle}
+                                        isListTab={isListTab}
                                     />
                                 </Table.Cell>
 
                                 <Table.Cell htmlWidth="15%">
-                                    <SelectAndAddMembers
-                                        btnTitle={
-                                            <>
-                                                {hasAssignees ? (
-                                                    <AvatarGroup
-                                                        size="xs"
-                                                        stacking="last-on-top"
-                                                        onClick={() => setOpenAddMembers(true)}
-                                                        cursor="pointer"
-                                                    >
-                                                        {values.assignee.map((item) => (
-                                                            <Avatar.Root
-                                                                key={item.name || item.id}
-                                                                className="zenboards-avatar"
-                                                                boxSize={6}
-                                                                size="xs"
-                                                                cursor="pointer"
-                                                            >
-                                                                <Avatar.Fallback name={item.name || item.id} />
-                                                                <Avatar.Image
-                                                                    src={item?.src ? item?.src : plugin_root_url + "/assets/images/avatar_placeholder.png"}
-                                                                    boxSize="24px"
-                                                                />
-                                                                {!disableAssigneeEdit && (
-                                                                    <Button
-                                                                        position="absolute"
-                                                                        top="-4px"
-                                                                        left="-4px"
-                                                                        bg="red"
-                                                                        color="#fff"
-                                                                        borderRadius="50%"
-                                                                        padding="2px"
-                                                                        width="auto"
-                                                                        minWidth="auto"
-                                                                        height="auto"
-                                                                        border={'1px solid var(--zenboards-border-color)'}
-                                                                        className='zenboards-avatar-btn'
-                                                                        onClick={(e) => {
-                                                                            e.stopPropagation();
-                                                                            handleRemoveMember(item);
-                                                                        }}
-                                                                    >
-                                                                        <Icon as={RiCloseLargeLine} color='#fff' boxSize="8px" />
-                                                                    </Button>
-                                                                )}
-                                                            </Avatar.Root>
-                                                        ))}
-                                                    </AvatarGroup>
-                                                ) : <MdPersonAddAlt1 />}
-                                            </>
-                                        }
-                                        btnIcon=""
-                                        btnBorder='1px solid transparent'
-                                        assignees={values?.assignee}
-                                        addAction={(member) => {
-                                            dispatch(updateCard({
-                                                ...cardData,
-                                                assignee: [...(values?.assignee || []), member]
-                                            }));
-                                        }}
-                                        removeAction={(member) => {
-                                            dispatch(updateCard({
-                                                ...cardData,
-                                                assignee: (values?.assignee || []).filter(item => Number(item.id) !== Number(member.id))
-                                            }));
-                                        }}
+                                    <ColumnCardAddMember
+                                        hasAssignees={hasAssignees}
+                                        values={values}
+                                        disableAssigneeEdit={disableAssigneeEdit}
+                                        handleRemoveMember={handleRemoveMember}
+                                        cardData={cardData}
+                                        dispatch={dispatch}
                                     />
                                 </Table.Cell>
 
@@ -331,45 +275,13 @@ const ColumnCard = ({
                                 </Table.Cell>
 
                                 <Table.Cell htmlWidth="15%">
-                                    <Menu.Root>
-                                        <Menu.Trigger asChild>
-                                            <Button
-                                                variant="outline"
-                                                size="xs"
-                                                color="var(--zenboards-font-color)"
-                                                borderRadius="4px"
-                                                height="auto"
-                                                minWidth="auto"
-                                                padding={1}
-                                                border="none"
-                                                justifyContent="flex-start"
-                                            >
-                                                {priorityOptions.find(opt => opt.value === priorityValue)?.label || (
-                                                    <>
-                                                        <IoFlagSharp /> {__('Select Priority', 'zenboards')}
-                                                    </>
-                                                )}
-                                            </Button>
-                                        </Menu.Trigger>
-                                        <Portal>
-                                            <Menu.Positioner>
-                                                <Menu.Content>
-                                                    {priorityOptions.map((option) => (
-                                                        <Menu.Item
-                                                            key={option.value}
-                                                            value={option.value}
-                                                            onClick={() => {
-                                                                setFieldValue('priority', option.value);
-                                                                handleSubmit();
-                                                            }}
-                                                        >
-                                                            {option.label}
-                                                        </Menu.Item>
-                                                    ))}
-                                                </Menu.Content>
-                                            </Menu.Positioner>
-                                        </Portal>
-                                    </Menu.Root>
+                                    <ColumnCardPriority
+                                        priorityOptions={priorityOptions}
+                                        priorityValue={priorityValue}
+                                        setFieldValue={setFieldValue}
+                                        handleSubmit={handleSubmit}
+                                        isListTab={isListTab}
+                                    />
                                 </Table.Cell>
                             </Table.Row>
                         </Table.Body>
@@ -400,76 +312,18 @@ const ColumnCard = ({
                         columnMenu={columnMenu}
                         columnTile={columnTile}
                         setIsEditingTitle={setIsEditingTitle}
+                        isListTab={isListTab}
                     />
 
                     <Box borderTop="1px solid var(--zenboards-border-color)">
                         <Flex alignItems="center" flexWrap="wrap" gap={1} padding="6px 12px">
-                            <SelectAndAddMembers
-                                btnTitle={
-                                    <>
-                                        {hasAssignees ? (
-                                            <AvatarGroup
-                                                size="xs"
-                                                stacking="last-on-top"
-                                                onClick={() => setOpenAddMembers(true)}
-                                                cursor="pointer"
-                                            >
-                                                {values.assignee.map((item) => (
-                                                    <Avatar.Root
-                                                        key={item.name || item.id}
-                                                        className="zenboards-avatar"
-                                                        boxSize={6}
-                                                        size="xs"
-                                                        cursor="pointer"
-                                                    >
-                                                        <Avatar.Fallback name={item.name || item.id} />
-                                                        <Avatar.Image
-                                                            src={item?.src ? item?.src : plugin_root_url + "/assets/images/avatar_placeholder.png"}
-                                                            boxSize="24px"
-                                                        />
-                                                        {!disableAssigneeEdit && (
-                                                            <Button
-                                                                position="absolute"
-                                                                top="-4px"
-                                                                left="-4px"
-                                                                bg="red"
-                                                                color="#fff"
-                                                                borderRadius="50%"
-                                                                padding="2px"
-                                                                width="auto"
-                                                                minWidth="auto"
-                                                                height="auto"
-                                                                border={'1px solid var(--zenboards-border-color)'}
-                                                                className='zenboards-avatar-btn'
-                                                                onClick={(e) => {
-                                                                    e.stopPropagation();
-                                                                    handleRemoveMember(item);
-                                                                }}
-                                                            >
-                                                                <Icon as={RiCloseLargeLine} color='#fff' boxSize="8px" />
-                                                            </Button>
-                                                        )}
-                                                    </Avatar.Root>
-                                                ))}
-                                            </AvatarGroup>
-                                        ) : <MdPersonAddAlt1 />}
-                                    </>
-                                }
-                                btnIcon=""
-                                btnBorder='1px solid transparent'
-                                assignees={values?.assignee}
-                                addAction={(member) => {
-                                    dispatch(updateCard({
-                                        ...cardData,
-                                        assignee: [...(values?.assignee || []), member]
-                                    }));
-                                }}
-                                removeAction={(member) => {
-                                    dispatch(updateCard({
-                                        ...cardData,
-                                        assignee: (values?.assignee || []).filter(item => Number(item.id) !== Number(member.id))
-                                    }));
-                                }}
+                            <ColumnCardAddMember
+                                hasAssignees={hasAssignees}
+                                values={values}
+                                disableAssigneeEdit={disableAssigneeEdit}
+                                handleRemoveMember={handleRemoveMember}
+                                cardData={cardData}
+                                dispatch={dispatch}
                             />
 
                             {/* Date selector */}
@@ -488,43 +342,13 @@ const ColumnCard = ({
                                 {dueDate ? <><FiCalendar /> {dueDate}</> : <FiCalendar />}
                             </Button>
 
-                            <Menu.Root>
-                                <Menu.Trigger asChild>
-                                    <Button
-                                        variant="outline"
-                                        size="xs"
-                                        color="var(--zenboards-font-color)"
-                                        borderRadius="4px"
-                                        height="auto"
-                                        minWidth="auto"
-                                        padding={1}
-                                        border="none"
-                                        justifyContent="flex-start"
-                                    >
-                                        {priorityOptions.find(opt => opt.value === priorityValue)?.label || (
-                                            <IoFlagSharp />
-                                        )}
-                                    </Button>
-                                </Menu.Trigger>
-                                <Portal>
-                                    <Menu.Positioner>
-                                        <Menu.Content>
-                                            {priorityOptions.map((option) => (
-                                                <Menu.Item
-                                                    key={option.value}
-                                                    value={option.value}
-                                                    onClick={() => {
-                                                        setFieldValue('priority', option.value);
-                                                        handleSubmit();
-                                                    }}
-                                                >
-                                                    {option.label}
-                                                </Menu.Item>
-                                            ))}
-                                        </Menu.Content>
-                                    </Menu.Positioner>
-                                </Portal>
-                            </Menu.Root>
+                            <ColumnCardPriority
+                                priorityOptions={priorityOptions}
+                                priorityValue={priorityValue}
+                                setFieldValue={setFieldValue}
+                                handleSubmit={handleSubmit}
+                                isListTab={isListTab}
+                            />
                         </Flex>
                     </Box >
                 </Flex >

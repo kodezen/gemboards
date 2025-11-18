@@ -3,10 +3,7 @@ import { Box, Button, Flex } from '@chakra-ui/react';
 import { __ } from '@wordpress/i18n';
 import { IoCloseSharp } from 'react-icons/io5';
 
-const ColumnCardTitle = ({ isEditingTitle, boardId, taskId, titleDraft, handleDone, isMenuOpen, isRowHovered, columnMenu, columnTile, setIsEditingTitle }) => {
-    const tabView = localStorage.getItem("zenboard-board-type-view");
-    const isListTab = tabView === "List";
-
+const ColumnCardTitle = ({ isEditingTitle, boardId, taskId, titleDraft, handleDone, isMenuOpen, isRowHovered, columnMenu, columnTile, setIsEditingTitle, isListTab }) => {
     return (
         <Flex
             alignItems={!isListTab && !isEditingTitle ? "center" : "flex-start"}
