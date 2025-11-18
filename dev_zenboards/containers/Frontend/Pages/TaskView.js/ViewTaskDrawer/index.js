@@ -31,6 +31,7 @@ import { IoFlagSharp } from 'react-icons/io5';
 import { CustomOption, CustomSingleValue, PriorityPlaceholder } from '@ZBComponents/ZenSelect';
 import SelectAndAddMembers from '@ZBComponents/SelectAndAddMembers';
 import { MdPersonAddAlt1 } from 'react-icons/md';
+import ResizeAbleTextArea from '@ZBComponents/ResizeAbleTextArea';
 
 const priorityOptions = [
     { value: 'high', label: <Text as="span" display="flex" alignItems="center" gap="6px" fontSize="14px"><IoFlagSharp color="#C9372C" /> {__('High', 'zenboards')}</Text> },
@@ -383,24 +384,39 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
                                                 </Flex>
 
                                                 {isEditingDesc ? (
-                                                    <Textarea
-                                                        autoFocus
+                                                    <ResizeAbleTextArea
                                                         name="description"
-                                                        value={values.description}
+                                                        placeholder={__('Add a description...', 'zenboards')}
+                                                        size="xs"
+                                                        autoFocus
+                                                        maxHeight="200px"
+                                                        border="none"
+                                                        padding="0"
+                                                        fontSize="14px"
+                                                        fontWeight="400"
+                                                        lineHeight="20px"
+                                                        style={{ caretColor: 'var(--zenboards-primary-color)', outlineColor: 'transparent' }}
+                                                        value={values?.description}
                                                         onChange={(e) => setFieldValue('description', e.target.value)}
                                                         onBlur={() => {
                                                             setIsEditingDesc(false);
                                                         }}
-                                                        placeholder="Add a detailed description..."
-                                                        border="1px solid var(--zenboards-border-color)"
-                                                        borderRadius="6px"
-                                                        p={2}
-                                                        minH="80px"
                                                     />
                                                 ) : (
                                                     <Box onClick={() => setIsEditingDesc(true)} cursor="text" flex="1">
-                                                        {values.description ? (
-                                                            <MentionParser htmlString={values.description} color="gray.400" fontSize="14px" />
+                                                        {values?.description ? (
+                                                            <MentionParser
+                                                                htmlString={values?.description}
+                                                                color="var(--zenboards-font-black)"
+                                                                fontSize="14px"
+                                                                fontWeight="400"
+                                                                lineHeight="20px"
+                                                                padding="8px"
+                                                                bg="var(--zenboards-secondary-color)"
+                                                                whiteSpace="pre-wrap"
+                                                                wordBreak="break-all"
+                                                                isShowMoreOption={false}
+                                                            />
                                                         ) : (
                                                             <Text color="gray.400" fontSize="14px">Add description...</Text>
                                                         )}

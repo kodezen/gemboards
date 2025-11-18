@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import parse from 'html-react-parser';
+import parse, { domToReact } from 'html-react-parser';
 import Mention from './Mention';
-import { Button, Text } from '@chakra-ui/react';
+import { Button, Text, } from '@chakra-ui/react';
 import { __ } from '@wordpress/i18n';
+
 import './styles.scss';
 
 function MentionParser({
@@ -10,7 +11,11 @@ function MentionParser({
   fontSize = "16px",
   fontWeight = "400",
   isShowMoreOption = true,
-  stringLength = 160
+  stringLength = 160,
+  whiteSpace,
+  wordBreak,
+  bg,
+  padding,
 }) {
   const [showFullText, setShowFullText] = useState(false);
   const [displayHtml, setDisplayHtml] = useState("");
@@ -44,6 +49,21 @@ function MentionParser({
         };
         return <Mention {...mentionProps} />;
       }
+      // this if is new to remove the extra p tag
+      if (domNode.type === 'tag' && domNode.name === 'p') {
+        return (
+          <Text
+            as="p"
+            bg={bg}
+            padding={padding}
+            fontSize={fontSize}
+            fontWeight={fontWeight}
+            {...domNode.attribs}
+          >
+            {domToReact(domNode.children, options)}
+          </Text>
+        );
+      }
     },
   };
 
@@ -62,7 +82,7 @@ function MentionParser({
 
   return (
     <div className="zencom-mention-parser">
-      <Text fontSize={fontSize} fontWeight={fontWeight}>
+      <Text as="div" fontSize={fontSize} fontWeight={fontWeight} whiteSpace={whiteSpace} wordBreak={wordBreak}>
         {parse(processMentions(visibleHtml), options)}
 
         {shouldShowToggle && (
