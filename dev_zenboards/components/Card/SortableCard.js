@@ -7,6 +7,7 @@ import { Formik } from 'formik';
 import { useDispatch } from 'react-redux';
 import { createCard, updateCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
 import ColumnCard from './ColumnCard';
+import AutoSave from '@ZBComponents/Formik/AutoSave';
 
 const SortableCard = ({
     card,
@@ -63,45 +64,42 @@ const SortableCard = ({
                 enableReinitialize
                 onSubmit={(values) => {
                     const payload = {
-                        id: card.id,
-                        title: values.title,
-                        description: values.description,
-                        board_id: card.board_id,
-                        column_id: card.column_id,
+                        ...values,
                         due_date: values.due_date ? values.due_date : "",
                         labels: values.labels.length === 0 ? "" : values.labels,
                         priority: values.priority,
-                        sort_order: card.sort_order,
+                        assignees: values.assignees.map(item => item.id).join(','), //'1,2'
                     };
 
                     if (payload.id) {
                         dispatch(updateCard(payload));
-                    } else {
-                        dispatch(createCard(payload));
                     }
                 }}
             >
-                <ColumnCard
-                    taskId={card.task_id}
-                    cardIndex={cardIndex}
-                    columnIndex={columnIndex}
-                    title={card.title}
-                    cardData={card}
-                    date_time={card.date_time}
-                    assignee={card.assignee}
-                    columnId={columnId}
-                    cardId={card.id}
-                    openCardId={openCardId}
-                    setOpenCardId={setOpenCardId}
-                    disableAssigneeEdit={isSorting}
-                    priority={card.priority}
-                    due_date={card.due_date}
-                    disablePriorityEdit={isSorting}
-                    disableDateEdit={isSorting}
-                    onPriorityChange={onCardPriorityChange}
-                    onDateChange={onCardDateChange}
-                    listeners={listeners}
-                />
+                <>
+                    <AutoSave debounceMs={500} />
+                    <ColumnCard
+                        taskId={card.task_id}
+                        cardIndex={cardIndex}
+                        columnIndex={columnIndex}
+                        title={card.title}
+                        cardData={card}
+                        date_time={card.date_time}
+                        assignee={card.assignees}
+                        columnId={columnId}
+                        cardId={card.id}
+                        openCardId={openCardId}
+                        setOpenCardId={setOpenCardId}
+                        disableAssigneeEdit={isSorting}
+                        priority={card.priority}
+                        due_date={card.due_date}
+                        disablePriorityEdit={isSorting}
+                        disableDateEdit={isSorting}
+                        onPriorityChange={onCardPriorityChange}
+                        onDateChange={onCardDateChange}
+                        listeners={listeners}
+                    />
+                </>
             </Formik>
         </Box>
     );

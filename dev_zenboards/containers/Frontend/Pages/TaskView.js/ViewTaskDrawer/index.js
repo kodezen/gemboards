@@ -1,11 +1,13 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { __ } from '@wordpress/i18n';
 import {
-    Box, Button, Flex, Text, Textarea, Heading, Icon, Drawer, Portal, CloseButton, Skeleton, AvatarGroup, Avatar, Editable,
+    Box, Button, Flex, Text, Textarea, Icon, Drawer, Portal, CloseButton, Skeleton, Editable,
+    AvatarGroup,
+    Avatar,
 } from '@chakra-ui/react';
 import { useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
-import { Formik, useFormikContext } from 'formik';
+import { Formik } from 'formik';
 import axios from 'axios';
 import Select from 'react-select';
 import AutoSave from '@ZBComponents/Formik/AutoSave';
@@ -13,10 +15,7 @@ import MentionParser from '@ZBComponents/Mention/MentionParser';
 import Labels from './Labels/index';
 import CardDate from './components/cardDate/index';
 import { moveCard, updateCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
-import {
-    ajax_url, zenboards_nonce, capitalizeFirstLetter, useQuery,
-    plugin_root_url
-} from '@ZBUtils/helper';
+import { ajax_url, zenboards_nonce, capitalizeFirstLetter, useQuery, plugin_root_url, } from '@ZBUtils/helper';
 import { CiFlag1 } from 'react-icons/ci';
 import { RiArrowDownSLine, RiArrowRightSLine, RiCloseLargeLine } from 'react-icons/ri';
 import { GoPerson, GoTag } from 'react-icons/go';
@@ -32,6 +31,8 @@ import { IoFlagSharp } from 'react-icons/io5';
 import { CustomOption, CustomSingleValue, PriorityPlaceholder } from '@ZBComponents/ZenSelect';
 import SelectAndAddMembers from '@ZBComponents/SelectAndAddMembers';
 import { MdPersonAddAlt1 } from 'react-icons/md';
+import ResizeAbleTextArea from '@ZBComponents/ResizeAbleTextArea';
+import { removeMemberFromCard } from '@ZBRedux/slices/BoardSlice/cardMember/cardMember';
 
 const priorityOptions = [
     { value: 'high', label: <Text as="span" display="flex" alignItems="center" gap="6px" fontSize="14px"><IoFlagSharp color="#C9372C" /> {__('High', 'zenboards')}</Text> },
@@ -81,14 +82,15 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
     };
 
     const onSubmitHandler = (values, actions) => {
-        const { labels, due_date, ...rest } = values;
+        const { labels, due_date, assignees, ...rest } = values;
         actions.setSubmitting(true)
         dispatch(updateCard({
             ...rest,
             labels: labels.length > 0 ? labels : "",
             due_date: due_date ? due_date : "",
+            assignees: assignees.map(item => item.id).join(','),
         })).then(({ payload }) => {
-            actions.setValues({ ...values, labels, due_date, ...payload.data })
+            actions.setValues({ ...values, labels, due_date, assignees, ...payload.data })
             actions.setSubmitting(false)
         })
     };
@@ -132,6 +134,22 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
         setPositionOptions(options);
     }, [cardStagePosition?.column_id, currentBoard]);
 
+    const handleResize = (e) => {
+        const box = e.target;
+        box.style.height = "auto";
+        box.style.height = `${box.scrollHeight}px`;
+    }
+
+    const formatForEdit = (html) => {
+        if (!html) return "";
+        return html
+            .replace(/<br\s*\/?>/gi, "\n")
+            .replace(/<\/p>/gi, "\n")
+            .replace(/<p[^>]*>/g, "")
+            .replace(/<div[^>]*>/g, "")
+            .replace(/<\/div>/gi, "\n");
+    };
+
     return (
         <Drawer.Root
             open={isOpen}
@@ -150,7 +168,6 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
                             enableReinitialize
                             initialValues={{
                                 ...cardData,
-                                // assignees: cardData?.assignees ?? cardData?.assignee ?? []
                             }}
                             onSubmit={onSubmitHandler}
                         >
@@ -169,7 +186,7 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
                                     }
                                 };
 
-                                const hasAssignees = values?.assignee && values?.assignee?.length > 0;
+                                const hasAssignees = values?.assignees && values?.assignees?.length > 0;
 
                                 return (
                                     <>
@@ -198,8 +215,17 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
                                             onValueChange={({ value }) => setFieldValue("title", value || "")}
                                             style={{ caretColor: 'var(--zenboards-primary-color)' }}
                                         >
-                                            <Editable.Preview width="100%" />
-                                            <Editable.Input autoComplete="off" border="none" outline="none" />
+                                            <Editable.Preview width="100%" whiteSpace="pre-wrap" wordBreak="break-word" />
+                                            <Editable.Textarea
+                                                autoComplete="off"
+                                                border="none"
+                                                outline="none"
+                                                resize="none"
+                                                overflow="hidden"
+                                                width="100%"
+                                                onInput={handleResize}
+                                                onFocus={handleResize}
+                                            />
                                         </Editable.Root>
 
                                         <Drawer.Body p="0 24px 24px 24px">
@@ -249,7 +275,7 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
                                             </Flex>
 
                                             {/* ASSIGNEE */}
-                                            {/* <Flex alignItems="center" mb={2}>
+                                            <Flex alignItems="center" mb={2}>
                                                 <Flex gap={2} alignItems="center" minW="140px">
                                                     <Icon boxSize="16px"><GoPerson /></Icon>
                                                     <Text fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-black)">
@@ -264,10 +290,9 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
                                                                 <AvatarGroup
                                                                     size="xs"
                                                                     stacking="last-on-top"
-                                                                    onClick={() => setOpenAddMembers(true)}
                                                                     cursor="pointer"
                                                                 >
-                                                                    {values.assignee.map((item) => (
+                                                                    {values.assignees.map((item) => (
                                                                         <Avatar.Root
                                                                             key={item.name || item.id}
                                                                             className="zenboards-avatar"
@@ -277,7 +302,7 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
                                                                         >
                                                                             <Avatar.Fallback name={item.name || item.id} />
                                                                             <Avatar.Image
-                                                                                src={item?.src ? item?.src : plugin_root_url + "/assets/images/avatar_placeholder.png"}
+                                                                                src={item?.avatar ? item?.avatar : plugin_root_url + "/assets/images/avatar_placeholder.png"}
                                                                                 boxSize="24px"
                                                                             />
                                                                             {!disableAssigneeEdit && (
@@ -296,7 +321,7 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
                                                                                     className='zenboards-avatar-btn'
                                                                                     onClick={(e) => {
                                                                                         e.stopPropagation();
-                                                                                        handleRemoveMember(item);
+                                                                                        dispatch(removeMemberFromCard({ board_id: values.board_id, column_id: values.column_id, card_id: values.id, user_id: item.id }));
                                                                                     }}
                                                                                 >
                                                                                     <Icon as={RiCloseLargeLine} color='#fff' boxSize="8px" />
@@ -310,21 +335,16 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
                                                     }
                                                     btnIcon=""
                                                     btnBorder='1px solid transparent'
-                                                    assignees={values?.assignee}
+                                                    assignees={values?.assignees}
                                                     addAction={(member) => {
-                                                        dispatch(updateCard({
-                                                            ...cardData,
-                                                            assignee: [...(values?.assignee || []), member]
-                                                        }));
+                                                        const members = values?.assignees;
+                                                        setFieldValue("assignees", [...members, member])
                                                     }}
                                                     removeAction={(member) => {
-                                                        dispatch(updateCard({
-                                                            ...cardData,
-                                                            assignee: (values?.assignee || []).filter(item => Number(item.id) !== Number(member.id))
-                                                        }));
+                                                        dispatch(removeMemberFromCard({ board_id: values.board_id, column_id: values.column_id, card_id: values.id, user_id: member.id }));
                                                     }}
                                                 />
-                                            </Flex> */}
+                                            </Flex>
 
                                             {/* DATE */}
                                             <CardDate cardData={cardData} />
@@ -341,13 +361,16 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
                                                 <Select
                                                     name="priority"
                                                     options={priorityOptions}
-                                                    placeholder={__('Select Priority', 'zenboards')}
+                                                    placeholder={
+                                                        <Text color="gray.400" fontSize="14px" lineHeight="16px" fontWeight="500" cursor="pointer">{__('Select Priority', 'zenboards')}</Text>
+                                                    }
                                                     classNamePrefix="zenboards-select"
                                                     className="zenboards-select zenboards-select--task-view-priority"
-                                                    defaultValue={priorityOptions.find(opt => opt.value === values.priority)}
+                                                    defaultValue={priorityOptions.find(opt => (opt.value === values?.priority?.slug || opt.value === values.priority))}
                                                     onChange={(e) => {
                                                         setFieldValue('priority', e.value);
                                                     }}
+                                                    isSearchable={false}
                                                 />
                                             </Flex>
 
@@ -372,26 +395,45 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
                                                 </Flex>
 
                                                 {isEditingDesc ? (
-                                                    <Textarea
-                                                        autoFocus
+                                                    <ResizeAbleTextArea
                                                         name="description"
-                                                        value={values.description}
-                                                        onChange={(e) => setFieldValue('description', e.target.value)}
+                                                        placeholder={__('Add a description...', 'zenboards')}
+                                                        size="xs"
+                                                        autoFocus
+                                                        maxHeight="200px"
+                                                        border="none"
+                                                        padding="0"
+                                                        fontSize="14px"
+                                                        fontWeight="400"
+                                                        lineHeight="20px"
+                                                        style={{ caretColor: 'var(--zenboards-primary-color)', outlineColor: 'transparent' }}
+                                                        value={formatForEdit(values?.description)}
+                                                        onChange={(e) => {
+                                                            const val = e.target.value;
+                                                            const htmlValue = val.replace(/\n/g, "<br>");
+                                                            setFieldValue('description', htmlValue);
+                                                        }}
                                                         onBlur={() => {
                                                             setIsEditingDesc(false);
                                                         }}
-                                                        placeholder="Add a detailed description..."
-                                                        border="1px solid var(--zenboards-border-color)"
-                                                        borderRadius="6px"
-                                                        p={2}
-                                                        minH="80px"
                                                     />
                                                 ) : (
                                                     <Box onClick={() => setIsEditingDesc(true)} cursor="text" flex="1">
-                                                        {values.description ? (
-                                                            <MentionParser htmlString={values.description} color="gray.400" fontSize="14px" />
+                                                        {values?.description ? (
+                                                            <MentionParser
+                                                                htmlString={values?.description}
+                                                                color="var(--zenboards-font-black)"
+                                                                fontSize="14px"
+                                                                fontWeight="400"
+                                                                lineHeight="20px"
+                                                                padding="8px"
+                                                                bg="var(--zenboards-secondary-color)"
+                                                                whiteSpace="pre-wrap"
+                                                                wordBreak="break-all"
+                                                                isShowMoreOption={false}
+                                                            />
                                                         ) : (
-                                                            <Text color="gray.400" fontSize="14px">Add description...</Text>
+                                                            <Text color="gray.400" fontSize="14px" lineHeight="16px" fontWeight="500">Add description...</Text>
                                                         )}
                                                     </Box>
                                                 )}
