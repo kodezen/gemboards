@@ -154,12 +154,12 @@ const ColumnCard = ({
         ) : (
             titleDraft && titleDraft.length > 30 ? (
                 <ZenBoardsTooltip content={titleDraft} delay={100} suffix="board-title">
-                    <Text fontSize={"sm"} fontWeight="normal" color="var(--zenboards-text-color)" userSelect="none" whiteSpace="nowrap" cursor="pointer" _hover={{color: "var(--zenboards-primary-color)"}}>
+                    <Text fontSize={"sm"} fontWeight="normal" color="var(--zenboards-text-color)" userSelect="none" whiteSpace="nowrap" cursor="pointer" _hover={{ color: "var(--zenboards-primary-color)" }}>
                         {sliceString(titleDraft, isListTab ? 45 : 25, "...")}
                     </Text>
                 </ZenBoardsTooltip>
             ) : (
-                <Text fontSize={"sm"} fontWeight="normal" color="var(--zenboards-text-color)" userSelect="none" whiteSpace="nowrap" cursor="pointer" _hover={{color: "var(--zenboards-primary-color)"}}>
+                <Text fontSize={"sm"} fontWeight="normal" color="var(--zenboards-text-color)" userSelect="none" whiteSpace="nowrap" cursor="pointer" _hover={{ color: "var(--zenboards-primary-color)" }}>
                     {titleDraft}
                 </Text>
             )
@@ -209,13 +209,13 @@ const ColumnCard = ({
         ? formCard.priority
         : formCard?.priority?.name;
 
-    const hasAssignees = values?.assignee && values?.assignee?.length > 0;
+    const hasAssignees = values?.assignees && values?.assignees?.length > 0;
 
     return (
         <>
             {isListTab ? (
                 <>
-                    <Table.Root size="sm">
+                    <Table.Root size="sm" margin={0}>
                         <Table.Body>
                             <Table.Row
                                 {...listeners}
@@ -247,7 +247,6 @@ const ColumnCard = ({
                                 <Table.Cell htmlWidth="15%">
                                     <ColumnCardAddMember
                                         hasAssignees={hasAssignees}
-                                        values={values}
                                         disableAssigneeEdit={disableAssigneeEdit}
                                         handleRemoveMember={handleRemoveMember}
                                         cardData={cardData}
@@ -314,7 +313,6 @@ const ColumnCard = ({
                         <Flex alignItems="center" flexWrap="wrap" gap={1} padding="6px 12px">
                             <ColumnCardAddMember
                                 hasAssignees={hasAssignees}
-                                values={values}
                                 disableAssigneeEdit={disableAssigneeEdit}
                                 handleRemoveMember={handleRemoveMember}
                                 cardData={cardData}

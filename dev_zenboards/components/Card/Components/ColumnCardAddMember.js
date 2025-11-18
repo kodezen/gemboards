@@ -3,11 +3,12 @@ import { __ } from '@wordpress/i18n';
 import SelectAndAddMembers from '@ZBComponents/SelectAndAddMembers';
 import { Avatar, AvatarGroup, Button, Icon } from '@chakra-ui/react';
 import { RiCloseLargeLine } from 'react-icons/ri';
-import { updateCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
 import { MdPersonAddAlt1 } from 'react-icons/md';
 import { plugin_root_url } from '@ZBUtils/helper';
+import { useFormikContext } from 'formik';
 
-const ColumnCardAddMember = ({ hasAssignees, values, disableAssigneeEdit, handleRemoveMember, cardData, dispatch }) => {
+const ColumnCardAddMember = ({ hasAssignees, disableAssigneeEdit, handleRemoveMember, cardData, }) => {
+    const { setFieldValue, values } = useFormikContext();
     return (
         <SelectAndAddMembers
             btnTitle={
@@ -19,7 +20,7 @@ const ColumnCardAddMember = ({ hasAssignees, values, disableAssigneeEdit, handle
                             onClick={() => setOpenAddMembers(true)}
                             cursor="pointer"
                         >
-                            {values.assignee.map((item) => (
+                            {values.assignees.map((item) => (
                                 <Avatar.Root
                                     key={item.name || item.id}
                                     className="zenboards-avatar"
@@ -64,18 +65,14 @@ const ColumnCardAddMember = ({ hasAssignees, values, disableAssigneeEdit, handle
             }
             btnIcon=""
             btnBorder='1px solid transparent'
-            assignees={values?.assignee}
+            assignees={values?.assignees}
             addAction={(member) => {
-                dispatch(updateCard({
-                    ...cardData,
-                    assignee: [...(values?.assignee || []), member]
-                }));
+                const members = values?.assignees;
+                setFieldValue("assignees", [...members?.map(item => item.id), member.id])
             }}
             removeAction={(member) => {
-                dispatch(updateCard({
-                    ...cardData,
-                    assignee: (values?.assignee || []).filter(item => Number(item.id) !== Number(member.id))
-                }));
+                const members = (values?.assignees || []).filter(item => Number(item.id) !== Number(member.id))
+                setFieldValue("assignees", members.map(item => item.id))
             }}
         />
     );

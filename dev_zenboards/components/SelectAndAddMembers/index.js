@@ -61,7 +61,7 @@ const SelectAndAddMembers = ({
             >
                 {btnIcon && <Icon as={btnIcon} />} {btnTitle}
             </Button>
-            
+
             {open && (
                 <Flex
                     flexDirection="column"

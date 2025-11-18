@@ -295,7 +295,7 @@ const SortableColumn = ({
         {showCards && (
           <>
             {isListTab && (column?.cards?.length ?? 0) > 0 && (
-              <Table.Root size="xs"  mt="6px">
+              <Table.Root size="xs" margin={0} mt="6px" >
                 <Table.Caption />
                 <Table.Header>
                   <Table.Row bg="var(--zenboards-secondary-color)" borderBottom="1px solid var(--zenboards-border-color)">

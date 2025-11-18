@@ -151,7 +151,6 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
                             enableReinitialize
                             initialValues={{
                                 ...cardData,
-                                // assignees: cardData?.assignees ?? cardData?.assignee ?? []
                             }}
                             onSubmit={onSubmitHandler}
                         >
@@ -170,7 +169,7 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
                                     }
                                 };
 
-                                const hasAssignees = values?.assignee && values?.assignee?.length > 0;
+                                const hasAssignees = values?.assignees && values?.assignees?.length > 0;
 
                                 return (
                                     <>

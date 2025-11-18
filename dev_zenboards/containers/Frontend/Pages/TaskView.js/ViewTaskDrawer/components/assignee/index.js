@@ -24,7 +24,7 @@ const Assignee = ({
 
             <AvatarGroup size="xs" stacking="last-on-top">
                 {/* Show added assignees here */}
-                {cardData?.assignee?.map((item) => (
+                {cardData?.assignees?.map((item) => (
                     <Avatar.Root size="xs" key={item.name} position="relative" className="zenboards-avatar">
                         <Avatar.Fallback name={item.name} />
                         <Avatar.Image src={item?.src ? item?.src : plugin_root_url + "/assets/images/avatar_placeholder.png"} />
