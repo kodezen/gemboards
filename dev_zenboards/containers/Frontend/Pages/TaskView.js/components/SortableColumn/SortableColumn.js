@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Box, Button, Editable, Flex, Icon, IconButton, Text } from "@chakra-ui/react";
+import { Box, Button, Editable, Flex, Icon, IconButton, Table, Text } from "@chakra-ui/react";
 import { __ } from "@wordpress/i18n";
 import {
   SortableContext,
@@ -22,7 +22,6 @@ import { useParams } from "react-router-dom";
 import ListRow from "../SingleTaskItems/ListRow";
 import GridRow from "../SingleTaskItems/GridRow";
 import { RxDragHandleDots2 } from "react-icons/rx";
-import { tableHeaderData } from "./helper";
 
 const SortableColumn = ({
   index: columnIndex,
@@ -296,10 +295,17 @@ const SortableColumn = ({
         {showCards && (
           <>
             {isListTab && (column?.cards?.length ?? 0) > 0 && (
-              <ZBTable data={tableHeaderData}
-                // margin="0 0 0 -45px !important"
-                isBodyHide
-              />
+              <Table.Root size="xs"  mt="6px">
+                <Table.Caption />
+                <Table.Header>
+                  <Table.Row bg="var(--zenboards-secondary-color)" borderBottom="1px solid var(--zenboards-border-color)">
+                    <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-color)" p="12px 8px" htmlWidth="55%">{__("Task Name", "zenboards")}</Table.ColumnHeader>
+                    <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-color)" p="12px 8px" htmlWidth="15%">{__("Assignees", "zenboards")}</Table.ColumnHeader>
+                    <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-color)" p="12px 8px" htmlWidth="15%">{__("Date", "zenboards")}</Table.ColumnHeader>
+                    <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-color)" p="12px 8px" htmlWidth="15%">{__("Priority", "zenboards")}</Table.ColumnHeader>
+                  </Table.Row>
+                </Table.Header>
+              </Table.Root>
             )}
 
             <SortableContext
