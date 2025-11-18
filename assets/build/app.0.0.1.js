@@ -2001,18 +2001,18 @@ const ColumnCardDate = ({
 }) => {
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.Fragment, {
     children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Button, {
-      fontSize: "12px",
-      bg: "transparent",
+      variant: "outline",
+      size: "xs",
+      color: "var(--zenboards-font-color)",
+      borderRadius: "4px",
       height: "auto",
-      width: "fit-content",
-      display: "flex",
+      padding: 1,
+      border: "none",
+      minWidth: "auto",
       justifyContent: dueDate ? 'center' : 'flex-start',
-      lineHeight: "16px",
-      padding: "0px",
       onClick: () => {
         setOpenAddDate(prev => !prev);
       },
-      variant: "plain",
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Icon, {
         as: react_icons_rx__WEBPACK_IMPORTED_MODULE_7__.RxCalendar,
         boxSize: "16px"
@@ -9285,6 +9285,7 @@ const SelectAndAddMembers = ({
       padding: 1,
       border: "none",
       width: "100%",
+      minWidth: "auto",
       justifyContent: "flex-start",
       onClick: () => setOpen(true),
       children: [btnIcon && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Icon, {

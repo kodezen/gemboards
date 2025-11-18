@@ -9,16 +9,16 @@ const ColumnCardDate = ({ dueDate, setOpenAddDate, isOpenAddDate, columnIndex, c
     return (
         <>
             <Button
-                fontSize="12px"
-                bg={"transparent"}
+                variant="outline"
+                size="xs"
+                color="var(--zenboards-font-color)"
+                borderRadius="4px"
                 height="auto"
-                width="fit-content"
-                display="flex"
+                padding={1}
+                border="none"
+                minWidth="auto"
                 justifyContent={dueDate ? 'center' : 'flex-start'}
-                lineHeight="16px"
-                padding="0px"
                 onClick={() => { setOpenAddDate(prev => !prev); }}
-                variant="plain"
             >
                 <Icon as={RxCalendar} boxSize="16px" /> {dueDate ? moment(dueDate).format("MMM DD") : isListTab ? __("Set Dates", "zenboards") : null}
             </Button>
