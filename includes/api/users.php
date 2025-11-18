@@ -112,8 +112,117 @@ class Users extends WP_REST_Controller {
 		return is_user_logged_in();
 	}
 
-	public function get_collection_schema() {
-		return Helper::config( 'api_schemas.users' );
+	public function get_collection_schema(): array {
+		return [
+			'$schema' => 'http://json-schema.org/draft-04/schema#',
+			'title'   => __( 'Users', 'zenboards' ),
+			'type'    => 'array',
+			'items'   => [
+				'type'       => 'object',
+				'properties' => [
+					'id'          => [
+						'type'        => 'integer',
+						'description' => __( 'User ID', 'zenboards' ),
+					],
+					'first_name'  => [
+						'type'        => 'string',
+						'description' => __( 'User\'s First Name', 'zenboards' ),
+					],
+					'last_name'   => [
+						'type'        => 'string',
+						'description' => __( 'User\'s Last Name', 'zenboards' ),
+					],
+					'name'        => [
+						'type'        => 'string',
+						'description' => __( 'User\'s Display Name', 'zenboards' ),
+					],
+					'email'       => [
+						'type'        => 'string',
+						'description' => __( 'User\'s Email', 'zenboards' ),
+					],
+					'url'         => [
+						'type'        => 'string',
+						'description' => __( 'User\'s URL', 'zenboards' ),
+					],
+					'description' => [
+						'type'        => 'string',
+						'description' => __( 'User\'s Description', 'zenboards' ),
+					],
+					'avatar_url'  => [
+						'type'        => 'string',
+						'description' => __( 'User\'s avatar URL', 'zenboards' ),
+					],
+					'registered'  => [
+						'type'        => 'string',
+						'description' => __( 'User\'s registered date', 'zenboards' ),
+					],
+					'permissions' => [
+						'type'  => 'array',
+						'items' => [
+							'type'       => 'object',
+							'properties' => [
+								'permission_id'  => [
+									'type'        => 'integer',
+									'description' => __( 'Permission ID', 'zenboards' ),
+								],
+								'project_id'     => [
+									'type'        => 'integer',
+									'description' => __( 'Project ID', 'zenboards' ),
+								],
+								'user_id'        => [
+									'type'        => 'integer',
+									'description' => __( 'User ID', 'zenboards' ),
+								],
+								'role'           => [
+									'type'        => 'string',
+									'description' => __( 'Project\'s role', 'zenboards' ),
+								],
+								'type'           => [
+									'type'        => 'string',
+									'description' => __( 'Permission\'s type', 'zenboards' ),
+								],
+								'owner_id'       => [
+									'type'        => 'integer',
+									'description' => __( 'Project\'s Owner Id', 'zenboards' ),
+								],
+								'title'          => [
+									'type'        => 'string',
+									'description' => __( 'Project\'s title', 'zenboards' ),
+								],
+								'slug'           => [
+									'type'        => 'string',
+									'description' => __( 'Project\'s slug', 'zenboards' ),
+								],
+								'project_status' => [
+									'type'        => 'string',
+									'description' => __( 'Project\'s status', 'zenboards' ),
+								],
+								'description'    => [
+									'type'        => 'string',
+									'description' => __( 'Project\'s description', 'zenboards' ),
+								],
+								'icon'           => [
+									'type'        => 'string',
+									'description' => __( 'Project\'s icon', 'zenboards' ),
+								],
+								'color'          => [
+									'type'        => 'string',
+									'description' => __( 'Project\'s color', 'zenboards' ),
+								],
+								'created_at'     => [
+									'type'        => 'string',
+									'description' => __( 'Project\'s created date', 'zenboards' ),
+								],
+								'updated_at'     => [
+									'type'        => 'string',
+									'description' => __( 'Project\'s updated date', 'zenboards' ),
+								],
+							]
+						]
+					]
+				],
+			],
+		];
 	}
 
 	/**
@@ -139,18 +248,18 @@ class Users extends WP_REST_Controller {
 		$users = [];
 		foreach ( $user_query->get_results() as $user ) {
 			$users[ $user->ID ] = [
-				'id'          => $user->ID,
-				'username'    => $user->user_login,
-				'first_name'  => get_user_meta( $user->ID, 'first_name', true ),
-				'last_name'   => get_user_meta( $user->ID, 'last_name', true ),
-				'name'        => $user->display_name,
-				'email'       => $user->user_email,
-				'url'         => $user->user_url,
+				'id'             => $user->ID,
+				'username'       => $user->user_login,
+				'first_name'     => get_user_meta( $user->ID, 'first_name', true ),
+				'last_name'      => get_user_meta( $user->ID, 'last_name', true ),
+				'name'           => $user->display_name,
+				'email'          => $user->user_email,
+				'url'            => $user->user_url,
 				'zenboard_admin' => in_array( 'zenboards_admin', $user->roles, true ),
-				'description' => get_user_meta( $user->ID, 'description', true ),
-				'avatar_url'  => get_avatar_url( $user->ID ),
-				'registered'  => $user->user_registered,
-				'projects'    => []
+				'description'    => get_user_meta( $user->ID, 'description', true ),
+				'avatar_url'     => get_avatar_url( $user->ID ),
+				'registered'     => $user->user_registered,
+				'projects'       => []
 			];
 		}
 
@@ -202,11 +311,110 @@ class Users extends WP_REST_Controller {
 	}
 
 	public function get_item_schema(): array {
-		$users = Helper::config( 'api_schemas.users' );
-
 		return [
 			'type'       => 'object',
-			'properties' => $users['items']['properties'],
+			'properties' => [
+				'id'          => [
+					'type'        => 'integer',
+					'description' => __( 'User ID', 'zenboards' ),
+				],
+				'first_name'  => [
+					'type'        => 'string',
+					'description' => __( 'User\'s First Name', 'zenboards' ),
+				],
+				'last_name'   => [
+					'type'        => 'string',
+					'description' => __( 'User\'s Last Name', 'zenboards' ),
+				],
+				'name'        => [
+					'type'        => 'string',
+					'description' => __( 'User\'s Display Name', 'zenboards' ),
+				],
+				'email'       => [
+					'type'        => 'string',
+					'description' => __( 'User\'s Email', 'zenboards' ),
+				],
+				'url'         => [
+					'type'        => 'string',
+					'description' => __( 'User\'s URL', 'zenboards' ),
+				],
+				'description' => [
+					'type'        => 'string',
+					'description' => __( 'User\'s Description', 'zenboards' ),
+				],
+				'avatar_url'  => [
+					'type'        => 'string',
+					'description' => __( 'User\'s avatar URL', 'zenboards' ),
+				],
+				'registered'  => [
+					'type'        => 'string',
+					'description' => __( 'User\'s registered date', 'zenboards' ),
+				],
+				'permissions' => [
+					'type'  => 'array',
+					'items' => [
+						'type'       => 'object',
+						'properties' => [
+							'permission_id'  => [
+								'type'        => 'integer',
+								'description' => __( 'Permission ID', 'zenboards' ),
+							],
+							'project_id'     => [
+								'type'        => 'integer',
+								'description' => __( 'Project ID', 'zenboards' ),
+							],
+							'user_id'        => [
+								'type'        => 'integer',
+								'description' => __( 'User ID', 'zenboards' ),
+							],
+							'role'           => [
+								'type'        => 'string',
+								'description' => __( 'Project\'s role', 'zenboards' ),
+							],
+							'type'           => [
+								'type'        => 'string',
+								'description' => __( 'Permission\'s type', 'zenboards' ),
+							],
+							'owner_id'       => [
+								'type'        => 'integer',
+								'description' => __( 'Project\'s Owner Id', 'zenboards' ),
+							],
+							'title'          => [
+								'type'        => 'string',
+								'description' => __( 'Project\'s title', 'zenboards' ),
+							],
+							'slug'           => [
+								'type'        => 'string',
+								'description' => __( 'Project\'s slug', 'zenboards' ),
+							],
+							'project_status' => [
+								'type'        => 'string',
+								'description' => __( 'Project\'s status', 'zenboards' ),
+							],
+							'description'    => [
+								'type'        => 'string',
+								'description' => __( 'Project\'s description', 'zenboards' ),
+							],
+							'icon'           => [
+								'type'        => 'string',
+								'description' => __( 'Project\'s icon', 'zenboards' ),
+							],
+							'color'          => [
+								'type'        => 'string',
+								'description' => __( 'Project\'s color', 'zenboards' ),
+							],
+							'created_at'     => [
+								'type'        => 'string',
+								'description' => __( 'Project\'s created date', 'zenboards' ),
+							],
+							'updated_at'     => [
+								'type'        => 'string',
+								'description' => __( 'Project\'s updated date', 'zenboards' ),
+							],
+						]
+					]
+				]
+			],
 		];
 	}
 
