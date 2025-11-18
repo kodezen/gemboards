@@ -71,6 +71,7 @@ class Assets {
 			'title'                 => $zenboards_settings->title,
 			'path'                  => $zenboards_settings->path,
 			'logo'                  => $zenboards_settings->logo,
+			'logo_url'              => ! empty( $zenboards_settings->logo ) ? wp_get_attachment_image_url( $zenboards_settings->logo, 'full' ) : '',
 			'notification_position' => $zenboards_settings->notification_position,
 			'current_user_can'      => [
 				'manage_options' => current_user_can( 'manage_options' ),
