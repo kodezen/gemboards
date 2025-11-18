@@ -68,25 +68,26 @@ const SelectAndAddMembers = ({
                     width="230px"
                     borderRadius="4px"
                     position="absolute"
-                    top={'20px'}
-                    left={'50px'}
+                    top='24px'
+                    left='0px'
                     zIndex="9999"
                     bg="#FFF"
                     boxShadow="var(--zenboards-box-shadow)"
+                    border="1px solid var(--zenboards-border-color)"
                     onClick={(e) => e.stopPropagation()}
                     ref={containerRef}
                 >
                     <Box
-                        width="calc(100% - 8px)"
+                        width="100%"
                         border="1px solid var(--zenboards-border-color)"
                         display="flex"
                         alignItems="center"
                         borderRadius="4px"
                         onClick={(e) => e.stopPropagation()}
-                        height="28px"
-                        margin="4px auto"
+                        height="40px"
+                    // margin="8px auto"
                     >
-                        <Icon as={CiSearch} ml={3} boxSize="16px" />
+                        <Icon as={CiSearch} ml={2} boxSize="16px" />
                         <Input
                             onChange={(e) => setSearchQuery(e.target.value)}
                             width="100%"
@@ -114,7 +115,10 @@ const SelectAndAddMembers = ({
                                     .map((member) => {
                                         const assigned = isAssigned(member.id);
                                         return (
-                                            <Flex key={member.id} width="100%" justifyContent="space-between" alignItems="center" cursor="pointer">
+                                            <Flex key={member.id} width="100%" justifyContent="space-between" alignItems="flex-start" direction="column">
+                                                <Text fontSize="12px" fontWeight="400" color="var(--zenboards-font-black)" mb={2}>
+                                                    {__("Assignees", "zenboards")}
+                                                </Text>
                                                 <Checkbox.Root
                                                     checked={assigned}
                                                     onCheckedChange={() => assigned ? removeAction(member) : addAction(member)}
@@ -123,7 +127,7 @@ const SelectAndAddMembers = ({
                                                 >
                                                     <Checkbox.HiddenInput />
                                                     <Checkbox.Control />
-                                                    <Checkbox.Label>
+                                                    <Checkbox.Label cursor="pointer">
                                                         <Flex gap="8px" alignItems="center" width="100%">
                                                             <Avatar.Root size="xs" boxSize="24px">
                                                                 <Avatar.Fallback name={member.name} />
