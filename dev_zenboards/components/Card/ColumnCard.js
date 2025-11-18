@@ -226,7 +226,7 @@ const ColumnCard = ({
                                     transition: "background-color 0.2s ease-in-out"
                                 }}
                             >
-                                <Table.Cell htmlWidth="55%">
+                                <Table.Cell htmlWidth="55%" cursor="pointer">
                                     <ColumnCardTitle
                                         isEditingTitle={isEditingTitle}
                                         boardId={boardId}

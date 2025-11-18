@@ -59,20 +59,25 @@
             color: var(--zenboards-font-color);
             cursor: pointer;
             white-space: nowrap;
-            &:hover, &:active {
-                background: var(--zenboards-primary-color) !important;
-                -webkit-tap-highlight-color: none !important;
-            }
             width: calc(100% - 16px);
             margin: 8px auto;
             border-radius: 4px;
+            &:hover {
+                background: var(--zenboards-border-color) !important;
+                color: var(--zenboards-font-black);
+                -webkit-tap-highlight-color: none !important;
+            }
+            &:active {
+                background: var(--zenboards-primary-color) !important;
+                -webkit-tap-highlight-color: none !important;
+            }
         }
 
         &__option--is-focused {
-            background: var(--zenboards-primary-color) !important;
-            color: #fff !important;
+            background: var(--zenboards-border-color) !important;
+            color: var(--zenboards-font-black);
             span {
-                color: #fff !important;
+                color: var(--zenboards-font-black) !important;
             }
         }
 
@@ -81,6 +86,14 @@
             color: #fff !important;
             span {
                 color: #fff !important;
+            }
+
+            &:hover {
+                background: var(--zenboards-primary-color) !important;
+                -webkit-tap-highlight-color: none !important;
+                span {
+                    color: #fff !important;
+                }
             }
         }
         
@@ -97,7 +110,7 @@
         }
 
         &__single-value {
-            color: #141A24;
+            color: var(--zenboards-font-black);
         }
     }
 }
