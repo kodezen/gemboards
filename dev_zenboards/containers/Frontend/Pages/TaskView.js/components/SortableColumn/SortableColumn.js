@@ -333,7 +333,7 @@ const SortableColumn = ({
                     openTaskInput={openTaskInput}
                   />
                 ))
-              ) : column.cards.length === 0 ? (
+              ) : column?.cards?.length === 0 ? (
                 <Button
                   variant="plain"
                   justifyContent="flex-start"

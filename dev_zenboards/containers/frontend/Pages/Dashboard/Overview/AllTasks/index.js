@@ -1,7 +1,6 @@
 import React from 'react';
 import { Flex, Text } from '@chakra-ui/react';
 import { __ } from '@wordpress/i18n';
-import BoxView from '@ZBComponents/BoxView/BoxView';
 
 const AllTasks = ({ dashboardOverview }) => {
   const tasks = [
@@ -31,27 +30,25 @@ const AllTasks = ({ dashboardOverview }) => {
     <>
         <Flex flexWrap="wrap" gap={4}>
           {tasks.map((item, i) => (
-            <BoxView width="calc(25% - 12px)">
-              <Text fontSize="0.875rem" color="var(--zenboards-gray-color)">
+            <Flex direction="column" gap={2} width="calc(25% - 12px)" border="1px solid var(--zenboards-border-color)" borderRadius="4px" padding="16px">
+              <Text fontSize="14px" fontWeight="400" lineHeight="20px" color="var(--zenboards-font-color)">
                 {item.name}
               </Text>
+
               <Text
-                fontSize="1.875rem"
+                fontSize="30px"
                 padding={0}
                 margin={0}
                 fontWeight="600"
+                lineHeight="38px"
               >
                 {item.total_number}
               </Text>
-              <Text
-                color="var(--zenboards-gray-color)"
-                padding={0}
-                margin={0}
-                fontSize="0.75rem"
-              >
+
+              <Text fontSize="12px" fontWeight="400" lineHeight="20px" color="var(--zenboards-font-color)">
                 {item.days}
               </Text>
-            </BoxView>
+            </Flex>
           ))}
         </Flex>
     </>

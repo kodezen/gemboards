@@ -1,8 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { __ } from '@wordpress/i18n';
 import {
-    Box, Button, Flex, Text, Textarea, Heading, Icon, Drawer, Portal, CloseButton,
-    Menu
+    Box, Button, Flex, Text, Textarea, Heading, Icon, Drawer, Portal, CloseButton, Skeleton, AvatarGroup, Avatar, Editable,
 } from '@chakra-ui/react';
 import { useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
@@ -13,13 +12,14 @@ import AutoSave from '@ZBComponents/Formik/AutoSave';
 import MentionParser from '@ZBComponents/Mention/MentionParser';
 import Labels from './Labels/index';
 import CardDate from './components/cardDate/index';
-import { updateCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
+import { moveCard, updateCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
 import {
-    ajax_url, zenboards_nonce, capitalizeFirstLetter
+    ajax_url, zenboards_nonce, capitalizeFirstLetter, useQuery,
+    plugin_root_url
 } from '@ZBUtils/helper';
 import { CiFlag1 } from 'react-icons/ci';
-import { RiArrowDownSLine, RiArrowRightSLine } from 'react-icons/ri';
-import { GoTag } from 'react-icons/go';
+import { RiArrowDownSLine, RiArrowRightSLine, RiCloseLargeLine } from 'react-icons/ri';
+import { GoPerson, GoTag } from 'react-icons/go';
 import { LuPencilLine } from 'react-icons/lu';
 import { FiUploadCloud } from 'react-icons/fi';
 import { loadingIcon } from '../../../../../../assets/icons';
@@ -29,6 +29,9 @@ import RenderTabContent from './RenderTabContent';
 import { FaRegFileAlt } from 'react-icons/fa';
 import { IoMdCloseCircle } from 'react-icons/io';
 import { IoFlagSharp } from 'react-icons/io5';
+import { CustomOption, CustomSingleValue, PriorityPlaceholder } from '@ZBComponents/ZenSelect';
+import SelectAndAddMembers from '@ZBComponents/SelectAndAddMembers';
+import { MdPersonAddAlt1 } from 'react-icons/md';
 
 const priorityOptions = [
     { value: 'high', label: <Text as="span" display="flex" alignItems="center" gap="6px" fontSize="14px"><IoFlagSharp color="#C9372C" /> {__('High', 'zenboards')}</Text> },
@@ -36,7 +39,7 @@ const priorityOptions = [
     { value: 'low', label: <Text as="span" display="flex" alignItems="center" gap="6px" fontSize="14px"><IoFlagSharp color="#454F59" /> {__('Low', 'zenboards')}</Text> },
 ];
 
-const ViewTask = ({ isOpen, setIsOpen, card: cardData, }) => {
+const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = false, }) => {
     const dispatch = useDispatch();
     const navigate = useNavigate();
     const projects = useSelector(state => state.projects.data);
@@ -55,13 +58,8 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, }) => {
         {
             label: __("Comments", "zenboards"),
             value: "comments",
-            content: <RenderTabContent data={cardData?.comments ?? []} isComment={true} cardData={cardData} />
+            content: <RenderTabContent data={cardData?.comments ?? []} isComment={true} isActivity={false} cardData={cardData} />
         },
-        // {
-        //     label: __("Activity", "zenboards"),
-        //     value: "activity",
-        //     content: <RenderTabContent data={cardData?.activity ?? []} isActivity={true} />
-        // },
     ]
 
     const onDrawerClose = () => {
@@ -82,15 +80,15 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, }) => {
         }
     };
 
-
     const onSubmitHandler = (values, actions) => {
+        const { labels, due_date, ...rest } = values;
         actions.setSubmitting(true)
         dispatch(updateCard({
-            ...values,
-            labels: values?.labels.length > 0 ? values?.labels : "",
-            due_date: values?.due_date ? values?.due_date : "",
+            ...rest,
+            labels: labels.length > 0 ? labels : "",
+            due_date: due_date ? due_date : "",
         })).then(({ payload }) => {
-            actions.setValues({ ...values, ...payload.data })
+            actions.setValues({ ...values, labels, due_date, ...payload.data })
             actions.setSubmitting(false)
         })
     };
@@ -99,10 +97,49 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, }) => {
         (p) => Number(p.id) === Number(currentBoard?.project_id)
     );
 
+    const [positionOptions, setPositionOptions] = useState([]);
+
+    const stageOptions = currentBoard?.columns?.map((column) => ({
+        value: column.id,
+        label: column.title,
+    }));
+
+    const currentColumn = currentBoard?.columns?.find((column) => column.id === cardData.column_id);
+    const [cardStagePosition, setCardStagePosition] = useState({
+        column_id: "",
+        sort_order: 0
+    });
+
+    useEffect(() => {
+        if (!cardStagePosition?.column_id || !currentBoard) return;
+
+        const columnId = Number(cardStagePosition.column_id);
+        const targetColumn = currentBoard?.columns?.find(
+            (col) => Number(col.id) === columnId
+        );
+
+        if (!targetColumn) {
+            setPositionOptions([]);
+            return;
+        }
+
+        const totalCards = targetColumn.cards?.length ?? 0;
+        const options = Array.from({ length: totalCards + 1 }, (_, i) => ({
+            value: i + 1,
+            label: i + 1,
+        }));
+
+        setPositionOptions(options);
+    }, [cardStagePosition?.column_id, currentBoard]);
+
     return (
         <Drawer.Root
             open={isOpen}
-            onOpenChange={() => onDrawerClose()}
+            onOpenChange={(details) => {
+                if (!details.open) {
+                    onDrawerClose();
+                }
+            }}
             size="lg"
         >
             <Portal>
@@ -112,7 +149,8 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, }) => {
                         <Formik
                             enableReinitialize
                             initialValues={{
-                                ...cardData
+                                ...cardData,
+                                // assignees: cardData?.assignees ?? cardData?.assignee ?? []
                             }}
                             onSubmit={onSubmitHandler}
                         >
@@ -130,6 +168,9 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, }) => {
                                         setUploadedPreviews(prev => prev.length > 0 && prev.filter(item => Number(item.id) !== Number(id)))
                                     }
                                 };
+
+                                const hasAssignees = values?.assignee && values?.assignee?.length > 0;
+
                                 return (
                                     <>
                                         <AutoSave />
@@ -141,14 +182,25 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, }) => {
                                                         {__("Project", "zenboards")} <Icon as={RiArrowRightSLine} boxSize="16px" margin="0 12px" /> {currentProject?.title}
                                                     </>
                                                 ) : (
-                                                    <>No project found</>
+                                                    <Skeleton height="5" width="50%" />
                                                 )}
                                             </Drawer.Title>
                                         </Drawer.Header>
 
-                                        <Heading fontSize="24px" fontWeight="600" color="var(--zenboards-font-black)" p={6}>
-                                            {__(values?.title, "zenboards")}
-                                        </Heading>
+                                        <Editable.Root
+                                            fontSize="24px"
+                                            fontWeight="600"
+                                            color="var(--zenboards-font-black)"
+                                            p={6}
+                                            textAlign="start"
+                                            defaultValue={values?.title ?? ""}
+                                            value={values?.title ?? ""}
+                                            onValueChange={({ value }) => setFieldValue("title", value || "")}
+                                            style={{ caretColor: 'var(--zenboards-primary-color)' }}
+                                        >
+                                            <Editable.Preview width="100%" />
+                                            <Editable.Input autoComplete="off" border="none" outline="none" />
+                                        </Editable.Root>
 
                                         <Drawer.Body p="0 24px 24px 24px">
                                             {/* STATUS */}
@@ -160,28 +212,119 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, }) => {
                                                     </Text>
                                                 </Flex>
 
-                                                <Button
-                                                    bg="#E0E4E8"
-                                                    color="var(--zenboards-text-color)"
-                                                    padding="4px 8px"
-                                                    height="auto"
-                                                    display="flex"
-                                                    gap={1}
-                                                    alignItems="center"
-                                                    fontSize="12px"
-                                                    onClick={() => setIsOpenMoveCard(true)}
-                                                >
-                                                    {currentBoard?.columns?.find(column => column?.id === cardData?.column_id)?.title ? (
-                                                        __(capitalizeFirstLetter(currentBoard?.columns?.find(column => column?.id === cardData?.column_id)?.title), "zenboards")
-                                                    ) : (
-                                                        __("Move card", "zenboards")
-                                                    )}
-                                                    <Icon as={RiArrowDownSLine} size="sm" />
-                                                </Button>
+                                                <Select
+                                                    name='move_task.column_id'
+                                                    options={stageOptions}
+                                                    placeholder={<>
+                                                        {currentBoard?.columns?.find(column => column?.id === cardData?.column_id)?.title ? (
+                                                            __(capitalizeFirstLetter(currentBoard?.columns?.find(column => column?.id === cardData?.column_id)?.title), "zenboards")
+                                                        ) : (
+                                                            __("Move card", "zenboards")
+                                                        )}
+                                                        <Icon as={RiArrowDownSLine} size="sm" />
+                                                    </>}
+                                                    classNamePrefix="zenboards-select"
+                                                    className="zenboards-select zenboards-select--clear"
+                                                    components={{
+                                                        Option: CustomOption,
+                                                        SingleValue: CustomSingleValue,
+                                                        Placeholder: PriorityPlaceholder
+                                                    }}
+                                                    onChange={(option) => {
+                                                        setCardStagePosition({
+                                                            ...cardStagePosition,
+                                                            column_id: option.value
+                                                        })
+                                                        dispatch(moveCard({
+                                                            column_id: option.value,
+                                                            card_id: cardData.id,
+                                                            board_id: parseInt(cardData.board_id),
+                                                        }))
+                                                    }}
+                                                    defaultValue={{
+                                                        value: currentColumn?.id,
+                                                        label: currentColumn?.title,
+                                                    }}
+                                                />
                                             </Flex>
 
                                             {/* ASSIGNEE */}
-                                            {/* <Assignee cardData={cardData} /> */}
+                                            {/* <Flex alignItems="center" mb={2}>
+                                                <Flex gap={2} alignItems="center" minW="140px">
+                                                    <Icon boxSize="16px"><GoPerson /></Icon>
+                                                    <Text fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-black)">
+                                                        {__('Assignee', 'zenboards')}
+                                                    </Text>
+                                                </Flex>
+
+                                                <SelectAndAddMembers
+                                                    btnTitle={
+                                                        <>
+                                                            {hasAssignees ? (
+                                                                <AvatarGroup
+                                                                    size="xs"
+                                                                    stacking="last-on-top"
+                                                                    onClick={() => setOpenAddMembers(true)}
+                                                                    cursor="pointer"
+                                                                >
+                                                                    {values.assignee.map((item) => (
+                                                                        <Avatar.Root
+                                                                            key={item.name || item.id}
+                                                                            className="zenboards-avatar"
+                                                                            boxSize={6}
+                                                                            size="xs"
+                                                                            cursor="pointer"
+                                                                        >
+                                                                            <Avatar.Fallback name={item.name || item.id} />
+                                                                            <Avatar.Image
+                                                                                src={item?.src ? item?.src : plugin_root_url + "/assets/images/avatar_placeholder.png"}
+                                                                                boxSize="24px"
+                                                                            />
+                                                                            {!disableAssigneeEdit && (
+                                                                                <Button
+                                                                                    position="absolute"
+                                                                                    top="-4px"
+                                                                                    left="-4px"
+                                                                                    bg="red"
+                                                                                    color="#fff"
+                                                                                    borderRadius="50%"
+                                                                                    padding="2px"
+                                                                                    width="auto"
+                                                                                    minWidth="auto"
+                                                                                    height="auto"
+                                                                                    border={'1px solid var(--zenboards-border-color)'}
+                                                                                    className='zenboards-avatar-btn'
+                                                                                    onClick={(e) => {
+                                                                                        e.stopPropagation();
+                                                                                        handleRemoveMember(item);
+                                                                                    }}
+                                                                                >
+                                                                                    <Icon as={RiCloseLargeLine} color='#fff' boxSize="8px" />
+                                                                                </Button>
+                                                                            )}
+                                                                        </Avatar.Root>
+                                                                    ))}
+                                                                </AvatarGroup>
+                                                            ) : <MdPersonAddAlt1 />}
+                                                        </>
+                                                    }
+                                                    btnIcon=""
+                                                    btnBorder='1px solid transparent'
+                                                    assignees={values?.assignee}
+                                                    addAction={(member) => {
+                                                        dispatch(updateCard({
+                                                            ...cardData,
+                                                            assignee: [...(values?.assignee || []), member]
+                                                        }));
+                                                    }}
+                                                    removeAction={(member) => {
+                                                        dispatch(updateCard({
+                                                            ...cardData,
+                                                            assignee: (values?.assignee || []).filter(item => Number(item.id) !== Number(member.id))
+                                                        }));
+                                                    }}
+                                                />
+                                            </Flex> */}
 
                                             {/* DATE */}
                                             <CardDate cardData={cardData} />
@@ -200,7 +343,7 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, }) => {
                                                     options={priorityOptions}
                                                     placeholder={__('Select Priority', 'zenboards')}
                                                     classNamePrefix="zenboards-select"
-                                                    className="zenboards-select zenboards-select--transparent zenboards-select--task-view-priority"
+                                                    className="zenboards-select zenboards-select--task-view-priority"
                                                     defaultValue={priorityOptions.find(opt => opt.value === values.priority)}
                                                     onChange={(e) => {
                                                         setFieldValue('priority', e.value);
@@ -270,6 +413,7 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, }) => {
                                                 hidden
                                                 onChange={(e) => Array.from(e.target.files).forEach(uploadFile)}
                                             />
+
                                             <Flex gap="10px">
                                                 {values?.attachments.length > 0 && (
                                                     <Flex mt={3} wrap="wrap" gap="10px">
@@ -320,7 +464,7 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, }) => {
                                             <ZBTabs
                                                 tabs={tabsData}
                                                 defaultValue="all"
-                                                onValueChange={({ value }) => setTabValue(value)}
+                                            // onValueChange={({ value }) => setTabValue(value)}
                                             />
                                         </Drawer.Body>
                                     </>
@@ -335,6 +479,35 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, }) => {
             </Portal>
         </Drawer.Root>
     )
+};
+
+export const ViewTaskDetails = () => {
+    const query = useQuery();
+    const taskId = query.get('task_id');
+    const boards = useSelector(state => state.boards.data);
+
+    const card = useMemo(() => {
+        if (!taskId || !boards) return null;
+        for (const board of boards) {
+            if (board.columns) {
+                for (const column of board.columns) {
+                    const cardFound = column.cards?.find(c => String(c.task_id) === String(taskId));
+                    if (cardFound) return cardFound;
+                }
+            }
+        }
+        return null;
+    }, [taskId, boards]);
+
+    const [isOpen, setIsOpen] = useState(!!card);
+
+    useEffect(() => {
+        setIsOpen(!!card);
+    }, [card]);
+
+    if (!card) return null;
+
+    return <ViewTask isOpen={isOpen} setIsOpen={setIsOpen} card={card} />;
 };
 
 export default ViewTask;

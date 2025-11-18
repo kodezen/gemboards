@@ -163,8 +163,10 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 					{__('Color & name', 'zenboards')}
 				</Text>
 
-				<Flex gap="12px">
+				<Flex gap="12px" alignItems="center">
 					<ItemBackground
+						defaultIcon={values.icon}
+						defaultColor={values.color}
 						onColorChange={(color) => setFieldValue('color', color)}
 						onIconChange={(icon) => setFieldValue('icon', icon)}
 					/>

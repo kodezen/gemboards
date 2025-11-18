@@ -18,13 +18,13 @@ import { kodeZenCustomColors } from '@ZBUtils/helper';
 
 const allIcons = { ...FaIcons, ...MdIcons };
 
-const ItemBackground = ({ onColorChange, onIconChange, showIcons = true }) => {
-    const [bgColor, setBgColor] = useState(() => {
+const ItemBackground = ({ onColorChange, onIconChange, showIcons = true, defaultIcon, defaultColor }) => {
+    const [bgColor, setBgColor] = useState(defaultColor ?? (() => {
         const randomColor = kodeZenCustomColors[Math.floor(Math.random() * kodeZenCustomColors.length)];
         return randomColor || '#388BFF';
-    });
+    }));
 
-    const [selectedLetter, setSelectedLetter] = useState('M');
+    const [selectedLetter, setSelectedLetter] = useState(defaultIcon ?? 'M');
     const [selectedIcon, setSelectedIcon] = useState(null);
 
     const letters = Array.from({ length: 26 }, (_, i) => String.fromCharCode(65 + i));
@@ -36,7 +36,7 @@ const ItemBackground = ({ onColorChange, onIconChange, showIcons = true }) => {
         }
         return <Text fontWeight="500">{selectedLetter}</Text>;
     };
-    
+
     return (
         <Popover.Root positioning={{ placement: 'bottom-start' }}>
             <Popover.Trigger asChild>

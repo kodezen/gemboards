@@ -10,7 +10,6 @@ import { addMemberToBoard } from '@ZBRedux/slices/BoardSlice/boardMember/boardMe
 
 const CreateBoard = ({ onRequestClose, isOpen, project_id, folder_id, id = null }) => {
   const boards = useSelector(state => state.boards);
-  console.log("CreateBoard", {folder_id});
 
   const dispatch = useDispatch();
 
@@ -51,21 +50,20 @@ const CreateBoard = ({ onRequestClose, isOpen, project_id, folder_id, id = null 
 
   const getInitialValues = (id = null, data = null) => {
     if (id && data) {
-      const boardData = data.find((item) => parseInt(item?.board_id) === parseInt(id));
-      console.log("CreateBoard", {boardData});
+      const boardData = data.find((item) => parseInt(item?.id) === parseInt(id));
       if (boardData) {
         return {
-          id: boardData.board_id,
-          board_id: boardData.board_id,
-          board_title: boardData.board_title || '',
-          board_slug: boardData.board_slug || '',
+          id: boardData.id,
+          board_id: boardData.id,
+          board_title: boardData.title || '',
+          board_slug: boardData.slug || '',
           board_type: boardData.board_type || 'kanban',
           board_icon_color: boardData.icon_color || boardData.board_icon_color || '',
           board_icon_bg_color: boardData.board_icon_bg_color || '',
           description: boardData.description || '',
-          owner_id: boardData.owner_id || current_user_id,
-          project_id: boardData.project_id || project_id,
-          folder_id: boardData.folder_id || folder_id,
+          owner_id: boardData.owner_id,
+          project_id: boardData.project_id,
+          folder_id: boardData.folder_id,
           board_assignee: boardData.board_assignee || [],
           member_count: boardData.member_count || 0,
           is_private: boardData.is_private || false

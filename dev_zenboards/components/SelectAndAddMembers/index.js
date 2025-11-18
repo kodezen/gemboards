@@ -1,8 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { Avatar, Box, Button, Checkbox, Flex, Icon, Input, Separator, Spinner, Text } from '@chakra-ui/react';
+import { Avatar, Box, Button, Checkbox, Flex, Icon, Input, Separator, Text } from '@chakra-ui/react';
 //icons
-import { RiCloseLargeLine } from "react-icons/ri";
 import { CiSearch } from "react-icons/ci";
 import { useClickOutside } from '@ZBHooks/index';
 import { getAllWpUsers } from '@ZBRedux/slices/BoardSlice/BoardSlice';
@@ -44,33 +43,6 @@ const SelectAndAddMembers = ({
         return assignees.some(assignee => Number(assignee.id) === Number(memberId));
     };
 
-    // const nonAssignedMembers = totalWPUsers.filter(member => !assignees.some(assignee => assignee.id === member.id));
-    // const isHaveAssigned = totalWPUsers.some(member => assignees.some(assignee => assignee.id === member.id));
-
-    // const renderSwitch = () => {
-    //     switch (suffix) {
-    //         case 'board-card':
-    //             return '350px'
-    //         case 'column-card':
-    //             return '42px';
-    //         case 'task-modal':
-    //             return '156px';
-    //         case 'task-modal-right':
-    //             return '220px';
-    //         default:
-    //             return '350px';
-    //     }
-    // }
-
-    // const headingLabel =
-    //     (['task-modal', 'task-modal-right'].includes(suffix) && isHaveAssigned)
-    //         ? __("Card Members", "zenboards")
-    //         : (['task-modal', 'task-modal-right'].includes(suffix))
-    //             ? __("Board Members", "zenboards")
-    //             : (suffix === 'column-card' && isHaveAssigned)
-    //                 ? __("Card Members", "zenboards")
-    //                 : __("Select Users", "zenboards");
-
     return (
         <Box position={'relative'}>
             <Button
@@ -86,7 +58,7 @@ const SelectAndAddMembers = ({
                 justifyContent="flex-start"
                 onClick={() => setOpen(true)}
             >
-                <Icon as={btnIcon} /> {btnTitle}
+                {btnIcon && <Icon as={btnIcon} />} {btnTitle}
             </Button>
             {
                 open && (
