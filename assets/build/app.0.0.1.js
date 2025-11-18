@@ -1646,7 +1646,7 @@ const ColumnCard = ({
         outlineColor: 'transparent'
       }
     })
-  }) : titleDraft && titleDraft.length > 45 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_ZBComponents_ZenBoardsTooltip__WEBPACK_IMPORTED_MODULE_7__["default"], {
+  }) : titleDraft && titleDraft.length > 30 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_ZBComponents_ZenBoardsTooltip__WEBPACK_IMPORTED_MODULE_7__["default"], {
     content: titleDraft,
     delay: 100,
     suffix: "board-title",
@@ -1656,6 +1656,10 @@ const ColumnCard = ({
       color: "var(--zenboards-text-color)",
       userSelect: "none",
       whiteSpace: "nowrap",
+      cursor: "pointer",
+      _hover: {
+        color: "var(--zenboards-primary-color)"
+      },
       children: (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_2__.sliceString)(titleDraft, isListTab ? 45 : 25, "...")
     })
   }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_17__.Text, {
@@ -1664,6 +1668,10 @@ const ColumnCard = ({
     color: "var(--zenboards-text-color)",
     userSelect: "none",
     whiteSpace: "nowrap",
+    cursor: "pointer",
+    _hover: {
+      color: "var(--zenboards-primary-color)"
+    },
     children: titleDraft
   });
   const columnMenu = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_ZBComponents_Chakra_ZBMenu__WEBPACK_IMPORTED_MODULE_3__["default"], {
@@ -10771,10 +10779,16 @@ const ZenBoardsTooltip = ({
   };
   const hideTooltip = () => {
     if (!shouldShow) return;
-    timeoutRef.current = setTimeout(() => {
-      setVisible(false);
+    if (timeoutRef.current) {
+      clearTimeout(timeoutRef.current);
       timeoutRef.current = null;
-    }, delay);
+    }
+    if (visible) {
+      timeoutRef.current = setTimeout(() => {
+        setVisible(false);
+        timeoutRef.current = null;
+      }, delay);
+    }
   };
   const handleTooltipMouseEnter = () => {
     if (timeoutRef.current) {

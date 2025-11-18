@@ -152,14 +152,14 @@ const ColumnCard = ({
                 )}
             </>
         ) : (
-            titleDraft && titleDraft.length > 45 ? (
+            titleDraft && titleDraft.length > 30 ? (
                 <ZenBoardsTooltip content={titleDraft} delay={100} suffix="board-title">
-                    <Text fontSize={"sm"} fontWeight="normal" color="var(--zenboards-text-color)" userSelect="none" whiteSpace="nowrap">
+                    <Text fontSize={"sm"} fontWeight="normal" color="var(--zenboards-text-color)" userSelect="none" whiteSpace="nowrap" cursor="pointer" _hover={{color: "var(--zenboards-primary-color)"}}>
                         {sliceString(titleDraft, isListTab ? 45 : 25, "...")}
                     </Text>
                 </ZenBoardsTooltip>
             ) : (
-                <Text fontSize={"sm"} fontWeight="normal" color="var(--zenboards-text-color)" userSelect="none" whiteSpace="nowrap">
+                <Text fontSize={"sm"} fontWeight="normal" color="var(--zenboards-text-color)" userSelect="none" whiteSpace="nowrap" cursor="pointer" _hover={{color: "var(--zenboards-primary-color)"}}>
                     {titleDraft}
                 </Text>
             )
