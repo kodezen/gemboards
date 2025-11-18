@@ -454,7 +454,7 @@ class Boards extends WP_REST_Controller {
 								'type'        => 'array',
 								'items'       => [
 									'type'       => 'object',
-									'required'   => [ 'id', 'title', 'date_time', 'assignee' ],
+									'required'   => [ 'id', 'title', 'date_time', 'assignees' ],
 									'properties' => [
 										'id'                   => [
 											'description' => __( 'ID of the card.', 'zenboards' ),
@@ -484,7 +484,7 @@ class Boards extends WP_REST_Controller {
 											'description' => __( 'Due date of this card.', 'zenboards' ),
 											'type'        => 'string',
 										],
-										'assignee'             => [
+										'assignees'            => [
 											'description' => __( 'List of assigned users.', 'zenboards' ),
 											'type'        => 'array',
 											'items'       => [
@@ -770,7 +770,7 @@ class Boards extends WP_REST_Controller {
 				'description'          => $task_description,
 				'sort_order'           => $card->get_sort_order(),
 				'due_date'             => $card->get_due_date() ? $card->get_due_date()->format( 'Y-m-d' ) : '',
-				'assignee'             => $assignee_list,
+				'assignees'            => $assignee_list,
 				'comments'             => $comment_data,
 				'activity'             => $activity_data,
 				'priority'             => $priority_data,
