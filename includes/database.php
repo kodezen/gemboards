@@ -29,7 +29,6 @@ class Database {
 		Database\CreateColumnsTable::up( $prefix, $charset_collate );
 		Database\CreateCardsTable::up( $prefix, $charset_collate );
 		Database\CreateCardAssigneesTable::up( $prefix, $charset_collate );
-		Database\CreateTaskCommentsTable::up( $prefix, $charset_collate );
 		Database\CreateTaskAttachmentsTable::up( $prefix, $charset_collate );
 		Database\CreateTaskChecklistTable::up( $prefix, $charset_collate );
 		Database\CreateNotificationTable::up( $prefix, $charset_collate );
