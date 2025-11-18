@@ -239,7 +239,7 @@ class Setting extends AbstractAjaxHandler {
 		$saved_data    = Base::get_settings_saved_data();
 		$settings_data = wp_parse_args( $saved_data, $default_data );
 
-		if ( ! empty( $settings_data['logo'] ) ) {
+		if ( empty( $settings_data['logo'] ) ) {
 			$settings_data['logo'] = str_replace( rtrim( site_url(), '/' ), '', plugins_url( '/assets/images/logo.svg', ZENBOARDS_PLUGIN_FILE ) );
 		}
 
