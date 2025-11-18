@@ -344,7 +344,7 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
                                                     placeholder={__('Select Priority', 'zenboards')}
                                                     classNamePrefix="zenboards-select"
                                                     className="zenboards-select zenboards-select--task-view-priority"
-                                                    defaultValue={priorityOptions.find(opt => opt.value === values.priority)}
+                                                    defaultValue={priorityOptions.find(opt => (opt.value === values?.priority?.slug || opt.value === values.priority))}
                                                     onChange={(e) => {
                                                         setFieldValue('priority', e.value);
                                                     }}

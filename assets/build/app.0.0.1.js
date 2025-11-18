@@ -18740,7 +18740,7 @@ const ViewTask = ({
                       placeholder: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Select Priority', 'zenboards'),
                       classNamePrefix: "zenboards-select",
                       className: "zenboards-select zenboards-select--task-view-priority",
-                      defaultValue: priorityOptions.find(opt => opt.value === values.priority),
+                      defaultValue: priorityOptions.find(opt => opt.value === values?.priority?.slug || opt.value === values.priority),
                       onChange: e => {
                         setFieldValue('priority', e.value);
                       }
