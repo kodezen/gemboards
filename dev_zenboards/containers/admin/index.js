@@ -37,7 +37,6 @@ const AdminSettings = () => {
           enableReinitialize={true}
           initialValues={{
             ...settings,
-            websock_status: settings?.websock_status === "running"
           } ?? {}}
           onSubmit={handleSubmit}
         >
