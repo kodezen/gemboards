@@ -1,32 +1,28 @@
 import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { Button, Flex, Text, Input, Icon, Table, Menu, Portal, Box } from '@chakra-ui/react';
-import { Avatar, AvatarGroup } from "@chakra-ui/react"
-import { copyToClipboard, plugin_root_url, site_url, sliceString } from '@ZBUtils/helper';
+import { Flex, Text, Input, Table, Box } from '@chakra-ui/react';
+import { copyToClipboard, site_url, sliceString } from '@ZBUtils/helper';
 import ZBMenu from '@ZBComponents/Chakra/ZBMenu';
 import { useDispatch, useSelector } from 'react-redux';
 import { archiveCard, deleteCard, updateCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
-import SelectAndAddMembers from '@ZBComponents/SelectAndAddMembers';
 import { addMemberToCard, removeMemberFromCard } from '@ZBRedux/slices/BoardSlice/cardMember/cardMember';
-import CustomDateDropdown from '@ZBContainers/Frontend/Pages/TaskView.js/ViewTaskDrawer/CustomDateSelector';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useFormikContext } from 'formik';
 import ResizeAbleTextArea from '@ZBComponents/ResizeAbleTextArea';
 import ZenBoardsTooltip from '@ZBComponents/ZenBoardsTooltip';
+import ColumnCardTitle from './Components/ColumnCardTitle';
+import ColumnCardPriority from './Components/ColumnCardPriority';
+import ColumnCardAddMember from './Components/ColumnCardAddMember';
+import ColumnCardDate from './Components/ColumnCardDate';
 
 //icons
-import { MdOutlineEdit, MdPersonAddAlt1 } from "react-icons/md";
+import { MdOutlineEdit } from "react-icons/md";
 import { HiOutlineDuplicate } from "react-icons/hi";
 import { IoFlagSharp, IoShareOutline, IoShuffle } from "react-icons/io5";
 import { LuArchive } from "react-icons/lu";
 import { FaRegTrashCan } from "react-icons/fa6";
-import { RiCloseLargeLine } from 'react-icons/ri';
-import { FiCalendar } from 'react-icons/fi';
 
 import "./styles.scss";
-import ColumnCardTitle from './Components/ColumnCardTitle';
-import ColumnCardPriority from './Components/ColumnCardPriority';
-import ColumnCardAddMember from './Components/ColumnCardAddMember';
 
 const ColumnCard = ({
     cardData,
@@ -258,20 +254,15 @@ const ColumnCard = ({
                                 </Table.Cell>
 
                                 <Table.Cell htmlWidth="15%">
-                                    <Button
-                                        fontSize="12px"
-                                        bg={"transparent"}
-                                        height="auto"
-                                        width="fit-content"
-                                        display="flex"
-                                        justifyContent={dueDate ? 'center' : 'flex-start'}
-                                        lineHeight="16px"
-                                        padding="0px"
-                                        onClick={() => { setOpenAddDate(prev => !prev); }}
-                                        variant="plain"
-                                    >
-                                        {dueDate ? <><FiCalendar /> {dueDate}</> : <><FiCalendar /> {__("Set Dates", "zenboards")}</>}
-                                    </Button>
+                                    <ColumnCardDate
+                                        dueDate={dueDate}
+                                        setOpenAddDate={setOpenAddDate}
+                                        isOpenAddDate={isOpenAddDate}
+                                        columnIndex={columnIndex}
+                                        cardIndex={cardIndex}
+                                        formCard={formCard}
+                                        isListTab={isListTab}
+                                    />
                                 </Table.Cell>
 
                                 <Table.Cell htmlWidth="15%">
@@ -326,21 +317,15 @@ const ColumnCard = ({
                                 dispatch={dispatch}
                             />
 
-                            {/* Date selector */}
-                            <Button
-                                onClick={() => { setOpenAddDate(prev => !prev); }}
-                                variant="outline"
-                                size="xs"
-                                color="var(--zenboards-font-color)"
-                                borderRadius="4px"
-                                height="auto"
-                                minWidth="auto"
-                                padding={1}
-                                border="none"
-                                justifyContent="flex-start"
-                            >
-                                {dueDate ? <><FiCalendar /> {dueDate}</> : <FiCalendar />}
-                            </Button>
+                            <ColumnCardDate
+                                dueDate={dueDate}
+                                setOpenAddDate={setOpenAddDate}
+                                isOpenAddDate={isOpenAddDate}
+                                columnIndex={columnIndex}
+                                cardIndex={cardIndex}
+                                formCard={formCard}
+                                isListTab={isListTab}
+                            />
 
                             <ColumnCardPriority
                                 priorityOptions={priorityOptions}
@@ -352,18 +337,6 @@ const ColumnCard = ({
                         </Flex>
                     </Box >
                 </Flex >
-            )}
-
-            {isOpenAddDate && (
-                <CustomDateDropdown
-                    setIsOpen={setOpenAddDate}
-                    columnIndex={columnIndex}
-                    cardIndex={cardIndex}
-                    cardData={formCard}
-                    top={isListTab ? "100%" : "45%"}
-                    left={isListTab ? "60%" : "0"}
-                    dropDownType={'listView'}
-                />
             )}
         </>
     );
