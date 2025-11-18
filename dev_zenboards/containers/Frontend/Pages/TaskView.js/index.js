@@ -7,7 +7,7 @@ import { handleDragEnd } from './helper.js';
 import { PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
 import { getBoard } from '@ZBRedux/slices/BoardSlice/BoardSlice';
 import { getMemberListOfBoard } from '@ZBRedux/slices/BoardSlice/boardMember/boardMember';
-import TaskFilter from './components/TaskFilter.js';
+import TaskFilter from './TaskFilter.js';
 import AvatarGroupList from '@ZBComponents/AvatarGroup';
 import TaskSkeleton from '@ZBComponents/Skeletons/TasksSkeleton';
 import ZBTabs from '@ZBComponents/Chakra/Tabs';
