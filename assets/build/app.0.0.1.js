@@ -1656,7 +1656,7 @@ const ColumnCard = ({
       color: "var(--zenboards-text-color)",
       userSelect: "none",
       whiteSpace: "nowrap",
-      children: (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_2__.sliceString)(titleDraft, isListTab ? 45 : 30, "...")
+      children: (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_2__.sliceString)(titleDraft, isListTab ? 45 : 25, "...")
     })
   }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_17__.Text, {
     fontSize: "sm",
@@ -1757,7 +1757,9 @@ const ColumnCard = ({
                 columnMenu: columnMenu,
                 columnTile: columnTile,
                 setIsEditingTitle: setIsEditingTitle,
-                isListTab: isListTab
+                isListTab: isListTab,
+                setOpenCardId: setOpenCardId,
+                navigate: navigate
               })
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_24__.TableCell, {
               htmlWidth: "15%",
@@ -1815,7 +1817,9 @@ const ColumnCard = ({
         columnMenu: columnMenu,
         columnTile: columnTile,
         setIsEditingTitle: setIsEditingTitle,
-        isListTab: isListTab
+        isListTab: isListTab,
+        setOpenCardId: setOpenCardId,
+        navigate: navigate
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_26__.Box, {
         borderTop: "1px solid var(--zenboards-border-color)",
         children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_25__.Flex, {
@@ -2139,7 +2143,9 @@ const ColumnCardTitle = ({
   columnMenu,
   columnTile,
   setIsEditingTitle,
-  isListTab
+  isListTab,
+  setOpenCardId,
+  navigate
 }) => {
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Flex, {
     alignItems: !isListTab && !isEditingTitle ? "center" : "flex-start",

@@ -155,7 +155,7 @@ const ColumnCard = ({
             titleDraft && titleDraft.length > 45 ? (
                 <ZenBoardsTooltip content={titleDraft} delay={100} suffix="board-title">
                     <Text fontSize={"sm"} fontWeight="normal" color="var(--zenboards-text-color)" userSelect="none" whiteSpace="nowrap">
-                        {sliceString(titleDraft, isListTab ? 45 : 30, "...")}
+                        {sliceString(titleDraft, isListTab ? 45 : 25, "...")}
                     </Text>
                 </ZenBoardsTooltip>
             ) : (
@@ -239,6 +239,8 @@ const ColumnCard = ({
                                         columnTile={columnTile}
                                         setIsEditingTitle={setIsEditingTitle}
                                         isListTab={isListTab}
+                                        setOpenCardId={setOpenCardId}
+                                        navigate={navigate}
                                     />
                                 </Table.Cell>
 
@@ -304,6 +306,8 @@ const ColumnCard = ({
                         columnTile={columnTile}
                         setIsEditingTitle={setIsEditingTitle}
                         isListTab={isListTab}
+                        setOpenCardId={setOpenCardId}
+                        navigate={navigate}
                     />
 
                     <Box borderTop="1px solid var(--zenboards-border-color)">
