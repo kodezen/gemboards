@@ -32,6 +32,7 @@ import { CustomOption, CustomSingleValue, PriorityPlaceholder } from '@ZBCompone
 import SelectAndAddMembers from '@ZBComponents/SelectAndAddMembers';
 import { MdPersonAddAlt1 } from 'react-icons/md';
 import ResizeAbleTextArea from '@ZBComponents/ResizeAbleTextArea';
+import { removeMemberFromCard } from '@ZBRedux/slices/BoardSlice/cardMember/cardMember';
 
 const priorityOptions = [
     { value: 'high', label: <Text as="span" display="flex" alignItems="center" gap="6px" fontSize="14px"><IoFlagSharp color="#C9372C" /> {__('High', 'zenboards')}</Text> },
@@ -143,9 +144,9 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
         if (!html) return "";
         return html
             .replace(/<br\s*\/?>/gi, "\n")
-            .replace(/<\/p>/gi, "\n")   
-            .replace(/<p[^>]*>/g, "")   
-            .replace(/<div[^>]*>/g, "") 
+            .replace(/<\/p>/gi, "\n")
+            .replace(/<p[^>]*>/g, "")
+            .replace(/<div[^>]*>/g, "")
             .replace(/<\/div>/gi, "\n");
     };
 
@@ -289,7 +290,6 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
                                                                 <AvatarGroup
                                                                     size="xs"
                                                                     stacking="last-on-top"
-                                                                    onClick={() => setOpenAddMembers(true)}
                                                                     cursor="pointer"
                                                                 >
                                                                     {values.assignees.map((item) => (
@@ -321,8 +321,7 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
                                                                                     className='zenboards-avatar-btn'
                                                                                     onClick={(e) => {
                                                                                         e.stopPropagation();
-                                                                                        const members = (values?.assignees || []).filter(member => Number(member.id) !== Number(item.id))
-                                                                                        setFieldValue("assignees", members)
+                                                                                        dispatch(removeMemberFromCard({ board_id: values.board_id, column_id: values.column_id, card_id: values.id, user_id: item.id }));
                                                                                     }}
                                                                                 >
                                                                                     <Icon as={RiCloseLargeLine} color='#fff' boxSize="8px" />
@@ -342,8 +341,7 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
                                                         setFieldValue("assignees", [...members, member])
                                                     }}
                                                     removeAction={(member) => {
-                                                        const members = (values?.assignees || []).filter(item => Number(item.id) !== Number(member.id))
-                                                        setFieldValue("assignees", members)
+                                                        dispatch(removeMemberFromCard({ board_id: values.board_id, column_id: values.column_id, card_id: values.id, user_id: member.id }));
                                                     }}
                                                 />
                                             </Flex>
