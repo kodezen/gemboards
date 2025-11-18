@@ -3,6 +3,7 @@ import { __ } from '@wordpress/i18n';
 import { Button, Icon } from '@chakra-ui/react';
 import CustomDateDropdown from '@ZBContainers/Frontend/Pages/TaskView.js/ViewTaskDrawer/CustomDateSelector';
 import { RxCalendar } from 'react-icons/rx';
+import moment from "moment";
 
 const ColumnCardDate = ({ dueDate, setOpenAddDate, isOpenAddDate, columnIndex, cardIndex, formCard, isListTab, }) => {
     return (
@@ -19,7 +20,7 @@ const ColumnCardDate = ({ dueDate, setOpenAddDate, isOpenAddDate, columnIndex, c
                 onClick={() => { setOpenAddDate(prev => !prev); }}
                 variant="plain"
             >
-                <Icon as={RxCalendar} boxSize="16px" /> {dueDate ? dueDate : isListTab ? __("Set Dates", "zenboards") : null}
+                <Icon as={RxCalendar} boxSize="16px" /> {dueDate ? moment(dueDate).format("MMM DD") : isListTab ? __("Set Dates", "zenboards") : null}
             </Button>
 
             {isOpenAddDate && (
