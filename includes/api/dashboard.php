@@ -245,7 +245,7 @@ class Dashboard {
 				];
 			}, $card->get_checklists() );
 
-			$comments     = get_comments( [ 'post_id' => $task_id, 'status' => 'approve' ] );
+			$comments     = get_comments( [ 'post_id' => $task_id, 'type' => 'task_comment', 'status' => 'approve' ] );
 			$comment_data = array_map( function ( $comment ) {
 				return [
 					'id'        => (int) $comment->comment_ID,
@@ -255,6 +255,16 @@ class Dashboard {
 					'avatar'    => get_avatar_url( $comment->user_id, [ 'size' => 96 ] ),
 				];
 			}, $comments );
+
+			$activity_data = array_map( function ( $comment ) {
+				return [
+					'id'        => (int) $comment->comment_ID,
+					'content'   => $comment->comment_content,
+					'date_time' => get_comment_date( 'Y-m-d H:i', $comment ),
+					'author'    => $comment->comment_author,
+					'avatar'    => get_avatar_url( $comment->user_id, [ 'size' => 96 ] ),
+				];
+			}, get_comments( [ 'post_id' => $task_id, 'type' => 'activity', 'status' => 'approve' ] ) );
 
 			$card_data[] = [
 				'id'                   => $card->get_id(),
@@ -268,7 +278,7 @@ class Dashboard {
 				'due_date'             => $card->get_due_date() ? $card->get_due_date()->format( 'Y-m-d' ) : '',
 				'assignee'             => $assignee_list,
 				'comments'             => $comment_data,
-				'activity'             => [],
+				'activity'             => $activity_data,
 				'priority'             => $priority_data,
 				'labels'               => $labels_data,
 				'attachments'          => $attachments,
@@ -385,7 +395,7 @@ class Dashboard {
 				];
 			}, $card->get_checklists() );
 
-			$comments     = get_comments( [ 'post_id' => $task_id, 'status' => 'approve' ] );
+			$comments     = get_comments( [ 'post_id' => $task_id, 'type' => 'task_comment', 'status' => 'approve' ] );
 			$comment_data = array_map( function ( $comment ) {
 				return [
 					'id'        => (int) $comment->comment_ID,
@@ -395,6 +405,16 @@ class Dashboard {
 					'avatar'    => get_avatar_url( $comment->user_id, [ 'size' => 96 ] ),
 				];
 			}, $comments );
+
+			$activity_data = array_map( function ( $comment ) {
+				return [
+					'id'        => (int) $comment->comment_ID,
+					'content'   => $comment->comment_content,
+					'date_time' => get_comment_date( 'Y-m-d H:i', $comment ),
+					'author'    => $comment->comment_author,
+					'avatar'    => get_avatar_url( $comment->user_id, [ 'size' => 96 ] ),
+				];
+			}, get_comments( [ 'post_id' => $task_id, 'type' => 'activity', 'status' => 'approve' ] ) );
 
 			$assigned_data[] = [
 				'id'                   => $card->get_id(),
@@ -408,7 +428,7 @@ class Dashboard {
 				'due_date'             => $card->get_due_date() ? $card->get_due_date()->format( 'Y-m-d' ) : '',
 				'assignee'             => $assignee_list,
 				'comments'             => $comment_data,
-				'activity'             => [],
+				'activity'             => $activity_data,
 				'priority'             => $priority_data,
 				'labels'               => $labels_data,
 				'attachments'          => $attachments,
