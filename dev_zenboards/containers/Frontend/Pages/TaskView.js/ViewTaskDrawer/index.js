@@ -1,11 +1,11 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { __ } from '@wordpress/i18n';
 import {
-    Box, Button, Flex, Text, Textarea, Heading, Icon, Drawer, Portal, CloseButton, Skeleton, AvatarGroup, Avatar, Editable,
+    Box, Button, Flex, Text, Textarea, Icon, Drawer, Portal, CloseButton, Skeleton, Editable,
 } from '@chakra-ui/react';
 import { useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
-import { Formik, useFormikContext } from 'formik';
+import { Formik } from 'formik';
 import axios from 'axios';
 import Select from 'react-select';
 import AutoSave from '@ZBComponents/Formik/AutoSave';
@@ -13,13 +13,10 @@ import MentionParser from '@ZBComponents/Mention/MentionParser';
 import Labels from './Labels/index';
 import CardDate from './components/cardDate/index';
 import { moveCard, updateCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
-import {
-    ajax_url, zenboards_nonce, capitalizeFirstLetter, useQuery,
-    plugin_root_url
-} from '@ZBUtils/helper';
+import { ajax_url, zenboards_nonce, capitalizeFirstLetter, useQuery, } from '@ZBUtils/helper';
 import { CiFlag1 } from 'react-icons/ci';
-import { RiArrowDownSLine, RiArrowRightSLine, RiCloseLargeLine } from 'react-icons/ri';
-import { GoPerson, GoTag } from 'react-icons/go';
+import { RiArrowDownSLine, RiArrowRightSLine } from 'react-icons/ri';
+import { GoTag } from 'react-icons/go';
 import { LuPencilLine } from 'react-icons/lu';
 import { FiUploadCloud } from 'react-icons/fi';
 import { loadingIcon } from '../../../../../../assets/icons';
@@ -30,8 +27,6 @@ import { FaRegFileAlt } from 'react-icons/fa';
 import { IoMdCloseCircle } from 'react-icons/io';
 import { IoFlagSharp } from 'react-icons/io5';
 import { CustomOption, CustomSingleValue, PriorityPlaceholder } from '@ZBComponents/ZenSelect';
-import SelectAndAddMembers from '@ZBComponents/SelectAndAddMembers';
-import { MdPersonAddAlt1 } from 'react-icons/md';
 
 const priorityOptions = [
     { value: 'high', label: <Text as="span" display="flex" alignItems="center" gap="6px" fontSize="14px"><IoFlagSharp color="#C9372C" /> {__('High', 'zenboards')}</Text> },
@@ -132,6 +127,12 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
         setPositionOptions(options);
     }, [cardStagePosition?.column_id, currentBoard]);
 
+    const handleResize = (e) => {
+        const box = e.target;
+        box.style.height = "auto";
+        box.style.height = `${box.scrollHeight}px`;
+    }
+
     return (
         <Drawer.Root
             open={isOpen}
@@ -198,8 +199,17 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
                                             onValueChange={({ value }) => setFieldValue("title", value || "")}
                                             style={{ caretColor: 'var(--zenboards-primary-color)' }}
                                         >
-                                            <Editable.Preview width="100%" />
-                                            <Editable.Input autoComplete="off" border="none" outline="none" />
+                                            <Editable.Preview width="100%" whiteSpace="pre-wrap" wordBreak="break-word" />
+                                            <Editable.Textarea
+                                                autoComplete="off"
+                                                border="none"
+                                                outline="none"
+                                                resize="none"
+                                                overflow="hidden"
+                                                width="100%"
+                                                onInput={handleResize}
+                                                onFocus={handleResize}
+                                            />
                                         </Editable.Root>
 
                                         <Drawer.Body p="0 24px 24px 24px">
