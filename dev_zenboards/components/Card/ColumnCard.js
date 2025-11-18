@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { Button, Flex, Text, Input, Icon, Table, Menu, Portal } from '@chakra-ui/react';
+import { Button, Flex, Text, Input, Icon, Table, Menu, Portal, Box } from '@chakra-ui/react';
 import { Avatar, AvatarGroup } from "@chakra-ui/react"
 import { copyToClipboard, plugin_root_url, site_url, sliceString } from '@ZBUtils/helper';
 import ZBMenu from '@ZBComponents/Chakra/ZBMenu';
@@ -24,6 +24,7 @@ import { RiCloseLargeLine } from 'react-icons/ri';
 import { FiCalendar } from 'react-icons/fi';
 
 import "./styles.scss";
+import ColumnCardTitle from './Components/ColumnCardTitle';
 
 const ColumnCard = ({
     cardData,
@@ -53,6 +54,8 @@ const ColumnCard = ({
     const dispatch = useDispatch();
     const navigate = useNavigate();
     const currentBoardMembers = boards?.data.find((item) => parseInt(item.id) === parseInt(boardId))?.board_assignee || [];
+    const [isRowHovered, setIsRowHovered] = useState(false);
+    const [isMenuOpen, setIsMenuOpen] = useState(false);
 
     const handleAssigneeMemberToCard = (member) => {
         const userId = member?.ID || member?.id;
@@ -167,8 +170,9 @@ const ColumnCard = ({
 
     const columnMenu = (
         <ZBMenu
+            onOpenChange={(e) => setIsMenuOpen(e.open)}
             btnStyles={{
-                color: "var(--zenboards-text-color)",
+                color: "var(--zenboards-font-black)",
                 bg: "transparent",
                 height: "auto",
                 padding: "4px",
@@ -213,39 +217,30 @@ const ColumnCard = ({
         <>
             {isListTab ? (
                 <>
-                    <Table.Root size="sm" interactive>
+                    <Table.Root size="sm">
                         <Table.Body>
-                            <Table.Row {...listeners}>
+                            <Table.Row
+                                {...listeners}
+                                onMouseEnter={() => setIsRowHovered(true)}
+                                onMouseLeave={() => setIsRowHovered(false)}
+                                style={{
+                                    backgroundColor: isMenuOpen || isRowHovered ? 'var(--zenboards-secondary-color)' : undefined,
+                                    transition: "background-color 0.2s ease-in-out"
+                                }}
+                            >
                                 <Table.Cell htmlWidth="55%">
-                                    <Flex
-                                        alignItems="center"
-                                        justifyContent={"space-between"}
-                                        onClick={() => {
-                                            if (isEditingTitle) return;
-                                            setOpenCardId(null);
-                                            navigate(`/boards/${boardId}/?task_id=${taskId}&title=${(titleDraft || '').toLocaleLowerCase().replace(/\s+/g, '_')}`);
-                                        }}
-                                    >
-                                        {columnTile}
-                                        {isEditingTitle ? (
-                                            <Button
-                                                size="xs"
-                                                bg="var(--zenboards-primary-color)"
-                                                color="#FFF"
-                                                lineHeight="16px"
-                                                fontSize="12px"
-                                                fontWeight="500"
-                                                height="auto"
-                                                padding="4px 8px"
-                                                ml="8px"
-                                                onClick={handleDone}
-                                            >
-                                                {__('Update', 'zenboards')}
-                                            </Button>
-                                        ) : (
-                                            columnMenu
-                                        )}
-                                    </Flex>
+                                    <ColumnCardTitle
+                                        isEditingTitle={isEditingTitle}
+                                        boardId={boardId}
+                                        taskId={taskId}
+                                        titleDraft={titleDraft}
+                                        handleDone={handleDone}
+                                        isMenuOpen={isMenuOpen}
+                                        isRowHovered={isRowHovered}
+                                        columnMenu={columnMenu}
+                                        columnTile={columnTile}
+                                        setIsEditingTitle={setIsEditingTitle}
+                                    />
                                 </Table.Cell>
 
                                 <Table.Cell htmlWidth="15%">
@@ -391,37 +386,21 @@ const ColumnCard = ({
                     padding="6px 12px"
                     boxShadow="var(--zenboards-box-shadow)"
                     {...listeners}
+                    onMouseEnter={() => setIsRowHovered(true)}
+                    onMouseLeave={() => setIsRowHovered(false)}
                 >
-                    <Flex
-                        alignItems="flex-start"
-                        justifyContent="space-between"
-                        direction={isEditingTitle ? "column" : "row"}
-                        onClick={() => {
-                            if (isEditingTitle) return;
-                            setOpenCardId(null);
-                            navigate(`/boards/${boardId}/?task_id=${taskId}&title=${(titleDraft || '').toLocaleLowerCase().replace(/\s+/g, '_')}`);
-                        }}
-                    >
-                        {columnTile}
-                        {isEditingTitle ? (
-                            <Button
-                                size="xs"
-                                bg="var(--zenboards-primary-color)"
-                                color="#FFF"
-                                lineHeight="16px"
-                                fontSize="12px"
-                                fontWeight="500"
-                                height="auto"
-                                padding="4px 8px"
-                                m="8px 0"
-                                onClick={handleDone}
-                            >
-                                {__('Update', 'zenboards')}
-                            </Button>
-                        ) : (
-                            columnMenu
-                        )}
-                    </Flex>
+                    <ColumnCardTitle
+                        isEditingTitle={isEditingTitle}
+                        boardId={boardId}
+                        taskId={taskId}
+                        titleDraft={titleDraft}
+                        handleDone={handleDone}
+                        isMenuOpen={isMenuOpen}
+                        isRowHovered={isRowHovered}
+                        columnMenu={columnMenu}
+                        columnTile={columnTile}
+                        setIsEditingTitle={setIsEditingTitle}
+                    />
 
                     <Flex alignItems="flex-end" flexWrap="wrap" gap={1}>
                         <SelectAndAddMembers
