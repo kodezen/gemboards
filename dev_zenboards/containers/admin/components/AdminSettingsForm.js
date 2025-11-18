@@ -1,34 +1,15 @@
 import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { Box, Button, FileUpload, Flex, Icon, Image, Input, RadioGroupItem, RadioGroupItemHiddenInput, RadioGroupItemIndicator, RadioGroupItemText, RadioGroupRoot, Text } from '@chakra-ui/react';
+import { Button, FileUpload, Flex, Input, Text } from '@chakra-ui/react';
 import { useFormikContext } from 'formik';
 import Select from 'react-select';
 import { useDispatch, useSelector } from 'react-redux';
-import ZenComTopBar from '@ZBComponents/ZenComTopBar';
 import Checkbox from '@ZBComponents/Formik/Checkbox';
 import { mediaFileUploader, site_url } from '@ZBUtils/helper';
-import { MdOutlineFileUpload } from "react-icons/md";
-import CheckBoxAndSwitch from '@ZBComponents/CheckBoxAndSwitch';
 import { showNotification } from '@ZBRedux/slices/notificationSlice/notificationSlice';
-import { updateSettings } from '@ZBRedux/slices/settingSlice/settingSlice';
-import ZBLabel from '@ZBComponents/Chakra/Labels';
 import { primaryBtn, settingsContent } from '../../../../assets/scss/chakra';
-import SettingsUploadImage from '@ZBComponents/SettingUploadImage';
 
-const radioItems = [
-    {
-        label: __("Everyone", "zencommunity"),
-        value: "guest",
-    },
-    {
-        label: __("Only logged in members", "zencommunity"),
-        value: "logged",
-    },
-    {
-        label: __("Only selected user role", "zencommunity"),
-        value: "roles",
-    },
-];
+import "./styles.scss";
 
 const notificationPositions = [
     {
@@ -124,15 +105,20 @@ const AdminSettingsForm = () => {
     };
 
     return (
-        <Flex {...settingsContent}>
-            <Flex flexDirection="column" gap="16px" padding="24px" bg="#FFF" borderRadius="4px" border="1px solid var(--zenboards-border-color)" boxShadow="var(--zencom-shadow)">
+        <Flex 
+            direction="column"
+            width={{ base: "100%", sm: "100%", md: "100%", xl: "900px" }}
+            p={{ base: "12px", sm: "12px", md: "0" }}
+            mx="auto"
+        >
+            <Flex flexDirection="column" gap="16px" padding="24px" bg="#FFF" borderRadius="4px" border="1px solid #E0E4E8" boxShadow="0px 0px 1px 0px rgba(20, 26, 36, 0.20), 0px 1px 2px 0px rgba(20, 26, 36, 0.10)">
                 <Flex w="100%" flexDirection='column'>
                     <Flex direction="column" gap={1}>
-                        <Text fontSize="14px" fontWeight="500" margin='0'>
+                        <Text fontSize="14px" fontWeight="500" color="#141A24" margin='0'>
                             {__('Site logo', 'zenboards')}
                         </Text>
 
-                        <Text fontSize="14px" color="#586774" fontWeight="400" margin='0'>
+                        <Text fontSize="14px" fontWeight="400" color="#586774" margin='0'>
                             {__('Upload logo with recommended 180x180px size.', 'zenboards')}
                         </Text>
                     </Flex>
@@ -168,10 +154,10 @@ const AdminSettingsForm = () => {
 
                 <Flex justifyContent="space-between" alignItems="center" width="100%">
                     <Flex flexDirection="column" gap="4px" alignItems="flex-start">
-                        <Text fontSize="14px" color="var(--zenboards-font-black)" fontWeight="500" margin='0'>
+                        <Text fontSize="14px" fontWeight="500" color="#141A24" margin='0'>
                             {__("Zenboard title", "zenboards")}
                         </Text>
-                        <Text fontSize="14px" color="#586774" fontWeight="400" margin='0'>
+                        <Text fontSize="14px" fontWeight="400" color="#586774" margin='0'>
                             {__("This title will appear in meta tags and email notifications.", "zenboards")}
                         </Text>
                     </Flex>
@@ -188,10 +174,10 @@ const AdminSettingsForm = () => {
 
                 <Flex justifyContent="space-between" alignItems="center" width="100%">
                     <Flex flexDirection="column" gap="4px" alignItems="flex-start">
-                        <Text fontSize="14px" color="var(--zenboards-font-black)" fontWeight="500" margin='0'>
+                        <Text fontSize="14px" fontWeight="500" color="#141A24" margin='0'>
                             {__("Zenboard path", "zenboards")}
                         </Text>
-                        <Text fontSize="14px" color="#586774" fontWeight="400" margin='0'>
+                        <Text fontSize="14px" fontWeight="400" color="#586774" margin='0'>
                             {__("This title will appear in meta tags and email notifications.", "zenboards")}
                         </Text>
                     </Flex>
@@ -214,10 +200,10 @@ const AdminSettingsForm = () => {
 
                 <Flex justifyContent="space-between" alignItems="start" width="100%">
                     <Flex flexDirection="column" gap="4px" alignItems="flex-start" width="100%">
-                        <Text fontSize="14px" color="var(--zenboards-font-black)" fontWeight="500" margin='0'>
+                        <Text fontSize="14px" fontWeight="500" color="#141A24" margin='0'>
                             {__("Notification position", "zenboards")}
                         </Text>
-                        <Text fontSize="14px" color="#586774" fontWeight="400" margin='0'>
+                        <Text fontSize="14px" fontWeight="400" color="#586774" margin='0'>
                             {__("Set your in app notification position", "zenboards")}
                         </Text>
                     </Flex>
@@ -230,6 +216,7 @@ const AdminSettingsForm = () => {
                         onChange={(option) => {
                             setFieldValue('notification_position', option.value)
                         }}
+                        menuPlacement="top"
                     />
                 </Flex>
             </Flex>
