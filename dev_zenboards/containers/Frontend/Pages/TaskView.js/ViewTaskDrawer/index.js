@@ -139,6 +139,16 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
         box.style.height = `${box.scrollHeight}px`;
     }
 
+    const formatForEdit = (html) => {
+        if (!html) return "";
+        return html
+            .replace(/<br\s*\/?>/gi, "\n")
+            .replace(/<\/p>/gi, "\n")   
+            .replace(/<p[^>]*>/g, "")   
+            .replace(/<div[^>]*>/g, "") 
+            .replace(/<\/div>/gi, "\n");
+    };
+
     return (
         <Drawer.Root
             open={isOpen}
@@ -353,13 +363,16 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
                                                 <Select
                                                     name="priority"
                                                     options={priorityOptions}
-                                                    placeholder={__('Select Priority', 'zenboards')}
+                                                    placeholder={
+                                                        <Text color="gray.400" fontSize="14px" lineHeight="16px" fontWeight="500" cursor="pointer">{__('Select Priority', 'zenboards')}</Text>
+                                                    }
                                                     classNamePrefix="zenboards-select"
                                                     className="zenboards-select zenboards-select--task-view-priority"
                                                     defaultValue={priorityOptions.find(opt => (opt.value === values?.priority?.slug || opt.value === values.priority))}
                                                     onChange={(e) => {
                                                         setFieldValue('priority', e.value);
                                                     }}
+                                                    isSearchable={false}
                                                 />
                                             </Flex>
 
@@ -396,8 +409,12 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
                                                         fontWeight="400"
                                                         lineHeight="20px"
                                                         style={{ caretColor: 'var(--zenboards-primary-color)', outlineColor: 'transparent' }}
-                                                        value={values?.description}
-                                                        onChange={(e) => setFieldValue('description', e.target.value)}
+                                                        value={formatForEdit(values?.description)}
+                                                        onChange={(e) => {
+                                                            const val = e.target.value;
+                                                            const htmlValue = val.replace(/\n/g, "<br>");
+                                                            setFieldValue('description', htmlValue);
+                                                        }}
                                                         onBlur={() => {
                                                             setIsEditingDesc(false);
                                                         }}
@@ -418,7 +435,7 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
                                                                 isShowMoreOption={false}
                                                             />
                                                         ) : (
-                                                            <Text color="gray.400" fontSize="14px">Add description...</Text>
+                                                            <Text color="gray.400" fontSize="14px" lineHeight="16px" fontWeight="500">Add description...</Text>
                                                         )}
                                                     </Box>
                                                 )}

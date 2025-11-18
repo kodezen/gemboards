@@ -167,23 +167,19 @@ const Labels = ({ cardData = {} }) => {
       ))}
 
       {/* Trigger Button */}
-      <Button
+      <Text
         onClick={() => {
           setIsOpen((o) => !o);
           setIsFormOpen(false);
         }}
-        size="xs"
-        bg="var(--zenboards-secondary-color)"
-        color="#A2ADB9"
-        fontSize="12px"
+        cursor="pointer"
+        color="gray.400" 
+        fontSize="14px" 
+        lineHeight="16px" 
         fontWeight="500"
-        padding="4px 8px"
-        lineHeight="16px"
-        height="auto"
-        justifyContent="flex-start"
       >
         {__('Add label', 'zenboards')}
-      </Button>
+      </Text>
 
       {/* Label Dropdown */}
       {isOpen && (

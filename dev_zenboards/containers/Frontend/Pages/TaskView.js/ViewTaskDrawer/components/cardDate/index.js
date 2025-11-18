@@ -19,23 +19,16 @@ const CardDate = ({
                 </Text>
             </Flex>
 
-            <Button
-                fontSize="12px"
+            <Text
+                color="gray.400" 
+                fontSize="14px" 
+                lineHeight="16px" 
                 fontWeight="500"
-                bg={"transparent"}
-                height="auto"
-                width="100px"
-                maxWidth="100px"
-                display="flex"
-                justifyContent={'flex-start'}
-                lineHeight="16px"
-                color="var(--zenboards-font-black)"
-                padding="8px 0px"
-                flexGrow={1}
+                cursor="pointer"
                 onClick={() => { setOpenAddDate(false); setOpenAddDateFromRight(true) }}
             >
                 {cardData?.due_date ? cardData?.due_date : __("Set Dates", "zenboards")}
-            </Button>
+            </Text>
             
             {(isOpenAddDate || isOpenAddDateFromRight) && (
                 <CustomDateDropdown
