@@ -9,9 +9,10 @@ const ZBMenu = ({
     btnStyles = {},
     positioning = {},
     variant = 'plain',
+    onOpenChange,
 }) => {
     return (
-        <Menu.Root positioning={positioning}>
+        <Menu.Root positioning={positioning} onOpenChange={onOpenChange}>
             <Menu.Trigger asChild>
                 <Button
                     variant={variant}
