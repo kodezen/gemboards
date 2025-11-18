@@ -82,12 +82,130 @@
   !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/components/Formik/styles/suffix.scss ***!
   \***********************************************************************************************************************************************************************************************************************************************************************************************************/
 
-/*!***************************************************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/components/CheckBoxAndSwitch/styles.scss ***!
-  \***************************************************************************************************************************************************************************************************************************************************************************************************************/
-.zenboards-checkbox-switch__control:is(:checked, [data-checked], [aria-checked=true], [data-state=checked]) {
-  background: var(--zenboards-primary-color);
-  border: 0;
+/*!**************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/containers/admin/components/styles.scss ***!
+  \**************************************************************************************************************************************************************************************************************************************************************************************************************/
+.zenboards-select {
+  font-size: 14px;
+}
+.zenboards-select--300 {
+  width: 300px;
+}
+.zenboards-select .zenboards-select {
+  font-size: 14px;
+}
+.zenboards-select .zenboards-select__control {
+  border: 1px solid #E0E4E8;
+  background: #FFF;
+  border-radius: 4px;
+  box-shadow: none;
+}
+.zenboards-select .zenboards-select__control .zenboards-select__input-container .zenboards-select__input {
+  box-shadow: none;
+  height: 100%;
+  min-height: unset;
+}
+.zenboards-select .zenboards-select__menu {
+  background: #fff;
+  min-width: 100%;
+  box-shadow: 0 0 1px 0 rgba(20, 26, 36, 0.3), 0 8px 16px 0 rgba(20, 26, 36, 0.1);
+  padding: 4px;
+}
+.zenboards-select .zenboards-select__option {
+  color: var(--zenboards-font-color);
+  cursor: pointer;
+  white-space: nowrap;
+  width: calc(100% - 16px);
+  margin: 8px auto;
+  border-radius: 4px;
+}
+.zenboards-select .zenboards-select__option:hover {
+  background: #F6F7F8 !important;
+  color: #141A24;
+  -webkit-tap-highlight-color: none !important;
+}
+.zenboards-select .zenboards-select__option:active {
+  background: #388BFF !important;
+  -webkit-tap-highlight-color: none !important;
+}
+.zenboards-select .zenboards-select__option--is-focused {
+  background: #F6F7F8 !important;
+  color: #141A24;
+}
+.zenboards-select .zenboards-select__option--is-focused span {
+  color: #141A24 !important;
+}
+.zenboards-select .zenboards-select__option--is-selected {
+  background: #388BFF !important;
+  color: #fff !important;
+}
+.zenboards-select .zenboards-select__option--is-selected span {
+  color: #fff !important;
+}
+.zenboards-select .zenboards-select__option--is-selected:hover {
+  background: #388BFF !important;
+  -webkit-tap-highlight-color: none !important;
+}
+.zenboards-select .zenboards-select__option--is-selected:hover span {
+  color: #fff !important;
+}
+.zenboards-select .zenboards-select__multi-value {
+  background: #388BFF !important;
+}
+.zenboards-select .zenboards-select__multi-value__label {
+  color: #fff !important;
+}
+.zenboards-select .zenboards-select__multi-value__remove {
+  color: #E2483D;
+}
+.zenboards-select .zenboards-select__single-value {
+  color: #141A24;
+}
+
+.zen-boards-cb-switch {
+  position: relative;
+  display: inline-block;
+  width: 36px;
+  height: 16px;
+}
+.zen-boards-cb-switch input[type=checkbox] {
+  width: 0;
+  height: 0;
+  opacity: 0;
+}
+.zen-boards-cb-switch .zen-boards-cb-slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  right: 0;
+  left: 0;
+  bottom: 0;
+  background: #E0E4E8;
+  transition: 0.4s;
+  border-radius: 12.5px;
+  height: 16px;
+  width: 32px;
+}
+.zen-boards-cb-switch .zen-boards-cb-slider:before {
+  content: "";
+  position: absolute;
+  height: 18px;
+  width: 18px;
+  background: #fff;
+  right: 0px;
+  bottom: -1px;
+  border-radius: 50%;
+  transition: 0.2s;
+  border: 1px solid #E0E4E8;
+  box-shadow: 0px 2px 4px rgba(20, 26, 36, 0.1), 0px 0px 1px rgba(20, 26, 36, 0.3);
+}
+
+.zen-boards-cb-switch input:checked + .zen-boards-cb-slider {
+  background: #388BFF;
+}
+
+.zen-boards-cb-switch input:checked + .zen-boards-cb-slider:before {
+  transform: translateX(-16px);
 }
 /*!*********************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/admin.scss ***!

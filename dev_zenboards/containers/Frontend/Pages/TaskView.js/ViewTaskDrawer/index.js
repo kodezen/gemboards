@@ -2,6 +2,8 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { __ } from '@wordpress/i18n';
 import {
     Box, Button, Flex, Text, Textarea, Icon, Drawer, Portal, CloseButton, Skeleton, Editable,
+    AvatarGroup,
+    Avatar,
 } from '@chakra-ui/react';
 import { useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
@@ -13,10 +15,10 @@ import MentionParser from '@ZBComponents/Mention/MentionParser';
 import Labels from './Labels/index';
 import CardDate from './components/cardDate/index';
 import { moveCard, updateCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
-import { ajax_url, zenboards_nonce, capitalizeFirstLetter, useQuery, } from '@ZBUtils/helper';
+import { ajax_url, zenboards_nonce, capitalizeFirstLetter, useQuery, plugin_root_url, } from '@ZBUtils/helper';
 import { CiFlag1 } from 'react-icons/ci';
-import { RiArrowDownSLine, RiArrowRightSLine } from 'react-icons/ri';
-import { GoTag } from 'react-icons/go';
+import { RiArrowDownSLine, RiArrowRightSLine, RiCloseLargeLine } from 'react-icons/ri';
+import { GoPerson, GoTag } from 'react-icons/go';
 import { LuPencilLine } from 'react-icons/lu';
 import { FiUploadCloud } from 'react-icons/fi';
 import { loadingIcon } from '../../../../../../assets/icons';
@@ -27,6 +29,8 @@ import { FaRegFileAlt } from 'react-icons/fa';
 import { IoMdCloseCircle } from 'react-icons/io';
 import { IoFlagSharp } from 'react-icons/io5';
 import { CustomOption, CustomSingleValue, PriorityPlaceholder } from '@ZBComponents/ZenSelect';
+import SelectAndAddMembers from '@ZBComponents/SelectAndAddMembers';
+import { MdPersonAddAlt1 } from 'react-icons/md';
 
 const priorityOptions = [
     { value: 'high', label: <Text as="span" display="flex" alignItems="center" gap="6px" fontSize="14px"><IoFlagSharp color="#C9372C" /> {__('High', 'zenboards')}</Text> },
@@ -76,14 +80,15 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
     };
 
     const onSubmitHandler = (values, actions) => {
-        const { labels, due_date, ...rest } = values;
+        const { labels, due_date, assignees, ...rest } = values;
         actions.setSubmitting(true)
         dispatch(updateCard({
             ...rest,
             labels: labels.length > 0 ? labels : "",
             due_date: due_date ? due_date : "",
+            assignees: assignees.map(item => item.id).join(','),
         })).then(({ payload }) => {
-            actions.setValues({ ...values, labels, due_date, ...payload.data })
+            actions.setValues({ ...values, labels, due_date, assignees, ...payload.data })
             actions.setSubmitting(false)
         })
     };
@@ -258,7 +263,7 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
                                             </Flex>
 
                                             {/* ASSIGNEE */}
-                                            {/* <Flex alignItems="center" mb={2}>
+                                            <Flex alignItems="center" mb={2}>
                                                 <Flex gap={2} alignItems="center" minW="140px">
                                                     <Icon boxSize="16px"><GoPerson /></Icon>
                                                     <Text fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-black)">
@@ -276,7 +281,7 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
                                                                     onClick={() => setOpenAddMembers(true)}
                                                                     cursor="pointer"
                                                                 >
-                                                                    {values.assignee.map((item) => (
+                                                                    {values.assignees.map((item) => (
                                                                         <Avatar.Root
                                                                             key={item.name || item.id}
                                                                             className="zenboards-avatar"
@@ -286,7 +291,7 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
                                                                         >
                                                                             <Avatar.Fallback name={item.name || item.id} />
                                                                             <Avatar.Image
-                                                                                src={item?.src ? item?.src : plugin_root_url + "/assets/images/avatar_placeholder.png"}
+                                                                                src={item?.avatar ? item?.avatar : plugin_root_url + "/assets/images/avatar_placeholder.png"}
                                                                                 boxSize="24px"
                                                                             />
                                                                             {!disableAssigneeEdit && (
@@ -305,7 +310,8 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
                                                                                     className='zenboards-avatar-btn'
                                                                                     onClick={(e) => {
                                                                                         e.stopPropagation();
-                                                                                        handleRemoveMember(item);
+                                                                                        const members = (values?.assignees || []).filter(member => Number(member.id) !== Number(item.id))
+                                                                                        setFieldValue("assignees", members)
                                                                                     }}
                                                                                 >
                                                                                     <Icon as={RiCloseLargeLine} color='#fff' boxSize="8px" />
@@ -319,21 +325,17 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
                                                     }
                                                     btnIcon=""
                                                     btnBorder='1px solid transparent'
-                                                    assignees={values?.assignee}
+                                                    assignees={values?.assignees}
                                                     addAction={(member) => {
-                                                        dispatch(updateCard({
-                                                            ...cardData,
-                                                            assignee: [...(values?.assignee || []), member]
-                                                        }));
+                                                        const members = values?.assignees;
+                                                        setFieldValue("assignees", [...members, member])
                                                     }}
                                                     removeAction={(member) => {
-                                                        dispatch(updateCard({
-                                                            ...cardData,
-                                                            assignee: (values?.assignee || []).filter(item => Number(item.id) !== Number(member.id))
-                                                        }));
+                                                        const members = (values?.assignees || []).filter(item => Number(item.id) !== Number(member.id))
+                                                        setFieldValue("assignees", members)
                                                     }}
                                                 />
-                                            </Flex> */}
+                                            </Flex>
 
                                             {/* DATE */}
                                             <CardDate cardData={cardData} />

@@ -1439,22 +1439,34 @@ body {
   margin: 8px auto;
   border-radius: 4px;
 }
-.zenboards-select .zenboards-select__option:hover, .zenboards-select .zenboards-select__option:active {
+.zenboards-select .zenboards-select__option:hover {
+  background: var(--zenboards-border-color) !important;
+  color: var(--zenboards-font-black);
+  -webkit-tap-highlight-color: none !important;
+}
+.zenboards-select .zenboards-select__option:active {
   background: var(--zenboards-primary-color) !important;
   -webkit-tap-highlight-color: none !important;
 }
 .zenboards-select .zenboards-select__option--is-focused {
-  background: var(--zenboards-primary-color) !important;
-  color: #fff !important;
+  background: var(--zenboards-border-color) !important;
+  color: var(--zenboards-font-black);
 }
 .zenboards-select .zenboards-select__option--is-focused span {
-  color: #fff !important;
+  color: var(--zenboards-font-black) !important;
 }
 .zenboards-select .zenboards-select__option--is-selected {
   background: var(--zenboards-primary-color) !important;
   color: #fff !important;
 }
 .zenboards-select .zenboards-select__option--is-selected span {
+  color: #fff !important;
+}
+.zenboards-select .zenboards-select__option--is-selected:hover {
+  background: var(--zenboards-primary-color) !important;
+  -webkit-tap-highlight-color: none !important;
+}
+.zenboards-select .zenboards-select__option--is-selected:hover span {
   color: #fff !important;
 }
 .zenboards-select .zenboards-select__multi-value {
@@ -1467,7 +1479,7 @@ body {
   color: #E2483D;
 }
 .zenboards-select .zenboards-select__single-value {
-  color: #141A24;
+  color: var(--zenboards-font-black);
 }
 
 .zenboards-select--transparent .zenboards-select__control {

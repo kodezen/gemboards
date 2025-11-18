@@ -7,7 +7,7 @@ import { MdPersonAddAlt1 } from 'react-icons/md';
 import { plugin_root_url } from '@ZBUtils/helper';
 import { useFormikContext } from 'formik';
 
-const ColumnCardAddMember = ({ hasAssignees, disableAssigneeEdit, handleRemoveMember, cardData, }) => {
+const ColumnCardAddMember = ({ hasAssignees, disableAssigneeEdit, handleRemoveMember }) => {
     const { setFieldValue, values } = useFormikContext();
     return (
         <SelectAndAddMembers
@@ -68,11 +68,11 @@ const ColumnCardAddMember = ({ hasAssignees, disableAssigneeEdit, handleRemoveMe
             assignees={values?.assignees}
             addAction={(member) => {
                 const members = values?.assignees;
-                setFieldValue("assignees", [...members?.map(item => item.id), member.id])
+                setFieldValue("assignees", [...members, member])
             }}
             removeAction={(member) => {
                 const members = (values?.assignees || []).filter(item => Number(item.id) !== Number(member.id))
-                setFieldValue("assignees", members.map(item => item.id))
+                setFieldValue("assignees", members)
             }}
         />
     );
