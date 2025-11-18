@@ -6,7 +6,7 @@ import { IoCloseSharp } from 'react-icons/io5';
 const ColumnCardTitle = ({ isEditingTitle, boardId, taskId, titleDraft, handleDone, isMenuOpen, isRowHovered, columnMenu, columnTile, setIsEditingTitle }) => {
     const tabView = localStorage.getItem("zenboard-board-type-view");
     const isListTab = tabView === "List";
-    
+
     return (
         <Flex
             alignItems={!isListTab && !isEditingTitle ? "center" : "flex-start"}
@@ -17,6 +17,7 @@ const ColumnCardTitle = ({ isEditingTitle, boardId, taskId, titleDraft, handleDo
                 setOpenCardId(null);
                 navigate(`/boards/${boardId}/?task_id=${taskId}&title=${(titleDraft || '').toLocaleLowerCase().replace(/\s+/g, '_')}`);
             }}
+            padding={!isListTab && "6px 12px"}
         >
             {columnTile}
 

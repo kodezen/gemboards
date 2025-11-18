@@ -211,7 +211,7 @@ const SortableColumn = ({
         p={tabView === "Grid" ? "6px" : "0px"}
         direction="column"
         gap={isListTab ? "0px" : "8px"}
-        width={tabView === "Grid" ? "256px" : "100%"}
+        width={tabView === "Grid" ? "264px" : "100%"}
         mb={tabView === "Grid" ? "40px" : "0px"}
         bg={tabView === "Grid" ? adjustOpacity(baseBg, 0.06) : "transparent"}
         {...listeners}
