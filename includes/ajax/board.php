@@ -158,6 +158,8 @@ class Board extends AbstractAjaxHandler {
 				'message' => $result->get_error_message()
 			] );
 		}
+
+		wp_send_json_success( $this->get_board_array( $board ) );
 	}
 
 	public function get_board( $request ) {

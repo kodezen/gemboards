@@ -14,6 +14,8 @@ class Assets {
 		$self = new self();
 		add_action( 'wp_enqueue_scripts', [ $self, 'frontend_scripts' ] );
 		add_action( 'admin_enqueue_scripts', [ $self, 'enqueue_admin_assets' ] );
+		add_action( 'wp_print_styles', [ $self, 'remove_theme_styles' ], 1 );
+		add_action( 'wp_print_scripts', [ $self, 'remove_theme_scripts' ], 1 );
 	}
 
 	public function frontend_scripts() {
@@ -108,5 +110,60 @@ class Assets {
 		);
 
 		wp_localize_script( 'zenboards-settings-scripts', 'ZenBoardsGlobal', $this->get_scripts_data() );
+	}
+
+	public function remove_theme_styles(): void {
+		$load_on_entire_site = (bool) Helper::get_settings( 'load_on_entire_site', false );
+		if ( ! $load_on_entire_site && empty( 'zenboards_app_route' ) ) {
+			return;
+		}
+
+		global $wp_styles;
+		$theme_uris = [
+			get_stylesheet_directory_uri(),
+			get_template_directory_uri(),
+		];
+
+		foreach ( $wp_styles->queue as $handle ) {
+			$style = wp_styles()->registered[ $handle ] ?? null;
+
+			if ( $style && isset( $style->src ) ) {
+				foreach ( $theme_uris as $theme_uri ) {
+					if ( strpos( $style->src, $theme_uri ) === 0 ) {
+						wp_dequeue_style( $handle );
+						wp_deregister_style( $handle );
+						break;
+					}
+				}
+			}
+		}
+	}
+
+	public static function remove_theme_scripts(): void {
+		$load_on_entire_site = (bool) Helper::get_settings( 'load_on_entire_site', false );
+		if ( ! $load_on_entire_site && empty( 'zenboards_app_route' ) ) {
+			return;
+		}
+
+		global $wp_scripts;
+
+		$theme_uris = [
+			get_stylesheet_directory_uri(), // child theme
+			get_template_directory_uri(),   // parent theme
+		];
+
+		foreach ( $wp_scripts->queue as $handle ) {
+			$script = wp_scripts()->registered[ $handle ] ?? null;
+
+			if ( $script && isset( $script->src ) ) {
+				foreach ( $theme_uris as $theme_uri ) {
+					if ( strpos( $script->src, $theme_uri ) === 0 ) {
+						wp_dequeue_script( $handle );
+						wp_deregister_script( $handle );
+						break;
+					}
+				}
+			}
+		}
 	}
 }
