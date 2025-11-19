@@ -8712,7 +8712,7 @@ const ProjectMenus = ({
             justifyContent: "space-between",
             width: "calc(100% - 16px)",
             borderRadius: "4px",
-            bg: location.pathname === `/projects/${project?.id}` ? 'var(--zenboards-primary-light)' : 'transparent',
+            bg: location.pathname === `/projects/${project?.id}` || location.pathname === `/projects/${project?.id}/` ? 'var(--zenboards-primary-light)' : 'transparent',
             mb: 2,
             padding: "6px 8px",
             onClick: () => {
@@ -8748,7 +8748,8 @@ const ProjectMenus = ({
               children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_ZBComponents_Chakra_ZBMenu__WEBPACK_IMPORTED_MODULE_3__["default"], {
                 variant: "ghost",
                 btnStyles: {
-                  height: "auto"
+                  height: "auto",
+                  minWidth: "auto"
                 },
                 items: [{
                   label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Update', 'zenboards'),
@@ -8773,6 +8774,10 @@ const ProjectMenus = ({
                 }]
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_ZBComponents_Chakra_ZBMenu__WEBPACK_IMPORTED_MODULE_3__["default"], {
                 open: (0,_assets_staticIcons__WEBPACK_IMPORTED_MODULE_11__.plusIcon)(),
+                btnStyles: {
+                  height: "auto",
+                  minWidth: "auto"
+                },
                 variant: "plain",
                 positioning: {
                   placement: 'right-start',

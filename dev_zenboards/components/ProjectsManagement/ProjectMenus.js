@@ -181,7 +181,7 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
                                 justifyContent="space-between"
                                 width="calc(100% - 16px)"
                                 borderRadius="4px"
-                                bg={location.pathname === `/projects/${project?.id}` ? 'var(--zenboards-primary-light)' : 'transparent'}
+                                bg={(location.pathname === `/projects/${project?.id}` || location.pathname === `/projects/${project?.id}/`) ? 'var(--zenboards-primary-light)' : 'transparent'}
                                 mb={2}
                                 padding="6px 8px"
                                 onClick={() => {
@@ -216,7 +216,7 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
                                 <Flex gap={2} alignItems="center">
                                     <ZBMenu
                                         variant="ghost"
-                                        btnStyles={{ height: "auto" }}
+                                        btnStyles={{ height: "auto", minWidth: "auto" }}
                                         items={[
                                             {
                                                 label: __('Update', 'zenboards'),
@@ -242,6 +242,7 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
 
                                     <ZBMenu
                                         open={plusIcon()}
+                                        btnStyles={{ height: "auto", minWidth: "auto" }}
                                         variant="plain"
                                         positioning={{
                                             placement: 'right-start',
