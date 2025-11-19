@@ -8,7 +8,6 @@ import { useDispatch, useSelector } from 'react-redux';
 import { archiveCard, deleteCard, updateCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
 import SelectAndAddMembers from '@ZBComponents/SelectAndAddMembers';
 import { addMemberToCard, removeMemberFromCard } from '@ZBRedux/slices/BoardSlice/cardMember/cardMember';
-import CustomDateDropdown from '@ZBContainers/frontend/Pages/TaskViewCopy.js/ViewTaskDrawer/CustomDateSelector';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useFormikContext } from 'formik';
 import ResizeAbleTextArea from '@ZBComponents/ResizeAbleTextArea';
@@ -24,6 +23,7 @@ import { RiCloseLargeLine } from 'react-icons/ri';
 import { FiCalendar } from 'react-icons/fi';
 
 import "./styles.scss";
+import CustomDateDropdown from '@ZBContainers/Frontend/Pages/TaskView/ViewTaskDrawer/CustomDateSelector';
 
 const ColumnCard = ({
     cardData,

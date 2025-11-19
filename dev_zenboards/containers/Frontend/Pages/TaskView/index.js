@@ -7,7 +7,7 @@ import { handleDragEnd } from './helper.js';
 import { PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
 import { getBoard } from '@ZBRedux/slices/BoardSlice/BoardSlice';
 import { getMemberListOfBoard } from '@ZBRedux/slices/BoardSlice/boardMember/boardMember';
-import TaskFilter from './components/TaskFilter';
+import TaskFilter from './components/TaskFilter.js';
 import AvatarGroupList from '@ZBComponents/AvatarGroup';
 import TaskSkeleton from '@ZBComponents/Skeletons/TasksSkeleton';
 import ZBTabs from '@ZBComponents/Chakra/Tabs';
@@ -20,7 +20,7 @@ import { FaList } from 'react-icons/fa6';
 import Backlog from './scrum/scrumComponents/TaskViewTabs/Backlog.js';
 import ActiveSprint from './scrum/scrumComponents/TaskViewTabs/ActiveSprint.js';
 
-const TaskViewCopy = () => {
+const TaskView = () => {
     const { data: kanabanBoards, scrumBoards } = useSelector((state) => state.boards);
     const [isLoading, setIsLoading] = useState(false);
     const [activeCard, setActiveCard] = useState(null);
@@ -274,4 +274,4 @@ const TaskViewCopy = () => {
     );
 };
 
-export default TaskViewCopy;
+export default TaskView;

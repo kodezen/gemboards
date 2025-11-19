@@ -8,7 +8,7 @@ import { Formik } from 'formik';
 import { useDispatch } from 'react-redux';
 import { createCard, updateCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
 import ColumnCard from './ColumnCard';
-import ViewTask from '@ZBContainers/frontend/Pages/TaskViewCopy.js/ViewTaskDrawer';
+import ViewTask from '@ZBContainers/Frontend/Pages/TaskView/ViewTaskDrawer';
 
 const SortableCard = ({
     card,

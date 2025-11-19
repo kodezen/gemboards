@@ -574,6 +574,349 @@ body.zenboards-drawer-open--start-md {
 .zen-boards-cb--role-permission, .zen-boards-cb--addons {
   gap: 0;
 }
+/*!*******************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/app.scss ***!
+  \*******************************************************************************************************************************************************************************************************************************************************************************/
+body {
+  background: #fff;
+}
+
+:root {
+  --zenboards-primary-font: "Inter", sans-serif;
+  --zenboards-primary-color: #388BFF;
+  --zenboards-primary-light: #E9F2FF;
+  --zenboards-text-color: #161A1D;
+  --zenboards-border-color: #E0E4E8;
+  --zenboards-blue-2: #1123DE;
+  --zenboards-secondary-color: #F6F7F8;
+  --zenboards-gray-color: #738496;
+  --zenboards-font-black: #141A24;
+  --zenboards-font-color: #586774;
+  --zenboards-box-shadow: 0px 0px 1px 0px rgba(20, 26, 36, 0.20), 0px 1px 2px 0px rgba(20, 26, 36, 0.10);
+}
+:root h1, :root h2, :root h3, :root h4, :root h5, :root h6, :root p, :root span, :root div, :root a, :root button, :root input, :root textarea {
+  font-family: var(--zenboards-primary-font);
+}
+
+.zenboards-select {
+  font-size: 14px;
+}
+.zenboards-select--width-full {
+  width: 100%;
+}
+.zenboards-select--120 {
+  width: 120px;
+}
+.zenboards-select--136 {
+  width: 136px;
+}
+.zenboards-select--140 {
+  width: 140px;
+}
+.zenboards-select--150 {
+  width: 150px;
+}
+.zenboards-select--164 {
+  width: 164px;
+}
+.zenboards-select--214 {
+  width: 214px;
+}
+.zenboards-select--200 {
+  width: 200px;
+}
+.zenboards-select--250 {
+  width: 250px;
+}
+.zenboards-select--300 {
+  width: 300px;
+}
+.zenboards-select .zenboards-select {
+  font-size: 14px;
+}
+.zenboards-select .zenboards-select__control {
+  border: 1px solid var(--zenboards-border-color);
+  background: #FFF;
+  border-radius: 4px;
+  box-shadow: none;
+}
+.zenboards-select .zenboards-select__control .zenboards-select__input-container .zenboards-select__input {
+  box-shadow: none;
+  height: 100%;
+  min-height: unset;
+}
+.zenboards-select .zenboards-select__menu {
+  background: #fff;
+  min-width: 100%;
+  box-shadow: 0 0 1px 0 rgba(20, 26, 36, 0.3), 0 8px 16px 0 rgba(20, 26, 36, 0.1);
+  padding: 4px;
+}
+.zenboards-select .zenboards-select__option {
+  color: var(--zenboards-font-color);
+  cursor: pointer;
+  white-space: nowrap;
+  width: calc(100% - 16px);
+  margin: 8px auto;
+  border-radius: 4px;
+}
+.zenboards-select .zenboards-select__option:hover, .zenboards-select .zenboards-select__option:active {
+  background: var(--zenboards-primary-color) !important;
+  -webkit-tap-highlight-color: none !important;
+}
+.zenboards-select .zenboards-select__option--is-focused {
+  background: var(--zenboards-primary-color) !important;
+  color: #fff !important;
+}
+.zenboards-select .zenboards-select__option--is-focused span {
+  color: #fff !important;
+}
+.zenboards-select .zenboards-select__option--is-selected {
+  background: var(--zenboards-primary-color) !important;
+  color: #fff !important;
+}
+.zenboards-select .zenboards-select__option--is-selected span {
+  color: #fff !important;
+}
+.zenboards-select .zenboards-select__multi-value {
+  background: var(--zenboards-primary-color) !important;
+}
+.zenboards-select .zenboards-select__multi-value__label {
+  color: #fff !important;
+}
+.zenboards-select .zenboards-select__multi-value__remove {
+  color: #E2483D;
+}
+.zenboards-select .zenboards-select__single-value {
+  color: #141A24;
+}
+
+.zenboards-select--transparent .zenboards-select__control {
+  border: none;
+}
+.zenboards-select--transparent .zenboards-select__placeholder {
+  font-size: 14px;
+  color: var(--zenboards-font-color);
+  font-weight: 500;
+}
+.zenboards-select--transparent .zenboards-select__indicator-separator {
+  display: none;
+}
+.zenboards-select--transparent .zenboards-select__dropdown-indicator {
+  padding: 8px 0 8px 8px;
+  color: var(--zenboards-font-color);
+  font-weight: 500;
+}
+.zenboards-select--task-view-priority {
+  width: 200px;
+  font-size: 12px;
+}
+.zenboards-select--task-view-priority .zenboards-select__indicator-separator, .zenboards-select--task-view-priority .zenboards-select__dropdown-indicator, .zenboards-select--task-view-priority .zenboards-select__indicators {
+  display: none;
+}
+.zenboards-select--task-view-priority .zenboards-select__dropdown-indicator {
+  display: none;
+}
+.zenboards-select--task-view-priority .zenboards-select__value-container {
+  padding: 0;
+}
+.zenboards-select--task-view-priority .zenboards-select__control {
+  min-height: auto;
+}
+.zenboards-select--task-view-priority .zenboards-select__input-container {
+  padding-top: 0;
+  padding-bottom: 0;
+  margin: 0;
+  color: var(--zenboards-font-color);
+}
+.zenboards-select--task-view-priority .zenboards-select__option {
+  margin: 0;
+  width: 100%;
+}
+.zenboards-select--task-view-priority .zenboards-select__menu-list {
+  padding-bottom: 0;
+  padding-top: 0;
+}
+.zenboards-select--task-view-priority-in-row {
+  background: transparent;
+}
+.zenboards-select--task-view-priority-in-row .zenboards-select__indicator-separator, .zenboards-select--task-view-priority-in-row .zenboards-select__dropdown-indicator, .zenboards-select--task-view-priority-in-row .zenboards-select__indicators {
+  display: none;
+}
+.zenboards-select--task-view-priority-in-row .zenboards-select__dropdown-indicator {
+  display: none;
+}
+.zenboards-select--task-view-priority-in-row .zenboards-select__value-container {
+  padding: 0;
+}
+.zenboards-select--task-view-priority-in-row .zenboards-select__control {
+  min-height: auto;
+  background: transparent;
+}
+
+.react-datepicker {
+  border: none;
+  padding: 0px;
+}
+.react-datepicker__header {
+  background: transparent;
+  border: none;
+}
+.react-datepicker__navigation--next {
+  left: 12px;
+}
+.react-datepicker__navigation--previous {
+  right: 12px;
+}
+.react-datepicker__month {
+  margin: 0;
+}
+.react-datepicker__month-container {
+  width: 100%;
+}
+.react-datepicker__current-month {
+  font-weight: 500;
+}
+.react-datepicker__day--selected {
+  background: var(--zenboards-primary-color);
+}
+.react-datepicker__day--selected:hover {
+  background: var(--zenboards-primary-color) !important;
+}
+
+.zenboards-notification {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 10px 16px;
+  box-shadow: 0px 12px 72px -8px rgba(16, 24, 40, 0.25);
+  border-radius: 4px;
+  background: #FFF;
+  min-width: 300px;
+  z-index: 99999999;
+}
+.zenboards-notification--dashboard {
+  position: fixed;
+  left: 50px;
+  top: 10%;
+}
+.zenboards-notification--dashboard .zenboards-btn {
+  padding: 4px;
+}
+.zenboards-notification--success {
+  background: #00AD6B;
+  color: #fff;
+}
+.zenboards-notification--info {
+  background: #7B68EE;
+  color: #fff;
+}
+.zenboards-notification--warning {
+  background: #FDB022;
+  color: #fff;
+}
+.zenboards-notification--error {
+  background: #FF4D4D;
+  color: #fff;
+}
+.zenboards-notification .zenboards-icon {
+  font-size: 24px;
+}
+.zenboards-notification .zenboards-icon:not(.zenboards-icon--close) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-width: 1px;
+  border-radius: 50%;
+  border-style: solid;
+  padding: 3px;
+}
+.zenboards-notification .zenboards-icon--check {
+  border-color: #4CAF50;
+}
+.zenboards-notification .zenboards-icon--check::before {
+  font-size: 8px;
+  color: #4CAF50;
+}
+.zenboards-notification .zenboards-icon--success {
+  border: 1px solid #91dcbf;
+  background: #F0FAF6;
+}
+.zenboards-notification .zenboards-icon--info {
+  border: 1px solid #C6BEF8;
+  background: #F2F0FD;
+}
+.zenboards-notification .zenboards-icon--warning {
+  border: 1px solid #FEDDA0;
+  background: #FFF7E9;
+}
+.zenboards-notification .zenboards-icon--error {
+  border: 1px solid #FFB2B2;
+  background: #FFEDED;
+}
+.zenboards-notification .zenboards-icon--notification {
+  font-size: 25px;
+}
+.zenboards-notification .zenboards-icon--notification::before {
+  color: #FF9800;
+}
+.zenboards-notification .zenboards-icon--information {
+  font-size: 22px;
+}
+.zenboards-notification .zenboards-icon--information::before {
+  color: #2196F3;
+}
+.zenboards-notification .zenboards-icon--information-error {
+  font-size: 22px;
+}
+.zenboards-notification .zenboards-icon--information-error::before {
+  color: #F44336;
+}
+.zenboards-notification .zenboards-btn {
+  padding: 12px 0;
+}
+.zenboards-notification .zenboards-btn--close-notification {
+  padding: 0;
+}
+.zenboards-notification .zenboards-btn .zenboards-icon--close {
+  background: transparent;
+}
+.zenboards-notification .zenboards-btn .zenboards-icon--close::before {
+  color: #fff;
+}
+.zenboards-notification__message {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 0 5px 24px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 21px;
+  margin: 0;
+}
+/*!**************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/components/Card/styles.scss ***!
+  \**************************************************************************************************************************************************************************************************************************************************************************************************/
+.zenboards-avatar {
+  position: relative;
+  display: inline-block;
+}
+
+.zenboards-avatar .zenboards-avatar-btn {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(4px);
+  transition: opacity 160ms ease, transform 160ms ease, visibility 0ms linear 160ms;
+  pointer-events: none;
+}
+
+.zenboards-avatar:hover .zenboards-avatar-btn {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  transition: opacity 160ms ease, transform 160ms ease, visibility 0ms linear 0ms;
+  pointer-events: auto;
+}
 /*!*********************************************************************************************************************************************************************************************************************************************!*\
   !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[2].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[2].use[2]!./node_modules/react-datepicker/dist/react-datepicker.css ***!
   \*********************************************************************************************************************************************************************************************************************************************/
@@ -1333,346 +1676,3 @@ h2.react-datepicker__current-month {
   vertical-align: -0.125em;
 }
 
-/*!**************************************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/components/Card/styles.scss ***!
-  \**************************************************************************************************************************************************************************************************************************************************************************************************/
-.zenboards-avatar {
-  position: relative;
-  display: inline-block;
-}
-
-.zenboards-avatar .zenboards-avatar-btn {
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(4px);
-  transition: opacity 160ms ease, transform 160ms ease, visibility 0ms linear 160ms;
-  pointer-events: none;
-}
-
-.zenboards-avatar:hover .zenboards-avatar-btn {
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(0);
-  transition: opacity 160ms ease, transform 160ms ease, visibility 0ms linear 0ms;
-  pointer-events: auto;
-}
-/*!*******************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/app.scss ***!
-  \*******************************************************************************************************************************************************************************************************************************************************************************/
-body {
-  background: #fff;
-}
-
-:root {
-  --zenboards-primary-font: "Inter", sans-serif;
-  --zenboards-primary-color: #388BFF;
-  --zenboards-primary-light: #E9F2FF;
-  --zenboards-text-color: #161A1D;
-  --zenboards-border-color: #E0E4E8;
-  --zenboards-blue-2: #1123DE;
-  --zenboards-secondary-color: #F6F7F8;
-  --zenboards-gray-color: #738496;
-  --zenboards-font-black: #141A24;
-  --zenboards-font-color: #586774;
-  --zenboards-box-shadow: 0px 0px 1px 0px rgba(20, 26, 36, 0.20), 0px 1px 2px 0px rgba(20, 26, 36, 0.10);
-}
-:root h1, :root h2, :root h3, :root h4, :root h5, :root h6, :root p, :root span, :root div, :root a, :root button, :root input, :root textarea {
-  font-family: var(--zenboards-primary-font);
-}
-
-.zenboards-select {
-  font-size: 14px;
-}
-.zenboards-select--width-full {
-  width: 100%;
-}
-.zenboards-select--120 {
-  width: 120px;
-}
-.zenboards-select--136 {
-  width: 136px;
-}
-.zenboards-select--140 {
-  width: 140px;
-}
-.zenboards-select--150 {
-  width: 150px;
-}
-.zenboards-select--164 {
-  width: 164px;
-}
-.zenboards-select--214 {
-  width: 214px;
-}
-.zenboards-select--200 {
-  width: 200px;
-}
-.zenboards-select--250 {
-  width: 250px;
-}
-.zenboards-select--300 {
-  width: 300px;
-}
-.zenboards-select .zenboards-select {
-  font-size: 14px;
-}
-.zenboards-select .zenboards-select__control {
-  border: 1px solid var(--zenboards-border-color);
-  background: #FFF;
-  border-radius: 4px;
-  box-shadow: none;
-}
-.zenboards-select .zenboards-select__control .zenboards-select__input-container .zenboards-select__input {
-  box-shadow: none;
-  height: 100%;
-  min-height: unset;
-}
-.zenboards-select .zenboards-select__menu {
-  background: #fff;
-  min-width: 100%;
-  box-shadow: 0 0 1px 0 rgba(20, 26, 36, 0.3), 0 8px 16px 0 rgba(20, 26, 36, 0.1);
-  padding: 4px;
-}
-.zenboards-select .zenboards-select__option {
-  color: var(--zenboards-font-color);
-  cursor: pointer;
-  white-space: nowrap;
-  width: calc(100% - 16px);
-  margin: 8px auto;
-  border-radius: 4px;
-}
-.zenboards-select .zenboards-select__option:hover, .zenboards-select .zenboards-select__option:active {
-  background: var(--zenboards-primary-color) !important;
-  -webkit-tap-highlight-color: none !important;
-}
-.zenboards-select .zenboards-select__option--is-focused {
-  background: var(--zenboards-primary-color) !important;
-  color: #fff !important;
-}
-.zenboards-select .zenboards-select__option--is-focused span {
-  color: #fff !important;
-}
-.zenboards-select .zenboards-select__option--is-selected {
-  background: var(--zenboards-primary-color) !important;
-  color: #fff !important;
-}
-.zenboards-select .zenboards-select__option--is-selected span {
-  color: #fff !important;
-}
-.zenboards-select .zenboards-select__multi-value {
-  background: var(--zenboards-primary-color) !important;
-}
-.zenboards-select .zenboards-select__multi-value__label {
-  color: #fff !important;
-}
-.zenboards-select .zenboards-select__multi-value__remove {
-  color: #E2483D;
-}
-.zenboards-select .zenboards-select__single-value {
-  color: #141A24;
-}
-
-.zenboards-select--transparent .zenboards-select__control {
-  border: none;
-}
-.zenboards-select--transparent .zenboards-select__placeholder {
-  font-size: 14px;
-  color: var(--zenboards-font-color);
-  font-weight: 500;
-}
-.zenboards-select--transparent .zenboards-select__indicator-separator {
-  display: none;
-}
-.zenboards-select--transparent .zenboards-select__dropdown-indicator {
-  padding: 8px 0 8px 8px;
-  color: var(--zenboards-font-color);
-  font-weight: 500;
-}
-.zenboards-select--task-view-priority {
-  width: 200px;
-  font-size: 12px;
-}
-.zenboards-select--task-view-priority .zenboards-select__indicator-separator, .zenboards-select--task-view-priority .zenboards-select__dropdown-indicator, .zenboards-select--task-view-priority .zenboards-select__indicators {
-  display: none;
-}
-.zenboards-select--task-view-priority .zenboards-select__dropdown-indicator {
-  display: none;
-}
-.zenboards-select--task-view-priority .zenboards-select__value-container {
-  padding: 0;
-}
-.zenboards-select--task-view-priority .zenboards-select__control {
-  min-height: auto;
-}
-.zenboards-select--task-view-priority .zenboards-select__input-container {
-  padding-top: 0;
-  padding-bottom: 0;
-  margin: 0;
-  color: var(--zenboards-font-color);
-}
-.zenboards-select--task-view-priority .zenboards-select__option {
-  margin: 0;
-  width: 100%;
-}
-.zenboards-select--task-view-priority .zenboards-select__menu-list {
-  padding-bottom: 0;
-  padding-top: 0;
-}
-.zenboards-select--task-view-priority-in-row {
-  background: transparent;
-}
-.zenboards-select--task-view-priority-in-row .zenboards-select__indicator-separator, .zenboards-select--task-view-priority-in-row .zenboards-select__dropdown-indicator, .zenboards-select--task-view-priority-in-row .zenboards-select__indicators {
-  display: none;
-}
-.zenboards-select--task-view-priority-in-row .zenboards-select__dropdown-indicator {
-  display: none;
-}
-.zenboards-select--task-view-priority-in-row .zenboards-select__value-container {
-  padding: 0;
-}
-.zenboards-select--task-view-priority-in-row .zenboards-select__control {
-  min-height: auto;
-  background: transparent;
-}
-
-.react-datepicker {
-  border: none;
-  padding: 0px;
-}
-.react-datepicker__header {
-  background: transparent;
-  border: none;
-}
-.react-datepicker__navigation--next {
-  left: 12px;
-}
-.react-datepicker__navigation--previous {
-  right: 12px;
-}
-.react-datepicker__month {
-  margin: 0;
-}
-.react-datepicker__month-container {
-  width: 100%;
-}
-.react-datepicker__current-month {
-  font-weight: 500;
-}
-.react-datepicker__day--selected {
-  background: var(--zenboards-primary-color);
-}
-.react-datepicker__day--selected:hover {
-  background: var(--zenboards-primary-color) !important;
-}
-
-.zenboards-notification {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  padding: 10px 16px;
-  box-shadow: 0px 12px 72px -8px rgba(16, 24, 40, 0.25);
-  border-radius: 4px;
-  background: #FFF;
-  min-width: 300px;
-  z-index: 99999999;
-}
-.zenboards-notification--dashboard {
-  position: fixed;
-  left: 50px;
-  top: 10%;
-}
-.zenboards-notification--dashboard .zenboards-btn {
-  padding: 4px;
-}
-.zenboards-notification--success {
-  background: #00AD6B;
-  color: #fff;
-}
-.zenboards-notification--info {
-  background: #7B68EE;
-  color: #fff;
-}
-.zenboards-notification--warning {
-  background: #FDB022;
-  color: #fff;
-}
-.zenboards-notification--error {
-  background: #FF4D4D;
-  color: #fff;
-}
-.zenboards-notification .zenboards-icon {
-  font-size: 24px;
-}
-.zenboards-notification .zenboards-icon:not(.zenboards-icon--close) {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-width: 1px;
-  border-radius: 50%;
-  border-style: solid;
-  padding: 3px;
-}
-.zenboards-notification .zenboards-icon--check {
-  border-color: #4CAF50;
-}
-.zenboards-notification .zenboards-icon--check::before {
-  font-size: 8px;
-  color: #4CAF50;
-}
-.zenboards-notification .zenboards-icon--success {
-  border: 1px solid #91dcbf;
-  background: #F0FAF6;
-}
-.zenboards-notification .zenboards-icon--info {
-  border: 1px solid #C6BEF8;
-  background: #F2F0FD;
-}
-.zenboards-notification .zenboards-icon--warning {
-  border: 1px solid #FEDDA0;
-  background: #FFF7E9;
-}
-.zenboards-notification .zenboards-icon--error {
-  border: 1px solid #FFB2B2;
-  background: #FFEDED;
-}
-.zenboards-notification .zenboards-icon--notification {
-  font-size: 25px;
-}
-.zenboards-notification .zenboards-icon--notification::before {
-  color: #FF9800;
-}
-.zenboards-notification .zenboards-icon--information {
-  font-size: 22px;
-}
-.zenboards-notification .zenboards-icon--information::before {
-  color: #2196F3;
-}
-.zenboards-notification .zenboards-icon--information-error {
-  font-size: 22px;
-}
-.zenboards-notification .zenboards-icon--information-error::before {
-  color: #F44336;
-}
-.zenboards-notification .zenboards-btn {
-  padding: 12px 0;
-}
-.zenboards-notification .zenboards-btn--close-notification {
-  padding: 0;
-}
-.zenboards-notification .zenboards-btn .zenboards-icon--close {
-  background: transparent;
-}
-.zenboards-notification .zenboards-btn .zenboards-icon--close::before {
-  color: #fff;
-}
-.zenboards-notification__message {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 5px 0 5px 24px;
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 21px;
-  margin: 0;
-}
