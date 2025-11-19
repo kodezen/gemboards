@@ -4,7 +4,7 @@ import { Button, Menu, Portal } from '@chakra-ui/react';
 import { IoFlagSharp } from 'react-icons/io5';
 import { commonBtn } from '../../../../assets/scss/chakra';
 
-const ColumnCardPriority = ({ priorityOptions, priorityValue, setFieldValue, handleSubmit, isListTab }) => {
+const ColumnCardPriority = ({ priorityOptions, priorityValue, setFieldValue, handleSubmit, isListTab, btnStyles }) => {
     return (
         <Menu.Root>
             <Menu.Trigger asChild>
@@ -15,6 +15,7 @@ const ColumnCardPriority = ({ priorityOptions, priorityValue, setFieldValue, han
                     borderRadius="4px"
                     border="none"
                     {...commonBtn}
+                    {...btnStyles}
                     justifyContent="flex-start"
                 >
                     {priorityOptions.find(opt => opt.value === priorityValue)?.label || (

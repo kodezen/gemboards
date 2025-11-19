@@ -7,7 +7,7 @@ import { BsPersonPlusFill } from 'react-icons/bs';
 import { plugin_root_url } from '@ZBUtils/helper';
 import { useFormikContext } from 'formik';
 
-const ColumnCardAddMember = ({ hasAssignees, disableAssigneeEdit, handleRemoveMember, btnStyles }) => {
+const ColumnCardAddMember = ({ hasAssignees, disableAssigneeEdit, handleRemoveMember, btnStyles, height, isListTab }) => {
     const { setFieldValue, values } = useFormikContext();
 
     return (
@@ -25,14 +25,14 @@ const ColumnCardAddMember = ({ hasAssignees, disableAssigneeEdit, handleRemoveMe
                                 <Avatar.Root
                                     key={item.name || item.id}
                                     className="zenboards-avatar"
-                                    boxSize="20px"
+                                    boxSize={isListTab ? "20px" : "24px"}
                                     size="xs"
                                     cursor="pointer"
                                 >
                                     <Avatar.Fallback name={item.name || item.id} />
                                     <Avatar.Image
                                         src={item?.src ? item?.src : plugin_root_url + "/assets/images/avatar_placeholder.png"}
-                                        boxSize="20px"
+                                        boxSize={isListTab ? "20px" : "24px"}
                                     />
                                     {!disableAssigneeEdit && (
                                         <Button
@@ -76,6 +76,7 @@ const ColumnCardAddMember = ({ hasAssignees, disableAssigneeEdit, handleRemoveMe
                 const members = (values?.assignees || []).filter(item => Number(item.id) !== Number(member.id))
                 setFieldValue("assignees", members)
             }}
+            height={height}
         />
     );
 };

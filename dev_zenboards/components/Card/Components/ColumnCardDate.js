@@ -6,7 +6,7 @@ import { RxCalendar } from 'react-icons/rx';
 import moment from "moment";
 import { commonBtn } from '../../../../assets/scss/chakra';
 
-const ColumnCardDate = ({ dueDate, setOpenAddDate, isOpenAddDate, columnIndex, cardIndex, formCard, isListTab, }) => {
+const ColumnCardDate = ({ dueDate, setOpenAddDate, isOpenAddDate, columnIndex, cardIndex, formCard, isListTab, btnStyles}) => {
     return (
         <>
             <Button
@@ -16,6 +16,7 @@ const ColumnCardDate = ({ dueDate, setOpenAddDate, isOpenAddDate, columnIndex, c
                 borderRadius="4px"
                 border="none"
                 {...commonBtn}
+                {...btnStyles}
                 justifyContent={dueDate ? 'center' : 'flex-start'}
                 onClick={() => { setOpenAddDate(prev => !prev); }}
             >

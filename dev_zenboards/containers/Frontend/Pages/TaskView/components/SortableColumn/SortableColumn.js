@@ -156,7 +156,7 @@ const SortableColumn = ({
       return String(d);
     }
   };
-
+  
   return (
     <Flex
       width="100%"
@@ -255,6 +255,8 @@ const SortableColumn = ({
                 </Editable.SubmitTrigger>
               </Editable.Control>
             </Editable.Root>
+
+            <Text fontSize="12px" fontWeight="500" lineHeight="16px">{column?.cards?.length > 0 && column?.cards?.length}</Text>
           </Flex>
 
           <Box display="flex" gap="4px" alignItems="center">

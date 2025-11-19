@@ -18,6 +18,7 @@ const SelectAndAddMembers = ({
     btnTitle = __('Add member', 'zenboards'),
     btnIcon = MdPersonAddAlt1,
     btnStyles,
+    height,
 }) => {
     const dispatch = useDispatch();
     const containerRef = useRef(null);
@@ -45,7 +46,7 @@ const SelectAndAddMembers = ({
     };
 
     return (
-        <Box position={'relative'}>
+        <Box position={'relative'} height={height}>
             <Button
                 aria-label="Member"
                 variant="outline"
@@ -56,7 +57,7 @@ const SelectAndAddMembers = ({
                 width="100%"
                 height="auto"
                 minWidth="auto"
-                padding={1}
+                padding={0}
                 justifyContent="flex-start"
                 onClick={() => setOpen(true)}
                 {...btnStyles}

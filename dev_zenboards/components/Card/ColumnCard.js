@@ -312,12 +312,14 @@ const ColumnCard = ({
                     <Box borderTop="1px solid var(--zenboards-border-color)">
                         <Flex alignItems="center" flexWrap="wrap" gap={2} padding="6px 12px">
                             <ColumnCardAddMember
+                                isListTab={isListTab}
                                 hasAssignees={hasAssignees}
                                 disableAssigneeEdit={disableAssigneeEdit}
                                 handleRemoveMember={handleRemoveMember}
                                 cardData={cardData}
                                 dispatch={dispatch}
-                                btnStyles={{mt: "-4px", padding: "0"}}
+                                btnStyles={{mt: !hasAssignees ? "-16px" : "-12px", padding: !hasAssignees && !isListTab ? "4px" : "0px", border: !hasAssignees ? "1px solid var(--zenboards-border-color)" : "none"}}
+                                height="20px"
                             />
 
                             <ColumnCardDate
@@ -328,6 +330,7 @@ const ColumnCard = ({
                                 cardIndex={cardIndex}
                                 formCard={formCard}
                                 isListTab={isListTab}
+                                btnStyles={{padding: "4px", border: "1px solid var(--zenboards-border-color)"}}
                             />
 
                             <ColumnCardPriority
@@ -336,6 +339,7 @@ const ColumnCard = ({
                                 setFieldValue={setFieldValue}
                                 handleSubmit={handleSubmit}
                                 isListTab={isListTab}
+                                btnStyles={{padding: "4px", border: "1px solid var(--zenboards-border-color)"}}
                             />
                         </Flex>
                     </Box >
