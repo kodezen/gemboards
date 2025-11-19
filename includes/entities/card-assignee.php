@@ -35,4 +35,18 @@ class CardAssignee extends AbstractEntity {
 		$this->set_prop( 'user_id', $value );
 	}
 
+	public function create() {
+		parent::create();
+		if ( $this->get_id() ) {
+			do_action( 'zenboards/card/user_assigned', $this->get_card_id(), $this->get_user_id(), $this->get_id() );
+		}
+	}
+
+	public function delete( bool $force_delete = false ): bool {
+		if ( parent::delete( $force_delete ) ) {
+			do_action( 'zenboards/card/user_removed', $this->get_card_id(), $this->get_user_id(), $this->get_id() );
+		}
+
+		return false;
+	}
 }
