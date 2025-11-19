@@ -294,7 +294,10 @@ export const handleDragEnd = (
   columns,
   dispatch,
   setColumns,
-  urlBoardId
+  urlBoardId,
+  isSprint = false,
+  isBacklog = false,
+  backlogCards = [],
 ) => {
   const { active, over } = event;
   setActiveCard(null);
@@ -332,9 +335,13 @@ export const handleDragEnd = (
       if (prevOrder !== col.sort_order) {
         dispatch(
           sortColumn({
-            column_id: col.id,
             sort_order: idx + 1,
             board_id: parseInt(urlBoardId, 10),
+            ...(isSprint ? {
+              sprint_id: col.id
+            } : {
+              column_id: col.id
+            })
           })
         );
       }
@@ -342,6 +349,20 @@ export const handleDragEnd = (
 
     return;
   }
+
+  // ========== BACKLOG CARD SORTING / MOVING ==========
+  if (activeType === "card" && isBacklog) {
+    if (active.id !== over?.id) {
+      const oldIndex = backlogCards.findIndex(card => `card-${card.id}` === active.id);
+      const newIndex = backlogCards.findIndex(card => `card-${card.id}` === over.id);
+
+      if (oldIndex !== -1 && newIndex !== -1) {
+        let newCardOrder = arrayMove(backlogCards, oldIndex, newIndex);
+        newCardOrder = newCardOrder.map((card, index) => ({ ...card, sort_order: index + 1 }));
+        dispatch(sortCardOrder({ board_id: urlBoardId, cards: newCardOrder }));
+      }
+    }
+  };
 
   // ========== CARD SORTING / MOVING ==========
   if (activeType === "card") {

@@ -77,3 +77,28 @@ export const updateSprint = createAsyncThunk('zenBoards/updateSprint', (formData
         return thunkAPI.rejectWithValue(error.message);
     }
 });
+
+export const deleteSprint = createAsyncThunk('zenBoards/deleteSprint', (formData, thunkAPI) => {
+    try {
+        return API.delete(`zenboards-pro/v1/sprints/${formData.id}`)
+            .then((res) => {
+                thunkAPI.dispatch(
+                    showNotification({
+                        message: __('Sprint deleted', 'zenboards'),
+                        isShow: true,
+                        type: 'success',
+                    })
+                );
+                return {sprint_id: formData.id, board_id: formData.board_id};
+            })
+    } catch (error) {
+        thunkAPI.dispatch(
+            showNotification({
+                message: error,
+                isShow: true,
+                type: 'error',
+            })
+        );
+        return thunkAPI.rejectWithValue(error.message);
+    }
+});

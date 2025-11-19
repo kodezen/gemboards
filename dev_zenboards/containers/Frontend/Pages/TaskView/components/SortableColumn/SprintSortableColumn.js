@@ -6,7 +6,6 @@ import { useDispatch, useSelector } from 'react-redux';
 import { SortableContext, useSortable, verticalListSortingStrategy } from '@dnd-kit/sortable';
 import { CSS } from "@dnd-kit/utilities";
 import { useState } from 'react';
-import { deleteColumn } from '@ZBRedux/slices/BoardSlice/columns/columns';
 import { setTaskPriority } from '@ZBRedux/slices/BoardSlice/TaskDetailsActions/TaskDetailsActions';
 import { updateCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
 import { Box, Button, Editable, Flex, Icon, IconButton } from '@chakra-ui/react';
@@ -15,12 +14,12 @@ import { primaryBtn } from '../../../../../../../assets/scss/chakra';
 import ZBTable from '@ZBComponents/Chakra/ZBTable';
 import SortableCard from '@ZBComponents/Card/SortableCard';
 import ListRow from '../SingleTaskItems/ListRow';
+import { deleteSprint, updateSprint } from '@ZBRedux/slices/BoardSlice/sprints/sprints';
 // icons
 import { RiArrowDownSLine, RiArrowUpSLine } from 'react-icons/ri';
 import { RxDragHandleDots2 } from 'react-icons/rx';
 import { LuArchive, LuCheck } from 'react-icons/lu';
 import { GoPlus } from 'react-icons/go';
-import { updateSprint } from '@ZBRedux/slices/BoardSlice/sprints/sprints';
 
 export default function SprintSortableColumn({
     index: columnIndex,
@@ -71,7 +70,7 @@ export default function SprintSortableColumn({
     });
 
     const handleDeleteColumn = (column_id) => {
-        dispatch(deleteColumn({ column_id, board_id: currentBoard?.id }));
+        dispatch(deleteSprint({ id: column_id, board_id: currentBoard?.id }));
     };
 
     const handleCardReorder = (newCards) => {

@@ -10,7 +10,7 @@ import { addTaskComment, deleteTaskComment, updateTaskComment } from "./comments
 import { addCheckListInCard, deleteCheckListInCard, toggleCheckListItem } from "./checkList/checkList";
 import { setTaskPriority, createLabel, deleteLabel, updateTaskLabels } from "./TaskDetailsActions/TaskDetailsActions";
 import { deleteProject } from "../projectSlice/projectSlice";
-import { createSprint, startSprint, updateSprint } from "./sprints/sprints";
+import { createSprint, deleteSprint, startSprint, updateSprint } from "./sprints/sprints";
 
 export const getAllWpUsers = createAsyncThunk('zenBoards/getAllWpUsers', async (_, thunkAPI) => {
     if (current_user_id === "0" || !current_user_id) return;
@@ -1258,6 +1258,14 @@ const boardSlice = createSlice({
                 sprint.goal = res.goal;
                 sprint.start_date = res.start_date;
                 sprint.end_date = res.end_date;
+            })
+            .addCase(deleteSprint.fulfilled, (state, action) => {
+                const { sprint_id, board_id } = action.payload;
+
+                const board = state.scrumBoards.find(b => Number(b.id) === Number(board_id));
+                if (!board) return;
+
+                board.sprints = board.sprints.filter(s => Number(s.id) !== Number(sprint_id));
             })
     },
 })

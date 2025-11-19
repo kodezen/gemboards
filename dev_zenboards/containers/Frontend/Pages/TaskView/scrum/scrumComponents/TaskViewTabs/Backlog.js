@@ -21,7 +21,7 @@ import { useRef } from "react";
 import { useEffect } from "react";
 import { getBoard } from "@ZBRedux/slices/BoardSlice/BoardSlice";
 import { getMemberListOfBoard } from "@ZBRedux/slices/BoardSlice/boardMember/boardMember";
-import { handleDragEnd as handleSprintDragEnd } from "../../../helper";
+import { handleDragEnd as handleBacklogDragEnd } from "../../../helper";
 import { areColumnsEqual } from "@ZBUtils/helper";
 
 /**
@@ -34,8 +34,8 @@ export default function Backlog() {
     const [activeCard, setActiveCard] = useState(null);
     const [activeColumn, setActiveColumn] = useState(null);
     const [openColumnInput, setOpenColumnInput] = useState(false);
-    const [isOpenTaskDrawer, setIsOpenTaskDrawer] = useState(false);
-    const [OpenMemberDrawer, setOpenMemberDrawer] = useState(false); // tod: work on task filter
+    const [isOpenTaskDrawer, setIsOpenTaskDrawer] = useState(false); // todo: work on task filter
+    const [OpenMemberDrawer, setOpenMemberDrawer] = useState(false); // todo: work on task filter
     const [currentColumnId, setCurrentColumnId] = useState(null);
     const [sprintOpenCardId, setSprintOpenCardId] = useState(null);
     const [openTaskInput, setOpenTaskInput] = useState(false);
@@ -116,22 +116,6 @@ export default function Backlog() {
         setActiveId(event.active.id);
     }, []);
 
-    const handleDragEnd = useCallback((event) => {
-        const { active, over } = event;
-
-        if (active.id !== over?.id) {
-            const oldIndex = backlogCards.findIndex(card => `card-${card.id}` === active.id);
-            const newIndex = backlogCards.findIndex(card => `card-${card.id}` === over.id);
-
-            if (oldIndex !== -1 && newIndex !== -1) {
-                let newCardOrder = arrayMove(backlogCards, oldIndex, newIndex);
-                newCardOrder = newCardOrder.map((card, index) => ({ ...card, sort_order: index + 1 }));
-                dispatch(sortCardOrder({ board_id: matchedBoard.id, cards: newCardOrder }));
-            }
-        }
-        setActiveId(null);
-    }, [backlogCards, matchedBoard?.id]);
-
     const formatDate = (d) => {
         if (!d) return "";
         try {
@@ -182,7 +166,7 @@ export default function Backlog() {
     };
 
     const backLogSprintProps = {
-        handleSprintDragEnd: (event) => handleSprintDragEnd(event, setActiveCard, matchedSprints, dispatch, setColumns, urlBoardId),
+        handleBacklogDragEnd: (event) => handleBacklogDragEnd(event, setActiveCard, matchedSprints, dispatch, setColumns, urlBoardId, true),
         handleSprintDragStart,
         sprintSensors,
         setActiveColumn,
@@ -292,7 +276,9 @@ export default function Backlog() {
                                 sensors={sensors}
                                 onDragStart={handleDragStart}
                                 collisionDetection={closestCenter}
-                                onDragEnd={handleDragEnd}
+                                onDragEnd={(event) =>
+                                    handleBacklogDragEnd(event, setActiveId, [], dispatch, () => { }, urlBoardId, false, true, backlogCards)
+                                }
                             >
                                 <SortableContext
                                     id={`Sortable-${matchedBoard.id}`}

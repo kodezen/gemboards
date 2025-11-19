@@ -80,9 +80,18 @@ export const deleteColumn = createAsyncThunk('zenBoards/deleteColumn', ({column_
 
 export const sortColumn = createAsyncThunk(
     'zenBoards/sortColumn',
-    async ({ column_id, sort_order, board_id }, thunkAPI) => {
+    async ({ column_id = 0, sort_order, board_id, sprint_id = 0 }, thunkAPI) => {
+
+        let params = {
+            sort_order,
+            board_id,
+        };
+
+        if(column_id) params.column_id = column_id;
+        if(sprint_id) params.sprint_id = sprint_id;
+
         try {
-            const res = await makeRequest('sort_column_order', { column_id, sort_order });
+            const res = await makeRequest('sort_column_order', params);
             thunkAPI.dispatch(
                 showNotification({
                     message: __('Column sorted successfully', 'zenboards'),
