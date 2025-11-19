@@ -67,6 +67,7 @@ const AdminSettingsForm = () => {
                         name="logo"
                         value={values?.logo}
                         saveValueHandler={(img) => setFieldValue('logo', img)}
+                        type="admin"
                     />
                 </Flex>
 

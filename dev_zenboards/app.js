@@ -15,7 +15,7 @@ import ErrorPage from '@ZBComponents/ErrorPage';
 import Notification from '@ZBComponents/Notification';
 import ProjectView from '@ZBComponents/ProjectsManagement/components/ProjectView';
 import FolderView from '@ZBComponents/ProjectsManagement/components/FolderView';
-import TaskView from '@ZBContainers/frontend/Pages/TaskView.js';
+import TaskView from '@ZBContainers/Frontend/Pages/TaskView';
 
 import './app.scss';
 
