@@ -1,7 +1,6 @@
 import React from 'react';
 import { __ } from '@wordpress/i18n';
 import { Flex,} from '@chakra-ui/react';
-import { useDispatch } from 'react-redux';
 import { closestCenter, DndContext, DragOverlay, rectIntersection } from '@dnd-kit/core';
 import SortableListPlaceholder from '../../../components/SortableListPlaceholder';
 import { SortableContext, verticalListSortingStrategy } from '@dnd-kit/sortable';
@@ -24,7 +23,7 @@ export default function BacklogSprints(props) {
         setColumns,
         matchedBoard,
         columns = [],
-        setOpenSprintModal
+        setOpenSprintModal,
     } = props;
 
     return (

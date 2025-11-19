@@ -22,6 +22,7 @@ import { useEffect } from "react";
 import { getBoard } from "@ZBRedux/slices/BoardSlice/BoardSlice";
 import { getMemberListOfBoard } from "@ZBRedux/slices/BoardSlice/boardMember/boardMember";
 import { handleDragEnd as handleSprintDragEnd } from "../../../helper";
+import { areColumnsEqual } from "@ZBUtils/helper";
 
 /**
  * ListTab Component
@@ -82,7 +83,7 @@ export default function Backlog() {
 
     useEffect(() => {
         if (!matchedBoard?.sprints?.length) return;
-        if (JSON.stringify(matchedSprints) !== JSON.stringify(allColumnsRef.current)) {
+        if (areColumnsEqual(matchedSprints, allColumnsRef.current)) {
             allColumnsRef.current = matchedSprints;
             setColumns(matchedSprints);
         }
@@ -199,9 +200,8 @@ export default function Backlog() {
         setOpenSprintModal
     };
 
-    return  (
+    return (
         <Box overflowY="auto">
-            {console.log('rendered')}
             <Flex
                 direction="column"
                 padding="16px 12px 16px 16px"
@@ -346,7 +346,7 @@ export default function Backlog() {
                                 backlogCards={backlogCards}
                                 setOpenTaskInput={setOpenTaskInput}
                             />
-                        ): null}
+                        ) : null}
 
                         {!openTaskInput ? (
                             <Button
@@ -362,7 +362,7 @@ export default function Backlog() {
                             >
                                 <GoPlus /> {__("Add Task", "zenboards")}
                             </Button>
-                        ): null}
+                        ) : null}
                     </Flex>
                 </Flex>
 
@@ -371,12 +371,14 @@ export default function Backlog() {
                 />
 
                 {/* sprint Modal */}
-                <CreateSprint
-                    isOpen={openSprintModal}
-                    onClose={() => setOpenSprintModal(false)}
-                    currentColumnId={currentColumnId}
-                    currentBoard={matchedBoard}
-                />
+                {openSprintModal && (
+                    <CreateSprint
+                        isOpen={openSprintModal}
+                        onClose={() => setOpenSprintModal(false)}
+                        currentColumnId={currentColumnId}
+                        currentBoard={matchedBoard}
+                    />
+                )}
             </Flex>
         </Box>
     );

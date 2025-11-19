@@ -3623,7 +3623,20 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_12__.createSlice
       if (!sprint) return;
       board.columns[0].cards.push(...sprint.cards);
       sprint.is_active = true;
-    }).addCase(_sprints_sprints__WEBPACK_IMPORTED_MODULE_11__.updateSprint.fulfilled, (state, action) => {
+    })
+    // .addCase(startSprint.fulfilled, (state, action) => {
+    //     const { sprint_id, board_id } = action.payload;
+
+    //     const board = state.scrumBoards.find(b => Number(b.id) === Number(board_id));
+    //     if (!board) return;
+
+    //     const sprint = board.sprints.find(s => Number(s.id) === Number(sprint_id));
+    //     if (!sprint) return;
+
+    //     board.columns[0].cards.push(...sprint.cards);
+    //     sprint.is_active = true;
+    // })
+    .addCase(_sprints_sprints__WEBPACK_IMPORTED_MODULE_11__.updateSprint.fulfilled, (state, action) => {
       const {
         sprint_id,
         board_id,
@@ -5522,6 +5535,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   admin_url: () => (/* binding */ admin_url),
 /* harmony export */   ajax_url: () => (/* binding */ ajax_url),
 /* harmony export */   app_route: () => (/* binding */ app_route),
+/* harmony export */   areColumnsEqual: () => (/* binding */ areColumnsEqual),
 /* harmony export */   baseURL: () => (/* binding */ baseURL),
 /* harmony export */   capitalizeFirstLetter: () => (/* binding */ capitalizeFirstLetter),
 /* harmony export */   copyToClipboard: () => (/* binding */ copyToClipboard),
@@ -6026,6 +6040,9 @@ const baseURL = path => {
   return `${cleanSiteUrl}${cleanCommunityPath}${path}`;
 };
 const kodeZenCustomColors = ['#F43F5E', '#0EA5E9', '#10B981', '#8B5CF6', '#F59E0B', '#64748B', '#1E293B', '#A855F7', '#14B8A6', '#F87171', '#C084FC', '#60A5FA', '#4ADE80', '#FACC15', '#FB923C', '#94A3B8', '#18181B', '#F5F5F5'];
+const areColumnsEqual = (a, b) => {
+  return JSON.stringify(a) === JSON.stringify(b);
+};
 
 /***/ }),
 

@@ -21,6 +21,7 @@ import ActiveSprint from './scrum/scrumComponents/TaskViewTabs/ActiveSprint.js';
 import { IoFilter } from "react-icons/io5";
 import { GiAncientColumns } from "react-icons/gi";
 import { FaList } from 'react-icons/fa6';
+import { areColumnsEqual } from '@ZBUtils/helper.js';
 
 const TaskView = () => {
     const { data: kanabanBoards, scrumBoards } = useSelector((state) => state.boards);
@@ -37,11 +38,11 @@ const TaskView = () => {
     const dispatch = useDispatch();
     const { boardId: urlBoardId } = useParams();
 
-    const matchedBoard = boards?.find((item) => parseInt(item.id) === parseInt(urlBoardId));
+    const matchedBoard = boards?.find((item) => Number(item.id) === Number(urlBoardId));
     const matchedColumns = matchedBoard?.columns ?? [];
     const [columns, setColumns] = useState(matchedColumns);
     const allColumnsRef = useRef(matchedColumns);
-    
+
     const isScrumBoard = matchedBoard?.board_type === 'scrum';
     const isBacklogTab = localStorage.getItem('zenboard-board-type-view') === 'backlog';
 
@@ -60,11 +61,11 @@ const TaskView = () => {
 
     useEffect(() => {
         if (!matchedBoard?.columns?.length) return;
-        if (matchedColumns !== allColumnsRef.current) {
+        if (areColumnsEqual(matchedColumns, allColumnsRef.current)) return;{
             allColumnsRef.current = matchedColumns;
             setColumns(matchedColumns);
         }
-    }, [matchedColumns?.length]);
+    }, [matchedColumns]);
 
     const sensors = useSensors(
         useSensor(PointerSensor, {

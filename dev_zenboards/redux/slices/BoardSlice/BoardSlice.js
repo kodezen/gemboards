@@ -1233,6 +1233,18 @@ const boardSlice = createSlice({
                 board.columns[0].cards.push(...sprint.cards);
                 sprint.is_active = true;
             })
+            // .addCase(startSprint.fulfilled, (state, action) => {
+            //     const { sprint_id, board_id } = action.payload;
+
+            //     const board = state.scrumBoards.find(b => Number(b.id) === Number(board_id));
+            //     if (!board) return;
+
+            //     const sprint = board.sprints.find(s => Number(s.id) === Number(sprint_id));
+            //     if (!sprint) return;
+
+            //     board.columns[0].cards.push(...sprint.cards);
+            //     sprint.is_active = true;
+            // })
             .addCase(updateSprint.fulfilled, (state, action) => {
                 const { sprint_id, board_id, res } = action.payload;
 
