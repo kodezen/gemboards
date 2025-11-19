@@ -67,7 +67,6 @@ const IconColor = ({ children, colors = [], textTitle, bgTitle, defaultTextColor
                                                         border="2px solid var(--zenboards-secondary-color)"
                                                         onClick={() => {
                                                             setTextColor(color);
-                                                            handleColorSelect(color)
                                                             if (onSelectColor) onSelectColor(color);
                                                             if (setOpenMenu) setOpenMenu(false);
                                                             if (textColorSaveHandler) textColorSaveHandler(color);
@@ -111,7 +110,7 @@ const IconColor = ({ children, colors = [], textTitle, bgTitle, defaultTextColor
                                                         cursor="pointer"
                                                         display={'absolute'}
                                                         border="2px solid var(--zenboards-secondary-color)"
-                                                        onClick={() =>{
+                                                        onClick={() => {
                                                             setBgColor(color);
                                                             if (bgColorSaveHandler) bgColorSaveHandler(color);
                                                         }}
