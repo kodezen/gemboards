@@ -299,10 +299,10 @@ const SortableColumn = ({
                 <Table.Caption />
                 <Table.Header>
                   <Table.Row bg="var(--zenboards-secondary-color)" borderBottom="1px solid var(--zenboards-border-color)">
-                    <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-color)" p="12px 8px" htmlWidth="55%">{__("Task Name", "zenboards")}</Table.ColumnHeader>
-                    <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-color)" p="12px 8px" htmlWidth="15%">{__("Assignees", "zenboards")}</Table.ColumnHeader>
-                    <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-color)" p="12px 8px" htmlWidth="15%">{__("Date", "zenboards")}</Table.ColumnHeader>
-                    <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-color)" p="12px 8px" htmlWidth="15%">{__("Priority", "zenboards")}</Table.ColumnHeader>
+                    <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-color)" p="8px 12px" htmlWidth="55%">{__("Task Name", "zenboards")}</Table.ColumnHeader>
+                    <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-color)" p="8px 12px" htmlWidth="15%">{__("Assignees", "zenboards")}</Table.ColumnHeader>
+                    <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-color)" p="8px 12px" htmlWidth="15%">{__("Date", "zenboards")}</Table.ColumnHeader>
+                    <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-color)" p="8px 12px" htmlWidth="15%">{__("Priority", "zenboards")}</Table.ColumnHeader>
                   </Table.Row>
                 </Table.Header>
               </Table.Root>

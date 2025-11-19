@@ -154,12 +154,12 @@ const ColumnCard = ({
         ) : (
             titleDraft && titleDraft.length > 30 ? (
                 <ZenBoardsTooltip content={titleDraft} delay={100} suffix="board-title">
-                    <Text fontSize={"sm"} fontWeight="normal" color="var(--zenboards-text-color)" userSelect="none" whiteSpace="nowrap" cursor="pointer" _hover={{ color: "var(--zenboards-primary-color)" }}>
+                    <Text fontSize="14px" fontWeight="400" lineHeight="20px" color="var(--zenboards-font-black)" userSelect="none" whiteSpace="nowrap" cursor="pointer" _hover={{ color: "var(--zenboards-primary-color)" }}>
                         {sliceString(titleDraft, isListTab ? 45 : 25, "...")}
                     </Text>
                 </ZenBoardsTooltip>
             ) : (
-                <Text fontSize={"sm"} fontWeight="normal" color="var(--zenboards-text-color)" userSelect="none" whiteSpace="nowrap" cursor="pointer" _hover={{ color: "var(--zenboards-primary-color)" }}>
+                <Text fontSize="14px" fontWeight="400" lineHeight="20px" color="var(--zenboards-font-black)" userSelect="none" whiteSpace="nowrap" cursor="pointer" _hover={{ color: "var(--zenboards-primary-color)" }}>
                     {titleDraft}
                 </Text>
             )
@@ -173,7 +173,7 @@ const ColumnCard = ({
                 color: "var(--zenboards-font-black)",
                 bg: "transparent",
                 height: "auto",
-                padding: "4px",
+                minWidth: "auto",
             }}
             positioning={{ placement: "bottom-end" }}
             items={[
@@ -226,7 +226,7 @@ const ColumnCard = ({
                                     transition: "background-color 0.2s ease-in-out"
                                 }}
                             >
-                                <Table.Cell htmlWidth="55%" cursor="pointer">
+                                <Table.Cell htmlWidth="55%" cursor="pointer" padding="8px 12px">
                                     <ColumnCardTitle
                                         isEditingTitle={isEditingTitle}
                                         boardId={boardId}
@@ -244,7 +244,7 @@ const ColumnCard = ({
                                     />
                                 </Table.Cell>
 
-                                <Table.Cell htmlWidth="15%">
+                                <Table.Cell htmlWidth="15%" padding="4px 12px">
                                     <ColumnCardAddMember
                                         hasAssignees={hasAssignees}
                                         disableAssigneeEdit={disableAssigneeEdit}
@@ -254,7 +254,7 @@ const ColumnCard = ({
                                     />
                                 </Table.Cell>
 
-                                <Table.Cell htmlWidth="15%">
+                                <Table.Cell htmlWidth="15%" padding="8px 12px">
                                     <ColumnCardDate
                                         dueDate={dueDate}
                                         setOpenAddDate={setOpenAddDate}
@@ -266,7 +266,7 @@ const ColumnCard = ({
                                     />
                                 </Table.Cell>
 
-                                <Table.Cell htmlWidth="15%">
+                                <Table.Cell htmlWidth="15%" padding="8px 12px">
                                     <ColumnCardPriority
                                         priorityOptions={priorityOptions}
                                         priorityValue={priorityValue}

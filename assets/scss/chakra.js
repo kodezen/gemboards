@@ -26,3 +26,10 @@ export const responsiveContent = {
     minW: { base: "100%", md: "100%", lg: "680px", xl: "700px" },
     maxW: { base: "100%", md: "100%", lg: "680px", xl: "700px" }
 };
+
+export const commonBtn = {
+    minW: "auto",
+    w: "auto",
+    height: "auto",
+    padding: "0",
+}

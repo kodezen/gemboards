@@ -2,20 +2,19 @@ import React from 'react';
 import { __ } from '@wordpress/i18n';
 import { Button, Menu, Portal } from '@chakra-ui/react';
 import { IoFlagSharp } from 'react-icons/io5';
+import { commonBtn } from '../../../../assets/scss/chakra';
 
-const ColumnCardPriority = ({priorityOptions, priorityValue, setFieldValue, handleSubmit, isListTab}) => {
+const ColumnCardPriority = ({ priorityOptions, priorityValue, setFieldValue, handleSubmit, isListTab }) => {
     return (
         <Menu.Root>
             <Menu.Trigger asChild>
                 <Button
                     variant="outline"
                     size="xs"
-                    color="var(--zenboards-font-color)"
+                    color="var(--zenboards-font-black)"
                     borderRadius="4px"
-                    height="auto"
-                    minWidth="auto"
-                    padding={1}
                     border="none"
+                    {...commonBtn}
                     justifyContent="flex-start"
                 >
                     {priorityOptions.find(opt => opt.value === priorityValue)?.label || (

@@ -11,6 +11,7 @@
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   clearBtn: () => (/* binding */ clearBtn),
+/* harmony export */   commonBtn: () => (/* binding */ commonBtn),
 /* harmony export */   primaryBtn: () => (/* binding */ primaryBtn),
 /* harmony export */   responsiveContent: () => (/* binding */ responsiveContent),
 /* harmony export */   secondaryBtn: () => (/* binding */ secondaryBtn),
@@ -71,6 +72,12 @@ const responsiveContent = {
     lg: "680px",
     xl: "700px"
   }
+};
+const commonBtn = {
+  minW: "auto",
+  w: "auto",
+  height: "auto",
+  padding: "0"
 };
 
 /***/ }),

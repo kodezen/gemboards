@@ -17,6 +17,7 @@ const SelectAndAddMembers = ({
     suffix = 'board-card',
     btnTitle = __('Add member', 'zenboards'),
     btnIcon = MdPersonAddAlt1,
+    btnStyles,
 }) => {
     const dispatch = useDispatch();
     const containerRef = useRef(null);
@@ -51,13 +52,14 @@ const SelectAndAddMembers = ({
                 size="xs"
                 color="var(--zenboards-font-color)"
                 borderRadius="4px"
-                height="auto"
-                padding={1}
                 border="none"
                 width="100%"
+                height="auto"
                 minWidth="auto"
+                padding={1}
                 justifyContent="flex-start"
                 onClick={() => setOpen(true)}
+                {...btnStyles}
             >
                 {btnIcon && <Icon as={btnIcon} />} {btnTitle}
             </Button>
