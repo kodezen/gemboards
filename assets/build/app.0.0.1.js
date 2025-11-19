@@ -2571,12 +2571,12 @@ const ZBLabel = ({
     heading: {
       fontSize: "24px",
       fontWeight: "600",
-      color: "#141A24"
+      color: "var(--zenboards-font-black)"
     },
     title: {
       fontSize: "sm",
       fontWeight: "medium",
-      color: "#141A24"
+      color: "var(--zenboards-font-black)"
     },
     subtitle: {
       fontSize: "sm",
@@ -2591,17 +2591,17 @@ const ZBLabel = ({
     basic: {
       fontSize: "14px",
       fontWeight: "500",
-      color: "var(--zencom-font-black)"
+      color: "var(--zenboards-font-black)"
     },
     simple: {
       fontSize: "14px",
       fontWeight: "400",
-      color: "var(--zencom-gray-color)"
+      color: "var(--zenboards-font-color)"
     },
     bold: {
       fontSize: "16px",
       fontWeight: "600",
-      color: "var(--zencom-font-black)"
+      color: "var(--zenboards-font-black)"
     }
   };
   const styles = variantStyles[type] || variantStyles?.title;
@@ -14328,8 +14328,10 @@ const MySettings = () => {
             gap: "20px",
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.Flex, {
               gap: "16px",
-              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.Box, {
-                flexGrow: "1",
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.Flex, {
+                direction: "column",
+                gap: "8px",
+                width: "100%",
                 children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_ZBComponents_Chakra_Label_ZBLabel__WEBPACK_IMPORTED_MODULE_3__["default"], {
                   type: "basic",
                   label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('First Name', 'zenboards')
@@ -14339,8 +14341,10 @@ const MySettings = () => {
                   value: values.first_name,
                   onChange: e => setFieldValue('first_name', e.target.value)
                 })]
-              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.Box, {
-                flexGrow: "1",
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.Flex, {
+                direction: "column",
+                gap: "8px",
+                width: "100%",
                 children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_ZBComponents_Chakra_Label_ZBLabel__WEBPACK_IMPORTED_MODULE_3__["default"], {
                   type: "basic",
                   label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Last Name', 'zenboards')
@@ -14351,7 +14355,9 @@ const MySettings = () => {
                   onChange: e => setFieldValue('last_name', e.target.value)
                 })]
               })]
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.Box, {
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.Flex, {
+              direction: "column",
+              gap: "8px",
               children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_ZBComponents_Chakra_Label_ZBLabel__WEBPACK_IMPORTED_MODULE_3__["default"], {
                 type: "basic",
                 label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Email', 'zenboards')
