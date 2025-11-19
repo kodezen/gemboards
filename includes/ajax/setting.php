@@ -47,10 +47,12 @@ class Setting extends AbstractAjaxHandler {
 				'callback'   => [ $this, 'update_settings' ],
 				'permission' => 'manage_permissions',
 				'fields'     => [
-					'title'         => 'string',
-					'path'          => 'string',
-					'logo'          => 'int',
-					'permissions'   => [
+					'title'                 => 'string',
+					'path'                  => 'string',
+					'logo'                  => 'int',
+					'load_on_entire_site'   => 'boolean',
+					'notification_position' => 'string',
+					'permissions'           => [
 						'invite_members'       => [
 							'guest'   => 'boolean',
 							'member'  => 'boolean',
@@ -118,7 +120,7 @@ class Setting extends AbstractAjaxHandler {
 							'admin'   => 'boolean',
 						],
 					],
-					'notifications' => [
+					'notifications'         => [
 						'assign_tasks'   => [
 							'zenboards' => 'boolean',
 							'email'     => 'boolean',
@@ -236,6 +238,10 @@ class Setting extends AbstractAjaxHandler {
 		$default_data  = Base::get_settings_default_data();
 		$saved_data    = Base::get_settings_saved_data();
 		$settings_data = wp_parse_args( $saved_data, $default_data );
+
+		if ( empty( $settings_data['logo'] ) ) {
+			$settings_data['logo'] = str_replace( rtrim( site_url(), '/' ), '', plugins_url( '/assets/images/logo.svg', ZENBOARDS_PLUGIN_FILE ) );
+		}
 
 		wp_send_json_success( $settings_data );
 	}

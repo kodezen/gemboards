@@ -19,6 +19,10 @@ const ResizeAbleTextArea = ({
     bg = "#fff",
     onKeyDown,
     autoFocus,
+    onBlur,
+    fontSize,
+    fontWeight,
+    lineHeight,
     ...props
 }) => {
     const textareaRef = useRef(null);
@@ -57,6 +61,10 @@ const ResizeAbleTextArea = ({
             style={style}
             onKeyDown={onKeyDown}
             autoFocus={autoFocus}
+            onBlur={onBlur}
+            fontSize={fontSize}
+            fontWeight={fontWeight}
+            lineHeight={lineHeight}
             {...props}
             css={{
                 '&::-webkit-scrollbar': {

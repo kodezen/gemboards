@@ -981,7 +981,7 @@ const boardSlice = createSlice({
                 const card = column.cards.find(c => Number(c.id) === Number(card_id));
                 if (!card) return;
 
-                card.assignee = [...(card?.assignee ?? []), res];
+                card.assignees = [...(card?.assignees ?? []), res];
             })
             .addCase(removeMemberFromCard.fulfilled, (state, action) => {
                 const { res, board_id, column_id, card_id } = action.payload;
@@ -995,7 +995,7 @@ const boardSlice = createSlice({
                 const card = column.cards.find(c => Number(c.id) === Number(card_id));
                 if (!card) return;
 
-                card.assignee = card.assignee.filter(assignee => assignee.id !== res.user_id);
+                card.assignees = card.assignees.filter(assignee => assignee.id !== res.user_id);
             })
             // task management
             .addCase(addTaskComment.fulfilled, (state, action) => {

@@ -19,7 +19,6 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useEffect } from 'react';
 import { getProfileSettings } from '@ZBRedux/slices/settingSlice/settingSlice';
 
-
 const Profile = () => {
     const profileSettings = useSelector((state) => state.settings.profileSettings);
     const [selectedMenu, setSelectedMenu] = useState('tasks');

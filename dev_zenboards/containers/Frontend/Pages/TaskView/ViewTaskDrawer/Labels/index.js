@@ -144,46 +144,49 @@ const Labels = ({ cardData = {} }) => {
   const selectedLabels = values.labels || [];
 
   return (
-    <Flex wrap="wrap" gap="6px" mb="6px">
+    <Flex wrap="wrap" gap="6px">
       {selectedLabels.map((l) => (
-        <Text
+        <Button
+          onClick={() => {
+            setIsOpen((o) => !o);
+            setIsFormOpen(false);
+          }}
+          size="xs"
+          color={l?.meta?.text_color || l?.text_color || '#000'}
+          bg={l?.meta?.bg_color || l?.bg_color || '#f0f0f0'}
+          key={l?.id}
           fontSize="12px"
           fontWeight="500"
-          color={l?.meta?.text_color || l?.text_color || '#000'}
-          key={l?.id}
-          align="center"
           padding="4px 8px"
-          borderRadius="4px"
-          lineHeight="20px"
-          bg={l?.meta?.bg_color || l?.bg_color || '#f0f0f0'}
+          lineHeight="16px"
+          height="auto"
+          justifyContent="flex-start"
         >
           {l?.name}
-        </Text>
+        </Button>
       ))}
 
       {/* Trigger Button */}
-      <Button
+      <Text
         onClick={() => {
           setIsOpen((o) => !o);
           setIsFormOpen(false);
         }}
-        size="xs"
-        bg="var(--zenboards-secondary-color)"
-        color="#A2ADB9"
-        fontSize="12px"
+        cursor="pointer"
+        color="gray.400" 
+        fontSize="14px" 
+        lineHeight="16px" 
         fontWeight="500"
-        padding="8px 4px"
-        justifyContent="flex-start"
       >
         {__('Add label', 'zenboards')}
-      </Button>
+      </Text>
 
       {/* Label Dropdown */}
       {isOpen && (
         <Flex
           ref={dropdownRef}
           position="absolute"
-          top="24%"
+          top="32%"
           left="160px"
           width="300px"
           bg="#FFF"
@@ -194,7 +197,20 @@ const Labels = ({ cardData = {} }) => {
           p="4px"
           zIndex="1000"
         >
-          <Flex flexDir="column" gap="8px" maxH="200px" overflowY="auto" width="100%">
+          <Flex flexDir="column" gap="8px" maxH="200px" overflowY="auto" width="100%"
+            css={{
+              '&::-webkit-scrollbar': {
+                width: '4px',
+              },
+              '&::-webkit-scrollbar-track': {
+                width: '6px',
+              },
+              '&::-webkit-scrollbar-thumb': {
+                background: "gray.600",
+                borderRadius: '24px',
+              },
+            }}
+          >
             {mergedLabels.length ? (
               mergedLabels.map((label) => {
                 const isChecked = selectedLabels.some(
@@ -290,7 +306,7 @@ const Labels = ({ cardData = {} }) => {
         <Flex
           ref={dropdownRef}
           position="absolute"
-          top="31%"
+          top="32%"
           left="160px"
           width="300px"
           bg="#FFF"

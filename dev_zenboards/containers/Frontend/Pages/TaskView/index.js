@@ -1,18 +1,19 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { __ } from '@wordpress/i18n';
-import { Button, Flex } from '@chakra-ui/react';
+import { Button, Flex, Icon } from '@chakra-ui/react';
 import { useParams } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { handleDragEnd } from './helper.js';
 import { PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
 import { getBoard } from '@ZBRedux/slices/BoardSlice/BoardSlice';
 import { getMemberListOfBoard } from '@ZBRedux/slices/BoardSlice/boardMember/boardMember';
-import TaskFilter from './components/TaskFilter.js';
+import TaskFilter from './TaskFilter.js';
 import AvatarGroupList from '@ZBComponents/AvatarGroup';
 import TaskSkeleton from '@ZBComponents/Skeletons/TasksSkeleton';
 import ZBTabs from '@ZBComponents/Chakra/Tabs';
 import ListTab from './components/TaskViewTabs/ListTab.js';
 import GridTab from './components/TaskViewTabs/GridTab.js';
+import { ViewTaskDetails } from './ViewTaskDrawer/index.js';
 //icons
 import { IoFilter } from "react-icons/io5";
 import { GiAncientColumns } from "react-icons/gi";
@@ -22,6 +23,7 @@ import ActiveSprint from './scrum/scrumComponents/TaskViewTabs/ActiveSprint.js';
 
 const TaskView = () => {
     const { data: kanabanBoards, scrumBoards } = useSelector((state) => state.boards);
+    const boards = [...kanabanBoards, ...scrumBoards];
     const [isLoading, setIsLoading] = useState(false);
     const [activeCard, setActiveCard] = useState(null);
     const [activeColumn, setActiveColumn] = useState(null);
@@ -34,14 +36,9 @@ const TaskView = () => {
     const dispatch = useDispatch();
     const { boardId: urlBoardId } = useParams();
 
-    const tabView = localStorage.getItem("zenboard-board-type-view") || "backlog";
-    const isBacklogTab = tabView === "backlog";
-
-    const matchedBoard = [...kanabanBoards, ...scrumBoards].find((item) => parseInt(item.id) === parseInt(urlBoardId));
-    const isScrumBoard = matchedBoard?.board_type === 'scrum';
-    const matchedColumns = matchedBoard?.columns ?? [];
-    const [columns, setColumns] = useState(matchedColumns);
-    const allColumnsRef = useRef(matchedColumns);
+    const matchedBoard = boards?.find((item) => parseInt(item.id) === parseInt(urlBoardId));
+    const [columns, setColumns] = useState(matchedBoard?.columns ?? []);
+    const allColumnsRef = useRef(matchedBoard?.columns ?? []);
 
     useEffect(() => {
         if (isBacklogTab) return;
@@ -236,7 +233,7 @@ const TaskView = () => {
                         defaultValue="List"
                         localStorageKey="zenboard-board-type-view"
                         externalItem={
-                            <Flex alignItems="center" gap="8px" mt="-8px">
+                            <Flex alignItems="center" gap="8px">
                                 <AvatarGroupList
                                     avatars={matchedBoard?.board_assignee}
                                     onClick={() => setOpenMemberDrawer(true)}
@@ -251,8 +248,18 @@ const TaskView = () => {
                                 boardId={urlBoardId}
                                 /> */}
 
-                                <Button variant="outline" size="sm" onClick={() => setIsOpenTaskDrawer(!isOpenTaskDrawer)}>
-                                    <IoFilter />
+                                <Button
+                                    variant="outline"
+                                    fontSize="12px"
+                                    fontWeight="500"
+                                    lineHeight="16px"
+                                    height="32px"
+                                    marginBottom="4px"
+                                    padding="4px 8px"
+                                    size="xs"
+                                    onClick={() => setIsOpenTaskDrawer(!isOpenTaskDrawer)}
+                                >
+                                    <Icon as={IoFilter} boxSize="16px" />
                                     {__('Filter', 'zenboards')}
                                 </Button>
                             </Flex>
@@ -270,6 +277,8 @@ const TaskView = () => {
                     />
                 </>
             )}
+
+            <ViewTaskDetails />
         </>
     );
 };

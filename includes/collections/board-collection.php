@@ -40,7 +40,7 @@ class BoardCollection extends AbstractCollection {
 		} else {
 			global $wpdb;
 			$results = $wpdb->get_results(
-				$wpdb->prepare( "SELECT board.id from {$wpdb->prefix}zenboards_boards board INNER JOIN {$wpdb->prefix}zenboards_roles role ON role.object_id = board.project_id AND role.object_type = 'project' AND role.user_id = %d", $user_id )
+				$wpdb->prepare( "SELECT board.id from {$wpdb->prefix}zenboards_boards board INNER JOIN {$wpdb->prefix}zenboards_roles role ON role.object_id = board.project_id AND role.object_type = 'project' AND role.user_id = %d GROUP BY board.id", $user_id )
 			);
 		}
 

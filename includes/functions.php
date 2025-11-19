@@ -295,7 +295,24 @@ if ( ! function_exists( 'zenboard_board_member_removed' ) ) {
 	}
 }
 
+if ( ! function_exists( 'zenboards_top_bar_link' ) ) {
+	function zenboards_top_bar_link( $wp_admin_bar ): void {
+		if ( ! is_admin() && ! is_user_logged_in() ) {
+			return;
+		}
 
+		$wp_admin_bar->add_node( [
+			'id'     => 'visit_workspace',
+			'title'  => __( 'Visit Workspace', 'zenboards' ),
+			'href'   => home_url( Helper::get_settings( 'path', '' ) ),
+			'meta'   => [
+				'target' => '_blank',
+				'title'  => 'Visit the workspace area',
+			],
+			'parent' => 'site-name',
+		] );
+	}
+}
 
 // $current_user = wp_get_current_user();
 // $comment = sprintf(

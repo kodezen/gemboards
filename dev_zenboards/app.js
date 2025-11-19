@@ -20,13 +20,13 @@ import TaskView from '@ZBContainers/Frontend/Pages/TaskView';
 import './app.scss';
 
 const basePathName = () => {
-    const pathSegments = window.location.pathname.split('/');
-    const cleanPath = path.startsWith("/") ? path.slice(1) : path;
-    const workspaceIndex = pathSegments.findIndex(segment => segment === cleanPath);
+  const pathSegments = window.location.pathname.split('/');
+  const cleanPath = path.startsWith("/") ? path.slice(1) : path;
+  const workspaceIndex = pathSegments.findIndex(segment => segment === cleanPath);
 
-    return workspaceIndex !== -1
-        ? '/' + pathSegments.slice(1, workspaceIndex + 1).join('/')
-        : '';
+  return workspaceIndex !== -1
+    ? '/' + pathSegments.slice(1, workspaceIndex + 1).join('/')
+    : '';
 }
 
 const routes = createBrowserRouter(

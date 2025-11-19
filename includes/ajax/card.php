@@ -5,6 +5,8 @@ namespace ZenBoards\Ajax;
 use WP_Error;
 use ZenBoards\Classes\AbstractAjaxHandler;
 use ZenBoards\Classes\Exception\ZenboardsException;
+use ZenBoards\Classes\Exception\ZenboardsInvalidArgumentException;
+use ZenBoards\Collections\CardAssigneeCollection;
 use ZenBoards\entities\CardAssignee;
 use ZenBoards\WpOrm\DB;
 use ZenBoards\Schemas\CardSchema;
@@ -168,20 +170,70 @@ class Card extends AbstractAjaxHandler {
 			wp_set_object_terms( $card->get_task_id(), [], 'zenboards_label' );
 		}
 
-		if ( ! empty( $request['assignees'] ) ) {
-			$assignees = explode( ',', $request['assignees'] );
+		$assignees = explode( ',', $request['assignees'] ?? '' );
+		if ( ! empty( $assignees ) ) {
 			$assignees = array_map( 'trim', $assignees );
 			$assignees = array_map( 'absint', $assignees );
+
+			if ( ! empty( $request['id'] ) ) {
+				$delete_assignee_ids = [];
+				foreach ( $card->get_assignees() as $card_assignee ) {
+					if ( ! in_array( $card_assignee->get_user_id(), $assignees ) ) {
+						$delete_assignee_ids[] = $card_assignee->get_id();
+					}
+				}
+
+				if ( ! empty( $delete_assignee_ids ) ) {
+					try {
+						$card_assignees = new CardAssigneeCollection( [
+							'per_page' => - 1,
+							'where'    => [
+								[
+									'key'     => 'id',
+									'value'   => $delete_assignee_ids,
+									'compare' => 'IN'
+								]
+							]
+						] );
+						foreach ( $card_assignees->get_results() as $card_assignee ) {
+							try {
+								$card_assignee->delete();
+							} catch ( ZenboardsException $e ) {
+							}
+						}
+					} catch ( ZenboardsInvalidArgumentException $e ) {
+					}
+				}
+			}
 
 			if ( ! empty( $assignees ) ) {
 				foreach ( $assignees as $assignee ) {
 					$this->assign_user_in_card( absint( $assignee ), $card->get_id() );
 				}
 			}
+		} else {
+			if ( ! empty( $request['id'] ) ) {
+				foreach ( $card->get_assignees() as $assignee ) {
+					try {
+						$assignee->delete();
+					} catch ( ZenboardsException $e ) {
+					}
+				}
+			}
 		}
 
 		do_action( 'zenboards/card/created', $card );
-		wp_send_json_success( $this->get_card_data( $card ) );
+
+		$assignee_list = array_map( function ( $assignee ) {
+			return [
+				'id'     => $assignee->get_user_id(),
+				'name'   => get_the_author_meta( 'display_name', $assignee->get_user_id() ),
+				'avatar' => get_avatar_url( $assignee->get_user_id(), [ 'size' => 96 ] ),
+			];
+		}, $card->get_assignees( true ) );
+		wp_send_json_success( array_merge( $this->get_card_data( $card ), [
+			'assignees' => $assignee_list
+		] ) );
 	}
 
 	public function move_card( $request ) {

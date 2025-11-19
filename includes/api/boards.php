@@ -454,7 +454,7 @@ class Boards extends WP_REST_Controller {
 								'type'        => 'array',
 								'items'       => [
 									'type'       => 'object',
-									'required'   => [ 'id', 'title', 'date_time', 'assignee' ],
+									'required'   => [ 'id', 'title', 'date_time', 'assignees' ],
 									'properties' => [
 										'id'                   => [
 											'description' => __( 'ID of the card.', 'zenboards' ),
@@ -484,7 +484,7 @@ class Boards extends WP_REST_Controller {
 											'description' => __( 'Due date of this card.', 'zenboards' ),
 											'type'        => 'string',
 										],
-										'assignee'             => [
+										'assignees'            => [
 											'description' => __( 'List of assigned users.', 'zenboards' ),
 											'type'        => 'array',
 											'items'       => [
@@ -738,7 +738,7 @@ class Boards extends WP_REST_Controller {
 				];
 			}, $card->get_checklists() );
 
-			$comments     = get_comments( [ 'post_id' => $task_id, 'status' => 'approve' ] );
+			$comments     = get_comments( [ 'post_id' => $task_id, 'type' => 'task_comment', 'status' => 'approve' ] );
 			$comment_data = array_map( function ( $comment ) {
 				return [
 					'id'        => (int) $comment->comment_ID,
@@ -748,6 +748,16 @@ class Boards extends WP_REST_Controller {
 					'avatar'    => get_avatar_url( $comment->user_id, [ 'size' => 96 ] ),
 				];
 			}, $comments );
+
+			$activity_data = array_map( function ( $comment ) {
+				return [
+					'id'        => (int) $comment->comment_ID,
+					'content'   => $comment->comment_content,
+					'date_time' => get_comment_date( 'Y-m-d H:i', $comment ),
+					'author'    => $comment->comment_author,
+					'avatar'    => get_avatar_url( $comment->user_id, [ 'size' => 96 ] ),
+				];
+			}, get_comments( [ 'post_id' => $task_id, 'type' => 'activity', 'status' => 'approve' ] ) );
 
 			$card_data[] = [
 				'id'                   => $card->get_id(),
@@ -760,9 +770,9 @@ class Boards extends WP_REST_Controller {
 				'description'          => $task_description,
 				'sort_order'           => $card->get_sort_order(),
 				'due_date'             => $card->get_due_date() ? $card->get_due_date()->format( 'Y-m-d' ) : '',
-				'assignee'             => $assignee_list,
+				'assignees'            => $assignee_list,
 				'comments'             => $comment_data,
-				'activity'             => [],
+				'activity'             => $activity_data,
 				'priority'             => $priority_data,
 				'labels'               => $labels_data,
 				'attachments'          => $attachments,

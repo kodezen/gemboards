@@ -26,4 +26,12 @@
             background: var(--zenboards-primary-color) !important;
         }
     }
+    &__day--keyboard-selected {
+        background: var(--zenboards-primary-color);
+        color: #fff;
+        &:hover {
+            color: #fff;
+            background: var(--zenboards-primary-color) !important;
+        }
+    }
 }

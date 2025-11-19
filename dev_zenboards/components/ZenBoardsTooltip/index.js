@@ -32,11 +32,18 @@ const ZenBoardsTooltip = ({
 
     const hideTooltip = () => {
         if (!shouldShow) return;
-        
-        timeoutRef.current = setTimeout(() => {
-            setVisible(false);
+
+        if (timeoutRef.current) {
+            clearTimeout(timeoutRef.current);
             timeoutRef.current = null;
-        }, delay);
+        }
+
+        if (visible) {
+            timeoutRef.current = setTimeout(() => {
+                setVisible(false);
+                timeoutRef.current = null;
+            }, delay);
+        }
     };
 
     const handleTooltipMouseEnter = () => {

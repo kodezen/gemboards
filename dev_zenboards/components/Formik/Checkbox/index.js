@@ -4,8 +4,8 @@ import { Field, useFormikContext } from 'formik';
 import SwitchControl from './SwitchControl';
 import { __ } from '@wordpress/i18n';
 import _ from 'lodash';
-import { VStack } from '@chakra-ui/react';
-import ZBLabel from '@ZBComponents/Chakra/Label/ZBLabel';
+import { VStack, Text } from '@chakra-ui/react';
+
 import '../styles/styles.scss'
 import '../styles/suffix.scss'
 
@@ -23,7 +23,7 @@ const Checkbox = ({
 	checked = false,
 	type = 'toggle',
 }) => {
-  const is_pro = window?.appConfig?.isPro || false;
+	const is_pro = window?.appConfig?.isPro || false;
 	const id = _.uniqueId(name + '_');
 	const isProOption = !is_pro && isPro;
 	const formik = useFormikContext();
@@ -54,14 +54,19 @@ const Checkbox = ({
 							{title && (
 								<VStack align="start" spacing={1}>
 									<label htmlFor={id}>
-										<ZBLabel type='basic' label={title} />
+										<Text fontSize="14px" fontWeight="500" lineHeight='20px' margin="0" color="var(--zenboards-font-black)">
+											{title}
+										</Text>
 										{isProOption && (
 											<span className="zen-boards-pro-badge">
 												{__('PRO', 'zencommunity')}
 											</span>
-									)} 
+										)}
 									</label>
-									{subtitle && <ZBLabel type="simple" label={subtitle} />}
+									{subtitle &&
+										<Text fontSize="12px" fontWeight="400" lineHeight='16px' color="var(--zenboards-font-color)">
+											{subtitle}
+										</Text>}
 								</VStack>
 							)}
 						</>
@@ -94,14 +99,18 @@ const Checkbox = ({
 					) : (
 						<VStack align="start" spacing={1}>
 							<label htmlFor={id}>
-								<ZBLabel type='basic' label={title} />
-								 {isProOption && ( 
+								<Text fontSize="14px" fontWeight="500" lineHeight='20px' margin="0" color="var(--zenboards-font-black)">
+									{title}
+								</Text>
+								{isProOption && (
 									<span className="zen-boards-pro-badge">
 										{__('PRO', 'zencommunity')}
 									</span>
-							)} 
+								)}
 							</label>
-							{subtitle && <ZBLabel type="simple" label={subtitle} />}
+							{subtitle && <Text fontSize="12px" fontWeight="400" lineHeight='16px' color="var(--zenboards-font-color)">
+								{subtitle}
+							</Text>}
 						</VStack>
 					)}
 
@@ -122,7 +131,9 @@ const Checkbox = ({
 									: handleCheckboxChange
 							}
 						/>
-						{desc && <ZBLabel type="simple" label={desc} />}
+						{desc && <Text fontSize="12px" fontWeight="400" lineHeight='16px' color="var(--zenboards-font-color)">
+							{desc}
+						</Text>}
 					</div>
 				</div>
 			)}

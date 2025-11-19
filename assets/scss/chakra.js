@@ -2,7 +2,8 @@ export const settingsContent = {
     flexDirection: "column",
     w: { base: "100%", sm: "100%", md: "100%", xl: "900px" },
     mx: "auto",
-    padding: { base: "12px", sm: "12px", md: "0" }
+    padding: { base: "12px", sm: "12px", md: "0" },
+    mb: "200px"
 };
 
 export const settingsInner = {

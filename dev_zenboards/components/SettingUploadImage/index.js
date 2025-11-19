@@ -9,7 +9,6 @@ import { RiDeleteBin6Line } from 'react-icons/ri';
 import ZBLabel from '@ZBComponents/Chakra/Label/ZBLabel';
 import { useDispatch } from 'react-redux';
 
-
 const propTypes = {
 	name: PropTypes.string,
 	value: PropTypes.number,
@@ -31,6 +30,7 @@ export default function SettingsUploadImage(props) {
 		imageSize = '700x430 pixels',
 		supportedFile = '.JPG, .JPEG, .PNG',
 		suffix = '',
+		type= 'settings'
 	} = props;
 	const { setFieldValue } = useFormikContext();
 	const dispatch = useDispatch();
@@ -67,69 +67,125 @@ export default function SettingsUploadImage(props) {
 
 	return (
 		<React.Fragment>
-			<Flex width={"100%"} justifyContent={"flex-end"} direction={'row-reverse'} gap={'16px'}>
-				<Flex flexDirection="column" gap="4px" alignItems="flex-start">
-					{/* <ZBLabel type='basic' 
-					label={__("Profile image", "zenboards")} />
-					<ZBLabel type='simple' 
-					label={__("Upload logo with recommended 180x180px size", "zenboards")} /> */}
+			{type === "settings" ? (
+				<Flex width={"100%"} justifyContent={"flex-end"} direction={'row-reverse'} gap={'16px'}>
+					<Flex flexDirection="column" gap="4px" alignItems="flex-start">
+						{title && <ZBLabel type="basic" label={title} />}
+						{subtitle && <ZBLabel type="simple" label={subtitle} />}
 
-					{title && <ZBLabel type="basic" label={title} />}
-				  {subtitle && <ZBLabel type="simple" label={subtitle} />}
+						<Button bg={"var(--zenboards-primary-color)"} size={"xs"} padding={"4px 8px"} marginTop={"12px"} fontSize={"12px"}
+							onClick={(e) => uploadImageHandler(e)}
+						>
+							{__('Upload', 'zenboards')}
+						</Button>
+					</Flex>
 
-					<Button bg={"var(--zenboards-primary-color)"} size={"xs"} padding={"4px 8px"} marginTop={"12px"} fontSize={"12px"} 
-					onClick={(e) => uploadImageHandler(e)}
-					>
-						{__('Upload', 'zenboards')}
-					</Button>
+					{loading ? (
+						<div className="zenboards-preloader">
+							<Skeleton height="200px" />
+						</div>
+					) : (
+						<>
+							{(Object.keys(attachment).length === 0) ? (
+								<Flex direction={'column'} padding={"30px"} height={"fit-content"} alignItems={"center"} border={"2px dashed #CBD1D7"} borderRadius={"100%"} >
+									<HiOutlineUpload width="18px" />
+								</Flex>
+							) : (
+								<>
+									{(Object.keys(attachment).length > 0) && (
+										<Flex
+											backgroundImage={`url(${attachment?.url || plugin_root_url + 'assets/images/avatar_placeholder.png'}) `}
+											backgroundRepeat={"no-repeat"}
+											backgroundSize={"contain"}
+											backgroundPosition={"right"}
+											width="150px"
+											height='96px'
+											position={"relative"}
+										>
+											<Box
+												variant='plain'
+												rounded="full"
+												position="absolute"
+												left="-8px"
+												top="-10px"
+												height='25px'
+												width='25px'
+												border-radius="100%"
+												background="red"
+												color="white"
+												padding={0}
+												onClick={removeFeaturedImage}>
+												<Flex width='100%' height='100%' justifyContent='center' alignItems='center'>
+													<RiDeleteBin6Line size={12} />
+												</Flex>
+											</Box>
+										</Flex>
+									)}
+								</>
+							)}
+						</>
+					)}
 				</Flex>
-				
-				{loading ? (
-					<div className="zenboards-preloader">
-						<Skeleton height="200px" />
-					</div>
-				) : (
-					<>
-						{(Object.keys(attachment).length === 0) ? (
-							<Flex direction={'column'} padding={"30px"} height={"fit-content"} alignItems={"center"} border={"2px dashed #CBD1D7"} borderRadius={"100%"} >
-								<HiOutlineUpload width="18px" />
-							</Flex>
-						) : (
-							<>
-								{(Object.keys(attachment).length > 0) && (
-									<Flex
-										backgroundImage={`url(${attachment?.url || plugin_root_url + 'assets/images/avatar_placeholder.png'}) `}
-										backgroundRepeat={"no-repeat"}
-										backgroundSize={"contain"}
-										backgroundPosition={"right"}
-										width="150px"
-										height='96px'
-										position={"relative"}
-									>
-										<Box
-										variant='plain' 
-										rounded="full" 
-										position= "absolute" 
-										left= "-8px" 
-										top= "-10px"
-										height='25px' 
-										width='25px' 
-										border-radius= "100%" 
-										background= "red" 
-										color= "white"
-										padding={0}
-										onClick={removeFeaturedImage}>
-											<Flex width='100%' height='100%' justifyContent='center' alignItems='center'>
-												<RiDeleteBin6Line size={12}/>
-											</Flex>
-										</Box>
-									</Flex>
-								)}
-							</>
-						)}
-					</>
-				)}
-			</Flex>
+			) : (
+				<Flex width={"100%"} justifyContent={"flex-end"} direction={'row-reverse'} gap={'16px'}>
+					<Flex flexDirection="column" gap="4px" alignItems="flex-start">
+						{title && <ZBLabel type="basic" label={title} />}
+						{subtitle && <ZBLabel type="simple" label={subtitle} />}
+
+						<Button bg={"#388BFF"} color="#fff" size={"xs"} padding={"4px 8px"} marginTop={"12px"} fontSize={"12px"}
+							onClick={(e) => uploadImageHandler(e)}
+						>
+							{__('Upload', 'zenboards')}
+						</Button>
+					</Flex>
+
+					{loading ? (
+						<div className="zenboards-preloader">
+							<Skeleton height="200px" />
+						</div>
+					) : (
+						<>
+							{(Object.keys(attachment).length === 0) ? (
+								<Flex direction={'column'} padding={"30px"} height={"fit-content"} alignItems={"center"} border={"2px dashed #CBD1D7"} borderRadius={"100%"} >
+									<HiOutlineUpload width="18px" />
+								</Flex>
+							) : (
+								<>
+									{(Object.keys(attachment).length > 0) && (
+										<Flex
+											backgroundImage={`url(${attachment?.url || plugin_root_url + 'assets/images/avatar_placeholder.png'}) `}
+											backgroundRepeat={"no-repeat"}
+											backgroundSize={"contain"}
+											backgroundPosition={"right"}
+											width="150px"
+											height='96px'
+											position={"relative"}
+										>
+											<Box
+												variant='plain'
+												rounded="full"
+												position="absolute"
+												left="-8px"
+												top="-10px"
+												height='25px'
+												width='25px'
+												border-radius="100%"
+												background="red"
+												color="white"
+												padding={0}
+												onClick={removeFeaturedImage}>
+												<Flex width='100%' height='100%' justifyContent='center' alignItems='center'>
+													<RiDeleteBin6Line size={12} />
+												</Flex>
+											</Box>
+										</Flex>
+									)}
+								</>
+							)}
+						</>
+					)}
+				</Flex>
+			)}
 		</React.Fragment>
 	);
 }
