@@ -9,7 +9,6 @@ import { RiDeleteBin6Line } from 'react-icons/ri';
 import ZBLabel from '@ZBComponents/Chakra/Label/ZBLabel';
 import { useDispatch } from 'react-redux';
 
-
 const propTypes = {
 	name: PropTypes.string,
 	value: PropTypes.number,
