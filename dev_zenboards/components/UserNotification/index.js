@@ -76,12 +76,12 @@ const UserNotification = () => {
                 }}
                 ref={buttonRef}
                 variant="outline"
-                padding="5px"
+                padding="6px"
                 minWidth="auto"
                 height="auto"
                 size="xs"
             >
-                <IoMdNotificationsOutline size={20} />
+                <Icon as={IoMdNotificationsOutline} boxSize="16px" />
 
                 {Number(unread) !== 0 && (
                     <Text
@@ -106,16 +106,27 @@ const UserNotification = () => {
                     top={'45px'}
                     right={'0'}
                     zIndex={'999'}
-                    borderStyle={"solid"}
-                    borderColor={"#CBD1D7"}
-                    backgroundColor={"white"}
-                    borderWidth={'1px'}
+                    border="1px solid var(--zenboards-border-color)"
+                    bg="#fff"
                     width={'400px'}
                     height={'500px'}
                     overflowY='auto'
                     display={'flex'}
                     flexDirection={'column'}
-                    gap={'10px'}
+                    gap={'8px'}
+                    css={{
+                        '&::-webkit-scrollbar': {
+                            width: '4px',
+                        },
+                        '&::-webkit-scrollbar-track': {
+                            width: '6px',
+                        },
+                        '&::-webkit-scrollbar-thumb': {
+                            background: "var(--zenboards-gray-color)",
+                            borderRadius: '30px',
+                        },
+                    }}
+                    boxShadow="var(--zenboards-box-shadow)"
                 >
                     <Flex
                         justifyContent={'space-between'}
@@ -129,6 +140,10 @@ const UserNotification = () => {
                         <Button
                             background={"transparent"}
                             border={'none'}
+                            minWidth="auto"
+                            width="auto"
+                            height="auto"
+                            padding="0"
                             onClick={handlerMarkAllAsRead}
                         >
                             <ZenBoardsTooltip position="left" variant='black' content={__("Mark all as read", "zenboards")} >
@@ -165,6 +180,7 @@ const UserNotification = () => {
                             let url = '/boards'
                             if (boardID) url += `/${boardID}`;
                             if (taskID && taskTitle) url += `?task_id=${taskID}&title=${taskTitle}`;
+
                             return (
                                 <Flex gap="10px" marginBottom="16px" key={index} padding="0 12px">
                                     {item?.meta?.user?.avatar_url && (

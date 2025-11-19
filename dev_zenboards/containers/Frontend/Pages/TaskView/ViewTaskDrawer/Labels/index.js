@@ -173,9 +173,9 @@ const Labels = ({ cardData = {} }) => {
           setIsFormOpen(false);
         }}
         cursor="pointer"
-        color="gray.400" 
-        fontSize="14px" 
-        lineHeight="16px" 
+        color="gray.400"
+        fontSize="14px"
+        lineHeight="16px"
         fontWeight="500"
       >
         {__('Add label', 'zenboards')}
@@ -206,8 +206,8 @@ const Labels = ({ cardData = {} }) => {
                 width: '6px',
               },
               '&::-webkit-scrollbar-thumb': {
-                background: "gray.600",
-                borderRadius: '24px',
+                background: "var(--zenboards-gray-color)",
+                borderRadius: '30px',
               },
             }}
           >

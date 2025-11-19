@@ -120,10 +120,10 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
                         padding="4px"
                         minWidth="auto"
                         height="auto"
-                        _hover={{bg: "var(--zenboards-secondary-color)"}}
+                        _hover={{ bg: "var(--zenboards-secondary-color)" }}
                         onClick={() => setOpenModal(true)}
                     >
-                        <Icon as={GoPlus} color="var(--zenboards-font-black)" boxSize="16px" /> 
+                        <Icon as={GoPlus} color="var(--zenboards-font-black)" boxSize="16px" />
                     </Button>
                 )}
             </Flex>
@@ -144,7 +144,7 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
                             color="var(--zenboards-font-black)"
                             justifyContent="flex-start"
                             ml={4}
-                            _hover={{bg: "var(--zenboards-secondary-color)"}}
+                            _hover={{ bg: "var(--zenboards-secondary-color)" }}
                             onClick={() => setOpenModal(true)}
                         >
                             <Icon as={GoPlus} boxSize="16px" /> {__('Create project', 'zenboards')}
@@ -168,8 +168,8 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
                         width: '6px',
                     },
                     '&::-webkit-scrollbar-thumb': {
-                        background: "gray.600",
-                        borderRadius: '24px',
+                        background: "var(--zenboards-gray-color)",
+                        borderRadius: '30px',
                     },
                 }}
             >
