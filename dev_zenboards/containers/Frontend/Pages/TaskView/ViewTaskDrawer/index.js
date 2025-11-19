@@ -14,10 +14,10 @@ import AutoSave from '@ZBComponents/Formik/AutoSave';
 import MentionParser from '@ZBComponents/Mention/MentionParser';
 import Labels from './Labels/index';
 import CardDate from './components/cardDate/index';
-import { moveCard, updateCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
-import { ajax_url, zenboards_nonce, capitalizeFirstLetter, useQuery, plugin_root_url, } from '@ZBUtils/helper';
+import {updateCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
+import { ajax_url, zenboards_nonce, useQuery, plugin_root_url, } from '@ZBUtils/helper';
 import { CiFlag1 } from 'react-icons/ci';
-import { RiArrowDownSLine, RiArrowRightSLine, RiCloseLargeLine } from 'react-icons/ri';
+import { RiArrowRightSLine, RiCloseLargeLine } from 'react-icons/ri';
 import { GoPerson, GoTag } from 'react-icons/go';
 import { LuPencilLine } from 'react-icons/lu';
 import { FiUploadCloud } from 'react-icons/fi';
@@ -28,11 +28,11 @@ import RenderTabContent from './RenderTabContent';
 import { FaRegFileAlt } from 'react-icons/fa';
 import { IoMdCloseCircle } from 'react-icons/io';
 import { IoFlagSharp } from 'react-icons/io5';
-import { CustomOption, CustomSingleValue, PriorityPlaceholder } from '@ZBComponents/ZenSelect';
 import SelectAndAddMembers from '@ZBComponents/SelectAndAddMembers';
 import { MdPersonAddAlt1 } from 'react-icons/md';
 import ResizeAbleTextArea from '@ZBComponents/ResizeAbleTextArea';
 import { removeMemberFromCard } from '@ZBRedux/slices/BoardSlice/cardMember/cardMember';
+import CardStage from './components/cardStage';
 
 const priorityOptions = [
     { value: 'high', label: <Text as="span" display="flex" alignItems="center" gap="6px" fontSize="14px"><IoFlagSharp color="#C9372C" /> {__('High', 'zenboards')}</Text> },
@@ -99,41 +99,6 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, isBacklog, disableAssigne
     const currentProject = projects?.find(
         (p) => Number(p.id) === Number(currentBoard?.project_id)
     );
-
-    const [positionOptions, setPositionOptions] = useState([]);
-
-    const stageOptions = currentBoard?.columns?.map((column) => ({
-        value: column.id,
-        label: column.title,
-    }));
-
-    const currentColumn = currentBoard?.columns?.find((column) => column.id === cardData.column_id);
-    const [cardStagePosition, setCardStagePosition] = useState({
-        column_id: "",
-        sort_order: 0
-    });
-
-    useEffect(() => {
-        if (!cardStagePosition?.column_id || !currentBoard) return;
-
-        const columnId = Number(cardStagePosition.column_id);
-        const targetColumn = currentBoard?.columns?.find(
-            (col) => Number(col.id) === columnId
-        );
-
-        if (!targetColumn) {
-            setPositionOptions([]);
-            return;
-        }
-
-        const totalCards = targetColumn.cards?.length ?? 0;
-        const options = Array.from({ length: totalCards + 1 }, (_, i) => ({
-            value: i + 1,
-            label: i + 1,
-        }));
-
-        setPositionOptions(options);
-    }, [cardStagePosition?.column_id, currentBoard]);
 
     const handleResize = (e) => {
         const box = e.target;
@@ -239,39 +204,9 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, isBacklog, disableAssigne
                                                     </Text>
                                                 </Flex>
 
-                                                <Select
-                                                    name='move_task.column_id'
-                                                    options={stageOptions}
-                                                    placeholder={<>
-                                                        {currentBoard?.columns?.find(column => column?.id === cardData?.column_id)?.title ? (
-                                                            __(capitalizeFirstLetter(currentBoard?.columns?.find(column => column?.id === cardData?.column_id)?.title), "zenboards")
-                                                        ) : (
-                                                            __("Move card", "zenboards")
-                                                        )}
-                                                        <Icon as={RiArrowDownSLine} size="sm" />
-                                                    </>}
-                                                    classNamePrefix="zenboards-select"
-                                                    className="zenboards-select zenboards-select--clear"
-                                                    components={{
-                                                        Option: CustomOption,
-                                                        SingleValue: CustomSingleValue,
-                                                        Placeholder: PriorityPlaceholder
-                                                    }}
-                                                    onChange={(option) => {
-                                                        setCardStagePosition({
-                                                            ...cardStagePosition,
-                                                            column_id: option.value
-                                                        })
-                                                        dispatch(moveCard({
-                                                            column_id: option.value,
-                                                            card_id: cardData.id,
-                                                            board_id: parseInt(cardData.board_id),
-                                                        }))
-                                                    }}
-                                                    defaultValue={{
-                                                        value: currentColumn?.id,
-                                                        label: currentColumn?.title,
-                                                    }}
+                                                <CardStage
+                                                    cardData={cardData}
+                                                    currentBoard={currentBoard}
                                                 />
                                             </Flex>
 
@@ -523,18 +458,34 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, isBacklog, disableAssigne
     )
 };
 
-export const ViewTaskDetails = () => {
+export const ViewTaskDetails = ({ isBacklog }) => {
     const query = useQuery();
     const taskId = query.get('task_id');
-    const boards = useSelector(state => state.boards.data);
+    const { data: kanabanBoards, scrumBoards } = useSelector(state => state.boards);
+    const boards = [...kanabanBoards, ...scrumBoards];
 
     const card = useMemo(() => {
         if (!taskId || !boards) return null;
         for (const board of boards) {
-            if (board.columns) {
-                for (const column of board.columns) {
-                    const cardFound = column.cards?.find(c => String(c.task_id) === String(taskId));
+            if (board.board_type === 'scrum') {
+                const isBackLogCards = board?.backlog_cards ?? false;
+                if (isBackLogCards) {
+                    const cardFound = board.backlog_cards?.find(c => Number(c.task_id) === Number(taskId));
                     if (cardFound) return cardFound;
+                } else {
+                    if (board?.sprints && board?.sprints?.length > 0) {
+                        for (const column of board.sprints) {
+                            const cardFound = column.cards?.find(c => Number(c.task_id) === Number(taskId));
+                            if (cardFound) return cardFound;
+                        }
+                    }
+                }
+            } else {
+                if (board.columns) {
+                    for (const column of board.columns) {
+                        const cardFound = column.cards?.find(c => Number(c.task_id) === Number(taskId));
+                        if (cardFound) return cardFound;
+                    }
                 }
             }
         }
@@ -549,7 +500,7 @@ export const ViewTaskDetails = () => {
 
     if (!card) return null;
 
-    return <ViewTask isOpen={isOpen} setIsOpen={setIsOpen} card={card} />;
+    return <ViewTask isOpen={isOpen} setIsOpen={setIsOpen} card={card} isBacklog={isBacklog} />;
 };
 
 export default ViewTask;

@@ -61,7 +61,7 @@ const TaskView = () => {
 
     useEffect(() => {
         if (!matchedBoard?.columns?.length) return;
-        if (areColumnsEqual(matchedColumns, allColumnsRef.current)) return;{
+        if (!areColumnsEqual(matchedColumns, allColumnsRef.current)) return;{
             allColumnsRef.current = matchedColumns;
             setColumns(matchedColumns);
         }

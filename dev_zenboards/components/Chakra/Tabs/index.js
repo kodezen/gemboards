@@ -68,9 +68,9 @@ const ZBTabs = ({
                             ))}
                         </Tabs.List>
 
-                        {/* <Tabs.List borderBottomWidth="0">
+                        <Tabs.List borderBottomWidth="0">
                             {externalItem}
-                        </Tabs.List> */}
+                        </Tabs.List>
                     </Flex>
                 ) : (
                     <Tabs.List borderBottomWidth="0">
