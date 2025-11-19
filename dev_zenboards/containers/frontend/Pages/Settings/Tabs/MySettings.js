@@ -82,7 +82,6 @@ const MySettings = () => {
 							bg="#FFF"
 							borderRadius="4px"
 						>
-							{/* Avatar Upload */}
 							<SettingsUploadImage
 								name="avatar_attachment_id"
 								value={values?.avatar_attachment_id}
@@ -91,16 +90,9 @@ const MySettings = () => {
 								subtitle={__("Upload logo with recommended 180x180px size", "zenboards")} 
 							/>
 
-							{/* Example for future topbar logo */}
-							{/* <SettingsUploadImage
-								name="lessons_topbar_logo"
-								value={values.lessons_topbar_logo || 0}
-								saveValueHandler={(val) => setFieldValue('lessons_topbar_logo', val)}
-							/> */}
-
 							<Flex direction="column" width="100%" gap="20px">
 								<Flex gap="16px">
-									<Box flexGrow="1">
+									<Flex direction="column" gap="8px" width="100%">
 										<ZBLabel type="basic" label={__('First Name', 'zenboards')} />
 										<Input
 											name="first_name"
@@ -108,8 +100,8 @@ const MySettings = () => {
 											value={values.first_name}
 											onChange={(e) => setFieldValue('first_name', e.target.value)}
 										/>
-									</Box>
-									<Box flexGrow="1">
+									</Flex>
+									<Flex direction="column" gap="8px" width="100%">
 										<ZBLabel type="basic" label={__('Last Name', 'zenboards')} />
 										<Input
 											name="last_name"
@@ -117,10 +109,10 @@ const MySettings = () => {
 											value={values.last_name}
 											onChange={(e) => setFieldValue('last_name', e.target.value)}
 										/>
-									</Box>
+									</Flex>
 								</Flex>
 
-								<Box>
+								<Flex direction="column" gap="8px">
 									<ZBLabel type="basic" label={__('Email', 'zenboards')} />
 									<Input
 										name="email"
@@ -129,7 +121,7 @@ const MySettings = () => {
 										value={values.email}
 										onChange={(e) => setFieldValue('email', e.target.value)}
 									/>
-								</Box>
+								</Flex>
 							</Flex>
 
 							{/* TODO: Time preferences - keep commented for future */}

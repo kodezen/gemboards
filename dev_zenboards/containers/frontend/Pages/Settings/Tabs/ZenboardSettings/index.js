@@ -36,30 +36,13 @@ const ZenBoardSettings = () => {
                         boxShadow="var(--zenboards-shadow)"
                     >
                         {/* Upload Photo */}
-                        <Flex
-                            w="100%"
-                            flexDirection='column'
-                            gap={7}
-                        >
-                            <ZBLabel
-                                label={__('Site logo', 'zenboards')}
-                                fontSize="14px" fontWeight="500" margin='0'
-                            />
-
-                            <ZBLabel
-                                label={__('Upload logo with recommended 180x180px size.', 'zenboards')}
-                                fontSize="14px" color="#586774" fontWeight="400"
-                                margin='0'
-                            />
-
-                            <SettingsUploadImage
-                                // title=''
-                                // subtitle=''
-                                name="logo"
-                                value={values?.logo}
-                                saveValueHandler={(img) => setFieldValue('logo', img)}
-                            />
-                        </Flex>
+                        <SettingsUploadImage
+                            title={__('Site logo', 'zenboards')}
+                            subtitle={__('Upload logo with recommended 180x180px size.', 'zenboards')}
+                            name="logo"
+                            value={values?.logo}
+                            saveValueHandler={(img) => setFieldValue('logo', img)}
+                        />
 
                         <Flex justifyContent="space-between" alignItems="center" width="100%">
                             <Flex flexDirection="column" gap="4px" alignItems="flex-start">

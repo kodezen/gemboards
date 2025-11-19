@@ -74,8 +74,8 @@ const ResizeAbleTextArea = ({
                     width: '6px',
                 },
                 '&::-webkit-scrollbar-thumb': {
-                    background: "gray.600",
-                    borderRadius: '24px',
+                    background: "var(--zenboards-gray-color)",
+                    borderRadius: '30px',
                 },
             }}
         />

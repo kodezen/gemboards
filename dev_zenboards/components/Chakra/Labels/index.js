@@ -18,12 +18,12 @@ const ZBLabel = ({
         heading: {
             fontSize: "24px",
             fontWeight: "600",
-            color: "#141A24",
+            color: "var(--zenboards-font-black)",
         },
         title: {
             fontSize: "sm",
             fontWeight: "medium",
-            color: "#141A24",
+            color: "var(--zenboards-font-black)",
         },
         subtitle: {
             fontSize: "sm",
@@ -38,17 +38,17 @@ const ZBLabel = ({
         basic: {
             fontSize: "14px",
             fontWeight: "500",
-            color: "var(--zencom-font-black)",
+            color: "var(--zenboards-font-black)",
         },
         simple: {
             fontSize: "14px",
             fontWeight: "400",
-            color: "var(--zencom-gray-color)",
+            color: "var(--zenboards-font-color)",
         },
         bold: {
             fontSize: "16px",
             fontWeight: "600",
-            color: "var(--zencom-font-black)",
+            color: "var(--zenboards-font-black)",
         },
     };
 

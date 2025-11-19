@@ -1,16 +1,9 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import { __ } from '@wordpress/i18n';
-import { Button, FileUpload, Flex, Input, Text } from '@chakra-ui/react';
+import { Flex, Input, Text } from '@chakra-ui/react';
 import { useFormikContext } from 'formik';
 import Select from 'react-select';
-import { useDispatch, useSelector } from 'react-redux';
 import Checkbox from '@ZBComponents/Formik/Checkbox';
-import { mediaFileUploader, site_url } from '@ZBUtils/helper';
-import { showNotification } from '@ZBRedux/slices/notificationSlice/notificationSlice';
-import { primaryBtn, settingsContent } from '../../../../assets/scss/chakra';
-
-import "./styles.scss";
-import ZBLabel from '@ZBComponents/Chakra/Labels';
 import SettingsUploadImage from '@ZBComponents/SettingUploadImage';
 
 const notificationPositions = [
@@ -41,7 +34,7 @@ const notificationPositions = [
 ];
 
 const AdminSettingsForm = () => {
-    const { setFieldValue, values, handleSubmit, dirty } = useFormikContext();
+    const { setFieldValue, values } = useFormikContext();
 
     useEffect(() => {
         const pathValue = values?.path?.trim();
@@ -59,28 +52,14 @@ const AdminSettingsForm = () => {
             mx="auto"
         >
             <Flex flexDirection="column" gap="16px" padding="24px" bg="#FFF" borderRadius="4px" border="1px solid #E0E4E8" boxShadow="0px 0px 1px 0px rgba(20, 26, 36, 0.20), 0px 1px 2px 0px rgba(20, 26, 36, 0.10)">
-                <Flex
-                    w="100%"
-                    alignItems={'center'}
-                    flexDirection={'row-reverse'}
-                >
-                    <ZBLabel
-                        label={__('Site logo', 'zenboards')}
-                        fontSize="14px" fontWeight="500" margin='0'
-                    />
-
-                    <ZBLabel
-                        label={__('Upload logo with recommended 180x180px size.', 'zenboards')}
-                        fontSize="14px" color="#586774" fontWeight="400"
-                        margin='0'
-                    />
-
-                    <SettingsUploadImage
-                        name="logo"
-                        value={values?.logo}
-                        saveValueHandler={(img) => setFieldValue('logo', img)}
-                    />
-                </Flex>
+                <SettingsUploadImage
+                    title={__('Site logo', 'zenboards')}
+                    subtitle={__('Upload logo with recommended 180x180px size.', 'zenboards')}
+                    name="logo"
+                    value={values?.logo}
+                    saveValueHandler={(img) => setFieldValue('logo', img)}
+                    type="admin"
+                />
 
                 <Flex justifyContent="space-between" alignItems="center" width="100%">
                     <Flex flexDirection="column" gap="4px" alignItems="flex-start">
@@ -91,10 +70,11 @@ const AdminSettingsForm = () => {
                             {__("This title will appear in meta tags and email notifications.", "zenboards")}
                         </Text>
                     </Flex>
+
                     <Input
                         width="224px"
                         padding="10px"
-                        border="1px solid #CBD1D7"
+                        border="1px solid #E0E4E8"
                         borderRadius="4px"
                         placeholder={__("Zenboard title", "zenboards")}
                         value={values.title || ""}
@@ -113,7 +93,7 @@ const AdminSettingsForm = () => {
                     </Flex>
 
                     <Input
-                        width="224px" padding="10px" border="1px solid #CBD1D7" borderRadius="4px" placeholder={__("Zenboard path", "zenboards")}
+                        width="224px" padding="10px" border="1px solid #E0E4E8" borderRadius="4px" placeholder={__("Zenboard path", "zenboards")}
                         value={values.path || ""}
                         onChange={(e) => {
                             const newPath = e.target.value;

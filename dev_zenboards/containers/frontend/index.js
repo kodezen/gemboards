@@ -15,7 +15,7 @@ const Frontend = () => {
     // todo: if needed will use it.
     const location = useLocation();
     // const hideSideBar = location.pathname === "/login/" || location.pathname === "/login"
-    const hideProjectBreadcrumbs = location.pathname === "/settings/" || location.pathname === "/";
+    const hideProjectBreadcrumbs = location.pathname === "/settings/" || location.pathname === "/settings" || location.pathname === "/" || location.pathname === "/profile/" || location.pathname === "/profile";
 
     useEffect(() => (
         localStorage.setItem("ZBSBOpen", JSON.stringify(toggleOpen))
