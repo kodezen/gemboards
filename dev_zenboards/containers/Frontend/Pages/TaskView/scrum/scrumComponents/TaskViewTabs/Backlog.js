@@ -61,7 +61,7 @@ export default function Backlog() {
         })
     );
 
-    const matchedBoard = scrumBoards.find((item) => parseInt(item.id) === parseInt(urlBoardId));
+    const matchedBoard = scrumBoards.find((item) => Number(item.id) === Number(urlBoardId));
     const backlogCards = matchedBoard?.backlog_cards ?? [];
     const matchedSprints = matchedBoard?.sprints ?? [];
     const [columns, setColumns] = useState(matchedSprints);
@@ -199,8 +199,9 @@ export default function Backlog() {
         setOpenSprintModal
     };
 
-    return (
+    return  (
         <Box overflowY="auto">
+            {console.log('rendered')}
             <Flex
                 direction="column"
                 padding="16px 12px 16px 16px"
@@ -256,7 +257,7 @@ export default function Backlog() {
                                     {__(`${backlogCards?.length}`, "zenboards")}
                                 </Text>
 
-                                {!openTaskInput && (
+                                {!openTaskInput ? (
                                     <Button
                                         variant="plain"
                                         justifyContent="flex-start"
@@ -267,7 +268,7 @@ export default function Backlog() {
                                     >
                                         <GoPlus /> {__("Add Task", "zenboards")}
                                     </Button>
-                                )}
+                                ) : null}
                             </Flex>
                             <Button
                                 gap="4px"
@@ -282,7 +283,7 @@ export default function Backlog() {
                             </Button>
                         </Flex>
 
-                        {toggleOn && (<>
+                        {toggleOn ? (<>
                             {backlogCards?.length > 0 && (
                                 <ZBTable data={tableHeaderData} margin="0 !important" isBodyHide />
                             )}
@@ -333,10 +334,10 @@ export default function Backlog() {
 
                                 </SortableContext>
                             </DndContext>
-                        </>)}
+                        </>) : null}
 
                         {/* Add new task row */}
-                        {openTaskInput && (
+                        {openTaskInput ? (
                             <ListRow
                                 formatDate={formatDate}
                                 newTask={newTask}
@@ -345,9 +346,9 @@ export default function Backlog() {
                                 backlogCards={backlogCards}
                                 setOpenTaskInput={setOpenTaskInput}
                             />
-                        )}
+                        ): null}
 
-                        {!openTaskInput && (
+                        {!openTaskInput ? (
                             <Button
                                 variant="plain"
                                 justifyContent="flex-start"
@@ -361,7 +362,7 @@ export default function Backlog() {
                             >
                                 <GoPlus /> {__("Add Task", "zenboards")}
                             </Button>
-                        )}
+                        ): null}
                     </Flex>
                 </Flex>
 
@@ -370,14 +371,12 @@ export default function Backlog() {
                 />
 
                 {/* sprint Modal */}
-                {openSprintModal && (
-                    <CreateSprint
-                        isOpen={openSprintModal}
-                        onClose={() => setOpenSprintModal(false)}
-                        currentColumnId={currentColumnId}
-                        currentBoard={matchedBoard}
-                    />
-                )}
+                <CreateSprint
+                    isOpen={openSprintModal}
+                    onClose={() => setOpenSprintModal(false)}
+                    currentColumnId={currentColumnId}
+                    currentBoard={matchedBoard}
+                />
             </Flex>
         </Box>
     );

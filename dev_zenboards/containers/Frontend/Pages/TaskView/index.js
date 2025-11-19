@@ -14,12 +14,13 @@ import ZBTabs from '@ZBComponents/Chakra/Tabs';
 import ListTab from './components/TaskViewTabs/ListTab.js';
 import GridTab from './components/TaskViewTabs/GridTab.js';
 import { ViewTaskDetails } from './ViewTaskDrawer/index.js';
+import Backlog from './scrum/scrumComponents/TaskViewTabs/Backlog.js';
+import ActiveSprint from './scrum/scrumComponents/TaskViewTabs/ActiveSprint.js';
+
 //icons
 import { IoFilter } from "react-icons/io5";
 import { GiAncientColumns } from "react-icons/gi";
 import { FaList } from 'react-icons/fa6';
-import Backlog from './scrum/scrumComponents/TaskViewTabs/Backlog.js';
-import ActiveSprint from './scrum/scrumComponents/TaskViewTabs/ActiveSprint.js';
 
 const TaskView = () => {
     const { data: kanabanBoards, scrumBoards } = useSelector((state) => state.boards);
@@ -37,8 +38,12 @@ const TaskView = () => {
     const { boardId: urlBoardId } = useParams();
 
     const matchedBoard = boards?.find((item) => parseInt(item.id) === parseInt(urlBoardId));
-    const [columns, setColumns] = useState(matchedBoard?.columns ?? []);
-    const allColumnsRef = useRef(matchedBoard?.columns ?? []);
+    const matchedColumns = matchedBoard?.columns ?? [];
+    const [columns, setColumns] = useState(matchedColumns);
+    const allColumnsRef = useRef(matchedColumns);
+    
+    const isScrumBoard = matchedBoard?.board_type === 'scrum';
+    const isBacklogTab = localStorage.getItem('zenboard-board-type-view') === 'backlog';
 
     useEffect(() => {
         if (isBacklogTab) return;

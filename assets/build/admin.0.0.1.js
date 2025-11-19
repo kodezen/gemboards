@@ -10,6 +10,8 @@
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   ZBInput: () => (/* binding */ ZBInput),
+/* harmony export */   ZBTextarea: () => (/* binding */ ZBTextarea),
 /* harmony export */   clearBtn: () => (/* binding */ clearBtn),
 /* harmony export */   primaryBtn: () => (/* binding */ primaryBtn),
 /* harmony export */   responsiveContent: () => (/* binding */ responsiveContent),
@@ -70,6 +72,46 @@ const responsiveContent = {
     md: "100%",
     lg: "680px",
     xl: "700px"
+  }
+};
+const ZBInput = {
+  border: "1px solid #E0E4E8",
+  height: "36px",
+  width: "100%",
+  padding: "0 8px",
+  borderRadius: "4px",
+  margin: "0",
+  background: "transparent !important",
+  color: "#141A24 !important",
+  _hover: {
+    border: "1px solid #E0E4E8 !important",
+    boxShadow: "none !important",
+    outline: "none !important"
+  },
+  _focus: {
+    border: "1px solid #E0E4E8 !important",
+    boxShadow: "none !important",
+    outline: "none !important"
+  }
+};
+const ZBTextarea = {
+  border: "1px solid #E0E4E8",
+  height: "100px",
+  width: "100%",
+  padding: "12px",
+  borderRadius: "4px",
+  margin: "0",
+  background: "transparent !important",
+  color: "#141A24 !important",
+  _hover: {
+    border: "1px solid #E0E4E8 !important",
+    boxShadow: "none !important",
+    outline: "none !important"
+  },
+  _focus: {
+    border: "1px solid #E0E4E8 !important",
+    boxShadow: "none !important",
+    outline: "none !important"
   }
 };
 
@@ -2377,7 +2419,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   openBoardDrawer: () => (/* binding */ openBoardDrawer),
 /* harmony export */   updateBoard: () => (/* binding */ updateBoard)
 /* harmony export */ });
-/* harmony import */ var _reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @reduxjs/toolkit */ "./node_modules/@reduxjs/toolkit/dist/redux-toolkit.modern.mjs");
+/* harmony import */ var _reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @reduxjs/toolkit */ "./node_modules/@reduxjs/toolkit/dist/redux-toolkit.modern.mjs");
 /* harmony import */ var _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @ZBUtils/helper */ "./dev_zenboards/utils/helper.js");
 /* harmony import */ var _notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../notificationSlice/notificationSlice */ "./dev_zenboards/redux/slices/notificationSlice/notificationSlice.js");
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
@@ -2390,6 +2432,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _checkList_checkList__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./checkList/checkList */ "./dev_zenboards/redux/slices/BoardSlice/checkList/checkList.js");
 /* harmony import */ var _TaskDetailsActions_TaskDetailsActions__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./TaskDetailsActions/TaskDetailsActions */ "./dev_zenboards/redux/slices/BoardSlice/TaskDetailsActions/TaskDetailsActions.js");
 /* harmony import */ var _projectSlice_projectSlice__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../projectSlice/projectSlice */ "./dev_zenboards/redux/slices/projectSlice/projectSlice.js");
+/* harmony import */ var _sprints_sprints__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./sprints/sprints */ "./dev_zenboards/redux/slices/BoardSlice/sprints/sprints.js");
 
 
 
@@ -2402,7 +2445,8 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-const getAllWpUsers = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_11__.createAsyncThunk)('zenBoards/getAllWpUsers', async (_, thunkAPI) => {
+
+const getAllWpUsers = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_12__.createAsyncThunk)('zenBoards/getAllWpUsers', async (_, thunkAPI) => {
   if (_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_0__.current_user_id === "0" || !_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_0__.current_user_id) return;
   try {
     const response = await _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_0__.API.get(`${_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_0__.rest_url}wp/v2/users?page=1&per_page=100`);
@@ -2416,7 +2460,7 @@ const getAllWpUsers = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_11__.createAs
     return thunkAPI.rejectWithValue(error.message);
   }
 });
-const getAllBoards = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_11__.createAsyncThunk)('zenBoards/getAllBoards', async (_, thunkAPI) => {
+const getAllBoards = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_12__.createAsyncThunk)('zenBoards/getAllBoards', async (_, thunkAPI) => {
   if (_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_0__.current_user_id === "0" || !_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_0__.current_user_id) return;
   try {
     const response = await _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_0__.API.get(`${_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_0__.namespace}boards`);
@@ -2430,7 +2474,7 @@ const getAllBoards = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_11__.createAsy
     return thunkAPI.rejectWithValue(error.message);
   }
 });
-const getBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_11__.createAsyncThunk)('zenBoards/getBoard', async (params, thunkAPI) => {
+const getBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_12__.createAsyncThunk)('zenBoards/getBoard', async (params, thunkAPI) => {
   try {
     const boardId = typeof params === 'object' ? params.boardId : params;
     const filters = typeof params === 'object' ? params : {};
@@ -2450,7 +2494,7 @@ const getBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_11__.createAsyncTh
     return thunkAPI.rejectWithValue(error.message);
   }
 });
-const deleteBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_11__.createAsyncThunk)('zenBoards/deleteBoard', (id, thunkAPI) => {
+const deleteBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_12__.createAsyncThunk)('zenBoards/deleteBoard', (id, thunkAPI) => {
   try {
     return (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_0__.makeRequest)('delete_board', {
       id
@@ -2471,7 +2515,7 @@ const deleteBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_11__.createAsyn
     return thunkAPI.rejectWithValue(error.message);
   }
 });
-const createBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_11__.createAsyncThunk)('zenBoards/createBoard', (boardData, thunkAPI) => {
+const createBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_12__.createAsyncThunk)('zenBoards/createBoard', (boardData, thunkAPI) => {
   try {
     return (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_0__.makeRequest)('create_board', boardData).then(res => {
       if (res?.success) {
@@ -2498,7 +2542,7 @@ const createBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_11__.createAsyn
     return thunkAPI.rejectWithValue(error.message);
   }
 });
-const updateBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_11__.createAsyncThunk)('zenBoards/updateBoard', (boardData, thunkAPI) => {
+const updateBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_12__.createAsyncThunk)('zenBoards/updateBoard', (boardData, thunkAPI) => {
   try {
     return (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_0__.makeRequest)('update_board', boardData).then(res => {
       if (res?.success) {
@@ -2519,10 +2563,11 @@ const updateBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_11__.createAsyn
     return thunkAPI.rejectWithValue(error.message);
   }
 });
-const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_11__.createSlice)({
+const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_12__.createSlice)({
   name: 'boards',
   initialState: {
     data: [],
+    scrumBoards: [],
     isDrawerOpen: false
   },
   reducers: {
@@ -2534,8 +2579,27 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_11__.createSlice
     builder
     // board management
     .addCase(getAllBoards.fulfilled, (state, action) => {
-      state.data = action.payload;
+      state.scrumBoards = action.payload.filter(item => item.board_type === 'scrum');
+      state.data = action.payload.filter(item => item.board_type !== 'scrum');
     }).addCase(getBoard.fulfilled, (state, action) => {
+      const isScrumBoard = action.payload?.board_type === 'scrum';
+      if (isScrumBoard) {
+        if (!state.scrumBoards.length) {
+          state.scrumBoards = [action.payload];
+          return;
+        }
+        state.scrumBoards = state.scrumBoards.map(item => {
+          if (Number(item.id) === Number(action.payload.id)) {
+            return {
+              ...item,
+              ...action.payload
+            };
+          }
+          return item;
+        });
+        return;
+      }
+      ;
       if (!state.data.length) {
         state.data = [action.payload];
         return;
@@ -2550,6 +2614,20 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_11__.createSlice
         return item;
       });
     }).addCase(createBoard.fulfilled, (state, action) => {
+      const isScrumBoard = action.payload?.board_type === 'scrum';
+      if (isScrumBoard) {
+        const foundData = state.scrumBoards.find(item => Number(item.id) === Number(action.payload.id));
+        if (!foundData) {
+          state.scrumBoards = [...state.scrumBoards, action.payload];
+          return;
+        }
+        state.scrumBoards = state.scrumBoards.map(item => {
+          if (Number(item.id) === Number(action.payload.id)) {
+            return action.payload;
+          }
+          return item;
+        });
+      }
       const foundData = state.data.find(item => Number(item.id) === Number(action.payload.id));
       if (!foundData) {
         state.data = [...state.data, action.payload];
@@ -2689,6 +2767,15 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_11__.createSlice
         board_id,
         res
       } = action.payload;
+      const foundScrumBoard = state.scrumBoards.find(item => Number(item.id) === Number(board_id));
+      if (foundScrumBoard) {
+        const foundColumn = foundScrumBoard.columns.find(item => Number(item.id) === Number(res.id));
+        if (!foundColumn) return;
+
+        // TODO: In the future, expand to support full column updates
+        foundColumn.title = res.title;
+        return;
+      }
       const foundBoard = state.data.find(item => item.id === board_id);
       if (!foundBoard) return;
       foundBoard.columns = foundBoard.columns.map(item => {
@@ -2714,6 +2801,27 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_11__.createSlice
       const cardData = action.meta.arg;
       const newCard = (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_0__.getInitialCardData)(cardData);
       const boardId = Number(cardData?.board_id);
+      const isBacklogCard = cardData?.sprint_id === 0;
+      if (isBacklogCard) {
+        const foundBoard = state.scrumBoards.find(board => Number(board.id) === Number(boardId));
+        if (!foundBoard) return;
+        foundBoard.backlogCards = [...(foundBoard.backlogCards || []), newCard];
+        return;
+      }
+      ;
+      if (cardData.sprint_id) {
+        const foundBoard = state.scrumBoards.find(board => Number(board.id) === Number(boardId));
+        if (!foundBoard) return;
+        const foundSprint = foundBoard.sprints.find(sprint => Number(sprint.id) === Number(cardData.sprint_id));
+        if (!foundSprint) return;
+        if (foundSprint.is_active) {
+          const foundColumn = foundBoard.columns.find(column => Number(column.id) === Number(cardData.column_id));
+          if (!foundColumn) return;
+          foundColumn.cards = [...(foundColumn.cards || []), newCard];
+        }
+        foundSprint.cards = [...(foundSprint.cards || []), newCard];
+        return;
+      }
       const foundBoardIndex = state.data.findIndex(b => Number(b.id) === boardId);
       if (foundBoardIndex === -1) return;
       const updatedColumns = state.data[foundBoardIndex].columns.map(column => {
@@ -2738,6 +2846,35 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_11__.createSlice
         boardId,
         cardData
       } = action.payload;
+      const isBacklogCard = newCard?.sprint_id === 0;
+      const isBacklogSprintCard = newCard?.sprint_id !== 0;
+      if (isBacklogCard) {
+        const foundBoard = state.scrumBoards.find(board => Number(board.id) === Number(boardId));
+        if (!foundBoard) return;
+        foundBoard.backlog_cards = [...foundBoard.backlog_cards, newCard];
+        return;
+      }
+      ;
+      if (isBacklogSprintCard) {
+        const foundBoard = state.scrumBoards.find(board => Number(board.id) === Number(boardId));
+        if (!foundBoard) return;
+        const foundSprint = foundBoard.sprints.find(sprint => Number(sprint.id) === Number(newCard.sprint_id));
+        if (!foundSprint) return;
+        if (foundSprint?.is_active) {
+          const foundColumn = foundBoard.columns.find(column => Number(column.id) === Number(columnId));
+          if (!foundColumn) return;
+          foundColumn.cards = foundColumn.cards.map(card => card.id === cardData.id ? {
+            ...card,
+            ...newCard
+          } : card);
+        }
+        foundSprint.cards = foundSprint.cards.map(card => card.id === cardData.id ? {
+          ...card,
+          ...newCard
+        } : card);
+        return;
+      }
+      ;
       const foundBoardIndex = state.data.findIndex(b => Number(b.id) === Number(boardId));
       if (foundBoardIndex === -1) return;
       const updatedColumns = state.data[foundBoardIndex].columns.map(column => {
@@ -2759,6 +2896,26 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_11__.createSlice
     }).addCase(_cards_cards__WEBPACK_IMPORTED_MODULE_4__.createCard.rejected, (state, action) => {
       const cardData = action.meta.arg;
       const boardId = Number(cardData.board_id);
+      if (cardData?.sprint_id === 0) {
+        const foundBoard = state.scrumBoards.find(board => Number(board.id) === Number(boardId));
+        if (!foundBoard) return;
+        foundBoard.backlog_cards = foundBoard.backlog_cards.filter(card => card.id !== cardData.id);
+        return;
+      }
+      ;
+      if (cardData.sprintId) {
+        const foundBoard = state.scrumBoards.find(board => Number(board.id) === Number(boardId));
+        if (!foundBoard) return;
+        const foundSprint = foundBoard.sprints.find(sprint => Number(sprint.id) === Number(cardData.sprintId));
+        if (!foundSprint) return;
+        if (foundSprint?.is_active) {
+          const foundColumn = foundBoard.columns.find(column => Number(column.id) === Number(cardData.column_id));
+          if (!foundColumn) return;
+          foundColumn.cards = foundColumn.cards.filter(card => card.id !== cardData.id);
+        }
+        foundSprint.cards = foundSprint.cards.filter(card => card.id !== cardData.id);
+        return;
+      }
       const foundBoardIndex = state.data.findIndex(b => Number(b.id) === boardId);
       if (foundBoardIndex === -1) return;
       const updatedColumns = state.data[foundBoardIndex].columns.map(column => {
@@ -2780,6 +2937,8 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_11__.createSlice
         board_id,
         cards
       } = action.meta.arg;
+      if (column_id === 0) return; //for backlog cards
+
       const board = state.data.find(b => Number(b.id) === Number(board_id));
       if (!board) return;
       const column = board.columns?.find(c => Number(c.id) === Number(column_id));
@@ -2819,6 +2978,25 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_11__.createSlice
         column_id,
         board_id
       } = action.payload;
+      //for backlog sprints cards
+      if (column_id === 0 && res?.sprint_id) {
+        const foundBoard = state.scrumBoards.find(board => Number(board.id) === Number(board_id));
+        if (!foundBoard) return;
+        const foundSprint = foundBoard.sprints.find(sprint => Number(sprint.id) === Number(res.sprint_id));
+        if (!foundSprint) return;
+        foundSprint.cards = foundSprint.cards.sort((a, b) => Number(a.sort_order) - Number(b.sort_order));
+        return;
+      }
+      ;
+
+      // for backlog cards
+      if (column_id === 0) {
+        const board = state.scrumBoards.find(b => Number(b.id) === Number(board_id));
+        if (!board) return;
+        board.backlog_cards = board.backlog_cards.sort((a, b) => Number(a.sort_order) - Number(b.sort_order));
+        return;
+      }
+      ;
       const board = state.data.find(b => Number(b.id) === Number(board_id));
       if (!board) return;
       const column = board.columns?.find(c => Number(c.id) === Number(column_id));
@@ -2831,7 +3009,7 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_11__.createSlice
           sort_order: updatedOrder
         } : card;
       });
-      column.cards.sort((a, b) => Number(a.sort_order) - Number(b.sort_order));
+      column.cards = column.cards.sort((a, b) => Number(a.sort_order) - Number(b.sort_order));
       board.columns = board.columns.map(col => Number(col.id) === Number(column_id) ? column : col);
       state.data = state.data.map(b => Number(b.id) === Number(board_id) ? board : b);
     }).addCase(_cards_cards__WEBPACK_IMPORTED_MODULE_4__.sortCardOrder.rejected, (state, action) => {
@@ -2842,6 +3020,14 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_11__.createSlice
         column_id,
         prevCards
       } = rollback;
+
+      // for backlog cards
+      if (column_id === 0) {
+        const board = state.scrumBoards.find(b => Number(b.id) === Number(board_id));
+        if (!board) return;
+        board.backlog_cards = prevCards;
+        return;
+      }
       const board = state.data.find(b => Number(b.id) === Number(board_id));
       if (!board) return;
       const column = board.columns?.find(c => Number(c.id) === Number(column_id));
@@ -2861,8 +3047,46 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_11__.createSlice
         card_id,
         column_id,
         board_id,
-        prevColumnId
+        prevColumnId,
+        sprint_id
       } = action.meta.arg;
+
+      //for backlog sprints cards
+      if (column_id === 0 && sprint_id) {
+        const foundBoard = state.scrumBoards.find(board => Number(board.id) === Number(board_id));
+        if (!foundBoard) return;
+
+        // find source column
+        const sourceColumn = foundBoard.sprints.find(c => c.cards.some(card => Number(card.id) === Number(card_id)));
+        if (!sourceColumn) return;
+        const cardToMove = sourceColumn.cards.find(c => Number(c.id) === Number(card_id));
+        if (!cardToMove) return;
+
+        // find destination
+        const destSprint = foundBoard.sprints.find(s => Number(s.id) === Number(sprint_id));
+        if (!destSprint) return;
+
+        // add temporarily to new column
+        destSprint.cards = [...(destSprint.cards || []), {
+          ...cardToMove,
+          sprint_id
+        }];
+
+        // remove from source
+        sourceColumn.cards = sourceColumn.cards.filter(c => Number(c.id) !== Number(card_id));
+
+        // track rollback info
+        state.lastMove = {
+          card: cardToMove,
+          from: prevColumnId,
+          to: sprint_id,
+          board_id
+        };
+        return;
+      }
+
+      //for backlog cards
+      if (column_id === 0) return;
       const board = state.data.find(b => Number(b.id) === Number(board_id));
       if (!board) return;
 
@@ -2900,8 +3124,46 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_11__.createSlice
         res,
         card_id,
         column_id,
-        board_id
+        board_id,
+        sprint_id
       } = action.payload;
+
+      //for backlog sprints cards
+      if (column_id === 0 && sprint_id) {
+        const foundBoard = state.scrumBoards.find(board => Number(board.id) === Number(board_id));
+        if (!foundBoard) return;
+
+        // find source column
+        const sourceColumn = foundBoard.sprints.find(c => c.cards.some(card => Number(card.id) === Number(card_id)));
+        if (!sourceColumn) return;
+        const cardToMove = sourceColumn.cards.find(c => Number(c.id) === Number(card_id));
+        if (!cardToMove) return;
+
+        // find destination
+        const destSprint = foundBoard.sprints.find(s => Number(s.id) === Number(sprint_id));
+        if (!destSprint) return;
+
+        // add temporarily to new column
+        destSprint.cards = [...(destSprint.cards || []), {
+          ...cardToMove,
+          sprint_id
+        }];
+
+        // remove from source
+        sourceColumn.cards = sourceColumn.cards.filter(c => Number(c.id) !== Number(card_id));
+
+        // track rollback info
+        state.lastMove = {
+          card: cardToMove,
+          from: prevColumnId,
+          to: sprint_id,
+          board_id
+        };
+        return;
+      }
+
+      //for backlog cards
+      if (column_id === 0) return;
       const board = state.data.find(b => Number(b.id) === Number(board_id));
       if (!board) return;
       let fullCardData = null;
@@ -2965,8 +3227,16 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_11__.createSlice
         res,
         cardId,
         columnId,
-        boardId
+        boardId,
+        sprintId
       } = action.payload;
+      if (columnId === 0) {
+        const board = state.scrumBoards.find(b => Number(b.id) === Number(boardId));
+        if (!board) return;
+        const column = board.sprints.find(c => Number(c.id) === Number(sprintId));
+        if (!column) return;
+        column.cards = column.cards.filter(card => card.id !== cardId);
+      }
       const board = state.data.find(b => Number(b.id) === Number(boardId));
       if (!board) return;
       const column = board.columns.find(c => Number(c.id) === Number(columnId));
@@ -2977,8 +3247,17 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_11__.createSlice
         res,
         cardId,
         columnId,
-        boardId
+        boardId,
+        sprintId
       } = action.payload;
+      if (columnId === 0) {
+        const board = state.scrumBoards.find(b => Number(b.id) === Number(boardId));
+        if (!board) return;
+        const column = board.sprints.find(c => Number(c.id) === Number(sprintId));
+        if (!column) return;
+        column.cards = column.cards.filter(card => Number(card.id) !== Number(cardId));
+        return;
+      }
       const board = state.data.find(b => Number(b.id) === Number(boardId));
       if (!board) return;
       const column = board.columns.find(c => Number(c.id) === Number(columnId));
@@ -2989,6 +3268,37 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_11__.createSlice
         data,
         cardData
       } = action.payload;
+
+      //for backlog cards
+      if (cardData.sprint_id === 0) {
+        const board = state.scrumBoards.find(b => Number(b.id) === Number(cardData.board_id));
+        if (!board) return;
+        board.backlog_cards = column.backlog_cards.map(c => Number(c.task_id) === Number(data.task_id) ? {
+          ...c,
+          ...data
+        } : c);
+        return;
+      }
+
+      //for sprint cards
+      if (cardData.sprint_id !== 0) {
+        const board = state.scrumBoards.find(b => Number(b.id) === Number(cardData.board_id));
+        if (!board) return;
+        const foundSprint = board.sprints.find(c => Number(c.id) === Number(cardData.sprint_id));
+        if (!foundSprint) return;
+        if (foundSprint.is_active) {
+          const foundColumn = foundBoard.columns.find(c => Number(c.id) === Number(cardData.column_id));
+          if (!foundColumn) return;
+          foundColumn.cards = foundColumn.cards.map(c => Number(c.task_id) === Number(data.task_id) ? {
+            ...c,
+            ...data
+          } : c);
+        }
+        foundSprint.cards = foundSprint.cards.map(c => Number(c.task_id) === Number(data.task_id) ? {
+          ...c,
+          ...data
+        } : c);
+      }
       const board = state.data.find(b => Number(b.id) === Number(cardData.board_id));
       if (!board) return;
       const column = board.columns.find(c => Number(c.id) === Number(cardData.column_id));
@@ -3181,8 +3491,43 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_11__.createSlice
         board_id,
         column_id,
         task_id,
-        priority
+        priority,
+        sprint_id
       } = action.payload;
+
+      //for sprint cards
+      if (column_id === 0 && sprint_id !== 0) {
+        const board = state.scrumBoards.find(b => Number(b.id) === Number(board_id));
+        if (!board) return;
+        const column = board.sprints.find(c => Number(c.id) === Number(sprint_id));
+        if (!column) return;
+        const card = column.cards.find(c => Number(c.task_id) === Number(task_id));
+        if (!card) return;
+        card.priority = typeof priority === 'object' ? {
+          ...priority
+        } : priority != null ? {
+          id: priority,
+          name: String(priority),
+          slug: String(priority)
+        } : null;
+        return;
+      }
+
+      //for backlog cards
+      if (column_id === 0) {
+        const board = state.scrumBoards.find(b => Number(b.id) === Number(board_id));
+        if (!board) return;
+        const card = board.backlog_cards.find(c => Number(c.task_id) === Number(task_id));
+        if (!card) return;
+        card.priority = typeof priority === 'object' ? {
+          ...priority
+        } : priority != null ? {
+          id: priority,
+          name: String(priority),
+          slug: String(priority)
+        } : null;
+        return;
+      }
       const board = state.data.find(b => Number(b.id) === Number(board_id));
       if (!board) return;
       const column = board.columns.find(c => Number(c.id) === Number(column_id));
@@ -3256,6 +3601,42 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_11__.createSlice
         }
         return label;
       });
+    })
+
+    // manage backlog sprints
+    .addCase(_sprints_sprints__WEBPACK_IMPORTED_MODULE_11__.createSprint.fulfilled, (state, action) => {
+      const {
+        res,
+        board_id
+      } = action.payload;
+      const board = state.scrumBoards.find(b => Number(b.id) === Number(board_id));
+      if (!board) return;
+      board.sprints = [...board.sprints, res];
+    }).addCase(_sprints_sprints__WEBPACK_IMPORTED_MODULE_11__.startSprint.fulfilled, (state, action) => {
+      const {
+        sprint_id,
+        board_id
+      } = action.payload;
+      const board = state.scrumBoards.find(b => Number(b.id) === Number(board_id));
+      if (!board) return;
+      const sprint = board.sprints.find(s => Number(s.id) === Number(sprint_id));
+      if (!sprint) return;
+      board.columns[0].cards.push(...sprint.cards);
+      sprint.is_active = true;
+    }).addCase(_sprints_sprints__WEBPACK_IMPORTED_MODULE_11__.updateSprint.fulfilled, (state, action) => {
+      const {
+        sprint_id,
+        board_id,
+        res
+      } = action.payload;
+      const board = state.scrumBoards.find(b => Number(b.id) === Number(board_id));
+      if (!board) return;
+      const sprint = board.sprints.find(s => Number(s.id) === Number(sprint_id));
+      if (!sprint) return;
+      sprint.title = res.title;
+      sprint.goal = res.goal;
+      sprint.start_date = res.start_date;
+      sprint.end_date = res.end_date;
     });
   }
 });
@@ -3305,7 +3686,8 @@ const setTaskPriority = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createA
         board_id: priorityData.board_id,
         column_id: priorityData.column_id,
         task_id: priorityData.task_id,
-        priority: priorityData.priority
+        priority: priorityData.priority,
+        sprint_id: priorityData.sprint_id
       };
     });
   } catch (error) {
@@ -3667,7 +4049,8 @@ const updateCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncT
 const deleteCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('zenBoards/deleteCard', ({
   columnId,
   cardId,
-  boardId
+  boardId,
+  sprintId
 }, thunkAPI) => {
   try {
     return (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_0__.makeRequest)('delete_card', {
@@ -3682,7 +4065,8 @@ const deleteCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncT
         res,
         cardId,
         columnId,
-        boardId
+        boardId,
+        sprintId
       };
     });
   } catch (error) {
@@ -3697,7 +4081,8 @@ const deleteCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncT
 const archiveCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('zenBoards/archiveCard', ({
   columnId,
   cardId,
-  boardId
+  boardId,
+  sprintId
 }, thunkAPI) => {
   try {
     return (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_0__.makeRequest)('archive_card', {
@@ -3712,7 +4097,8 @@ const archiveCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsync
         res,
         cardId,
         columnId,
-        boardId
+        boardId,
+        sprintId
       };
     });
   } catch (error) {
@@ -3727,12 +4113,14 @@ const archiveCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsync
 const moveCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('zenBoards/moveCard', ({
   column_id,
   card_id,
-  board_id
+  board_id,
+  sprint_id
 }, thunkAPI) => {
   try {
     return (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_0__.makeRequest)('move_card', {
       card_id,
-      column_id
+      column_id,
+      sprint_id
     }).then(res => {
       thunkAPI.dispatch((0,_ZBRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_2__.showNotification)({
         message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Card moved successfully', 'zenboards'),
@@ -3756,7 +4144,7 @@ const moveCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThu
   }
 });
 const sortCardOrder = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('zenBoards/sortCardOrder', ({
-  column_id,
+  column_id = 0,
   cards,
   board_id
 }, thunkAPI) => {
@@ -4127,6 +4515,98 @@ const deleteTaskComment = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.creat
         task_id,
         column_id,
         board_id
+      };
+    });
+  } catch (error) {
+    thunkAPI.dispatch((0,_ZBRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_2__.showNotification)({
+      message: error,
+      isShow: true,
+      type: 'error'
+    }));
+    return thunkAPI.rejectWithValue(error.message);
+  }
+});
+
+/***/ }),
+
+/***/ "./dev_zenboards/redux/slices/BoardSlice/sprints/sprints.js":
+/*!******************************************************************!*\
+  !*** ./dev_zenboards/redux/slices/BoardSlice/sprints/sprints.js ***!
+  \******************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   createSprint: () => (/* binding */ createSprint),
+/* harmony export */   startSprint: () => (/* binding */ startSprint),
+/* harmony export */   updateSprint: () => (/* binding */ updateSprint)
+/* harmony export */ });
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @reduxjs/toolkit */ "./node_modules/@reduxjs/toolkit/dist/redux-toolkit.modern.mjs");
+/* harmony import */ var _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @ZBUtils/helper */ "./dev_zenboards/utils/helper.js");
+/* harmony import */ var _ZBRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @ZBRedux/slices/notificationSlice/notificationSlice */ "./dev_zenboards/redux/slices/notificationSlice/notificationSlice.js");
+
+
+
+
+const createSprint = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('zenBoards/createSprint', (formData, thunkAPI) => {
+  try {
+    return _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_1__.API.post('zenboards-pro/v1/sprints', formData).then(res => {
+      thunkAPI.dispatch((0,_ZBRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_2__.showNotification)({
+        message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Sprint created successfully', 'zenboards'),
+        isShow: true,
+        type: 'success'
+      }));
+      return {
+        res: res.data,
+        board_id: formData.board_id
+      };
+    });
+  } catch (error) {
+    thunkAPI.dispatch((0,_ZBRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_2__.showNotification)({
+      message: error,
+      isShow: true,
+      type: 'error'
+    }));
+    return thunkAPI.rejectWithValue(error.message);
+  }
+});
+const startSprint = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('zenBoards/startSprint', (formData, thunkAPI) => {
+  try {
+    return _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_1__.API.post(`zenboards-pro/v1/sprints/${formData.id}/start`, formData).then(res => {
+      thunkAPI.dispatch((0,_ZBRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_2__.showNotification)({
+        message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Sprint started', 'zenboards'),
+        isShow: true,
+        type: 'success'
+      }));
+      return {
+        sprint_id: formData.id,
+        board_id: formData.board_id
+      };
+    });
+  } catch (error) {
+    thunkAPI.dispatch((0,_ZBRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_2__.showNotification)({
+      message: error,
+      isShow: true,
+      type: 'error'
+    }));
+    return thunkAPI.rejectWithValue(error.message);
+  }
+});
+const updateSprint = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('zenBoards/updateSprint', (formData, thunkAPI) => {
+  try {
+    return _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_1__.API.put(`zenboards-pro/v1/sprints/${formData.id}`, formData).then(res => {
+      thunkAPI.dispatch((0,_ZBRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_2__.showNotification)({
+        message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Sprint updated', 'zenboards'),
+        isShow: true,
+        type: 'success'
+      }));
+      return {
+        sprint_id: formData.id,
+        board_id: formData.board_id,
+        res: res.data
       };
     });
   } catch (error) {
