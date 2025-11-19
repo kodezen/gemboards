@@ -4347,7 +4347,6 @@ const IconColor = ({
                     border: "2px solid var(--zenboards-secondary-color)",
                     onClick: () => {
                       setTextColor(color);
-                      handleColorSelect(color);
                       if (onSelectColor) onSelectColor(color);
                       if (setOpenMenu) setOpenMenu(false);
                       if (textColorSaveHandler) textColorSaveHandler(color);
@@ -6413,7 +6412,7 @@ const CreateBoard = ({
 }) => {
   const boards = (0,react_redux__WEBPACK_IMPORTED_MODULE_9__.useSelector)(state => state.boards);
   const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_9__.useDispatch)();
-  const onSubmitHandler = (values, action) => {
+  const onSubmitHandler = (values, actions) => {
     if (id || values.board_id) {
       const boardId = id || values.board_id;
       const updateData = {
@@ -6423,8 +6422,8 @@ const CreateBoard = ({
         board_id: Number(boardId)
       };
       dispatch((0,_ZBRedux_slices_BoardSlice_BoardSlice__WEBPACK_IMPORTED_MODULE_5__.updateBoard)(updateData)).then(() => {
-        action.setSubmitting(false);
-        action.setValues({});
+        actions.setSubmitting(false);
+        actions.setValues({});
         onRequestClose();
       });
     } else {
@@ -6441,8 +6440,8 @@ const CreateBoard = ({
           user_id: _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_4__.current_user_id
         }));
       }).finally(() => {
-        action.setSubmitting(false);
-        action.resetForm();
+        actions.setSubmitting(false);
+        actions.resetForm();
         onRequestClose();
       });
     }
@@ -7306,58 +7305,60 @@ const CreateProject = ({
       dispatch((0,_ZBRedux_slices_BoardSlice_BoardSlice__WEBPACK_IMPORTED_MODULE_6__.getAllBoards)());
     }
   }, []);
-  const onSubmitHandler = async (values, action) => {
+  const onSubmitHandler = async (values, actions) => {
     try {
       if (!values?.id) {
         // 1. Create project
-        const {
+        await dispatch((0,_ZBRedux_slices_projectSlice_projectSlice__WEBPACK_IMPORTED_MODULE_5__.createProject)(values)).then(async ({
           payload: projectPayload
-        } = await dispatch((0,_ZBRedux_slices_projectSlice_projectSlice__WEBPACK_IMPORTED_MODULE_5__.createProject)(values));
-        action.setSubmitting(false);
-        action.setValues((0,_helper__WEBPACK_IMPORTED_MODULE_4__.getInitialValues)(projectPayload.id, [projectPayload], boards.data));
+        }) => {
+          actions.setSubmitting(false);
+          setId(projectPayload.id);
+          actions.setValues((0,_helper__WEBPACK_IMPORTED_MODULE_4__.getInitialValues)(projectPayload.id, [projectPayload], boards.data));
 
-        // 2. Create initial board (directly under project, no folder)
-        const initialBoardData = {
-          id: 0,
-          board_title: 'List',
-          board_slug: 'list',
-          board_type: 'kanaban',
-          description: '',
-          owner_id: _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_7__.current_user_id,
-          project_id: projectPayload?.id,
-          folder_id: null,
-          board_assignee: [],
-          member_count: 0
-        };
-        const {
-          payload: boardPayload
-        } = await dispatch((0,_ZBRedux_slices_BoardSlice_BoardSlice__WEBPACK_IMPORTED_MODULE_6__.createBoard)(initialBoardData));
+          // 2. Create initial board (directly under project, no folder)
+          const initialBoardData = {
+            id: 0,
+            board_title: 'List',
+            board_slug: 'list',
+            board_type: 'kanaban',
+            description: '',
+            owner_id: _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_7__.current_user_id,
+            project_id: projectPayload?.id,
+            folder_id: null,
+            board_assignee: [],
+            member_count: 0
+          };
+          await dispatch((0,_ZBRedux_slices_BoardSlice_BoardSlice__WEBPACK_IMPORTED_MODULE_6__.createBoard)(initialBoardData)).then(async ({
+            payload: boardPayload
+          }) => {
+            // 3. Create default columns
+            const columns = (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_7__.initialColumnData)();
+            await Promise.all(columns.map(col => dispatch((0,_ZBRedux_slices_BoardSlice_columns_columns__WEBPACK_IMPORTED_MODULE_8__.createColumn)({
+              ...col,
+              board_id: boardPayload?.board_id
+            }))));
 
-        // 3. Create default columns
-        const columns = (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_7__.initialColumnData)();
-        await Promise.all(columns.map(col => dispatch((0,_ZBRedux_slices_BoardSlice_columns_columns__WEBPACK_IMPORTED_MODULE_8__.createColumn)({
-          ...col,
-          board_id: boardPayload?.board_id
-        }))));
+            // 4. Add current user to board
+            await dispatch((0,_ZBRedux_slices_BoardSlice_boardMember_boardMember__WEBPACK_IMPORTED_MODULE_9__.addMemberToBoard)({
+              board_id: boardPayload?.board_id,
+              user_id: _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_7__.current_user_id
+            }));
 
-        // 4. Add current user to board
-        await dispatch((0,_ZBRedux_slices_BoardSlice_boardMember_boardMember__WEBPACK_IMPORTED_MODULE_9__.addMemberToBoard)({
-          board_id: boardPayload?.board_id,
-          user_id: _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_7__.current_user_id
-        }));
-
-        // 5. Add selected members to the board
-        if (values?.selectedMembers && values?.selectedMembers.length > 0) {
-          await Promise.all(values?.selectedMembers.map(member => dispatch((0,_ZBRedux_slices_BoardSlice_boardMember_boardMember__WEBPACK_IMPORTED_MODULE_9__.addMemberToBoard)({
-            board_id: boardPayload?.board_id,
-            user_id: member.id
-          }))));
-        }
+            // 5. Add selected members to the board
+            if (values?.selectedMembers && values?.selectedMembers.length > 0) {
+              await Promise.all(values?.selectedMembers.map(member => dispatch((0,_ZBRedux_slices_BoardSlice_boardMember_boardMember__WEBPACK_IMPORTED_MODULE_9__.addMemberToBoard)({
+                board_id: boardPayload?.board_id,
+                user_id: member.id
+              }))));
+            }
+          });
+        });
       } else {
         // Update project if id exists
         const projectBoard = boards?.data?.find(board => board?.project_id === values?.id);
         await dispatch((0,_ZBRedux_slices_projectSlice_projectSlice__WEBPACK_IMPORTED_MODULE_5__.createProject)(values));
-        action.setSubmitting(false);
+        actions.setSubmitting(false);
         onRequestClose();
 
         // Update board members if members changed
@@ -23061,7 +23062,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-const addMemberToBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('zenBoards/addMemberToBoard', async (memberData, thunkAPI) => {
+const addMemberToBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('zenBoards/addMemberToBoard', (memberData, thunkAPI) => {
   try {
     return (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_0__.makeRequest)('add_member', memberData).then(res => {
       if (res?.success) {
@@ -24061,22 +24062,12 @@ const deleteProject = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsy
     const state = thunkAPI.getState();
     const foldersDelete = state.projects.folders.filter(folder => Number(folder?.id) === Number(id));
     const boardsDelete = state.boards.data.filter(board => Number(board?.id) === Number(id));
-    console.log({
-      foldersDelete,
-      boardsDelete
-    });
     for (const board of boardsDelete) {
-      console.log({
-        board
-      });
       await (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_0__.makeRequest)('delete_board', {
         id: board.id
       });
     }
     for (const folder of foldersDelete) {
-      console.log({
-        folder
-      });
       await (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_0__.makeRequest)('delete_folder', {
         id: folder.id
       });

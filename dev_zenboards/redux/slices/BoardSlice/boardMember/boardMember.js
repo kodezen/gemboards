@@ -3,7 +3,7 @@ import { API, makeRequest, namespace, rest_url } from "@ZBUtils/helper";
 import { __ } from "@wordpress/i18n";
 import { showNotification } from "@ZBRedux/slices/notificationSlice/notificationSlice";
 
-export const addMemberToBoard = createAsyncThunk('zenBoards/addMemberToBoard', async (memberData, thunkAPI) => {
+export const addMemberToBoard = createAsyncThunk('zenBoards/addMemberToBoard', (memberData, thunkAPI) => {
     try {
         return makeRequest('add_member', memberData)
             .then((res) => {
@@ -16,7 +16,7 @@ export const addMemberToBoard = createAsyncThunk('zenBoards/addMemberToBoard', a
                         })
                     );
                 }
-                return {res, board_id: memberData.board_id};
+                return { res, board_id: memberData.board_id };
             })
     } catch (error) {
         thunkAPI.dispatch(
@@ -43,7 +43,7 @@ export const removeMemberFromBoard = createAsyncThunk('zenBoards/removeMemberFro
                         })
                     );
                 }
-                return {res, board_id: memberData.board_id};
+                return { res, board_id: memberData.board_id };
             })
     } catch (error) {
         thunkAPI.dispatch(
@@ -59,9 +59,9 @@ export const removeMemberFromBoard = createAsyncThunk('zenBoards/removeMemberFro
 
 export const getMemberListOfBoard = createAsyncThunk('zenBoards/getMemberListOfBoard', async (board_id, thunkAPI) => {
     try {
-        return makeRequest('get_board_members', {board_id})
+        return makeRequest('get_board_members', { board_id })
             .then((res) => {
-                return {res, board_id};
+                return { res, board_id };
             })
     } catch (error) {
         thunkAPI.dispatch(
