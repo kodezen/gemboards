@@ -19510,6 +19510,8 @@ const GridRow = ({
   const {
     boardId
   } = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_12__.useParams)();
+  const isActiveSprint = localStorage.getItem("zenboard-board-type-view") === "active_sprint";
+  const filteredSprint = sprints && sprints.length > 0 && sprints?.filter(sprint => sprint.is_active && !sprint.is_completed);
   const onSubmitHandler = async (values, actions) => {
     actions.setSubmitting(true);
     if (!values.title) {
@@ -19540,7 +19542,6 @@ const GridRow = ({
           user_id: item.id
         })));
         await Promise.all(addPromises);
-        actions.setSubmitting(false);
         setNewTask({
           title: '',
           assignees: [],
@@ -19549,7 +19550,6 @@ const GridRow = ({
         });
         setOpenTaskInput(false);
       } else {
-        actions.setSubmitting(false);
         setNewTask({
           title: '',
           assignees: [],
@@ -19558,10 +19558,17 @@ const GridRow = ({
         });
         setOpenTaskInput(false);
       }
+    }).finally(() => {
+      actions.setSubmitting(false);
+      if (values.sprint_id) {
+        dispatch((0,_ZBRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_9__.showNotification)({
+          message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Task added to sprint %s", "zenboards"), filteredSprint[0].title),
+          isShow: true,
+          type: "success"
+        }));
+      }
     });
   };
-  const isActiveSprint = localStorage.getItem("zenboard-board-type-view") === "active_sprint";
-  const filteredSprint = sprints && sprints.length > 0 && sprints?.filter(sprint => sprint.is_active && !sprint.is_completed);
   const initialValues = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => {
     var _ref;
     return {
@@ -19571,6 +19578,7 @@ const GridRow = ({
       board_id: boardId,
       id: `temp-${Date.now()}`,
       sprint_id: filteredSprint && filteredSprint.length === 1 ? filteredSprint[0].id : 0,
+      // todo: we will improve it later like jira
       sort_order: (_ref = column?.cards?.length + 1) !== null && _ref !== void 0 ? _ref : 1,
       assignees: [],
       priority: newTask?.priority || '',

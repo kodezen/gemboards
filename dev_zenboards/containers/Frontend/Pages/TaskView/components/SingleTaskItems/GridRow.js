@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 import { Box, Button, Flex, Menu, Portal, Text } from '@chakra-ui/react';
 import { Formik } from 'formik';
 import { generateSlug } from '@ZBUtils/helper';
@@ -32,7 +32,10 @@ const GridRow = ({
     const [openAddMembers, setOpenAddMembers] = useState(false);
     const dispatch = useDispatch();
     const { boardId } = useParams();
-    
+
+    const isActiveSprint = localStorage.getItem("zenboard-board-type-view") === "active_sprint";
+    const filteredSprint = sprints && sprints.length > 0 && sprints?.filter(sprint => sprint.is_active && !sprint.is_completed);
+
     const onSubmitHandler = async (values, actions) => {
         actions.setSubmitting(true)
         if (!values.title) {
@@ -62,19 +65,27 @@ const GridRow = ({
                         })
                     ))
                 await Promise.all(addPromises);
-                actions.setSubmitting(false)
                 setNewTask({ title: '', assignees: [], priority: '', dueDate: null });
                 setOpenTaskInput(false);
             } else {
-                actions.setSubmitting(false)
                 setNewTask({ title: '', assignees: [], priority: '', dueDate: null });
                 setOpenTaskInput(false);
             }
         })
+            .finally(() => {
+                actions.setSubmitting(false)
+                if (values.sprint_id) {
+                    dispatch(showNotification({
+                        message: sprintf(
+                            __("Task added to sprint %s", "zenboards"),
+                            filteredSprint[0].title
+                        ),
+                        isShow: true,
+                        type: "success",
+                    }))
+                }
+            })
     }
-
-    const isActiveSprint = localStorage.getItem("zenboard-board-type-view") === "active_sprint";
-    const filteredSprint = sprints && sprints.length > 0 && sprints?.filter(sprint => sprint.is_active && !sprint.is_completed);
 
     const initialValues = useMemo(() => ({
         column_id: column?.id,
@@ -82,7 +93,7 @@ const GridRow = ({
         title: "",
         board_id: boardId,
         id: `temp-${Date.now()}`,
-        sprint_id: filteredSprint && filteredSprint.length === 1 ? filteredSprint[0].id : 0,
+        sprint_id: filteredSprint && filteredSprint.length === 1 ? filteredSprint[0].id : 0, // todo: we will improve it later like jira
         sort_order: column?.cards?.length + 1 ?? 1,
         assignees: [],
         priority: newTask?.priority || '',
