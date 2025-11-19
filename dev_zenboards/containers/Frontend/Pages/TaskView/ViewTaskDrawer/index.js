@@ -14,7 +14,7 @@ import AutoSave from '@ZBComponents/Formik/AutoSave';
 import MentionParser from '@ZBComponents/Mention/MentionParser';
 import Labels from './Labels/index';
 import CardDate from './components/cardDate/index';
-import {updateCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
+import { updateCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
 import { ajax_url, zenboards_nonce, useQuery, plugin_root_url, } from '@ZBUtils/helper';
 import { CiFlag1 } from 'react-icons/ci';
 import { RiArrowRightSLine, RiCloseLargeLine } from 'react-icons/ri';
@@ -207,6 +207,7 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, isBacklog, disableAssigne
                                                 <CardStage
                                                     cardData={cardData}
                                                     currentBoard={currentBoard}
+                                                    isBacklog={isBacklog}
                                                 />
                                             </Flex>
 
@@ -460,39 +461,58 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, isBacklog, disableAssigne
 
 export const ViewTaskDetails = ({ isBacklog }) => {
     const query = useQuery();
-    const taskId = query.get('task_id');
-    const { data: kanabanBoards, scrumBoards } = useSelector(state => state.boards);
-    const boards = [...kanabanBoards, ...scrumBoards];
+    const taskId = query.get("task_id");
 
-    const card = useMemo(() => {
-        if (!taskId || !boards) return null;
-        for (const board of boards) {
-            if (board.board_type === 'scrum') {
-                const isBackLogCards = board?.backlog_cards ?? false;
-                if (isBackLogCards) {
-                    const cardFound = board.backlog_cards?.find(c => Number(c.task_id) === Number(taskId));
-                    if (cardFound) return cardFound;
-                } else {
-                    if (board?.sprints && board?.sprints?.length > 0) {
-                        for (const column of board.sprints) {
-                            const cardFound = column.cards?.find(c => Number(c.task_id) === Number(taskId));
-                            if (cardFound) return cardFound;
-                        }
-                    }
-                }
-            } else {
-                if (board.columns) {
-                    for (const column of board.columns) {
-                        const cardFound = column.cards?.find(c => Number(c.task_id) === Number(taskId));
-                        if (cardFound) return cardFound;
+    const { data: kanabanBoards, scrumBoards } = useSelector(state => state.boards);
+
+    const boards = useMemo(
+        () => [...kanabanBoards, ...scrumBoards],
+        [kanabanBoards, scrumBoards]
+    );
+
+    const findCardInBoard = (board, taskId) => {
+        const id = Number(taskId);
+
+        if (board.board_type === "scrum") {
+            let foundCard = null;
+
+            if (board.backlog_cards?.length) {
+                foundCard = board.backlog_cards.find(c => Number(c.task_id) === id);
+            }
+
+            if (!foundCard && board.sprints?.length) {
+                for (const sprint of board.sprints) {
+                    const card = sprint.cards?.find(c => Number(c.task_id) === id);
+                    if (card) {
+                        foundCard = card;
+                        break;
                     }
                 }
             }
+
+            return foundCard || null;
+        }
+
+        if (board.columns?.length) {
+            for (const col of board.columns) {
+                const card = col.cards?.find(c => Number(c.task_id) === id);
+                if (card) return card;
+            }
+        }
+
+        return null;
+    };
+
+    const card = useMemo(() => {
+        if (!taskId) return null;
+        for (const board of boards) {
+            const found = findCardInBoard(board, taskId);
+            if (found) return found;
         }
         return null;
     }, [taskId, boards]);
 
-    const [isOpen, setIsOpen] = useState(!!card);
+    const [isOpen, setIsOpen] = useState(false);
 
     useEffect(() => {
         setIsOpen(!!card);
@@ -500,7 +520,14 @@ export const ViewTaskDetails = ({ isBacklog }) => {
 
     if (!card) return null;
 
-    return <ViewTask isOpen={isOpen} setIsOpen={setIsOpen} card={card} isBacklog={isBacklog} />;
+    return (
+        <ViewTask
+            isOpen={isOpen}
+            setIsOpen={setIsOpen}
+            card={card}
+            isBacklog={isBacklog}
+        />
+    );
 };
 
 export default ViewTask;

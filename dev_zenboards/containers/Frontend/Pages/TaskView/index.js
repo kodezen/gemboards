@@ -284,7 +284,7 @@ const TaskView = () => {
                 </>
             )}
 
-            <ViewTaskDetails />
+            {!isScrumBoard && <ViewTaskDetails />}
         </>
     );
 };

@@ -127,9 +127,16 @@ export const archiveCard = createAsyncThunk('zenBoards/archiveCard', ({ columnId
   }
 })
 
-export const moveCard = createAsyncThunk('zenBoards/moveCard', ({ column_id, card_id, board_id, sprint_id }, thunkAPI) => {
+export const moveCard = createAsyncThunk('zenBoards/moveCard', ({ column_id = 0, card_id, board_id, sprint_id = 0 }, thunkAPI) => {
   try {
-    return makeRequest('move_card', { card_id, column_id, sprint_id })
+    let params = {
+      card_id,
+    }
+
+    if(column_id) params.column_id = column_id;
+    if(sprint_id) params.sprint_id = sprint_id;
+
+    return makeRequest('move_card', params)
       .then((res) => {
         thunkAPI.dispatch(
           showNotification({

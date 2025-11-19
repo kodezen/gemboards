@@ -18581,7 +18581,7 @@ __webpack_require__.r(__webpack_exports__);
 function CardStage({
   currentBoard,
   cardData,
-  isBacklog = false
+  isBacklog
 }) {
   const [positionOptions, setPositionOptions] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]);
   const [cardStagePosition, setCardStagePosition] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({
@@ -18589,6 +18589,25 @@ function CardStage({
     sort_order: 0
   });
   const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_6__.useDispatch)();
+  const currentSprint = currentBoard?.sprints?.find(sprint => Number(sprint.id) === Number(cardData.sprint_id));
+  const currentColumn = currentBoard?.columns?.find(column => Number(column.id) === Number(cardData.column_id));
+
+  /**
+   * Returns different data based on backlog/sprint/column conditions.
+   *
+   * @param {*} backlogWithSprint      Data to return when the board is in backlog view AND the card belongs to a sprint.
+   * @param {*} backlogWithoutSprint   Data to return when the board is in backlog view BUT the card does NOT belong to any sprint.
+   * @param {*} defaultVal             Data to return when NOT in backlog mode (normal kanban column case).
+   */
+  const getConditionalData = (backlogWithSprint, backlogWithoutSprint, defaultVal) => {
+    if (!isBacklog) {
+      return defaultVal;
+    } else if (currentSprint) {
+      return backlogWithSprint;
+    } else {
+      return backlogWithoutSprint;
+    }
+  };
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     var _targetColumn$cards$l;
     if (!cardStagePosition?.column_id || !currentBoard) return;
@@ -18607,31 +18626,35 @@ function CardStage({
     }));
     setPositionOptions(options);
   }, [cardStagePosition?.column_id, currentBoard]);
-  const currentSprint = currentColumn?.sprints?.find(sprint => sprint.id === cardData.sprint_id);
-  const currentColumn = currentBoard?.columns?.find(column => column.id === cardData.column_id);
-  const stageOptions = isBacklog ? currentBoard?.sprints?.map(sprint => ({
+  const stageOptions = getConditionalData(currentBoard?.sprints?.map(sprint => ({
     value: sprint.id,
     label: sprint.title
-  })) : currentBoard?.columns?.map(column => ({
-    value: column.id,
-    label: column.title
-  }));
-  const defaultValue = isBacklog && currentSprint ? {
-    value: currentSprint.id,
-    label: currentSprint.title
-  } : isBacklog ? {
+  })), [{
     value: 'backlog',
     label: 'Backlog'
-  } : {
+  }, ...currentBoard?.sprints?.map(column => ({
+    value: column.id,
+    label: column.title
+  }))], currentBoard?.columns?.map(column => ({
+    value: column.id,
+    label: column.title
+  })));
+  const defaultValue = getConditionalData({
+    value: currentSprint?.id,
+    label: currentSprint?.title
+  }, {
+    value: 'backlog',
+    label: 'Backlog'
+  }, {
     value: currentColumn?.id,
     label: currentColumn?.title
-  };
+  });
+  const placeholderText = getConditionalData((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('%s', 'zenboards'), (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_3__.capitalizeFirstLetter)(currentSprint?.title)), (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Move card to backlog", "zenboards"), (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('%s', 'zenboards'), (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_3__.capitalizeFirstLetter)(currentColumn?.title)));
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.Fragment, {
     children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(react_select__WEBPACK_IMPORTED_MODULE_7__["default"], {
-      name: "move_task.column_id",
       options: stageOptions,
       placeholder: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.Fragment, {
-        children: [currentBoard?.columns?.find(column => column?.id === cardData?.column_id)?.title ? (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)((0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_3__.capitalizeFirstLetter)(currentBoard?.columns?.find(column => column?.id === cardData?.column_id)?.title), "zenboards") : (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Move card", "zenboards"), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Icon, {
+        children: [placeholderText, /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Icon, {
           as: react_icons_ri__WEBPACK_IMPORTED_MODULE_9__.RiArrowDownSLine,
           size: "sm"
         })]
@@ -18649,9 +18672,13 @@ function CardStage({
           column_id: option.value
         });
         dispatch((0,_ZBRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_4__.moveCard)({
-          column_id: option.value,
           card_id: cardData.id,
-          board_id: Number(cardData.board_id)
+          board_id: Number(cardData.board_id),
+          ...(isBacklog ? {
+            sprint_id: option.value
+          } : {
+            column_id: option.value
+          })
         }));
       },
       defaultValue: defaultValue
@@ -18989,7 +19016,8 @@ const ViewTask = ({
                       })]
                     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_components_cardStage__WEBPACK_IMPORTED_MODULE_15__["default"], {
                       cardData: cardData,
-                      currentBoard: currentBoard
+                      currentBoard: currentBoard,
+                      isBacklog: isBacklog
                     })]
                   }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_29__.Flex, {
                     alignItems: "center",
@@ -19335,41 +19363,47 @@ const ViewTaskDetails = ({
   isBacklog
 }) => {
   const query = (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_7__.useQuery)();
-  const taskId = query.get('task_id');
+  const taskId = query.get("task_id");
   const {
     data: kanabanBoards,
     scrumBoards
   } = (0,react_redux__WEBPACK_IMPORTED_MODULE_19__.useSelector)(state => state.boards);
-  const boards = [...kanabanBoards, ...scrumBoards];
-  const card = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => {
-    if (!taskId || !boards) return null;
-    for (const board of boards) {
-      if (board.board_type === 'scrum') {
-        var _board$backlog_cards;
-        const isBackLogCards = (_board$backlog_cards = board?.backlog_cards) !== null && _board$backlog_cards !== void 0 ? _board$backlog_cards : false;
-        if (isBackLogCards) {
-          const cardFound = board.backlog_cards?.find(c => Number(c.task_id) === Number(taskId));
-          if (cardFound) return cardFound;
-        } else {
-          if (board?.sprints && board?.sprints?.length > 0) {
-            for (const column of board.sprints) {
-              const cardFound = column.cards?.find(c => Number(c.task_id) === Number(taskId));
-              if (cardFound) return cardFound;
-            }
-          }
-        }
-      } else {
-        if (board.columns) {
-          for (const column of board.columns) {
-            const cardFound = column.cards?.find(c => Number(c.task_id) === Number(taskId));
-            if (cardFound) return cardFound;
+  const boards = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => [...kanabanBoards, ...scrumBoards], [kanabanBoards, scrumBoards]);
+  const findCardInBoard = (board, taskId) => {
+    const id = Number(taskId);
+    if (board.board_type === "scrum") {
+      let foundCard = null;
+      if (board.backlog_cards?.length) {
+        foundCard = board.backlog_cards.find(c => Number(c.task_id) === id);
+      }
+      if (!foundCard && board.sprints?.length) {
+        for (const sprint of board.sprints) {
+          const card = sprint.cards?.find(c => Number(c.task_id) === id);
+          if (card) {
+            foundCard = card;
+            break;
           }
         }
       }
+      return foundCard || null;
+    }
+    if (board.columns?.length) {
+      for (const col of board.columns) {
+        const card = col.cards?.find(c => Number(c.task_id) === id);
+        if (card) return card;
+      }
+    }
+    return null;
+  };
+  const card = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => {
+    if (!taskId) return null;
+    for (const board of boards) {
+      const found = findCardInBoard(board, taskId);
+      if (found) return found;
     }
     return null;
   }, [taskId, boards]);
-  const [isOpen, setIsOpen] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(!!card);
+  const [isOpen, setIsOpen] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     setIsOpen(!!card);
   }, [card]);
@@ -22654,7 +22688,7 @@ const TaskView = () => {
         columns: matchedBoard?.columns || [],
         onApply: handleApplyFilters
       })]
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_ViewTaskDrawer_index_js__WEBPACK_IMPORTED_MODULE_12__.ViewTaskDetails, {})]
+    }), !isScrumBoard && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_ViewTaskDrawer_index_js__WEBPACK_IMPORTED_MODULE_12__.ViewTaskDetails, {})]
   });
 };
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (TaskView);
@@ -25553,17 +25587,18 @@ const archiveCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsync
   }
 });
 const moveCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('zenBoards/moveCard', ({
-  column_id,
+  column_id = 0,
   card_id,
   board_id,
-  sprint_id
+  sprint_id = 0
 }, thunkAPI) => {
   try {
-    return (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_0__.makeRequest)('move_card', {
-      card_id,
-      column_id,
-      sprint_id
-    }).then(res => {
+    let params = {
+      card_id
+    };
+    if (column_id) params.column_id = column_id;
+    if (sprint_id) params.sprint_id = sprint_id;
+    return (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_0__.makeRequest)('move_card', params).then(res => {
       thunkAPI.dispatch((0,_ZBRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_2__.showNotification)({
         message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Card moved successfully', 'zenboards'),
         isShow: true,

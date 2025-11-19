@@ -4132,17 +4132,18 @@ const archiveCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsync
   }
 });
 const moveCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('zenBoards/moveCard', ({
-  column_id,
+  column_id = 0,
   card_id,
   board_id,
-  sprint_id
+  sprint_id = 0
 }, thunkAPI) => {
   try {
-    return (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_0__.makeRequest)('move_card', {
-      card_id,
-      column_id,
-      sprint_id
-    }).then(res => {
+    let params = {
+      card_id
+    };
+    if (column_id) params.column_id = column_id;
+    if (sprint_id) params.sprint_id = sprint_id;
+    return (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_0__.makeRequest)('move_card', params).then(res => {
       thunkAPI.dispatch((0,_ZBRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_2__.showNotification)({
         message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Card moved successfully', 'zenboards'),
         isShow: true,
