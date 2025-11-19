@@ -29,7 +29,7 @@ const TopBar = ({ setToggleOpen, toggleOpen }) => {
     ;
     useEffect(() => {
         if (searchQuery && shouldShowSearchable) {
-            if(current_user_id === "0" || !current_user_id) return;
+            if (current_user_id === "0" || !current_user_id) return;
             setIsOpen(true);
             setLoading(true);
             dispatch(getUser({ email: searchQuery })).finally(() => setLoading(false));
@@ -74,19 +74,22 @@ const TopBar = ({ setToggleOpen, toggleOpen }) => {
 
                 {/* Right side - Notifications and Profile */}
                 <HStack gap={'12px'}>
-                    <Menu.Root cursor="pointer">
-                        <Menu.Trigger asChild>
-                            <Box display={'flex'} gap={'8px'} alignItems={'center'}
-                                borderRadius={'full'}
-                                background={'#F6F7F8'}
-                                padding={'6px'}
+                    <Menu.Root>
+                        <Menu.Trigger cursor="pointer" asChild>
+                            <Box
+                                display='flex'
+                                gap='8px'
+                                alignItems='center'
+                                borderRadius='full'
+                                background='var(--zenboards-secondary-color)'
+                                padding='6px'
                             >
-                                <Avatar.Root size="xs">
-                                    <Avatar.Fallback name="Jhon Wick" />
+                                <Avatar.Root size="xs" boxSize="24px">
+                                    <Avatar.Fallback name={profileSettings?.first_name} />
                                     <Avatar.Image src={profileSettings?.avatar?.url} />
                                 </Avatar.Root>
 
-                                <RiArrowDownSLine />
+                                <Icon as={RiArrowDownSLine} boxSize="16px" />
                             </Box>
                         </Menu.Trigger>
                         <Portal>
@@ -101,23 +104,27 @@ const TopBar = ({ setToggleOpen, toggleOpen }) => {
                                 >
                                     <Menu.Item
                                         onClick={() => navigate(`/profile`)}
-                                        value="profile">
-                                        <Avatar.Root width="1.2rem" height="1.2rem">
-                                            <Avatar.Fallback name="Jhon Wick" fontSize="10px" />
+                                        value="profile"
+                                    >
+                                        <Avatar.Root boxSize="16px">
+                                            <Avatar.Fallback name={profileSettings?.first_name} />
                                             <Avatar.Image src={profileSettings?.avatar?.url} />
                                         </Avatar.Root>
                                         {__("Profile", 'zenboards')}
                                     </Menu.Item>
                                     <Menu.Item value="settings" onClick={() => navigate(`settings?tab=my-settings`)}>
-                                        <IoSettingsOutline />
+                                        <Icon as={IoSettingsOutline} boxSize="16px" />
                                         {__("Settings", "zenboards")}
                                     </Menu.Item>
-                                    <Menu.Item value="logout" onClick={() => {
-                                        makeRequest(`user_logout`).then(() => {
-                                            window.location.href = site_url + "/workspace/login"
-                                        })
-                                    }}>
-                                        <MdLogout />
+                                    <Menu.Item
+                                        value="logout"
+                                        onClick={() => {
+                                            makeRequest(`user_logout`).then(() => {
+                                                window.location.href = site_url + "/workspace/login"
+                                            })
+                                        }}
+                                    >
+                                        <Icon as={MdLogout} boxSize="16px" />
                                         {__("Logout", "zenboards")}
                                     </Menu.Item>
                                 </Menu.Content>
