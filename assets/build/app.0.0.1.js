@@ -1790,7 +1790,14 @@ const ColumnCard = ({
                 disableAssigneeEdit: disableAssigneeEdit,
                 handleRemoveMember: handleRemoveMember,
                 cardData: cardData,
-                dispatch: dispatch
+                dispatch: dispatch,
+                btnStyles: {
+                  bg: "var(--zenboards-secondary-color)",
+                  color: "var(--zenboards-font-black)",
+                  minWidth: "auto",
+                  width: "auto",
+                  borderRadius: "full"
+                }
               })
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_24__.TableCell, {
               htmlWidth: "15%",
@@ -1848,14 +1855,18 @@ const ColumnCard = ({
         children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_25__.Flex, {
           alignItems: "center",
           flexWrap: "wrap",
-          gap: 1,
+          gap: 2,
           padding: "6px 12px",
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_Components_ColumnCardAddMember__WEBPACK_IMPORTED_MODULE_10__["default"], {
             hasAssignees: hasAssignees,
             disableAssigneeEdit: disableAssigneeEdit,
             handleRemoveMember: handleRemoveMember,
             cardData: cardData,
-            dispatch: dispatch
+            dispatch: dispatch,
+            btnStyles: {
+              mt: "-4px",
+              padding: "0"
+            }
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_Components_ColumnCardDate__WEBPACK_IMPORTED_MODULE_11__["default"], {
             dueDate: dueDate,
             setOpenAddDate: setOpenAddDate,
@@ -1900,7 +1911,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/button/button.js");
 /* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/icon/icon.js");
 /* harmony import */ var react_icons_ri__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! react-icons/ri */ "./node_modules/react-icons/ri/index.mjs");
-/* harmony import */ var react_icons_go__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! react-icons/go */ "./node_modules/react-icons/go/index.mjs");
+/* harmony import */ var react_icons_bs__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! react-icons/bs */ "./node_modules/react-icons/bs/index.mjs");
 /* harmony import */ var _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @ZBUtils/helper */ "./dev_zenboards/utils/helper.js");
 /* harmony import */ var formik__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! formik */ "./node_modules/formik/dist/formik.esm.js");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
@@ -1917,7 +1928,8 @@ __webpack_require__.r(__webpack_exports__);
 const ColumnCardAddMember = ({
   hasAssignees,
   disableAssigneeEdit,
-  handleRemoveMember
+  handleRemoveMember,
+  btnStyles
 }) => {
   const {
     setFieldValue,
@@ -1964,16 +1976,10 @@ const ColumnCardAddMember = ({
             })
           })]
         }, item.name || item.id))
-      }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(react_icons_go__WEBPACK_IMPORTED_MODULE_10__.GoPlus, {})
+      }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(react_icons_bs__WEBPACK_IMPORTED_MODULE_10__.BsPersonPlusFill, {})
     }),
     btnIcon: "",
-    btnStyles: {
-      bg: "var(--zenboards-secondary-color)",
-      color: "var(--zenboards-font-black)",
-      minWidth: "auto",
-      width: "auto",
-      borderRadius: "full"
-    },
+    btnStyles: btnStyles,
     btnBorder: "1px solid transparent",
     assignees: values?.assignees,
     addAction: member => {

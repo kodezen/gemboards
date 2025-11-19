@@ -251,6 +251,7 @@ const ColumnCard = ({
                                         handleRemoveMember={handleRemoveMember}
                                         cardData={cardData}
                                         dispatch={dispatch}
+                                        btnStyles={{bg: "var(--zenboards-secondary-color)", color: "var(--zenboards-font-black)", minWidth: "auto", width: "auto", borderRadius: "full"}}
                                     />
                                 </Table.Cell>
 
@@ -287,7 +288,6 @@ const ColumnCard = ({
                     bg="#ffffff"
                     border="1px solid var(--zenboards-border-color)"
                     borderRadius="4px"
-
                     boxShadow="var(--zenboards-box-shadow)"
                     onMouseEnter={() => setIsRowHovered(true)}
                     onMouseLeave={() => setIsRowHovered(false)}
@@ -310,13 +310,14 @@ const ColumnCard = ({
                     />
 
                     <Box borderTop="1px solid var(--zenboards-border-color)">
-                        <Flex alignItems="center" flexWrap="wrap" gap={1} padding="6px 12px">
+                        <Flex alignItems="center" flexWrap="wrap" gap={2} padding="6px 12px">
                             <ColumnCardAddMember
                                 hasAssignees={hasAssignees}
                                 disableAssigneeEdit={disableAssigneeEdit}
                                 handleRemoveMember={handleRemoveMember}
                                 cardData={cardData}
                                 dispatch={dispatch}
+                                btnStyles={{mt: "-4px", padding: "0"}}
                             />
 
                             <ColumnCardDate

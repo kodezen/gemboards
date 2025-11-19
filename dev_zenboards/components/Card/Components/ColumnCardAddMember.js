@@ -3,11 +3,11 @@ import { __ } from '@wordpress/i18n';
 import SelectAndAddMembers from '@ZBComponents/SelectAndAddMembers';
 import { Avatar, AvatarGroup, Button, Icon } from '@chakra-ui/react';
 import { RiCloseLargeLine } from 'react-icons/ri';
-import { GoPlus } from 'react-icons/go';
+import { BsPersonPlusFill } from 'react-icons/bs';
 import { plugin_root_url } from '@ZBUtils/helper';
 import { useFormikContext } from 'formik';
 
-const ColumnCardAddMember = ({ hasAssignees, disableAssigneeEdit, handleRemoveMember }) => {
+const ColumnCardAddMember = ({ hasAssignees, disableAssigneeEdit, handleRemoveMember, btnStyles }) => {
     const { setFieldValue, values } = useFormikContext();
 
     return (
@@ -60,12 +60,12 @@ const ColumnCardAddMember = ({ hasAssignees, disableAssigneeEdit, handleRemoveMe
                             ))}
                         </AvatarGroup>
                     ) : (
-                        <GoPlus />
+                        <BsPersonPlusFill />
                     )}
                 </>
             }
             btnIcon=""
-            btnStyles={{bg: "var(--zenboards-secondary-color)", color: "var(--zenboards-font-black)", minWidth: "auto", width: "auto", borderRadius: "full"}}
+            btnStyles={btnStyles}
             btnBorder='1px solid transparent'
             assignees={values?.assignees}
             addAction={(member) => {
