@@ -66,7 +66,16 @@ export default function CardStage({
     }, [cardStagePosition?.column_id, currentBoard]);
 
     const stageOptions = getConditionalData(
-        currentBoard?.sprints?.map((sprint) => ({ value: sprint.id, label: sprint.title })),
+        [
+            {
+                value: 'backlog',
+                label: 'Backlog'
+            },
+            ...currentBoard?.sprints?.map((column) => ({
+                value: column.id,
+                label: column.title,
+            }))
+        ],
         [
             {
                 value: 'backlog',

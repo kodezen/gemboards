@@ -745,9 +745,7 @@ const boardSlice = createSlice({
                     if (!foundBoard) return;
 
                     // find source column
-                    const sourceColumn = foundBoard.sprints.find(c =>
-                        c.cards.some(card => Number(card.id) === Number(card_id))
-                    );
+                    const sourceColumn = foundBoard.sprints.find(sprint => sprint.cards.some(card => Number(card.id) === Number(card_id)));
                     if (!sourceColumn) return;
 
                     const cardToMove = sourceColumn.cards.find(c => Number(c.id) === Number(card_id));
@@ -774,7 +772,36 @@ const boardSlice = createSlice({
                 }
 
                 //for backlog cards
-                if (column_id === 0) return;
+                if (column_id === 0 && sprint_id === 0) {
+                    const foundBoard = state.scrumBoards.find(board => Number(board.id) === Number(board_id))
+                    if (!foundBoard) return;
+
+                    // find source column
+                    const sourceColumn = foundBoard.sprints.find(col => col.cards.some(card => Number(card.id) === Number(card_id)));
+                    if (!sourceColumn) return;
+
+                    const cardToMove = sourceColumn.cards.find(c => Number(c.id) === Number(card_id));
+                    if (!cardToMove) return;
+
+                    // find destination
+                    const destColumn = foundBoard.backlog_cards.find(col => Number(col.id) === Number(column_id));
+                    if (!destColumn) return;
+
+                    // add temporarily to new column
+                    destColumn.cards = [...(destColumn.cards || []), { ...cardToMove, column_id }];
+
+                    // remove from source
+                    sourceColumn.cards = sourceColumn.cards.filter(c => Number(c.id) !== Number(card_id));
+
+                    // track rollback info
+                    state.lastMove = {
+                        card: cardToMove,
+                        from: prevColumnId,
+                        to: column_id,
+                        board_id,
+                    };
+                    return;
+                };
 
                 const board = state.data.find(b => Number(b.id) === Number(board_id));
                 if (!board) return;

@@ -134,7 +134,7 @@ export const moveCard = createAsyncThunk('zenBoards/moveCard', ({ column_id = 0,
     }
 
     if(column_id) params.column_id = column_id;
-    if(sprint_id) params.sprint_id = sprint_id;
+    if(sprint_id) params.sprint_id = !isNaN(sprint_id) ? sprint_id : 0;
 
     return makeRequest('move_card', params)
       .then((res) => {
@@ -145,7 +145,7 @@ export const moveCard = createAsyncThunk('zenBoards/moveCard', ({ column_id = 0,
             type: 'success',
           })
         );
-        return { res, card_id, column_id, board_id };
+        return { res, card_id, column_id, board_id, sprint_id: !isNaN(sprint_id) ? sprint_id : 0 };
       })
   } catch (error) {
     thunkAPI.dispatch(

@@ -3134,7 +3134,7 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_12__.createSlice
         if (!foundBoard) return;
 
         // find source column
-        const sourceColumn = foundBoard.sprints.find(c => c.cards.some(card => Number(card.id) === Number(card_id)));
+        const sourceColumn = foundBoard.sprints.find(sprint => sprint.cards.some(card => Number(card.id) === Number(card_id)));
         if (!sourceColumn) return;
         const cardToMove = sourceColumn.cards.find(c => Number(c.id) === Number(card_id));
         if (!cardToMove) return;
@@ -3163,7 +3163,39 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_12__.createSlice
       }
 
       //for backlog cards
-      if (column_id === 0) return;
+      if (column_id === 0 && sprint_id === 0) {
+        const foundBoard = state.scrumBoards.find(board => Number(board.id) === Number(board_id));
+        if (!foundBoard) return;
+
+        // find source column
+        const sourceColumn = foundBoard.sprints.find(col => col.cards.some(card => Number(card.id) === Number(card_id)));
+        if (!sourceColumn) return;
+        const cardToMove = sourceColumn.cards.find(c => Number(c.id) === Number(card_id));
+        if (!cardToMove) return;
+
+        // find destination
+        const destColumn = foundBoard.backlog_cards.find(col => Number(col.id) === Number(column_id));
+        if (!destColumn) return;
+
+        // add temporarily to new column
+        destColumn.cards = [...(destColumn.cards || []), {
+          ...cardToMove,
+          column_id
+        }];
+
+        // remove from source
+        sourceColumn.cards = sourceColumn.cards.filter(c => Number(c.id) !== Number(card_id));
+
+        // track rollback info
+        state.lastMove = {
+          card: cardToMove,
+          from: prevColumnId,
+          to: column_id,
+          board_id
+        };
+        return;
+      }
+      ;
       const board = state.data.find(b => Number(b.id) === Number(board_id));
       if (!board) return;
       let fullCardData = null;
@@ -4142,7 +4174,7 @@ const moveCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThu
       card_id
     };
     if (column_id) params.column_id = column_id;
-    if (sprint_id) params.sprint_id = sprint_id;
+    if (sprint_id) params.sprint_id = !isNaN(sprint_id) ? sprint_id : 0;
     return (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_0__.makeRequest)('move_card', params).then(res => {
       thunkAPI.dispatch((0,_ZBRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_2__.showNotification)({
         message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Card moved successfully', 'zenboards'),
@@ -4153,7 +4185,8 @@ const moveCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThu
         res,
         card_id,
         column_id,
-        board_id
+        board_id,
+        sprint_id: !isNaN(sprint_id) ? sprint_id : 0
       };
     });
   } catch (error) {
