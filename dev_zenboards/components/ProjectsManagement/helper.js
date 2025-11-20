@@ -3,9 +3,8 @@ import { current_user_id } from "@ZBUtils/helper";
 export const getInitialValues = (id = null, projectsData = null, boardsData = null) => {
     if (id && projectsData) {
         const project = projectsData.find(item => Number(item.id) === Number(id));
-        
         const projectBoard = boardsData?.find((item) => Number(item.project_id) === Number(id));
-        
+
         const selectedMembers = projectBoard?.board_assignee?.map(assignee => ({
             id: assignee?.id,
             name: assignee?.name,
