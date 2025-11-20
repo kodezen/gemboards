@@ -258,7 +258,7 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, isBacklog, disableAssigne
                                                                                     className='zenboards-avatar-btn'
                                                                                     onClick={(e) => {
                                                                                         e.stopPropagation();
-                                                                                        dispatch(removeMemberFromCard({ board_id: values.board_id, column_id: values.column_id, card_id: values.id, user_id: item.id }));
+                                                                                        dispatch(removeMemberFromCard({ board_id: values.board_id, column_id: values.column_id, card_id: values.id, user_id: item.id, sprint_id: cardData?.sprint_id }));
                                                                                     }}
                                                                                 >
                                                                                     <Icon as={RiCloseLargeLine} color='#fff' boxSize="8px" />
@@ -278,7 +278,7 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, isBacklog, disableAssigne
                                                         setFieldValue("assignees", [...members, member])
                                                     }}
                                                     removeAction={(member) => {
-                                                        dispatch(removeMemberFromCard({ board_id: values.board_id, column_id: values.column_id, card_id: values.id, user_id: member.id }));
+                                                        dispatch(removeMemberFromCard({ board_id: values.board_id, column_id: values.column_id, card_id: values.id, user_id: member.id, sprint_id: cardData?.sprint_id }));
                                                     }}
                                                 />
                                             </Flex>

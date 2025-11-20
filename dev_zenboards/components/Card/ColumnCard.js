@@ -78,7 +78,7 @@ const ColumnCard = ({
 
     const handleRemoveMember = (member) => {
         const userId = member?.ID || member?.id;
-        dispatch(removeMemberFromCard({ board_id: boardId, column_id: columnId, card_id: cardId, user_id: userId }));
+        dispatch(removeMemberFromCard({ board_id: boardId, column_id: columnId, card_id: cardId, user_id: userId, sprint_id: cardData?.sprint_id }));
 
         const existing = Array.isArray(formCard?.assignee) ? formCard.assignee : [];
         const next = existing.filter(a => (a?.ID || a?.id) !== userId);
