@@ -16,17 +16,14 @@ import Labels from './Labels/index';
 import CardDate from './components/cardDate/index';
 import { moveCard, updateCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
 import { ajax_url, zenboards_nonce, capitalizeFirstLetter, useQuery, plugin_root_url, } from '@ZBUtils/helper';
-import { CiFlag1, CiSquareCheck } from 'react-icons/ci';
 import { RiArrowDownSLine, RiArrowRightSLine, RiCloseLargeLine } from 'react-icons/ri';
-import { GoPerson, GoTag } from 'react-icons/go';
+import { GoPlus } from 'react-icons/go';
 import { LuFlag, LuPencilLine, LuTag } from 'react-icons/lu';
-import { FiUploadCloud } from 'react-icons/fi';
 import { loadingIcon } from '../../../../../../assets/icons';
-import MoveCardDropdown from './MoveCardDropdown/index';
 import ZBTabs from '@ZBComponents/Chakra/Tabs';
 import RenderTabContent from './RenderTabContent';
 import { FaRegFileAlt, FaRegUser } from 'react-icons/fa';
-import { IoMdCloseCircle } from 'react-icons/io';
+import { IoIosCheckboxOutline, IoMdCloseCircle } from 'react-icons/io';
 import { IoFlagSharp } from 'react-icons/io5';
 import { CustomOption, CustomSingleValue, PriorityPlaceholder } from '@ZBComponents/ZenSelect';
 import SelectAndAddMembers from '@ZBComponents/SelectAndAddMembers';
@@ -34,6 +31,7 @@ import { MdPersonAddAlt1 } from 'react-icons/md';
 import ResizeAbleTextArea from '@ZBComponents/ResizeAbleTextArea';
 import { removeMemberFromCard } from '@ZBRedux/slices/BoardSlice/cardMember/cardMember';
 import CheckListPopover from './Checklist/CheckListPopover';
+import ZenBoardsTooltip from '@ZBComponents/ZenBoardsTooltip';
 
 const priorityOptions = [
     { value: 'high', label: <Text as="span" display="flex" alignItems="center" gap="6px" fontSize="14px"><IoFlagSharp color="#C9372C" /> {__('High', 'zenboards')}</Text> },
@@ -49,7 +47,6 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
     const currentBoard = boards?.data.find((b) => Number(b.id) === Number(cardData?.board_id));
     const [uploadedPreviews, setUploadedPreviews] = useState([]);
     const [isEditingDesc, setIsEditingDesc] = useState(false);
-    const [isOpenMoveCard, setIsOpenMoveCard] = useState(false);
 
     const tabsData = [
         {
@@ -150,6 +147,8 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
             .replace(/<div[^>]*>/g, "")
             .replace(/<\/div>/gi, "\n");
     };
+
+    const [isOpenChecklistPopover, setOpenChecklistPopover] = useState(false);
 
     return (
         <Drawer.Root
@@ -441,46 +440,64 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
                                                 )}
                                             </Flex>
 
-                                            {/* Checklist */}
-                                            <CheckListPopover />
 
-                                            {/* ATTACHMENTS */}
-                                            <Text color="var(--zenboards-font-black)" fontSize="16px" fontWeight="500" lineHeight="24px" mt={4}>
-                                                {__("Attachments", "zenboards")}
-                                            </Text>
+                                            <Flex gap={2} padding="16px 0">
+                                                <Button onClick={() => document.getElementById('fileInput').click()} display="flex" gap={1} alignItems="center" border="1px solid var(--zenboards-border-color)" bg="transparent" color="var(--zenboards-font-color)">
+                                                    <GoPlus /> {__("Attachments", "zenboards")}
+                                                </Button>
 
-                                            <Button onClick={() => document.getElementById('fileInput').click()} display="flex" gap={1} alignItems="center" border="1px solid var(--zenboards-border-color)" bg="transparent" color="var(--zenboards-font-color)" width="100%" margin="12px 0">
-                                                <FiUploadCloud /> {__("Upload", "zenboards")}
-                                            </Button>
+                                                <Button onClick={() => setOpenChecklistPopover(true)} display="flex" gap={1} alignItems="center" border="1px solid var(--zenboards-border-color)" bg="transparent" color="var(--zenboards-font-color)">
+                                                    <IoIosCheckboxOutline /> {__("Checklist", "zenboards")}
+                                                </Button>
+                                            </Flex>
 
-                                            <input
-                                                id="fileInput"
-                                                type="file"
-                                                multiple
-                                                hidden
-                                                onChange={(e) => Array.from(e.target.files).forEach(uploadFile)}
-                                            />
-
-                                            <Flex gap="10px">
+                                            {/* Attachments */}
+                                            <Flex padding="16px 0" direction="column">
                                                 {values?.attachments.length > 0 && (
-                                                    <Flex mt={3} wrap="wrap" gap="10px">
-                                                        {values?.attachments.map((item, i) => (
-                                                            <Box key={i} w="100px" h="100px" border="1px solid #ddd" borderRadius="6px" display={'flex'} alignItems={'center'} justifyContent={'center'} position={'relative'}>
-                                                                {item.file_type.includes("image/") ? (
-                                                                    <img src={item.file_url} alt="Attachment" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                                                                ) : (
-                                                                    <Icon margin={'auto'} as={FaRegFileAlt} width={'40px'} height={'40px'} />
-                                                                )}
-                                                                <Button bg={'transparent'} border={"none"} outline={"none"} onClick={() => removeAttachments(item.id)} position={'absolute'} top={'-20px'} right={'-25px'}>
-                                                                    <Icon as={IoMdCloseCircle} color={"red"} />
-                                                                </Button>
-                                                            </Box>
-                                                        ))}
+                                                    <Flex alignItems="center" justifyContent="space-between" mb={4}>
+                                                        <Text fontSize="16px" fontWeight="500" lineHeight="24px">
+                                                            {__("Attachments", "zenboards")}
+                                                        </Text>
+
+                                                        <ZenBoardsTooltip content={__("Upload attachments", "zenboards")} position="left">
+                                                            <Button
+                                                                onClick={() => document.getElementById('fileInput').click()}
+                                                                size="xs"
+                                                                bg="transparent"
+                                                                color="var(--zenboards-font-black)"
+                                                                height="auto"
+                                                                minWidth="auto"
+                                                                padding="8px"
+                                                                border="1px solid var(--zenboards-border-color)"
+                                                            >
+                                                                <GoPlus />
+                                                            </Button>
+                                                        </ZenBoardsTooltip>
+                                                    </Flex>
+                                                )}
+
+                                                {values?.attachments.length > 0 && (
+                                                    <Flex wrap="wrap" gap="10px">
+                                                        {values?.attachments.map((item, i) => {
+                                                            console.log({ item });
+                                                            return (
+                                                                <Box key={i} w="100px" h="100px" border="1px solid #ddd" borderRadius="6px" display={'flex'} alignItems={'center'} justifyContent={'center'} position={'relative'}>
+                                                                    {item.file_type.includes("image/") ? (
+                                                                        <img src={item.file_url} alt="Attachment" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                                                                    ) : (
+                                                                        <Icon margin={'auto'} as={FaRegFileAlt} width={'40px'} height={'40px'} />
+                                                                    )}
+                                                                    <Button bg={'transparent'} border={"none"} outline={"none"} onClick={() => removeAttachments(item.id)} position={'absolute'} top={'-20px'} right={'-25px'}>
+                                                                        <Icon as={IoMdCloseCircle} color={"red"} />
+                                                                    </Button>
+                                                                </Box>
+                                                            )
+                                                        })}
                                                     </Flex>
                                                 )}
 
                                                 {uploadedPreviews.length > 0 && (
-                                                    <Flex mt={3} wrap="wrap" gap="10px">
+                                                    <Flex wrap="wrap" gap="10px">
                                                         {uploadedPreviews.map(({ url, id }, i) => (
                                                             <Box key={i} w="100px" h="100px" border="1px solid #ddd" borderRadius="6px" display={'flex'} alignItems={'center'} justifyContent={'center'} position={'relative'}>
                                                                 {(url?.includes(".jpg") ||
@@ -499,14 +516,19 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
                                                 )}
                                             </Flex>
 
-                                            {isOpenMoveCard && (
-                                                <MoveCardDropdown
-                                                    currentBoard={currentBoard}
-                                                    setIsOpen={setIsOpenMoveCard}
-                                                    allBoards={boards?.data}
-                                                    cardData={cardData}
-                                                />
-                                            )}
+                                            {/* Checklist */}
+                                            <CheckListPopover
+                                                isOpenChecklistPopover={isOpenChecklistPopover}
+                                                setOpenChecklistPopover={setOpenChecklistPopover}
+                                            />
+
+                                            <input
+                                                id="fileInput"
+                                                type="file"
+                                                multiple
+                                                hidden
+                                                onChange={(e) => Array.from(e.target.files).forEach(uploadFile)}
+                                            />
 
                                             <ZBTabs
                                                 tabs={tabsData}
