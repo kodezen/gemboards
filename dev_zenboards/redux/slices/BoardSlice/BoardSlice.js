@@ -741,6 +741,31 @@ const boardSlice = createSlice({
             .addCase(moveCard.fulfilled, (state, action) => {
                 const { res, card_id, column_id, board_id, sprint_id } = action.payload;
 
+                //for sprint and column cards
+                if (column_id && sprint_id) {
+                    const foundBoard = state.scrumBoards.find(board => Number(board.id) === Number(board_id))
+                    if (!foundBoard) return;
+
+                    const sourceColumn = foundBoard.columns.find(column => 
+                        column.cards.some(card => Number(card.id) === Number(card_id))
+                    );
+                    if (!sourceColumn) return;
+
+                    const cardToMove = sourceColumn.cards.find(card => Number(card.id) === Number(card_id));
+                    if (!cardToMove) return;
+
+                    // find destination
+                    const destColumn = foundBoard.columns.find(s => Number(s.id) === Number(column_id));
+                    if (!destColumn) return;
+
+                    // add temporarily to new column
+                    destColumn.cards = [...(destColumn.cards || []), cardToMove];
+
+                    // remove from source
+                    sourceColumn.cards = sourceColumn.cards.filter(c => Number(c.id) !== Number(card_id));
+                    return;
+                }
+
                 //for backlog to sprints cards
                 if (column_id === 0 && sprint_id) {
                     const foundBoard = state.scrumBoards.find(board => Number(board.id) === Number(board_id))
@@ -837,6 +862,8 @@ const boardSlice = createSlice({
                 // for backlog and sprint cards
                 if (!to) return;
 
+                if(card.sprint_id && to) return;
+
                 const board = state.data.find(b => Number(b.id) === Number(board_id));
                 if (!board) return;
 
@@ -858,6 +885,36 @@ const boardSlice = createSlice({
             .addCase(deleteCard.fulfilled, (state, action) => {
                 const { res, cardId, columnId, boardId, sprintId } = action.payload;
 
+                // for backlog card
+                if (!columnId && !sprintId) {
+                    const board = state.scrumBoards.find(b => Number(b.id) === Number(boardId));
+                    if (!board) return;
+
+                    board.backlog_cards = board.backlog_cards.filter(card => Number(card.id) !== Number(cardId));
+                    return;
+                }
+
+                // for sprint and column card
+                if (columnId && sprintId) {
+                    const board = state.scrumBoards.find(b => Number(b.id) === Number(boardId));
+                    if (!board) return;
+
+                    const sprint = board.sprints.find(c => Number(c.id) === Number(sprintId));
+                    if (!sprint) return;
+
+                    if(sprint.is_active){
+                        const column = board.sprints.find(c => Number(c.id) === Number(sprintId));
+                        if (!column) return;
+
+                        column.cards = column.cards.filter(card => Number(card.id) !== Number(cardId));
+                        return;
+                    }
+
+                    sprint.cards = sprint.cards.filter(card => Number(card.id) !== Number(cardId));
+                    return;
+                }
+
+                // for backlog sprint card
                 if (columnId === 0) {
                     const board = state.scrumBoards.find(b => Number(b.id) === Number(boardId));
                     if (!board) return;
@@ -866,6 +923,7 @@ const boardSlice = createSlice({
                     if (!column) return;
 
                     column.cards = column.cards.filter(card => card.id !== cardId);
+                    return;
                 }
 
                 const board = state.data.find(b => Number(b.id) === Number(boardId));
