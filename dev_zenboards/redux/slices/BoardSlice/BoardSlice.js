@@ -10,7 +10,7 @@ import { addTaskComment, deleteTaskComment, updateTaskComment } from "./comments
 import { addCheckListInCard, deleteCheckListInCard, toggleCheckListItem } from "./checkList/checkList";
 import { setTaskPriority, createLabel, deleteLabel, updateTaskLabels } from "./TaskDetailsActions/TaskDetailsActions";
 import { deleteProject } from "../projectSlice/projectSlice";
-import { createSprint, deleteSprint, startSprint, updateSprint } from "./sprints/sprints";
+import { completeSprint, createSprint, deleteSprint, startSprint, updateSprint } from "./sprints/sprints";
 
 export const getAllWpUsers = createAsyncThunk('zenBoards/getAllWpUsers', async (_, thunkAPI) => {
     if (current_user_id === "0" || !current_user_id) return;
@@ -1566,7 +1566,7 @@ const boardSlice = createSlice({
                         ? { id: priority, name: String(priority), slug: String(priority) }
                         : null;
             })
-            .addCase(deleteLabel.fulfilled, (state, action) => {
+            .addCase(deleteLabel.fulfilled, (state, action) => { //todo: refactor this function logic after implementing labels for sprints, backlog and columns
                 const { res, board_id, label_id } = action.payload;
 
                 const board = state.data.find(b => Number(b.id) === Number(board_id));
@@ -1574,7 +1574,7 @@ const boardSlice = createSlice({
 
                 board.labels = board.labels.filter(label => Number(label.id) !== Number(label_id));
             })
-            .addCase(createLabel.fulfilled, (state, action) => {
+            .addCase(createLabel.fulfilled, (state, action) => { //todo: refactor this function logic after implementing labels for sprints, backlog and columns
                 const { res, board_id, column_id, task_id } = action.payload;
 
                 const board = state.data.find(b => Number(b.id) === Number(board_id));
@@ -1590,7 +1590,7 @@ const boardSlice = createSlice({
 
                 card.labels = [...card.labels, res];
             })
-            .addCase(updateTaskLabels.pending, (state, action) => {
+            .addCase(updateTaskLabels.pending, (state, action) => { //todo: refactor this function logic after implementing labels for sprints, backlog and columns
                 const { board_id, column_id, task_id, payloadData: { zenboards_label } } = action.meta.arg;
 
                 const board = state.data.find(b => Number(b.id) === Number(board_id));
@@ -1606,7 +1606,7 @@ const boardSlice = createSlice({
 
                 card.labels = newLabels;
             })
-            .addCase(updateTaskLabels.fulfilled, (state, action) => {
+            .addCase(updateTaskLabels.fulfilled, (state, action) => { //todo: refactor this function logic after implementing labels for sprints, backlog and columns
                 const { res, board_id, column_id, task_id } = action.payload;
 
                 const board = state.data.find(b => Number(b.id) === Number(board_id));
@@ -1647,18 +1647,37 @@ const boardSlice = createSlice({
                 board.columns[0].cards.push(...sprint.cards);
                 sprint.is_active = true;
             })
-            // .addCase(startSprint.fulfilled, (state, action) => {
-            //     const { sprint_id, board_id } = action.payload;
+            .addCase(completeSprint.fulfilled, (state, action) => {
+                const { sprint_id, board_id, res, current_sprint_id, move_cards } = action.payload;
 
-            //     const board = state.scrumBoards.find(b => Number(b.id) === Number(board_id));
-            //     if (!board) return;
+                const board = state.scrumBoards.find(b => Number(b.id) === Number(board_id));
+                if (!board) return;
 
-            //     const sprint = board.sprints.find(s => Number(s.id) === Number(sprint_id));
-            //     if (!sprint) return;
+                if(move_cards === 'backlog') {
+                    const currentSprint = board.sprints.find(s => Number(s.id) === Number(current_sprint_id));
+                    if (!currentSprint) return;
 
-            //     board.columns[0].cards.push(...sprint.cards);
-            //     sprint.is_active = true;
-            // })
+                    board.backlog_cards = [...(board.backlog_cards || []), ...currentSprint.cards];
+
+                    board.sprints = board.sprints.filter(s => Number(s.id) !== Number(current_sprint_id));
+                    return;
+                }
+
+                if(move_cards === 'existence_sprint') {
+                    const currentSprint = board.sprints.find(s => Number(s.id) === Number(current_sprint_id));
+                    if (!currentSprint) return;
+
+                    const destinationSprint = board.sprints.find(s => Number(s.id) === Number(sprint_id));
+                    if (!destinationSprint) return;
+
+                    destinationSprint.cards = [...(destinationSprint.cards || []), ...currentSprint.cards];
+
+                    board.sprints = board.sprints.filter(s => Number(s.id) !== Number(current_sprint_id));
+                    return;
+                }
+
+                console.log({res}); //todo: apply logics for new_sprint
+            })
             .addCase(updateSprint.fulfilled, (state, action) => {
                 const { sprint_id, board_id, res } = action.payload;
 
