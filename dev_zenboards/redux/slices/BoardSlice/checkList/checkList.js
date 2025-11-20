@@ -19,7 +19,8 @@ export const addCheckListInCard = createAsyncThunk('zenBoards/addCheckListItem',
                     res: res,
                     board_id: checklistData.board_id,
                     column_id: checklistData.column_id,
-                    task_id: checklistData.task_id
+                    task_id: checklistData.task_id,
+                    sprint_id: checklistData.sprint_id
                 };
             })
     } catch (error) {
