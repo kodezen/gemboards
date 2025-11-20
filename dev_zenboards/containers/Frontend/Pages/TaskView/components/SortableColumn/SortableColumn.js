@@ -53,7 +53,7 @@ const SortableColumn = ({
   const isGridTab = localStorage.getItem("zenboard-board-type-view") === "Grid";
   const [collapse, setCollapse] = useState(() => {
     const collapseState = localStorage.getItem(getGridColumnToggleKey(column.id));
-    return collapseState === null ? true : collapseState === "true";
+    return collapseState === null ? false : collapseState === "true";
   });
 
   const [openTaskInput, setOpenTaskInput] = useState(false);

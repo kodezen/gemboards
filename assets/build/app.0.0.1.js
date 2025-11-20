@@ -20514,7 +20514,7 @@ const SortableColumn = ({
   const isGridTab = localStorage.getItem("zenboard-board-type-view") === "Grid";
   const [collapse, setCollapse] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(() => {
     const collapseState = localStorage.getItem(getGridColumnToggleKey(column.id));
-    return collapseState === null ? true : collapseState === "true";
+    return collapseState === null ? false : collapseState === "true";
   });
   const [openTaskInput, setOpenTaskInput] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
   const [newTask, setNewTask] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({
