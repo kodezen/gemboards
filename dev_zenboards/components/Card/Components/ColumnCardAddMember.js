@@ -3,12 +3,13 @@ import { __ } from '@wordpress/i18n';
 import SelectAndAddMembers from '@ZBComponents/SelectAndAddMembers';
 import { Avatar, AvatarGroup, Button, Icon } from '@chakra-ui/react';
 import { RiCloseLargeLine } from 'react-icons/ri';
-import { MdPersonAddAlt1 } from 'react-icons/md';
+import { BsPersonPlusFill } from 'react-icons/bs';
 import { plugin_root_url } from '@ZBUtils/helper';
 import { useFormikContext } from 'formik';
 
-const ColumnCardAddMember = ({ hasAssignees, disableAssigneeEdit, handleRemoveMember }) => {
+const ColumnCardAddMember = ({ hasAssignees, disableAssigneeEdit, handleRemoveMember, btnStyles, height, isListTab }) => {
     const { setFieldValue, values } = useFormikContext();
+
     return (
         <SelectAndAddMembers
             btnTitle={
@@ -24,14 +25,14 @@ const ColumnCardAddMember = ({ hasAssignees, disableAssigneeEdit, handleRemoveMe
                                 <Avatar.Root
                                     key={item.name || item.id}
                                     className="zenboards-avatar"
-                                    boxSize={6}
+                                    boxSize={isListTab ? "20px" : "24px"}
                                     size="xs"
                                     cursor="pointer"
                                 >
                                     <Avatar.Fallback name={item.name || item.id} />
                                     <Avatar.Image
                                         src={item?.src ? item?.src : plugin_root_url + "/assets/images/avatar_placeholder.png"}
-                                        boxSize="24px"
+                                        boxSize={isListTab ? "20px" : "24px"}
                                     />
                                     {!disableAssigneeEdit && (
                                         <Button
@@ -59,11 +60,12 @@ const ColumnCardAddMember = ({ hasAssignees, disableAssigneeEdit, handleRemoveMe
                             ))}
                         </AvatarGroup>
                     ) : (
-                        <MdPersonAddAlt1 />
+                        <BsPersonPlusFill />
                     )}
                 </>
             }
             btnIcon=""
+            btnStyles={btnStyles}
             btnBorder='1px solid transparent'
             assignees={values?.assignees}
             addAction={(member) => {
@@ -74,6 +76,7 @@ const ColumnCardAddMember = ({ hasAssignees, disableAssigneeEdit, handleRemoveMe
                 const members = (values?.assignees || []).filter(item => Number(item.id) !== Number(member.id))
                 setFieldValue("assignees", members)
             }}
+            height={height}
         />
     );
 };

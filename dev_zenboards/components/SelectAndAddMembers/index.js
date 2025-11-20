@@ -17,6 +17,8 @@ const SelectAndAddMembers = ({
     suffix = 'board-card',
     btnTitle = __('Add member', 'zenboards'),
     btnIcon = MdPersonAddAlt1,
+    btnStyles,
+    height,
 }) => {
     const dispatch = useDispatch();
     const containerRef = useRef(null);
@@ -44,20 +46,21 @@ const SelectAndAddMembers = ({
     };
 
     return (
-        <Box position={'relative'}>
+        <Box position={'relative'} height={height}>
             <Button
                 aria-label="Member"
                 variant="outline"
                 size="xs"
                 color="var(--zenboards-font-color)"
                 borderRadius="4px"
-                height="auto"
-                padding={1}
                 border="none"
                 width="100%"
+                height="auto"
                 minWidth="auto"
+                padding={0}
                 justifyContent="flex-start"
                 onClick={() => setOpen(true)}
+                {...btnStyles}
             >
                 {btnIcon && <Icon as={btnIcon} />} {btnTitle}
             </Button>
