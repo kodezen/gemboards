@@ -279,7 +279,22 @@ const boardSlice = createSlice({
                 foundBoard.columns = foundBoard.columns.filter((column) => column.id !== newColumnData.id);
             })
             .addCase(sortColumn.pending, (state, action) => {
-                const { board_id, column_id, sort_order } = action.meta.arg;
+                const { board_id, column_id, sort_order, sprint_id } = action.meta.arg;
+
+                // for backlog sprints
+                if (sprint_id && !column_id) {
+                    const board = state.scrumBoards.find(b => Number(b.id) === Number(board_id));
+                    if (!board) return;
+
+                    board.sprints = board.sprints.map(sprint => {
+                        if (Number(sprint.id) === Number(sprint_id)) {
+                            return { ...sprint, sort_order };
+                        }
+                        return sprint;
+                    })
+
+                    board.sprints.sort((a, b) => Number(a.sort_order) - Number(b.sort_order));
+                };
 
                 const board = state.data.find(b => Number(b.id) === Number(board_id));
                 if (!board) return;
@@ -307,7 +322,22 @@ const boardSlice = createSlice({
                 );
             })
             .addCase(sortColumn.fulfilled, (state, action) => {
-                const { board_id, sort_order, column_id } = action.payload;
+                const { board_id, sort_order, column_id, sprint_id } = action.payload;
+
+                // for backlog sprints
+                if (sprint_id && !column_id) {
+                    const board = state.scrumBoards.find(b => Number(b.id) === Number(board_id));
+                    if (!board) return;
+
+                    board.sprints = board.sprints.map(sprint => {
+                        if (Number(sprint.id) === Number(sprint_id)) {
+                            return { ...sprint, sort_order };
+                        }
+                        return sprint;
+                    })
+
+                    board.sprints.sort((a, b) => Number(a.sort_order) - Number(b.sort_order));
+                };
 
                 const foundBoard = state.data.find(
                     (item) => Number(item?.id) === Number(board_id)
@@ -377,6 +407,12 @@ const boardSlice = createSlice({
             })
             .addCase(deleteColumn.fulfilled, (state, action) => {
                 const { board_id, column_id } = action.payload;
+
+                const foundScrumBoard = state.scrumBoards.find((item) => Number(item.id) === Number(board_id));
+                if (foundScrumBoard) {
+                    foundScrumBoard.columns = foundScrumBoard.columns.filter((item) => Number(item.id) !== Number(column_id));
+                    return;
+                }
 
                 const foundBoard = state.data.find((item) => Number(item.id) === Number(board_id));
                 if (!foundBoard) return;
