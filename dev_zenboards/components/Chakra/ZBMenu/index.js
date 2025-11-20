@@ -2,6 +2,7 @@ import { Box, Button, Flex, Icon, Menu, Portal, Text } from "@chakra-ui/react"
 import { BsThreeDots } from "react-icons/bs";
 import { __ } from '@wordpress/i18n';
 import MarketingTag from "@ZBComponents/MarketingTag";
+import { LuChevronRight } from "react-icons/lu";
 
 // const ZBMenu = ({
 //     open = <BsThreeDots />,
@@ -80,7 +81,7 @@ const RenderMenuItems = ({ items }) => {
             return (
                 <Menu.Root positioning={{ placement: "right-start", gutter: 2 }}>
                     <Menu.TriggerItem>
-                        Open Recent <LuChevronRight />
+                        {item.label} <LuChevronRight />
                     </Menu.TriggerItem>
                     <Portal>
                         <Menu.Positioner>
@@ -109,7 +110,7 @@ const RenderMenuItems = ({ items }) => {
                         {item.icon}
                         <Flex direction="column" gap="2px">
                             <Box>
-                                {__(item.label, 'zenboards')}
+                                {item.label}
                                 {item?.tag && <MarketingTag tag={item.tag} />}
                             </Box>
                             {item.desc}
