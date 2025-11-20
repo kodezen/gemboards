@@ -16,7 +16,7 @@ import Labels from './Labels/index';
 import CardDate from './components/cardDate/index';
 import { moveCard, updateCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
 import { ajax_url, zenboards_nonce, capitalizeFirstLetter, useQuery, plugin_root_url, } from '@ZBUtils/helper';
-import { CiFlag1 } from 'react-icons/ci';
+import { CiFlag1, CiSquareCheck } from 'react-icons/ci';
 import { RiArrowDownSLine, RiArrowRightSLine, RiCloseLargeLine } from 'react-icons/ri';
 import { GoPerson, GoTag } from 'react-icons/go';
 import { LuPencilLine } from 'react-icons/lu';
@@ -33,6 +33,8 @@ import SelectAndAddMembers from '@ZBComponents/SelectAndAddMembers';
 import { MdPersonAddAlt1 } from 'react-icons/md';
 import ResizeAbleTextArea from '@ZBComponents/ResizeAbleTextArea';
 import { removeMemberFromCard } from '@ZBRedux/slices/BoardSlice/cardMember/cardMember';
+import CheckListPopover from './Checklist/CheckListPopover';
+import Checklist from './Checklist';
 
 const priorityOptions = [
     { value: 'high', label: <Text as="span" display="flex" alignItems="center" gap="6px" fontSize="14px"><IoFlagSharp color="#C9372C" /> {__('High', 'zenboards')}</Text> },
@@ -502,6 +504,9 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
                                                     cardData={cardData}
                                                 />
                                             )}
+
+
+                                            <CheckListPopover />
 
                                             <ZBTabs
                                                 tabs={tabsData}

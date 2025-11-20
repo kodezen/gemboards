@@ -17,96 +17,75 @@ import { deleteCheckListInCard, toggleCheckListItem } from "@ZBRedux/slices/Boar
 import ZMenu from "@ZBComponents/Chakra/ZBMenu";
 import AvatarGroupList from "@ZBComponents/AvatarGroup";
 //icons
-import { FaRegCalendarAlt, FaRegCheckCircle } from "react-icons/fa";
+import { FaRegCheckCircle } from "react-icons/fa";
 import { MdOutlineEdit } from "react-icons/md";
 import { LuArchive } from "react-icons/lu";
 import { BsThreeDotsVertical } from "react-icons/bs";
+import { makeRequest } from "@ZBUtils/helper";
 
-const Checklist = ({ cardData, addMember }) => {
-    const { setFieldValue, handleSubmit } = useFormikContext();
+const Checklist = ({ checkListData, setCheckListData }) => {
+    const { values } = useFormikContext();
     const dispatch = useDispatch();
-    const [tasks, setTasks] = useState([]);
     const [editingId, setEditingId] = useState(null);
     const [editedLabel, setEditedLabel] = useState("");
-    const [isEditingHeading, setIsEditingHeading] = useState(false);
     const [isAdding, setIsAdding] = useState(false);
-    const [heading, setHeading] = useState(__("Subtask Group", "zenboards"));
-    
-    useEffect(() => {
-        if (cardData?.checklist?.length) {
-            setTasks(cardData.checklist);
-        }
-    }, [cardData]);
 
     const handleToggle = (checklist_id) => {
-        setTasks((prev) =>
-            prev.map((task) =>
-                task.id === checklist_id ? { ...task, is_checked: !task.is_checked } : task
-            )
-        );
-        const toggledTask = tasks.find((task) => task.id === checklist_id);
+
+        const toggledTask = checkListData.find((task) => task.id === checklist_id);
         const newCheckedState = toggledTask.is_checked ? 0 : 1;
 
         const toggleData = {
             checklist_id: checklist_id,
-            board_id: cardData.board_id,
-            column_id: cardData.column_id,
-            task_id: cardData.task_id,
+            board_id: values.board_id,
+            column_id: values.column_id,
+            task_id: values.task_id,
             is_checked: newCheckedState,
         }
 
-        dispatch(toggleCheckListItem(toggleData));
+        dispatch(toggleCheckListItem(toggleData)).then(({ payload }) => {
+            setCheckListData((prev) =>
+                prev.map((task) =>
+                    task.id === checklist_id ? { ...task, is_checked: !task.is_checked } : task
+                )
+            );
+        });
     };
 
-    const progress =
-        tasks.length === 0
-            ? 0
-            : Math.round(
-                (tasks.filter((task) => task.is_checked).length / tasks.length) * 100
-            );
+    const progress = checkListData.length === 0 ? 0 : Math.round(
+        (checkListData.filter((task) => task.is_checked).length / checkListData.length) * 100
+    );
 
     const handleDeleteChecklist = (task) => {
         const taskData = {
             checklist_id: task.id,
-            board_id: cardData.board_id,
-            column_id: cardData.column_id,
-            task_id: cardData.task_id,
+            board_id: values.board_id,
+            column_id: values.column_id,
+            task_id: values.task_id,
         }
-        dispatch(deleteCheckListInCard(taskData));
+        dispatch(deleteCheckListInCard(taskData)).then(({ payload }) => {
+            setCheckListData((prev) =>
+                prev.filter((item) => Number(item.id) !== Number(task.id))
+            );
+        });
+    };
+
+    const handleUpdateChecklist = (id, label) => {
+        makeRequest('update_checklist_item', {
+            id: editingId,
+            label: editedLabel
+        }).then(() => {
+            setCheckListData((prev) =>
+                prev.map((task) =>
+                    Number(task.id) === Number(editingId) ? { ...task, label: editedLabel } : task
+                )
+            );
+            setEditingId(null);
+        });
     };
 
     return (
         <Box width="100%">
-            <Flex align="center" mb={2}>
-                {isEditingHeading ? (
-                    <Input
-                        autoFocus
-                        size="sm"
-                        value={heading}
-                        onChange={(e) => setHeading(e.target.value)}
-                        onBlur={() => setIsEditingHeading(false)}
-                        onKeyDown={(e) => {
-                            if (e.key === "Enter") setIsEditingHeading(false);
-                        }}
-                        fontWeight="600"
-                        fontSize="14px"
-                        color="#161A1D"
-                    />
-                ) : (
-                    <Text
-                        color="#161A1D"
-                        fontSize="14px"
-                        fontWeight="600"
-                        cursor="pointer"
-                        onClick={() => setIsEditingHeading(true)}
-                    >
-                        {heading}
-                    </Text>
-                )}
-                <Spacer />
-                <BsThreeDotsVertical />
-            </Flex>
-
             <Progress.Root
                 value={progress}
                 width="100%"
@@ -120,7 +99,7 @@ const Checklist = ({ cardData, addMember }) => {
             </Progress.Root>
 
             <VStack mt="8px" align="start">
-                {tasks.map((task) => (
+                {checkListData.map((task) => (
                     <Flex
                         key={task.id}
                         cursor="pointer"
@@ -132,10 +111,10 @@ const Checklist = ({ cardData, addMember }) => {
                         w="100%"
                         gap={'10px'}
                     >
-                        <Box 
-                            bg={task?.is_checked ? "green.500" : "gray.400"} 
-                            color={task?.is_checked ? "green.500" : "gray.400"} 
-                            borderRadius="50%" 
+                        <Box
+                            bg={task?.is_checked ? "green.500" : "gray.400"}
+                            color={task?.is_checked ? "green.500" : "gray.400"}
+                            borderRadius="50%"
                             w={'20px'}
                             h={'20px'}
                             display={'flex'}
@@ -160,25 +139,7 @@ const Checklist = ({ cardData, addMember }) => {
                                 onChange={(e) => setEditedLabel(e.target.value)}
                                 onBlur={(e) => {
                                     e.stopPropagation();
-                                    setTasks((prev) =>
-                                        prev.map((t) =>
-                                            t.id === task.id ? { ...t, label: editedLabel } : t
-                                        )
-                                    );
-                                    setEditingId(null);
-                                }}
-                                onKeyDown={(e) => {
-                                    e.stopPropagation();
-                                    if (e.key === "Enter") {
-                                        setTasks((prev) =>
-                                            prev.map((t) =>
-                                                t.id === task.id
-                                                    ? { ...t, label: editedLabel }
-                                                    : t
-                                            )
-                                        );
-                                        setEditingId(null);
-                                    }
+                                    handleUpdateChecklist()
                                 }}
                             />
                         ) : (
@@ -240,7 +201,7 @@ const Checklist = ({ cardData, addMember }) => {
                 ))}
             </VStack>
 
-            {isAdding ? (
+            {/* {isAdding ? (
                 <Box w="100%">
                     <Input
                         name="checklist_label"
@@ -249,19 +210,16 @@ const Checklist = ({ cardData, addMember }) => {
                         border={'1px solid var(--zenboards-border-color)'}
                         outline={'none'}
                         onChange={(e) => {
-                            setFieldValue("checklist_label", e.target.value);
-                            setFieldValue("board_id", cardData.board_id)
-                            setFieldValue("column_id", cardData.column_id)
-                            setFieldValue("task_id", cardData.task_id)
+                            // setFieldValue("checklist_label", e.target.value);
                         }}
                         mt={2}
                         size="sm"
                     />
-                    
+
                     <HStack mt={2}>
                         <Button
                             onClick={() => {
-                                handleSubmit();
+                                // handleSubmit();
                                 setTimeout(() => {
                                     setIsAdding(false);
                                 }, 500);
@@ -273,7 +231,7 @@ const Checklist = ({ cardData, addMember }) => {
                         </Button>
                         <Button
                             onClick={() => {
-                                setFieldValue("checklist_label", "");
+                                // setFieldValue("checklist_label", "");
                                 setIsAdding(false);
                             }}
                             size="sm"
@@ -283,18 +241,20 @@ const Checklist = ({ cardData, addMember }) => {
                         </Button>
                     </HStack>
                 </Box>
-            ) : (
-                <Button
-                    onClick={() => setIsAdding(true)}
-                    size="sm"
-                    mt={4}
-                    variant="outline"
-                    colorScheme="purple"
-                >
-                    {__('Add another Subtask', 'zenboards')}
-                </Button>
-            )}
-        </Box>
+            ) : ( */}
+            {/* // <Button */}
+            {/* //     onClick={() => setIsAdding(true)}
+                //     size="sm"
+                //     mt={4}
+                //     variant="outline"
+                //     colorScheme="purple"
+                // >
+                //     {__('Add another Subtask', 'zenboards')}
+                // </Button> */}
+            {/* //             <></>
+    // ) */}
+            {/* } */}
+        </Box >
     );
 };
 
