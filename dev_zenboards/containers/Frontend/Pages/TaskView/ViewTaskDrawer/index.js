@@ -442,11 +442,11 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
 
 
                                             <Flex gap={2} padding="16px 0">
-                                                <Button onClick={() => document.getElementById('fileInput').click()} display="flex" gap={1} alignItems="center" border="1px solid var(--zenboards-border-color)" bg="transparent" color="var(--zenboards-font-color)">
+                                                <Button onClick={() => document.getElementById('fileInput').click()} display="flex" gap={1} alignItems="center" border="1px solid var(--zenboards-border-color)" bg="transparent" color="#454F59">
                                                     <GoPlus /> {__("Attachments", "zenboards")}
                                                 </Button>
 
-                                                <Button onClick={() => setOpenChecklistPopover(true)} display="flex" gap={1} alignItems="center" border="1px solid var(--zenboards-border-color)" bg="transparent" color="var(--zenboards-font-color)">
+                                                <Button onClick={() => setOpenChecklistPopover(true)} display="flex" gap={1} alignItems="center" border="1px solid var(--zenboards-border-color)" bg="transparent" color="#454F59">
                                                     <IoIosCheckboxOutline /> {__("Checklist", "zenboards")}
                                                 </Button>
                                             </Flex>

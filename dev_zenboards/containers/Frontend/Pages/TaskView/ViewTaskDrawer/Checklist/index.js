@@ -1,11 +1,10 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
     Box,
     Flex,
     Text,
     Progress,
     Button,
-    VStack,
     Spacer,
     HStack,
     Input,
@@ -15,19 +14,15 @@ import { __ } from "@wordpress/i18n";
 import { useFormikContext } from "formik";
 import { useDispatch } from "react-redux";
 import { deleteCheckListInCard, toggleCheckListItem } from "@ZBRedux/slices/BoardSlice/checkList/checkList";
-import ZMenu from "@ZBComponents/Chakra/ZBMenu";
-import AvatarGroupList from "@ZBComponents/AvatarGroup";
+import ZBMenu from "@ZBComponents/Chakra/ZBMenu";
 //icons
-import { FaRegCheckCircle } from "react-icons/fa";
 import { MdOutlineCheckBoxOutlineBlank, MdOutlineEdit } from "react-icons/md";
 import { LuArchive } from "react-icons/lu";
-import { BsThreeDotsVertical } from "react-icons/bs";
 import { makeRequest } from "@ZBUtils/helper";
 import { GoPlus } from "react-icons/go";
-import ZBMenu from "@ZBComponents/Chakra/ZBMenu";
 import { IoCheckbox } from "react-icons/io5";
 
-const Checklist = ({ checkListData, setCheckListData, isOpenChecklistPopover, setOpenChecklistPopover }) => {
+const Checklist = ({ checkListData, setCheckListData, isOpenChecklistPopover, setOpenChecklistPopover, showPlaceHolder, labelData, setLabelData }) => {
     const { values } = useFormikContext();
     const dispatch = useDispatch();
     const [editingId, setEditingId] = useState(null);
@@ -277,6 +272,68 @@ const Checklist = ({ checkListData, setCheckListData, isOpenChecklistPopover, se
                     </Button>
                 )}
             </Flex>
+
+            {(showPlaceHolder || isOpenChecklistPopover) && (
+                <Flex alignItems={'center'} gap={'8px'} border="1px solid var(--zenboards-primary-color)" borderRadius="4px" margin="4px 8px">
+                    <Input
+                        autoFocus
+                        size="sm"
+                        value={labelData}
+                        outline={'none'}
+                        onChange={(e) => {
+                            setLabelData(e.target.value)
+                        }}
+                        onKeyDown={(e) => {
+                            if (e.key === "Enter") {
+                                handleAddChecklist();
+                            }
+                        }}
+                        fontWeight="500"
+                        fontSize="14px"
+                        color="var(--zenboards-font-black)"
+
+                        border="none"
+                        style={{ caretColor: 'var(--zenboards-primary-color)', outlineColor: 'transparent' }}
+                    />
+
+                    <Button
+                        onClick={() => {
+                            setOpenChecklistPopover(false);
+                            setLabelData("")
+                        }}
+                        size="xs"
+                        bg="transparent"
+                        color="var(--zenboards-font-black)"
+                        border="1px solid var(--zenboards-border-color)"
+                        _hover={{ bg: "var(--zenboards-secondary-color)" }}
+                        lineHeight="16px"
+                        fontSize="12px"
+                        fontWeight="500"
+                        height="auto"
+                        padding="4px 8px"
+                    >
+                        {__('Cancel', 'zenboards')}
+                    </Button>
+
+                    <Button
+                        onClick={() => {
+                            setShowPlaceHolder(true);
+                            handleAddChecklist();
+                        }}
+                        size="xs"
+                        bg="var(--zenboards-primary-color)"
+                        color="#FFF"
+                        lineHeight="16px"
+                        fontSize="12px"
+                        fontWeight="500"
+                        height="auto"
+                        padding="4px 8px"
+                        mr="10px"
+                    >
+                        {__('Save', 'zenboards')}
+                    </Button>
+                </Flex>
+            )}
 
             {/* {isAdding ? (
                 <Box w="100%">

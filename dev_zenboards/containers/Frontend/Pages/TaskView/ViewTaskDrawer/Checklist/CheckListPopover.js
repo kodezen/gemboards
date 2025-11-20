@@ -1,19 +1,16 @@
 import { useEffect, useState } from "react";
 import {
-    Box,
     Input,
     Button,
-    Field as ChakraField,
-    CloseButton,
     Flex,
     Text,
 } from "@chakra-ui/react";
 import { __ } from "@wordpress/i18n";
 import { makeRequest } from "@ZBUtils/helper";
-import { Field, useFormikContext } from "formik";
+import { useFormikContext } from "formik";
 import Checklist from "../Checklist/index.js";
-import { GoPlus } from "react-icons/go";
 import ZenBoardsTooltip from "@ZBComponents/ZenBoardsTooltip/index.js";
+import { GoPlus } from "react-icons/go";
 
 const CheckListPopover = ({ isOpenChecklistPopover, setOpenChecklistPopover }) => {
     const [labelData, setLabelData] = useState("");
@@ -80,6 +77,9 @@ const CheckListPopover = ({ isOpenChecklistPopover, setOpenChecklistPopover }) =
                     setCheckListData={setCheckListData}
                     isOpenChecklistPopover={isOpenChecklistPopover}
                     setOpenChecklistPopover={setOpenChecklistPopover}
+                    showPlaceHolder={showPlaceHolder}
+                    labelData={labelData}
+                    setLabelData={setLabelData}
                 />
             )}
 
