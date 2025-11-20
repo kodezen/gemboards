@@ -48,7 +48,7 @@ const CheckListPopover = () => {
 
     return (
         <>
-            <Flex justifyContent={'space-between'} alignItems={'center'}>
+            <Flex justifyContent={'space-between'} alignItems={'center'} marginBottom={!!checkListData.length ? '10px' : 0}>
                 <Text color="#161A1D" fontSize="14px" fontWeight="600" m="16px 0 12px 0">
                     {__("Add Checklist", "zenboards")}
                 </Text>
@@ -77,6 +77,8 @@ const CheckListPopover = () => {
                             autoFocus
                             size="sm"
                             value={labelData}
+                            border="1px solid var(--zenboards-border-color)"
+                            outline={'none'}
                             onChange={(e) => {
                                 setLabelData(e.target.value)
                             }}

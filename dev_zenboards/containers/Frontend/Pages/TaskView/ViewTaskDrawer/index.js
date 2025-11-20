@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { __ } from '@wordpress/i18n';
 import {
-    Box, Button, Flex, Text, Textarea, Icon, Drawer, Portal, CloseButton, Skeleton, Editable,
+    Box, Button, Flex, Text, Icon, Drawer, Portal, CloseButton, Skeleton, Editable,
     AvatarGroup,
     Avatar,
 } from '@chakra-ui/react';
@@ -34,7 +34,6 @@ import { MdPersonAddAlt1 } from 'react-icons/md';
 import ResizeAbleTextArea from '@ZBComponents/ResizeAbleTextArea';
 import { removeMemberFromCard } from '@ZBRedux/slices/BoardSlice/cardMember/cardMember';
 import CheckListPopover from './Checklist/CheckListPopover';
-import Checklist from './Checklist';
 
 const priorityOptions = [
     { value: 'high', label: <Text as="span" display="flex" alignItems="center" gap="6px" fontSize="14px"><IoFlagSharp color="#C9372C" /> {__('High', 'zenboards')}</Text> },
@@ -441,6 +440,9 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
                                                 )}
                                             </Flex>
 
+                                            {/* Checklist */}
+                                            <CheckListPopover />
+
                                             {/* ATTACHMENTS */}
                                             <Text color="var(--zenboards-font-black)" fontSize="16px" fontWeight="500" lineHeight="24px" mt={4}>
                                                 {__("Attachments", "zenboards")}
@@ -504,9 +506,6 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
                                                     cardData={cardData}
                                                 />
                                             )}
-
-
-                                            <CheckListPopover />
 
                                             <ZBTabs
                                                 tabs={tabsData}
