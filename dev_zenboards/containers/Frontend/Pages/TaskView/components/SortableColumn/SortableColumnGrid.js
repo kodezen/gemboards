@@ -1,28 +1,18 @@
-import React, { useState } from "react";
-import { Box, Button, Editable, Flex, Icon, IconButton, Table, Text } from "@chakra-ui/react";
+import React from "react";
+import { Box, Button, Editable, Flex, IconButton, Text, } from "@chakra-ui/react";
 import { __ } from "@wordpress/i18n";
 import {
     SortableContext,
-    useSortable,
     verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import SortableCard from "@ZBComponents/Card/SortableCard";
 import ZBMenu from "@ZBComponents/Chakra/ZBMenu";
-import { useDispatch, useSelector } from "react-redux";
-import { deleteColumn } from "@ZBRedux/slices/BoardSlice/columns/columns";
 import { adjustOpacity } from "../../helper";
-import { LuArchive, LuCheck, LuX } from "react-icons/lu";
-import { RiArrowDownSLine, RiArrowLeftSLine, RiArrowUpSLine } from "react-icons/ri";
+import { LuArchive, LuCheck } from "react-icons/lu";
+import { RiArrowLeftSLine } from "react-icons/ri";
 import { GoPlus } from "react-icons/go";
-import ZBTable from "@ZBComponents/Chakra/ZBTable";
-import { setTaskPriority } from "@ZBRedux/slices/BoardSlice/TaskDetailsActions/TaskDetailsActions";
-import { updateCard } from "@ZBRedux/slices/BoardSlice/cards/cards";
-import { useParams } from "react-router-dom";
-import ListRow from "../SingleTaskItems/ListRow";
 import GridRow from "../SingleTaskItems/GridRow";
-import { RxDragHandleDots2 } from "react-icons/rx";
-import ZenBoardsTooltip from "@ZBComponents/ZenBoardsTooltip";
 
 const SortableColumnGrid = ({ collapse, setCollapse, setNodeRef, column, listeners, attributes, handleDeleteColumn, baseBg, openTaskInput, columnIndex, columnId, openCardId, setOpenCardId, transform, transition, isDragging, tabView, handleCardReorder, setOpenTaskInput, formatDate, newTask, setNewTask, setCurrentColumnId, getGridColumnToggleKey }) => {
     return (
@@ -138,31 +128,21 @@ const SortableColumnGrid = ({ collapse, setCollapse, setNodeRef, column, listene
                             </Flex>
 
                             <Box display="flex" gap="4px" alignItems="center">
-                                <ZenBoardsTooltip
-                                    content={
-                                        <Text fontSize="14px" fontWeight="400" lineHeight="20px" color="var(--zenboards-font-black)" userSelect="none" whiteSpace="nowrap" cursor="pointer" _hover={{ color: "var(--zenboards-primary-color)" }}>
-                                            {__("Collapse Column", "zenboards")}
-                                        </Text>
+                                <Button
+                                    onClick={() =>
+                                        setCollapse(prev => {
+                                            const newValue = !prev;
+                                            localStorage.setItem(getGridColumnToggleKey(column.id), newValue);
+                                            return newValue;
+                                        })
                                     }
-                                    delay={100}
-                                    position="bottom"
+                                    variant="plain"
+                                    minWidth="auto"
+                                    height="auto"
+                                    padding={1}
                                 >
-                                    <Button
-                                        onClick={() =>
-                                            setCollapse((prev) => {
-                                                const newValue = !prev;
-                                                localStorage.setItem(getGridColumnToggleKey(column.id), newValue);
-                                                return newValue;
-                                            })
-                                        }
-                                        variant="plain"
-                                        minWidth="auto"
-                                        height="auto"
-                                        padding={1}
-                                    >
-                                        <RiArrowLeftSLine />
-                                    </Button>
-                                </ZenBoardsTooltip>
+                                    <RiArrowLeftSLine />
+                                </Button>
 
                                 <ZBMenu
                                     btnStyles={{ bg: "transparent" }}
