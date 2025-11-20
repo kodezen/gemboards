@@ -16,7 +16,7 @@ export const addMemberToCard = createAsyncThunk('zenBoards/addMemberToCard', asy
                         })
                     );
                 }
-                return { res, board_id: memberData.board_id, column_id: memberData.column_id, card_id: memberData.card_id };
+                return { res, board_id: memberData.board_id, column_id: memberData.column_id, card_id: memberData.card_id, sprint_id: memberData.sprint_id };
             })
     } catch (error) {
         thunkAPI.dispatch(
