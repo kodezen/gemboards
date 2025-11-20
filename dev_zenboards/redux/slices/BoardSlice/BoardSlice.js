@@ -1501,15 +1501,12 @@ const boardSlice = createSlice({
             .addCase(setTaskPriority.fulfilled, (state, action) => {
                 const { board_id, column_id, task_id, priority, sprint_id } = action.payload;
 
-                //for sprint cards
-                if (column_id === 0 && sprint_id !== 0) {
+                //for backlog cards
+                if (!column_id && !sprint_id) {
                     const board = state.scrumBoards.find(b => Number(b.id) === Number(board_id));
                     if (!board) return;
 
-                    const column = board.sprints.find(c => Number(c.id) === Number(sprint_id));
-                    if (!column) return;
-
-                    const card = column.cards.find(c => Number(c.task_id) === Number(task_id));
+                    const card = board.backlog_cards.find(c => Number(c.task_id) === Number(task_id));
                     if (!card) return;
 
                     card.priority = typeof priority === 'object'
@@ -1520,12 +1517,30 @@ const boardSlice = createSlice({
                     return;
                 }
 
-                //for backlog cards
-                if (column_id === 0) {
+                //for sprint cards
+                if (sprint_id) {
                     const board = state.scrumBoards.find(b => Number(b.id) === Number(board_id));
                     if (!board) return;
 
-                    const card = board.backlog_cards.find(c => Number(c.task_id) === Number(task_id));
+                    const sprint = board.sprints.find(c => Number(c.id) === Number(sprint_id));
+                    if (!sprint) return;
+
+                    if (sprint.is_active) {
+                        const column = board.columns.find(c => Number(c.id) === Number(column_id));
+                        if (!column) return;
+
+                        const card = column.cards.find(c => Number(c.task_id) === Number(task_id));
+                        if (!card) return;
+
+                        card.priority = typeof priority === 'object'
+                            ? { ...priority }
+                            : priority != null
+                                ? { id: priority, name: String(priority), slug: String(priority) }
+                                : null;
+                        return;
+                    }
+
+                    const card = sprint.cards.find(c => Number(c.task_id) === Number(task_id));
                     if (!card) return;
 
                     card.priority = typeof priority === 'object'
