@@ -1508,7 +1508,7 @@ body {
   color: var(--zenboards-font-black);
   border: none;
   min-height: auto;
-  padding: 0;
+  padding: 0px;
 }
 .zenboards-select--task-view-priority .zenboards-select__value-container {
   padding: 0;
@@ -1517,8 +1517,7 @@ body {
   display: none;
 }
 .zenboards-select--task-view-priority .zenboards-select__indicator {
-  padding: 0;
-  margin-left: 4px;
+  display: none;
 }
 .zenboards-select--task-view-priority .zenboards-select__input-container {
   padding: 0;
@@ -1528,12 +1527,13 @@ body {
   margin: 0;
 }
 .zenboards-select--task-view-priority .zenboards-select__placeholder {
-  font-size: 14px;
-  color: var(--zenboards-font-color);
-  font-weight: 500;
+  margin-left: 0;
+  margin-right: 0;
 }
 .zenboards-select--task-view-priority .zenboards-select__dropdown-indicator {
-  display: none;
+  padding: 0;
+  color: var(--zenboards-font-color);
+  font-weight: 500;
 }
 .zenboards-select--task-view-priority .zenboards-select__option {
   width: 100%;
@@ -1600,6 +1600,9 @@ body {
 .zenboards-select--clear .zenboards-select__menu-list {
   padding-top: 0;
   padding-bottom: 0;
+}
+.zenboards-select--move-card {
+  margin: 4px;
 }
 
 .react-datepicker {

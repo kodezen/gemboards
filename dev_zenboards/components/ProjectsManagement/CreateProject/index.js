@@ -27,67 +27,69 @@ const CreateProject = ({ toggleOpen }) => {
 	};
 
 	useEffect(() => {
-		if(current_user_id !== "0" || current_user_id) {
+		if (current_user_id !== "0" || current_user_id) {
 			dispatch(getProjects());
 			dispatch(getFolders());
 			dispatch(getAllBoards());
 		}
 	}, []);
 
-	const onSubmitHandler = async (values, action) => {
+	const onSubmitHandler = async (values, actions) => {
 		try {
 			if (!values?.id) {
 				// 1. Create project
-				const { payload: projectPayload } = await dispatch(createProject(values));
-				action.setSubmitting(false);
-				action.setValues(getInitialValues(projectPayload.id, [projectPayload], boards.data))
+				await dispatch(createProject(values)).then(async ({ payload: projectPayload }) => {
+					actions.setSubmitting(false);
+					setId(projectPayload.id)
+					actions.setValues(getInitialValues(projectPayload.id, [projectPayload], boards.data))
 
-				// 2. Create initial board (directly under project, no folder)
-				const initialBoardData = {
-					id: 0,
-					board_title: 'List',
-					board_slug: 'list',
-					board_type: 'kanaban',
-					description: '',
-					owner_id: current_user_id,
-					project_id: projectPayload?.id,
-					folder_id: null,
-					board_assignee: [],
-					member_count: 0,
-				};
-				const { payload: boardPayload } = await dispatch(createBoard(initialBoardData));
+					// 2. Create initial board (directly under project, no folder)
+					const initialBoardData = {
+						id: 0,
+						board_title: 'List',
+						board_slug: 'list',
+						board_type: 'kanaban',
+						description: '',
+						owner_id: current_user_id,
+						project_id: projectPayload?.id,
+						folder_id: null,
+						board_assignee: [],
+						member_count: 0,
+					};
+					await dispatch(createBoard(initialBoardData)).then(async ({ payload: boardPayload }) => {
+						// 3. Create default columns
+						const columns = initialColumnData();
+						await Promise.all(
+							columns.map(col =>
+								dispatch(createColumn({ ...col, board_id: boardPayload?.board_id }))
+							)
+						);
 
-				// 3. Create default columns
-				const columns = initialColumnData();
-				await Promise.all(
-					columns.map(col =>
-						dispatch(createColumn({ ...col, board_id: boardPayload?.board_id }))
-					)
-				);
+						// 4. Add current user to board
+						await dispatch(addMemberToBoard({
+							board_id: boardPayload?.board_id,
+							user_id: current_user_id
+						}));
 
-				// 4. Add current user to board
-				await dispatch(addMemberToBoard({
-					board_id: boardPayload?.board_id,
-					user_id: current_user_id
-				}));
-
-				// 5. Add selected members to the board
-				if (values?.selectedMembers && values?.selectedMembers.length > 0) {
-					await Promise.all(
-						values?.selectedMembers.map(member =>
-							dispatch(addMemberToBoard({
-								board_id: boardPayload?.board_id,
-								user_id: member.id
-							}))
-						)
-					);
-				}
+						// 5. Add selected members to the board
+						if (values?.selectedMembers && values?.selectedMembers.length > 0) {
+							await Promise.all(
+								values?.selectedMembers.map(member =>
+									dispatch(addMemberToBoard({
+										board_id: boardPayload?.board_id,
+										user_id: member.id
+									}))
+								)
+							);
+						}
+					});
+				});
 			} else {
 				// Update project if id exists
 				const projectBoard = boards?.data?.find((board) => board?.project_id === values?.id);
 
 				await dispatch(createProject(values));
-				action.setSubmitting(false);
+				actions.setSubmitting(false);
 				onRequestClose();
 
 				// Update board members if members changed

@@ -11,7 +11,7 @@ const CardDate = ({
     const [isOpenAddDateFromRight, setOpenAddDateFromRight] = useState(false);
 
     return (
-        <Flex alignItems="center">
+        <Flex alignItems="center" mb={2}>
             <Flex gap={2} alignItems="center" minWidth="140px">
                 <Icon as={FaRegCalendarAlt} boxSize="16px" />
                 <Text fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-black)">
@@ -19,12 +19,7 @@ const CardDate = ({
                 </Text>
             </Flex>
 
-            <Text
-                color="gray.400" 
-                fontSize="14px" 
-                lineHeight="16px" 
-                fontWeight="500"
-                cursor="pointer"
+            <Text color="#586774" fontSize="12px" lineHeight="16px" fontWeight="500" cursor="pointer" p="8px 4px"
                 onClick={() => { setOpenAddDate(false); setOpenAddDateFromRight(true) }}
             >
                 {cardData?.due_date ? cardData?.due_date : __("Set Dates", "zenboards")}

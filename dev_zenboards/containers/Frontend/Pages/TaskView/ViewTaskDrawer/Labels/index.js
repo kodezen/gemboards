@@ -173,10 +173,7 @@ const Labels = ({ cardData = {} }) => {
           setIsFormOpen(false);
         }}
         cursor="pointer"
-        color="gray.400"
-        fontSize="14px"
-        lineHeight="16px"
-        fontWeight="500"
+        color="#586774" fontSize="12px" lineHeight="16px" fontWeight="500" p="8px 4px"
       >
         {__('Add label', 'zenboards')}
       </Text>

@@ -19,6 +19,7 @@ const SelectAndAddMembers = ({
     btnIcon = MdPersonAddAlt1,
     btnStyles,
     height,
+    margin,
 }) => {
     const dispatch = useDispatch();
     const containerRef = useRef(null);
@@ -46,7 +47,7 @@ const SelectAndAddMembers = ({
     };
 
     return (
-        <Box position={'relative'} height={height}>
+        <Box position={'relative'} height={height} margin={margin}>
             <Button
                 aria-label="Member"
                 variant="outline"

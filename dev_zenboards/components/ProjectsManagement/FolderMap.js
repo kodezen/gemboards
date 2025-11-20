@@ -1,21 +1,24 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { Box, Flex, Icon, Text } from '@chakra-ui/react';
 import ZBMenu from '@ZBComponents/Chakra/ZBMenu';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { deleteBoard } from '@ZBRedux/slices/BoardSlice/BoardSlice';
+import { deleteFolder } from '@ZBRedux/slices/projectSlice/folderActions';
+import { copyToClipboard, site_url } from '@ZBUtils/helper';
+import MoveItem from './components/MoveItem';
 
 //icons
 import { GoLink } from 'react-icons/go';
-import { TbAlignBoxTopCenter, TbDroplet } from 'react-icons/tb';
+import { TbDroplet } from 'react-icons/tb';
 import { LuCopy, LuPencil } from 'react-icons/lu';
 import { FaPlus, FaRegStar } from 'react-icons/fa6';
 import { HiOutlineArchive } from 'react-icons/hi';
 import { FaRegTrashAlt } from 'react-icons/fa';
-import { deleteFolder } from '@ZBRedux/slices/projectSlice/folderActions';
-import { copyToClipboard, site_url } from '@ZBUtils/helper';
 import { boardIcon, folderIcon } from '../../../assets/staticIcons';
+import { HiMiniArrowRightStartOnRectangle } from "react-icons/hi2";
+
 
 const FolderMap = ({
     openProjects,
@@ -34,6 +37,11 @@ const FolderMap = ({
     const projects = useSelector(state => state.projects.data);
     const folders = useSelector(state => state.projects.folders);
     const boards = useSelector(state => state.boards.data);
+    const [openMoveModal, setOpenMoveModal] = useState({
+        isOpen: false,
+        openId: null,
+        itemType: ''
+    });
 
     const projectFolders = folders.filter(
         folder => Number(folder?.project_id) === Number(project.id)
@@ -98,6 +106,7 @@ const FolderMap = ({
                                             {board?.title}
                                         </Text>
                                     </Flex>
+
                                     <ZBMenu
                                         variant="ghost"
                                         btnStyles={{ height: "auto" }}
@@ -142,6 +151,18 @@ const FolderMap = ({
                                                 tag: __('Coming Soon', 'zenboards'),
                                                 disabled: true,
                                                 onClick: () => { },
+                                            },
+                                            {
+                                                label: __('Move', 'zenboards'),
+                                                value: 'move',
+                                                icon: <HiMiniArrowRightStartOnRectangle />,
+                                                onClick: () => {
+                                                    setOpenMoveModal({
+                                                        isOpen: true,
+                                                        openId: board.id,
+                                                        itemType: 'board'
+                                                    });
+                                                },
                                             },
                                             {
                                                 label: __('Archive', 'zenboards'),
@@ -225,6 +246,18 @@ const FolderMap = ({
                                                             setFolderId(folder?.id);
                                                             // setFolderId(folder?.project_id);
                                                             setOpenBoardModal(true);
+                                                        },
+                                                    },
+                                                    {
+                                                        label: __('Move', 'zenboards'),
+                                                        value: 'move',
+                                                        icon: <HiMiniArrowRightStartOnRectangle />,
+                                                        onClick: () => {
+                                                            setOpenMoveModal({
+                                                                isOpen: true,
+                                                                openId: folder?.id,
+                                                                itemType: 'folder'
+                                                            });
                                                         },
                                                     },
                                                     {
@@ -317,6 +350,18 @@ const FolderMap = ({
                                                                         onClick: () => { },
                                                                     },
                                                                     {
+                                                                        label: __('Move', 'zenboards'),
+                                                                        value: 'move',
+                                                                        icon: <HiMiniArrowRightStartOnRectangle />,
+                                                                        onClick: () => {
+                                                                            setOpenMoveModal({
+                                                                                isOpen: true,
+                                                                                openId: board.id,
+                                                                                itemType: 'board'
+                                                                            });
+                                                                        },
+                                                                    },
+                                                                    {
                                                                         label: __('Duplicate', 'zenboards'),
                                                                         value: 'duplicate',
                                                                         icon: <LuCopy />,
@@ -358,6 +403,11 @@ const FolderMap = ({
                     )}
                 </Box>
             )}
+
+            <MoveItem
+                openModal={openMoveModal}
+                setOpenModal={setOpenMoveModal}
+            />
         </>
     );
 };

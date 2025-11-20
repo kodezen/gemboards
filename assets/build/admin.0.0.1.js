@@ -3393,7 +3393,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-const addMemberToBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('zenBoards/addMemberToBoard', async (memberData, thunkAPI) => {
+const addMemberToBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThunk)('zenBoards/addMemberToBoard', (memberData, thunkAPI) => {
   try {
     return (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_0__.makeRequest)('add_member', memberData).then(res => {
       if (res?.success) {
@@ -4393,22 +4393,12 @@ const deleteProject = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsy
     const state = thunkAPI.getState();
     const foldersDelete = state.projects.folders.filter(folder => Number(folder?.id) === Number(id));
     const boardsDelete = state.boards.data.filter(board => Number(board?.id) === Number(id));
-    console.log({
-      foldersDelete,
-      boardsDelete
-    });
     for (const board of boardsDelete) {
-      console.log({
-        board
-      });
       await (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_0__.makeRequest)('delete_board', {
         id: board.id
       });
     }
     for (const folder of foldersDelete) {
-      console.log({
-        folder
-      });
       await (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_0__.makeRequest)('delete_folder', {
         id: folder.id
       });
