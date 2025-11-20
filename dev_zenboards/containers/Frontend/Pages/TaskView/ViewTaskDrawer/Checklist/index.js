@@ -53,6 +53,7 @@ const Checklist = ({ cardData, addMember }) => {
             column_id: cardData.column_id,
             task_id: cardData.task_id,
             is_checked: newCheckedState,
+            sprint_id: cardData?.sprint_id
         }
 
         dispatch(toggleCheckListItem(toggleData));

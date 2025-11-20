@@ -86,7 +86,8 @@ export const toggleCheckListItem = createAsyncThunk('zenBoards/toggleCheckItem',
                     column_id: toggleData?.column_id,
                     task_id: toggleData?.task_id,
                     checklist_id: toggleData?.checklist_id,
-                    is_checked : toggleData?.is_checked
+                    is_checked : toggleData?.is_checked,
+                    sprint_id: toggleData?.sprint_id
                 };
             })
     } catch (error) {
