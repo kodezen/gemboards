@@ -41,7 +41,8 @@ const RenderItem = ({
             comment_id: editComment.id,
             task_id: values.task_id,
             column_id: values?.column_id,
-            board_id: values?.board_id
+            board_id: values?.board_id,
+            sprint_id: cardData?.sprint_id
           }));
           setEditComment({
             id: null,
