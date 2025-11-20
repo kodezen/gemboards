@@ -2,7 +2,6 @@
 
 namespace ZenBoards;
 
-use ZenBoards\hooks\Activity;
 use ZenBoards\Hooks\User;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -12,7 +11,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 Classes\Mention\Task::init();
 Classes\Mention\Comment::init();
 User::init();
-Activity::init();
 
 add_filter( 'rest_comment_collection_params', 'zenboard_task_comment_query_params' );
 

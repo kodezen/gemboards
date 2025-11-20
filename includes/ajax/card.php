@@ -8,8 +8,6 @@ use ZenBoards\Classes\Exception\ZenboardsException;
 use ZenBoards\Classes\Exception\ZenboardsInvalidArgumentException;
 use ZenBoards\Collections\CardAssigneeCollection;
 use ZenBoards\entities\CardAssignee;
-use ZenBoards\WpOrm\DB;
-use ZenBoards\Schemas\CardSchema;
 use ZenBoards\Utils\Helper;
 
 if ( ! defined( "ABSPATH" ) ) {
@@ -106,7 +104,7 @@ class Card extends AbstractAjaxHandler {
 		$board_id    = $request['board_id'] ?? 0;
 		$sort_order  = $request['sort_order'] ?? 1;
 		$sprint_id   = $request['sprint_id'] ?? 0; // Optional sprint ID
-		$due_date    = $request['due_date'] ?? '';
+		$due_date    = $request['due_date'] ?? null;
 		$description = $request['description'] ?? '';
 
 		if ( empty( $title ) || empty( $column_id ) || empty( $board_id ) || empty( $sort_order ) ) {
@@ -122,11 +120,24 @@ class Card extends AbstractAjaxHandler {
 					'message' => __( 'Invalid card id.', 'zenboards' ),
 				] );
 			}
+
+			$task_title       = $card->get_task()->post_title;
+			$task_description = $card->get_task()->post_content;
+
 			wp_update_post( [
 				'ID'           => $card->get_task_id(),
 				'post_title'   => $title,
 				'post_content' => $description,
 			] );
+
+			if ( $task_title !== $title ) {
+				do_action( "zenboards/card/title_updated", $card->get_id(), $title );
+			}
+
+			if ( $task_description !== $description ) {
+				do_action( "zenboards/card/description_updated", $card->get_id(), $description );
+			}
+
 		} else {
 			$card    = new \ZenBoards\Entities\Card();
 			$task_id = wp_insert_post( [
@@ -147,9 +158,7 @@ class Card extends AbstractAjaxHandler {
 		$card->set_board_id( $board_id );
 		$card->set_sprint_id( $sprint_id );
 		$card->set_sort_order( $sort_order );
-		if ( ! empty( $due_date ) ) {
-			$card->set_due_date( $due_date );
-		}
+		$card->set_due_date( $due_date );
 		$result = $card->save();
 		if ( is_wp_error( $result ) ) {
 			wp_send_json_error( [
@@ -221,8 +230,6 @@ class Card extends AbstractAjaxHandler {
 				}
 			}
 		}
-
-		do_action( 'zenboards/card/created', $card );
 
 		$assignee_list = array_map( function ( $assignee ) {
 			return [
@@ -400,7 +407,6 @@ class Card extends AbstractAjaxHandler {
 			/** @var WP_Error $result */
 			return $result;
 		}
-		do_action( 'zenboards/card/user_assigned', $card_id, $user_id );
 
 		return true;
 	}

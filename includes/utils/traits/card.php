@@ -119,4 +119,24 @@ trait Card {
 			return false;
 		}
 	}
+
+	public static function get_card_comments( int $task_id ) {
+		return get_comments( [
+			'post_id' => $task_id,
+			'type'    => 'task_comment',
+			'status'  => 'approve',
+			'orderby' => 'comment_ID',
+			'order'   => 'DESC',
+		] );
+	}
+
+	public static function get_card_activities( int $task_id ) {
+		return get_comments( [
+			'post_id' => $task_id,
+			'type'    => 'activity',
+			'status'  => 'approve',
+			'orderby' => 'comment_ID',
+			'order'   => 'DESC',
+		] );
+	}
 }

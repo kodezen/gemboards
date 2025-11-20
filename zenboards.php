@@ -29,7 +29,6 @@ final class ZenBoards {
 		register_deactivation_hook( __FILE__, [ $this, 'deactivate' ] );
 		add_action( 'plugins_loaded', [ $this, 'on_plugins_loaded' ] );
 		add_action( 'zenboards_loaded', [ $this, 'init_plugin' ] );
-
 	}
 
 	public static function init() {
@@ -95,6 +94,9 @@ final class ZenBoards {
         API::init();
         ZenBoards\Database::init();
         ZenBoards\Admin::init();
+
+		// @TODO: make Hooks class and move this to it.
+		\ZenBoards\hooks\Activity::init();
 	}
 
 	public function set_global_settings() {
