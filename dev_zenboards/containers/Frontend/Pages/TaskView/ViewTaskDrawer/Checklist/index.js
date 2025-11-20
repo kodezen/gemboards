@@ -71,6 +71,7 @@ const Checklist = ({ cardData, addMember }) => {
             board_id: cardData.board_id,
             column_id: cardData.column_id,
             task_id: cardData.task_id,
+            sprint_id: cardData?.sprint_id
         }
         dispatch(deleteCheckListInCard(taskData));
     };

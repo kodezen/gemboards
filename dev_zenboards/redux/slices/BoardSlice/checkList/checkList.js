@@ -50,7 +50,8 @@ export const deleteCheckListInCard = createAsyncThunk('zenBoards/deleteCheckList
                     board_id: checklistData?.board_id,
                     column_id: checklistData?.column_id,
                     task_id: checklistData?.task_id,
-                    checklist_id: checklistData?.checklist_id
+                    checklist_id: checklistData?.checklist_id,
+                    sprint_id: checklistData?.sprint_id
                 };
             })
     } catch (error) {
