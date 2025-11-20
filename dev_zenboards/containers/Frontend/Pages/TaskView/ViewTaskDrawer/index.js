@@ -19,13 +19,13 @@ import { ajax_url, zenboards_nonce, capitalizeFirstLetter, useQuery, plugin_root
 import { CiFlag1 } from 'react-icons/ci';
 import { RiArrowDownSLine, RiArrowRightSLine, RiCloseLargeLine } from 'react-icons/ri';
 import { GoPerson, GoTag } from 'react-icons/go';
-import { LuPencilLine } from 'react-icons/lu';
+import { LuFlag, LuPencilLine, LuTag } from 'react-icons/lu';
 import { FiUploadCloud } from 'react-icons/fi';
 import { loadingIcon } from '../../../../../../assets/icons';
 import MoveCardDropdown from './MoveCardDropdown/index';
 import ZBTabs from '@ZBComponents/Chakra/Tabs';
 import RenderTabContent from './RenderTabContent';
-import { FaRegFileAlt } from 'react-icons/fa';
+import { FaRegFileAlt, FaRegUser } from 'react-icons/fa';
 import { IoMdCloseCircle } from 'react-icons/io';
 import { IoFlagSharp } from 'react-icons/io5';
 import { CustomOption, CustomSingleValue, PriorityPlaceholder } from '@ZBComponents/ZenSelect';
@@ -250,7 +250,7 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
                                                         <Icon as={RiArrowDownSLine} size="sm" />
                                                     </>}
                                                     classNamePrefix="zenboards-select"
-                                                    className="zenboards-select zenboards-select--clear"
+                                                    className="zenboards-select zenboards-select--clear zenboards-select--move-card"
                                                     components={{
                                                         Option: CustomOption,
                                                         SingleValue: CustomSingleValue,
@@ -275,9 +275,9 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
                                             </Flex>
 
                                             {/* ASSIGNEE */}
-                                            <Flex alignItems="center" mb={2}>
+                                            <Flex alignItems="center" mb={2} height="32px">
                                                 <Flex gap={2} alignItems="center" minW="140px">
-                                                    <Icon boxSize="16px"><GoPerson /></Icon>
+                                                    <Icon as={FaRegUser} boxSize="16px"></Icon>
                                                     <Text fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-black)">
                                                         {__('Assignee', 'zenboards')}
                                                     </Text>
@@ -334,6 +334,7 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
                                                         </>
                                                     }
                                                     btnIcon=""
+                                                    margin="4px"
                                                     btnBorder='1px solid transparent'
                                                     assignees={values?.assignees}
                                                     addAction={(member) => {
@@ -350,9 +351,9 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
                                             <CardDate cardData={cardData} />
 
                                             {/* PRIORITY */}
-                                            <Flex alignItems="center" mt={2}>
+                                            <Flex alignItems="center" mb={2}>
                                                 <Flex gap={2} alignItems="center" minW="140px">
-                                                    <Icon as={CiFlag1} boxSize="16px" />
+                                                    <Icon as={LuFlag} boxSize="16px" />
                                                     <Text fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-black)">
                                                         {__('Priority', 'zenboards')}
                                                     </Text>
@@ -362,7 +363,7 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
                                                     name="priority"
                                                     options={priorityOptions}
                                                     placeholder={
-                                                        <Text color="gray.400" fontSize="14px" lineHeight="16px" fontWeight="500" cursor="pointer">{__('Select Priority', 'zenboards')}</Text>
+                                                        <Text color="#586774" fontSize="12px" lineHeight="16px" fontWeight="500" cursor="pointer" p="8px 4px">{__('Select Priority', 'zenboards')}</Text>
                                                     }
                                                     classNamePrefix="zenboards-select"
                                                     className="zenboards-select zenboards-select--task-view-priority"
@@ -375,9 +376,9 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
                                             </Flex>
 
                                             {/* LABELS */}
-                                            <Flex alignItems="center" mt={3}>
+                                            <Flex alignItems="center" mb={2}>
                                                 <Flex gap={2} alignItems="center" minW="140px">
-                                                    <Icon as={GoTag} boxSize="16px" />
+                                                    <Icon as={LuTag} boxSize="16px" />
                                                     <Text fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-black)">
                                                         {__('Label', 'zenboards')}
                                                     </Text>
@@ -386,8 +387,8 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
                                             </Flex>
 
                                             {/* DESCRIPTION */}
-                                            <Flex alignItems="flex-start" mt={3}>
-                                                <Flex gap={2} alignItems="center" minWidth="140px">
+                                            <Flex alignItems={!values?.description ? "center" : "flex-start"} mb={2}>
+                                                <Flex gap={2} alignItems="center" minWidth="140px" mt={values?.description ? "6px" : "0"}>
                                                     <Icon as={LuPencilLine} boxSize="16px" />
                                                     <Text fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-black)">
                                                         {__("Description", "zenboards")}
@@ -433,7 +434,7 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
                                                                 isShowMoreOption={false}
                                                             />
                                                         ) : (
-                                                            <Text color="gray.400" fontSize="14px" lineHeight="16px" fontWeight="500">Add description...</Text>
+                                                            <Text color="#586774" fontSize="12px" lineHeight="16px" fontWeight="500" cursor="pointer" p="8px 4px">Add description...</Text>
                                                         )}
                                                     </Box>
                                                 )}
