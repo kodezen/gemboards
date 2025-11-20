@@ -452,8 +452,8 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
                                             </Flex>
 
                                             {/* Attachments */}
-                                            <Flex padding="16px 0" direction="column">
-                                                {values?.attachments.length > 0 && (
+                                            {values?.attachments.length > 0 && (
+                                                <Flex padding="16px 0" direction="column">
                                                     <Flex alignItems="center" justifyContent="space-between" mb={4}>
                                                         <Text fontSize="16px" fontWeight="500" lineHeight="24px">
                                                             {__("Attachments", "zenboards")}
@@ -474,47 +474,47 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
                                                             </Button>
                                                         </ZenBoardsTooltip>
                                                     </Flex>
-                                                )}
 
-                                                {values?.attachments.length > 0 && (
-                                                    <Flex wrap="wrap" gap="10px">
-                                                        {values?.attachments.map((item, i) => {
-                                                            console.log({ item });
-                                                            return (
+                                                    {values?.attachments.length > 0 && (
+                                                        <Flex wrap="wrap" gap="10px">
+                                                            {values?.attachments.map((item, i) => {
+                                                                console.log({ item });
+                                                                return (
+                                                                    <Box key={i} w="100px" h="100px" border="1px solid #ddd" borderRadius="6px" display={'flex'} alignItems={'center'} justifyContent={'center'} position={'relative'}>
+                                                                        {item.file_type.includes("image/") ? (
+                                                                            <img src={item.file_url} alt="Attachment" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                                                                        ) : (
+                                                                            <Icon margin={'auto'} as={FaRegFileAlt} width={'40px'} height={'40px'} />
+                                                                        )}
+                                                                        <Button bg={'transparent'} border={"none"} outline={"none"} onClick={() => removeAttachments(item.id)} position={'absolute'} top={'-20px'} right={'-25px'}>
+                                                                            <Icon as={IoMdCloseCircle} color={"red"} />
+                                                                        </Button>
+                                                                    </Box>
+                                                                )
+                                                            })}
+                                                        </Flex>
+                                                    )}
+
+                                                    {uploadedPreviews.length > 0 && (
+                                                        <Flex wrap="wrap" gap="10px">
+                                                            {uploadedPreviews.map(({ url, id }, i) => (
                                                                 <Box key={i} w="100px" h="100px" border="1px solid #ddd" borderRadius="6px" display={'flex'} alignItems={'center'} justifyContent={'center'} position={'relative'}>
-                                                                    {item.file_type.includes("image/") ? (
-                                                                        <img src={item.file_url} alt="Attachment" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                                                                    {(url?.includes(".jpg") ||
+                                                                        url?.includes(".jpeg") ||
+                                                                        url?.includes(".png")) ? (
+                                                                        <img src={url} alt="Attachment" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                                                                     ) : (
                                                                         <Icon margin={'auto'} as={FaRegFileAlt} width={'40px'} height={'40px'} />
                                                                     )}
-                                                                    <Button bg={'transparent'} border={"none"} outline={"none"} onClick={() => removeAttachments(item.id)} position={'absolute'} top={'-20px'} right={'-25px'}>
+                                                                    <Button bg={'transparent'} border={"none"} outline={"none"} onClick={() => removeAttachments(id)} position={'absolute'} top={'-20px'} right={'-25px'}>
                                                                         <Icon as={IoMdCloseCircle} color={"red"} />
                                                                     </Button>
                                                                 </Box>
-                                                            )
-                                                        })}
-                                                    </Flex>
-                                                )}
-
-                                                {uploadedPreviews.length > 0 && (
-                                                    <Flex wrap="wrap" gap="10px">
-                                                        {uploadedPreviews.map(({ url, id }, i) => (
-                                                            <Box key={i} w="100px" h="100px" border="1px solid #ddd" borderRadius="6px" display={'flex'} alignItems={'center'} justifyContent={'center'} position={'relative'}>
-                                                                {(url?.includes(".jpg") ||
-                                                                    url?.includes(".jpeg") ||
-                                                                    url?.includes(".png")) ? (
-                                                                    <img src={url} alt="Attachment" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                                                                ) : (
-                                                                    <Icon margin={'auto'} as={FaRegFileAlt} width={'40px'} height={'40px'} />
-                                                                )}
-                                                                <Button bg={'transparent'} border={"none"} outline={"none"} onClick={() => removeAttachments(id)} position={'absolute'} top={'-20px'} right={'-25px'}>
-                                                                    <Icon as={IoMdCloseCircle} color={"red"} />
-                                                                </Button>
-                                                            </Box>
-                                                        ))}
-                                                    </Flex>
-                                                )}
-                                            </Flex>
+                                                            ))}
+                                                        </Flex>
+                                                    )}
+                                                </Flex>
+                                            )}
 
                                             {/* Checklist */}
                                             <CheckListPopover
