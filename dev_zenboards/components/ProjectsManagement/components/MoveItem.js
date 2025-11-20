@@ -73,46 +73,47 @@ const MoveItem = ({ openModal, setOpenModal }) => {
     return tree;
   };
   const renderArray = createData();
-  const curretBoard = boards.find(item => Number(item.id) === Number(openModal.openId));
-  const curretFolder = folders.find(item => Number(item.id) === Number(openModal.openId));
+  const currentBoard = boards.find(item => Number(item.id) === Number(openModal.openId));
+  const currentFolder = folders.find(item => Number(item.id) === Number(openModal.openId));
 
   console.log({ openModal, renderArray })
+
   const handleMoveToProject = (projectID) => {
     if (openModal.itemType === 'board') {
       dispatch(updateBoard({
-        id: curretBoard.id,
-        board_id: curretBoard.id,
-        board_title: curretBoard.title,
-        board_slug: curretBoard.slug,
-        board_type: curretBoard.board_type,
-        board_icon_color: curretBoard.icon_color,
-        board_icon_bg_color: curretBoard.board_icon_bg_color,
-        description: curretBoard.description,
-        owner_id: curretBoard.owner_id,
-        folder_id: curretBoard.folder_id,
-        board_assignee: curretBoard.board_assignee,
-        member_count: curretBoard.member_count,
-        is_private: curretBoard.is_private,
+        id: currentBoard?.id,
+        board_id: currentBoard?.id,
+        board_title: currentBoard?.title,
+        board_slug: currentBoard?.slug,
+        board_type: currentBoard?.board_type,
+        board_icon_color: currentBoard?.icon_color,
+        board_icon_bg_color: currentBoard?.board_icon_bg_color,
+        description: currentBoard?.description,
+        owner_id: currentBoard?.owner_id,
+        folder_id: currentBoard?.folder_id,
+        board_assignee: currentBoard?.board_assignee,
+        member_count: currentBoard?.member_count,
+        is_private: currentBoard?.is_private,
         project_id: projectID
       }))
     } else {
-      dispatch(createFolder({ ...curretFolder, folder_title: curretFolder?.title, project_id: projectID }))
+      dispatch(createFolder({ ...currentFolder, folder_title: currentFolder?.title, project_id: projectID }))
     }
   }
   const handleMoveToFolder = (projectID, folderID) => {
     dispatch(updateBoard({
-      id: curretBoard.id,
-      board_id: curretBoard.id,
-      board_title: curretBoard.title,
-      board_slug: curretBoard.slug,
-      board_type: curretBoard.board_type,
-      board_icon_color: curretBoard.icon_color,
-      board_icon_bg_color: curretBoard.board_icon_bg_color,
-      description: curretBoard.description,
-      owner_id: curretBoard.owner_id,
-      board_assignee: curretBoard.board_assignee,
-      member_count: curretBoard.member_count,
-      is_private: curretBoard.is_private,
+      id: currentBoard?.id,
+      board_id: currentBoard?.id,
+      board_title: currentBoard?.title,
+      board_slug: currentBoard?.slug,
+      board_type: currentBoard?.board_type,
+      board_icon_color: currentBoard?.icon_color,
+      board_icon_bg_color: currentBoard?.board_icon_bg_color,
+      description: currentBoard?.description,
+      owner_id: currentBoard?.owner_id,
+      board_assignee: currentBoard?.board_assignee,
+      member_count: currentBoard?.member_count,
+      is_private: currentBoard?.is_private,
       project_id: projectID,
       folder_id: folderID
     }))
@@ -151,8 +152,8 @@ const MoveItem = ({ openModal, setOpenModal }) => {
         <Flex direction={'column'} gap={'8px'}>
           {renderArray.length > 0 && renderArray?.map((project) => {
             const isBoard = openModal.itemType === 'board';
-            const isBoardUnderCurrentProject = isBoard && Number(curretBoard?.project_id) === Number(project.id) && Number(curretBoard.folder_id) === 0;
-            const isFolderUnderCurrentProject = !isBoard && (Number(curretFolder?.project_id) === Number(project.id));
+            const isBoardUnderCurrentProject = isBoard && Number(currentBoard?.project_id) === Number(project.id) && Number(currentBoard?.folder_id) === 0;
+            const isFolderUnderCurrentProject = !isBoard && (Number(currentFolder?.project_id) === Number(project.id));
             console.log({
               isBoard,
               isBoardUnderCurrentProject,
@@ -175,7 +176,7 @@ const MoveItem = ({ openModal, setOpenModal }) => {
                 </Flex>
                 {(isBoard && project.folders.length > 0) && (
                   project.folders.map(folder => {
-                    const isUnderCurrentFolder = Number(curretBoard?.project_id) === Number(project.id) && Number(curretBoard.folder_id) === Number(folder.id);
+                    const isUnderCurrentFolder = Number(currentBoard?.project_id) === Number(project.id) && Number(currentBoard?.folder_id) === Number(folder.id);
                     return (
                       <Flex direction={'column'} gap={'8px'}>
                         <Flex justify={'space-between'} alignItems={'center'} onClick={() => handleMoveToFolder(project.id, folder.id)}>
