@@ -24,7 +24,6 @@ import ZBTabs from '@ZBComponents/Chakra/Tabs';
 import RenderTabContent from './RenderTabContent';
 import { FaRegFileAlt, FaRegUser } from 'react-icons/fa';
 import { IoIosCheckboxOutline, IoMdCloseCircle } from 'react-icons/io';
-import { IoFlagSharp } from 'react-icons/io5';
 import { CustomOption, CustomSingleValue, PriorityPlaceholder } from '@ZBComponents/ZenSelect';
 import SelectAndAddMembers from '@ZBComponents/SelectAndAddMembers';
 import { MdPersonAddAlt1 } from 'react-icons/md';
@@ -34,9 +33,9 @@ import CheckListPopover from './Checklist/CheckListPopover';
 import ZenBoardsTooltip from '@ZBComponents/ZenBoardsTooltip';
 
 const priorityOptions = [
-    { value: 'high', label: <Text as="span" display="flex" alignItems="center" gap="6px" fontSize="14px"><IoFlagSharp color="#C9372C" /> {__('High', 'zenboards')}</Text> },
-    { value: 'medium', label: <Text as="span" display="flex" alignItems="center" gap="6px" fontSize="14px"><IoFlagSharp color="#E2B203" /> {__('Medium', 'zenboards')}</Text> },
-    { value: 'low', label: <Text as="span" display="flex" alignItems="center" gap="6px" fontSize="14px"><IoFlagSharp color="#454F59" /> {__('Low', 'zenboards')}</Text> },
+    { value: 'high', label: <Text as="span" display="flex" alignItems="center" gap="6px" fontSize="14px"><LuFlag color="#C9372C" /> {__('High', 'zenboards')}</Text> },
+    { value: 'medium', label: <Text as="span" display="flex" alignItems="center" gap="6px" fontSize="14px"><LuFlag color="#E2B203" /> {__('Medium', 'zenboards')}</Text> },
+    { value: 'low', label: <Text as="span" display="flex" alignItems="center" gap="6px" fontSize="14px"><LuFlag color="#454F59" /> {__('Low', 'zenboards')}</Text> },
 ];
 
 const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = false, }) => {

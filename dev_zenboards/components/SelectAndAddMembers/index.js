@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { Avatar, Box, Button, Checkbox, Flex, Icon, Input, Separator, Text } from '@chakra-ui/react';
+import { Avatar, Box, Button, Checkbox, Flex, Icon, Input, Separator, Skeleton, Text } from '@chakra-ui/react';
 //icons
 import { CiSearch } from "react-icons/ci";
 import { useClickOutside } from '@ZBHooks/index';
@@ -110,19 +110,31 @@ const SelectAndAddMembers = ({
                     <Separator width="100%" />
 
                     {loading ? (
-                        // <Spinner />
-                        'loading'
+                        <Skeleton />
                     ) : (
-                        <Flex flexDirection="column" gap="4px" maxHeight="236px" overflowY="auto" padding="6px 12px" onClick={(e) => e.stopPropagation()}>
+                        <Flex flexDirection="column" gap="4px" maxHeight="236px" overflowY="auto" padding="6px 12px" onClick={(e) => e.stopPropagation()}
+                            css={{
+                                '&::-webkit-scrollbar': {
+                                    width: '8px',
+                                },
+                                '&::-webkit-scrollbar-track': {
+                                    width: '6px',
+                                },
+                                '&::-webkit-scrollbar-thumb': {
+                                    background: "#CBD1D7",
+                                    borderRadius: '9999px',
+                                },
+                            }}
+                        >
+                            <Text fontSize="12px" fontWeight="400" color="var(--zenboards-font-black)" mb={2}>
+                                {__("Assignees", "zenboards")}
+                            </Text>
                             {totalWPUsers.length > 0 ?
                                 totalWPUsers?.filter((user) => user?.name?.toLowerCase()?.includes(searchQuery?.toLowerCase()))
                                     .map((member) => {
                                         const assigned = isAssigned(member.id);
                                         return (
                                             <Flex key={member.id} width="100%" justifyContent="space-between" alignItems="flex-start" direction="column">
-                                                <Text fontSize="12px" fontWeight="400" color="var(--zenboards-font-black)" mb={2}>
-                                                    {__("Assignees", "zenboards")}
-                                                </Text>
                                                 <Checkbox.Root
                                                     checked={assigned}
                                                     onCheckedChange={() => assigned ? removeAction(member) : addAction(member)}
