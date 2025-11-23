@@ -379,9 +379,20 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
                                                     }
                                                     classNamePrefix="zenboards-select"
                                                     className="zenboards-select zenboards-select--task-view-priority"
-                                                    defaultValue={priorityOptions.find(opt => (opt.value === values?.priority?.slug || opt.value === values.priority))}
-                                                    onChange={(e) => {
-                                                        setFieldValue('priority', e.value);
+                                                    value={
+                                                        priorityOptions.find(
+                                                            opt =>
+                                                                opt.value === values?.priority?.slug ||
+                                                                opt.value === values.priority
+                                                        ) || null
+                                                    }
+                                                    onChange={(selected) => {
+                                                        const currentValue = values?.priority?.slug || values.priority;
+                                                        if (selected?.value === currentValue) {
+                                                            setFieldValue("priority", "");
+                                                        } else {
+                                                            setFieldValue("priority", selected?.value || "");
+                                                        }
                                                     }}
                                                     isSearchable={false}
                                                 />
