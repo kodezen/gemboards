@@ -58,9 +58,6 @@ const AttachmentViewer = ({ attachment, idx, onRemove }) => {
     };
 
     const handleDownload = async (e) => {
-        e.stopPropagation();
-        e.preventDefault();
-
         try {
             const response = await fetch(fileUrl);
             const blob = await response.blob();
