@@ -19572,13 +19572,13 @@ const ViewTask = ({
                       cardData: cardData
                     })]
                   }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_30__.Flex, {
-                    alignItems: !values?.description ? "center" : "flex-start",
+                    alignItems: "flex-start",
                     mb: 2,
                     children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_30__.Flex, {
                       gap: 2,
                       alignItems: "center",
                       minWidth: "140px",
-                      mt: values?.description ? "6px" : "0",
+                      mt: "6px",
                       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_26__.Icon, {
                         as: react_icons_lu__WEBPACK_IMPORTED_MODULE_19__.LuPencilLine,
                         boxSize: "16px"
@@ -19596,7 +19596,7 @@ const ViewTask = ({
                       autoFocus: true,
                       maxHeight: "200px",
                       border: "none",
-                      padding: "0",
+                      padding: "8px",
                       fontSize: "14px",
                       fontWeight: "400",
                       lineHeight: "20px",
@@ -19625,7 +19625,6 @@ const ViewTask = ({
                         lineHeight: "20px",
                         padding: "8px",
                         bg: "var(--zenboards-secondary-color)",
-                        whiteSpace: "pre-wrap",
                         wordBreak: "break-all",
                         isShowMoreOption: false
                       }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_18__.Text, {

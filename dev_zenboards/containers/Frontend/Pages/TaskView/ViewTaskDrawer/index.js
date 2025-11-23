@@ -410,8 +410,8 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
                                             </Flex>
 
                                             {/* DESCRIPTION */}
-                                            <Flex alignItems={!values?.description ? "center" : "flex-start"} mb={2}>
-                                                <Flex gap={2} alignItems="center" minWidth="140px" mt={values?.description ? "6px" : "0"}>
+                                            <Flex alignItems={"flex-start"} mb={2}>
+                                                <Flex gap={2} alignItems="center" minWidth="140px" mt={"6px"}>
                                                     <Icon as={LuPencilLine} boxSize="16px" />
                                                     <Text fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-black)">
                                                         {__("Description", "zenboards")}
@@ -426,7 +426,7 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
                                                         autoFocus
                                                         maxHeight="200px"
                                                         border="none"
-                                                        padding="0"
+                                                        padding="8px"
                                                         fontSize="14px"
                                                         fontWeight="400"
                                                         lineHeight="20px"
@@ -452,7 +452,6 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
                                                                 lineHeight="20px"
                                                                 padding="8px"
                                                                 bg="var(--zenboards-secondary-color)"
-                                                                whiteSpace="pre-wrap"
                                                                 wordBreak="break-all"
                                                                 isShowMoreOption={false}
                                                             />
