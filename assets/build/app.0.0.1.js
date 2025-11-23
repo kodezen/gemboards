@@ -7569,7 +7569,7 @@ const FolderMap = ({
     const currentBoard = boards?.find(item => Number(item.id) === Number(itemId));
     const currentFolder = folders?.find(item => Number(item.id) === Number(itemId));
     if (type === 'board') {
-      dispatch(updateBoard({
+      dispatch((0,_ZBRedux_slices_BoardSlice_BoardSlice__WEBPACK_IMPORTED_MODULE_3__.updateBoard)({
         id: currentBoard?.id,
         board_id: currentBoard?.id,
         board_title: currentBoard?.title,
@@ -7586,7 +7586,7 @@ const FolderMap = ({
         folder_id: null
       }));
     } else {
-      dispatch(createFolder({
+      dispatch((0,_ZBRedux_slices_projectSlice_folderActions__WEBPACK_IMPORTED_MODULE_4__.createFolder)({
         ...currentFolder,
         folder_title: currentFolder?.title,
         project_id: projectID
@@ -7595,7 +7595,7 @@ const FolderMap = ({
   };
   const handleMoveToFolder = (projectID, folderID, itemId, type) => {
     const currentBoard = boards?.find(item => Number(item.id) === Number(itemId));
-    dispatch(updateBoard({
+    dispatch((0,_ZBRedux_slices_BoardSlice_BoardSlice__WEBPACK_IMPORTED_MODULE_3__.updateBoard)({
       id: currentBoard?.id,
       board_id: currentBoard?.id,
       board_title: currentBoard?.title,
@@ -7639,7 +7639,6 @@ const FolderMap = ({
       label: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.Flex, {
         gap: '20px',
         align: 'center',
-        cursor: "pointer",
         minW: '100px',
         children: [Number(currentBoard.project_id) === Number(project.id) ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.Icon, {
           as: react_icons_io5__WEBPACK_IMPORTED_MODULE_14__.IoCheckmark,

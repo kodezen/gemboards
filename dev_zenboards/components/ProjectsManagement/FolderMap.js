@@ -4,8 +4,8 @@ import { Box, Flex, Icon, Text } from '@chakra-ui/react';
 import ZBMenu from '@ZBComponents/Chakra/ZBMenu';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
-import { deleteBoard } from '@ZBRedux/slices/BoardSlice/BoardSlice';
-import { deleteFolder } from '@ZBRedux/slices/projectSlice/folderActions';
+import { deleteBoard, updateBoard } from '@ZBRedux/slices/BoardSlice/BoardSlice';
+import { createFolder, deleteFolder } from '@ZBRedux/slices/projectSlice/folderActions';
 import { copyToClipboard, site_url } from '@ZBUtils/helper';
 import MoveItem from './components/MoveItem';
 
@@ -131,7 +131,7 @@ const FolderMap = ({
         ] : []
 
         return renderArray.map(project => ({
-            label: (<Flex gap={'20px'} align={'center'} cursor='pointer' minW={'100px'}>
+            label: (<Flex gap={'20px'} align={'center'} minW={'100px'}>
                 {Number(currentBoard.project_id) === Number(project.id) ? < Icon as={IoCheckmark} color={'green.400'} size={'md'} /> : <Box minW={'20px'} />}
                 <Text>{project.title}</Text>
             </Flex>),
