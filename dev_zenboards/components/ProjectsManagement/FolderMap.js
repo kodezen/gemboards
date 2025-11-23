@@ -68,6 +68,79 @@ const FolderMap = ({
         dispatch(deleteBoard(id));
     };
 
+    const handleMoveToProject = (projectID, itemId, type) => {
+        const currentBoard = boards?.find(item => Number(item.id) === Number(itemId));
+        const currentFolder = folders?.find(item => Number(item.id) === Number(itemId));
+        if (type === 'board') {
+            dispatch(updateBoard({
+                id: currentBoard?.id,
+                board_id: currentBoard?.id,
+                board_title: currentBoard?.title,
+                board_slug: currentBoard?.slug,
+                board_type: currentBoard?.board_type,
+                board_icon_color: currentBoard?.icon_color,
+                board_icon_bg_color: currentBoard?.board_icon_bg_color,
+                description: currentBoard?.description,
+                owner_id: currentBoard?.owner_id,
+                board_assignee: currentBoard?.board_assignee,
+                member_count: currentBoard?.member_count,
+                is_private: currentBoard?.is_private,
+                project_id: projectID,
+                folder_id: null,
+            }))
+        } else {
+            dispatch(createFolder({ ...currentFolder, folder_title: currentFolder?.title, project_id: projectID }))
+        }
+    }
+    const handleMoveToFolder = (projectID, folderID, itemId, type) => {
+        const currentBoard = boards?.find(item => Number(item.id) === Number(itemId));
+        dispatch(updateBoard({
+            id: currentBoard?.id,
+            board_id: currentBoard?.id,
+            board_title: currentBoard?.title,
+            board_slug: currentBoard?.slug,
+            board_type: currentBoard?.board_type,
+            board_icon_color: currentBoard?.icon_color,
+            board_icon_bg_color: currentBoard?.board_icon_bg_color,
+            description: currentBoard?.description,
+            owner_id: currentBoard?.owner_id,
+            board_assignee: currentBoard?.board_assignee,
+            member_count: currentBoard?.member_count,
+            is_private: currentBoard?.is_private,
+            project_id: projectID,
+            folder_id: folderID
+        }))
+    }
+
+    const createMoveSubmenu = (itemId, type) => {
+        const renderArray = createMenuData(projects, folders, boards);
+        const currentBoard = type === 'board' && boards.find(item => Number(item.id) === Number(itemId));
+        const currentFolder = type === 'folder' && folders.find(item => Number(item.id) === Number(itemId));
+
+        const submenus = (projectData) => type === 'board' ? [
+            ...projectData?.folders.map(folder => ({
+                label: (<Flex gap={'20px'} align={'center'} cursor='pointer' minW={'100px'}>
+                    {Number(currentBoard.folder_id) === Number(folder.id) ? < Icon as={IoCheckmark} color={'green.400'} size={'md'} /> : <Box minW={'20px'} />}
+                    <Text> {folder.title}</Text>
+                </Flex >),
+                value: `folder-${folder.id}`,
+                onClick: () => handleMoveToFolder(projectData.id, folder.id, itemId, type)
+            }))
+        ] : []
+
+        return renderArray.map(project => ({
+            label: (<Flex gap={'20px'} align={'center'} cursor='pointer' minW={'100px'}>
+                {Number(currentBoard.project_id) === Number(project.id) ? < Icon as={IoCheckmark} color={'green.400'} size={'md'} /> : <Box minW={'20px'} />}
+                <Text>{project.title}</Text>
+            </Flex>),
+            value: `project-${project.id}`,
+            onClick: () => handleMoveToProject(project.id, itemId, type),
+            submenu: [...submenus(project)]
+        }));
+    }
+
+
+
     return (
         <>
             {openProjects.includes(project.id) && (
@@ -156,13 +229,7 @@ const FolderMap = ({
                                                 label: __('Move', 'zenboards'),
                                                 value: 'move',
                                                 icon: <HiMiniArrowRightStartOnRectangle />,
-                                                onClick: () => {
-                                                    setOpenMoveModal({
-                                                        isOpen: true,
-                                                        openId: board.id,
-                                                        itemType: 'board'
-                                                    });
-                                                },
+                                                submenu: createMoveSubmenu(board.id, 'board')
                                             },
                                             {
                                                 label: __('Archive', 'zenboards'),
@@ -252,13 +319,7 @@ const FolderMap = ({
                                                         label: __('Move', 'zenboards'),
                                                         value: 'move',
                                                         icon: <HiMiniArrowRightStartOnRectangle />,
-                                                        onClick: () => {
-                                                            setOpenMoveModal({
-                                                                isOpen: true,
-                                                                openId: folder?.id,
-                                                                itemType: 'folder'
-                                                            });
-                                                        },
+                                                        submenu: createMoveSubmenu(folder.id, 'folder')
                                                     },
                                                     {
                                                         label: __('Delete', 'zenboards'),
@@ -353,13 +414,7 @@ const FolderMap = ({
                                                                         label: __('Move', 'zenboards'),
                                                                         value: 'move',
                                                                         icon: <HiMiniArrowRightStartOnRectangle />,
-                                                                        onClick: () => {
-                                                                            setOpenMoveModal({
-                                                                                isOpen: true,
-                                                                                openId: board.id,
-                                                                                itemType: 'board'
-                                                                            });
-                                                                        },
+                                                                        submenu: createMoveSubmenu(board.id, 'board')
                                                                     },
                                                                     {
                                                                         label: __('Duplicate', 'zenboards'),
