@@ -4,9 +4,11 @@ import { Box, Flex, Icon, Text } from '@chakra-ui/react';
 import ZBMenu from '@ZBComponents/Chakra/ZBMenu';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
-import { deleteBoard, updateBoard } from '@ZBRedux/slices/BoardSlice/BoardSlice';
-import { createFolder, deleteFolder } from '@ZBRedux/slices/projectSlice/folderActions';
+import { deleteBoard } from '@ZBRedux/slices/BoardSlice/BoardSlice';
+import { deleteFolder } from '@ZBRedux/slices/projectSlice/folderActions';
 import { copyToClipboard, site_url } from '@ZBUtils/helper';
+import MoveItem from './components/MoveItem';
+
 //icons
 import { GoLink } from 'react-icons/go';
 import { TbDroplet } from 'react-icons/tb';
@@ -16,8 +18,6 @@ import { HiOutlineArchive } from 'react-icons/hi';
 import { FaRegTrashAlt } from 'react-icons/fa';
 import { boardIcon, folderIcon } from '../../../assets/staticIcons';
 import { HiMiniArrowRightStartOnRectangle } from "react-icons/hi2";
-import { createMenuData } from './helper';
-import { IoCheckmark } from 'react-icons/io5';
 
 
 const FolderMap = ({
@@ -37,6 +37,11 @@ const FolderMap = ({
     const projects = useSelector(state => state.projects.data);
     const folders = useSelector(state => state.projects.folders);
     const boards = useSelector(state => state.boards.data);
+    const [openMoveModal, setOpenMoveModal] = useState({
+        isOpen: false,
+        openId: null,
+        itemType: ''
+    });
 
     const projectFolders = folders.filter(
         folder => Number(folder?.project_id) === Number(project.id)
@@ -243,7 +248,7 @@ const FolderMap = ({
                                                     _hover: { bg: 'bg.error', color: 'fg.error' },
                                                 },
                                                 onClick: () => {
-                                                    handleDeleteBoard(board.id,);
+                                                    handleDeleteBoard(board.id);
                                                 },
                                             },
                                         ]}
@@ -453,6 +458,11 @@ const FolderMap = ({
                     )}
                 </Box>
             )}
+
+            <MoveItem
+                openModal={openMoveModal}
+                setOpenModal={setOpenMoveModal}
+            />
         </>
     );
 };

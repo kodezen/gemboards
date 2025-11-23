@@ -1,29 +1,28 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
     Box,
     Flex,
     Text,
     Progress,
     Button,
-    VStack,
     Spacer,
     HStack,
     Input,
+    Icon,
 } from "@chakra-ui/react";
 import { __ } from "@wordpress/i18n";
 import { useFormikContext } from "formik";
 import { useDispatch } from "react-redux";
 import { deleteCheckListInCard, toggleCheckListItem } from "@ZBRedux/slices/BoardSlice/checkList/checkList";
-import ZMenu from "@ZBComponents/Chakra/ZBMenu";
-import AvatarGroupList from "@ZBComponents/AvatarGroup";
+import ZBMenu from "@ZBComponents/Chakra/ZBMenu";
 //icons
-import { FaRegCheckCircle } from "react-icons/fa";
-import { MdOutlineEdit } from "react-icons/md";
+import { MdOutlineCheckBoxOutlineBlank, MdOutlineEdit } from "react-icons/md";
 import { LuArchive } from "react-icons/lu";
-import { BsThreeDotsVertical } from "react-icons/bs";
 import { makeRequest } from "@ZBUtils/helper";
+import { GoPlus } from "react-icons/go";
+import { IoCheckbox } from "react-icons/io5";
 
-const Checklist = ({ checkListData, setCheckListData }) => {
+const Checklist = ({ checkListData, setCheckListData, isOpenChecklistPopover, setOpenChecklistPopover, showPlaceHolder, labelData, setLabelData }) => {
     const { values } = useFormikContext();
     const dispatch = useDispatch();
     const [editingId, setEditingId] = useState(null);
@@ -85,20 +84,62 @@ const Checklist = ({ checkListData, setCheckListData }) => {
     };
 
     return (
-        <Box width="100%">
-            <Progress.Root
-                value={progress}
-                width="100%"
-            >
-                <HStack gap="5" >
-                    <Progress.Track rounded="4px" height="8px" flex="1">
-                        <Progress.Range bg="var(--zenboards-primary-color)" />
-                    </Progress.Track>
-                    <Progress.ValueText>{progress}%</Progress.ValueText>
-                </HStack>
-            </Progress.Root>
+        <Box width="100%" border="1px solid var(--zenboards-border-color)" borderRadius="4px" mb={4}>
+            <Flex alignItems="center" justifyContent="space-between" gap={3} borderBottom="1px solid var(--zenboards-border-color)" padding="10px 12px">
+                <Flex alignItems="center" gap={2} minW="50%">
+                    <Text fontSize="16px" fontWeight="500" lineHeight="24px">
+                        {__("Checklist", "zenboards")}
+                    </Text>
 
-            <VStack mt="8px" align="start">
+                    <Progress.Root
+                        value={progress}
+                        width="25%"
+                    >
+                        <HStack gap="12px" >
+                            <Progress.Track rounded="4px" height="8px" flex="1">
+                                <Progress.Range bg="var(--zenboards-primary-color)" />
+                            </Progress.Track>
+                            <Progress.ValueText>{progress}%</Progress.ValueText>
+                        </HStack>
+                    </Progress.Root>
+                </Flex>
+
+
+                {!!checkListData.length && (
+                    <ZBMenu
+                        btnStyles={{ height: "auto", minWidth: "auto", padding: "4px", border: "1px solid var(--zenboards-border-color)", bg: "#FFF" }}
+                        items={[
+                            {
+                                label: __("Edit", "zenboards"),
+                                value: "edit",
+                                icon: <MdOutlineEdit />,
+                                onClick: () => { },
+                            },
+                            {
+                                label: __("Add another item", "zenboards"),
+                                value: 'add-task',
+                                icon: <GoPlus />,
+                                onClick: () => setOpenChecklistPopover(true),
+                            },
+                            {
+                                label: __('Delete', 'zenboards'),
+                                value: 'delete',
+                                icon: <LuArchive />,
+                                styles: {
+                                    color: 'fg.error',
+                                    _hover: {
+                                        bg: 'bg.error',
+                                        color: 'fg.error',
+                                    },
+                                },
+                                onClick: () => { },
+                            },
+                        ]}
+                    />
+                )}
+            </Flex>
+
+            <Flex direction="column">
                 {checkListData.map((task) => (
                     <Flex
                         key={task.id}
@@ -106,12 +147,13 @@ const Checklist = ({ checkListData, setCheckListData }) => {
                         _hover={{ bg: !editingId ? "gray.100" : "" }}
                         bg={task?.is_checked ? "gray.100" : ""}
                         align="center"
-                        rounded="4px"
+
                         p="4px 8px"
                         w="100%"
                         gap={'10px'}
+                        borderBottom="1px solid var(--zenboards-border-color)"
                     >
-                        <Box
+                        {/* <Box
                             bg={task?.is_checked ? "green.500" : "gray.400"}
                             color={task?.is_checked ? "green.500" : "gray.400"}
                             borderRadius="50%"
@@ -120,13 +162,24 @@ const Checklist = ({ checkListData, setCheckListData }) => {
                             display={'flex'}
                             justifyContent={'center'}
                         >
-                            <FaRegCheckCircle
+                        </Box> */}
+                        {task?.is_checked ? (
+                            <Icon
+                                as={IoCheckbox}
                                 cursor="pointer"
-                                color={"white"}
+                                color="var(--zenboards-primary-color)"
                                 onClick={() => handleToggle(task.id)}
-                                size={'sm'}
+                                boxSize="16px"
                             />
-                        </Box>
+                        ) : (
+                            <Icon
+                                as={MdOutlineCheckBoxOutlineBlank}
+                                cursor="pointer"
+                                color="var(--zenboards-font-black)"
+                                onClick={() => handleToggle(task.id)}
+                                boxSize="16px"
+                            />
+                        )}
 
                         {editingId === task.id ? (
                             <Input
@@ -145,9 +198,10 @@ const Checklist = ({ checkListData, setCheckListData }) => {
                         ) : (
                             <Text
                                 ml={2}
-                                color="#161A1D"
+                                color={task?.is_checked ? "var(--zenboards-font-color)" : "var(--zenboards-font-black)"}
+                                textDecoration={task?.is_checked ? "line-through" : "none"}
                                 fontSize="14px"
-                                fontWeight="500"
+                                fontWeight="400"
                                 cursor="pointer"
                                 onClick={() => {
                                     setEditingId(task.id);
@@ -167,15 +221,13 @@ const Checklist = ({ checkListData, setCheckListData }) => {
                             avatars={[]}
                             // onClick={() => addMember(true)}
                             isAssignable={true} /> */}
-                        <ZMenu
+                        <ZBMenu
+                            btnStyles={{ height: "auto", minWidth: "auto", padding: "4px", border: "1px solid var(--zenboards-border-color)", bg: "#FFF" }}
                             items={[
                                 {
                                     label: __("Edit", "zenboards"),
                                     value: "edit",
                                     icon: <MdOutlineEdit />,
-                                    styles: {
-                                        fontWeight: '600',
-                                    },
                                     onClick: () => {
                                         setEditingId(task.id);
                                         setEditedLabel(task.label);
@@ -187,7 +239,6 @@ const Checklist = ({ checkListData, setCheckListData }) => {
                                     icon: <LuArchive />,
                                     styles: {
                                         color: 'fg.error',
-                                        fontWeight: '600',
                                         _hover: {
                                             bg: 'bg.error',
                                             color: 'fg.error',
@@ -199,7 +250,90 @@ const Checklist = ({ checkListData, setCheckListData }) => {
                         />
                     </Flex>
                 ))}
-            </VStack>
+
+                {!!checkListData.length && (
+                    <Button
+                        onClick={() => setOpenChecklistPopover(true)}
+                        display="flex"
+                        gap={1}
+                        alignItems="center"
+                        justifyContent="flex-start"
+                        size="xs"
+                        bg="transparent"
+                        color="var(--zenboards-font-black)"
+                        lineHeight="16px"
+                        fontSize="12px"
+                        fontWeight="500"
+                        height="auto"
+                        minWidth="auto"
+                        padding="16px 40px"
+                    >
+                        <GoPlus /> {__("Add another item", "zenboards")}
+                    </Button>
+                )}
+            </Flex>
+
+            {(showPlaceHolder || isOpenChecklistPopover) && (
+                <Flex alignItems={'center'} gap={'8px'} border="1px solid var(--zenboards-primary-color)" borderRadius="4px" margin="4px 8px">
+                    <Input
+                        autoFocus
+                        size="sm"
+                        value={labelData}
+                        outline={'none'}
+                        onChange={(e) => {
+                            setLabelData(e.target.value)
+                        }}
+                        onKeyDown={(e) => {
+                            if (e.key === "Enter") {
+                                handleAddChecklist();
+                            }
+                        }}
+                        fontWeight="500"
+                        fontSize="14px"
+                        color="var(--zenboards-font-black)"
+
+                        border="none"
+                        style={{ caretColor: 'var(--zenboards-primary-color)', outlineColor: 'transparent' }}
+                    />
+
+                    <Button
+                        onClick={() => {
+                            setOpenChecklistPopover(false);
+                            setLabelData("")
+                        }}
+                        size="xs"
+                        bg="transparent"
+                        color="var(--zenboards-font-black)"
+                        border="1px solid var(--zenboards-border-color)"
+                        _hover={{ bg: "var(--zenboards-secondary-color)" }}
+                        lineHeight="16px"
+                        fontSize="12px"
+                        fontWeight="500"
+                        height="auto"
+                        padding="4px 8px"
+                    >
+                        {__('Cancel', 'zenboards')}
+                    </Button>
+
+                    <Button
+                        onClick={() => {
+                            setShowPlaceHolder(true);
+                            handleAddChecklist();
+                        }}
+                        size="xs"
+                        bg="var(--zenboards-primary-color)"
+                        color="#FFF"
+                        lineHeight="16px"
+                        fontSize="12px"
+                        fontWeight="500"
+                        height="auto"
+                        padding="4px 8px"
+                        mr="10px"
+                    >
+                        {__('Save', 'zenboards')}
+                    </Button>
+                </Flex>
+            )}
 
             {/* {isAdding ? (
                 <Box w="100%">

@@ -1,22 +1,18 @@
-
+import { useEffect, useState } from "react";
 import {
-    Box,
     Input,
     Button,
-    Field as ChakraField,
-    CloseButton,
     Flex,
     Text,
 } from "@chakra-ui/react";
 import { __ } from "@wordpress/i18n";
 import { makeRequest } from "@ZBUtils/helper";
-import { Field, useFormikContext } from "formik";
-import { useEffect, useState } from "react";
-import { CiSquareCheck } from "react-icons/ci";
+import { useFormikContext } from "formik";
 import Checklist from "../Checklist/index.js";
+import ZenBoardsTooltip from "@ZBComponents/ZenBoardsTooltip/index.js";
+import { GoPlus } from "react-icons/go";
 
-const CheckListPopover = () => {
-    const [isOpenChecklistPopover, setOpenChecklistPopover] = useState(false);
+const CheckListPopover = ({ isOpenChecklistPopover, setOpenChecklistPopover }) => {
     const [labelData, setLabelData] = useState("");
     const [showPlaceHolder, setShowPlaceHolder] = useState(false);
     const [checkListData, setCheckListData] = useState([]);
@@ -48,83 +44,109 @@ const CheckListPopover = () => {
 
     return (
         <>
-            <Flex justifyContent={'space-between'} alignItems={'center'} marginBottom={!!checkListData.length ? '10px' : 0}>
-                <Text color="#161A1D" fontSize="14px" fontWeight="600" m="16px 0 12px 0">
-                    {__("Add Checklist", "zenboards")}
-                </Text>
-                <Button
-                    onClick={() => setOpenChecklistPopover(true)}
-                    display="flex"
-                    gap={1}
-                    alignItems="center"
-                    border="1px solid var(--zenboards-border-color)"
-                    bg="var(--zenboards-primary-color)"
-                    color="white"
-                >
-                    <CiSquareCheck /> {__("Add Checklist", "zenboards")}
-                </Button>
-            </Flex>
-            <Box display={'flex'} flexDirection={'column'} gap={'10px'}>
-                {!!checkListData.length && (
-                    <Checklist
-                        checkListData={checkListData}
-                        setCheckListData={setCheckListData}
-                    />
-                )}
-                {(showPlaceHolder || isOpenChecklistPopover) && (
-                    <Flex alignItems={'center'} padding={'0 10px'} gap={'10px'}>
-                        <Input
-                            autoFocus
-                            size="sm"
-                            value={labelData}
-                            border="1px solid var(--zenboards-border-color)"
-                            outline={'none'}
-                            onChange={(e) => {
-                                setLabelData(e.target.value)
-                            }}
-                            onKeyDown={(e) => {
-                                if (e.key === "Enter") {
-                                    handleAddChecklist();
-                                }
-                            }}
-                            fontWeight="600"
-                            fontSize="14px"
-                            color="#161A1D"
-                        />
-                        <Button
-                            onClick={() => {
-                                setOpenChecklistPopover(false);
-                                setLabelData("")
-                            }}
-                            bg="#FF5000">
-                            {__('Cancel', 'zenboards')}
-                        </Button>
-                        <Button
-                            onClick={() => {
-                                setShowPlaceHolder(true);
+            {!!checkListData.length && (
+                <Flex alignItems="center" justifyContent="space-between" pt={4} mb={4}>
+                    <Text fontSize="16px" fontWeight="500" lineHeight="24px">
+                        {__("Checklist", "zenboards")}
+                    </Text>
+
+                    <ZenBoardsTooltip content={__("Add another checklist", "zenboards")} position="left">
+                        <>
+                            {!!checkListData.length && (
+                                <Button
+                                    onClick={() => setOpenChecklistPopover(true)}
+                                    size="xs"
+                                    bg="transparent"
+                                    color="var(--zenboards-font-black)"
+                                    height="auto"
+                                    minWidth="auto"
+                                    padding="8px"
+                                    border="1px solid var(--zenboards-border-color)"
+                                >
+                                    <GoPlus />
+                                </Button>
+                            )}
+                        </>
+                    </ZenBoardsTooltip>
+                </Flex>
+            )}
+
+            {!!checkListData.length && (
+                <Checklist
+                    checkListData={checkListData}
+                    setCheckListData={setCheckListData}
+                    isOpenChecklistPopover={isOpenChecklistPopover}
+                    setOpenChecklistPopover={setOpenChecklistPopover}
+                    showPlaceHolder={showPlaceHolder}
+                    labelData={labelData}
+                    setLabelData={setLabelData}
+                />
+            )}
+
+            {(showPlaceHolder || isOpenChecklistPopover) && (
+                <Flex alignItems={'center'} gap={'8px'} border="1px solid var(--zenboards-primary-color)" borderRadius="4px">
+                    <Input
+                        autoFocus
+                        size="sm"
+                        value={labelData}
+
+                        outline={'none'}
+                        onChange={(e) => {
+                            setLabelData(e.target.value)
+                        }}
+                        onKeyDown={(e) => {
+                            if (e.key === "Enter") {
                                 handleAddChecklist();
-                            }}
-                            bg="var(--zenboards-primary-color)">
-                            {__('Save', 'zenboards')}
-                        </Button>
-                    </Flex>
-                )}
-                {!!checkListData.length && (
+                            }
+                        }}
+                        fontWeight="500"
+                        fontSize="14px"
+                        color="var(--zenboards-font-black)"
+
+                        border="none"
+                        style={{ caretColor: 'var(--zenboards-primary-color)', outlineColor: 'transparent' }}
+                    />
+
                     <Button
-                        onClick={() => setOpenChecklistPopover(true)}
-                        display="flex"
-                        gap={1}
-                        alignItems="center"
+                        onClick={() => {
+                            setOpenChecklistPopover(false);
+                            setLabelData("")
+                        }}
+                        size="xs"
+                        bg="transparent"
+                        color="var(--zenboards-font-black)"
                         border="1px solid var(--zenboards-border-color)"
-                        bg="var(--zenboards-primary-color)"
-                        color="white"
-                        marginRight={'auto'}
+                        _hover={{ bg: "var(--zenboards-secondary-color)" }}
+                        lineHeight="16px"
+                        fontSize="12px"
+                        fontWeight="500"
+                        height="auto"
+                        padding="4px 8px"
                     >
-                        <CiSquareCheck /> {__("Add Checklist", "zenboards")}
+                        {__('Cancel', 'zenboards')}
                     </Button>
-                )}
-            </Box>
+
+                    <Button
+                        onClick={() => {
+                            setShowPlaceHolder(true);
+                            handleAddChecklist();
+                        }}
+                        size="xs"
+                        bg="var(--zenboards-primary-color)"
+                        color="#FFF"
+                        lineHeight="16px"
+                        fontSize="12px"
+                        fontWeight="500"
+                        height="auto"
+                        padding="4px 8px"
+                        mr="10px"
+                    >
+                        {__('Save', 'zenboards')}
+                    </Button>
+                </Flex>
+            )}
         </>
     );
 };
+
 export default CheckListPopover;

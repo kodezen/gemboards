@@ -157,7 +157,6 @@ const ZBMenu = ({
                     {open}
                 </Button>
             </Menu.Trigger>
-
             <Portal>
                 <Menu.Positioner>
                     <Menu.Content zIndex="9999" cursor='pointer'>
@@ -166,7 +165,7 @@ const ZBMenu = ({
                 </Menu.Positioner>
             </Portal>
         </Menu.Root>
-    );
-};
+    )
+}
 
 export default ZBMenu;
