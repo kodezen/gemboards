@@ -8903,14 +8903,14 @@ const ProjectMenus = ({
       padding: "0px 0px 16px 16px",
       css: {
         '&::-webkit-scrollbar': {
-          width: '4px'
+          width: '8px'
         },
         '&::-webkit-scrollbar-track': {
           width: '6px'
         },
         '&::-webkit-scrollbar-thumb': {
-          background: "var(--zenboards-gray-color)",
-          borderRadius: '30px'
+          background: "#CBD1D7",
+          borderRadius: '9999px'
         }
       },
       children: projects.data?.length > 0 && projects.data.map((project, index, array) => {
@@ -9483,14 +9483,14 @@ const ResizeAbleTextArea = ({
     ...props,
     css: {
       '&::-webkit-scrollbar': {
-        width: '4px'
+        width: '8px'
       },
       '&::-webkit-scrollbar-track': {
         width: '6px'
       },
       '&::-webkit-scrollbar-thumb': {
-        background: "var(--zenboards-gray-color)",
-        borderRadius: '30px'
+        background: "#CBD1D7",
+        borderRadius: '9999px'
       }
     }
   });
@@ -10810,14 +10810,14 @@ const UserNotification = () => {
       gap: '8px',
       css: {
         '&::-webkit-scrollbar': {
-          width: '4px'
+          width: '8px'
         },
         '&::-webkit-scrollbar-track': {
           width: '6px'
         },
         '&::-webkit-scrollbar-thumb': {
-          background: "var(--zenboards-gray-color)",
-          borderRadius: '30px'
+          background: "#CBD1D7",
+          borderRadius: '9999px'
         }
       },
       boxShadow: "var(--zenboards-box-shadow)",
@@ -18189,14 +18189,14 @@ const Labels = ({
         width: "100%",
         css: {
           '&::-webkit-scrollbar': {
-            width: '4px'
+            width: '8px'
           },
           '&::-webkit-scrollbar-track': {
             width: '6px'
           },
           '&::-webkit-scrollbar-thumb': {
-            background: "var(--zenboards-gray-color)",
-            borderRadius: '30px'
+            background: "#CBD1D7",
+            borderRadius: '9999px'
           }
         },
         children: mergedLabels.length ? mergedLabels.map(label => {
@@ -19301,6 +19301,18 @@ const ViewTask = ({
                   })]
                 }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_23__.DrawerBody, {
                   p: "0 24px 24px 24px",
+                  css: {
+                    '&::-webkit-scrollbar': {
+                      width: '8px'
+                    },
+                    '&::-webkit-scrollbar-track': {
+                      width: '6px'
+                    },
+                    '&::-webkit-scrollbar-thumb': {
+                      background: "#CBD1D7",
+                      borderRadius: '9999px'
+                    }
+                  },
                   children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_30__.Flex, {
                     alignItems: "center",
                     mb: 2,

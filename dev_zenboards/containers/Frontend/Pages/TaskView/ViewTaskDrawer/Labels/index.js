@@ -196,16 +196,16 @@ const Labels = ({ cardData = {} }) => {
         >
           <Flex flexDir="column" gap="8px" maxH="200px" overflowY="auto" width="100%"
             css={{
-              '&::-webkit-scrollbar': {
-                width: '4px',
-              },
-              '&::-webkit-scrollbar-track': {
-                width: '6px',
-              },
-              '&::-webkit-scrollbar-thumb': {
-                background: "var(--zenboards-gray-color)",
-                borderRadius: '30px',
-              },
+                '&::-webkit-scrollbar': {
+                    width: '8px',
+                },
+                '&::-webkit-scrollbar-track': {
+                    width: '6px',
+                },
+                '&::-webkit-scrollbar-thumb': {
+                    background: "#CBD1D7",
+                    borderRadius: '9999px',
+                },
             }}
           >
             {mergedLabels.length ? (

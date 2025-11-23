@@ -228,7 +228,20 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
                                             />
                                         </Editable.Root>
 
-                                        <Drawer.Body p="0 24px 24px 24px">
+                                        <Drawer.Body p="0 24px 24px 24px"
+                                            css={{
+                                                '&::-webkit-scrollbar': {
+                                                    width: '8px',
+                                                },
+                                                '&::-webkit-scrollbar-track': {
+                                                    width: '6px',
+                                                },
+                                                '&::-webkit-scrollbar-thumb': {
+                                                    background: "#CBD1D7",
+                                                    borderRadius: '9999px',
+                                                },
+                                            }}
+                                        >
                                             {/* STATUS */}
                                             <Flex alignItems="center" mb={2}>
                                                 <Flex gap={2} alignItems="center" minW="140px">
@@ -440,7 +453,6 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
                                                 )}
                                             </Flex>
 
-
                                             <Flex gap={2} padding="16px 0">
                                                 <Button onClick={() => document.getElementById('fileInput').click()} display="flex" gap={1} alignItems="center" border="1px solid var(--zenboards-border-color)" bg="transparent" color="#454F59">
                                                     <GoPlus /> {__("Attachments", "zenboards")}
@@ -540,6 +552,7 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
                                 )
                             }}
                         </Formik>
+
                         <Drawer.CloseTrigger asChild>
                             <CloseButton onClick={onDrawerClose} size="xs" border="1px solid var(--zenboards-border-color)" top="10px" right="24px" />
                         </Drawer.CloseTrigger>

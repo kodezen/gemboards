@@ -162,14 +162,14 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
             <Box maxHeight="calc(100% - 182px)" overflowY="auto" padding="0px 0px 16px 16px"
                 css={{
                     '&::-webkit-scrollbar': {
-                        width: '4px',
+                        width: '8px',
                     },
                     '&::-webkit-scrollbar-track': {
                         width: '6px',
                     },
                     '&::-webkit-scrollbar-thumb': {
-                        background: "var(--zenboards-gray-color)",
-                        borderRadius: '30px',
+                        background: "#CBD1D7",
+                        borderRadius: '9999px',
                     },
                 }}
             >

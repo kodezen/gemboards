@@ -116,14 +116,14 @@ const UserNotification = () => {
                     gap={'8px'}
                     css={{
                         '&::-webkit-scrollbar': {
-                            width: '4px',
+                            width: '8px',
                         },
                         '&::-webkit-scrollbar-track': {
                             width: '6px',
                         },
                         '&::-webkit-scrollbar-thumb': {
-                            background: "var(--zenboards-gray-color)",
-                            borderRadius: '30px',
+                            background: "#CBD1D7",
+                            borderRadius: '9999px',
                         },
                     }}
                     boxShadow="var(--zenboards-box-shadow)"
