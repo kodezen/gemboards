@@ -143,8 +143,10 @@ const Labels = ({ cardData = {} }) => {
   const mergedLabels = labels.length ? labels : boardLabels;
   const selectedLabels = values.labels || [];
 
+  const [action, setActions] = useState(null);
+
   return (
-    <Flex wrap="wrap" gap="6px">
+    <Flex wrap="wrap" gap="6px" alignItems="center">
       {selectedLabels.map((l) => (
         <Button
           onClick={() => {
@@ -157,7 +159,7 @@ const Labels = ({ cardData = {} }) => {
           key={l?.id}
           fontSize="12px"
           fontWeight="500"
-          padding="4px 8px"
+          padding="2px 6px"
           lineHeight="16px"
           height="auto"
           justifyContent="flex-start"
@@ -173,7 +175,7 @@ const Labels = ({ cardData = {} }) => {
           setIsFormOpen(false);
         }}
         cursor="pointer"
-        color="#586774" fontSize="12px" lineHeight="16px" fontWeight="500" p="8px 4px"
+        color="#586774" fontSize="12px" lineHeight="16px" fontWeight="500" padding="2px 6px"
       >
         {__('Add label', 'zenboards')}
       </Text>
@@ -183,96 +185,108 @@ const Labels = ({ cardData = {} }) => {
         <Flex
           ref={dropdownRef}
           position="absolute"
-          top="32%"
+          top="35%"
           left="160px"
           width="300px"
           bg="#FFF"
-          borderRadius="md"
-          boxShadow="md"
+          borderRadius="4px"
+          boxShadow="var(--zenboards-box-shadow)"
           flexDir="column"
           gap="8px"
           p="4px"
           zIndex="1000"
         >
-          <Flex flexDir="column" gap="8px" maxH="200px" overflowY="auto" width="100%"
+          <Flex flexDir="column" maxH="200px" overflowY="auto" width="100%"
             css={{
-                '&::-webkit-scrollbar': {
-                    width: '8px',
-                },
-                '&::-webkit-scrollbar-track': {
-                    width: '6px',
-                },
-                '&::-webkit-scrollbar-thumb': {
-                    background: "#CBD1D7",
-                    borderRadius: '9999px',
-                },
+              '&::-webkit-scrollbar': {
+                width: '8px',
+              },
+              '&::-webkit-scrollbar-track': {
+                width: '6px',
+              },
+              '&::-webkit-scrollbar-thumb': {
+                background: "#CBD1D7",
+                borderRadius: '9999px',
+              },
             }}
           >
-            {mergedLabels.length ? (
-              mergedLabels.map((label) => {
-                const isChecked = selectedLabels.some(
-                  (l) => Number(l?.id) === Number(label?.id)
-                );
-                return (
-                  <Checkbox.Root
-                    key={label.id}
-                    checked={isChecked}
-                    onChange={(e) =>
-                      toggleLabel(e.target.checked, label)
-                    }
-                    disabled={
-                      isSubmitting
-                    }
-                    size="sm"
-                    colorPalette="blue"
+            {mergedLabels.length ? (mergedLabels.map((label) => {
+              const isChecked = selectedLabels.some(
+                (l) => Number(l?.id) === Number(label?.id)
+              );
 
-                  >
-                    <Checkbox.HiddenInput />
-                    <Checkbox.Control />
-                    <Checkbox.Label width="100%">
-                      <Flex justify="space-between" align="center" gap="4px" width="100%">
-                        <Text
-                          fontSize="12px"
-                          fontWeight="500"
-                          color={label.meta?.text_color || label.text_color}
-                          align="center"
-                          padding="4px 8px"
-                          borderRadius="4px"
-                          lineHeight="20px"
-                          bg={label.meta?.bg_color || label.bg_color}
-                        >
-                          {label.name}
-                        </Text>
+              return (
+                <Checkbox.Root
+                  key={label.id}
+                  checked={isChecked}
+                  onChange={(e) =>
+                    toggleLabel(e.target.checked, label)
+                  }
+                  disabled={
+                    isSubmitting
+                  }
+                  size="sm"
+                  colorPalette="blue"
+                  _hover={{ bg: "var(--zenboards-secondary-color)" }}
+                  padding="8px"
+                  onMouseEnter={() => setActions(label?.id)}
+                  onMouseLeave={() => setActions(null)}
+                >
+                  <Checkbox.HiddenInput />
+                  <Checkbox.Control />
+                  <Checkbox.Label width="100%">
+                    <Flex justify="space-between" align="center" gap="4px" width="100%">
+                      <Text
+                        fontSize="12px"
+                        fontWeight="400"
+                        color={label.meta?.text_color || label.text_color}
+                        align="center"
+                        padding="2px 6px"
+                        borderRadius="4px"
+                        lineHeight="16px"
+                        bg={label.meta?.bg_color || label.bg_color}
+                      >
+                        {label.name}
+                      </Text>
 
-                        <Flex gap="4px">
+                      {action === label?.id && (
+                        <Flex gap="8px">
                           <Button
                             size="xs"
-                            variant="plain"
+                            variant="outline"
                             onClick={() => handleEdit(label)}
+                            bg="#fff"
                             border="1px solid var(--zenboards-border-color)"
-                            padding="4px"
-                            height="24px"
-                            minWidth="24px"
+                            height="auto"
+                            minWidth="auto"
+                            width="auto"
+                            padding="2px"
+                            _hover={{ bg: "var(--zenboards-secondary-color)" }}
                           >
-                            <Icon as={GoPencil} color="var(--zenboards-font-black)" boxSize="16px" />
+                            <Icon as={GoPencil} color="var(--zenboards-font-black)" boxSize="14px" />
                           </Button>
+
                           <Button
                             size="xs"
-                            variant="plain"
+                            variant="outline"
                             onClick={() => handleDelete(label.id)}
+                            bg="#fff"
                             border="1px solid var(--zenboards-border-color)"
-                            padding="4px"
-                            height="24px"
-                            minWidth="24px"
+                            height="auto"
+                            minWidth="auto"
+                            width="auto"
+                            padding="2px"
+                            _hover={{ bg: "var(--zenboards-secondary-color)" }}
                           >
-                            <Icon as={GoTrash} color="var(--zenboards-font-black)" boxSize="16px" />
+                            <Icon as={GoTrash} color="var(--zenboards-font-black)" boxSize="14px" />
                           </Button>
                         </Flex>
-                      </Flex>
-                    </Checkbox.Label>
-                  </Checkbox.Root>
-                );
-              })
+                      )}
+                    </Flex>
+                  </Checkbox.Label>
+                </Checkbox.Root>
+              );
+            })
             ) : (
               <Text fontSize="12px" color="gray.500">
                 {__('No labels found', 'zenboards')}
@@ -307,22 +321,23 @@ const Labels = ({ cardData = {} }) => {
           left="160px"
           width="300px"
           bg="#FFF"
-          borderRadius="md"
-          boxShadow="md"
+          borderRadius="4px"
+          boxShadow="var(--zenboards-box-shadow)"
           flexDir="column"
-          p="16px"
           zIndex="1000"
         >
           <Flex
             justify="space-between"
             align="center"
-            borderBottomWidth="1px"
+            borderBottom="1px solid var(--zenboards-border-color)"
             mb="16px"
-            pb="4px"
+            p="16px"
           >
             <Button
               variant="plain"
               size="xs"
+              padding="0"
+              minWidth="auto"
               onClick={() => {
                 resetFormState();
                 setIsOpen(true);
@@ -338,6 +353,8 @@ const Labels = ({ cardData = {} }) => {
             <Button
               variant="plain"
               size="xs"
+              padding="0"
+              minWidth="auto"
               onClick={() => {
                 resetFormState();
                 setIsOpen(false);
@@ -350,10 +367,10 @@ const Labels = ({ cardData = {} }) => {
           {/* Preview */}
           <Box
             bg={selectedColor.bg_color}
-            borderRadius="md"
+            borderRadius="4px"
             px="8px"
             py="4px"
-            mb="16px"
+            m="0 16px"
           >
             <Text fontSize="12px" color={selectedColor.text_color}>
               {labelTitle || __('Label preview', 'zenboards')}
@@ -361,8 +378,8 @@ const Labels = ({ cardData = {} }) => {
           </Box>
 
           {/* Title Input */}
-          <Box mb="16px">
-            <Text fontSize="14px" fontWeight="500" mb="5px">
+          <Box m="0 16px 16px 16px">
+            <Text fontSize="14px" fontWeight="500" mb="8px">
               {__('Title', 'zenboards')}
             </Text>
             <Input
@@ -373,9 +390,11 @@ const Labels = ({ cardData = {} }) => {
             />
           </Box>
 
+          <Separator m="16px 0" />
+
           {/* Colors */}
-          <Box>
-            <Text fontSize="14px" fontWeight="500" mb="5px">
+          <Box m="0 16px">
+            <Text fontSize="14px" fontWeight="500" mb="8px">
               {__('Colors', 'zenboards')}
             </Text>
             <Flex wrap="wrap" gap="4px">
@@ -399,19 +418,21 @@ const Labels = ({ cardData = {} }) => {
             </Flex>
           </Box>
 
-          <Separator my="16px" />
+          <Separator m="16px 0" />
 
           <Button
             size="xs"
             colorPalette="blue"
             onClick={handleSave}
             isLoading={loading}
+            m="0 16px 16px 16px"
+            width="fit-content"
           >
             {editingLabel ? __('Update', 'zenboards') : __('Create', 'zenboards')}
           </Button>
         </Flex>
       )}
-    </Flex>
+    </Flex >
   );
 };
 

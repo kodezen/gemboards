@@ -18138,9 +18138,11 @@ const Labels = ({
   };
   const mergedLabels = labels.length ? labels : boardLabels;
   const selectedLabels = values.labels || [];
+  const [action, setActions] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null);
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Flex, {
     wrap: "wrap",
     gap: "6px",
+    alignItems: "center",
     children: [selectedLabels.map(l => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Button, {
       onClick: () => {
         setIsOpen(o => !o);
@@ -18151,7 +18153,7 @@ const Labels = ({
       bg: l?.meta?.bg_color || l?.bg_color || '#f0f0f0',
       fontSize: "12px",
       fontWeight: "500",
-      padding: "4px 8px",
+      padding: "2px 6px",
       lineHeight: "16px",
       height: "auto",
       justifyContent: "flex-start",
@@ -18166,24 +18168,23 @@ const Labels = ({
       fontSize: "12px",
       lineHeight: "16px",
       fontWeight: "500",
-      p: "8px 4px",
+      padding: "2px 6px",
       children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Add label', 'zenboards')
     }), isOpen && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Flex, {
       ref: dropdownRef,
       position: "absolute",
-      top: "32%",
+      top: "35%",
       left: "160px",
       width: "300px",
       bg: "#FFF",
-      borderRadius: "md",
-      boxShadow: "md",
+      borderRadius: "4px",
+      boxShadow: "var(--zenboards-box-shadow)",
       flexDir: "column",
       gap: "8px",
       p: "4px",
       zIndex: "1000",
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Flex, {
         flexDir: "column",
-        gap: "8px",
         maxH: "200px",
         overflowY: "auto",
         width: "100%",
@@ -18207,6 +18208,12 @@ const Labels = ({
             disabled: isSubmitting,
             size: "sm",
             colorPalette: "blue",
+            _hover: {
+              bg: "var(--zenboards-secondary-color)"
+            },
+            padding: "8px",
+            onMouseEnter: () => setActions(label?.id),
+            onMouseLeave: () => setActions(null),
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.CheckboxHiddenInput, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.CheckboxControl, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.CheckboxLabel, {
               width: "100%",
               children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Flex, {
@@ -18216,41 +18223,51 @@ const Labels = ({
                 width: "100%",
                 children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Text, {
                   fontSize: "12px",
-                  fontWeight: "500",
+                  fontWeight: "400",
                   color: label.meta?.text_color || label.text_color,
                   align: "center",
-                  padding: "4px 8px",
+                  padding: "2px 6px",
                   borderRadius: "4px",
-                  lineHeight: "20px",
+                  lineHeight: "16px",
                   bg: label.meta?.bg_color || label.bg_color,
                   children: label.name
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Flex, {
-                  gap: "4px",
+                }), action === label?.id && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Flex, {
+                  gap: "8px",
                   children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Button, {
                     size: "xs",
-                    variant: "plain",
+                    variant: "outline",
                     onClick: () => handleEdit(label),
+                    bg: "#fff",
                     border: "1px solid var(--zenboards-border-color)",
-                    padding: "4px",
-                    height: "24px",
-                    minWidth: "24px",
+                    height: "auto",
+                    minWidth: "auto",
+                    width: "auto",
+                    padding: "2px",
+                    _hover: {
+                      bg: "var(--zenboards-secondary-color)"
+                    },
                     children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.Icon, {
                       as: react_icons_go__WEBPACK_IMPORTED_MODULE_12__.GoPencil,
                       color: "var(--zenboards-font-black)",
-                      boxSize: "16px"
+                      boxSize: "14px"
                     })
                   }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Button, {
                     size: "xs",
-                    variant: "plain",
+                    variant: "outline",
                     onClick: () => handleDelete(label.id),
+                    bg: "#fff",
                     border: "1px solid var(--zenboards-border-color)",
-                    padding: "4px",
-                    height: "24px",
-                    minWidth: "24px",
+                    height: "auto",
+                    minWidth: "auto",
+                    width: "auto",
+                    padding: "2px",
+                    _hover: {
+                      bg: "var(--zenboards-secondary-color)"
+                    },
                     children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.Icon, {
                       as: react_icons_go__WEBPACK_IMPORTED_MODULE_12__.GoTrash,
                       color: "var(--zenboards-font-black)",
-                      boxSize: "16px"
+                      boxSize: "14px"
                     })
                   })]
                 })]
@@ -18281,20 +18298,21 @@ const Labels = ({
       left: "160px",
       width: "300px",
       bg: "#FFF",
-      borderRadius: "md",
-      boxShadow: "md",
+      borderRadius: "4px",
+      boxShadow: "var(--zenboards-box-shadow)",
       flexDir: "column",
-      p: "16px",
       zIndex: "1000",
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Flex, {
         justify: "space-between",
         align: "center",
-        borderBottomWidth: "1px",
+        borderBottom: "1px solid var(--zenboards-border-color)",
         mb: "16px",
-        pb: "4px",
+        p: "16px",
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Button, {
           variant: "plain",
           size: "xs",
+          padding: "0",
+          minWidth: "auto",
           onClick: () => {
             resetFormState();
             setIsOpen(true);
@@ -18307,6 +18325,8 @@ const Labels = ({
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Button, {
           variant: "plain",
           size: "xs",
+          padding: "0",
+          minWidth: "auto",
           onClick: () => {
             resetFormState();
             setIsOpen(false);
@@ -18315,21 +18335,21 @@ const Labels = ({
         })]
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_16__.Box, {
         bg: selectedColor.bg_color,
-        borderRadius: "md",
+        borderRadius: "4px",
         px: "8px",
         py: "4px",
-        mb: "16px",
+        m: "0 16px",
         children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Text, {
           fontSize: "12px",
           color: selectedColor.text_color,
           children: labelTitle || (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Label preview', 'zenboards')
         })
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_16__.Box, {
-        mb: "16px",
+        m: "0 16px 16px 16px",
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Text, {
           fontSize: "14px",
           fontWeight: "500",
-          mb: "5px",
+          mb: "8px",
           children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Title', 'zenboards')
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_17__.Input, {
           size: "sm",
@@ -18337,11 +18357,14 @@ const Labels = ({
           onChange: e => setLabelTitle(e.target.value),
           placeholder: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Enter label name', 'zenboards')
         })]
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.Separator, {
+        m: "16px 0"
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_16__.Box, {
+        m: "0 16px",
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Text, {
           fontSize: "14px",
           fontWeight: "500",
-          mb: "5px",
+          mb: "8px",
           children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Colors', 'zenboards')
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Flex, {
           wrap: "wrap",
@@ -18361,12 +18384,14 @@ const Labels = ({
           }, color.id))
         })]
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.Separator, {
-        my: "16px"
+        m: "16px 0"
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Button, {
         size: "xs",
         colorPalette: "blue",
         onClick: handleSave,
         isLoading: loading,
+        m: "0 16px 16px 16px",
+        width: "fit-content",
         children: editingLabel ? (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Update', 'zenboards') : (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Create', 'zenboards')
       })]
     })]
@@ -19448,7 +19473,7 @@ const ViewTask = ({
                     cardData: cardData
                   }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_30__.Flex, {
                     alignItems: "center",
-                    mb: 2,
+                    mb: "14px",
                     children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_30__.Flex, {
                       gap: 2,
                       alignItems: "center",
@@ -19485,7 +19510,7 @@ const ViewTask = ({
                     })]
                   }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_30__.Flex, {
                     alignItems: "center",
-                    mb: 2,
+                    mb: "14px",
                     children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_30__.Flex, {
                       gap: 2,
                       alignItems: "center",

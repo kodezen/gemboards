@@ -364,7 +364,7 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
                                             <CardDate cardData={cardData} />
 
                                             {/* PRIORITY */}
-                                            <Flex alignItems="center" mb={2}>
+                                            <Flex alignItems="center" mb="14px">
                                                 <Flex gap={2} alignItems="center" minW="140px">
                                                     <Icon as={LuFlag} boxSize="16px" />
                                                     <Text fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-black)">
@@ -389,7 +389,7 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
                                             </Flex>
 
                                             {/* LABELS */}
-                                            <Flex alignItems="center" mb={2}>
+                                            <Flex alignItems="center" mb="14px">
                                                 <Flex gap={2} alignItems="center" minW="140px">
                                                     <Icon as={LuTag} boxSize="16px" />
                                                     <Text fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-black)">
