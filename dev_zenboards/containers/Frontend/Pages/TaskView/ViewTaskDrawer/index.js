@@ -156,6 +156,7 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
                 }
             }}
             size="lg"
+            onEscapeKeyDown={false}
         >
             <Portal>
                 <Drawer.Backdrop />

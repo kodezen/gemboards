@@ -260,7 +260,7 @@ const AttachmentViewer = ({ attachment, idx, onRemove }) => {
                                     transform="translateX(-50%)"
                                 >
                                     <Text color="white" bg="rgba(0, 0, 0, 0.6)" px={4} py={2} borderRadius="md" fontSize="sm" textAlign="center" pointerEvents="none">
-                                        Press <strong>ESC</strong> or click outside to close
+                                        Press <strong>ESC</strong> to close
                                     </Text>
                                 </Box>
                             </>
