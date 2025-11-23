@@ -1,8 +1,9 @@
-import { Box, Button, Flex, Icon, Menu, Portal, Text } from "@chakra-ui/react"
+import { Box, Button, Flex, Menu, Portal } from "@chakra-ui/react"
 import { BsThreeDots } from "react-icons/bs";
 import { __ } from '@wordpress/i18n';
 import MarketingTag from "@ZBComponents/MarketingTag";
 import { LuChevronRight } from "react-icons/lu";
+import { IoIosLogOut } from "react-icons/io";
 
 // const ZBMenu = ({
 //     open = <BsThreeDots />,
@@ -78,7 +79,6 @@ const renderLabel = (label) => {
     return label; // JSX
 };
 
-
 const RenderMenuItems = ({ items }) => {
     return items.map((item, i) => {
         const hasSubmenu = Array.isArray(item.submenu) && item.submenu.length > 0;
@@ -86,8 +86,8 @@ const RenderMenuItems = ({ items }) => {
         if (hasSubmenu) {
             return (
                 <Menu.Root positioning={{ placement: "right-start", gutter: 2 }}>
-                    <Menu.TriggerItem>
-                        {renderLabel(item.label)} <LuChevronRight />
+                    <Menu.TriggerItem display="flex" justifyContent="space-between" alignItems="center">
+                        <Flex alignItems="center" gap={2}>{item.icon} {renderLabel(item.label)}</Flex> <LuChevronRight />
                     </Menu.TriggerItem>
                     <Portal>
                         <Menu.Positioner>
@@ -123,7 +123,7 @@ const RenderMenuItems = ({ items }) => {
                         </Flex>
                     </Flex>
                 ) : (
-                    <Flex gap={2}>
+                    <Flex gap={2} width="100%">
                         {item.icon}
                         {renderLabel(item.label)}
                         {item?.tag && <MarketingTag tag={item.tag} />}

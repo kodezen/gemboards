@@ -7,7 +7,6 @@ import { useDispatch, useSelector } from 'react-redux';
 import { deleteBoard, updateBoard } from '@ZBRedux/slices/BoardSlice/BoardSlice';
 import { createFolder, deleteFolder } from '@ZBRedux/slices/projectSlice/folderActions';
 import { copyToClipboard, site_url } from '@ZBUtils/helper';
-import MoveItem from './components/MoveItem';
 
 //icons
 import { GoLink } from 'react-icons/go';
@@ -17,10 +16,10 @@ import { FaPlus, FaRegStar } from 'react-icons/fa6';
 import { HiOutlineArchive } from 'react-icons/hi';
 import { FaRegTrashAlt } from 'react-icons/fa';
 import { boardIcon, folderIcon } from '../../../assets/staticIcons';
-import { HiMiniArrowRightStartOnRectangle } from "react-icons/hi2";
 import { createMenuData } from './helper';
-import { IoCheckmark } from 'react-icons/io5';
-
+import { MdCheck, MdOutlineCheckBoxOutlineBlank, MdRadioButtonChecked, MdRadioButtonUnchecked } from 'react-icons/md';
+import { IoIosCheckboxOutline, IoIosLogOut } from 'react-icons/io';
+import { IoCheckbox } from 'react-icons/io5';
 
 const FolderMap = ({
     openProjects,
@@ -119,29 +118,89 @@ const FolderMap = ({
         const currentBoard = type === 'board' && boards.find(item => Number(item.id) === Number(itemId));
         const currentFolder = type === 'folder' && folders.find(item => Number(item.id) === Number(itemId));
 
-        const submenus = (projectData) => type === 'board' ? [
-            ...projectData?.folders.map(folder => ({
-                label: (<Flex gap={'20px'} align={'center'} cursor='pointer' minW={'100px'}>
-                    {Number(currentBoard.folder_id) === Number(folder.id) ? < Icon as={IoCheckmark} color={'green.400'} size={'md'} /> : <Box minW={'20px'} />}
-                    <Text> {folder.title}</Text>
-                </Flex >),
-                value: `folder-${folder.id}`,
-                onClick: () => handleMoveToFolder(projectData.id, folder.id, itemId, type)
-            }))
-        ] : []
+        const submenus = (projectData) => {
+            if (type === 'board') {
+                return [
+                    {
+                        label: (
+                            <Flex alignItems={'center'} gap={2} cursor='pointer' justifyContent="space-between" width="100%">
+                                <Text>{projectData?.title}</Text>
+                                {Number(currentBoard.project_id) === Number(projectData.id) && Number(currentBoard.folder_id) === 0 ? (
+                                    <Icon
+                                        as={IoCheckbox}
+                                        cursor="pointer"
+                                        color="var(--zenboards-primary-color)"
+                                        boxSize="16px"
+                                    />
+                                ) : (
+                                    <Icon
+                                        as={MdOutlineCheckBoxOutlineBlank}
+                                        cursor="pointer"
+                                        color="var(--zenboards-font-black)"
+                                        boxSize="16px"
+                                    />
+                                )}
+                            </Flex>
+                        ),
+                        value: `project-root-${projectData.id}`,
+                        onClick: () => handleMoveToProject(projectData.id, itemId, type)
+                    },
+                    ...projectData?.folders.map(folder => ({
+                        label: (
+                            <Flex alignItems={'center'} gap={2} cursor='pointer' justifyContent="space-between" width="100%">
+                                <Text>{folder?.title}</Text>
+                                {Number(currentBoard.folder_id) === Number(folder.id) ? (
+                                    <Icon
+                                        as={IoCheckbox}
+                                        cursor="pointer"
+                                        color="var(--zenboards-primary-color)"
+                                        boxSize="16px"
+                                    />
+                                ) : (
+                                    <Icon
+                                        as={MdOutlineCheckBoxOutlineBlank}
+                                        cursor="pointer"
+                                        color="var(--zenboards-font-black)"
+                                        boxSize="16px"
+                                    />
+                                )}
+                            </Flex>
+                        ),
+                        value: `folder-${folder.id}`,
+                        onClick: () => handleMoveToFolder(projectData.id, folder.id, itemId, type)
+                    }))
+                ];
+            }
+            return [];
+        };
 
         return renderArray.map(project => ({
-            label: (<Flex gap={'20px'} align={'center'} minW={'100px'}>
-                {Number(currentBoard.project_id) === Number(project.id) ? < Icon as={IoCheckmark} color={'green.400'} size={'md'} /> : <Box minW={'20px'} />}
-                <Text>{project.title}</Text>
-            </Flex>),
+            label: (
+                <Flex alignItems={'center'} gap={2} cursor='pointer'>
+                    {Number(currentBoard?.project_id) === Number(project.id) ||
+                        Number(currentFolder?.project_id) === Number(project.id) ? (
+                        <Icon
+                            as={MdRadioButtonChecked}
+                            cursor="pointer"
+                            color="var(--zenboards-primary-color)"
+                            boxSize="16px"
+                        />
+                    ) : (
+                        <Icon
+                            as={MdRadioButtonUnchecked}
+                            cursor="pointer"
+                            color="var(--zenboards-font-black)"
+                            boxSize="16px"
+                        />
+                    )}
+                    <Text>{project.title}</Text>
+                </Flex>
+            ),
             value: `project-${project.id}`,
-            onClick: () => handleMoveToProject(project.id, itemId, type),
+            onClick: type === 'folder' ? () => handleMoveToProject(project.id, itemId, type) : undefined,
             submenu: [...submenus(project)]
         }));
     }
-
-
 
     return (
         <>
@@ -230,7 +289,7 @@ const FolderMap = ({
                                             {
                                                 label: __('Move', 'zenboards'),
                                                 value: 'move',
-                                                icon: <HiMiniArrowRightStartOnRectangle />,
+                                                icon: <IoIosLogOut />,
                                                 submenu: createMoveSubmenu(board.id, 'board')
                                             },
                                             {
@@ -320,7 +379,7 @@ const FolderMap = ({
                                                     {
                                                         label: __('Move', 'zenboards'),
                                                         value: 'move',
-                                                        icon: <HiMiniArrowRightStartOnRectangle />,
+                                                        icon: <IoIosLogOut />,
                                                         submenu: createMoveSubmenu(folder.id, 'folder')
                                                     },
                                                     {
@@ -415,7 +474,7 @@ const FolderMap = ({
                                                                     {
                                                                         label: __('Move', 'zenboards'),
                                                                         value: 'move',
-                                                                        icon: <HiMiniArrowRightStartOnRectangle />,
+                                                                        icon: <IoIosLogOut />,
                                                                         submenu: createMoveSubmenu(board.id, 'board')
                                                                     },
                                                                     {
@@ -460,11 +519,6 @@ const FolderMap = ({
                     )}
                 </Box>
             )}
-
-            <MoveItem
-                openModal={openMoveModal}
-                setOpenModal={setOpenMoveModal}
-            />
         </>
     );
 };
