@@ -130,7 +130,7 @@ export default function CardStage({
                     </>
                 }
                 classNamePrefix="zenboards-select"
-                className="zenboards-select zenboards-select--clear"
+                className="zenboards-select zenboards-select--clear zenboards-select--move-card"
                 components={{
                     Option: CustomOption,
                     SingleValue: CustomSingleValue,
