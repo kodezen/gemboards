@@ -6,7 +6,6 @@ import { useFormikContext } from 'formik';
 import { Box, Button, Flex, IconButton, Skeleton, Text } from '@chakra-ui/react';
 import { HiOutlineUpload } from 'react-icons/hi';
 import { RiDeleteBin6Line } from 'react-icons/ri';
-import ZBLabel from '@ZBComponents/Chakra/Label/ZBLabel';
 import { useDispatch } from 'react-redux';
 
 const propTypes = {
@@ -69,9 +68,7 @@ export default function SettingsUploadImage(props) {
 		return (
 			<>
 				{loading ? (
-					<div className="zenboards-preloader">
-						<Skeleton height="200px" />
-					</div>
+					<Skeleton />
 				) : (
 					<>
 						{(Object.keys(attachment).length === 0) ? (
@@ -98,7 +95,7 @@ export default function SettingsUploadImage(props) {
 											top="-10px"
 											height='25px'
 											width='25px'
-											border-radius="100%"
+											borderRadius="100%"
 											background="red"
 											color="white"
 											padding={0}
