@@ -1,9 +1,8 @@
-import { Box, Button, Flex, Menu, Portal } from "@chakra-ui/react"
+import { Box, Button, Flex, Menu, Portal, Tag } from "@chakra-ui/react"
 import { BsThreeDots } from "react-icons/bs";
 import { __ } from '@wordpress/i18n';
 import MarketingTag from "@ZBComponents/MarketingTag";
 import { LuChevronRight } from "react-icons/lu";
-import { IoIosLogOut } from "react-icons/io";
 
 // const ZBMenu = ({
 //     open = <BsThreeDots />,
@@ -103,30 +102,49 @@ const RenderMenuItems = ({ items }) => {
         return (
             <Menu.Item
                 key={i}
-                cursor={item.disabled ? "no-drop" : "pointer"}
                 disabled={item.disabled}
                 onClick={(e) => {
                     e.stopPropagation();
                     item.onClick && item.onClick();
                 }}
                 {...item.styles}
+                opacity={1}
+                _hover={{ bg: item.disabled ? 'inherit' : 'var(--zenboards-secondary-color)' }}
             >
                 {item.desc ? (
                     <Flex gap={2}>
                         {item.icon}
                         <Flex direction="column" gap="2px">
-                            <Box>
-                                {renderLabel(item.label)}
-                                {item?.tag && <MarketingTag tag={item.tag} />}
-                            </Box>
+                            {item?.tag ? (
+                                <Flex alignItems="center" justifyContent="space-between" gap={2} width="100%">
+                                    {renderLabel(item.label)}
+                                    {item?.tag && (
+                                        <Tag.Root borderRadius="4px" background="#DCFFF1" padding="1px 4px">
+                                            <Tag.Label fontSize="10px" fontWeight="400" lineHeight="14px" textTransform="uppercase" color="#22A06B">{item.tag}</Tag.Label>
+                                        </Tag.Root>)
+                                    }
+                                </Flex>
+                            ) : (
+                                renderLabel(item.label)
+                            )}
                             {item.desc}
                         </Flex>
                     </Flex>
                 ) : (
-                    <Flex gap={2} width="100%">
+                    <Flex alignItems="center" gap={2} width="100%">
                         {item.icon}
-                        {renderLabel(item.label)}
-                        {item?.tag && <MarketingTag tag={item.tag} />}
+                        {item.tag ? (
+                            <Flex alignItems="center" justifyContent="space-between" gap={2} width="100%">
+                                {renderLabel(item.label)}
+                                {item?.tag && (
+                                    <Tag.Root borderRadius="4px" background="#DCFFF1" padding="1px 4px">
+                                        <Tag.Label fontSize="10px" fontWeight="400" lineHeight="14px" textTransform="uppercase" color="#22A06B">{item.tag}</Tag.Label>
+                                    </Tag.Root>)
+                                }
+                            </Flex>
+                        ) :
+                            renderLabel(item.label)
+                        }
                     </Flex>
                 )}
             </Menu.Item>
@@ -143,7 +161,7 @@ const ZBMenu = ({
     onOpenChange,
 }) => {
     return (
-        <Menu.Root positioning={positioning} onOpenChange={onOpenChange}>
+        <Menu.Root positioning={positioning} onOpenChange={onOpenChange} color="red">
             <Menu.Trigger asChild>
                 <Button
                     variant={variant}
