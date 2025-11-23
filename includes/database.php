@@ -31,6 +31,7 @@ class Database {
 		Database\CreateCardAssigneesTable::up( $prefix, $charset_collate );
 		Database\CreateTaskAttachmentsTable::up( $prefix, $charset_collate );
 		Database\CreateTaskChecklistTable::up( $prefix, $charset_collate );
+		Database\CreateTaskChecklistGroupTable::up( $prefix, $charset_collate );
 		Database\CreateNotificationTable::up( $prefix, $charset_collate );
 		Database\CreateNotifiedUsersTable::up( $prefix, $charset_collate );
 		Database\CreateFoldersTable::up( $prefix, $charset_collate );

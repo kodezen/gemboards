@@ -295,14 +295,18 @@ class Cards extends WP_REST_Controller {
 			];
 		}, $card->get_assignees() );
 
-		$checklist = array_map( function ( $checklist ) {
+		$checklist_groups = array_map( function ( $checklist_group ) {
 			return [
-				'id'         => $checklist->get_id(),
-				'label'      => $checklist->get_label(),
-				'is_checked' => $checklist->is_checked(),
-				'sort_order' => $checklist->get_sort_order(),
+				'id'      => $checklist_group->get_id(),
+				'task_id' => $checklist_group->get_task_id(),
+				'label'   => $checklist_group->get_label(),
+				'items'   => array_map( fn( $checklist ) => array_merge( $checklist->get_data(), [
+					'id'         => $checklist->get_id(),
+					'created_at' => ! empty( $checklist->get_date_created_at() ) ? $checklist->get_date_created_at()->format( 'Y-m-d H:i:s' ) : null,
+					'updated_at' => ! empty( $checklist->get_date_updated_at() ) ? $checklist->get_date_updated_at()->format( 'Y-m-d H:i:s' ) : null,
+				] ), $checklist_group->get_checklists() )
 			];
-		}, $card->get_checklists() );
+		}, $card->get_checklist_groups() );
 
 		$comments     = get_comments( [ 'post_id' => $task_id, 'type' => 'task_comment', 'status' => 'approve' ] );
 		$comment_data = array_map( function ( $comment ) {
@@ -341,7 +345,7 @@ class Cards extends WP_REST_Controller {
 			'priority'             => $priority_data,
 			'labels'               => $labels_data,
 			'attachments'          => $attachments,
-			'checklist'            => $checklist,
+			'checklists'           => $checklist_groups,
 		] );
 
 	}

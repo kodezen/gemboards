@@ -8,6 +8,7 @@ use ZenBoards\Classes\Exception\ZenboardsInvalidArgumentException;
 use ZenBoards\Collections\CardAssigneeCollection;
 use ZenBoards\Collections\TaskAttachmentCollection;
 use ZenBoards\Collections\TaskChecklistCollection;
+use ZenBoards\Collections\TaskChecklistGroupCollection;
 
 
 class Card extends AbstractEntity {
@@ -35,6 +36,9 @@ class Card extends AbstractEntity {
 
 	protected array $checklists = [];
 	protected bool $read_checklists = false;
+
+	protected array $checklist_groups = [];
+	protected bool $read_checklist_groups = false;
 
 	public function get_task_id( string $context = 'view' ): int {
 		return (int) $this->get_prop( 'task_id', $context );
@@ -188,6 +192,39 @@ class Card extends AbstractEntity {
 		}
 	}
 
+	/**
+	 * @param bool $force_read
+	 *
+	 * @return TaskChecklistGroup[]
+	 */
+	public function get_checklist_groups( bool $force_read = false ): array {
+		if ( ! $this->read_checklist_groups || $force_read ) {
+			$this->read_checklist_groups();
+		}
+
+		return $this->checklist_groups;
+	}
+
+	protected function read_checklist_groups() {
+		$this->checklist_groups = [];
+
+		try {
+			$groups = ( new TaskChecklistGroupCollection( [
+				'per_page' => - 1,
+				'where'    => [
+					[
+						'key'   => 'task_id',
+						'value' => $this->get_task_id()
+					]
+				]
+			] ) )->get_results();
+
+			$this->checklist_groups      = $groups;
+			$this->read_checklist_groups = true;
+		} catch ( ZenboardsInvalidArgumentException $e ) {
+			error_log( $e->getMessage() );
+		}
+	}
 
 	public function set_task_id( int $value ) {
 		$this->set_prop( 'task_id', $value );
