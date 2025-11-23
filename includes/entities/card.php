@@ -180,8 +180,8 @@ class Card extends AbstractEntity {
 				'per_page' => - 1,
 				'where'    => [
 					[
-						'key'   => 'task_id',
-						'value' => $this->get_task_id()
+						'key'   => 'card_id',
+						'value' => $this->get_id()
 					]
 				]
 			] );
@@ -213,8 +213,8 @@ class Card extends AbstractEntity {
 				'per_page' => - 1,
 				'where'    => [
 					[
-						'key'   => 'task_id',
-						'value' => $this->get_task_id()
+						'key'   => 'card_id',
+						'value' => $this->get_id()
 					]
 				]
 			] ) )->get_results();

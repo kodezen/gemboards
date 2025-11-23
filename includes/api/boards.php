@@ -732,7 +732,7 @@ class Boards extends WP_REST_Controller {
 			$checklist_groups = array_map( function ( $checklist_group ) {
 				return [
 					'id'      => $checklist_group->get_id(),
-					'task_id' => $checklist_group->get_task_id(),
+					'card_id' => $checklist_group->get_card_id(),
 					'label'   => $checklist_group->get_label(),
 					'items'   => array_map( fn( $checklist ) => array_merge( $checklist->get_data(), [
 						'id'         => $checklist->get_id(),

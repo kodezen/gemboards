@@ -11,7 +11,7 @@ class TaskChecklist extends AbstractEntity {
 	protected string $object_type = 'task_checklist';
 
 	protected array $data = [
-		'task_id'            => 0,
+		'card_id'            => 0,
 		'checklist_group_id' => 0,
 		'label'              => '',
 		'is_checked'         => false,
@@ -20,8 +20,8 @@ class TaskChecklist extends AbstractEntity {
 		'updated_at'         => '',
 	];
 
-	public function get_task_id( string $context = 'view' ): int {
-		return (int) $this->get_prop( 'task_id', $context );
+	public function get_card_id( string $context = 'view' ): int {
+		return (int) $this->get_prop( 'card_id', $context );
 	}
 
 	public function get_checklist_group_id( string $context = 'view' ): int {
@@ -62,8 +62,8 @@ class TaskChecklist extends AbstractEntity {
 		return $this->get_prop( 'updated_at', $context );
 	}
 
-	public function set_task_id( int $value ) {
-		$this->set_prop( 'task_id', $value );
+	public function set_card_id( $value ) {
+		$this->set_prop( 'card_id', absint( $value ) );
 	}
 
 	public function set_checklist_group_id( int $value ) {
