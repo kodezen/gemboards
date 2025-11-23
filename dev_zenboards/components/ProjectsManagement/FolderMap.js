@@ -81,7 +81,7 @@ const FolderMap = ({
                 member_count: currentBoard?.member_count,
                 is_private: currentBoard?.is_private,
                 project_id: projectID,
-                folder_id: 0,
+                folder_id: null,
             }))
         } else {
             dispatch(createFolder({ ...currentFolder, folder_title: currentFolder?.title, project_id: projectID }))
@@ -109,17 +109,28 @@ const FolderMap = ({
 
     const createMoveSubmenu = (itemId, type) => {
         const renderArray = createMenuData(projects, folders, boards);
+        const currentBoard = type === 'board' && boards.find(item => Number(item.id) === Number(itemId));
+        const currentFolder = type === 'folder' && folders.find(item => Number(item.id) === Number(itemId));
+
+        const submenus = (projectData) => type === 'board' ? [
+            ...projectData?.folders.map(folder => ({
+                label: (<Flex gap={'20px'} align={'center'} cursor='pointer' minW={'100px'}>
+                    {Number(currentBoard.folder_id) === Number(folder.id) ? < Icon as={IoCheckmark} color={'green.400'} size={'md'} /> : <Box minW={'20px'} />}
+                    <Text> {folder.title}</Text>
+                </Flex >),
+                value: `folder-${folder.id}`,
+                onClick: () => handleMoveToFolder(projectData.id, folder.id, itemId, type)
+            }))
+        ] : []
+
         return renderArray.map(project => ({
-            label: project.title,
+            label: (<Flex gap={'20px'} align={'center'} cursor='pointer' minW={'100px'}>
+                {Number(currentBoard.project_id) === Number(project.id) ? < Icon as={IoCheckmark} color={'green.400'} size={'md'} /> : <Box minW={'20px'} />}
+                <Text>{project.title}</Text>
+            </Flex>),
             value: `project-${project.id}`,
             onClick: () => handleMoveToProject(project.id, itemId, type),
-            submenu: [
-                ...project.folders.map(folder => ({
-                    label: folder.title,
-                    value: `folder-${folder.id}`,
-                    onClick: () => handleMoveToFolder(project.id, folder.id, itemId, type)
-                }))
-            ]
+            submenu: [...submenus(project)]
         }));
     }
 

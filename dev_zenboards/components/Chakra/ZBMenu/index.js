@@ -71,6 +71,12 @@ import { LuChevronRight } from "react-icons/lu";
 // }
 
 // export default ZBMenu;
+const renderLabel = (label) => {
+    if (typeof label === "string") {
+        return <Box dangerouslySetInnerHTML={{ __html: label }} />;
+    }
+    return label; // JSX
+};
 
 
 const RenderMenuItems = ({ items }) => {
@@ -81,7 +87,7 @@ const RenderMenuItems = ({ items }) => {
             return (
                 <Menu.Root positioning={{ placement: "right-start", gutter: 2 }}>
                     <Menu.TriggerItem>
-                        {item.label} <LuChevronRight />
+                        {renderLabel(item.label)} <LuChevronRight />
                     </Menu.TriggerItem>
                     <Portal>
                         <Menu.Positioner>
@@ -110,7 +116,7 @@ const RenderMenuItems = ({ items }) => {
                         {item.icon}
                         <Flex direction="column" gap="2px">
                             <Box>
-                                {item.label}
+                                {renderLabel(item.label)}
                                 {item?.tag && <MarketingTag tag={item.tag} />}
                             </Box>
                             {item.desc}
@@ -119,7 +125,7 @@ const RenderMenuItems = ({ items }) => {
                 ) : (
                     <Flex gap={2}>
                         {item.icon}
-                        {__(item.label, 'zenboards')}
+                        {renderLabel(item.label)}
                         {item?.tag && <MarketingTag tag={item.tag} />}
                     </Flex>
                 )}
@@ -154,7 +160,7 @@ const ZBMenu = ({
 
             <Portal>
                 <Menu.Positioner>
-                    <Menu.Content zIndex="9999">
+                    <Menu.Content zIndex="9999" cursor='pointer'>
                         <RenderMenuItems items={items} />
                     </Menu.Content>
                 </Menu.Positioner>
