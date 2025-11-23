@@ -45,6 +45,7 @@ class CardAssignee extends AbstractEntity {
 	public function delete( bool $force_delete = false ): bool {
 		if ( parent::delete( $force_delete ) ) {
 			do_action( 'zenboards/card/user_removed', $this->get_card_id(), $this->get_user_id(), $this->get_id() );
+			return true;
 		}
 
 		return false;
