@@ -48,6 +48,14 @@ class Checklist extends AbstractAjaxHandler {
 					'items' => 'array',
 				],
 			],
+			'update_checklist_item' => [
+				'callback'   => [ $this, 'update_checklist_item' ],
+				'permission' => 'manage_tasks',
+				'fields'     => [
+						'id'    => 'integer',
+						'label' => 'string',
+				],
+			],
 		];
 	}
 
@@ -176,4 +184,36 @@ class Checklist extends AbstractAjaxHandler {
 			'message' => __( 'Checklist sorted successfully.', 'zenboards' )
 		] );
 	}
+	public function update_checklist_item( $request ) {
+    if ( ! isset( $request['id'], $request['label'] ) ) {
+        wp_send_json_error([
+            'message' => __( 'Checklist ID and label are required.', 'zenboards' )
+        ]);
+    }
+
+    $id    = absint( $request['id'] );
+    $label = sanitize_text_field( $request['label'] );
+
+    $checklist = Helper::get_checklist( $id );
+    if ( ! $checklist ) {
+        wp_send_json_error([
+            'message' => __( 'Invalid Checklist ID.', 'zenboards' )
+        ]);
+    }
+
+    $checklist->set_label( $label );
+    $result = $checklist->save();
+
+    if ( is_wp_error( $result ) ) {
+        wp_send_json_error([
+            'message' => $result->get_error_message()
+        ]);
+    }
+
+    wp_send_json_success([
+        'id'    => $id,
+        'label' => $label,
+    ]);
+	}
+
 }

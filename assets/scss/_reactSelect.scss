@@ -151,7 +151,7 @@
                 color: var(--zenboards-font-black);
                 border: none;
                 min-height: auto;
-                padding: 0;
+                padding: 0px;
             }
             &__value-container {
                 padding: 0;
@@ -160,8 +160,7 @@
                 display: none;
             }
             &__indicator {
-                padding: 0;
-                margin-left: 4px;
+                display: none;
             }
             &__input-container {
                 padding: 0;
@@ -172,13 +171,14 @@
             }
 
             &__placeholder {
-                font-size: 14px;
-                color: var(--zenboards-font-color);
-                font-weight: 500;
+                margin-left: 0;
+                margin-right: 0;
             }
 
             &__dropdown-indicator {
-                display: none;
+                padding: 0;
+                color: var(--zenboards-font-color);
+                font-weight: 500;
             }
             &__option {
                 width: 100%;
@@ -250,5 +250,9 @@
                 padding-bottom: 0;
             }
         }
+    }
+
+    &--move-card {
+        margin: 4px;
     }
 }

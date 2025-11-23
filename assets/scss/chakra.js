@@ -2,7 +2,8 @@ export const settingsContent = {
     flexDirection: "column",
     w: { base: "100%", sm: "100%", md: "100%", xl: "900px" },
     mx: "auto",
-    padding: { base: "12px", sm: "12px", md: "0" }
+    padding: { base: "12px", sm: "12px", md: "0" },
+    mb: "200px"
 };
 
 export const settingsInner = {
@@ -25,3 +26,10 @@ export const responsiveContent = {
     minW: { base: "100%", md: "100%", lg: "680px", xl: "700px" },
     maxW: { base: "100%", md: "100%", lg: "680px", xl: "700px" }
 };
+
+export const commonBtn = {
+    minW: "auto",
+    w: "auto",
+    height: "auto",
+    padding: "0",
+}

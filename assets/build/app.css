@@ -248,7 +248,8 @@ body.ReactModal__Body--open {
   !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/components/ZenBoardsTooltip/styles.scss ***!
   \**************************************************************************************************************************************************************************************************************************************************************************************************************/
 .zenboards-tooltip {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
   position: relative;
   z-index: 1;
 }
@@ -267,8 +268,6 @@ body.ReactModal__Body--open {
 }
 .zenboards-tooltip__box.zenboards-tooltip__box--visible {
   opacity: 1;
-  transform: translateX(-50%) translateY(0);
-  pointer-events: auto;
 }
 .zenboards-tooltip__box--top {
   bottom: 100%;
@@ -276,16 +275,8 @@ body.ReactModal__Body--open {
   transform: translateX(-50%);
   margin-bottom: 8px;
 }
-.zenboards-tooltip__box--right {
-  top: 50%;
-  left: 100%;
-  transform: translateY(-50%);
-  margin-left: 8px;
-}
-.zenboards-tooltip__box--custom-1 {
-  bottom: 90%;
-  left: 90%;
-  transform: translateX(-90%);
+.zenboards-tooltip__box--top.zenboards-tooltip__box--visible {
+  transform: translateX(-50%) translateY(0);
 }
 .zenboards-tooltip__box--bottom {
   top: 100%;
@@ -293,11 +284,31 @@ body.ReactModal__Body--open {
   transform: translateX(-50%);
   margin-top: 8px;
 }
+.zenboards-tooltip__box--bottom.zenboards-tooltip__box--visible {
+  transform: translateX(-50%) translateY(0);
+}
+.zenboards-tooltip__box--right {
+  top: 50%;
+  left: 100%;
+  transform: translateY(-50%);
+  margin-left: 8px;
+}
+.zenboards-tooltip__box--right.zenboards-tooltip__box--visible {
+  transform: translateY(-50%);
+}
 .zenboards-tooltip__box--left {
   top: 50%;
   right: 100%;
   transform: translateY(-50%);
   margin-right: 8px;
+}
+.zenboards-tooltip__box--left.zenboards-tooltip__box--visible {
+  transform: translateY(-50%);
+}
+.zenboards-tooltip__box--custom-1 {
+  bottom: 90%;
+  left: 90%;
+  transform: translateX(-90%);
 }
 .zenboards-tooltip__arrow {
   width: 0;
@@ -346,6 +357,7 @@ body.ReactModal__Body--open {
   --tooltip-color: #fff;
 }
 
+/* suffix's */
 .zenboards-tooltip--board-title .zenboards-tooltip__box {
   width: 256px;
   white-space: wrap;
@@ -1508,7 +1520,7 @@ body {
   color: var(--zenboards-font-black);
   border: none;
   min-height: auto;
-  padding: 0;
+  padding: 0px;
 }
 .zenboards-select--task-view-priority .zenboards-select__value-container {
   padding: 0;
@@ -1517,8 +1529,7 @@ body {
   display: none;
 }
 .zenboards-select--task-view-priority .zenboards-select__indicator {
-  padding: 0;
-  margin-left: 4px;
+  display: none;
 }
 .zenboards-select--task-view-priority .zenboards-select__input-container {
   padding: 0;
@@ -1528,12 +1539,13 @@ body {
   margin: 0;
 }
 .zenboards-select--task-view-priority .zenboards-select__placeholder {
-  font-size: 14px;
-  color: var(--zenboards-font-color);
-  font-weight: 500;
+  margin-left: 0;
+  margin-right: 0;
 }
 .zenboards-select--task-view-priority .zenboards-select__dropdown-indicator {
-  display: none;
+  padding: 0;
+  color: var(--zenboards-font-color);
+  font-weight: 500;
 }
 .zenboards-select--task-view-priority .zenboards-select__option {
   width: 100%;
@@ -1600,6 +1612,9 @@ body {
 .zenboards-select--clear .zenboards-select__menu-list {
   padding-top: 0;
   padding-bottom: 0;
+}
+.zenboards-select--move-card {
+  margin: 4px;
 }
 
 .react-datepicker {

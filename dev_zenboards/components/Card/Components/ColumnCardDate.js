@@ -1,22 +1,22 @@
 import React from 'react';
 import { __ } from '@wordpress/i18n';
 import { Button, Icon } from '@chakra-ui/react';
-import CustomDateDropdown from '@ZBContainers/Frontend/Pages/TaskView.js/ViewTaskDrawer/CustomDateSelector';
+import CustomDateDropdown from '@ZBContainers/Frontend/Pages/TaskView/ViewTaskDrawer/CustomDateSelector';
 import { RxCalendar } from 'react-icons/rx';
 import moment from "moment";
+import { commonBtn } from '../../../../assets/scss/chakra';
 
-const ColumnCardDate = ({ dueDate, setOpenAddDate, isOpenAddDate, columnIndex, cardIndex, formCard, isListTab, }) => {
+const ColumnCardDate = ({ dueDate, setOpenAddDate, isOpenAddDate, columnIndex, cardIndex, formCard, isListTab, btnStyles}) => {
     return (
         <>
             <Button
                 variant="outline"
                 size="xs"
-                color="var(--zenboards-font-color)"
+                color="var(--zenboards-font-black)"
                 borderRadius="4px"
-                height="auto"
-                padding={1}
                 border="none"
-                minWidth="auto"
+                {...commonBtn}
+                {...btnStyles}
                 justifyContent={dueDate ? 'center' : 'flex-start'}
                 onClick={() => { setOpenAddDate(prev => !prev); }}
             >

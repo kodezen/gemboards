@@ -9,7 +9,6 @@ import { RiDeleteBin6Line } from 'react-icons/ri';
 import ZBLabel from '@ZBComponents/Chakra/Label/ZBLabel';
 import { useDispatch } from 'react-redux';
 
-
 const propTypes = {
 	name: PropTypes.string,
 	value: PropTypes.number,
@@ -31,6 +30,7 @@ export default function SettingsUploadImage(props) {
 		imageSize = '700x430 pixels',
 		supportedFile = '.JPG, .JPEG, .PNG',
 		suffix = '',
+		type = 'settings'
 	} = props;
 	const { setFieldValue } = useFormikContext();
 	const dispatch = useDispatch();
@@ -65,25 +65,9 @@ export default function SettingsUploadImage(props) {
 		setAttachment({});
 	};
 
-	return (
-		<React.Fragment>
-			<Flex width={"100%"} justifyContent={"flex-end"} direction={'row-reverse'} gap={'16px'}>
-				<Flex flexDirection="column" gap="4px" alignItems="flex-start">
-					{/* <ZBLabel type='basic' 
-					label={__("Profile image", "zenboards")} />
-					<ZBLabel type='simple' 
-					label={__("Upload logo with recommended 180x180px size", "zenboards")} /> */}
-
-					{title && <ZBLabel type="basic" label={title} />}
-				  {subtitle && <ZBLabel type="simple" label={subtitle} />}
-
-					<Button bg={"var(--zenboards-primary-color)"} size={"xs"} padding={"4px 8px"} marginTop={"12px"} fontSize={"12px"} 
-					onClick={(e) => uploadImageHandler(e)}
-					>
-						{__('Upload', 'zenboards')}
-					</Button>
-				</Flex>
-				
+	const uploadPlaceHolder = () => {
+		return (
+			<>
 				{loading ? (
 					<div className="zenboards-preloader">
 						<Skeleton height="200px" />
@@ -107,20 +91,20 @@ export default function SettingsUploadImage(props) {
 										position={"relative"}
 									>
 										<Box
-										variant='plain' 
-										rounded="full" 
-										position= "absolute" 
-										left= "-8px" 
-										top= "-10px"
-										height='25px' 
-										width='25px' 
-										border-radius= "100%" 
-										background= "red" 
-										color= "white"
-										padding={0}
-										onClick={removeFeaturedImage}>
+											variant='plain'
+											rounded="full"
+											position="absolute"
+											left="-8px"
+											top="-10px"
+											height='25px'
+											width='25px'
+											border-radius="100%"
+											background="red"
+											color="white"
+											padding={0}
+											onClick={removeFeaturedImage}>
 											<Flex width='100%' height='100%' justifyContent='center' alignItems='center'>
-												<RiDeleteBin6Line size={12}/>
+												<RiDeleteBin6Line size={12} />
 											</Flex>
 										</Box>
 									</Flex>
@@ -129,7 +113,45 @@ export default function SettingsUploadImage(props) {
 						)}
 					</>
 				)}
-			</Flex>
+			</>
+		)
+	}
+
+	return (
+		<React.Fragment>
+			{type === "settings" ? (
+				<Flex width={"100%"} justifyContent="space-between" alignItems="flex-start" gap={'16px'}>
+					<Flex flexDirection="column">
+						<Flex flexDirection="column" gap="4px">
+							{title && <Text fontSize="14px" fontWeight="500" color="var(--zenboards-font-black)" margin='0'>{title}</Text>}
+							{subtitle && <Text fontSize="14px" fontWeight="400" color="var(--zenboards-font-color)" margin='0'>{subtitle}</Text>}
+						</Flex>
+						<Button bg={"var(--zenboards-primary-color)"} color="#fff" size={"xs"} padding={"4px 8px"} marginTop={"12px"} fontSize={"12px"} width="fit-content"
+							onClick={(e) => uploadImageHandler(e)}
+						>
+							{__('Upload', 'zenboards')}
+						</Button>
+					</Flex>
+
+					{uploadPlaceHolder()}
+				</Flex>
+			) : (
+				<Flex width={"100%"} justifyContent="space-between" alignItems="flex-start" gap={'16px'}>
+					<Flex flexDirection="column">
+						<Flex flexDirection="column" gap="4px">
+							{title && <Text fontSize="14px" fontWeight="500" color="#141A24" margin='0'>{title}</Text>}
+							{subtitle && <Text fontSize="14px" fontWeight="400" color="#586774" margin='0'>{subtitle}</Text>}
+						</Flex>
+						<Button bg={"#388BFF"} color="#fff" size={"xs"} padding={"4px 8px"} marginTop={"12px"} fontSize={"12px"} width="fit-content"
+							onClick={(e) => uploadImageHandler(e)}
+						>
+							{__('Upload', 'zenboards')}
+						</Button>
+					</Flex>
+
+					{uploadPlaceHolder()}
+				</Flex>
+			)}
 		</React.Fragment>
 	);
 }
