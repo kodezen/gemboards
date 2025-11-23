@@ -20,20 +20,17 @@ export const deleteProject = createAsyncThunk('zenBoards/deleteProject', async (
         const state = thunkAPI.getState();
         const foldersDelete = state.projects.folders.filter(folder => Number(folder?.id) === Number(id));
         const boardsDelete = state.boards.data.filter(board => Number(board?.id) === Number(id));
-        console.log({foldersDelete,boardsDelete});
 
         for (const board of boardsDelete) {
-            console.log({board});
             await makeRequest('delete_board', { id: board.id });
         }
 
         for (const folder of foldersDelete) {
-            console.log({folder});
             await makeRequest('delete_folder', { id: folder.id });
         }
 
         const res = await makeRequest('delete_project', { id });
-        
+
         return id;
     } catch (error) {
         return handleSliceError(thunkAPI, error);

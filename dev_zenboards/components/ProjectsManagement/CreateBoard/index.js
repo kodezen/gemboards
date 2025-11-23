@@ -13,7 +13,7 @@ const CreateBoard = ({ onRequestClose, isOpen, project_id, folder_id, id = null 
 
   const dispatch = useDispatch();
 
-  const onSubmitHandler = (values, action) => {
+  const onSubmitHandler = (values, actions) => {
     if (id || values.board_id) {
       const boardId = id || values.board_id;
       const updateData = {
@@ -25,8 +25,8 @@ const CreateBoard = ({ onRequestClose, isOpen, project_id, folder_id, id = null 
 
       dispatch(updateBoard(updateData))
         .then(() => {
-          action.setSubmitting(false);
-          action.setValues({})
+          actions.setSubmitting(false);
+          actions.setValues({})
           onRequestClose();
         });
     } else {
@@ -41,8 +41,8 @@ const CreateBoard = ({ onRequestClose, isOpen, project_id, folder_id, id = null 
           );
         })
         .finally(() => {
-          action.setSubmitting(false);
-          action.resetForm();
+          actions.setSubmitting(false);
+          actions.resetForm();
           onRequestClose();
         });
     }

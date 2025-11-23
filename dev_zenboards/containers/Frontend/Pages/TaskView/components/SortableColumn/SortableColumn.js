@@ -7,7 +7,6 @@ import { useParams } from "react-router-dom";
 import SortableColumnList from "./SortableColumnList";
 import SortableColumnGrid from "./SortableColumnGrid";
 
-
 const SortableColumn = ({
   index: columnIndex,
   column = {},
@@ -79,7 +78,6 @@ const SortableColumn = ({
     );
     setColumns(updatedColumns);
   };
-
 
   const formatDate = (d) => {
     if (!d) return "";

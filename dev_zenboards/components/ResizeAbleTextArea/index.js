@@ -68,14 +68,14 @@ const ResizeAbleTextArea = ({
             {...props}
             css={{
                 '&::-webkit-scrollbar': {
-                    width: '4px',
+                    width: '8px',
                 },
                 '&::-webkit-scrollbar-track': {
                     width: '6px',
                 },
                 '&::-webkit-scrollbar-thumb': {
-                    background: "gray.600",
-                    borderRadius: '24px',
+                    background: "#CBD1D7",
+                    borderRadius: '9999px',
                 },
             }}
         />

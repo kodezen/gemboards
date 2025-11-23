@@ -18,7 +18,6 @@ export const getBoardsInitialValue = (id = null, data = null) => {
 }
 
 export const initialColumnData = () => {
-
     return [
         {   
             id: `temp-${Date.now()}`,
@@ -45,6 +44,7 @@ export const activeOptions = [
     { label: __("Active", "zenboards"), value: "Active" },
     { label: __("Inactive", "zenboards"), value: "inactive" },
 ];
+
 export const ascendingOptions = [
     { label: __("Ascending", "zenboards"), value: "Ascending" },
     { label: __("Deascending", "zenboards"), value: "deascending" },

@@ -15,13 +15,12 @@ import { GoPlus } from "react-icons/go";
 import ListRow from "../SingleTaskItems/ListRow";
 import { RxDragHandleDots2 } from "react-icons/rx";
 
-
 const SortableColumnList = ({toggleOn, setToggleOn, setNodeRef, isListTab, column, listeners, attributes, handleDeleteColumn, baseBg, openTaskInput, columnIndex, columnId, openCardId, setOpenCardId, transform, transition, isDragging, tabView, handleCardReorder, setOpenTaskInput, formatDate, newTask, setNewTask, setCurrentColumnId, getListColumnToggleKey }) => {
     return (
         <Flex
             width="100%"
             alignItems="flex-start"
-            gap="4px"
+            gap="4px" 
             key={`column_${column.id}`}
             ref={setNodeRef}
             style={{
@@ -44,7 +43,6 @@ const SortableColumnList = ({toggleOn, setToggleOn, setNodeRef, isListTab, colum
                 _active={{ cursor: 'grabbing' }}
             />
 
-
             <Button
                 onClick={() =>
                     setToggleOn((prev) => {
@@ -61,7 +59,6 @@ const SortableColumnList = ({toggleOn, setToggleOn, setNodeRef, isListTab, colum
             >
                 {toggleOn ? <RiArrowUpSLine /> : <RiArrowDownSLine />}
             </Button>
-
 
             <Flex
                 borderRadius="6px"
@@ -111,10 +108,8 @@ const SortableColumnList = ({toggleOn, setToggleOn, setNodeRef, isListTab, colum
                             </Editable.Control>
                         </Editable.Root>
 
-
                         <Text fontSize="12px" fontWeight="500" lineHeight="16px">{column?.cards?.length > 0 && column?.cards?.length}</Text>
                     </Flex>
-
 
                     <Box display="flex" gap="4px" alignItems="center">
                         <ZBMenu
@@ -134,7 +129,6 @@ const SortableColumnList = ({toggleOn, setToggleOn, setNodeRef, isListTab, colum
                             ]}
                         />
 
-
                         {!openTaskInput && (
                             <Button
                                 variant="plain"
@@ -151,7 +145,6 @@ const SortableColumnList = ({toggleOn, setToggleOn, setNodeRef, isListTab, colum
                     </Box>
                 </Box>
 
-
                 {toggleOn && (
                     <>
                         {column?.cards?.length > 0 && (
@@ -167,7 +160,6 @@ const SortableColumnList = ({toggleOn, setToggleOn, setNodeRef, isListTab, colum
                                 </Table.Header>
                             </Table.Root>
                         )}
-
 
                         <SortableContext
                             id={`Sortable-${column.id}`}
@@ -190,7 +182,6 @@ const SortableColumnList = ({toggleOn, setToggleOn, setNodeRef, isListTab, colum
                                             handleUpdateCardPriority(card, priority)
                                         }
                                         onCardDateChange={(date) => handleUpdateCardDate(card, date)}
-
 
                                         // formatDate={formatDate}
                                         // newTask={newTask}
@@ -232,7 +223,6 @@ const SortableColumnList = ({toggleOn, setToggleOn, setNodeRef, isListTab, colum
                     </>
                 )}
 
-
                 {openTaskInput && (
                     <ListRow
                         formatDate={formatDate}
@@ -243,7 +233,6 @@ const SortableColumnList = ({toggleOn, setToggleOn, setNodeRef, isListTab, colum
                         setOpenTaskInput={setOpenTaskInput}
                     />
                 )}
-
 
                 {!openTaskInput && toggleOn && column?.cards?.length !== 0 && (
                     <Button
@@ -264,6 +253,5 @@ const SortableColumnList = ({toggleOn, setToggleOn, setNodeRef, isListTab, colum
         </Flex>
     );
 };
-
 
 export default SortableColumnList;

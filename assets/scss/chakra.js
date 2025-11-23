@@ -68,3 +68,9 @@ export const ZBTextarea = {
         outline: "none !important"
     },
 }
+export const commonBtn = {
+    minW: "auto",
+    w: "auto",
+    height: "auto",
+    padding: "0",
+}

@@ -52,24 +52,14 @@ const AdminSettingsForm = () => {
             mx="auto"
         >
             <Flex flexDirection="column" gap="16px" padding="24px" bg="#FFF" borderRadius="4px" border="1px solid #E0E4E8" boxShadow="0px 0px 1px 0px rgba(20, 26, 36, 0.20), 0px 1px 2px 0px rgba(20, 26, 36, 0.10)">
-                <Flex w="100%" alignItems={'center'}>
-                    <Flex flexDirection="column" gap="4px" alignItems="flex-start" minW="50%">
-                        <Text fontSize="14px" fontWeight="500" color="#141A24" margin='0'>
-                            {__('Site logo', 'zenboards')}
-                        </Text>
-
-                        <Text fontSize="14px" fontWeight="400" color="#586774" margin='0'>
-                            {__('Upload logo with recommended 180x180px size.', 'zenboards')}
-                        </Text>
-                    </Flex>
-
-                    <SettingsUploadImage
-                        name="logo"
-                        value={values?.logo}
-                        saveValueHandler={(img) => setFieldValue('logo', img)}
-                        type="admin"
-                    />
-                </Flex>
+                <SettingsUploadImage
+                    title={__('Site logo', 'zenboards')}
+                    subtitle={__('Upload logo with recommended 180x180px size.', 'zenboards')}
+                    name="logo"
+                    value={values?.logo}
+                    saveValueHandler={(img) => setFieldValue('logo', img)}
+                    type="admin"
+                />
 
                 <Flex justifyContent="space-between" alignItems="center" width="100%">
                     <Flex flexDirection="column" gap="4px" alignItems="flex-start">
