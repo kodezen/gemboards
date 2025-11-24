@@ -133,8 +133,9 @@ export const moveCard = createAsyncThunk('zenBoards/moveCard', ({ column_id = 0,
       card_id,
     }
 
-    if(column_id) params.column_id = column_id;
-    if(sprint_id) params.sprint_id = !isNaN(sprint_id) ? sprint_id : 0;
+    if (sprint_id && column_id) params.column_id = column_id;
+    else if (column_id) params.column_id = column_id;
+    if (sprint_id) params.sprint_id = !isNaN(sprint_id) ? sprint_id : 0;
 
     return makeRequest('move_card', params)
       .then((res) => {

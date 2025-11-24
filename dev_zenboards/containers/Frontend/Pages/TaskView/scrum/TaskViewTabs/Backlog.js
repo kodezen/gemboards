@@ -23,7 +23,6 @@ import { getBoard } from "@ZBRedux/slices/BoardSlice/BoardSlice";
 import { getMemberListOfBoard } from "@ZBRedux/slices/BoardSlice/boardMember/boardMember";
 import { handleDragEnd as handleBacklogDragEnd } from "../../helper";
 import { areColumnsEqual } from "@ZBUtils/helper";
-import { ViewTaskDetails } from "../../ViewTaskDrawer";
 
 /**
  * ListTab Component
@@ -366,8 +365,6 @@ export default function Backlog() {
                     />
                 )}
             </Flex>
-
-            <ViewTaskDetails isBacklog={true}/>
         </Box>
     );
 };

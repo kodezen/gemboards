@@ -25,14 +25,8 @@ export default function CardStage({
 
     const currentSprint = currentBoard?.sprints?.find((sprint) => Number(sprint.id) === Number(cardData.sprint_id));
     const currentColumn = currentBoard?.columns?.find((column) => Number(column.id) === Number(cardData.column_id));
+    const isSprintTab = localStorage.getItem('zenboard-board-type-view') === 'active_sprint';
 
-    /**
-     * Returns different data based on backlog/sprint/column conditions.
-     *
-     * @param {*} backlogWithSprint      Data to return when the board is in backlog view AND the card belongs to a sprint.
-     * @param {*} backlogWithoutSprint   Data to return when the board is in backlog view BUT the card does NOT belong to any sprint.
-     * @param {*} defaultVal             Data to return when NOT in backlog mode (normal kanban column case).
-     */
     const getConditionalData = (backlogWithSprint, backlogWithoutSprint, defaultVal) => {
         if (!isBacklog) {
             return defaultVal;
@@ -144,7 +138,7 @@ export default function CardStage({
                     dispatch(moveCard({
                         card_id: cardData.id,
                         board_id: Number(cardData.board_id),
-                        ...(isBacklog ? { sprint_id: option.value } : { column_id: option.value })
+                        ...(isBacklog ? { sprint_id: option.value } : isSprintTab ? { sprint_id: currentSprint?.id, column_id: option.value } : { column_id: option.value })
                     }))
                 }}
                 defaultValue={defaultValue}

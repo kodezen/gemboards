@@ -704,7 +704,7 @@ const boardSlice = createSlice({
                 const { card_id, column_id, board_id, prevColumnId, sprint_id } = action.meta.arg;
 
                 //for backlog and sprint cards
-                if (column_id === 0) return;
+                if (column_id === 0 || sprint_id) return;
 
                 const board = state.data.find(b => Number(b.id) === Number(board_id));
                 if (!board) return;
@@ -745,22 +745,22 @@ const boardSlice = createSlice({
                 if (column_id && sprint_id) {
                     const foundBoard = state.scrumBoards.find(board => Number(board.id) === Number(board_id))
                     if (!foundBoard) return;
-
+                    
                     const sourceColumn = foundBoard.columns.find(column =>
                         column.cards.some(card => Number(card.id) === Number(card_id))
                     );
                     if (!sourceColumn) return;
-
+                    
                     const cardToMove = sourceColumn.cards.find(card => Number(card.id) === Number(card_id));
                     if (!cardToMove) return;
-
+                    
                     // find destination
                     const destColumn = foundBoard.columns.find(s => Number(s.id) === Number(column_id));
                     if (!destColumn) return;
-
+                    
                     // add temporarily to new column
                     destColumn.cards = [...(destColumn.cards || []), cardToMove];
-
+                    
                     // remove from source
                     sourceColumn.cards = sourceColumn.cards.filter(c => Number(c.id) !== Number(card_id));
                     return;
@@ -1676,7 +1676,6 @@ const boardSlice = createSlice({
                     return;
                 }
 
-                console.log({res}); //todo: apply logics for new_sprint
             })
             .addCase(updateSprint.fulfilled, (state, action) => {
                 const { sprint_id, board_id, res } = action.payload;

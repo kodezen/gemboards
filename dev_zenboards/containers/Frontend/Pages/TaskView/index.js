@@ -61,7 +61,7 @@ const TaskView = () => {
 
     useEffect(() => {
         if (!matchedBoard?.columns?.length) return;
-        if (!areColumnsEqual(matchedColumns, allColumnsRef.current)) return;{
+        if (!areColumnsEqual(matchedColumns, allColumnsRef.current)){
             allColumnsRef.current = matchedColumns;
             setColumns(matchedColumns);
         }
@@ -284,7 +284,7 @@ const TaskView = () => {
                 </>
             )}
 
-            {!isScrumBoard && <ViewTaskDetails />}
+            {!isBacklogTab && <ViewTaskDetails isBacklog={Boolean(isBacklogTab)} />}
         </>
     );
 };

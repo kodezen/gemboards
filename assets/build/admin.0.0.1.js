@@ -2946,7 +2946,7 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_12__.createSlice
       } = action.meta.arg;
 
       //for backlog and sprint cards
-      if (column_id === 0) return;
+      if (column_id === 0 || sprint_id) return;
       const board = state.data.find(b => Number(b.id) === Number(board_id));
       if (!board) return;
 
@@ -3878,9 +3878,6 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_12__.createSlice
         board.sprints = board.sprints.filter(s => Number(s.id) !== Number(current_sprint_id));
         return;
       }
-      console.log({
-        res
-      }); //todo: apply logics for new_sprint
     }).addCase(_sprints_sprints__WEBPACK_IMPORTED_MODULE_11__.updateSprint.fulfilled, (state, action) => {
       const {
         sprint_id,
@@ -4388,7 +4385,7 @@ const moveCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncThu
     let params = {
       card_id
     };
-    if (column_id) params.column_id = column_id;
+    if (sprint_id && column_id) params.column_id = column_id;else if (column_id) params.column_id = column_id;
     if (sprint_id) params.sprint_id = !isNaN(sprint_id) ? sprint_id : 0;
     return (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_0__.makeRequest)('move_card', params).then(res => {
       thunkAPI.dispatch((0,_ZBRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_2__.showNotification)({
