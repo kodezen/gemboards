@@ -17,6 +17,8 @@ import { commonBtn } from '../../../../../../assets/scss/chakra';
 import { fullIcon, mediumIcon, sidebarIcon } from '../../../../../../assets/staticIcons';
 import ZBMenu from '@ZBComponents/Chakra/ZBMenu';
 import Sidebar from './components/ViewTaskDetails/Sidebar';
+import Medium from './components/ViewTaskDetails/Medium';
+import Full from './components/ViewTaskDetails/Full';
 
 const priorityOptions = [
     { value: 'high', label: <Text as="span" display="flex" alignItems="center" gap="6px" fontSize="14px"><LuFlag color="#C9372C" /> {__('High', 'zenboards')}</Text> },
@@ -220,52 +222,103 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
                                             </Flex>
                                         </Drawer.Header>
 
-                                        <Editable.Root
-                                            fontSize="24px"
-                                            fontWeight="600"
-                                            color="var(--zenboards-font-black)"
-                                            p={6}
-                                            textAlign="start"
-                                            defaultValue={values?.title ?? ""}
-                                            value={values?.title ?? ""}
-                                            onValueChange={({ value }) => setFieldValue("title", value || "")}
-                                            style={{ caretColor: 'var(--zenboards-primary-color)' }}
-                                        >
-                                            <Editable.Preview width="100%" whiteSpace="pre-wrap" wordBreak="break-word" />
-                                            <Editable.Textarea
-                                                autoComplete="off"
-                                                border="none"
-                                                outline="none"
-                                                resize="none"
-                                                overflow="hidden"
-                                                width="100%"
-                                                onInput={handleResize}
-                                                onFocus={handleResize}
-                                            />
-                                        </Editable.Root>
+                                        {resizeCard !== "full" && (
+                                            <Editable.Root
+                                                fontSize="24px"
+                                                fontWeight="600"
+                                                color="var(--zenboards-font-black)"
+                                                p={6}
+                                                textAlign="start"
+                                                defaultValue={values?.title ?? ""}
+                                                value={values?.title ?? ""}
+                                                onValueChange={({ value }) => setFieldValue("title", value || "")}
+                                                style={{ caretColor: 'var(--zenboards-primary-color)' }}
+                                            >
+                                                <Editable.Preview width="100%" whiteSpace="pre-wrap" wordBreak="break-word" />
+                                                <Editable.Textarea
+                                                    autoComplete="off"
+                                                    border="none"
+                                                    outline="none"
+                                                    resize="none"
+                                                    overflow="hidden"
+                                                    width="100%"
+                                                    onInput={handleResize}
+                                                    onFocus={handleResize}
+                                                />
+                                            </Editable.Root>
+                                        )}
 
-                                        <Sidebar
-                                            tabsData={tabsData}
-                                            stageOptions={stageOptions}
-                                            currentBoard={currentBoard}
-                                            dispatch={dispatch}
-                                            cardData={cardData}
-                                            values={values}
-                                            setFieldValue={setFieldValue}
-                                            isEditingDesc={isEditingDesc}
-                                            isOpenChecklistPopover={isOpenChecklistPopover}
-                                            setOpenChecklistPopover={setOpenChecklistPopover}
-                                            priorityOptions={priorityOptions}
-                                            currentColumn={currentColumn}
-                                            hasAssignees={hasAssignees}
-                                            uploadedPreviews={uploadedPreviews}
-                                            setIsEditingDesc={setIsEditingDesc}
-                                            setCardStagePosition={setCardStagePosition}
-                                            cardStagePosition={cardStagePosition}
-                                            disableAssigneeEdit={disableAssigneeEdit}
-                                            formatForEdit={formatForEdit}
-                                            uploadFile={uploadFile}
-                                        />
+                                        {resizeCard === "lg" ? (
+                                            <Sidebar
+                                                tabsData={tabsData}
+                                                stageOptions={stageOptions}
+                                                currentBoard={currentBoard}
+                                                dispatch={dispatch}
+                                                cardData={cardData}
+                                                values={values}
+                                                setFieldValue={setFieldValue}
+                                                isEditingDesc={isEditingDesc}
+                                                isOpenChecklistPopover={isOpenChecklistPopover}
+                                                setOpenChecklistPopover={setOpenChecklistPopover}
+                                                priorityOptions={priorityOptions}
+                                                currentColumn={currentColumn}
+                                                hasAssignees={hasAssignees}
+                                                uploadedPreviews={uploadedPreviews}
+                                                setIsEditingDesc={setIsEditingDesc}
+                                                setCardStagePosition={setCardStagePosition}
+                                                cardStagePosition={cardStagePosition}
+                                                disableAssigneeEdit={disableAssigneeEdit}
+                                                formatForEdit={formatForEdit}
+                                                uploadFile={uploadFile}
+                                            />
+                                        ) : resizeCard === "xl" ? (
+                                            <Medium
+                                                tabsData={tabsData}
+                                                stageOptions={stageOptions}
+                                                currentBoard={currentBoard}
+                                                dispatch={dispatch}
+                                                cardData={cardData}
+                                                values={values}
+                                                setFieldValue={setFieldValue}
+                                                isEditingDesc={isEditingDesc}
+                                                isOpenChecklistPopover={isOpenChecklistPopover}
+                                                setOpenChecklistPopover={setOpenChecklistPopover}
+                                                priorityOptions={priorityOptions}
+                                                currentColumn={currentColumn}
+                                                hasAssignees={hasAssignees}
+                                                uploadedPreviews={uploadedPreviews}
+                                                setIsEditingDesc={setIsEditingDesc}
+                                                setCardStagePosition={setCardStagePosition}
+                                                cardStagePosition={cardStagePosition}
+                                                disableAssigneeEdit={disableAssigneeEdit}
+                                                formatForEdit={formatForEdit}
+                                                uploadFile={uploadFile}
+                                            />
+                                        ) : (
+                                            <Full
+                                                tabsData={tabsData}
+                                                stageOptions={stageOptions}
+                                                currentBoard={currentBoard}
+                                                dispatch={dispatch}
+                                                cardData={cardData}
+                                                values={values}
+                                                setFieldValue={setFieldValue}
+                                                isEditingDesc={isEditingDesc}
+                                                isOpenChecklistPopover={isOpenChecklistPopover}
+                                                setOpenChecklistPopover={setOpenChecklistPopover}
+                                                priorityOptions={priorityOptions}
+                                                currentColumn={currentColumn}
+                                                hasAssignees={hasAssignees}
+                                                uploadedPreviews={uploadedPreviews}
+                                                setIsEditingDesc={setIsEditingDesc}
+                                                setCardStagePosition={setCardStagePosition}
+                                                cardStagePosition={cardStagePosition}
+                                                disableAssigneeEdit={disableAssigneeEdit}
+                                                formatForEdit={formatForEdit}
+                                                uploadFile={uploadFile}
+                                                handleResize={handleResize}
+                                            />
+                                        )}
                                     </>
                                 )
                             }}
