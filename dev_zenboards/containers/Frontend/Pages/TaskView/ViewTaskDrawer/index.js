@@ -49,6 +49,7 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
     const [uploadedPreviews, setUploadedPreviews] = useState([]);
     const [isEditingDesc, setIsEditingDesc] = useState(false);
     const [isOpenChecklistPopover, setOpenChecklistPopover] = useState(false);
+    const [resizeCard, setResizeCard] = useState("lg");
 
     const tabsData = [
         {
@@ -149,6 +150,17 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
             .replace(/<div[^>]*>/g, "")
             .replace(/<\/div>/gi, "\n");
     };
+    const handleOpenNewTab = (e) => {
+        e.preventDefault();
+        const url = window.location.href;
+        window.open(url, "_blank");
+    };
+
+    useEffect(() => {
+        if (window.opener) {
+            setResizeCard("full");
+        }
+    }, []);
 
     return (
         <Drawer.Root
@@ -158,7 +170,7 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
                     onDrawerClose();
                 }
             }}
-            size="lg"
+            size={resizeCard}
             onEscapeKeyDown={false}
         >
             <Portal>
@@ -192,18 +204,18 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
 
                                             <Flex gap={1} mr="36px">
                                                 <ZenBoardsTooltip content={__("Open in new tab", "zenboards")} position="bottom" suffix="board-header">
-                                                    <Button {...commonBtn} variant="plain" p="6px" size="xs" border="1px solid var(--zenboards-border-color)" _hover={{ bg: "var(--zenboards-secondary-color)" }}>
-                                                        <Link
-                                                            target="_blank"
-                                                            to={window.location.href}
-                                                        >
-                                                            <FiExternalLink />
-                                                        </Link>
+                                                    <Button {...commonBtn} variant="plain" p="6px" size="xs" border="1px solid var(--zenboards-border-color)" _hover={{ bg: "var(--zenboards-secondary-color)" }} onClick={handleOpenNewTab}>
+                                                        <FiExternalLink />
                                                     </Button>
                                                 </ZenBoardsTooltip>
-                                                
+
                                                 <ZenBoardsTooltip content={__("Resize", "zenboards")} position="bottom" suffix="board-header">
-                                                    <Button {...commonBtn} variant="plain" p="6px" size="xs" border="1px solid var(--zenboards-border-color)" _hover={{ bg: "var(--zenboards-secondary-color)" }}><PiResizeThin /></Button>
+                                                    <Button 
+                                                        {...commonBtn} variant="plain" p="6px" size="xs" border="1px solid var(--zenboards-border-color)" _hover={{ bg: "var(--zenboards-secondary-color)" }}
+                                                        onClick={() => setResizeCard(resizeCard === "lg" ? "full" : "lg")}
+                                                    >
+                                                        <PiResizeThin />
+                                                    </Button>
                                                 </ZenBoardsTooltip>
                                             </Flex>
                                         </Drawer.Header>

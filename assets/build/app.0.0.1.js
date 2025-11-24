@@ -19459,6 +19459,7 @@ const ViewTask = ({
   const [uploadedPreviews, setUploadedPreviews] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]);
   const [isEditingDesc, setIsEditingDesc] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
   const [isOpenChecklistPopover, setOpenChecklistPopover] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
+  const [resizeCard, setResizeCard] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)("lg");
   const tabsData = [{
     label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("All", "zenboards"),
     value: "all",
@@ -19563,6 +19564,16 @@ const ViewTask = ({
     if (!html) return "";
     return html.replace(/<br\s*\/?>/gi, "\n").replace(/<\/p>/gi, "\n").replace(/<p[^>]*>/g, "").replace(/<div[^>]*>/g, "").replace(/<\/div>/gi, "\n");
   };
+  const handleOpenNewTab = e => {
+    e.preventDefault();
+    const url = window.location.href;
+    window.open(url, "_blank");
+  };
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    if (window.opener) {
+      setResizeCard("full");
+    }
+  }, []);
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_19__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_25__.DrawerRoot, {
     open: isOpen,
     onOpenChange: details => {
@@ -19570,7 +19581,7 @@ const ViewTask = ({
         onDrawerClose();
       }
     },
-    size: "lg",
+    size: resizeCard,
     onEscapeKeyDown: false,
     children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_19__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_26__.Portal, {
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_19__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_25__.DrawerBackdrop, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_19__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_25__.DrawerPositioner, {
@@ -19623,11 +19634,8 @@ const ViewTask = ({
                         _hover: {
                           bg: "var(--zenboards-secondary-color)"
                         },
-                        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_19__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_23__.Link, {
-                          target: "_blank",
-                          to: window.location.href,
-                          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_19__.jsx)(react_icons_fi__WEBPACK_IMPORTED_MODULE_33__.FiExternalLink, {})
-                        })
+                        onClick: handleOpenNewTab,
+                        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_19__.jsx)(react_icons_fi__WEBPACK_IMPORTED_MODULE_33__.FiExternalLink, {})
                       })
                     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_19__.jsx)(_ZBComponents_ZenBoardsTooltip__WEBPACK_IMPORTED_MODULE_16__["default"], {
                       content: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Resize", "zenboards"),
@@ -19642,6 +19650,7 @@ const ViewTask = ({
                         _hover: {
                           bg: "var(--zenboards-secondary-color)"
                         },
+                        onClick: () => setResizeCard(resizeCard === "lg" ? "full" : "lg"),
                         children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_19__.jsx)(react_icons_pi__WEBPACK_IMPORTED_MODULE_34__.PiResizeThin, {})
                       })
                     })]
