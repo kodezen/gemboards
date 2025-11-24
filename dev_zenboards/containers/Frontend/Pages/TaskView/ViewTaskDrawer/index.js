@@ -255,6 +255,7 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
                                                 disableAssigneeEdit={disableAssigneeEdit}
                                                 formatForEdit={formatForEdit}
                                                 uploadFile={uploadFile}
+                                                resizeCard={resizeCard}
                                             />
                                         )}
 
@@ -279,6 +280,7 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
                                                 disableAssigneeEdit={disableAssigneeEdit}
                                                 formatForEdit={formatForEdit}
                                                 uploadFile={uploadFile}
+                                                resizeCard={resizeCard}
                                             />
                                         )}
 
@@ -304,6 +306,7 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
                                                 formatForEdit={formatForEdit}
                                                 uploadFile={uploadFile}
                                                 handleResize={handleResize}
+                                                resizeCard={resizeCard}
                                             />
                                         )}
                                     </>

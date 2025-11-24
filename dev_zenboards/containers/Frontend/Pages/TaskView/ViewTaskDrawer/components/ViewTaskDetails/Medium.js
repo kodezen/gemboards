@@ -24,9 +24,10 @@ import Labels from '../../Labels';
 import CustomDateDropdown from '../../CustomDateSelector';
 import CommentsAndActivity from '../../CommentsAndActivity';
 
-const Medium = ({ tabsData, stageOptions, currentBoard, dispatch, cardData, values, isEditingDesc, isOpenChecklistPopover, setOpenChecklistPopover, priorityOptions, currentColumn, hasAssignees, uploadedPreviews, setIsEditingDesc, setFieldValue, setCardStagePosition, disableAssigneeEdit, cardStagePosition, formatForEdit, uploadFile }) => {
+const Medium = ({ tabsData, stageOptions, currentBoard, dispatch, cardData, values, isEditingDesc, isOpenChecklistPopover, setOpenChecklistPopover, priorityOptions, currentColumn, hasAssignees, uploadedPreviews, setIsEditingDesc, setFieldValue, setCardStagePosition, disableAssigneeEdit, cardStagePosition, formatForEdit, uploadFile, resizeCard }) => {
     const [isOpenAddDate, setOpenAddDate] = useState(false);
     const [isOpenAddDateFromRight, setOpenAddDateFromRight] = useState(false);
+    
     return (
         <Drawer.Body p="0 24px 24px 24px"
             css={{
@@ -370,7 +371,7 @@ const Medium = ({ tabsData, stageOptions, currentBoard, dispatch, cardData, valu
                 onChange={(e) => Array.from(e.target.files).forEach(uploadFile)}
             />
 
-            <CommentsAndActivity cardData={cardData} />
+            <CommentsAndActivity cardData={cardData} resizeCard={resizeCard} />
         </Drawer.Body>
     );
 };

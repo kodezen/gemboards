@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 import {
     AvatarFallback,
     AvatarImage,
@@ -14,7 +14,7 @@ import { addTaskComment, deleteTaskComment, updateTaskComment } from '@ZBRedux/s
 import ResizeAbleTextArea from '@ZBComponents/ResizeAbleTextArea';
 import { LuSendHorizontal } from 'react-icons/lu';
 
-const CommentsAndActivity = ({ cardData }) => {
+const CommentsAndActivity = ({ cardData, resizeCard }) => {
     const [editComment, setEditComment] = useState({
         id: null,
         content: ''
@@ -71,11 +71,27 @@ const CommentsAndActivity = ({ cardData }) => {
 
             {show === "activity" ? (
                 <>
-                    <Text fontSize="14px" fontWeight="600" mb="12px">
+                    <Text fontSize="14px" fontWeight="600" mb="12px" padding={resizeCard === "full" ? "0 16px" : ""}>
                         {__(`Activity history`, "zenboards")}
                     </Text>
 
-                    <Flex flexDirection="column" gap="12px">
+                    <Flex flexDirection="column" gap="12px"
+                        css={{
+                            '&::-webkit-scrollbar': {
+                                width: '8px',
+                            },
+                            '&::-webkit-scrollbar-track': {
+                                width: '6px',
+                            },
+                            '&::-webkit-scrollbar-thumb': {
+                                background: "#CBD1D7",
+                                borderRadius: '9999px',
+                            },
+                        }}
+                        overflowY="auto"
+                        padding={resizeCard === "full" ? "0 16px" : ""}
+                        maxH="calc(100vh - 202px)"
+                    >
                         {cardData?.activity.map((item) => (
                             <Flex gap="8px" width="100%" alignItems="center" key={item.id}>
                                 <AvatarRoot size="xs">
@@ -89,9 +105,19 @@ const CommentsAndActivity = ({ cardData }) => {
                                     borderRadius="4px"
                                     width="calc(100% - 39px)"
                                 >
-                                    <Text fontSize="14px" fontWeight="400" color="#161A1D">
-                                        {__(item.content, "zenboards")}
-                                    </Text>
+                                    <Text
+                                        dangerouslySetInnerHTML={{
+                                            __html: sprintf(
+                                                //translate : %s content
+                                                __('%s', "zenboards"),
+                                                item.content
+                                            )
+                                        }}
+                                        fontSize="14px"
+                                        fontWeight="400"
+                                        color="#161A1D"
+                                        wordBreak="break-all"
+                                    />
                                 </Flex>
                             </Flex>
                         ))}
@@ -99,11 +125,27 @@ const CommentsAndActivity = ({ cardData }) => {
                 </>
             ) : (
                 <>
-                    <Text fontSize="14px" fontWeight="600" mb="12px">
+                    <Text fontSize="14px" fontWeight="600" mb="12px" padding={resizeCard === "full" ? "0 16px" : ""}>
                         {__(`Comments (${cardData?.comments?.length})`, "zenboards")}
                     </Text>
 
-                    <Flex flexDirection="column" gap="12px">
+                    <Flex flexDirection="column" gap="12px"
+                        css={{
+                            '&::-webkit-scrollbar': {
+                                width: '8px',
+                            },
+                            '&::-webkit-scrollbar-track': {
+                                width: '6px',
+                            },
+                            '&::-webkit-scrollbar-thumb': {
+                                background: "#CBD1D7",
+                                borderRadius: '9999px',
+                            },
+                        }}
+                        overflowY="auto"
+                        padding={resizeCard === "full" ? "0 16px" : ""}
+                        maxH="calc(100vh - 220px)"
+                    >
                         {cardData?.comments.map((item) => {
                             const isEditingThisItem = editComment?.id === item.id;
 

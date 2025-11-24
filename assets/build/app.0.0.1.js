@@ -18146,7 +18146,8 @@ __webpack_require__.r(__webpack_exports__);
 
 
 const CommentsAndActivity = ({
-  cardData
+  cardData,
+  resizeCard
 }) => {
   const [editComment, setEditComment] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({
     id: null,
@@ -18200,10 +18201,26 @@ const CommentsAndActivity = ({
         fontSize: "14px",
         fontWeight: "600",
         mb: "12px",
+        padding: resizeCard === "full" ? "0 16px" : "",
         children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)(`Activity history`, "zenboards")
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Flex, {
         flexDirection: "column",
         gap: "12px",
+        css: {
+          '&::-webkit-scrollbar': {
+            width: '8px'
+          },
+          '&::-webkit-scrollbar-track': {
+            width: '6px'
+          },
+          '&::-webkit-scrollbar-thumb': {
+            background: "#CBD1D7",
+            borderRadius: '9999px'
+          }
+        },
+        overflowY: "auto",
+        padding: resizeCard === "full" ? "0 16px" : "",
+        maxH: "calc(100vh - 202px)",
         children: cardData?.activity.map(item => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Flex, {
           gap: "8px",
           width: "100%",
@@ -18221,10 +18238,15 @@ const CommentsAndActivity = ({
             borderRadius: "4px",
             width: "calc(100% - 39px)",
             children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Text, {
+              dangerouslySetInnerHTML: {
+                __html: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)(
+                //translate : %s content
+                (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('%s', "zenboards"), item.content)
+              },
               fontSize: "14px",
               fontWeight: "400",
               color: "#161A1D",
-              children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)(item.content, "zenboards")
+              wordBreak: "break-all"
             })
           })]
         }, item.id))
@@ -18234,10 +18256,26 @@ const CommentsAndActivity = ({
         fontSize: "14px",
         fontWeight: "600",
         mb: "12px",
+        padding: resizeCard === "full" ? "0 16px" : "",
         children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)(`Comments (${cardData?.comments?.length})`, "zenboards")
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Flex, {
         flexDirection: "column",
         gap: "12px",
+        css: {
+          '&::-webkit-scrollbar': {
+            width: '8px'
+          },
+          '&::-webkit-scrollbar-track': {
+            width: '6px'
+          },
+          '&::-webkit-scrollbar-thumb': {
+            background: "#CBD1D7",
+            borderRadius: '9999px'
+          }
+        },
+        overflowY: "auto",
+        padding: resizeCard === "full" ? "0 16px" : "",
+        maxH: "calc(100vh - 220px)",
         children: [cardData?.comments.map(item => {
           const isEditingThisItem = editComment?.id === item.id;
           return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Flex, {
@@ -19143,26 +19181,15 @@ const Full = ({
   cardStagePosition,
   formatForEdit,
   uploadFile,
-  handleResize
+  handleResize,
+  resizeCard
 }) => {
   var _values$title, _values$title2;
   const [isOpenAddDate, setOpenAddDate] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
   const [isOpenAddDateFromRight, setOpenAddDateFromRight] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_18__.DrawerBody, {
     p: "0 0 24px 24px",
-    css: {
-      '&::-webkit-scrollbar': {
-        width: '8px'
-      },
-      '&::-webkit-scrollbar-track': {
-        width: '6px'
-      },
-      '&::-webkit-scrollbar-thumb': {
-        background: "#CBD1D7",
-        borderRadius: '9999px'
-      }
-    },
-    overflowX: "hidden",
+    overflow: "hidden",
     children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_19__.Flex, {
       alignItems: "flex-start",
       justifyContent: "space-between",
@@ -19171,6 +19198,18 @@ const Full = ({
       height: "calc(100vh - 79px)",
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_20__.Box, {
         width: "calc(65% - 12px)",
+        css: {
+          '&::-webkit-scrollbar': {
+            width: '8px'
+          },
+          '&::-webkit-scrollbar-track': {
+            width: '6px'
+          },
+          '&::-webkit-scrollbar-thumb': {
+            background: "#CBD1D7",
+            borderRadius: '9999px'
+          }
+        },
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_21__.EditableRoot, {
           fontSize: "24px",
           fontWeight: "600",
@@ -19629,7 +19668,8 @@ const Full = ({
           p: "16px",
           children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Comments and activity', 'zenboards')
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsx)(_CommentsAndActivity__WEBPACK_IMPORTED_MODULE_16__["default"], {
-          cardData: cardData
+          cardData: cardData,
+          resizeCard: resizeCard
         })]
       })]
     })
@@ -19731,7 +19771,8 @@ const Medium = ({
   disableAssigneeEdit,
   cardStagePosition,
   formatForEdit,
-  uploadFile
+  uploadFile,
+  resizeCard
 }) => {
   const [isOpenAddDate, setOpenAddDate] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
   const [isOpenAddDateFromRight, setOpenAddDateFromRight] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
@@ -20165,7 +20206,8 @@ const Medium = ({
       hidden: true,
       onChange: e => Array.from(e.target.files).forEach(uploadFile)
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsx)(_CommentsAndActivity__WEBPACK_IMPORTED_MODULE_16__["default"], {
-      cardData: cardData
+      cardData: cardData,
+      resizeCard: resizeCard
     })]
   });
 };
@@ -20268,7 +20310,8 @@ const Sidebar = ({
   uploadFile,
   data,
   isComment,
-  isActivity
+  isActivity,
+  resizeCard
 }) => {
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_18__.DrawerBody, {
     p: "0 24px 24px 24px",
@@ -20656,7 +20699,8 @@ const Sidebar = ({
       hidden: true,
       onChange: e => Array.from(e.target.files).forEach(uploadFile)
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsx)(_CommentsAndActivity__WEBPACK_IMPORTED_MODULE_16__["default"], {
-      cardData: cardData
+      cardData: cardData,
+      resizeCard: resizeCard
     })]
   });
 };
@@ -21088,7 +21132,8 @@ const ViewTask = ({
                   cardStagePosition: cardStagePosition,
                   disableAssigneeEdit: disableAssigneeEdit,
                   formatForEdit: formatForEdit,
-                  uploadFile: uploadFile
+                  uploadFile: uploadFile,
+                  resizeCard: resizeCard
                 }), resizeCard === "xl" && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_components_ViewTaskDetails_Medium__WEBPACK_IMPORTED_MODULE_10__["default"], {
                   stageOptions: stageOptions,
                   currentBoard: currentBoard,
@@ -21108,7 +21153,8 @@ const ViewTask = ({
                   cardStagePosition: cardStagePosition,
                   disableAssigneeEdit: disableAssigneeEdit,
                   formatForEdit: formatForEdit,
-                  uploadFile: uploadFile
+                  uploadFile: uploadFile,
+                  resizeCard: resizeCard
                 }), resizeCard === "full" && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_components_ViewTaskDetails_Full__WEBPACK_IMPORTED_MODULE_11__["default"], {
                   stageOptions: stageOptions,
                   currentBoard: currentBoard,
@@ -21129,7 +21175,8 @@ const ViewTask = ({
                   disableAssigneeEdit: disableAssigneeEdit,
                   formatForEdit: formatForEdit,
                   uploadFile: uploadFile,
-                  handleResize: handleResize
+                  handleResize: handleResize,
+                  resizeCard: resizeCard
                 })]
               });
             }

@@ -24,7 +24,7 @@ import { loadingIcon } from '../../../../../../../../assets/icons';
 import Labels from '../../Labels';
 import CommentsAndActivity from '../../CommentsAndActivity';
 
-const Sidebar = ({ tabsData, stageOptions, currentBoard, dispatch, cardData, values, isEditingDesc, isOpenChecklistPopover, setOpenChecklistPopover, priorityOptions, currentColumn, hasAssignees, uploadedPreviews, setIsEditingDesc, setFieldValue, setCardStagePosition, disableAssigneeEdit, cardStagePosition, formatForEdit, uploadFile, data,isComment, isActivity }) => {
+const Sidebar = ({ tabsData, stageOptions, currentBoard, dispatch, cardData, values, isEditingDesc, isOpenChecklistPopover, setOpenChecklistPopover, priorityOptions, currentColumn, hasAssignees, uploadedPreviews, setIsEditingDesc, setFieldValue, setCardStagePosition, disableAssigneeEdit, cardStagePosition, formatForEdit, uploadFile, data,isComment, isActivity, resizeCard }) => {
     return (
         <Drawer.Body p="0 24px 24px 24px"
             css={{
@@ -343,7 +343,7 @@ const Sidebar = ({ tabsData, stageOptions, currentBoard, dispatch, cardData, val
                 onChange={(e) => Array.from(e.target.files).forEach(uploadFile)}
             />
 
-            <CommentsAndActivity cardData={cardData} />
+            <CommentsAndActivity cardData={cardData} resizeCard={resizeCard} />
         </Drawer.Body>
     );
 };
