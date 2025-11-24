@@ -112,7 +112,6 @@ const ActiveSprint = ({
                                     columns={columns}
                                     openCardId={openCardId}
                                     setOpenCardId={setOpenCardId}
-                                    sprints={matchedBoard?.sprints}
                                 />
                             ))}
                     </SortableContext>

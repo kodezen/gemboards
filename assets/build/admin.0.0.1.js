@@ -4664,7 +4664,6 @@ const sortColumn = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncT
     board_id
   };
   if (column_id) params.column_id = column_id;
-  if (sprint_id) params.sprint_id = sprint_id;
   try {
     const res = await (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_0__.makeRequest)('sort_column_order', params);
     thunkAPI.dispatch((0,_ZBRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_2__.showNotification)({

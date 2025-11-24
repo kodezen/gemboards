@@ -15,7 +15,6 @@ const SortableColumn = ({
   setCurrentColumnId,
   openCardId,
   setOpenCardId,
-  sprints,
 }) => {
   const { boardId } = useParams();
   const { data: kanabanBoards, scrumBoards } = useSelector((state) => state.boards);

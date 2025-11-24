@@ -2626,8 +2626,7 @@ const SortableCard = ({
   openCardId,
   setOpenCardId,
   onCardPriorityChange,
-  onCardDateChange,
-  isBacklog
+  onCardDateChange
 }) => {
   // Initialize useSortable with proper data
   const {
@@ -21652,8 +21651,7 @@ const SortableColumn = ({
   setColumns,
   setCurrentColumnId,
   openCardId,
-  setOpenCardId,
-  sprints
+  setOpenCardId
 }) => {
   const {
     boardId
@@ -24534,8 +24532,7 @@ const ActiveSprint = ({
             setColumns: setColumns,
             columns: columns,
             openCardId: openCardId,
-            setOpenCardId: setOpenCardId,
-            sprints: matchedBoard?.sprints
+            setOpenCardId: setOpenCardId
           }, column?.id))
         })]
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Flex, {
@@ -27572,7 +27569,6 @@ const sortColumn = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_3__.createAsyncT
     board_id
   };
   if (column_id) params.column_id = column_id;
-  if (sprint_id) params.sprint_id = sprint_id;
   try {
     const res = await (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_0__.makeRequest)('sort_column_order', params);
     thunkAPI.dispatch((0,_ZBRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_2__.showNotification)({

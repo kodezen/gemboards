@@ -1,5 +1,5 @@
-import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import { API, makeRequest, namespace, rest_url } from "@ZBUtils/helper";
+import { createAsyncThunk } from "@reduxjs/toolkit";
+import { makeRequest} from "@ZBUtils/helper";
 import { __ } from "@wordpress/i18n";
 import { showNotification } from "@ZBRedux/slices/notificationSlice/notificationSlice";
 
@@ -75,7 +75,6 @@ export const updateCard = createAsyncThunk('zenBoards/updateCard', async (cardDa
   }
 }
 );
-
 
 export const deleteCard = createAsyncThunk('zenBoards/deleteCard', ({ columnId, cardId, boardId, sprintId }, thunkAPI) => {
   try {

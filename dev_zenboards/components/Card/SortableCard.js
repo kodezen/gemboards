@@ -18,7 +18,6 @@ const SortableCard = ({
     setOpenCardId,
     onCardPriorityChange,
     onCardDateChange,
-    isBacklog,
 }) => {
     // Initialize useSortable with proper data
     const {

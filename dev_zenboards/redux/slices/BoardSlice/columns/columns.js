@@ -88,7 +88,6 @@ export const sortColumn = createAsyncThunk(
         };
 
         if(column_id) params.column_id = column_id;
-        if(sprint_id) params.sprint_id = sprint_id;
 
         try {
             const res = await makeRequest('sort_column_order', params);
