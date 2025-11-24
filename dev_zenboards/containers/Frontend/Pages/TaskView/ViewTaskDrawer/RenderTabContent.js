@@ -218,8 +218,6 @@ const RenderTabContent = ({
   cardData
 }) => {
   const { setFieldValue, handleSubmit, setSubmitting } = useFormikContext();
-
-
   const shouldRenderInput = isComment || (!isComment && !isActivity);
 
   return (

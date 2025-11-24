@@ -366,6 +366,18 @@ body.ReactModal__Body--open {
 .zenboards-tooltip--board-title .zenboards-tooltip__box--top {
   right: 58%;
 }
+.zenboards-tooltip--board-header .zenboards-tooltip__box {
+  color: #fff;
+  background: var(--zenboards-font-black);
+  padding: 2px 8px;
+  box-shadow: var(--zenboards-box-shadow);
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 14px;
+}
+.zenboards-tooltip--board-header .zenboards-tooltip__arrow--bottom {
+  border-color: transparent transparent var(--zenboards-font-black) transparent;
+}
 /*!*****************************************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/components/Mention/styles.scss ***!
   \*****************************************************************************************************************************************************************************************************************************************************************************************************/
@@ -1366,12 +1378,6 @@ h2.react-datepicker__current-month {
   transition: opacity 160ms ease, transform 160ms ease, visibility 0ms linear 0ms;
   pointer-events: auto;
 }
-/*!*******************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/containers/Frontend/Pages/TaskView/scrum/BacklogSprints/CreateSprint/styles.scss ***!
-  \*******************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
-.zenboards-complete-sprint-form .zenboards-select__menu-list {
-  height: 136px !important;
-}
 /*!*******************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/app.scss ***!
   \*******************************************************************************************************************************************************************************************************************************************************************************/
@@ -1584,6 +1590,8 @@ body {
   border: none;
   min-height: auto;
   padding: 4px 8px;
+  width: -moz-fit-content;
+  width: fit-content;
 }
 .zenboards-select--clear .zenboards-select__value-container {
   padding: 0;

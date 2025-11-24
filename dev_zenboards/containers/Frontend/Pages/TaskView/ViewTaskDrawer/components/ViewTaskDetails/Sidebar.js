@@ -22,8 +22,9 @@ import CheckListPopover from '../../Checklist/CheckListPopover';
 import CardDate from '../cardDate';
 import { loadingIcon } from '../../../../../../../../assets/icons';
 import Labels from '../../Labels';
+import CommentsAndActivity from '../../CommentsAndActivity';
 
-const Sidebar = ({ tabsData, stageOptions, currentBoard, dispatch, cardData, values, isEditingDesc, isOpenChecklistPopover, setOpenChecklistPopover, priorityOptions, currentColumn, hasAssignees, uploadedPreviews, setIsEditingDesc, setFieldValue, setCardStagePosition, disableAssigneeEdit, cardStagePosition, formatForEdit, uploadFile }) => {
+const Sidebar = ({ tabsData, stageOptions, currentBoard, dispatch, cardData, values, isEditingDesc, isOpenChecklistPopover, setOpenChecklistPopover, priorityOptions, currentColumn, hasAssignees, uploadedPreviews, setIsEditingDesc, setFieldValue, setCardStagePosition, disableAssigneeEdit, cardStagePosition, formatForEdit, uploadFile, data,isComment, isActivity }) => {
     return (
         <Drawer.Body p="0 24px 24px 24px"
             css={{
@@ -38,6 +39,7 @@ const Sidebar = ({ tabsData, stageOptions, currentBoard, dispatch, cardData, val
                     borderRadius: '9999px',
                 },
             }}
+            overflowX="hidden"
         >
             {/* STATUS */}
             <Flex alignItems="center" mb={2}>
@@ -341,10 +343,7 @@ const Sidebar = ({ tabsData, stageOptions, currentBoard, dispatch, cardData, val
                 onChange={(e) => Array.from(e.target.files).forEach(uploadFile)}
             />
 
-            <ZBTabs
-                tabs={tabsData}
-                defaultValue="all"
-            />
+            <CommentsAndActivity cardData={cardData} />
         </Drawer.Body>
     );
 };

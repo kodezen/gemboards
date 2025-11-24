@@ -120,23 +120,6 @@ const TaskFilter = ({
               >
                 <Form>
                   <Flex flexDirection="column" alignItems="center" width="100%">
-                    {/* <InputGroup flex="1" startElement={<Icon as={CiSearch} ml={3} />} m={4}>
-                      <Input
-                        placeholder={__('Search cards, members, and more...', 'zenboards')}
-                        value={searchText}
-                        onChange={(e) => setSearchText(e.target.value)}
-                        onKeyDown={(e) => {
-                          if (e.key === 'Enter') {
-                            onApply({
-                              search: e.currentTarget.value || '',
-                              stage: stage || '',
-                              assignee_ids: computeAssigneeIds(),
-                            });
-                          }
-                        }}
-                      />
-                    </InputGroup> */}
-
                     <Box
                       border="1px solid var(--zenboards-border-color)"
                       display="flex"

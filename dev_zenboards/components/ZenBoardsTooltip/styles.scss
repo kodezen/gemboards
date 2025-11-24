@@ -142,4 +142,18 @@
             }
         }
     }
+    &--board-header {
+        .zenboards-tooltip__box {
+            color: #fff;
+            background: var(--zenboards-font-black);
+            padding: 2px 8px;
+            box-shadow: var(--zenboards-box-shadow);
+            font-size: 10px;
+            font-weight: 400;
+            line-height: 14px;
+        }
+        .zenboards-tooltip__arrow--bottom {
+            border-color: transparent transparent var(--zenboards-font-black) transparent;
+        }
+    }
 }

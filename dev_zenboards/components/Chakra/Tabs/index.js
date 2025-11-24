@@ -9,6 +9,7 @@ const ZBTabs = ({
     externalItem,
     localStorageKey = "",
     onValueChange = () => { },
+    padding,
 }) => {
     // if you want to use localStorage then add need to add different referrence name for different tabs
     const getInitialTab = () => {
@@ -45,34 +46,8 @@ const ZBTabs = ({
             }}
             defaultValue={defaultValue}
         >
-            <>
-                {externalItem ? (
-                    <Flex justifyContent="space-between" alignItems="center" borderBottom="1px solid var(--zenboards-border-color)" position="relative" padding="0 16px">
-                        <Tabs.List borderBottomWidth="0">
-                            {tabs.map((tab) => (
-                                <Tabs.Trigger
-                                    key={tab.value}
-                                    value={tab.value}
-                                    fontSIze="14px"
-                                    fontWeight="400"
-                                    color="var(--zenboards-font-color)"
-                                    _selected={{
-                                        borderBottom: "2px solid var(--zenboards-primary-color)",
-                                        color: "var(--zenboards-primary-color)",
-                                        fontWeight: "500",
-                                    }}
-                                >
-                                    {tab?.icon && <Icon boxSize="16px">{tab?.icon}</Icon>}
-                                    {tab?.label}
-                                </Tabs.Trigger>
-                            ))}
-                        </Tabs.List>
-
-                        <Tabs.List borderBottomWidth="0">
-                            {externalItem}
-                        </Tabs.List>
-                    </Flex>
-                ) : (
+            {externalItem ? (
+                <Flex justifyContent="space-between" alignItems="center" borderBottom="1px solid var(--zenboards-border-color)" position="relative" padding="0 16px">
                     <Tabs.List borderBottomWidth="0">
                         {tabs.map((tab) => (
                             <Tabs.Trigger
@@ -87,21 +62,45 @@ const ZBTabs = ({
                                     fontWeight: "500",
                                 }}
                             >
-                                {tab?.icon && <Icon boxSize="16px">{tab?.icon}</Icon>}
+                                <Icon boxSize="16px">{tab?.icon}</Icon>
                                 {tab?.label}
                             </Tabs.Trigger>
                         ))}
                     </Tabs.List>
-                )}
+
+                    <Tabs.List borderBottomWidth="0">
+                        {externalItem}
+                    </Tabs.List>
+                </Flex>
+            ) : (
+                <Tabs.List borderBottomWidth="0" padding={padding}>
+                    {tabs.map((tab) => (
+                        <Tabs.Trigger
+                            key={tab.value}
+                            value={tab.value}
+                            fontSIze="14px"
+                            fontWeight="400"
+                            color="var(--zenboards-font-color)"
+                            _selected={{
+                                borderBottom: "2px solid var(--zenboards-primary-color)",
+                                color: "var(--zenboards-primary-color)",
+                                fontWeight: "500",
+                            }}
+                        >
+                            {tab?.icon && <Icon boxSize="16px">{tab?.icon}</Icon>}
+                            {tab?.label}
+                        </Tabs.Trigger>
+                    ))}
+                </Tabs.List>
+            )}
+
             {tabs.map((tab) => (
                 tab.value === currentTab && (
-                    <Tabs.Content key={tab.value} value={tab.value} p="0">
+                    <Tabs.Content key={tab.value} value={tab.value} padding={padding}>
                         {tab.content}
                     </Tabs.Content>
                 )
             ))}
-            </>
-
         </Tabs.Root>
     );
 };
