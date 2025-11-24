@@ -1590,6 +1590,8 @@ body {
   border: none;
   min-height: auto;
   padding: 4px 8px;
+  width: -moz-fit-content;
+  width: fit-content;
 }
 .zenboards-select--clear .zenboards-select__value-container {
   padding: 0;
