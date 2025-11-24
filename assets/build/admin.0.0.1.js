@@ -3028,55 +3028,53 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_11__.createSlice
       const card = column.cards.find(c => Number(c.task_id) === Number(task_id));
       if (!card) return;
       card.comments = card.comments.filter(item => Number(item.id) !== Number(comment_id));
-    }).addCase(_checkList_checkList__WEBPACK_IMPORTED_MODULE_8__.addCheckListInCard.fulfilled, (state, action) => {
-      const {
-        res,
-        board_id,
-        column_id,
-        task_id
-      } = action.payload;
-      const board = state.data.find(b => Number(b.id) === Number(board_id));
-      if (!board) return;
-      const column = board.columns.find(c => Number(c.id) === Number(column_id));
-      if (!column) return;
-      const card = column.cards.find(c => Number(c.task_id) === Number(task_id));
-      if (!card) return;
-      card.checklist = [...card.checklist, res];
-    }).addCase(_checkList_checkList__WEBPACK_IMPORTED_MODULE_8__.deleteCheckListInCard.fulfilled, (state, action) => {
-      const {
-        res,
-        board_id,
-        column_id,
-        task_id,
-        checklist_id
-      } = action.payload;
-      const board = state.data.find(b => Number(b.id) === Number(board_id));
-      if (!board) return;
-      const column = board.columns.find(c => Number(c.id) === Number(column_id));
-      if (!column) return;
-      const card = column.cards.find(c => Number(c.task_id) === Number(task_id));
-      if (!card) return;
-      card.checklist = card.checklist.filter(checkList => Number(checkList?.id) !== Number(checklist_id));
-    }).addCase(_checkList_checkList__WEBPACK_IMPORTED_MODULE_8__.toggleCheckListItem.fulfilled, (state, action) => {
-      const {
-        res,
-        board_id,
-        column_id,
-        task_id,
-        checklist_id,
-        is_checked
-      } = action.payload;
-      const board = state.data.find(b => Number(b.id) === Number(board_id));
-      if (!board) return;
-      const column = board.columns.find(c => Number(c.id) === Number(column_id));
-      if (!column) return;
-      const card = column.cards.find(c => Number(c.task_id) === Number(task_id));
-      if (!card) return;
-      const checklistItem = card.checklist.find(item => Number(item.id) === Number(checklist_id));
-      if (checklistItem) {
-        checklistItem.is_checked = is_checked;
-      }
-    }).addCase(_TaskDetailsActions_TaskDetailsActions__WEBPACK_IMPORTED_MODULE_9__.setTaskPriority.fulfilled, (state, action) => {
+    })
+    // .addCase(addCheckListInCard.fulfilled, (state, action) => {
+    //     const { res, board_id, column_id, task_id } = action.payload;
+
+    //     const board = state.data.find(b => Number(b.id) === Number(board_id));
+    //     if (!board) return;
+
+    //     const column = board.columns.find(c => Number(c.id) === Number(column_id));
+    //     if (!column) return;
+
+    //     const card = column.cards.find(c => Number(c.task_id) === Number(task_id));
+    //     if (!card) return;
+    //     card.checklist = [...card.checklist, res];
+    // })
+    // .addCase(deleteCheckListInCard.fulfilled, (state, action) => {
+    //     const { res, board_id, column_id, task_id, checklist_id } = action.payload;
+
+    //     const board = state.data.find(b => Number(b.id) === Number(board_id));
+    //     if (!board) return;
+
+    //     const column = board.columns.find(c => Number(c.id) === Number(column_id));
+    //     if (!column) return;
+
+    //     const card = column.cards.find(c => Number(c.task_id) === Number(task_id));
+    //     if (!card) return;
+
+    //     card.checklist = card.checklist.filter(checkList => Number(checkList?.id) !== Number(checklist_id));
+    // })
+    // .addCase(toggleCheckListItem.fulfilled, (state, action) => {
+    //     const { res, board_id, column_id, task_id, checklist_id, is_checked } = action.payload;
+
+    //     const board = state.data.find(b => Number(b.id) === Number(board_id));
+    //     if (!board) return;
+
+    //     const column = board.columns.find(c => Number(c.id) === Number(column_id));
+    //     if (!column) return;
+
+    //     const card = column.cards.find(c => Number(c.task_id) === Number(task_id));
+    //     if (!card) return;
+
+    //     const checklistItem = card.checklist.find(item => Number(item.id) === Number(checklist_id));
+    //     if (checklistItem) {
+    //         checklistItem.is_checked = is_checked;
+    //     }
+
+    // })
+    .addCase(_TaskDetailsActions_TaskDetailsActions__WEBPACK_IMPORTED_MODULE_9__.setTaskPriority.fulfilled, (state, action) => {
       const {
         board_id,
         column_id,

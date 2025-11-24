@@ -20,6 +20,13 @@ class Checklist extends AbstractAjaxHandler {
 					'label'   => 'string',
 				],
 			],
+			'fetch_checklist_group' => [
+				'callback'   => [ $this, 'fetch_checklist_group' ],
+				'permission' => 'manage_tasks',
+				'fields'     => [
+					'card_id' => 'integer',
+				],
+			],
 			'update_checklist_group' => [
 				'callback'   => [ $this, 'update_checklist_group' ],
 				'permission' => 'manage_tasks',
@@ -113,6 +120,64 @@ class Checklist extends AbstractAjaxHandler {
 			'created_at' => ! empty( $checklist_group->get_date_created_at() ) ? $checklist_group->get_date_created_at()->format( 'Y-m-d H:i:s' ) : null,
 			'updated_at' => ! empty( $checklist_group->get_date_updated_at() ) ? $checklist_group->get_date_updated_at()->format( 'Y-m-d H:i:s' ) : null,
 		] ) );
+	}
+	
+	public function fetch_checklist_group( array $payload ) { // Nirob bhai need to cross check this ajax 
+
+		if ( ! isset( $payload['card_id'] ) ) {
+			wp_send_json_error([
+				'message' => __( 'Card ID is required.', 'zenboards' )
+			]);
+		}
+
+		$card_id = intval( $payload['card_id'] );
+		$card    = Helper::get_card( $card_id );
+
+		if ( ! $card ) {
+			wp_send_json_error([
+				'message' => __( 'Invalid Card ID.', 'zenboards' )
+			]);
+		}
+		
+		$groups = $card->get_checklist_groups();
+
+		$response = [];
+
+		foreach ( $groups as $group ) {
+
+			$items = $group->get_checklists();
+
+			$formatted_items = array_map( function( $item ) {
+				return array_merge(
+					$item->get_data(),
+					[
+						'id'         => $item->get_id(),
+						'created_at' => $item->get_date_created_at()
+							? $item->get_date_created_at()->format('Y-m-d H:i:s')
+							: null,
+						'updated_at' => $item->get_date_updated_at()
+							? $item->get_date_updated_at()->format('Y-m-d H:i:s')
+							: null,
+					]
+				);
+			}, $items );
+
+			$response[] = array_merge(
+				$group->get_data(),
+				[
+					'id'         => $group->get_id(),
+					'created_at' => $group->get_date_created_at()
+						? $group->get_date_created_at()->format('Y-m-d H:i:s')
+						: null,
+					'updated_at' => $group->get_date_updated_at()
+						? $group->get_date_updated_at()->format('Y-m-d H:i:s')
+						: null,
+					'items'      => $formatted_items
+				]
+			);
+		}
+
+		wp_send_json_success( $response );
 	}
 
 	public function update_checklist_group( array $payload ) {
