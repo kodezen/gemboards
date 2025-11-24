@@ -24134,7 +24134,7 @@ const TaskView = () => {
         columns: matchedBoard?.columns || [],
         onApply: handleApplyFilters
       })]
-    }), !isBacklogTab && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_ViewTaskDrawer_index_js__WEBPACK_IMPORTED_MODULE_12__.ViewTaskDetails, {
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_ViewTaskDrawer_index_js__WEBPACK_IMPORTED_MODULE_12__.ViewTaskDetails, {
       isBacklog: Boolean(isBacklogTab)
     })]
   });
@@ -24365,11 +24365,13 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
 /* harmony import */ var _ZBComponents_Modal_ReactFormikModal__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @ZBComponents/Modal/ReactFormikModal */ "./dev_zenboards/components/Modal/ReactFormikModal.js");
 /* harmony import */ var _FormInner__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./FormInner */ "./dev_zenboards/containers/Frontend/Pages/TaskView/scrum/BacklogSprints/CreateSprint/FormInner.js");
-/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/dist/react-redux.mjs");
+/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/dist/react-redux.mjs");
 /* harmony import */ var _ZBRedux_slices_BoardSlice_sprints_sprints__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @ZBRedux/slices/BoardSlice/sprints/sprints */ "./dev_zenboards/redux/slices/BoardSlice/sprints/sprints.js");
 /* harmony import */ var _ZBRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @ZBRedux/slices/notificationSlice/notificationSlice */ "./dev_zenboards/redux/slices/notificationSlice/notificationSlice.js");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__);
+/* harmony import */ var _ZBRedux_slices_BoardSlice_BoardSlice__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @ZBRedux/slices/BoardSlice/BoardSlice */ "./dev_zenboards/redux/slices/BoardSlice/BoardSlice.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__);
+
 
 
 
@@ -24382,11 +24384,10 @@ const CreateSprint = ({
   isOpen = false,
   onClose,
   currentBoard,
-  currentColumnId = null,
-  isUpdateAction = false
+  currentColumnId = null
 }) => {
   var _currentBoard$sprints;
-  const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_7__.useDispatch)();
+  const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_8__.useDispatch)();
   const currentSprint = currentBoard?.sprints.find(column => Number(column.id) === Number(currentColumnId));
   const getInitialValues = () => {
     if (currentSprint) {
@@ -24422,7 +24423,7 @@ const CreateSprint = ({
     label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('New Sprint', 'zenboards'),
     value: 'new_sprint'
   }];
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZBComponents_Modal_ReactFormikModal__WEBPACK_IMPORTED_MODULE_2__["default"], {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ZBComponents_Modal_ReactFormikModal__WEBPACK_IMPORTED_MODULE_2__["default"], {
     onRequestClose: onClose,
     isOpen: isOpen,
     title: title,
@@ -24467,6 +24468,7 @@ const CreateSprint = ({
           }
           ;
           dispatch((0,_ZBRedux_slices_BoardSlice_sprints_sprints__WEBPACK_IMPORTED_MODULE_4__.completeSprint)(params)).finally(() => {
+            if (values.move_cards === 'new_sprint') dispatch((0,_ZBRedux_slices_BoardSlice_BoardSlice__WEBPACK_IMPORTED_MODULE_6__.getBoard)(currentBoard?.id));
             onClose();
             setSubmitting(false);
           });
@@ -24485,7 +24487,7 @@ const CreateSprint = ({
         });
       }
     },
-    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_FormInner__WEBPACK_IMPORTED_MODULE_3__["default"], {
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_FormInner__WEBPACK_IMPORTED_MODULE_3__["default"], {
       completeSprintOptions: completeSprintOptions
     })
   });
@@ -24539,7 +24541,7 @@ __webpack_require__.r(__webpack_exports__);
 
 function BacklogSprints(props) {
   const {
-    handleSprintDragEnd,
+    handleBacklogDragEnd,
     handleSprintDragStart,
     sprintSensors,
     setActiveColumn,
@@ -24594,7 +24596,7 @@ function BacklogSprints(props) {
         return (0,_dnd_kit_core__WEBPACK_IMPORTED_MODULE_2__.rectIntersection)(args);
       },
       onDragEnd: event => {
-        handleSprintDragEnd(event);
+        handleBacklogDragEnd(event);
         setActiveColumn(null);
       },
       onDragCancel: () => {

@@ -8,7 +8,7 @@ import SprintSortableColumn from '../../components/SortableColumn/SprintSortable
 
 export default function BacklogSprints(props) {
     const {
-        handleSprintDragEnd,
+        handleBacklogDragEnd,
         handleSprintDragStart,
         sprintSensors,
         setActiveColumn,
@@ -67,7 +67,7 @@ export default function BacklogSprints(props) {
                     return rectIntersection(args);
                 }}
                 onDragEnd={(event) => {
-                    handleSprintDragEnd(event);
+                    handleBacklogDragEnd(event);
                     setActiveColumn(null);
                 }}
                 onDragCancel={() => {

@@ -284,7 +284,7 @@ const TaskView = () => {
                 </>
             )}
 
-            {!isBacklogTab && <ViewTaskDetails isBacklog={Boolean(isBacklogTab)} />}
+            <ViewTaskDetails isBacklog={Boolean(isBacklogTab)} />
         </>
     );
 };

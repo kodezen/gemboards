@@ -5,13 +5,13 @@ import FormInner from './FormInner';
 import { useDispatch } from 'react-redux';
 import { completeSprint, createSprint, startSprint } from '@ZBRedux/slices/BoardSlice/sprints/sprints';
 import { showNotification } from '@ZBRedux/slices/notificationSlice/notificationSlice';
+import { getBoard } from '@ZBRedux/slices/BoardSlice/BoardSlice';
 
 const CreateSprint = ({
     isOpen = false,
     onClose,
     currentBoard,
     currentColumnId = null,
-    isUpdateAction = false
 }) => {
 
     const dispatch = useDispatch();
@@ -98,6 +98,7 @@ const CreateSprint = ({
 
                         dispatch(completeSprint(params))
                         .finally(()=>{
+                            if(values.move_cards === 'new_sprint') dispatch(getBoard(currentBoard?.id));
                             onClose();
                             setSubmitting(false);
                         })
