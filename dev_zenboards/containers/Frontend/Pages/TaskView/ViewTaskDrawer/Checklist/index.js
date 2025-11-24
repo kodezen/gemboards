@@ -287,7 +287,7 @@ const Checklist = ({ checkListData, setCheckListData }) => {
                                                 setEditedLabel(task.label);
                                             }}
                                         >
-                                            {task.label}
+                                            {task?.label}
                                         </Text>
                                     )}
 

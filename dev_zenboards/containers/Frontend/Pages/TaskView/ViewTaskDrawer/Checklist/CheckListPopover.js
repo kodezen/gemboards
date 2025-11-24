@@ -21,14 +21,23 @@ const CheckListPopover = ({ isOpenChecklistPopover, setOpenChecklistPopover }) =
 
     const handleAddChecklistGroup = () => {
         makeRequest('create_checklist_group', {
-            label: labelData,
+            label: "CheckList",
             card_id: values.id
         }).then(res => {
             if (res) {
-                setCheckListData(prev => [...prev, res])
+                makeRequest('add_checklist_item', {
+                    label: labelData,
+                    checklist_group_id: res.id 
+                }).then((itemRes) => {
+                    setCheckListData(prev => [...prev, {
+                        ...res,
+                        items: [{...itemRes}]
+                    }])
+                })
             }
             setShowPlaceGroupHolder(false);
             setOpenChecklistPopover(false);
+            setLabelData("")
         })
     }
 
@@ -39,7 +48,7 @@ const CheckListPopover = ({ isOpenChecklistPopover, setOpenChecklistPopover }) =
             setCheckListData(res);
         })
     }
-    
+
     useEffect(() => {
         fetchCheckListGroup();
     }, [])
