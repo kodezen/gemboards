@@ -7,7 +7,7 @@ import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
 import Select from 'react-select';
 
-import './styles.scss'
+import './styles.scss';
 
 const FormInner = ({ completeSprintOptions }) => {
     const { values, setFieldValue } = useFormikContext();

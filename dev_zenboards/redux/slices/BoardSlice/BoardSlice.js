@@ -425,7 +425,7 @@ const boardSlice = createSlice({
                 const newCard = getInitialCardData(cardData);
                 const boardId = Number(cardData?.board_id);
 
-                const isBacklogCard = cardData?.sprint_id === 0;
+                const isBacklogCard = !Boolean(cardData?.sprint_id) && !Boolean(cardData?.column_id);
                 if (isBacklogCard) {
                     const foundBoard = state.scrumBoards.find(board => Number(board.id) === Number(boardId));
                     if (!foundBoard) return;
@@ -474,7 +474,7 @@ const boardSlice = createSlice({
             .addCase(createCard.fulfilled, (state, action) => {
                 const { columnId, res: newCard, boardId, cardData } = action.payload;
 
-                const isBacklogCard = newCard?.sprint_id === 0;
+                const isBacklogCard = !Boolean(newCard?.sprint_id) && !Boolean(newCard?.column_id);
                 const isBacklogSprintCard = newCard?.sprint_id !== 0;
 
                 if (isBacklogCard) {
@@ -527,7 +527,7 @@ const boardSlice = createSlice({
                 const cardData = action.meta.arg;
                 const boardId = Number(cardData.board_id);
 
-                if (cardData?.sprint_id === 0) {
+                if (cardData?.sprint_id === 0 && cardData?.column_id === 0) {
                     const foundBoard = state.scrumBoards.find(board => Number(board.id) === Number(boardId));
                     if (!foundBoard) return;
 

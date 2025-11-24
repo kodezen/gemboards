@@ -11,7 +11,6 @@ import { LuFlag, LuPencilLine, LuTag } from 'react-icons/lu';
 import ZBTabs from '@ZBComponents/Chakra/Tabs';
 import { FaRegFileAlt, FaRegUser } from 'react-icons/fa';
 import { IoIosCheckboxOutline, IoMdCloseCircle } from 'react-icons/io';
-import { CustomOption, CustomSingleValue, PriorityPlaceholder } from '@ZBComponents/ZenSelect';
 import SelectAndAddMembers from '@ZBComponents/SelectAndAddMembers';
 import { MdPersonAddAlt1 } from 'react-icons/md';
 import ResizeAbleTextArea from '@ZBComponents/ResizeAbleTextArea';
@@ -23,8 +22,9 @@ import CardDate from '../cardDate';
 import { loadingIcon } from '../../../../../../../../assets/icons';
 import Labels from '../../Labels';
 import CommentsAndActivity from '../../CommentsAndActivity';
+import CardStage from '../cardStage';
 
-const Sidebar = ({ tabsData, stageOptions, currentBoard, dispatch, cardData, values, isEditingDesc, isOpenChecklistPopover, setOpenChecklistPopover, priorityOptions, currentColumn, hasAssignees, uploadedPreviews, setIsEditingDesc, setFieldValue, setCardStagePosition, disableAssigneeEdit, cardStagePosition, formatForEdit, uploadFile, data,isComment, isActivity }) => {
+const Sidebar = ({isBacklog, tabsData, currentBoard, dispatch, cardData, values, isEditingDesc, isOpenChecklistPopover, setOpenChecklistPopover, priorityOptions, hasAssignees, uploadedPreviews, setIsEditingDesc, setFieldValue, disableAssigneeEdit, formatForEdit, uploadFile, data, isComment, isActivity }) => {
     return (
         <Drawer.Body p="0 24px 24px 24px"
             css={{
@@ -50,39 +50,10 @@ const Sidebar = ({ tabsData, stageOptions, currentBoard, dispatch, cardData, val
                     </Text>
                 </Flex>
 
-                <Select
-                    name='move_task.column_id'
-                    options={stageOptions}
-                    placeholder={<>
-                        {currentBoard?.columns?.find(column => column?.id === cardData?.column_id)?.title ? (
-                            __(capitalizeFirstLetter(currentBoard?.columns?.find(column => column?.id === cardData?.column_id)?.title), "zenboards")
-                        ) : (
-                            __("Move card", "zenboards")
-                        )}
-                        <Icon as={RiArrowDownSLine} size="sm" />
-                    </>}
-                    classNamePrefix="zenboards-select"
-                    className="zenboards-select zenboards-select--clear zenboards-select--move-card"
-                    components={{
-                        Option: CustomOption,
-                        SingleValue: CustomSingleValue,
-                        Placeholder: PriorityPlaceholder
-                    }}
-                    onChange={(option) => {
-                        setCardStagePosition({
-                            ...cardStagePosition,
-                            column_id: option.value
-                        })
-                        dispatch(moveCard({
-                            column_id: option.value,
-                            card_id: cardData.id,
-                            board_id: parseInt(cardData.board_id),
-                        }))
-                    }}
-                    defaultValue={{
-                        value: currentColumn?.id,
-                        label: currentColumn?.title,
-                    }}
+                <CardStage
+                    cardData={cardData}
+                    currentBoard={currentBoard}
+                    isBacklog={isBacklog}
                 />
             </Flex>
 

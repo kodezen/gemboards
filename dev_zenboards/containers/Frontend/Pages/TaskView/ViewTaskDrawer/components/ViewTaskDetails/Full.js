@@ -23,8 +23,9 @@ import { loadingIcon } from '../../../../../../../../assets/icons';
 import Labels from '../../Labels';
 import CustomDateDropdown from '../../CustomDateSelector';
 import CommentsAndActivity from '../../CommentsAndActivity';
+import CardStage from '../cardStage';
 
-const Full = ({ tabsData, stageOptions, currentBoard, dispatch, cardData, values, isEditingDesc, isOpenChecklistPopover, setOpenChecklistPopover, priorityOptions, currentColumn, hasAssignees, uploadedPreviews, setIsEditingDesc, setFieldValue, setCardStagePosition, disableAssigneeEdit, cardStagePosition, formatForEdit, uploadFile, handleResize }) => {
+const Full = ({ isBacklog, tabsData, stageOptions, currentBoard, dispatch, cardData, values, isEditingDesc, isOpenChecklistPopover, setOpenChecklistPopover, priorityOptions, currentColumn, hasAssignees, uploadedPreviews, setIsEditingDesc, setFieldValue, setCardStagePosition, disableAssigneeEdit, cardStagePosition, formatForEdit, uploadFile, handleResize }) => {
     const [isOpenAddDate, setOpenAddDate] = useState(false);
     const [isOpenAddDateFromRight, setOpenAddDateFromRight] = useState(false);
     return (
@@ -79,39 +80,10 @@ const Full = ({ tabsData, stageOptions, currentBoard, dispatch, cardData, values
                                     </Text>
                                 </Flex>
 
-                                <Select
-                                    name='move_task.column_id'
-                                    options={stageOptions}
-                                    placeholder={<>
-                                        {currentBoard?.columns?.find(column => column?.id === cardData?.column_id)?.title ? (
-                                            __(capitalizeFirstLetter(currentBoard?.columns?.find(column => column?.id === cardData?.column_id)?.title), "zenboards")
-                                        ) : (
-                                            __("Move card", "zenboards")
-                                        )}
-                                        <Icon as={RiArrowDownSLine} size="sm" />
-                                    </>}
-                                    classNamePrefix="zenboards-select"
-                                    className="zenboards-select zenboards-select--clear zenboards-select--move-card"
-                                    components={{
-                                        Option: CustomOption,
-                                        SingleValue: CustomSingleValue,
-                                        Placeholder: PriorityPlaceholder
-                                    }}
-                                    onChange={(option) => {
-                                        setCardStagePosition({
-                                            ...cardStagePosition,
-                                            column_id: option.value
-                                        })
-                                        dispatch(moveCard({
-                                            column_id: option.value,
-                                            card_id: cardData.id,
-                                            board_id: parseInt(cardData.board_id),
-                                        }))
-                                    }}
-                                    defaultValue={{
-                                        value: currentColumn?.id,
-                                        label: currentColumn?.title,
-                                    }}
+                                <CardStage
+                                    cardData={cardData}
+                                    currentBoard={currentBoard}
+                                    isBacklog={isBacklog}
                                 />
                             </Flex>
 
@@ -400,8 +372,8 @@ const Full = ({ tabsData, stageOptions, currentBoard, dispatch, cardData, values
                 <Box width="calc(35% - 12px)" pb="16px" borderLeft="1px solid var(--zenboards-border-color)" minHeight="100%" maxHeight="fit-content">
                     <Text fontSize="16px" fontWeight="500" lineHeight="24px" color="var(--zenboards-font-black)" bg="#fff" p="16px">
                         {__('Comments and activity', 'zenboards')}
-                    </Text> 
-                    
+                    </Text>
+
                     <CommentsAndActivity cardData={cardData} />
                 </Box>
             </Flex>

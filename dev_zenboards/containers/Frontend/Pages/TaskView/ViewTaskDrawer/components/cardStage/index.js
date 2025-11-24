@@ -65,20 +65,20 @@ export default function CardStage({
                 value: 'backlog',
                 label: 'Backlog'
             },
-            ...currentBoard?.sprints?.map((column) => ({
+            ...(Boolean(currentBoard?.sprints?.length) ? currentBoard?.sprints?.map((column) => ({
                 value: column.id,
                 label: column.title,
-            }))
+            })) : [])
         ],
         [
             {
                 value: 'backlog',
                 label: 'Backlog'
             },
-            ...currentBoard?.sprints?.map((column) => ({
+            ...(Boolean(currentBoard?.sprints?.length) ? currentBoard?.sprints?.map((column) => ({
                 value: column.id,
                 label: column.title,
-            }))
+            })) : [])
         ],
         currentBoard?.columns?.map((column) => ({
             value: column.id,

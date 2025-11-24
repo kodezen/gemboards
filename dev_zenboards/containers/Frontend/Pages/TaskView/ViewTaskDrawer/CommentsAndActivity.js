@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 import {
     AvatarFallback,
     AvatarImage,
@@ -87,9 +87,18 @@ const CommentsAndActivity = ({ cardData }) => {
                                     borderRadius="4px"
                                     width="calc(100% - 39px)"
                                 >
-                                    <Text fontSize="14px" fontWeight="400" color="#161A1D">
-                                        {__(item.content, "zenboards")}
-                                    </Text>
+                                    <Text
+                                        dangerouslySetInnerHTML={{
+                                            __html: sprintf(
+                                                //translate : %s content
+                                                __('%s', "zenboards"),
+                                                item.content
+                                            )
+                                        }}
+                                        fontSize="14px"
+                                        fontWeight="400"
+                                        color="#161A1D"
+                                    />
                                 </Flex>
                             </Flex>
                         ))}

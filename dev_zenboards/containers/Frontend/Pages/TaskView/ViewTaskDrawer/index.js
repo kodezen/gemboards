@@ -202,22 +202,19 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, isBacklog, disableAssigne
 
                                         {resizeCard === "lg" && (
                                             <Sidebar
-                                                stageOptions={stageOptions}
                                                 currentBoard={currentBoard}
                                                 dispatch={dispatch}
                                                 cardData={cardData}
+                                                isBacklog={isBacklog}
                                                 values={values}
                                                 setFieldValue={setFieldValue}
                                                 isEditingDesc={isEditingDesc}
                                                 isOpenChecklistPopover={isOpenChecklistPopover}
                                                 setOpenChecklistPopover={setOpenChecklistPopover}
                                                 priorityOptions={priorityOptions}
-                                                currentColumn={currentColumn}
                                                 hasAssignees={hasAssignees}
                                                 uploadedPreviews={uploadedPreviews}
                                                 setIsEditingDesc={setIsEditingDesc}
-                                                setCardStagePosition={setCardStagePosition}
-                                                cardStagePosition={cardStagePosition}
                                                 disableAssigneeEdit={disableAssigneeEdit}
                                                 formatForEdit={formatForEdit}
                                                 uploadFile={uploadFile}
@@ -226,22 +223,19 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, isBacklog, disableAssigne
 
                                         {resizeCard === "xl" && (
                                             <Medium
-                                                stageOptions={stageOptions}
                                                 currentBoard={currentBoard}
                                                 dispatch={dispatch}
                                                 cardData={cardData}
+                                                isBacklog={isBacklog}
                                                 values={values}
                                                 setFieldValue={setFieldValue}
                                                 isEditingDesc={isEditingDesc}
                                                 isOpenChecklistPopover={isOpenChecklistPopover}
                                                 setOpenChecklistPopover={setOpenChecklistPopover}
                                                 priorityOptions={priorityOptions}
-                                                currentColumn={currentColumn}
                                                 hasAssignees={hasAssignees}
                                                 uploadedPreviews={uploadedPreviews}
                                                 setIsEditingDesc={setIsEditingDesc}
-                                                setCardStagePosition={setCardStagePosition}
-                                                cardStagePosition={cardStagePosition}
                                                 disableAssigneeEdit={disableAssigneeEdit}
                                                 formatForEdit={formatForEdit}
                                                 uploadFile={uploadFile}
@@ -250,7 +244,7 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, isBacklog, disableAssigne
 
                                         {resizeCard === "full" && (
                                             <Full
-                                                stageOptions={stageOptions}
+                                                isBacklog={isBacklog}
                                                 currentBoard={currentBoard}
                                                 dispatch={dispatch}
                                                 cardData={cardData}
@@ -260,12 +254,9 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, isBacklog, disableAssigne
                                                 isOpenChecklistPopover={isOpenChecklistPopover}
                                                 setOpenChecklistPopover={setOpenChecklistPopover}
                                                 priorityOptions={priorityOptions}
-                                                currentColumn={currentColumn}
                                                 hasAssignees={hasAssignees}
                                                 uploadedPreviews={uploadedPreviews}
                                                 setIsEditingDesc={setIsEditingDesc}
-                                                setCardStagePosition={setCardStagePosition}
-                                                cardStagePosition={cardStagePosition}
                                                 disableAssigneeEdit={disableAssigneeEdit}
                                                 formatForEdit={formatForEdit}
                                                 uploadFile={uploadFile}
