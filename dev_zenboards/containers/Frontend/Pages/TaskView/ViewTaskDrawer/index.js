@@ -16,7 +16,7 @@ import { moveCard, updateCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
 import { ajax_url, zenboards_nonce, capitalizeFirstLetter, useQuery, plugin_root_url, } from '@ZBUtils/helper';
 import { RiArrowDownSLine, RiArrowRightSLine, RiCloseLargeLine } from 'react-icons/ri';
 import { GoPlus } from 'react-icons/go';
-import { LuFlag, LuPencilLine, LuTag } from 'react-icons/lu';
+import { LuFlag, LuFullscreen, LuPencilLine, LuTag } from 'react-icons/lu';
 import { loadingIcon } from '../../../../../../assets/icons';
 import ZBTabs from '@ZBComponents/Chakra/Tabs';
 import RenderTabContent from './RenderTabContent';
@@ -33,6 +33,9 @@ import AttachmentViewer from '@ZBComponents/AttachmentViewer';
 import { FiExternalLink } from 'react-icons/fi';
 import { PiResizeThin } from "react-icons/pi";
 import { commonBtn } from '../../../../../../assets/scss/chakra';
+import { BsReverseLayoutSidebarReverse } from 'react-icons/bs';
+import { fullIcon, mediumIcon, sidebarIcon } from '../../../../../../assets/staticIcons';
+import ZBMenu from '@ZBComponents/Chakra/ZBMenu';
 
 const priorityOptions = [
     { value: 'high', label: <Text as="span" display="flex" alignItems="center" gap="6px" fontSize="14px"><LuFlag color="#C9372C" /> {__('High', 'zenboards')}</Text> },
@@ -209,14 +212,30 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
                                                     </Button>
                                                 </ZenBoardsTooltip>
 
-                                                <ZenBoardsTooltip content={__("Resize", "zenboards")} position="bottom" suffix="board-header">
-                                                    <Button 
-                                                        {...commonBtn} variant="plain" p="6px" size="xs" border="1px solid var(--zenboards-border-color)" _hover={{ bg: "var(--zenboards-secondary-color)" }}
-                                                        onClick={() => setResizeCard(resizeCard === "lg" ? "full" : "lg")}
-                                                    >
-                                                        <PiResizeThin />
-                                                    </Button>
-                                                </ZenBoardsTooltip>
+                                                <ZBMenu
+                                                    btnStyles={{ height: "auto", minWidth: "auto", padding: "6px", border: "1px solid var(--zenboards-border-color)", bg: "#FFF", }}
+                                                    open={resizeCard === "lg" ? sidebarIcon() : resizeCard === "xl" ? mediumIcon() : fullIcon()}
+                                                    items={[
+                                                        {
+                                                            label: __("Sidebar", "zenboards"),
+                                                            value: "sidebar",
+                                                            icon: sidebarIcon(),
+                                                            onClick: () => setResizeCard("lg"),
+                                                        },
+                                                        {
+                                                            label: __("Medium Screen", "zenboards"),
+                                                            value: "medium",
+                                                            icon: mediumIcon(),
+                                                            onClick: () => setResizeCard("xl"),
+                                                        },
+                                                        {
+                                                            label: __("Full Screen", "zenboards"),
+                                                            value: "full",
+                                                            icon: fullIcon(),
+                                                            onClick: () => setResizeCard("full"),
+                                                        },
+                                                    ]}
+                                                />
                                             </Flex>
                                         </Drawer.Header>
 
