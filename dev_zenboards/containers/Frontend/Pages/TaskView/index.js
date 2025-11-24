@@ -14,8 +14,8 @@ import ZBTabs from '@ZBComponents/Chakra/Tabs';
 import ListTab from './components/TaskViewTabs/ListTab.js';
 import GridTab from './components/TaskViewTabs/GridTab.js';
 import { ViewTaskDetails } from './ViewTaskDrawer/index.js';
-import Backlog from './scrum/scrumComponents/TaskViewTabs/Backlog.js';
-import ActiveSprint from './scrum/scrumComponents/TaskViewTabs/ActiveSprint.js';
+import Backlog from './scrum/TaskViewTabs/Backlog.js';
+import ActiveSprint from './scrum/TaskViewTabs/ActiveSprint.js';
 
 //icons
 import { IoFilter } from "react-icons/io5";

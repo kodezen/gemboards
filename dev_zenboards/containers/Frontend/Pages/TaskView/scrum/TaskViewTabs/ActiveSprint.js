@@ -2,10 +2,10 @@ import React from "react";
 import { __ } from "@wordpress/i18n";
 import { Box, Flex, Icon, Text } from "@chakra-ui/react";
 import { closestCenter, DndContext, DragOverlay, rectIntersection } from "@dnd-kit/core";
-import SortableCardPlaceholder from "../../../components/SortableCardPlacholder";
+import SortableCardPlaceholder from "../../components/SortableCardPlacholder";
 import { horizontalListSortingStrategy, SortableContext } from "@dnd-kit/sortable";
-import SortableColumn from "../../../components/SortableColumn/SortableColumn";
-import AddColumnListForm from "../../../components/AddColumnListForm";
+import SortableColumn from "../../components/SortableColumn/SortableColumn";
+import AddColumnListForm from "../../components/AddColumnListForm";
 import { GoPlus } from "react-icons/go";
 
 /**

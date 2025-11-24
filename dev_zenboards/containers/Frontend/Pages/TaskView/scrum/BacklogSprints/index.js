@@ -2,9 +2,9 @@ import React from 'react';
 import { __ } from '@wordpress/i18n';
 import { Flex,} from '@chakra-ui/react';
 import { closestCenter, DndContext, DragOverlay, rectIntersection } from '@dnd-kit/core';
-import SortableListPlaceholder from '../../../components/SortableListPlaceholder';
+import SortableListPlaceholder from '../../components/SortableListPlaceholder';
 import { SortableContext, verticalListSortingStrategy } from '@dnd-kit/sortable';
-import SprintSortableColumn from '../../../components/SortableColumn/SprintSortableColumn';
+import SprintSortableColumn from '../../components/SortableColumn/SprintSortableColumn';
 
 export default function BacklogSprints(props) {
     const {

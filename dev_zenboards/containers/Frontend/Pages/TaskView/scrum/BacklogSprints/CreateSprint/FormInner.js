@@ -2,7 +2,7 @@ import React from 'react';
 import { __ } from '@wordpress/i18n';
 import { Flex, Input, Span, Text, Textarea } from '@chakra-ui/react';
 import { Field, useFormikContext } from 'formik';
-import { ZBInput, ZBTextarea } from '../../../../../../../../../assets/scss/chakra';
+import { ZBInput, ZBTextarea } from '../../../../../../../../assets/scss/chakra';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
 import Select from 'react-select';

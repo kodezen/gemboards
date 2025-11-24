@@ -12,7 +12,7 @@ import { RiArrowDownSLine, RiArrowUpSLine } from "react-icons/ri";
 import ZBTable from "@ZBComponents/Chakra/ZBTable";
 import { sortCardOrder, updateCard } from "@ZBRedux/slices/BoardSlice/cards/cards";
 import { setTaskPriority } from "@ZBRedux/slices/BoardSlice/TaskDetailsActions/TaskDetailsActions";
-import ListRow from "../../../components/SingleTaskItems/ListRow";
+import ListRow from "../../components/SingleTaskItems/ListRow";
 import BacklogSprints from "../BacklogSprints";
 import CreateSprint from "../BacklogSprints/CreateSprint";
 import { tableHeaderData } from "../helper";
@@ -21,9 +21,9 @@ import { useRef } from "react";
 import { useEffect } from "react";
 import { getBoard } from "@ZBRedux/slices/BoardSlice/BoardSlice";
 import { getMemberListOfBoard } from "@ZBRedux/slices/BoardSlice/boardMember/boardMember";
-import { handleDragEnd as handleBacklogDragEnd } from "../../../helper";
+import { handleDragEnd as handleBacklogDragEnd } from "../../helper";
 import { areColumnsEqual } from "@ZBUtils/helper";
-import { ViewTaskDetails } from "../../../ViewTaskDrawer";
+import { ViewTaskDetails } from "../../ViewTaskDrawer";
 
 /**
  * ListTab Component
@@ -334,7 +334,7 @@ export default function Backlog() {
                             />
                         ) : null}
 
-                        {!openTaskInput ? (
+                        {(!openTaskInput && toggleOn) ? (
                             <Button
                                 variant="plain"
                                 justifyContent="flex-start"
