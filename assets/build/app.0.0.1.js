@@ -18184,13 +18184,15 @@ const CommentsAndActivity = ({
       mb: "16px",
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Button, {
         onClick: () => setShow("activity"),
-        bg: show === "activity" ? "var(--zenboards-primary-color)" : "transparent",
-        color: show === "activity" ? "#fff" : "#161A1D",
+        bg: "transparent",
+        color: show === "activity" ? "var(--zenboards-primary-color)" : "var(--zenboards-font-color)",
+        borderBottom: show === "activity" ? "1px solid var(--zenboards-primary-color)" : "1px solid transparent",
         children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Activity", "zenboards")
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Button, {
         onClick: () => setShow("comments"),
-        bg: show === "comments" ? "var(--zenboards-primary-color)" : "transparent",
-        color: show === "comments" ? "#fff" : "#161A1D",
+        bg: "transparent",
+        color: show === "comments" ? "var(--zenboards-primary-color)" : "var(--zenboards-font-color)",
+        borderBottom: show === "comments" ? "1px solid var(--zenboards-primary-color)" : "1px solid transparent",
         children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Comments", "zenboards")
       })]
     }), show === "activity" ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.Fragment, {

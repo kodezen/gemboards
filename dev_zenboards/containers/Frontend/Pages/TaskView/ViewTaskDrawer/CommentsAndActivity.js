@@ -53,15 +53,17 @@ const CommentsAndActivity = ({ cardData }) => {
             <Flex gap="8px" mb="16px">
                 <Button
                     onClick={() => setShow("activity")}
-                    bg={show === "activity" ? "var(--zenboards-primary-color)" : "transparent"}
-                    color={show === "activity" ? "#fff" : "#161A1D"}
+                    bg="transparent"
+                    color={show === "activity" ? "var(--zenboards-primary-color)" : "var(--zenboards-font-color)"}
+                    borderBottom={show === "activity" ? "1px solid var(--zenboards-primary-color)" : "1px solid transparent"}
                 >
                     {__("Activity", "zenboards")}
                 </Button>
                 <Button
                     onClick={() => setShow("comments")}
-                    bg={show === "comments" ? "var(--zenboards-primary-color)" : "transparent"}
-                    color={show === "comments" ? "#fff" : "#161A1D"}
+                    bg="transparent"
+                    color={show === "comments" ? "var(--zenboards-primary-color)" : "var(--zenboards-font-color)"}
+                    borderBottom={show === "comments" ? "1px solid var(--zenboards-primary-color)" : "1px solid transparent"}
                 >
                     {__("Comments", "zenboards")}
                 </Button>
