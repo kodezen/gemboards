@@ -10,7 +10,6 @@ import { updateCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
 import { ajax_url, zenboards_nonce, useQuery, } from '@ZBUtils/helper';
 import { RiArrowRightSLine, } from 'react-icons/ri';
 import { LuFlag, } from 'react-icons/lu';
-import RenderTabContent from './RenderTabContent';
 import ZenBoardsTooltip from '@ZBComponents/ZenBoardsTooltip';
 import { FiExternalLink } from 'react-icons/fi';
 import { commonBtn } from '../../../../../../assets/scss/chakra';
@@ -36,19 +35,6 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
     const [isEditingDesc, setIsEditingDesc] = useState(false);
     const [isOpenChecklistPopover, setOpenChecklistPopover] = useState(false);
     const [resizeCard, setResizeCard] = useState("lg");
-
-    const tabsData = [
-        {
-            label: __("All", "zenboards"),
-            value: "all",
-            content: <RenderTabContent data={[...cardData?.comments ?? [], ...cardData?.activity ?? []]} isComment={false} isActivity={false} cardData={cardData} />
-        },
-        {
-            label: __("Comments", "zenboards"),
-            value: "comments",
-            content: <RenderTabContent data={cardData?.comments ?? []} isComment={true} isActivity={false} cardData={cardData} />
-        },
-    ]
 
     const onDrawerClose = () => {
         navigate(`/boards/${cardData?.board_id}`);
@@ -248,9 +234,8 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
                                             </Editable.Root>
                                         )}
 
-                                        {resizeCard === "lg" ? (
+                                        {resizeCard === "lg" && (
                                             <Sidebar
-                                                tabsData={tabsData}
                                                 stageOptions={stageOptions}
                                                 currentBoard={currentBoard}
                                                 dispatch={dispatch}
@@ -270,10 +255,12 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
                                                 disableAssigneeEdit={disableAssigneeEdit}
                                                 formatForEdit={formatForEdit}
                                                 uploadFile={uploadFile}
+                                                resizeCard={resizeCard}
                                             />
-                                        ) : resizeCard === "xl" ? (
+                                        )}
+
+                                        {resizeCard === "xl" && (
                                             <Medium
-                                                tabsData={tabsData}
                                                 stageOptions={stageOptions}
                                                 currentBoard={currentBoard}
                                                 dispatch={dispatch}
@@ -293,10 +280,12 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
                                                 disableAssigneeEdit={disableAssigneeEdit}
                                                 formatForEdit={formatForEdit}
                                                 uploadFile={uploadFile}
+                                                resizeCard={resizeCard}
                                             />
-                                        ) : (
+                                        )}
+
+                                        {resizeCard === "full" && (
                                             <Full
-                                                tabsData={tabsData}
                                                 stageOptions={stageOptions}
                                                 currentBoard={currentBoard}
                                                 dispatch={dispatch}
@@ -317,6 +306,7 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
                                                 formatForEdit={formatForEdit}
                                                 uploadFile={uploadFile}
                                                 handleResize={handleResize}
+                                                resizeCard={resizeCard}
                                             />
                                         )}
                                     </>

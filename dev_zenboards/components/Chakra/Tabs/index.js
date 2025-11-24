@@ -9,6 +9,7 @@ const ZBTabs = ({
     externalItem,
     localStorageKey = "",
     onValueChange = () => { },
+    padding,
 }) => {
     // if you want to use localStorage then add need to add different referrence name for different tabs
     const getInitialTab = () => {
@@ -72,7 +73,7 @@ const ZBTabs = ({
                     </Tabs.List>
                 </Flex>
             ) : (
-                <Tabs.List borderBottomWidth="0">
+                <Tabs.List borderBottomWidth="0" padding={padding}>
                     {tabs.map((tab) => (
                         <Tabs.Trigger
                             key={tab.value}
@@ -95,7 +96,7 @@ const ZBTabs = ({
 
             {tabs.map((tab) => (
                 tab.value === currentTab && (
-                    <Tabs.Content key={tab.value} value={tab.value} p="0">
+                    <Tabs.Content key={tab.value} value={tab.value} padding={padding}>
                         {tab.content}
                     </Tabs.Content>
                 )

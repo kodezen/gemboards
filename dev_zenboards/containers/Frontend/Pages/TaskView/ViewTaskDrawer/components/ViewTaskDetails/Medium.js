@@ -22,10 +22,12 @@ import CheckListPopover from '../../Checklist/CheckListPopover';
 import { loadingIcon } from '../../../../../../../../assets/icons';
 import Labels from '../../Labels';
 import CustomDateDropdown from '../../CustomDateSelector';
+import CommentsAndActivity from '../../CommentsAndActivity';
 
-const Medium = ({ tabsData, stageOptions, currentBoard, dispatch, cardData, values, isEditingDesc, isOpenChecklistPopover, setOpenChecklistPopover, priorityOptions, currentColumn, hasAssignees, uploadedPreviews, setIsEditingDesc, setFieldValue, setCardStagePosition, disableAssigneeEdit, cardStagePosition, formatForEdit, uploadFile }) => {
+const Medium = ({ tabsData, stageOptions, currentBoard, dispatch, cardData, values, isEditingDesc, isOpenChecklistPopover, setOpenChecklistPopover, priorityOptions, currentColumn, hasAssignees, uploadedPreviews, setIsEditingDesc, setFieldValue, setCardStagePosition, disableAssigneeEdit, cardStagePosition, formatForEdit, uploadFile, resizeCard }) => {
     const [isOpenAddDate, setOpenAddDate] = useState(false);
     const [isOpenAddDateFromRight, setOpenAddDateFromRight] = useState(false);
+    
     return (
         <Drawer.Body p="0 24px 24px 24px"
             css={{
@@ -40,6 +42,7 @@ const Medium = ({ tabsData, stageOptions, currentBoard, dispatch, cardData, valu
                     borderRadius: '9999px',
                 },
             }}
+            overflowX="hidden"
         >
             <Flex alignItems="flex-start" gap={6} flexWrap="wrap" width="100%">
                 <Flex direction="column" gap="8px" width="calc(50% - 12px)">
@@ -368,10 +371,7 @@ const Medium = ({ tabsData, stageOptions, currentBoard, dispatch, cardData, valu
                 onChange={(e) => Array.from(e.target.files).forEach(uploadFile)}
             />
 
-            <ZBTabs
-                tabs={tabsData}
-                defaultValue="all"
-            />
+            <CommentsAndActivity cardData={cardData} resizeCard={resizeCard} />
         </Drawer.Body>
     );
 };

@@ -22,13 +22,20 @@ import CheckListPopover from '../../Checklist/CheckListPopover';
 import { loadingIcon } from '../../../../../../../../assets/icons';
 import Labels from '../../Labels';
 import CustomDateDropdown from '../../CustomDateSelector';
+import CommentsAndActivity from '../../CommentsAndActivity';
 
-const Full = ({ tabsData, stageOptions, currentBoard, dispatch, cardData, values, isEditingDesc, isOpenChecklistPopover, setOpenChecklistPopover, priorityOptions, currentColumn, hasAssignees, uploadedPreviews, setIsEditingDesc, setFieldValue, setCardStagePosition, disableAssigneeEdit, cardStagePosition, formatForEdit, uploadFile, handleResize }) => {
+const Full = ({ tabsData, stageOptions, currentBoard, dispatch, cardData, values, isEditingDesc, isOpenChecklistPopover, setOpenChecklistPopover, priorityOptions, currentColumn, hasAssignees, uploadedPreviews, setIsEditingDesc, setFieldValue, setCardStagePosition, disableAssigneeEdit, cardStagePosition, formatForEdit, uploadFile, handleResize, resizeCard }) => {
     const [isOpenAddDate, setOpenAddDate] = useState(false);
     const [isOpenAddDateFromRight, setOpenAddDateFromRight] = useState(false);
+
     return (
-        <Drawer.Body p="0 24px 24px 24px"
-            css={{
+        <Drawer.Body 
+            p="0 0 24px 24px"
+            overflow="hidden"
+        >
+            <Flex alignItems="flex-start" justifyContent="space-between" gap={6} width="100%" height="calc(100vh - 79px)">
+                <Box width="calc(65% - 12px)"
+                css={{
                 '&::-webkit-scrollbar': {
                     width: '8px',
                 },
@@ -40,10 +47,7 @@ const Full = ({ tabsData, stageOptions, currentBoard, dispatch, cardData, values
                     borderRadius: '9999px',
                 },
             }}
-            overflowX="hidden"
-        >
-            <Flex alignItems="flex-start" justifyContent="space-between" gap={6} width="100%" height="calc(100vh - 79px)">
-                <Box width="calc(65% - 12px)">
+                >
                     <Editable.Root
                         fontSize="24px"
                         fontWeight="600"
@@ -396,16 +400,12 @@ const Full = ({ tabsData, stageOptions, currentBoard, dispatch, cardData, values
                     />
                 </Box>
 
-                <Box width="calc(35% - 12px)" bg="var(--zenboards-secondary-color)" pb="16px" borderLeft="1px solid var(--zenboards-border-color)" height="100%">
+                <Box width="calc(35% - 12px)" pb="16px" borderLeft="1px solid var(--zenboards-border-color)" minHeight="100%" maxHeight="fit-content">
                     <Text fontSize="16px" fontWeight="500" lineHeight="24px" color="var(--zenboards-font-black)" bg="#fff" p="16px">
                         {__('Comments and activity', 'zenboards')}
-                    </Text>
-                    <Box p="0 16px">
-                        <ZBTabs
-                            tabs={tabsData}
-                            defaultValue="all"
-                        />
-                    </Box>
+                    </Text> 
+
+                    <CommentsAndActivity cardData={cardData} resizeCard={resizeCard} />
                 </Box>
             </Flex>
         </Drawer.Body>
