@@ -3,7 +3,7 @@ import { __ } from '@wordpress/i18n';
 import {
     Box, Button, Flex, Text, Icon, Drawer, Portal, CloseButton, Skeleton, Editable, AvatarGroup, Avatar,
 } from '@chakra-ui/react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { Formik } from 'formik';
 import axios from 'axios';
@@ -20,8 +20,8 @@ import { LuFlag, LuPencilLine, LuTag } from 'react-icons/lu';
 import { loadingIcon } from '../../../../../../assets/icons';
 import ZBTabs from '@ZBComponents/Chakra/Tabs';
 import RenderTabContent from './RenderTabContent';
-import { FaRegUser } from 'react-icons/fa';
-import { IoIosCheckboxOutline } from 'react-icons/io';
+import { FaRegFileAlt, FaRegUser } from 'react-icons/fa';
+import { IoIosCheckboxOutline, IoMdCloseCircle } from 'react-icons/io';
 import { CustomOption, CustomSingleValue, PriorityPlaceholder } from '@ZBComponents/ZenSelect';
 import SelectAndAddMembers from '@ZBComponents/SelectAndAddMembers';
 import { MdPersonAddAlt1 } from 'react-icons/md';
@@ -30,6 +30,9 @@ import { removeMemberFromCard } from '@ZBRedux/slices/BoardSlice/cardMember/card
 import CheckListPopover from './Checklist/CheckListPopover';
 import ZenBoardsTooltip from '@ZBComponents/ZenBoardsTooltip';
 import AttachmentViewer from '@ZBComponents/AttachmentViewer';
+import { FiExternalLink } from 'react-icons/fi';
+import { PiResizeThin } from "react-icons/pi";
+import { commonBtn } from '../../../../../../assets/scss/chakra';
 
 const priorityOptions = [
     { value: 'high', label: <Text as="span" display="flex" alignItems="center" gap="6px" fontSize="14px"><LuFlag color="#C9372C" /> {__('High', 'zenboards')}</Text> },
@@ -186,6 +189,23 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
                                                     <Skeleton height="5" width="50%" />
                                                 )}
                                             </Drawer.Title>
+
+                                            <Flex gap={1} mr="36px">
+                                                <ZenBoardsTooltip content={__("Open in new tab", "zenboards")} position="bottom" suffix="board-header">
+                                                    <Button {...commonBtn} variant="plain" p="6px" size="xs" border="1px solid var(--zenboards-border-color)" _hover={{ bg: "var(--zenboards-secondary-color)" }}>
+                                                        <Link
+                                                            target="_blank"
+                                                            to={window.location.href}
+                                                        >
+                                                            <FiExternalLink />
+                                                        </Link>
+                                                    </Button>
+                                                </ZenBoardsTooltip>
+                                                
+                                                <ZenBoardsTooltip content={__("Resize", "zenboards")} position="bottom" suffix="board-header">
+                                                    <Button {...commonBtn} variant="plain" p="6px" size="xs" border="1px solid var(--zenboards-border-color)" _hover={{ bg: "var(--zenboards-secondary-color)" }}><PiResizeThin /></Button>
+                                                </ZenBoardsTooltip>
+                                            </Flex>
                                         </Drawer.Header>
 
                                         <Editable.Root
@@ -493,14 +513,21 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
                                                         </Flex>
                                                     )}
 
-                                                    {uploadedPreviews.length > 0 && (
-                                                        <Flex wrap="wrap" gap="8px" mt={2}>
-                                                            {uploadedPreviews.map(({ url, id }, i) => (
-                                                                <AttachmentViewer
-                                                                    key={i}
-                                                                    attachment={url}
-                                                                    idx={i}
-                                                                />
+                                                    {uploadedPreviews?.length > 0 && (
+                                                        <Flex mt={3} wrap="wrap" gap="10px">
+                                                            {uploadedPreviews?.map(({ url, id }, i) => (
+                                                                <Box key={i} w="100px" h="100px" border="1px solid #ddd" borderRadius="6px" display={'flex'} alignItems={'center'} justifyContent={'center'} position={'relative'}>
+                                                                    {(url?.includes(".jpg") ||
+                                                                        url?.includes(".jpeg") ||
+                                                                        url?.includes(".png")) ? (
+                                                                        <img src={url} alt="Attachment" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                                                                    ) : (
+                                                                        <Icon margin={'auto'} as={FaRegFileAlt} width={'40px'} height={'40px'} />
+                                                                    )}
+                                                                    <Button bg={'transparent'} border={"none"} outline={"none"} onClick={() => removeAttachments(id)} position={'absolute'} top={'-20px'} right={'-25px'}>
+                                                                        <Icon as={IoMdCloseCircle} color={"red"} />
+                                                                    </Button>
+                                                                </Box>
                                                             ))}
                                                         </Flex>
                                                     )}
@@ -533,7 +560,7 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
                         </Formik>
 
                         <Drawer.CloseTrigger asChild>
-                            <CloseButton onClick={onDrawerClose} size="xs" border="1px solid var(--zenboards-border-color)" top="10px" right="24px" />
+                            <CloseButton onClick={onDrawerClose} size="xs" border="1px solid var(--zenboards-border-color)" top="12px" right="24px" />
                         </Drawer.CloseTrigger>
                     </Drawer.Content>
                 </Drawer.Positioner>
@@ -572,37 +599,3 @@ export const ViewTaskDetails = () => {
 };
 
 export default ViewTask;
-
-
-{/* {values?.attachments.map((item, i) => {
-    return (
-        <>
-            <Box key={i} w="100px" h="100px" border="1px solid #ddd" borderRadius="6px" display={'flex'} alignItems={'center'} justifyContent={'center'} position={'relative'}>
-                {item.file_type.includes("image/") ? (
-                    <img src={item.file_url} alt="Attachment" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                ) : (
-                    <Icon margin={'auto'} as={FaRegFileAlt} width={'40px'} height={'40px'} />
-                )}
-                <Button bg={'transparent'} border={"none"} outline={"none"} onClick={() => removeAttachments(item.id)} position={'absolute'} top={'-20px'} right={'-25px'}>
-                    <Icon as={IoMdCloseCircle} color={"green"} />
-                </Button>
-            </Box>
-        </>
-    )
-})} */}
-
-{/* {uploadedPreviews.map(({ url, id }, i) => (
-    <Box key={i} w="100px" h="100px" border="1px solid #ddd" borderRadius="6px" display={'flex'} alignItems={'center'} justifyContent={'center'} position={'relative'}>
-        {(url?.includes(".jpg") ||
-            url?.includes(".jpeg") ||
-            url?.includes(".png")) ? (
-            <img src={url} alt="Attachment" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-    />
-        ) : (
-            <Icon margin={'auto'} as={FaRegFileAlt} width={'40px'} height={'40px'} />
-        )}
-        <Button bg={'transparent'} border={"none"} outline={"none"} onClick={() => removeAttachments(id)} position={'absolute'} top={'-20px'} right={'-25px'}>
-            <Icon as={IoMdCloseCircle} color={"red"} />
-        </Button>
-    </Box>
-))} */}

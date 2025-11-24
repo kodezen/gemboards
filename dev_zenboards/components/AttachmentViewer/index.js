@@ -76,8 +76,6 @@ const AttachmentViewer = ({ attachment, idx, onRemove }) => {
     };
 
     const handleRemove = (e) => {
-        e.stopPropagation();
-        e.preventDefault();
         if (onRemove) {
             onRemove(attachment?.id);
         }
