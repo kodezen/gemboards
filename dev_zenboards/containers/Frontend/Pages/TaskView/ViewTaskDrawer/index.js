@@ -25,12 +25,13 @@ const priorityOptions = [
     { value: 'low', label: <Text as="span" display="flex" alignItems="center" gap="6px" fontSize="14px"><LuFlag color="#454F59" /> {__('Low', 'zenboards')}</Text> },
 ];
 
-const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = false, }) => {
+const ViewTask = ({ isOpen, setIsOpen, card: cardData, isBacklog, disableAssigneeEdit = false, }) => {
     const dispatch = useDispatch();
     const navigate = useNavigate();
     const projects = useSelector(state => state.projects.data);
-    const boards = useSelector((state) => state.boards);
-    const currentBoard = boards?.data.find((b) => Number(b.id) === Number(cardData?.board_id));
+    const { data: kanabanBoards, scrumBoards } = useSelector((state) => state.boards);
+    const boards = [...kanabanBoards, ...scrumBoards];
+    const currentBoard = boards.find((b) => Number(b.id) === Number(cardData?.board_id));
     const [uploadedPreviews, setUploadedPreviews] = useState([]);
     const [isEditingDesc, setIsEditingDesc] = useState(false);
     const [isOpenChecklistPopover, setOpenChecklistPopover] = useState(false);
@@ -71,41 +72,6 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
     const currentProject = projects?.find(
         (p) => Number(p.id) === Number(currentBoard?.project_id)
     );
-
-    const [positionOptions, setPositionOptions] = useState([]);
-
-    const stageOptions = currentBoard?.columns?.map((column) => ({
-        value: column.id,
-        label: column.title,
-    }));
-
-    const currentColumn = currentBoard?.columns?.find((column) => column.id === cardData.column_id);
-    const [cardStagePosition, setCardStagePosition] = useState({
-        column_id: "",
-        sort_order: 0
-    });
-
-    useEffect(() => {
-        if (!cardStagePosition?.column_id || !currentBoard) return;
-
-        const columnId = Number(cardStagePosition.column_id);
-        const targetColumn = currentBoard?.columns?.find(
-            (col) => Number(col.id) === columnId
-        );
-
-        if (!targetColumn) {
-            setPositionOptions([]);
-            return;
-        }
-
-        const totalCards = targetColumn.cards?.length ?? 0;
-        const options = Array.from({ length: totalCards + 1 }, (_, i) => ({
-            value: i + 1,
-            label: i + 1,
-        }));
-
-        setPositionOptions(options);
-    }, [cardStagePosition?.column_id, currentBoard]);
 
     const handleResize = (e) => {
         const box = e.target;
@@ -236,22 +202,19 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
 
                                         {resizeCard === "lg" && (
                                             <Sidebar
-                                                stageOptions={stageOptions}
                                                 currentBoard={currentBoard}
                                                 dispatch={dispatch}
                                                 cardData={cardData}
+                                                isBacklog={isBacklog}
                                                 values={values}
                                                 setFieldValue={setFieldValue}
                                                 isEditingDesc={isEditingDesc}
                                                 isOpenChecklistPopover={isOpenChecklistPopover}
                                                 setOpenChecklistPopover={setOpenChecklistPopover}
                                                 priorityOptions={priorityOptions}
-                                                currentColumn={currentColumn}
                                                 hasAssignees={hasAssignees}
                                                 uploadedPreviews={uploadedPreviews}
                                                 setIsEditingDesc={setIsEditingDesc}
-                                                setCardStagePosition={setCardStagePosition}
-                                                cardStagePosition={cardStagePosition}
                                                 disableAssigneeEdit={disableAssigneeEdit}
                                                 formatForEdit={formatForEdit}
                                                 uploadFile={uploadFile}
@@ -261,22 +224,19 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
 
                                         {resizeCard === "xl" && (
                                             <Medium
-                                                stageOptions={stageOptions}
                                                 currentBoard={currentBoard}
                                                 dispatch={dispatch}
                                                 cardData={cardData}
+                                                isBacklog={isBacklog}
                                                 values={values}
                                                 setFieldValue={setFieldValue}
                                                 isEditingDesc={isEditingDesc}
                                                 isOpenChecklistPopover={isOpenChecklistPopover}
                                                 setOpenChecklistPopover={setOpenChecklistPopover}
                                                 priorityOptions={priorityOptions}
-                                                currentColumn={currentColumn}
                                                 hasAssignees={hasAssignees}
                                                 uploadedPreviews={uploadedPreviews}
                                                 setIsEditingDesc={setIsEditingDesc}
-                                                setCardStagePosition={setCardStagePosition}
-                                                cardStagePosition={cardStagePosition}
                                                 disableAssigneeEdit={disableAssigneeEdit}
                                                 formatForEdit={formatForEdit}
                                                 uploadFile={uploadFile}
@@ -286,7 +246,7 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
 
                                         {resizeCard === "full" && (
                                             <Full
-                                                stageOptions={stageOptions}
+                                                isBacklog={isBacklog}
                                                 currentBoard={currentBoard}
                                                 dispatch={dispatch}
                                                 cardData={cardData}
@@ -296,12 +256,9 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
                                                 isOpenChecklistPopover={isOpenChecklistPopover}
                                                 setOpenChecklistPopover={setOpenChecklistPopover}
                                                 priorityOptions={priorityOptions}
-                                                currentColumn={currentColumn}
                                                 hasAssignees={hasAssignees}
                                                 uploadedPreviews={uploadedPreviews}
                                                 setIsEditingDesc={setIsEditingDesc}
-                                                setCardStagePosition={setCardStagePosition}
-                                                cardStagePosition={cardStagePosition}
                                                 disableAssigneeEdit={disableAssigneeEdit}
                                                 formatForEdit={formatForEdit}
                                                 uploadFile={uploadFile}
@@ -324,25 +281,60 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, disableAssigneeEdit = fal
     )
 };
 
-export const ViewTaskDetails = () => {
+export const ViewTaskDetails = ({ isBacklog }) => {
     const query = useQuery();
-    const taskId = query.get('task_id');
-    const boards = useSelector(state => state.boards.data);
+    const taskId = query.get("task_id");
 
-    const card = useMemo(() => {
-        if (!taskId || !boards) return null;
-        for (const board of boards) {
-            if (board.columns) {
-                for (const column of board.columns) {
-                    const cardFound = column.cards?.find(c => String(c.task_id) === String(taskId));
-                    if (cardFound) return cardFound;
+    const { data: kanabanBoards, scrumBoards } = useSelector(state => state.boards);
+
+    const boards = useMemo(
+        () => [...kanabanBoards, ...scrumBoards],
+        [kanabanBoards, scrumBoards]
+    );
+
+    const findCardInBoard = (board, taskId) => {
+        const id = Number(taskId);
+
+        if (board.board_type === "scrum") {
+            let foundCard = null;
+
+            if (board.backlog_cards?.length) {
+                foundCard = board.backlog_cards.find(c => Number(c.task_id) === id);
+            }
+
+            if (!foundCard && board.sprints?.length) {
+                for (const sprint of board.sprints) {
+                    const card = sprint.cards?.find(c => Number(c.task_id) === id);
+                    if (card) {
+                        foundCard = card;
+                        break;
+                    }
                 }
             }
+
+            return foundCard || null;
+        }
+
+        if (board.columns?.length) {
+            for (const col of board.columns) {
+                const card = col.cards?.find(c => Number(c.task_id) === id);
+                if (card) return card;
+            }
+        }
+
+        return null;
+    };
+
+    const card = useMemo(() => {
+        if (!taskId) return null;
+        for (const board of boards) {
+            const found = findCardInBoard(board, taskId);
+            if (found) return found;
         }
         return null;
     }, [taskId, boards]);
 
-    const [isOpen, setIsOpen] = useState(!!card);
+    const [isOpen, setIsOpen] = useState(false);
 
     useEffect(() => {
         setIsOpen(!!card);
@@ -350,7 +342,14 @@ export const ViewTaskDetails = () => {
 
     if (!card) return null;
 
-    return <ViewTask isOpen={isOpen} setIsOpen={setIsOpen} card={card} />;
+    return (
+        <ViewTask
+            isOpen={isOpen}
+            setIsOpen={setIsOpen}
+            card={card}
+            isBacklog={isBacklog}
+        />
+    );
 };
 
 export default ViewTask;

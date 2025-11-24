@@ -30,7 +30,7 @@ export const addTaskComment = createAsyncThunk('zenBoards/addTaskComment', (comm
 })
 
 export const updateTaskComment = createAsyncThunk('zenBoards/updateTaskComment', (commentData, thunkAPI) => {
-    const { comment_id, comment, task_id, column_id, board_id } = commentData;
+    const { comment_id, comment, task_id, column_id, board_id, sprint_id } = commentData;
     try {
         return makeRequest('edit_task_comment', { comment_id, comment })
             .then((res) => {
@@ -41,7 +41,7 @@ export const updateTaskComment = createAsyncThunk('zenBoards/updateTaskComment',
                         type: 'success',
                     })
                 );
-                return { comment_id, comment, task_id, column_id, board_id };
+                return { comment_id, comment, task_id, column_id, board_id, sprint_id };
             })
     } catch (error) {
         thunkAPI.dispatch(
@@ -56,7 +56,7 @@ export const updateTaskComment = createAsyncThunk('zenBoards/updateTaskComment',
 })
 
 export const deleteTaskComment = createAsyncThunk('zenBoards/deleteTaskComment', (commentData, thunkAPI) => {
-    const { comment_id, task_id, column_id, board_id } = commentData;
+    const { comment_id, task_id, column_id, board_id, sprint_id } = commentData;
     try {
         return makeRequest('delete_task_comment', { comment_id })
             .then((res) => {
@@ -67,7 +67,7 @@ export const deleteTaskComment = createAsyncThunk('zenBoards/deleteTaskComment',
                         type: 'success',
                     })
                 );
-                return { comment_id, task_id, column_id, board_id };
+                return { comment_id, task_id, column_id, board_id, sprint_id };
             })
     } catch (error) {
         thunkAPI.dispatch(

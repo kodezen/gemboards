@@ -98,9 +98,11 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
             label: __('Scrum', 'zenboards'),
             desc: __('Plan and track work in sprints', 'zenboards'),
             value: 'scrum',
-            tag: __('Coming Soon', 'zenboards'),
-            onClick: () => { },
-            disabled: true
+            onClick: () => {
+                setBoardID(0);
+                setProjectId(itemId);
+                setOpenBoardModal(true);
+            },
         }
     ];
 

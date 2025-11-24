@@ -14,6 +14,7 @@ import ColumnCardTitle from './Components/ColumnCardTitle';
 import ColumnCardPriority from './Components/ColumnCardPriority';
 import ColumnCardAddMember from './Components/ColumnCardAddMember';
 import ColumnCardDate from './Components/ColumnCardDate';
+import CustomDateDropdown from '@ZBContainers/Frontend/Pages/TaskView/ViewTaskDrawer/CustomDateSelector';
 
 //icons
 import { MdOutlineEdit } from "react-icons/md";
@@ -35,9 +36,10 @@ const ColumnCard = ({
     columnIndex,
     setOpenCardId,
     disableAssigneeEdit = false,
-    listeners
+    listeners,
 }) => {
-    const boards = useSelector((state) => state.boards);
+    const { data: kanabanBoard, scrumBoards } = useSelector((state) => state.boards);
+    const boards = [...kanabanBoard, ...scrumBoards];
     const { boardId: urlBoardId } = useParams();
     const { values, setFieldValue, handleSubmit } = useFormikContext();
     const formCard = values || {};
@@ -51,13 +53,14 @@ const ColumnCard = ({
     const { boardId } = useParams();
     const dispatch = useDispatch();
     const navigate = useNavigate();
-    const currentBoardMembers = boards?.data.find((item) => parseInt(item.id) === parseInt(boardId))?.board_assignee || [];
+
+    const currentBoardMembers = boards?.find((item) => parseInt(item.id) === parseInt(boardId))?.board_assignee || [];
     const [isRowHovered, setIsRowHovered] = useState(false);
     const [isMenuOpen, setIsMenuOpen] = useState(false);
 
     const handleAssigneeMemberToCard = (member) => {
         const userId = member?.ID || member?.id;
-        dispatch(addMemberToCard({ board_id: boardId, column_id: columnId, card_id: cardId, user_id: userId }));
+        dispatch(addMemberToCard({ board_id: boardId, column_id: columnId, card_id: cardId, user_id: userId, sprint_id: cardData?.sprint_id }));
 
         // Reflect in Formik immediately for dynamic UI
         const existing = Array.isArray(formCard?.assignee) ? formCard.assignee : [];
@@ -75,7 +78,7 @@ const ColumnCard = ({
 
     const handleRemoveMember = (member) => {
         const userId = member?.ID || member?.id;
-        dispatch(removeMemberFromCard({ board_id: boardId, column_id: columnId, card_id: cardId, user_id: userId }));
+        dispatch(removeMemberFromCard({ board_id: boardId, column_id: columnId, card_id: cardId, user_id: userId, sprint_id: cardData?.sprint_id }));
 
         const existing = Array.isArray(formCard?.assignee) ? formCard.assignee : [];
         const next = existing.filter(a => (a?.ID || a?.id) !== userId);
@@ -91,7 +94,7 @@ const ColumnCard = ({
     }, [searchQuery]);
 
     const tabView = localStorage.getItem("zenboard-board-type-view");
-    const isListTab = tabView === "List";
+    const isListTab = tabView === "List" || tabView === "backlog";
 
     const priorityOptions = [
         { value: 'high', label: <Text as="span" display="flex" alignItems="center" gap="6px" fontSize="14px"><IoFlagSharp color="#C9372C" /> {__('High', 'zenboards')}</Text> },
@@ -105,7 +108,7 @@ const ColumnCard = ({
 
         setFieldValue('title', trimmed);
         dispatch(updateCard({
-            id: taskId,
+            id: cardId,
             board_id: boardId,
             column_id: columnId,
             title: trimmed,
@@ -191,14 +194,14 @@ const ColumnCard = ({
                         copyToClipboard(site_url + `/workspace/boards/${boardId}/?task_id=${taskId}&title=${(titleDraft || '').toLocaleLowerCase().replace(/\s+/g, '_')}`)
                     },
                 },
-                { label: __("Move", "zenboards"), value: "move", icon: <IoShuffle />, },
-                { label: __("Archive", "zenboards"), value: "archive", icon: <LuArchive />, tag: __('Coming Soon', 'zenboards'), disabled: true, onClick: () => dispatch(archiveCard({ columnId, cardId, boardId })) },
+                { label: __("Move", "zenboards"), value: "move", icon: <IoShuffle />, onClick: () => { } },
+                { label: __("Archive", "zenboards"), value: "archive", icon: <LuArchive />, tag: __('Coming Soon', 'zenboards'), disabled: true, onClick: () => dispatch(archiveCard({ columnId, cardId, boardId, sprintId: cardData?.sprint_id })) },
                 {
                     label: __("Delete", "zenboards"),
                     value: "delete",
                     icon: <FaRegTrashCan />,
                     styles: { color: 'fg.error', _hover: { bg: 'bg.error', color: 'fg.error' } },
-                    onClick: () => dispatch(deleteCard({ columnId, cardId, boardId })),
+                    onClick: () => dispatch(deleteCard({ columnId, cardId, boardId, sprintId: cardData?.sprint_id })),
                 },
             ]}
         />

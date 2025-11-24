@@ -1,11 +1,13 @@
 import React, { useState, useMemo } from 'react';
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 import { Box, Button, Flex, Menu, Portal, Text } from '@chakra-ui/react';
 import { Formik } from 'formik';
 import { generateSlug } from '@ZBUtils/helper';
 import { useDispatch } from 'react-redux';
 import { useParams } from 'react-router-dom';
 import { createCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
+import Select from 'react-select';
+import ZenPopup from '@ZBComponents/ZenPopup/ZenPopup';
 import { IoCloseSharp, IoFlagSharp } from 'react-icons/io5';
 import ResizeAbleTextArea from '@ZBComponents/ResizeAbleTextArea';
 import CustomDateDropdown from '../../ViewTaskDrawer/CustomDateSelector';
@@ -22,11 +24,18 @@ const GridRow = ({
     setCurrentColumnId,
     column,
     setOpenTaskInput,
+    sprints = null
 }) => {
-    const { boardId } = useParams();
-    const dispatch = useDispatch();
+    const [isOpen, setIsOpen] = useState(false);
+
     const [openAddDate, setOpenAddDate] = useState(false);
     const [openAddMembers, setOpenAddMembers] = useState(false);
+    const dispatch = useDispatch();
+    const { boardId } = useParams();
+
+    const isActiveSprint = localStorage.getItem("zenboard-board-type-view") === "active_sprint";
+    const filteredSprint = sprints && sprints.length > 0 && sprints?.filter(sprint => sprint.is_active && !sprint.is_completed);
+
     const onSubmitHandler = async (values, actions) => {
         actions.setSubmitting(true)
         if (!values.title) {
@@ -56,15 +65,26 @@ const GridRow = ({
                         })
                     ))
                 await Promise.all(addPromises);
-                actions.setSubmitting(false)
                 setNewTask({ title: '', assignees: [], priority: '', dueDate: null });
                 setOpenTaskInput(false);
             } else {
-                actions.setSubmitting(false)
                 setNewTask({ title: '', assignees: [], priority: '', dueDate: null });
                 setOpenTaskInput(false);
             }
         })
+            .finally(() => {
+                actions.setSubmitting(false)
+                if (values.sprint_id) {
+                    dispatch(showNotification({
+                        message: sprintf(
+                            __("Task added to sprint %s", "zenboards"),
+                            filteredSprint[0].title
+                        ),
+                        isShow: true,
+                        type: "success",
+                    }))
+                }
+            })
     }
 
     const initialValues = useMemo(() => ({
@@ -73,7 +93,7 @@ const GridRow = ({
         title: "",
         board_id: boardId,
         id: `temp-${Date.now()}`,
-        sprint_id: 1,
+        sprint_id: filteredSprint && filteredSprint.length === 1 ? filteredSprint[0].id : 0, // todo: we will improve it later like jira
         sort_order: column?.cards?.length + 1 ?? 1,
         assignees: [],
         priority: newTask?.priority || '',
@@ -246,10 +266,80 @@ const GridRow = ({
                                 </Button>
                             </Flex>
                         </Flex>
+
+                        <ZenPopup
+                            isOpen={isOpen}
+                            onClose={() => {
+                                setFieldValue('assignees', newTask.assignees);
+                                setFieldValue('priority', newTask.priority || null);
+                                setFieldValue('due_date', newTask.dueDate || null);
+                                setFieldValue('column_id', column?.id);
+                                handleSubmit();
+                                setNewTask({ title: '', assignees: [], priority: '', dueDate: null });
+                                setIsOpen(false);
+                            }}
+                            placement="bottom-left"
+                            maxWidth="256px"
+                        >
+                            <Flex direction="column" gap="10px" marginTop="16px" >
+                                <Text fontSize="0.875rem" color="#FDB022" m={0}>
+                                    {__(
+                                        'Without selecting sprint, the task will be added to the backlog.',
+                                        'zenboards'
+                                    )}
+                                </Text>
+
+                                {filteredSprint && filteredSprint.length > 1 && (
+                                    <Select
+                                        className="zenboards-select"
+                                        classNamePrefix="zenboards-select"
+                                        isSearchable
+                                        isClearable
+                                        menuPlacement="auto"
+                                        options={filteredSprint
+                                            .filter((s) => !s.is_completed)
+                                            .map((s) => ({
+                                                value: s.id,
+                                                label: s.title,
+                                            }))}
+                                        onChange={(option) => {
+                                            setFieldValue('sprint_id', option.value);
+                                        }}
+                                    />
+                                )}
+
+                                <Flex justify="flex-end" gap="8px">
+                                    <Button
+                                        size="xs"
+                                        variant="outline"
+                                        onClick={() => setIsOpen(false)}
+                                    >
+                                        {__('Cancel', 'zenboards')}
+                                    </Button>
+
+                                    <Button
+                                        size="xs"
+                                        bg="var(--zenboards-primary-color)"
+                                        color="white"
+                                        onClick={async () => {
+                                            setIsOpen(false);
+                                            setFieldValue('assignees', newTask.assignees);
+                                            setFieldValue('priority', newTask.priority || null);
+                                            setFieldValue('due_date', newTask.dueDate || null);
+                                            setFieldValue('column_id', column?.id);
+                                            handleSubmit();
+                                            setNewTask({ title: '', assignees: [], priority: '', dueDate: null });
+                                        }}
+                                    >
+                                        {__('Continue', 'zenboards')}
+                                    </Button>
+                                </Flex>
+                            </Flex>
+                        </ZenPopup>
                     </Flex>
                 )
             }}
-        </Formik>
+        </Formik >
     );
 };
 

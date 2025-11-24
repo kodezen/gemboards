@@ -20,8 +20,11 @@ const ListRow = ({
     setNewTask,
     formatDate,
     setCurrentColumnId,
-    column,
+    column = {},
     setOpenTaskInput,
+    isBacklog = false,
+    isBacklogSprint = false,
+    backlogCards = [],
 }) => {
     const { boardId } = useParams();
     const dispatch = useDispatch();
@@ -96,8 +99,8 @@ const ListRow = ({
         title: "",
         board_id: boardId,
         id: `temp-${Date.now()}`,
-        sprint_id: 1,
-        sort_order: column?.cards?.length + 1 ?? 1,
+        sprint_id: isBacklogSprint ? column?.id : 0,
+        sort_order: isBacklog ? backlogCards.length + 1 : column?.cards?.length + 1 ?? 1,
         assignees: [],
         priority: newTask?.priority || '',
         due_date: newTask?.dueDate || ''

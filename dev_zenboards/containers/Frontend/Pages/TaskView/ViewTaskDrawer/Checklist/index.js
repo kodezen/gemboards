@@ -62,6 +62,7 @@ const Checklist = ({ checkListData, setCheckListData }) => {
             column_id: values.column_id,
             task_id: values.task_id,
             is_checked: newCheckedState,
+            sprint_id: values?.sprint_id ?? 0
         }
 
         dispatch(toggleCheckListItem(toggleData)).then(() => {
@@ -83,6 +84,7 @@ const Checklist = ({ checkListData, setCheckListData }) => {
             board_id: values.board_id,
             column_id: values.column_id,
             task_id: values.task_id,
+            sprint_id: values?.sprint_id ?? 0
         }
         dispatch(deleteCheckListInCard(taskData)).then(() => {
             setCheckListData((prev) =>

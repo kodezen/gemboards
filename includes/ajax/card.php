@@ -107,9 +107,9 @@ class Card extends AbstractAjaxHandler {
 		$due_date    = $request['due_date'] ?? null;
 		$description = $request['description'] ?? '';
 
-		if ( empty( $title ) || empty( $column_id ) || empty( $board_id ) || empty( $sort_order ) ) {
+		if ( empty( $title ) || empty( $board_id ) || empty( $sort_order ) ) {
 			wp_send_json_error( [
-				'message' => __( 'Title, Column Id, Board Id and Sort Order fields are required.', 'zenboards' )
+				'message' => __( 'Title, Board Id and Sort Order fields are required.', 'zenboards' )
 			] );
 		}
 

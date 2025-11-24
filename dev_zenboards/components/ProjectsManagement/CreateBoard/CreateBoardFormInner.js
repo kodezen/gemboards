@@ -17,7 +17,7 @@ const CreateBoardFormInner = () => {
 
 	const boardType = [
 		{ label: 'Kanban', value: 'kanban' },
-		{ label: <Text>{__('Scrum', 'zenboards')} <MarketingTag tag={__('Comming', 'zenboards')} /> </Text>, value: 'scrum', isDisabled: true },
+		{ label:__('Scrum', 'zenboards'), value: 'scrum', isDisabled: false },
 	]
 
 	return (

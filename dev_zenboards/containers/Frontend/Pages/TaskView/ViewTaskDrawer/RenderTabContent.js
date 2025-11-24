@@ -1,5 +1,5 @@
 import React from 'react';
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 import {
   AvatarFallback,
   AvatarImage,
@@ -41,7 +41,8 @@ const RenderItem = ({
             comment_id: editComment.id,
             task_id: values.task_id,
             column_id: values?.column_id,
-            board_id: values?.board_id
+            board_id: values?.board_id,
+            sprint_id: cardData?.sprint_id
           }));
           setEditComment({
             id: null,
@@ -68,7 +69,8 @@ const RenderItem = ({
           comment_id: item.id,
           task_id: values?.task_id,
           column_id: values?.column_id,
-          board_id: values?.board_id
+          board_id: values?.board_id,
+          sprint_id: cardData?.sprint_id
         }))
       }
     },
@@ -121,9 +123,19 @@ const RenderItem = ({
           </Flex>
         ) : (
           <Flex alignItems="flex-start" justifyContent="space-between" gap="8px" bg="var(--zenboards-secondary-color)" p="6px 12px" borderRadius="4px">
-            <Text fontSize="14px" fontWeight="400" color="#161A1D" width="90%">
-              {__(item.content, "zenboards")}
-            </Text>
+            <Text
+              dangerouslySetInnerHTML={{
+                __html: sprintf(
+                  //translate : %s content
+                  __('%s', "zenboards"),
+                  item.content
+                )
+              }}
+              fontSize="14px"
+              fontWeight="400"
+              color="#161A1D"
+              width="90%"
+            />
 
             {isComment && (
               <Flex gap="8px" alignItems="center">

@@ -17,12 +17,13 @@ const SortableColumn = ({
   setOpenCardId,
 }) => {
   const { boardId } = useParams();
-  const boards = useSelector((state) => state.boards);
-  const currentBoard = boards?.data?.find(
+  const { data: kanabanBoards, scrumBoards } = useSelector((state) => state.boards);
+  const currentBoard = [...kanabanBoards, ...scrumBoards].find(
     (item) => Number(item?.id) === Number(boardId)
   );
 
   const dispatch = useDispatch();
+
 
   /** DnD setup for the column itself */
   const {
@@ -42,7 +43,7 @@ const SortableColumn = ({
 
   const baseBg = column?.color;
   const getListColumnToggleKey = (id) => `zenboard-column-toggle-${id}`;
-  const tabView = localStorage.getItem("zenboard-board-type-view") || "Grid";
+  const tabView = localStorage.getItem("zenboard-board-type-view") || "Grid" || "active_sprint";
   const isListTab = tabView === "List";
   const [toggleOn, setToggleOn] = useState(() => {
     const toggleState = localStorage.getItem(getListColumnToggleKey(column.id));
@@ -50,10 +51,10 @@ const SortableColumn = ({
   });
 
   const getGridColumnToggleKey = (id) => `zenboard-grid-column-toggle-${id}`;
-  const isGridTab = localStorage.getItem("zenboard-board-type-view") === "Grid";
+  const isGridTab = localStorage.getItem("zenboard-board-type-view") === ("Grid" || "active_sprint");
   const [collapse, setCollapse] = useState(() => {
     const collapseState = localStorage.getItem(getGridColumnToggleKey(column.id));
-    return collapseState === null ? false : collapseState === "true";
+    return collapseState === null ? true : collapseState === "true";
   });
 
   const [openTaskInput, setOpenTaskInput] = useState(false);
@@ -68,6 +69,7 @@ const SortableColumn = ({
   const handleDeleteColumn = (column_id) => {
     dispatch(deleteColumn({ column_id, board_id: currentBoard?.id }));
   };
+
 
   const handleCardReorder = (newCards) => {
     const updatedColumns = columns?.map((col) =>
@@ -89,6 +91,7 @@ const SortableColumn = ({
       return String(d);
     }
   };
+
 
   return (
     <>
@@ -153,4 +156,6 @@ const SortableColumn = ({
   );
 };
 
+
 export default SortableColumn;
+

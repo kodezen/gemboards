@@ -1,5 +1,5 @@
-import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import { API, makeRequest, namespace, rest_url } from "@ZBUtils/helper";
+import { createAsyncThunk } from "@reduxjs/toolkit";
+import { makeRequest} from "@ZBUtils/helper";
 import { __ } from "@wordpress/i18n";
 import { showNotification } from "@ZBRedux/slices/notificationSlice/notificationSlice";
 
@@ -76,8 +76,7 @@ export const updateCard = createAsyncThunk('zenBoards/updateCard', async (cardDa
 }
 );
 
-
-export const deleteCard = createAsyncThunk('zenBoards/deleteCard', ({ columnId, cardId, boardId }, thunkAPI) => {
+export const deleteCard = createAsyncThunk('zenBoards/deleteCard', ({ columnId, cardId, boardId, sprintId }, thunkAPI) => {
   try {
     return makeRequest('delete_card', { card_id: cardId })
       .then((res) => {
@@ -88,7 +87,7 @@ export const deleteCard = createAsyncThunk('zenBoards/deleteCard', ({ columnId, 
             type: 'success',
           })
         );
-        return { res, cardId, columnId, boardId };
+        return { res, cardId, columnId, boardId, sprintId };
       })
   } catch (error) {
     thunkAPI.dispatch(
@@ -102,7 +101,7 @@ export const deleteCard = createAsyncThunk('zenBoards/deleteCard', ({ columnId, 
   }
 })
 
-export const archiveCard = createAsyncThunk('zenBoards/archiveCard', ({ columnId, cardId, boardId }, thunkAPI) => {
+export const archiveCard = createAsyncThunk('zenBoards/archiveCard', ({ columnId, cardId, boardId, sprintId }, thunkAPI) => {
   try {
     return makeRequest('archive_card', { card_id: cardId })
       .then((res) => {
@@ -113,7 +112,7 @@ export const archiveCard = createAsyncThunk('zenBoards/archiveCard', ({ columnId
             type: 'success',
           })
         );
-        return { res, cardId, columnId, boardId };
+        return { res, cardId, columnId, boardId, sprintId };
       })
   } catch (error) {
     thunkAPI.dispatch(
@@ -127,9 +126,17 @@ export const archiveCard = createAsyncThunk('zenBoards/archiveCard', ({ columnId
   }
 })
 
-export const moveCard = createAsyncThunk('zenBoards/moveCard', ({ column_id, card_id, board_id }, thunkAPI) => {
+export const moveCard = createAsyncThunk('zenBoards/moveCard', ({ column_id = 0, card_id, board_id, sprint_id = 0 }, thunkAPI) => {
   try {
-    return makeRequest('move_card', { card_id, column_id })
+    let params = {
+      card_id,
+    }
+
+    if (sprint_id && column_id) params.column_id = column_id;
+    else if (column_id) params.column_id = column_id;
+    if (sprint_id) params.sprint_id = !isNaN(sprint_id) ? sprint_id : 0;
+
+    return makeRequest('move_card', params)
       .then((res) => {
         thunkAPI.dispatch(
           showNotification({
@@ -138,7 +145,7 @@ export const moveCard = createAsyncThunk('zenBoards/moveCard', ({ column_id, car
             type: 'success',
           })
         );
-        return { res, card_id, column_id, board_id };
+        return { res, card_id, column_id, board_id, sprint_id: !isNaN(sprint_id) ? sprint_id : 0 };
       })
   } catch (error) {
     thunkAPI.dispatch(
@@ -152,7 +159,7 @@ export const moveCard = createAsyncThunk('zenBoards/moveCard', ({ column_id, car
   }
 })
 
-export const sortCardOrder = createAsyncThunk('zenBoards/sortCardOrder', ({ column_id, cards, board_id }, thunkAPI) => {
+export const sortCardOrder = createAsyncThunk('zenBoards/sortCardOrder', ({ column_id = 0, cards, board_id }, thunkAPI) => {
   try {
     return makeRequest('sort_cards', { cards })
       .then((res) => {

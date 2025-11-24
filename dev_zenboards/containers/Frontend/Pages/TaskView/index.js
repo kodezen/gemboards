@@ -14,13 +14,18 @@ import ZBTabs from '@ZBComponents/Chakra/Tabs';
 import ListTab from './components/TaskViewTabs/ListTab.js';
 import GridTab from './components/TaskViewTabs/GridTab.js';
 import { ViewTaskDetails } from './ViewTaskDrawer/index.js';
+import Backlog from './scrum/TaskViewTabs/Backlog.js';
+import ActiveSprint from './scrum/TaskViewTabs/ActiveSprint.js';
+
 //icons
 import { IoFilter } from "react-icons/io5";
 import { GiAncientColumns } from "react-icons/gi";
 import { FaList } from 'react-icons/fa6';
+import { areColumnsEqual } from '@ZBUtils/helper.js';
 
 const TaskView = () => {
-    const boards = useSelector((state) => state.boards);
+    const { data: kanabanBoards, scrumBoards } = useSelector((state) => state.boards);
+    const boards = [...kanabanBoards, ...scrumBoards];
     const [isLoading, setIsLoading] = useState(false);
     const [activeCard, setActiveCard] = useState(null);
     const [activeColumn, setActiveColumn] = useState(null);
@@ -33,11 +38,16 @@ const TaskView = () => {
     const dispatch = useDispatch();
     const { boardId: urlBoardId } = useParams();
 
-    const matchedBoard = boards?.data.find((item) => parseInt(item.id) === parseInt(urlBoardId));
-    const [columns, setColumns] = useState(matchedBoard?.columns ?? []);
-    const allColumnsRef = useRef(matchedBoard?.columns ?? []);
+    const matchedBoard = boards?.find((item) => Number(item.id) === Number(urlBoardId));
+    const matchedColumns = matchedBoard?.columns ?? [];
+    const [columns, setColumns] = useState(matchedColumns);
+    const allColumnsRef = useRef(matchedColumns);
+
+    const isScrumBoard = matchedBoard?.board_type === 'scrum';
+    const isBacklogTab = localStorage.getItem('zenboard-board-type-view') === 'backlog';
 
     useEffect(() => {
+        if (isBacklogTab) return;
         setIsLoading(true);
         dispatch(getBoard(urlBoardId)).then(({ payload }) => {
             const incoming = payload?.columns || [];
@@ -47,7 +57,15 @@ const TaskView = () => {
                 setIsLoading(false);
             });
         });
-    }, [urlBoardId]);
+    }, [urlBoardId, isBacklogTab]);
+
+    useEffect(() => {
+        if (!matchedBoard?.columns?.length) return;
+        if (!areColumnsEqual(matchedColumns, allColumnsRef.current)){
+            allColumnsRef.current = matchedColumns;
+            setColumns(matchedColumns);
+        }
+    }, [matchedColumns]);
 
     const sensors = useSensors(
         useSensor(PointerSensor, {
@@ -60,26 +78,25 @@ const TaskView = () => {
         const { id } = active;
 
         // Card overlay
-        const foundCard = matchedBoard?.columns
+        const foundCard = matchedColumns
             .flatMap((col) => col.cards)
             .find((card) => `card-${card.id}` === id);
 
         if (foundCard) setActiveCard(foundCard);
 
         if (String(id).startsWith('column-')) {
-            const col = matchedBoard?.columns.find((c) => `column-${c.id}` === String(id));
+            const col = matchedColumns.find((c) => `column-${c.id}` === String(id));
             if (col) setActiveColumn(col);
         }
     };
 
-    // 
     const props = {
         handleDragStart,
         sensors,
-        handleDragEnd: (event) => handleDragEnd(event, setActiveCard, matchedBoard?.columns, dispatch, setColumns, urlBoardId),
+        handleDragEnd: (event) => handleDragEnd(event, setActiveCard, matchedColumns, dispatch, setColumns, urlBoardId),
         setActiveColumn,
         setActiveCard,
-        columns: matchedBoard?.columns ?? [],
+        columns,
         openCardId,
         setOpenCardId,
         activeCard,
@@ -87,10 +104,24 @@ const TaskView = () => {
         setOpenColumnInput,
         openColumnInput,
         setCurrentColumnId,
-        setColumns
+        setColumns,
+        matchedBoard
     }
 
-    const tabs = [
+    const tabs = isScrumBoard ? [
+        {
+            value: "backlog",
+            label: "Backlog",
+            // icon: <GiAncientColumns />,
+            content: <Backlog {...props} />
+        },
+        {
+            value: "active_sprint",
+            label: "Active Sprint",
+            // icon: <GiAncientColumns />,
+            content: <ActiveSprint {...props} />
+        },
+    ] : [
         {
             value: "List",
             label: "List",
@@ -253,7 +284,7 @@ const TaskView = () => {
                 </>
             )}
 
-            <ViewTaskDetails />
+            <ViewTaskDetails isBacklog={Boolean(isBacklogTab)} />
         </>
     );
 };
