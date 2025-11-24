@@ -221,4 +221,21 @@ class Card extends AbstractEntity {
 		$this->set_date_prop( 'due_date', $value );
 	}
 
+	public function create() {
+		parent::create();
+		do_action( 'zenboards/card/created', $this->get_id() );
+	}
+
+	public function update() {
+		$changes    = $this->get_changes();
+		$old_values = [];
+		foreach ( $changes as $key => $value ) {
+			$old_values[ $key ] = $this->data[ $key ];
+		}
+		parent::update();
+		foreach ( $changes as $key => $value ) {
+			do_action( "zenboards/card/{$key}_updated", $this->get_id(), $value, $old_values[ $key ] );
+		}
+	}
+
 }

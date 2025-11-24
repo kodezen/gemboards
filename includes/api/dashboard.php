@@ -245,7 +245,6 @@ class Dashboard {
 				];
 			}, $card->get_checklists() );
 
-			$comments     = get_comments( [ 'post_id' => $task_id, 'type' => 'task_comment', 'status' => 'approve' ] );
 			$comment_data = array_map( function ( $comment ) {
 				return [
 					'id'        => (int) $comment->comment_ID,
@@ -254,7 +253,7 @@ class Dashboard {
 					'author'    => $comment->comment_author,
 					'avatar'    => get_avatar_url( $comment->user_id, [ 'size' => 96 ] ),
 				];
-			}, $comments );
+			}, Helper::get_card_comments( $task_id ) );
 
 			$activity_data = array_map( function ( $comment ) {
 				return [
@@ -264,7 +263,7 @@ class Dashboard {
 					'author'    => $comment->comment_author,
 					'avatar'    => get_avatar_url( $comment->user_id, [ 'size' => 96 ] ),
 				];
-			}, get_comments( [ 'post_id' => $task_id, 'type' => 'activity', 'status' => 'approve' ] ) );
+			}, Helper::get_card_activities( $task_id ) );
 
 			$card_data[] = [
 				'id'                   => $card->get_id(),
@@ -395,7 +394,6 @@ class Dashboard {
 				];
 			}, $card->get_checklists() );
 
-			$comments     = get_comments( [ 'post_id' => $task_id, 'type' => 'task_comment', 'status' => 'approve' ] );
 			$comment_data = array_map( function ( $comment ) {
 				return [
 					'id'        => (int) $comment->comment_ID,
@@ -404,7 +402,7 @@ class Dashboard {
 					'author'    => $comment->comment_author,
 					'avatar'    => get_avatar_url( $comment->user_id, [ 'size' => 96 ] ),
 				];
-			}, $comments );
+			}, Helper::get_card_comments( $task_id ) );
 
 			$activity_data = array_map( function ( $comment ) {
 				return [
@@ -414,7 +412,7 @@ class Dashboard {
 					'author'    => $comment->comment_author,
 					'avatar'    => get_avatar_url( $comment->user_id, [ 'size' => 96 ] ),
 				];
-			}, get_comments( [ 'post_id' => $task_id, 'type' => 'activity', 'status' => 'approve' ] ) );
+			}, Helper::get_card_activities( $task_id ) );
 
 			$assigned_data[] = [
 				'id'                   => $card->get_id(),

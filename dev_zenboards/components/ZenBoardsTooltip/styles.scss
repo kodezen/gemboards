@@ -130,14 +130,16 @@
 }
 
 /* suffix's */
-.zenboards-tooltip--board-title {
-    .zenboards-tooltip__box {
-        width: 256px;
-        white-space: wrap;
-        word-break: break-all;
+.zenboards-tooltip {
+    &--board-title {
+        .zenboards-tooltip__box {
+            width: 256px;
+            white-space: wrap;
+            word-break: break-all;
 
-        &--top {
-            left: 58%;
+            &--top {
+                left: 58%;
+            }
         }
     }
 }

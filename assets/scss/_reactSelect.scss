@@ -144,7 +144,7 @@
     &--task-view-priority {
         width: auto;
         font-size: 12px;
-        font-weight: 500;
+        font-weight: 400;
         line-height: 16px;
         .zenboards-select {
             &__control {
@@ -168,6 +168,12 @@
             }
             &__single-value {
                 margin: 0;
+                span {
+                    font-size: 12px;
+                    font-weight: 400;
+                    line-height: 16px;
+                    padding: 8px 4px;
+                }
             }
 
             &__placeholder {

@@ -1,21 +1,21 @@
-import { Box } from '@chakra-ui/react';
 import React from 'react';
+import { Box } from '@chakra-ui/react';
 
-const MarketingTag = ({tag, color=null}) => {
+const MarketingTag = ({ tag, color = null }) => {
     return (
         <Box
-            alignItems={"center"}
-            background={color ? color :"#ffa943"}
-            borderRadius={"2px"}
-            color={"#fff"}
-            display={"inline-flex"}
-            fontSize={"10px"}
-            height={"fit-content"}
-            lineHeight={"1"}
-            marginLeft={"3px"}
-            padding={"4px 6px"}
-            textTransform={"uppercase"}
-            transform={"translateY(-10px)"}
+            alignItems="center"
+            background={color ? color : "#DCFFF1"}
+            borderRadius="4px"
+            color="#22A06B"
+            display="inline-flex"
+            fontSize="10px"
+            lineHeight="14px"
+            fontWeight="400"
+            height="fit-content"
+            padding="1px 4px"
+            textTransform="uppercase"
+            // transform="translateY(-10px)"
         >{tag}</Box>
     );
 };

@@ -4,6 +4,7 @@ namespace ZenBoards\Ajax;
 
 use ZenBoards\Classes\AbstractAjaxHandler;
 use ZenBoards\Classes\Exception\ZenboardsException;
+use ZenBoards\Entities\TaskAttachment;
 use ZenBoards\WpOrm\DB;
 use ZenBoards\Utils\Helper;
 
@@ -253,18 +254,17 @@ class Tasks extends AbstractAjaxHandler {
 		$file_size = filesize( $file_path );
 
 		try {
-			$db = new DB( Helper::BOARD_ATTACHMENTS_TABLE_NAME );
-			$id = $db->insert( [
-				'task_id'   => $task_id,
-				'user_id'   => $user_id,
-				'file_url'  => $file_url,
-				'file_name' => $file_name,
-				'file_type' => $file_type['type'],
-				'file_size' => $file_size,
-			] );
+			$task_attachment = new TaskAttachment();
+			$task_attachment->set_task_id( $task_id );
+			$task_attachment->set_user_id( $user_id );
+			$task_attachment->set_file_url( $file_url );
+			$task_attachment->set_file_name( $file_name );
+			$task_attachment->set_file_type( $file_type['type'] );
+			$task_attachment->set_file_size( $file_size );
+			$task_attachment->save();
 
 			wp_send_json_success( [
-				'id'        => $id,
+				'id'        => $task_attachment->get_id(),
 				'file_url'  => $file_url,
 				'file_name' => $file_name,
 				'file_type' => $file_type['type'],

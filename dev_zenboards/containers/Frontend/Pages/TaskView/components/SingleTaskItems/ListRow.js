@@ -142,6 +142,7 @@ const ListRow = ({
                                 <Flex align="center" gap="6px" position={"relative"}>
                                     <SelectAndAddMembers
                                         btnTitle=''
+                                        btnStyles={{border: "1px solid var(--zenboards-border-color)", padding: "4px", }}
                                         assignees={values?.assignees}
                                         addAction={(member) => {
                                             setFieldValue('assignees', [...values.assignees, member]);
