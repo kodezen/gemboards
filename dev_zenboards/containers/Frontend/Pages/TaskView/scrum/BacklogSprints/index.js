@@ -1,113 +1,364 @@
 import React from 'react';
 import { __ } from '@wordpress/i18n';
-import { Flex,} from '@chakra-ui/react';
-import { closestCenter, DndContext, DragOverlay, rectIntersection } from '@dnd-kit/core';
-import SortableListPlaceholder from '../../components/SortableListPlaceholder';
+import { useParams } from 'react-router-dom';
+import { useDispatch, useSelector } from 'react-redux';
 import { SortableContext, verticalListSortingStrategy } from '@dnd-kit/sortable';
-import SprintSortableColumn from '../../components/SortableColumn/SprintSortableColumn';
+import { useState } from 'react';
+import { setTaskPriority } from '@ZBRedux/slices/BoardSlice/TaskDetailsActions/TaskDetailsActions';
+import { updateCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
+import { Box, Button, Editable, Flex, IconButton } from '@chakra-ui/react';
+import { primaryBtn } from '../../../../../../../assets/scss/chakra';
+import ListRow from '../../components/SingleTaskItems/ListRow';
+import { tableHeaderData } from '../helper';
+import ZBMenu from '@ZBComponents/Chakra/ZBMenu';
+import ZBTable from '@ZBComponents/Chakra/ZBTable';
+import SortableCard from '@ZBComponents/Card/SortableCard';
+import { deleteSprint, updateSprint } from '@ZBRedux/slices/BoardSlice/sprints/sprints';
+// icons
+import { RiArrowDownSLine, RiArrowUpSLine } from 'react-icons/ri';
+import { LuArchive, LuCheck } from 'react-icons/lu';
+import { GoPlus } from 'react-icons/go';
+import { closestCenter, DndContext } from '@dnd-kit/core';
+import { handleDragEnd } from '../../helper';
 
-export default function BacklogSprints(props) {
-    const {
-        handleBacklogDragEnd,
-        handleSprintDragStart,
-        sprintSensors,
-        setActiveColumn,
-        setActiveCard,
-        sprintOpenCardId,
-        setSprintOpenCardId,
-        activeCard,
-        activeColumn,
-        setOpenColumnInput,
-        openColumnInput,
-        setCurrentColumnId,
-        setColumns,
-        matchedBoard,
-        columns = [],
-        setOpenSprintModal,
-    } = props;
+export default function BacklogSprint({
+    index: columnIndex,
+    column = {},
+    columns = [],
+    setColumns,
+    setCurrentColumnId,
+    openCardId,
+    setOpenCardId,
+    setOpenSprintModal,
+    sensors,
+    handleDragStart,
+    setActiveId
+}) {
+    const { boardId } = useParams();
+    const { data: kanabanBoards, scrumBoards } = useSelector((state) => state.boards);
+    const currentBoard = [...kanabanBoards, ...scrumBoards].find(
+        (item) => Number(item?.id) === Number(boardId)
+    );
+
+    const dispatch = useDispatch();
+
+    const getColumnToggleKey = (id) => `zenboard-column-toggle-${id}`;
+    const [toggleOn, setToggleOn] = useState(() => {
+        const toggleState = localStorage.getItem(getColumnToggleKey(column.id));
+        return toggleState === null ? false : toggleState === "true";
+    });
+
+    const [openTaskInput, setOpenTaskInput] = useState(false);
+    const [newTask, setNewTask] = useState({
+        title: "",
+        assignees: [],
+        priority: "",
+        dueDate: null,
+    });
+
+    const handleDeleteColumn = (column_id) => {
+        dispatch(deleteSprint({ id: column_id, board_id: currentBoard?.id }));
+    };
+
+    const handleCardReorder = (newCards) => {
+        const updatedColumns = columns?.map((col) =>
+            col.id === column.id ? { ...col, cards: newCards } : col
+        );
+        setColumns(updatedColumns);
+    };
+
+    const handleUpdateCardPriority = (card, priority) => {
+        setColumns((prev) =>
+            prev.map((col) =>
+                col.id === column.id
+                    ? {
+                        ...col,
+                        cards: (col.cards || []).map((c) =>
+                            c.task_id === card.task_id ? { ...c, priority } : c
+                        ),
+                    }
+                    : col
+            )
+        );
+
+        dispatch(
+            setTaskPriority({
+                task_id: card.task_id,
+                priority,
+                board_id: currentBoard.board_id,
+                column_id: column.id,
+                sprint_id: card.sprint_id || 0,
+            })
+        );
+    };
+
+    const handleUpdateCardDate = (card, date) => {
+        setColumns((prev) =>
+            prev.map((col) =>
+                col.id === column.id
+                    ? {
+                        ...col,
+                        cards: (col.cards || []).map((c) =>
+                            c.task_id === card.task_id ? { ...c, due_date: date } : c
+                        ),
+                    }
+                    : col
+            )
+        );
+
+        const updatedTask = {
+            id: card.task_id,
+            title: card.title,
+            content: card.description,
+            excerpt: "",
+            card_data: {
+                board_id: card.board_id ?? currentBoard.board_id,
+                column_id: card.column_id ?? column.id,
+                due_date: date,
+                sort_order: card.sort_order || 0,
+                sprint_id: card.sprint_id || 0,
+                archived: card.archived || false,
+            },
+        };
+
+        dispatch(updateCard(updatedTask));
+    };
+
+    const formatDate = (d) => {
+        if (!d) return "";
+        try {
+            const date = typeof d === "string" ? new Date(d) : d;
+            return date.toLocaleDateString(undefined, {
+                year: "numeric",
+                month: "short",
+                day: "numeric",
+            });
+        } catch {
+            return String(d);
+        }
+    };
+
+    function handleUpdateColumnTitle(nextValue) {
+        const { cards, ...restCol } = column;
+        dispatch(updateSprint({
+            ...restCol,
+            title: nextValue
+        }));
+    }
 
     return (
-        <Flex width="100%" alignItems="flex-start" gap="4px" direction="column">
-            <DndContext
-                sensors={sprintSensors}
-                onDragStart={handleSprintDragStart}
-                /** 
-                 * Custom collision detection:
-                 * - Columns collide only with columns.
-                 * - Cards collide with cards or column containers.
-                 */
-                collisionDetection={(args) => {
-                    const activeType = args?.active?.data?.current?.type;
-
-                    // Dragging a column → detect only other columns
-                    if (activeType === "column") {
-                        const columnTargets = args.droppableContainers.filter(
-                            (entry) => entry?.data?.current?.type === "column"
-                        );
-                        return closestCenter({
-                            ...args,
-                            droppableContainers: columnTargets,
-                        });
-                    }
-
-                    // Dragging a card → detect cards and columns (for cross-column moves)
-                    if (activeType === "card") {
-                        const validTargets = args.droppableContainers.filter(
-                            (entry) =>
-                                entry?.data?.current?.type === "card" ||
-                                entry?.data?.current?.type === "column"
-                        );
-                        return closestCenter({
-                            ...args,
-                            droppableContainers: validTargets,
-                        });
-                    }
-
-                    // Default fallback
-                    return rectIntersection(args);
-                }}
-                onDragEnd={(event) => {
-                    handleBacklogDragEnd(event);
-                    setActiveColumn(null);
-                }}
-                onDragCancel={() => {
-                    setActiveCard(null);
-                    setActiveColumn(null);
-                }}
+        <Flex
+            width="100%"
+            alignItems="flex-start"
+            gap="4px"
+            key={`column_${column.id}`}
+        >
+            <Button
+                onClick={() =>
+                    setToggleOn((prev) => {
+                        const newValue = !prev;
+                        localStorage.setItem(getColumnToggleKey(column.id), newValue);
+                        return newValue;
+                    })
+                }
+                variant="plain"
+                minWidth="auto"
+                height="auto"
+                padding={1}
+                _hover={{ bg: "var(--zenboards-secondary-color)" }}
             >
-                <DragOverlay dropAnimation={{ duration: 200, easing: "ease" }}>
-                    {(activeCard || activeColumn) && (
-                        <SortableListPlaceholder
-                            card={activeCard}
-                            column={activeColumn}
-                            isOverlay
-                        />
-                    )}
-                </DragOverlay>
+                {toggleOn ? <RiArrowUpSLine /> : <RiArrowDownSLine />}
+            </Button>
 
-                {/* =============== Columns Sortable Context =============== */}
-                <SortableContext
-                    items={columns.map((col) => `column-${col.id}`)}
-                    strategy={verticalListSortingStrategy}
+            <Flex
+                borderRadius="6px"
+                p={0}
+                direction="column"
+                gap={0}
+                width="100%"
+                bg="transparent"
+            >
+                {/* Column header */}
+                <Box
+                    display="flex"
+                    justifyContent={"space-between"}
+                    alignItems="center"
+                    cursor="grab"
+                    padding="4px"
+                    borderRadius="4px"
+                    height="32px"
+                    bg="#DCFFF1"
                 >
-                    {columns.length > 0 &&
-                        columns.map((column, index) => (
-                            <SprintSortableColumn
-                                key={column?.id}
-                                index={index}
-                                column={column}
-                                columns={columns}
-                                setColumns={setColumns}
-                                setCurrentColumnId={setCurrentColumnId}
-                                openCardId={sprintOpenCardId}
-                                setOpenCardId={setSprintOpenCardId}
-                                setOpenSprintModal={setOpenSprintModal}
+                    <Flex
+                        justifyContent="space-between"
+                        alignItems="center"
+                        gap="8px"
+                    >
+                        <Editable.Root defaultValue={column?.title || "Click to edit"}>
+                            <Editable.Preview
+                                bg="#BAF3DB"
+                                color="#1F845A"
+                                fontWeight="500"
+                                fontSize="12px"
+                                lineHeight="16px"
+                                padding="4px"
+                                borderRadius="4px"
+                                minHeight="24px"
                             />
-                        ))}
-                </SortableContext>
-            </DndContext>
-            {/* =============== Add Column Input Section =============== */}
+                            <Editable.Input
+                                padding="4px"
+                                minHeight="24px"
+                                fontWeight="500"
+                                fontSize="12px"
+                                lineHeight="16px"
+                                onBlur={(e) => {
+                                    handleUpdateColumnTitle(e.target.value);
+                                }}
+                            />
+                            <Editable.Control>
+                                <Editable.SubmitTrigger asChild>
+                                    <IconButton variant="outline" size="xs" height='auto' padding={1} >
+                                        <LuCheck />
+                                    </IconButton>
+                                </Editable.SubmitTrigger>
+                            </Editable.Control>
+                        </Editable.Root>
 
+                        <Box display="flex" gap="4px" alignItems="center">
+                            <ZBMenu
+                                btnStyles={{ bg: "transparent" }}
+                                items={[
+                                    {
+                                        label: __("Delete", "zenboards"),
+                                        value: "delete",
+                                        icon: <LuArchive />,
+                                        styles: {
+                                            color: "fg.error",
+                                            fontWeight: "600",
+                                            _hover: { bg: "bg.error", color: "fg.error" },
+                                        },
+                                        onClick: () => handleDeleteColumn(column?.id),
+                                    },
+                                ]}
+                            />
+
+                            {!openTaskInput && (
+                                <Button
+                                    variant="plain"
+                                    justifyContent="flex-start"
+                                    gap="4px"
+                                    minWidth="auto"
+                                    height="auto"
+                                    onClick={() => setOpenTaskInput(true)}
+                                >
+                                    <GoPlus /> {__("Add Task", "zenboards")}
+                                </Button>
+                            )}
+                        </Box>
+                    </Flex>
+
+                    <Button {...primaryBtn} size="sm" height="24px !important" padding="0 12px !important"
+                        onClick={(e) => {
+                            e.stopPropagation;
+                            setOpenSprintModal(true);
+                            setCurrentColumnId(column.id);
+                        }}
+                    >
+                        {column.is_active && __("Complete sprint", "zenboards")}
+                        {!column.is_active && !column.is_completed && __('Start sprint', 'zenboards')}
+                    </Button>
+                </Box>
+
+                {/* Cards area */}
+
+                <DndContext
+                    sensors={sensors}
+                    onDragStart={handleDragStart}
+                    collisionDetection={closestCenter}
+                    onDragEnd={(event) =>
+                        handleDragEnd(event, setActiveId, [], dispatch, () => { }, boardId, true, (column?.cards || []))
+                    }
+                >
+                    {toggleOn && (
+                        <>
+                            {column?.cards?.length > 0 && (
+                                <ZBTable data={tableHeaderData}
+                                    // margin="0 0 0 -45px !important"
+                                    isBodyHide
+                                />
+                            )}
+
+                            <SortableContext
+                                id={`Sortable-${column.id}`}
+                                items={(column?.cards ?? []).map((c) => `card-${c.id}`)}
+                                strategy={verticalListSortingStrategy}
+                            >
+                                {(column?.cards?.length ?? 0) > 0 ? (
+                                    column.cards.map((card, cardIndex) => (
+                                        <SortableCard
+                                            key={card.id}
+                                            card={card}
+                                            columnId={column.id}
+                                            columnIndex={columnIndex}
+                                            cardIndex={cardIndex}
+                                            cards={column.cards}
+                                            onReorder={handleCardReorder}
+                                            openCardId={openCardId}
+                                            setOpenCardId={setOpenCardId}
+                                            onCardPriorityChange={(priority) =>
+                                                handleUpdateCardPriority(card, priority)
+                                            }
+                                            onCardDateChange={(date) => handleUpdateCardDate(card, date)}
+                                        />
+                                    ))
+                                ) : (
+                                    // This acts as a droppable area for empty columns
+                                    <Box
+                                        id={`dropzone-${column.id}`}
+                                    // data-type="card-container"
+                                    // data-column-id={column.id}
+                                    // height="60px"
+                                    // minH="60px"
+                                    // border="2px dashed var(--zenboards-border-color)"
+                                    // borderRadius="8px"
+                                    // bg="rgba(255,255,255,0.1)"
+                                    />
+                                )}
+
+                            </SortableContext>
+                        </>
+                    )}
+                </DndContext>
+
+                {openTaskInput && (
+                    <ListRow
+                        formatDate={formatDate}
+                        newTask={newTask}
+                        setNewTask={setNewTask}
+                        isBacklog={true}
+                        isBacklogSprint={true}
+                        setCurrentColumnId={setCurrentColumnId}
+                        column={column}
+                        setOpenTaskInput={setOpenTaskInput}
+                    />
+                )}
+
+                {!openTaskInput && toggleOn && (
+                    <Button
+                        variant="plain"
+                        justifyContent="flex-start"
+                        gap="4px"
+                        minWidth="auto"
+                        height="auto"
+                        width="fit-content"
+                        padding="4px 8px"
+                        marginTop="8px"
+                        onClick={() => setOpenTaskInput(true)}
+                    >
+                        <GoPlus /> {__("Add Task", "zenboards")}
+                    </Button>
+                )}
+            </Flex>
         </Flex>
     );
 };

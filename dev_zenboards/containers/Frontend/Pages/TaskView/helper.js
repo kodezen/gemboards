@@ -295,7 +295,6 @@ export const handleDragEnd = (
   dispatch,
   setColumns,
   urlBoardId,
-  isSprint = false,
   isBacklog = false,
   backlogCards = [],
 ) => {
@@ -337,11 +336,7 @@ export const handleDragEnd = (
           sortColumn({
             sort_order: idx + 1,
             board_id: parseInt(urlBoardId, 10),
-            ...(isSprint ? {
-              sprint_id: col.id
-            } : {
-              column_id: col.id
-            })
+            column_id: col.id
           })
         );
       }

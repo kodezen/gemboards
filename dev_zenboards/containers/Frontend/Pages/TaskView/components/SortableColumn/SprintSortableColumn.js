@@ -3,12 +3,11 @@ import { __ } from '@wordpress/i18n';
 import { tableHeaderData } from './helper';
 import { useParams } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
-import { SortableContext, useSortable, verticalListSortingStrategy } from '@dnd-kit/sortable';
-import { CSS } from "@dnd-kit/utilities";
+import { SortableContext, verticalListSortingStrategy } from '@dnd-kit/sortable';
 import { useState } from 'react';
 import { setTaskPriority } from '@ZBRedux/slices/BoardSlice/TaskDetailsActions/TaskDetailsActions';
 import { updateCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
-import { Box, Button, Editable, Flex, Icon, IconButton } from '@chakra-ui/react';
+import { Box, Button, Editable, Flex, IconButton } from '@chakra-ui/react';
 import ZBMenu from '@ZBComponents/Chakra/ZBMenu';
 import { primaryBtn } from '../../../../../../../assets/scss/chakra';
 import ZBTable from '@ZBComponents/Chakra/ZBTable';
@@ -17,7 +16,6 @@ import ListRow from '../SingleTaskItems/ListRow';
 import { deleteSprint, updateSprint } from '@ZBRedux/slices/BoardSlice/sprints/sprints';
 // icons
 import { RiArrowDownSLine, RiArrowUpSLine } from 'react-icons/ri';
-import { RxDragHandleDots2 } from 'react-icons/rx';
 import { LuArchive, LuCheck } from 'react-icons/lu';
 import { GoPlus } from 'react-icons/go';
 
@@ -38,22 +36,6 @@ export default function SprintSortableColumn({
     );
 
     const dispatch = useDispatch();
-
-    /** DnD setup for the column itself */
-    const {
-        attributes,
-        listeners,
-        setNodeRef,
-        transform,
-        transition,
-        isDragging,
-    } = useSortable({
-        id: `column-${column.id}`,
-        data: {
-            type: "column",
-            columnId: column.id,
-        },
-    });
 
     const getColumnToggleKey = (id) => `zenboard-column-toggle-${id}`;
     const [toggleOn, setToggleOn] = useState(() => {
@@ -166,25 +148,7 @@ export default function SprintSortableColumn({
             gap="4px"
             key={`column_${column.id}`}
             ref={setNodeRef}
-            style={{
-                transform: CSS.Transform.toString(transform),
-                transition,
-                opacity: isDragging ? 0.5 : 1,
-            }}
         >
-            <Icon
-                {...listeners}
-                aria-label="drag"
-                as={RxDragHandleDots2}
-                size="sm"
-                variant="ghost"
-                color="gray.500"
-                cursor="grab"
-                zIndex="10"
-                marginTop="6px"
-                _hover={{ bg: 'transparent', color: 'gray.700' }}
-                _active={{ cursor: 'grabbing' }}
-            />
             <Button
                 onClick={() =>
                     setToggleOn((prev) => {

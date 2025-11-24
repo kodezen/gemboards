@@ -2,7 +2,7 @@ import React from "react";
 import { __ } from "@wordpress/i18n";
 import { Box, Button, Flex, Text } from "@chakra-ui/react";
 import { closestCenter, DndContext, PointerSensor, useSensor, useSensors } from "@dnd-kit/core";
-import { arrayMove, SortableContext, verticalListSortingStrategy } from "@dnd-kit/sortable";
+import { SortableContext, verticalListSortingStrategy } from "@dnd-kit/sortable";
 import { GoPlus } from "react-icons/go";
 import { useDispatch, useSelector } from "react-redux";
 import { useState } from "react";
@@ -10,10 +10,9 @@ import { useCallback } from "react";
 import SortableCard from "@ZBComponents/Card/SortableCard";
 import { RiArrowDownSLine, RiArrowUpSLine } from "react-icons/ri";
 import ZBTable from "@ZBComponents/Chakra/ZBTable";
-import { sortCardOrder, updateCard } from "@ZBRedux/slices/BoardSlice/cards/cards";
+import { updateCard } from "@ZBRedux/slices/BoardSlice/cards/cards";
 import { setTaskPriority } from "@ZBRedux/slices/BoardSlice/TaskDetailsActions/TaskDetailsActions";
 import ListRow from "../../components/SingleTaskItems/ListRow";
-import BacklogSprints from "../BacklogSprints";
 import CreateSprint from "../BacklogSprints/CreateSprint";
 import { tableHeaderData } from "../helper";
 import { useParams } from "react-router-dom";
@@ -23,6 +22,7 @@ import { getBoard } from "@ZBRedux/slices/BoardSlice/BoardSlice";
 import { getMemberListOfBoard } from "@ZBRedux/slices/BoardSlice/boardMember/boardMember";
 import { handleDragEnd as handleBacklogDragEnd } from "../../helper";
 import { areColumnsEqual } from "@ZBUtils/helper";
+import BacklogSprint from "../BacklogSprints";
 
 /**
  * ListTab Component
@@ -31,10 +31,6 @@ import { areColumnsEqual } from "@ZBUtils/helper";
 export default function Backlog() {
     const { scrumBoards } = useSelector((state) => state.boards);
     const [isLoading, setIsLoading] = useState(false);
-    const [activeCard, setActiveCard] = useState(null);
-    const [activeColumn, setActiveColumn] = useState(null);
-    const [openColumnInput, setOpenColumnInput] = useState(false);
-    const [isOpenTaskDrawer, setIsOpenTaskDrawer] = useState(false); // todo: work on task filter
     const [currentColumnId, setCurrentColumnId] = useState(null);
     const [sprintOpenCardId, setSprintOpenCardId] = useState(null);
     const [openTaskInput, setOpenTaskInput] = useState(false);
@@ -88,23 +84,6 @@ export default function Backlog() {
         }
     }, [matchedSprints]);
 
-    const handleSprintDragStart = (event) => {
-        const { active } = event;
-        const { id } = active;
-
-        // Card overlay
-        const foundCard = matchedSprints
-            .flatMap((col) => col.cards)
-            .find((card) => `card-${card.id}` === id);
-
-        if (foundCard) setActiveCard(foundCard);
-
-        if (String(id).startsWith('column-')) {
-            const col = matchedSprints.find((c) => `column-${c.id}` === String(id));
-            if (col) setActiveColumn(col);
-        }
-    };
-
     const getColumnToggleKey = (id) => `zenboard-column-toggle-${id}`;
     const [toggleOn, setToggleOn] = useState(() => {
         const toggleState = localStorage.getItem(getColumnToggleKey(`backlog-${matchedBoard.id}`));
@@ -128,10 +107,6 @@ export default function Backlog() {
             return String(d);
         }
     };
-
-    const handleCardReorder = () => {
-
-    }
 
     const handleUpdateCardDate = (card, date) => {
         const updatedTask = {
@@ -164,31 +139,12 @@ export default function Backlog() {
         );
     };
 
-    const backLogSprintProps = {
-        handleBacklogDragEnd: (event) => handleBacklogDragEnd(event, setActiveCard, matchedSprints, dispatch, setColumns, urlBoardId, true),
-        handleSprintDragStart,
-        sprintSensors,
-        setActiveColumn,
-        setActiveCard,
-        sprintOpenCardId,
-        setSprintOpenCardId,
-        activeCard,
-        activeColumn,
-        setOpenColumnInput,
-        openColumnInput,
-        setCurrentColumnId,
-        setColumns,
-        matchedBoard,
-        columns,
-        setOpenSprintModal
-    };
-
     return (
         <Box overflowY="auto">
             <Flex
                 direction="column"
                 padding="16px 12px 16px 16px"
-                gap="36px"
+                gap="8px"
                 alignItems="flex-start"
                 height="calc(100vh - 196px)"
             >
@@ -215,7 +171,7 @@ export default function Backlog() {
                         borderRadius="6px"
                         direction="column"
                         width="100%"
-                        gap={3}
+                        gap={1}
                     >
                         {/* Column header */}
                         <Flex
@@ -294,7 +250,6 @@ export default function Backlog() {
                                                 cardIndex={cardIndex}
                                                 isBacklog={true}
                                                 cards={backlogCards}
-                                                onReorder={handleCardReorder}
                                                 openCardId={openCardId}
                                                 setOpenCardId={setOpenCardId}
                                                 onCardPriorityChange={(priority) =>
@@ -351,9 +306,24 @@ export default function Backlog() {
                     </Flex>
                 </Flex>
 
-                <BacklogSprints
-                    {...backLogSprintProps}
-                />
+                <Flex gap={1} direction="column" width="full">
+                    {Boolean(columns?.length) && columns.map((column, columnIndex) => (
+                        <BacklogSprint
+                            key={column?.id}
+                            index={columnIndex}
+                            column={column}
+                            columns={columns}
+                            setColumns={setColumns}
+                            setCurrentColumnId={setCurrentColumnId}
+                            openCardId={sprintOpenCardId}
+                            setOpenCardId={setSprintOpenCardId}
+                            setOpenSprintModal={setOpenSprintModal}
+                            sensors={sprintSensors}
+                            handleDragStart={handleDragStart}
+                            setActiveId={setActiveId}
+                        />
+                    ))}
+                </Flex>
 
                 {/* sprint Modal */}
                 {openSprintModal && (

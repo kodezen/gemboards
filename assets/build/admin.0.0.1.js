@@ -2872,8 +2872,18 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_12__.createSlice
         column_id,
         board_id
       } = action.payload;
+      //for active sprints cards
+      if (column_id && res?.sprint_id) {
+        const foundBoard = state.scrumBoards.find(board => Number(board.id) === Number(board_id));
+        if (!foundBoard) return;
+        const foundColumn = foundBoard.columns.find(sprint => Number(sprint.id) === Number(column_id));
+        if (!foundColumn) return;
+        foundColumn.cards = foundColumn.cards.sort((a, b) => Number(a.sort_order) - Number(b.sort_order));
+        return;
+      }
+      ;
       //for backlog sprints cards
-      if (column_id === 0 && res?.sprint_id) {
+      if (!column_id && res?.sprint_id) {
         const foundBoard = state.scrumBoards.find(board => Number(board.id) === Number(board_id));
         if (!foundBoard) return;
         const foundSprint = foundBoard.sprints.find(sprint => Number(sprint.id) === Number(res.sprint_id));
@@ -2884,7 +2894,7 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_12__.createSlice
       ;
 
       // for backlog cards
-      if (column_id === 0) {
+      if (!column_id) {
         const board = state.scrumBoards.find(b => Number(b.id) === Number(board_id));
         if (!board) return;
         board.backlog_cards = board.backlog_cards.sort((a, b) => Number(a.sort_order) - Number(b.sort_order));

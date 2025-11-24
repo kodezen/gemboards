@@ -611,8 +611,19 @@ const boardSlice = createSlice({
             })
             .addCase(sortCardOrder.fulfilled, (state, action) => {
                 const { res, cards, column_id, board_id } = action.payload;
+                //for active sprints cards
+                if (column_id && res?.sprint_id) {
+                    const foundBoard = state.scrumBoards.find(board => Number(board.id) === Number(board_id))
+                    if (!foundBoard) return;
+                    
+                    const foundColumn = foundBoard.columns.find(sprint => Number(sprint.id) === Number(column_id));
+                    if (!foundColumn) return;
+                    
+                    foundColumn.cards = foundColumn.cards.sort((a, b) => Number(a.sort_order) - Number(b.sort_order));
+                    return;
+                };
                 //for backlog sprints cards
-                if (column_id === 0 && res?.sprint_id) {
+                if (!column_id && res?.sprint_id) {
                     const foundBoard = state.scrumBoards.find(board => Number(board.id) === Number(board_id))
                     if (!foundBoard) return;
 
@@ -624,7 +635,7 @@ const boardSlice = createSlice({
                 };
 
                 // for backlog cards
-                if (column_id === 0) {
+                if (!column_id) {
                     const board = state.scrumBoards.find(
                         (b) => Number(b.id) === Number(board_id)
                     );
