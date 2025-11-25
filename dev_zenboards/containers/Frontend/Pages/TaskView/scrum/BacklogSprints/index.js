@@ -5,7 +5,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { SortableContext, verticalListSortingStrategy } from '@dnd-kit/sortable';
 import { setTaskPriority } from '@ZBRedux/slices/BoardSlice/TaskDetailsActions/TaskDetailsActions';
 import { updateCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
-import { Box, Button, Editable, Flex, IconButton } from '@chakra-ui/react';
+import { Box, Button, Editable, Flex, IconButton, Table } from '@chakra-ui/react';
 import { primaryBtn } from '../../../../../../../assets/scss/chakra';
 import ListRow from '../../components/SingleTaskItems/ListRow';
 import { tableHeaderData } from '../helper';
@@ -281,10 +281,16 @@ export default function BacklogSprint({
                     {toggleOn && (
                         <>
                             {column?.cards?.length > 0 && (
-                                <ZBTable data={tableHeaderData}
-                                    // margin="0 0 0 -45px !important"
-                                    isBodyHide
-                                />
+                                <Table.Root size="xs" margin={0} mt="6px" >
+                                    <Table.Header>
+                                        <Table.Row bg="var(--zenboards-secondary-color)" borderBottom="1px solid var(--zenboards-border-color)">
+                                            <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-color)" p="8px 12px" htmlWidth="55%">{__("Task Name", "zenboards")}</Table.ColumnHeader>
+                                            <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-color)" p="8px 12px" htmlWidth="15%">{__("Assignees", "zenboards")}</Table.ColumnHeader>
+                                            <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-color)" p="8px 12px" htmlWidth="15%">{__("Date", "zenboards")}</Table.ColumnHeader>
+                                            <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-color)" p="8px 12px" htmlWidth="15%">{__("Priority", "zenboards")}</Table.ColumnHeader>
+                                        </Table.Row>
+                                    </Table.Header>
+                                </Table.Root>
                             )}
 
                             <SortableContext
