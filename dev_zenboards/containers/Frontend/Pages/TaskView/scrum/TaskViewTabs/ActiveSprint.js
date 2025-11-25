@@ -27,7 +27,6 @@ const ActiveSprint = ({
     openColumnInput,
     setCurrentColumnId,
     setColumns,
-    matchedBoard,
 }) => {
     return (
         <Box overflow="auto">
