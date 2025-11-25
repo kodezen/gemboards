@@ -26445,12 +26445,28 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_12__.createSlice
         return item;
       });
     }).addCase(updateBoard.fulfilled, (state, action) => {
+      const isScrumBoard = action.payload?.board_type === 'scrum';
+      if (isScrumBoard) {
+        state.scrumBoards = state.scrumBoards.map(item => Number(item?.id) === Number(action.payload.id) || Number(item?.id) === Number(action.payload.id) ? {
+          ...item,
+          ...action.payload,
+          id: action.payload.id
+        } : item);
+        return;
+      }
       state.data = state.data.map(item => Number(item?.id) === Number(action.payload.id) || Number(item?.id) === Number(action.payload.id) ? {
         ...item,
         ...action.payload,
         id: action.payload.id
       } : item);
     }).addCase(deleteBoard.fulfilled, (state, action) => {
+      const allBoards = [...state.scrumBoards, ...state.data];
+      const foundData = allBoards.find(item => Number(item.id) === Number(action.payload));
+      if (!foundData) return;
+      if (foundData?.board_type === 'scrum') {
+        state.scrumBoards = state.scrumBoards.filter(item => item.id !== action.payload);
+        return;
+      }
       state.data = state.data.filter(item => item.id !== action.payload);
     }).addCase(_projectSlice_projectSlice__WEBPACK_IMPORTED_MODULE_10__.deleteProject.fulfilled, (state, action) => {
       const deletedProjectId = action.payload;
