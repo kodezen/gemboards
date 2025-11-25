@@ -245,7 +245,7 @@ export default function Backlog() {
                                             <SortableCard
                                                 key={card.id}
                                                 card={card}
-                                                columnId={matchedBoard.id}
+                                                columnId={0}
                                                 columnIndex={0}
                                                 cardIndex={cardIndex}
                                                 isBacklog={true}
