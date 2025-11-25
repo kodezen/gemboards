@@ -84,7 +84,7 @@ export default function Backlog() {
         }
     }, [matchedSprints]);
 
-    const getColumnToggleKey = (id) => `zenboard-column-toggle-backlog-create-${id}`;
+    const getColumnToggleKey = (id) => `zb-backlog-create-${id}`;
     const [toggleOn, setToggleOn] = useState(() => {
         const toggleState = localStorage.getItem(getColumnToggleKey(`backlog-${matchedBoard.id}`));
         return toggleState === null ? false : toggleState === "true";

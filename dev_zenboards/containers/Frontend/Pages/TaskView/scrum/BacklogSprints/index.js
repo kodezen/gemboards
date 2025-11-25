@@ -1,9 +1,8 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { useParams } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { SortableContext, verticalListSortingStrategy } from '@dnd-kit/sortable';
-import { useState } from 'react';
 import { setTaskPriority } from '@ZBRedux/slices/BoardSlice/TaskDetailsActions/TaskDetailsActions';
 import { updateCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
 import { Box, Button, Editable, Flex, IconButton } from '@chakra-ui/react';
@@ -14,12 +13,12 @@ import ZBMenu from '@ZBComponents/Chakra/ZBMenu';
 import ZBTable from '@ZBComponents/Chakra/ZBTable';
 import SortableCard from '@ZBComponents/Card/SortableCard';
 import { deleteSprint, updateSprint } from '@ZBRedux/slices/BoardSlice/sprints/sprints';
+import { handleDragEnd } from '../../helper';
 // icons
 import { RiArrowDownSLine, RiArrowUpSLine } from 'react-icons/ri';
 import { LuArchive, LuCheck } from 'react-icons/lu';
 import { GoPlus } from 'react-icons/go';
 import { closestCenter, DndContext } from '@dnd-kit/core';
-import { handleDragEnd } from '../../helper';
 
 export default function BacklogSprint({
     index: columnIndex,
@@ -324,7 +323,6 @@ export default function BacklogSprint({
                                     // bg="rgba(255,255,255,0.1)"
                                     />
                                 )}
-
                             </SortableContext>
                         </>
                     )}

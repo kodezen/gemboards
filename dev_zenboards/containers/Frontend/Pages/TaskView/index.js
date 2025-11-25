@@ -22,6 +22,7 @@ import { IoFilter } from "react-icons/io5";
 import { GiAncientColumns } from "react-icons/gi";
 import { FaList } from 'react-icons/fa6';
 import { areColumnsEqual } from '@ZBUtils/helper.js';
+import { activeIcon, scrumIcon } from '../../../../../assets/staticIcons/index.js';
 
 const TaskView = () => {
     const { data: kanabanBoards, scrumBoards } = useSelector((state) => state.boards);
@@ -44,7 +45,7 @@ const TaskView = () => {
     const allColumnsRef = useRef(matchedColumns);
 
     const isScrumBoard = matchedBoard?.board_type === 'scrum';
-    const isBacklogTab = localStorage.getItem('zenboard-board-type-view-scrum') === 'backlog';
+    const isBacklogTab = localStorage.getItem('zb-board-scrum') === 'backlog';
 
     useEffect(() => {
         if (isBacklogTab) return;
@@ -112,13 +113,13 @@ const TaskView = () => {
         {
             value: "Backlog",
             label: "Backlog",
-            // icon: <GiAncientColumns />,
+            icon: scrumIcon(),
             content: <Backlog {...props} />
         },
         {
             value: "ActiveSprint",
             label: "Active Sprint",
-            // icon: <GiAncientColumns />,
+            icon: activeIcon(),
             content: <ActiveSprint {...props} />
         },
     ];
@@ -240,7 +241,7 @@ const TaskView = () => {
                         <ZBTabs
                             tabs={scrumTabs}
                             defaultValue={"Backlog"}
-                            localStorageKey="zenboard-board-type-view-scrum"
+                            localStorageKey="zb-board-scrum"
                             externalItem={
                                 <Flex alignItems="center" gap="8px">
                                     <AvatarGroupList
@@ -278,7 +279,7 @@ const TaskView = () => {
                         <ZBTabs
                             tabs={kanabanTabs}
                             defaultValue={"List"}
-                            localStorageKey="zenboard-board-type-view-kanban"
+                            localStorageKey="zb-board-kanaban"
                             externalItem={
                                 <Flex alignItems="center" gap="8px">
                                     <AvatarGroupList

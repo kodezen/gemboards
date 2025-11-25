@@ -1,10 +1,7 @@
 import React from "react";
 import { Box, Button, Editable, Flex, IconButton, Text, } from "@chakra-ui/react";
 import { __ } from "@wordpress/i18n";
-import {
-    SortableContext,
-    verticalListSortingStrategy,
-} from "@dnd-kit/sortable";
+import { SortableContext, verticalListSortingStrategy, } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import SortableCard from "@ZBComponents/Card/SortableCard";
 import ZBMenu from "@ZBComponents/Chakra/ZBMenu";
@@ -198,14 +195,6 @@ const SortableColumnGrid = ({ collapse, setCollapse, setNodeRef, column, listene
                                             handleUpdateCardPriority(card, priority)
                                         }
                                         onCardDateChange={(date) => handleUpdateCardDate(card, date)}
-                                        
-                                        // formatDate={formatDate}
-                                        // newTask={newTask}
-                                        // setNewTask={setNewTask}
-                                        // setCurrentColumnId={setCurrentColumnId}
-                                        // column={column}
-                                        // setOpenTaskInput={setOpenTaskInput}
-                                        // openTaskInput={openTaskInput}
                                     />
                                 ))
                             ) : column?.cards?.length === 0 ? (

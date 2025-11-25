@@ -146,6 +146,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   UserRoundIcon: () => (/* binding */ UserRoundIcon),
 /* harmony export */   UsersIcon: () => (/* binding */ UsersIcon),
 /* harmony export */   academyLogo: () => (/* binding */ academyLogo),
+/* harmony export */   activeIcon: () => (/* binding */ activeIcon),
 /* harmony export */   arrowRight: () => (/* binding */ arrowRight),
 /* harmony export */   boardIcon: () => (/* binding */ boardIcon),
 /* harmony export */   calenderLIght: () => (/* binding */ calenderLIght),
@@ -164,6 +165,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   personEdit: () => (/* binding */ personEdit),
 /* harmony export */   personJoined: () => (/* binding */ personJoined),
 /* harmony export */   plusIcon: () => (/* binding */ plusIcon),
+/* harmony export */   scrumIcon: () => (/* binding */ scrumIcon),
 /* harmony export */   search: () => (/* binding */ search),
 /* harmony export */   sidebarIcon: () => (/* binding */ sidebarIcon),
 /* harmony export */   star: () => (/* binding */ star),
@@ -1242,6 +1244,32 @@ const sidebarIcon = () => {
     children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("path", {
       d: "M12 2C12 1.63181 11.7015 1.33333 11.3333 1.33333H9.33333V12H11.3333C11.7015 12 12 11.7015 12 11.3333V2ZM1.33333 11.3333C1.33333 11.7015 1.63181 12 2 12H8V1.33333H2C1.63181 1.33333 1.33333 1.63181 1.33333 2V11.3333ZM13.3333 11.3333C13.3333 12.4379 12.4379 13.3333 11.3333 13.3333H2C0.895431 13.3333 0 12.4379 0 11.3333V2C0 0.89543 0.89543 0 2 0H11.3333C12.4379 0 13.3333 0.895431 13.3333 2V11.3333Z",
       fill: "#586774"
+    })
+  });
+};
+const scrumIcon = () => {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("svg", {
+    xmlns: "http://www.w3.org/2000/svg",
+    width: "14",
+    height: "14",
+    viewBox: "0 0 14 14",
+    fill: "none",
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("path", {
+      d: "M12 9.33333H1.33333V11.3333C1.33333 11.7015 1.63181 12 2 12H11.3333C11.7015 12 12 11.7015 12 11.3333V9.33333ZM1.33333 8H12V5.33333H1.33333V8ZM12 2C12 1.63181 11.7015 1.33333 11.3333 1.33333H2C1.63181 1.33333 1.33333 1.63181 1.33333 2V4H12V2ZM13.3333 11.3333C13.3333 12.4379 12.4379 13.3333 11.3333 13.3333H2C0.895431 13.3333 0 12.4379 0 11.3333V2C0 0.895431 0.895431 0 2 0H11.3333C12.4379 0 13.3333 0.895431 13.3333 2V11.3333Z",
+      fill: "currentColor"
+    })
+  });
+};
+const activeIcon = () => {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("svg", {
+    xmlns: "http://www.w3.org/2000/svg",
+    width: "14",
+    height: "14",
+    viewBox: "0 0 14 14",
+    fill: "none",
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("path", {
+      d: "M12 2C12 1.63181 11.7015 1.33333 11.3333 1.33333H2C1.63181 1.33333 1.33333 1.63181 1.33333 2V11.3333C1.33333 11.7015 1.63181 12 2 12H11.3333C11.7015 12 12 11.7015 12 11.3333V2ZM8.66667 9.33333V3.33333C8.66667 2.96514 8.96514 2.66667 9.33333 2.66667C9.70152 2.66667 10 2.96514 10 3.33333V9.33333C10 9.70152 9.70152 10 9.33333 10C8.96514 10 8.66667 9.70152 8.66667 9.33333ZM3.33333 8V3.33333C3.33333 2.96514 3.63181 2.66667 4 2.66667C4.36819 2.66667 4.66667 2.96514 4.66667 3.33333V8C4.66667 8.36819 4.36819 8.66667 4 8.66667C3.63181 8.66667 3.33333 8.36819 3.33333 8ZM6 6V3.33333C6 2.96514 6.29848 2.66667 6.66667 2.66667C7.03486 2.66667 7.33333 2.96514 7.33333 3.33333V6C7.33333 6.36819 7.03486 6.66667 6.66667 6.66667C6.29848 6.66667 6 6.36819 6 6ZM13.3333 11.3333C13.3333 12.4379 12.4379 13.3333 11.3333 13.3333H2C0.895431 13.3333 0 12.4379 0 11.3333V2C0 0.895431 0.895431 0 2 0H11.3333C12.4379 0 13.3333 0.895431 13.3333 2V11.3333Z",
+      fill: "currentColor"
     })
   });
 };

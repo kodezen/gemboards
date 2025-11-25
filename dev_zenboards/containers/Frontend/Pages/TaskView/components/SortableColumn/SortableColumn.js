@@ -24,7 +24,6 @@ const SortableColumn = ({
 
   const dispatch = useDispatch();
 
-
   /** DnD setup for the column itself */
   const {
     attributes,
@@ -43,23 +42,19 @@ const SortableColumn = ({
 
   const baseBg = column?.color;
   const getListColumnToggleKey = (id) => `zenboard-column-toggle-${id}`;
-  // const tabView = localStorage.getItem("zenboard-board-type-view-kanban") || "Grid" || "active_sprint";
-  // const tabView = localStorage.getItem("zenboard-board-type-view-kanban") || localStorage.getItem("zenboard-board-type-view-scrum");
 
   const isScrumBoard = currentBoard?.board_type === 'scrum';
   const tabView = isScrumBoard
-    ? (localStorage.getItem("zenboard-board-type-view-scrum") || "ActiveSprint")
-    : (localStorage.getItem("zenboard-board-type-view-kanban") || "List");
+    ? (localStorage.getItem("zb-board-scrum") || "ActiveSprint")
+    : (localStorage.getItem("zb-board-kanaban") || "List");
 
   const isListTab = tabView === "List";
-  // const isListTab = tabView === "List" || tabView === "backlog";
   const [toggleOn, setToggleOn] = useState(() => {
     const toggleState = localStorage.getItem(getListColumnToggleKey(column.id));
     return toggleState === null ? true : toggleState === "true";
   });
 
   const getGridColumnToggleKey = (id) => `zenboard-grid-column-toggle-${id}`;
-  // const isGridTab = localStorage.getItem("zenboard-board-type-view") === ("Grid" || "active_sprint");
   const [collapse, setCollapse] = useState(() => {
     const collapseState = localStorage.getItem(getGridColumnToggleKey(column.id));
     return collapseState === null ? false : collapseState === "true";
@@ -98,7 +93,6 @@ const SortableColumn = ({
       return String(d);
     }
   };
-
 
   return (
     <>
@@ -163,6 +157,4 @@ const SortableColumn = ({
   );
 };
 
-
 export default SortableColumn;
-
