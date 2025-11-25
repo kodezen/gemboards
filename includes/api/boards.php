@@ -2,8 +2,10 @@
 
 namespace ZenBoards\API;
 
+use WP_REST_Request;
 use ZenBoards\Classes\Exception\ZenboardsInvalidArgumentException;
 use ZenBoards\Collections\BoardCollection;
+use ZenBoards\Collections\CardAssigneeCollection;
 use ZenBoards\Collections\CardCollection;
 use ZenBoards\Collections\RoleCollection;
 use ZenBoards\Entities\Board;
@@ -19,6 +21,7 @@ use WP_REST_Server;
 use WP_Error;
 use ZenBoards\Utils\Helper;
 use ZenBoardsPro\Collections\SprintCollection;
+use ZenBoardsPro\Entities\Sprint;
 
 class Boards extends WP_REST_Controller {
 	public static function init() {
@@ -319,7 +322,7 @@ class Boards extends WP_REST_Controller {
 			}
 
 			$response['backlog_cards'] = $this->get_card_data( $board_id, $cards );
-			$response['sprints']       = $this->get_sprints( $board_id );
+			$response['sprints']       = $this->get_sprints( $board_id, $request );
 		}
 
 		$user_id = get_current_user_id();
@@ -786,10 +789,21 @@ class Boards extends WP_REST_Controller {
 		return $card_data;
 	}
 
-	private function get_sprints( int $board_id ): array {
+	private function get_sprints( int $board_id, WP_REST_Request $request ): array {
 		if ( ! $board_id ) {
 			return [];
 		}
+
+		$assignee_ids     = [];
+		$has_not_assigned = false;
+		if ( ! empty( $request->get_param( 'assignee_ids' ) ) ) {
+			$assignee_ids     = explode( ',', $request->get_param( 'assignee_ids' ) );
+			$has_not_assigned = in_array( 'not-assigned', $assignee_ids, true );
+			$assignee_ids     = array_map( 'absint', $assignee_ids );
+			$assignee_ids     = array_filter( $assignee_ids );
+		}
+
+		$search = $request->get_param( 'search' );
 
 		try {
 			$sprints = new SprintCollection( [
@@ -798,18 +812,141 @@ class Boards extends WP_REST_Controller {
 					[
 						'key'   => 'board_id',
 						'value' => $board_id,
-					]
+					],
+					[
+						'key'   => 'is_completed',
+						'value' => false,
+					],
 				]
 			] );
 
-			return array_map( fn( $sprint ) => array_merge( $sprint->get_data(), [
-				'id'         => $sprint->get_id(),
-				'start_date' => $sprint->get_start_date() ? $sprint->get_start_date()->format( 'Y-m-d H:i:s' ) : null,
-				'end_date'   => $sprint->get_end_date() ? $sprint->get_end_date()->format( 'Y-m-d H:i:s' ) : null,
-				'cards'      => $this->get_card_data( $board_id, $sprint->get_cards() ),
-			] ), $sprints->get_results() );
+			return array_map( function ( Sprint $sprint ) use ( $assignee_ids, $has_not_assigned, $search, $board_id ) {
+				$card_ids = [];
+				if ( ! empty( $search ) ) {
+					$card_ids = $this->get_card_ids_for_sprint( $sprint->get_id(), $search );
+				}
+
+				$conditions = [
+					[
+						'key'   => 'sprint_id',
+						'value' => $sprint->get_id(),
+					]
+				];
+				if ( ! empty( $card_ids ) ) {
+					$conditions[] = [
+						'key'     => 'id',
+						'value'   => $card_ids,
+						'compare' => 'IN',
+					];
+				}
+
+				if ( ! empty( $assignee_ids ) ) {
+					$cards = CardCollection::get_cards_by_assignee( $assignee_ids, $conditions );
+				} else {
+					$cards = ( new CardCollection( [
+						'per_page' => - 1,
+						'where'    => $conditions,
+						'orderby'  => 'sort_order'
+					] ) )->get_results() ?? [];
+				}
+
+				if ( $has_not_assigned ) {
+					$no_assignee_cards = $this->get_cards_no_assignee_sprint( $sprint->get_id() );
+					if ( ! empty( $card_ids ) ) {
+						$no_assignee_cards = array_filter( $no_assignee_cards, function ( $card ) use ( $card_ids ) {
+							return in_array( $card->get_id(), $card_ids, true );
+						} );
+					}
+					$cards = array_merge( $cards, $no_assignee_cards );
+				}
+
+				return array_merge( $sprint->get_data(), [
+					'id'         => $sprint->get_id(),
+					'start_date' => $sprint->get_start_date() ? $sprint->get_start_date()->format( 'Y-m-d H:i:s' ) : null,
+					'end_date'   => $sprint->get_end_date() ? $sprint->get_end_date()->format( 'Y-m-d H:i:s' ) : null,
+					'cards'      => $this->get_card_data( $board_id, $cards ),
+				] );
+			}, $sprints->get_results() );
 		} catch ( ZenboardsInvalidArgumentException $e ) {
 			return [];
 		}
+	}
+
+	/**
+	 * @throws ZenboardsInvalidArgumentException
+	 */
+	private function get_cards_no_assignee_sprint( int $sprint_id ): array {
+		global $wpdb;
+		$results = $wpdb->get_results(
+			$wpdb->prepare(
+				"SELECT
+							c.id
+						FROM
+							{$wpdb->prefix}zenboards_cards AS c
+							LEFT JOIN {$wpdb->prefix}zenboards_card_assignees AS ca ON ca.card_id = c.id
+						WHERE
+							ca.card_id IS NULL AND c.sprint_id = %d", $sprint_id
+			)
+		);
+
+		$card_ids = array_map( fn( $result ) => $result->id, $results );
+		if ( empty( $card_ids ) ) {
+			return [];
+		}
+
+		return ( ( new CardCollection( [
+			'per_page' => - 1,
+			'where'    => [
+				[
+					'key'     => 'id',
+					'value'   => $card_ids,
+					'compare' => 'IN',
+				]
+			]
+		] ) )->get_results() ?? [] );
+	}
+
+	/**
+	 * @param int $board_id
+	 * @param string $search
+	 *
+	 * @return Int[]
+	 */
+	private function get_card_ids_for_sprint( int $sprint_id, string $search = '' ): array {
+		$cache_key   = 'zenboards_card_ids_for_sprint_' . $sprint_id . '_' . $search;
+		$cache_group = 'zenboards_cards';
+		$has_cache   = wp_cache_get( $cache_key, $cache_group );
+
+		$card_ids = [];
+		if ( is_array( $has_cache ) ) {
+			$card_ids = $has_cache;
+		}
+
+		if ( ! empty( $search ) ) {
+			$search = '%' . $search . '%';
+		}
+
+		if ( empty( $card_ids ) ) {
+			global $wpdb;
+			$results  = $wpdb->get_results(
+				$wpdb->prepare(
+					"SELECT
+							card.id
+						FROM
+							wp_posts AS post
+							INNER JOIN wp_zenboards_cards card ON post.ID = card.task_id AND card.sprint_id = %d
+						WHERE
+							post.post_title LIKE %s
+							OR post.post_content LIKE %s",
+					$sprint_id,
+					$search,
+					$search,
+				)
+			);
+			$card_ids = array_map( fn( $result ) => absint( $result->id ), $results );
+			wp_cache_set( $cache_key, $card_ids, $cache_group );
+		}
+
+		return $card_ids;
 	}
 }
