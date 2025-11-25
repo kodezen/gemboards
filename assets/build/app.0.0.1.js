@@ -21860,15 +21860,20 @@ const GridRow = ({
   sprints = null,
   disableAssigneeEdit = false
 }) => {
+  const {
+    data: kanabanBoards,
+    scrumBoards
+  } = (0,react_redux__WEBPACK_IMPORTED_MODULE_11__.useSelector)(state => state.boards);
   const [isOpen, setIsOpen] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
   const [openAddDate, setOpenAddDate] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
-  const [openAddMembers, setOpenAddMembers] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
   const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_11__.useDispatch)();
   const {
     boardId
   } = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_12__.useParams)();
+  const currentBoard = [...kanabanBoards, ...scrumBoards].find(item => Number(item?.id) === Number(boardId));
   const isActiveSprint = localStorage.getItem("zb-board-scrum") === "ActiveSprint";
   const activeSprints = sprints && sprints.length > 0 && sprints?.filter(sprint => sprint.is_active && !sprint.is_completed);
+  const isSprintActive = isActiveSprint && !activeSprints?.length && currentBoard?.board_type === 'scrum';
   const onSubmitHandler = async (values, actions) => {
     actions.setSubmitting(true);
     if (!values.title) {
@@ -21923,7 +21928,7 @@ const GridRow = ({
           isShow: true,
           type: "success"
         }));
-      } else if (isActiveSprint && !activeSprints?.length) {
+      } else if (isSprintActive) {
         dispatch((0,_ZBRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_8__.showNotification)({
           message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Task added to backlog", "zenboards"),
           isShow: true,
@@ -21935,7 +21940,7 @@ const GridRow = ({
   const initialValues = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => {
     var _ref;
     return {
-      column_id: isActiveSprint && !activeSprints?.length ? 0 : column?.id,
+      column_id: isSprintActive ? 0 : column?.id,
       slug: "",
       title: "",
       board_id: boardId,
@@ -22146,7 +22151,7 @@ const GridRow = ({
                         priority: 'high'
                       }));
                       setFieldValue('priority', 'high');
-                      if (isActiveSprint && !activeSprints?.length) setFieldValue('column_id', 0);else setFieldValue('column_id', column?.id);
+                      if (isSprintActive) setFieldValue('column_id', 0);else setFieldValue('column_id', column?.id);
                     },
                     display: "flex",
                     children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_15__.Text, {
@@ -22167,7 +22172,7 @@ const GridRow = ({
                         priority: 'medium'
                       }));
                       setFieldValue('priority', 'medium');
-                      if (isActiveSprint && !activeSprints?.length) setFieldValue('column_id', 0);else setFieldValue('column_id', column?.id);
+                      if (isSprintActive) setFieldValue('column_id', 0);else setFieldValue('column_id', column?.id);
                     },
                     display: "flex",
                     children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_15__.Text, {
@@ -22188,7 +22193,7 @@ const GridRow = ({
                         priority: 'low'
                       }));
                       setFieldValue('priority', 'low');
-                      if (isActiveSprint && !activeSprints?.length) setFieldValue('column_id', 0);else setFieldValue('column_id', column?.id);
+                      if (isSprintActive) setFieldValue('column_id', 0);else setFieldValue('column_id', column?.id);
                     },
                     display: "flex",
                     children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_15__.Text, {
@@ -22226,7 +22231,7 @@ const GridRow = ({
               isDisabled: !newTask.title,
               onClick: () => {
                 setFieldValue('priority', newTask.priority || null);
-                if (isActiveSprint && !activeSprints?.length) setFieldValue('column_id', 0);else setFieldValue('column_id', column?.id);
+                if (isSprintActive) setFieldValue('column_id', 0);else setFieldValue('column_id', column?.id);
                 handleSubmit();
               },
               children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Save', 'zenboards')
@@ -22268,7 +22273,7 @@ const GridRow = ({
             setFieldValue('assignees', newTask.assignees);
             setFieldValue('priority', newTask.priority || null);
             setFieldValue('due_date', newTask.dueDate || null);
-            if (isActiveSprint && !activeSprints?.length) setFieldValue('column_id', 0);else setFieldValue('column_id', column?.id);
+            if (isSprintActive) setFieldValue('column_id', 0);else setFieldValue('column_id', column?.id);
             handleSubmit();
             setNewTask({
               title: '',
@@ -22319,7 +22324,7 @@ const GridRow = ({
                   setFieldValue('assignees', newTask.assignees);
                   setFieldValue('priority', newTask.priority || null);
                   setFieldValue('due_date', newTask.dueDate || null);
-                  if (isActiveSprint && !activeSprints?.length) setFieldValue('column_id', 0);else setFieldValue('column_id', column?.id);
+                  if (isSprintActive) setFieldValue('column_id', 0);else setFieldValue('column_id', column?.id);
                   handleSubmit();
                   setNewTask({
                     title: '',
@@ -25770,7 +25775,7 @@ const ActiveSprint = ({
 }) => {
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Box, {
     overflowX: "auto",
-    overflowY: "hidden",
+    overflowY: "auto",
     children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Flex, {
       padding: "16px 12px 16px 16px",
       gap: "8px",

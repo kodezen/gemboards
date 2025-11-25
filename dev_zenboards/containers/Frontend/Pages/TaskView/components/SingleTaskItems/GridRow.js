@@ -3,7 +3,7 @@ import { __, sprintf } from '@wordpress/i18n';
 import { Avatar, AvatarGroup, Box, Button, Flex, Icon, Menu, Portal, Text } from '@chakra-ui/react';
 import { Formik } from 'formik';
 import { generateSlug } from '@ZBUtils/helper';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { useParams } from 'react-router-dom';
 import { createCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
 import Select from 'react-select';
@@ -28,15 +28,16 @@ const GridRow = ({
     sprints = null,
     disableAssigneeEdit = false,
 }) => {
+    const { data: kanabanBoards, scrumBoards } = useSelector((state) => state.boards);
     const [isOpen, setIsOpen] = useState(false);
-
     const [openAddDate, setOpenAddDate] = useState(false);
-    const [openAddMembers, setOpenAddMembers] = useState(false);
     const dispatch = useDispatch();
     const { boardId } = useParams();
 
+    const currentBoard = [...kanabanBoards, ...scrumBoards].find((item) => Number(item?.id) === Number(boardId));
     const isActiveSprint = localStorage.getItem("zb-board-scrum") === "ActiveSprint";
     const activeSprints = sprints && sprints.length > 0 && sprints?.filter(sprint => sprint.is_active && !sprint.is_completed);
+    const isSprintActive = isActiveSprint && !activeSprints?.length && currentBoard?.board_type === 'scrum';
 
     const onSubmitHandler = async (values, actions) => {
         actions.setSubmitting(true)
@@ -86,7 +87,7 @@ const GridRow = ({
                         isShow: true,
                         type: "success",
                     }))
-                } else if (isActiveSprint && !activeSprints?.length) {
+                } else if (isSprintActive) {
                     dispatch(showNotification({
                         message: __("Task added to backlog", "zenboards"),
                         isShow: true,
@@ -97,7 +98,7 @@ const GridRow = ({
     }
 
     const initialValues = useMemo(() => ({
-        column_id: (isActiveSprint && !activeSprints?.length) ? 0 : column?.id,
+        column_id: isSprintActive ? 0 : column?.id,
         slug: "",
         title: "",
         board_id: boardId,
@@ -289,7 +290,7 @@ const GridRow = ({
                                                 onClick={() => {
                                                     setNewTask(prev => ({ ...prev, priority: 'high' }));
                                                     setFieldValue('priority', 'high');
-                                                    if (isActiveSprint && !activeSprints?.length) setFieldValue('column_id', 0);
+                                                    if (isSprintActive) setFieldValue('column_id', 0);
                                                     else setFieldValue('column_id', column?.id);
                                                 }}
                                                 display="flex"
@@ -302,7 +303,7 @@ const GridRow = ({
                                                 onClick={() => {
                                                     setNewTask(prev => ({ ...prev, priority: 'medium' }));
                                                     setFieldValue('priority', 'medium');
-                                                    if (isActiveSprint && !activeSprints?.length) setFieldValue('column_id', 0);
+                                                    if (isSprintActive) setFieldValue('column_id', 0);
                                                     else setFieldValue('column_id', column?.id);
                                                 }}
                                                 display="flex"
@@ -315,7 +316,7 @@ const GridRow = ({
                                                 onClick={() => {
                                                     setNewTask(prev => ({ ...prev, priority: 'low' }));
                                                     setFieldValue('priority', 'low');
-                                                    if (isActiveSprint && !activeSprints?.length) setFieldValue('column_id', 0);
+                                                    if (isSprintActive) setFieldValue('column_id', 0);
                                                     else setFieldValue('column_id', column?.id);
                                                 }}
                                                 display="flex"
@@ -345,7 +346,7 @@ const GridRow = ({
                                     isDisabled={!newTask.title}
                                     onClick={() => {
                                         setFieldValue('priority', newTask.priority || null);
-                                        if (isActiveSprint && !activeSprints?.length) setFieldValue('column_id', 0);
+                                        if (isSprintActive) setFieldValue('column_id', 0);
                                         else setFieldValue('column_id', column?.id);
                                         handleSubmit();
                                     }}
@@ -386,7 +387,7 @@ const GridRow = ({
                                 setFieldValue('assignees', newTask.assignees);
                                 setFieldValue('priority', newTask.priority || null);
                                 setFieldValue('due_date', newTask.dueDate || null);
-                                if (isActiveSprint && !activeSprints?.length) setFieldValue('column_id', 0);
+                                if (isSprintActive) setFieldValue('column_id', 0);
                                 else setFieldValue('column_id', column?.id);
                                 handleSubmit();
                                 setNewTask({ title: '', assignees: [], priority: '', dueDate: null });
@@ -440,7 +441,7 @@ const GridRow = ({
                                             setFieldValue('assignees', newTask.assignees);
                                             setFieldValue('priority', newTask.priority || null);
                                             setFieldValue('due_date', newTask.dueDate || null);
-                                            if (isActiveSprint && !activeSprints?.length) setFieldValue('column_id', 0);
+                                            if (isSprintActive) setFieldValue('column_id', 0);
                                             else setFieldValue('column_id', column?.id);
                                             handleSubmit();
                                             setNewTask({ title: '', assignees: [], priority: '', dueDate: null });
