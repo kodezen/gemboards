@@ -1,17 +1,13 @@
 import React, { useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { Box, Button, Flex, Text, Icon, Drawer, AvatarGroup, Avatar, Table, } from '@chakra-ui/react';
+import { Box, Button, Flex, Text, Icon, Drawer, AvatarGroup, Avatar, } from '@chakra-ui/react';
 import Select from 'react-select';
 import MentionParser from '@ZBComponents/Mention/MentionParser';
-import { moveCard, } from '@ZBRedux/slices/BoardSlice/cards/cards';
-import { capitalizeFirstLetter, plugin_root_url, } from '@ZBUtils/helper';
-import { RiArrowDownSLine, RiCloseLargeLine } from 'react-icons/ri';
+import { RiCloseLargeLine } from 'react-icons/ri';
 import { GoPlus } from 'react-icons/go';
 import { LuFlag, LuPencilLine, LuTag } from 'react-icons/lu';
-import ZBTabs from '@ZBComponents/Chakra/Tabs';
 import { FaRegCalendarAlt, FaRegFileAlt, FaRegUser } from 'react-icons/fa';
 import { IoIosCheckboxOutline, IoMdCloseCircle } from 'react-icons/io';
-import { CustomOption, CustomSingleValue, PriorityPlaceholder } from '@ZBComponents/ZenSelect';
 import SelectAndAddMembers from '@ZBComponents/SelectAndAddMembers';
 import { MdPersonAddAlt1 } from 'react-icons/md';
 import ResizeAbleTextArea from '@ZBComponents/ResizeAbleTextArea';
@@ -24,11 +20,15 @@ import Labels from '../../Labels';
 import CustomDateDropdown from '../../CustomDateSelector';
 import CommentsAndActivity from '../../CommentsAndActivity';
 import CardStage from '../cardStage';
+import { useDispatch } from 'react-redux';
+import { useFormikContext } from 'formik';
 
-const Medium = ({ isBacklog, tabsData, stageOptions, currentBoard, dispatch, cardData, values, isEditingDesc, isOpenChecklistPopover, setOpenChecklistPopover, priorityOptions, currentColumn, hasAssignees, uploadedPreviews, setIsEditingDesc, setFieldValue, setCardStagePosition, disableAssigneeEdit, cardStagePosition, formatForEdit, uploadFile, handleResize, resizeCard }) => {
+const Medium = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenChecklistPopover, setOpenChecklistPopover, priorityOptions, uploadedPreviews, setIsEditingDesc, disableAssigneeEdit, formatForEdit, uploadFile, resizeCard, hasAssignees, }) => {
+    const { values, setFieldValue } = useFormikContext();
+    const dispatch = useDispatch();
     const [isOpenAddDate, setOpenAddDate] = useState(false);
     const [isOpenAddDateFromRight, setOpenAddDateFromRight] = useState(false);
-    
+
     return (
         <Drawer.Body p="0 24px 24px 24px"
             css={{
