@@ -6071,6 +6071,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   formatTimeAMPM: () => (/* binding */ formatTimeAMPM),
 /* harmony export */   generateSlug: () => (/* binding */ generateSlug),
 /* harmony export */   getColumnData: () => (/* binding */ getColumnData),
+/* harmony export */   getCurrentDateTime: () => (/* binding */ getCurrentDateTime),
 /* harmony export */   getInitialCardData: () => (/* binding */ getInitialCardData),
 /* harmony export */   handleSliceError: () => (/* binding */ handleSliceError),
 /* harmony export */   handleSliceSuccess: () => (/* binding */ handleSliceSuccess),
@@ -6567,6 +6568,18 @@ const kodeZenCustomColors = ['#F43F5E', '#0EA5E9', '#10B981', '#8B5CF6', '#F59E0
 const areColumnsEqual = (a, b) => {
   return JSON.stringify(a) === JSON.stringify(b);
 };
+function getCurrentDateTime(date) {
+  const d = new Date(date);
+  const year = d.getFullYear();
+  const month = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  let hours = d.getHours();
+  const minutes = String(d.getMinutes()).padStart(2, "0");
+  const ampm = hours >= 12 ? "PM" : "AM";
+  hours = hours % 12 || 12; // convert 0 → 12, 13 → 1, etc.
+
+  return `${year}-${month}-${day} ${hours}:${minutes} ${ampm}`;
+}
 
 /***/ }),
 

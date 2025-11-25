@@ -12,14 +12,15 @@ const CreateSprint = ({
     onClose,
     currentBoard,
     currentColumnId = null,
+    isNew,
+    setIsNew,
 }) => {
-
     const dispatch = useDispatch();
 
     const currentSprint = currentBoard?.sprints.find(column => Number(column.id) === Number(currentColumnId));
-    
+
     const getInitialValues = () => {
-        if (currentSprint) {
+        if (currentSprint && !isNew) {
             const { cards, ...restSprint } = currentSprint;
             return {
                 ...restSprint,
@@ -37,11 +38,11 @@ const CreateSprint = ({
         }
     };
 
-    const title = (currentSprint && !currentSprint?.is_active && !currentSprint?.is_completed) ? __('Start Sprint', 'zenboards') :
+    const title = (currentSprint && !currentSprint?.is_active && !currentSprint?.is_completed && !isNew) ? __('Start Sprint', 'zenboards') :
         (currentSprint && currentSprint?.is_active && !currentSprint?.is_completed) ? __('Complete Sprint', 'zenboards') :
             __('Create Sprint', 'zenboards');
 
-    const submitButtonLabel = (currentSprint && !currentSprint?.is_active && !currentSprint?.is_completed) ? __('Start', 'zenboards') :
+    const submitButtonLabel = (currentSprint && !currentSprint?.is_active && !currentSprint?.is_completed && !isNew) ? __('Start', 'zenboards') :
         (currentSprint && currentSprint?.is_active && !currentSprint?.is_completed) ? __('Complete', 'zenboards') :
             __('Create', 'zenboards');
 
@@ -54,7 +55,10 @@ const CreateSprint = ({
 
     return (
         <ReactModalFormik
-            onRequestClose={onClose}
+            onRequestClose={() => {
+                setIsNew(false);
+                onClose();
+            }}
             isOpen={isOpen}
             title={title}
             submitButtonLabel={submitButtonLabel}
@@ -83,29 +87,30 @@ const CreateSprint = ({
                         return;
                     };
 
-                    if(values.move_cards){
+                    if (values.move_cards) {
                         const params = {
                             move_cards: values.move_cards,
                             board_id: currentBoard?.id,
                             current_sprint_id: currentSprint?.id
                         }
 
-                        if(values.move_cards === 'new_sprint') params.new_sprint_title = values.title;
-                        if(!isNaN(values.move_cards)) {
+                        if (values.move_cards === 'new_sprint') params.new_sprint_title = values.title;
+                        if (!isNaN(values.move_cards)) {
                             params.sprint_id = values.move_cards;
                             params.move_cards = 'existence_sprint';
                         };
 
                         dispatch(completeSprint(params))
-                        .finally(()=>{
-                            if(values.move_cards === 'new_sprint') dispatch(getBoard(currentBoard?.id));
-                            onClose();
-                            setSubmitting(false);
-                        })
+                            .finally(() => {
+                                if (values.move_cards === 'new_sprint') dispatch(getBoard(currentBoard?.id));
+                                onClose();
+                                setSubmitting(false);
+                            })
                         return;
                     }
 
                     if (values?.id && !values?.is_active && !values?.is_completed) {
+                        values.start_date = new Date();
                         dispatch(startSprint(values))
                             .finally(() => {
                                 onClose();
@@ -122,7 +127,7 @@ const CreateSprint = ({
                 },
             }}
         >
-            <FormInner completeSprintOptions={completeSprintOptions}/>
+            <FormInner completeSprintOptions={completeSprintOptions} isNew={isNew}/>
         </ReactModalFormik>
     );
 };

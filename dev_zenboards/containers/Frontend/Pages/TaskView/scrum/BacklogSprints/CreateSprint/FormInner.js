@@ -8,8 +8,9 @@ import 'react-datepicker/dist/react-datepicker.css';
 import Select from 'react-select';
 
 import './styles.scss';
+import { getCurrentDateTime } from '@ZBUtils/helper';
 
-const FormInner = ({ completeSprintOptions }) => {
+const FormInner = ({ completeSprintOptions , isNew}) => {
     const { values, setFieldValue } = useFormikContext();
 
     return values.is_active ? (
@@ -43,6 +44,8 @@ const FormInner = ({ completeSprintOptions }) => {
                                 selected={field.value}
                                 onChange={(date) => form.setFieldValue('start_date', date)}
                                 showTimeSelect
+                                readOnly={!isNew}
+                                value={!isNew ? getCurrentDateTime(new Date()) : field.value}
                                 dateFormat="yyyy-MM-dd h:mm aa"
                                 customInput={<Input />}
                                 placeholderText={__('Enter start date', 'zenboards')}

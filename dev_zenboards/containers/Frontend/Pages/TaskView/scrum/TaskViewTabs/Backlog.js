@@ -35,6 +35,7 @@ export default function Backlog() {
     const [sprintOpenCardId, setSprintOpenCardId] = useState(null);
     const [openTaskInput, setOpenTaskInput] = useState(false);
     const [openSprintModal, setOpenSprintModal] = useState(false);
+    const [isNew, setIsNew] = useState(false);
     const [newTask, setNewTask] = useState({
         title: "",
         assignees: [],
@@ -215,7 +216,10 @@ export default function Backlog() {
                                 bg="white"
                                 color="#454f59"
                                 border="1px solid #e0e4e8"
-                                onClick={() => setOpenSprintModal(true)}
+                                onClick={() => {
+                                    setOpenSprintModal(true);
+                                    setIsNew(true);
+                                }}
                             >
                                 {__("Create Sprint", "zenboards")}
                             </Button>
@@ -331,6 +335,8 @@ export default function Backlog() {
                         onClose={() => setOpenSprintModal(false)}
                         currentColumnId={currentColumnId}
                         currentBoard={matchedBoard}
+                        isNew={isNew}
+                        setIsNew={setIsNew}
                     />
                 )}
             </Flex>
