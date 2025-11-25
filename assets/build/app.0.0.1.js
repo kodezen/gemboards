@@ -19565,7 +19565,6 @@ const Full = ({
   isOpenChecklistPopover,
   setOpenChecklistPopover,
   priorityOptions,
-  uploadedPreviews,
   setIsEditingDesc,
   disableAssigneeEdit,
   formatForEdit,
@@ -19967,49 +19966,6 @@ const Full = ({
               attachment: item,
               idx: i
             }, i))
-          }), uploadedPreviews?.length > 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_19__.Flex, {
-            mt: 3,
-            wrap: "wrap",
-            gap: "10px",
-            children: uploadedPreviews?.map(({
-              url,
-              id
-            }, i) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_20__.Box, {
-              w: "100px",
-              h: "100px",
-              border: "1px solid #ddd",
-              borderRadius: "6px",
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              position: 'relative',
-              children: [url?.includes(".jpg") || url?.includes(".jpeg") || url?.includes(".png") ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)("img", {
-                src: url,
-                alt: "Attachment",
-                style: {
-                  width: '100%',
-                  height: '100%',
-                  objectFit: 'cover'
-                }
-              }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_22__.Icon, {
-                margin: 'auto',
-                as: react_icons_fa__WEBPACK_IMPORTED_MODULE_24__.FaRegFileAlt,
-                width: '40px',
-                height: '40px'
-              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_26__.Button, {
-                bg: 'transparent',
-                border: "none",
-                outline: "none",
-                onClick: () => removeAttachments(id),
-                position: 'absolute',
-                top: '-20px',
-                right: '-25px',
-                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_22__.Icon, {
-                  as: react_icons_io__WEBPACK_IMPORTED_MODULE_32__.IoMdCloseCircle,
-                  color: "red"
-                })
-              })]
-            }, i))
           })]
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(_Checklist_CheckListPopover__WEBPACK_IMPORTED_MODULE_9__["default"], {
           isOpenChecklistPopover: isOpenChecklistPopover,
@@ -20125,7 +20081,6 @@ const Medium = ({
   isOpenChecklistPopover,
   setOpenChecklistPopover,
   priorityOptions,
-  uploadedPreviews,
   setIsEditingDesc,
   disableAssigneeEdit,
   formatForEdit,
@@ -20489,49 +20444,6 @@ const Medium = ({
           attachment: item,
           idx: i
         }, i))
-      }), uploadedPreviews?.length > 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_18__.Flex, {
-        mt: 3,
-        wrap: "wrap",
-        gap: "10px",
-        children: uploadedPreviews?.map(({
-          url,
-          id
-        }, i) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_28__.Box, {
-          w: "100px",
-          h: "100px",
-          border: "1px solid #ddd",
-          borderRadius: "6px",
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          position: 'relative',
-          children: [url?.includes(".jpg") || url?.includes(".jpeg") || url?.includes(".png") ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)("img", {
-            src: url,
-            alt: "Attachment",
-            style: {
-              width: '100%',
-              height: '100%',
-              objectFit: 'cover'
-            }
-          }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_19__.Icon, {
-            margin: 'auto',
-            as: react_icons_fa__WEBPACK_IMPORTED_MODULE_21__.FaRegFileAlt,
-            width: '40px',
-            height: '40px'
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_23__.Button, {
-            bg: 'transparent',
-            border: "none",
-            outline: "none",
-            onClick: () => removeAttachments(id),
-            position: 'absolute',
-            top: '-20px',
-            right: '-25px',
-            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_19__.Icon, {
-              as: react_icons_io__WEBPACK_IMPORTED_MODULE_30__.IoMdCloseCircle,
-              color: "red"
-            })
-          })]
-        }, i))
       })]
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(_Checklist_CheckListPopover__WEBPACK_IMPORTED_MODULE_8__["default"], {
       isOpenChecklistPopover: isOpenChecklistPopover,
@@ -20636,7 +20548,6 @@ const Sidebar = ({
   isOpenChecklistPopover,
   setOpenChecklistPopover,
   priorityOptions,
-  uploadedPreviews,
   setIsEditingDesc,
   disableAssigneeEdit,
   formatForEdit,
@@ -20953,49 +20864,6 @@ const Sidebar = ({
         children: values?.attachments.map((item, i) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsx)(_ZBComponents_AttachmentViewer__WEBPACK_IMPORTED_MODULE_10__["default"], {
           attachment: item,
           idx: i
-        }, i))
-      }), uploadedPreviews?.length > 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_21__.Flex, {
-        mt: 3,
-        wrap: "wrap",
-        gap: "10px",
-        children: uploadedPreviews?.map(({
-          url,
-          id
-        }, i) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_31__.Box, {
-          w: "100px",
-          h: "100px",
-          border: "1px solid #ddd",
-          borderRadius: "6px",
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          position: 'relative',
-          children: [url?.includes(".jpg") || url?.includes(".jpeg") || url?.includes(".png") ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsx)("img", {
-            src: url,
-            alt: "Attachment",
-            style: {
-              width: '100%',
-              height: '100%',
-              objectFit: 'cover'
-            }
-          }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_22__.Icon, {
-            margin: 'auto',
-            as: react_icons_fa__WEBPACK_IMPORTED_MODULE_24__.FaRegFileAlt,
-            width: '40px',
-            height: '40px'
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_26__.Button, {
-            bg: 'transparent',
-            border: "none",
-            outline: "none",
-            onClick: () => removeAttachments(id),
-            position: 'absolute',
-            top: '-20px',
-            right: '-25px',
-            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_22__.Icon, {
-              as: react_icons_io__WEBPACK_IMPORTED_MODULE_33__.IoMdCloseCircle,
-              color: "red"
-            })
-          })]
         }, i))
       })]
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsx)(_Checklist_CheckListPopover__WEBPACK_IMPORTED_MODULE_11__["default"], {
@@ -21356,7 +21224,6 @@ const ViewTask = ({
   } = (0,react_redux__WEBPACK_IMPORTED_MODULE_15__.useSelector)(state => state.boards);
   const boards = [...kanabanBoards, ...scrumBoards];
   const currentBoard = boards.find(b => Number(b.id) === Number(cardData?.board_id));
-  const [uploadedPreviews, setUploadedPreviews] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]);
   const [isEditingDesc, setIsEditingDesc] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
   const [isOpenChecklistPopover, setOpenChecklistPopover] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
   const [resizeCard, setResizeCard] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)("lg");
@@ -21372,13 +21239,13 @@ const ViewTask = ({
     formData.append('security', _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_4__.zenboards_nonce);
     const response = await axios__WEBPACK_IMPORTED_MODULE_17__["default"].post(_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_4__.ajax_url, formData);
     if (response.data?.success && response.data?.data?.file_url) {
-      setUploadedPreviews(prev => prev.length > 0 ? [...prev, {
-        url: response.data.data.file_url,
-        id: response.data.data.id
-      }] : [{
-        url: response.data.data.file_url,
-        id: response.data.data.id
-      }]);
+      dispatch((0,_ZBRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_3__.updateCard)({
+        ...cardData,
+        labels: cardData.labels.length > 0 ? cardData.labels : "",
+        due_date: cardData.due_date ? cardData.due_date : "",
+        assignees: cardData.assignees.map(item => item.id).join(','),
+        attachments: cardData.attachments.length > 0 ? [...cardData.attachments, response.data.data] : [response.data.data]
+      }));
     }
   };
   const onSubmitHandler = (values, actions) => {
@@ -21459,7 +21326,6 @@ const ViewTask = ({
                 isOpenChecklistPopover,
                 setOpenChecklistPopover,
                 priorityOptions,
-                uploadedPreviews,
                 setIsEditingDesc,
                 disableAssigneeEdit,
                 formatForEdit,

@@ -32,7 +32,6 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, isBacklog, disableAssigne
     const { data: kanabanBoards, scrumBoards } = useSelector((state) => state.boards);
     const boards = [...kanabanBoards, ...scrumBoards];
     const currentBoard = boards.find((b) => Number(b.id) === Number(cardData?.board_id));
-    const [uploadedPreviews, setUploadedPreviews] = useState([]);
     const [isEditingDesc, setIsEditingDesc] = useState(false);
     const [isOpenChecklistPopover, setOpenChecklistPopover] = useState(false);
     const [resizeCard, setResizeCard] = useState("lg");
@@ -50,8 +49,15 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, isBacklog, disableAssigne
         formData.append('security', zenboards_nonce);
 
         const response = await axios.post(ajax_url, formData);
+
         if (response.data?.success && response.data?.data?.file_url) {
-            setUploadedPreviews((prev) => prev.length > 0 ? [...prev, { url: response.data.data.file_url, id: response.data.data.id }] : [{ url: response.data.data.file_url, id: response.data.data.id }]);
+            dispatch(updateCard({
+                ...cardData,
+                labels: cardData.labels.length > 0 ? cardData.labels : "",
+                due_date: cardData.due_date ? cardData.due_date : "",
+                assignees: cardData.assignees.map(item => item.id).join(','),
+                attachments: cardData.attachments.length > 0 ? [...cardData.attachments, response.data.data] : [response.data.data],
+            }))
         }
     };
 
@@ -88,7 +94,7 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, isBacklog, disableAssigne
             .replace(/<div[^>]*>/g, "")
             .replace(/<\/div>/gi, "\n");
     };
-    
+
     const handleOpenNewTab = (e) => {
         e.preventDefault();
         const url = window.location.href;
@@ -134,7 +140,6 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, isBacklog, disableAssigne
                                     isOpenChecklistPopover,
                                     setOpenChecklistPopover,
                                     priorityOptions,
-                                    uploadedPreviews,
                                     setIsEditingDesc,
                                     disableAssigneeEdit,
                                     formatForEdit,
