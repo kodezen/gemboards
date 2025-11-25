@@ -26999,6 +26999,9 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_12__.createSlice
         // find destination
         const destSprint = foundBoard.sprints.find(s => Number(s.id) === Number(sprint_id));
         if (!destSprint) return;
+        if (destSprint.is_active) {
+          foundBoard.columns[0].cards = [...foundBoard.columns[0].cards, cardToMove];
+        }
 
         // add temporarily to new column
         destSprint.cards = [...(destSprint.cards || []), {
