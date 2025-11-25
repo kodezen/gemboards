@@ -6,8 +6,8 @@ import MentionParser from '@ZBComponents/Mention/MentionParser';
 import { plugin_root_url, } from '@ZBUtils/helper';
 import { GoPlus } from 'react-icons/go';
 import { LuFlag, LuPencilLine, LuTag } from 'react-icons/lu';
-import { FaRegCalendarAlt, FaRegFileAlt, FaRegUser } from 'react-icons/fa';
-import { IoIosCheckboxOutline, IoMdCloseCircle } from 'react-icons/io';
+import { FaRegCalendarAlt, FaRegUser } from 'react-icons/fa';
+import { IoIosCheckboxOutline } from 'react-icons/io';
 import SelectAndAddMembers from '@ZBComponents/SelectAndAddMembers';
 import { MdPersonAddAlt1 } from 'react-icons/md';
 import ResizeAbleTextArea from '@ZBComponents/ResizeAbleTextArea';
@@ -24,7 +24,7 @@ import { useDispatch } from 'react-redux';
 import { useFormikContext } from 'formik';
 import { RiCloseLargeLine } from 'react-icons/ri';
 
-const Full = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenChecklistPopover, setOpenChecklistPopover, priorityOptions, uploadedPreviews, setIsEditingDesc, disableAssigneeEdit, formatForEdit, uploadFile, resizeCard, hasAssignees, handleResize }) => {
+const Full = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenChecklistPopover, setOpenChecklistPopover, priorityOptions, setIsEditingDesc, disableAssigneeEdit, formatForEdit, uploadFile, resizeCard, hasAssignees, handleResize }) => {
     const { values, setFieldValue } = useFormikContext();
     const dispatch = useDispatch();
     const [isOpenAddDate, setOpenAddDate] = useState(false);
@@ -333,25 +333,6 @@ const Full = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenChecklis
                                             attachment={item}
                                             idx={i}
                                         />
-                                    ))}
-                                </Flex>
-                            )}
-
-                            {uploadedPreviews?.length > 0 && (
-                                <Flex mt={3} wrap="wrap" gap="10px">
-                                    {uploadedPreviews?.map(({ url, id }, i) => (
-                                        <Box key={i} w="100px" h="100px" border="1px solid #ddd" borderRadius="6px" display={'flex'} alignItems={'center'} justifyContent={'center'} position={'relative'}>
-                                            {(url?.includes(".jpg") ||
-                                                url?.includes(".jpeg") ||
-                                                url?.includes(".png")) ? (
-                                                <img src={url} alt="Attachment" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                                            ) : (
-                                                <Icon margin={'auto'} as={FaRegFileAlt} width={'40px'} height={'40px'} />
-                                            )}
-                                            <Button bg={'transparent'} border={"none"} outline={"none"} onClick={() => removeAttachments(id)} position={'absolute'} top={'-20px'} right={'-25px'}>
-                                                <Icon as={IoMdCloseCircle} color={"red"} />
-                                            </Button>
-                                        </Box>
                                     ))}
                                 </Flex>
                             )}
