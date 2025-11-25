@@ -860,6 +860,10 @@ class Boards extends WP_REST_Controller {
 					$cards = array_merge( $cards, $no_assignee_cards );
 				}
 
+				usort($cards, function ($a, $b) {
+					return $b->get_sort_order() <=> $a->get_sort_order();
+				});
+
 				return array_merge( $sprint->get_data(), [
 					'id'         => $sprint->get_id(),
 					'start_date' => $sprint->get_start_date() ? $sprint->get_start_date()->format( 'Y-m-d H:i:s' ) : null,
