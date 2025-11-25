@@ -21,7 +21,7 @@ class Role extends AbstractEntity {
 		return (int) $this->get_prop( 'user_id', $context );
 	}
 
-	public function get_object_id( string $context = 'view' ) {
+	public function get_object_id( string $context = 'view' ): int {
 		return (int) $this->get_prop( 'object_id', $context );
 	}
 

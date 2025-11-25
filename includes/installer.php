@@ -6,11 +6,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use ZenBoards\Classes\Role;
 use ZenBoards\Settings\Base;
-use ZenBoards\Utils\Helper;
 
 class Installer {
+
 	public static function init() {
 		$self = new self();
 		Database::create_initial_custom_table();
@@ -19,8 +18,52 @@ class Installer {
 	}
 
 	public function add_role() {
-		Role::add_member_role();
-		Role::add_manager_role();
+		$this->update_administrator_role();
+		$this->add_admin_role();
+	}
+
+	private function update_administrator_role() {
+		$capabilities = [
+			'edit_posts',
+			'edit_others_posts',
+			'edit_zenboards_task',
+			'read_zenboards_task',
+			'delete_zenboards_task',
+			'read_private_zenboards_tasks',
+			'edit_zenboards_tasks',
+			'publish_zenboards_tasks',
+			'delete_zenboards_tasks',
+			'edit_others_zenboards_tasks',
+			'manage_zenboards'
+		];
+
+		$administrator = get_role( 'administrator' );
+		if ( $administrator ) {
+			foreach ( $capabilities as $capability ) {
+				$administrator->add_cap( $capability );
+			}
+		}
+	}
+
+	private function add_admin_role() {
+		remove_role( 'zenboards_admin' );
+
+		add_role( 'zenboards_admin', esc_html__( 'ZenBoards Admin', 'zenboards' ), [
+			'edit_zenboards_task',
+			'read_zenboards_task',
+			'delete_zenboards_task',
+			'read_private_zenboards_tasks',
+			'edit_zenboards_tasks',
+			'publish_zenboards_tasks',
+			'edit_post',
+			'edit_post_meta',
+			'assign_terms',
+			'assign_term',
+			'read',
+			'upload_files',
+			'edit_posts',
+			'manage_zenboards'
+		] );
 	}
 
 	public function add_settings() {

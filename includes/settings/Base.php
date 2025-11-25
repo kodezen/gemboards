@@ -25,76 +25,28 @@ class Base {
 			'load_on_entire_site'   => false,
 			'notification_position' => 'top-right',
 			'permissions'           => [
-				'invite_members'       => [
+				'update_projects' => [
 					'guest'   => false,
 					'member'  => false,
 					'manager' => true,
 					'admin'   => true,
 				],
-				'manage_users'         => [
-					'guest'   => false,
-					'member'  => false,
-					'manager' => true,
-					'admin'   => true,
-				],
-				'manage_projects'      => [
-					'guest'   => false,
-					'member'  => false,
-					'manager' => true,
-					'admin'   => true,
-				],
-				'manage_boards'        => [
-					'guest'   => false,
-					'member'  => false,
-					'manager' => true,
-					'admin'   => true,
-				],
-				'manage_tasks'         => [
-					'guest'   => false,
-					'member'  => false,
-					'manager' => true,
-					'admin'   => true,
-				],
-//				'delete_tasks' => [
-//					'guest'   => false,
-//					'member'  => false,
-//					'manager' => false,
-//					'admin'   => true,
-//				],
-				'manage_own_tasks'     => [
+				'view_projects'   => [
 					'guest'   => false,
 					'member'  => true,
 					'manager' => true,
 					'admin'   => true,
 				],
-				'delete_own_tasks'     => [
+				'manage_tasks'    => [
 					'guest'   => false,
-					'member'  => true,
+					'member'  => false,
 					'manager' => true,
 					'admin'   => true,
 				],
-				'allow_comments'       => [
+				'allow_comments'  => [
 					'guest'   => false,
 					'member'  => true,
 					'manager' => true,
-					'admin'   => true,
-				],
-				'manage_roles'         => [
-					'guest'   => false,
-					'member'  => false,
-					'manager' => false,
-					'admin'   => true,
-				],
-				'manage_permissions'   => [
-					'guest'   => false,
-					'member'  => false,
-					'manager' => false,
-					'admin'   => true,
-				],
-				'manage_notifications' => [
-					'guest'   => false,
-					'member'  => false,
-					'manager' => false,
 					'admin'   => true,
 				],
 			],

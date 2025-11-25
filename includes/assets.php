@@ -54,6 +54,15 @@ class Assets {
 	public function get_scripts_data(): array {
 		global $zenboards_settings;
 
+		$permissions        = (array) $zenboards_settings->permissions;
+		$object_permissions = array_map( function ( $role ) use ( $permissions ) {
+			$filtered_permissions = array_filter( $permissions, fn( $permission ) => $permission->{$role->get_role()} );
+
+			return array_merge( $role->get_data(), [
+				'permissions' => array_keys( $filtered_permissions ),
+			] );
+		}, Helper::get_user_roles( get_current_user_id() ) );
+
 		return apply_filters( 'zenboards/frontend_scripts_data', [
 			'nonce'                 => wp_create_nonce( 'wp_rest' ),
 			'zenboards_nonce'       => wp_create_nonce( 'zenboards_nonce' ),
@@ -74,15 +83,17 @@ class Assets {
 			'logo_url'              => ! empty( $zenboards_settings->logo ) ? wp_get_attachment_image_url( $zenboards_settings->logo, 'full' ) : '',
 			'notification_position' => $zenboards_settings->notification_position,
 			'current_user_can'      => [
-				'manage_options' => current_user_can( 'manage_options' ),
-				'app_route'      => [
+				'manage_options'   => current_user_can( 'manage_options' ),
+				'manage_zenboards' => current_user_can( 'manage_zenboards' ),
+				'app_route'        => [
 					'route'      => get_query_var( 'zenboards_app_route' ),
 					'board_id'   => get_query_var( 'board_id' ),
 					'project_id' => get_query_var( 'project_id' ),
 					'sprint_id'  => get_query_var( 'sprint_id' ),
 					'team_id'    => get_query_var( 'team_id' ),
 				]
-			]
+			],
+			'object_permissions'    => $object_permissions,
 		] );
 	}
 

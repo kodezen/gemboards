@@ -9,6 +9,7 @@ class Role {
 	public static function add_member_role() {
 		remove_role( 'zenboards_member' );
 		add_role( 'zenboards_member', esc_html__( 'ZenBoards Member', 'academy' ), array() );
+
 		$role_permission = array(
             'manage_zenboards_member',
 			'read',
