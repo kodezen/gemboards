@@ -3091,7 +3091,7 @@ const ZBTabs = ({
   onValueChange = () => {},
   padding
 }) => {
-  // if you want to use localStorage then add need to add different referrence name for different tabs    
+  // if you want to use localStorage then add need to add different referrence name for different tabs
   const getInitialTab = () => {
     if (localStorageKey) {
       const saved = localStorage.getItem(localStorageKey);
@@ -25670,14 +25670,13 @@ const ActiveSprint = ({
   matchedBoard
 }) => {
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Box, {
-    overflowX: "auto",
-    overflowY: "auto",
+    overflow: "auto",
     children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Flex, {
       padding: "16px 12px 16px 16px",
       gap: "8px",
       alignItems: "flex-start",
       w: "fit-content",
-      height: "calc(100vh - 174px)",
+      height: "calc(100vh - 186px)",
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_dnd_kit_core__WEBPACK_IMPORTED_MODULE_2__.DndContext, {
         sensors: sensors,
         onDragStart: handleDragStart

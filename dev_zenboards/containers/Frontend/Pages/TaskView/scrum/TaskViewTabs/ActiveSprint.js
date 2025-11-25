@@ -30,13 +30,13 @@ const ActiveSprint = ({
     matchedBoard,
 }) => {
     return (
-        <Box overflowX="auto" overflowY="auto">
+        <Box overflow="auto">
             <Flex
                 padding="16px 12px 16px 16px"
                 gap="8px"
                 alignItems="flex-start"
                 w="fit-content"
-                height="calc(100vh - 174px)"
+                height="calc(100vh - 186px)"
             >
                 <DndContext
                     sensors={sensors}
