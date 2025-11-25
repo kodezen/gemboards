@@ -106,7 +106,7 @@ const CreateSprint = ({
                     }
 
                     if (values?.id && !values?.is_active && !values?.is_completed) {
-                        dispatch(startSprint({...values, is_active: true}))
+                        dispatch(startSprint(values))
                             .finally(() => {
                                 onClose();
                                 setSubmitting(false);
