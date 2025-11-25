@@ -26473,21 +26473,51 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_12__.createSlice
     .addCase(_columns_columns__WEBPACK_IMPORTED_MODULE_3__.createColumn.pending, (state, action) => {
       const columnData = action.meta.arg;
       const newColumnData = (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_0__.getColumnData)(columnData);
-      const foundBoard = state.data.find(item => Number(item.id) === Number(columnData.board_id));
+      const allBoards = [...state.scrumBoards, ...state.data];
+      const foundBoard = allBoards.find(board => Number(board.id) === Number(columnData.board_id));
       if (!foundBoard) return;
+      if (foundBoard.board_type === 'scrum') {
+        const scrumBoard = state.scrumBoards.find(item => Number(item.id) === Number(columnData.board_id));
+        if (!scrumBoard) return;
+
+        // Optimistically add the new column with a temporary ID
+        scrumBoard.columns = [...foundBoard.columns, newColumnData];
+        return;
+      }
+      const kanbanBoard = state.data.find(item => Number(item.id) === Number(columnData.board_id));
+      if (!kanbanBoard) return;
 
       // Optimistically add the new column with a temporary ID
-      foundBoard.columns = [...foundBoard.columns, newColumnData];
+      kanbanBoard.columns = [...foundBoard.columns, newColumnData];
     }).addCase(_columns_columns__WEBPACK_IMPORTED_MODULE_3__.createColumn.fulfilled, (state, action) => {
       const {
         res,
         tempId
       } = action.payload;
-      const foundBoard = state.data.find(item => item.id === res.id);
+      const allBoards = [...state.scrumBoards, ...state.data];
+      const foundBoard = allBoards.find(board => Number(board.id) === Number(res.board_id));
       if (!foundBoard) return;
+      if (foundBoard.board_type === 'scrum') {
+        const scrumBoard = state.scrumBoards.find(item => Number(item.id) === Number(res.board_id));
+        if (!scrumBoard) return;
+
+        // Replace the optimistically added column with the server response
+        scrumBoard.columns = scrumBoard.columns.map(column => {
+          if (column.id === tempId) {
+            return {
+              ...res,
+              cards: []
+            };
+          }
+          return column;
+        });
+        return;
+      }
+      const kanbanBoard = state.data.find(item => item.id === res.id);
+      if (!kanbanBoard) return;
 
       // Replace the optimistically added column with the server response
-      foundBoard.columns = foundBoard.columns.map(column => {
+      kanbanBoard.columns = kanbanBoard.columns.map(column => {
         if (column.id === tempId) {
           return {
             ...res,
@@ -26499,6 +26529,11 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_12__.createSlice
     }).addCase(_columns_columns__WEBPACK_IMPORTED_MODULE_3__.createColumn.rejected, (state, action) => {
       const columnData = action.meta.arg;
       const newColumnData = (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_0__.getColumnData)(columnData);
+      const foundScrumBoard = state.scrumBoards.find(item => item.id === columnData.board_id);
+      if (foundScrumBoard) {
+        foundScrumBoard.columns = foundScrumBoard.columns.filter(column => Number(column.id) !== Number(newColumnData.id));
+        return;
+      }
       const foundBoard = state.data.find(item => item.id === columnData.board_id);
       if (!foundBoard) return;
 
@@ -26511,23 +26546,24 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_12__.createSlice
         sort_order,
         sprint_id
       } = action.meta.arg;
-
-      // for backlog sprints
-      if (sprint_id && !column_id) {
+      const allBoards = [...state.scrumBoards, ...state.data];
+      const foundBoard = allBoards.find(board => Number(board.id) === Number(board_id));
+      if (!foundBoard) return;
+      if (foundBoard.board_type === 'scrum') {
         const board = state.scrumBoards.find(b => Number(b.id) === Number(board_id));
         if (!board) return;
-        board.sprints = board.sprints.map(sprint => {
-          if (Number(sprint.id) === Number(sprint_id)) {
+        board.columns = board.columns.map(column => {
+          if (Number(column.id) === Number(column_id)) {
             return {
-              ...sprint,
+              ...column,
               sort_order
             };
           }
-          return sprint;
+          return column;
         });
-        board.sprints.sort((a, b) => Number(a.sort_order) - Number(b.sort_order));
+        board.columns.sort((a, b) => Number(a.sort_order) - Number(b.sort_order));
+        return;
       }
-      ;
       const board = state.data.find(b => Number(b.id) === Number(board_id));
       if (!board) return;
 
@@ -26562,13 +26598,12 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_12__.createSlice
         column_id,
         sprint_id
       } = action.payload;
-
-      // for backlog sprints
-      if (sprint_id && !column_id) {
+      const foundBoard = state.scrumBoards.find(board => Number(board.id) === Number(board_id));
+      if (foundBoard.board_type === 'scrum') {
         const board = state.scrumBoards.find(b => Number(b.id) === Number(board_id));
         if (!board) return;
         board.sprints = board.sprints.map(sprint => {
-          if (Number(sprint.id) === Number(sprint_id)) {
+          if (Number(sprint.id) === Number(column_id)) {
             return {
               ...sprint,
               sort_order
@@ -26577,13 +26612,13 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_12__.createSlice
           return sprint;
         });
         board.sprints.sort((a, b) => Number(a.sort_order) - Number(b.sort_order));
+        return;
       }
-      ;
-      const foundBoard = state.data.find(item => Number(item?.id) === Number(board_id));
-      if (!foundBoard) return;
+      const kanbanBoard = state.data.find(item => Number(item?.id) === Number(board_id));
+      if (!kanbanBoard) return;
 
       // Update sort_order for the matched column
-      foundBoard.columns = foundBoard.columns.map(column => {
+      kanbanBoard.columns = kanbanBoard.columns.map(column => {
         if (Number(column?.id) === Number(column_id)) {
           return {
             ...column,
@@ -26594,10 +26629,10 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_12__.createSlice
       });
 
       // 🔥 Sort columns based on sort_order
-      foundBoard.columns = [...foundBoard.columns].sort((a, b) => Number(a.sort_order) - Number(b.sort_order));
+      kanbanBoard.columns = [...kanbanBoard.columns].sort((a, b) => Number(a.sort_order) - Number(b.sort_order));
 
       // Update state immutably
-      state.data = state.data.map(board => Number(board.board_id) === Number(board_id) ? foundBoard : board);
+      state.data = state.data.map(board => Number(board.board_id) === Number(board_id) ? kanbanBoard : board);
     }).addCase(_columns_columns__WEBPACK_IMPORTED_MODULE_3__.sortColumn.rejected, (state, action) => {
       const rollback = state.lastSort;
       if (!rollback) return;
@@ -26605,6 +26640,17 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_12__.createSlice
         board_id,
         prevColumns
       } = rollback;
+      const foundScrumBoard = state.scrumBoards.find(item => Number(item.id) === Number(board_id));
+      if (foundScrumBoard) {
+        foundScrumBoard.columns = prevColumns;
+
+        // Cleanup rollback info
+        delete state.lastSort;
+
+        // Update state immutably
+        state.scrumBoards = state.scrumBoards.map(b => Number(b.id) === Number(board_id) ? foundScrumBoard : b);
+        return;
+      }
       const board = state.data.find(b => Number(b.id) === Number(board_id));
       if (!board) return;
 
@@ -26811,7 +26857,7 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_12__.createSlice
         board_id,
         cards
       } = action.meta.arg;
-      if (column_id === 0) return; //for backlog cards
+      if (column_id === 0) return; //for backlog sprint cards
 
       const board = state.data.find(b => Number(b.id) === Number(board_id));
       if (!board) return;
@@ -26856,9 +26902,14 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_12__.createSlice
       if (column_id && res?.sprint_id) {
         const foundBoard = state.scrumBoards.find(board => Number(board.id) === Number(board_id));
         if (!foundBoard) return;
-        const foundColumn = foundBoard.columns.find(sprint => Number(sprint.id) === Number(column_id));
-        if (!foundColumn) return;
-        foundColumn.cards = foundColumn.cards.sort((a, b) => Number(a.sort_order) - Number(b.sort_order));
+        const foundSprint = foundBoard.sprints.find(sprint => Number(sprint.id) === Number(res.sprint_id));
+        if (!foundSprint) return;
+        if (foundSprint.is_active) {
+          const foundColumn = foundBoard.columns.find(column => Number(column.id) === Number(column_id));
+          if (!foundColumn) return;
+          foundColumn.cards = foundColumn.cards.sort((a, b) => Number(a.sort_order) - Number(b.sort_order));
+        }
+        foundSprint.cards = foundSprint.cards.sort((a, b) => Number(a.sort_order) - Number(b.sort_order));
         return;
       }
       ;
@@ -26874,7 +26925,7 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_12__.createSlice
       ;
 
       // for backlog cards
-      if (!column_id) {
+      if (!column_id && !res?.sprint_id) {
         const board = state.scrumBoards.find(b => Number(b.id) === Number(board_id));
         if (!board) return;
         board.backlog_cards = board.backlog_cards.sort((a, b) => Number(a.sort_order) - Number(b.sort_order));
@@ -27144,7 +27195,7 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_12__.createSlice
       }
 
       // for backlog sprint card
-      if (columnId === 0) {
+      if (columnId === 0 && sprintId) {
         const board = state.scrumBoards.find(b => Number(b.id) === Number(boardId));
         if (!board) return;
         const column = board.sprints.find(c => Number(c.id) === Number(sprintId));
