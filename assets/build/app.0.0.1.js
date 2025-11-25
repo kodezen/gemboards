@@ -21862,13 +21862,18 @@ const GridRow = ({
 }) => {
   const [isOpen, setIsOpen] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
   const [openAddDate, setOpenAddDate] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
-  const [openAddMembers, setOpenAddMembers] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
   const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_11__.useDispatch)();
   const {
     boardId
   } = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_12__.useParams)();
+  const {
+    data: kanabanBoards,
+    scrumBoards
+  } = (0,react_redux__WEBPACK_IMPORTED_MODULE_11__.useSelector)(state => state.boards);
+  const currentBoard = [...kanabanBoards, ...scrumBoards].find(item => Number(item?.id) === Number(boardId));
   const isActiveSprint = localStorage.getItem("zb-board-scrum") === "ActiveSprint";
   const activeSprints = sprints && sprints.length > 0 && sprints?.filter(sprint => sprint.is_active && !sprint.is_completed);
+  const isSprintActive = isActiveSprint && !activeSprints?.length && currentBoard?.board_type === 'scrum';
   const onSubmitHandler = async (values, actions) => {
     actions.setSubmitting(true);
     if (!values.title) {
@@ -21923,7 +21928,7 @@ const GridRow = ({
           isShow: true,
           type: "success"
         }));
-      } else if (isActiveSprint && !activeSprints?.length) {
+      } else if (isSprintActive) {
         dispatch((0,_ZBRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_8__.showNotification)({
           message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Task added to backlog", "zenboards"),
           isShow: true,
@@ -21935,7 +21940,7 @@ const GridRow = ({
   const initialValues = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => {
     var _ref;
     return {
-      column_id: isActiveSprint && !activeSprints?.length ? 0 : column?.id,
+      column_id: isSprintActive ? 0 : column?.id,
       slug: "",
       title: "",
       board_id: boardId,
@@ -22146,7 +22151,7 @@ const GridRow = ({
                         priority: 'high'
                       }));
                       setFieldValue('priority', 'high');
-                      if (isActiveSprint && !activeSprints?.length) setFieldValue('column_id', 0);else setFieldValue('column_id', column?.id);
+                      if (isSprintActive) setFieldValue('column_id', 0);else setFieldValue('column_id', column?.id);
                     },
                     display: "flex",
                     children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_15__.Text, {
@@ -22167,7 +22172,7 @@ const GridRow = ({
                         priority: 'medium'
                       }));
                       setFieldValue('priority', 'medium');
-                      if (isActiveSprint && !activeSprints?.length) setFieldValue('column_id', 0);else setFieldValue('column_id', column?.id);
+                      if (isSprintActive) setFieldValue('column_id', 0);else setFieldValue('column_id', column?.id);
                     },
                     display: "flex",
                     children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_15__.Text, {
@@ -22188,7 +22193,7 @@ const GridRow = ({
                         priority: 'low'
                       }));
                       setFieldValue('priority', 'low');
-                      if (isActiveSprint && !activeSprints?.length) setFieldValue('column_id', 0);else setFieldValue('column_id', column?.id);
+                      if (isSprintActive) setFieldValue('column_id', 0);else setFieldValue('column_id', column?.id);
                     },
                     display: "flex",
                     children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_15__.Text, {
@@ -22226,7 +22231,7 @@ const GridRow = ({
               isDisabled: !newTask.title,
               onClick: () => {
                 setFieldValue('priority', newTask.priority || null);
-                if (isActiveSprint && !activeSprints?.length) setFieldValue('column_id', 0);else setFieldValue('column_id', column?.id);
+                if (isSprintActive) setFieldValue('column_id', 0);else setFieldValue('column_id', column?.id);
                 handleSubmit();
               },
               children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Save', 'zenboards')
@@ -22268,7 +22273,7 @@ const GridRow = ({
             setFieldValue('assignees', newTask.assignees);
             setFieldValue('priority', newTask.priority || null);
             setFieldValue('due_date', newTask.dueDate || null);
-            if (isActiveSprint && !activeSprints?.length) setFieldValue('column_id', 0);else setFieldValue('column_id', column?.id);
+            if (isSprintActive) setFieldValue('column_id', 0);else setFieldValue('column_id', column?.id);
             handleSubmit();
             setNewTask({
               title: '',
@@ -22319,7 +22324,7 @@ const GridRow = ({
                   setFieldValue('assignees', newTask.assignees);
                   setFieldValue('priority', newTask.priority || null);
                   setFieldValue('due_date', newTask.dueDate || null);
-                  if (isActiveSprint && !activeSprints?.length) setFieldValue('column_id', 0);else setFieldValue('column_id', column?.id);
+                  if (isSprintActive) setFieldValue('column_id', 0);else setFieldValue('column_id', column?.id);
                   handleSubmit();
                   setNewTask({
                     title: '',
@@ -23538,11 +23543,11 @@ const SortableColumnList = ({
           })]
         })]
       }), toggleOn && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.Fragment, {
-        children: [column?.cards?.length > 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_20__.TableRoot, {
+        children: [column?.cards?.length > 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_20__.TableRoot, {
           size: "xs",
           margin: 0,
           mt: "6px",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_20__.TableCaption, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_20__.TableHeader, {
+          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_20__.TableHeader, {
             children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_20__.TableRow, {
               bg: "var(--zenboards-secondary-color)",
               borderBottom: "1px solid var(--zenboards-border-color)",
@@ -23580,7 +23585,7 @@ const SortableColumnList = ({
                 children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Priority", "zenboards")
               })]
             })
-          })]
+          })
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_dnd_kit_sortable__WEBPACK_IMPORTED_MODULE_2__.SortableContext, {
           id: `Sortable-${column.id}`,
           items: ((_column$cards = column?.cards) !== null && _column$cards !== void 0 ? _column$cards : []).map(c => `card-${c.id}`),
@@ -25378,6 +25383,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/box/box.js");
 /* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/editable/editable.js");
 /* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/button/icon-button.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/table/table.js");
 /* harmony import */ var _assets_scss_chakra__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../../../../../assets/scss/chakra */ "./assets/scss/chakra.js");
 /* harmony import */ var _components_SingleTaskItems_ListRow__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../components/SingleTaskItems/ListRow */ "./dev_zenboards/containers/frontend/Pages/TaskView/components/SingleTaskItems/ListRow.js");
 /* harmony import */ var _helper__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../helper */ "./dev_zenboards/containers/frontend/Pages/TaskView/scrum/helper.js");
@@ -25646,11 +25652,49 @@ function BacklogSprint({
         collisionDetection: _dnd_kit_core__WEBPACK_IMPORTED_MODULE_13__.closestCenter,
         onDragEnd: event => (0,_helper__WEBPACK_IMPORTED_MODULE_12__.handleDragEnd)(event, setActiveId, [], dispatch, () => {}, boardId, true, column?.cards || []),
         children: toggleOn && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.Fragment, {
-          children: [column?.cards?.length > 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(_ZBComponents_Chakra_ZBTable__WEBPACK_IMPORTED_MODULE_9__["default"], {
-            data: _helper__WEBPACK_IMPORTED_MODULE_7__.tableHeaderData
-            // margin="0 0 0 -45px !important"
-            ,
-            isBodyHide: true
+          children: [column?.cards?.length > 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_25__.TableRoot, {
+            size: "xs",
+            margin: 0,
+            mt: "6px",
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_25__.TableHeader, {
+              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_25__.TableRow, {
+                bg: "var(--zenboards-secondary-color)",
+                borderBottom: "1px solid var(--zenboards-border-color)",
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_25__.TableColumnHeader, {
+                  fontSize: "14px",
+                  fontWeight: "500",
+                  lineHeight: "20px",
+                  color: "var(--zenboards-font-color)",
+                  p: "8px 12px",
+                  htmlWidth: "55%",
+                  children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Task Name", "zenboards")
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_25__.TableColumnHeader, {
+                  fontSize: "14px",
+                  fontWeight: "500",
+                  lineHeight: "20px",
+                  color: "var(--zenboards-font-color)",
+                  p: "8px 12px",
+                  htmlWidth: "15%",
+                  children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Assignees", "zenboards")
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_25__.TableColumnHeader, {
+                  fontSize: "14px",
+                  fontWeight: "500",
+                  lineHeight: "20px",
+                  color: "var(--zenboards-font-color)",
+                  p: "8px 12px",
+                  htmlWidth: "15%",
+                  children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Date", "zenboards")
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_25__.TableColumnHeader, {
+                  fontSize: "14px",
+                  fontWeight: "500",
+                  lineHeight: "20px",
+                  color: "var(--zenboards-font-color)",
+                  p: "8px 12px",
+                  htmlWidth: "15%",
+                  children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Priority", "zenboards")
+                })]
+              })
+            })
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(_dnd_kit_sortable__WEBPACK_IMPORTED_MODULE_2__.SortableContext, {
             id: `Sortable-${column.id}`,
             items: ((_column$cards = column?.cards) !== null && _column$cards !== void 0 ? _column$cards : []).map(c => `card-${c.id}`),
