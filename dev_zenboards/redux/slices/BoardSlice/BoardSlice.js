@@ -324,7 +324,7 @@ const boardSlice = createSlice({
                 const newColumnData = getColumnData(columnData);
 
                 const foundScrumBoard = state.scrumBoards.find((item) => item.id === columnData.board_id);
-                if(foundScrumBoard){
+                if (foundScrumBoard) {
                     foundScrumBoard.columns = foundScrumBoard.columns.filter((column) => Number(column.id) !== Number(newColumnData.id));
                     return;
                 }
@@ -386,7 +386,7 @@ const boardSlice = createSlice({
                 const { board_id, sort_order, column_id, sprint_id } = action.payload;
 
                 const foundBoard = state.scrumBoards.find(board => Number(board.id) === Number(board_id));
-                
+
                 if (foundBoard.board_type === 'scrum') {
                     const board = state.scrumBoards.find(b => Number(b.id) === Number(board_id));
                     if (!board) return;
@@ -718,7 +718,7 @@ const boardSlice = createSlice({
                     const foundSprint = foundBoard.sprints.find(sprint => Number(sprint.id) === Number(res.sprint_id));
                     if (!foundSprint) return;
 
-                    if(foundSprint.is_active){
+                    if (foundSprint.is_active) {
                         const foundColumn = foundBoard.columns.find(column => Number(column.id) === Number(column_id));
                         if (!foundColumn) return;
 
@@ -1329,6 +1329,59 @@ const boardSlice = createSlice({
             // task management
             .addCase(addTaskComment.fulfilled, (state, action) => {
                 const { res, board_id, column_id } = action.payload;
+
+                const scrumBoard = state.scrumBoards.find(b => Number(b.id) === Number(board_id));
+                if (scrumBoard) {
+                    // for backlog card
+                    if (!res.sprint_id && !res.column_id) {
+                        const card = scrumBoard.backlog_cards.find(c => Number(c.task_id) === Number(res.task_id));
+                        if (!card) return;
+
+                        card.comments = [...card.comments, {
+                            author: res?.author,
+                            avatar: res?.avatar,
+                            content: res?.content,
+                            id: res?.id,
+                            date_time: res?.date,
+                        }];
+                        return;
+                    }
+
+                    // for sprint card
+                    if (res.sprint_id) {
+                        const sprint = scrumBoard.sprints.find(s => Number(s.id) === Number(res.sprint_id));
+                        if (!sprint) return;
+
+                        if (sprint.is_active) {
+                            const column = scrumBoard.columns.find(c => Number(c.id) === Number(res.column_id));
+                            if (!column) return;
+
+                            const card = column.cards.find(c => Number(c.task_id) === Number(res.task_id));
+                            if (!card) return;
+
+                            card.comments = [...card.comments, {
+                                author: res?.author,
+                                avatar: res?.avatar,
+                                content: res?.content,
+                                id: res?.id,
+                                date_time: res?.date,
+                            }]
+                        }
+
+                        const card = sprint.cards.find(c => Number(c.task_id) === Number(res.task_id));
+                        if (!card) return;
+
+                        card.comments = [...card.comments, {
+                            author: res?.author,
+                            avatar: res?.avatar,
+                            content: res?.content,
+                            id: res?.id,
+                            date_time: res?.date,
+                        }]
+                        return;
+                    }
+                    return
+                }
 
                 const board = state.data.find(b => Number(b.id) === Number(board_id));
                 if (!board) return;

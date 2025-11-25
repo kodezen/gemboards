@@ -3574,6 +3574,52 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_12__.createSlice
         board_id,
         column_id
       } = action.payload;
+      const scrumBoard = state.scrumBoards.find(b => Number(b.id) === Number(board_id));
+      if (scrumBoard) {
+        // for backlog card
+        if (!res.sprint_id && !res.column_id) {
+          const card = scrumBoard.backlog_cards.find(c => Number(c.task_id) === Number(res.task_id));
+          if (!card) return;
+          card.comments = [...card.comments, {
+            author: res?.author,
+            avatar: res?.avatar,
+            content: res?.content,
+            id: res?.id,
+            date_time: res?.date
+          }];
+          return;
+        }
+
+        // for sprint card
+        if (res.sprint_id) {
+          const sprint = scrumBoard.sprints.find(s => Number(s.id) === Number(res.sprint_id));
+          if (!sprint) return;
+          if (sprint.is_active) {
+            const column = scrumBoard.columns.find(c => Number(c.id) === Number(res.column_id));
+            if (!column) return;
+            const card = column.cards.find(c => Number(c.task_id) === Number(res.task_id));
+            if (!card) return;
+            card.comments = [...card.comments, {
+              author: res?.author,
+              avatar: res?.avatar,
+              content: res?.content,
+              id: res?.id,
+              date_time: res?.date
+            }];
+          }
+          const card = sprint.cards.find(c => Number(c.task_id) === Number(res.task_id));
+          if (!card) return;
+          card.comments = [...card.comments, {
+            author: res?.author,
+            avatar: res?.avatar,
+            content: res?.content,
+            id: res?.id,
+            date_time: res?.date
+          }];
+          return;
+        }
+        return;
+      }
       const board = state.data.find(b => Number(b.id) === Number(board_id));
       if (!board) return;
       const column = board.columns.find(c => Number(c.id) === Number(column_id));
