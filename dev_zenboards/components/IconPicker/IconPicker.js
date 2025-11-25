@@ -46,7 +46,24 @@ const IconPicker = ({ onSelect }) => {
                 }}
             />
 
-            <Box maxH="190px" overflowY="auto" onScroll={handleScroll}>
+            <Box
+                maxH="190px"
+                overflowY="auto"
+                css={{
+                    '&::-webkit-scrollbar': {
+                        width: '6px',
+                    },
+                    '&::-webkit-scrollbar-track': {
+                        width: '6px',
+                    },
+                    '&::-webkit-scrollbar-thumb': {
+                        background: "#CBD1D7",
+                        borderRadius: '9999px',
+                    },
+                }}
+                onScroll={handleScroll}
+                padding="0 8px 0 0"
+            >
                 <Grid templateColumns="repeat(6, 1fr)" gap={'4px'} marginTop={'4px'}>
                     {iconsToShow.map((iconName) => {
                         const Icon = allIcons[iconName];

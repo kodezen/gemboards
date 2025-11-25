@@ -5089,7 +5089,20 @@ const IconPicker = ({
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Box, {
       maxH: "190px",
       overflowY: "auto",
+      css: {
+        '&::-webkit-scrollbar': {
+          width: '6px'
+        },
+        '&::-webkit-scrollbar-track': {
+          width: '6px'
+        },
+        '&::-webkit-scrollbar-thumb': {
+          background: "#CBD1D7",
+          borderRadius: '9999px'
+        }
+      },
       onScroll: handleScroll,
+      padding: "0 8px 0 0",
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Grid, {
         templateColumns: "repeat(6, 1fr)",
         gap: '4px',
