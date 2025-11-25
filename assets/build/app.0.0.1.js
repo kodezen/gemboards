@@ -27317,6 +27317,13 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_12__.createSlice
         res,
         board_id
       } = action.payload;
+      const scrumBoard = state.scrumBoards.find(b => Number(b.id) === Number(board_id));
+      if (scrumBoard) {
+        var _scrumBoard$board_ass;
+        scrumBoard.board_assignee = [res, ...((_scrumBoard$board_ass = scrumBoard.board_assignee) !== null && _scrumBoard$board_ass !== void 0 ? _scrumBoard$board_ass : [])];
+        return;
+      }
+      ;
       const board = state.data.find(b => Number(b.id) === Number(board_id));
       if (!board) return;
       board.board_assignee = [res, ...((_board$board_assignee = board.board_assignee) !== null && _board$board_assignee !== void 0 ? _board$board_assignee : [])];
@@ -27325,6 +27332,12 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_12__.createSlice
         res,
         board_id
       } = action.payload;
+      const scrumBoard = state.scrumBoards.find(b => Number(b.id) === Number(board_id));
+      if (scrumBoard) {
+        scrumBoard.board_assignee = scrumBoard.board_assignee.filter(item => Number(item.id) !== Number(res.user_id));
+        return;
+      }
+      ;
       const board = state.data.find(b => Number(b.id) === Number(board_id));
       if (!board) return;
       board.board_assignee = board.board_assignee.filter(item => item.id !== res.user_id);
@@ -27334,6 +27347,21 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_12__.createSlice
         res,
         board_id
       } = action.payload;
+      const scrumBoard = state.scrumBoards.find(b => Number(b.id) === Number(board_id));
+      if (scrumBoard) {
+        var _scrumBoard$board_ass2;
+        const mergedMembers = [...((_scrumBoard$board_ass2 = scrumBoard.board_assignee) !== null && _scrumBoard$board_ass2 !== void 0 ? _scrumBoard$board_ass2 : []), ...res];
+        const uniqueMembers = Object.values(mergedMembers.reduce((acc, member) => {
+          acc[member.id] = {
+            ...acc[member.id],
+            ...member
+          };
+          return acc;
+        }, {}));
+        scrumBoard.board_assignee = uniqueMembers;
+        return;
+      }
+      ;
       const board = state.data.find(b => Number(b.id) === Number(board_id));
       if (!board) return;
       const mergedMembers = [...((_board$board_assignee2 = board.board_assignee) !== null && _board$board_assignee2 !== void 0 ? _board$board_assignee2 : []), ...res];
