@@ -45,7 +45,7 @@ const TaskView = () => {
     const allColumnsRef = useRef(matchedColumns);
 
     const isScrumBoard = matchedBoard?.board_type === 'scrum';
-    const isBacklogTab = localStorage.getItem('zb-board-scrum') === 'backlog';
+    const isBacklogTab = localStorage.getItem('zb-board-scrum') === 'Backlog';
 
     useEffect(() => {
         if (isBacklogTab) return;
