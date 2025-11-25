@@ -241,7 +241,7 @@ body.ReactModal__Body--open {
 /*!***************************************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/components/Modal/suffix.scss ***!
   \***************************************************************************************************************************************************************************************************************************************************************************************************/
-.zenboards-modal--create-board .zenboards-modal__content, .zenboards-modal--create-projects .zenboards-modal__content {
+.zenboards-modal--create-board .zenboards-modal__content, .zenboards-modal--create-projects .zenboards-modal__content, .zenboards-modal--set-sprint .zenboards-modal__content {
   overflow-y: visible;
 }
 /*!**************************************************************************************************************************************************************************************************************************************************************************************************************!*\
@@ -1652,7 +1652,7 @@ body {
   border: none;
 }
 .react-datepicker__navigation--next {
-  right: 12px;
+  right: 12px !important;
 }
 .react-datepicker__navigation--previous {
   left: 12px;
@@ -1679,6 +1679,11 @@ body {
 .react-datepicker__day--keyboard-selected:hover {
   color: #fff;
   background: var(--zenboards-primary-color) !important;
+}
+.react-datepicker__time-container {
+  position: absolute;
+  right: -85px;
+  background: #fff;
 }
 
 .zenboards-notification {

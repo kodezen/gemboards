@@ -6,7 +6,7 @@
         border: none;
     }
     &__navigation--next {
-        right: 12px;
+        right: 12px !important;
     }
     &__navigation--previous {
         left: 12px;
@@ -33,5 +33,11 @@
             color: #fff;
             background: var(--zenboards-primary-color) !important;
         }
+    }
+
+    &__time-container {
+        position: absolute;
+        right: -85px;
+        background: #fff;
     }
 }

@@ -126,6 +126,7 @@ const CreateSprint = ({
                         });
                 },
             }}
+            suffix='set-sprint'
         >
             <FormInner completeSprintOptions={completeSprintOptions} isNew={isNew}/>
         </ReactModalFormik>

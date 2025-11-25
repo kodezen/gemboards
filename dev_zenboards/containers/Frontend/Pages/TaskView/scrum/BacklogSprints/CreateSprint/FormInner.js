@@ -6,9 +6,9 @@ import { ZBInput, ZBTextarea } from '../../../../../../../../assets/scss/chakra'
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
 import Select from 'react-select';
+import { getCurrentDateTime } from '@ZBUtils/helper';
 
 import './styles.scss';
-import { getCurrentDateTime } from '@ZBUtils/helper';
 
 const FormInner = ({ completeSprintOptions , isNew}) => {
     const { values, setFieldValue } = useFormikContext();
@@ -31,8 +31,8 @@ const FormInner = ({ completeSprintOptions , isNew}) => {
                 />
             </Flex>
 
-            <Flex justifyContent="space-between" gap={3}>
-                <Flex direction="column" gap={2}>
+            <Flex justifyContent="space-between" gap={4}>
+                <Flex direction="column" gap={2} width="50%" position="relative">
                     <Text as="label" m={0} fontSize="0.875rem" fontWeight="500" >
                         {__('Start date ', 'zenboards')}
                         <Span color="red">*</Span>
@@ -53,11 +53,13 @@ const FormInner = ({ completeSprintOptions , isNew}) => {
                         )}
                     </Field>
                 </Flex>
-                <Flex direction="column" gap={2}>
+
+                <Flex direction="column" gap={2} width="50%" position="relative">
                     <Text as="label" m={0} fontSize="0.875rem" fontWeight="500" >
                         {__('End date ', 'zenboards')}
                         <Span color="red">*</Span>
                     </Text>
+
                     <Field name="end_date">
                         {({ field, form }) => (
                             <DatePicker
