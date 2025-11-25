@@ -10,13 +10,13 @@ import Select from 'react-select';
 import ZenPopup from '@ZBComponents/ZenPopup/ZenPopup';
 import { IoCloseSharp, IoFlagSharp } from 'react-icons/io5';
 import ResizeAbleTextArea from '@ZBComponents/ResizeAbleTextArea';
-import CustomDateDropdown from '../../ViewTaskDrawer/CustomDateSelector';
 import { FiCalendar } from 'react-icons/fi';
 import { MdPersonAddAlt1 } from 'react-icons/md';
 import SelectAndAddMembers from '@ZBComponents/SelectAndAddMembers';
 import { addMemberToCard, removeMemberFromCard } from '@ZBRedux/slices/BoardSlice/cardMember/cardMember';
 import { showNotification } from '@ZBRedux/slices/notificationSlice/notificationSlice';
 import { RiCloseLargeLine } from 'react-icons/ri';
+import CustomDateDropdown from '../../ViewTaskDrawer/CustomDateSelector';
 
 const GridRow = ({
     newTask,
@@ -35,7 +35,7 @@ const GridRow = ({
     const dispatch = useDispatch();
     const { boardId } = useParams();
 
-    const isActiveSprint = localStorage.getItem("zenboard-board-type-view") === "active_sprint";
+    const isActiveSprint = localStorage.getItem("zb-board-scrum") === "ActiveSprint";
     const activeSprints = sprints && sprints.length > 0 && sprints?.filter(sprint => sprint.is_active && !sprint.is_completed);
 
     const onSubmitHandler = async (values, actions) => {

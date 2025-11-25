@@ -139,7 +139,7 @@ const TaskView = () => {
         },
     ]
 
-    const handleApplyFilters = async (filterValues) => { //todo: make this filter compatible with sprint system without breaking existing functionality
+    const handleApplyFilters = async (filterValues) => {
         const stage = filterValues?.stage || '';
         const search = (filterValues?.search || '').trim();
         const assignee_ids_arr = Array.isArray(filterValues?.assignee_ids)
@@ -160,7 +160,7 @@ const TaskView = () => {
                     ...matchedBoard.sprints
                 ]
             } else {
-                nextColumns = matchedBoard.columns
+                nextColumns = allColumnsRef.current || [];
             }
         }
 
@@ -189,7 +189,7 @@ const TaskView = () => {
             nextColumns = nextColumns.map(col => ({
                 ...col,
                 cards: (col.cards || []).filter(card => {
-                    const assignees = (card?.assignee || []).map(a => String(a.id));
+                    const assignees = (card?.assignees || []).map(a => String(a.id));
                     const hasWanted = assignees.some(id => wantedIds.has(id));
                     const isUnassigned = !assignees.length;
                     return (wantedIds.size ? hasWanted : true) || (wantsUnassigned && isUnassigned);
@@ -197,7 +197,7 @@ const TaskView = () => {
             }));
         }
 
-        if (!isBacklogTab) setColumns(nextColumns);
+        setColumns(nextColumns);
 
         dispatch(getBoard({
             boardId: urlBoardId,
@@ -207,7 +207,7 @@ const TaskView = () => {
         }))
             .then(({ payload }) => {
                 const fresh = payload?.columns || [];
-                if (!isBacklogTab) allColumnsRef.current = fresh;
+                allColumnsRef.current = fresh;
 
                 let nc = fresh;
 
@@ -236,15 +236,14 @@ const TaskView = () => {
                     nc = nc.map(col => ({
                         ...col,
                         cards: (col.cards || []).filter(card => {
-                            const assignees = (card?.assignee || []).map(a => String(a.id));
+                            const assignees = (card?.assignees || []).map(a => String(a.id));
                             const hasWanted = assignees.some(id => wantedIds.has(id));
                             const isUnassigned = !assignees.length;
                             return (wantedIds.size ? hasWanted : true) || (wantsUnassigned && isUnassigned);
                         }),
                     }));
                 }
-
-                if (!isBacklogTab) setColumns(nc);
+                setColumns(nc);
             });
     };
 

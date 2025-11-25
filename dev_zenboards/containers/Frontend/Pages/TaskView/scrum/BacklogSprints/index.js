@@ -14,11 +14,11 @@ import ZBTable from '@ZBComponents/Chakra/ZBTable';
 import SortableCard from '@ZBComponents/Card/SortableCard';
 import { deleteSprint, updateSprint } from '@ZBRedux/slices/BoardSlice/sprints/sprints';
 import { handleDragEnd } from '../../helper';
+import { closestCenter, DndContext } from '@dnd-kit/core';
 // icons
 import { RiArrowDownSLine, RiArrowUpSLine } from 'react-icons/ri';
 import { LuArchive, LuCheck } from 'react-icons/lu';
 import { GoPlus } from 'react-icons/go';
-import { closestCenter, DndContext } from '@dnd-kit/core';
 
 export default function BacklogSprint({
     index: columnIndex,
