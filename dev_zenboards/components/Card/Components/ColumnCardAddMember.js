@@ -18,7 +18,7 @@ const ColumnCardAddMember = ({ hasAssignees, disableAssigneeEdit, handleRemoveMe
                         <>
                             <AvatarGroup size="xs" stacking="last-on-top" onClick={() => setOpenAddMembers(true)} cursor="pointer">
                                 {values.assignees.slice(0, 2).map((item) => (
-                                    <Avatar.Root key={item.name || item.id} className="zenboards-avatar">
+                                    <Avatar.Root key={item.name || item.id} className="zenboards-avatar" boxSize="24px">
                                         <Avatar.Fallback name={item.name || item.id} />
                                         <Avatar.Image
                                             src={
@@ -26,6 +26,7 @@ const ColumnCardAddMember = ({ hasAssignees, disableAssigneeEdit, handleRemoveMe
                                                     ? item?.avatar
                                                     : plugin_root_url + "/assets/images/avatar_placeholder.png"
                                             }
+                                            boxSize="24px"
                                         />
                                         {!disableAssigneeEdit && (
                                             <Button
@@ -59,7 +60,7 @@ const ColumnCardAddMember = ({ hasAssignees, disableAssigneeEdit, handleRemoveMe
                                     </Avatar.Root>
                                 ))}
                                 {values.assignees.length > 2 && (
-                                    <Avatar.Root>
+                                    <Avatar.Root boxSize="24px">
                                         <Avatar.Fallback>+{values.assignees.length - 2}</Avatar.Fallback>
                                     </Avatar.Root>
                                 )}

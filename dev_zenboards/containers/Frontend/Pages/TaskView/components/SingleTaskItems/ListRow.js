@@ -130,9 +130,9 @@ const ListRow = ({
                                     btnTitle={
                                         <>
                                             {values?.assignees && values?.assignees.length > 0 ? (
-                                                <AvatarGroup size="xs" stacking="last-on-top">
+                                                <AvatarGroup size="xs" stacking="last-on-top" boxSize="24px">
                                                     {values.assignees.slice(0, 2).map((item) => (
-                                                        <Avatar.Root key={item.name || item.id} className="zenboards-avatar">
+                                                        <Avatar.Root key={item.name || item.id} className="zenboards-avatar" boxSize="24px">
                                                             <Avatar.Fallback name={item.name || item.id} />
                                                             <Avatar.Image
                                                                 src={
@@ -140,6 +140,7 @@ const ListRow = ({
                                                                         ? item?.avatar
                                                                         : plugin_root_url + "/assets/images/avatar_placeholder.png"
                                                                 }
+                                                                boxSize="24px"
                                                             />
                                                             {!disableAssigneeEdit && (
                                                                 <Button
@@ -173,7 +174,7 @@ const ListRow = ({
                                                         </Avatar.Root>
                                                     ))}
                                                     {values.assignees.length > 2 && (
-                                                        <Avatar.Root>
+                                                        <Avatar.Root boxSize="24px">
                                                             <Avatar.Fallback>+{values.assignees.length - 2}</Avatar.Fallback>
                                                         </Avatar.Root>
                                                     )}
