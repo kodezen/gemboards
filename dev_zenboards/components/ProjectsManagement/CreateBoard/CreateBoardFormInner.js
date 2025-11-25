@@ -5,7 +5,6 @@ import { __ } from '@wordpress/i18n';
 import Select from 'react-select';
 import IconColor from '@ZBComponents/IconColor';
 import { generateSlug, kodeZenCustomColors } from '@ZBUtils/helper';
-import MarketingTag from '@ZBComponents/MarketingTag';
 import { boardIcon } from '../../../../assets/staticIcons';
 
 const CreateBoardFormInner = () => {
@@ -17,7 +16,7 @@ const CreateBoardFormInner = () => {
 
 	const boardType = [
 		{ label: 'Kanban', value: 'kanban' },
-		{ label:__('Scrum', 'zenboards'), value: 'scrum', isDisabled: false },
+		{ label:__('Scrum', 'zenboards'), value: 'scrum'},
 	]
 
 	return (
