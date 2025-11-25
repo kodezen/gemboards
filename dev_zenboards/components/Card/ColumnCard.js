@@ -5,7 +5,7 @@ import { copyToClipboard, site_url, sliceString } from '@ZBUtils/helper';
 import ZBMenu from '@ZBComponents/Chakra/ZBMenu';
 import { useDispatch, useSelector } from 'react-redux';
 import { archiveCard, deleteCard, updateCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
-import { addMemberToCard, removeMemberFromCard } from '@ZBRedux/slices/BoardSlice/cardMember/cardMember';
+import { removeMemberFromCard } from '@ZBRedux/slices/BoardSlice/cardMember/cardMember';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useFormikContext } from 'formik';
 import ResizeAbleTextArea from '@ZBComponents/ResizeAbleTextArea';
@@ -27,7 +27,6 @@ import "./styles.scss";
 const ColumnCard = ({
     cardData,
     title,
-    assignee = [],
     columnId,
     cardId,
     taskId,
@@ -35,9 +34,10 @@ const ColumnCard = ({
     columnIndex,
     setOpenCardId,
     disableAssigneeEdit = false,
-    listeners
+    listeners,
 }) => {
-    const boards = useSelector((state) => state.boards);
+    const { data: kanabanBoard, scrumBoards } = useSelector((state) => state.boards);
+    const boards = [...kanabanBoard, ...scrumBoards];
     const { boardId: urlBoardId } = useParams();
     const { values, setFieldValue, handleSubmit } = useFormikContext();
     const formCard = values || {};
@@ -51,31 +51,14 @@ const ColumnCard = ({
     const { boardId } = useParams();
     const dispatch = useDispatch();
     const navigate = useNavigate();
-    const currentBoardMembers = boards?.data.find((item) => parseInt(item.id) === parseInt(boardId))?.board_assignee || [];
+
+    const currentBoardMembers = boards?.find((item) => parseInt(item.id) === parseInt(boardId))?.board_assignee || [];
     const [isRowHovered, setIsRowHovered] = useState(false);
     const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-    const handleAssigneeMemberToCard = (member) => {
-        const userId = member?.ID || member?.id;
-        dispatch(addMemberToCard({ board_id: boardId, column_id: columnId, card_id: cardId, user_id: userId }));
-
-        // Reflect in Formik immediately for dynamic UI
-        const existing = Array.isArray(formCard?.assignee) ? formCard.assignee : [];
-        const already = existing.some(a => (a?.ID || a?.id) === userId);
-        const memberObj = {
-            id: userId,
-            name: member?.name,
-            src: member?.src,
-        };
-        const next = already ? existing : [...existing, memberObj];
-
-        setFieldValue('assignee', next);
-        setFieldValue('task_id', taskId);
-    };
-
     const handleRemoveMember = (member) => {
         const userId = member?.ID || member?.id;
-        dispatch(removeMemberFromCard({ board_id: boardId, column_id: columnId, card_id: cardId, user_id: userId }));
+        dispatch(removeMemberFromCard({ board_id: boardId, column_id: columnId, card_id: cardId, user_id: userId, sprint_id: cardData?.sprint_id }));
 
         const existing = Array.isArray(formCard?.assignee) ? formCard.assignee : [];
         const next = existing.filter(a => (a?.ID || a?.id) !== userId);
@@ -90,8 +73,14 @@ const ColumnCard = ({
         } else setFilteredMembers(currentBoardMembers);
     }, [searchQuery]);
 
-    const tabView = localStorage.getItem("zenboard-board-type-view");
-    const isListTab = tabView === "List";
+    const currentBoard = [...kanabanBoard, ...scrumBoards].find(
+        (item) => Number(item?.id) === Number(boardId)
+    );
+    const isScrumBoard = currentBoard?.board_type === 'scrum';
+    const tabView = isScrumBoard
+        ? (localStorage.getItem("zb-board-scrum") || "ActiveSprint")
+        : (localStorage.getItem("zb-board-kanaban") || "List");
+    const isListTab = tabView === "List" || tabView === "Backlog";
 
     const priorityOptions = [
         { value: 'high', label: <Text as="span" display="flex" alignItems="center" gap="6px" fontSize="14px"><IoFlagSharp color="#C9372C" /> {__('High', 'zenboards')}</Text> },
@@ -105,7 +94,7 @@ const ColumnCard = ({
 
         setFieldValue('title', trimmed);
         dispatch(updateCard({
-            id: taskId,
+            id: cardId,
             board_id: boardId,
             column_id: columnId,
             title: trimmed,
@@ -191,14 +180,14 @@ const ColumnCard = ({
                         copyToClipboard(site_url + `/workspace/boards/${boardId}/?task_id=${taskId}&title=${(titleDraft || '').toLocaleLowerCase().replace(/\s+/g, '_')}`)
                     },
                 },
-                { label: __("Move", "zenboards"), value: "move", icon: <IoShuffle />, },
-                { label: __("Archive", "zenboards"), value: "archive", icon: <LuArchive />, tag: __('Coming Soon', 'zenboards'), disabled: true, onClick: () => dispatch(archiveCard({ columnId, cardId, boardId })) },
+                { label: __("Move", "zenboards"), value: "move", icon: <IoShuffle />, onClick: () => { } },
+                { label: __("Archive", "zenboards"), value: "archive", icon: <LuArchive />, tag: __('Coming Soon', 'zenboards'), disabled: true, onClick: () => dispatch(archiveCard({ columnId, cardId, boardId, sprintId: cardData?.sprint_id })) },
                 {
                     label: __("Delete", "zenboards"),
                     value: "delete",
                     icon: <FaRegTrashCan />,
                     styles: { color: 'fg.error', _hover: { bg: 'bg.error', color: 'fg.error' } },
-                    onClick: () => dispatch(deleteCard({ columnId, cardId, boardId })),
+                    onClick: () => dispatch(deleteCard({ columnId, cardId, boardId, sprintId: cardData?.sprint_id })),
                 },
             ]}
         />
@@ -251,7 +240,7 @@ const ColumnCard = ({
                                         handleRemoveMember={handleRemoveMember}
                                         cardData={cardData}
                                         dispatch={dispatch}
-                                        btnStyles={{bg: "var(--zenboards-secondary-color)", color: "var(--zenboards-font-black)", minWidth: "auto", width: "auto", borderRadius: "full"}}
+                                        btnStyles={{ bg: "var(--zenboards-secondary-color)", color: "var(--zenboards-font-black)", minWidth: "auto", width: "auto", borderRadius: "full" }}
                                     />
                                 </Table.Cell>
 
@@ -318,7 +307,7 @@ const ColumnCard = ({
                                 handleRemoveMember={handleRemoveMember}
                                 cardData={cardData}
                                 dispatch={dispatch}
-                                btnStyles={{mt: !hasAssignees ? "-16px" : "-12px", padding: !hasAssignees && !isListTab ? "4px" : "0px", border: !hasAssignees ? "1px solid var(--zenboards-border-color)" : "none"}}
+                                btnStyles={{ mt: !hasAssignees ? "-16px" : "-12px", padding: !hasAssignees && !isListTab ? "4px" : "0px", border: !hasAssignees ? "1px solid var(--zenboards-border-color)" : "none" }}
                                 height="20px"
                             />
 
@@ -330,7 +319,7 @@ const ColumnCard = ({
                                 cardIndex={cardIndex}
                                 formCard={formCard}
                                 isListTab={isListTab}
-                                btnStyles={{padding: "4px", border: "1px solid var(--zenboards-border-color)"}}
+                                btnStyles={{ padding: "4px", border: "1px solid var(--zenboards-border-color)" }}
                             />
 
                             <ColumnCardPriority
@@ -339,7 +328,7 @@ const ColumnCard = ({
                                 setFieldValue={setFieldValue}
                                 handleSubmit={handleSubmit}
                                 isListTab={isListTab}
-                                btnStyles={{padding: "4px", border: "1px solid var(--zenboards-border-color)"}}
+                                btnStyles={{ padding: "4px", border: "1px solid var(--zenboards-border-color)" }}
                             />
                         </Flex>
                     </Box >

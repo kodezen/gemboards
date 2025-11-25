@@ -5,7 +5,7 @@ import { Formik } from 'formik';
 import AdminSettingsForm from './components/AdminSettingsForm.js';
 import { Box, Button, Flex, Icon, Image, Text } from '@chakra-ui/react';
 import { __ } from '@wordpress/i18n';
-import { is_pro_active, license_page_url, site_url } from '@ZBUtils/helper.js';
+import { API, is_pro_active, license_page_url, logo_url, site_url } from '@ZBUtils/helper.js';
 import { primaryBtn } from '../../../assets/scss/chakra.js';
 import AdminSettingsSkeleton from './components/AdminSettingsSkeleton.js';
 import { lockedContent } from '../../../assets/staticIcons/index.js';
@@ -24,6 +24,12 @@ const AdminSettings = () => {
     const { websock_status, ...rest } = values;
     dispatch(updateSettings({ ...rest, websock_status: websock_status ? 'running' : 'stopped' })).then(() => {
       dispatch(getSettings());
+      if(Number(values.logo) !== Number(settings.logo)) {
+        API.get(`wp/v2/media/${values.logo}`).then((res) => {
+          window.ZenBoardsGlobal.logo_url = res.data.source_url;
+        });
+        
+      }
       action.setSubmitting(false)
     });
   }
@@ -59,7 +65,7 @@ const AdminSettings = () => {
                     gap={'10px'}
                   >
                     <Image
-                      src={`${site_url}${settings?.logo}`}
+                      src={logo_url}
                       alt="site_logo"
                       width="36px"
                       objectFit="cover"

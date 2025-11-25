@@ -17,8 +17,8 @@ const SortableColumn = ({
   setOpenCardId,
 }) => {
   const { boardId } = useParams();
-  const boards = useSelector((state) => state.boards);
-  const currentBoard = boards?.data?.find(
+  const { data: kanabanBoards, scrumBoards } = useSelector((state) => state.boards);
+  const currentBoard = [...kanabanBoards, ...scrumBoards].find(
     (item) => Number(item?.id) === Number(boardId)
   );
 
@@ -42,7 +42,12 @@ const SortableColumn = ({
 
   const baseBg = column?.color;
   const getListColumnToggleKey = (id) => `zenboard-column-toggle-${id}`;
-  const tabView = localStorage.getItem("zenboard-board-type-view") || "Grid";
+
+  const isScrumBoard = currentBoard?.board_type === 'scrum';
+  const tabView = isScrumBoard
+    ? (localStorage.getItem("zb-board-scrum") || "ActiveSprint")
+    : (localStorage.getItem("zb-board-kanaban") || "List");
+
   const isListTab = tabView === "List";
   const [toggleOn, setToggleOn] = useState(() => {
     const toggleState = localStorage.getItem(getListColumnToggleKey(column.id));
@@ -50,7 +55,6 @@ const SortableColumn = ({
   });
 
   const getGridColumnToggleKey = (id) => `zenboard-grid-column-toggle-${id}`;
-  const isGridTab = localStorage.getItem("zenboard-board-type-view") === "Grid";
   const [collapse, setCollapse] = useState(() => {
     const collapseState = localStorage.getItem(getGridColumnToggleKey(column.id));
     return collapseState === null ? false : collapseState === "true";

@@ -20,6 +20,7 @@ export const {
 	route_path,
 	site_url,
 	app_route,
+	logo_url
 } = window.ZenBoardsGlobal;
 
 export const API = axios.create({
@@ -94,7 +95,7 @@ const processAjaxError = (data, response) => {
 		const error = new Error(data.message);
 		if (data?.code) error.code = data.code;
 
-		notification(data?.message,'error')
+		notification(data?.message, 'error')
 		throw error;
 	}
 
@@ -291,18 +292,18 @@ export const capitalizeFirstLetter = (string = '') => {
 };
 
 export function formatTimeAMPM(date) {
-  if (!date) return '';
+	if (!date) return '';
 
-  let hours = date.getHours();
-  let minutes = date.getMinutes();
+	let hours = date.getHours();
+	let minutes = date.getMinutes();
 
-  const ampm = hours >= 12 ? 'PM' : 'AM';
+	const ampm = hours >= 12 ? 'PM' : 'AM';
 
-  hours = hours % 12;
-  hours = hours === 0 ? 12 : hours; // 0 should be 12
-  minutes = String(minutes).padStart(2, '0');
+	hours = hours % 12;
+	hours = hours === 0 ? 12 : hours; // 0 should be 12
+	minutes = String(minutes).padStart(2, '0');
 
-  return `${hours}:${minutes} ${ampm}`;
+	return `${hours}:${minutes} ${ampm}`;
 };
 
 
@@ -403,12 +404,12 @@ export const initialColumnData = () => {
 	]
 }
 
-export const PrivateRoutes = ({children}) => {
-    const location = useLocation();
-    if (current_user_id && current_user_id !== "0") {
-        return children;
-    }
-    return <Navigate to='/login' state={{from: location}} replace></Navigate>;
+export const PrivateRoutes = ({ children }) => {
+	const location = useLocation();
+	if (current_user_id && current_user_id !== "0") {
+		return children;
+	}
+	return <Navigate to='/login' state={{ from: location }} replace></Navigate>;
 };
 
 /**
@@ -520,7 +521,7 @@ export const notification = (message, type = 'info') => {
 				links[idx].target = '_blank';
 			}
 		}
-	} catch (er) {}
+	} catch (er) { }
 };
 
 export const baseURL = (path) => {
@@ -545,3 +546,24 @@ export const kodeZenCustomColors = [
 	'#1E293B', '#A855F7', '#14B8A6', '#F87171', '#C084FC', '#60A5FA',
 	'#4ADE80', '#FACC15', '#FB923C', '#94A3B8', '#18181B', '#F5F5F5',
 ];
+
+export const areColumnsEqual = (a, b) => {
+	return JSON.stringify(a) === JSON.stringify(b);
+};
+
+export function getCurrentDateTime(date) {
+    const d = new Date(date);
+
+    const year = d.getFullYear();
+    const month = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+
+    let hours = d.getHours();
+    const minutes = String(d.getMinutes()).padStart(2, "0");
+
+    const ampm = hours >= 12 ? "PM" : "AM";
+    hours = hours % 12 || 12; // convert 0 → 12, 13 → 1, etc.
+
+    return `${year}-${month}-${day} ${hours}:${minutes} ${ampm}`;
+}
+

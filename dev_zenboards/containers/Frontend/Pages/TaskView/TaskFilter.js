@@ -7,11 +7,9 @@ import {
   CheckboxRoot,
   Flex,
   Input,
-  InputGroup,
   Text,
   Dialog,
   Portal,
-  CloseButton,
   Box,
   Icon,
   Avatar,
@@ -122,23 +120,6 @@ const TaskFilter = ({
               >
                 <Form>
                   <Flex flexDirection="column" alignItems="center" width="100%">
-                    {/* <InputGroup flex="1" startElement={<Icon as={CiSearch} ml={3} />} m={4}>
-                      <Input
-                        placeholder={__('Search cards, members, and more...', 'zenboards')}
-                        value={searchText}
-                        onChange={(e) => setSearchText(e.target.value)}
-                        onKeyDown={(e) => {
-                          if (e.key === 'Enter') {
-                            onApply({
-                              search: e.currentTarget.value || '',
-                              stage: stage || '',
-                              assignee_ids: computeAssigneeIds(),
-                            });
-                          }
-                        }}
-                      />
-                    </InputGroup> */}
-
                     <Box
                       border="1px solid var(--zenboards-border-color)"
                       display="flex"
@@ -228,7 +209,7 @@ const TaskFilter = ({
                       </Flex>
                     </Flex>
 
-                    <Box
+                    {/* <Box
                       p="12px 16px"
                       width="100%"
                       bg="var(--zenboards-secondary-color)"
@@ -319,7 +300,7 @@ const TaskFilter = ({
                       showClear
                       _defaultValue={stage || undefined}
                       onChange={(value) => setStage(value || '')}
-                    />
+                    /> */}
                   </Flex>
                 </Form>
               </Formik>

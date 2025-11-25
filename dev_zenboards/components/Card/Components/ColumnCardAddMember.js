@@ -15,50 +15,57 @@ const ColumnCardAddMember = ({ hasAssignees, disableAssigneeEdit, handleRemoveMe
             btnTitle={
                 <>
                     {hasAssignees ? (
-                        <AvatarGroup
-                            size="xs"
-                            stacking="last-on-top"
-                            onClick={() => setOpenAddMembers(true)}
-                            cursor="pointer"
-                        >
-                            {values.assignees.map((item) => (
-                                <Avatar.Root
-                                    key={item.name || item.id}
-                                    className="zenboards-avatar"
-                                    boxSize={isListTab ? "20px" : "24px"}
-                                    size="xs"
-                                    cursor="pointer"
-                                >
-                                    <Avatar.Fallback name={item.name || item.id} />
-                                    <Avatar.Image
-                                        src={item?.src ? item?.src : plugin_root_url + "/assets/images/avatar_placeholder.png"}
-                                        boxSize={isListTab ? "20px" : "24px"}
-                                    />
-                                    {!disableAssigneeEdit && (
-                                        <Button
-                                            position="absolute"
-                                            top="-4px"
-                                            left="-4px"
-                                            bg="red"
-                                            color="#fff"
-                                            borderRadius="50%"
-                                            padding="2px"
-                                            width="auto"
-                                            minWidth="auto"
-                                            height="auto"
-                                            border={'1px solid var(--zenboards-border-color)'}
-                                            className='zenboards-avatar-btn'
-                                            onClick={(e) => {
-                                                e.stopPropagation();
-                                                handleRemoveMember(item);
-                                            }}
-                                        >
-                                            <Icon as={RiCloseLargeLine} color='#fff' boxSize="8px" />
-                                        </Button>
-                                    )}
-                                </Avatar.Root>
-                            ))}
-                        </AvatarGroup>
+                        <>
+                            <AvatarGroup size="xs" stacking="last-on-top" onClick={() => setOpenAddMembers(true)} cursor="pointer">
+                                {values.assignees.slice(0, 2).map((item) => (
+                                    <Avatar.Root key={item.name || item.id} className="zenboards-avatar" boxSize="24px">
+                                        <Avatar.Fallback name={item.name || item.id} />
+                                        <Avatar.Image
+                                            src={
+                                                item?.avatar
+                                                    ? item?.avatar
+                                                    : plugin_root_url + "/assets/images/avatar_placeholder.png"
+                                            }
+                                            boxSize="24px"
+                                        />
+                                        {!disableAssigneeEdit && (
+                                            <Button
+                                                position="absolute"
+                                                top="-4px"
+                                                left="-4px"
+                                                bg="red"
+                                                color="#fff"
+                                                borderRadius="50%"
+                                                padding="2px"
+                                                width="auto"
+                                                minWidth="auto"
+                                                height="auto"
+                                                border={'1px solid var(--zenboards-border-color)'}
+                                                className='zenboards-avatar-btn'
+                                                onClick={(e) => {
+                                                    e.stopPropagation();
+                                                    dispatch(
+                                                        removeMemberFromCard({
+                                                            board_id: values.board_id,
+                                                            column_id: values.column_id,
+                                                            card_id: values.id,
+                                                            user_id: item.id,
+                                                        })
+                                                    );
+                                                }}
+                                            >
+                                                <Icon as={RiCloseLargeLine} color="#fff" boxSize="8px" />
+                                            </Button>
+                                        )}
+                                    </Avatar.Root>
+                                ))}
+                                {values.assignees.length > 2 && (
+                                    <Avatar.Root boxSize="24px">
+                                        <Avatar.Fallback>+{values.assignees.length - 2}</Avatar.Fallback>
+                                    </Avatar.Root>
+                                )}
+                            </AvatarGroup>
+                        </>
                     ) : (
                         <BsPersonPlusFill />
                     )}

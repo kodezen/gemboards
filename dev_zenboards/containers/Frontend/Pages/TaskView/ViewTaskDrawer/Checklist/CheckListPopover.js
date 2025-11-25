@@ -14,32 +14,43 @@ import { GoPlus } from "react-icons/go";
 
 const CheckListPopover = ({ isOpenChecklistPopover, setOpenChecklistPopover }) => {
     const [labelData, setLabelData] = useState("");
-    const [showPlaceHolder, setShowPlaceHolder] = useState(false);
+    const [showPlaceGroupHolder, setShowPlaceGroupHolder] = useState(false);
     const [checkListData, setCheckListData] = useState([]);
 
     const { values } = useFormikContext();
-    const handleAddChecklist = () => {
-        makeRequest('add_checklist_item', {
-            label: labelData,
-            task_id: values.task_id
+
+    const handleAddChecklistGroup = () => {
+        makeRequest('create_checklist_group', {
+            label: "CheckList",
+            card_id: values.id
         }).then(res => {
             if (res) {
-                setCheckListData(prev => [...prev, res])
+                makeRequest('add_checklist_item', {
+                    label: labelData,
+                    checklist_group_id: res.id 
+                }).then((itemRes) => {
+                    setCheckListData(prev => [...prev, {
+                        ...res,
+                        items: [{...itemRes}]
+                    }])
+                })
             }
-            setShowPlaceHolder(false);
+            setShowPlaceGroupHolder(false);
             setOpenChecklistPopover(false);
+            setLabelData("")
         })
     }
 
-    const fetchCheckList = () => {
-        makeRequest('get_checklist', {
-            task_id: values.task_id
+    const fetchCheckListGroup = () => {
+        makeRequest('fetch_checklist_group', {
+            card_id: values.id
         }).then(res => {
             setCheckListData(res);
         })
     }
+
     useEffect(() => {
-        fetchCheckList();
+        fetchCheckListGroup();
     }, [])
 
     return (
@@ -77,32 +88,30 @@ const CheckListPopover = ({ isOpenChecklistPopover, setOpenChecklistPopover }) =
                     setCheckListData={setCheckListData}
                     isOpenChecklistPopover={isOpenChecklistPopover}
                     setOpenChecklistPopover={setOpenChecklistPopover}
-                    showPlaceHolder={showPlaceHolder}
                     labelData={labelData}
                     setLabelData={setLabelData}
                 />
             )}
 
-            {(showPlaceHolder || isOpenChecklistPopover) && (
+            {(showPlaceGroupHolder || isOpenChecklistPopover) && (
                 <Flex alignItems={'center'} gap={'8px'} border="1px solid var(--zenboards-primary-color)" borderRadius="4px">
                     <Input
                         autoFocus
                         size="sm"
                         value={labelData}
-
+                        placeholder={__("Enter Group Label", 'zenboards')}
                         outline={'none'}
                         onChange={(e) => {
                             setLabelData(e.target.value)
                         }}
                         onKeyDown={(e) => {
                             if (e.key === "Enter") {
-                                handleAddChecklist();
+                                handleAddChecklistGroup();
                             }
                         }}
                         fontWeight="500"
                         fontSize="14px"
                         color="var(--zenboards-font-black)"
-
                         border="none"
                         style={{ caretColor: 'var(--zenboards-primary-color)', outlineColor: 'transparent' }}
                     />
@@ -128,8 +137,8 @@ const CheckListPopover = ({ isOpenChecklistPopover, setOpenChecklistPopover }) =
 
                     <Button
                         onClick={() => {
-                            setShowPlaceHolder(true);
-                            handleAddChecklist();
+                            setShowPlaceGroupHolder(true);
+                            handleAddChecklistGroup();
                         }}
                         size="xs"
                         bg="var(--zenboards-primary-color)"

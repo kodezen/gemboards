@@ -19,7 +19,8 @@ export const addCheckListInCard = createAsyncThunk('zenBoards/addCheckListItem',
                     res: res,
                     board_id: checklistData.board_id,
                     column_id: checklistData.column_id,
-                    task_id: checklistData.task_id
+                    task_id: checklistData.task_id,
+                    sprint_id: checklistData.sprint_id
                 };
             })
     } catch (error) {
@@ -49,7 +50,8 @@ export const deleteCheckListInCard = createAsyncThunk('zenBoards/deleteCheckList
                     board_id: checklistData?.board_id,
                     column_id: checklistData?.column_id,
                     task_id: checklistData?.task_id,
-                    checklist_id: checklistData?.checklist_id
+                    checklist_id: checklistData?.checklist_id,
+                    sprint_id: checklistData?.sprint_id
                 };
             })
     } catch (error) {
@@ -84,7 +86,8 @@ export const toggleCheckListItem = createAsyncThunk('zenBoards/toggleCheckItem',
                     column_id: toggleData?.column_id,
                     task_id: toggleData?.task_id,
                     checklist_id: toggleData?.checklist_id,
-                    is_checked : toggleData?.is_checked
+                    is_checked : toggleData?.is_checked,
+                    sprint_id: toggleData?.sprint_id
                 };
             })
     } catch (error) {

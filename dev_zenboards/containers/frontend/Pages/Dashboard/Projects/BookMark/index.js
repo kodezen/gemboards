@@ -6,6 +6,7 @@ import { ImAttachment } from "react-icons/im";
 import { LuFileX2 } from "react-icons/lu";
 import MarketingTag from '@ZBComponents/MarketingTag';
 import BoxView from '@ZBComponents/BoxView/BoxView';
+import ComingSoon from '@ZBComponents/ComingSoon';
 
 const data = [
   { list: 'In Dev Team' }
@@ -14,7 +15,15 @@ const data = [
 const BookMark = () => {
   return (
     <BoxView title={__("Bookmark", "zenboards")}>
-      <MarketingTag tag={__('Coming Soon', 'zenboards')} />
+      <Flex
+        flexDirection='column'
+        justifyContent='center'
+        alignItems='center'
+        padding='24px 16px'
+        height='100%'
+      >
+        <ComingSoon />
+      </Flex>
 
       {/* {
     //     data.length > 0

@@ -3,6 +3,7 @@
 namespace ZenBoards\Entities;
 
 use ZenBoards\Classes\AbstractEntity;
+use ZenBoards\Classes\Datetime;
 
 class TaskChecklist extends AbstractEntity {
 
@@ -10,16 +11,21 @@ class TaskChecklist extends AbstractEntity {
 	protected string $object_type = 'task_checklist';
 
 	protected array $data = [
-		'task_id'    => 0,
-		'label'      => '',
-		'is_checked' => false,
-		'sort_order' => 1,
-		'created_at' => '',
-		'updated_at' => '',
+		'card_id'            => 0,
+		'checklist_group_id' => 0,
+		'label'              => '',
+		'is_checked'         => false,
+		'sort_order'         => 1,
+		'created_at'         => '',
+		'updated_at'         => '',
 	];
 
-	public function get_task_id( string $context = 'view' ): int {
-		return (int) $this->get_prop( 'task_id', $context );
+	public function get_card_id( string $context = 'view' ): int {
+		return (int) $this->get_prop( 'card_id', $context );
+	}
+
+	public function get_checklist_group_id( string $context = 'view' ): int {
+		return (int) $this->get_prop( 'checklist_group_id', $context );
 	}
 
 	public function get_label( string $context = 'view' ): string {
@@ -38,16 +44,30 @@ class TaskChecklist extends AbstractEntity {
 		return (int) $this->get_prop( 'sort_order', $context );
 	}
 
-	public function get_date_created_at( string $context = 'view' ): string {
+	/**
+	 * @param string $context
+	 *
+	 * @return ?Datetime
+	 */
+	public function get_date_created_at( string $context = 'view' ): ?Datetime {
 		return $this->get_prop( 'created_at', $context );
 	}
 
-	public function get_date_updated_at( string $context = 'view' ): string {
+	/**
+	 * @param string $context
+	 *
+	 * @return ?Datetime
+	 */
+	public function get_date_updated_at( string $context = 'view' ): ?Datetime {
 		return $this->get_prop( 'updated_at', $context );
 	}
 
-	public function set_task_id( int $value ) {
-		$this->set_prop( 'task_id', $value );
+	public function set_card_id( $value ) {
+		$this->set_prop( 'card_id', absint( $value ) );
+	}
+
+	public function set_checklist_group_id( int $value ) {
+		$this->set_prop( 'checklist_group_id', $value );
 	}
 
 	public function set_label( $value ) {

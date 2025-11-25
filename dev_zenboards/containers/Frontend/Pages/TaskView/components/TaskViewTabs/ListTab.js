@@ -37,9 +37,6 @@ const ListTab = ({
     setCurrentColumnId,
     setColumns,
 }) => {
-    const tabView = localStorage.getItem("zenboard-board-type-view") || "Grid";
-    const isListTab = tabView === "List";
-    
     return (
         <Box overflowY="auto">
             <Flex
@@ -47,7 +44,7 @@ const ListTab = ({
                 padding="16px 12px 16px 16px"
                 gap="16px"
                 alignItems="flex-start"
-                height="calc(100vh - 154px)"
+                height="calc(100vh - 186px)"
             >
                 <DndContext
                     sensors={sensors}
@@ -148,7 +145,7 @@ const ListTab = ({
                             border="1px dashed var(--zenboards-border-color)"
                             borderRadius="4px"
                             variant="4px"
-                            marginBottom={isListTab ? "24px" : "0px"}
+                            marginBottom="24px"
                         >
                             <Icon as={GoPlus} size="sm" /> {__("Add stage", "zenboards")}
                         </Button>

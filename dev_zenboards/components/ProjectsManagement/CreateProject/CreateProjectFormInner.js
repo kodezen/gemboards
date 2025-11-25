@@ -16,6 +16,7 @@ import { showNotification } from "@ZBRedux/slices/notificationSlice/notification
 import { GoPlus } from 'react-icons/go';
 import { CiSearch } from 'react-icons/ci';
 import { IoClose } from 'react-icons/io5';
+import { reactRenderIcon } from '@ZBComponents/IconPicker/helper';
 
 const ROLE_OPTIONS = [
 	{ label: __('Admin', 'zenboards'), value: 'admin' },
@@ -165,8 +166,8 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 
 				<Flex gap="12px" alignItems="center">
 					<ItemBackground
-						defaultIcon={values.icon}
-						defaultColor={values.color}
+						defaultIcon={reactRenderIcon(values?.icon)}
+						defaultColor={values?.color}
 						onColorChange={(color) => setFieldValue('color', color)}
 						onIconChange={(icon) => setFieldValue('icon', icon)}
 					/>

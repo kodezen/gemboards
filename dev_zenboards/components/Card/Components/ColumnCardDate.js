@@ -1,7 +1,7 @@
 import React from 'react';
 import { __ } from '@wordpress/i18n';
 import { Button, Icon } from '@chakra-ui/react';
-import CustomDateDropdown from '@ZBContainers/Frontend/Pages/TaskView/ViewTaskDrawer/CustomDateSelector';
+import CustomDateDropdown from '@ZBContainers/frontend/Pages/TaskView/ViewTaskDrawer/CustomDateSelector';
 import { RxCalendar } from 'react-icons/rx';
 import moment from "moment";
 import { commonBtn } from '../../../../assets/scss/chakra';

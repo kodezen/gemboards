@@ -8,7 +8,7 @@ import { createBoard, updateBoard } from '@ZBRedux/slices/BoardSlice/BoardSlice'
 import { createColumn } from '@ZBRedux/slices/BoardSlice/columns/columns';
 import { addMemberToBoard } from '@ZBRedux/slices/BoardSlice/boardMember/boardMember';
 
-const CreateBoard = ({ onRequestClose, isOpen, project_id, folder_id, id = null }) => {
+const CreateBoard = ({ onRequestClose, isOpen, project_id, folder_id, id = null, boardType = 'kanban' }) => {
   const boards = useSelector(state => state.boards);
 
   const dispatch = useDispatch();
@@ -32,13 +32,13 @@ const CreateBoard = ({ onRequestClose, isOpen, project_id, folder_id, id = null 
     } else {
       dispatch(createBoard(values))
         .then(async ({ payload }) => {
+          await dispatch(addMemberToBoard({ board_id: payload.board_id, user_id: current_user_id }));
           const columns = initialColumnData();
           await Promise.all(
             columns.map(col =>
               dispatch(createColumn({ ...col, board_id: payload.board_id }))
             )
           );
-          await dispatch(addMemberToBoard({ board_id: payload.board_id, user_id: current_user_id }));
         })
         .finally(() => {
           actions.setSubmitting(false);
@@ -57,7 +57,7 @@ const CreateBoard = ({ onRequestClose, isOpen, project_id, folder_id, id = null 
           board_id: boardData.id,
           board_title: boardData.title || '',
           board_slug: boardData.slug || '',
-          board_type: boardData.board_type || 'kanban',
+          board_type: boardData.board_type || boardType,
           board_icon_color: boardData.icon_color || boardData.board_icon_color || '',
           board_icon_bg_color: boardData.board_icon_bg_color || '',
           description: boardData.description || '',
@@ -76,7 +76,7 @@ const CreateBoard = ({ onRequestClose, isOpen, project_id, folder_id, id = null 
       board_id: 0,
       board_title: '',
       board_slug: '',
-      board_type: 'kanban',
+      board_type: boardType,
       board_icon_color: '',
       board_icon_bg_color: '',
       description: '',

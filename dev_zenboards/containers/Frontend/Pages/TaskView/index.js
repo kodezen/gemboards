@@ -14,13 +14,19 @@ import ZBTabs from '@ZBComponents/Chakra/Tabs';
 import ListTab from './components/TaskViewTabs/ListTab.js';
 import GridTab from './components/TaskViewTabs/GridTab.js';
 import { ViewTaskDetails } from './ViewTaskDrawer/index.js';
+import Backlog from './scrum/TaskViewTabs/Backlog.js';
+import ActiveSprint from './scrum/TaskViewTabs/ActiveSprint.js';
+
 //icons
 import { IoFilter } from "react-icons/io5";
 import { GiAncientColumns } from "react-icons/gi";
 import { FaList } from 'react-icons/fa6';
+import { areColumnsEqual } from '@ZBUtils/helper.js';
+import { activeIcon, scrumIcon } from '../../../../../assets/staticIcons/index.js';
 
 const TaskView = () => {
-    const boards = useSelector((state) => state.boards);
+    const { data: kanabanBoards, scrumBoards } = useSelector((state) => state.boards);
+    const boards = [...kanabanBoards, ...scrumBoards];
     const [isLoading, setIsLoading] = useState(false);
     const [activeCard, setActiveCard] = useState(null);
     const [activeColumn, setActiveColumn] = useState(null);
@@ -33,11 +39,16 @@ const TaskView = () => {
     const dispatch = useDispatch();
     const { boardId: urlBoardId } = useParams();
 
-    const matchedBoard = boards?.data.find((item) => parseInt(item.id) === parseInt(urlBoardId));
-    const [columns, setColumns] = useState(matchedBoard?.columns ?? []);
-    const allColumnsRef = useRef(matchedBoard?.columns ?? []);
+    const matchedBoard = boards?.find((item) => Number(item.id) === Number(urlBoardId));
+    const matchedColumns = matchedBoard?.columns ?? [];
+    const [columns, setColumns] = useState(matchedColumns);
+    const allColumnsRef = useRef(matchedColumns);
+
+    const isScrumBoard = matchedBoard?.board_type === 'scrum';
+    const isBacklogTab = localStorage.getItem('zb-board-scrum') === 'Backlog';
 
     useEffect(() => {
+        if (isBacklogTab) return;
         setIsLoading(true);
         dispatch(getBoard(urlBoardId)).then(({ payload }) => {
             const incoming = payload?.columns || [];
@@ -47,7 +58,15 @@ const TaskView = () => {
                 setIsLoading(false);
             });
         });
-    }, [urlBoardId]);
+    }, [urlBoardId, isBacklogTab]);
+
+    useEffect(() => {
+        if (!matchedBoard?.columns?.length) return;
+        if (!areColumnsEqual(matchedColumns, allColumnsRef.current)) {
+            allColumnsRef.current = matchedColumns;
+            setColumns(matchedColumns);
+        }
+    }, [matchedColumns]);
 
     const sensors = useSensors(
         useSensor(PointerSensor, {
@@ -60,26 +79,25 @@ const TaskView = () => {
         const { id } = active;
 
         // Card overlay
-        const foundCard = matchedBoard?.columns
+        const foundCard = matchedColumns
             .flatMap((col) => col.cards)
             .find((card) => `card-${card.id}` === id);
 
         if (foundCard) setActiveCard(foundCard);
 
         if (String(id).startsWith('column-')) {
-            const col = matchedBoard?.columns.find((c) => `column-${c.id}` === String(id));
+            const col = matchedColumns.find((c) => `column-${c.id}` === String(id));
             if (col) setActiveColumn(col);
         }
     };
 
-    // 
     const props = {
         handleDragStart,
         sensors,
-        handleDragEnd: (event) => handleDragEnd(event, setActiveCard, matchedBoard?.columns, dispatch, setColumns, urlBoardId),
+        handleDragEnd: (event) => handleDragEnd(event, setActiveCard, matchedColumns, dispatch, setColumns, urlBoardId),
         setActiveColumn,
         setActiveCard,
-        columns: matchedBoard?.columns ?? [],
+        columns,
         openCardId,
         setOpenCardId,
         activeCard,
@@ -87,10 +105,26 @@ const TaskView = () => {
         setOpenColumnInput,
         openColumnInput,
         setCurrentColumnId,
-        setColumns
-    }
+        setColumns,
+        matchedBoard
+    };
 
-    const tabs = [
+    const scrumTabs = [
+        {
+            value: "Backlog",
+            label: "Backlog",
+            icon: scrumIcon(),
+            content: <Backlog {...props} />
+        },
+        {
+            value: "ActiveSprint",
+            label: "Active Sprint",
+            icon: activeIcon(),
+            content: <ActiveSprint {...props} />
+        },
+    ];
+
+    const kanabanTabs = [
         {
             value: "List",
             label: "List",
@@ -114,6 +148,22 @@ const TaskView = () => {
 
         let nextColumns = allColumnsRef.current || [];
 
+        if (matchedBoard.board_type === 'scrum') {
+            if (isBacklogTab) {
+                nextColumns = [
+                    {
+                        id: 0,
+                        title: 'Backlog',
+                        slug: 'backlog',
+                        cards: matchedBoard.backlog_cards
+                    },
+                    ...matchedBoard.sprints
+                ]
+            } else {
+                nextColumns = allColumnsRef.current || [];
+            }
+        }
+
         if (stage) {
             const stageMatches = (col) => {
                 const slug = (col.slug || col.title?.toLowerCase().replace(/\s+/g, '-') || '').trim();
@@ -122,7 +172,7 @@ const TaskView = () => {
             nextColumns = nextColumns.filter(stageMatches);
         }
 
-        if (search) {
+        if (search) {// todo: update it later after member
             const q = search.toLowerCase();
             nextColumns = nextColumns.map(col => ({
                 ...col,
@@ -139,7 +189,7 @@ const TaskView = () => {
             nextColumns = nextColumns.map(col => ({
                 ...col,
                 cards: (col.cards || []).filter(card => {
-                    const assignees = (card?.assignee || []).map(a => String(a.id));
+                    const assignees = (card?.assignees || []).map(a => String(a.id));
                     const hasWanted = assignees.some(id => wantedIds.has(id));
                     const isUnassigned = !assignees.length;
                     return (wantedIds.size ? hasWanted : true) || (wantsUnassigned && isUnassigned);
@@ -154,47 +204,47 @@ const TaskView = () => {
             stage,
             search,
             assignee_ids: assignee_ids_arr.join(','),
-        })).then(({ payload }) => {
-            const fresh = payload?.columns || [];
-            allColumnsRef.current = fresh;
+        }))
+            .then(({ payload }) => {
+                const fresh = payload?.columns || [];
+                allColumnsRef.current = fresh;
 
-            let nc = fresh;
+                let nc = fresh;
 
-            if (stage) {
-                const stageMatches = (col) => {
-                    const slug = (col.slug || col.title?.toLowerCase().replace(/\s+/g, '-') || '').trim();
-                    return slug === stage;
-                };
-                nc = nc.filter(stageMatches);
-            }
+                if (stage) {
+                    const stageMatches = (col) => {
+                        const slug = (col.slug || col.title?.toLowerCase().replace(/\s+/g, '-') || '').trim();
+                        return slug === stage;
+                    };
+                    nc = nc.filter(stageMatches);
+                }
 
-            if (search) {
-                const q = search.toLowerCase();
-                nc = nc.map(col => ({
-                    ...col,
-                    cards: (col.cards || []).filter(card =>
-                        String(card?.title || '').toLowerCase().includes(q) ||
-                        String(card?.description || '').toLowerCase().includes(q)
-                    ),
-                }));
-            }
+                if (search) {
+                    const q = search.toLowerCase();
+                    nc = nc.map(col => ({
+                        ...col,
+                        cards: (col.cards || []).filter(card =>
+                            String(card?.title || '').toLowerCase().includes(q) ||
+                            String(card?.description || '').toLowerCase().includes(q)
+                        ),
+                    }));
+                }
 
-            if (assignee_ids_arr.length) {
-                const wantsUnassigned = assignee_ids_arr.includes('not-assigned');
-                const wantedIds = new Set(assignee_ids_arr.filter(x => x !== 'not-assigned'));
-                nc = nc.map(col => ({
-                    ...col,
-                    cards: (col.cards || []).filter(card => {
-                        const assignees = (card?.assignee || []).map(a => String(a.id));
-                        const hasWanted = assignees.some(id => wantedIds.has(id));
-                        const isUnassigned = !assignees.length;
-                        return (wantedIds.size ? hasWanted : true) || (wantsUnassigned && isUnassigned);
-                    }),
-                }));
-            }
-
-            setColumns(nc);
-        });
+                if (assignee_ids_arr.length) {
+                    const wantsUnassigned = assignee_ids_arr.includes('not-assigned');
+                    const wantedIds = new Set(assignee_ids_arr.filter(x => x !== 'not-assigned'));
+                    nc = nc.map(col => ({
+                        ...col,
+                        cards: (col.cards || []).filter(card => {
+                            const assignees = (card?.assignees || []).map(a => String(a.id));
+                            const hasWanted = assignees.some(id => wantedIds.has(id));
+                            const isUnassigned = !assignees.length;
+                            return (wantedIds.size ? hasWanted : true) || (wantsUnassigned && isUnassigned);
+                        }),
+                    }));
+                }
+                setColumns(nc);
+            });
     };
 
     return (
@@ -203,43 +253,85 @@ const TaskView = () => {
                 <TaskSkeleton />
             ) : (
                 <>
-                    <ZBTabs
-                        tabs={tabs}
-                        defaultValue="List"
-                        localStorageKey="zenboard-board-type-view"
-                        externalItem={
-                            <Flex alignItems="center" gap="8px">
-                                <AvatarGroupList
-                                    avatars={matchedBoard?.board_assignee}
-                                    onClick={() => setOpenMemberDrawer(true)}
-                                // isAssignable={true}
-                                />
+                    {isScrumBoard ? (
+                        <ZBTabs
+                            tabs={scrumTabs}
+                            defaultValue={"Backlog"}
+                            localStorageKey="zb-board-scrum"
+                            key="zb-board-scrum"
+                            externalItem={
+                                <Flex alignItems="center" gap="8px">
+                                    <AvatarGroupList
+                                        avatars={matchedBoard?.board_assignee}
+                                        onClick={() => setOpenMemberDrawer(true)}
+                                    // isAssignable={true}
+                                    />
 
-                                {/* TODO: IT WILL BE ADDED IN THE FUTURE & This component has to be reuseable */}
-                                {/* <AddMembers
+                                    {/* TODO: IT WILL BE ADDED IN THE FUTURE & This component has to be reuseable */}
+                                    {/* <AddMembers
                                 assignedMember={matchedBoard?.board_assignee}
                                 open={OpenMemberDrawer}
                                 onClose={() => setOpenMemberDrawer(false)}
                                 boardId={urlBoardId}
                                 /> */}
 
-                                <Button
-                                    variant="outline"
-                                    fontSize="12px"
-                                    fontWeight="500"
-                                    lineHeight="16px"
-                                    height="32px"
-                                    marginBottom="4px"
-                                    padding="4px 8px"
-                                    size="xs"
-                                    onClick={() => setIsOpenTaskDrawer(!isOpenTaskDrawer)}
-                                >
-                                    <Icon as={IoFilter} boxSize="16px" />
-                                    {__('Filter', 'zenboards')}
-                                </Button>
-                            </Flex>
-                        }
-                    />
+                                    <Button
+                                        variant="outline"
+                                        fontSize="12px"
+                                        fontWeight="500"
+                                        lineHeight="16px"
+                                        height="32px"
+                                        marginBottom="4px"
+                                        padding="4px 8px"
+                                        size="xs"
+                                        onClick={() => setIsOpenTaskDrawer(!isOpenTaskDrawer)}
+                                    >
+                                        <Icon as={IoFilter} boxSize="16px" />
+                                        {__('Filter', 'zenboards')}
+                                    </Button>
+                                </Flex>
+                            }
+                        />
+                    ) : (
+                        <ZBTabs
+                            tabs={kanabanTabs}
+                            defaultValue={"List"}
+                            localStorageKey="zb-board-kanaban"
+                            key="zb-board-kanaban"
+                            externalItem={
+                                <Flex alignItems="center" gap="8px">
+                                    <AvatarGroupList
+                                        avatars={matchedBoard?.board_assignee}
+                                        onClick={() => setOpenMemberDrawer(true)}
+                                    // isAssignable={true}
+                                    />
+
+                                    {/* TODO: IT WILL BE ADDED IN THE FUTURE & This component has to be reuseable */}
+                                    {/* <AddMembers
+                                assignedMember={matchedBoard?.board_assignee}
+                                open={OpenMemberDrawer}
+                                onClose={() => setOpenMemberDrawer(false)}
+                                boardId={urlBoardId}
+                                /> */}
+
+                                    <Button
+                                        variant="outline"
+                                        fontSize="12px"
+                                        fontWeight="500"
+                                        lineHeight="16px"
+                                        height="32px"
+                                        marginBottom="4px"
+                                        padding="4px 8px"
+                                        size="xs"
+                                        onClick={() => setIsOpenTaskDrawer(!isOpenTaskDrawer)}
+                                    >
+                                        <Icon as={IoFilter} boxSize="16px" />
+                                        {__('Filter', 'zenboards')}
+                                    </Button>
+                                </Flex>
+                            }
+                        />
+                    )}
 
                     <TaskFilter
                         open={isOpenTaskDrawer}
@@ -253,7 +345,7 @@ const TaskView = () => {
                 </>
             )}
 
-            <ViewTaskDetails />
+            <ViewTaskDetails isBacklog={Boolean(isBacklogTab)} />
         </>
     );
 };

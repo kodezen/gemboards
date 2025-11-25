@@ -1,32 +1,41 @@
 import React, { useState, useMemo } from 'react';
-import { __ } from '@wordpress/i18n';
-import { Box, Button, Flex, Menu, Portal, Text } from '@chakra-ui/react';
+import { __, sprintf } from '@wordpress/i18n';
+import { Avatar, AvatarGroup, Box, Button, Flex, Icon, Menu, Portal, Text } from '@chakra-ui/react';
 import { Formik } from 'formik';
 import { generateSlug } from '@ZBUtils/helper';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { useParams } from 'react-router-dom';
 import { createCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
+import Select from 'react-select';
+import ZenPopup from '@ZBComponents/ZenPopup/ZenPopup';
 import { IoCloseSharp, IoFlagSharp } from 'react-icons/io5';
 import ResizeAbleTextArea from '@ZBComponents/ResizeAbleTextArea';
-import CustomDateDropdown from '../../ViewTaskDrawer/CustomDateSelector';
 import { FiCalendar } from 'react-icons/fi';
 import { MdPersonAddAlt1 } from 'react-icons/md';
 import SelectAndAddMembers from '@ZBComponents/SelectAndAddMembers';
-import { addMemberToCard } from '@ZBRedux/slices/BoardSlice/cardMember/cardMember';
+import { addMemberToCard, removeMemberFromCard } from '@ZBRedux/slices/BoardSlice/cardMember/cardMember';
 import { showNotification } from '@ZBRedux/slices/notificationSlice/notificationSlice';
+import { RiCloseLargeLine } from 'react-icons/ri';
+import CustomDateDropdown from '../../ViewTaskDrawer/CustomDateSelector';
 
 const GridRow = ({
     newTask,
     setNewTask,
-    formatDate,
-    setCurrentColumnId,
     column,
     setOpenTaskInput,
+    sprints = null,
+    disableAssigneeEdit = false,
 }) => {
-    const { boardId } = useParams();
-    const dispatch = useDispatch();
+    const { data: kanabanBoards, scrumBoards } = useSelector((state) => state.boards);
+    const [isOpen, setIsOpen] = useState(false);
     const [openAddDate, setOpenAddDate] = useState(false);
-    const [openAddMembers, setOpenAddMembers] = useState(false);
+    const dispatch = useDispatch();
+    const { boardId } = useParams();
+    const currentBoard = [...kanabanBoards, ...scrumBoards].find((item) => Number(item?.id) === Number(boardId));
+    const isActiveSprint = localStorage.getItem("zb-board-scrum") === "ActiveSprint";
+    const activeSprints = sprints && sprints.length > 0 && sprints?.filter(sprint => sprint.is_active && !sprint.is_completed);
+    const isSprintActive = isActiveSprint && !activeSprints?.length && currentBoard?.board_type === 'scrum';
+
     const onSubmitHandler = async (values, actions) => {
         actions.setSubmitting(true)
         if (!values.title) {
@@ -43,42 +52,60 @@ const GridRow = ({
             ...rest,
             labels: rest?.labels?.length > 0 ? rest?.labels : "",
             due_date: rest?.due_date ? rest?.due_date : "",
-        })).then(async ({ payload }) => {
-            if (payload.res.id) {
+        }))
+            .then(async ({ payload }) => {
+                if (payload.res.id) {
 
-                const addPromises = assignees.map(item =>
-                    dispatch(
-                        addMemberToCard({
-                            board_id: payload.boardId,
-                            column_id: payload.columnId,
-                            card_id: payload.res.id,
-                            user_id: item.id,
-                        })
-                    ))
-                await Promise.all(addPromises);
+                    const addPromises = assignees.map(item =>
+                        dispatch(
+                            addMemberToCard({
+                                board_id: payload.boardId,
+                                column_id: payload.columnId,
+                                card_id: payload.res.id,
+                                user_id: item.id,
+                            })
+                        ))
+                    await Promise.all(addPromises);
+                    setNewTask({ title: '', assignees: [], priority: '', dueDate: null });
+                    setOpenTaskInput(false);
+                } else {
+                    setNewTask({ title: '', assignees: [], priority: '', dueDate: null });
+                    setOpenTaskInput(false);
+                }
+            })
+            .finally(() => {
                 actions.setSubmitting(false)
-                setNewTask({ title: '', assignees: [], priority: '', dueDate: null });
-                setOpenTaskInput(false);
-            } else {
-                actions.setSubmitting(false)
-                setNewTask({ title: '', assignees: [], priority: '', dueDate: null });
-                setOpenTaskInput(false);
-            }
-        })
+                if (values.sprint_id) {
+                    dispatch(showNotification({
+                        message: sprintf(
+                            __("Task added to sprint %s", "zenboards"),
+                            activeSprints[0].title
+                        ),
+                        isShow: true,
+                        type: "success",
+                    }))
+                } else if (isSprintActive) {
+                    dispatch(showNotification({
+                        message: __("Task added to backlog", "zenboards"),
+                        isShow: true,
+                        type: "success",
+                    }))
+                }
+            })
     }
 
     const initialValues = useMemo(() => ({
-        column_id: column?.id,
+        column_id: isSprintActive ? 0 : column?.id,
         slug: "",
         title: "",
         board_id: boardId,
         id: `temp-${Date.now()}`,
-        sprint_id: 1,
+        sprint_id: activeSprints && activeSprints?.length === 1 ? activeSprints[0].id : 0, // todo: we will improve it later like jira
         sort_order: column?.cards?.length + 1 ?? 1,
         assignees: [],
         priority: newTask?.priority || '',
         due_date: newTask?.dueDate || ''
-    }), [column?.id, boardId, column?.cards?.length]);
+    }), [column?.id, boardId, column?.cards?.length, isActiveSprint, activeSprints]);
 
     return (
         <Formik
@@ -87,6 +114,11 @@ const GridRow = ({
             onSubmit={onSubmitHandler}
         >
             {({ values, setFieldValue, handleSubmit }) => {
+                const priorityColors = {
+                    high: "#C9372C",
+                    medium: "#E2B203",
+                    low: "#454F59"
+                };
                 return (
                     <Flex direction="column" alignItems="start" width="100%" bg="#fff">
                         <ResizeAbleTextArea
@@ -105,6 +137,81 @@ const GridRow = ({
                         />
 
                         <Flex direction="column" width="calc(100% - 8px)" padding="0 0 8px 8px" mt={2}>
+                            <SelectAndAddMembers
+                                btnTitle={
+                                    <>
+                                        {values?.assignees && values?.assignees?.length > 0 ? (
+                                            <>
+                                                <Text border="1px solid var(--zenboards-border-color)" borderRadius="4px" p={1}><MdPersonAddAlt1 /></Text>
+                                                <AvatarGroup size="xs" stacking="last-on-top" boxSize="24px">
+                                                    {values.assignees.slice(0, 2).map((item) => (
+                                                        <Avatar.Root key={item.name || item.id} className="zenboards-avatar" boxSize="24px">
+                                                            <Avatar.Fallback name={item.name || item.id} />
+                                                            <Avatar.Image
+                                                                src={
+                                                                    item?.avatar
+                                                                        ? item?.avatar
+                                                                        : plugin_root_url + "/assets/images/avatar_placeholder.png"
+                                                                }
+                                                                boxSize="24px"
+                                                            />
+                                                            {!disableAssigneeEdit && (
+                                                                <Button
+                                                                    position="absolute"
+                                                                    top="-4px"
+                                                                    left="-4px"
+                                                                    bg="red"
+                                                                    color="#fff"
+                                                                    borderRadius="50%"
+                                                                    padding="2px"
+                                                                    width="auto"
+                                                                    minWidth="auto"
+                                                                    height="auto"
+                                                                    border={'1px solid var(--zenboards-border-color)'}
+                                                                    className='zenboards-avatar-btn'
+                                                                    onClick={(e) => {
+                                                                        e.stopPropagation();
+                                                                        dispatch(
+                                                                            removeMemberFromCard({
+                                                                                board_id: values.board_id,
+                                                                                column_id: values.column_id,
+                                                                                card_id: values.id,
+                                                                                user_id: item.id,
+                                                                            })
+                                                                        );
+                                                                    }}
+                                                                >
+                                                                    <Icon as={RiCloseLargeLine} color="#fff" boxSize="8px" />
+                                                                </Button>
+                                                            )}
+                                                        </Avatar.Root>
+                                                    ))}
+                                                    {values.assignees.length > 2 && (
+                                                        <Avatar.Root boxSize="24px">
+                                                            <Avatar.Fallback>+{values.assignees.length - 2}</Avatar.Fallback>
+                                                        </Avatar.Root>
+                                                    )}
+                                                </AvatarGroup>
+                                            </>
+                                        ) : (
+                                            <>
+                                                <Text border="1px solid var(--zenboards-border-color)" borderRadius="4px" p={1}><MdPersonAddAlt1 /></Text>
+                                                {__('Assign members', 'zenboards')}
+                                            </>
+                                        )}
+                                    </>
+                                }
+                                btnIcon=""
+                                btnStyles={{ padding: '4px' }}
+                                assignees={values?.assignees}
+                                addAction={(member) => {
+                                    setFieldValue('assignees', [...values.assignees, member]);
+                                }}
+                                removeAction={(member) => {
+                                    setFieldValue('assignees', values.assignees.filter(item => Number(item.id) !== Number(member.id)));
+                                }}
+                            />
+
                             <Box position="relative">
                                 <Button
                                     aria-label="Date"
@@ -119,7 +226,17 @@ const GridRow = ({
                                     justifyContent="flex-start"
                                     onClick={() => setOpenAddDate((p) => !p)}
                                 >
-                                    {values?.due_date ? <><FiCalendar /> {values?.due_date}</> : <><FiCalendar /> {__('Add date', 'zenboards')}</>}
+                                    {values?.due_date ? (
+                                        <>
+                                            <Text border="1px solid var(--zenboards-border-color)" borderRadius="4px" p={1}><FiCalendar /></Text>
+                                            {values?.due_date}
+                                        </>
+                                    ) : (
+                                        <>
+                                            <Text border="1px solid var(--zenboards-border-color)" borderRadius="4px" p={1}><FiCalendar /></Text>
+                                            {__('Choose Due Date', 'zenboards')}
+                                        </>
+                                    )}
                                 </Button>
 
                                 {openAddDate && (
@@ -146,7 +263,19 @@ const GridRow = ({
                                         width="100%"
                                         justifyContent="flex-start"
                                     >
-                                        {values?.priority ? <><IoFlagSharp /> <Text textTransform="capitalize">{values?.priority}</Text></> : <><IoFlagSharp /> {__('Add priority', 'zenboards')}</>}
+                                        {values?.priority ? (
+                                            <>
+                                                <Text border="1px solid var(--zenboards-border-color)" borderRadius="4px" p={1}>
+                                                    <IoFlagSharp color={priorityColors[values?.priority]} />
+                                                </Text>
+                                                <Text textTransform="capitalize">{values?.priority}</Text>
+                                            </>
+                                        ) : (
+                                            <>
+                                                <Text border="1px solid var(--zenboards-border-color)" borderRadius="4px" p={1}><IoFlagSharp /> </Text>
+                                                {__('Set priority', 'zenboards')}
+                                            </>
+                                        )}
                                     </Button>
                                 </Menu.Trigger>
 
@@ -158,7 +287,8 @@ const GridRow = ({
                                                 onClick={() => {
                                                     setNewTask(prev => ({ ...prev, priority: 'high' }));
                                                     setFieldValue('priority', 'high');
-                                                    setFieldValue('column_id', column?.id);
+                                                    if (isSprintActive) setFieldValue('column_id', 0);
+                                                    else setFieldValue('column_id', column?.id);
                                                 }}
                                                 display="flex"
                                             >
@@ -170,7 +300,8 @@ const GridRow = ({
                                                 onClick={() => {
                                                     setNewTask(prev => ({ ...prev, priority: 'medium' }));
                                                     setFieldValue('priority', 'medium');
-                                                    setFieldValue('column_id', column?.id);
+                                                    if (isSprintActive) setFieldValue('column_id', 0);
+                                                    else setFieldValue('column_id', column?.id);
                                                 }}
                                                 display="flex"
                                             >
@@ -182,7 +313,8 @@ const GridRow = ({
                                                 onClick={() => {
                                                     setNewTask(prev => ({ ...prev, priority: 'low' }));
                                                     setFieldValue('priority', 'low');
-                                                    setFieldValue('column_id', column?.id);
+                                                    if (isSprintActive) setFieldValue('column_id', 0);
+                                                    else setFieldValue('column_id', column?.id);
                                                 }}
                                                 display="flex"
                                             >
@@ -193,32 +325,26 @@ const GridRow = ({
                                 </Portal>
                             </Menu.Root>
 
-                            <SelectAndAddMembers
-                                btnBorder='1px solid transparent'
-                                margin="-6px 0 0 0"
-                                assignees={values?.assignees}
-                                addAction={(member) => {
-                                    setFieldValue('assignees', [...values.assignees, member]);
-                                }}
-                                removeAction={(member) => {
-                                    setFieldValue('assignees', values.assignees.filter(item => Number(item.id) !== Number(member.id)));
-                                }}
-                            />
-
                             <Flex alignItems="center" gap="8px" mt={2}>
                                 <Button
-                                    size="xs"
                                     bg="var(--zenboards-primary-color)"
                                     color="#FFF"
                                     lineHeight="16px"
                                     fontSize="12px"
                                     fontWeight="500"
+                                    variant="outline"
+                                    size="xs"
+                                    borderRadius="4px"
+                                    width="auto"
                                     height="auto"
+                                    minWidth="auto"
                                     padding="4px 8px"
+                                    justifyContent="flex-start"
                                     isDisabled={!newTask.title}
                                     onClick={() => {
                                         setFieldValue('priority', newTask.priority || null);
-                                        setFieldValue('column_id', column?.id);
+                                        if (isSprintActive) setFieldValue('column_id', 0);
+                                        else setFieldValue('column_id', column?.id);
                                         handleSubmit();
                                     }}
                                 >
@@ -226,14 +352,19 @@ const GridRow = ({
                                 </Button>
 
                                 <Button
-                                    size="xs"
                                     bg="transparent"
                                     color="var(--zenboards-font-black)"
                                     lineHeight="16px"
                                     fontSize="12px"
                                     fontWeight="500"
+                                    variant="plain"
+                                    size="xs"
+                                    borderRadius="4px"
+                                    width="auto"
                                     height="auto"
-                                    padding="5px"
+                                    minWidth="auto"
+                                    padding="4px"
+                                    justifyContent="flex-start"
                                     onClick={(e) => {
                                         e.stopPropagation();
                                         setOpenTaskInput(false);
@@ -246,10 +377,82 @@ const GridRow = ({
                                 </Button>
                             </Flex>
                         </Flex>
+
+                        <ZenPopup
+                            isOpen={isOpen}
+                            onClose={() => {
+                                setFieldValue('assignees', newTask.assignees);
+                                setFieldValue('priority', newTask.priority || null);
+                                setFieldValue('due_date', newTask.dueDate || null);
+                                if (isSprintActive) setFieldValue('column_id', 0);
+                                else setFieldValue('column_id', column?.id);
+                                handleSubmit();
+                                setNewTask({ title: '', assignees: [], priority: '', dueDate: null });
+                                setIsOpen(false);
+                            }}
+                            placement="bottom-left"
+                            maxWidth="256px"
+                        >
+                            <Flex direction="column" gap="10px" marginTop="16px" >
+                                <Text fontSize="0.875rem" color="#FDB022" m={0}>
+                                    {__(
+                                        'Without selecting sprint, the task will be added to the backlog.',
+                                        'zenboards'
+                                    )}
+                                </Text>
+
+                                {activeSprints && activeSprints.length > 1 && (
+                                    <Select
+                                        className="zenboards-select"
+                                        classNamePrefix="zenboards-select"
+                                        isSearchable
+                                        isClearable
+                                        menuPlacement="auto"
+                                        options={activeSprints
+                                            .filter((s) => !s.is_completed)
+                                            .map((s) => ({
+                                                value: s.id,
+                                                label: s.title,
+                                            }))}
+                                        onChange={(option) => {
+                                            setFieldValue('sprint_id', option.value);
+                                        }}
+                                    />
+                                )}
+
+                                <Flex justify="flex-end" gap="8px">
+                                    <Button
+                                        size="xs"
+                                        variant="outline"
+                                        onClick={() => setIsOpen(false)}
+                                    >
+                                        {__('Cancel', 'zenboards')}
+                                    </Button>
+
+                                    <Button
+                                        size="xs"
+                                        bg="var(--zenboards-primary-color)"
+                                        color="white"
+                                        onClick={async () => {
+                                            setIsOpen(false);
+                                            setFieldValue('assignees', newTask.assignees);
+                                            setFieldValue('priority', newTask.priority || null);
+                                            setFieldValue('due_date', newTask.dueDate || null);
+                                            if (isSprintActive) setFieldValue('column_id', 0);
+                                            else setFieldValue('column_id', column?.id);
+                                            handleSubmit();
+                                            setNewTask({ title: '', assignees: [], priority: '', dueDate: null });
+                                        }}
+                                    >
+                                        {__('Continue', 'zenboards')}
+                                    </Button>
+                                </Flex>
+                            </Flex>
+                        </ZenPopup>
                     </Flex>
                 )
             }}
-        </Formik>
+        </Formik >
     );
 };
 
