@@ -23980,8 +23980,6 @@ const ListTab = ({
   setCurrentColumnId,
   setColumns
 }) => {
-  const tabView = localStorage.getItem("zenboard-board-type-view") || "Grid";
-  const isListTab = tabView === "List";
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Box, {
     overflowY: "auto",
     children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Flex, {
@@ -24071,7 +24069,7 @@ const ListTab = ({
           border: "1px dashed var(--zenboards-border-color)",
           borderRadius: "4px",
           variant: "4px",
-          marginBottom: isListTab ? "24px" : "0px",
+          marginBottom: "24px",
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.Icon, {
             as: react_icons_go__WEBPACK_IMPORTED_MODULE_13__.GoPlus,
             size: "sm"
