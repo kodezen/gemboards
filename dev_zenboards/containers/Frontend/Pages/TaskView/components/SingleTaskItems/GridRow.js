@@ -101,6 +101,7 @@ const GridRow = ({
         priority: newTask?.priority || '',
         due_date: newTask?.dueDate || ''
     }), [column?.id, boardId, column?.cards?.length]);
+
     return (
         <Formik
             enableReinitialize={true}
@@ -137,23 +138,16 @@ const GridRow = ({
                                         {values?.assignees && values?.assignees?.length > 0 ? (
                                             <>
                                                 <Text border="1px solid var(--zenboards-border-color)" borderRadius="4px" p={1}><MdPersonAddAlt1 /></Text>
-                                                <AvatarGroup
-                                                    size="xs"
-                                                    stacking="last-on-top"
-                                                    cursor="pointer"
-                                                >
-                                                    {values.assignees.map((item) => (
-                                                        <Avatar.Root
-                                                            key={item.name || item.id}
-                                                            className="zenboards-avatar"
-                                                            boxSize={6}
-                                                            size="xs"
-                                                            cursor="pointer"
-                                                        >
+                                                <AvatarGroup size="xs" stacking="last-on-top">
+                                                    {values.assignees.slice(0, 2).map((item) => (
+                                                        <Avatar.Root key={item.name || item.id} className="zenboards-avatar">
                                                             <Avatar.Fallback name={item.name || item.id} />
                                                             <Avatar.Image
-                                                                src={item?.avatar ? item?.avatar : plugin_root_url + "/assets/images/avatar_placeholder.png"}
-                                                                boxSize="24px"
+                                                                src={
+                                                                    item?.avatar
+                                                                        ? item?.avatar
+                                                                        : plugin_root_url + "/assets/images/avatar_placeholder.png"
+                                                                }
                                                             />
                                                             {!disableAssigneeEdit && (
                                                                 <Button
@@ -171,14 +165,26 @@ const GridRow = ({
                                                                     className='zenboards-avatar-btn'
                                                                     onClick={(e) => {
                                                                         e.stopPropagation();
-                                                                        dispatch(removeMemberFromCard({ board_id: values.board_id, column_id: values.column_id, card_id: values.id, user_id: item.id }));
+                                                                        dispatch(
+                                                                            removeMemberFromCard({
+                                                                                board_id: values.board_id,
+                                                                                column_id: values.column_id,
+                                                                                card_id: values.id,
+                                                                                user_id: item.id,
+                                                                            })
+                                                                        );
                                                                     }}
                                                                 >
-                                                                    <Icon as={RiCloseLargeLine} color='#fff' boxSize="8px" />
+                                                                    <Icon as={RiCloseLargeLine} color="#fff" boxSize="8px" />
                                                                 </Button>
                                                             )}
                                                         </Avatar.Root>
                                                     ))}
+                                                    {values.assignees.length > 2 && (
+                                                        <Avatar.Root>
+                                                            <Avatar.Fallback>+{values.assignees.length - 2}</Avatar.Fallback>
+                                                        </Avatar.Root>
+                                                    )}
                                                 </AvatarGroup>
                                             </>
                                         ) : (
@@ -190,7 +196,7 @@ const GridRow = ({
                                     </>
                                 }
                                 btnIcon=""
-                                btnStyles={{padding: '4px'}}
+                                btnStyles={{ padding: '4px' }}
                                 assignees={values?.assignees}
                                 addAction={(member) => {
                                     setFieldValue('assignees', [...values.assignees, member]);
@@ -312,14 +318,19 @@ const GridRow = ({
 
                             <Flex alignItems="center" gap="8px" mt={2}>
                                 <Button
-                                    size="xs"
                                     bg="var(--zenboards-primary-color)"
                                     color="#FFF"
                                     lineHeight="16px"
                                     fontSize="12px"
                                     fontWeight="500"
+                                    variant="outline"
+                                    size="xs"
+                                    borderRadius="4px"
+                                    width="auto"
                                     height="auto"
+                                    minWidth="auto"
                                     padding="4px 8px"
+                                    justifyContent="flex-start"
                                     isDisabled={!newTask.title}
                                     onClick={() => {
                                         setFieldValue('priority', newTask.priority || null);
@@ -331,14 +342,19 @@ const GridRow = ({
                                 </Button>
 
                                 <Button
-                                    size="xs"
                                     bg="transparent"
                                     color="var(--zenboards-font-black)"
                                     lineHeight="16px"
                                     fontSize="12px"
                                     fontWeight="500"
+                                    variant="plain"
+                                    size="xs"
+                                    borderRadius="4px"
+                                    width="auto"
                                     height="auto"
-                                    padding="5px"
+                                    minWidth="auto"
+                                    padding="4px"
+                                    justifyContent="flex-start"
                                     onClick={(e) => {
                                         e.stopPropagation();
                                         setOpenTaskInput(false);

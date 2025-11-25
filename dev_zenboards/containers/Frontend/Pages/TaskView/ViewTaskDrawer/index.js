@@ -88,6 +88,7 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, isBacklog, disableAssigne
             .replace(/<div[^>]*>/g, "")
             .replace(/<\/div>/gi, "\n");
     };
+    
     const handleOpenNewTab = (e) => {
         e.preventDefault();
         const url = window.location.href;
