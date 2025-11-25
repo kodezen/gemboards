@@ -25317,7 +25317,7 @@ const CreateSprint = ({
         }
         if (values?.id && !values?.is_active && !values?.is_completed) {
           values.start_date = new Date();
-          dispatch((0,_ZBRedux_slices_BoardSlice_sprints_sprints__WEBPACK_IMPORTED_MODULE_4__.startSprint)(values)).finally(() => {
+          dispatch((0,_ZBRedux_slices_BoardSlice_sprints_sprints__WEBPACK_IMPORTED_MODULE_4__.startSprint)(values)).then(() => dispatch((0,_ZBRedux_slices_BoardSlice_BoardSlice__WEBPACK_IMPORTED_MODULE_6__.getBoard)(currentBoard?.id))).finally(() => {
             onClose();
             setSubmitting(false);
           });
