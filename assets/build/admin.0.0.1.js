@@ -3268,13 +3268,16 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_12__.createSlice
         data,
         cardData
       } = action.payload;
-
+      console.log({
+        cardData
+      });
       //for backlog cards
       if (!cardData.sprint_id && !cardData.column_id) {
         const board = state.scrumBoards.find(b => Number(b.id) === Number(cardData.board_id));
         if (!board) return;
-        board.backlog_cards = column.backlog_cards.map(c => Number(c.task_id) === Number(data.task_id) ? {
+        board.backlog_cards = board.backlog_cards.map(c => Number(c.task_id) === Number(data.task_id) ? {
           ...c,
+          ...cardData,
           ...data
         } : c);
         return;
@@ -3287,17 +3290,20 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_12__.createSlice
         const foundSprint = board.sprints.find(c => Number(c.id) === Number(cardData.sprint_id));
         if (!foundSprint) return;
         if (foundSprint.is_active) {
-          const foundColumn = foundBoard.columns.find(c => Number(c.id) === Number(cardData.column_id));
+          const foundColumn = board.columns.find(c => Number(c.id) === Number(cardData.column_id));
           if (!foundColumn) return;
           foundColumn.cards = foundColumn.cards.map(c => Number(c.task_id) === Number(data.task_id) ? {
             ...c,
+            ...cardData,
             ...data
           } : c);
         }
         foundSprint.cards = foundSprint.cards.map(c => Number(c.task_id) === Number(data.task_id) ? {
           ...c,
+          ...cardData,
           ...data
         } : c);
+        return;
       }
       const board = state.data.find(b => Number(b.id) === Number(cardData.board_id));
       if (!board) return;

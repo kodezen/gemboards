@@ -615,10 +615,10 @@ const boardSlice = createSlice({
                 if (column_id && res?.sprint_id) {
                     const foundBoard = state.scrumBoards.find(board => Number(board.id) === Number(board_id))
                     if (!foundBoard) return;
-                    
+
                     const foundColumn = foundBoard.columns.find(sprint => Number(sprint.id) === Number(column_id));
                     if (!foundColumn) return;
-                    
+
                     foundColumn.cards = foundColumn.cards.sort((a, b) => Number(a.sort_order) - Number(b.sort_order));
                     return;
                 };
@@ -756,22 +756,22 @@ const boardSlice = createSlice({
                 if (column_id && sprint_id) {
                     const foundBoard = state.scrumBoards.find(board => Number(board.id) === Number(board_id))
                     if (!foundBoard) return;
-                    
+
                     const sourceColumn = foundBoard.columns.find(column =>
                         column.cards.some(card => Number(card.id) === Number(card_id))
                     );
                     if (!sourceColumn) return;
-                    
+
                     const cardToMove = sourceColumn.cards.find(card => Number(card.id) === Number(card_id));
                     if (!cardToMove) return;
-                    
+
                     // find destination
                     const destColumn = foundBoard.columns.find(s => Number(s.id) === Number(column_id));
                     if (!destColumn) return;
-                    
+
                     // add temporarily to new column
                     destColumn.cards = [...(destColumn.cards || []), cardToMove];
-                    
+
                     // remove from source
                     sourceColumn.cards = sourceColumn.cards.filter(c => Number(c.id) !== Number(card_id));
                     return;
@@ -1000,12 +1000,13 @@ const boardSlice = createSlice({
             .addCase(updateCard.fulfilled, (state, action) => {
                 const { data, cardData } = action.payload;
 
+                console.log({ cardData });
                 //for backlog cards
                 if (!cardData.sprint_id && !cardData.column_id) {
                     const board = state.scrumBoards.find(b => Number(b.id) === Number(cardData.board_id));
                     if (!board) return;
 
-                    board.backlog_cards = column.backlog_cards.map(c => (Number(c.task_id)) === Number(data.task_id) ? { ...c, ...data } : c);
+                    board.backlog_cards = board.backlog_cards.map(c => Number(c.task_id) === Number(data.task_id) ? { ...c, ...cardData, ...data, } : c);
                     return;
                 }
 
@@ -1018,13 +1019,14 @@ const boardSlice = createSlice({
                     if (!foundSprint) return;
 
                     if (foundSprint.is_active) {
-                        const foundColumn = foundBoard.columns.find(c => Number(c.id) === Number(cardData.column_id));
+                        const foundColumn = board.columns.find(c => Number(c.id) === Number(cardData.column_id));
                         if (!foundColumn) return;
 
-                        foundColumn.cards = foundColumn.cards.map(c => (Number(c.task_id)) === Number(data.task_id) ? { ...c, ...data } : c);
+                        foundColumn.cards = foundColumn.cards.map(c => Number(c.task_id) === Number(data.task_id) ? { ...c, ...cardData, ...data, } : c);
                     }
 
-                    foundSprint.cards = foundSprint.cards.map(c => (Number(c.task_id)) === Number(data.task_id) ? { ...c, ...data } : c);
+                    foundSprint.cards = foundSprint.cards.map(c => Number(c.task_id) === Number(data.task_id) ? { ...c, ...cardData, ...data } : c);
+                    return;
                 }
 
                 const board = state.data.find(b => Number(b.id) === Number(cardData.board_id));
@@ -1664,7 +1666,7 @@ const boardSlice = createSlice({
                 const board = state.scrumBoards.find(b => Number(b.id) === Number(board_id));
                 if (!board) return;
 
-                if(move_cards === 'backlog') {
+                if (move_cards === 'backlog') {
                     const currentSprint = board.sprints.find(s => Number(s.id) === Number(current_sprint_id));
                     if (!currentSprint) return;
 
@@ -1674,7 +1676,7 @@ const boardSlice = createSlice({
                     return;
                 }
 
-                if(move_cards === 'existence_sprint') {
+                if (move_cards === 'existence_sprint') {
                     const currentSprint = board.sprints.find(s => Number(s.id) === Number(current_sprint_id));
                     if (!currentSprint) return;
 
