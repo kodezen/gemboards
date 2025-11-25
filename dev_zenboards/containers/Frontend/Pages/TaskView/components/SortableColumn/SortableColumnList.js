@@ -149,7 +149,6 @@ const SortableColumnList = ({toggleOn, setToggleOn, setNodeRef, isListTab, colum
                     <>
                         {column?.cards?.length > 0 && (
                             <Table.Root size="xs" margin={0} mt="6px" >
-                                <Table.Caption />
                                 <Table.Header>
                                     <Table.Row bg="var(--zenboards-secondary-color)" borderBottom="1px solid var(--zenboards-border-color)">
                                         <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-color)" p="8px 12px" htmlWidth="55%">{__("Task Name", "zenboards")}</Table.ColumnHeader>
