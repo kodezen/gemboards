@@ -6976,7 +6976,8 @@ const CreateBoard = ({
   isOpen,
   project_id,
   folder_id,
-  id = null
+  id = null,
+  boardType = 'kanban'
 }) => {
   const boards = (0,react_redux__WEBPACK_IMPORTED_MODULE_9__.useSelector)(state => state.boards);
   const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_9__.useDispatch)();
@@ -7023,7 +7024,7 @@ const CreateBoard = ({
           board_id: boardData.id,
           board_title: boardData.title || '',
           board_slug: boardData.slug || '',
-          board_type: boardData.board_type || 'kanban',
+          board_type: boardData.board_type || boardType,
           board_icon_color: boardData.icon_color || boardData.board_icon_color || '',
           board_icon_bg_color: boardData.board_icon_bg_color || '',
           description: boardData.description || '',
@@ -7041,7 +7042,7 @@ const CreateBoard = ({
       board_id: 0,
       board_title: '',
       board_slug: '',
-      board_type: 'kanban',
+      board_type: boardType,
       board_icon_color: '',
       board_icon_bg_color: '',
       description: '',
@@ -9298,6 +9299,7 @@ const ProjectMenus = ({
   const [boardID, setBoardID] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null);
   const [projectId, setProjectId] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null);
   const [folderId, setFolderId] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null);
+  const [boardType, setBoardType] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('kanban');
   const closeFolderModal = () => {
     setOpenFolderModal(false);
     setFolderId(null);
@@ -9349,6 +9351,7 @@ const ProjectMenus = ({
       setBoardID(0);
       setProjectId(itemId);
       setOpenBoardModal(true);
+      setBoardType('kanban');
     }
   }, {
     icon: _assets_icons__WEBPACK_IMPORTED_MODULE_10__.scrumIcon,
@@ -9359,6 +9362,7 @@ const ProjectMenus = ({
       setBoardID(0);
       setProjectId(itemId);
       setOpenBoardModal(true);
+      setBoardType('scrum');
     }
   }];
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.Fragment, {
@@ -9550,7 +9554,8 @@ const ProjectMenus = ({
       },
       project_id: projectId,
       folder_id: folderId,
-      id: boardID
+      id: boardID,
+      boardType: boardType
     })]
   });
 };
@@ -24606,10 +24611,23 @@ const TaskView = () => {
     })
   }];
   const handleApplyFilters = async filterValues => {
+    //todo: make this filter compatible with sprint system without breaking existing functionality
     const stage = filterValues?.stage || '';
     const search = (filterValues?.search || '').trim();
     const assignee_ids_arr = Array.isArray(filterValues?.assignee_ids) ? filterValues.assignee_ids.map(String) : filterValues?.assignee_ids ? [String(filterValues.assignee_ids)] : [];
     let nextColumns = allColumnsRef.current || [];
+    if (matchedBoard.board_type === 'scrum') {
+      if (isBacklogTab) {
+        nextColumns = [{
+          id: 0,
+          title: 'Backlog',
+          slug: 'backlog',
+          cards: matchedBoard.backlog_cards
+        }, ...matchedBoard.sprints];
+      } else {
+        nextColumns = matchedBoard.columns;
+      }
+    }
     if (stage) {
       const stageMatches = col => {
         const slug = (col.slug || col.title?.toLowerCase().replace(/\s+/g, '-') || '').trim();
@@ -24618,6 +24636,7 @@ const TaskView = () => {
       nextColumns = nextColumns.filter(stageMatches);
     }
     if (search) {
+      // todo: update it later after member
       const q = search.toLowerCase();
       nextColumns = nextColumns.map(col => ({
         ...col,
@@ -24637,7 +24656,7 @@ const TaskView = () => {
         })
       }));
     }
-    setColumns(nextColumns);
+    if (!isBacklogTab) setColumns(nextColumns);
     dispatch((0,_ZBRedux_slices_BoardSlice_BoardSlice__WEBPACK_IMPORTED_MODULE_4__.getBoard)({
       boardId: urlBoardId,
       stage,
@@ -24647,7 +24666,7 @@ const TaskView = () => {
       payload
     }) => {
       const fresh = payload?.columns || [];
-      allColumnsRef.current = fresh;
+      if (!isBacklogTab) allColumnsRef.current = fresh;
       let nc = fresh;
       if (stage) {
         const stageMatches = col => {
@@ -24676,7 +24695,7 @@ const TaskView = () => {
           })
         }));
       }
-      setColumns(nc);
+      if (!isBacklogTab) setColumns(nc);
     });
   };
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.Fragment, {

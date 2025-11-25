@@ -36,6 +36,7 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
     const [boardID, setBoardID] = useState(null);
     const [projectId, setProjectId] = useState(null);
     const [folderId, setFolderId] = useState(null);
+    const [boardType, setBoardType] = useState('kanban');
 
     const closeFolderModal = () => {
         setOpenFolderModal(false);
@@ -91,6 +92,7 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
                 setBoardID(0);
                 setProjectId(itemId);
                 setOpenBoardModal(true);
+                setBoardType('kanban');
             }
         },
         {
@@ -102,6 +104,7 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
                 setBoardID(0);
                 setProjectId(itemId);
                 setOpenBoardModal(true);
+                setBoardType('scrum');
             },
         }
     ];
@@ -293,6 +296,7 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
                     project_id={projectId}
                     folder_id={folderId}
                     id={boardID}
+                    boardType={boardType}
                 />
             )}
         </>

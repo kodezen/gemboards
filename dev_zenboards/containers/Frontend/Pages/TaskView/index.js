@@ -61,7 +61,7 @@ const TaskView = () => {
 
     useEffect(() => {
         if (!matchedBoard?.columns?.length) return;
-        if (!areColumnsEqual(matchedColumns, allColumnsRef.current)){
+        if (!areColumnsEqual(matchedColumns, allColumnsRef.current)) {
             allColumnsRef.current = matchedColumns;
             setColumns(matchedColumns);
         }
@@ -136,7 +136,7 @@ const TaskView = () => {
         },
     ]
 
-    const handleApplyFilters = async (filterValues) => {
+    const handleApplyFilters = async (filterValues) => { //todo: make this filter compatible with sprint system without breaking existing functionality
         const stage = filterValues?.stage || '';
         const search = (filterValues?.search || '').trim();
         const assignee_ids_arr = Array.isArray(filterValues?.assignee_ids)
@@ -144,6 +144,22 @@ const TaskView = () => {
             : (filterValues?.assignee_ids ? [String(filterValues.assignee_ids)] : []);
 
         let nextColumns = allColumnsRef.current || [];
+
+        if (matchedBoard.board_type === 'scrum') {
+            if (isBacklogTab) {
+                nextColumns = [
+                    {
+                        id: 0,
+                        title: 'Backlog',
+                        slug: 'backlog',
+                        cards: matchedBoard.backlog_cards
+                    },
+                    ...matchedBoard.sprints
+                ]
+            } else {
+                nextColumns = matchedBoard.columns
+            }
+        }
 
         if (stage) {
             const stageMatches = (col) => {
@@ -153,7 +169,7 @@ const TaskView = () => {
             nextColumns = nextColumns.filter(stageMatches);
         }
 
-        if (search) {
+        if (search) {// todo: update it later after member
             const q = search.toLowerCase();
             nextColumns = nextColumns.map(col => ({
                 ...col,
@@ -178,54 +194,55 @@ const TaskView = () => {
             }));
         }
 
-        setColumns(nextColumns);
+        if (!isBacklogTab) setColumns(nextColumns);
 
         dispatch(getBoard({
             boardId: urlBoardId,
             stage,
             search,
             assignee_ids: assignee_ids_arr.join(','),
-        })).then(({ payload }) => {
-            const fresh = payload?.columns || [];
-            allColumnsRef.current = fresh;
+        }))
+            .then(({ payload }) => {
+                const fresh = payload?.columns || [];
+                if (!isBacklogTab) allColumnsRef.current = fresh;
 
-            let nc = fresh;
+                let nc = fresh;
 
-            if (stage) {
-                const stageMatches = (col) => {
-                    const slug = (col.slug || col.title?.toLowerCase().replace(/\s+/g, '-') || '').trim();
-                    return slug === stage;
-                };
-                nc = nc.filter(stageMatches);
-            }
+                if (stage) {
+                    const stageMatches = (col) => {
+                        const slug = (col.slug || col.title?.toLowerCase().replace(/\s+/g, '-') || '').trim();
+                        return slug === stage;
+                    };
+                    nc = nc.filter(stageMatches);
+                }
 
-            if (search) {
-                const q = search.toLowerCase();
-                nc = nc.map(col => ({
-                    ...col,
-                    cards: (col.cards || []).filter(card =>
-                        String(card?.title || '').toLowerCase().includes(q) ||
-                        String(card?.description || '').toLowerCase().includes(q)
-                    ),
-                }));
-            }
+                if (search) {
+                    const q = search.toLowerCase();
+                    nc = nc.map(col => ({
+                        ...col,
+                        cards: (col.cards || []).filter(card =>
+                            String(card?.title || '').toLowerCase().includes(q) ||
+                            String(card?.description || '').toLowerCase().includes(q)
+                        ),
+                    }));
+                }
 
-            if (assignee_ids_arr.length) {
-                const wantsUnassigned = assignee_ids_arr.includes('not-assigned');
-                const wantedIds = new Set(assignee_ids_arr.filter(x => x !== 'not-assigned'));
-                nc = nc.map(col => ({
-                    ...col,
-                    cards: (col.cards || []).filter(card => {
-                        const assignees = (card?.assignee || []).map(a => String(a.id));
-                        const hasWanted = assignees.some(id => wantedIds.has(id));
-                        const isUnassigned = !assignees.length;
-                        return (wantedIds.size ? hasWanted : true) || (wantsUnassigned && isUnassigned);
-                    }),
-                }));
-            }
+                if (assignee_ids_arr.length) {
+                    const wantsUnassigned = assignee_ids_arr.includes('not-assigned');
+                    const wantedIds = new Set(assignee_ids_arr.filter(x => x !== 'not-assigned'));
+                    nc = nc.map(col => ({
+                        ...col,
+                        cards: (col.cards || []).filter(card => {
+                            const assignees = (card?.assignee || []).map(a => String(a.id));
+                            const hasWanted = assignees.some(id => wantedIds.has(id));
+                            const isUnassigned = !assignees.length;
+                            return (wantedIds.size ? hasWanted : true) || (wantsUnassigned && isUnassigned);
+                        }),
+                    }));
+                }
 
-            setColumns(nc);
-        });
+                if (!isBacklogTab) setColumns(nc);
+            });
     };
 
     return (
