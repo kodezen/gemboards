@@ -21768,7 +21768,7 @@ const GridRow = ({
     boardId
   } = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_12__.useParams)();
   const isActiveSprint = localStorage.getItem("zenboard-board-type-view") === "active_sprint";
-  const filteredSprint = sprints && sprints.length > 0 && sprints?.filter(sprint => sprint.is_active && !sprint.is_completed);
+  const activeSprints = sprints && sprints.length > 0 && sprints?.filter(sprint => sprint.is_active && !sprint.is_completed);
   const onSubmitHandler = async (values, actions) => {
     actions.setSubmitting(true);
     if (!values.title) {
@@ -21819,7 +21819,13 @@ const GridRow = ({
       actions.setSubmitting(false);
       if (values.sprint_id) {
         dispatch((0,_ZBRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_9__.showNotification)({
-          message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Task added to sprint %s", "zenboards"), filteredSprint[0].title),
+          message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Task added to sprint %s", "zenboards"), activeSprints[0].title),
+          isShow: true,
+          type: "success"
+        }));
+      } else if (isActiveSprint && !activeSprints?.length) {
+        dispatch((0,_ZBRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_9__.showNotification)({
+          message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Task added to backlog", "zenboards"),
           isShow: true,
           type: "success"
         }));
@@ -21829,19 +21835,19 @@ const GridRow = ({
   const initialValues = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => {
     var _ref;
     return {
-      column_id: column?.id,
+      column_id: isActiveSprint && !activeSprints?.length ? 0 : column?.id,
       slug: "",
       title: "",
       board_id: boardId,
       id: `temp-${Date.now()}`,
-      sprint_id: filteredSprint && filteredSprint.length === 1 ? filteredSprint[0].id : 0,
+      sprint_id: activeSprints && activeSprints?.length === 1 ? activeSprints[0].id : 0,
       // todo: we will improve it later like jira
       sort_order: (_ref = column?.cards?.length + 1) !== null && _ref !== void 0 ? _ref : 1,
       assignees: [],
       priority: newTask?.priority || '',
       due_date: newTask?.dueDate || ''
     };
-  }, [column?.id, boardId, column?.cards?.length]);
+  }, [column?.id, boardId, column?.cards?.length, isActiveSprint, activeSprints]);
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(formik__WEBPACK_IMPORTED_MODULE_13__.Formik, {
     enableReinitialize: true,
     initialValues: initialValues,
@@ -21938,7 +21944,7 @@ const GridRow = ({
                         priority: 'high'
                       }));
                       setFieldValue('priority', 'high');
-                      setFieldValue('column_id', column?.id);
+                      if (isActiveSprint && !activeSprints?.length) setFieldValue('column_id', 0);else setFieldValue('column_id', column?.id);
                     },
                     display: "flex",
                     children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_20__.Text, {
@@ -21959,7 +21965,7 @@ const GridRow = ({
                         priority: 'medium'
                       }));
                       setFieldValue('priority', 'medium');
-                      setFieldValue('column_id', column?.id);
+                      if (isActiveSprint && !activeSprints?.length) setFieldValue('column_id', 0);else setFieldValue('column_id', column?.id);
                     },
                     display: "flex",
                     children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_20__.Text, {
@@ -21980,7 +21986,7 @@ const GridRow = ({
                         priority: 'low'
                       }));
                       setFieldValue('priority', 'low');
-                      setFieldValue('column_id', column?.id);
+                      if (isActiveSprint && !activeSprints?.length) setFieldValue('column_id', 0);else setFieldValue('column_id', column?.id);
                     },
                     display: "flex",
                     children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_20__.Text, {
@@ -22023,7 +22029,7 @@ const GridRow = ({
               isDisabled: !newTask.title,
               onClick: () => {
                 setFieldValue('priority', newTask.priority || null);
-                setFieldValue('column_id', column?.id);
+                if (isActiveSprint && !activeSprints?.length) setFieldValue('column_id', 0);else setFieldValue('column_id', column?.id);
                 handleSubmit();
               },
               children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Save', 'zenboards')
@@ -22060,7 +22066,7 @@ const GridRow = ({
             setFieldValue('assignees', newTask.assignees);
             setFieldValue('priority', newTask.priority || null);
             setFieldValue('due_date', newTask.dueDate || null);
-            setFieldValue('column_id', column?.id);
+            if (isActiveSprint && !activeSprints?.length) setFieldValue('column_id', 0);else setFieldValue('column_id', column?.id);
             handleSubmit();
             setNewTask({
               title: '',
@@ -22081,13 +22087,13 @@ const GridRow = ({
               color: "#FDB022",
               m: 0,
               children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Without selecting sprint, the task will be added to the backlog.', 'zenboards')
-            }), filteredSprint && filteredSprint.length > 1 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(react_select__WEBPACK_IMPORTED_MODULE_22__["default"], {
+            }), activeSprints && activeSprints.length > 1 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(react_select__WEBPACK_IMPORTED_MODULE_22__["default"], {
               className: "zenboards-select",
               classNamePrefix: "zenboards-select",
               isSearchable: true,
               isClearable: true,
               menuPlacement: "auto",
-              options: filteredSprint.filter(s => !s.is_completed).map(s => ({
+              options: activeSprints.filter(s => !s.is_completed).map(s => ({
                 value: s.id,
                 label: s.title
               })),
@@ -22111,7 +22117,7 @@ const GridRow = ({
                   setFieldValue('assignees', newTask.assignees);
                   setFieldValue('priority', newTask.priority || null);
                   setFieldValue('due_date', newTask.dueDate || null);
-                  setFieldValue('column_id', column?.id);
+                  if (isActiveSprint && !activeSprints?.length) setFieldValue('column_id', 0);else setFieldValue('column_id', column?.id);
                   handleSubmit();
                   setNewTask({
                     title: '',
@@ -25739,7 +25745,6 @@ function Backlog() {
     });
   }, [urlBoardId]);
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
-    if (!matchedBoard?.sprints?.length) return;
     if (!(0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_14__.areColumnsEqual)(matchedSprints, allColumnsRef.current)) {
       allColumnsRef.current = matchedSprints;
       setColumns(matchedSprints);
@@ -27173,9 +27178,7 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_12__.createSlice
         data,
         cardData
       } = action.payload;
-      console.log({
-        cardData
-      });
+
       //for backlog cards
       if (!cardData.sprint_id && !cardData.column_id) {
         const board = state.scrumBoards.find(b => Number(b.id) === Number(cardData.board_id));

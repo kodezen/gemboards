@@ -77,7 +77,6 @@ export default function Backlog() {
     }, [urlBoardId]);
 
     useEffect(() => {
-        if (!matchedBoard?.sprints?.length) return;
         if (!areColumnsEqual(matchedSprints, allColumnsRef.current)) {
             allColumnsRef.current = matchedSprints;
             setColumns(matchedSprints);

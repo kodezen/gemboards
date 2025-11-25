@@ -3268,9 +3268,7 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_12__.createSlice
         data,
         cardData
       } = action.payload;
-      console.log({
-        cardData
-      });
+
       //for backlog cards
       if (!cardData.sprint_id && !cardData.column_id) {
         const board = state.scrumBoards.find(b => Number(b.id) === Number(cardData.board_id));

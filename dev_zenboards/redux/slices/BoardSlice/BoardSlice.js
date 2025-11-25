@@ -1000,7 +1000,6 @@ const boardSlice = createSlice({
             .addCase(updateCard.fulfilled, (state, action) => {
                 const { data, cardData } = action.payload;
 
-                console.log({ cardData });
                 //for backlog cards
                 if (!cardData.sprint_id && !cardData.column_id) {
                     const board = state.scrumBoards.find(b => Number(b.id) === Number(cardData.board_id));

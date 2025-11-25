@@ -34,7 +34,7 @@ const GridRow = ({
     const { boardId } = useParams();
 
     const isActiveSprint = localStorage.getItem("zenboard-board-type-view") === "active_sprint";
-    const filteredSprint = sprints && sprints.length > 0 && sprints?.filter(sprint => sprint.is_active && !sprint.is_completed);
+    const activeSprints = sprints && sprints.length > 0 && sprints?.filter(sprint => sprint.is_active && !sprint.is_completed);
 
     const onSubmitHandler = async (values, actions) => {
         actions.setSubmitting(true)
@@ -52,34 +52,41 @@ const GridRow = ({
             ...rest,
             labels: rest?.labels?.length > 0 ? rest?.labels : "",
             due_date: rest?.due_date ? rest?.due_date : "",
-        })).then(async ({ payload }) => {
-            if (payload.res.id) {
+        }))
+            .then(async ({ payload }) => {
+                if (payload.res.id) {
 
-                const addPromises = assignees.map(item =>
-                    dispatch(
-                        addMemberToCard({
-                            board_id: payload.boardId,
-                            column_id: payload.columnId,
-                            card_id: payload.res.id,
-                            user_id: item.id,
-                        })
-                    ))
-                await Promise.all(addPromises);
-                setNewTask({ title: '', assignees: [], priority: '', dueDate: null });
-                setOpenTaskInput(false);
-            } else {
-                setNewTask({ title: '', assignees: [], priority: '', dueDate: null });
-                setOpenTaskInput(false);
-            }
-        })
+                    const addPromises = assignees.map(item =>
+                        dispatch(
+                            addMemberToCard({
+                                board_id: payload.boardId,
+                                column_id: payload.columnId,
+                                card_id: payload.res.id,
+                                user_id: item.id,
+                            })
+                        ))
+                    await Promise.all(addPromises);
+                    setNewTask({ title: '', assignees: [], priority: '', dueDate: null });
+                    setOpenTaskInput(false);
+                } else {
+                    setNewTask({ title: '', assignees: [], priority: '', dueDate: null });
+                    setOpenTaskInput(false);
+                }
+            })
             .finally(() => {
                 actions.setSubmitting(false)
                 if (values.sprint_id) {
                     dispatch(showNotification({
                         message: sprintf(
                             __("Task added to sprint %s", "zenboards"),
-                            filteredSprint[0].title
+                            activeSprints[0].title
                         ),
+                        isShow: true,
+                        type: "success",
+                    }))
+                } else if (isActiveSprint && !activeSprints?.length) {
+                    dispatch(showNotification({
+                        message: __("Task added to backlog", "zenboards"),
                         isShow: true,
                         type: "success",
                     }))
@@ -88,17 +95,17 @@ const GridRow = ({
     }
 
     const initialValues = useMemo(() => ({
-        column_id: column?.id,
+        column_id: (isActiveSprint && !activeSprints?.length) ? 0 : column?.id,
         slug: "",
         title: "",
         board_id: boardId,
         id: `temp-${Date.now()}`,
-        sprint_id: filteredSprint && filteredSprint.length === 1 ? filteredSprint[0].id : 0, // todo: we will improve it later like jira
+        sprint_id: activeSprints && activeSprints?.length === 1 ? activeSprints[0].id : 0, // todo: we will improve it later like jira
         sort_order: column?.cards?.length + 1 ?? 1,
         assignees: [],
         priority: newTask?.priority || '',
         due_date: newTask?.dueDate || ''
-    }), [column?.id, boardId, column?.cards?.length]);
+    }), [column?.id, boardId, column?.cards?.length, isActiveSprint, activeSprints]);
 
     return (
         <Formik
@@ -178,7 +185,8 @@ const GridRow = ({
                                                 onClick={() => {
                                                     setNewTask(prev => ({ ...prev, priority: 'high' }));
                                                     setFieldValue('priority', 'high');
-                                                    setFieldValue('column_id', column?.id);
+                                                    if (isActiveSprint && !activeSprints?.length) setFieldValue('column_id', 0);
+                                                    else setFieldValue('column_id', column?.id);
                                                 }}
                                                 display="flex"
                                             >
@@ -190,7 +198,8 @@ const GridRow = ({
                                                 onClick={() => {
                                                     setNewTask(prev => ({ ...prev, priority: 'medium' }));
                                                     setFieldValue('priority', 'medium');
-                                                    setFieldValue('column_id', column?.id);
+                                                    if (isActiveSprint && !activeSprints?.length) setFieldValue('column_id', 0);
+                                                    else setFieldValue('column_id', column?.id);
                                                 }}
                                                 display="flex"
                                             >
@@ -202,7 +211,8 @@ const GridRow = ({
                                                 onClick={() => {
                                                     setNewTask(prev => ({ ...prev, priority: 'low' }));
                                                     setFieldValue('priority', 'low');
-                                                    setFieldValue('column_id', column?.id);
+                                                    if (isActiveSprint && !activeSprints?.length) setFieldValue('column_id', 0);
+                                                    else setFieldValue('column_id', column?.id);
                                                 }}
                                                 display="flex"
                                             >
@@ -238,7 +248,8 @@ const GridRow = ({
                                     isDisabled={!newTask.title}
                                     onClick={() => {
                                         setFieldValue('priority', newTask.priority || null);
-                                        setFieldValue('column_id', column?.id);
+                                        if (isActiveSprint && !activeSprints?.length) setFieldValue('column_id', 0);
+                                        else setFieldValue('column_id', column?.id);
                                         handleSubmit();
                                     }}
                                 >
@@ -273,7 +284,8 @@ const GridRow = ({
                                 setFieldValue('assignees', newTask.assignees);
                                 setFieldValue('priority', newTask.priority || null);
                                 setFieldValue('due_date', newTask.dueDate || null);
-                                setFieldValue('column_id', column?.id);
+                                if (isActiveSprint && !activeSprints?.length) setFieldValue('column_id', 0);
+                                else setFieldValue('column_id', column?.id);
                                 handleSubmit();
                                 setNewTask({ title: '', assignees: [], priority: '', dueDate: null });
                                 setIsOpen(false);
@@ -289,14 +301,14 @@ const GridRow = ({
                                     )}
                                 </Text>
 
-                                {filteredSprint && filteredSprint.length > 1 && (
+                                {activeSprints && activeSprints.length > 1 && (
                                     <Select
                                         className="zenboards-select"
                                         classNamePrefix="zenboards-select"
                                         isSearchable
                                         isClearable
                                         menuPlacement="auto"
-                                        options={filteredSprint
+                                        options={activeSprints
                                             .filter((s) => !s.is_completed)
                                             .map((s) => ({
                                                 value: s.id,
@@ -326,7 +338,8 @@ const GridRow = ({
                                             setFieldValue('assignees', newTask.assignees);
                                             setFieldValue('priority', newTask.priority || null);
                                             setFieldValue('due_date', newTask.dueDate || null);
-                                            setFieldValue('column_id', column?.id);
+                                            if (isActiveSprint && !activeSprints?.length) setFieldValue('column_id', 0);
+                                            else setFieldValue('column_id', column?.id);
                                             handleSubmit();
                                             setNewTask({ title: '', assignees: [], priority: '', dueDate: null });
                                         }}
