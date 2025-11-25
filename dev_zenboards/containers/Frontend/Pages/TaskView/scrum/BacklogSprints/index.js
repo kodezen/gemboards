@@ -42,10 +42,10 @@ export default function BacklogSprint({
 
     const dispatch = useDispatch();
 
-    const getColumnToggleKey = (id) => `zenboard-column-toggle-${id}`;
+    const getColumnToggleKey = (id) => `zenboard-column-toggle-sprint-${id}`;
     const [toggleOn, setToggleOn] = useState(() => {
         const toggleState = localStorage.getItem(getColumnToggleKey(column.id));
-        return toggleState === null ? false : toggleState === "true";
+        return toggleState === null ? true : toggleState === "true";
     });
 
     const [openTaskInput, setOpenTaskInput] = useState(false);

@@ -1925,8 +1925,16 @@ const ColumnCard = ({
       setFilteredMembers(filteredMembers);
     } else setFilteredMembers(currentBoardMembers);
   }, [searchQuery]);
-  const tabView = localStorage.getItem("zenboard-board-type-view");
-  const isListTab = tabView === "List" || tabView === "backlog";
+
+  // const tabView = localStorage.getItem("zenboard-board-type-view");
+  // const tabView = localStorage.getItem("zenboard-board-type-view-kanban") || localStorage.getItem("zenboard-board-type-view-scrum");
+  const currentBoard = [...kanabanBoard, ...scrumBoards].find(item => Number(item?.id) === Number(boardId));
+  const isScrumBoard = currentBoard?.board_type === 'scrum';
+  const tabView = isScrumBoard ? localStorage.getItem("zenboard-board-type-view-scrum") || "ActiveSprint" : localStorage.getItem("zenboard-board-type-view-kanban") || "List";
+  const isListTab = tabView === "List" || tabView === "Backlog";
+  console.log({
+    tabView
+  });
   const priorityOptions = [{
     value: 'high',
     label: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_18__.Text, {
@@ -23062,17 +23070,22 @@ const SortableColumn = ({
   });
   const baseBg = column?.color;
   const getListColumnToggleKey = id => `zenboard-column-toggle-${id}`;
-  const tabView = localStorage.getItem("zenboard-board-type-view") || "Grid" || 0;
+  // const tabView = localStorage.getItem("zenboard-board-type-view-kanban") || "Grid" || "active_sprint";
+  // const tabView = localStorage.getItem("zenboard-board-type-view-kanban") || localStorage.getItem("zenboard-board-type-view-scrum");
+
+  const isScrumBoard = currentBoard?.board_type === 'scrum';
+  const tabView = isScrumBoard ? localStorage.getItem("zenboard-board-type-view-scrum") || "ActiveSprint" : localStorage.getItem("zenboard-board-type-view-kanban") || "List";
   const isListTab = tabView === "List";
+  // const isListTab = tabView === "List" || tabView === "backlog";
   const [toggleOn, setToggleOn] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(() => {
     const toggleState = localStorage.getItem(getListColumnToggleKey(column.id));
     return toggleState === null ? true : toggleState === "true";
   });
   const getGridColumnToggleKey = id => `zenboard-grid-column-toggle-${id}`;
-  const isGridTab = localStorage.getItem("zenboard-board-type-view") === ("Grid" || 0);
+  // const isGridTab = localStorage.getItem("zenboard-board-type-view") === ("Grid" || "active_sprint");
   const [collapse, setCollapse] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(() => {
     const collapseState = localStorage.getItem(getGridColumnToggleKey(column.id));
-    return collapseState === null ? true : collapseState === "true";
+    return collapseState === null ? false : collapseState === "true";
   });
   const [openTaskInput, setOpenTaskInput] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
   const [newTask, setNewTask] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({
@@ -23407,14 +23420,15 @@ const SortableColumnGrid = ({
             openCardId: openCardId,
             setOpenCardId: setOpenCardId,
             onCardPriorityChange: priority => handleUpdateCardPriority(card, priority),
-            onCardDateChange: date => handleUpdateCardDate(card, date),
-            formatDate: formatDate,
-            newTask: newTask,
-            setNewTask: setNewTask,
-            setCurrentColumnId: setCurrentColumnId,
-            column: column,
-            setOpenTaskInput: setOpenTaskInput,
-            openTaskInput: openTaskInput
+            onCardDateChange: date => handleUpdateCardDate(card, date)
+
+            // formatDate={formatDate}
+            // newTask={newTask}
+            // setNewTask={setNewTask}
+            // setCurrentColumnId={setCurrentColumnId}
+            // column={column}
+            // setOpenTaskInput={setOpenTaskInput}
+            // openTaskInput={openTaskInput}
           }, card.id)) : column?.cards?.length === 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_15__.Button, {
             variant: "plain",
             justifyContent: "flex-start",
@@ -24853,7 +24867,7 @@ const TaskView = () => {
   const [columns, setColumns] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(matchedColumns);
   const allColumnsRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(matchedColumns);
   const isScrumBoard = matchedBoard?.board_type === 'scrum';
-  const isBacklogTab = localStorage.getItem('zenboard-board-type-view') === 'backlog';
+  const isBacklogTab = localStorage.getItem('zenboard-board-type-view-scrum') === 'backlog';
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     if (isBacklogTab) return;
     setIsLoading(true);
@@ -24913,21 +24927,22 @@ const TaskView = () => {
     setColumns,
     matchedBoard
   };
-  const tabs = isScrumBoard ? [{
-    value: "backlog",
+  const scrumTabs = [{
+    value: "Backlog",
     label: "Backlog",
     // icon: <GiAncientColumns />,
     content: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_scrum_TaskViewTabs_Backlog_js__WEBPACK_IMPORTED_MODULE_13__["default"], {
       ...props
     })
   }, {
-    value: "active_sprint",
+    value: "ActiveSprint",
     label: "Active Sprint",
     // icon: <GiAncientColumns />,
     content: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_scrum_TaskViewTabs_ActiveSprint_js__WEBPACK_IMPORTED_MODULE_14__["default"], {
       ...props
     })
-  }] : [{
+  }];
+  const kanabanTabs = [{
     value: "List",
     label: "List",
     icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(react_icons_fa6__WEBPACK_IMPORTED_MODULE_19__.FaList, {}),
@@ -25018,10 +25033,37 @@ const TaskView = () => {
   };
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.Fragment, {
     children: [isLoading ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_ZBComponents_Skeletons_TasksSkeleton__WEBPACK_IMPORTED_MODULE_8__["default"], {}) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.Fragment, {
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_ZBComponents_Chakra_Tabs__WEBPACK_IMPORTED_MODULE_9__["default"], {
-        tabs: tabs,
+      children: [isScrumBoard ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_ZBComponents_Chakra_Tabs__WEBPACK_IMPORTED_MODULE_9__["default"], {
+        tabs: scrumTabs,
+        defaultValue: "Backlog",
+        localStorageKey: "zenboard-board-type-view-scrum",
+        externalItem: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_21__.Flex, {
+          alignItems: "center",
+          gap: "8px",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_ZBComponents_AvatarGroup__WEBPACK_IMPORTED_MODULE_7__["default"], {
+            avatars: matchedBoard?.board_assignee,
+            onClick: () => setOpenMemberDrawer(true)
+            // isAssignable={true}
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_22__.Button, {
+            variant: "outline",
+            fontSize: "12px",
+            fontWeight: "500",
+            lineHeight: "16px",
+            height: "32px",
+            marginBottom: "4px",
+            padding: "4px 8px",
+            size: "xs",
+            onClick: () => setIsOpenTaskDrawer(!isOpenTaskDrawer),
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_23__.Icon, {
+              as: react_icons_io5__WEBPACK_IMPORTED_MODULE_24__.IoFilter,
+              boxSize: "16px"
+            }), (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Filter', 'zenboards')]
+          })]
+        })
+      }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_ZBComponents_Chakra_Tabs__WEBPACK_IMPORTED_MODULE_9__["default"], {
+        tabs: kanabanTabs,
         defaultValue: "List",
-        localStorageKey: "zenboard-board-type-view",
+        localStorageKey: "zenboard-board-type-view-kanban",
         externalItem: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_21__.Flex, {
           alignItems: "center",
           gap: "8px",
@@ -25514,10 +25556,10 @@ function BacklogSprint({
   } = (0,react_redux__WEBPACK_IMPORTED_MODULE_16__.useSelector)(state => state.boards);
   const currentBoard = [...kanabanBoards, ...scrumBoards].find(item => Number(item?.id) === Number(boardId));
   const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_16__.useDispatch)();
-  const getColumnToggleKey = id => `zenboard-column-toggle-${id}`;
+  const getColumnToggleKey = id => `zenboard-column-toggle-sprint-${id}`;
   const [toggleOn, setToggleOn] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(() => {
     const toggleState = localStorage.getItem(getColumnToggleKey(column.id));
-    return toggleState === null ? false : toggleState === "true";
+    return toggleState === null ? true : toggleState === "true";
   });
   const [openTaskInput, setOpenTaskInput] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
   const [newTask, setNewTask] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({
@@ -26085,7 +26127,7 @@ function Backlog() {
       setColumns(matchedSprints);
     }
   }, [matchedSprints]);
-  const getColumnToggleKey = id => `zenboard-column-toggle-${id}`;
+  const getColumnToggleKey = id => `zenboard-column-toggle-backlog-create-${id}`;
   const [toggleOn, setToggleOn] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(() => {
     const toggleState = localStorage.getItem(getColumnToggleKey(`backlog-${matchedBoard.id}`));
     return toggleState === null ? false : toggleState === "true";

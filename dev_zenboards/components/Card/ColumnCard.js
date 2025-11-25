@@ -93,8 +93,17 @@ const ColumnCard = ({
         } else setFilteredMembers(currentBoardMembers);
     }, [searchQuery]);
 
-    const tabView = localStorage.getItem("zenboard-board-type-view");
-    const isListTab = tabView === "List" || tabView === "backlog";
+    // const tabView = localStorage.getItem("zenboard-board-type-view");
+    // const tabView = localStorage.getItem("zenboard-board-type-view-kanban") || localStorage.getItem("zenboard-board-type-view-scrum");
+    const currentBoard = [...kanabanBoard, ...scrumBoards].find(
+        (item) => Number(item?.id) === Number(boardId)
+    );
+    const isScrumBoard = currentBoard?.board_type === 'scrum';
+    const tabView = isScrumBoard
+        ? (localStorage.getItem("zenboard-board-type-view-scrum") || "ActiveSprint")
+        : (localStorage.getItem("zenboard-board-type-view-kanban") || "List");
+    const isListTab = tabView === "List" || tabView === "Backlog";
+    console.log({ tabView });
 
     const priorityOptions = [
         { value: 'high', label: <Text as="span" display="flex" alignItems="center" gap="6px" fontSize="14px"><IoFlagSharp color="#C9372C" /> {__('High', 'zenboards')}</Text> },
@@ -254,7 +263,7 @@ const ColumnCard = ({
                                         handleRemoveMember={handleRemoveMember}
                                         cardData={cardData}
                                         dispatch={dispatch}
-                                        btnStyles={{bg: "var(--zenboards-secondary-color)", color: "var(--zenboards-font-black)", minWidth: "auto", width: "auto", borderRadius: "full"}}
+                                        btnStyles={{ bg: "var(--zenboards-secondary-color)", color: "var(--zenboards-font-black)", minWidth: "auto", width: "auto", borderRadius: "full" }}
                                     />
                                 </Table.Cell>
 
@@ -321,7 +330,7 @@ const ColumnCard = ({
                                 handleRemoveMember={handleRemoveMember}
                                 cardData={cardData}
                                 dispatch={dispatch}
-                                btnStyles={{mt: !hasAssignees ? "-16px" : "-12px", padding: !hasAssignees && !isListTab ? "4px" : "0px", border: !hasAssignees ? "1px solid var(--zenboards-border-color)" : "none"}}
+                                btnStyles={{ mt: !hasAssignees ? "-16px" : "-12px", padding: !hasAssignees && !isListTab ? "4px" : "0px", border: !hasAssignees ? "1px solid var(--zenboards-border-color)" : "none" }}
                                 height="20px"
                             />
 
@@ -333,7 +342,7 @@ const ColumnCard = ({
                                 cardIndex={cardIndex}
                                 formCard={formCard}
                                 isListTab={isListTab}
-                                btnStyles={{padding: "4px", border: "1px solid var(--zenboards-border-color)"}}
+                                btnStyles={{ padding: "4px", border: "1px solid var(--zenboards-border-color)" }}
                             />
 
                             <ColumnCardPriority
@@ -342,7 +351,7 @@ const ColumnCard = ({
                                 setFieldValue={setFieldValue}
                                 handleSubmit={handleSubmit}
                                 isListTab={isListTab}
-                                btnStyles={{padding: "4px", border: "1px solid var(--zenboards-border-color)"}}
+                                btnStyles={{ padding: "4px", border: "1px solid var(--zenboards-border-color)" }}
                             />
                         </Flex>
                     </Box >

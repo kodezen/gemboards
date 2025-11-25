@@ -198,13 +198,14 @@ const SortableColumnGrid = ({ collapse, setCollapse, setNodeRef, column, listene
                                             handleUpdateCardPriority(card, priority)
                                         }
                                         onCardDateChange={(date) => handleUpdateCardDate(card, date)}
-                                        formatDate={formatDate}
-                                        newTask={newTask}
-                                        setNewTask={setNewTask}
-                                        setCurrentColumnId={setCurrentColumnId}
-                                        column={column}
-                                        setOpenTaskInput={setOpenTaskInput}
-                                        openTaskInput={openTaskInput}
+                                        
+                                        // formatDate={formatDate}
+                                        // newTask={newTask}
+                                        // setNewTask={setNewTask}
+                                        // setCurrentColumnId={setCurrentColumnId}
+                                        // column={column}
+                                        // setOpenTaskInput={setOpenTaskInput}
+                                        // openTaskInput={openTaskInput}
                                     />
                                 ))
                             ) : column?.cards?.length === 0 ? (
