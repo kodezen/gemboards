@@ -30,7 +30,7 @@ const ActiveSprint = ({
     matchedBoard,
 }) => {
     return (
-        <Box overflowX="auto" overflowY="hidden">
+        <Box overflowX="auto" overflowY="auto">
             <Flex
                 padding="16px 12px 16px 16px"
                 gap="8px"
