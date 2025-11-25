@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
-import { Box, Button, Flex, Menu, Portal, Text } from '@chakra-ui/react';
+import { Avatar, AvatarGroup, Box, Button, Flex, Icon, Menu, Portal, Text } from '@chakra-ui/react';
 import { Formik } from 'formik';
 import { generateSlug } from '@ZBUtils/helper';
 import { useDispatch } from 'react-redux';
@@ -14,8 +14,9 @@ import CustomDateDropdown from '../../ViewTaskDrawer/CustomDateSelector';
 import { FiCalendar } from 'react-icons/fi';
 import { MdPersonAddAlt1 } from 'react-icons/md';
 import SelectAndAddMembers from '@ZBComponents/SelectAndAddMembers';
-import { addMemberToCard } from '@ZBRedux/slices/BoardSlice/cardMember/cardMember';
+import { addMemberToCard, removeMemberFromCard } from '@ZBRedux/slices/BoardSlice/cardMember/cardMember';
 import { showNotification } from '@ZBRedux/slices/notificationSlice/notificationSlice';
+import { RiCloseLargeLine } from 'react-icons/ri';
 
 const GridRow = ({
     newTask,
@@ -24,7 +25,8 @@ const GridRow = ({
     setCurrentColumnId,
     column,
     setOpenTaskInput,
-    sprints = null
+    sprints = null,
+    disableAssigneeEdit = false,
 }) => {
     const [isOpen, setIsOpen] = useState(false);
 
@@ -114,6 +116,11 @@ const GridRow = ({
             onSubmit={onSubmitHandler}
         >
             {({ values, setFieldValue, handleSubmit }) => {
+                const priorityColors = {
+                    high: "#C9372C",
+                    medium: "#E2B203",
+                    low: "#454F59"
+                };
                 return (
                     <Flex direction="column" alignItems="start" width="100%" bg="#fff">
                         <ResizeAbleTextArea
@@ -132,6 +139,81 @@ const GridRow = ({
                         />
 
                         <Flex direction="column" width="calc(100% - 8px)" padding="0 0 8px 8px" mt={2}>
+                            <SelectAndAddMembers
+                                btnTitle={
+                                    <>
+                                        {values?.assignees && values?.assignees?.length > 0 ? (
+                                            <>
+                                                <Text border="1px solid var(--zenboards-border-color)" borderRadius="4px" p={1}><MdPersonAddAlt1 /></Text>
+                                                <AvatarGroup size="xs" stacking="last-on-top" boxSize="24px">
+                                                    {values.assignees.slice(0, 2).map((item) => (
+                                                        <Avatar.Root key={item.name || item.id} className="zenboards-avatar" boxSize="24px">
+                                                            <Avatar.Fallback name={item.name || item.id} />
+                                                            <Avatar.Image
+                                                                src={
+                                                                    item?.avatar
+                                                                        ? item?.avatar
+                                                                        : plugin_root_url + "/assets/images/avatar_placeholder.png"
+                                                                }
+                                                                boxSize="24px"
+                                                            />
+                                                            {!disableAssigneeEdit && (
+                                                                <Button
+                                                                    position="absolute"
+                                                                    top="-4px"
+                                                                    left="-4px"
+                                                                    bg="red"
+                                                                    color="#fff"
+                                                                    borderRadius="50%"
+                                                                    padding="2px"
+                                                                    width="auto"
+                                                                    minWidth="auto"
+                                                                    height="auto"
+                                                                    border={'1px solid var(--zenboards-border-color)'}
+                                                                    className='zenboards-avatar-btn'
+                                                                    onClick={(e) => {
+                                                                        e.stopPropagation();
+                                                                        dispatch(
+                                                                            removeMemberFromCard({
+                                                                                board_id: values.board_id,
+                                                                                column_id: values.column_id,
+                                                                                card_id: values.id,
+                                                                                user_id: item.id,
+                                                                            })
+                                                                        );
+                                                                    }}
+                                                                >
+                                                                    <Icon as={RiCloseLargeLine} color="#fff" boxSize="8px" />
+                                                                </Button>
+                                                            )}
+                                                        </Avatar.Root>
+                                                    ))}
+                                                    {values.assignees.length > 2 && (
+                                                        <Avatar.Root boxSize="24px">
+                                                            <Avatar.Fallback>+{values.assignees.length - 2}</Avatar.Fallback>
+                                                        </Avatar.Root>
+                                                    )}
+                                                </AvatarGroup>
+                                            </>
+                                        ) : (
+                                            <>
+                                                <Text border="1px solid var(--zenboards-border-color)" borderRadius="4px" p={1}><MdPersonAddAlt1 /></Text>
+                                                {__('Assign members', 'zenboards')}
+                                            </>
+                                        )}
+                                    </>
+                                }
+                                btnIcon=""
+                                btnStyles={{ padding: '4px' }}
+                                assignees={values?.assignees}
+                                addAction={(member) => {
+                                    setFieldValue('assignees', [...values.assignees, member]);
+                                }}
+                                removeAction={(member) => {
+                                    setFieldValue('assignees', values.assignees.filter(item => Number(item.id) !== Number(member.id)));
+                                }}
+                            />
+
                             <Box position="relative">
                                 <Button
                                     aria-label="Date"
@@ -146,7 +228,17 @@ const GridRow = ({
                                     justifyContent="flex-start"
                                     onClick={() => setOpenAddDate((p) => !p)}
                                 >
-                                    {values?.due_date ? <><FiCalendar /> {values?.due_date}</> : <><FiCalendar /> {__('Add date', 'zenboards')}</>}
+                                    {values?.due_date ? (
+                                        <>
+                                            <Text border="1px solid var(--zenboards-border-color)" borderRadius="4px" p={1}><FiCalendar /></Text>
+                                            {values?.due_date}
+                                        </>
+                                    ) : (
+                                        <>
+                                            <Text border="1px solid var(--zenboards-border-color)" borderRadius="4px" p={1}><FiCalendar /></Text>
+                                            {__('Choose Due Date', 'zenboards')}
+                                        </>
+                                    )}
                                 </Button>
 
                                 {openAddDate && (
@@ -173,7 +265,19 @@ const GridRow = ({
                                         width="100%"
                                         justifyContent="flex-start"
                                     >
-                                        {values?.priority ? <><IoFlagSharp /> <Text textTransform="capitalize">{values?.priority}</Text></> : <><IoFlagSharp /> {__('Add priority', 'zenboards')}</>}
+                                        {values?.priority ? (
+                                            <>
+                                                <Text border="1px solid var(--zenboards-border-color)" borderRadius="4px" p={1}>
+                                                    <IoFlagSharp color={priorityColors[values?.priority]} />
+                                                </Text>
+                                                <Text textTransform="capitalize">{values?.priority}</Text>
+                                            </>
+                                        ) : (
+                                            <>
+                                                <Text border="1px solid var(--zenboards-border-color)" borderRadius="4px" p={1}><IoFlagSharp /> </Text>
+                                                {__('Set priority', 'zenboards')}
+                                            </>
+                                        )}
                                     </Button>
                                 </Menu.Trigger>
 
@@ -223,28 +327,21 @@ const GridRow = ({
                                 </Portal>
                             </Menu.Root>
 
-                            <SelectAndAddMembers
-                                btnBorder='1px solid transparent'
-                                margin="-6px 0 0 0"
-                                assignees={values?.assignees}
-                                addAction={(member) => {
-                                    setFieldValue('assignees', [...values.assignees, member]);
-                                }}
-                                removeAction={(member) => {
-                                    setFieldValue('assignees', values.assignees.filter(item => Number(item.id) !== Number(member.id)));
-                                }}
-                            />
-
                             <Flex alignItems="center" gap="8px" mt={2}>
                                 <Button
-                                    size="xs"
                                     bg="var(--zenboards-primary-color)"
                                     color="#FFF"
                                     lineHeight="16px"
                                     fontSize="12px"
                                     fontWeight="500"
+                                    variant="outline"
+                                    size="xs"
+                                    borderRadius="4px"
+                                    width="auto"
                                     height="auto"
+                                    minWidth="auto"
                                     padding="4px 8px"
+                                    justifyContent="flex-start"
                                     isDisabled={!newTask.title}
                                     onClick={() => {
                                         setFieldValue('priority', newTask.priority || null);
@@ -257,14 +354,19 @@ const GridRow = ({
                                 </Button>
 
                                 <Button
-                                    size="xs"
                                     bg="transparent"
                                     color="var(--zenboards-font-black)"
                                     lineHeight="16px"
                                     fontSize="12px"
                                     fontWeight="500"
+                                    variant="plain"
+                                    size="xs"
+                                    borderRadius="4px"
+                                    width="auto"
                                     height="auto"
-                                    padding="5px"
+                                    minWidth="auto"
+                                    padding="4px"
+                                    justifyContent="flex-start"
                                     onClick={(e) => {
                                         e.stopPropagation();
                                         setOpenTaskInput(false);

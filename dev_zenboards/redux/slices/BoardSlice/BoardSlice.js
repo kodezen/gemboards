@@ -1536,173 +1536,51 @@ const boardSlice = createSlice({
 
                 card.comments = card.comments.filter(item => (Number(item.id) !== Number(comment_id)))
             })
-            .addCase(addCheckListInCard.fulfilled, (state, action) => {
-                const { res, board_id, column_id, task_id, sprint_id } = action.payload;
+            // .addCase(addCheckListInCard.fulfilled, (state, action) => {
+            //     const { res, board_id, column_id, task_id } = action.payload;
 
-                // for sprint card
-                if (sprint_id) {
-                    const board = state.scrumBoards.find(b => Number(b.id) === Number(board_id));
-                    if (!board) return;
+            //     const board = state.data.find(b => Number(b.id) === Number(board_id));
+            //     if (!board) return;
 
-                    const sprint = board.sprints.find(s => Number(s.id) === Number(sprint_id));
-                    if (!sprint) return;
+            //     const column = board.columns.find(c => Number(c.id) === Number(column_id));
+            //     if (!column) return;
 
-                    if (sprint.is_active) {
-                        const column = board.columns.find(c => Number(c.id) === Number(column_id));
-                        if (!column) return;
+            //     const card = column.cards.find(c => Number(c.task_id) === Number(task_id));
+            //     if (!card) return;
+            //     card.checklist = [...card.checklist, res];
+            // })
+            // .addCase(deleteCheckListInCard.fulfilled, (state, action) => {
+            //     const { res, board_id, column_id, task_id, checklist_id } = action.payload;
 
-                        const card = column.cards.find(c => Number(c.task_id) === Number(task_id));
-                        if (!card) return;
-                        card.checklist = [...card.checklist, res];
-                        return;
-                    }
+            //     const board = state.data.find(b => Number(b.id) === Number(board_id));
+            //     if (!board) return;
 
-                    const card = sprint.cards.find(c => Number(c.task_id) === Number(task_id));
-                    if (!card) return;
+            //     const column = board.columns.find(c => Number(c.id) === Number(column_id));
+            //     if (!column) return;
 
-                    card.checklist = [...card.checklist, res];
-                    return;
-                };
+            //     const card = column.cards.find(c => Number(c.task_id) === Number(task_id));
+            //     if (!card) return;
 
-                // for backlog card
-                if (!column_id && !sprint_id) {
-                    const board = state.scrumBoards.find(b => Number(b.id) === Number(board_id));
-                    if (!board) return;
+            //     card.checklist = card.checklist.filter(checkList => Number(checkList?.id) !== Number(checklist_id));
+            // })
+            // .addCase(toggleCheckListItem.fulfilled, (state, action) => {
+            //     const { res, board_id, column_id, task_id, checklist_id, is_checked } = action.payload;
 
-                    const card = board.backlog_cards.find(c => Number(c.task_id) === Number(task_id));
-                    if (!card) return;
+            //     const board = state.data.find(b => Number(b.id) === Number(board_id));
+            //     if (!board) return;
 
-                    card.checklist = [...card.checklist, res];
-                    return;
-                }
+            //     const column = board.columns.find(c => Number(c.id) === Number(column_id));
+            //     if (!column) return;
 
-                const board = state.data.find(b => Number(b.id) === Number(board_id));
-                if (!board) return;
+            //     const card = column.cards.find(c => Number(c.task_id) === Number(task_id));
+            //     if (!card) return;
 
-                const column = board.columns.find(c => Number(c.id) === Number(column_id));
-                if (!column) return;
+            //     const checklistItem = card.checklist.find(item => Number(item.id) === Number(checklist_id));
+            //     if (checklistItem) {
+            //         checklistItem.is_checked = is_checked;
+            //     }
 
-                const card = column.cards.find(c => Number(c.task_id) === Number(task_id));
-                if (!card) return;
-                card.checklist = [...card.checklist, res];
-            })
-            .addCase(deleteCheckListInCard.fulfilled, (state, action) => {
-                const { res, board_id, column_id, task_id, checklist_id, sprint_id } = action.payload;
-
-                // for sprint card
-                if (sprint_id) {
-                    const board = state.scrumBoards.find(b => Number(b.id) === Number(board_id));
-                    if (!board) return;
-
-                    const sprint = board.sprints.find(s => Number(s.id) === Number(sprint_id));
-                    if (!sprint) return;
-
-                    if (sprint.is_active) {
-                        const column = board.columns.find(c => Number(c.id) === Number(column_id));
-                        if (!column) return;
-
-                        const card = column.cards.find(c => Number(c.task_id) === Number(task_id));
-                        if (!card) return;
-
-                        card.checklist = card.checklist.filter(checkList => Number(checkList?.id) !== Number(checklist_id));
-                        return;
-                    }
-
-                    const card = sprint.cards.find(c => Number(c.task_id) === Number(task_id));
-                    if (!card) return;
-
-                    card.checklist = card.checklist.filter(checkList => Number(checkList?.id) !== Number(checklist_id));
-                    return;
-                };
-
-                // for backlog card
-                if (!column_id && !sprint_id) {
-                    const board = state.scrumBoards.find(b => Number(b.id) === Number(board_id));
-                    if (!board) return;
-
-                    const card = board.backlog_cards.find(c => Number(c.task_id) === Number(task_id));
-                    if (!card) return;
-
-                    card.checklist = card.checklist.filter(checkList => Number(checkList?.id) !== Number(checklist_id));
-                    return;
-                }
-
-                const board = state.data.find(b => Number(b.id) === Number(board_id));
-                if (!board) return;
-
-                const column = board.columns.find(c => Number(c.id) === Number(column_id));
-                if (!column) return;
-
-                const card = column.cards.find(c => Number(c.task_id) === Number(task_id));
-                if (!card) return;
-
-                card.checklist = card.checklist.filter(checkList => Number(checkList?.id) !== Number(checklist_id));
-            })
-            .addCase(toggleCheckListItem.fulfilled, (state, action) => {
-                const { res, board_id, column_id, task_id, checklist_id, is_checked, sprint_id } = action.payload;
-
-                // for backlog card
-                if (!column_id && !sprint_id) {
-                    const board = state.scrumBoards.find(b => Number(b.id) === Number(board_id));
-                    if (!board) return;
-
-                    const card = board.backlog_cards.find(c => Number(c.task_id) === Number(task_id));
-                    if (!card) return;
-
-                    const checklistItem = card.checklist.find(item => Number(item.id) === Number(checklist_id));
-                    if (checklistItem) {
-                        checklistItem.is_checked = is_checked;
-                    }
-                    return;
-                }
-
-                // for sprint card
-                if (sprint_id) {
-                    const board = state.scrumBoards.find(b => Number(b.id) === Number(board_id));
-                    if (!board) return;
-
-                    const sprint = board.sprints.find(s => Number(s.id) === Number(sprint_id));
-                    if (!sprint) return;
-
-                    if (sprint.is_active) {
-                        const column = board.columns.find(c => Number(c.id) === Number(column_id));
-                        if (!column) return;
-
-                        const card = column.cards.find(c => Number(c.task_id) === Number(task_id));
-                        if (!card) return;
-
-                        const checklistItem = card.checklist.find(item => Number(item.id) === Number(checklist_id));
-                        if (checklistItem) {
-                            checklistItem.is_checked = is_checked;
-                        }
-                        return;
-                    }
-
-                    const card = sprint.cards.find(c => Number(c.task_id) === Number(task_id));
-                    if (!card) return;
-
-                    const checklistItem = card.checklist.find(item => Number(item.id) === Number(checklist_id));
-                    if (checklistItem) {
-                        checklistItem.is_checked = is_checked;
-                    }
-                    return;
-                }
-
-                const board = state.data.find(b => Number(b.id) === Number(board_id));
-                if (!board) return;
-
-                const column = board.columns.find(c => Number(c.id) === Number(column_id));
-                if (!column) return;
-
-                const card = column.cards.find(c => Number(c.task_id) === Number(task_id));
-                if (!card) return;
-
-                const checklistItem = card.checklist.find(item => Number(item.id) === Number(checklist_id));
-                if (checklistItem) {
-                    checklistItem.is_checked = is_checked;
-                }
-
-            })
+            // })
             .addCase(setTaskPriority.fulfilled, (state, action) => {
                 const { board_id, column_id, task_id, priority, sprint_id } = action.payload;
 

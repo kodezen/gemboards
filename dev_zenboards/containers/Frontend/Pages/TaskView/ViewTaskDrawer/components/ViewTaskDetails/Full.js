@@ -1,17 +1,13 @@
 import React, { useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { Box, Button, Flex, Text, Icon, Drawer, AvatarGroup, Avatar, Table, Editable, } from '@chakra-ui/react';
+import { Box, Button, Flex, Text, Icon, Drawer, AvatarGroup, Avatar, Editable, } from '@chakra-ui/react';
 import Select from 'react-select';
 import MentionParser from '@ZBComponents/Mention/MentionParser';
-import { moveCard, } from '@ZBRedux/slices/BoardSlice/cards/cards';
-import { capitalizeFirstLetter, plugin_root_url, } from '@ZBUtils/helper';
-import { RiArrowDownSLine, RiCloseLargeLine } from 'react-icons/ri';
+import { plugin_root_url, } from '@ZBUtils/helper';
 import { GoPlus } from 'react-icons/go';
 import { LuFlag, LuPencilLine, LuTag } from 'react-icons/lu';
-import ZBTabs from '@ZBComponents/Chakra/Tabs';
 import { FaRegCalendarAlt, FaRegFileAlt, FaRegUser } from 'react-icons/fa';
 import { IoIosCheckboxOutline, IoMdCloseCircle } from 'react-icons/io';
-import { CustomOption, CustomSingleValue, PriorityPlaceholder } from '@ZBComponents/ZenSelect';
 import SelectAndAddMembers from '@ZBComponents/SelectAndAddMembers';
 import { MdPersonAddAlt1 } from 'react-icons/md';
 import ResizeAbleTextArea from '@ZBComponents/ResizeAbleTextArea';
@@ -24,28 +20,36 @@ import Labels from '../../Labels';
 import CustomDateDropdown from '../../CustomDateSelector';
 import CommentsAndActivity from '../../CommentsAndActivity';
 import CardStage from '../cardStage';
+import { useDispatch } from 'react-redux';
+import { useFormikContext } from 'formik';
+import { RiCloseLargeLine } from 'react-icons/ri';
 
-const Full = ({ isBacklog, tabsData, stageOptions, currentBoard, dispatch, cardData, values, isEditingDesc, isOpenChecklistPopover, setOpenChecklistPopover, priorityOptions, currentColumn, hasAssignees, uploadedPreviews, setIsEditingDesc, setFieldValue, setCardStagePosition, disableAssigneeEdit, cardStagePosition, formatForEdit, uploadFile, handleResize }) => {
+const Full = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenChecklistPopover, setOpenChecklistPopover, priorityOptions, uploadedPreviews, setIsEditingDesc, disableAssigneeEdit, formatForEdit, uploadFile, resizeCard, hasAssignees, handleResize }) => {
+    const { values, setFieldValue } = useFormikContext();
+    const dispatch = useDispatch();
     const [isOpenAddDate, setOpenAddDate] = useState(false);
     const [isOpenAddDateFromRight, setOpenAddDateFromRight] = useState(false);
+
     return (
-        <Drawer.Body p="0 0 24px 24px"
-            css={{
-                '&::-webkit-scrollbar': {
-                    width: '8px',
-                },
-                '&::-webkit-scrollbar-track': {
-                    width: '6px',
-                },
-                '&::-webkit-scrollbar-thumb': {
-                    background: "#CBD1D7",
-                    borderRadius: '9999px',
-                },
-            }}
-            overflowX="hidden"
+        <Drawer.Body
+            p="0 0 24px 24px"
+            overflow="hidden"
         >
             <Flex alignItems="flex-start" justifyContent="space-between" gap={6} width="100%" height="calc(100vh - 79px)">
-                <Box width="calc(65% - 12px)">
+                <Box width="calc(65% - 12px)"
+                    css={{
+                        '&::-webkit-scrollbar': {
+                            width: '8px',
+                        },
+                        '&::-webkit-scrollbar-track': {
+                            width: '6px',
+                        },
+                        '&::-webkit-scrollbar-thumb': {
+                            background: "#CBD1D7",
+                            borderRadius: '9999px',
+                        },
+                    }}
+                >
                     <Editable.Root
                         fontSize="24px"
                         fontWeight="600"
@@ -374,7 +378,7 @@ const Full = ({ isBacklog, tabsData, stageOptions, currentBoard, dispatch, cardD
                         {__('Comments and activity', 'zenboards')}
                     </Text>
 
-                    <CommentsAndActivity cardData={cardData} />
+                    <CommentsAndActivity cardData={cardData} resizeCard={resizeCard} />
                 </Box>
             </Flex>
         </Drawer.Body>

@@ -23,8 +23,13 @@ import { loadingIcon } from '../../../../../../../../assets/icons';
 import Labels from '../../Labels';
 import CommentsAndActivity from '../../CommentsAndActivity';
 import CardStage from '../cardStage';
+import { useFormikContext } from 'formik';
+import { useDispatch } from 'react-redux';
 
-const Sidebar = ({isBacklog, tabsData, currentBoard, dispatch, cardData, values, isEditingDesc, isOpenChecklistPopover, setOpenChecklistPopover, priorityOptions, hasAssignees, uploadedPreviews, setIsEditingDesc, setFieldValue, disableAssigneeEdit, formatForEdit, uploadFile, data, isComment, isActivity }) => {
+const Sidebar = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenChecklistPopover, setOpenChecklistPopover, priorityOptions, uploadedPreviews, setIsEditingDesc, disableAssigneeEdit, formatForEdit, uploadFile, resizeCard, hasAssignees, }) => {
+    const { values, setFieldValue } = useFormikContext();
+    const dispatch = useDispatch();
+
     return (
         <Drawer.Body p="0 24px 24px 24px"
             css={{
@@ -314,7 +319,7 @@ const Sidebar = ({isBacklog, tabsData, currentBoard, dispatch, cardData, values,
                 onChange={(e) => Array.from(e.target.files).forEach(uploadFile)}
             />
 
-            <CommentsAndActivity cardData={cardData} />
+            <CommentsAndActivity cardData={cardData} resizeCard={resizeCard} />
         </Drawer.Body>
     );
 };

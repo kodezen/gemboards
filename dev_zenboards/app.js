@@ -4,18 +4,18 @@ import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import { ChakraProvider } from '@chakra-ui/react';
 import { theme } from '@ZBUtils/theme';
 import store from '@ZBRedux/store';
-import Frontend from '@ZBContainers/Frontend';
-import Profile from '@ZBContainers/Frontend/Pages/Profile';
-import Dashboard from '@ZBContainers/Frontend/Pages/Dashboard';
-import Settings from '@ZBContainers/Frontend/Pages/Settings';
 import { path, PrivateRoutes } from '@ZBUtils/helper';
-import Login from '@ZBContainers/Frontend/Pages/Auth/Login';
-import ResetPassword from '@ZBContainers/Frontend/Pages/Auth/ResetPassword';
+import Frontend from '@ZBContainers/frontend';
+import Profile from '@ZBContainers/frontend/Pages/Profile';
+import Dashboard from '@ZBContainers/frontend/Pages/Dashboard';
+import Settings from '@ZBContainers/frontend/Pages/Settings';
+import Login from '@ZBContainers/frontend/Pages/Auth/Login';
+import ResetPassword from '@ZBContainers/frontend/Pages/Auth/ResetPassword';
 import ErrorPage from '@ZBComponents/ErrorPage';
 import Notification from '@ZBComponents/Notification';
 import ProjectView from '@ZBComponents/ProjectsManagement/components/ProjectView';
 import FolderView from '@ZBComponents/ProjectsManagement/components/FolderView';
-import TaskView from '@ZBContainers/Frontend/Pages/TaskView';
+import TaskView from '@ZBContainers/frontend/Pages/TaskView';
 
 import './app.scss';
 

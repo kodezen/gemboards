@@ -88,6 +88,7 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, isBacklog, disableAssigne
             .replace(/<div[^>]*>/g, "")
             .replace(/<\/div>/gi, "\n");
     };
+    
     const handleOpenNewTab = (e) => {
         e.preventDefault();
         const url = window.location.href;
@@ -124,6 +125,24 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, isBacklog, disableAssigne
                         >
                             {({ values, setFieldValue }) => {
                                 const hasAssignees = values?.assignees && values?.assignees?.length > 0;
+
+                                const props = {
+                                    currentBoard,
+                                    cardData,
+                                    isBacklog,
+                                    isEditingDesc,
+                                    isOpenChecklistPopover,
+                                    setOpenChecklistPopover,
+                                    priorityOptions,
+                                    uploadedPreviews,
+                                    setIsEditingDesc,
+                                    disableAssigneeEdit,
+                                    formatForEdit,
+                                    uploadFile,
+                                    resizeCard,
+                                    hasAssignees,
+                                    handleResize,
+                                };
 
                                 return (
                                     <>
@@ -202,65 +221,19 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, isBacklog, disableAssigne
 
                                         {resizeCard === "lg" && (
                                             <Sidebar
-                                                currentBoard={currentBoard}
-                                                dispatch={dispatch}
-                                                cardData={cardData}
-                                                isBacklog={isBacklog}
-                                                values={values}
-                                                setFieldValue={setFieldValue}
-                                                isEditingDesc={isEditingDesc}
-                                                isOpenChecklistPopover={isOpenChecklistPopover}
-                                                setOpenChecklistPopover={setOpenChecklistPopover}
-                                                priorityOptions={priorityOptions}
-                                                hasAssignees={hasAssignees}
-                                                uploadedPreviews={uploadedPreviews}
-                                                setIsEditingDesc={setIsEditingDesc}
-                                                disableAssigneeEdit={disableAssigneeEdit}
-                                                formatForEdit={formatForEdit}
-                                                uploadFile={uploadFile}
+                                                {...props}
                                             />
                                         )}
 
                                         {resizeCard === "xl" && (
                                             <Medium
-                                                currentBoard={currentBoard}
-                                                dispatch={dispatch}
-                                                cardData={cardData}
-                                                isBacklog={isBacklog}
-                                                values={values}
-                                                setFieldValue={setFieldValue}
-                                                isEditingDesc={isEditingDesc}
-                                                isOpenChecklistPopover={isOpenChecklistPopover}
-                                                setOpenChecklistPopover={setOpenChecklistPopover}
-                                                priorityOptions={priorityOptions}
-                                                hasAssignees={hasAssignees}
-                                                uploadedPreviews={uploadedPreviews}
-                                                setIsEditingDesc={setIsEditingDesc}
-                                                disableAssigneeEdit={disableAssigneeEdit}
-                                                formatForEdit={formatForEdit}
-                                                uploadFile={uploadFile}
+                                                {...props}
                                             />
                                         )}
 
                                         {resizeCard === "full" && (
                                             <Full
-                                                isBacklog={isBacklog}
-                                                currentBoard={currentBoard}
-                                                dispatch={dispatch}
-                                                cardData={cardData}
-                                                values={values}
-                                                setFieldValue={setFieldValue}
-                                                isEditingDesc={isEditingDesc}
-                                                isOpenChecklistPopover={isOpenChecklistPopover}
-                                                setOpenChecklistPopover={setOpenChecklistPopover}
-                                                priorityOptions={priorityOptions}
-                                                hasAssignees={hasAssignees}
-                                                uploadedPreviews={uploadedPreviews}
-                                                setIsEditingDesc={setIsEditingDesc}
-                                                disableAssigneeEdit={disableAssigneeEdit}
-                                                formatForEdit={formatForEdit}
-                                                uploadFile={uploadFile}
-                                                handleResize={handleResize}
+                                                {...props}
                                             />
                                         )}
                                     </>

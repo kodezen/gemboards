@@ -146,6 +146,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   UserRoundIcon: () => (/* binding */ UserRoundIcon),
 /* harmony export */   UsersIcon: () => (/* binding */ UsersIcon),
 /* harmony export */   academyLogo: () => (/* binding */ academyLogo),
+/* harmony export */   activeIcon: () => (/* binding */ activeIcon),
 /* harmony export */   arrowRight: () => (/* binding */ arrowRight),
 /* harmony export */   boardIcon: () => (/* binding */ boardIcon),
 /* harmony export */   calenderLIght: () => (/* binding */ calenderLIght),
@@ -164,6 +165,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   personEdit: () => (/* binding */ personEdit),
 /* harmony export */   personJoined: () => (/* binding */ personJoined),
 /* harmony export */   plusIcon: () => (/* binding */ plusIcon),
+/* harmony export */   scrumIcon: () => (/* binding */ scrumIcon),
 /* harmony export */   search: () => (/* binding */ search),
 /* harmony export */   sidebarIcon: () => (/* binding */ sidebarIcon),
 /* harmony export */   star: () => (/* binding */ star),
@@ -1245,6 +1247,32 @@ const sidebarIcon = () => {
     })
   });
 };
+const scrumIcon = () => {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("svg", {
+    xmlns: "http://www.w3.org/2000/svg",
+    width: "14",
+    height: "14",
+    viewBox: "0 0 14 14",
+    fill: "none",
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("path", {
+      d: "M12 9.33333H1.33333V11.3333C1.33333 11.7015 1.63181 12 2 12H11.3333C11.7015 12 12 11.7015 12 11.3333V9.33333ZM1.33333 8H12V5.33333H1.33333V8ZM12 2C12 1.63181 11.7015 1.33333 11.3333 1.33333H2C1.63181 1.33333 1.33333 1.63181 1.33333 2V4H12V2ZM13.3333 11.3333C13.3333 12.4379 12.4379 13.3333 11.3333 13.3333H2C0.895431 13.3333 0 12.4379 0 11.3333V2C0 0.895431 0.895431 0 2 0H11.3333C12.4379 0 13.3333 0.895431 13.3333 2V11.3333Z",
+      fill: "currentColor"
+    })
+  });
+};
+const activeIcon = () => {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("svg", {
+    xmlns: "http://www.w3.org/2000/svg",
+    width: "14",
+    height: "14",
+    viewBox: "0 0 14 14",
+    fill: "none",
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("path", {
+      d: "M12 2C12 1.63181 11.7015 1.33333 11.3333 1.33333H2C1.63181 1.33333 1.33333 1.63181 1.33333 2V11.3333C1.33333 11.7015 1.63181 12 2 12H11.3333C11.7015 12 12 11.7015 12 11.3333V2ZM8.66667 9.33333V3.33333C8.66667 2.96514 8.96514 2.66667 9.33333 2.66667C9.70152 2.66667 10 2.96514 10 3.33333V9.33333C10 9.70152 9.70152 10 9.33333 10C8.96514 10 8.66667 9.70152 8.66667 9.33333ZM3.33333 8V3.33333C3.33333 2.96514 3.63181 2.66667 4 2.66667C4.36819 2.66667 4.66667 2.96514 4.66667 3.33333V8C4.66667 8.36819 4.36819 8.66667 4 8.66667C3.63181 8.66667 3.33333 8.36819 3.33333 8ZM6 6V3.33333C6 2.96514 6.29848 2.66667 6.66667 2.66667C7.03486 2.66667 7.33333 2.96514 7.33333 3.33333V6C7.33333 6.36819 7.03486 6.66667 6.66667 6.66667C6.29848 6.66667 6 6.36819 6 6ZM13.3333 11.3333C13.3333 12.4379 12.4379 13.3333 11.3333 13.3333H2C0.895431 13.3333 0 12.4379 0 11.3333V2C0 0.895431 0.895431 0 2 0H11.3333C12.4379 0 13.3333 0.895431 13.3333 2V11.3333Z",
+      fill: "currentColor"
+    })
+  });
+};
 
 /***/ }),
 
@@ -2196,6 +2224,11 @@ const AdminSettings = () => {
       websock_status: websock_status ? 'running' : 'stopped'
     })).then(() => {
       dispatch((0,_ZBRedux_slices_settingSlice_settingSlice_js__WEBPACK_IMPORTED_MODULE_7__.getSettings)());
+      if (Number(values.logo) !== Number(settings.logo)) {
+        _ZBUtils_helper_js__WEBPACK_IMPORTED_MODULE_3__.API.get(`wp/v2/media/${values.logo}`).then(res => {
+          window.ZenBoardsGlobal.logo_url = res.data.source_url;
+        });
+      }
       action.setSubmitting(false);
     });
   };
@@ -2227,7 +2260,7 @@ const AdminSettings = () => {
               alignItems: 'center',
               gap: '10px',
               children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.Image, {
-                src: `${_ZBUtils_helper_js__WEBPACK_IMPORTED_MODULE_3__.site_url}${settings?.logo}`,
+                src: _ZBUtils_helper_js__WEBPACK_IMPORTED_MODULE_3__.logo_url,
                 alt: "site_logo",
                 width: "36px",
                 objectFit: "cover",
@@ -3760,159 +3793,53 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_12__.createSlice
       const card = column.cards.find(c => Number(c.task_id) === Number(task_id));
       if (!card) return;
       card.comments = card.comments.filter(item => Number(item.id) !== Number(comment_id));
-    }).addCase(_checkList_checkList__WEBPACK_IMPORTED_MODULE_8__.addCheckListInCard.fulfilled, (state, action) => {
-      const {
-        res,
-        board_id,
-        column_id,
-        task_id,
-        sprint_id
-      } = action.payload;
+    })
+    // .addCase(addCheckListInCard.fulfilled, (state, action) => {
+    //     const { res, board_id, column_id, task_id } = action.payload;
 
-      // for sprint card
-      if (sprint_id) {
-        const board = state.scrumBoards.find(b => Number(b.id) === Number(board_id));
-        if (!board) return;
-        const sprint = board.sprints.find(s => Number(s.id) === Number(sprint_id));
-        if (!sprint) return;
-        if (sprint.is_active) {
-          const column = board.columns.find(c => Number(c.id) === Number(column_id));
-          if (!column) return;
-          const card = column.cards.find(c => Number(c.task_id) === Number(task_id));
-          if (!card) return;
-          card.checklist = [...card.checklist, res];
-          return;
-        }
-        const card = sprint.cards.find(c => Number(c.task_id) === Number(task_id));
-        if (!card) return;
-        card.checklist = [...card.checklist, res];
-        return;
-      }
-      ;
+    //     const board = state.data.find(b => Number(b.id) === Number(board_id));
+    //     if (!board) return;
 
-      // for backlog card
-      if (!column_id && !sprint_id) {
-        const board = state.scrumBoards.find(b => Number(b.id) === Number(board_id));
-        if (!board) return;
-        const card = board.backlog_cards.find(c => Number(c.task_id) === Number(task_id));
-        if (!card) return;
-        card.checklist = [...card.checklist, res];
-        return;
-      }
-      const board = state.data.find(b => Number(b.id) === Number(board_id));
-      if (!board) return;
-      const column = board.columns.find(c => Number(c.id) === Number(column_id));
-      if (!column) return;
-      const card = column.cards.find(c => Number(c.task_id) === Number(task_id));
-      if (!card) return;
-      card.checklist = [...card.checklist, res];
-    }).addCase(_checkList_checkList__WEBPACK_IMPORTED_MODULE_8__.deleteCheckListInCard.fulfilled, (state, action) => {
-      const {
-        res,
-        board_id,
-        column_id,
-        task_id,
-        checklist_id,
-        sprint_id
-      } = action.payload;
+    //     const column = board.columns.find(c => Number(c.id) === Number(column_id));
+    //     if (!column) return;
 
-      // for sprint card
-      if (sprint_id) {
-        const board = state.scrumBoards.find(b => Number(b.id) === Number(board_id));
-        if (!board) return;
-        const sprint = board.sprints.find(s => Number(s.id) === Number(sprint_id));
-        if (!sprint) return;
-        if (sprint.is_active) {
-          const column = board.columns.find(c => Number(c.id) === Number(column_id));
-          if (!column) return;
-          const card = column.cards.find(c => Number(c.task_id) === Number(task_id));
-          if (!card) return;
-          card.checklist = card.checklist.filter(checkList => Number(checkList?.id) !== Number(checklist_id));
-          return;
-        }
-        const card = sprint.cards.find(c => Number(c.task_id) === Number(task_id));
-        if (!card) return;
-        card.checklist = card.checklist.filter(checkList => Number(checkList?.id) !== Number(checklist_id));
-        return;
-      }
-      ;
+    //     const card = column.cards.find(c => Number(c.task_id) === Number(task_id));
+    //     if (!card) return;
+    //     card.checklist = [...card.checklist, res];
+    // })
+    // .addCase(deleteCheckListInCard.fulfilled, (state, action) => {
+    //     const { res, board_id, column_id, task_id, checklist_id } = action.payload;
 
-      // for backlog card
-      if (!column_id && !sprint_id) {
-        const board = state.scrumBoards.find(b => Number(b.id) === Number(board_id));
-        if (!board) return;
-        const card = board.backlog_cards.find(c => Number(c.task_id) === Number(task_id));
-        if (!card) return;
-        card.checklist = card.checklist.filter(checkList => Number(checkList?.id) !== Number(checklist_id));
-        return;
-      }
-      const board = state.data.find(b => Number(b.id) === Number(board_id));
-      if (!board) return;
-      const column = board.columns.find(c => Number(c.id) === Number(column_id));
-      if (!column) return;
-      const card = column.cards.find(c => Number(c.task_id) === Number(task_id));
-      if (!card) return;
-      card.checklist = card.checklist.filter(checkList => Number(checkList?.id) !== Number(checklist_id));
-    }).addCase(_checkList_checkList__WEBPACK_IMPORTED_MODULE_8__.toggleCheckListItem.fulfilled, (state, action) => {
-      const {
-        res,
-        board_id,
-        column_id,
-        task_id,
-        checklist_id,
-        is_checked,
-        sprint_id
-      } = action.payload;
+    //     const board = state.data.find(b => Number(b.id) === Number(board_id));
+    //     if (!board) return;
 
-      // for backlog card
-      if (!column_id && !sprint_id) {
-        const board = state.scrumBoards.find(b => Number(b.id) === Number(board_id));
-        if (!board) return;
-        const card = board.backlog_cards.find(c => Number(c.task_id) === Number(task_id));
-        if (!card) return;
-        const checklistItem = card.checklist.find(item => Number(item.id) === Number(checklist_id));
-        if (checklistItem) {
-          checklistItem.is_checked = is_checked;
-        }
-        return;
-      }
+    //     const column = board.columns.find(c => Number(c.id) === Number(column_id));
+    //     if (!column) return;
 
-      // for sprint card
-      if (sprint_id) {
-        const board = state.scrumBoards.find(b => Number(b.id) === Number(board_id));
-        if (!board) return;
-        const sprint = board.sprints.find(s => Number(s.id) === Number(sprint_id));
-        if (!sprint) return;
-        if (sprint.is_active) {
-          const column = board.columns.find(c => Number(c.id) === Number(column_id));
-          if (!column) return;
-          const card = column.cards.find(c => Number(c.task_id) === Number(task_id));
-          if (!card) return;
-          const checklistItem = card.checklist.find(item => Number(item.id) === Number(checklist_id));
-          if (checklistItem) {
-            checklistItem.is_checked = is_checked;
-          }
-          return;
-        }
-        const card = sprint.cards.find(c => Number(c.task_id) === Number(task_id));
-        if (!card) return;
-        const checklistItem = card.checklist.find(item => Number(item.id) === Number(checklist_id));
-        if (checklistItem) {
-          checklistItem.is_checked = is_checked;
-        }
-        return;
-      }
-      const board = state.data.find(b => Number(b.id) === Number(board_id));
-      if (!board) return;
-      const column = board.columns.find(c => Number(c.id) === Number(column_id));
-      if (!column) return;
-      const card = column.cards.find(c => Number(c.task_id) === Number(task_id));
-      if (!card) return;
-      const checklistItem = card.checklist.find(item => Number(item.id) === Number(checklist_id));
-      if (checklistItem) {
-        checklistItem.is_checked = is_checked;
-      }
-    }).addCase(_TaskDetailsActions_TaskDetailsActions__WEBPACK_IMPORTED_MODULE_9__.setTaskPriority.fulfilled, (state, action) => {
+    //     const card = column.cards.find(c => Number(c.task_id) === Number(task_id));
+    //     if (!card) return;
+
+    //     card.checklist = card.checklist.filter(checkList => Number(checkList?.id) !== Number(checklist_id));
+    // })
+    // .addCase(toggleCheckListItem.fulfilled, (state, action) => {
+    //     const { res, board_id, column_id, task_id, checklist_id, is_checked } = action.payload;
+
+    //     const board = state.data.find(b => Number(b.id) === Number(board_id));
+    //     if (!board) return;
+
+    //     const column = board.columns.find(c => Number(c.id) === Number(column_id));
+    //     if (!column) return;
+
+    //     const card = column.cards.find(c => Number(c.task_id) === Number(task_id));
+    //     if (!card) return;
+
+    //     const checklistItem = card.checklist.find(item => Number(item.id) === Number(checklist_id));
+    //     if (checklistItem) {
+    //         checklistItem.is_checked = is_checked;
+    //     }
+
+    // })
+    .addCase(_TaskDetailsActions_TaskDetailsActions__WEBPACK_IMPORTED_MODULE_9__.setTaskPriority.fulfilled, (state, action) => {
       const {
         board_id,
         column_id,
@@ -6079,6 +6006,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   is_admin: () => (/* binding */ is_admin),
 /* harmony export */   is_rtl: () => (/* binding */ is_rtl),
 /* harmony export */   kodeZenCustomColors: () => (/* binding */ kodeZenCustomColors),
+/* harmony export */   logo_url: () => (/* binding */ logo_url),
 /* harmony export */   makeRequest: () => (/* binding */ makeRequest),
 /* harmony export */   namespace: () => (/* binding */ namespace),
 /* harmony export */   nonce: () => (/* binding */ nonce),
@@ -6123,7 +6051,8 @@ const {
   rest_url,
   route_path,
   site_url,
-  app_route
+  app_route,
+  logo_url
 } = window.ZenBoardsGlobal;
 const API = axios__WEBPACK_IMPORTED_MODULE_3__["default"].create({
   baseURL: rest_url,

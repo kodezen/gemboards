@@ -8,6 +8,7 @@ use ZenBoards\Classes\Exception\ZenboardsException;
 use ZenBoards\entities\CardAssignee as AssigneeEntity;
 use ZenBoards\Entities\TaskAttachment;
 use ZenBoards\Entities\TaskChecklist;
+use ZenBoards\Entities\TaskChecklistGroup;
 
 trait Card {
 
@@ -107,6 +108,14 @@ trait Card {
 	public static function get_checklist( int $id ) {
 		try {
 			return ( new TaskChecklist( $id ) );
+		} catch ( ZenboardsException $e ) {
+			return false;
+		}
+	}
+
+	public static function get_checklist_group( int $id ) {
+		try {
+			return ( new TaskChecklistGroup( $id ) );
 		} catch ( ZenboardsException $e ) {
 			return false;
 		}
