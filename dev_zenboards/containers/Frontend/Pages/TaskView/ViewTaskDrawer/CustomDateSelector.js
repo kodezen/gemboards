@@ -1,8 +1,8 @@
 import React, { useRef, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { Button, Flex, Input, Separator, Text } from '@chakra-ui/react';
-import DatePicker from 'react-datepicker';
-import 'react-datepicker/dist/react-datepicker.css';
+// import DatePicker from 'react-datepicker';
+// import 'react-datepicker/dist/react-datepicker.css';
 import { formatDateForTaskDetails } from '@ZBUtils/helper';
 import { useFormikContext } from 'formik';
 import { useClickOutside } from '@ZBHooks/index';
@@ -58,12 +58,12 @@ const CustomDateDropdown = ({ setIsOpen, top, left, dropDownType }) => {
                 />
             </Flex>
 
-            <DatePicker
+            {/* <DatePicker
                 selected={values?.due_date}
                 onChange={(date) => setData(date)}
                 dateFormat="yyyy-MM-dd"
                 inline
-            />
+            /> */}
 
             <Separator width="100%" m="16px 0" />
 
