@@ -110,7 +110,7 @@ const CreateSprint = ({
                     }
 
                     if (values?.id && !values?.is_active && !values?.is_completed) {
-                        if(!values?.cards?.length){
+                        if(!currentSprint?.cards?.length){
                             dispatch(showNotification({
                                 message: __('Sprint must have at least one card', 'zenboards'),
                                 isShow: true,
