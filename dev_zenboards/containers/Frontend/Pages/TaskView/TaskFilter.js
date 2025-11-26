@@ -209,7 +209,7 @@ const TaskFilter = ({
                       </Flex>
                     </Flex>
 
-                    {/* <Box
+                    <Box
                       p="12px 16px"
                       width="100%"
                       bg="var(--zenboards-secondary-color)"
@@ -217,7 +217,7 @@ const TaskFilter = ({
                       borderTop="1px solid var(--zenboards-border-color)"
                     >
                       <Text color="var(--zenboards-font-black)" fontSize="14px" fontWeight="500">
-                        {__('Stage', 'zenboards')}<MarketingTag tag={__('Coming Soon', 'zenboards')} />
+                        {__('Stage', 'zenboards')} <MarketingTag tag={__('Coming Soon', 'zenboards')} />
                       </Text>
                     </Box>
 
@@ -241,7 +241,7 @@ const TaskFilter = ({
                       borderTop="1px solid var(--zenboards-border-color)"
                     >
                       <Text color="var(--zenboards-font-black)" fontSize="14px" fontWeight="500">
-                        {__('Status', 'zenboards')}<MarketingTag tag={__('Coming Soon', 'zenboards')} />
+                        {__('Status', 'zenboards')} <MarketingTag tag={__('Coming Soon', 'zenboards')} />
                       </Text>
                     </Box>
 
@@ -264,7 +264,7 @@ const TaskFilter = ({
                       borderTop="1px solid var(--zenboards-border-color)"
                     >
                       <Text color="var(--zenboards-font-black)" fontSize="14px" fontWeight="500">
-                        {__('Label', 'zenboards')}<MarketingTag tag={__('Coming Soon', 'zenboards')} />
+                        {__('Label', 'zenboards')} <MarketingTag tag={__('Coming Soon', 'zenboards')} />
                       </Text>
                     </Box>
 
@@ -287,7 +287,7 @@ const TaskFilter = ({
                       borderTop="1px solid var(--zenboards-border-color)"
                     >
                       <Text color="var(--zenboards-font-black)" fontSize="14px" fontWeight="500">
-                        {__('Priority', 'zenboards')}<MarketingTag tag={__('Coming Soon', 'zenboards')} />
+                        {__('Priority', 'zenboards')} <MarketingTag tag={__('Coming Soon', 'zenboards')} />
                       </Text>
                     </Box>
 
@@ -300,7 +300,7 @@ const TaskFilter = ({
                       showClear
                       _defaultValue={stage || undefined}
                       onChange={(value) => setStage(value || '')}
-                    /> */}
+                    />
                   </Flex>
                 </Form>
               </Formik>

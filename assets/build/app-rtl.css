@@ -1584,6 +1584,65 @@ body {
   padding-top: 0;
   padding-bottom: 0;
 }
+.zenboards-select--task-column-priority {
+  width: auto;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+}
+.zenboards-select--task-column-priority .zenboards-select__control {
+  color: var(--zenboards-font-black);
+  border: none;
+  min-height: auto;
+  padding: 0px;
+  background: transparent;
+  cursor: pointer;
+}
+.zenboards-select--task-column-priority .zenboards-select__value-container {
+  padding: 0;
+}
+.zenboards-select--task-column-priority .zenboards-select__indicator-separator {
+  display: none;
+}
+.zenboards-select--task-column-priority .zenboards-select__indicator {
+  display: none;
+}
+.zenboards-select--task-column-priority .zenboards-select__input-container {
+  padding: 0;
+  margin: 0;
+}
+.zenboards-select--task-column-priority .zenboards-select__single-value {
+  margin: 0;
+}
+.zenboards-select--task-column-priority .zenboards-select__single-value span {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  padding: 8px 4px;
+  color: var(--zenboards-font-black);
+}
+.zenboards-select--task-column-priority .zenboards-select__placeholder {
+  margin-right: 0;
+  margin-left: 0;
+}
+.zenboards-select--task-column-priority .zenboards-select__dropdown-indicator {
+  padding: 0;
+  color: var(--zenboards-font-color);
+  font-weight: 500;
+}
+.zenboards-select--task-column-priority .zenboards-select__option {
+  width: 100%;
+}
+.zenboards-select--task-column-priority .zenboards-select__menu {
+  padding: 0 4px;
+  white-space: nowrap;
+  width: -moz-fit-content;
+  width: fit-content;
+}
+.zenboards-select--task-column-priority .zenboards-select__menu-list {
+  padding-top: 0;
+  padding-bottom: 0;
+}
 .zenboards-select--clear {
   width: auto;
   font-size: 12px;
