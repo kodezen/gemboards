@@ -21,8 +21,9 @@ export const {
 	site_url,
 	app_route,
 	logo_url,
-	is_pro,
 } = window.ZenBoardsGlobal;
+
+export const is_pro = Boolean(window.ZenBoardsGlobal.is_pro)
 
 export const API = axios.create({
 	baseURL: rest_url,

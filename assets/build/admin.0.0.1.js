@@ -6053,9 +6053,9 @@ const {
   route_path,
   site_url,
   app_route,
-  logo_url,
-  is_pro
+  logo_url
 } = window.ZenBoardsGlobal;
+const is_pro = Boolean(window.ZenBoardsGlobal.is_pro);
 const API = axios__WEBPACK_IMPORTED_MODULE_3__["default"].create({
   baseURL: rest_url,
   headers: {

@@ -6,7 +6,7 @@ import { Box, Button, Flex, Icon, Text } from '@chakra-ui/react';
 import ZBMenu from '@ZBComponents/Chakra/ZBMenu';
 import CreateFolder from './CreateFolder';
 import CreateBoard from './CreateBoard';
-import { current_user_can } from '@ZBUtils/helper';
+import { current_user_can, is_pro } from '@ZBUtils/helper';
 import { reactRenderIcon } from '@ZBComponents/IconPicker/helper';
 import { showNotification } from '@ZBRedux/slices/notificationSlice/notificationSlice';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -72,41 +72,48 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
 
     const getCreateMenuItems = (itemId) => [
         {
-            icon: folderIcon,
-            label: __('Folder', 'zenboards'),
-            desc: __('Organize tasks and files', 'zenboards'),
-            value: 'folder',
-            styles: { marginBottom: '10px' },
-            onClick: () => {
-                setProjectId(itemId);
-                setOpenFolderModal(true);
-            }
+            type: "group",
+            label: "Create",
+            items: [
+                {
+                    icon: folderIcon,
+                    label: __('Folder', 'zenboards'),
+                    desc: __('Organize tasks and files', 'zenboards'),
+                    value: 'folder',
+                    styles: { marginBottom: '10px' },
+                    onClick: () => {
+                        setProjectId(itemId);
+                        setOpenFolderModal(true);
+                    }
+                },
+                {
+                    icon: projectIcon,
+                    label: __('Kanban', 'zenboards'),
+                    desc: __('Manage workflow with boards', 'zenboards'),
+                    value: 'kanban',
+                    styles: { marginBottom: '10px' },
+                    onClick: () => {
+                        setBoardID(0);
+                        setProjectId(itemId);
+                        setOpenBoardModal(true);
+                        setBoardType('kanban');
+                    }
+                },
+                {
+                    icon: scrumIcon,
+                    label: __('Scrum', 'zenboards'),
+                    desc: __('Plan and track work in sprints', 'zenboards'),
+                    value: 'scrum',
+                    is_pro: true,
+                    onClick: () => {
+                        setBoardID(0);
+                        setProjectId(itemId);
+                        setOpenBoardModal(true);
+                        setBoardType('scrum');
+                    },
+                }
+            ],
         },
-        {
-            icon: projectIcon,
-            label: __('Kanban', 'zenboards'),
-            desc: __('Manage workflow with boards', 'zenboards'),
-            value: 'kanban',
-            styles: { marginBottom: '10px' },
-            onClick: () => {
-                setBoardID(0);
-                setProjectId(itemId);
-                setOpenBoardModal(true);
-                setBoardType('kanban');
-            }
-        },
-        {
-            icon: scrumIcon,
-            label: __('Scrum', 'zenboards'),
-            desc: __('Plan and track work in sprints', 'zenboards'),
-            value: 'scrum',
-            onClick: () => {
-                setBoardID(0);
-                setProjectId(itemId);
-                setOpenBoardModal(true);
-                setBoardType('scrum');
-            },
-        }
     ];
 
     return (
