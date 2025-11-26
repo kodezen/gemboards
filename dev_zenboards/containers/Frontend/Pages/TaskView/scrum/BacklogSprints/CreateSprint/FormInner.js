@@ -50,7 +50,7 @@ export const mergeDateAndTime = (date="", time = "") => {
     const d = new Date(date);
     const [hours, minutes] = time?.split(":");
     d.setHours(parseInt(hours), parseInt(minutes), 0, 0);
-    const iso = d.toISOString();
+    const iso = d?.toISOString();
     return iso.slice(0, 10) + " " + iso.slice(11, 16);
 };
 
@@ -82,8 +82,8 @@ const FormInner = ({ completeSprintOptions , isNew}) => {
     }
 
     useEffect(() => {
-        setFieldValue("start_date", mergeDateAndTime(dateTime.startDate, dateTime.startTime));
-        setFieldValue("end_date", mergeDateAndTime(dateTime.endDate, dateTime.endTime))
+        if(dateTime.startDate) setFieldValue("start_date", mergeDateAndTime(dateTime.startDate, dateTime.startTime));
+        if(dateTime.endDate) setFieldValue("end_date", mergeDateAndTime(dateTime.endDate, dateTime.endTime))
     }, [dateTime, isNew])
 
     return values.is_active ? (

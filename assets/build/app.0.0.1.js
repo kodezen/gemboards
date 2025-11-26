@@ -24958,7 +24958,7 @@ const mergeDateAndTime = (date = "", time = "") => {
   const d = new Date(date);
   const [hours, minutes] = time?.split(":");
   d.setHours(parseInt(hours), parseInt(minutes), 0, 0);
-  const iso = d.toISOString();
+  const iso = d?.toISOString();
   return iso.slice(0, 10) + " " + iso.slice(11, 16);
 };
 const FormInner = ({
@@ -24995,8 +24995,8 @@ const FormInner = ({
     }
   };
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
-    setFieldValue("start_date", mergeDateAndTime(dateTime.startDate, dateTime.startTime));
-    setFieldValue("end_date", mergeDateAndTime(dateTime.endDate, dateTime.endTime));
+    if (dateTime.startDate) setFieldValue("start_date", mergeDateAndTime(dateTime.startDate, dateTime.startTime));
+    if (dateTime.endDate) setFieldValue("end_date", mergeDateAndTime(dateTime.endDate, dateTime.endTime));
   }, [dateTime, isNew]);
   return values.is_active ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(CompleteSprintForm, {
     setFieldValue: setFieldValue,
