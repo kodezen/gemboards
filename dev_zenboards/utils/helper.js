@@ -20,7 +20,8 @@ export const {
 	route_path,
 	site_url,
 	app_route,
-	logo_url
+	logo_url,
+	is_pro,
 } = window.ZenBoardsGlobal;
 
 export const API = axios.create({

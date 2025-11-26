@@ -6004,6 +6004,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   handleSliceSuccess: () => (/* binding */ handleSliceSuccess),
 /* harmony export */   initialColumnData: () => (/* binding */ initialColumnData),
 /* harmony export */   is_admin: () => (/* binding */ is_admin),
+/* harmony export */   is_pro: () => (/* binding */ is_pro),
 /* harmony export */   is_rtl: () => (/* binding */ is_rtl),
 /* harmony export */   kodeZenCustomColors: () => (/* binding */ kodeZenCustomColors),
 /* harmony export */   logo_url: () => (/* binding */ logo_url),
@@ -6052,7 +6053,8 @@ const {
   route_path,
   site_url,
   app_route,
-  logo_url
+  logo_url,
+  is_pro
 } = window.ZenBoardsGlobal;
 const API = axios__WEBPACK_IMPORTED_MODULE_3__["default"].create({
   baseURL: rest_url,
