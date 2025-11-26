@@ -24976,10 +24976,6 @@ const FormInner = ({
     endDate: getDateAfterWeeks(1),
     endTime: getLocalTime()
   });
-  console.log({
-    dateTime,
-    values
-  });
   const dateAccodingToweek = week => {
     if (week === 'custom') {
       setDateTime({
@@ -25077,7 +25073,7 @@ const FormInner = ({
                   ...dateTime,
                   startDate: new Date(newValue.startDate)
                 });
-              } else {
+              } else if (newValue.startDate) {
                 setDateTime({
                   ...dateTime,
                   startDate: new Date(newValue.startDate),
@@ -25125,10 +25121,14 @@ const FormInner = ({
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(_ZBComponents_DateTimePicker__WEBPACK_IMPORTED_MODULE_11__["default"], {
             primaryColor: "white",
             value: dateTime.endDate,
-            onChange: newValue => setDateTime({
-              ...dateTime,
-              endDate: new Date(newValue.endDate)
-            }),
+            onChange: newValue => {
+              if (newValue.endDate) {
+                setDateTime({
+                  ...dateTime,
+                  endDate: new Date(newValue.endDate)
+                });
+              }
+            },
             showShortcuts: true,
             isDisabled: dateTime.duration !== 'custom'
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Input, {
@@ -25353,7 +25353,14 @@ const CreateSprint = ({
           return;
         }
         if (values?.id && !values?.is_active && !values?.is_completed) {
-          values.start_date = new Date();
+          if (!values?.cards?.length) {
+            dispatch((0,_ZBRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_6__.showNotification)({
+              message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Sprint must have at least one card', 'zenboards'),
+              isShow: true,
+              type: 'error'
+            }));
+            return;
+          }
           dispatch((0,_ZBRedux_slices_BoardSlice_sprints_sprints__WEBPACK_IMPORTED_MODULE_5__.startSprint)(values)).then(() => dispatch((0,_ZBRedux_slices_BoardSlice_BoardSlice__WEBPACK_IMPORTED_MODULE_7__.getBoard)(currentBoard?.id))).finally(() => {
             onClose();
             setSubmitting(false);

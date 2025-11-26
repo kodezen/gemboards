@@ -63,8 +63,7 @@ const FormInner = ({ completeSprintOptions , isNew}) => {
         startTime: getLocalTime(), 
         endDate: getDateAfterWeeks(1), 
         endTime: getLocalTime(),
-    }); 
-    console.log({dateTime, values})
+    });
     
     const dateAccodingToweek = (week) => {
         if(week === 'custom') {
@@ -80,7 +79,7 @@ const FormInner = ({ completeSprintOptions , isNew}) => {
             })
         }
     }
-
+    
     useEffect(() => {
         if(dateTime.startDate) setFieldValue("start_date", mergeDateAndTime(dateTime.startDate, dateTime.startTime));
         if(dateTime.endDate) setFieldValue("end_date", mergeDateAndTime(dateTime.endDate, dateTime.endTime))
@@ -135,7 +134,7 @@ const FormInner = ({ completeSprintOptions , isNew}) => {
                                         ...dateTime,
                                         startDate: new Date(newValue.startDate)
                                     })
-                                } else {
+                                } else if(newValue.startDate) {
                                     setDateTime({
                                         ...dateTime,
                                         startDate: new Date(newValue.startDate),
@@ -176,10 +175,14 @@ const FormInner = ({ completeSprintOptions , isNew}) => {
                         <DateTimePicker
                             primaryColor={"white"} 
                             value={dateTime.endDate} 
-                            onChange={(newValue) => setDateTime({
-                                ...dateTime,
-                                endDate: new Date(newValue.endDate)
-                            })} 
+                            onChange={(newValue) => {
+                                if(newValue.endDate) {
+                                    setDateTime({
+                                        ...dateTime,
+                                        endDate: new Date(newValue.endDate)
+                                    })
+                                }
+                            }} 
                             showShortcuts={true} 
                             isDisabled={dateTime.duration !== 'custom'}
                         />
