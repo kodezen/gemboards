@@ -80,6 +80,7 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
                     label: __('Folder', 'zenboards'),
                     desc: __('Organize tasks and files', 'zenboards'),
                     value: 'folder',
+                    is_pro: true,
                     styles: { marginBottom: '10px' },
                     onClick: () => {
                         setProjectId(itemId);

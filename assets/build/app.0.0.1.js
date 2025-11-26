@@ -9433,6 +9433,7 @@ const ProjectMenus = ({
       label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Folder', 'zenboards'),
       desc: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Organize tasks and files', 'zenboards'),
       value: 'folder',
+      is_pro: true,
       styles: {
         marginBottom: '10px'
       },
