@@ -166,6 +166,17 @@ const CommentsAndActivity = ({ cardData, resizeCard }) => {
                                                     maxHeight="200px"
                                                     style={{ caretColor: 'var(--zenboards-primary-color)', outlineColor: 'transparent' }}
                                                     value={editComment.content}
+                                                    onBlur={() => {
+                                                        dispatch(updateTaskComment({
+                                                            comment: editComment.content,
+                                                            comment_id: editComment.id,
+                                                            task_id: values.task_id,
+                                                            column_id: values?.column_id,
+                                                            board_id: values?.board_id
+                                                        })).then(() => {
+                                                            handleCancel()
+                                                        })
+                                                    }}
                                                     onChange={(e) => setEditComment({
                                                         id: item.id,
                                                         content: e.target.value
