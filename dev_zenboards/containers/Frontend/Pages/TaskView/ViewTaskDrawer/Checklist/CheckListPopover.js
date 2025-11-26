@@ -242,7 +242,7 @@ const CheckListPopover = ({ checkListData, setCheckListData, showPlaceHolder, se
                                     w="100%"
                                     gap={'10px'}
                                     borderBottom="1px solid var(--zenboards-border-color)"
-                                    onClick={() => handleToggle(task.id, checkListGroup.id)} 
+                                    onClick={() => handleToggle(task.id, checkListGroup.id)}
                                 >
                                     {task?.is_checked ? (
                                         <Icon
@@ -324,6 +324,7 @@ const CheckListPopover = ({ checkListData, setCheckListData, showPlaceHolder, se
                                     />
                                 </Flex>
                             ))}
+
                             {(Number(showPlaceHolder) === Number(checkListGroup.id)) && (
                                 <Flex alignItems={'center'} gap={'8px'} border="1px solid var(--zenboards-primary-color)" borderRadius="4px" margin="4px 8px">
                                     <Input
@@ -385,26 +386,29 @@ const CheckListPopover = ({ checkListData, setCheckListData, showPlaceHolder, se
                                     </Button>
                                 </Flex>
                             )}
-                            <Button
-                                onClick={() => setShowPlaceHolder(checkListGroup.id)}
-                                display="flex"
-                                gap={1}
-                                alignItems="center"
-                                justifyContent="flex-start"
-                                size="xs"
-                                bg="transparent"
-                                color="var(--zenboards-font-black)"
-                                lineHeight="16px"
-                                fontSize="12px"
-                                fontWeight="500"
-                                height="auto"
-                                minWidth="auto"
-                                padding="16px 40px"
-                            >
-                                <GoPlus /> {__("Add another item", "zenboards")}
-                            </Button>
+
+                            {Number(showPlaceHolder) !== Number(checkListGroup.id) && (
+                                <Button
+                                    onClick={() => setShowPlaceHolder(checkListGroup.id)}
+                                    display="flex"
+                                    gap={1}
+                                    alignItems="center"
+                                    justifyContent="flex-start"
+                                    size="xs"
+                                    bg="transparent"
+                                    color="var(--zenboards-font-black)"
+                                    lineHeight="16px"
+                                    fontSize="12px"
+                                    fontWeight="500"
+                                    height="auto"
+                                    minWidth="auto"
+                                    padding="16px 40px"
+                                >
+                                    <GoPlus /> {__("Add another item", "zenboards")}
+                                </Button>
+                            )}
                         </Flex>
-                    </Box >
+                    </Box>
                 )
             })}
         </>

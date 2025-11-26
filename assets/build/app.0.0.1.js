@@ -17951,7 +17951,6 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-
 const CheckListPopover = ({
   checkListData,
   setCheckListData,
@@ -18303,7 +18302,7 @@ const CheckListPopover = ({
               mr: "10px",
               children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Save', 'zenboards')
             })]
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_19__.Button, {
+          }), Number(showPlaceHolder) !== Number(checkListGroup.id) && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_19__.Button, {
             onClick: () => setShowPlaceHolder(checkListGroup.id),
             display: "flex",
             gap: 1,
@@ -18364,7 +18363,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-const CreateChecklist = ({
+const Checklist = ({
   isOpenChecklistPopover,
   setOpenChecklistPopover
 }) => {
@@ -18386,15 +18385,6 @@ const CreateChecklist = ({
           items: []
         }]);
         setShowPlaceHolder(res.id);
-        // makeRequest('add_checklist_item', {
-        //     label: labelData,
-        //     checklist_group_id: res.id 
-        // }).then((itemRes) => {
-        //     setCheckListData(prev => [...prev, {
-        //         ...res,
-        //         items: [{...itemRes}]
-        //     }])
-        // })
       }
       setShowPlaceGroupHolder(false);
       setOpenChecklistPopover(false);
@@ -18512,7 +18502,7 @@ const CreateChecklist = ({
     })]
   });
 };
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (CreateChecklist);
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (Checklist);
 
 /***/ }),
 
