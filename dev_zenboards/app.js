@@ -17,6 +17,7 @@ import ProjectView from '@ZBComponents/ProjectsManagement/components/ProjectView
 import FolderView from '@ZBComponents/ProjectsManagement/components/FolderView';
 import TaskView from '@ZBContainers/frontend/Pages/TaskView';
 
+import './tailwind.scss';
 import './app.scss';
 
 const basePathName = () => {
@@ -86,6 +87,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const root = createRoot(container);
     root.render(
       <Provider store={store}>
+
+            <div className="bg-blue-600 text-red p-4 rounded-xl test-tailwind">
+                Works!
+            </div>
+
         <ChakraProvider value={theme}>
           <Notification />
           <RouterProvider router={routes} />
