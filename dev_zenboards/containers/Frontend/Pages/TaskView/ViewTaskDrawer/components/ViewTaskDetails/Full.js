@@ -14,7 +14,7 @@ import ResizeAbleTextArea from '@ZBComponents/ResizeAbleTextArea';
 import { removeMemberFromCard } from '@ZBRedux/slices/BoardSlice/cardMember/cardMember';
 import ZenBoardsTooltip from '@ZBComponents/ZenBoardsTooltip';
 import AttachmentViewer from '@ZBComponents/AttachmentViewer';
-import CheckListPopover from '../../Checklist/CheckListPopover';
+import Checklist from '../../Checklist';
 import { loadingIcon } from '../../../../../../../../assets/icons';
 import Labels from '../../Labels';
 import CustomDateDropdown from '../../CustomDateSelector';
@@ -340,7 +340,7 @@ const Full = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenChecklis
                     )}
 
                     {/* Checklist */}
-                    <CheckListPopover
+                    <Checklist
                         isOpenChecklistPopover={isOpenChecklistPopover}
                         setOpenChecklistPopover={setOpenChecklistPopover}
                     />
