@@ -21,7 +21,7 @@ import { useEffect } from "react";
 import { getBoard } from "@ZBRedux/slices/BoardSlice/BoardSlice";
 import { getMemberListOfBoard } from "@ZBRedux/slices/BoardSlice/boardMember/boardMember";
 import { handleDragEnd as handleBacklogDragEnd } from "../../helper";
-import { areColumnsEqual } from "@ZBUtils/helper";
+import { areColumnsEqual, is_pro } from "@ZBUtils/helper";
 import BacklogSprint from "../BacklogSprints";
 
 /**
@@ -65,7 +65,7 @@ export default function Backlog() {
     const allColumnsRef = useRef(matchedSprints);
 
     useEffect(() => {
-        if (matchedBoard && matchedSprints.length > 0) return;
+        if ((matchedBoard && matchedSprints.length > 0) || !is_pro) return;
         setIsLoading(true);
         dispatch(getBoard(urlBoardId)).then(({ payload }) => {
             const incoming = payload?.sprints || [];
