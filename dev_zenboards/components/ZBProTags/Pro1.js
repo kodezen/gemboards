@@ -7,10 +7,12 @@ const Pro1 = ({
     children,
     title = __('Upgrade to unlock activity', 'zenboards'),
     subtitle = __(`That feature isn't available on your current plan`, 'zenboards'),
+    opacity = 0.4,
+    height = "300px",
 }) => {
     return (
-        <Box position="relative" height="280px">
-            <Box opacity={0.4}>
+        <Box position="relative" height={height} bg="linear-gradient(180deg, rgba(246, 247, 248, 0.00) 0%, rgba(246, 247, 248, 0.80) 49.95%, #F6F7F8 100%)">
+            <Box opacity={opacity}>
                 {children}
             </Box>
 
@@ -20,7 +22,6 @@ const Pro1 = ({
                 left="0"
                 width="100%"
                 height="160px"
-                bg=" linear-gradient(180deg, rgba(246, 247, 248, 0.00) 0%, rgba(246, 247, 248, 0.80) 49.95%, #F6F7F8 100%)"
                 pointerEvents="none"
             />
 

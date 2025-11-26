@@ -11630,13 +11630,16 @@ __webpack_require__.r(__webpack_exports__);
 const Pro1 = ({
   children,
   title = (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Upgrade to unlock activity', 'zenboards'),
-  subtitle = (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)(`That feature isn't available on your current plan`, 'zenboards')
+  subtitle = (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)(`That feature isn't available on your current plan`, 'zenboards'),
+  opacity = 0.4,
+  height = "300px"
 }) => {
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Box, {
     position: "relative",
-    height: "280px",
+    height: height,
+    bg: "linear-gradient(180deg, rgba(246, 247, 248, 0.00) 0%, rgba(246, 247, 248, 0.80) 49.95%, #F6F7F8 100%)",
     children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Box, {
-      opacity: 0.4,
+      opacity: opacity,
       children: children
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Box, {
       position: "absolute",
@@ -11644,7 +11647,6 @@ const Pro1 = ({
       left: "0",
       width: "100%",
       height: "160px",
-      bg: " linear-gradient(180deg, rgba(246, 247, 248, 0.00) 0%, rgba(246, 247, 248, 0.80) 49.95%, #F6F7F8 100%)",
       pointerEvents: "none"
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Box, {
       position: "absolute",
@@ -18733,6 +18735,7 @@ const CommentsAndActivity = ({
   cardData,
   resizeCard
 }) => {
+  var _cardData$activity;
   const [editComment, setEditComment] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({
     id: null,
     content: ''
@@ -18843,43 +18846,48 @@ const CommentsAndActivity = ({
             })]
           }, item.id))
         }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_ZBComponents_ZBProTags_Pro1__WEBPACK_IMPORTED_MODULE_4__["default"], {
+          opacity: 1,
           children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_12__.Box, {
             p: resizeCard === "full" ? "0 16px" : "0 24px",
-            children: cardData?.activity.slice(0, 4).map(item => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Flex, {
-              gap: "8px",
-              width: "100%",
-              alignItems: "center",
-              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.AvatarRoot, {
-                size: "xs",
-                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.AvatarFallback, {
-                  name: item.name || item.author
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.AvatarImage, {
-                  src: item?.avatar
+            children: ((_cardData$activity = cardData?.activity) !== null && _cardData$activity !== void 0 ? _cardData$activity : []).slice(0, 3).map((item, index) => {
+              const opacityLevels = [1, 0.6, 0.3];
+              return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Flex, {
+                gap: "8px",
+                width: "100%",
+                alignItems: "center",
+                opacity: opacityLevels[index],
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.AvatarRoot, {
+                  size: "xs",
+                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.AvatarFallback, {
+                    name: item.name || item.author
+                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_13__.AvatarImage, {
+                    src: item?.avatar
+                  })]
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Flex, {
+                  direction: "column",
+                  p: "6px 12px 6px 0",
+                  borderRadius: "4px",
+                  width: "calc(100% - 39px)",
+                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.Text, {
+                    dangerouslySetInnerHTML: {
+                      __html: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)(
+                      //translate : %s content
+                      (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('%s', "zenboards"), item.content)
+                    },
+                    fontSize: "14px",
+                    fontWeight: "400",
+                    color: "var(--zenboards-font-black)",
+                    wordBreak: "break-all"
+                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.Text, {
+                    fontSize: "14px",
+                    fontWeight: "400",
+                    color: "var(--zenboards-font-color)",
+                    wordBreak: "break-all",
+                    children: item?.date_time
+                  })]
                 })]
-              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Flex, {
-                direction: "column",
-                p: "6px 12px 6px 0",
-                borderRadius: "4px",
-                width: "calc(100% - 39px)",
-                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.Text, {
-                  dangerouslySetInnerHTML: {
-                    __html: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)(
-                    //translate : %s content
-                    (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('%s', "zenboards"), item.content)
-                  },
-                  fontSize: "14px",
-                  fontWeight: "400",
-                  color: "var(--zenboards-font-black)",
-                  wordBreak: "break-all"
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_11__.Text, {
-                  fontSize: "14px",
-                  fontWeight: "400",
-                  color: "var(--zenboards-font-color)",
-                  wordBreak: "break-all",
-                  children: item?.date_time
-                })]
-              })]
-            }, item.id))
+              }, item.id);
+            })
           })
         })
       })]

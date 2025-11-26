@@ -135,45 +135,48 @@ const CommentsAndActivity = ({ cardData, resizeCard }) => {
                                 ))}
                             </Box>
                         ) : (
-                            <Pro1>
+                            <Pro1 opacity={1}>
                                 <Box p={resizeCard === "full" ? "0 16px" : "0 24px"}>
-                                    {cardData?.activity.slice(0, 4).map((item) => (
-                                        <Flex gap="8px" width="100%" alignItems="center" key={item.id}>
-                                            <AvatarRoot size="xs">
-                                                <AvatarFallback name={item.name || item.author} />
-                                                <AvatarImage src={item?.avatar} />
-                                            </AvatarRoot>
+                                    {(cardData?.activity ?? []).slice(0, 3).map((item, index) => {
+                                        const opacityLevels = [1, 0.6, 0.3];
+                                        return (
+                                            <Flex gap="8px" width="100%" alignItems="center" key={item.id} opacity={opacityLevels[index]}>
+                                                <AvatarRoot size="xs">
+                                                    <AvatarFallback name={item.name || item.author} />
+                                                    <AvatarImage src={item?.avatar} />
+                                                </AvatarRoot>
 
-                                            <Flex
-                                                direction="column"
-                                                p="6px 12px 6px 0"
-                                                borderRadius="4px"
-                                                width="calc(100% - 39px)"
-                                            >
-                                                <Text
-                                                    dangerouslySetInnerHTML={{
-                                                        __html: sprintf(
-                                                            //translate : %s content
-                                                            __('%s', "zenboards"),
-                                                            item.content
-                                                        )
-                                                    }}
-                                                    fontSize="14px"
-                                                    fontWeight="400"
-                                                    color="var(--zenboards-font-black)"
-                                                    wordBreak="break-all"
-                                                />
-                                                <Text
-                                                    fontSize="14px"
-                                                    fontWeight="400"
-                                                    color="var(--zenboards-font-color)"
-                                                    wordBreak="break-all"
+                                                <Flex
+                                                    direction="column"
+                                                    p="6px 12px 6px 0"
+                                                    borderRadius="4px"
+                                                    width="calc(100% - 39px)"
                                                 >
-                                                    {item?.date_time}
-                                                </Text>
+                                                    <Text
+                                                        dangerouslySetInnerHTML={{
+                                                            __html: sprintf(
+                                                                //translate : %s content
+                                                                __('%s', "zenboards"),
+                                                                item.content
+                                                            )
+                                                        }}
+                                                        fontSize="14px"
+                                                        fontWeight="400"
+                                                        color="var(--zenboards-font-black)"
+                                                        wordBreak="break-all"
+                                                    />
+                                                    <Text
+                                                        fontSize="14px"
+                                                        fontWeight="400"
+                                                        color="var(--zenboards-font-color)"
+                                                        wordBreak="break-all"
+                                                    >
+                                                        {item?.date_time}
+                                                    </Text>
+                                                </Flex>
                                             </Flex>
-                                        </Flex>
-                                    ))}
+                                        )
+                                    })}
                                 </Box>
                             </Pro1>
                         )}
