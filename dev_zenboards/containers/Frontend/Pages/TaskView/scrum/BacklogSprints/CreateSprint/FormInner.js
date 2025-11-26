@@ -3,8 +3,8 @@ import { __ } from '@wordpress/i18n';
 import { Flex, Input, Span, Text, Textarea } from '@chakra-ui/react';
 import { Field, useFormikContext } from 'formik';
 import { ZBInput, ZBTextarea } from '../../../../../../../../assets/scss/chakra';
-import DatePicker from 'react-datepicker';
-import 'react-datepicker/dist/react-datepicker.css';
+// import DatePicker from 'react-datepicker';
+// import 'react-datepicker/dist/react-datepicker.css';
 import Select from 'react-select';
 import { getCurrentDateTime } from '@ZBUtils/helper';
 
@@ -37,7 +37,7 @@ const FormInner = ({ completeSprintOptions , isNew}) => {
                         {__('Start date ', 'zenboards')}
                         <Span color="red">*</Span>
                     </Text>
-                    <Field name="start_date">
+                    {/* <Field name="start_date">
                         {({ field, form }) => (
                             <DatePicker
                                 {...ZBInput}
@@ -51,7 +51,7 @@ const FormInner = ({ completeSprintOptions , isNew}) => {
                                 placeholderText={__('Enter start date', 'zenboards')}
                             />
                         )}
-                    </Field>
+                    </Field> */}
                 </Flex>
 
                 <Flex direction="column" gap={2} width="50%" position="relative">
@@ -60,7 +60,7 @@ const FormInner = ({ completeSprintOptions , isNew}) => {
                         <Span color="red">*</Span>
                     </Text>
 
-                    <Field name="end_date">
+                    {/* <Field name="end_date">
                         {({ field, form }) => (
                             <DatePicker
                                 {...ZBInput}
@@ -72,7 +72,7 @@ const FormInner = ({ completeSprintOptions , isNew}) => {
                                 placeholderText={__('Enter end date', 'zenboards')}
                             />
                         )}
-                    </Field>
+                    </Field> */}
                 </Flex>
             </Flex>
 
