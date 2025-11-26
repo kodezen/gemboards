@@ -58,6 +58,8 @@ const RenderMenuItems = ({ items }) => {
                     e.stopPropagation();
                     if (!isDisabled) {
                         item.onClick && item.onClick();
+                    } else {
+                        // dispatch the updage modal
                     }
                 }}
                 {...item.styles}

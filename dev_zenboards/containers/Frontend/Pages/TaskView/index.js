@@ -48,7 +48,7 @@ const TaskView = () => {
     const isBacklogTab = localStorage.getItem('zb-board-scrum') === 'Backlog';
 
     useEffect(() => {
-        if (isBacklogTab) return;
+        //if (isBacklogTab) return;
         setIsLoading(true);
         dispatch(getBoard(urlBoardId)).then(({ payload }) => {
             const incoming = payload?.columns || [];
