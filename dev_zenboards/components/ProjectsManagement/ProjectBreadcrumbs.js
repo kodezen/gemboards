@@ -5,7 +5,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { __ } from "@wordpress/i18n";
 import { IoIosArrowForward, IoIosLogOut } from 'react-icons/io';
 import { showNotification } from '@ZBRedux/slices/notificationSlice/notificationSlice';
-import { copyToClipboard } from '@ZBUtils/helper';
+import { copyToClipboard, site_url } from '@ZBUtils/helper';
 import ZBMenu from '@ZBComponents/Chakra/ZBMenu';
 
 import { LuCopy, LuPencil } from 'react-icons/lu';
@@ -84,6 +84,7 @@ const ProjectBreadcrumbs = () => {
         );
     };
 
+
     const projectMenus = () => [
         {
             icon: folderIcon,
@@ -114,8 +115,6 @@ const ProjectBreadcrumbs = () => {
             value: 'scrum',
             is_pro: true,
             onClick: () => {
-                // setBoardID(0);
-                // setProjectId(itemId);
                 setOpenBoardModal(true);
                 setBoardType('scrum');
             },
@@ -127,39 +126,49 @@ const ProjectBreadcrumbs = () => {
             value: 'update',
             icon: <LuPencil />,
             onClick: () => {
-                // setFolderId(folderId);
-                // setOpenFolderModal(true);
+                setOpenFolderModal(true);
             },
         },
         {
-            label: __('Create Board', 'zenboards'),
-            value: 'create',
-            icon: <FaPlus />,
+            icon: projectIcon,
+            label: __('Kanban', 'zenboards'),
+            desc: __('Manage workflow with boards', 'zenboards'),
+            value: 'kanban',
+            styles: { marginBottom: '10px' },
             onClick: () => {
-                // setProjectId(project.id);
-                // setFolderId(folderId);
-                // setFolderId(folder?.project_id);
-                // setOpenBoardModal(true);
-            },
+                setOpenBoardModal(true);
+                setBoardType('kanban');
+            }
         },
         {
-            label: __('Move', 'zenboards'),
-            value: 'move',
-            icon: <IoIosLogOut />,
-            // submenu: createMoveSubmenu(folderId, 'folder')
-        },
-        {
-            label: __('Delete', 'zenboards'),
-            value: 'delete',
-            icon: <FaRegTrashAlt />,
-            styles: {
-                color: 'fg.error',
-                _hover: { bg: 'bg.error', color: 'fg.error' },
-            },
+            icon: scrumIcon,
+            label: __('Scrum', 'zenboards'),
+            desc: __('Plan and track work in sprints', 'zenboards'),
+            value: 'scrum',
+            is_pro: true,
             onClick: () => {
-                // handleDeleteFolder(folderId);
+                setOpenBoardModal(true);
+                setBoardType('scrum');
             },
         },
+        // {
+        //     label: __('Move', 'zenboards'),
+        //     value: 'move',
+        //     icon: <IoIosLogOut />,
+        //     submenu: createMoveSubmenu(folderId, 'folder')
+        // },
+        // {
+        //     label: __('Delete', 'zenboards'),
+        //     value: 'delete',
+        //     icon: <FaRegTrashAlt />,
+        //     styles: {
+        //         color: 'fg.error',
+        //         _hover: { bg: 'bg.error', color: 'fg.error' },
+        //     },
+        //     onClick: () => {
+        //         // handleDeleteFolder(folderId);
+        //     },
+        // },
     ]
     const boardMenus = [
         {
@@ -167,8 +176,7 @@ const ProjectBreadcrumbs = () => {
             value: 'update',
             icon: <LuPencil />,
             onClick: () => {
-                // setOpenBoardModal(true);
-                // setBoardID(boardId);
+                setOpenBoardModal(true);
             },
         },
         {
@@ -203,12 +211,12 @@ const ProjectBreadcrumbs = () => {
             disabled: true,
             onClick: () => { },
         },
-        {
-            label: __('Move', 'zenboards'),
-            value: 'move',
-            icon: <IoIosLogOut />,
-            // submenu: createMoveSubmenu(boardId, 'board')
-        },
+        // {
+        //     label: __('Move', 'zenboards'),
+        //     value: 'move',
+        //     icon: <IoIosLogOut />,
+        //     // submenu: createMoveSubmenu(boardId, 'board')
+        // },
         {
             label: __('Archive', 'zenboards'),
             value: 'archive',
@@ -217,18 +225,18 @@ const ProjectBreadcrumbs = () => {
             disabled: true,
             onClick: () => { },
         },
-        {
-            label: __('Delete', 'zenboards'),
-            value: 'delete',
-            icon: <FaRegTrashAlt />,
-            styles: {
-                color: 'fg.error',
-                _hover: { bg: 'bg.error', color: 'fg.error' },
-            },
-            onClick: () => {
-                // handleDeleteBoard(boardId);
-            },
-        },
+        // {
+        //     label: __('Delete', 'zenboards'),
+        //     value: 'delete',
+        //     icon: <FaRegTrashAlt />,
+        //     styles: {
+        //         color: 'fg.error',
+        //         _hover: { bg: 'bg.error', color: 'fg.error' },
+        //     },
+        //     onClick: () => {
+        //         // handleDeleteBoard(boardId);
+        //     },
+        // },
     ]
 
     return (
