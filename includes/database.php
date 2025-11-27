@@ -44,7 +44,7 @@ class Database {
 			'zenboards_admin',
 			__( 'ZenBoards Admin', 'zenboards' ),
 			array(
-				'read'            => true,
+				'read' => true,
 			)
 		);
 	}
@@ -88,7 +88,7 @@ class Database {
 			'public'         => true,
 			'hierarchical'   => false,
 			'rest_namespace' => ZENBOARDS_PLUGIN_SLUG . '/v1',
-			'show_in_rest'   => true
+			'show_in_rest'   => true,
 		] );
 
 		register_taxonomy( ZENBOARDS_PLUGIN_SLUG . '_label', $post_type, [
@@ -96,7 +96,7 @@ class Database {
 			'public'         => true,
 			'hierarchical'   => false,
 			'rest_namespace' => ZENBOARDS_PLUGIN_SLUG . '/v1',
-			'show_in_rest'   => true
+			'show_in_rest'   => true,
 		] );
 	}
 
@@ -186,7 +186,7 @@ class Database {
 								'type'        => 'string',
 								'description' => __( 'Board type', 'zenboards' ),
 							],
-						]
+						],
 					],
 				],
 			],

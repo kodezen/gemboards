@@ -57,14 +57,14 @@ class Autoload {
 		foreach ( $this->autoload_directories as $namespace => $directory ) {
 			if ( 0 === strpos( $class, $namespace ) ) {
 				$class_to_load = $class;
-				$filename = strtolower(
+				$filename      = strtolower(
 					preg_replace(
 						[ '/^' . $namespace . '\\\/', '/([a-z])([A-Z])/', '/_/', '/\\\/' ],
 						[ '', '$1-$2', '-', DIRECTORY_SEPARATOR ],
 						$class_to_load
 					)
 				);
-				$file = $directory . $filename . '.php';
+				$file          = $directory . $filename . '.php';
 				// If the file is readable, include it.
 				if ( is_readable( $file ) ) {
 					require_once $file;

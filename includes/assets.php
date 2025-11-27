@@ -28,15 +28,16 @@ class Assets {
 			wp_enqueue_media();
 		}
 
-		// Enqueue Google Font
+		// phpcs:disable WordPress.WP.EnqueuedResourceParameters.MissingVersion
 		wp_enqueue_style(
 			'zenboards-web-font',
 			'https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap',
 			[],
-			null // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion
+			null
 		);
+		// phpcs:enable
 
-		wp_enqueue_style( 'zenboards-app-style', ZENBOARDS_ASSETS_URI . 'build/app.css', array( 'wp-components' ), filemtime( ZENBOARDS_ASSETS_DIR_PATH . 'build/app.css' ), 'all' );
+		wp_enqueue_style( 'zenboards-app-style', ZENBOARDS_ASSETS_URI . 'build/app.css', array( 'wp-components' ), filemtime( ZENBOARDS_ASSETS_DIR_PATH . 'build/app.css' ) );
 
 		$dependencies = include ZENBOARDS_ASSETS_DIR_PATH . sprintf( 'build/app.%s.asset.php', ZENBOARDS_VERSION );
 
@@ -82,7 +83,7 @@ class Assets {
 			'logo'                  => $zenboards_settings->logo,
 			'logo_url'              => ! empty( $zenboards_settings->logo ) ? wp_get_attachment_image_url( $zenboards_settings->logo, 'full' ) : '',
 			'notification_position' => $zenboards_settings->notification_position,
-			'is_pro'           => class_exists( 'ZenBoardsPro' ),
+			'is_pro'                => class_exists( 'ZenBoardsPro' ),
 			'current_user_can'      => [
 				'manage_options'   => current_user_can( 'manage_options' ),
 				'manage_zenboards' => current_user_can( 'manage_zenboards' ),
@@ -92,7 +93,7 @@ class Assets {
 					'project_id' => get_query_var( 'project_id' ),
 					'sprint_id'  => get_query_var( 'sprint_id' ),
 					'team_id'    => get_query_var( 'team_id' ),
-				]
+				],
 			],
 			'object_permissions'    => $object_permissions,
 		] );

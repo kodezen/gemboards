@@ -20,18 +20,18 @@ class Helper {
 
 	use DatetimeHelper, Card, Board, Project, Notification;
 
-	const BOARDS_TABLE_NAME = ZENBOARDS_PLUGIN_SLUG . '_boards';
-	const BOARD_CARD_TABLE_NAME = ZENBOARDS_PLUGIN_SLUG . '_cards';
-	const CARD_ASSIGNEES_TABLE_NAME = ZENBOARDS_PLUGIN_SLUG . '_card_assignees';
-	const BOARD_COLUMN_TABLE_NAME = ZENBOARDS_PLUGIN_SLUG . '_columns';
+	const BOARDS_TABLE_NAME            = ZENBOARDS_PLUGIN_SLUG . '_boards';
+	const BOARD_CARD_TABLE_NAME        = ZENBOARDS_PLUGIN_SLUG . '_cards';
+	const CARD_ASSIGNEES_TABLE_NAME    = ZENBOARDS_PLUGIN_SLUG . '_card_assignees';
+	const BOARD_COLUMN_TABLE_NAME      = ZENBOARDS_PLUGIN_SLUG . '_columns';
 	const BOARD_ATTACHMENTS_TABLE_NAME = ZENBOARDS_PLUGIN_SLUG . '_task_attachments';
-	const BOARD_CHECKLISTS_TABLE_NAME = ZENBOARDS_PLUGIN_SLUG . '_task_checklists';
-	const BOARDS_NOTIFICATION_TABLE = ZENBOARDS_PLUGIN_SLUG . '_notifications';
-	const BOARDS_NOTIFIED_USER_TABLE = ZENBOARDS_PLUGIN_SLUG . '_notified_users';
-	const USER_BOARD_IDS_META_KEY = 'zenboards_user_board_ids';
-	const BOARD_TASK_POST_TYPE = 'zenboards_task';
-	const PROJECTS_TABLE_NAME = ZENBOARDS_PLUGIN_SLUG . '_projects';
-	const FOLDERS_TABLE_NAME = ZENBOARDS_PLUGIN_SLUG . '_folders';
+	const BOARD_CHECKLISTS_TABLE_NAME  = ZENBOARDS_PLUGIN_SLUG . '_task_checklists';
+	const BOARDS_NOTIFICATION_TABLE    = ZENBOARDS_PLUGIN_SLUG . '_notifications';
+	const BOARDS_NOTIFIED_USER_TABLE   = ZENBOARDS_PLUGIN_SLUG . '_notified_users';
+	const USER_BOARD_IDS_META_KEY      = 'zenboards_user_board_ids';
+	const BOARD_TASK_POST_TYPE         = 'zenboards_task';
+	const PROJECTS_TABLE_NAME          = ZENBOARDS_PLUGIN_SLUG . '_projects';
+	const FOLDERS_TABLE_NAME           = ZENBOARDS_PLUGIN_SLUG . '_folders';
 
 	const ROLES_TABLE_NAME = ZENBOARDS_PLUGIN_SLUG . '_roles';
 
@@ -59,7 +59,7 @@ class Helper {
 	}
 
 	public static function move_array_item_by_key( $items, $key, $value, $new_position ) {
-		$index = array_search( $value, array_column( $items, $key ) );
+		$index = array_search( $value, array_column( $items, $key ), true );
 
 		if ( false === $index ) {
 			return $items; // not found, return original
@@ -76,31 +76,6 @@ class Helper {
 		array_splice( $items, $new_position, 0, [ $item ] );
 
 		return $items;
-	}
-
-
-	public static function user_is_zenboards_admin( ?int $user_id = null ): bool {
-		$user_id = $user_id ?: get_current_user_id();
-
-		if ( empty( $user_id ) ) {
-			return false;
-		}
-
-		$user = get_userdata( $user_id );
-
-		if ( current_user_can( 'manage_options' ) ) {
-			return true;
-		}
-
-		if ( in_array( 'administrator', (array) $user->roles, true ) ) {
-			return true;
-		}
-
-		if ( in_array( 'zenboard_admin', (array) $user->roles, true ) ) {
-			return true;
-		}
-
-		return false;
 	}
 
 	/**
@@ -122,9 +97,15 @@ class Helper {
 						'key'   => 'object_type',
 						'value' => $object_type,
 					],
-				]
+				],
 			] ) )->get_results();
 		} catch ( ZenboardsInvalidArgumentException $e ) {
+			self::error_log(sprintf(
+				'Exception caught in %s on line %d: %s',
+				$e->getFile(),
+				$e->getLine(),
+				$e->getMessage()
+			));
 		}
 
 		return [];
@@ -179,21 +160,29 @@ class Helper {
 			$conjunction = __( 'or', 'zenboards' );
 		}
 
-		if ( $count === 0 ) {
+		if ( 0 === $count ) {
 			return '';
 		}
 
-		if ( $count === 1 ) {
+		if ( 1 === $count ) {
 			return $items[0];
 		}
 
-		if ( $count === 2 ) {
+		if ( 2 === $count ) {
 			return $items[0] . " $conjunction " . $items[1];
 		}
 
 		$last = array_pop( $items );
 
 		return implode( ', ', $items ) . ", $conjunction " . $last;
+	}
+
+	public static function error_log( string $message ) {
+		if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
+			// phpcs:disable WordPress.PHP.DevelopmentFunctions
+			error_log( $message );
+			// phpcs:enable
+		}
 	}
 
 }
