@@ -7,6 +7,7 @@ import MarketingTag from '@ZBComponents/MarketingTag';
 import NoData from '@ZBComponents/NoData';
 import { MdOutlineChecklist } from 'react-icons/md';
 import BoxView from '@ZBComponents/BoxView/BoxView';
+import ComingSoon from '@ZBComponents/ComingSoon';
 
 const FolderView = () => {
     const { projectId, folderId } = useParams();
@@ -32,13 +33,29 @@ const FolderView = () => {
     return (
         <>
             {folderBoards.length > 0 ? (
-                <Flex flexWrap="wrap" gap={4} p={4} width={{base: "100%", sm: "100%", md: "100%", xl: "1024px"}} margin="0 auto">
+                <Flex flexWrap="wrap" gap={4} p={4} width={{ base: "100%", sm: "100%", md: "100%", xl: "1024px" }} margin="0 auto">
                     <BoxView title={__("Recently open", "zenboards")}>
-                        <MarketingTag tag={__('Coming Soon', 'zenboards')} />
+                        <Flex
+                            flexDirection='column'
+                            justifyContent='center'
+                            alignItems='center'
+                            padding='24px 16px'
+                            height='100%'
+                        >
+                            <ComingSoon />
+                        </Flex>
                     </BoxView>
 
                     <BoxView title={__("Bookmark", "zenboards")}>
-                        <MarketingTag tag={__('Coming Soon', 'zenboards')} />
+                        <Flex
+                            flexDirection='column'
+                            justifyContent='center'
+                            alignItems='center'
+                            padding='24px 16px'
+                            height='100%'
+                        >
+                            <ComingSoon />
+                        </Flex>
                     </BoxView>
 
                     <BoxView title={__("List", "zenboards")}>
@@ -62,7 +79,15 @@ const FolderView = () => {
                     </BoxView>
 
                     <BoxView title={__("Status overview", "zenboards")}>
-                        <MarketingTag tag={__('Coming Soon', 'zenboards')} />
+                        <Flex
+                            flexDirection='column'
+                            justifyContent='center'
+                            alignItems='center'
+                            padding='24px 16px'
+                            height='100%'
+                        >
+                            <ComingSoon />
+                        </Flex>
                     </BoxView>
                 </Flex>
             ) : (
