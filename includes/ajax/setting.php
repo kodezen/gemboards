@@ -53,67 +53,25 @@ class Setting extends AbstractAjaxHandler {
 					'load_on_entire_site'   => 'boolean',
 					'notification_position' => 'string',
 					'permissions'           => [
-						'invite_members'       => [
+						'update_projects' => [
 							'guest'   => 'boolean',
 							'member'  => 'boolean',
 							'manager' => 'boolean',
 							'admin'   => 'boolean',
 						],
-						'manage_users'         => [
+						'view_projects'   => [
 							'guest'   => 'boolean',
 							'member'  => 'boolean',
 							'manager' => 'boolean',
 							'admin'   => 'boolean',
 						],
-						'manage_projects'      => [
+						'manage_tasks'    => [
 							'guest'   => 'boolean',
 							'member'  => 'boolean',
 							'manager' => 'boolean',
 							'admin'   => 'boolean',
 						],
-						'manage_boards'        => [
-							'guest'   => 'boolean',
-							'member'  => 'boolean',
-							'manager' => 'boolean',
-							'admin'   => 'boolean',
-						],
-						'manage_tasks'         => [
-							'guest'   => 'boolean',
-							'member'  => 'boolean',
-							'manager' => 'boolean',
-							'admin'   => 'boolean',
-						],
-						'manage_own_tasks'     => [
-							'guest'   => 'boolean',
-							'member'  => 'boolean',
-							'manager' => 'boolean',
-							'admin'   => 'boolean',
-						],
-						'delete_own_tasks'     => [
-							'guest'   => 'boolean',
-							'member'  => 'boolean',
-							'manager' => 'boolean',
-							'admin'   => 'boolean',
-						],
-						'allow_comments'       => [
-							'guest'   => 'boolean',
-							'member'  => 'boolean',
-							'manager' => 'boolean',
-							'admin'   => 'boolean',
-						],
-						'manage_roles'         => [
-							'guest'   => 'boolean',
-							'member'  => 'boolean',
-							'manager' => 'boolean',
-							'admin'   => 'boolean',
-						],
-						'manage_permissions'   => [
-							'guest'   => 'boolean',
-							'member'  => 'boolean',
-							'manager' => 'boolean',
-							'admin'   => 'boolean',
-						],
-						'manage_notifications' => [
+						'allow_comments'  => [
 							'guest'   => 'boolean',
 							'member'  => 'boolean',
 							'manager' => 'boolean',

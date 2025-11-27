@@ -172,25 +172,15 @@ abstract class AbstractRequestHandler {
 
 		$permissionKey = ! empty( $details['permission'] ) ? $details['permission'] : ( $details['capability'] ?? '' );
 		if ( $permissionKey && ! PermissionResolver::can( $permissionKey, $_REQUEST ) ) {
-			return new WP_Error(
-				'forbidden_action',
-				__( 'You do not have permission to perform this action.', 'zenboards' ),
-				[
-					'status' => 403,
-					'title'  => __( 'Access denied', 'zenboards' ),
-				]
-			);
+			wp_send_json_error( [
+				'message' => __( 'You do not have permission to perform this action.', 'zenboards' )
+			] );
 		}
 
 		if ( empty( $details['callback'] ) || ! is_callable( $details['callback'] ) ) {
-			return new WP_Error(
-				'not_implemented',
-				__( 'Requested method not implemented.', 'zenboards' ),
-				[
-					'status' => 501,
-					'title'  => __( 'Not implemented!', 'zenboards' ),
-				]
-			);
+			wp_send_json_error( [
+				'message' => __( 'Requested method not implemented.', 'zenboards' ),
+			] );
 		}
 
 		$payload = [];
@@ -200,9 +190,9 @@ abstract class AbstractRequestHandler {
 				if ( ! empty( $_REQUEST[ $key ] ) ) {
 					if ( is_array( $type ) ) {
 						foreach ( $type as $type_key => $type_value ) {
-                            // phpcs:disable WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Decoded payload sanitized below.
+							// phpcs:disable WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Decoded payload sanitized below.
 							$decoded = wp_unslash( $_REQUEST[ $key ] );
-                            // phpcs:enable WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+							// phpcs:enable WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 
 							if ( str_starts_with( $decoded, '[' ) || str_starts_with( $decoded, '{' ) ) {
 								$decoded = json_decode( $decoded, true );
@@ -443,7 +433,7 @@ abstract class AbstractRequestHandler {
 	 * Run action callback.
 	 *
 	 * @param array|string $callback
-	 * @param array        $payload
+	 * @param array $payload
 	 *
 	 * @return WP_Error|array|stdClass|string
 	 *
@@ -456,7 +446,7 @@ abstract class AbstractRequestHandler {
 
 	/**
 	 * @param string $capability
-	 * @param bool   $allow_visitors
+	 * @param bool $allow_visitors
 	 *
 	 * @return WP_Error|true
 	 */

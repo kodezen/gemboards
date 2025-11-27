@@ -3,7 +3,6 @@
 namespace ZenBoards\Ajax;
 
 use ZenBoards\Classes\AbstractAjaxHandler;
-use ZenBoards\Settings\Base;
 
 if ( ! defined( "ABSPATH" ) ) {
 	exit;

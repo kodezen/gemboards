@@ -3,6 +3,9 @@
 namespace ZenBoards\Utils;
 
 use ZenBoards\Classes\Config;
+use ZenBoards\Classes\Exception\ZenboardsInvalidArgumentException;
+use ZenBoards\Collections\RoleCollection;
+use ZenBoards\Entities\Role;
 use ZenBoards\utils\traits\Board;
 use ZenBoards\utils\traits\Card;
 use ZenBoards\Utils\Traits\DatetimeHelper;
@@ -100,15 +103,31 @@ class Helper {
 		return false;
 	}
 
-	public static function get_user_project_ids( int $user_id ): array {
-		global $wpdb;
-		$table = $wpdb->prefix . self::ROLES_TABLE_NAME;
-		$ids   = $wpdb->get_col( $wpdb->prepare(
-			"SELECT object_id FROM $table WHERE user_id = %d AND object_type = 'project'",
-			$user_id
-		) );
+	/**
+	 * @param int $user_id
+	 * @param string $object_type
+	 *
+	 * @return Role[]
+	 */
+	public static function get_user_roles( int $user_id, string $object_type = 'project' ): array {
+		try {
+			return ( new RoleCollection( [
+				'per_page' => - 1,
+				'where'    => [
+					[
+						'key'   => 'user_id',
+						'value' => $user_id,
+					],
+					[
+						'key'   => 'object_type',
+						'value' => $object_type,
+					],
+				]
+			] ) )->get_results();
+		} catch ( ZenboardsInvalidArgumentException $e ) {
+		}
 
-		return array_map( 'intval', array_unique( $ids ) );
+		return [];
 	}
 
 	/**
