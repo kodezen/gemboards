@@ -1,6 +1,6 @@
 <?php
 /*
- * Plugin Name:		ZenBoards
+ * Plugin Name:		ZenBoards - Project Management, Task Management, Goal Tracking, Kanban Board, and, Team Collaboration
  * Plugin URI:		https://zenboards.pro
  * Description:		Project management software
  * Version:			0.0.1
