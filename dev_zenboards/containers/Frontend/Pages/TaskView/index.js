@@ -9,7 +9,6 @@ import { getBoard } from '@ZBRedux/slices/BoardSlice/BoardSlice';
 import { getMemberListOfBoard } from '@ZBRedux/slices/BoardSlice/boardMember/boardMember';
 import TaskFilter from './TaskFilter.js';
 import AvatarGroupList from '@ZBComponents/AvatarGroup';
-import TaskSkeleton from '@ZBComponents/Skeletons/TasksSkeleton';
 import ZBTabs from '@ZBComponents/Chakra/Tabs';
 import ListTab from './components/TaskViewTabs/ListTab.js';
 import GridTab from './components/TaskViewTabs/GridTab.js';
@@ -106,7 +105,8 @@ const TaskView = () => {
         openColumnInput,
         setCurrentColumnId,
         setColumns,
-        matchedBoard
+        matchedBoard,
+        isLoading,
     };
 
     const scrumTabs = [
@@ -249,101 +249,95 @@ const TaskView = () => {
 
     return (
         <>
-            {isLoading ? (
-                <TaskSkeleton />
+            {isScrumBoard ? (
+                <ZBTabs
+                    tabs={scrumTabs}
+                    defaultValue={"Backlog"}
+                    localStorageKey="zb-board-scrum"
+                    key="zb-board-scrum"
+                    externalItem={
+                        <Flex alignItems="center" gap="8px">
+                            <AvatarGroupList
+                                avatars={matchedBoard?.board_assignee}
+                                onClick={() => setOpenMemberDrawer(true)}
+                            // isAssignable={true}
+                            />
+
+                            {/* TODO: IT WILL BE ADDED IN THE FUTURE & This component has to be reuseable */}
+                            {/* <AddMembers
+                            assignedMember={matchedBoard?.board_assignee}
+                            open={OpenMemberDrawer}
+                            onClose={() => setOpenMemberDrawer(false)}
+                            boardId={urlBoardId}
+                            /> */}
+
+                            <Button
+                                variant="outline"
+                                fontSize="12px"
+                                fontWeight="500"
+                                lineHeight="16px"
+                                height="32px"
+                                marginBottom="4px"
+                                padding="4px 8px"
+                                size="xs"
+                                onClick={() => setIsOpenTaskDrawer(!isOpenTaskDrawer)}
+                            >
+                                <Icon as={IoFilter} boxSize="16px" />
+                                {__('Filter', 'zenboards')}
+                            </Button>
+                        </Flex>
+                    }
+                />
             ) : (
-                <>
-                    {isScrumBoard ? (
-                        <ZBTabs
-                            tabs={scrumTabs}
-                            defaultValue={"Backlog"}
-                            localStorageKey="zb-board-scrum"
-                            key="zb-board-scrum"
-                            externalItem={
-                                <Flex alignItems="center" gap="8px">
-                                    <AvatarGroupList
-                                        avatars={matchedBoard?.board_assignee}
-                                        onClick={() => setOpenMemberDrawer(true)}
-                                    // isAssignable={true}
-                                    />
+                <ZBTabs
+                    tabs={kanabanTabs}
+                    defaultValue={"List"}
+                    localStorageKey="zb-board-kanaban"
+                    key="zb-board-kanaban"
+                    externalItem={
+                        <Flex alignItems="center" gap="8px">
+                            <AvatarGroupList
+                                avatars={matchedBoard?.board_assignee}
+                                onClick={() => setOpenMemberDrawer(true)}
+                            // isAssignable={true}
+                            />
 
-                                    {/* TODO: IT WILL BE ADDED IN THE FUTURE & This component has to be reuseable */}
-                                    {/* <AddMembers
-                                assignedMember={matchedBoard?.board_assignee}
-                                open={OpenMemberDrawer}
-                                onClose={() => setOpenMemberDrawer(false)}
-                                boardId={urlBoardId}
-                                /> */}
+                            {/* TODO: IT WILL BE ADDED IN THE FUTURE & This component has to be reuseable */}
+                            {/* <AddMembers
+                            assignedMember={matchedBoard?.board_assignee}
+                            open={OpenMemberDrawer}
+                            onClose={() => setOpenMemberDrawer(false)}
+                            boardId={urlBoardId}
+                            /> */}
 
-                                    <Button
-                                        variant="outline"
-                                        fontSize="12px"
-                                        fontWeight="500"
-                                        lineHeight="16px"
-                                        height="32px"
-                                        marginBottom="4px"
-                                        padding="4px 8px"
-                                        size="xs"
-                                        onClick={() => setIsOpenTaskDrawer(!isOpenTaskDrawer)}
-                                    >
-                                        <Icon as={IoFilter} boxSize="16px" />
-                                        {__('Filter', 'zenboards')}
-                                    </Button>
-                                </Flex>
-                            }
-                        />
-                    ) : (
-                        <ZBTabs
-                            tabs={kanabanTabs}
-                            defaultValue={"List"}
-                            localStorageKey="zb-board-kanaban"
-                            key="zb-board-kanaban"
-                            externalItem={
-                                <Flex alignItems="center" gap="8px">
-                                    <AvatarGroupList
-                                        avatars={matchedBoard?.board_assignee}
-                                        onClick={() => setOpenMemberDrawer(true)}
-                                    // isAssignable={true}
-                                    />
-
-                                    {/* TODO: IT WILL BE ADDED IN THE FUTURE & This component has to be reuseable */}
-                                    {/* <AddMembers
-                                assignedMember={matchedBoard?.board_assignee}
-                                open={OpenMemberDrawer}
-                                onClose={() => setOpenMemberDrawer(false)}
-                                boardId={urlBoardId}
-                                /> */}
-
-                                    <Button
-                                        variant="outline"
-                                        fontSize="12px"
-                                        fontWeight="500"
-                                        lineHeight="16px"
-                                        height="32px"
-                                        marginBottom="4px"
-                                        padding="4px 8px"
-                                        size="xs"
-                                        onClick={() => setIsOpenTaskDrawer(!isOpenTaskDrawer)}
-                                    >
-                                        <Icon as={IoFilter} boxSize="16px" />
-                                        {__('Filter', 'zenboards')}
-                                    </Button>
-                                </Flex>
-                            }
-                        />
-                    )}
-
-                    <TaskFilter
-                        open={isOpenTaskDrawer}
-                        onClose={() => {
-                            setIsOpenTaskDrawer(!isOpenTaskDrawer)
-                        }}
-                        members={matchedBoard?.board_assignee || []}
-                        columns={matchedBoard?.columns || []}
-                        onApply={handleApplyFilters}
-                    />
-                </>
+                            <Button
+                                variant="outline"
+                                fontSize="12px"
+                                fontWeight="500"
+                                lineHeight="16px"
+                                height="32px"
+                                marginBottom="4px"
+                                padding="4px 8px"
+                                size="xs"
+                                onClick={() => setIsOpenTaskDrawer(!isOpenTaskDrawer)}
+                            >
+                                <Icon as={IoFilter} boxSize="16px" />
+                                {__('Filter', 'zenboards')}
+                            </Button>
+                        </Flex>
+                    }
+                />
             )}
+
+            <TaskFilter
+                open={isOpenTaskDrawer}
+                onClose={() => {
+                    setIsOpenTaskDrawer(!isOpenTaskDrawer)
+                }}
+                members={matchedBoard?.board_assignee || []}
+                columns={matchedBoard?.columns || []}
+                onApply={handleApplyFilters}
+            />
 
             <ViewTaskDetails isBacklog={Boolean(isBacklogTab)} />
         </>

@@ -15,6 +15,7 @@ import { GoPlus } from "react-icons/go";
 import SortableColumn from "../SortableColumn/SortableColumn";
 import SortableCardPlaceholder from "../SortableCardPlacholder";
 import AddColumnListForm from "../AddColumnListForm";
+import GridTabSkeleton from "@ZBComponents/Skeletons/GridTabSkeleton";
 
 /**
  * GridTab Component
@@ -35,130 +36,137 @@ const GridTab = ({
     openColumnInput,
     setCurrentColumnId,
     setColumns,
+    isLoading,
 }) => {
     return (
-        <Box overflow="auto">
-            <Flex
-                padding="16px 12px 16px 16px"
-                gap="8px"
-                alignItems="flex-start"
-                w="fit-content"
-                height="calc(100vh - 186px)"
-            >
-                <DndContext
-                    sensors={sensors}
-                    onDragStart={handleDragStart}
-                    /** 
-                     * Collision logic:
-                     * - Column drag: detect only columns.
-                     * - Card drag: detect cards and column containers (for dropping into).
-                     */
-                    collisionDetection={(args) => {
-                        const activeType = args?.active?.data?.current?.type;
-
-                        //Dragging a column → only collide with other columns
-                        if (activeType === "column") {
-                            const columnTargets = args.droppableContainers.filter(
-                                (entry) => entry?.data?.current?.type === "column"
-                            );
-                            return closestCenter({
-                                ...args,
-                                droppableContainers: columnTargets,
-                            });
-                        }
-
-                        //Dragging a card → collide with both cards and columns
-                        if (activeType === "card") {
-                            const validTargets = args.droppableContainers.filter(
-                                (entry) =>
-                                    entry?.data?.current?.type === "card" ||
-                                    entry?.data?.current?.type === "column"
-                            );
-                            return closestCenter({
-                                ...args,
-                                droppableContainers: validTargets,
-                            });
-                        }
-
-                        // Default fallback
-                        return rectIntersection(args);
-                    }}
-                    onDragEnd={(event) => {
-                        handleDragEnd(event);
-                        setActiveColumn(null);
-                    }}
-                    onDragCancel={() => {
-                        setActiveCard(null);
-                        setActiveColumn(null);
-                    }}
-                >
-                    {/* =============== Drag Overlay (ghost preview) =============== */}
-                    <DragOverlay dropAnimation={{ duration: 200, easing: "ease" }}>
-                        {(activeCard || activeColumn) && (
-                            <SortableCardPlaceholder
-                                card={activeCard}
-                                column={activeColumn}
-                                isOverlay
-                            />
-                        )}
-                    </DragOverlay>
-
-                    {/* =============== Columns Sortable Context =============== */}
-                    <SortableContext
-                        items={columns.map((col) => `column-${col.id}`)}
-                        strategy={horizontalListSortingStrategy}
+        <>
+            {isLoading ? (
+                <GridTabSkeleton />
+            ) : (
+                <Box overflow="auto">
+                    <Flex
+                        padding="16px 12px 16px 16px"
+                        gap="8px"
+                        alignItems="flex-start"
+                        w="fit-content"
+                        height="calc(100vh - 186px)"
                     >
-                        {columns.length > 0 &&
-                            columns.map((column, index) => (
-                                <SortableColumn
-                                    key={column?.id}
-                                    index={index}
-                                    setCurrentColumnId={setCurrentColumnId}
-                                    column={column}
-                                    setColumns={setColumns}
-                                    columns={columns}
-                                    openCardId={openCardId}
-                                    setOpenCardId={setOpenCardId}
-                                />
-                            ))}
-                    </SortableContext>
-                </DndContext>
+                        <DndContext
+                            sensors={sensors}
+                            onDragStart={handleDragStart}
+                            /** 
+                             * Collision logic:
+                             * - Column drag: detect only columns.
+                             * - Card drag: detect cards and column containers (for dropping into).
+                             */
+                            collisionDetection={(args) => {
+                                const activeType = args?.active?.data?.current?.type;
 
-                {/* =============== Add Column Section =============== */}
-                <Flex
-                    cursor="pointer"
-                    gap="8px"
-                    flexDirection="column"
-                    alignItems="flex-start"
-                    justifyContent="center"
-                    borderRadius="4px"
-                    p="2px"
-                    width="100%"
-                    onClick={() => setOpenColumnInput(true)}
-                >
-                    {!openColumnInput && (
-                        <Button
-                            width="fit-content"
-                            alignItems="center"
-                            gap="2px"
-                            p="6px 10px"
-                            border="1px dashed var(--zenboards-border-color)"
-                            borderRadius="4px"
-                            variant="4px"
+                                //Dragging a column → only collide with other columns
+                                if (activeType === "column") {
+                                    const columnTargets = args.droppableContainers.filter(
+                                        (entry) => entry?.data?.current?.type === "column"
+                                    );
+                                    return closestCenter({
+                                        ...args,
+                                        droppableContainers: columnTargets,
+                                    });
+                                }
+
+                                //Dragging a card → collide with both cards and columns
+                                if (activeType === "card") {
+                                    const validTargets = args.droppableContainers.filter(
+                                        (entry) =>
+                                            entry?.data?.current?.type === "card" ||
+                                            entry?.data?.current?.type === "column"
+                                    );
+                                    return closestCenter({
+                                        ...args,
+                                        droppableContainers: validTargets,
+                                    });
+                                }
+
+                                // Default fallback
+                                return rectIntersection(args);
+                            }}
+                            onDragEnd={(event) => {
+                                handleDragEnd(event);
+                                setActiveColumn(null);
+                            }}
+                            onDragCancel={() => {
+                                setActiveCard(null);
+                                setActiveColumn(null);
+                            }}
                         >
-                            <Icon as={GoPlus} size="sm" /> {__("Add stage", "zenboards")}
-                        </Button>
-                    )}
+                            {/* =============== Drag Overlay (ghost preview) =============== */}
+                            <DragOverlay dropAnimation={{ duration: 200, easing: "ease" }}>
+                                {(activeCard || activeColumn) && (
+                                    <SortableCardPlaceholder
+                                        card={activeCard}
+                                        column={activeColumn}
+                                        isOverlay
+                                    />
+                                )}
+                            </DragOverlay>
 
-                    {openColumnInput && (
-                        <AddColumnListForm
-                            columns={columns}
-                            setOpenColumnInput={setOpenColumnInput}
-                        />
-                    )}
-                </Flex>
-            </Flex>
-        </Box>
+                            {/* =============== Columns Sortable Context =============== */}
+                            <SortableContext
+                                items={columns.map((col) => `column-${col.id}`)}
+                                strategy={horizontalListSortingStrategy}
+                            >
+                                {columns.length > 0 &&
+                                    columns.map((column, index) => (
+                                        <SortableColumn
+                                            key={column?.id}
+                                            index={index}
+                                            setCurrentColumnId={setCurrentColumnId}
+                                            column={column}
+                                            setColumns={setColumns}
+                                            columns={columns}
+                                            openCardId={openCardId}
+                                            setOpenCardId={setOpenCardId}
+                                        />
+                                    ))}
+                            </SortableContext>
+                        </DndContext>
+
+                        {/* =============== Add Column Section =============== */}
+                        <Flex
+                            cursor="pointer"
+                            gap="8px"
+                            flexDirection="column"
+                            alignItems="flex-start"
+                            justifyContent="center"
+                            borderRadius="4px"
+                            p="2px"
+                            width="100%"
+                            onClick={() => setOpenColumnInput(true)}
+                        >
+                            {!openColumnInput && (
+                                <Button
+                                    width="fit-content"
+                                    alignItems="center"
+                                    gap="2px"
+                                    p="6px 10px"
+                                    border="1px dashed var(--zenboards-border-color)"
+                                    borderRadius="4px"
+                                    variant="4px"
+                                >
+                                    <Icon as={GoPlus} size="sm" /> {__("Add stage", "zenboards")}
+                                </Button>
+                            )}
+
+                            {openColumnInput && (
+                                <AddColumnListForm
+                                    columns={columns}
+                                    setOpenColumnInput={setOpenColumnInput}
+                                />
+                            )}
+                        </Flex>
+                    </Flex>
+                </Box>
+            )}
+        </>
     );
 };
 

@@ -304,7 +304,7 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 								<Flex flexDirection="column" gap="16px" width="100%">
 									{/* Add Members Section */}
 									<Flex flexDirection="column" gap="8px">
-										<Text fontWeight="600" fontSize="14px">
+										<Text fontWeight="500" fontSize="14px">
 											{__('Add Members', 'zenboards')}
 										</Text>
 										<Text fontSize="12px" color="#738496">
@@ -381,7 +381,7 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 									{(values.selectedMembers || []).length > 0 && (
 										<Flex flexDirection="column" gap="8px">
 											<Flex justifyContent="space-between" alignItems="center">
-												<Text fontWeight="600" fontSize="14px">
+												<Text fontWeight="500" fontSize="14px">
 													{__('Selected Members', 'zenboards')} ({(values.selectedMembers || []).length})
 												</Text>
 												<InputGroup startElement={<CiSearch />} width="50%">

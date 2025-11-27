@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Button, Flex, Text } from '@chakra-ui/react';
 import { useSelector } from 'react-redux';
 import { useParams, useNavigate } from 'react-router-dom';
@@ -8,6 +8,8 @@ import NoData from '@ZBComponents/NoData';
 import { MdOutlineChecklist } from 'react-icons/md';
 import BoxView from '@ZBComponents/BoxView/BoxView';
 import ComingSoon from '@ZBComponents/ComingSoon';
+import UpgradeToPro from '@ZBComponents/ZBProTags/UpgradeToPro';
+import { is_pro } from '@ZBUtils/helper';
 
 const FolderView = () => {
     const { projectId, folderId } = useParams();
@@ -15,6 +17,21 @@ const FolderView = () => {
     const folders = useSelector(state => state.projects.folders);
     const boards = useSelector(state => state.boards.data || []);
     const navigate = useNavigate();
+    const [showProModal, setShowProModal] = useState(false);
+
+    useEffect(() => {
+        if (!is_pro) {
+            setShowProModal(true);
+        }
+    }, []);
+
+    if (!is_pro) {
+        return (
+            <>
+                <UpgradeToPro open={showProModal} onOpenChange={setShowProModal} />
+            </>
+        );
+    }
 
     const currentFolder = folders?.find(
         folder =>
