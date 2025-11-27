@@ -15,6 +15,27 @@ const config = {
 		path: path.resolve(__dirname, 'assets/build'),
 	},
 	plugins: [...defaultConfig.plugins, new CleanWebpackPlugin()],
+	module: {
+    ...defaultConfig.module,
+    rules: [
+      // 1. Clone existing rules from WP Scripts, but exclude react-datepicker
+      ...defaultConfig.module.rules.map(rule => {
+        if (rule.test && rule.test.toString().includes('css')) {
+          return {
+            ...rule,
+            exclude: /node_modules\/react-datepicker/,
+          };
+        }
+        return rule;
+      }),
+
+      // 2. Add a dedicated loader for react-datepicker.css
+      {
+        test: /react-datepicker\.css$/,
+        use: ['style-loader', 'css-loader'],
+      }
+    ]
+  },
 	resolve: {
 		alias: {
 			...defaultConfig.resolve.alias,

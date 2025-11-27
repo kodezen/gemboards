@@ -35,7 +35,7 @@ const Dashboard = () => {
 
     useEffect(() => {
         if (!boards.data || (boards.data && boards.data.length <= 1)) {
-            if(current_user_id === "0" || !current_user_id) return;
+            if (!Number(current_user_id)) return;
             setDataFetching(true);
             dispatch(getAllBoards()).finally(() => setDataFetching(false));
         }
@@ -73,7 +73,7 @@ const Dashboard = () => {
         {
             value: "overview",
             label: "Overview",
-            icon: <LuChartColumnBig/>,
+            icon: <LuChartColumnBig />,
             content: <>
                 <Overview />
             </>
@@ -81,7 +81,7 @@ const Dashboard = () => {
         {
             value: "projects",
             label: "Projects",
-            icon: <LuSquareKanban/>,
+            icon: <LuSquareKanban />,
             content: <>
                 <Project />
             </>

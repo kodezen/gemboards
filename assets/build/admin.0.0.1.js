@@ -2507,8 +2507,30 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createSlice)
     builder
     // board management
     .addCase(getAllBoards.fulfilled, (state, action) => {
-      state.scrumBoards = action.payload.filter(item => item.board_type === 'scrum');
-      state.data = action.payload.filter(item => item.board_type !== 'scrum');
+      // state.scrumBoards = action.payload.filter(item => item.board_type === 'scrum');
+      // state.data = action.payload.filter(item => item.board_type !== 'scrum');
+      const payloadMap = action.payload.reduce((acc, board) => {
+        acc[board.id] = board;
+        return acc;
+      }, {});
+      const updatedScrumBoards = state.scrumBoards.map(item => {
+        const matched = payloadMap[item.id];
+        return matched && matched.board_type === 'scrum' ? {
+          ...item,
+          ...matched
+        } : item;
+      });
+      const newScrumBoards = action.payload.filter(board => board.board_type === 'scrum' && !state.scrumBoards.some(item => Number(item.id) === Number(board.id)));
+      state.scrumBoards = [...updatedScrumBoards, ...newScrumBoards];
+      const updatedOtherBoards = state.data.map(item => {
+        const matched = payloadMap[item.id];
+        return matched && matched.board_type !== 'scrum' ? {
+          ...item,
+          ...matched
+        } : item;
+      });
+      const newOtherBoards = action.payload.filter(board => board.board_type !== 'scrum' && !state.data.some(item => Number(item.id) === Number(board.id)));
+      state.data = [...updatedOtherBoards, ...newOtherBoards];
     }).addCase(getBoard.fulfilled, (state, action) => {
       const isScrumBoard = action.payload?.board_type === 'scrum';
       if (isScrumBoard) {
@@ -2544,17 +2566,12 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createSlice)
     }).addCase(createBoard.fulfilled, (state, action) => {
       const isScrumBoard = action.payload?.board_type === 'scrum';
       if (isScrumBoard) {
-        const foundData = state.scrumBoards.find(item => Number(item.id) === Number(action.payload.id));
-        if (!foundData) {
-          state.scrumBoards = [...state.scrumBoards, action.payload];
-          return;
-        }
-        state.scrumBoards = state.scrumBoards.map(item => {
-          if (Number(item.id) === Number(action.payload.id)) {
-            return action.payload;
-          }
-          return item;
-        });
+        state.scrumBoards = [...state.scrumBoards, {
+          ...action.payload,
+          backlog_cards: [],
+          sprints: []
+        }];
+        return;
       }
       const foundData = state.data.find(item => Number(item.id) === Number(action.payload.id));
       if (!foundData) {
@@ -2840,7 +2857,7 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createSlice)
         if (isBacklogCard) {
           const foundBoard = state.scrumBoards.find(board => Number(board.id) === Number(boardId));
           if (!foundBoard) return;
-          foundBoard.backlogCards = [...(foundBoard.backlogCards || []), newCard];
+          foundBoard.backlog_cards = [...(foundBoard.backlog_cards || []), newCard];
           return;
         }
         ;
@@ -2891,7 +2908,10 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createSlice)
         if (isBacklogCard) {
           const foundBoard = state.scrumBoards.find(board => Number(board.id) === Number(boardId));
           if (!foundBoard) return;
-          foundBoard.backlog_cards = [...foundBoard.backlog_cards, newCard];
+          foundBoard.backlog_cards = foundBoard.backlog_cards.map(card => card.id === cardData.id ? {
+            ...card,
+            ...newCard
+          } : card);
           return;
         }
         ;
@@ -3982,7 +4002,10 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createSlice)
       } = action.payload;
       const board = state.scrumBoards.find(b => Number(b.id) === Number(board_id));
       if (!board) return;
-      board.sprints = [...board.sprints, res];
+      board.sprints = [...board.sprints, {
+        ...res,
+        cards: []
+      }];
     }).addCase(_sprints_sprints__WEBPACK_IMPORTED_MODULE_12__.startSprint.fulfilled, (state, action) => {
       const {
         sprint_id,

@@ -5,6 +5,9 @@
 
 .zenboards-select {
     font-size: 14px;
+    &--full-width {
+        width: 100%;
+    }
     
     &--300 {
         width: 300px;

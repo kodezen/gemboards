@@ -98,6 +98,10 @@
   font-size: 14px;
 }
 
+.zenboards-select--full-width {
+  width: 100%;
+}
+
 .zenboards-select--300 {
   width: 300px;
 }

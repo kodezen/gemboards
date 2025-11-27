@@ -100,7 +100,7 @@ const CommentsAndActivity = ({ cardData, resizeCard }) => {
                     >
                         {is_pro ? (
                             <Box p={resizeCard === "full" ? "0 16px" : "0 24px"}>
-                                {cardData?.activity.map((item) => (
+                                {Boolean(cardData?.activity) && cardData?.activity.map((item) => (
                                     <Flex gap="8px" width="100%" alignItems="center" key={item.id}>
                                         <AvatarRoot size="xs">
                                             <AvatarFallback name={item.name || item.author} />
@@ -208,7 +208,7 @@ const CommentsAndActivity = ({ cardData, resizeCard }) => {
                         overflowY="auto"
                         maxH="calc(100vh - 220px)"
                     >
-                        {cardData?.comments.map((item) => {
+                        {Boolean(cardData?.comments) && cardData?.comments.map((item) => {
                             const isEditingThisItem = editComment?.id === item.id;
 
                             return (
@@ -228,6 +228,17 @@ const CommentsAndActivity = ({ cardData, resizeCard }) => {
                                                     maxHeight="200px"
                                                     style={{ caretColor: 'var(--zenboards-primary-color)', outlineColor: 'transparent' }}
                                                     value={editComment.content}
+                                                    onBlur={() => {
+                                                        dispatch(updateTaskComment({
+                                                            comment: editComment.content,
+                                                            comment_id: editComment.id,
+                                                            task_id: values.task_id,
+                                                            column_id: values?.column_id,
+                                                            board_id: values?.board_id
+                                                        })).then(() => {
+                                                            handleCancel()
+                                                        })
+                                                    }}
                                                     onChange={(e) => setEditComment({
                                                         id: item.id,
                                                         content: e.target.value
