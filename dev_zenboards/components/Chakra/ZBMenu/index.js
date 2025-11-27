@@ -6,6 +6,7 @@ import { LuChevronRight } from "react-icons/lu";
 import { is_pro } from "@ZBUtils/helper";
 import Pro2 from "@ZBComponents/ZBProTags/Pro2";
 import UpgradeToPro from "@ZBComponents/ZBProTags/UpgradeToPro";
+import Tag2 from "@ZBComponents/MarketingTag/Tag2";
 
 const renderLabel = (label) => {
     if (typeof label === "string") {
@@ -91,9 +92,14 @@ const RenderMenuItems = ({ items, handleProClick }) => {
                                 {renderLabel(item.label)}
                                 <Pro2 />
                             </Flex>
-                        ) :
+                        ) : item?.tag ? (
+                            <Flex alignItems="center" justifyContent="space-between" gap={2} width="100%">
+                                {renderLabel(item.label)}
+                                <Tag2 />
+                            </Flex>
+                        ) : (
                             renderLabel(item.label)
-                        }
+                        )}
                     </Flex>
                 )}
             </Menu.Item>
