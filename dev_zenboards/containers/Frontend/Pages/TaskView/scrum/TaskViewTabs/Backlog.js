@@ -1,6 +1,6 @@
 import React from "react";
 import { __ } from "@wordpress/i18n";
-import { Box, Button, Flex, Text } from "@chakra-ui/react";
+import { Box, Button, Flex, Table, Text } from "@chakra-ui/react";
 import { closestCenter, DndContext, PointerSensor, useSensor, useSensors } from "@dnd-kit/core";
 import { SortableContext, verticalListSortingStrategy } from "@dnd-kit/sortable";
 import { GoPlus } from "react-icons/go";
@@ -21,8 +21,11 @@ import { useEffect } from "react";
 import { getBoard } from "@ZBRedux/slices/BoardSlice/BoardSlice";
 import { getMemberListOfBoard } from "@ZBRedux/slices/BoardSlice/boardMember/boardMember";
 import { handleDragEnd as handleBacklogDragEnd } from "../../helper";
-import { areColumnsEqual } from "@ZBUtils/helper";
+import { areColumnsEqual, is_pro } from "@ZBUtils/helper";
 import BacklogSprint from "../BacklogSprints";
+import ListTabSkeleton from "@ZBComponents/Skeletons/ListTabSkeleton";
+import UpgradeToProBox from "@ZBComponents/ZBProTags/UpgradetoProBox";
+import UpgradeToPro from "@ZBComponents/ZBProTags/UpgradeToPro";
 
 /**
  * ListTab Component
@@ -36,6 +39,7 @@ export default function Backlog() {
     const [openTaskInput, setOpenTaskInput] = useState(false);
     const [openSprintModal, setOpenSprintModal] = useState(false);
     const [isNew, setIsNew] = useState(false);
+    const [showProModal, setShowProModal] = useState(false);
     const [newTask, setNewTask] = useState({
         title: "",
         assignees: [],
@@ -65,7 +69,11 @@ export default function Backlog() {
     const allColumnsRef = useRef(matchedSprints);
 
     useEffect(() => {
+        if (!is_pro) {
+            setShowProModal(true);
+        }
         if (matchedBoard && matchedSprints.length > 0) return;
+        // if ((matchedBoard && matchedSprints.length > 0) || !is_pro) return;
         setIsLoading(true);
         dispatch(getBoard(urlBoardId)).then(({ payload }) => {
             const incoming = payload?.sprints || [];
@@ -76,6 +84,14 @@ export default function Backlog() {
             });
         });
     }, [urlBoardId]);
+
+    if (!is_pro) {
+        return (
+            <>
+                <UpgradeToPro open={showProModal} onOpenChange={setShowProModal} />
+            </>
+        );
+    }
 
     useEffect(() => {
         if (!areColumnsEqual(matchedSprints, allColumnsRef.current)) {
@@ -140,206 +156,235 @@ export default function Backlog() {
     };
 
     return (
-        <Box overflowY="auto">
-            <Flex
-                direction="column"
-                padding="16px 12px 16px 16px"
-                gap="8px"
-                alignItems="flex-start"
-                height="calc(100vh - 196px)"
-            >
-                <Flex width="100%" alignItems="flex-start" gap="4px" >
-                    <Button
-                        onClick={() =>
-                            setToggleOn((prev) => {
-                                const newValue = !prev;
-                                localStorage.setItem(getColumnToggleKey(`backlog-${matchedBoard.id}`), newValue);
-                                return newValue;
-                            })
-                        }
-                        variant="plain"
-                        minWidth="auto"
-                        height="auto"
-                        padding={1}
-                        marginTop="6px"
-                        _hover={{ bg: "var(--zenboards-secondary-color)" }}
-                    >
-                        {toggleOn ? <RiArrowUpSLine /> : <RiArrowDownSLine />}
-                    </Button>
-
+        <>
+            {isLoading ? (
+                <ListTabSkeleton />
+            ) : (
+                <Box overflowY="auto">
                     <Flex
-                        borderRadius="6px"
                         direction="column"
-                        width="100%"
-                        gap={1}
+                        padding="16px 12px 16px 16px"
+                        gap="8px"
+                        alignItems="flex-start"
+                        height="calc(100vh - 196px)"
                     >
-                        {/* Column header */}
-                        <Flex
-                            alignItems="center"
-                            padding="4px"
-                            borderRadius="4px"
-                            height="40px"
-                            bg="#f6f7f8"
-                            width="full"
-                            justifyContent="space-between"
-                        >
-                            <Flex
-                                gap="12px"
-                                alignItems="center"
-                                width="full"
+                        <Flex width="100%" alignItems="flex-start" gap="4px" >
+                            <Button
+                                onClick={() =>
+                                    setToggleOn((prev) => {
+                                        const newValue = !prev;
+                                        localStorage.setItem(getColumnToggleKey(`backlog-${matchedBoard.id}`), newValue);
+                                        return newValue;
+                                    })
+                                }
+                                variant="plain"
+                                minWidth="auto"
+                                height="auto"
+                                padding={1}
+                                marginTop="6px"
+                                _hover={{ bg: "var(--zenboards-secondary-color)" }}
                             >
-                                <Text bg="#e0e4e8" padding="4px 8px" borderRadius="4px" color="#586774" m={0} fontSize="0.75rem">
-                                    {__("Backlog", "zenboards")}
-                                </Text>
-                                {/* todo: backlog count */}
-                                <Text m={0} fontSize="0.75rem">
-                                    {__(`${backlogCards?.length}`, "zenboards")}
-                                </Text>
+                                {toggleOn ? <RiArrowUpSLine /> : <RiArrowDownSLine />}
+                            </Button>
 
-                                {!openTaskInput ? (
+                            <Flex
+                                borderRadius="6px"
+                                direction="column"
+                                width="100%"
+                                gap={1}
+                            >
+                                {/* Column header */}
+                                <Flex
+                                    alignItems="center"
+                                    padding="4px"
+                                    borderRadius="4px"
+                                    height="40px"
+                                    bg="#f6f7f8"
+                                    width="full"
+                                    justifyContent="space-between"
+                                >
+                                    <Flex
+                                        gap="12px"
+                                        alignItems="center"
+                                        width="full"
+                                    >
+                                        <Text bg="#e0e4e8" padding="4px 8px" borderRadius="4px" color="#586774" m={0} fontSize="0.75rem">
+                                            {__("Backlog", "zenboards")}
+                                        </Text>
+                                        {/* todo: backlog count */}
+                                        <Text m={0} fontSize="0.75rem">
+                                            {__(`${backlogCards?.length}`, "zenboards")}
+                                        </Text>
+
+                                        {!openTaskInput ? (
+                                            <Button
+                                                variant="plain"
+                                                justifyContent="flex-start"
+                                                gap="4px"
+                                                minWidth="auto"
+                                                height="auto"
+                                                onClick={() => setOpenTaskInput(true)}
+                                            >
+                                                <GoPlus /> {__("Add Task", "zenboards")}
+                                            </Button>
+                                        ) : null}
+                                    </Flex>
+                                    <Button
+                                        gap="4px"
+                                        minWidth="auto"
+                                        height="auto"
+                                        bg="white"
+                                        color="#454f59"
+                                        border="1px solid #e0e4e8"
+                                        onClick={() => {
+                                            setOpenSprintModal(true);
+                                            setIsNew(true);
+                                        }}
+                                    >
+                                        {__("Create Sprint", "zenboards")}
+                                    </Button>
+                                </Flex>
+
+                                {toggleOn ? (<>
+                                    {backlogCards?.length > 0 && (
+                                        <Table.Root size="xs" margin={0} mt="6px" >
+                                            <Table.Header>
+                                                <Table.Row bg="var(--zenboards-secondary-color)" borderBottom="1px solid var(--zenboards-border-color)">
+                                                    <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-color)" p="8px 12px" htmlWidth="55%">{__("Task Name", "zenboards")}</Table.ColumnHeader>
+                                                    <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-color)" p="8px 12px" htmlWidth="15%">{__("Assignees", "zenboards")}</Table.ColumnHeader>
+                                                    <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-color)" p="8px 12px" htmlWidth="15%">{__("Date", "zenboards")}</Table.ColumnHeader>
+                                                    <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-color)" p="8px 12px" htmlWidth="15%">{__("Priority", "zenboards")}</Table.ColumnHeader>
+                                                </Table.Row>
+                                            </Table.Header>
+                                        </Table.Root>
+                                    )}
+
+                                    <DndContext
+                                        sensors={sensors}
+                                        onDragStart={handleDragStart}
+                                        collisionDetection={closestCenter}
+                                        onDragEnd={(event) =>
+                                            handleBacklogDragEnd(event, setActiveId, [], dispatch, () => { }, urlBoardId, false, true, backlogCards)
+                                        }
+                                    >
+                                        <SortableContext
+                                            id={`Sortable-${matchedBoard.id}`}
+                                            items={(backlogCards ?? []).map((c) => `card-${c.id}`)}
+                                            strategy={verticalListSortingStrategy}
+                                        >
+                                            {(backlogCards?.length ?? 0) > 0 ? (
+                                                backlogCards.map((card, cardIndex) => (
+                                                    <SortableCard
+                                                        key={card.id}
+                                                        card={card}
+                                                        columnId={0}
+                                                        columnIndex={0}
+                                                        cardIndex={cardIndex}
+                                                        isBacklog={true}
+                                                        cards={backlogCards}
+                                                        openCardId={openCardId}
+                                                        setOpenCardId={setOpenCardId}
+                                                        onCardPriorityChange={(priority) =>
+                                                            handleUpdateCardPriority(card, priority)
+                                                        }
+                                                        onCardDateChange={(date) => handleUpdateCardDate(card, date)}
+                                                    />
+                                                ))
+                                            ) : backlogCards?.length === 0 ? (
+                                                <Button
+                                                    variant="plain"
+                                                    justifyContent="flex-start"
+                                                    gap="4px"
+                                                    minWidth="auto"
+                                                    height="auto"
+                                                    width="auto"
+                                                    padding="4px 8px"
+                                                    marginTop="0px"
+                                                    onClick={() => setOpenTaskInput(true)}
+                                                >
+                                                    <GoPlus /> {__("Add Task", "zenboards")}
+                                                </Button>
+                                            ) : (
+                                                // This acts as a droppable area for empty columns
+                                                <Box
+                                                    id={`dropzone-${backlogCards.id}`}
+                                                    data-type="card-container"
+                                                    data-column-id={backlogCards.id}
+                                                    height="60px"
+                                                    minH="60px"
+                                                    border="2px dashed var(--zenboards-border-color)"
+                                                    borderRadius="8px"
+                                                    bg="rgba(255,255,255,0.1)"
+                                                />
+                                            )}
+
+                                        </SortableContext>
+                                    </DndContext>
+                                </>) : null}
+
+                                {/* Add new task row */}
+                                {openTaskInput ? (
+                                    <ListRow
+                                        formatDate={formatDate}
+                                        newTask={newTask}
+                                        setNewTask={setNewTask}
+                                        isBacklog={true}
+                                        backlogCards={backlogCards}
+                                        setOpenTaskInput={setOpenTaskInput}
+                                    />
+                                ) : null}
+
+                                {!openTaskInput && toggleOn && backlogCards?.length !== 0 ? (
                                     <Button
                                         variant="plain"
                                         justifyContent="flex-start"
                                         gap="4px"
                                         minWidth="auto"
                                         height="auto"
+                                        width="fit-content"
+                                        padding="4px 8px"
+                                        marginTop="8px"
                                         onClick={() => setOpenTaskInput(true)}
                                     >
                                         <GoPlus /> {__("Add Task", "zenboards")}
                                     </Button>
                                 ) : null}
                             </Flex>
-                            <Button
-                                gap="4px"
-                                minWidth="auto"
-                                height="auto"
-                                bg="white"
-                                color="#454f59"
-                                border="1px solid #e0e4e8"
-                                onClick={() => {
-                                    setOpenSprintModal(true);
-                                    setIsNew(true);
-                                }}
-                            >
-                                {__("Create Sprint", "zenboards")}
-                            </Button>
                         </Flex>
 
-                        {toggleOn ? (<>
-                            {backlogCards?.length > 0 && (
-                                <ZBTable data={tableHeaderData} margin="0 !important" isBodyHide />
-                            )}
+                        <Flex gap={1} direction="column" width="full">
+                            {Boolean(columns?.length) && columns.map((column, columnIndex) => (
+                                <BacklogSprint
+                                    key={column?.id}
+                                    index={columnIndex}
+                                    column={column}
+                                    columns={columns}
+                                    setColumns={setColumns}
+                                    setCurrentColumnId={setCurrentColumnId}
+                                    openCardId={sprintOpenCardId}
+                                    setOpenCardId={setSprintOpenCardId}
+                                    setOpenSprintModal={setOpenSprintModal}
+                                    sensors={sprintSensors}
+                                    handleDragStart={handleDragStart}
+                                    setActiveId={setActiveId}
+                                />
+                            ))}
+                        </Flex>
 
-                            <DndContext
-                                sensors={sensors}
-                                onDragStart={handleDragStart}
-                                collisionDetection={closestCenter}
-                                onDragEnd={(event) =>
-                                    handleBacklogDragEnd(event, setActiveId, [], dispatch, () => { }, urlBoardId, false, true, backlogCards)
-                                }
-                            >
-                                <SortableContext
-                                    id={`Sortable-${matchedBoard.id}`}
-                                    items={(backlogCards ?? []).map((c) => `card-${c.id}`)}
-                                    strategy={verticalListSortingStrategy}
-                                >
-                                    {(backlogCards?.length ?? 0) > 0 ? (
-                                        backlogCards.map((card, cardIndex) => (
-                                            <SortableCard
-                                                key={card.id}
-                                                card={card}
-                                                columnId={0}
-                                                columnIndex={0}
-                                                cardIndex={cardIndex}
-                                                isBacklog={true}
-                                                cards={backlogCards}
-                                                openCardId={openCardId}
-                                                setOpenCardId={setOpenCardId}
-                                                onCardPriorityChange={(priority) =>
-                                                    handleUpdateCardPriority(card, priority)
-                                                }
-                                                onCardDateChange={(date) => handleUpdateCardDate(card, date)}
-                                            />
-                                        ))
-                                    ) : (
-                                        // This acts as a droppable area for empty columns
-                                        <Box
-                                            id={`dropzone-${matchedBoard.id}`}
-                                            data-type="card-container"
-                                            data-column-id={0}
-                                            height="60px"
-                                            minH="60px"
-                                            border="2px dashed var(--zenboards-border-color)"
-                                            borderRadius="8px"
-                                            bg="rgba(255,255,255,0.1)"
-                                        />
-                                    )}
-
-                                </SortableContext>
-                            </DndContext>
-                        </>) : null}
-
-                        {/* Add new task row */}
-                        {openTaskInput ? (
-                            <ListRow
-                                formatDate={formatDate}
-                                newTask={newTask}
-                                setNewTask={setNewTask}
-                                isBacklog={true}
-                                backlogCards={backlogCards}
-                                setOpenTaskInput={setOpenTaskInput}
+                        {/* sprint Modal */}
+                        {openSprintModal && (
+                            <CreateSprint
+                                isOpen={openSprintModal}
+                                onClose={() => setOpenSprintModal(false)}
+                                currentColumnId={currentColumnId}
+                                currentBoard={matchedBoard}
+                                isNew={isNew}
+                                setIsNew={setIsNew}
                             />
-                        ) : null}
-
-                        {(!openTaskInput && toggleOn) ? (
-                            <Button
-                                variant="plain"
-                                justifyContent="flex-start"
-                                gap="4px"
-                                minWidth="auto"
-                                height="auto"
-                                width="fit-content"
-                                padding="4px 8px"
-                                marginTop="8px"
-                                onClick={() => setOpenTaskInput(true)}
-                            >
-                                <GoPlus /> {__("Add Task", "zenboards")}
-                            </Button>
-                        ) : null}
+                        )}
                     </Flex>
-                </Flex>
-
-                <Flex gap={1} direction="column" width="full">
-                    {Boolean(columns?.length) && columns.map((column, columnIndex) => (
-                        <BacklogSprint
-                            key={column?.id}
-                            index={columnIndex}
-                            column={column}
-                            columns={columns}
-                            setColumns={setColumns}
-                            setCurrentColumnId={setCurrentColumnId}
-                            openCardId={sprintOpenCardId}
-                            setOpenCardId={setSprintOpenCardId}
-                            setOpenSprintModal={setOpenSprintModal}
-                            sensors={sprintSensors}
-                            handleDragStart={handleDragStart}
-                            setActiveId={setActiveId}
-                        />
-                    ))}
-                </Flex>
-
-                {/* sprint Modal */}
-                {openSprintModal && (
-                    <CreateSprint
-                        isOpen={openSprintModal}
-                        onClose={() => setOpenSprintModal(false)}
-                        currentColumnId={currentColumnId}
-                        currentBoard={matchedBoard}
-                        isNew={isNew}
-                        setIsNew={setIsNew}
-                    />
-                )}
-            </Flex>
-        </Box>
+                </Box>
+            )}
+        </>
     );
 };

@@ -4,6 +4,7 @@ import {
     AvatarFallback,
     AvatarImage,
     AvatarRoot,
+    Box,
     Button,
     Flex,
     Text,
@@ -13,6 +14,8 @@ import { useDispatch } from 'react-redux';
 import { addTaskComment, deleteTaskComment, updateTaskComment } from '@ZBRedux/slices/BoardSlice/comments/comments';
 import ResizeAbleTextArea from '@ZBComponents/ResizeAbleTextArea';
 import { LuSendHorizontal } from 'react-icons/lu';
+import Pro1 from '@ZBComponents/ZBProTags/Pro1';
+import { is_pro } from '@ZBUtils/helper';
 
 const CommentsAndActivity = ({ cardData, resizeCard }) => {
     const [editComment, setEditComment] = useState({
@@ -50,7 +53,11 @@ const CommentsAndActivity = ({ cardData, resizeCard }) => {
 
     return (
         <>
-            <Flex gap="8px" mb="16px">
+            <Text fontSize="16px" fontWeight="500" lineHeight="24px" color="var(--zenboards-font-black)" bg="#fff" p="16px 24px">
+                {__('Comments and activity', 'zenboards')}
+            </Text>
+
+            <Flex gap="8px" mb="16px" p={resizeCard === "full" ? "0 8px" : "0 12px"}>
                 <Button
                     onClick={() => setShow("activity")}
                     bg="transparent"
@@ -71,7 +78,7 @@ const CommentsAndActivity = ({ cardData, resizeCard }) => {
 
             {show === "activity" ? (
                 <>
-                    <Text fontSize="14px" fontWeight="600" mb="12px" padding={resizeCard === "full" ? "0 16px" : ""}>
+                    <Text fontSize="14px" fontWeight="600" mb="12px" padding={resizeCard === "full" ? "0 16px" : "0 24px"}>
                         {__(`Activity history`, "zenboards")}
                     </Text>
 
@@ -88,44 +95,100 @@ const CommentsAndActivity = ({ cardData, resizeCard }) => {
                                 borderRadius: '9999px',
                             },
                         }}
-                        overflowY="auto"
-                        padding={resizeCard === "full" ? "0 16px" : ""}
+                        overflowY={resizeCard === "full" ? "auto" : null}
                         maxH="calc(100vh - 202px)"
                     >
-                        {cardData?.activity.map((item) => (
-                            <Flex gap="8px" width="100%" alignItems="center" key={item.id}>
-                                <AvatarRoot size="xs">
-                                    <AvatarFallback name={item.name || item.author} />
-                                    <AvatarImage src={item?.avatar} />
-                                </AvatarRoot>
+                        {is_pro ? (
+                            <Box p={resizeCard === "full" ? "0 16px" : "0 24px"}>
+                                {Boolean(cardData?.activity) && cardData?.activity.map((item) => (
+                                    <Flex gap="8px" width="100%" alignItems="center" key={item.id}>
+                                        <AvatarRoot size="xs">
+                                            <AvatarFallback name={item.name || item.author} />
+                                            <AvatarImage src={item?.avatar} />
+                                        </AvatarRoot>
 
-                                <Flex
-                                    bg="var(--zenboards-secondary-color)"
-                                    p="6px 12px"
-                                    borderRadius="4px"
-                                    width="calc(100% - 39px)"
-                                >
-                                    <Text
-                                        dangerouslySetInnerHTML={{
-                                            __html: sprintf(
-                                                //translate : %s content
-                                                __('%s', "zenboards"),
-                                                item.content
-                                            )
-                                        }}
-                                        fontSize="14px"
-                                        fontWeight="400"
-                                        color="#161A1D"
-                                        wordBreak="break-all"
-                                    />
-                                </Flex>
-                            </Flex>
-                        ))}
+                                        <Flex
+                                            direction="column"
+                                            p="6px 12px 6px 0"
+                                            borderRadius="4px"
+                                            width="calc(100% - 39px)"
+                                        >
+                                            <Text
+                                                dangerouslySetInnerHTML={{
+                                                    __html: sprintf(
+                                                        //translate : %s content
+                                                        __('%s', "zenboards"),
+                                                        item.content
+                                                    )
+                                                }}
+                                                fontSize="14px"
+                                                fontWeight="400"
+                                                color="var(--zenboards-font-black)"
+                                                wordBreak="break-all"
+                                            />
+                                            <Text
+                                                fontSize="14px"
+                                                fontWeight="400"
+                                                color="var(--zenboards-font-color)"
+                                                wordBreak="break-all"
+                                            >
+                                                {item?.date_time}
+                                            </Text>
+                                        </Flex>
+                                    </Flex>
+                                ))}
+                            </Box>
+                        ) : (
+                            <Pro1 opacity={1}>
+                                <Box p={resizeCard === "full" ? "0 16px" : "0 24px"}>
+                                    {(cardData?.activity ?? []).slice(0, 3).map((item, index) => {
+                                        const opacityLevels = [1, 0.6, 0.3];
+                                        return (
+                                            <Flex gap="8px" width="100%" alignItems="center" key={item.id} opacity={opacityLevels[index]}>
+                                                <AvatarRoot size="xs">
+                                                    <AvatarFallback name={item.name || item.author} />
+                                                    <AvatarImage src={item?.avatar} />
+                                                </AvatarRoot>
+
+                                                <Flex
+                                                    direction="column"
+                                                    p="6px 12px 6px 0"
+                                                    borderRadius="4px"
+                                                    width="calc(100% - 39px)"
+                                                >
+                                                    <Text
+                                                        dangerouslySetInnerHTML={{
+                                                            __html: sprintf(
+                                                                //translate : %s content
+                                                                __('%s', "zenboards"),
+                                                                item.content
+                                                            )
+                                                        }}
+                                                        fontSize="14px"
+                                                        fontWeight="400"
+                                                        color="var(--zenboards-font-black)"
+                                                        wordBreak="break-all"
+                                                    />
+                                                    <Text
+                                                        fontSize="14px"
+                                                        fontWeight="400"
+                                                        color="var(--zenboards-font-color)"
+                                                        wordBreak="break-all"
+                                                    >
+                                                        {item?.date_time}
+                                                    </Text>
+                                                </Flex>
+                                            </Flex>
+                                        )
+                                    })}
+                                </Box>
+                            </Pro1>
+                        )}
                     </Flex>
                 </>
             ) : (
-                <>
-                    <Text fontSize="14px" fontWeight="600" mb="12px" padding={resizeCard === "full" ? "0 16px" : ""}>
+                <Box p={resizeCard === "full" ? "0 16px" : "0 24px"}>
+                    <Text fontSize="14px" fontWeight="600" mb="12px">
                         {__(`Comments (${cardData?.comments?.length})`, "zenboards")}
                     </Text>
 
@@ -143,10 +206,9 @@ const CommentsAndActivity = ({ cardData, resizeCard }) => {
                             },
                         }}
                         overflowY="auto"
-                        padding={resizeCard === "full" ? "0 16px" : ""}
                         maxH="calc(100vh - 220px)"
                     >
-                        {cardData?.comments.map((item) => {
+                        {Boolean(cardData?.comments) && cardData?.comments.map((item) => {
                             const isEditingThisItem = editComment?.id === item.id;
 
                             return (
@@ -166,6 +228,17 @@ const CommentsAndActivity = ({ cardData, resizeCard }) => {
                                                     maxHeight="200px"
                                                     style={{ caretColor: 'var(--zenboards-primary-color)', outlineColor: 'transparent' }}
                                                     value={editComment.content}
+                                                    onBlur={() => {
+                                                        dispatch(updateTaskComment({
+                                                            comment: editComment.content,
+                                                            comment_id: editComment.id,
+                                                            task_id: values.task_id,
+                                                            column_id: values?.column_id,
+                                                            board_id: values?.board_id
+                                                        })).then(() => {
+                                                            handleCancel()
+                                                        })
+                                                    }}
                                                     onChange={(e) => setEditComment({
                                                         id: item.id,
                                                         content: e.target.value
@@ -279,7 +352,7 @@ const CommentsAndActivity = ({ cardData, resizeCard }) => {
                             </Flex>
                         )}
                     </Flex>
-                </>
+                </Box>
             )}
         </>
     );

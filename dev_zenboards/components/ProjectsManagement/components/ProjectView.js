@@ -9,6 +9,7 @@ import { RiArrowDownSLine, RiArrowUpSLine } from 'react-icons/ri';
 import { CiFolderOn } from 'react-icons/ci';
 import { MdOutlineChecklist } from 'react-icons/md';
 import BoxView from '@ZBComponents/BoxView/BoxView';
+import ComingSoon from '@ZBComponents/ComingSoon';
 
 const ProjectView = () => {
     const { projectId } = useParams();
@@ -57,17 +58,33 @@ const ProjectView = () => {
         <>
             {projectBoards.length === 0 && projectFolders.length === 0 ? (
                 <NoData
-                    title={__('No item found!', 'zencommunity')}
-                    subTitle={__('No folders or boards found for this project.', 'zencommunity')}
+                    title={__('No item found!', 'zenboards')}
+                    subTitle={__('No folders or boards found for this project.', 'zenboards')}
                 />
             ) : (
                 <Flex flexWrap="wrap" gap={4} p={4} width={{ base: "100%", sm: "100%", md: "100%", xl: "1024px" }} margin="0 auto">
                     <BoxView title={__("Recently open", "zenboards")}>
-                        <MarketingTag tag={__('Coming Soon', 'zenboards')} />
+                        <Flex
+                            flexDirection='column'
+                            justifyContent='center'
+                            alignItems='center'
+                            padding='24px 16px'
+                            height='100%'
+                        >
+                            <ComingSoon />
+                        </Flex>
                     </BoxView>
 
                     <BoxView title={__("Bookmark", "zenboards")}>
-                        <MarketingTag tag={__('Coming Soon', 'zenboards')} />
+                        <Flex
+                            flexDirection='column'
+                            justifyContent='center'
+                            alignItems='center'
+                            padding='24px 16px'
+                            height='100%'
+                        >
+                            <ComingSoon />
+                        </Flex>
                     </BoxView>
 
                     <BoxView title={__("List", "zenboards")}>
@@ -151,7 +168,15 @@ const ProjectView = () => {
                     </BoxView>
 
                     <BoxView title={__("Status overview", "zenboards")}>
-                        <MarketingTag tag={__('Coming Soon', 'zenboards')} />
+                        <Flex
+                            flexDirection='column'
+                            justifyContent='center'
+                            alignItems='center'
+                            padding='24px 16px'
+                            height='100%'
+                        >
+                            <ComingSoon />
+                        </Flex>
                     </BoxView>
                 </Flex>
             )}

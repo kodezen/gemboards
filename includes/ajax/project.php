@@ -5,6 +5,7 @@ namespace ZenBoards\Ajax;
 use ZenBoards\Classes\AbstractAjaxHandler;
 use ZenBoards\Classes\Exception\ZenboardsException;
 use ZenBoards\Classes\Exception\ZenboardsInvalidArgumentException;
+use ZenBoards\Classes\PermissionResolver;
 use ZenBoards\Collections\ProjectCollection;
 use ZenBoards\Entities\Role;
 use ZenBoards\Utils\Helper;
@@ -17,9 +18,8 @@ class Project extends AbstractAjaxHandler {
 	public function __construct() {
 		$this->actions = [
 			'create_project'        => [
-				'callback'   => [ $this, 'create_project' ],
-				'permission' => 'manage_projects',
-				'fields'     => [
+				'callback' => [ $this, 'create_project' ],
+				'fields'   => [
 					'id'          => 'integer',
 					'title'       => 'string',
 					'slug'        => 'string',
@@ -31,7 +31,7 @@ class Project extends AbstractAjaxHandler {
 			],
 			'get_project'           => [
 				'callback'   => [ $this, 'get_project' ],
-				'permission' => 'manage_projects',
+				'capability' => 'manage_zenboards',
 				'fields'     => [ 'id' => 'integer' ]
 			],
 			'get_projects'          => [
@@ -39,7 +39,7 @@ class Project extends AbstractAjaxHandler {
 			],
 			'add_project_member'    => [
 				'callback'   => [ $this, 'add_member' ],
-				'permission' => 'manage_projects',
+				'permission' => 'update_projects',
 				'fields'     => [
 					'id'      => 'integer',
 					'user_id' => 'integer',
@@ -48,14 +48,14 @@ class Project extends AbstractAjaxHandler {
 			],
 			'remove_project_member' => [
 				'callback'   => [ $this, 'remove_member' ],
-				'permission' => 'manage_projects',
+				'permission' => 'update_projects',
 				'fields'     => [
 					'id' => 'integer',
 				]
 			],
 			'delete_project'        => [
 				'callback'   => [ $this, 'delete_project' ],
-				'permission' => 'manage_projects',
+				'capability' => 'manage_zenboards',
 				'fields'     => [ 'id' => 'integer' ]
 			],
 		];
@@ -73,6 +73,22 @@ class Project extends AbstractAjaxHandler {
 		$icon  = $request['icon'] ?? null;
 		$color = $request['color'] ?? null;
 		$owner = $request['owner_id'] ?? get_current_user_id();
+
+		if ( $id ) {
+			if ( ! PermissionResolver::can( 'update_projects', [
+				'id' => $id,
+			] ) ) {
+				wp_send_json_error( [
+					'message' => __( 'You do not have permission to update projects.', 'zenboards' ),
+				] );
+			}
+		} else {
+			if ( ! current_user_can( 'manage_zenboards' ) ) {
+				wp_send_json_error( [
+					'message' => __( 'You do not have permission to create projects.', 'zenboards' ),
+				] );
+			}
+		}
 
 		if ( $id ) {
 			$project = Helper::get_project( $id );
@@ -129,11 +145,12 @@ class Project extends AbstractAjaxHandler {
 			$args = [
 				'per_page' => - 1,
 			];
-			if ( ! Helper::user_is_zenboards_admin( $user_id ) ) {
-				$project_ids = Helper::get_user_project_ids( $user_id );
-				if ( empty( $project_ids ) ) {
+			if ( ! current_user_can( 'manage_zenboards' ) ) {
+				$roles = Helper::get_user_roles( $user_id );
+				if ( empty( $roles ) ) {
 					wp_send_json_success( [] );
 				}
+				$project_ids = array_map( fn( $role ) => $role->get_object_id(), $roles );
 
 				$args['where'] = [
 					[
@@ -191,8 +208,8 @@ class Project extends AbstractAjaxHandler {
 			] );
 		}
 
-		(new \ZenBoards\Entities\Board())->clear_cache();
-		wp_send_json_success($role->get_data());
+		( new \ZenBoards\Entities\Board() )->clear_cache();
+		wp_send_json_success( $role->get_data() );
 	}
 
 	public function remove_member( array $payload ) {
@@ -209,7 +226,7 @@ class Project extends AbstractAjaxHandler {
 
 		try {
 			$role->delete();
-			(new \ZenBoards\Entities\Board())->clear_cache();
+			( new \ZenBoards\Entities\Board() )->clear_cache();
 			wp_send_json_success();
 		} catch ( ZenboardsException $e ) {
 			wp_send_json_error( [

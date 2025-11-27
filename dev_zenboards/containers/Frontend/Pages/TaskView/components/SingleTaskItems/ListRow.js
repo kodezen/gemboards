@@ -39,7 +39,7 @@ const ListRow = ({
         actions.setSubmitting(true)
         if (!values.title) {
             dispatch(showNotification({
-                message: __("Title Missing!", "zencommunity"),
+                message: __("Title Missing!", "zenboards"),
                 isShow: true,
                 type: "error",
             }))
@@ -77,7 +77,7 @@ const ListRow = ({
     }
 
     const initialValues = useMemo(() => ({
-        column_id: column?.id,
+        column_id: isBacklog ? 0 : column?.id,
         slug: "",
         title: "",
         board_id: boardId,

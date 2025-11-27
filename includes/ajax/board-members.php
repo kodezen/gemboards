@@ -5,188 +5,186 @@ namespace ZenBoards\Ajax;
 use ZenBoards\Classes\AbstractAjaxHandler;
 use ZenBoards\Utils\Helper;
 
-if (! defined("ABSPATH")) exit;
+if ( ! defined('ABSPATH') ) {
+exit;
+}
 
-class BoardMembers extends AbstractAjaxHandler
-{
-    public function __construct()
-    {
-        $this->actions = [
-            'add_member' => [
-                'callback' => [$this, 'add_member'],
-                'permission' => 'invite_members',
-                'fields' => [
-                    'board_id' => 'integer',
-                    'user_id' => 'integer',
-                ]
-            ],
-            'get_board_members' => [
-                'callback' => [$this, 'get_board_members'],
-                'permission' => 'manage_users',
-                'fields' => [
-                    'board_id' => 'integer',
-                ]
-            ],
-            'remove_member' => [
-                'callback' => [$this, 'remove_member'],
-                'permission' => 'manage_users',
-                'fields' => [
-                    'board_id' => 'integer',
-                    'user_id' => 'integer',
-                ]
-            ],
-             'get_user' => [ //@TODO: Remove this after implementing API to get all users
-                'callback'    => [$this, 'get_user'],
-                'permission'  => 'manage_users',
-                'fields'      => [
-                    'email' => 'string',
-                ],
-            ],
-        ];
-    }
+class BoardMembers extends AbstractAjaxHandler {
 
-    public function get_user($request) //@TODO: Remove this after implementing API to get all users
-    {
-        $email = $request['email'];
-        
-        if (!$email) {
-            wp_send_json_error("Email is required");
-        }
+	public function __construct() {
+		$this->actions = [
+			'add_member'        => [
+				'callback'   => [ $this, 'add_member' ],
+				'permission' => 'invite_members',
+				'fields'     => [
+					'board_id' => 'integer',
+					'user_id'  => 'integer',
+				],
+			],
+			'get_board_members' => [
+				'callback'   => [ $this, 'get_board_members' ],
+				'permission' => 'manage_users',
+				'fields'     => [
+					'board_id' => 'integer',
+				],
+			],
+			'remove_member'     => [
+				'callback'   => [ $this, 'remove_member' ],
+				'permission' => 'manage_users',
+				'fields'     => [
+					'board_id' => 'integer',
+					'user_id'  => 'integer',
+				],
+			],
+			'get_user'          => [ //@TODO: Remove this after implementing API to get all users
+				'callback'   => [ $this, 'get_user' ],
+				'permission' => 'manage_users',
+				'fields'     => [
+					'email' => 'string',
+				],
+			],
+		];
+	}
 
-        $args = [
-            'number'       => -1,
-        ];
+	public function get_user( $request ) {
+ //@TODO: Remove this after implementing API to get all users
+		$email = $request['email'];
 
-        $users = get_users($args);
+		if ( ! $email ) {
+			wp_send_json_error('Email is required');
+		}
 
-        $matched_user = null;
+		$args = [
+			'number' => -1,
+		];
 
-        foreach ($users as $user) {
-            if (strtolower($user->user_email) === strtolower($email)) {
-                $matched_user = $user;
-                break;
-            }
-        }
+		$users = get_users($args);
 
-        if (!$matched_user) {
-            wp_send_json_error("User not found");
-        }
+		$matched_user = null;
 
-        $user_data = [
-            'ID'       => $matched_user->ID,
-            'username' => $matched_user->user_login,
-            'email'    => $matched_user->user_email,
-            'name'     => $matched_user->display_name,
-            'role'     => $matched_user->roles,
-            'avatar'   => get_avatar_url($matched_user->ID),
-        ];
+		foreach ( $users as $user ) {
+			if ( strtolower($user->user_email) === strtolower($email) ) {
+				$matched_user = $user;
+				break;
+			}
+		}
 
-        wp_send_json_success($user_data);
-    }
+		if ( ! $matched_user ) {
+			wp_send_json_error('User not found');
+		}
 
-    public function add_member($request)
-    {
-        $board_id = $request['board_id'] ?? 0;
-        $user_id = $request['user_id'] ?? 0;
+		$user_data = [
+			'ID'       => $matched_user->ID,
+			'username' => $matched_user->user_login,
+			'email'    => $matched_user->user_email,
+			'name'     => $matched_user->display_name,
+			'role'     => $matched_user->roles,
+			'avatar'   => get_avatar_url($matched_user->ID),
+		];
 
-        if (empty($board_id) || empty($user_id)) {
-            wp_send_json_error([
-                'message' => 'Board ID and User ID are required.',
-                'status' => 400
-            ]);
-        }
+		wp_send_json_success($user_data);
+	}
 
-        $board_ids = maybe_unserialize(get_user_meta($user_id, Helper::USER_BOARD_IDS_META_KEY, true));
+	public function add_member( $request ) {
+		$board_id = $request['board_id'] ?? 0;
+		$user_id  = $request['user_id'] ?? 0;
 
-        if( !is_array($board_ids) ) {
-            $board_ids = [];
-        }
-        if (in_array($board_id, $board_ids)) {
-            wp_send_json_error([
-                'message' => 'User is already a member of this board.',
-                'status' => 400
-            ]);
-        }
-        $board_ids[] = $board_id;
-        update_user_meta($user_id, Helper::USER_BOARD_IDS_META_KEY, $board_ids);
+		if ( empty($board_id) || empty($user_id) ) {
+			wp_send_json_error([
+				'message' => 'Board ID and User ID are required.',
+				'status'  => 400,
+			]);
+		}
 
-        $user = get_userdata($user_id);
-       
-        $member = [
-            'id'         => $user->ID,
-            'name'       => $user->display_name,
-            'email'      => $user->user_email,
-            'avatar'     => get_avatar_url($user->ID),
-        ];
-        do_action( 'zenboard/board/member/assigned', $board_id, $user->ID );
-        wp_send_json_success($member);
-    }
+		$board_ids = maybe_unserialize(get_user_meta($user_id, Helper::USER_BOARD_IDS_META_KEY, true));
 
-    public function get_board_members($request)
-    {
-        $board_id = $request['board_id'] ?? 0;
+		if ( ! is_array($board_ids) ) {
+			$board_ids = [];
+		}
+		if ( in_array($board_id, $board_ids) ) {
+			wp_send_json_error([
+				'message' => 'User is already a member of this board.',
+				'status'  => 400,
+			]);
+		}
+		$board_ids[] = $board_id;
+		update_user_meta($user_id, Helper::USER_BOARD_IDS_META_KEY, $board_ids);
 
-        if (empty($board_id)) {
-            wp_send_json_error([
-                'message' => 'Board ID is required.',
-                'status' => 400
-            ]);
-        }
+		$user = get_userdata($user_id);
 
-        $users = get_users([
-            'meta_key' => Helper::USER_BOARD_IDS_META_KEY,
-            'fields' => 'all'
-        ]);
+		$member = [
+			'id'     => $user->ID,
+			'name'   => $user->display_name,
+			'email'  => $user->user_email,
+			'avatar' => get_avatar_url($user->ID),
+		];
+		do_action( 'zenboards/board/member/assigned', $board_id, $user->ID );
+		wp_send_json_success($member);
+	}
 
-        $members = [];
-        foreach ($users as $user) {
-            $board_ids = maybe_unserialize(get_user_meta($user->ID, Helper::USER_BOARD_IDS_META_KEY, true));
-            if (is_array($board_ids) && in_array($board_id, $board_ids)) {
-            $members[] = [
-                'id'        => $user->ID,
-                'name'      => $user->display_name,
-                'email'     => $user->user_email,
-                'avatar'    => get_avatar_url($user->ID),
-            ];
-            }
-        }
+	public function get_board_members( $request ) {
+		$board_id = $request['board_id'] ?? 0;
 
-        if (empty($members )) {
-            wp_send_json_success([]);
-        }
+		if ( empty($board_id) ) {
+			wp_send_json_error([
+				'message' => 'Board ID is required.',
+				'status'  => 400,
+			]);
+		}
 
-        wp_send_json_success($members );
-    }
+		$users = get_users([
+			'meta_key' => Helper::USER_BOARD_IDS_META_KEY,
+			'fields'   => 'all',
+		]);
 
-    public function remove_member($request)
-    {
-        $board_id = (int) $request['board_id'] ?? 0;
-        $user_id = (int) $request['user_id'] ?? 0;
+		$members = [];
+		foreach ( $users as $user ) {
+			$board_ids = maybe_unserialize(get_user_meta($user->ID, Helper::USER_BOARD_IDS_META_KEY, true));
+			if ( is_array($board_ids) && in_array($board_id, $board_ids) ) {
+			$members[] = [
+				'id'     => $user->ID,
+				'name'   => $user->display_name,
+				'email'  => $user->user_email,
+				'avatar' => get_avatar_url($user->ID),
+			];
+			}
+		}
 
-        if (empty($board_id) || empty($user_id)) {
-            wp_send_json_error([
-                'message' => 'Board ID and User ID are required.',
-                'status' => 400
-            ]);
-        }
+		if ( empty($members ) ) {
+			wp_send_json_success([]);
+		}
 
-        $board_ids = maybe_unserialize(get_user_meta($user_id, Helper::USER_BOARD_IDS_META_KEY, true));
+		wp_send_json_success($members );
+	}
 
-        if (!is_array($board_ids) || !in_array($board_id, $board_ids)) {
-            wp_send_json_error([
-                'message' => 'User is not a member of this board.',
-                'status' => 400
-            ]);
-        }
+	public function remove_member( $request ) {
+		$board_id = (int) $request['board_id'] ?? 0;
+		$user_id  = (int) $request['user_id'] ?? 0;
 
-        $board_ids = array_diff($board_ids, [$board_id]);
-        update_user_meta($user_id, Helper::USER_BOARD_IDS_META_KEY, $board_ids);
+		if ( empty($board_id) || empty($user_id) ) {
+			wp_send_json_error([
+				'message' => 'Board ID and User ID are required.',
+				'status'  => 400,
+			]);
+		}
 
-        do_action( 'zenboard/board/member/removed', $board_id, $user_id );
-        wp_send_json_success([
-            'message' => 'Member removed successfully.',
-            'status' => 200,
-            'user_id' => $user_id
-        ]);
-    }
+		$board_ids = maybe_unserialize(get_user_meta($user_id, Helper::USER_BOARD_IDS_META_KEY, true));
+
+		if ( ! is_array($board_ids) || ! in_array($board_id, $board_ids) ) {
+			wp_send_json_error([
+				'message' => 'User is not a member of this board.',
+				'status'  => 400,
+			]);
+		}
+
+		$board_ids = array_diff($board_ids, [ $board_id ]);
+		update_user_meta($user_id, Helper::USER_BOARD_IDS_META_KEY, $board_ids);
+
+		do_action( 'zenboard/board/member/removed', $board_id, $user_id );
+		wp_send_json_success([
+			'message' => 'Member removed successfully.',
+			'status'  => 200,
+			'user_id' => $user_id,
+		]);
+	}
 }

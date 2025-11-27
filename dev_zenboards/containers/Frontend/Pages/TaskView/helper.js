@@ -476,6 +476,7 @@ export const handleDragEnd = (
           column_id: parseInt(destinationColumnId, 10),
           cards: updatableCardData,
           board_id: parseInt(urlBoardId, 10),
+          ...(cardToMove?.sprint_id ? { sprint_id: cardToMove.sprint_id } : {}),
         })
       );
     } else {
@@ -484,6 +485,7 @@ export const handleDragEnd = (
           card_id: cardToMove.id,
           column_id: parseInt(actualDestinationColumnId),
           board_id: parseInt(urlBoardId, 10),
+          ...(cardToMove?.sprint_id ? { sprint_id: cardToMove.sprint_id } : {}),
         })
       );
       dispatch(
@@ -491,6 +493,7 @@ export const handleDragEnd = (
           column_id: parseInt(actualDestinationColumnId),
           cards: updatableCardData,
           board_id: parseInt(urlBoardId, 10),
+          ...(cardToMove?.sprint_id ? { sprint_id: cardToMove.sprint_id } : {}),
         })
       );
     }

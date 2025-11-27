@@ -6,7 +6,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 use ZenBoards\Entities\Notification;
 use ZenBoards\Entities\NotifiedUser;
 use ZenBoards\Utils\Helper;
-use ZenBoards\Classes\Mention\Comment;
 
 if ( ! function_exists( 'zenboard_task_comment_query' ) ) {
 	function zenboard_task_comment_query( $args, $request ) {
@@ -33,7 +32,7 @@ if ( ! function_exists( 'zenboard_task_comment_query' ) ) {
 if ( ! function_exists( 'zenboard_task_comment_query_params' ) ) {
 	function zenboard_task_comment_query_params( $params ) {
 		$params['type'] = [
-			'description'       => __( 'Filter comments by comment type', 'zenboard' ),
+			'description'       => __( 'Filter comments by comment type', 'zenboards' ),
 			'type'              => 'string',
 			'sanitize_callback' => 'sanitize_text_field',
 		];
@@ -41,7 +40,6 @@ if ( ! function_exists( 'zenboard_task_comment_query_params' ) ) {
 		return $params;
 	}
 }
-
 
 if ( ! function_exists( 'zenboard_task_mention_notification' ) ) {
 	function zenboard_task_mention_notification( ?int $task_id, ?array $usernames ): void {
@@ -62,7 +60,10 @@ if ( ! function_exists( 'zenboard_task_mention_notification' ) ) {
 		$notification->set_notification_object_type( 'task' );
 		$notification->set_object_id( $task_id );
 		$notification->set_from_user_id( get_current_user_id() );
-		$notification->set_message( sprintf( __( 'You are mentioned in \'%1$s\'', 'zenboards' ), $task->post_title ) );
+		$notification->set_message(
+		// translators: %s is the task title.
+			sprintf( __( 'You are mentioned in %s', 'zenboards' ), $task->post_title
+			) );
 		$notification->set_meta( wp_json_encode( $task ) );
 		$notification->save();
 	}
@@ -87,19 +88,19 @@ if ( ! function_exists( 'zenboard_task_comment_mention_notification' ) ) {
 		$notification->set_event_type( 'mentioned_in_task_comment' );
 		$notification->set_object_id( $task_comment_id );
 		$notification->set_notification_object_type( 'task' );
-		$notification->set_message( sprintf( __( 'You are mentioned in comment of \'%1$s\'', 'zenboards' ), $task_comment->comment_author ) );
+		$notification->set_message(
+		// translators: %s is the comment author name.
+			sprintf( __( 'You are mentioned in comment of %s', 'zenboards' ), $task_comment->comment_author )
+		);
 		$notification->set_meta( wp_json_encode( $task_comment ) );
 		$notification->set_from_user_id( get_current_user_id() );
 		$notification->save();
 
-		global $wpdb;
-		$usernames_formatter = implode( ',', array_fill( 0, count( $usernames ), '%s' ) );
-		$results             = $wpdb->get_results(
-			$wpdb->prepare(
-				"SELECT ID FROM $wpdb->users WHERE user_login IN ($usernames_formatter)", ...$usernames
-			)
-		);
-		$user_ids            = array_map( fn( $user ) => absint( $user->ID ), $results );
+		$user_ids = get_users([
+			'login__in' => ! is_array( $usernames ) ? [] : $usernames,
+			'fields'    => 'ID',
+		]);
+		$user_ids = array_map('absint', $user_ids);
 
 		foreach ( $user_ids as $to_user ) {
 			$notified_user = new NotifiedUser();
@@ -110,12 +111,13 @@ if ( ! function_exists( 'zenboard_task_comment_mention_notification' ) ) {
 	}
 }
 
-if ( ! function_exists( 'zenboard_board_member_assigned' ) ) {
-	function zenboard_board_member_assigned( int $board_id, int $user_id ): void {
+if ( ! function_exists( 'zenboards_board_member_assigned' ) ) {
+	function zenboards_board_member_assigned( int $board_id, int $user_id ): void {
 		try {
 			$current_user = wp_get_current_user();
 			$user         = get_userdata( $user_id );
 			$comment      = sprintf(
+			/* translators: 1: Name of an assigned user 2: Name of by-assigned user */
 				__( '%1$s is assigned by %2$s', 'zenboards' ),
 				$user->display_name,
 				$current_user->display_name ?? 'System'
@@ -145,10 +147,14 @@ if ( ! function_exists( 'zenboard_board_member_assigned' ) ) {
 				$notified_user->set_to_user_id( $user_id );
 				$notified_user->save();
 			}
-		} catch ( \Throwable $e ) {
-			// @TODO
+		} catch ( Throwable $e ) {
+			Helper::error_log(sprintf(
+				'Exception caught in %s on line %d: %s',
+				$e->getFile(),
+				$e->getLine(),
+				$e->getMessage()
+			));
 		}
-
 	}
 }
 
@@ -159,6 +165,7 @@ if ( ! function_exists( 'zenboard_board_member_removed' ) ) {
 			$current_user = wp_get_current_user();
 			$user         = get_userdata( $user_id );
 			$comment      = sprintf(
+			/* translators: 1: Name of a removed user 2: Name of by-removed user */
 				__( '%1$s is removed by %2$s', 'zenboards' ),
 				$user->display_name,
 				$current_user->display_name ?? 'System'
@@ -188,9 +195,13 @@ if ( ! function_exists( 'zenboard_board_member_removed' ) ) {
 				$notified_user->set_to_user_id( $user_id );
 				$notified_user->save();
 			}
-
-		} catch ( \Throwable $e ) {
-			// @TODO
+		} catch ( Throwable $e ) {
+			Helper::error_log(sprintf(
+				'Exception caught in %s on line %d: %s',
+				$e->getFile(),
+				$e->getLine(),
+				$e->getMessage()
+			));
 		}
 	}
 }
@@ -213,22 +224,3 @@ if ( ! function_exists( 'zenboards_top_bar_link' ) ) {
 		] );
 	}
 }
-
-// $current_user = wp_get_current_user();
-// $comment = sprintf(
-// 	__( 'This task is created @%1$s.', 'zenboard' ),
-// 	$current_user->user_login ?? 'System'
-// );
-
-// $id  = wp_insert_comment( [
-// 	'comment_post_ID'      => $data['task_id'],
-// 	'comment_author'       => $current_user->user_login ?? 'System',
-// 	'comment_content'      => $comment,
-// 	'comment_type'         => 'activity',
-// 	'comment_approved'     => 1,
-// 	'user_id'              => get_current_user_id(),
-// ] );
-// if ( false === $id ){
-// 	return;
-// }
-// $comment = ( new Comment( $comment, $id, false ) )->rendered( true );

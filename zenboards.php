@@ -13,7 +13,7 @@
  */
 
 use ZenBoards\API;
-use ZenBoards\Classes\Exception\ZenboardsException;
+use ZenBoards\hooks\Activity;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -90,13 +90,13 @@ final class ZenBoards {
 		ZenBoards\RewriteRules::init();
 		ZenBoards\Frontend::init();
 		ZenBoards\Assets::init();
-        ZenBoards\Ajax::init();
-        API::init();
-        ZenBoards\Database::init();
-        ZenBoards\Admin::init();
+		ZenBoards\Ajax::init();
+		API::init();
+		ZenBoards\Database::init();
+		ZenBoards\Admin::init();
 
 		// @TODO: make Hooks class and move this to it.
-		\ZenBoards\hooks\Activity::init();
+		Activity::init();
 	}
 
 	public function set_global_settings() {
@@ -110,11 +110,10 @@ final class ZenBoards {
 	}
 
 	public function activate() {
-        ZenBoards\Installer::init();
+		ZenBoards\Installer::init();
 	}
 
 	public function deactivate() {
-
 	}
 
 }
@@ -122,23 +121,11 @@ final class ZenBoards {
 /**
  * Initializes the main plugin
  *
- * @return \ZenBoards
+ * @return ZenBoards
  */
 function zenboards_start() {
 	return ZenBoards::init();
 }
 
-ini_set('display_errors',1);error_reporting(E_ALL);
 // Plugin Start
 zenboards_start();
-
-
-
-// use ZenBoards\WpOrm\DB;
-
-// add_action('init', function(){
-// 	wp_send_json((new DB('users'))
-// 	->select( [ 'ID', 'user_login' ] )
-// 	->whereIn('ID', [3,4,5])
-// 	->get()->toArray());
-// });

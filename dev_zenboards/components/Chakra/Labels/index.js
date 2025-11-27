@@ -60,7 +60,7 @@ const ZBLabel = ({
         color: color || styles?.color,
         margin: margin,
         padding: padding,
-        fontFamily: "var(--zencom-font)",
+        fontFamily: "var(--zenboards-font)",
         textAlign: textAlign
     };
 
@@ -68,7 +68,7 @@ const ZBLabel = ({
         <Text {...textProps}>
             {href ? (
                 <Button>
-                    <Link to={href} color="var(--zencom-primary-color)">{label}</Link>
+                    <Link to={href} color="var(--zenboards-primary-color)">{label}</Link>
                 </Button>
             ) : (
                 label

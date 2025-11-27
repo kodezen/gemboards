@@ -40,7 +40,7 @@ const GridRow = ({
         actions.setSubmitting(true)
         if (!values.title) {
             dispatch(showNotification({
-                message: __("Title Missing!", "zencommunity"),
+                message: __("Title Missing!", "zenboards"),
                 isShow: true,
                 type: "error",
             }))

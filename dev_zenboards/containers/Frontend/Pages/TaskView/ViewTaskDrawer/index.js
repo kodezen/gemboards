@@ -194,6 +194,7 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, isBacklog, disableAssigne
                                                             onClick: () => setResizeCard("full"),
                                                         },
                                                     ]}
+                                                    positioning={{ gutter: 1 }}
                                                 />
                                             </Flex>
                                         </Drawer.Header>

@@ -1,49 +1,50 @@
 import React from 'react';
 import { __ } from '@wordpress/i18n';
-import { Button, Menu, Portal } from '@chakra-ui/react';
+import Select from 'react-select';
 import { IoFlagSharp } from 'react-icons/io5';
-import { commonBtn } from '../../../../assets/scss/chakra';
+import { useFormikContext } from 'formik';
+import { Flex, Icon, Text } from '@chakra-ui/react';
 
-const ColumnCardPriority = ({ priorityOptions, priorityValue, setFieldValue, handleSubmit, isListTab, btnStyles }) => {
+const ColumnCardPriority = ({ priorityOptions, priorityValue, isListTab }) => {
+    const { values, setFieldValue } = useFormikContext();
+
     return (
-        <Menu.Root>
-            <Menu.Trigger asChild>
-                <Button
-                    variant="outline"
-                    size="xs"
-                    color="var(--zenboards-font-black)"
-                    borderRadius="4px"
-                    border="none"
-                    {...commonBtn}
-                    {...btnStyles}
-                    justifyContent="flex-start"
-                >
+        <Select
+            name="priority"
+            options={priorityOptions}
+            placeholder={
+                <>
                     {priorityOptions.find(opt => opt.value === priorityValue)?.label || (
-                        <>
-                            <IoFlagSharp /> {isListTab && __('Select Priority', 'zenboards')}
-                        </>
+                        <Flex alignItems="center" gap={1} border={!isListTab ? "1px solid var(--zenboards-border-color)" : ""} padding={!isListTab ? "4px" : "0"}>
+                            <Icon as={IoFlagSharp} boxSize="16px" />
+                            {isListTab &&
+                                <Text fontWeight="500" color="var(--zenboards-font-black)">
+                                    {__('Select Priority', 'zenboards')}
+                                </Text>
+                            }
+                        </Flex>
                     )}
-                </Button>
-            </Menu.Trigger>
-            <Portal>
-                <Menu.Positioner>
-                    <Menu.Content>
-                        {priorityOptions.map((option) => (
-                            <Menu.Item
-                                key={option.value}
-                                value={option.value}
-                                onClick={() => {
-                                    setFieldValue('priority', option.value);
-                                    handleSubmit();
-                                }}
-                            >
-                                {option?.label}
-                            </Menu.Item>
-                        ))}
-                    </Menu.Content>
-                </Menu.Positioner>
-            </Portal>
-        </Menu.Root>
+                </>
+            }
+            classNamePrefix="zenboards-select"
+            className="zenboards-select zenboards-select--task-column-priority"
+            value={
+                priorityOptions.find(
+                    opt =>
+                        opt.value === values?.priority?.slug ||
+                        opt.value === values.priority
+                ) || null
+            }
+            onChange={(selected) => {
+                const currentValue = values?.priority?.slug || values.priority;
+                if (selected?.value === currentValue) {
+                    setFieldValue("priority", "");
+                } else {
+                    setFieldValue("priority", selected?.value || "");
+                }
+            }}
+            isSearchable={false}
+        />
     );
 };
 

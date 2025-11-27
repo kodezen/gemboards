@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Button, Flex, Text } from '@chakra-ui/react';
 import { useSelector } from 'react-redux';
 import { useParams, useNavigate } from 'react-router-dom';
@@ -7,6 +7,9 @@ import MarketingTag from '@ZBComponents/MarketingTag';
 import NoData from '@ZBComponents/NoData';
 import { MdOutlineChecklist } from 'react-icons/md';
 import BoxView from '@ZBComponents/BoxView/BoxView';
+import ComingSoon from '@ZBComponents/ComingSoon';
+import UpgradeToPro from '@ZBComponents/ZBProTags/UpgradeToPro';
+import { is_pro } from '@ZBUtils/helper';
 
 const FolderView = () => {
     const { projectId, folderId } = useParams();
@@ -14,6 +17,21 @@ const FolderView = () => {
     const folders = useSelector(state => state.projects.folders);
     const boards = useSelector(state => state.boards.data || []);
     const navigate = useNavigate();
+    const [showProModal, setShowProModal] = useState(false);
+
+    useEffect(() => {
+        if (!is_pro) {
+            setShowProModal(true);
+        }
+    }, []);
+
+    if (!is_pro) {
+        return (
+            <>
+                <UpgradeToPro open={showProModal} onOpenChange={setShowProModal} />
+            </>
+        );
+    }
 
     const currentFolder = folders?.find(
         folder =>
@@ -32,13 +50,29 @@ const FolderView = () => {
     return (
         <>
             {folderBoards.length > 0 ? (
-                <Flex flexWrap="wrap" gap={4} p={4} width={{base: "100%", sm: "100%", md: "100%", xl: "1024px"}} margin="0 auto">
+                <Flex flexWrap="wrap" gap={4} p={4} width={{ base: "100%", sm: "100%", md: "100%", xl: "1024px" }} margin="0 auto">
                     <BoxView title={__("Recently open", "zenboards")}>
-                        <MarketingTag tag={__('Coming Soon', 'zenboards')} />
+                        <Flex
+                            flexDirection='column'
+                            justifyContent='center'
+                            alignItems='center'
+                            padding='24px 16px'
+                            height='100%'
+                        >
+                            <ComingSoon />
+                        </Flex>
                     </BoxView>
 
                     <BoxView title={__("Bookmark", "zenboards")}>
-                        <MarketingTag tag={__('Coming Soon', 'zenboards')} />
+                        <Flex
+                            flexDirection='column'
+                            justifyContent='center'
+                            alignItems='center'
+                            padding='24px 16px'
+                            height='100%'
+                        >
+                            <ComingSoon />
+                        </Flex>
                     </BoxView>
 
                     <BoxView title={__("List", "zenboards")}>
@@ -62,13 +96,21 @@ const FolderView = () => {
                     </BoxView>
 
                     <BoxView title={__("Status overview", "zenboards")}>
-                        <MarketingTag tag={__('Coming Soon', 'zenboards')} />
+                        <Flex
+                            flexDirection='column'
+                            justifyContent='center'
+                            alignItems='center'
+                            padding='24px 16px'
+                            height='100%'
+                        >
+                            <ComingSoon />
+                        </Flex>
                     </BoxView>
                 </Flex>
             ) : (
                 <NoData
-                    title={__('No item found!', 'zencommunity')}
-                    subTitle={__('No boards found for this folder.', 'zencommunity')}
+                    title={__('No item found!', 'zenboards')}
+                    subTitle={__('No boards found for this folder.', 'zenboards')}
                 />
             )}
         </>
