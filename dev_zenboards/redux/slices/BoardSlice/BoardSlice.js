@@ -167,32 +167,8 @@ const boardSlice = createSlice({
         builder
             // board management
             .addCase(getAllBoards.fulfilled, (state, action) => {
-                // state.scrumBoards = action.payload.filter(item => item.board_type === 'scrum');
-                // state.data = action.payload.filter(item => item.board_type !== 'scrum');
-                const payloadMap = action.payload.reduce((acc, board) => {
-                    acc[board.id] = board;
-                    return acc;
-                }, {});
-
-                const updatedScrumBoards = state.scrumBoards.map(item => {
-                    const matched = payloadMap[item.id];
-                    return matched && matched.board_type === 'scrum' ? { ...item, ...matched } : item;
-                });
-
-                const newScrumBoards = action.payload.filter(
-                    board => board.board_type === 'scrum' && !state.scrumBoards.some(item => Number(item.id) === Number(board.id))
-                );
-                state.scrumBoards = [...updatedScrumBoards, ...newScrumBoards];
-
-                const updatedOtherBoards = state.data.map(item => {
-                    const matched = payloadMap[item.id];
-                    return matched && matched.board_type !== 'scrum' ? { ...item, ...matched } : item;
-                });
-
-                const newOtherBoards = action.payload.filter(
-                    board => board.board_type !== 'scrum' && !state.data.some(item => Number(item.id) === Number(board.id))
-                );
-                state.data = [...updatedOtherBoards, ...newOtherBoards];
+                state.scrumBoards = action.payload.filter(item => item.board_type === 'scrum');
+                state.data = action.payload.filter(item => item.board_type !== 'scrum');
             })
             .addCase(getBoard.fulfilled, (state, action) => {
                 const isScrumBoard = action.payload?.board_type === 'scrum';
@@ -226,12 +202,18 @@ const boardSlice = createSlice({
                 const isScrumBoard = action.payload?.board_type === 'scrum';
 
                 if (isScrumBoard) {
-                    state.scrumBoards = [...state.scrumBoards, {
-                        ...action.payload,
-                        backlog_cards: [],
-                        sprints: []
-                    }];
-                    return;
+                    const foundData = state.scrumBoards.find(item => Number(item.id) === Number(action.payload.id));
+                    if (!foundData) {
+                        state.scrumBoards = [...state.scrumBoards, action.payload];
+                        return;
+                    }
+
+                    state.scrumBoards = state.scrumBoards.map(item => {
+                        if (Number(item.id) === Number(action.payload.id)) {
+                            return action.payload;
+                        }
+                        return item;
+                    });
                 }
 
                 const foundData = state.data.find(item => Number(item.id) === Number(action.payload.id));
@@ -532,7 +514,7 @@ const boardSlice = createSlice({
                         const foundBoard = state.scrumBoards.find(board => Number(board.id) === Number(boardId));
                         if (!foundBoard) return;
 
-                        foundBoard.backlog_cards = [...(foundBoard.backlog_cards || []), newCard];
+                        foundBoard.backlogCards = [...(foundBoard.backlogCards || []), newCard];
                         return;
                     };
 
@@ -590,7 +572,7 @@ const boardSlice = createSlice({
                         const foundBoard = state.scrumBoards.find(board => Number(board.id) === Number(boardId));
                         if (!foundBoard) return;
 
-                        foundBoard.backlog_cards = foundBoard.backlog_cards.map(card => card.id === cardData.id ? { ...card, ...newCard } : card);
+                        foundBoard.backlog_cards = [...foundBoard.backlog_cards, newCard];
                         return;
                     };
 
@@ -1734,7 +1716,7 @@ const boardSlice = createSlice({
                 const board = state.scrumBoards.find(b => Number(b.id) === Number(board_id));
                 if (!board) return;
 
-                board.sprints = [...board.sprints, { ...res, cards: [] }];
+                board.sprints = [...board.sprints, res];
             })
             .addCase(startSprint.fulfilled, (state, action) => {
                 const { sprint_id, board_id } = action.payload;

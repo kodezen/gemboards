@@ -151,8 +151,8 @@ const ActiveSprint = ({
                     )}
 
                     {openColumnInput && (
-                        <AddColumnListForm 
-                            columns={columns} 
+                        <AddColumnListForm
+                            columns={columns}
                             setOpenColumnInput={setOpenColumnInput}
                         />
                     )}

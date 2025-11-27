@@ -1,6 +1,6 @@
 import React from "react";
 import { __ } from "@wordpress/i18n";
-import { Box, Button, Flex, Text } from "@chakra-ui/react";
+import { Box, Button, Flex, Table, Text } from "@chakra-ui/react";
 import { closestCenter, DndContext, PointerSensor, useSensor, useSensors } from "@dnd-kit/core";
 import { SortableContext, verticalListSortingStrategy } from "@dnd-kit/sortable";
 import { GoPlus } from "react-icons/go";
@@ -228,7 +228,16 @@ export default function Backlog() {
 
                         {toggleOn ? (<>
                             {backlogCards?.length > 0 && (
-                                <ZBTable data={tableHeaderData} margin="0 !important" isBodyHide />
+                                <Table.Root size="xs" margin={0} mt="6px" >
+                                    <Table.Header>
+                                        <Table.Row bg="var(--zenboards-secondary-color)" borderBottom="1px solid var(--zenboards-border-color)">
+                                            <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-color)" p="8px 12px" htmlWidth="55%">{__("Task Name", "zenboards")}</Table.ColumnHeader>
+                                            <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-color)" p="8px 12px" htmlWidth="15%">{__("Assignees", "zenboards")}</Table.ColumnHeader>
+                                            <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-color)" p="8px 12px" htmlWidth="15%">{__("Date", "zenboards")}</Table.ColumnHeader>
+                                            <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-color)" p="8px 12px" htmlWidth="15%">{__("Priority", "zenboards")}</Table.ColumnHeader>
+                                        </Table.Row>
+                                    </Table.Header>
+                                </Table.Root>
                             )}
 
                             <DndContext
@@ -262,12 +271,26 @@ export default function Backlog() {
                                                 onCardDateChange={(date) => handleUpdateCardDate(card, date)}
                                             />
                                         ))
+                                    ) : backlogCards?.length === 0 ? (
+                                        <Button
+                                            variant="plain"
+                                            justifyContent="flex-start"
+                                            gap="4px"
+                                            minWidth="auto"
+                                            height="auto"
+                                            width="auto"
+                                            padding="4px 8px"
+                                            marginTop="0px"
+                                            onClick={() => setOpenTaskInput(true)}
+                                        >
+                                            <GoPlus /> {__("Add Task", "zenboards")}
+                                        </Button>
                                     ) : (
                                         // This acts as a droppable area for empty columns
                                         <Box
-                                            id={`dropzone-${matchedBoard.id}`}
+                                            id={`dropzone-${backlogCards.id}`}
                                             data-type="card-container"
-                                            data-column-id={0}
+                                            data-column-id={backlogCards.id}
                                             height="60px"
                                             minH="60px"
                                             border="2px dashed var(--zenboards-border-color)"
@@ -291,8 +314,8 @@ export default function Backlog() {
                                 setOpenTaskInput={setOpenTaskInput}
                             />
                         ) : null}
-
-                        {(!openTaskInput && toggleOn) ? (
+                        
+                        {!openTaskInput && toggleOn && backlogCards?.length !== 0 ? (
                             <Button
                                 variant="plain"
                                 justifyContent="flex-start"

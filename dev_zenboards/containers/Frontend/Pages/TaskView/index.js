@@ -48,18 +48,17 @@ const TaskView = () => {
     const isBacklogTab = localStorage.getItem('zb-board-scrum') === 'Backlog';
 
     useEffect(() => {
-        if (Boolean(matchedBoard) && matchedBoard?.board_type === 'kanaban' && !Boolean(matchedBoard?.columns)) {
-            setIsLoading(true);
-            dispatch(getBoard(urlBoardId)).then(({ payload }) => {
-                const incoming = payload?.columns || [];
-                allColumnsRef.current = incoming;
-                setColumns(incoming);
-                dispatch(getMemberListOfBoard(urlBoardId)).then(() => {
-                    setIsLoading(false);
-                });
+        //if (isBacklogTab) return;
+        setIsLoading(true);
+        dispatch(getBoard(urlBoardId)).then(({ payload }) => {
+            const incoming = payload?.columns || [];
+            allColumnsRef.current = incoming;
+            setColumns(incoming);
+            dispatch(getMemberListOfBoard(urlBoardId)).then(() => {
+                setIsLoading(false);
             });
-        }
-    }, [urlBoardId, matchedBoard]);
+        });
+    }, [urlBoardId, isBacklogTab]);
 
     useEffect(() => {
         if (!matchedBoard?.columns?.length) return;
