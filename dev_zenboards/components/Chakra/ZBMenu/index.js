@@ -1,9 +1,11 @@
+import { useState } from "react";
 import { Box, Button, Flex, Menu, Portal, Text } from "@chakra-ui/react"
 import { BsThreeDots } from "react-icons/bs";
 import { __ } from '@wordpress/i18n';
 import { LuChevronRight } from "react-icons/lu";
 import { is_pro } from "@ZBUtils/helper";
 import Pro2 from "@ZBComponents/ZBProTags/Pro2";
+import UpgradeToPro from "@ZBComponents/ZBProTags/UpgradeToPro";
 
 const renderLabel = (label) => {
     if (typeof label === "string") {
@@ -12,7 +14,7 @@ const renderLabel = (label) => {
     return label; // JSX
 };
 
-const RenderMenuItems = ({ items }) => {
+const RenderMenuItems = ({ items, handleProClick }) => {
     return items.map((item, i) => {
         if (item.type === "group") {
             return (
@@ -23,7 +25,7 @@ const RenderMenuItems = ({ items }) => {
                         </Menu.ItemGroupLabel>
                     )}
 
-                    <RenderMenuItems items={item.items || []} />
+                    <RenderMenuItems items={item.items || []} handleProClick={handleProClick}  />
                 </Menu.ItemGroup>
             );
         }
@@ -40,7 +42,7 @@ const RenderMenuItems = ({ items }) => {
                     <Portal>
                         <Menu.Positioner>
                             <Menu.Content zIndex="9999">
-                                <RenderMenuItems items={item.submenu} />
+                                <RenderMenuItems items={item.submenu} handleProClick={handleProClick}  />
                             </Menu.Content>
                         </Menu.Positioner>
                     </Portal>
@@ -53,18 +55,17 @@ const RenderMenuItems = ({ items }) => {
         return (
             <Menu.Item
                 key={i}
-                disabled={isDisabled}
+                // disabled={isDisabled}
                 onClick={(e) => {
                     e.stopPropagation();
                     if (!isDisabled) {
                         item.onClick && item.onClick();
                     } else {
-                        // dispatch the updage modal
+                        handleProClick();
                     }
                 }}
                 {...item.styles}
                 opacity={1}
-                cursor={isDisabled ? 'not-allowed' : 'pointer'}
                 _hover={{ bg: isDisabled ? 'inherit' : 'var(--zenboards-secondary-color)' }}
             >
                 {item.desc ? (
@@ -108,29 +109,40 @@ const ZBMenu = ({
     variant = 'plain',
     onOpenChange,
 }) => {
+    const [upgradeToPro, setUpgradeToPro] = useState(false);
     return (
-        <Menu.Root positioning={positioning} onOpenChange={onOpenChange} color="red">
-            <Menu.Trigger asChild>
-                <Button
-                    variant={variant}
-                    size="xs"
-                    padding="0px"
-                    border="none"
-                    outline="none"
-                    {...btnStyles}
-                    onClick={(e) => e.stopPropagation()}
-                >
-                    {open}
-                </Button>
-            </Menu.Trigger>
-            <Portal>
-                <Menu.Positioner>
-                    <Menu.Content zIndex="9999" cursor='pointer'>
-                        <RenderMenuItems items={items} />
-                    </Menu.Content>
-                </Menu.Positioner>
-            </Portal>
-        </Menu.Root>
+        <>
+            <Menu.Root positioning={positioning} onOpenChange={onOpenChange} color="red">
+                <Menu.Trigger asChild>
+                    <Button
+                        variant={variant}
+                        size="xs"
+                        padding="0px"
+                        border="none"
+                        outline="none"
+                        {...btnStyles}
+                        onClick={(e) => e.stopPropagation()}
+                    >
+                        {open}
+                    </Button>
+                </Menu.Trigger>
+                <Portal>
+                    <Menu.Positioner>
+                        <Menu.Content zIndex="9999" cursor='pointer'>
+                            <RenderMenuItems
+                                items={items}
+                                handleProClick={() => setUpgradeToPro(true)}
+                            />
+                        </Menu.Content>
+                    </Menu.Positioner>
+                </Portal>
+            </Menu.Root>
+
+            <UpgradeToPro
+                open={upgradeToPro}
+                onOpenChange={setUpgradeToPro}
+            />
+        </>
     )
 }
 
