@@ -167,6 +167,8 @@ const boardSlice = createSlice({
         builder
             // board management
             .addCase(getAllBoards.fulfilled, (state, action) => {
+                // state.scrumBoards = action.payload.filter(item => item.board_type === 'scrum');
+                // state.data = action.payload.filter(item => item.board_type !== 'scrum');
                 const payloadMap = action.payload.reduce((acc, board) => {
                     acc[board.id] = board;
                     return acc;
