@@ -226,18 +226,12 @@ const boardSlice = createSlice({
                 const isScrumBoard = action.payload?.board_type === 'scrum';
 
                 if (isScrumBoard) {
-                    const foundData = state.scrumBoards.find(item => Number(item.id) === Number(action.payload.id));
-                    if (!foundData) {
-                        state.scrumBoards = [...state.scrumBoards, action.payload];
-                        return;
-                    }
-
-                    state.scrumBoards = state.scrumBoards.map(item => {
-                        if (Number(item.id) === Number(action.payload.id)) {
-                            return action.payload;
-                        }
-                        return item;
-                    });
+                    state.scrumBoards = [...state.scrumBoards, {
+                        ...action.payload,
+                        backlog_cards: [],
+                        sprints: []
+                    }];
+                    return;
                 }
 
                 const foundData = state.data.find(item => Number(item.id) === Number(action.payload.id));
@@ -538,7 +532,7 @@ const boardSlice = createSlice({
                         const foundBoard = state.scrumBoards.find(board => Number(board.id) === Number(boardId));
                         if (!foundBoard) return;
 
-                        foundBoard.backlogCards = [...(foundBoard.backlogCards || []), newCard];
+                        foundBoard.backlog_cards = [...(foundBoard.backlog_cards || []), newCard];
                         return;
                     };
 
@@ -596,7 +590,7 @@ const boardSlice = createSlice({
                         const foundBoard = state.scrumBoards.find(board => Number(board.id) === Number(boardId));
                         if (!foundBoard) return;
 
-                        foundBoard.backlog_cards = [...foundBoard.backlog_cards, newCard];
+                        foundBoard.backlog_cards = foundBoard.backlog_cards.map(card => card.id === cardData.id ? { ...card, ...newCard } : card);
                         return;
                     };
 
