@@ -81,7 +81,7 @@ function MentionParser({
       : trimHtmlByTextLength(displayHtml, stringLength);
 
   return (
-    <div className="zencom-mention-parser">
+    <div className="zenboards-mention-parser">
       <Text as="div" fontSize={fontSize} fontWeight={fontWeight} whiteSpace={whiteSpace} wordBreak={wordBreak}>
         {parse(processMentions(visibleHtml), options)}
 
@@ -90,7 +90,7 @@ function MentionParser({
             border="none"
             outline="none"
             background="transparent"
-            color="var(--zencom-primary-color)"
+            color="var(--zenboards-primary-color)"
             height="auto"
             padding="0"
             paddingLeft="4px"

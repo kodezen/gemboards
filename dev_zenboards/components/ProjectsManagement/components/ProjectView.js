@@ -57,8 +57,8 @@ const ProjectView = () => {
         <>
             {projectBoards.length === 0 && projectFolders.length === 0 ? (
                 <NoData
-                    title={__('No item found!', 'zencommunity')}
-                    subTitle={__('No folders or boards found for this project.', 'zencommunity')}
+                    title={__('No item found!', 'zenboards')}
+                    subTitle={__('No folders or boards found for this project.', 'zenboards')}
                 />
             ) : (
                 <Flex flexWrap="wrap" gap={4} p={4} width={{ base: "100%", sm: "100%", md: "100%", xl: "1024px" }} margin="0 auto">

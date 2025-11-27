@@ -9,7 +9,7 @@ const Tag2 = () => {
             fontWeight="500"
             lineHeight="14px"
             p="1px 4px"
-            bg="linear-gradient(270deg, #4ade80 0%, #22c55e 100%)"
+            bg="#22c55e"
             borderRadius="4px"
             color="#fff"
         >

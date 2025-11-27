@@ -67,8 +67,8 @@ const FolderView = () => {
                 </Flex>
             ) : (
                 <NoData
-                    title={__('No item found!', 'zencommunity')}
-                    subTitle={__('No boards found for this folder.', 'zencommunity')}
+                    title={__('No item found!', 'zenboards')}
+                    subTitle={__('No boards found for this folder.', 'zenboards')}
                 />
             )}
         </>

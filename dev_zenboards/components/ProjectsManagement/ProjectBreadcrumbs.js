@@ -77,7 +77,7 @@ const ProjectBreadcrumbs = () => {
 
         dispatch(
             showNotification({
-                message: __("Link copied to clipboard", "zencommunity"),
+                message: __("Link copied to clipboard", "zenboards"),
                 isShow: true,
                 type: "success",
             })

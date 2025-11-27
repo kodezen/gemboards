@@ -70,7 +70,7 @@
   background: #fff;
   margin: 0;
   padding: 8px 8px 4px 8px;
-  box-shadow: var(--zencom-shadow);
+  box-shadow: var(--zenboards-box-shadow);
 }
 .zenboards-dd__lists .zenboards-more-options svg {
   width: 16px;
@@ -92,18 +92,18 @@
   width: 100%;
   border-radius: 6px;
   padding: 8px 10px 8px 10px;
-  color: var(--zencom-font-color);
+  color: var(--zenboards-font-black);
 }
 .zenboards-dd__lists .zenboards-more-options__item a:hover,
 .zenboards-dd__lists .zenboards-more-options__item button:hover {
-  background: var(--zencom-secondary-color);
+  background: var(--zenboards-secondary-color);
   border-radius: 4px;
 }
 .zenboards-dd__lists .zenboards-more-options__item .chakra-separator {
   margin: 4px 0;
 }
 .zenboards-dd__lists .zenboards-more-options__remover {
-  color: var(--zencom-warning) !important;
+  color: var(--zenboards-warning) !important;
 }
 .zenboards-dd-variant--transparent {
   --menu-border-color: transparent;
@@ -112,10 +112,10 @@
   --menu-border-focus: transparent;
 }
 .zenboards-dd-variant--default {
-  --menu-border-color: var(--zencom-border-color);
+  --menu-border-color: var(--zenboards-border-color);
 }
 .zenboards-dd-variant--default:focus, .zenboards-dd-variant--default:hover {
-  --menu-border-focus: var(--zencom-primary-color);
+  --menu-border-focus: var(--zenboards-primary-color);
 }
 /*!***************************************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/components/Modal/styles.scss ***!
@@ -209,14 +209,6 @@ body.ReactModal__Body--open {
   border-color: var(--zenboards-primary-color) !important;
 }
 
-.zenboards-modal__head .zenboards-modal-buttons button:hover .academy-icon--close {
-  transition: all 0.3s ease;
-}
-
-.zenboards-modal__head .zenboards-modal-buttons button:hover .academy-icon--close::before {
-  color: var(--zenboards-primary-color);
-}
-
 .zenboards-modal__content {
   background: #fff;
   padding: 24px;
@@ -240,16 +232,6 @@ body.ReactModal__Body--open {
 
 .zenboards-modal__content::-webkit-scrollbar {
   display: none; /* for Chrome, Safari, and Opera */
-}
-
-@media all and (max-width: 480px) {
-  .zenboards-modal--small, .zenboards-modal--medium, .zenboards-modal--large {
-    width: calc(100vw - 12px);
-    padding-top: 18px;
-  }
-  .zenboards-modal--small .zenboards-modal__head .zenboards-modal-buttons .academy-dropdown-menu, .zenboards-modal--medium .zenboards-modal__head .zenboards-modal-buttons .academy-dropdown-menu, .zenboards-modal--large .zenboards-modal__head .zenboards-modal-buttons .academy-dropdown-menu {
-    display: none;
-  }
 }
 /*!***************************************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/components/Modal/suffix.scss ***!
@@ -393,7 +375,7 @@ body.ReactModal__Body--open {
 /*!*****************************************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/components/Mention/styles.scss ***!
   \*****************************************************************************************************************************************************************************************************************************************************************************************************/
-.zencom-mention-parser__image img {
+.zenboards-mention-parser__image img {
   width: 100%;
 }
 /*!*************************************************************************************************************************************************************************************************************************************************************************************************!*\
