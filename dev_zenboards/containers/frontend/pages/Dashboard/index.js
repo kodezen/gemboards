@@ -98,25 +98,24 @@ const Dashboard = () => {
                 defaultValue="overview"
                 tabSelectedStyle={{ color: "var(--zenboards-primary-color)" }}
                 tabHoverStyle={{ color: "var(--zenboards-primary-color)" }}
-                externalItem={
-                    <>
-                        <Tag2 />
-                        <Button
-                            variant="outline"
-                            fontSize="12px"
-                            fontWeight="500"
-                            lineHeight="16px"
-                            height="32px"
-                            marginTop="4px"
-                            padding="4px 8px"
-                            size="xs"
-                        // onClick={() => setIsOpenTaskDrawer(true)}
-                        >
-                            <Icon as={IoFilter} boxSize="16px" />
-                            {__('Filter', 'zenboards')}
-                        </Button>
-                    </>
-                }
+                // externalItem={
+                //     <>
+                //         <Button
+                //             variant="outline"
+                //             fontSize="12px"
+                //             fontWeight="500"
+                //             lineHeight="16px"
+                //             height="32px"
+                //             marginTop="4px"
+                //             padding="4px 8px"
+                //             size="xs"
+                //         // onClick={() => setIsOpenTaskDrawer(true)}
+                //         >
+                //             <Icon as={IoFilter} boxSize="16px" />
+                //             {__('Filter', 'zenboards')}
+                //         </Button>
+                //     </>
+                // }
             />
         </>
     );

@@ -206,7 +206,7 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 				/>
 			</Flex>
 
-			<ZenTopBar
+			{/* <ZenTopBar
 				title={__('Make Private', 'zenboards')}
 				titleSize="14px"
 				titleWeight="500"
@@ -233,7 +233,7 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 						)}
 					</Field>
 				}
-			/>
+			/> */}
 
 			<Flex gap="6px" width="100%">
 				<Flex direction="column" gap="6px" width="100%">
