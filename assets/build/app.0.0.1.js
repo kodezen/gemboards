@@ -4337,12 +4337,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react_advance_datepicker__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react-advance-datepicker */ "./node_modules/react-advance-datepicker/dist/index.esm.js");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_2__);
-/* harmony import */ var react_dom__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! react-dom */ "react-dom");
-/* harmony import */ var react_dom__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(react_dom__WEBPACK_IMPORTED_MODULE_3__);
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__);
-
-
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__);
 
 
 
@@ -4350,24 +4346,28 @@ __webpack_require__.r(__webpack_exports__);
 const DateTimePicker = ({
   value,
   onChange,
-  isDisabled = false
+  isDisabled = false,
+  ...props
 }) => {
   const normalizedValue = {
     startDate: value ? new Date(value) : new Date(),
     endDate: value ? new Date(value) : new Date()
   };
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(react_advance_datepicker__WEBPACK_IMPORTED_MODULE_1__["default"], {
-    mode: "date",
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(react_advance_datepicker__WEBPACK_IMPORTED_MODULE_1__["default"], {
     useRange: false,
     asSingle: true,
     containerClassName: "relative w-full",
-    inputClassName: "w-full border-[1px] border-[##e4e4e7] focus:border-[none] rounded-sm focus:ring-0 bg-white dark:bg-white dark:placeholder:text-black text-[14px] px-[24px] py-[10px]",
+    inputClassName: "w-full border-[1px] border-[##e4e4e7] focus:border-[none] rounded-sm focus:ring-0 focus:outline-none bg-white placeholder:text-black text-[14px] px-[24px] py-[10px]",
     toggleClassName: "absolute bg-transparent rounded-r-lg text-black right-0 h-full px-3 text-gray-400 focus:outline-none disabled:opacity-40 disabled:cursor-not-allowed",
-    primaryColor: "white",
+    primaryColor: "blue",
     value: normalizedValue,
     minDate: new Date(),
     onChange: onChange,
-    disabled: isDisabled
+    disabled: isDisabled,
+    configs: {
+      theme: "light"
+    },
+    ...props
   });
 };
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (DateTimePicker);
@@ -19447,13 +19447,13 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @ZBUtils/helper */ "./dev_zenboards/utils/helper.js");
 /* harmony import */ var formik__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! formik */ "./node_modules/formik/dist/formik.esm.js");
 /* harmony import */ var _ZBHooks_index__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @ZBHooks/index */ "./dev_zenboards/hooks/index.js");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__);
+/* harmony import */ var _ZBComponents_DateTimePicker__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @ZBComponents/DateTimePicker */ "./dev_zenboards/components/DateTimePicker/index.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__);
 
 
 
-// import DatePicker from 'react-datepicker';
-// import 'react-datepicker/dist/react-datepicker.css';
+
 
 
 
@@ -19464,6 +19464,7 @@ const CustomDateDropdown = ({
   left,
   dropDownType
 }) => {
+  var _values$due_date;
   const containerRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(null);
   (0,_ZBHooks_index__WEBPACK_IMPORTED_MODULE_9__.useClickOutside)(containerRef, () => setIsOpen(false));
   const {
@@ -19471,15 +19472,18 @@ const CustomDateDropdown = ({
     handleSubmit,
     values
   } = (0,formik__WEBPACK_IMPORTED_MODULE_8__.useFormikContext)();
-  const [date, setData] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)("");
+  const [date, setDate] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)((_values$due_date = values?.due_date) !== null && _values$due_date !== void 0 ? _values$due_date : new Date());
   const handleSave = async () => {
     if (date) {
-      setFieldValue('due_date', (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_7__.formatDateForTaskDetails)(date));
+      setFieldValue('due_date', date);
     }
     if (dropDownType !== 'create-task') handleSubmit();
     setIsOpen(false);
   };
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
+  const handleValueChange = newValue => {
+    setDate(newValue.endDate);
+  };
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
     flexDirection: "column",
     width: "268px",
     borderRadius: "4px",
@@ -19492,7 +19496,7 @@ const CustomDateDropdown = ({
     bg: "#FFF",
     boxShadow: "var(--zenboards-box-shadow)",
     ref: containerRef,
-    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
       alignItems: "center",
       justifyContent: "space-between",
       gap: "4px",
@@ -19500,12 +19504,12 @@ const CustomDateDropdown = ({
       borderBottom: "1px solid var(--zenboards-border-color)",
       padding: "0 12px 16px 12px",
       mb: 4,
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Text, {
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Text, {
         fontSize: "14px",
         fontWeight: "500",
         lineHeight: "16px",
         children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Due Date', 'zenboards')
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Input, {
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Input, {
         value: (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_7__.formatDateForTaskDetails)(values?.due_date),
         readOnly: true,
         placeholder: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('No date added', 'zenboards'),
@@ -19519,15 +19523,19 @@ const CustomDateDropdown = ({
           outlineColor: 'transparent'
         }
       })]
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Separator, {
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_ZBComponents_DateTimePicker__WEBPACK_IMPORTED_MODULE_10__["default"], {
+      value: date,
+      onChange: handleValueChange,
+      primaryColor: "blue"
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Separator, {
       width: "100%",
       m: "16px 0"
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
       gap: "12px",
       alignItems: "center",
       width: "100%",
       padding: "0 12px",
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Button, {
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Button, {
         width: "calc(50% - 6px)",
         variant: "plain",
         size: "xs",
@@ -19540,7 +19548,7 @@ const CustomDateDropdown = ({
           setFieldValue('due_date', "");
         },
         children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Remove', 'zenboards')
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Button, {
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Button, {
         width: "calc(50% - 6px)",
         size: "xs",
         fontSize: "12px",
@@ -25539,7 +25547,7 @@ const FormInner = ({
     endDate: getDateAfterWeeks(1),
     endTime: getLocalTime()
   });
-  const dateAccodingToweek = week => {
+  const dateAccordingTowEeek = week => {
     if (week === 'custom') {
       setDateTime({
         ...dateTime,
@@ -25605,7 +25613,7 @@ const FormInner = ({
           classNamePrefix: "zenboards-select",
           options: weekOptions,
           value: weekOptions.find(item => item.value === dateTime.duration),
-          onChange: option => dateAccodingToweek(option.value)
+          onChange: option => dateAccordingTowEeek(option.value)
         })]
       })]
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
@@ -25628,7 +25636,7 @@ const FormInner = ({
           alignItems: 'center',
           gap: '20px',
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_ZBComponents_DateTimePicker__WEBPACK_IMPORTED_MODULE_10__["default"], {
-            primaryColor: "white",
+            primaryColor: "blue",
             value: dateTime.startDate,
             onChange: newValue => {
               if (dateTime.duration === 'custom') {
@@ -25643,8 +25651,7 @@ const FormInner = ({
                   endDate: getDateAfterWeeks(dateTime.duration, newValue.startDate)
                 });
               }
-            },
-            showShortcuts: true
+            }
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Input, {
             type: "time",
             value: dateTime.startTime,
@@ -25682,7 +25689,7 @@ const FormInner = ({
           alignItems: 'center',
           gap: '20px',
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_ZBComponents_DateTimePicker__WEBPACK_IMPORTED_MODULE_10__["default"], {
-            primaryColor: "white",
+            primaryColor: "blue",
             value: dateTime.endDate,
             onChange: newValue => {
               if (newValue.endDate) {
@@ -25692,7 +25699,6 @@ const FormInner = ({
                 });
               }
             },
-            showShortcuts: true,
             isDisabled: dateTime.duration !== 'custom'
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Input, {
             type: "time",

@@ -1,26 +1,29 @@
 import React, { useRef, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { Button, Flex, Input, Separator, Text } from '@chakra-ui/react';
-// import DatePicker from 'react-datepicker';
-// import 'react-datepicker/dist/react-datepicker.css';
 import { formatDateForTaskDetails } from '@ZBUtils/helper';
 import { useFormikContext } from 'formik';
 import { useClickOutside } from '@ZBHooks/index';
+import DateTimePicker from '@ZBComponents/DateTimePicker';
 
 const CustomDateDropdown = ({ setIsOpen, top, left, dropDownType }) => {
     const containerRef = useRef(null);
     useClickOutside(containerRef, () => setIsOpen(false));
     const { setFieldValue, handleSubmit, values } = useFormikContext();
-    const [date, setData] = useState("")
+    const [date, setDate] = useState(values?.due_date ?? new Date());
 
     const handleSave = async () => {
         if (date) {
-            setFieldValue('due_date', formatDateForTaskDetails(date));
+            setFieldValue('due_date', date);
         }
 
         if (dropDownType !== 'create-task') handleSubmit();
         setIsOpen(false);
     };
+
+    const handleValueChange = (newValue) => {
+        setDate(newValue.endDate);
+    }
 
     return (
         <Flex
@@ -58,12 +61,11 @@ const CustomDateDropdown = ({ setIsOpen, top, left, dropDownType }) => {
                 />
             </Flex>
 
-            {/* <DatePicker
-                selected={values?.due_date}
-                onChange={(date) => setData(date)}
-                dateFormat="yyyy-MM-dd"
-                inline
-            /> */}
+            <DateTimePicker
+                value={date}
+                onChange={handleValueChange}
+                primaryColor="blue"
+            />
 
             <Separator width="100%" m="16px 0" />
 

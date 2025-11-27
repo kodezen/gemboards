@@ -63,7 +63,7 @@ const FormInner = ({ completeSprintOptions , isNew}) => {
         endTime: getLocalTime(),
     });
     
-    const dateAccodingToweek = (week) => {
+    const dateAccordingTowEeek = (week) => {
         if(week === 'custom') {
             setDateTime({
                 ...dateTime,
@@ -111,7 +111,7 @@ const FormInner = ({ completeSprintOptions , isNew}) => {
                         classNamePrefix='zenboards-select'
                         options={weekOptions}
                         value={weekOptions.find(item => item.value === dateTime.duration)}
-                        onChange={(option) => dateAccodingToweek(option.value)}
+                        onChange={(option) => dateAccordingTowEeek(option.value)}
                     />
                 </Flex>
             </Flex>
@@ -124,7 +124,7 @@ const FormInner = ({ completeSprintOptions , isNew}) => {
                     </Text>
                     <Flex alignItems={'center'} gap={'20px'}>
                         <DateTimePicker
-                            primaryColor={"white"} 
+                            primaryColor={"blue"} 
                             value={dateTime.startDate} 
                             onChange={(newValue) => {
                                 if(dateTime.duration === 'custom') {
@@ -140,7 +140,6 @@ const FormInner = ({ completeSprintOptions , isNew}) => {
                                     })
                                 }
                             }} 
-                            showShortcuts={true} 
                         />
                         <Input
                             type='time'
@@ -171,7 +170,7 @@ const FormInner = ({ completeSprintOptions , isNew}) => {
                     </Text>
                     <Flex alignItems={'center'} gap={'20px'}>
                         <DateTimePicker
-                            primaryColor={"white"} 
+                            primaryColor={"blue"} 
                             value={dateTime.endDate} 
                             onChange={(newValue) => {
                                 if(newValue.endDate) {
@@ -181,7 +180,6 @@ const FormInner = ({ completeSprintOptions , isNew}) => {
                                     })
                                 }
                             }} 
-                            showShortcuts={true} 
                             isDisabled={dateTime.duration !== 'custom'}
                         />
                         <Input
