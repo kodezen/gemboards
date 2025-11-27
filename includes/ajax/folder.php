@@ -17,7 +17,7 @@ class Folder extends AbstractAjaxHandler {
 		$this->actions = [
 			'create_folder' => [
 				'callback'   => [ $this, 'create_folder' ],
-				'permission' => 'manage_projects',
+				'capability' => 'manage_zenboards',
 				'fields'     => [
 					'id'           => 'integer',
 					'project_id'   => 'integer',
@@ -28,7 +28,7 @@ class Folder extends AbstractAjaxHandler {
 			],
 			'get_folder'    => [
 				'callback'   => [ $this, 'get_folder' ],
-				'permission' => 'manage_projects',
+				'capability' => 'manage_zenboards',
 				'fields'     => [ 'id' => 'integer' ]
 			],
 			'get_folders'   => [
@@ -36,7 +36,7 @@ class Folder extends AbstractAjaxHandler {
 			],
 			'delete_folder' => [
 				'callback'   => [ $this, 'delete_folder' ],
-				'permission' => 'manage_projects',
+				'capability' => 'manage_zenboards',
 				'fields'     => [ 'id' => 'integer' ]
 			],
 		];
@@ -105,7 +105,8 @@ class Folder extends AbstractAjaxHandler {
 				'per_page' => - 1,
 			];
 			if ( ! Helper::user_is_zenboards_admin( $user_id ) ) {
-				$project_ids = Helper::get_user_project_ids( $user_id );
+				$roles       = Helper::get_user_roles( $user_id );
+				$project_ids = array_map( fn( $project ) => $project->get_object_id(), $roles );
 				if ( empty( $project_ids ) ) {
 					wp_send_json_success( [] );
 				}

@@ -4,6 +4,7 @@ namespace ZenBoards\API;
 
 use WP_REST_Request;
 use ZenBoards\Classes\Exception\ZenboardsInvalidArgumentException;
+use ZenBoards\Classes\PermissionResolver;
 use ZenBoards\Collections\BoardCollection;
 use ZenBoards\Collections\CardAssigneeCollection;
 use ZenBoards\Collections\CardCollection;
@@ -53,7 +54,7 @@ class Boards extends WP_REST_Controller {
 				[
 					'methods'             => WP_REST_Server::READABLE,
 					'callback'            => [ $this, 'get_item' ],
-					'permission_callback' => 'is_user_logged_in',
+					'permission_callback' => [ $this, 'check_board_permissions' ],
 					'args'                => [
 						'id'           => [
 							'type'        => 'integer',
@@ -87,6 +88,12 @@ class Boards extends WP_REST_Controller {
 		}
 
 		return rest_ensure_response( $items );
+	}
+
+	public function check_board_permissions( WP_REST_Request $request ): bool {
+		return is_user_logged_in() && PermissionResolver::can( 'view_projects', [
+				'board_id' => $request->get_param( 'id' ),
+			] );
 	}
 
 	public function get_item( $request ) {
