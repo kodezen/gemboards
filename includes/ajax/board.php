@@ -6,8 +6,6 @@ use ZenBoards\Classes\AbstractAjaxHandler;
 use ZenBoards\Classes\Exception\ZenboardsException;
 use ZenBoards\Classes\Exception\ZenboardsInvalidArgumentException;
 use ZenBoards\Collections\BoardCollection;
-use ZenBoards\WpOrm\DB;
-use ZenBoards\Schemas\BoardSchema;
 use ZenBoards\Utils\Helper;
 
 if ( ! defined( "ABSPATH" ) ) {
@@ -105,7 +103,9 @@ class Board extends AbstractAjaxHandler {
 			] );
 		}
 
-		wp_send_json_success( $this->get_board_array( $board ) );
+		wp_send_json_success( array_merge($this->get_board_array( $board ), [
+			'columns' => array_map(fn($column) => $column->get_data(), $board->get_columns()),
+		]) );
 	}
 
 	public function update_board( $request ) {
