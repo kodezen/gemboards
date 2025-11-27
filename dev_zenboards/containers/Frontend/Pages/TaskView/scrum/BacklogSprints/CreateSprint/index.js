@@ -31,7 +31,7 @@ const CreateSprint = ({
         return {
             project_id: currentBoard?.project_id,
             board_id: currentBoard?.id,
-            title: "",
+            title: `SCRUM Sprint ${!currentBoard?.sprints?.length ? 1 : currentBoard?.sprints?.length + 1}`,
             start_date: "",
             end_date: "",
             goal: "",

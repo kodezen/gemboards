@@ -77,7 +77,7 @@ const ListRow = ({
     }
 
     const initialValues = useMemo(() => ({
-        column_id: column?.id,
+        column_id: isBacklog ? 0 : column?.id,
         slug: "",
         title: "",
         board_id: boardId,

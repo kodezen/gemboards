@@ -167,8 +167,30 @@ const boardSlice = createSlice({
         builder
             // board management
             .addCase(getAllBoards.fulfilled, (state, action) => {
-                state.scrumBoards = action.payload.filter(item => item.board_type === 'scrum');
-                state.data = action.payload.filter(item => item.board_type !== 'scrum');
+                const payloadMap = action.payload.reduce((acc, board) => {
+                    acc[board.id] = board;
+                    return acc;
+                }, {});
+
+                const updatedScrumBoards = state.scrumBoards.map(item => {
+                    const matched = payloadMap[item.id];
+                    return matched && matched.board_type === 'scrum' ? { ...item, ...matched } : item;
+                });
+
+                const newScrumBoards = action.payload.filter(
+                    board => board.board_type === 'scrum' && !state.scrumBoards.some(item => Number(item.id) === Number(board.id))
+                );
+                state.scrumBoards = [...updatedScrumBoards, ...newScrumBoards];
+
+                const updatedOtherBoards = state.data.map(item => {
+                    const matched = payloadMap[item.id];
+                    return matched && matched.board_type !== 'scrum' ? { ...item, ...matched } : item;
+                });
+
+                const newOtherBoards = action.payload.filter(
+                    board => board.board_type !== 'scrum' && !state.data.some(item => Number(item.id) === Number(board.id))
+                );
+                state.data = [...updatedOtherBoards, ...newOtherBoards];
             })
             .addCase(getBoard.fulfilled, (state, action) => {
                 const isScrumBoard = action.payload?.board_type === 'scrum';
@@ -1716,7 +1738,7 @@ const boardSlice = createSlice({
                 const board = state.scrumBoards.find(b => Number(b.id) === Number(board_id));
                 if (!board) return;
 
-                board.sprints = [...board.sprints, {...res, cards: []}];
+                board.sprints = [...board.sprints, { ...res, cards: [] }];
             })
             .addCase(startSprint.fulfilled, (state, action) => {
                 const { sprint_id, board_id } = action.payload;

@@ -14434,7 +14434,7 @@ const Dashboard = () => {
   const defaultBorderStyles = recipe();
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     if (!boards.data || boards.data && boards.data.length <= 1) {
-      if (_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_16__.current_user_id === "0" || !_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_16__.current_user_id) return;
+      if (!Number(_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_16__.current_user_id)) return;
       setDataFetching(true);
       dispatch((0,_ZBRedux_slices_BoardSlice_BoardSlice__WEBPACK_IMPORTED_MODULE_8__.getAllBoards)()).finally(() => setDataFetching(false));
     }
@@ -18670,7 +18670,7 @@ const CommentsAndActivity = ({
         overflowY: "auto",
         padding: resizeCard === "full" ? "0 16px" : "",
         maxH: "calc(100vh - 202px)",
-        children: cardData?.activity.map(item => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Flex, {
+        children: Boolean(cardData?.activity) && cardData?.activity.map(item => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Flex, {
           gap: "8px",
           width: "100%",
           alignItems: "center",
@@ -18725,7 +18725,7 @@ const CommentsAndActivity = ({
         overflowY: "auto",
         padding: resizeCard === "full" ? "0 16px" : "",
         maxH: "calc(100vh - 220px)",
-        children: [cardData?.comments.map(item => {
+        children: [Boolean(cardData?.comments) && cardData?.comments.map(item => {
           const isEditingThisItem = editComment?.id === item.id;
           return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Flex, {
             gap: "8px",
@@ -22394,7 +22394,7 @@ const ListRow = ({
   const initialValues = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => {
     var _ref;
     return {
-      column_id: column?.id,
+      column_id: isBacklog ? 0 : column?.id,
       slug: "",
       title: "",
       board_id: boardId,
@@ -24491,18 +24491,27 @@ const handleDragEnd = (event, setActiveCard, columns, dispatch, setColumns, urlB
       dispatch((0,_ZBRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_1__.sortCardOrder)({
         column_id: parseInt(destinationColumnId, 10),
         cards: updatableCardData,
-        board_id: parseInt(urlBoardId, 10)
+        board_id: parseInt(urlBoardId, 10),
+        ...(cardToMove?.sprint_id ? {
+          sprint_id: cardToMove.sprint_id
+        } : {})
       }));
     } else {
       dispatch((0,_ZBRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_1__.moveCard)({
         card_id: cardToMove.id,
         column_id: parseInt(actualDestinationColumnId),
-        board_id: parseInt(urlBoardId, 10)
+        board_id: parseInt(urlBoardId, 10),
+        ...(cardToMove?.sprint_id ? {
+          sprint_id: cardToMove.sprint_id
+        } : {})
       }));
       dispatch((0,_ZBRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_1__.sortCardOrder)({
         column_id: parseInt(actualDestinationColumnId),
         cards: updatableCardData,
-        board_id: parseInt(urlBoardId, 10)
+        board_id: parseInt(urlBoardId, 10),
+        ...(cardToMove?.sprint_id ? {
+          sprint_id: cardToMove.sprint_id
+        } : {})
       }));
     }
   }
@@ -24639,19 +24648,20 @@ const TaskView = () => {
   const isScrumBoard = matchedBoard?.board_type === 'scrum';
   const isBacklogTab = localStorage.getItem('zb-board-scrum') === 'Backlog';
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
-    if (isBacklogTab) return;
-    setIsLoading(true);
-    dispatch((0,_ZBRedux_slices_BoardSlice_BoardSlice__WEBPACK_IMPORTED_MODULE_9__.getBoard)(urlBoardId)).then(({
-      payload
-    }) => {
-      const incoming = payload?.columns || [];
-      allColumnsRef.current = incoming;
-      setColumns(incoming);
-      dispatch((0,_ZBRedux_slices_BoardSlice_boardMember_boardMember__WEBPACK_IMPORTED_MODULE_10__.getMemberListOfBoard)(urlBoardId)).then(() => {
-        setIsLoading(false);
+    if (Boolean(matchedBoard) && matchedBoard?.board_type === 'kanaban' && !Boolean(matchedBoard?.columns)) {
+      setIsLoading(true);
+      dispatch((0,_ZBRedux_slices_BoardSlice_BoardSlice__WEBPACK_IMPORTED_MODULE_9__.getBoard)(urlBoardId)).then(({
+        payload
+      }) => {
+        const incoming = payload?.columns || [];
+        allColumnsRef.current = incoming;
+        setColumns(incoming);
+        dispatch((0,_ZBRedux_slices_BoardSlice_boardMember_boardMember__WEBPACK_IMPORTED_MODULE_10__.getMemberListOfBoard)(urlBoardId)).then(() => {
+          setIsLoading(false);
+        });
       });
-    });
-  }, [urlBoardId, isBacklogTab]);
+    }
+  }, [urlBoardId, matchedBoard]);
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     if (!matchedBoard?.columns?.length) return;
     if (!(0,_ZBUtils_helper_js__WEBPACK_IMPORTED_MODULE_23__.areColumnsEqual)(matchedColumns, allColumnsRef.current)) {
@@ -25284,7 +25294,7 @@ const CreateSprint = ({
     return {
       project_id: currentBoard?.project_id,
       board_id: currentBoard?.id,
-      title: "",
+      title: `SCRUM Sprint ${!currentBoard?.sprints?.length ? 1 : currentBoard?.sprints?.length + 1}`,
       start_date: "",
       end_date: "",
       goal: ""
@@ -26733,8 +26743,28 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createSlice)
     builder
     // board management
     .addCase(getAllBoards.fulfilled, (state, action) => {
-      state.scrumBoards = action.payload.filter(item => item.board_type === 'scrum');
-      state.data = action.payload.filter(item => item.board_type !== 'scrum');
+      const payloadMap = action.payload.reduce((acc, board) => {
+        acc[board.id] = board;
+        return acc;
+      }, {});
+      const updatedScrumBoards = state.scrumBoards.map(item => {
+        const matched = payloadMap[item.id];
+        return matched && matched.board_type === 'scrum' ? {
+          ...item,
+          ...matched
+        } : item;
+      });
+      const newScrumBoards = action.payload.filter(board => board.board_type === 'scrum' && !state.scrumBoards.some(item => Number(item.id) === Number(board.id)));
+      state.scrumBoards = [...updatedScrumBoards, ...newScrumBoards];
+      const updatedOtherBoards = state.data.map(item => {
+        const matched = payloadMap[item.id];
+        return matched && matched.board_type !== 'scrum' ? {
+          ...item,
+          ...matched
+        } : item;
+      });
+      const newOtherBoards = action.payload.filter(board => board.board_type !== 'scrum' && !state.data.some(item => Number(item.id) === Number(board.id)));
+      state.data = [...updatedOtherBoards, ...newOtherBoards];
     }).addCase(getBoard.fulfilled, (state, action) => {
       const isScrumBoard = action.payload?.board_type === 'scrum';
       if (isScrumBoard) {

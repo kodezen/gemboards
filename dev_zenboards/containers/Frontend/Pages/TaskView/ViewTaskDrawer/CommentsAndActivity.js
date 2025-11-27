@@ -92,7 +92,7 @@ const CommentsAndActivity = ({ cardData, resizeCard }) => {
                         padding={resizeCard === "full" ? "0 16px" : ""}
                         maxH="calc(100vh - 202px)"
                     >
-                        {cardData?.activity.map((item) => (
+                        {Boolean(cardData?.activity) && cardData?.activity.map((item) => (
                             <Flex gap="8px" width="100%" alignItems="center" key={item.id}>
                                 <AvatarRoot size="xs">
                                     <AvatarFallback name={item.name || item.author} />
@@ -146,7 +146,7 @@ const CommentsAndActivity = ({ cardData, resizeCard }) => {
                         padding={resizeCard === "full" ? "0 16px" : ""}
                         maxH="calc(100vh - 220px)"
                     >
-                        {cardData?.comments.map((item) => {
+                        {Boolean(cardData?.comments) && cardData?.comments.map((item) => {
                             const isEditingThisItem = editComment?.id === item.id;
 
                             return (
