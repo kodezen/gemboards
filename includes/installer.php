@@ -34,7 +34,7 @@ class Installer {
 			'publish_zenboards_tasks',
 			'delete_zenboards_tasks',
 			'edit_others_zenboards_tasks',
-			'manage_zenboards'
+			'manage_zenboards',
 		];
 
 		$administrator = get_role( 'administrator' );
@@ -62,7 +62,7 @@ class Installer {
 			'read',
 			'upload_files',
 			'edit_posts',
-			'manage_zenboards'
+			'manage_zenboards',
 		] );
 	}
 

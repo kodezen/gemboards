@@ -8,7 +8,7 @@ use ZenBoards\Classes\Exception\ZenboardsInvalidArgumentException;
 use ZenBoards\Collections\FolderCollection;
 use ZenBoards\Utils\Helper;
 
-if ( ! defined( "ABSPATH" ) ) {
+if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
@@ -24,12 +24,12 @@ class Folder extends AbstractAjaxHandler {
 					'parent_id'    => 'integer',
 					'folder_title' => 'string',
 					'is_private'   => 'boolean',
-				]
+				],
 			],
 			'get_folder'    => [
 				'callback'   => [ $this, 'get_folder' ],
 				'capability' => 'manage_zenboards',
-				'fields'     => [ 'id' => 'integer' ]
+				'fields'     => [ 'id' => 'integer' ],
 			],
 			'get_folders'   => [
 				'callback' => [ $this, 'get_folders' ],
@@ -37,7 +37,7 @@ class Folder extends AbstractAjaxHandler {
 			'delete_folder' => [
 				'callback'   => [ $this, 'delete_folder' ],
 				'capability' => 'manage_zenboards',
-				'fields'     => [ 'id' => 'integer' ]
+				'fields'     => [ 'id' => 'integer' ],
 			],
 		];
 	}
@@ -74,7 +74,7 @@ class Folder extends AbstractAjaxHandler {
 		$result = $folder->save();
 		if ( is_wp_error( $result ) ) {
 			wp_send_json_error( [
-				'message' => $result->get_error_message()
+				'message' => $result->get_error_message(),
 			] );
 		}
 
@@ -104,7 +104,7 @@ class Folder extends AbstractAjaxHandler {
 			$args = [
 				'per_page' => - 1,
 			];
-			if ( ! Helper::user_is_zenboards_admin( $user_id ) ) {
+			if ( ! current_user_can( 'manage_zenboards' ) ) {
 				$roles       = Helper::get_user_roles( $user_id );
 				$project_ids = array_map( fn( $project ) => $project->get_object_id(), $roles );
 				if ( empty( $project_ids ) ) {
@@ -115,8 +115,8 @@ class Folder extends AbstractAjaxHandler {
 					[
 						'key'     => 'project_id',
 						'value'   => $project_ids,
-						'compare' => 'IN'
-					]
+						'compare' => 'IN',
+					],
 				];
 			}
 
@@ -127,11 +127,10 @@ class Folder extends AbstractAjaxHandler {
 					$folders->get_results()
 				)
 			);
-
 		} catch ( ZenboardsInvalidArgumentException $e ) {
 			wp_send_json_error( [
 				'message' => 'Error fetching folders: ' . $e->getMessage(),
-				'status'  => 500
+				'status'  => 500,
 			] );
 		}
 	}
@@ -153,7 +152,6 @@ class Folder extends AbstractAjaxHandler {
 			wp_send_json_success( [ 'message' => __( 'Folder deleted successfully.', 'zenboards' ) ] );
 		} catch ( ZenboardsException $e ) {
 			wp_send_json_error( [ 'message' => $e->get_wp_error()->get_error_message() ] );
-
 		}
 	}
 
@@ -161,7 +159,7 @@ class Folder extends AbstractAjaxHandler {
 		return array_merge( $folder->get_data(), [
 			'id'         => $folder->get_id(),
 			'created_at' => $folder->get_date_created() ? $folder->get_date_created()->format( 'Y-m-d' ) : null,
-			'updated_at' => $folder->get_date_updated() ? $folder->get_date_updated()->format( 'Y-m-d' ) : null
+			'updated_at' => $folder->get_date_updated() ? $folder->get_date_updated()->format( 'Y-m-d' ) : null,
 		] );
 	}
 }
