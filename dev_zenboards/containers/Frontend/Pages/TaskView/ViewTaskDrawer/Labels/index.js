@@ -18,7 +18,7 @@ import { IoMdClose } from 'react-icons/io';
 import { availableColors } from './helper';
 import { useFormikContext } from 'formik';
 
-const Labels = ({ cardData = {} }) => {
+const Labels = ({ cardData = {}, top = "35%", left = "160px"  }) => {
   const dispatch = useDispatch();
   const { data: boards } = useSelector((state) => state.boards);
   const currentBoard = boards.find((b) => b.board_id === cardData?.board_id);
@@ -185,8 +185,8 @@ const Labels = ({ cardData = {} }) => {
         <Flex
           ref={dropdownRef}
           position="absolute"
-          top="35%"
-          left="160px"
+          top={top}
+          left={left}
           width="300px"
           bg="#FFF"
           borderRadius="4px"

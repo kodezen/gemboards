@@ -195,7 +195,7 @@ const Medium = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenCheckl
                                 </Text>
                             </Flex>
 
-                            <Labels cardData={cardData} />
+                            <Labels cardData={cardData} top="22%" left="460px" />
                         </Flex>
                     </Flex>
                 </Flex>

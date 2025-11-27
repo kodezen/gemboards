@@ -226,7 +226,7 @@ const Full = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenChecklis
                                     </Text>
                                 </Flex>
 
-                                <Labels cardData={cardData} />
+                                <Labels cardData={cardData} top="35%" left="40%" />
                             </Flex>
                         </Flex>
                     </Flex>

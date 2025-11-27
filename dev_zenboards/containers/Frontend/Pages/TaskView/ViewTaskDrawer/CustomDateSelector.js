@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { Button, Flex, Input, Separator, Text } from '@chakra-ui/react';
+import { Box, Button, Flex, Input, Separator, Text } from '@chakra-ui/react';
 import { formatDateForTaskDetails } from '@ZBUtils/helper';
 import { useFormikContext } from 'formik';
 import { useClickOutside } from '@ZBHooks/index';
@@ -61,11 +61,13 @@ const CustomDateDropdown = ({ setIsOpen, top, left, dropDownType }) => {
                 />
             </Flex>
 
-            <DateTimePicker
-                value={date}
-                onChange={handleValueChange}
-                primaryColor="blue"
-            />
+            <Box p="0 12px">
+                <DateTimePicker
+                    value={date}
+                    onChange={handleValueChange}
+                    primaryColor="blue"
+                />
+            </Box>
 
             <Separator width="100%" m="16px 0" />
 

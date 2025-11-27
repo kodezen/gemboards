@@ -29,8 +29,8 @@ const CardDate = ({
                 <CustomDateDropdown
                     setIsOpen={isOpenAddDate ? setOpenAddDate : setOpenAddDateFromRight}
                     cardData={cardData}
-                    top={'13%'}
-                    left={'34%'}
+                    top={'27%'}
+                    left={'164px'}
                     dropDownType={'drawerView'}
                 />
             )}
