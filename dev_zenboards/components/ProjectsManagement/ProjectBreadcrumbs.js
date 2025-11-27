@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Button, Flex, Icon, Skeleton, Text } from '@chakra-ui/react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -7,17 +7,24 @@ import { IoIosArrowForward, IoIosLogOut } from 'react-icons/io';
 import { showNotification } from '@ZBRedux/slices/notificationSlice/notificationSlice';
 import { copyToClipboard } from '@ZBUtils/helper';
 import ZBMenu from '@ZBComponents/Chakra/ZBMenu';
-import { folderIcon, plusIcon, scrumIcon } from '../../../assets/staticIcons';
+
 import { LuCopy, LuPencil } from 'react-icons/lu';
-import { projectIcon } from '../../../assets/icons';
+import { folderIcon, projectIcon, scrumIcon} from '../../../assets/icons';
 import { FaPlus, FaRegStar, FaRegTrashAlt } from 'react-icons/fa';
 import { GoLink } from 'react-icons/go';
 import { TbDroplet } from 'react-icons/tb';
 import { HiOutlineArchive } from 'react-icons/hi';
+import CreateBoard from './CreateBoard';
+import CreateFolder from './CreateFolder';
 
 const ProjectBreadcrumbs = () => {
     const { projectId, boardId, folderId } = useParams();
     const navigate = useNavigate();
+    
+    const [openFolderModal, setOpenFolderModal] = useState(false);
+    const [openBoardModal, setOpenBoardModal] = useState(false);
+    const [boardType, setBoardType] = useState('kanban');
+
     const projects = useSelector(state => state.projects.data);
     const folders = useSelector(state => state.projects.folders);
     const {data: kanabanBoards, scrumBoards} = useSelector(state => state.boards);
@@ -25,9 +32,7 @@ const ProjectBreadcrumbs = () => {
     const showFolderMenu = !boardId && folderId;
     const showProjectMenu = !boardId && !folderId && projectId;
 
-
     const dispatch = useDispatch();
-
     const currentBoard = useMemo(() => {
         if (!boardId) return null;
         return boards.find(board => Number(board.id) === Number(boardId));
@@ -62,6 +67,11 @@ const ProjectBreadcrumbs = () => {
         return <Skeleton height="5" width="50%" />;
     }
 
+    const closeFolderModal = () => {
+        setOpenFolderModal(false);
+        // setFolderId(null);
+    };
+
     const handleCopyLink = () => {
         copyToClipboard(window.location.href);
 
@@ -76,49 +86,40 @@ const ProjectBreadcrumbs = () => {
 
     const projectMenus = () => [
         {
-            type: "group",
-            label: "Create",
-            items: [
-                {
-                    icon: folderIcon,
-                    label: __('Folder', 'zenboards'),
-                    desc: __('Organize tasks and files', 'zenboards'),
-                    value: 'folder',
-                    is_pro: true,
-                    styles: { marginBottom: '10px' },
-                    onClick: () => {
-                        // setProjectId(itemId);
-                        // setOpenFolderModal(true);
-                    }
-                },
-                {
-                    icon: projectIcon,
-                    label: __('Kanban', 'zenboards'),
-                    desc: __('Manage workflow with boards', 'zenboards'),
-                    value: 'kanban',
-                    styles: { marginBottom: '10px' },
-                    onClick: () => {
-                        // setBoardID(0);
-                        // setProjectId(itemId);
-                        // setOpenBoardModal(true);
-                        // setBoardType('kanban');
-                    }
-                },
-                {
-                    icon: scrumIcon,
-                    label: __('Scrum', 'zenboards'),
-                    desc: __('Plan and track work in sprints', 'zenboards'),
-                    value: 'scrum',
-                    is_pro: true,
-                    onClick: () => {
-                        // setBoardID(0);
-                        // setProjectId(itemId);
-                        // setOpenBoardModal(true);
-                        // setBoardType('scrum');
-                    },
-                }
-            ],
+            icon: folderIcon,
+            label: __('Folder', 'zenboards'),
+            desc: __('Organize tasks and files', 'zenboards'),
+            value: 'folder',
+            is_pro: true,
+            styles: { marginBottom: '10px' },
+            onClick: () => {
+                setOpenFolderModal(true);
+            }
         },
+        {
+            icon: projectIcon,
+            label: __('Kanban', 'zenboards'),
+            desc: __('Manage workflow with boards', 'zenboards'),
+            value: 'kanban',
+            styles: { marginBottom: '10px' },
+            onClick: () => {
+                setOpenBoardModal(true);
+                setBoardType('kanban');
+            }
+        },
+        {
+            icon: scrumIcon,
+            label: __('Scrum', 'zenboards'),
+            desc: __('Plan and track work in sprints', 'zenboards'),
+            value: 'scrum',
+            is_pro: true,
+            onClick: () => {
+                // setBoardID(0);
+                // setProjectId(itemId);
+                setOpenBoardModal(true);
+                setBoardType('scrum');
+            },
+        }
     ];
     const folderMenus = [
         {
@@ -313,6 +314,27 @@ const ProjectBreadcrumbs = () => {
             <Button size="xs" bg="var(--zenboards-primary-color)" onClick={handleCopyLink}>
                 {__("Share", "zenboards")}
             </Button>
+            {openFolderModal && (
+                <CreateFolder
+                    openModal={openFolderModal}
+                    onRequestClose={closeFolderModal}
+                    project_id={projectId}
+                    id={folderId}
+                />
+            )}
+
+            {openBoardModal && (
+                <CreateBoard
+                    isOpen={openBoardModal}
+                    onRequestClose={() => {
+                        setOpenBoardModal(false);
+                    }}
+                    project_id={projectId}
+                    folder_id={folderId}
+                    id={boardId}
+                    boardType={boardType}
+                />
+            )}
         </Flex>
     );
 };
