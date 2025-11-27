@@ -455,7 +455,7 @@ class Dashboard {
 			]
 		] );
 
-		wp_send_json( $boards->get_results() );
+		wp_send_json( array_map( fn( $board ) => $board->get_data(), $boards->get_results() ) );
 	}
 
 
