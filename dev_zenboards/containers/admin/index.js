@@ -74,15 +74,15 @@ const AdminSettings = () => {
                     <Text
                       fontSize={'18px'}
                       fontWeight={500}
-                      color={' var(--zencom-font-color)'}
+                      color={' var(--zenboards-font-black)'}
                       margin={0}
                     >
-                      {settings?.title + " " + __("Settings", "zencommunity")}
+                      {settings?.title + " " + __("Settings", "zenboards")}
                     </Text>
                   </Box>
                   <Button onClick={submitForm} disabled={!dirty || isSubmitting} loading={isSubmitting}
                     {...primaryBtn}
-                  >{__("Save changes", "zencommunity")}</Button>
+                  >{__("Save changes", "zenboards")}</Button>
                 </Box>
 
                 <AdminSettingsForm />
@@ -102,7 +102,7 @@ const AdminSettings = () => {
                           fontWeight={'500'}
                           lineHeight={"30px"}
                         >
-                          {__("Manage license ", "zencommunity")}
+                          {__("Manage license ", "zenboards")}
                         </Text>
                         <Text
                           color={'#586774'}
@@ -110,14 +110,14 @@ const AdminSettings = () => {
                           fontWeight={'400'}
                           lineHeight={"20px"}
                         >
-                          {__("View and manage your license", "zencommunity")}
+                          {__("View and manage your license", "zenboards")}
                         </Text>
                       </Flex>
                     </Flex>
                     <Button
                       {...primaryBtn}
                       onClick={() => window.open(license_page_url)}
-                    >{__("Manage license", "zencommunity")}</Button>
+                    >{__("Manage license", "zenboards")}</Button>
                   </Box>
                 )}
               </>

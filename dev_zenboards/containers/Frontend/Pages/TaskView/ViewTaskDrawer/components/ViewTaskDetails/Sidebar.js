@@ -44,7 +44,7 @@ const Sidebar = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenCheck
             }}
             overflowX="hidden"
         >
-            <Box p="0 24px 24px 24px">
+            <Box p="0 24px">
                 {/* STATUS */}
                 <Flex alignItems="center" mb={2}>
                     <Flex gap={2} alignItems="center" minW="140px">

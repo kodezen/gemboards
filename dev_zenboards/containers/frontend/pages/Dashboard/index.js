@@ -20,6 +20,7 @@ import Project from './Projects';
 import { LuChartColumnBig } from "react-icons/lu";
 import MarketingTag from '@ZBComponents/MarketingTag';
 import { current_user_id } from '@ZBUtils/helper';
+import Tag2 from '@ZBComponents/MarketingTag/Tag2';
 
 const Dashboard = () => {
     const boards = useSelector(state => state.boards);
@@ -99,7 +100,7 @@ const Dashboard = () => {
                 tabHoverStyle={{ color: "var(--zenboards-primary-color)" }}
                 externalItem={
                     <>
-                        <MarketingTag tag={__('Coming Soon', 'zenboards')} />
+                        <Tag2 />
                         <Button
                             variant="outline"
                             fontSize="12px"

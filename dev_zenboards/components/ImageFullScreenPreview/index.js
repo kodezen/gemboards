@@ -176,17 +176,17 @@ const ImageFullScreenPreview = ({ attachment, idx }) => {
                                 bottom={4}
                                 left="50%"
                                 transform="translateX(-50%)"
-                                color="var(--zencom-font-color)"
-                                bg="var(--zencom-secondary-color)"
+                                color="var(--zenboards-font-color)"
+                                bg="var(--zenboards-secondary-color)"
                                 px={4}
                                 py={2}
                                 borderRadius="md"
                                 fontSize="sm"
                                 textAlign="center"
                             >
-                                {__("Press", "zencommunity")} 
+                                {__("Press", "zenboards")} 
                                 <strong>ESC</strong>{" "}
-                                {__("or click outside to close", "zencommunity")}
+                                {__("or click outside to close", "zenboards")}
                             </Box>
                         )}
                     </Box>

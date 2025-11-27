@@ -1428,7 +1428,7 @@ const Checkbox = ({
               children: title
             }), isProOption && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)("span", {
               className: "zen-boards-pro-badge",
-              children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)('PRO', 'zencommunity')
+              children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)('PRO', 'zenboards')
             })]
           }), subtitle && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Text, {
             fontSize: "12px",
@@ -1470,7 +1470,7 @@ const Checkbox = ({
             children: title
           }), isProOption && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)("span", {
             className: "zen-boards-pro-badge",
-            children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)('PRO', 'zencommunity')
+            children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)('PRO', 'zenboards')
           })]
         }), subtitle && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Text, {
           fontSize: "12px",
@@ -1911,22 +1911,22 @@ __webpack_require__.r(__webpack_exports__);
 
 
 const notificationPositions = [{
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Top Left", "zencommunity"),
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Top Left", "zenboards"),
   value: "top-left"
 }, {
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Top Center", "zencommunity"),
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Top Center", "zenboards"),
   value: "top-center"
 }, {
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Top Right", "zencommunity"),
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Top Right", "zenboards"),
   value: "top-right"
 }, {
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Bottom Left", "zencommunity"),
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Bottom Left", "zenboards"),
   value: "bottom-left"
 }, {
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Bottom Center", "zencommunity"),
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Bottom Center", "zenboards"),
   value: "bottom-center"
 }, {
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Bottom Right", "zencommunity"),
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Bottom Right", "zenboards"),
   value: "bottom-right"
 }];
 const AdminSettingsForm = () => {
@@ -2034,7 +2034,7 @@ const AdminSettingsForm = () => {
           }
         })]
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_ZBComponents_Formik_Checkbox__WEBPACK_IMPORTED_MODULE_7__["default"], {
-        title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Enable load on entire site", "zencommunity"),
+        title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Enable load on entire site", "zenboards"),
         name: "load_on_entire_site"
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Flex, {
         justifyContent: "space-between",
@@ -2111,7 +2111,7 @@ const AdminSettingsSkeleton = () => {
       border: "1px solid #E2E8F0",
       borderRadius: "4px",
       p: "24px",
-      boxShadow: "var(--zencom-shadow)",
+      boxShadow: "var(--zenboards-box-shadow)",
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Flex, {
         justify: "space-between",
         align: "center",
@@ -2268,16 +2268,16 @@ const AdminSettings = () => {
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Text, {
                 fontSize: '18px',
                 fontWeight: 500,
-                color: ' var(--zencom-font-color)',
+                color: ' var(--zenboards-font-black)',
                 margin: 0,
-                children: settings?.title + " " + (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_10__.__)("Settings", "zencommunity")
+                children: settings?.title + " " + (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_10__.__)("Settings", "zenboards")
               })]
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Button, {
               onClick: submitForm,
               disabled: !dirty || isSubmitting,
               loading: isSubmitting,
               ..._assets_scss_chakra_js__WEBPACK_IMPORTED_MODULE_12__.primaryBtn,
-              children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_10__.__)("Save changes", "zencommunity")
+              children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_10__.__)("Save changes", "zenboards")
             })]
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_components_AdminSettingsForm_js__WEBPACK_IMPORTED_MODULE_3__["default"], {}), _ZBUtils_helper_js__WEBPACK_IMPORTED_MODULE_11__.is_pro_active && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Box, {
             width: {
@@ -2305,19 +2305,19 @@ const AdminSettings = () => {
                   fontSize: '20px',
                   fontWeight: '500',
                   lineHeight: "30px",
-                  children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_10__.__)("Manage license ", "zencommunity")
+                  children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_10__.__)("Manage license ", "zenboards")
                 }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Text, {
                   color: '#586774',
                   fontSize: '14px',
                   fontWeight: '400',
                   lineHeight: "20px",
-                  children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_10__.__)("View and manage your license", "zencommunity")
+                  children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_10__.__)("View and manage your license", "zenboards")
                 })]
               })]
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Button, {
               ..._assets_scss_chakra_js__WEBPACK_IMPORTED_MODULE_12__.primaryBtn,
               onClick: () => window.open(_ZBUtils_helper_js__WEBPACK_IMPORTED_MODULE_11__.license_page_url),
-              children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_10__.__)("Manage license", "zencommunity")
+              children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_10__.__)("Manage license", "zenboards")
             })]
           })]
         });
@@ -5313,7 +5313,7 @@ const notificationSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.creat
           message = message[0].message;
         } else {
           const errors = [...message];
-          message = '<ul class="storeengine-m-0" style="padding-left:1rem;">';
+          message = '<ul style="padding-left: 1rem; margin: 0;">';
           for (const err of errors) {
             message += `<li id="error-${err.code}">${err.message}</li>`;
           }

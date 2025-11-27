@@ -59,7 +59,7 @@ const Checkbox = ({
 										</Text>
 										{isProOption && (
 											<span className="zen-boards-pro-badge">
-												{__('PRO', 'zencommunity')}
+												{__('PRO', 'zenboards')}
 											</span>
 										)}
 									</label>
@@ -104,7 +104,7 @@ const Checkbox = ({
 								</Text>
 								{isProOption && (
 									<span className="zen-boards-pro-badge">
-										{__('PRO', 'zencommunity')}
+										{__('PRO', 'zenboards')}
 									</span>
 								)}
 							</label>

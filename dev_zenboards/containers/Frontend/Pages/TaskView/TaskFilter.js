@@ -90,7 +90,7 @@ const TaskFilter = ({
   };
 
   return (
-    <Dialog.Root lazyMount open={open} onOpenChange={onClose}>
+    <Dialog.Root lazyMount open={open} onOpenChange={onClose} size="sm">
       <Portal>
         <Dialog.Positioner>
           <Dialog.Content
@@ -209,7 +209,7 @@ const TaskFilter = ({
                       </Flex>
                     </Flex>
 
-                    <Box
+                    {/* <Box
                       p="12px 16px"
                       width="100%"
                       bg="var(--zenboards-secondary-color)"
@@ -300,7 +300,7 @@ const TaskFilter = ({
                       showClear
                       _defaultValue={stage || undefined}
                       onChange={(value) => setStage(value || '')}
-                    />
+                    /> */}
                   </Flex>
                 </Form>
               </Formik>

@@ -8,27 +8,27 @@ import SettingsUploadImage from '@ZBComponents/SettingUploadImage';
 
 const notificationPositions = [
     {
-        label: __("Top Left", "zencommunity"),
+        label: __("Top Left", "zenboards"),
         value: "top-left",
     },
     {
-        label: __("Top Center", "zencommunity"),
+        label: __("Top Center", "zenboards"),
         value: "top-center",
     },
     {
-        label: __("Top Right", "zencommunity"),
+        label: __("Top Right", "zenboards"),
         value: "top-right",
     },
     {
-        label: __("Bottom Left", "zencommunity"),
+        label: __("Bottom Left", "zenboards"),
         value: "bottom-left",
     },
     {
-        label: __("Bottom Center", "zencommunity"),
+        label: __("Bottom Center", "zenboards"),
         value: "bottom-center",
     },
     {
-        label: __("Bottom Right", "zencommunity"),
+        label: __("Bottom Right", "zenboards"),
         value: "bottom-right",
     },
 ];
@@ -104,7 +104,7 @@ const AdminSettingsForm = () => {
                 </Flex>
 
                 <Checkbox
-                    title={__("Enable load on entire site", "zencommunity")}
+                    title={__("Enable load on entire site", "zenboards")}
                     name='load_on_entire_site'
                 />
 

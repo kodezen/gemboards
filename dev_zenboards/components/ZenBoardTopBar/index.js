@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Flex } from '@chakra-ui/react';
 import ZBLabel from '@ZBComponents/Chakra/Labels';
 
-const ZenComTopBar = ({
+const ZenBoardTopBar = ({
     title = "",
     subtitle = "",
     leftContent,
@@ -36,7 +36,7 @@ const ZenComTopBar = ({
         position: "sticky",
         top: "0",
         zIndex: 1000,
-        bg: "var(--zencom-secondary-color)",
+        bg: "var(--zenboards-secondary-color)",
         marginTop: "0px"
     } : {
         position: "static",
@@ -100,4 +100,4 @@ const ZenComTopBar = ({
     );
 };
 
-export default ZenComTopBar;
+export default ZenBoardTopBar;

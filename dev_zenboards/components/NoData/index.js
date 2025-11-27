@@ -5,8 +5,8 @@ import { LuFileX2 } from 'react-icons/lu';
 
 const NoData = ({
     icon = LuFileX2,
-    title = __('No item found!', 'zencommunity'),
-    subTitle = __('Add new item to get started', 'zencommunity'),
+    title = __('No item found!', 'zenboards'),
+    subTitle = __('Add new item to get started', 'zenboards'),
     buttons,
     borderWidth = "",
     padding = "24px",
@@ -35,7 +35,7 @@ const NoData = ({
             <Text fontSize="16px" fontWeight="600" lineHeight="24px" color="var(--zenboards-font-color)">
                 {/* translators: %s: title */}
                 {sprintf(
-                    __('%s', 'zencommunity'),
+                    __('%s', 'zenboards'),
                     title,
                 )}
             </Text>
@@ -43,7 +43,7 @@ const NoData = ({
             <Text fontSize="14px" fontWeight="400" lineHeight="20px" color="var(--zenboards-gray-color)">
                 {/* translators: %s: title */}
                 {sprintf(
-                    __('%s', 'zencommunity'),
+                    __('%s', 'zenboards'),
                     subTitle,
                 )}
             </Text>
