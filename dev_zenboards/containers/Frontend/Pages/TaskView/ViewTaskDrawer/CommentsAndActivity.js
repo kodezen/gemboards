@@ -53,7 +53,11 @@ const CommentsAndActivity = ({ cardData, resizeCard }) => {
 
     return (
         <>
-            <Flex gap="8px" mb="16px" p={resizeCard === "full" ? "0 16px" : "0 24px"}>
+            <Text fontSize="16px" fontWeight="500" lineHeight="24px" color="var(--zenboards-font-black)" bg="#fff" p="16px 24px">
+                {__('Comments and activity', 'zenboards')}
+            </Text>
+
+            <Flex gap="8px" mb="16px" p={resizeCard === "full" ? "0 8px" : "0 12px"}>
                 <Button
                     onClick={() => setShow("activity")}
                     bg="transparent"
@@ -91,7 +95,7 @@ const CommentsAndActivity = ({ cardData, resizeCard }) => {
                                 borderRadius: '9999px',
                             },
                         }}
-                        overflowY="auto"
+                        overflowY={resizeCard === "full" ? "auto" : null}
                         maxH="calc(100vh - 202px)"
                     >
                         {is_pro ? (

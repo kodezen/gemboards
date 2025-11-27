@@ -19220,10 +19220,18 @@ const CommentsAndActivity = ({
   };
   const shouldRenderInput = show === "comments";
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.Fragment, {
-    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Flex, {
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Text, {
+      fontSize: "16px",
+      fontWeight: "500",
+      lineHeight: "24px",
+      color: "var(--zenboards-font-black)",
+      bg: "#fff",
+      p: "16px 24px",
+      children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Comments and activity', 'zenboards')
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Flex, {
       gap: "8px",
       mb: "16px",
-      p: resizeCard === "full" ? "0 16px" : "0 24px",
+      p: resizeCard === "full" ? "0 8px" : "0 12px",
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Button, {
         onClick: () => setShow("activity"),
         bg: "transparent",
@@ -19259,7 +19267,7 @@ const CommentsAndActivity = ({
             borderRadius: '9999px'
           }
         },
-        overflowY: "auto",
+        overflowY: resizeCard === "full" ? "auto" : null,
         maxH: "calc(100vh - 202px)",
         children: _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_13__.is_pro ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Box, {
           p: resizeCard === "full" ? "0 16px" : "0 24px",
@@ -20275,11 +20283,10 @@ const Full = ({
     children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_32__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Flex, {
       alignItems: "flex-start",
       justifyContent: "space-between",
-      gap: 6,
       width: "100%",
-      height: "calc(100vh - 79px)",
+      height: "calc(100vh - 42px)",
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_32__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Box, {
-        width: "calc(65% - 12px)",
+        width: "calc(65% - 0px)",
         css: {
           '&::-webkit-scrollbar': {
             width: '8px'
@@ -20292,6 +20299,9 @@ const Full = ({
             borderRadius: '9999px'
           }
         },
+        overflowY: "auto",
+        height: "calc(100vh - 55px)",
+        pr: 6,
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_32__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.EditableRoot, {
           fontSize: "24px",
           fontWeight: "600",
@@ -20665,24 +20675,18 @@ const Full = ({
           hidden: true,
           onChange: e => Array.from(e.target.files).forEach(uploadFile)
         })]
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_32__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Box, {
-        width: "calc(35% - 12px)",
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_32__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Box, {
+        width: "calc(35% - 0px)",
         pb: "16px",
         borderLeft: "1px solid var(--zenboards-border-color)",
         minHeight: "100%",
         maxHeight: "fit-content",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_32__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Text, {
-          fontSize: "16px",
-          fontWeight: "500",
-          lineHeight: "24px",
-          color: "var(--zenboards-font-black)",
-          bg: "#fff",
-          p: "16px",
-          children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Comments and activity', 'zenboards')
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_32__.jsx)(_CommentsAndActivity__WEBPACK_IMPORTED_MODULE_27__["default"], {
+        overflowY: "auto",
+        height: "calc(100vh - 55px)",
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_32__.jsx)(_CommentsAndActivity__WEBPACK_IMPORTED_MODULE_27__["default"], {
           cardData: cardData,
           resizeCard: resizeCard
-        })]
+        })
       })]
     })
   });
@@ -20799,7 +20803,7 @@ const Medium = ({
     },
     overflowX: "hidden",
     children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_30__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Box, {
-      p: "0 24px 24px 24px",
+      p: "0 24px",
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_30__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Flex, {
         alignItems: "flex-start",
         gap: 6,
@@ -21263,7 +21267,7 @@ const Sidebar = ({
     },
     overflowX: "hidden",
     children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_31__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Box, {
-      p: "0 24px 24px 24px",
+      p: "0 24px",
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_31__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Flex, {
         alignItems: "center",
         mb: 2,

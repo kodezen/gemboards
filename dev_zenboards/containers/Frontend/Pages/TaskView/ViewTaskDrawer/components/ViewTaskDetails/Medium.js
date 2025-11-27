@@ -45,7 +45,7 @@ const Medium = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenCheckl
             }}
             overflowX="hidden"
         >
-            <Box p="0 24px 24px 24px">
+            <Box p="0 24px">
                 <Flex alignItems="flex-start" gap={6} flexWrap="wrap" width="100%">
                     <Flex direction="column" gap="8px" width="calc(50% - 12px)">
                         <Flex alignItems="center">
