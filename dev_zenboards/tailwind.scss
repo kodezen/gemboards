@@ -1,0 +1,8 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.test-tailwind {
+    @apply bg-red-600 text-white p-4;
+}

@@ -3,7 +3,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { Box, Text, Flex, Spinner, Portal } from "@chakra-ui/react";
 import { plugin_root_url } from "@ZBUtils/helper";
-import ZenComAvatar from "@ZBComponents/Chakra/ZenComAvatar";
+import ZBAvatar from "@ZBComponents/Chakra/ZBAvatar";
 
 const Mention = ({ id, username }) => {
     const dispatch = useDispatch();
@@ -141,7 +141,7 @@ const Mention = ({ id, username }) => {
                         borderRadius="6px"
                         maxW="216px"
                         minW="fit-content"
-                        boxShadow="var(--zencom-shadow)"
+                        boxShadow="var(--zenboards-box-shadow)"
                         onMouseEnter={() => clearTimeout(hideTimeoutRef.current)}
                         onMouseLeave={() => delayedCloseTooltip()}
                     >
@@ -152,7 +152,7 @@ const Mention = ({ id, username }) => {
                             </Flex>
                         ) : userData ? (
                             <Flex alignItems="flex-start" gap={0}>
-                                <ZenComAvatar
+                                <ZBAvatar
                                     size="sm"
                                     userID={id}
                                     src={

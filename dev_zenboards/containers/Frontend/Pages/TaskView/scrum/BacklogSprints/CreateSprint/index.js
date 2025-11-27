@@ -31,7 +31,7 @@ const CreateSprint = ({
         return {
             project_id: currentBoard?.project_id,
             board_id: currentBoard?.id,
-            title: "",
+            title: `SCRUM Sprint ${!currentBoard?.sprints?.length ? 1 : currentBoard?.sprints?.length + 1}`,
             start_date: "",
             end_date: "",
             goal: "",
@@ -110,7 +110,14 @@ const CreateSprint = ({
                     }
 
                     if (values?.id && !values?.is_active && !values?.is_completed) {
-                        values.start_date = new Date();
+                        if(!currentSprint?.cards?.length){
+                            dispatch(showNotification({
+                                message: __('Sprint must have at least one card', 'zenboards'),
+                                isShow: true,
+                                type: 'error'
+                            }));
+                            return;
+                        }
                         dispatch(startSprint(values))
                         .then(()=> dispatch(getBoard(currentBoard?.id)))
                             .finally(() => {

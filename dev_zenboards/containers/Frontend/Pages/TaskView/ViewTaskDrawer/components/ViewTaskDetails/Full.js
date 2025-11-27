@@ -14,7 +14,7 @@ import ResizeAbleTextArea from '@ZBComponents/ResizeAbleTextArea';
 import { removeMemberFromCard } from '@ZBRedux/slices/BoardSlice/cardMember/cardMember';
 import ZenBoardsTooltip from '@ZBComponents/ZenBoardsTooltip';
 import AttachmentViewer from '@ZBComponents/AttachmentViewer';
-import CheckListPopover from '../../Checklist/CheckListPopover';
+import Checklist from '../../Checklist';
 import { loadingIcon } from '../../../../../../../../assets/icons';
 import Labels from '../../Labels';
 import CustomDateDropdown from '../../CustomDateSelector';
@@ -35,8 +35,8 @@ const Full = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenChecklis
             p="0 0 24px 24px"
             overflow="hidden"
         >
-            <Flex alignItems="flex-start" justifyContent="space-between" gap={6} width="100%" height="calc(100vh - 79px)">
-                <Box width="calc(65% - 12px)"
+            <Flex alignItems="flex-start" justifyContent="space-between" width="100%" height="calc(100vh - 42px)">
+                <Box width="calc(65% - 0px)"
                     css={{
                         '&::-webkit-scrollbar': {
                             width: '8px',
@@ -49,6 +49,9 @@ const Full = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenChecklis
                             borderRadius: '9999px',
                         },
                     }}
+                    overflowY="auto"
+                    height="calc(100vh - 55px)"
+                    pr={6}
                 >
                     <Editable.Root
                         fontSize="24px"
@@ -223,7 +226,7 @@ const Full = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenChecklis
                                     </Text>
                                 </Flex>
 
-                                <Labels cardData={cardData} />
+                                <Labels cardData={cardData} top="35%" left="40%" />
                             </Flex>
                         </Flex>
                     </Flex>
@@ -340,7 +343,7 @@ const Full = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenChecklis
                     )}
 
                     {/* Checklist */}
-                    <CheckListPopover
+                    <Checklist
                         isOpenChecklistPopover={isOpenChecklistPopover}
                         setOpenChecklistPopover={setOpenChecklistPopover}
                     />
@@ -354,11 +357,7 @@ const Full = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenChecklis
                     />
                 </Box>
 
-                <Box width="calc(35% - 12px)" pb="16px" borderLeft="1px solid var(--zenboards-border-color)" minHeight="100%" maxHeight="fit-content">
-                    <Text fontSize="16px" fontWeight="500" lineHeight="24px" color="var(--zenboards-font-black)" bg="#fff" p="16px">
-                        {__('Comments and activity', 'zenboards')}
-                    </Text>
-
+                <Box width="calc(35% - 0px)" pb="16px" borderLeft="1px solid var(--zenboards-border-color)" minHeight="100%" maxHeight="fit-content" overflowY="auto" height="calc(100vh - 55px)">
                     <CommentsAndActivity cardData={cardData} resizeCard={resizeCard} />
                 </Box>
             </Flex>

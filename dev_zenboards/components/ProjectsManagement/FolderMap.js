@@ -17,8 +17,8 @@ import { HiOutlineArchive } from 'react-icons/hi';
 import { FaRegTrashAlt } from 'react-icons/fa';
 import { boardIcon, folderIcon } from '../../../assets/staticIcons';
 import { createMenuData } from './helper';
-import { MdCheck, MdOutlineCheckBoxOutlineBlank, MdRadioButtonChecked, MdRadioButtonUnchecked } from 'react-icons/md';
-import { IoIosCheckboxOutline, IoIosLogOut } from 'react-icons/io';
+import { MdOutlineCheckBoxOutlineBlank, MdRadioButtonChecked, MdRadioButtonUnchecked } from 'react-icons/md';
+import { IoIosLogOut } from 'react-icons/io';
 import { IoCheckbox } from 'react-icons/io5';
 
 const FolderMap = ({

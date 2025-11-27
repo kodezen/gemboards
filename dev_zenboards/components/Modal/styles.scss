@@ -74,14 +74,6 @@ body.ReactModal__Body--open {
                 cursor: pointer;
                 &:hover {
                     border-color: var(--zenboards-primary-color) !important;
-                    .academy-icon {
-                        &--close {
-                            transition: all .3s ease;
-                            &::before {
-                                color: var(--zenboards-primary-color);
-                            }
-                        }
-                    }
                 }
             }
         }
@@ -113,21 +105,5 @@ body.ReactModal__Body--open {
 
     &__content::-webkit-scrollbar {
         display: none; /* for Chrome, Safari, and Opera */
-    }
-}
-
-@media all and (max-width: 480px) {
-    .zenboards-modal {
-        &--small, &--medium,  &--large {
-            width: calc(100vw - 12px);
-            padding-top: 18px;
-            .zenboards-modal__head {
-                .zenboards-modal-buttons {
-                    .academy-dropdown-menu {
-                        display: none;
-                    }
-                }
-            }
-        }
     }
 }

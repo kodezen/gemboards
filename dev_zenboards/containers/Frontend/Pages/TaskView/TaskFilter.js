@@ -90,7 +90,7 @@ const TaskFilter = ({
   };
 
   return (
-    <Dialog.Root lazyMount open={open} onOpenChange={onClose}>
+    <Dialog.Root lazyMount open={open} onOpenChange={onClose} size="sm">
       <Portal>
         <Dialog.Positioner>
           <Dialog.Content
@@ -217,7 +217,7 @@ const TaskFilter = ({
                       borderTop="1px solid var(--zenboards-border-color)"
                     >
                       <Text color="var(--zenboards-font-black)" fontSize="14px" fontWeight="500">
-                        {__('Stage', 'zenboards')}<MarketingTag tag={__('Coming Soon', 'zenboards')} />
+                        {__('Stage', 'zenboards')} <MarketingTag tag={__('Coming Soon', 'zenboards')} />
                       </Text>
                     </Box>
 
@@ -241,7 +241,7 @@ const TaskFilter = ({
                       borderTop="1px solid var(--zenboards-border-color)"
                     >
                       <Text color="var(--zenboards-font-black)" fontSize="14px" fontWeight="500">
-                        {__('Status', 'zenboards')}<MarketingTag tag={__('Coming Soon', 'zenboards')} />
+                        {__('Status', 'zenboards')} <MarketingTag tag={__('Coming Soon', 'zenboards')} />
                       </Text>
                     </Box>
 
@@ -264,7 +264,7 @@ const TaskFilter = ({
                       borderTop="1px solid var(--zenboards-border-color)"
                     >
                       <Text color="var(--zenboards-font-black)" fontSize="14px" fontWeight="500">
-                        {__('Label', 'zenboards')}<MarketingTag tag={__('Coming Soon', 'zenboards')} />
+                        {__('Label', 'zenboards')} <MarketingTag tag={__('Coming Soon', 'zenboards')} />
                       </Text>
                     </Box>
 
@@ -287,7 +287,7 @@ const TaskFilter = ({
                       borderTop="1px solid var(--zenboards-border-color)"
                     >
                       <Text color="var(--zenboards-font-black)" fontSize="14px" fontWeight="500">
-                        {__('Priority', 'zenboards')}<MarketingTag tag={__('Coming Soon', 'zenboards')} />
+                        {__('Priority', 'zenboards')} <MarketingTag tag={__('Coming Soon', 'zenboards')} />
                       </Text>
                     </Box>
 

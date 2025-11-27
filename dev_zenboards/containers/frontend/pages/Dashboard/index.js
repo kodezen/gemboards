@@ -20,6 +20,7 @@ import Project from './Projects';
 import { LuChartColumnBig } from "react-icons/lu";
 import MarketingTag from '@ZBComponents/MarketingTag';
 import { current_user_id } from '@ZBUtils/helper';
+import Tag2 from '@ZBComponents/MarketingTag/Tag2';
 
 const Dashboard = () => {
     const boards = useSelector(state => state.boards);
@@ -34,7 +35,7 @@ const Dashboard = () => {
 
     useEffect(() => {
         if (!boards.data || (boards.data && boards.data.length <= 1)) {
-            if(current_user_id === "0" || !current_user_id) return;
+            if (!Number(current_user_id)) return;
             setDataFetching(true);
             dispatch(getAllBoards()).finally(() => setDataFetching(false));
         }
@@ -72,7 +73,7 @@ const Dashboard = () => {
         {
             value: "overview",
             label: "Overview",
-            icon: <LuChartColumnBig/>,
+            icon: <LuChartColumnBig />,
             content: <>
                 <Overview />
             </>
@@ -80,7 +81,7 @@ const Dashboard = () => {
         {
             value: "projects",
             label: "Projects",
-            icon: <LuSquareKanban/>,
+            icon: <LuSquareKanban />,
             content: <>
                 <Project />
             </>
@@ -97,25 +98,24 @@ const Dashboard = () => {
                 defaultValue="overview"
                 tabSelectedStyle={{ color: "var(--zenboards-primary-color)" }}
                 tabHoverStyle={{ color: "var(--zenboards-primary-color)" }}
-                externalItem={
-                    <>
-                        <MarketingTag tag={__('Coming Soon', 'zenboards')} />
-                        <Button
-                            variant="outline"
-                            fontSize="12px"
-                            fontWeight="500"
-                            lineHeight="16px"
-                            height="32px"
-                            marginTop="4px"
-                            padding="4px 8px"
-                            size="xs"
-                        // onClick={() => setIsOpenTaskDrawer(true)}
-                        >
-                            <Icon as={IoFilter} boxSize="16px" />
-                            {__('Filter', 'zenboards')}
-                        </Button>
-                    </>
-                }
+                // externalItem={
+                //     <>
+                //         <Button
+                //             variant="outline"
+                //             fontSize="12px"
+                //             fontWeight="500"
+                //             lineHeight="16px"
+                //             height="32px"
+                //             marginTop="4px"
+                //             padding="4px 8px"
+                //             size="xs"
+                //         // onClick={() => setIsOpenTaskDrawer(true)}
+                //         >
+                //             <Icon as={IoFilter} boxSize="16px" />
+                //             {__('Filter', 'zenboards')}
+                //         </Button>
+                //     </>
+                // }
             />
         </>
     );

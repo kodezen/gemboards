@@ -14,7 +14,7 @@ import ResizeAbleTextArea from '@ZBComponents/ResizeAbleTextArea';
 import { removeMemberFromCard } from '@ZBRedux/slices/BoardSlice/cardMember/cardMember';
 import ZenBoardsTooltip from '@ZBComponents/ZenBoardsTooltip';
 import AttachmentViewer from '@ZBComponents/AttachmentViewer';
-import CheckListPopover from '../../Checklist/CheckListPopover';
+import Checklist from '../../Checklist';
 import { loadingIcon } from '../../../../../../../../assets/icons';
 import Labels from '../../Labels';
 import CustomDateDropdown from '../../CustomDateSelector';
@@ -30,7 +30,7 @@ const Medium = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenCheckl
     const [isOpenAddDateFromRight, setOpenAddDateFromRight] = useState(false);
 
     return (
-        <Drawer.Body p="0 24px 24px 24px"
+        <Drawer.Body p={0}
             css={{
                 '&::-webkit-scrollbar': {
                     width: '8px',
@@ -45,284 +45,286 @@ const Medium = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenCheckl
             }}
             overflowX="hidden"
         >
-            <Flex alignItems="flex-start" gap={6} flexWrap="wrap" width="100%">
-                <Flex direction="column" gap="8px" width="calc(50% - 12px)">
-                    <Flex alignItems="center">
-                        <Flex gap={2} alignItems="center" minW="140px">
-                            <Icon boxSize="16px">{loadingIcon}</Icon>
-                            <Text fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-black)">
-                                {__('Stage', 'zenboards')}
-                            </Text>
-                        </Flex>
+            <Box p="0 24px">
+                <Flex alignItems="flex-start" gap={6} flexWrap="wrap" width="100%">
+                    <Flex direction="column" gap="8px" width="calc(50% - 12px)">
+                        <Flex alignItems="center">
+                            <Flex gap={2} alignItems="center" minW="140px">
+                                <Icon boxSize="16px">{loadingIcon}</Icon>
+                                <Text fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-black)">
+                                    {__('Stage', 'zenboards')}
+                                </Text>
+                            </Flex>
 
-                        <CardStage
-                            cardData={cardData}
-                            currentBoard={currentBoard}
-                            isBacklog={isBacklog}
-                        />
-                    </Flex>
-
-                    <Flex alignItems="center">
-                        <Flex gap={2} alignItems="center" minW="140px">
-                            <Icon as={FaRegUser} boxSize="16px"></Icon>
-                            <Text fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-black)">
-                                {__('Assignee', 'zenboards')}
-                            </Text>
-                        </Flex>
-
-                        <SelectAndAddMembers
-                            btnTitle={
-                                <>
-                                    {hasAssignees ? (
-                                        <AvatarGroup
-                                            size="xs"
-                                            stacking="last-on-top"
-                                            cursor="pointer"
-                                        >
-                                            {values.assignees.map((item) => (
-                                                <Avatar.Root
-                                                    key={item.name || item.id}
-                                                    className="zenboards-avatar"
-                                                    boxSize={6}
-                                                    size="xs"
-                                                    cursor="pointer"
-                                                >
-                                                    <Avatar.Fallback name={item.name || item.id} />
-                                                    <Avatar.Image
-                                                        src={item?.avatar ? item?.avatar : plugin_root_url + "/assets/images/avatar_placeholder.png"}
-                                                        boxSize="24px"
-                                                    />
-                                                    {!disableAssigneeEdit && (
-                                                        <Button
-                                                            position="absolute"
-                                                            top="-4px"
-                                                            left="-4px"
-                                                            bg="red"
-                                                            color="#fff"
-                                                            borderRadius="50%"
-                                                            padding="2px"
-                                                            width="auto"
-                                                            minWidth="auto"
-                                                            height="auto"
-                                                            border={'1px solid var(--zenboards-border-color)'}
-                                                            className='zenboards-avatar-btn'
-                                                            onClick={(e) => {
-                                                                e.stopPropagation();
-                                                                dispatch(removeMemberFromCard({ board_id: values.board_id, column_id: values.column_id, card_id: values.id, user_id: item.id }));
-                                                            }}
-                                                        >
-                                                            <Icon as={RiCloseLargeLine} color='#fff' boxSize="8px" />
-                                                        </Button>
-                                                    )}
-                                                </Avatar.Root>
-                                            ))}
-                                        </AvatarGroup>
-                                    ) : <MdPersonAddAlt1 />}
-                                </>
-                            }
-                            btnIcon=""
-                            margin="4px"
-                            btnBorder='1px solid transparent'
-                            assignees={values?.assignees}
-                            addAction={(member) => {
-                                const members = values?.assignees;
-                                setFieldValue("assignees", [...members, member])
-                            }}
-                            removeAction={(member) => {
-                                dispatch(removeMemberFromCard({ board_id: values.board_id, column_id: values.column_id, card_id: values.id, user_id: member.id }));
-                            }}
-                        />
-                    </Flex>
-
-                    <Flex alignItems="center">
-                        <Flex gap={2} alignItems="center" minW="140px">
-                            <Icon as={FaRegCalendarAlt} boxSize="16px" />
-                            <Text fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-black)">
-                                {__("Date", "zenboards")}
-                            </Text>
-                        </Flex>
-
-                        <Text color="#586774" fontSize="12px" lineHeight="16px" fontWeight="500" cursor="pointer" p="8px 4px"
-                            onClick={() => { setOpenAddDate(false); setOpenAddDateFromRight(true) }}
-                        >
-                            {cardData?.due_date ? cardData?.due_date : __("Set Dates", "zenboards")}
-                        </Text>
-                    </Flex>
-                </Flex>
-
-                <Flex direction="column" gap="8px" width="calc(50% - 12px)">
-                    <Flex alignItems="center" mb={1}>
-                        <Flex gap={2} alignItems="center" minW="140px">
-                            <Icon as={LuFlag} boxSize="16px" />
-                            <Text fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-black)">
-                                {__('Priority', 'zenboards')}
-                            </Text>
-                        </Flex>
-
-                        <Select
-                            name="priority"
-                            options={priorityOptions}
-                            placeholder={
-                                <Text color="#586774" fontSize="12px" lineHeight="16px" fontWeight="500" cursor="pointer" p="8px 4px">{__('Select Priority', 'zenboards')}</Text>
-                            }
-                            classNamePrefix="zenboards-select"
-                            className="zenboards-select zenboards-select--task-view-priority"
-                            value={
-                                priorityOptions.find(
-                                    opt =>
-                                        opt.value === values?.priority?.slug ||
-                                        opt.value === values.priority
-                                ) || null
-                            }
-                            onChange={(selected) => {
-                                const currentValue = values?.priority?.slug || values.priority;
-                                if (selected?.value === currentValue) {
-                                    setFieldValue("priority", "");
-                                } else {
-                                    setFieldValue("priority", selected?.value || "");
-                                }
-                            }}
-                            isSearchable={false}
-                        />
-                    </Flex>
-
-                    <Flex alignItems="flex-start">
-                        <Flex gap={2} alignItems="center" minW="140px">
-                            <Icon as={LuTag} boxSize="16px" />
-                            <Text fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-black)">
-                                {__('Label', 'zenboards')}
-                            </Text>
-                        </Flex>
-
-                        <Labels cardData={cardData} />
-                    </Flex>
-                </Flex>
-            </Flex>
-
-            {(isOpenAddDate || isOpenAddDateFromRight) && (
-                <CustomDateDropdown
-                    setIsOpen={isOpenAddDate ? setOpenAddDate : setOpenAddDateFromRight}
-                    cardData={cardData}
-                    top={'13%'}
-                    left={'34%'}
-                    dropDownType={'drawerView'}
-                />
-            )}
-
-            {/* DESCRIPTION */}
-            <Flex alignItems={"flex-start"} m="8px 0">
-                <Flex gap={2} alignItems="center" minW="140px">
-                    <Icon as={LuPencilLine} boxSize="16px" />
-                    <Text fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-black)">
-                        {__("Description", "zenboards")}
-                    </Text>
-                </Flex>
-
-                {isEditingDesc ? (
-                    <ResizeAbleTextArea
-                        name="description"
-                        placeholder={__('Add a description...', 'zenboards')}
-                        size="xs"
-                        autoFocus
-                        maxHeight="200px"
-                        border="none"
-                        padding="8px"
-                        fontSize="14px"
-                        fontWeight="400"
-                        lineHeight="20px"
-                        style={{ caretColor: 'var(--zenboards-primary-color)', outlineColor: 'transparent' }}
-                        value={formatForEdit(values?.description)}
-                        onChange={(e) => {
-                            const val = e.target.value;
-                            const htmlValue = val.replace(/\n/g, "<br>");
-                            setFieldValue('description', htmlValue);
-                        }}
-                        onBlur={() => {
-                            setIsEditingDesc(false);
-                        }}
-                    />
-                ) : (
-                    <Box onClick={() => setIsEditingDesc(true)} cursor="text" flex="1">
-                        {values?.description ? (
-                            <MentionParser
-                                htmlString={values?.description}
-                                color="var(--zenboards-font-black)"
-                                fontSize="14px"
-                                fontWeight="400"
-                                lineHeight="20px"
-                                padding="8px"
-                                bg="var(--zenboards-secondary-color)"
-                                wordBreak="break-all"
-                                isShowMoreOption={false}
+                            <CardStage
+                                cardData={cardData}
+                                currentBoard={currentBoard}
+                                isBacklog={isBacklog}
                             />
-                        ) : (
-                            <Text color="#586774" fontSize="12px" lineHeight="16px" fontWeight="500" cursor="pointer" p={1}>Add description...</Text>
-                        )}
-                    </Box>
-                )}
-            </Flex>
+                        </Flex>
 
-            <Flex gap={2} padding="16px 0">
-                <Button onClick={() => document.getElementById('fileInput').click()} display="flex" gap={1} alignItems="center" border="1px solid var(--zenboards-border-color)" bg="transparent" color="#454F59">
-                    <GoPlus /> {__("Attachments", "zenboards")}
-                </Button>
+                        <Flex alignItems="center">
+                            <Flex gap={2} alignItems="center" minW="140px">
+                                <Icon as={FaRegUser} boxSize="16px"></Icon>
+                                <Text fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-black)">
+                                    {__('Assignee', 'zenboards')}
+                                </Text>
+                            </Flex>
 
-                <Button onClick={() => setOpenChecklistPopover(true)} display="flex" gap={1} alignItems="center" border="1px solid var(--zenboards-border-color)" bg="transparent" color="#454F59">
-                    <IoIosCheckboxOutline /> {__("Checklist", "zenboards")}
-                </Button>
-            </Flex>
+                            <SelectAndAddMembers
+                                btnTitle={
+                                    <>
+                                        {hasAssignees ? (
+                                            <AvatarGroup
+                                                size="xs"
+                                                stacking="last-on-top"
+                                                cursor="pointer"
+                                            >
+                                                {values.assignees.map((item) => (
+                                                    <Avatar.Root
+                                                        key={item.name || item.id}
+                                                        className="zenboards-avatar"
+                                                        boxSize={6}
+                                                        size="xs"
+                                                        cursor="pointer"
+                                                    >
+                                                        <Avatar.Fallback name={item.name || item.id} />
+                                                        <Avatar.Image
+                                                            src={item?.avatar ? item?.avatar : plugin_root_url + "/assets/images/avatar_placeholder.png"}
+                                                            boxSize="24px"
+                                                        />
+                                                        {!disableAssigneeEdit && (
+                                                            <Button
+                                                                position="absolute"
+                                                                top="-4px"
+                                                                left="-4px"
+                                                                bg="red"
+                                                                color="#fff"
+                                                                borderRadius="50%"
+                                                                padding="2px"
+                                                                width="auto"
+                                                                minWidth="auto"
+                                                                height="auto"
+                                                                border={'1px solid var(--zenboards-border-color)'}
+                                                                className='zenboards-avatar-btn'
+                                                                onClick={(e) => {
+                                                                    e.stopPropagation();
+                                                                    dispatch(removeMemberFromCard({ board_id: values.board_id, column_id: values.column_id, card_id: values.id, user_id: item.id }));
+                                                                }}
+                                                            >
+                                                                <Icon as={RiCloseLargeLine} color='#fff' boxSize="8px" />
+                                                            </Button>
+                                                        )}
+                                                    </Avatar.Root>
+                                                ))}
+                                            </AvatarGroup>
+                                        ) : <MdPersonAddAlt1 />}
+                                    </>
+                                }
+                                btnIcon=""
+                                margin="4px"
+                                btnBorder='1px solid transparent'
+                                assignees={values?.assignees}
+                                addAction={(member) => {
+                                    const members = values?.assignees;
+                                    setFieldValue("assignees", [...members, member])
+                                }}
+                                removeAction={(member) => {
+                                    dispatch(removeMemberFromCard({ board_id: values.board_id, column_id: values.column_id, card_id: values.id, user_id: member.id }));
+                                }}
+                            />
+                        </Flex>
 
-            {/* Attachments */}
-            {values?.attachments.length > 0 && (
-                <Flex padding="16px 0" direction="column">
-                    <Flex alignItems="center" justifyContent="space-between" mb={4}>
-                        <Text fontSize="16px" fontWeight="500" lineHeight="24px">
-                            {__("Attachments", "zenboards")}
-                        </Text>
+                        <Flex alignItems="center">
+                            <Flex gap={2} alignItems="center" minW="140px">
+                                <Icon as={FaRegCalendarAlt} boxSize="16px" />
+                                <Text fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-black)">
+                                    {__("Date", "zenboards")}
+                                </Text>
+                            </Flex>
 
-                        <ZenBoardsTooltip content={__("Upload attachments", "zenboards")} position="left">
-                            <Button
-                                onClick={() => document.getElementById('fileInput').click()}
-                                size="xs"
-                                bg="transparent"
-                                color="var(--zenboards-font-black)"
-                                height="auto"
-                                minWidth="auto"
-                                padding="8px"
-                                border="1px solid var(--zenboards-border-color)"
+                            <Text color="#586774" fontSize="12px" lineHeight="16px" fontWeight="500" cursor="pointer" p="8px 4px"
+                                onClick={() => { setOpenAddDate(false); setOpenAddDateFromRight(true) }}
                             >
-                                <GoPlus />
-                            </Button>
-                        </ZenBoardsTooltip>
+                                {cardData?.due_date ? cardData?.due_date : __("Set Dates", "zenboards")}
+                            </Text>
+                        </Flex>
                     </Flex>
 
-                    {values?.attachments.length > 0 && (
-                        <Flex wrap="wrap" gap="8px">
-                            {values?.attachments.map((item, i) => (
-                                <AttachmentViewer
-                                    key={i}
-                                    attachment={item}
-                                    idx={i}
-                                />
-                            ))}
+                    <Flex direction="column" gap="8px" width="calc(50% - 12px)">
+                        <Flex alignItems="center" mb={1}>
+                            <Flex gap={2} alignItems="center" minW="140px">
+                                <Icon as={LuFlag} boxSize="16px" />
+                                <Text fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-black)">
+                                    {__('Priority', 'zenboards')}
+                                </Text>
+                            </Flex>
+
+                            <Select
+                                name="priority"
+                                options={priorityOptions}
+                                placeholder={
+                                    <Text color="#586774" fontSize="12px" lineHeight="16px" fontWeight="500" cursor="pointer" p="8px 4px">{__('Select Priority', 'zenboards')}</Text>
+                                }
+                                classNamePrefix="zenboards-select"
+                                className="zenboards-select zenboards-select--task-view-priority"
+                                value={
+                                    priorityOptions.find(
+                                        opt =>
+                                            opt.value === values?.priority?.slug ||
+                                            opt.value === values.priority
+                                    ) || null
+                                }
+                                onChange={(selected) => {
+                                    const currentValue = values?.priority?.slug || values.priority;
+                                    if (selected?.value === currentValue) {
+                                        setFieldValue("priority", "");
+                                    } else {
+                                        setFieldValue("priority", selected?.value || "");
+                                    }
+                                }}
+                                isSearchable={false}
+                            />
                         </Flex>
+
+                        <Flex alignItems="flex-start">
+                            <Flex gap={2} alignItems="center" minW="140px">
+                                <Icon as={LuTag} boxSize="16px" />
+                                <Text fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-black)">
+                                    {__('Label', 'zenboards')}
+                                </Text>
+                            </Flex>
+
+                            <Labels cardData={cardData} top="22%" left="460px" />
+                        </Flex>
+                    </Flex>
+                </Flex>
+
+                {(isOpenAddDate || isOpenAddDateFromRight) && (
+                    <CustomDateDropdown
+                        setIsOpen={isOpenAddDate ? setOpenAddDate : setOpenAddDateFromRight}
+                        cardData={cardData}
+                        top={'13%'}
+                        left={'34%'}
+                        dropDownType={'drawerView'}
+                    />
+                )}
+
+                {/* DESCRIPTION */}
+                <Flex alignItems={"flex-start"} m="8px 0">
+                    <Flex gap={2} alignItems="center" minW="140px">
+                        <Icon as={LuPencilLine} boxSize="16px" />
+                        <Text fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-black)">
+                            {__("Description", "zenboards")}
+                        </Text>
+                    </Flex>
+
+                    {isEditingDesc ? (
+                        <ResizeAbleTextArea
+                            name="description"
+                            placeholder={__('Add a description...', 'zenboards')}
+                            size="xs"
+                            autoFocus
+                            maxHeight="200px"
+                            border="none"
+                            padding="8px"
+                            fontSize="14px"
+                            fontWeight="400"
+                            lineHeight="20px"
+                            style={{ caretColor: 'var(--zenboards-primary-color)', outlineColor: 'transparent' }}
+                            value={formatForEdit(values?.description)}
+                            onChange={(e) => {
+                                const val = e.target.value;
+                                const htmlValue = val.replace(/\n/g, "<br>");
+                                setFieldValue('description', htmlValue);
+                            }}
+                            onBlur={() => {
+                                setIsEditingDesc(false);
+                            }}
+                        />
+                    ) : (
+                        <Box onClick={() => setIsEditingDesc(true)} cursor="text" flex="1">
+                            {values?.description ? (
+                                <MentionParser
+                                    htmlString={values?.description}
+                                    color="var(--zenboards-font-black)"
+                                    fontSize="14px"
+                                    fontWeight="400"
+                                    lineHeight="20px"
+                                    padding="8px"
+                                    bg="var(--zenboards-secondary-color)"
+                                    wordBreak="break-all"
+                                    isShowMoreOption={false}
+                                />
+                            ) : (
+                                <Text color="#586774" fontSize="12px" lineHeight="16px" fontWeight="500" cursor="pointer" p={1}>Add description...</Text>
+                            )}
+                        </Box>
                     )}
                 </Flex>
-            )}
 
-            {/* Checklist */}
-            <CheckListPopover
-                isOpenChecklistPopover={isOpenChecklistPopover}
-                setOpenChecklistPopover={setOpenChecklistPopover}
-            />
+                <Flex gap={2} padding="16px 0">
+                    <Button onClick={() => document.getElementById('fileInput').click()} display="flex" gap={1} alignItems="center" border="1px solid var(--zenboards-border-color)" bg="transparent" color="#454F59">
+                        <GoPlus /> {__("Attachments", "zenboards")}
+                    </Button>
 
-            <input
-                id="fileInput"
-                type="file"
-                multiple
-                hidden
-                onChange={(e) => Array.from(e.target.files).forEach(uploadFile)}
-            />
+                    <Button onClick={() => setOpenChecklistPopover(true)} display="flex" gap={1} alignItems="center" border="1px solid var(--zenboards-border-color)" bg="transparent" color="#454F59">
+                        <IoIosCheckboxOutline /> {__("Checklist", "zenboards")}
+                    </Button>
+                </Flex>
+
+                {/* Attachments */}
+                {values?.attachments.length > 0 && (
+                    <Flex padding="16px 0" direction="column">
+                        <Flex alignItems="center" justifyContent="space-between" mb={4}>
+                            <Text fontSize="16px" fontWeight="500" lineHeight="24px">
+                                {__("Attachments", "zenboards")}
+                            </Text>
+
+                            <ZenBoardsTooltip content={__("Upload attachments", "zenboards")} position="left">
+                                <Button
+                                    onClick={() => document.getElementById('fileInput').click()}
+                                    size="xs"
+                                    bg="transparent"
+                                    color="var(--zenboards-font-black)"
+                                    height="auto"
+                                    minWidth="auto"
+                                    padding="8px"
+                                    border="1px solid var(--zenboards-border-color)"
+                                >
+                                    <GoPlus />
+                                </Button>
+                            </ZenBoardsTooltip>
+                        </Flex>
+
+                        {values?.attachments.length > 0 && (
+                            <Flex wrap="wrap" gap="8px">
+                                {values?.attachments.map((item, i) => (
+                                    <AttachmentViewer
+                                        key={i}
+                                        attachment={item}
+                                        idx={i}
+                                    />
+                                ))}
+                            </Flex>
+                        )}
+                    </Flex>
+                )}
+
+                {/* Checklist */}
+                <Checklist
+                    isOpenChecklistPopover={isOpenChecklistPopover}
+                    setOpenChecklistPopover={setOpenChecklistPopover}
+                />
+
+                <input
+                    id="fileInput"
+                    type="file"
+                    multiple
+                    hidden
+                    onChange={(e) => Array.from(e.target.files).forEach(uploadFile)}
+                />
+            </Box>
 
             <CommentsAndActivity cardData={cardData} resizeCard={resizeCard} />
         </Drawer.Body>

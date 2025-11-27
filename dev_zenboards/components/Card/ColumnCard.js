@@ -83,9 +83,9 @@ const ColumnCard = ({
     const isListTab = tabView === "List" || tabView === "Backlog";
 
     const priorityOptions = [
-        { value: 'high', label: <Text as="span" display="flex" alignItems="center" gap="6px" fontSize="14px"><IoFlagSharp color="#C9372C" /> {__('High', 'zenboards')}</Text> },
-        { value: 'medium', label: <Text as="span" display="flex" alignItems="center" gap="6px" fontSize="14px"><IoFlagSharp color="#E2B203" /> {__('Medium', 'zenboards')}</Text> },
-        { value: 'low', label: <Text as="span" display="flex" alignItems="center" gap="6px" fontSize="14px"><IoFlagSharp color="#454F59" /> {__('Low', 'zenboards')}</Text> },
+        { value: 'high', label: <Text as="span" display="flex" alignItems="center" gap="6px" fontSize="12px"><IoFlagSharp color="#C9372C" /> {__('High', 'zenboards')}</Text> },
+        { value: 'medium', label: <Text as="span" display="flex" alignItems="center" gap="6px" fontSize="12px"><IoFlagSharp color="#E2B203" /> {__('Medium', 'zenboards')}</Text> },
+        { value: 'low', label: <Text as="span" display="flex" alignItems="center" gap="6px" fontSize="12px"><IoFlagSharp color="#454F59" /> {__('Low', 'zenboards')}</Text> },
     ];
 
     function handleDone() {
@@ -180,7 +180,7 @@ const ColumnCard = ({
                         copyToClipboard(site_url + `/workspace/boards/${boardId}/?task_id=${taskId}&title=${(titleDraft || '').toLocaleLowerCase().replace(/\s+/g, '_')}`)
                     },
                 },
-                { label: __("Move", "zenboards"), value: "move", icon: <IoShuffle />, onClick: () => { } },
+                { label: __("Move", "zenboards"), value: "move", icon: <IoShuffle />, tag: __('Coming Soon', 'zenboards'), onClick: () => { } },
                 { label: __("Archive", "zenboards"), value: "archive", icon: <LuArchive />, tag: __('Coming Soon', 'zenboards'), disabled: true, onClick: () => dispatch(archiveCard({ columnId, cardId, boardId, sprintId: cardData?.sprint_id })) },
                 {
                     label: __("Delete", "zenboards"),
@@ -239,7 +239,6 @@ const ColumnCard = ({
                                         disableAssigneeEdit={disableAssigneeEdit}
                                         handleRemoveMember={handleRemoveMember}
                                         cardData={cardData}
-                                        dispatch={dispatch}
                                         btnStyles={{ bg: "var(--zenboards-secondary-color)", color: "var(--zenboards-font-black)", minWidth: "auto", width: "auto", borderRadius: "full" }}
                                     />
                                 </Table.Cell>
@@ -260,8 +259,6 @@ const ColumnCard = ({
                                     <ColumnCardPriority
                                         priorityOptions={priorityOptions}
                                         priorityValue={priorityValue}
-                                        setFieldValue={setFieldValue}
-                                        handleSubmit={handleSubmit}
                                         isListTab={isListTab}
                                     />
                                 </Table.Cell>
@@ -306,7 +303,6 @@ const ColumnCard = ({
                                 disableAssigneeEdit={disableAssigneeEdit}
                                 handleRemoveMember={handleRemoveMember}
                                 cardData={cardData}
-                                dispatch={dispatch}
                                 btnStyles={{ mt: !hasAssignees ? "-16px" : "-12px", padding: !hasAssignees && !isListTab ? "4px" : "0px", border: !hasAssignees ? "1px solid var(--zenboards-border-color)" : "none" }}
                                 height="20px"
                             />
@@ -325,8 +321,6 @@ const ColumnCard = ({
                             <ColumnCardPriority
                                 priorityOptions={priorityOptions}
                                 priorityValue={priorityValue}
-                                setFieldValue={setFieldValue}
-                                handleSubmit={handleSubmit}
                                 isListTab={isListTab}
                                 btnStyles={{ padding: "4px", border: "1px solid var(--zenboards-border-color)" }}
                             />

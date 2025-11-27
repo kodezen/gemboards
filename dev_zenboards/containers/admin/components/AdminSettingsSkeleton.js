@@ -13,7 +13,7 @@ const AdminSettingsSkeleton = () => {
         border="1px solid #E2E8F0"
         borderRadius="4px"
         p="24px"
-        boxShadow="var(--zencom-shadow)"
+        boxShadow="var(--zenboards-box-shadow)"
       >
         <Flex justify="space-between" align="center" w="100%">
           <Flex flexDir="column" gap="12px" w="60%">

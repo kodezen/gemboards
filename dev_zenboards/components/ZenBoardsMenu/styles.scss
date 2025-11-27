@@ -24,7 +24,7 @@
             background: #fff;
             margin: 0;
             padding: 8px 8px 4px 8px;
-            box-shadow: var(--zencom-shadow);
+            box-shadow: var(--zenboards-box-shadow);
             svg {
                 width: 16px;
                 height: 16px;
@@ -45,10 +45,10 @@
                     width: 100%;
                     border-radius: 6px;
                     padding: 8px 10px 8px 10px;
-                    color: var(--zencom-font-color);
+                    color: var(--zenboards-font-black);
 
                     &:hover {
-                        background: var(--zencom-secondary-color);
+                        background: var(--zenboards-secondary-color);
                         border-radius: 4px;
                     }
                 }
@@ -59,7 +59,7 @@
             }
 
             &__remover {
-                color: var(--zencom-warning) !important;
+                color: var(--zenboards-warning) !important;
             }
         }
     }
@@ -75,11 +75,11 @@
         }
 
         &--default {
-            --menu-border-color: var(--zencom-border-color);
+            --menu-border-color: var(--zenboards-border-color);
 
             &:focus,
             &:hover {
-                --menu-border-focus: var(--zencom-primary-color);
+                --menu-border-focus: var(--zenboards-primary-color);
             }
         }
     }

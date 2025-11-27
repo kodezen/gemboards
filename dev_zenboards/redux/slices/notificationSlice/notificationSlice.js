@@ -75,7 +75,7 @@ const notificationSlice = createSlice( {
 				} else {
 					const errors = [ ...message ];
 					message =
-						'<ul class="storeengine-m-0" style="padding-left:1rem;">';
+						'<ul style="padding-left: 1rem; margin: 0;">';
 					for ( const err of errors ) {
 						message += `<li id="error-${ err.code }">${ err.message }</li>`;
 					}

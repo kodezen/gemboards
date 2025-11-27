@@ -45,10 +45,10 @@ const RecentlyOpened = () => {
     <>
       <BoxView title={__("Recently open", "zenboards")}>
         {data.length > 0 ? (
-          <>
-            {data.map((item, index) => (
-              <Flex key={index} padding='12px 0px 12px 16px' flexDir='column' gap={3}>
-                <Flex alignItems='center' gap={2}>
+          <Flex direction='column' gap={2}>
+            {data.map((item, index) => {
+              return (
+                <Flex alignItems='center' gap={2} key={index}>
                   <LuSquareKanban />
                   <Text fontSize='0.875rem'>{__('Board', 'zenboards')}</Text>
                   <Box color='var(--zenboards-gray-color)'>•</Box>
@@ -56,9 +56,9 @@ const RecentlyOpened = () => {
                     {item.title}
                   </Text>
                 </Flex>
-              </Flex>
-            ))}
-          </>
+              )
+            })}
+          </Flex>
         ) : (
           <>
             <Flex
