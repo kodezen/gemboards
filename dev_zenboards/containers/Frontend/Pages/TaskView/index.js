@@ -61,19 +61,6 @@ const TaskView = () => {
         }
     }, [urlBoardId, matchedBoard]);
 
-    // useEffect(() => {
-    //     //if (isBacklogTab) return;
-    //     setIsLoading(true);
-    //     dispatch(getBoard(urlBoardId)).then(({ payload }) => {
-    //         const incoming = payload?.columns || [];
-    //         allColumnsRef.current = incoming;
-    //         setColumns(incoming);
-    //         dispatch(getMemberListOfBoard(urlBoardId)).then(() => {
-    //             setIsLoading(false);
-    //         });
-    //     });
-    // }, [urlBoardId, isBacklogTab]);
-
     useEffect(() => {
         if (!matchedBoard?.columns?.length) return;
         if (!areColumnsEqual(matchedColumns, allColumnsRef.current)) {

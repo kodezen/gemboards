@@ -180,7 +180,7 @@ const ColumnCard = ({
                         copyToClipboard(site_url + `/workspace/boards/${boardId}/?task_id=${taskId}&title=${(titleDraft || '').toLocaleLowerCase().replace(/\s+/g, '_')}`)
                     },
                 },
-                { label: __("Move", "zenboards"), value: "move", icon: <IoShuffle />, onClick: () => { } },
+                { label: __("Move", "zenboards"), value: "move", icon: <IoShuffle />, tag: __('Coming Soon', 'zenboards'), onClick: () => { } },
                 { label: __("Archive", "zenboards"), value: "archive", icon: <LuArchive />, tag: __('Coming Soon', 'zenboards'), disabled: true, onClick: () => dispatch(archiveCard({ columnId, cardId, boardId, sprintId: cardData?.sprint_id })) },
                 {
                     label: __("Delete", "zenboards"),
