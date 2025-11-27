@@ -6,10 +6,12 @@ import { RiCloseLargeLine } from 'react-icons/ri';
 import { BsPersonPlusFill } from 'react-icons/bs';
 import { plugin_root_url } from '@ZBUtils/helper';
 import { useFormikContext } from 'formik';
+import { useDispatch } from 'react-redux';
 
 const ColumnCardAddMember = ({ hasAssignees, disableAssigneeEdit, handleRemoveMember, btnStyles, height, isListTab }) => {
     const { setFieldValue, values } = useFormikContext();
-
+    const dispatch = useDispatch();
+    
     return (
         <SelectAndAddMembers
             btnTitle={

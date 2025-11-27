@@ -4,7 +4,6 @@ import { __ } from '@wordpress/i18n';
 import { Flex, Input, Span, Text, Textarea } from '@chakra-ui/react';
 import { Field, useFormikContext } from 'formik';
 import { ZBInput, ZBTextarea } from '../../../../../../../../assets/scss/chakra';
-// import DatePicker from 'react-datepicker';
 import Select from 'react-select';
 
 import { useState } from 'react';
