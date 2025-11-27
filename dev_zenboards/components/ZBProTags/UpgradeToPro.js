@@ -1,9 +1,18 @@
 import React, { useEffect } from 'react';
 import { __ } from '@wordpress/i18n';
-import { Button, CloseButton, Dialog, Portal, Text } from "@chakra-ui/react"
+import { Button, Dialog, Flex, Image, Portal, Text } from "@chakra-ui/react"
 import { plugin_root_url } from '@ZBUtils/helper';
 import { useDispatch, useSelector } from 'react-redux';
 import { getSettings } from '@ZBRedux/slices/settingSlice/settingSlice';
+import { IoCheckmark } from 'react-icons/io5';
+
+const proList = [
+    { label: __('Detailed Statistics', 'zenboards') },
+    { label: __('Infinite Assignees', 'zenboards') },
+    { label: __('Role Management', 'zenboards') },
+    { label: __('Activity Tracking', 'zenboards') },
+    { label: __('Scrum Management', 'zenboards') },
+]
 
 const UpgradeToPro = ({ open, onOpenChange }) => {
     const settings = useSelector((state) => state?.settings?.data);
@@ -13,43 +22,67 @@ const UpgradeToPro = ({ open, onOpenChange }) => {
     }, []);
 
     return (
-        <Dialog.Root size={{ mdDown: "full", md: "lg" }} open={open} onOpenChange={(e) => onOpenChange(e.open)} placement="center">
+        <Dialog.Root size="lg" open={open} onOpenChange={(e) => onOpenChange(e.open)} placement="center">
             <Portal>
                 <Dialog.Backdrop />
                 <Dialog.Positioner>
                     <Dialog.Content userSelect="none">
-                        <Dialog.Header alignItems="center">
-                            <img src={settings?.logo} alt={__('logo', 'zenboards')} />
-                            <Dialog.Title fontSize="16px">{settings?.title}</Dialog.Title>
-                        </Dialog.Header>
-                        <Dialog.Body p={6} display="flex" alignItems="center" flexDirection="column">
-                            <img
-                                src={plugin_root_url + 'assets/images/Rocket.svg'}
-                                alt={__('Upgrade to Pro', 'zenboards')}
-                            />
+                        <Dialog.Body p={2} display="flex" alignItems="center" flexDirection="row" width="656px">
+                            <Flex direction="column" p={6} bg="#0C66E4" borderRadius="4px">
+                                <Flex gap={1}>
+                                    <img src={settings?.logo} alt={__('logo', 'zenboards')} />
+                                    <Text fontSize="16px" fontWeight="500" color="#fff">{settings?.title}</Text>
+                                </Flex>
+                                <Image
+                                    src={plugin_root_url + 'assets/images/upgrade.png'}
+                                    alt={__('Upgrade to Pro', 'zenboards')}
+                                    margin="38px 0"
+                                />
+                                <Text fontSize="20px" fontWeight="600" lineHeight="30px" color="#fff" mb="4px">
+                                    {__('Unlock all features', 'zenboards')}
+                                </Text>
+                                <Text fontSize="14px" fontWeight="400" lineHeight="20px" color="var(--zenboards-secondary-color)">
+                                    {__('Get unlimited access to all premium', 'zenboards')}
+                                    {__('features and elevate your creative', 'zenboards')}
+                                </Text>
+                            </Flex>
 
-                            <Text m="16px 24px" fontSize="16px" textAlign="center">
-                                {__('You must upgrade to the', 'zenboards')}{' '}
-                                <Text as="span" color="var(--zenboards-primary-color)" fontWeight="500">{__('Premium Version', 'zenboards')}</Text> <br />{' '}
-                                {__(' to utilize this feature', 'zenboards')}
-                            </Text>
+                            <Flex direction="column" p={6} bg="#fff" borderRadius="4px">
+                                <Text fontSize="24px" fontWeight="600" lineHeight="32px" color="var(--zenboards-font-black)" mb={2}>
+                                    {__('Upgrade to pro to ', 'zenboards')}
+                                    {__('access sprint tasks', 'zenboards')}
+                                </Text>
+                                <Text fontSize="14px" fontWeight="400" lineHeight="20px" color="var(--zenboards-font-color)" mb={6}>
+                                    {__('Unlock Advanced Customization and', 'zenboards')}
+                                    {__('much more feature', 'zenboards')}
+                                </Text>
+                                <Button
+                                    onClick={() =>
+                                        window.open(
+                                            'https://zenboards.pro/pricing/',
+                                            '_blank'
+                                        )
+                                    }
+                                    bg="var(--zenboards-primary-color)"
+                                    color="#fff"
+                                    width="fit-content"
+                                    mb="24px"
+                                >
+                                    {__('Choose your plan', 'zenboards')}
+                                </Button>
 
-                            <Button
-                                onClick={() =>
-                                    window.open(
-                                        'https://zenboards.pro/pricing/',
-                                        '_blank'
-                                    )
-                                }
-                                bg="var(--zenboards-primary-color)"
-                                color="#fff"
-                            >
-                                {__('Upgrade to Premium', 'zenboards')}
-                            </Button>
+                                <Flex gap={3} direction="column">
+                                    {proList.map((item, index) => (
+                                        <Flex gap={2} key={index}>
+                                            <IoCheckmark />
+                                            <Text fontSize="14px" fontWeight="400" lineHeight="20px" color="var(--zenboards-font-color)">
+                                                {item?.label}
+                                            </Text>
+                                        </Flex>
+                                    ))}
+                                </Flex>
+                            </Flex>
                         </Dialog.Body>
-                        <Dialog.CloseTrigger asChild>
-                            <CloseButton size="sm" top="16px" right="16px" />
-                        </Dialog.CloseTrigger>
                     </Dialog.Content>
                 </Dialog.Positioner>
             </Portal>
