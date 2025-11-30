@@ -7,6 +7,7 @@ use ZenBoards\Classes\Exception\ZenboardsException;
 use ZenBoards\Classes\Exception\ZenboardsInvalidArgumentException;
 use ZenBoards\Classes\PermissionResolver;
 use ZenBoards\Collections\ProjectCollection;
+use ZenBoards\Collections\RoleCollection;
 use ZenBoards\Entities\Role;
 use ZenBoards\Utils\Helper;
 
@@ -37,6 +38,11 @@ class Project extends AbstractAjaxHandler {
 			],
 			'get_projects'          => [
 				'callback' => [ $this, 'get_projects' ],
+			],
+			'get_project_members'   => [
+				'callback'   => [ $this, 'get_project_members' ],
+				'capability' => 'manage_zenboards',
+				'fields'     => [ 'project_id' => 'integer' ],
 			],
 			'add_project_member'    => [
 				'callback'   => [ $this, 'add_member' ],
@@ -173,6 +179,60 @@ class Project extends AbstractAjaxHandler {
 			wp_send_json_error( [
 				'message' => $e->getMessage(),
 				'status'  => 500,
+			] );
+		}
+	}
+
+	public function get_project_members( array $payload ) {
+		$project_id = $payload['project_id'] ?? 0;
+		if ( empty( $project_id ) ) {
+			wp_send_json_error( [ 'message' => __( 'Project ID is required.', 'zenboards' ) ] );
+		}
+
+		try {
+			$roles = ( new RoleCollection( [
+				'per_page' => - 1,
+				'where'    => [
+					[
+						'key'   => 'object_type',
+						'value' => 'project',
+					],
+					[
+						'key'   => 'object_id',
+						'value' => $project_id,
+					],
+				],
+			] ) )->get_results();
+
+			/** @var Role[] $roles */
+			$roles = array_map( function ( $role ) {
+				$user = get_user( $role->get_user_id() );
+
+				if ( ! $user ) {
+					return array_merge( $role->get_data(), [
+						'user' => null,
+					] );
+				}
+
+				return array_merge( $role->get_data(), [
+					'user' => [
+						'first_name'   => $user->first_name,
+						'last_name'    => $user->last_name,
+						'email'        => $user->user_email,
+						'display_name' => $user->display_name,
+						'username'     => $user->user_login,
+						'avatar'       => get_avatar_url( $user->ID ),
+					],
+				] );
+			}, $roles );
+
+			wp_send_json_success( [
+				'roles' => $roles,
+			] );
+		} catch ( ZenboardsInvalidArgumentException $e ) {
+			Helper::error_log( $e->getMessage() );
+			wp_send_json_error( [
+				'message' => $e->getMessage(),
 			] );
 		}
 	}
