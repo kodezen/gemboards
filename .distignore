@@ -26,3 +26,4 @@ jsconfig.json
 .github
 .phpactor.json
 bin/strauss.phar
+vendor
