@@ -29,8 +29,8 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, isBacklog, disableAssigne
     const dispatch = useDispatch();
     const navigate = useNavigate();
     const projects = useSelector(state => state.projects.data);
-    const { data: kanabanBoards, scrumBoards } = useSelector((state) => state.boards);
-    const boards = [...kanabanBoards, ...scrumBoards];
+    const { data: kanbanBoards, scrumBoards } = useSelector((state) => state.boards);
+    const boards = [...kanbanBoards, ...scrumBoards];
     const currentBoard = boards.find((b) => Number(b.id) === Number(cardData?.board_id));
     const [isEditingDesc, setIsEditingDesc] = useState(false);
     const [isOpenChecklistPopover, setOpenChecklistPopover] = useState(false);
@@ -261,11 +261,11 @@ export const ViewTaskDetails = ({ isBacklog }) => {
     const query = useQuery();
     const taskId = query.get("task_id");
 
-    const { data: kanabanBoards, scrumBoards } = useSelector(state => state.boards);
+    const { data: kanbanBoards, scrumBoards } = useSelector(state => state.boards);
 
     const boards = useMemo(
-        () => [...kanabanBoards, ...scrumBoards],
-        [kanabanBoards, scrumBoards]
+        () => [...kanbanBoards, ...scrumBoards],
+        [kanbanBoards, scrumBoards]
     );
 
     const findCardInBoard = (board, taskId) => {

@@ -16,14 +16,6 @@ const SortableColumn = ({
   openCardId,
   setOpenCardId,
 }) => {
-  const { boardId } = useParams();
-  const { data: kanabanBoards, scrumBoards } = useSelector((state) => state.boards);
-  const currentBoard = [...kanabanBoards, ...scrumBoards].find(
-    (item) => Number(item?.id) === Number(boardId)
-  );
-
-  const dispatch = useDispatch();
-
   /** DnD setup for the column itself */
   const {
     attributes,
@@ -40,34 +32,39 @@ const SortableColumn = ({
     },
   });
 
-  const baseBg = column?.color;
-  const getListColumnToggleKey = (id) => `zenboard-column-toggle-${id}`;
-
-  const isScrumBoard = currentBoard?.board_type === 'scrum';
-  const tabView = isScrumBoard
-    ? (localStorage.getItem("zb-board-scrum") || "ActiveSprint")
-    : (localStorage.getItem("zb-board-kanaban") || "List");
-
-  const isListTab = tabView === "List";
-  const [toggleOn, setToggleOn] = useState(() => {
-    const toggleState = localStorage.getItem(getListColumnToggleKey(column.id));
-    return toggleState === null ? true : toggleState === "true";
-  });
-
-  const getGridColumnToggleKey = (id) => `zenboard-grid-column-toggle-${id}`;
-  const [collapse, setCollapse] = useState(() => {
-    const collapseState = localStorage.getItem(getGridColumnToggleKey(column.id));
-    return collapseState === null ? false : collapseState === "true";
-  });
-
+  const { boardId } = useParams();
+  const dispatch = useDispatch();
+  const { data: kanbanBoards, scrumBoards } = useSelector((state) => state.boards);
+  const currentBoard = [...kanbanBoards, ...scrumBoards].find(
+    (item) => Number(item?.id) === Number(boardId)
+  );
   const [openTaskInput, setOpenTaskInput] = useState(false);
-
   const [newTask, setNewTask] = useState({
     title: "",
     assignees: [],
     priority: "",
     dueDate: null,
   });
+  const getListColumnToggleKey = (id) => `zenboard-column-toggle-${id}`;
+  const getGridColumnToggleKey = (id) => `zenboard-grid-column-toggle-${id}`;
+  const [toggleOn, setToggleOn] = useState(() => {
+    const toggleState = localStorage.getItem(getListColumnToggleKey(column.id));
+    return toggleState === null ? true : toggleState === "true";
+  });
+
+  const [collapse, setCollapse] = useState(() => {
+    const collapseState = localStorage.getItem(getGridColumnToggleKey(column.id));
+    return collapseState === null ? false : collapseState === "true";
+  });
+
+  const baseBg = column?.color;
+  const isScrumBoard = currentBoard?.board_type === 'scrum';
+
+  const tabView = isScrumBoard
+    ? (localStorage.getItem("zb-board-scrum") || "ActiveSprint")
+    : (localStorage.getItem("zb-board-kanaban") || "List");
+  const isListTab = tabView === "List";
+  const columnId = column?.id;
 
   const handleDeleteColumn = (column_id) => {
     dispatch(deleteColumn({ column_id, board_id: currentBoard?.id }));
@@ -94,64 +91,43 @@ const SortableColumn = ({
     }
   };
 
+  const props = {
+    toggleOn,
+    collapse,
+    setToggleOn,
+    setCollapse,
+    getListColumnToggleKey,
+    getGridColumnToggleKey,
+    setNodeRef,
+    isListTab,
+    column,
+    listeners,
+    attributes,
+    handleDeleteColumn,
+    baseBg,
+    openTaskInput,
+    columnIndex,
+    columnId,
+    openCardId,
+    setOpenCardId,
+    transform,
+    transition,
+    isDragging,
+    tabView,
+    handleCardReorder,
+    setOpenTaskInput,
+    formatDate,
+    newTask,
+    setNewTask,
+    setCurrentColumnId,
+  }
+
   return (
     <>
       {isListTab ? (
-        <SortableColumnList
-          toggleOn={toggleOn}
-          setToggleOn={setToggleOn}
-          getListColumnToggleKey={getListColumnToggleKey}
-          setNodeRef={setNodeRef}
-          isListTab={isListTab}
-          column={column}
-          listeners={listeners}
-          attributes={attributes}
-          handleDeleteColumn={handleDeleteColumn}
-          baseBg={baseBg}
-          openTaskInput={openTaskInput}
-          columnIndex={columnIndex}
-          columnId={column.id}
-          openCardId={openCardId}
-          setOpenCardId={setOpenCardId}
-          transform={transform}
-          transition={transition}
-          isDragging={isDragging}
-          tabView={tabView}
-          handleCardReorder={handleCardReorder}
-          setOpenTaskInput={setOpenTaskInput}
-          formatDate={formatDate}
-          newTask={newTask}
-          setNewTask={setNewTask}
-          setCurrentColumnId={setCurrentColumnId}
-        />
+        <SortableColumnList {...props} />
       ) : (
-        <SortableColumnGrid
-          collapse={collapse}
-          setCollapse={setCollapse}
-          getGridColumnToggleKey={getGridColumnToggleKey}
-          setNodeRef={setNodeRef}
-          isListTab={isListTab}
-          column={column}
-          listeners={listeners}
-          attributes={attributes}
-          handleDeleteColumn={handleDeleteColumn}
-          baseBg={baseBg}
-          openTaskInput={openTaskInput}
-          columnIndex={columnIndex}
-          columnId={column.id}
-          openCardId={openCardId}
-          setOpenCardId={setOpenCardId}
-          transform={transform}
-          transition={transition}
-          isDragging={isDragging}
-          tabView={tabView}
-          handleCardReorder={handleCardReorder}
-          setOpenTaskInput={setOpenTaskInput}
-          formatDate={formatDate}
-          newTask={newTask}
-          setNewTask={setNewTask}
-          setCurrentColumnId={setCurrentColumnId}
-        />
+        <SortableColumnGrid {...props} />
       )}
     </>
   );

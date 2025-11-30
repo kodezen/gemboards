@@ -26,12 +26,12 @@ const GridRow = ({
     sprints = null,
     disableAssigneeEdit = false,
 }) => {
-    const { data: kanabanBoards, scrumBoards } = useSelector((state) => state.boards);
+    const { data: kanbanBoards, scrumBoards } = useSelector((state) => state.boards);
     const [isOpen, setIsOpen] = useState(false);
     const [openAddDate, setOpenAddDate] = useState(false);
     const dispatch = useDispatch();
     const { boardId } = useParams();
-    const currentBoard = [...kanabanBoards, ...scrumBoards].find((item) => Number(item?.id) === Number(boardId));
+    const currentBoard = [...kanbanBoards, ...scrumBoards].find((item) => Number(item?.id) === Number(boardId));
     const isActiveSprint = localStorage.getItem("zb-board-scrum") === "ActiveSprint";
     const activeSprints = sprints && sprints.length > 0 && sprints?.filter(sprint => sprint.is_active && !sprint.is_completed);
     const isSprintActive = isActiveSprint && !activeSprints?.length && currentBoard?.board_type === 'scrum';

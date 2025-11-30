@@ -34,8 +34,8 @@ export default function BacklogSprint({
     setActiveId
 }) {
     const { boardId } = useParams();
-    const { data: kanabanBoards, scrumBoards } = useSelector((state) => state.boards);
-    const currentBoard = [...kanabanBoards, ...scrumBoards].find(
+    const { data: kanbanBoards, scrumBoards } = useSelector((state) => state.boards);
+    const currentBoard = [...kanbanBoards, ...scrumBoards].find(
         (item) => Number(item?.id) === Number(boardId)
     );
 

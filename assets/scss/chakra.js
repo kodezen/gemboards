@@ -68,9 +68,43 @@ export const ZBTextarea = {
         outline: "none !important"
     },
 }
+
 export const commonBtn = {
     minW: "auto",
     w: "auto",
     height: "auto",
     padding: "0",
+}
+
+export const saveSm = {
+    bg: "var(--zenboards-primary-color)",
+    color: "#FFF",
+    lineHeight: "16px",
+    fontSize: "12px",
+    fontWeight: "500",
+    variant: "plain",
+    size: "xs",
+    borderRadius: "4px",
+    width: "auto",
+    height: "auto",
+    minWidth: "auto",
+    padding: "4px",
+    justifyContent: "flex-start",
+}
+
+export const cancelSm = {
+    bg: "var(--zenboards-border-color)",
+    color: "var(--zenboards-font-black)",
+    lineHeight: "16px",
+    fontSize: "12px",
+    fontWeight: "500",
+    variant: "plain",
+    size: "xs",
+    borderRadius: "4px",
+    width: "auto",
+    height: "auto",
+    minWidth: "auto",
+    padding: "4px",
+    justifyContent: "flex-start",
+    boxShadow: "0 0 0 1px #CBD1D7 inset;",
 }

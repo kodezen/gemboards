@@ -24,8 +24,8 @@ import { areColumnsEqual } from '@ZBUtils/helper.js';
 import { activeIcon, scrumIcon } from '../../../../../assets/staticIcons/index.js';
 
 const TaskView = () => {
-    const { data: kanabanBoards, scrumBoards } = useSelector((state) => state.boards);
-    const boards = [...kanabanBoards, ...scrumBoards];
+    const { data: kanbanBoards, scrumBoards } = useSelector((state) => state.boards);
+    const boards = [...kanbanBoards, ...scrumBoards];
     const [isLoading, setIsLoading] = useState(false);
     const [activeCard, setActiveCard] = useState(null);
     const [activeColumn, setActiveColumn] = useState(null);

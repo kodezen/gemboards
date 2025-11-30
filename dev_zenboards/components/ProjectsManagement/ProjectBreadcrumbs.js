@@ -27,8 +27,8 @@ const ProjectBreadcrumbs = () => {
 
     const projects = useSelector(state => state.projects.data);
     const folders = useSelector(state => state.projects.folders);
-    const {data: kanabanBoards, scrumBoards} = useSelector(state => state.boards);
-    const boards = [...kanabanBoards, ...scrumBoards];
+    const {data: kanbanBoards, scrumBoards} = useSelector(state => state.boards);
+    const boards = [...kanbanBoards, ...scrumBoards];
     const showFolderMenu = !boardId && folderId;
     const showProjectMenu = !boardId && !folderId && projectId;
 

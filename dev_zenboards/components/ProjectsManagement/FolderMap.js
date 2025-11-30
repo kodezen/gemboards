@@ -37,8 +37,8 @@ const FolderMap = ({
     const { projectId, folderId, boardId } = useParams();
     const projects = useSelector(state => state.projects.data);
     const folders = useSelector(state => state.projects.folders);
-    const { data: kanabanBoards, scrumBoards } = useSelector((state) => state.boards);
-    const boards = [...kanabanBoards, ...scrumBoards];
+    const { data: kanbanBoards, scrumBoards } = useSelector((state) => state.boards);
+    const boards = [...kanbanBoards, ...scrumBoards];
     const [openMoveModal, setOpenMoveModal] = useState({
         isOpen: false,
         openId: null,
