@@ -1,52 +1,24 @@
 import React, { useEffect, useState } from 'react';
 import {
-	Text, Flex, Input, Textarea, Drawer, Button, Portal, CloseButton, Tag, Icon, Avatar, AvatarGroup, InputGroup, IconButton, Box
+	Text, Flex, Input, Textarea, Button, Tag, Avatar, AvatarGroup,
 } from '@chakra-ui/react';
 import { Field, useFormikContext } from 'formik';
 import { __ } from '@wordpress/i18n';
-import CustomSwitch from '@ZBComponents/CustomSwitch';
-import ZenTopBar from '@ZBComponents/ZenTopBar';
 import ItemBackground from '@ZBComponents/ItemBackground/ItemBackground';
 import { generateSlug, makeRequest } from '@ZBUtils/helper';
 import { useDispatch, useSelector } from 'react-redux';
 import { getAllWpUsers } from '@ZBRedux/slices/BoardSlice/BoardSlice';
 import { getAllUsers } from '@ZBRedux/slices/settingSlice/settingSlice';
-import Select from 'react-select';
 import { showNotification } from "@ZBRedux/slices/notificationSlice/notificationSlice";
-import { GoPlus } from 'react-icons/go';
-import { CiSearch } from 'react-icons/ci';
-import { IoClose } from 'react-icons/io5';
 import { reactRenderIcon } from '@ZBComponents/IconPicker/helper';
 import { MdOutlineSettings } from 'react-icons/md';
 import ZenBoardsTooltip from '@ZBComponents/ZenBoardsTooltip';
+import AddMemberToProjectDrawer from './AddMemberToProjectDrawer';
 
-const ROLE_OPTIONS = [
+const roleSelect = [
 	{ label: __('Admin', 'zenboards'), value: 'admin' },
 	{ label: __('Member', 'zenboards'), value: 'member' },
 ];
-
-const roleSelectStyles = {
-	container: (base) => ({ ...base, width: 250 }),
-	control: (base) => ({
-		...base,
-		minHeight: 36,
-		height: 36,
-		borderColor: '#CBD1D7',
-		boxShadow: 'none',
-		':hover': { borderColor: '#CBD1D7' },
-		borderRadius: 6,
-	}),
-	valueContainer: (base) => ({ ...base, padding: '2px 8px' }),
-	indicatorsContainer: (base) => ({ ...base, height: 36 }),
-	indicatorSeparator: () => ({ display: 'none' }),
-	menu: (base) => ({ ...base, zIndex: 10 }),
-	option: (base, state) => ({
-		...base,
-		fontSize: 14,
-		backgroundColor: state.isFocused ? '#F1F5F9' : '#fff',
-		color: '#111827',
-	}),
-};
 
 const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 	const { values, setFieldValue } = useFormikContext();
@@ -281,181 +253,21 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 				</Flex>
 			</Flex>
 
-			{/* add member drawer */}
-			<Drawer.Root
-				open={drawerOpen}
-				onOpenChange={() => setDrawerOpen(!drawerOpen)}
-				size="md"
-			>
-				<Portal>
-					<Drawer.Backdrop bg="rgba(41, 42, 46, 0.28)" />
-					<Drawer.Positioner style={{ zIndex: 9999 }}>
-						<Drawer.Content>
-							<Drawer.Header borderBottom="1px solid var(--zenboards-border-color)">
-								<Text
-									fontSize="sm"
-									fontWeight="semibold"
-									lineHeight="28px"
-								>
-									{__('Project members', 'zenboards')}
-								</Text>
-							</Drawer.Header>
-
-							<Drawer.Body>
-								<Flex flexDirection="column" gap="16px" width="100%">
-									{/* Add Members Section */}
-									<Flex flexDirection="column" gap="8px">
-										<Text fontWeight="500" fontSize="14px">
-											{__('Add Members', 'zenboards')}
-										</Text>
-										<Text fontSize="12px" color="#738496">
-											{__('Search among the users of this WordPress site.', 'zenboards')}
-										</Text>
-
-										<Flex gap={"10px"}>
-											<InputGroup startElement={<CiSearch />}>
-												<Input
-													placeholder={__('Type name to search...', 'zenboards')}
-													value={search}
-													onChange={(e) => setSearch(e.target.value)}
-													size="sm"
-												/>
-											</InputGroup>
-											<Select
-												value={ROLE_OPTIONS.find(opt => opt.value === addRole)}
-												placeholder={__('Select Role', 'zenboards')}
-												options={ROLE_OPTIONS}
-												styles={roleSelectStyles}
-												isSearchable={false}
-												onChange={(opt) => setAddRole(opt.value)}
-											/>
-										</Flex>
-
-										{/* Search Results Dropdown */}
-										{search && filteredUsers.length > 0 && (
-											<Flex
-												flexDirection="column"
-												maxHeight="200px"
-												overflowY="auto"
-												borderWidth="1px"
-												borderRadius="md"
-												bg="white"
-											>
-												{filteredUsers.map((user) => (
-													<Flex
-														key={user.id}
-														align="center"
-														justify="space-between"
-														p={2}
-														cursor="pointer"
-														_hover={{ bg: 'gray.50' }}
-														onClick={() => handleAddMember(user)}
-													>
-														<Flex align="center" gap={2}>
-															<Avatar.Root size="sm">
-																<Avatar.Fallback name={user.name} />
-																<Avatar.Image src={user.avatar} />
-															</Avatar.Root>
-															<Box>
-																<Text fontSize="sm" fontWeight="500">{user.name}</Text>
-																<Text fontSize="xs" color="gray.500">{user.email}</Text>
-															</Box>
-														</Flex>
-														<Button size="xs" colorScheme="blue"
-															onClick={() => handleAddMemberToProject(user)}
-														>
-															{__('Add', 'zenboards')}
-														</Button>
-													</Flex>
-												))}
-											</Flex>
-										)}
-
-										{search && filteredUsers.length === 0 && (
-											<Text fontSize="sm" color="gray.500" textAlign="center" py={2}>
-												{__('No users found', 'zenboards')}
-											</Text>
-										)}
-									</Flex>
-
-									{/* Selected Members Section */}
-									{(values.selectedMembers || []).length > 0 && (
-										<Flex flexDirection="column" gap="8px">
-											<Flex justifyContent="space-between" alignItems="center">
-												<Text fontWeight="500" fontSize="14px">
-													{__('Selected Members', 'zenboards')} ({(values.selectedMembers || []).length})
-												</Text>
-												<InputGroup startElement={<CiSearch />} width="50%">
-													<Input
-														placeholder={__('Search members', 'zenboards')}
-														value={searchSelectedMembers}
-														onChange={(e) => setSearchSelectedMembers(e.target.value)}
-														size="sm"
-													/>
-												</InputGroup>
-											</Flex>
-
-											<Flex flexDirection="column" gap="8px" maxHeight="400px" overflowY="auto">
-												{displayedMembers.map((member) => (
-													<Flex
-														key={member.id}
-														align="center"
-														justify="space-between"
-														p={3}
-														borderWidth="1px"
-														borderRadius="md"
-														bg="white"
-													>
-														<Flex align="center" gap={3}>
-															<Avatar.Root>
-																<Avatar.Fallback name={member.name} />
-																<Avatar.Image src={member.avatar} />
-															</Avatar.Root>
-															<Box>
-																<Text fontWeight="500" fontSize="sm">{member.name}</Text>
-																<Text fontSize="xs" color="gray.500">
-																	{member.email}
-																</Text>
-															</Box>
-														</Flex>
-														<IconButton
-															size="sm"
-															variant="ghost"
-															colorScheme="red"
-															onClick={() => handleRemoveMember(member.id)}
-														>
-															<IoClose />
-														</IconButton>
-													</Flex>
-												))}
-											</Flex>
-										</Flex>
-									)}
-
-									{(values.selectedMembers || []).length === 0 && (
-										<Flex
-											justifyContent="center"
-											alignItems="center"
-											py={8}
-											borderWidth="1px"
-											borderRadius="md"
-											borderStyle="dashed"
-										>
-											<Text fontSize="sm" color="gray.500">
-												{__('No members added yet. Search above to add members.', 'zenboards')}
-											</Text>
-										</Flex>
-									)}
-								</Flex>
-							</Drawer.Body>
-
-							<Drawer.CloseTrigger asChild>
-								<CloseButton size="sm" />
-							</Drawer.CloseTrigger>
-						</Drawer.Content>
-					</Drawer.Positioner>
-				</Portal>
-			</Drawer.Root>
+			<AddMemberToProjectDrawer
+				drawerOpen={drawerOpen}
+				setDrawerOpen={setDrawerOpen}
+				search={search}
+				setSearch={setSearch}
+				filteredUsers={filteredUsers}
+				displayedMembers={displayedMembers}
+				handleAddMemberToProject={handleAddMemberToProject}
+				ROLE_OPTIONS={roleSelect}
+				searchSelectedMembers={searchSelectedMembers}
+				addRole={addRole}
+				setAddRole={setAddRole}
+				handleRemoveMember={handleRemoveMember}
+				handleAddMember={handleAddMember}
+			/>
 		</Flex>
 	);
 };
