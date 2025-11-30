@@ -75,7 +75,9 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 	useEffect(() => {
 		if(!!values.id) {
 			makeRequest('get_project_members', {project_id: values.id}).then(res => {
-				console.log({res})
+				const selectedMemberIds = (res.roles || []).map(m => m.user_id);
+				const filtered = totalWPUsers.filter(user => selectedMemberIds.includes(user.id));
+				setFieldValue('selectedMembers', filtered);
 			});
 		}
 	}, [values.id])
