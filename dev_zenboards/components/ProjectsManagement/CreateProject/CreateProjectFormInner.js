@@ -209,43 +209,49 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 					<Text fontSize="16px" fontWeight="500" lineHeight="24px" color="var(--zenboards-font-black)">
 						{__('Manage permission', 'zenboards')}
 					</Text>
-					<ZenBoardsTooltip content={(values?.id || values?.id !== 0) ? __('Add new member', 'zenboards') : __('Please create the project first, to add member', 'zenboards')} variant='black'>
+					<ZenBoardsTooltip
+						content={(values?.id || values?.id !== 0) ? __('Add new member', 'zenboards') : __('Please create the project first, to add member', 'zenboards')}
+						variant='black'
+						showDelay={0}
+					>
 						<Button size="sm" variant="outline" onClick={() => setDrawerOpen(true)} disabled={values?.id === 0}>
 							<MdOutlineSettings /> {__('Manage', 'zenboards')}
 						</Button>
 					</ZenBoardsTooltip>
 				</Flex>
 
-				<Flex gap="6px" width="100%">
-					<Flex direction="column" gap="6px" width="100%">
-						<Text fontSize="16px" fontWeight="500" lineHeight="24px" color="var(--zenboards-font-black)">
-							{__('Share only with', 'zenboards')}
-						</Text>
-						<Text fontSize="14px" fontWeight="400" lineHeight="20px" color="#738496">
-							{__('Only you and invited members have access', 'zenboards')}
-						</Text>
-					</Flex>
-
-					{(values?.id || values?.id !== 0) && (
-						<Flex alignItems="center" gap="8px">
-							{values.selectedMembers?.length > 0 && (
-								<AvatarGroup gap="0" spaceX="-3" size="xs">
-									{values.selectedMembers.slice(0, 3).map((member) => (
-										<Avatar.Root key={member.id}>
-											<Avatar.Fallback name={member.name} />
-											<Avatar.Image src={member.avatar} />
-										</Avatar.Root>
-									))}
-									{values.selectedMembers.length > 3 && (
-										<Avatar.Root>
-											<Avatar.Fallback>+{values.selectedMembers.length - 3}</Avatar.Fallback>
-										</Avatar.Root>
-									)}
-								</AvatarGroup>
-							)}
+				{(values?.id || values?.id !== 0) && (
+					<Flex gap="6px" width="100%">
+						<Flex direction="column" width="100%">
+							<Text fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-black)">
+								{__('Share only with', 'zenboards')}
+							</Text>
+							<Text fontSize="12px" fontWeight="400" lineHeight="16px" color="var(--zenboards-font-color)">
+								{__('Only you and invited members have access', 'zenboards')}
+							</Text>
 						</Flex>
-					)}
-				</Flex>
+
+						{(values?.id || values?.id !== 0) && (
+							<Flex alignItems="center" gap="8px">
+								{values.selectedMembers?.length > 0 && (
+									<AvatarGroup gap="0" spaceX="-3" size="xs">
+										{values.selectedMembers.slice(0, 3).map((member) => (
+											<Avatar.Root key={member.id}>
+												<Avatar.Fallback name={member.name} />
+												<Avatar.Image src={member.avatar} />
+											</Avatar.Root>
+										))}
+										{values?.selectedMembers.length > 3 && (
+											<Avatar.Root>
+												<Avatar.Fallback>+{values?.selectedMembers.length - 3}</Avatar.Fallback>
+											</Avatar.Root>
+										)}
+									</AvatarGroup>
+								)}
+							</Flex>
+						)}
+					</Flex>
+				)}
 			</Flex>
 
 			<AddMemberToProjectDrawer
