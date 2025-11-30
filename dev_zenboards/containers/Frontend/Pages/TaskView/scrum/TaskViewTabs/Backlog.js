@@ -24,7 +24,6 @@ import { handleDragEnd as handleBacklogDragEnd } from "../../helper";
 import { areColumnsEqual, is_pro } from "@ZBUtils/helper";
 import BacklogSprint from "../BacklogSprints";
 import ListTabSkeleton from "@ZBComponents/Skeletons/ListTabSkeleton";
-import UpgradeToProBox from "@ZBComponents/ZBProTags/UpgradetoProBox";
 import UpgradeToPro from "@ZBComponents/ZBProTags/UpgradeToPro";
 
 /**
@@ -317,7 +316,6 @@ export default function Backlog() {
                                                     bg="rgba(255,255,255,0.1)"
                                                 />
                                             )}
-
                                         </SortableContext>
                                     </DndContext>
                                 </>) : null}

@@ -4,7 +4,6 @@ import {
 } from '@chakra-ui/react';
 import { useFormikContext } from 'formik';
 import { __ } from '@wordpress/i18n';
-import Select from 'react-select';
 import { CiSearch } from 'react-icons/ci';
 import { IoClose } from 'react-icons/io5';
 import { cancelSm } from '../../../../assets/scss/chakra';
@@ -16,7 +15,6 @@ const AddMemberToProjectDrawer = ({
     setSearch,
     filteredUsers,
     displayedMembers,
-    handleAddMemberToProject,
     roleSelect,
     searchSelectedMembers,
     setSearchSelectedMembers,
@@ -27,7 +25,6 @@ const AddMemberToProjectDrawer = ({
     handleRoleChange
 }) => {
     const { values } = useFormikContext();
-
     return (
         <Drawer.Root
             open={drawerOpen}
@@ -116,7 +113,7 @@ const AddMemberToProjectDrawer = ({
                                                 >
                                                     <HStack gap="4">
                                                         {roleSelect.map((role) => (
-                                                            <RadioGroup.Item key={role.value} value={role.value}>
+                                                            <RadioGroup.Item key={role.value} value={role.value} defaultValue={role.value}>
                                                                 <RadioGroup.ItemHiddenInput />
                                                                 <RadioGroup.ItemIndicator />
                                                                 <RadioGroup.ItemText fontSize="sm">
@@ -188,7 +185,7 @@ const AddMemberToProjectDrawer = ({
                                                         >
                                                             <HStack gap="4">
                                                                 {roleSelect.map((role) => (
-                                                                    <RadioGroup.Item key={role.value} value={role.value}>
+                                                                    <RadioGroup.Item key={role.value} value={role.value} defaultValue={role.value}>
                                                                         <RadioGroup.ItemHiddenInput />
                                                                         <RadioGroup.ItemIndicator />
                                                                         <RadioGroup.ItemText fontSize="sm">
