@@ -6,10 +6,11 @@ use ZenBoards\Classes\AbstractEntity;
 use ZenBoards\Classes\Datetime;
 use ZenBoards\Classes\Exception\ZenboardsInvalidArgumentException;
 use ZenBoards\Collections\TaskChecklistCollection;
+use ZenBoards\Utils\Helper;
 
 class TaskChecklistGroup extends AbstractEntity {
 
-	protected string $table = 'zenboards_task_checklist_groups';
+	protected string $table       = 'zenboards_task_checklist_groups';
 	protected string $object_type = 'task_checklist_group';
 
 	protected array $data = [
@@ -19,7 +20,7 @@ class TaskChecklistGroup extends AbstractEntity {
 		'updated_at' => '',
 	];
 
-	protected array $checklists = [];
+	protected array $checklists     = [];
 	protected bool $read_checklists = false;
 
 	public function get_card_id( string $context = 'view' ): int {
@@ -71,14 +72,14 @@ class TaskChecklistGroup extends AbstractEntity {
 					[
 						'key'   => 'checklist_group_id',
 						'value' => $this->get_id(),
-					]
-				]
+					],
+				],
 			] ) )->get_results();
 
 			$this->checklists      = $checklists;
 			$this->read_checklists = true;
 		} catch ( ZenboardsInvalidArgumentException $e ) {
-			error_log( $e->getMessage() );
+			Helper::error_log( $e->getMessage() );
 		}
 	}
 

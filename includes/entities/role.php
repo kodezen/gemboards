@@ -7,7 +7,7 @@ use ZenBoards\Classes\AbstractEntity;
 
 class Role extends AbstractEntity {
 
-	protected string $table = 'zenboards_roles';
+	protected string $table       = 'zenboards_roles';
 	protected string $object_type = 'role';
 
 	protected array $data = [

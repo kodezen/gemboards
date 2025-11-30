@@ -53,13 +53,6 @@ class ZenboardsException extends Exception {
 		$this->data = $data;
 	}
 
-	/**
-	 * @throws self
-	 */
-	public static function throw( string $message, $data = null, int $code = 0, ?Throwable $previous = null ) {
-		throw new self( $message, '', $data, $code, $previous );
-	}
-
 	protected function get_class_code(): string {
 		$code = str_replace( [ __NAMESPACE__ . '\\', 'Zenboards', 'Exception' ], '', get_called_class() );
 		if ( $code ) {

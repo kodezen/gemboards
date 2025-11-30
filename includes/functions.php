@@ -7,8 +7,8 @@ use ZenBoards\Entities\Notification;
 use ZenBoards\Entities\NotifiedUser;
 use ZenBoards\Utils\Helper;
 
-if ( ! function_exists( 'zenboard_task_comment_query' ) ) {
-	function zenboard_task_comment_query( $args, $request ) {
+if ( ! function_exists( 'zenboards_task_comment_query' ) ) {
+	function zenboards_task_comment_query( $args, $request ) {
 		if ( empty( $request['type'] ) ) {
 			return $args;
 		}
@@ -29,8 +29,8 @@ if ( ! function_exists( 'zenboard_task_comment_query' ) ) {
 	}
 }
 
-if ( ! function_exists( 'zenboard_task_comment_query_params' ) ) {
-	function zenboard_task_comment_query_params( $params ) {
+if ( ! function_exists( 'zenboards_task_comment_query_params' ) ) {
+	function zenboards_task_comment_query_params( $params ) {
 		$params['type'] = [
 			'description'       => __( 'Filter comments by comment type', 'zenboards' ),
 			'type'              => 'string',
@@ -41,8 +41,8 @@ if ( ! function_exists( 'zenboard_task_comment_query_params' ) ) {
 	}
 }
 
-if ( ! function_exists( 'zenboard_task_mention_notification' ) ) {
-	function zenboard_task_mention_notification( ?int $task_id, ?array $usernames ): void {
+if ( ! function_exists( 'zenboards_task_mention_notification' ) ) {
+	function zenboards_task_mention_notification( ?int $task_id, ?array $usernames ): void {
 		$current_user = wp_get_current_user();
 		if ( is_array( $usernames ) && ! empty( $current_user->user_login ) ) {
 			$usernames = array_diff( $usernames, [ $current_user->user_login ] );
@@ -69,8 +69,8 @@ if ( ! function_exists( 'zenboard_task_mention_notification' ) ) {
 	}
 }
 
-if ( ! function_exists( 'zenboard_task_comment_mention_notification' ) ) {
-	function zenboard_task_comment_mention_notification( ?int $task_comment_id, ?array $usernames ): void {
+if ( ! function_exists( 'zenboards_task_comment_mention_notification' ) ) {
+	function zenboards_task_comment_mention_notification( ?int $task_comment_id, ?array $usernames ): void {
 		$current_user = wp_get_current_user();
 		if ( is_array( $usernames ) && ! empty( $current_user->user_login ) ) {
 			$usernames = array_diff( $usernames, [ $current_user->user_login ] );
@@ -159,8 +159,8 @@ if ( ! function_exists( 'zenboards_board_member_assigned' ) ) {
 }
 
 
-if ( ! function_exists( 'zenboard_board_member_removed' ) ) {
-	function zenboard_board_member_removed( int $board_id, int $user_id ): void {
+if ( ! function_exists( 'zenboards_board_member_removed' ) ) {
+	function zenboards_board_member_removed( int $board_id, int $user_id ): void {
 		try {
 			$current_user = wp_get_current_user();
 			$user         = get_userdata( $user_id );

@@ -23,7 +23,7 @@ abstract class AbstractCollection implements IteratorAggregate, Countable {
 
 	protected string $primary_key = 'ID';
 
-	protected string $orderBy = ''; // phpcs:ignore WordPress.NamingConventions.ValidVariableName.PropertyNotSnakeCase
+	protected string $order_by = ''; // phpcs:ignore WordPress.NamingConventions.ValidVariableName.PropertyNotSnakeCase
 
 	protected string $order = 'DESC';
 
@@ -31,9 +31,9 @@ abstract class AbstractCollection implements IteratorAggregate, Countable {
 
 	protected string $menu_order = 'menu_order';
 
-	protected bool $returnNative; // phpcs:ignore WordPress.NamingConventions.ValidVariableName.PropertyNotSnakeCase
+	protected bool $return_native; // phpcs:ignore WordPress.NamingConventions.ValidVariableName.PropertyNotSnakeCase
 
-	protected string $returnType = OBJECT; // phpcs:ignore WordPress.NamingConventions.ValidVariableName.PropertyNotSnakeCase
+	protected string $return_type = OBJECT; // phpcs:ignore WordPress.NamingConventions.ValidVariableName.PropertyNotSnakeCase
 
 	protected bool $cache_query = true;
 
@@ -149,15 +149,15 @@ abstract class AbstractCollection implements IteratorAggregate, Countable {
 		$this->need_setup = false;
 		$this->wpdb       = $wpdb;
 
-		$this->returnNative = in_array( strtoupper( $this->returnType ), [
+		$this->return_native = in_array( strtoupper( $this->return_type ), [
 			OBJECT,
 			ARRAY_A,
 		], true ); // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase
-		$this->returnType   = ! $this->returnNative ? $this->returnType : strtoupper( $this->returnType ); // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase
-		$table              = str_replace( $wpdb->prefix, '', $this->table );
-		$this->object_type  = $this->object_type ?: trim( str_replace( 'zenboards_', '', $table ) );
-		$this->hook_prefix  = 'zenboards/collection/' . str_replace( '_', '/', $table );
-		$this->table        = $wpdb->prefix . $table;
+		$this->return_type   = ! $this->return_native ? $this->return_type : strtoupper( $this->return_type ); // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase
+		$table               = str_replace( $wpdb->prefix, '', $this->table );
+		$this->object_type   = $this->object_type ?: trim( str_replace( 'zenboards_', '', $table ) );
+		$this->hook_prefix   = 'zenboards/collection/' . str_replace( '_', '/', $table );
+		$this->table         = $wpdb->prefix . $table;
 
 		if ( ! $this->cache_group ) {
 			$this->cache_group = $table;
@@ -259,7 +259,7 @@ abstract class AbstractCollection implements IteratorAggregate, Countable {
 			'offset'           => null,
 			'where'            => [],
 			'no_found_rows'    => false,
-			'orderby'          => $this->orderBy ?: $this->primary_key,
+			'orderby'          => $this->order_by ?: $this->primary_key,
 			// phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase
 			'order'            => $this->order,
 			'suppress_filters' => false,
@@ -875,13 +875,15 @@ abstract class AbstractCollection implements IteratorAggregate, Countable {
 		return $this->results;
 	}
 
+	// phpcs:disable Generic.CodeAnalysis.UnusedFunctionParameter.FoundInImplementedInterface
 	protected function get_return_type( $result ) {
-		if ( ! $this->returnNative && class_exists( $this->returnType ) ) { // phpcs:ignore WordPress.NamingConventions.ValidVariableName.PropertyNotSnakeCase, WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase
-			return $this->returnType; // phpcs:ignore WordPress.NamingConventions.ValidVariableName.PropertyNotSnakeCase, WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase
+		if ( ! $this->return_native && class_exists( $this->return_type ) ) { // phpcs:ignore WordPress.NamingConventions.ValidVariableName.PropertyNotSnakeCase, WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase
+			return $this->return_type; // phpcs:ignore WordPress.NamingConventions.ValidVariableName.PropertyNotSnakeCase, WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase
 		}
 
 		return false;
 	}
+	// phpcs:enable
 
 	protected function map_result( $result ) {
 		$className = $this->get_return_type( $result );
@@ -1407,6 +1409,7 @@ abstract class AbstractCollection implements IteratorAggregate, Countable {
 		//       other table.
 		return;
 
+		// phpcs:disable Squiz.PHP.NonExecutableCode.Unreachable
 		global $wpdb;
 
 		$non_cached_ids = _get_non_cached_ids( $ids, $this->cache_group );
@@ -1420,6 +1423,7 @@ abstract class AbstractCollection implements IteratorAggregate, Countable {
 				$this->update_items_cache( $fresh_items );
 			}
 		}
+		// phpcs:enable
 	}
 
 	/**
@@ -1630,14 +1634,11 @@ abstract class AbstractCollection implements IteratorAggregate, Countable {
 
 			if ( $args['show_total'] ) {
 				$navigation = sprintf(
-				              /* translators: 1: Starting number of items on the current page, 2: Ending number of items, 3: Total number of items. */
-					              '<div class="displaying-num">' . esc_html_x( 'Displaying %1$s&#8211;%2$s of %3$s', 'Displaying total item before pagination. E.g. Displaying 10 of 30', 'zenboards' ) . '</div>',
-					              number_format_i18n( ( $this->page - 1 ) * $this->per_page + 1 ),
-					              number_format_i18n( min( $this->page * $this->per_page, $this->get_found_results() ) ),
-					              number_format_i18n( $this->get_found_results() )
-				              )
-				              . PHP_EOL
-				              . $navigation;
+					/* translators: 1: Starting number of items on the current page, 2: Ending number of items, 3: Total number of items. */
+					'<div class="displaying-num">' . esc_html_x( 'Displaying %1$s&#8211;%2$s of %3$s', 'Displaying total item before pagination. E.g. Displaying 10 of 30', 'zenboards' ) . '</div>',
+					number_format_i18n( ( $this->page - 1 ) * $this->per_page + 1 ),
+					number_format_i18n( min( $this->page * $this->per_page, $this->get_found_results() ) ),
+					number_format_i18n( $this->get_found_results() ) ) . PHP_EOL . $navigation;
 
 				$navigation = '<div class="zenboards-width-full zenboards-flex zenboards-flex-align-center zenboards-flex-justify-between">' . $navigation . '</div>';
 			}

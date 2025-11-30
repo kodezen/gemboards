@@ -11,7 +11,7 @@ trait Board {
 	public static function get_board( int $id ) {
 		try {
 			return new \ZenBoards\Entities\Board( $id );
-		} catch ( ZenBoardsException|Exception $e ) {
+		} catch ( ZenBoardsException | Exception $e ) {
 			return false;
 		}
 	}
@@ -19,7 +19,7 @@ trait Board {
 	public static function get_column( int $id ) {
 		try {
 			return new Column( $id );
-		} catch ( ZenBoardsException|Exception $e ) {
+		} catch ( ZenBoardsException | Exception $e ) {
 			return false;
 		}
 	}

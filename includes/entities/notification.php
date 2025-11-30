@@ -8,7 +8,7 @@ use ZenBoards\Classes\Exception\ZenboardsException;
 
 class Notification extends AbstractEntity {
 
-	protected string $table = 'zenboards_notifications';
+	protected string $table       = 'zenboards_notifications';
 	protected string $object_type = 'notification';
 
 	protected array $data = [
@@ -56,9 +56,9 @@ class Notification extends AbstractEntity {
 				'where'    => [
 					[
 						'key'   => 'notification_id',
-						'value' => $this->get_id()
-					]
-				]
+						'value' => $this->get_id(),
+					],
+				],
 			] ) );
 		} catch ( ZenboardsException $e ) {
 			return [];

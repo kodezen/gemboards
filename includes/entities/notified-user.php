@@ -8,7 +8,7 @@ use ZenBoards\Utils\Helper;
 
 class NotifiedUser extends AbstractEntity {
 
-	protected string $table = 'zenboards_notified_users';
+	protected string $table       = 'zenboards_notified_users';
 	protected string $object_type = 'notified_user';
 
 	protected array $data = [

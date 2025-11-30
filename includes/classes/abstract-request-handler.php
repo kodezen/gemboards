@@ -173,7 +173,7 @@ abstract class AbstractRequestHandler {
 		$permissionKey = ! empty( $details['permission'] ) ? $details['permission'] : ( $details['capability'] ?? '' );
 		if ( $permissionKey && ! PermissionResolver::can( $permissionKey, $_REQUEST ) ) {
 			wp_send_json_error( [
-				'message' => __( 'You do not have permission to perform this action.', 'zenboards' )
+				'message' => __( 'You do not have permission to perform this action.', 'zenboards' ),
 			] );
 		}
 

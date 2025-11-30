@@ -7,7 +7,6 @@ use WP_REST_Controller;
 use WP_REST_Request;
 use WP_REST_Response;
 use WP_REST_Server;
-use ZenBoards\Collections\RoleCollection;
 use ZenBoards\Utils\Helper;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -124,8 +123,8 @@ class Cards extends WP_REST_Controller {
 							'id'   => [ 'type' => 'integer' ],
 							'name' => [ 'type' => 'string' ],
 							'slug' => [ 'type' => 'string' ],
-						]
-					]
+						],
+					],
 				],
 				'labels'       => [
 					'type'  => 'array',
@@ -136,8 +135,8 @@ class Cards extends WP_REST_Controller {
 							'name'       => [ 'type' => 'string' ],
 							'bg_color'   => [ 'type' => 'string' ],
 							'text_color' => [ 'type' => 'string' ],
-						]
-					]
+						],
+					],
 				],
 				'comments'     => [
 					'type'  => 'array',
@@ -177,8 +176,8 @@ class Cards extends WP_REST_Controller {
 							'file_type' => [ 'type' => 'string' ],
 							'file_size' => [ 'type' => 'integer' ],
 							'date'      => [ 'type' => 'string' ],
-						]
-					]
+						],
+					],
 				],
 				'checklist'    => [
 					'type'  => 'array',
@@ -189,9 +188,9 @@ class Cards extends WP_REST_Controller {
 							'label'      => [ 'type' => 'string' ],
 							'is_checked' => [ 'type' => 'boolean' ],
 							'sort_order' => [ 'type' => 'integer' ],
-						]
-					]
-				]
+						],
+					],
+				],
 			],
 		];
 	}
@@ -212,6 +211,7 @@ class Cards extends WP_REST_Controller {
 		}
 
 		global $wpdb;
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery
 		$result = $wpdb->get_var(
 			$wpdb->prepare(
 				"SELECT
@@ -226,6 +226,8 @@ class Cards extends WP_REST_Controller {
 							card.id = %d", $user_id, $card_id
 			)
 		);
+		// phpcs:enable
+
 		wp_cache_set( $cache_key, $result, $cache_group );
 
 		return (bool) $result;
@@ -257,7 +259,8 @@ class Cards extends WP_REST_Controller {
 		}
 
 		$task_id = $card->get_task_id();
-		if ( ! ( $task = $card->get_task() ) ) {
+		$task    = $card->get_task();
+		if ( ! $task ) {
 			return new WP_Error( 'zenboards_task_deleted', __( 'Task not found.', 'zenboards' ), [ 'status' => 404 ] );
 		}
 
@@ -295,16 +298,17 @@ class Cards extends WP_REST_Controller {
 			];
 		}, $card->get_assignees() );
 
-		$checklist_groups = array_map( function ( $checklist_group ) {
+		$checklist_groups = array_map( function ( $checklist_group ) use ( $task_id ) {
 			return [
 				'id'      => $checklist_group->get_id(),
-				'task_id' => $checklist_group->get_task_id(),
+				'task_id' => $task_id,
+				'card_id' => $checklist_group->get_card_id(),
 				'label'   => $checklist_group->get_label(),
 				'items'   => array_map( fn( $checklist ) => array_merge( $checklist->get_data(), [
 					'id'         => $checklist->get_id(),
 					'created_at' => ! empty( $checklist->get_date_created_at() ) ? $checklist->get_date_created_at()->format( 'Y-m-d H:i:s' ) : null,
 					'updated_at' => ! empty( $checklist->get_date_updated_at() ) ? $checklist->get_date_updated_at()->format( 'Y-m-d H:i:s' ) : null,
-				] ), $checklist_group->get_checklists() )
+				] ), $checklist_group->get_checklists() ),
 			];
 		}, $card->get_checklist_groups() );
 
@@ -346,7 +350,6 @@ class Cards extends WP_REST_Controller {
 			'attachments'          => $attachments,
 			'checklists'           => $checklist_groups,
 		] );
-
 	}
 
 	private function normalize_terms( $terms ): array {

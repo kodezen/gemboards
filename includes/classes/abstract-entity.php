@@ -1463,9 +1463,9 @@ abstract class AbstractEntity {
 		}
 
 		$has_setter_or_getter = is_callable( [ $this, 'set_' . ltrim( $key, '_' ) ] ) || is_callable( [
-				$this,
-				'get_' . ltrim( $key, '_' ),
-			] );
+			$this,
+			'get_' . ltrim( $key, '_' ),
+		] );
 
 		if ( ! $has_setter_or_getter ) {
 			return false;

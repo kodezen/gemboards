@@ -8,7 +8,7 @@ use ZenBoards\Classes\Exception\ZenboardsInvalidArgumentException;
 use ZenBoards\Collections\BoardCollection;
 use ZenBoards\Utils\Helper;
 
-if ( ! defined( "ABSPATH" ) ) {
+if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
@@ -27,7 +27,7 @@ class Board extends AbstractAjaxHandler {
 					'folder_id'        => 'integer',
 					'board_icon_color' => 'string',
 					'is_private'       => 'boolean',
-				]
+				],
 			],
 			'update_board' => [
 				'callback'   => [ $this, 'update_board' ],
@@ -42,14 +42,14 @@ class Board extends AbstractAjaxHandler {
 					'folder_id'        => 'integer',
 					'board_icon_color' => 'string',
 					'is_private'       => 'boolean',
-				]
+				],
 			],
 			'get_board'    => [
 				'callback'   => [ $this, 'get_board' ],
 				'permission' => 'manage_boards',
 				'fields'     => [
 					'id' => 'integer',
-				]
+				],
 			],
 			'get_boards'   => [
 				'callback'   => [ $this, 'get_boards' ],
@@ -60,14 +60,14 @@ class Board extends AbstractAjaxHandler {
 				'permission' => 'manage_boards',
 				'fields'     => [
 					'id' => 'integer',
-				]
+				],
 			],
 			'delete_board' => [
 				'callback'   => [ $this, 'delete_board' ],
 				'permission' => 'manage_boards',
 				'fields'     => [
 					'id' => 'integer',
-				]
+				],
 			],
 		];
 	}
@@ -84,7 +84,7 @@ class Board extends AbstractAjaxHandler {
 
 		if ( empty( $title ) || empty( $board_type ) || empty( $slug ) || empty( $owner_id ) || empty( $project_id ) ) {
 			wp_send_json_error( [
-				'message' => __( 'All fields are required.', 'zenboards' )
+				'message' => __( 'All fields are required.', 'zenboards' ),
 			] );
 		}
 
@@ -99,7 +99,7 @@ class Board extends AbstractAjaxHandler {
 		$result = $board->save();
 		if ( is_wp_error( $result ) ) {
 			wp_send_json_error( [
-				'message' => $result->get_error_message()
+				'message' => $result->get_error_message(),
 			] );
 		}
 
@@ -119,7 +119,7 @@ class Board extends AbstractAjaxHandler {
 		$board = Helper::get_board( $id );
 		if ( ! $board ) {
 			wp_send_json_error( [
-				'message' => __( 'Invalid board id', 'zenboards' )
+				'message' => __( 'Invalid board id', 'zenboards' ),
 			] );
 		}
 		if ( isset( $title ) ) {
@@ -153,7 +153,7 @@ class Board extends AbstractAjaxHandler {
 		$result = $board->save();
 		if ( is_wp_error( $result ) ) {
 			wp_send_json_error( [
-				'message' => $result->get_error_message()
+				'message' => $result->get_error_message(),
 			] );
 		}
 
@@ -165,14 +165,14 @@ class Board extends AbstractAjaxHandler {
 
 		if ( empty( $id ) ) {
 			wp_send_json_error( [
-				'message' => __( 'Board ID is required.', 'zenboards' )
+				'message' => __( 'Board ID is required.', 'zenboards' ),
 			] );
 		}
 
 		$board = Helper::get_board( $id );
 		if ( ! $board ) {
 			wp_send_json_error( [
-				'message' => __( 'Invalid board id', 'zenboards' )
+				'message' => __( 'Invalid board id', 'zenboards' ),
 			] );
 		}
 
@@ -182,16 +182,15 @@ class Board extends AbstractAjaxHandler {
 	public function get_boards() {
 		try {
 			$boards = new BoardCollection( [
-				'per_page' => - 1
+				'per_page' => - 1,
 			] );
 			$boards = array_map( fn( $board ) => $this->get_board_array( $board ), $boards->get_results() );
 			wp_send_json_success( $boards );
 		} catch ( ZenboardsInvalidArgumentException $e ) {
 			wp_send_json_error( [
-				'message' => $e->get_wp_error()->get_error_message()
+				'message' => $e->get_wp_error()->get_error_message(),
 			] );
 		}
-
 	}
 
 	public function close_board( $request ) {
@@ -199,14 +198,14 @@ class Board extends AbstractAjaxHandler {
 
 		if ( empty( $id ) ) {
 			wp_send_json_error( [
-				'message' => 'Board ID is required.'
+				'message' => 'Board ID is required.',
 			] );
 		}
 
 		$board = Helper::get_board( $id );
 		if ( ! $board ) {
 			wp_send_json_error( [
-				'message' => __( 'Invalid board id', 'zenboards' )
+				'message' => __( 'Invalid board id', 'zenboards' ),
 			] );
 		}
 
@@ -214,7 +213,7 @@ class Board extends AbstractAjaxHandler {
 		$result = $board->save();
 		if ( is_wp_error( $result ) ) {
 			wp_send_json_error( [
-				'message' => $result->get_error_message()
+				'message' => $result->get_error_message(),
 			] );
 		}
 
@@ -226,14 +225,14 @@ class Board extends AbstractAjaxHandler {
 
 		if ( empty( $id ) ) {
 			wp_send_json_error( [
-				'message' => 'Board ID is required.'
+				'message' => 'Board ID is required.',
 			] );
 		}
 
 		$board = Helper::get_board( $id );
 		if ( ! $board ) {
 			wp_send_json_error( [
-				'message' => __( 'Invalid board id', 'zenboards' )
+				'message' => __( 'Invalid board id', 'zenboards' ),
 			] );
 		}
 		try {
@@ -246,7 +245,7 @@ class Board extends AbstractAjaxHandler {
 
 	private function get_board_array( \ZenBoards\Entities\Board $board ): array {
 		return array_merge( $board->get_data(), [
-			'id' => $board->get_id(),
+			'id'         => $board->get_id(),
 			'created_at' => $board->get_date_created_at() ? $board->get_date_created_at()->format( 'Y-m-d H:i:s' ) : null,
 			'updated_at' => $board->get_date_updated_at() ? $board->get_date_updated_at()->format( 'Y-m-d H:i:s' ) : null,
 		] );
