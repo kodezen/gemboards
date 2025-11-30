@@ -41,7 +41,7 @@ class Project extends AbstractAjaxHandler {
 			],
 			'get_project_members'   => [
 				'callback'   => [ $this, 'get_project_members' ],
-				'capability' => 'manage_zenboards',
+				'permission' => 'update_projects',
 				'fields'     => [ 'project_id' => 'integer' ],
 			],
 			'add_project_member'    => [
