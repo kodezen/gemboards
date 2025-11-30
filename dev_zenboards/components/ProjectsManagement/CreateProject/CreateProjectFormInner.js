@@ -17,6 +17,8 @@ import { GoPlus } from 'react-icons/go';
 import { CiSearch } from 'react-icons/ci';
 import { IoClose } from 'react-icons/io5';
 import { reactRenderIcon } from '@ZBComponents/IconPicker/helper';
+import { MdOutlineSettings } from 'react-icons/md';
+import ZenBoardsTooltip from '@ZBComponents/ZenBoardsTooltip';
 
 const ROLE_OPTIONS = [
 	{ label: __('Admin', 'zenboards'), value: 'admin' },
@@ -235,49 +237,48 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 				}
 			/> */}
 
-			<Flex gap="6px" width="100%">
-				<Flex direction="column" gap="6px" width="100%">
-					<Text fontSize="14px" fontWeight="500">
-						{__('Share only with', 'zenboards')}
+			<Flex gap="16px" direction="column">
+				<Flex gap="6px" width="100%" alignItems="center" justifyContent="space-between">
+					<Text fontSize="16px" fontWeight="500" lineHeight="24px" color="var(--zenboards-font-black)">
+						{__('Manage permission', 'zenboards')}
 					</Text>
-					<Text fontSize="12px" fontWeight="400" color="#738496">
-						{__('Only added person will be able to view this project ( Note: Please create the project first, to add member )', 'zenboards')}
-					</Text>
+					<ZenBoardsTooltip content={(values?.id || values?.id !== 0) ? __('Add new member', 'zenboards') : __('Please create the project first, to add member', 'zenboards')} variant='black'>
+						<Button size="sm" variant="outline" onClick={() => setDrawerOpen(true)} disabled={values?.id === 0}>
+							<MdOutlineSettings /> {__('Manage', 'zenboards')}
+						</Button>
+					</ZenBoardsTooltip>
 				</Flex>
 
-				{(values?.id || values?.id !== 0) && (
-					<Flex alignItems="center" gap="8px">
-						{values.selectedMembers?.length > 0 && (
-							<AvatarGroup gap="0" spaceX="-3" size="xs">
-								{values.selectedMembers.slice(0, 3).map((member) => (
-									<Avatar.Root key={member.id}>
-										<Avatar.Fallback name={member.name} />
-										<Avatar.Image src={member.avatar} />
-									</Avatar.Root>
-								))}
-								{values.selectedMembers.length > 3 && (
-									<Avatar.Root>
-										<Avatar.Fallback>+{values.selectedMembers.length - 3}</Avatar.Fallback>
-									</Avatar.Root>
-								)}
-							</AvatarGroup>
-						)}
-
-						<Button
-							size="sm"
-							variant="outline"
-							onClick={() => setDrawerOpen(true)}
-						>
-							<Icon>
-								<GoPlus />
-							</Icon>
-							{values.selectedMembers?.length > 0
-								? __('Manage', 'zenboards')
-								: __('Add Members', 'zenboards')
-							}
-						</Button>
+				<Flex gap="6px" width="100%">
+					<Flex direction="column" gap="6px" width="100%">
+						<Text fontSize="16px" fontWeight="500" lineHeight="24px" color="var(--zenboards-font-black)">
+							{__('Share only with', 'zenboards')}
+						</Text>
+						<Text fontSize="14px" fontWeight="400" lineHeight="20px" color="#738496">
+							{__('Only you and invited members have access', 'zenboards')}
+						</Text>
 					</Flex>
-				)}
+
+					{(values?.id || values?.id !== 0) && (
+						<Flex alignItems="center" gap="8px">
+							{values.selectedMembers?.length > 0 && (
+								<AvatarGroup gap="0" spaceX="-3" size="xs">
+									{values.selectedMembers.slice(0, 3).map((member) => (
+										<Avatar.Root key={member.id}>
+											<Avatar.Fallback name={member.name} />
+											<Avatar.Image src={member.avatar} />
+										</Avatar.Root>
+									))}
+									{values.selectedMembers.length > 3 && (
+										<Avatar.Root>
+											<Avatar.Fallback>+{values.selectedMembers.length - 3}</Avatar.Fallback>
+										</Avatar.Root>
+									)}
+								</AvatarGroup>
+							)}
+						</Flex>
+					)}
+				</Flex>
 			</Flex>
 
 			{/* add member drawer */}
