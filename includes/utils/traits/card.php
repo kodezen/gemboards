@@ -13,15 +13,20 @@ use ZenBoards\Entities\TaskChecklistGroup;
 trait Card {
 
 	public static function get_card_by_task_id( int $task_id ) {
-		$data = wp_cache_get( $task_id, 'zenboards_cards' );
+		$cache_key   = "card_by_task_$task_id";
+		$cache_group = 'zenboards_cards';
+		$data        = wp_cache_get( $cache_key, $cache_group );
 
 		if ( ! $data ) {
 			global $wpdb;
+			// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery
 			$data = $wpdb->get_row(
 				$wpdb->prepare(
 					"SELECT * FROM {$wpdb->prefix}zenboards_cards WHERE task_id = %d", $task_id
 				)
 			);
+			// phpcs:enable
+			wp_cache_set( $cache_key, $data, $cache_group );
 		}
 
 		if ( ! $data ) {
@@ -93,7 +98,9 @@ trait Card {
 			return self::get_assignee( $id );
 		}
 
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery
 		$id = (int) $wpdb->get_var( $wpdb->prepare( "SELECT id FROM {$wpdb->prefix}zenboards_card_assignees WHERE card_id = %d AND user_id = %d LIMIT 1;", $card_id, $user_id ) );
+		// phpcs:enable
 
 		wp_cache_set( $cache_key, $id, 'zenboards_card_assignees', DAY_IN_SECONDS );
 

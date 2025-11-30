@@ -13,8 +13,8 @@ class RoleCollection extends AbstractCollection {
 
 	protected string $primary_key = 'id';
 
-	protected string $orderBy = 'id'; // phpcs:ignore WordPress.NamingConventions.ValidVariableName.PropertyNotSnakeCase
+	protected string $order_by = 'id'; // phpcs:ignore WordPress.NamingConventions.ValidVariableName.PropertyNotSnakeCase
 
-	protected string $order = 'ASC';
-	protected string $returnType = Role::class; // phpcs:ignore WordPress.NamingConventions.ValidVariableName.PropertyNotSnakeCase
+	protected string $order       = 'ASC';
+	protected string $return_type = Role::class; // phpcs:ignore WordPress.NamingConventions.ValidVariableName.PropertyNotSnakeCase
 }

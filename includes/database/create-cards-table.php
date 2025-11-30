@@ -10,7 +10,7 @@ use ZenBoards\Utils\Helper;
 class CreateCardsTable {
 
 	public static function up( $prefix, $charset_collate ) {
-        $table_name = $prefix . Helper::BOARD_CARD_TABLE_NAME;
+		$table_name = $prefix . Helper::BOARD_CARD_TABLE_NAME;
 		$sql        = "CREATE TABLE IF NOT EXISTS $table_name (
             id BIGINT(20) UNSIGNED AUTO_INCREMENT PRIMARY KEY,
             task_id BIGINT(20) UNSIGNED NOT NULL,

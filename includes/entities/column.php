@@ -7,7 +7,7 @@ use ZenBoards\Classes\AbstractEntity;
 
 class Column extends AbstractEntity {
 
-	protected string $table = 'zenboards_columns';
+	protected string $table       = 'zenboards_columns';
 	protected string $object_type = 'column';
 
 	protected array $data = [

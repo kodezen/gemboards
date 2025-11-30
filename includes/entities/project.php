@@ -5,11 +5,12 @@ namespace ZenBoards\Entities;
 use ZenBoards\Classes\AbstractEntity;
 use ZenBoards\Classes\Exception\ZenboardsInvalidArgumentException;
 use ZenBoards\Collections\FolderCollection;
+use ZenBoards\Utils\Helper;
 
 
 class Project extends AbstractEntity {
 
-	protected string $table = 'zenboards_projects';
+	protected string $table       = 'zenboards_projects';
 	protected string $object_type = 'project';
 
 	protected array $data = [
@@ -24,7 +25,7 @@ class Project extends AbstractEntity {
 		'updated_at'     => '',
 	];
 
-	protected array $folders = [];
+	protected array $folders     = [];
 	protected bool $read_folders = false;
 
 	public function get_owner_id( string $context = 'view' ) {
@@ -85,14 +86,14 @@ class Project extends AbstractEntity {
 				'where'    => [
 					[
 						'key'   => 'project_id',
-						'value' => $this->get_id()
-					]
-				]
+						'value' => $this->get_id(),
+					],
+				],
 			] );
 			$this->folders      = $assignees->get_results();
 			$this->read_folders = true;
 		} catch ( ZenboardsInvalidArgumentException $e ) {
-			error_log( $e->getMessage() );
+			Helper::error_log( $e->getMessage() );
 		}
 	}
 

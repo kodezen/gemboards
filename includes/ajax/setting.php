@@ -5,7 +5,7 @@ namespace ZenBoards\Ajax;
 use ZenBoards\Classes\AbstractAjaxHandler;
 use ZenBoards\Settings\Base;
 
-if ( ! defined( "ABSPATH" ) ) {
+if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
@@ -22,22 +22,22 @@ class Setting extends AbstractAjaxHandler {
 					'first_name'           => 'string',
 					'last_name'            => 'string',
 					'email'                => 'email',
-					'avatar_attachment_id' => 'int'
-				]
+					'avatar_attachment_id' => 'int',
+				],
 			],
 			'promote_to_admin'        => [
 				'callback'   => [ $this, 'promote_to_admin' ],
 				'permission' => 'manage_roles',
 				'fields'     => [
-					'user_id' => 'int'
-				]
+					'user_id' => 'int',
+				],
 			],
 			'revoke_admin_access'     => [
 				'callback'   => [ $this, 'revoke_admin_access' ],
 				'permission' => 'manage_roles',
 				'fields'     => [
-					'user_id' => 'int'
-				]
+					'user_id' => 'int',
+				],
 			],
 			'get_settings'            => [
 				'callback'   => [ $this, 'get_settings' ],
@@ -96,7 +96,7 @@ class Setting extends AbstractAjaxHandler {
 							'email'     => 'boolean',
 						],
 					],
-				]
+				],
 			],
 		];
 	}
@@ -118,7 +118,7 @@ class Setting extends AbstractAjaxHandler {
 				'url'           => $avatar_url,
 				'type'          => empty( $avatar_url ) ? 'gravatar' : 'custom',
 				'attachment_id' => absint( $avatar ),
-			]
+			],
 		] );
 	}
 
@@ -128,7 +128,7 @@ class Setting extends AbstractAjaxHandler {
 		$existing_user = get_user_by( 'email', $payload['email'] );
 		if ( $existing_user && $existing_user->ID !== $user->ID ) {
 			wp_send_json_error( [
-				'message' => __( 'This email is already registered.', 'zenboards' )
+				'message' => __( 'This email is already registered.', 'zenboards' ),
 			] );
 		}
 
@@ -137,7 +137,7 @@ class Setting extends AbstractAjaxHandler {
 			$attachment_url = wp_get_attachment_url( $attachment_id );
 			if ( ! $attachment_url ) {
 				wp_send_json_error( [
-					'message' => __( 'Invalid profile image selected!', 'zenboards' )
+					'message' => __( 'Invalid profile image selected!', 'zenboards' ),
 				] );
 			}
 			update_user_meta( $user->ID, 'zenboards_avatar', $attachment_id );
@@ -153,7 +153,7 @@ class Setting extends AbstractAjaxHandler {
 		] );
 		if ( is_wp_error( $result ) ) {
 			wp_send_json_error( [
-				'message' => $result->get_error_message()
+				'message' => $result->get_error_message(),
 			] );
 		}
 

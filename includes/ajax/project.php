@@ -10,11 +10,12 @@ use ZenBoards\Collections\ProjectCollection;
 use ZenBoards\Entities\Role;
 use ZenBoards\Utils\Helper;
 
-if ( ! defined( "ABSPATH" ) ) {
+if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
 class Project extends AbstractAjaxHandler {
+
 	public function __construct() {
 		$this->actions = [
 			'create_project'        => [
@@ -27,12 +28,12 @@ class Project extends AbstractAjaxHandler {
 					'icon'        => 'string',
 					'color'       => 'string',
 					'owner_id'    => 'integer',
-				]
+				],
 			],
 			'get_project'           => [
 				'callback'   => [ $this, 'get_project' ],
 				'capability' => 'manage_zenboards',
-				'fields'     => [ 'id' => 'integer' ]
+				'fields'     => [ 'id' => 'integer' ],
 			],
 			'get_projects'          => [
 				'callback' => [ $this, 'get_projects' ],
@@ -44,19 +45,19 @@ class Project extends AbstractAjaxHandler {
 					'id'      => 'integer',
 					'user_id' => 'integer',
 					'role'    => 'string',
-				]
+				],
 			],
 			'remove_project_member' => [
 				'callback'   => [ $this, 'remove_member' ],
 				'permission' => 'update_projects',
 				'fields'     => [
 					'id' => 'integer',
-				]
+				],
 			],
 			'delete_project'        => [
 				'callback'   => [ $this, 'delete_project' ],
 				'capability' => 'manage_zenboards',
-				'fields'     => [ 'id' => 'integer' ]
+				'fields'     => [ 'id' => 'integer' ],
 			],
 		];
 	}
@@ -156,8 +157,8 @@ class Project extends AbstractAjaxHandler {
 					[
 						'key'     => 'id',
 						'value'   => $project_ids,
-						'compare' => 'IN'
-					]
+						'compare' => 'IN',
+					],
 				];
 			}
 
@@ -168,11 +169,10 @@ class Project extends AbstractAjaxHandler {
 					$projects->get_results()
 				)
 			);
-
 		} catch ( ZenboardsInvalidArgumentException $e ) {
 			wp_send_json_error( [
 				'message' => $e->getMessage(),
-				'status'  => 500
+				'status'  => 500,
 			] );
 		}
 	}
@@ -230,7 +230,7 @@ class Project extends AbstractAjaxHandler {
 			wp_send_json_success();
 		} catch ( ZenboardsException $e ) {
 			wp_send_json_error( [
-				'message' => $e->get_wp_error()->get_error_message()
+				'message' => $e->get_wp_error()->get_error_message(),
 			] );
 		}
 	}
@@ -252,12 +252,14 @@ class Project extends AbstractAjaxHandler {
 			$project->delete();
 
 			global $wpdb;
-			$permission_table = $wpdb->prefix . 'zenboards_roles';
+			// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Clearing cach through entity class's `clear_cache` method.
 			$wpdb->query(
 				$wpdb->prepare(
-					"DELETE FROM $permission_table WHERE object_id = %d AND object_type = 'project'", $id
+					"DELETE FROM {$wpdb->prefix}zenboards_roles WHERE object_id = %d AND object_type = 'project'", $id
 				)
 			);
+			// phpcs:enable
+
 			( new Role() )->clear_cache();
 
 			wp_send_json_success( [ 'message' => __( 'Project deleted successfully.', 'zenboards' ) ] );
@@ -270,7 +272,7 @@ class Project extends AbstractAjaxHandler {
 		return array_merge( $project->get_data(), [
 			'id'         => $project->get_id(),
 			'created_at' => $project->get_date_created() ? $project->get_date_created()->format( 'Y-m-d H:i:s' ) : null,
-			'updated_at' => $project->get_date_updated() ? $project->get_date_updated()->format( 'Y-m-d H:i:s' ) : null
+			'updated_at' => $project->get_date_updated() ? $project->get_date_updated()->format( 'Y-m-d H:i:s' ) : null,
 		] );
 	}
 }

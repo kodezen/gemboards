@@ -34,7 +34,7 @@ class AccessGate {
 
 		$role_permissions = $settings['permissions'][ $permission_key ];
 
-		$hierarchy = self::get_role_hierarchy();
+		$hierarchy      = self::get_role_hierarchy();
 		$roles_to_check = array( $role );
 		if ( isset( $hierarchy[ $role ] ) ) {
 			$roles_to_check = array_merge( $roles_to_check, $hierarchy[ $role ] );

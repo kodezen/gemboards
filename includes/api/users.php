@@ -13,7 +13,7 @@ use WP_REST_Controller;
 use WP_REST_Server;
 use WP_REST_Request;
 use WP_Error;
-use ZenBoards\Utils\Helper;
+use ZenBoards\Entities\Role;
 
 class Users extends WP_REST_Controller {
 
@@ -108,7 +108,7 @@ class Users extends WP_REST_Controller {
 		);
 	}
 
-	public function can_access_users( WP_REST_Request $request ): bool {
+	public function can_access_users(): bool {
 		return is_user_logged_in();
 	}
 
@@ -217,9 +217,9 @@ class Users extends WP_REST_Controller {
 									'type'        => 'string',
 									'description' => __( 'Project\'s updated date', 'zenboards' ),
 								],
-							]
-						]
-					]
+							],
+						],
+					],
 				],
 			],
 		];
@@ -259,7 +259,7 @@ class Users extends WP_REST_Controller {
 				'description'    => get_user_meta( $user->ID, 'description', true ),
 				'avatar_url'     => get_avatar_url( $user->ID ),
 				'registered'     => $user->user_registered,
-				'projects'       => []
+				'projects'       => [],
 			];
 		}
 
@@ -269,10 +269,15 @@ class Users extends WP_REST_Controller {
 		$user_ids           = array_map( fn( $user ) => $user['id'], $users );
 		$user_ids_formatter = implode( ',', array_fill( 0, count( $user_ids ), '%d' ) );
 
-		global $wpdb;
-		$projects = $wpdb->get_results(
-			$wpdb->prepare(
-				"SELECT
+		$cache_key   = 'projects_with_roles_for_users_' . md5(wp_json_encode( $user_ids_formatter ));
+		$cache_group = 'zenboards_roles';
+		$projects    = wp_cache_get( $cache_key, $cache_group );
+		if ( false === $projects ) {
+			global $wpdb;
+			// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+			$projects = $wpdb->get_results(
+				$wpdb->prepare(
+					"SELECT
 						p.id AS permission_id,
 						pr.id AS project_id,
 						p.user_id AS user_id,
@@ -292,8 +297,14 @@ class Users extends WP_REST_Controller {
 						INNER JOIN {$wpdb->prefix}zenboards_projects pr ON p.object_id = pr.id
 					WHERE
 						p.object_type = 'project' AND p.user_id IN ($user_ids_formatter)", ...$user_ids
-			)
-		);
+				)
+			);
+			// phpcs:enable
+
+			wp_cache_set( $cache_key, $projects, $cache_group );
+		}
+
+
 
 		foreach ( (array) $projects as $project ) {
 			$users[ $project->user_id ]['projects'][] = $project;
@@ -411,9 +422,9 @@ class Users extends WP_REST_Controller {
 								'type'        => 'string',
 								'description' => __( 'Project\'s updated date', 'zenboards' ),
 							],
-						]
-					]
-				]
+						],
+					],
+				],
 			],
 		];
 	}
@@ -438,7 +449,7 @@ class Users extends WP_REST_Controller {
 	 *
 	 * @return WP_REST_Response|WP_Error Response object on success, or WP_Error object on failure.
 	 */
-	public function update_role( $request ) {
+	public function update_role( WP_REST_Request $request ) {
 		$user_id     = $request->get_param( 'id' );
 		$permissions = $request->get_param( 'permissions' );
 
@@ -461,7 +472,7 @@ class Users extends WP_REST_Controller {
 			return new WP_Error( 'invalid-user', __( 'Invalid user.', 'zenboards' ) );
 		}
 
-		$case_sql = "";
+		$case_sql = '';
 		$ids      = [];
 		foreach ( $permissions as $permission ) {
 			$id    = (int) $permission['permission_id'];
@@ -469,7 +480,7 @@ class Users extends WP_REST_Controller {
 			$role  = esc_sql( $permission['role'] );
 
 			$case_sql .= "
-        WHEN {$id} THEN '{$role}'
+        WHEN $id THEN '$role'
     ";
 		}
 		$ids_formatter = implode( ',', array_fill( 0, count( $ids ), '%d' ) );
@@ -480,8 +491,11 @@ class Users extends WP_REST_Controller {
 			        {$case_sql}
 			    END
 			    WHERE id IN ($ids_formatter)";
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.NoCaching -- Clearing cach with using `clear_cache` method of entity class.
 		$wpdb->query( $wpdb->prepare( $sql, ...$ids ) );
+		// phpcs:enable
 
+		( new Role() )->clear_cache();
 		return rest_ensure_response( [
 			'success' => true,
 		] );
@@ -503,13 +517,20 @@ class Users extends WP_REST_Controller {
 			'description' => $user->description,
 			'avatar_url'  => get_avatar_url( $user->ID ),
 			'registered'  => $user->user_registered,
-			'projects'    => []
+			'projects'    => [],
 		];
 
-		global $wpdb;
-		$projects = $wpdb->get_results(
-			$wpdb->prepare(
-				"SELECT
+		$cache_key   = 'projects_with_roles_for_user_' . $user_id;
+		$cache_group = 'zenboards_roles';
+		$projects    = wp_cache_get( $cache_key, $cache_group );
+
+		if ( false === $projects ) {
+			global $wpdb;
+
+			// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery
+			$projects = $wpdb->get_results(
+				$wpdb->prepare(
+					"SELECT
 						p.id AS permission_id,
 						pr.id AS project_id,
 						p.user_id AS user_id,
@@ -529,8 +550,14 @@ class Users extends WP_REST_Controller {
 						INNER JOIN {$wpdb->prefix}zenboards_projects pr ON p.object_id = pr.id
 					WHERE
 						p.object_type = 'project' AND p.user_id = %d", $user->ID
-			)
-		);
+				)
+			);
+			// phpcs:enable
+
+			if ( is_array( $projects ) ) {
+				wp_cache_set( $cache_key, $projects, $cache_group );
+			}
+		}
 
 		if ( is_array( $projects ) ) {
 			$user_data['projects'] = $projects;
