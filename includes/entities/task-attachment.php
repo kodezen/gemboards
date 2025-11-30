@@ -6,7 +6,7 @@ use ZenBoards\Classes\AbstractEntity;
 
 class TaskAttachment extends AbstractEntity {
 
-	protected string $table = 'zenboards_task_attachments';
+	protected string $table       = 'zenboards_task_attachments';
 	protected string $object_type = 'task_attachment';
 
 	protected array $data = [

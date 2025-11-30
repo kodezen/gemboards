@@ -11,7 +11,7 @@ use ZenBoards\Utils\Helper;
 class CreateNotifiedUsersTable {
 	public static function up( $prefix, $charset_collate ) {
 		$table_name = $prefix . Helper::BOARDS_NOTIFIED_USER_TABLE;
-		$sql = "CREATE TABLE $table_name (
+		$sql        = "CREATE TABLE $table_name (
 				id            BIGINT(20) UNSIGNED AUTO_INCREMENT,
 				to_user_id    BIGINT(20) UNSIGNED NOT NULL, 
 				notification_id BIGINT(20) UNSIGNED NULL,

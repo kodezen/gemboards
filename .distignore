@@ -26,3 +26,7 @@ jsconfig.json
 .github
 .phpactor.json
 bin/strauss.phar
+vendor
+.idea
+tailwind.config.js
+postcss.config.cjs

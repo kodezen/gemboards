@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 use WP_REST_Server;
-use WP_REST_Request;
+use ZenBoards\Classes\Exception\ZenboardsInvalidArgumentException;
 use ZenBoards\Collections\BoardCollection;
 use ZenBoards\Utils\Helper;
 
@@ -65,8 +65,8 @@ class Dashboard {
 							'title'      => 'string',
 							'slug'       => 'string',
 							'card_count' => 'integer',
-						]
-					]
+						],
+					],
 				],
 			],
 		);
@@ -108,23 +108,23 @@ class Dashboard {
 							'title'      => 'string',
 							'slug'       => 'string',
 							'card_count' => 'integer',
-						]
-					]
+						],
+					],
 				],
 			],
 		);
 	}
 
-	public function can_view_overview( WP_REST_Request $request ): bool {
+	public function can_view_overview(): bool {
 		// @TODO - Check current user's role
 		return is_user_logged_in();
 	}
 
 	public function get_overview() {
 		global $wpdb;
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 		$result = $wpdb->get_row(
-			$wpdb->prepare(
-				"SELECT
+			"SELECT
 						  SUM(IF(cnt > 0, 1, 0)) AS assigned_count,
 						  SUM(IF(cnt = 0, 1, 0)) AS unassigned_count,
 						  SUM(IF(t.is_completed = 0, 1, 0)) AS in_progress_count,
@@ -137,8 +137,8 @@ class Dashboard {
 						  WHERE c.updated_at >= DATE_SUB(NOW(), INTERVAL 7 DAY)
 						  GROUP BY c.id
 						) AS t;"
-			)
 		);
+		// phpcs:enable
 
 		if ( ! $result instanceof stdClass ) {
 			wp_send_json( (object) [
@@ -160,6 +160,7 @@ class Dashboard {
 	public function get_status_overview() {
 		global $wpdb;
 
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 		return $wpdb->get_results( "SELECT
 				col.title,
 				col.slug,
@@ -168,12 +169,14 @@ class Dashboard {
 				{$wpdb->prefix}zenboards_columns col
 				INNER JOIN {$wpdb->prefix}zenboards_cards c ON c.column_id = col.id
 				GROUP BY col.title, col.slug" );
+		// phpcs:enable
 	}
 
 	public function get_current_week_tasks() {
 		$weekend = get_weekstartend( current_time( 'mysql' ) );
 
 		global $wpdb;
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 		$results = $wpdb->get_results(
 			$wpdb->prepare(
 				"SELECT
@@ -189,15 +192,17 @@ class Dashboard {
 							INNER JOIN {$wpdb->prefix}zenboards_cards c ON c.task_id = p.ID
 						WHERE
 							p.post_type = 'zenboards_task'
-							AND p.post_date >= %s ORDER BY p.ID DESC LIMIT 5", date( 'Y-m-d H:i:s', $weekend['start'] )
+							AND p.post_date >= %s ORDER BY p.ID DESC LIMIT 5", gmdate( 'Y-m-d H:i:s', $weekend['start'] )
 			)
 		);
+		// phpcs:enable
 
 		$card_data = [];
 		foreach ( $results as $result ) {
 			$card    = Helper::get_card( $result->card_id );
 			$task_id = $card->get_task_id();
-			if ( empty( $task = $card->get_task() ) ) {
+			$task    = $card->get_task();
+			if ( empty( $task ) ) {
 				continue;
 			}
 
@@ -299,7 +304,6 @@ class Dashboard {
 	}
 
 	public function get_assigned_tasks() {
-
 		global $wpdb;
 
 		$current_user_id = get_current_user_id();
@@ -309,9 +313,7 @@ class Dashboard {
 		}
 
 
-		$cards_table     = $wpdb->prefix . 'zenboards_cards';
-		$assignees_table = $wpdb->prefix . 'zenboards_card_assignees';
-
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 		$results = $wpdb->get_results(
 			$wpdb->prepare(
 				"SELECT
@@ -325,18 +327,18 @@ class Dashboard {
                 p.post_date as task_created_date
             FROM
                 $wpdb->posts p
-                INNER JOIN {$cards_table} c ON c.task_id = p.ID
-                INNER JOIN {$assignees_table} a ON a.card_id = c.id
+                INNER JOIN {$wpdb->prefix}zenboards_cards c ON c.task_id = p.ID
+                INNER JOIN {$wpdb->prefix}zenboards_card_assignees a ON a.card_id = c.id
             WHERE
                 p.post_type = 'zenboards_task'
                 AND a.user_id = %d
-            
             ORDER BY 
                 task_created_date DESC, 
                 p.ID DESC",
 				$current_user_id
 			)
 		);
+		// phpcs:enable
 
 		$assigned_data = [];
 		foreach ( $results as $result ) {
@@ -346,7 +348,8 @@ class Dashboard {
 			}
 
 			$task_id = $card->get_task_id();
-			if ( empty( $task = $card->get_task() ) ) {
+			$task    = $card->get_task();
+			if ( empty( $task ) ) {
 				continue;
 			}
 
@@ -444,16 +447,21 @@ class Dashboard {
 			wp_send_json( [] );
 		}
 
-		$boards = new BoardCollection( [
-			'per_page' => - 1,
-			'where'    => [
-				[
-					'key'     => 'id',
-					'value'   => array_column( $recently_open, 'board_id' ),
-					'compare' => 'IN'
-				]
-			]
-		] );
+		try {
+			$boards = new BoardCollection( [
+				'per_page' => - 1,
+				'where'    => [
+					[
+						'key'     => 'id',
+						'value'   => array_column( $recently_open, 'board_id' ),
+						'compare' => 'IN',
+					],
+				],
+			] );
+		} catch ( ZenboardsInvalidArgumentException $e ) {
+			$boards = [];
+			Helper::error_log( $e->getMessage() );
+		}
 
 		wp_send_json( array_map( fn( $board ) => $board->get_data(), $boards->get_results() ) );
 	}

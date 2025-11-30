@@ -5,6 +5,7 @@ namespace ZenBoards\Collections;
 use ZenBoards\Classes\AbstractCollection;
 use ZenBoards\Classes\Exception\ZenboardsInvalidArgumentException;
 use ZenBoards\Entities\Card;
+use ZenBoards\entities\CardAssignee;
 
 class CardCollection extends AbstractCollection {
 
@@ -14,10 +15,10 @@ class CardCollection extends AbstractCollection {
 
 	protected string $primary_key = 'id';
 
-	protected string $orderBy = 'id'; // phpcs:ignore WordPress.NamingConventions.ValidVariableName.PropertyNotSnakeCase
+	protected string $order_by = 'id'; // phpcs:ignore WordPress.NamingConventions.ValidVariableName.PropertyNotSnakeCase
 
-	protected string $order = 'ASC';
-	protected string $returnType = Card::class; // phpcs:ignore WordPress.NamingConventions.ValidVariableName.PropertyNotSnakeCase
+	protected string $order       = 'ASC';
+	protected string $return_type = Card::class; // phpcs:ignore WordPress.NamingConventions.ValidVariableName.PropertyNotSnakeCase
 
 	/**
 	 * @throws ZenboardsInvalidArgumentException
@@ -30,10 +31,16 @@ class CardCollection extends AbstractCollection {
 					'key'     => 'user_id',
 					'value'   => $user_ids,
 					'compare' => 'IN',
-				]
-			]
+				],
+			],
 		] );
-		$card_ids       = array_map( fn( $card_assignee ) => $card_assignee->get_card_id(), $card_assignees->get_results() );
+		$card_ids       = array_map(
+		/**
+		 * @param CardAssignee $card_assignee
+		 *
+		 * @return int
+		 */ fn( CardAssignee $card_assignee ) => $card_assignee->get_card_id(), $card_assignees->get_results()
+		);
 
 		if ( empty( $card_ids ) ) {
 			return [];
@@ -46,8 +53,8 @@ class CardCollection extends AbstractCollection {
 					'key'     => 'id',
 					'value'   => $card_ids,
 					'compare' => 'IN',
-				]
-			], $conditions )
+				],
+			], $conditions ),
 		] ) )->get_results() ?? [] );
 	}
 
@@ -55,20 +62,30 @@ class CardCollection extends AbstractCollection {
 	 * @throws ZenboardsInvalidArgumentException
 	 */
 	public static function get_cards_no_assignee( int $board_id, int $column_id ): array {
-		global $wpdb;
-		$results = $wpdb->get_results(
-			$wpdb->prepare(
-				"SELECT
+		$cache_key   = "get_cards_no_assignee_{$board_id}_$column_id";
+		$cache_group = 'zenboards_card_assignees';
+		$card_ids    = wp_cache_get( $cache_key, $cache_group );
+
+		if ( false === $card_ids ) {
+			global $wpdb;
+			// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery
+			$results = $wpdb->get_results(
+				$wpdb->prepare(
+					"SELECT
 							c.id
 						FROM
 							{$wpdb->prefix}zenboards_cards AS c
 							LEFT JOIN {$wpdb->prefix}zenboards_card_assignees AS ca ON ca.card_id = c.id
 						WHERE
 							ca.card_id IS NULL AND c.column_id = %d AND c.board_id = %d", $column_id, $board_id
-			)
-		);
+				)
+			);
+			// phpcs:enable
 
-		$card_ids = array_map( fn( $result ) => $result->id, $results );
+			$card_ids = array_map( fn( $result ) => $result->id, $results );
+			wp_cache_set( $cache_key, $card_ids, $cache_group );
+		}
+
 		if ( empty( $card_ids ) ) {
 			return [];
 		}
@@ -80,8 +97,8 @@ class CardCollection extends AbstractCollection {
 					'key'     => 'id',
 					'value'   => $card_ids,
 					'compare' => 'IN',
-				]
-			]
+				],
+			],
 		] ) )->get_results() ?? [] );
 	}
 
@@ -111,21 +128,23 @@ class CardCollection extends AbstractCollection {
 
 		if ( empty( $card_ids ) ) {
 			global $wpdb;
-			$results  = $wpdb->get_results(
+			// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery
+			$results = $wpdb->get_results(
 				$wpdb->prepare(
-					"SELECT
+					'SELECT
 							card.id
 						FROM
 							wp_posts AS post
 							INNER JOIN wp_zenboards_cards card ON post.ID = card.task_id AND card.board_id = %d
 						WHERE
 							post.post_title LIKE %s
-							OR post.post_content LIKE %s",
+							OR post.post_content LIKE %s',
 					$board_id,
 					$search,
 					$search,
 				)
 			);
+			// phpcs:enable
 			$card_ids = array_map( fn( $result ) => absint( $result->id ), $results );
 			wp_cache_set( $cache_key, $card_ids, $cache_group );
 		}

@@ -2,41 +2,42 @@
 
 namespace ZenBoards\Classes;
 
-if (! defined('ABSPATH')) {
-    exit;
+if ( ! defined('ABSPATH') ) {
+	exit;
 }
 
-class Config
-{
-    protected static $loaded = [];
+class Config {
 
-    public static function get($key, $default = null)
-    {
-        $parts = explode('.', $key);
-        $file = $parts[0] ?? null;
-        $keys = array_slice($parts, 1);
+	protected static $loaded = [];
 
-        if (!$file) return $default;
+	public static function get( $key, $default = null ) {
+		$parts = explode('.', $key);
+		$file  = $parts[0] ?? null;
+		$keys  = array_slice($parts, 1);
 
-        if (!isset(self::$loaded[$file])) {
-            $path = ZENBOARDS_ROOT_DIR_PATH . 'configs/' . $file . '.php';
+		if ( ! $file ) {
+return $default;
+		}
 
-            if (!file_exists($path)) {
-                return $default;
-            }
+		if ( ! isset(self::$loaded[ $file ]) ) {
+			$path = ZENBOARDS_ROOT_DIR_PATH . 'configs/' . $file . '.php';
 
-            self::$loaded[$file] = require $path;
-        }
+			if ( ! file_exists($path) ) {
+				return $default;
+			}
 
-        $value = self::$loaded[$file];
+			self::$loaded[ $file ] = require $path;
+		}
 
-        foreach ($keys as $k) {
-            if (!is_array($value) || !array_key_exists($k, $value)) {
-                return $default;
-            }
-            $value = $value[$k];
-        }
-        
-        return $value;
-    }
+		$value = self::$loaded[ $file ];
+
+		foreach ( $keys as $k ) {
+			if ( ! is_array($value) || ! array_key_exists($k, $value) ) {
+				return $default;
+			}
+			$value = $value[ $k ];
+		}
+
+		return $value;
+	}
 }

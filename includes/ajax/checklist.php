@@ -20,7 +20,7 @@ class Checklist extends AbstractAjaxHandler {
 					'label'   => 'string',
 				],
 			],
-			'fetch_checklist_group' => [
+			'fetch_checklist_group'  => [
 				'callback'   => [ $this, 'fetch_checklist_group' ],
 				'permission' => 'manage_tasks',
 				'fields'     => [
@@ -31,8 +31,8 @@ class Checklist extends AbstractAjaxHandler {
 				'callback'   => [ $this, 'update_checklist_group' ],
 				'permission' => 'manage_tasks',
 				'fields'     => [
-					'id'      => 'integer',
-					'label'   => 'string',
+					'id'    => 'integer',
+					'label' => 'string',
 				],
 			],
 			'delete_checklist_group' => [
@@ -111,7 +111,7 @@ class Checklist extends AbstractAjaxHandler {
 		$result = $checklist_group->save();
 		if ( is_wp_error( $result ) ) {
 			wp_send_json_error( [
-				'message' => $result->get_error_message()
+				'message' => $result->get_error_message(),
 			] );
 		}
 
@@ -121,12 +121,13 @@ class Checklist extends AbstractAjaxHandler {
 			'updated_at' => ! empty( $checklist_group->get_date_updated_at() ) ? $checklist_group->get_date_updated_at()->format( 'Y-m-d H:i:s' ) : null,
 		] ) );
 	}
-	
-	public function fetch_checklist_group( array $payload ) { // Nirob bhai need to cross check this ajax 
+
+	public function fetch_checklist_group( array $payload ) {
+		// @TODO: Need to cross check this ajax
 
 		if ( ! isset( $payload['card_id'] ) ) {
 			wp_send_json_error([
-				'message' => __( 'Card ID is required.', 'zenboards' )
+				'message' => __( 'Card ID is required.', 'zenboards' ),
 			]);
 		}
 
@@ -135,19 +136,18 @@ class Checklist extends AbstractAjaxHandler {
 
 		if ( ! $card ) {
 			wp_send_json_error([
-				'message' => __( 'Invalid Card ID.', 'zenboards' )
+				'message' => __( 'Invalid Card ID.', 'zenboards' ),
 			]);
 		}
-		
+
 		$groups = $card->get_checklist_groups();
 
 		$response = [];
 
 		foreach ( $groups as $group ) {
-
 			$items = $group->get_checklists();
 
-			$formatted_items = array_map( function( $item ) {
+			$formatted_items = array_map( function ( $item ) {
 				return array_merge(
 					$item->get_data(),
 					[
@@ -172,7 +172,7 @@ class Checklist extends AbstractAjaxHandler {
 					'updated_at' => $group->get_date_updated_at()
 						? $group->get_date_updated_at()->format('Y-m-d H:i:s')
 						: null,
-					'items'      => $formatted_items
+					'items'      => $formatted_items,
 				]
 			);
 		}
@@ -198,7 +198,7 @@ class Checklist extends AbstractAjaxHandler {
 		$result = $checklist_group->save();
 		if ( is_wp_error( $result ) ) {
 			wp_send_json_error( [
-				'message' => $result->get_error_message()
+				'message' => $result->get_error_message(),
 			] );
 		}
 
@@ -249,7 +249,7 @@ class Checklist extends AbstractAjaxHandler {
 		$result = $checklist->save();
 		if ( is_wp_error( $result ) ) {
 			wp_send_json_error( [
-				'message' => $result->get_error_message()
+				'message' => $result->get_error_message(),
 			] );
 		}
 
@@ -280,7 +280,10 @@ class Checklist extends AbstractAjaxHandler {
 			] );
 		}
 
-		wp_send_json_success( [ 'id' => $id, 'is_checked' => $is_checked ] );
+		wp_send_json_success( [
+			'id'         => $id,
+			'is_checked' => $is_checked,
+		] );
 	}
 
 	public function get_checklist( $request ) {
@@ -291,7 +294,7 @@ class Checklist extends AbstractAjaxHandler {
 		$card = Helper::get_card( $request['card_id'] );
 		if ( ! $card ) {
 			wp_send_json_error( [
-				'message' => __( 'Invalid Card ID.', 'zenboards' )
+				'message' => __( 'Invalid Card ID.', 'zenboards' ),
 			] );
 		}
 
@@ -305,7 +308,7 @@ class Checklist extends AbstractAjaxHandler {
 						'id'         => $checklist->get_id(),
 						'created_at' => ! empty( $checklist->get_date_created_at() ) ? $checklist->get_date_created_at()->format( 'Y-m-d H:i:s' ) : null,
 						'updated_at' => ! empty( $checklist->get_date_updated_at() ) ? $checklist->get_date_updated_at()->format( 'Y-m-d H:i:s' ) : null,
-					] ), $checklist_group->get_checklists() )
+					] ), $checklist_group->get_checklists() ),
 				];
 			}, $card->get_checklist_groups() )
 		);
@@ -347,13 +350,14 @@ class Checklist extends AbstractAjaxHandler {
 
 			$checklist_id    = absint( $item['id'] );
 			$sort_order      = absint( $item['sort_order'] );
-			$conditions      .= $wpdb->prepare(
+			$conditions     .= $wpdb->prepare(
 				"WHEN %d THEN %d \n", $checklist_id, $sort_order
 			);
 			$checklist_ids[] = $checklist_id;
 		}
 		$checklist_ids_formatter = implode( ',', array_fill( 0, count( $checklist_ids ), '%d' ) );
 
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, WordPress.DB.DirectDatabaseQuery.NoCaching -- Clearing cach calling clear_cache method of entity class.
 		$wpdb->query(
 			$wpdb->prepare(
 				"UPDATE {$wpdb->prefix}zenboards_cards
@@ -363,17 +367,18 @@ class Checklist extends AbstractAjaxHandler {
 						WHERE id IN ($checklist_ids_formatter)", ...$checklist_ids
 			)
 		);
+		// phpcs:enable
 
 		( new TaskChecklist() )->clear_cache();
 		wp_send_json_success( [
-			'message' => __( 'Checklist sorted successfully.', 'zenboards' )
+			'message' => __( 'Checklist sorted successfully.', 'zenboards' ),
 		] );
 	}
 
 	public function update_checklist_item( $request ) {
 		if ( ! isset( $request['id'], $request['label'] ) ) {
 			wp_send_json_error( [
-				'message' => __( 'Checklist ID and label are required.', 'zenboards' )
+				'message' => __( 'Checklist ID and label are required.', 'zenboards' ),
 			] );
 		}
 
@@ -383,7 +388,7 @@ class Checklist extends AbstractAjaxHandler {
 		$checklist = Helper::get_checklist( $id );
 		if ( ! $checklist ) {
 			wp_send_json_error( [
-				'message' => __( 'Invalid Checklist ID.', 'zenboards' )
+				'message' => __( 'Invalid Checklist ID.', 'zenboards' ),
 			] );
 		}
 
@@ -392,7 +397,7 @@ class Checklist extends AbstractAjaxHandler {
 
 		if ( is_wp_error( $result ) ) {
 			wp_send_json_error( [
-				'message' => $result->get_error_message()
+				'message' => $result->get_error_message(),
 			] );
 		}
 

@@ -4,7 +4,7 @@ namespace ZenBoards\Ajax;
 
 use ZenBoards\Classes\AbstractAjaxHandler;
 
-if ( ! defined( "ABSPATH" ) ) {
+if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
@@ -19,8 +19,8 @@ class Auth extends AbstractAjaxHandler {
 					'first_name' => 'string',
 					'last_name'  => 'string',
 					'email'      => 'email',
-					'password'   => 'string'
-				]
+					'password'   => 'string',
+				],
 			],
 			'user_login'        => [
 				'callback'             => [ $this, 'user_login' ],
@@ -29,11 +29,11 @@ class Auth extends AbstractAjaxHandler {
 					'email'    => 'email',
 					'password' => 'string',
 					'remember' => 'boolean',
-				]
+				],
 			],
 			'user_logout'       => [
 				'callback' => [ $this, 'user_logout' ],
-				'fields'   => []
+				'fields'   => [],
 			],
 		];
 	}
@@ -41,22 +41,22 @@ class Auth extends AbstractAjaxHandler {
 	public function user_registration( array $payload ) {
 		if ( ! isset( $payload['first_name'] ) ) {
 			wp_send_json_error( [
-				'message' => __( "First name is required.", 'zenboards' )
+				'message' => __( 'First name is required.', 'zenboards' ),
 			] );
 		}
 		if ( ! isset( $payload['last_name'] ) ) {
 			wp_send_json_error( [
-				'message' => __( "Last name is required.", 'zenboards' )
+				'message' => __( 'Last name is required.', 'zenboards' ),
 			] );
 		}
 		if ( ! isset( $payload['email'] ) ) {
 			wp_send_json_error( [
-				'message' => __( "Email is required.", 'zenboards' )
+				'message' => __( 'Email is required.', 'zenboards' ),
 			] );
 		}
 		if ( ! isset( $payload['password'] ) ) {
 			wp_send_json_error( [
-				'message' => __( "Password is required.", 'zenboards' )
+				'message' => __( 'Password is required.', 'zenboards' ),
 			] );
 		}
 
@@ -105,12 +105,12 @@ class Auth extends AbstractAjaxHandler {
 	public function user_login( array $payload ) {
 		if ( ! isset( $payload['email'] ) ) {
 			wp_send_json_error( [
-				'message' => __( "Email is required.", 'zenboards' )
+				'message' => __( 'Email is required.', 'zenboards' ),
 			] );
 		}
 		if ( ! isset( $payload['password'] ) ) {
 			wp_send_json_error( [
-				'message' => __( "Password is required.", 'zenboards' )
+				'message' => __( 'Password is required.', 'zenboards' ),
 			] );
 		}
 

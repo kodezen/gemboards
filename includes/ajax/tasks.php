@@ -8,7 +8,7 @@ use ZenBoards\Entities\TaskAttachment;
 use ZenBoards\WpOrm\DB;
 use ZenBoards\Utils\Helper;
 
-if ( ! defined( "ABSPATH" ) ) {
+if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
@@ -20,7 +20,7 @@ class Tasks extends AbstractAjaxHandler {
 				'permission' => 'manage_own_tasks',
 				'fields'     => [
 					'user_id' => 'integer',
-				]
+				],
 			],
 			'add_task_comment'       => [
 				'callback'   => [ $this, 'add_task_comment' ],
@@ -67,7 +67,7 @@ class Tasks extends AbstractAjaxHandler {
 					'task_id' => 'integer',
 					'title'   => 'string',
 				],
-			]
+			],
 		];
 	}
 
@@ -177,8 +177,8 @@ class Tasks extends AbstractAjaxHandler {
 			'comment_approved'     => 1,
 			'comment_date'         => current_time( 'mysql' ),
 			'comment_date_gmt'     => current_time( 'mysql', true ),
-			'comment_agent'        => $_SERVER['HTTP_USER_AGENT'] ?? '',
-			'comment_author_IP'    => $_SERVER['REMOTE_ADDR'] ?? '',
+			'comment_agent'        => isset($_SERVER['HTTP_USER_AGENT']) ? sanitize_text_field(wp_unslash($_SERVER['HTTP_USER_AGENT'])) : '',
+			'comment_author_IP'    => isset($_SERVER['REMOTE_ADDR']) ? sanitize_text_field(wp_unslash($_SERVER['REMOTE_ADDR'])) : '',
 		] );
 		if ( ! $task_comment_id ) {
 			wp_send_json_error( [ 'message' => __( 'Failed to save', 'zenboards' ) ], 500 );
@@ -210,7 +210,7 @@ class Tasks extends AbstractAjaxHandler {
 		}
 
 		$existing = get_comment( $comment_id );
-		if ( ! $existing || $existing->user_id != $user_id ) {
+		if ( ! $existing || absint($existing->user_id) !== $user_id ) {
 			wp_send_json_error( [ 'message' => __( 'Unauthorized to edit this comment.', 'zenboards' ) ], 403 );
 		}
 
@@ -220,7 +220,7 @@ class Tasks extends AbstractAjaxHandler {
 		] );
 		if ( ! $updated ) {
 			wp_send_json_error( [ 'message' => __( 'Failed to update comment.', 'zenboards' ) ], 500 );
-		} else if ( is_wp_error( $updated ) ) {
+		} elseif ( is_wp_error( $updated ) ) {
 			wp_send_json_error( [ 'message' => $updated->get_error_message() ], 500 );
 		}
 
@@ -241,7 +241,8 @@ class Tasks extends AbstractAjaxHandler {
 
 		require_once ABSPATH . 'wp-admin/includes/file.php';
 
-		$uploaded = wp_handle_upload( $_FILES['file'], [ 'test_form' => false ] );
+		$file     = wp_unslash($_FILES);
+		$uploaded = wp_handle_upload( $file['file'], [ 'test_form' => false ] );
 
 		if ( isset( $uploaded['error'] ) ) {
 			wp_send_json_error( [ 'message' => $uploaded['error'] ], 500 );
@@ -315,7 +316,7 @@ class Tasks extends AbstractAjaxHandler {
 		}
 
 		$existing = get_comment( $comment_id );
-		if ( ! $existing || $existing->user_id != $user_id ) {
+		if ( ! $existing || absint($existing->user_id) !== $user_id ) {
 			wp_send_json_error( [ 'message' => __( 'Unauthorized to delete this comment.', 'zenboards' ) ], 403 );
 		}
 
@@ -338,7 +339,7 @@ class Tasks extends AbstractAjaxHandler {
 		try {
 			$updated = wp_update_post( [
 				'ID'         => $task_id,
-				'post_title' => $title
+				'post_title' => $title,
 			] );
 
 			if ( $updated ) {
