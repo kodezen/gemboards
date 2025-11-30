@@ -20,5 +20,5 @@ add_action( 'zenboard/task/mentioned', 'zenboard_task_mention_notification', 10,
 add_action( 'zenboard/task_comment/mentioned', 'zenboard_task_comment_mention_notification', 10, 2 );
 
 add_action( 'zenboards/board/member/assigned', 'zenboards_board_member_assigned', 10, 2 );
-add_action( 'zenboard/board/member/removed', 'zenboard_board_member_removed', 10, 2 );
+add_action( 'zenboards/board/member/removed', 'zenboard_board_member_removed', 10, 2 );
 add_action( 'admin_bar_menu', 'zenboards_top_bar_link', 999 );

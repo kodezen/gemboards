@@ -2,6 +2,7 @@
 
 namespace ZenBoards\hooks;
 
+use Throwable;
 use ZenBoards\Classes\Mention\Comment;
 use ZenBoards\Entities\Notification;
 use ZenBoards\Entities\NotifiedUser;
@@ -45,12 +46,14 @@ class Activity {
 
 			if ( $user->ID !== $current_user->ID ) {
 				$comment = sprintf(
+					// translators: $1 is the username of assigned user and $2 is the username of assigned-by user.
 					__( '@%1$s is assigned by @%2$s', 'zenboards' ),
 					$user->user_login,
 					$current_user->user_login ?? 'System'
 				);
 			} else {
 				$comment = sprintf(
+				// translators: $1 is the username of joined user.
 					__( '@%1$s joined task.', 'zenboards' ),
 					$user->user_login,
 				);
@@ -77,7 +80,8 @@ class Activity {
 				$notified_user->set_to_user_id( $user_id );
 				$notified_user->save();
 			}
-		} catch ( \Throwable $e ) {
+		} catch ( Throwable $e ) {
+			Helper::error_log( $e->getMessage() );
 		}
 	}
 
@@ -93,11 +97,13 @@ class Activity {
 
 			if ( $user->ID !== $current_user->ID ) {
 				$comment = sprintf(
+				// translators: $1 is the username of user.
 					__( '@%1$s left task.', 'zenboards' ),
 					$user->user_login,
 				);
 			} else {
 				$comment = sprintf(
+				// translators: $1 is the username of removed user and $2 is the username of removed-by user.
 					__( '@%1$s is removed by @%2$s', 'zenboards' ),
 					$user->user_login,
 					$current_user->user_login ?? 'System'
@@ -125,8 +131,8 @@ class Activity {
 				$notified_user->set_to_user_id( $user_id );
 				$notified_user->save();
 			}
-
-		} catch ( \Throwable $e ) {
+		} catch ( Throwable $e ) {
+			Helper::error_log( $e->getMessage() );
 		}
 	}
 
@@ -138,13 +144,15 @@ class Activity {
 			}
 
 			$comment = sprintf(
+			// translators: $1 is the username of card creation user and $2 is the card/task title.
 				__( '@%1$s created task %2$s', 'zenboards' ),
 				wp_get_current_user()->user_login,
 				'<strong>' . $card->get_task()->post_title . '</strong>'
 			);
 
 			$this->insert_activity_comment( $card->get_task_id(), $comment );
-		} catch ( \Throwable $e ) {
+		} catch ( Throwable $e ) {
+			Helper::error_log( $e->getMessage() );
 		}
 	}
 
@@ -156,12 +164,14 @@ class Activity {
 			}
 
 			$comment = sprintf(
+			// translators: $1 is the username of card updated user.
 				__( '@%1$s updated title.', 'zenboards' ),
 				wp_get_current_user()->user_login,
 			);
 
 			$this->insert_activity_comment( $card->get_task_id(), $comment );
-		} catch ( \Throwable $e ) {
+		} catch ( Throwable $e ) {
+			Helper::error_log( $e->getMessage() );
 		}
 	}
 
@@ -172,6 +182,7 @@ class Activity {
 		}
 
 		$comment = sprintf(
+		// translators: $1 is the username of card updated user.
 			__( '@%1$s updated description.', 'zenboards' ),
 			wp_get_current_user()->user_login,
 		);
@@ -198,6 +209,7 @@ class Activity {
 		}
 
 		$comment = sprintf(
+		// translators: $1 is the username of card updated user, $2 is the recent stage, $3 is the current stage.
 			__( '@%1$s changed stage from %2$s to %3$s', 'zenboards' ),
 			wp_get_current_user()->user_login,
 			'<del><strong>' . $old_column->get_title() . '</strong></del>',
@@ -215,11 +227,13 @@ class Activity {
 
 		if ( empty( $new_value ) ) {
 			$comment = sprintf(
+			// translators: $1 is the username of card updated user.
 				__( '@%1$s removed Due Date.', 'zenboards' ),
 				wp_get_current_user()->user_login,
 			);
 		} else {
 			$comment = sprintf(
+			// translators: $1 is the username of card updated user and $2 is the due-date.
 				__( '@%1$s added Due Date %2$s', 'zenboards' ),
 				wp_get_current_user()->user_login,
 				'<strong>' . $new_value->format( 'Y-m-d' ) . '</strong>',
@@ -257,6 +271,7 @@ class Activity {
 		}
 
 		$comment = sprintf(
+		// translators: $1 is the username of card updated user, $2 is the old priority and $3 is the new priority.
 			__( '@%1$s changed priority from %2$s to %3$s', 'zenboards' ),
 			wp_get_current_user()->user_login,
 			'<del><strong>' . $old_term->name . '</strong></del>',
@@ -277,6 +292,7 @@ class Activity {
 		}
 
 		$comment = sprintf(
+		// translators: $1 is the username of card updated user and $2 is the newly added label.
 			__( '@%1$s added label %2$s', 'zenboards' ),
 			wp_get_current_user()->user_login,
 			'<strong>' . $term->name . '</strong>',
@@ -300,6 +316,7 @@ class Activity {
 		}
 
 		$comment = sprintf(
+		// translators: $1 is the username of card updated user and $2 is the removed label.
 			__( '@%1$s removed label %2$s', 'zenboards' ),
 			wp_get_current_user()->user_login,
 			'<strong>' . $term->name . '</strong>',
@@ -315,6 +332,7 @@ class Activity {
 		}
 
 		$comment = sprintf(
+		// translators: $1 is the username of card updated user and $2 is the link-html of newly added attachment.
 			__( '@%1$s added attachment %2$s', 'zenboards' ),
 			wp_get_current_user()->user_login,
 			'<a href="' . esc_attr( $task_attachment->get_file_url() ) . '" target="_blank">' . esc_html( $task_attachment->get_file_name() ?? $task_attachment->get_file_url() ) . '</a>'
@@ -325,6 +343,7 @@ class Activity {
 
 	public function create_card_attachment_deleted_activity( int $id, int $task_id, array $data ) {
 		$comment = sprintf(
+		// translators: $1 is the username of card updated user and $2 is the link-html of removed attachment.
 			__( '@%1$s removed attachment %2$s', 'zenboards' ),
 			wp_get_current_user()->user_login,
 			'<a href="' . esc_attr( $data['file_url'] ) . '" target="_blank">' . esc_html( $data['file_name'] ?? $data['file_url'] ) . '</a>'

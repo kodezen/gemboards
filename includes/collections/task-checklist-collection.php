@@ -13,8 +13,8 @@ class TaskChecklistCollection extends AbstractCollection {
 
 	protected string $primary_key = 'id';
 
-	protected string $orderBy = 'id'; // phpcs:ignore WordPress.NamingConventions.ValidVariableName.PropertyNotSnakeCase
+	protected string $order_by = 'id'; // phpcs:ignore WordPress.NamingConventions.ValidVariableName.PropertyNotSnakeCase
 
-	protected string $order = 'ASC';
-	protected string $returnType = TaskChecklist::class; // phpcs:ignore WordPress.NamingConventions.ValidVariableName.PropertyNotSnakeCase
+	protected string $order       = 'ASC';
+	protected string $return_type = TaskChecklist::class; // phpcs:ignore WordPress.NamingConventions.ValidVariableName.PropertyNotSnakeCase
 }

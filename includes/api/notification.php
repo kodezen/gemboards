@@ -6,8 +6,7 @@ use WP_REST_Controller;
 use WP_REST_Server;
 use ZenBoards\Classes\Exception\ZenboardsInvalidArgumentException;
 use ZenBoards\Collections\NotificationCollection;
-use ZenBoards\WpOrm\DB;
-use ZenBoards\Utils\Helper;
+use ZenBoards\Entities\NotifiedUser;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -107,28 +106,36 @@ class Notification extends WP_REST_Controller {
 
 	public function mark_all_as_read() {
 		global $wpdb;
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Doing cache delete under entity's clear_cache method.
 		$wpdb->query(
 			$wpdb->prepare(
 				"UPDATE {$wpdb->prefix}zenboards_boards_notified_user SET is_read = 1 WHERE to_user_id = %d AND is_read = 0", get_current_user_id()
 			)
 		);
+		// phpcs:enable
+
+		( new NotifiedUser() )->clear_cache();
 
 		return rest_ensure_response( [
-			'success' => true
+			'success' => true,
 		] );
 	}
 
 
 	public function mark_as_read( $request ) {
 		global $wpdb;
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Doing cache delete under entity's clear_cache method.
 		$wpdb->query(
 			$wpdb->prepare(
 				"UPDATE {$wpdb->prefix}zenboards_boards_notified_user SET is_read = 1 WHERE notification_id = %d", $request->get_param( 'id' )
 			)
 		);
+		// phpcs:enable
+
+		( new NotifiedUser() )->clear_cache();
 
 		return rest_ensure_response( [
-			'is_read' => true
+			'is_read' => true,
 		] );
 	}
 }

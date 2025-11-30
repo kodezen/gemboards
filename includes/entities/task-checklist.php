@@ -7,7 +7,7 @@ use ZenBoards\Classes\Datetime;
 
 class TaskChecklist extends AbstractEntity {
 
-	protected string $table = 'zenboards_task_checklists';
+	protected string $table       = 'zenboards_task_checklists';
 	protected string $object_type = 'task_checklist';
 
 	protected array $data = [

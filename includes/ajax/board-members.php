@@ -47,7 +47,7 @@ class BoardMembers extends AbstractAjaxHandler {
 	}
 
 	public function get_user( $request ) {
- //@TODO: Remove this after implementing API to get all users
+		// @TODO: Remove this after implementing API to get all users
 		$email = $request['email'];
 
 		if ( ! $email ) {
@@ -101,7 +101,7 @@ class BoardMembers extends AbstractAjaxHandler {
 		if ( ! is_array($board_ids) ) {
 			$board_ids = [];
 		}
-		if ( in_array($board_id, $board_ids) ) {
+		if ( in_array($board_id, $board_ids, true) ) {
 			wp_send_json_error([
 				'message' => 'User is already a member of this board.',
 				'status'  => 400,
@@ -132,15 +132,17 @@ class BoardMembers extends AbstractAjaxHandler {
 			]);
 		}
 
+		// phpcs:disable WordPress.DB.SlowDBQuery.slow_db_query_meta_key
 		$users = get_users([
 			'meta_key' => Helper::USER_BOARD_IDS_META_KEY,
 			'fields'   => 'all',
 		]);
+		// phpcs:enable
 
 		$members = [];
 		foreach ( $users as $user ) {
 			$board_ids = maybe_unserialize(get_user_meta($user->ID, Helper::USER_BOARD_IDS_META_KEY, true));
-			if ( is_array($board_ids) && in_array($board_id, $board_ids) ) {
+			if ( is_array($board_ids) && in_array($board_id, $board_ids, true) ) {
 			$members[] = [
 				'id'     => $user->ID,
 				'name'   => $user->display_name,
@@ -170,7 +172,7 @@ class BoardMembers extends AbstractAjaxHandler {
 
 		$board_ids = maybe_unserialize(get_user_meta($user_id, Helper::USER_BOARD_IDS_META_KEY, true));
 
-		if ( ! is_array($board_ids) || ! in_array($board_id, $board_ids) ) {
+		if ( ! is_array($board_ids) || ! in_array($board_id, $board_ids, true) ) {
 			wp_send_json_error([
 				'message' => 'User is not a member of this board.',
 				'status'  => 400,
@@ -180,7 +182,7 @@ class BoardMembers extends AbstractAjaxHandler {
 		$board_ids = array_diff($board_ids, [ $board_id ]);
 		update_user_meta($user_id, Helper::USER_BOARD_IDS_META_KEY, $board_ids);
 
-		do_action( 'zenboard/board/member/removed', $board_id, $user_id );
+		do_action( 'zenboards/board/member/removed', $board_id, $user_id );
 		wp_send_json_success([
 			'message' => 'Member removed successfully.',
 			'status'  => 200,

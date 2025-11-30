@@ -6,13 +6,13 @@ use ZenBoards\Classes\AbstractEntity;
 
 class CardAssignee extends AbstractEntity {
 
-	protected string $table = 'zenboards_card_assignees';
+	protected string $table       = 'zenboards_card_assignees';
 	protected string $object_type = 'assignee';
 
 	protected array $data = [
 		'card_id'    => 0,
 		'user_id'    => 0,
-		'updated_at' => ''
+		'updated_at' => '',
 	];
 
 	public function get_card_id( string $context = 'view' ): int {

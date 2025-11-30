@@ -14,10 +14,10 @@ class BoardCollection extends AbstractCollection {
 
 	protected string $primary_key = 'id';
 
-	protected string $orderBy = 'id'; // phpcs:ignore WordPress.NamingConventions.ValidVariableName.PropertyNotSnakeCase
+	protected string $order_by = 'id'; // phpcs:ignore WordPress.NamingConventions.ValidVariableName.PropertyNotSnakeCase
 
-	protected string $order = 'ASC';
-	protected string $returnType = Board::class; // phpcs:ignore WordPress.NamingConventions.ValidVariableName.PropertyNotSnakeCase
+	protected string $order       = 'ASC';
+	protected string $return_type = Board::class; // phpcs:ignore WordPress.NamingConventions.ValidVariableName.PropertyNotSnakeCase
 
 	/**
 	 * @param int $user_id
@@ -33,15 +33,17 @@ class BoardCollection extends AbstractCollection {
 		}
 
 		$cache_key   = "zenboards_boards_for_user_{$user_id}";
-		$cache_group = "zenboards_boards";
+		$cache_group = 'zenboards_boards';
 		$has_cache   = wp_cache_get( $cache_key, $cache_group );
 		if ( $has_cache ) {
 			$results = $has_cache;
 		} else {
 			global $wpdb;
+			// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery
 			$results = $wpdb->get_results(
 				$wpdb->prepare( "SELECT board.id from {$wpdb->prefix}zenboards_boards board INNER JOIN {$wpdb->prefix}zenboards_roles role ON role.object_id = board.project_id AND role.object_type = 'project' AND role.user_id = %d GROUP BY board.id", $user_id )
 			);
+			// phpcs:enable
 		}
 
 		$boards = [];

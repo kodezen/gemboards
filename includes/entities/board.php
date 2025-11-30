@@ -10,7 +10,7 @@ use ZenBoards\Utils\Helper;
 
 class Board extends AbstractEntity {
 
-	protected string $table = 'zenboards_boards';
+	protected string $table       = 'zenboards_boards';
 	protected string $object_type = 'board';
 
 	protected array $data = [
@@ -26,7 +26,7 @@ class Board extends AbstractEntity {
 		'updated_at'   => '',
 	];
 
-	protected array $columns = [];
+	protected array $columns     = [];
 	protected bool $read_columns = false;
 
 	public function get_project_id( string $context = 'view' ): int {
@@ -82,15 +82,15 @@ class Board extends AbstractEntity {
 				'where'    => [
 					[
 						'key'   => 'board_id',
-						'value' => $this->get_id()
-					]
+						'value' => $this->get_id(),
+					],
 				],
-				'orderby'  => 'sort_order'
+				'orderby'  => 'sort_order',
 			] );
 			$this->columns      = $columns->get_results();
 			$this->read_columns = true;
 		} catch ( ZenboardsInvalidArgumentException $e ) {
-			error_log( $e->getMessage() );
+			Helper::error_log( $e->getMessage() );
 		}
 	}
 

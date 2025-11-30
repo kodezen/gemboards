@@ -9,11 +9,12 @@ use ZenBoards\Collections\CardAssigneeCollection;
 use ZenBoards\Collections\TaskAttachmentCollection;
 use ZenBoards\Collections\TaskChecklistCollection;
 use ZenBoards\Collections\TaskChecklistGroupCollection;
+use ZenBoards\Utils\Helper;
 
 
 class Card extends AbstractEntity {
 
-	protected string $table = 'zenboards_cards';
+	protected string $table       = 'zenboards_cards';
 	protected string $object_type = 'card';
 
 	protected array $data = [
@@ -28,16 +29,16 @@ class Card extends AbstractEntity {
 		'updated_at'   => '',
 	];
 
-	protected array $assignees = [];
+	protected array $assignees     = [];
 	protected bool $read_assignees = false;
 
-	protected array $attachments = [];
+	protected array $attachments     = [];
 	protected bool $read_attachments = false;
 
-	protected array $checklists = [];
+	protected array $checklists     = [];
 	protected bool $read_checklists = false;
 
-	protected array $checklist_groups = [];
+	protected array $checklist_groups     = [];
 	protected bool $read_checklist_groups = false;
 
 	public function get_task_id( string $context = 'view' ): int {
@@ -64,7 +65,7 @@ class Card extends AbstractEntity {
 		return $this->get_prop( 'updated_at', $context );
 	}
 
-	public function is_completed( string $context = 'view' ) {
+	public function is_completed( string $context = 'view' ): bool {
 		return (bool) $this->get_prop( 'is_completed', $context );
 	}
 
@@ -115,14 +116,14 @@ class Card extends AbstractEntity {
 				'where'    => [
 					[
 						'key'   => 'card_id',
-						'value' => $this->get_id()
-					]
-				]
+						'value' => $this->get_id(),
+					],
+				],
 			] );
 			$this->assignees      = $assignees->get_results();
 			$this->read_assignees = true;
 		} catch ( ZenboardsInvalidArgumentException $e ) {
-			error_log( $e->getMessage() );
+			Helper::error_log( $e->getMessage() );
 		}
 	}
 
@@ -148,14 +149,14 @@ class Card extends AbstractEntity {
 				'where'    => [
 					[
 						'key'   => 'task_id',
-						'value' => $this->get_task_id()
-					]
-				]
+						'value' => $this->get_task_id(),
+					],
+				],
 			] );
 			$this->attachments      = $assignees->get_results();
 			$this->read_attachments = true;
 		} catch ( ZenboardsInvalidArgumentException $e ) {
-			error_log( $e->getMessage() );
+			Helper::error_log( $e->getMessage() );
 		}
 	}
 
@@ -181,14 +182,14 @@ class Card extends AbstractEntity {
 				'where'    => [
 					[
 						'key'   => 'card_id',
-						'value' => $this->get_id()
-					]
-				]
+						'value' => $this->get_id(),
+					],
+				],
 			] );
 			$this->checklists      = $assignees->get_results();
 			$this->read_checklists = true;
 		} catch ( ZenboardsInvalidArgumentException $e ) {
-			error_log( $e->getMessage() );
+			Helper::error_log( $e->getMessage() );
 		}
 	}
 
@@ -214,15 +215,15 @@ class Card extends AbstractEntity {
 				'where'    => [
 					[
 						'key'   => 'card_id',
-						'value' => $this->get_id()
-					]
-				]
+						'value' => $this->get_id(),
+					],
+				],
 			] ) )->get_results();
 
 			$this->checklist_groups      = $groups;
 			$this->read_checklist_groups = true;
 		} catch ( ZenboardsInvalidArgumentException $e ) {
-			error_log( $e->getMessage() );
+			Helper::error_log( $e->getMessage() );
 		}
 	}
 

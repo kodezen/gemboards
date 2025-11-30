@@ -7,7 +7,7 @@ use ZenBoards\Classes\AbstractEntity;
 
 class Folder extends AbstractEntity {
 
-	protected string $table = 'zenboards_folders';
+	protected string $table       = 'zenboards_folders';
 	protected string $object_type = 'folder';
 
 	protected array $data = [

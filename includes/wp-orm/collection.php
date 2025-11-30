@@ -4,7 +4,7 @@ namespace ZenBoards\WpOrm;
 
 use ZenBoards\WpOrm\Exception\Exceptions;
 
-if (! defined('ABSPATH')) {
+if ( ! defined('ABSPATH') ) {
 	exit;
 }
 
@@ -39,7 +39,7 @@ class Collection implements \IteratorAggregate, \Countable {
 	 *
 	 * @param array $items Array of Model instances or arrays.
 	 */
-	public function __construct(array $items = []) {
+	public function __construct( array $items = [] ) {
 		$this->items = $items;
 	}
 
@@ -50,12 +50,12 @@ class Collection implements \IteratorAggregate, \Countable {
 	 * @return self
 	 * @throws Exceptions
 	 */
-	public function withSchema(string $schemaClass): self {
-		if (!class_exists($schemaClass) || !property_exists($schemaClass, 'casts')) {
+	public function withSchema( string $schemaClass ): self {
+		if ( ! class_exists($schemaClass) || ! property_exists($schemaClass, 'casts') ) {
 			throw new Exceptions("Invalid schema class {$schemaClass}");
 		}
 		$this->castSchema = $schemaClass;
-		$this->schemaMap = null;
+		$this->schemaMap  = null;
 		return $this;
 	}
 
@@ -66,14 +66,14 @@ class Collection implements \IteratorAggregate, \Countable {
 	 * @return self
 	 * @throws Exceptions
 	 */
-	public function withSchemaMap(array $map): self {
-		foreach ($map as $prefix => $schemaClass) {
-			if (!class_exists($schemaClass) || !property_exists($schemaClass, 'casts')) {
+	public function withSchemaMap( array $map ): self {
+		foreach ( $map as $prefix => $schemaClass ) {
+			if ( ! class_exists($schemaClass) || ! property_exists($schemaClass, 'casts') ) {
 				throw new Exceptions("Invalid schema class for prefix '{$prefix}'");
 			}
 		}
 		$this->castSchema = null;
-		$this->schemaMap = $map;
+		$this->schemaMap  = $map;
 		return $this;
 	}
 
@@ -83,7 +83,7 @@ class Collection implements \IteratorAggregate, \Countable {
 	 * @param callable $callback
 	 * @return static
 	 */
-	public function map(callable $callback): self {
+	public function map( callable $callback ): self {
 		return new static(array_map($callback, $this->items));
 	}
 
@@ -93,8 +93,8 @@ class Collection implements \IteratorAggregate, \Countable {
 	 * @param callable $callback
 	 * @return $this
 	 */
-	public function each(callable $callback): self {
-		foreach ($this->items as $item) {
+	public function each( callable $callback ): self {
+		foreach ( $this->items as $item ) {
 			$callback($item);
 		}
 		return $this;
@@ -106,27 +106,27 @@ class Collection implements \IteratorAggregate, \Countable {
 	 * @param callable $callback
 	 * @return static
 	 */
-	public function filter(callable $callback): self {
+	public function filter( callable $callback ): self {
 		return new static(array_filter($this->items, $callback));
 	}
 
-    /**
-     * Pluck a single column from each item in the collection.
-     *
-     * @param string $key
-     * @return array
-     */
-    public function pluck(string $key): array {
-        return array_map(function ($item) use ($key) {
-            if ($item instanceof Model) {
-                return $item->$key ?? null;
-            }
-            if (is_array($item)) {
-                return $item[$key] ?? null;
-            }
-            return null;
-        }, $this->items);
-    }
+	/**
+	 * Pluck a single column from each item in the collection.
+	 *
+	 * @param string $key
+	 * @return array
+	 */
+	public function pluck( string $key ): array {
+		return array_map(function ( $item ) use ( $key ) {
+			if ( $item instanceof Model ) {
+				return $item->$key ?? null;
+			}
+			if ( is_array($item) ) {
+				return $item[ $key ] ?? null;
+			}
+			return null;
+		}, $this->items);
+	}
 
 	/**
 	 * Get all items as array.
@@ -143,12 +143,12 @@ class Collection implements \IteratorAggregate, \Countable {
 	 * @return array
 	 */
 	public function toArray(): array {
-		return array_map(function ($item) {
-			if ($item instanceof Model) {
+		return array_map(function ( $item ) {
+			if ( $item instanceof Model ) {
 				$item = clone $item;
-				if ($this->schemaMap) {
+				if ( $this->schemaMap ) {
 					$item->withSchemaMap($this->schemaMap);
-				} elseif ($this->castSchema) {
+				} elseif ( $this->castSchema ) {
 					$item->withSchema($this->castSchema);
 				}
 				return $item->toArray();
