@@ -2789,6 +2789,73 @@ body {
   margin: 4px;
 }
 
+.zenboards-select--add-member {
+  width: auto;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+}
+
+.zenboards-select--add-member .zenboards-select__control {
+  background: transparent;
+  color: var(--zenboards-font-black);
+  border: none;
+  min-height: auto;
+  padding: 4px 8px;
+  width: -moz-fit-content;
+  width: fit-content;
+}
+
+.zenboards-select--add-member .zenboards-select__value-container {
+  padding: 0;
+}
+
+.zenboards-select--add-member .zenboards-select__indicator-separator {
+  display: none;
+}
+
+.zenboards-select--add-member .zenboards-select__indicator {
+  padding: 0;
+  margin-right: 4px;
+}
+
+.zenboards-select--add-member .zenboards-select__input-container {
+  padding: 0;
+  margin: 0;
+}
+
+.zenboards-select--add-member .zenboards-select__single-value {
+  margin: 0;
+}
+
+.zenboards-select--add-member .zenboards-select__placeholder {
+  font-size: 14px;
+  color: var(--zenboards-font-color);
+  font-weight: 500;
+}
+
+.zenboards-select--add-member .zenboards-select__dropdown-indicator {
+  padding: 0;
+  color: var(--zenboards-font-color);
+  font-weight: 500;
+}
+
+.zenboards-select--add-member .zenboards-select__option {
+  width: 100%;
+}
+
+.zenboards-select--add-member .zenboards-select__menu {
+  padding: 0 4px;
+  white-space: nowrap;
+  width: -moz-fit-content;
+  width: fit-content;
+}
+
+.zenboards-select--add-member .zenboards-select__menu-list {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
 .react-datepicker {
   border: none;
   padding: 0px;

@@ -15,11 +15,6 @@ import { MdOutlineSettings } from 'react-icons/md';
 import ZenBoardsTooltip from '@ZBComponents/ZenBoardsTooltip';
 import AddMemberToProjectDrawer from './AddMemberToProjectDrawer';
 
-const roleSelect = [
-	{ label: __('Admin', 'zenboards'), value: 'admin' },
-	{ label: __('Member', 'zenboards'), value: 'member' },
-];
-
 const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 	const { values, setFieldValue } = useFormikContext();
 	const dispatch = useDispatch();
@@ -28,7 +23,12 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 	const [search, setSearch] = useState("");
 	const [searchSelectedMembers, setSearchSelectedMembers] = useState("");
 	const [loading, setLoading] = useState(false);
-	const [addRole, setAddRole] = useState('');
+	const [addRole, setAddRole] = useState('member');
+
+	const roleSelect = [
+		{ label: __('Admin', 'zenboards'), value: 'admin' },
+		{ label: __('Member', 'zenboards'), value: 'member' },
+	];
 
 	const users = useSelector(state => state.settings.users);
 
@@ -57,15 +57,20 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 	// Filter users for adding (exclude already selected)
 	useEffect(() => {
 		if (search) {
-			const filtered = users.filter(member => {
-				const name = `${member.first_name} ${member.last_name}`
-				return name.toLowerCase().includes(searchSelectedMembers.toLowerCase())
-			})
+			const selectedMemberIds = (values.selectedMembers || []).map(m => m.id);
+			const filtered = totalWPUsers.filter(user => {
+				if (selectedMemberIds.includes(user.id)) return false;
+				const searchLower = search.toLowerCase();
+				return (
+					user.name.toLowerCase().includes(searchLower) ||
+					user.email.toLowerCase().includes(searchLower)
+				);
+			});
 			setFilteredUsers(filtered);
 		} else {
 			setFilteredUsers([]);
 		}
-	}, [search]);
+	}, [search, totalWPUsers, values.selectedMembers]);
 
 	// Filter selected members for display
 	const displayedMembers = (values.selectedMembers || []).filter(member =>
@@ -73,21 +78,11 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 	);
 
 	const handleAddMember = (user) => {
-		if (!addRole) {
-			dispatch(
-				showNotification({
-					message: __('Please select role.', 'zenboards'),
-					isShow: true,
-					type: 'error',
-				})
-			);
-			return;
-		}
-
 		const currentMembers = values.selectedMembers || [];
 		if (!currentMembers.find(m => m.id === user.id)) {
 			setFieldValue('selectedMembers', [...currentMembers, { ...user, role: addRole }]);
 			setSearch("");
+			setAddRole('member');
 
 			dispatch(
 				showNotification({
@@ -105,17 +100,6 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 	};
 
 	const handleAddMemberToProject = (payload) => {
-		if (!addRole) {
-			dispatch(
-				showNotification({
-					message: __('Please select role.', 'zenboards'),
-					isShow: true,
-					type: 'error',
-				})
-			);
-			return;
-		}
-
 		makeRequest('add_project_member', {
 			user_id: payload.id,
 			id: values?.id,
@@ -129,6 +113,17 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 				type: 'success',
 			})
 		);
+
+		setSearch("");
+		setAddRole('member');
+	};
+
+	const handleRoleChange = (userId, newRole) => {
+		const currentMembers = values.selectedMembers || [];
+		const updatedMembers = currentMembers.map(member =>
+			member.id === userId ? { ...member, role: newRole } : member
+		);
+		setFieldValue('selectedMembers', updatedMembers);
 	};
 
 	return (
@@ -261,12 +256,14 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 				filteredUsers={filteredUsers}
 				displayedMembers={displayedMembers}
 				handleAddMemberToProject={handleAddMemberToProject}
-				ROLE_OPTIONS={roleSelect}
+				roleSelect={roleSelect}
 				searchSelectedMembers={searchSelectedMembers}
+				setSearchSelectedMembers={setSearchSelectedMembers}
 				addRole={addRole}
 				setAddRole={setAddRole}
 				handleRemoveMember={handleRemoveMember}
 				handleAddMember={handleAddMember}
+				handleRoleChange={handleRoleChange}
 			/>
 		</Flex>
 	);
