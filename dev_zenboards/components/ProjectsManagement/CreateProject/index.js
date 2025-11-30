@@ -6,7 +6,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { getInitialValues } from '../helper';
 import { createProject, getProjects } from '@ZBRedux/slices/projectSlice/projectSlice';
 import { createBoard, getAllBoards } from '@ZBRedux/slices/BoardSlice/BoardSlice';
-import { current_user_id, initialColumnData } from '@ZBUtils/helper';
+import { current_user_id, initialColumnData, makeRequest } from '@ZBUtils/helper';
 import { createColumn } from '@ZBRedux/slices/BoardSlice/columns/columns';
 import { addMemberToBoard } from '@ZBRedux/slices/BoardSlice/boardMember/boardMember';
 import { getFolders } from '@ZBRedux/slices/projectSlice/folderActions';
@@ -66,48 +66,59 @@ const CreateProject = ({ toggleOpen }) => {
 						);
 
 						// 4. Add current user to board
-						await dispatch(addMemberToBoard({
-							board_id: boardPayload?.board_id,
-							user_id: current_user_id
-						}));
+						// await dispatch(addMemberToBoard({
+						// 	board_id: boardPayload?.board_id,
+						// 	user_id: current_user_id
+						// }));
 
 						// 5. Add selected members to the board
-						if (values?.selectedMembers && values?.selectedMembers.length > 0) {
-							await Promise.all(
-								values?.selectedMembers.map(member =>
-									dispatch(addMemberToBoard({
-										board_id: boardPayload?.board_id,
-										user_id: member.id
-									}))
-								)
-							);
-						}
+						// if (values?.selectedMembers && values?.selectedMembers.length > 0) {
+						// 	await Promise.all(
+						// 		values?.selectedMembers.map(member =>
+						// 			dispatch(addMemberToBoard({
+						// 				board_id: boardPayload?.board_id,
+						// 				user_id: member.id
+						// 			}))
+						// 		)
+						// 	);
+						// }
 					});
 				});
 			} else {
 				// Update project if id exists
 				const projectBoard = boards?.data?.find((board) => board?.project_id === values?.id);
+				const {selectedMembers} = values;
+				console.log({selectedMembers})
+				if(!!selectedMembers.length) {
+					selectedMembers.forEach(element => {
+						makeRequest('add_project_member', {
+							user_id: element.id,
+							id: values?.id,
+							role: element.role,
+						});
+					}); 
+				}
 
 				await dispatch(createProject(values));
 				actions.setSubmitting(false);
 				onRequestClose();
 
 				// Update board members if members changed
-				if (projectBoard && values?.selectedMembers) {
-					const currentMemberIds = projectBoard?.board_assignee?.map(m => m.id) || [];
-					const newMemberIds = values.selectedMembers.map(m => m.id);
+				// if (projectBoard && values?.selectedMembers) {
+					// const currentMemberIds = projectBoard?.board_assignee?.map(m => m.id) || [];
+					// const newMemberIds = values.selectedMembers.map(m => m.id);
 
 					// Add new members
-					const membersToAdd = values?.selectedMembers.filter(m => !currentMemberIds.includes(m.id));
-					await Promise.all(
-						membersToAdd.map(member =>
-							dispatch(addMemberToBoard({
-								board_id: projectBoard?.board_id,
-								user_id: member?.id
-							}))
-						)
-					);
-				}
+					// const membersToAdd = values?.selectedMembers.filter(m => !currentMemberIds.includes(m.id));
+					// await Promise.all(
+					// 	membersToAdd.map(member =>
+					// 		dispatch(addMemberToBoard({
+					// 			board_id: projectBoard?.board_id,
+					// 			user_id: member?.id
+					// 		}))
+					// 	)
+					// );
+				// }
 			}
 		} catch (error) {
 			console.error("Error in onSubmitHandler:", error);

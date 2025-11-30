@@ -72,6 +72,14 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 		}
 	}, [search, totalWPUsers, values.selectedMembers]);
 
+	useEffect(() => {
+		if(!!values.id) {
+			makeRequest('get_project_members', {project_id: values.id}).then(res => {
+				console.log({res})
+			});
+		}
+	}, [values.id])
+
 	// Filter selected members for display
 	const displayedMembers = (values.selectedMembers || []).filter(member =>
 		member.name.toLowerCase().includes(searchSelectedMembers.toLowerCase())
