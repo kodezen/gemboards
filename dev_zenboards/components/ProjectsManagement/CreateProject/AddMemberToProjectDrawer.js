@@ -1,12 +1,13 @@
 import React from 'react';
 import {
-    Text, Flex, Input, Drawer, Button, Portal, CloseButton, Avatar, InputGroup, Box, HStack, RadioGroup
+    Text, Flex, Input, Drawer, Button, Portal, CloseButton, Avatar, InputGroup, Box,
 } from '@chakra-ui/react';
 import { useFormikContext } from 'formik';
 import { __ } from '@wordpress/i18n';
 import { CiSearch } from 'react-icons/ci';
 import { IoClose } from 'react-icons/io5';
 import { cancelSm } from '../../../../assets/scss/chakra';
+import Select from 'react-select';
 
 const AddMemberToProjectDrawer = ({
     drawerOpen,
@@ -46,7 +47,7 @@ const AddMemberToProjectDrawer = ({
                         </Drawer.Header>
 
                         <Drawer.Body p={6}>
-                            <Flex flexDirection="column" gap="16px" width="100%" overflowY="auto">
+                            <Flex flexDirection="column" gap="16px" width="100%">
                                 <Flex flexDirection="column" gap="8px">
                                     <Text fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-black)">
                                         {__('Add Members', 'zenboards')}
@@ -69,7 +70,6 @@ const AddMemberToProjectDrawer = ({
                                 {search && filteredUsers.length > 0 && (
                                     <Flex
                                         flexDirection="column"
-                                        overflowY="auto"
                                         border="1px solid var(--zenboards-border-color)"
                                         bg="white"
                                     >
@@ -105,24 +105,15 @@ const AddMemberToProjectDrawer = ({
                                                     </Box>
                                                 </Flex>
 
-                                                <RadioGroup.Root
-                                                    value={addRole}
-                                                    onValueChange={(details) => setAddRole(details.value)}
-                                                    colorPalette="blue"
-                                                    size="sm"
-                                                >
-                                                    <HStack gap="4">
-                                                        {roleSelect.map((role) => (
-                                                            <RadioGroup.Item key={role.value} value={role.value} defaultValue={role.value}>
-                                                                <RadioGroup.ItemHiddenInput />
-                                                                <RadioGroup.ItemIndicator />
-                                                                <RadioGroup.ItemText fontSize="sm">
-                                                                    {role.label}
-                                                                </RadioGroup.ItemText>
-                                                            </RadioGroup.Item>
-                                                        ))}
-                                                    </HStack>
-                                                </RadioGroup.Root>
+                                                <Select
+                                                    value={roleSelect.find(role => role.value === addRole)}
+                                                    onChange={(selectedOption) => setAddRole(selectedOption.value)}
+                                                    options={roleSelect}
+                                                    placeholder={__('Select role', 'zenboards')}
+                                                    isSearchable={false}
+                                                    classNamePrefix="zenboards-select"
+                                                    className="zenboards-select zenboards-select--add-member"
+                                                />
                                             </Flex>
                                         ))}
                                     </Flex>
@@ -151,13 +142,13 @@ const AddMemberToProjectDrawer = ({
                                             </InputGroup>
                                         </Flex>
 
-                                        <Flex flexDirection="column" gap="8px" maxHeight="400px" overflowY="auto">
+                                        <Flex flexDirection="column" gap="8px">
                                             {displayedMembers.map((member) => (
                                                 <Flex align="center" gap={2} key={member?.id}>
                                                     <Flex
                                                         align="center"
                                                         justify="space-between"
-                                                        p={3}
+                                                        p="12px 4px 12px 12px"
                                                         border="1px solid var(--zenboards-border-color)"
                                                         borderRadius="4px"
                                                         bg="white"
@@ -177,25 +168,17 @@ const AddMemberToProjectDrawer = ({
                                                             </Box>
                                                         </Flex>
 
-                                                        <RadioGroup.Root
-                                                            value={member?.role}
-                                                            onValueChange={(details) => handleRoleChange(member?.id, details.value)}
-                                                            colorPalette="blue"
-                                                            size="sm"
-                                                        >
-                                                            <HStack gap="4">
-                                                                {roleSelect.map((role) => (
-                                                                    <RadioGroup.Item key={role.value} value={role.value} defaultValue={role.value}>
-                                                                        <RadioGroup.ItemHiddenInput />
-                                                                        <RadioGroup.ItemIndicator />
-                                                                        <RadioGroup.ItemText fontSize="sm">
-                                                                            {role.label}
-                                                                        </RadioGroup.ItemText>
-                                                                    </RadioGroup.Item>
-                                                                ))}
-                                                            </HStack>
-                                                        </RadioGroup.Root>
+                                                        <Select
+                                                            // value={roleSelect.find(role => role.value === addRole)}
+                                                            // onChange={(selectedOption) => setAddRole(selectedOption.value)}
+                                                            options={roleSelect}
+                                                            placeholder={__('Select role', 'zenboards')}
+                                                            isSearchable={false}
+                                                            classNamePrefix="zenboards-select"
+                                                            className="zenboards-select zenboards-select--add-member"
+                                                        />
                                                     </Flex>
+
 
                                                     <Button
                                                         {...cancelSm}

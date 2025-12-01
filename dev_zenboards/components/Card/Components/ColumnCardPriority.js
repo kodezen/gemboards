@@ -32,11 +32,11 @@ const ColumnCardPriority = ({ priorityOptions, priorityValue, isListTab }) => {
                 priorityOptions.find(
                     opt =>
                         opt.value === values?.priority?.slug ||
-                        opt.value === values.priority
+                        opt.value === values?.priority
                 ) || null
             }
             onChange={(selected) => {
-                const currentValue = values?.priority?.slug || values.priority;
+                const currentValue = values?.priority?.slug || values?.priority;
                 if (selected?.value === currentValue) {
                     setFieldValue("priority", "");
                 } else {

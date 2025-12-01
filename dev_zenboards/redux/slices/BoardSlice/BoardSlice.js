@@ -1,4 +1,4 @@
-import { createAsyncThunk, createSlice, current } from "@reduxjs/toolkit";
+import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import { API, current_user_id, getColumnData, getInitialCardData, makeRequest, namespace, rest_url } from "@ZBUtils/helper";
 import { showNotification } from "../notificationSlice/notificationSlice";
 import { __ } from "@wordpress/i18n";
@@ -7,7 +7,6 @@ import { archiveCard, createCard, deleteCard, moveCard, sortCardOrder, updateCar
 import { addMemberToBoard, getMemberListOfBoard, removeMemberFromBoard } from "./boardMember/boardMember";
 import { addMemberToCard, removeMemberFromCard } from "./cardMember/cardMember";
 import { addTaskComment, deleteTaskComment, updateTaskComment } from "./comments/comments";
-import { addCheckListInCard, deleteCheckListInCard, toggleCheckListItem } from "./checkList/checkList";
 import { setTaskPriority, createLabel, deleteLabel, updateTaskLabels } from "./TaskDetailsActions/TaskDetailsActions";
 import { deleteProject } from "../projectSlice/projectSlice";
 import { completeSprint, createSprint, deleteSprint, startSprint, updateSprint } from "./sprints/sprints";

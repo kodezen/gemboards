@@ -1,19 +1,17 @@
 import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { Flex, Text, Input, Table, Box } from '@chakra-ui/react';
+import { Text, Input } from '@chakra-ui/react';
 import { copyToClipboard, site_url, sliceString } from '@ZBUtils/helper';
 import ZBMenu from '@ZBComponents/Chakra/ZBMenu';
 import { useDispatch, useSelector } from 'react-redux';
 import { archiveCard, deleteCard, updateCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
 import { removeMemberFromCard } from '@ZBRedux/slices/BoardSlice/cardMember/cardMember';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import { useFormikContext } from 'formik';
 import ResizeAbleTextArea from '@ZBComponents/ResizeAbleTextArea';
 import ZenBoardsTooltip from '@ZBComponents/ZenBoardsTooltip';
-import ColumnCardTitle from './Components/ColumnCardTitle';
-import ColumnCardPriority from './Components/ColumnCardPriority';
-import ColumnCardAddMember from './Components/ColumnCardAddMember';
-import ColumnCardDate from './Components/ColumnCardDate';
+import KanbanColumnCard from './KanbanColumnCard';
+import ScrumColumnCard from './ScrumColumnCard';
 
 //icons
 import { MdOutlineEdit } from "react-icons/md";
@@ -35,11 +33,11 @@ const ColumnCard = ({
     setOpenCardId,
     disableAssigneeEdit = false,
     listeners,
+    cardProps,
 }) => {
-    const { data: kanabanBoard, scrumBoards } = useSelector((state) => state.boards);
-    const boards = [...kanabanBoard, ...scrumBoards];
-    const { boardId: urlBoardId } = useParams();
-    const { values, setFieldValue, handleSubmit } = useFormikContext();
+    const { data: kanbanBoard, scrumBoards } = useSelector((state) => state.boards);
+    const boards = [...kanbanBoard, ...scrumBoards];
+    const { values, setFieldValue, } = useFormikContext();
     const formCard = values || {};
     const [isEditingTitle, setIsEditingTitle] = useState(false);
     const [titleDraft, setTitleDraft] = useState(title);
@@ -47,10 +45,8 @@ const ColumnCard = ({
     const [searchQuery, setSearchQuery] = useState('');
     const [filteredMembers, setFilteredMembers] = useState([]);
     const [isOpenAddDate, setOpenAddDate] = useState(false);
-    const [openAddMembers, setOpenAddMembers] = useState(false);
     const { boardId } = useParams();
     const dispatch = useDispatch();
-    const navigate = useNavigate();
 
     const currentBoardMembers = boards?.find((item) => parseInt(item.id) === parseInt(boardId))?.board_assignee || [];
     const [isRowHovered, setIsRowHovered] = useState(false);
@@ -73,10 +69,11 @@ const ColumnCard = ({
         } else setFilteredMembers(currentBoardMembers);
     }, [searchQuery]);
 
-    const currentBoard = [...kanabanBoard, ...scrumBoards].find(
+    const currentBoard = [...kanbanBoard, ...scrumBoards].find(
         (item) => Number(item?.id) === Number(boardId)
     );
     const isScrumBoard = currentBoard?.board_type === 'scrum';
+    const isKanbanBoard = currentBoard?.board_type === 'kanban';
     const tabView = isScrumBoard
         ? (localStorage.getItem("zb-board-scrum") || "ActiveSprint")
         : (localStorage.getItem("zb-board-kanaban") || "List");
@@ -200,133 +197,56 @@ const ColumnCard = ({
 
     const hasAssignees = values?.assignees && values?.assignees?.length > 0;
 
+    const updateProps = {
+        cardData,
+        title,
+        columnId,
+        cardId,
+        taskId,
+        cardIndex,
+        columnIndex,
+        setOpenCardId,
+        disableAssigneeEdit,
+        listeners,
+        priorityOptions,
+        columnTile,
+        columnMenu,
+        dueDate,
+        priorityValue,
+        hasAssignees,
+        filteredMembers,
+        isOpenAddDate,
+        isRowHovered,
+        isMenuOpen,
+        setIsRowHovered,
+        setIsMenuOpen,
+        isEditingTitle,
+        boardId,
+        titleDraft,
+        handleDone,
+        setIsEditingTitle,
+        isListTab,
+        handleRemoveMember,
+        formCard,
+        setOpenAddDate,
+        tabView,
+        currentBoard
+    };
+
     return (
         <>
-            {isListTab ? (
-                <>
-                    <Table.Root size="sm" margin={0}>
-                        <Table.Body>
-                            <Table.Row
-                                {...listeners}
-                                onMouseEnter={() => setIsRowHovered(true)}
-                                onMouseLeave={() => setIsRowHovered(false)}
-                                style={{
-                                    backgroundColor: isMenuOpen || isRowHovered ? 'var(--zenboards-secondary-color)' : undefined,
-                                    transition: "background-color 0.2s ease-in-out"
-                                }}
-                            >
-                                <Table.Cell htmlWidth="55%" cursor="pointer" padding="8px 12px">
-                                    <ColumnCardTitle
-                                        isEditingTitle={isEditingTitle}
-                                        boardId={boardId}
-                                        taskId={taskId}
-                                        titleDraft={titleDraft}
-                                        handleDone={handleDone}
-                                        isMenuOpen={isMenuOpen}
-                                        isRowHovered={isRowHovered}
-                                        columnMenu={columnMenu}
-                                        columnTile={columnTile}
-                                        setIsEditingTitle={setIsEditingTitle}
-                                        isListTab={isListTab}
-                                        setOpenCardId={setOpenCardId}
-                                        navigate={navigate}
-                                    />
-                                </Table.Cell>
+            {isKanbanBoard && (
+                <KanbanColumnCard
+                    {...updateProps}
+                    {...cardProps}
+                />
+            )}
 
-                                <Table.Cell htmlWidth="15%" padding="4px 12px">
-                                    <ColumnCardAddMember
-                                        hasAssignees={hasAssignees}
-                                        disableAssigneeEdit={disableAssigneeEdit}
-                                        handleRemoveMember={handleRemoveMember}
-                                        cardData={cardData}
-                                        btnStyles={{ bg: "var(--zenboards-secondary-color)", color: "var(--zenboards-font-black)", minWidth: "auto", width: "auto", borderRadius: "full" }}
-                                    />
-                                </Table.Cell>
-
-                                <Table.Cell htmlWidth="15%" padding="8px 12px">
-                                    <ColumnCardDate
-                                        dueDate={dueDate}
-                                        setOpenAddDate={setOpenAddDate}
-                                        isOpenAddDate={isOpenAddDate}
-                                        columnIndex={columnIndex}
-                                        cardIndex={cardIndex}
-                                        formCard={formCard}
-                                        isListTab={isListTab}
-                                    />
-                                </Table.Cell>
-
-                                <Table.Cell htmlWidth="15%" padding="8px 12px">
-                                    <ColumnCardPriority
-                                        priorityOptions={priorityOptions}
-                                        priorityValue={priorityValue}
-                                        isListTab={isListTab}
-                                    />
-                                </Table.Cell>
-                            </Table.Row>
-                        </Table.Body>
-                    </Table.Root>
-                </>
-            ) : (
-                <Flex
-                    cursor="pointer"
-                    direction="column"
-                    gap="6px"
-                    bg="#ffffff"
-                    border="1px solid var(--zenboards-border-color)"
-                    borderRadius="4px"
-                    boxShadow="var(--zenboards-box-shadow)"
-                    onMouseEnter={() => setIsRowHovered(true)}
-                    onMouseLeave={() => setIsRowHovered(false)}
-                    {...listeners}
-                >
-                    <ColumnCardTitle
-                        isEditingTitle={isEditingTitle}
-                        boardId={boardId}
-                        taskId={taskId}
-                        titleDraft={titleDraft}
-                        handleDone={handleDone}
-                        isMenuOpen={isMenuOpen}
-                        isRowHovered={isRowHovered}
-                        columnMenu={columnMenu}
-                        columnTile={columnTile}
-                        setIsEditingTitle={setIsEditingTitle}
-                        isListTab={isListTab}
-                        setOpenCardId={setOpenCardId}
-                        navigate={navigate}
-                    />
-
-                    <Box borderTop="1px solid var(--zenboards-border-color)">
-                        <Flex alignItems="center" flexWrap="wrap" gap={2} padding="6px 12px">
-                            <ColumnCardAddMember
-                                isListTab={isListTab}
-                                hasAssignees={hasAssignees}
-                                disableAssigneeEdit={disableAssigneeEdit}
-                                handleRemoveMember={handleRemoveMember}
-                                cardData={cardData}
-                                btnStyles={{ mt: !hasAssignees ? "-16px" : "-12px", padding: !hasAssignees && !isListTab ? "4px" : "0px", border: !hasAssignees ? "1px solid var(--zenboards-border-color)" : "none" }}
-                                height="20px"
-                            />
-
-                            <ColumnCardDate
-                                dueDate={dueDate}
-                                setOpenAddDate={setOpenAddDate}
-                                isOpenAddDate={isOpenAddDate}
-                                columnIndex={columnIndex}
-                                cardIndex={cardIndex}
-                                formCard={formCard}
-                                isListTab={isListTab}
-                                btnStyles={{ padding: "4px", border: "1px solid var(--zenboards-border-color)" }}
-                            />
-
-                            <ColumnCardPriority
-                                priorityOptions={priorityOptions}
-                                priorityValue={priorityValue}
-                                isListTab={isListTab}
-                                btnStyles={{ padding: "4px", border: "1px solid var(--zenboards-border-color)" }}
-                            />
-                        </Flex>
-                    </Box >
-                </Flex >
+            {isScrumBoard && (
+                <ScrumColumnCard
+                    {...updateProps}
+                    {...cardProps}
+                />
             )}
         </>
     );

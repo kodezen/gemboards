@@ -5,7 +5,7 @@ import { CSS } from '@dnd-kit/utilities';
 import { useDndMonitor } from '@dnd-kit/core';
 import { Formik } from 'formik';
 import { useDispatch } from 'react-redux';
-import { createCard, updateCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
+import { updateCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
 import ColumnCard from './ColumnCard';
 import AutoSave from '@ZBComponents/Formik/AutoSave';
 
@@ -47,6 +47,28 @@ const SortableCard = ({
         onDragCancel: () => setIsSorting(false),
     });
 
+    const cardProps = {
+        taskId: card.task_id,
+        cardIndex,
+        columnIndex,
+        title: card.title,
+        cardData: card,
+        date_time: card.date_time,
+        assignee: card.assignees,
+        columnId,
+        cardId: card.id,
+        openCardId,
+        setOpenCardId,
+        disableAssigneeEdit: isSorting,
+        priority: card.priority,
+        due_date: card.due_date,
+        disablePriorityEdit: isSorting,
+        disableDateEdit: isSorting,
+        onPriorityChange: onCardPriorityChange,
+        onDateChange: onCardDateChange,
+        listeners,
+    };
+
     return (
         <Box
             ref={setNodeRef}
@@ -65,10 +87,10 @@ const SortableCard = ({
                 onSubmit={(values) => {
                     const payload = {
                         ...values,
-                        due_date: values.due_date ? values.due_date : "",
-                        labels: values.labels.length === 0 ? "" : values.labels,
-                        priority: values.priority,
-                        assignees: values.assignees.map(item => item.id).join(','), //'1,2'
+                        due_date: values?.due_date ? values?.due_date : "",
+                        labels: values?.labels.length === 0 ? "" : values?.labels,
+                        priority: values?.priority,
+                        assignees: values?.assignees.map(item => item.id).join(','), //'1,2'
                     };
 
                     if (payload.id) {
@@ -78,27 +100,7 @@ const SortableCard = ({
             >
                 <>
                     <AutoSave debounceMs={500} />
-                    <ColumnCard
-                        taskId={card.task_id}
-                        cardIndex={cardIndex}
-                        columnIndex={columnIndex}
-                        title={card.title}
-                        cardData={card}
-                        date_time={card.date_time}
-                        assignee={card.assignees}
-                        columnId={columnId}
-                        cardId={card.id}
-                        openCardId={openCardId}
-                        setOpenCardId={setOpenCardId}
-                        disableAssigneeEdit={isSorting}
-                        priority={card.priority}
-                        due_date={card.due_date}
-                        disablePriorityEdit={isSorting}
-                        disableDateEdit={isSorting}
-                        onPriorityChange={onCardPriorityChange}
-                        onDateChange={onCardDateChange}
-                        listeners={listeners}
-                    />
+                    <ColumnCard cardProps={cardProps} />
                 </>
             </Formik>
         </Box>

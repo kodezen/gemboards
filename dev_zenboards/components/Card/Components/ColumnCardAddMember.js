@@ -19,7 +19,7 @@ const ColumnCardAddMember = ({ hasAssignees, disableAssigneeEdit, handleRemoveMe
                     {hasAssignees ? (
                         <>
                             <AvatarGroup size="xs" stacking="last-on-top" onClick={() => setOpenAddMembers(true)} cursor="pointer">
-                                {values.assignees.slice(0, 2).map((item) => (
+                                {values?.assignees.slice(0, 2).map((item) => (
                                     <Avatar.Root key={item.name || item.id} className="zenboards-avatar" boxSize="24px">
                                         <Avatar.Fallback name={item.name || item.id} />
                                         <Avatar.Image
@@ -48,9 +48,9 @@ const ColumnCardAddMember = ({ hasAssignees, disableAssigneeEdit, handleRemoveMe
                                                     e.stopPropagation();
                                                     dispatch(
                                                         removeMemberFromCard({
-                                                            board_id: values.board_id,
-                                                            column_id: values.column_id,
-                                                            card_id: values.id,
+                                                            board_id: values?.board_id,
+                                                            column_id: values?.column_id,
+                                                            card_id: values?.id,
                                                             user_id: item.id,
                                                         })
                                                     );
@@ -61,9 +61,9 @@ const ColumnCardAddMember = ({ hasAssignees, disableAssigneeEdit, handleRemoveMe
                                         )}
                                     </Avatar.Root>
                                 ))}
-                                {values.assignees.length > 2 && (
+                                {values?.assignees.length > 2 && (
                                     <Avatar.Root boxSize="24px">
-                                        <Avatar.Fallback>+{values.assignees.length - 2}</Avatar.Fallback>
+                                        <Avatar.Fallback>+{values?.assignees.length - 2}</Avatar.Fallback>
                                     </Avatar.Root>
                                 )}
                             </AvatarGroup>

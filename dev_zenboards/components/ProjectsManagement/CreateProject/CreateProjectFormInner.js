@@ -6,7 +6,7 @@ import { Field, useFormikContext } from 'formik';
 import { __ } from '@wordpress/i18n';
 import ItemBackground from '@ZBComponents/ItemBackground/ItemBackground';
 import { generateSlug, makeRequest } from '@ZBUtils/helper';
-import { useDispatch, useSelector } from 'react-redux';
+import { useDispatch } from 'react-redux';
 import { getAllWpUsers } from '@ZBRedux/slices/BoardSlice/BoardSlice';
 import { getAllUsers } from '@ZBRedux/slices/settingSlice/settingSlice';
 import { showNotification } from "@ZBRedux/slices/notificationSlice/notificationSlice";
@@ -29,8 +29,6 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 		{ label: __('Admin', 'zenboards'), value: 'admin' },
 		{ label: __('Member', 'zenboards'), value: 'member' },
 	];
-
-	const users = useSelector(state => state.settings.users);
 
 	useEffect(() => {
 		dispatch(getAllUsers())
@@ -73,14 +71,20 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 	}, [search, totalWPUsers, values.selectedMembers]);
 
 	useEffect(() => {
-		if(!!values.id) {
-			makeRequest('get_project_members', {project_id: values.id}).then(res => {
-				const selectedMemberIds = (res.roles || []).map(m => m.user_id);
-				const filtered = totalWPUsers.filter(user => selectedMemberIds.includes(user.id));
-				setFieldValue('selectedMembers', filtered);
+		if (!!values.id && !!totalWPUsers?.length) {
+			makeRequest('get_project_members', { project_id: values.id }).then(res => {
+				const selectedMember = (res.roles || []).map(m => {
+					return {
+						id: m.id,
+						name: m?.user?.username,
+						role: m?.role,
+						avatar: m?.user.avatar,
+					}
+				});
+				setFieldValue('selectedMembers', selectedMember);
 			});
 		}
-	}, [values.id])
+	}, [values.id, totalWPUsers?.length])
 
 	// Filter selected members for display
 	const displayedMembers = (values.selectedMembers || []).filter(member =>
