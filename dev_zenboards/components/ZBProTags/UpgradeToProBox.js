@@ -18,8 +18,10 @@ const UpgradeToProBox = () => {
     const settings = useSelector((state) => state?.settings?.data);
     const dispatch = useDispatch();
     useEffect(() => {
-        dispatch(getSettings())
-    }, []);
+        if(!settings) {
+            dispatch(getSettings())
+        }
+    }, [settings]);
 
     return (
         <Box p={2} display="flex" alignItems="center" flexDirection="row" width="656px">

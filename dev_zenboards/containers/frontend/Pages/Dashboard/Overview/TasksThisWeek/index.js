@@ -31,7 +31,9 @@ const TaskThisWeek = () => {
   const dashboard = useSelector((state) => state.dashboard.data);
   const dispatch = useDispatch();
   useEffect(() => {
-    dispatch(getDashboardWeekTasks());
+    if(!dashboard.weekTasks || (dashboard.weekTasks && !dashboard.weekTasks?.length <= 1)) {
+      dispatch(getDashboardWeekTasks());
+    }
   }, [])
 
   {/* Tasks some data issues can not be fixed because of tasks boards issues i can not create dynamic data for it */ }

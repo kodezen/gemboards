@@ -11,22 +11,6 @@ import { setTaskPriority, createLabel, deleteLabel, updateTaskLabels } from "./T
 import { deleteProject } from "../projectSlice/projectSlice";
 import { completeSprint, createSprint, deleteSprint, startSprint, updateSprint } from "./sprints/sprints";
 
-export const getAllWpUsers = createAsyncThunk('zenBoards/getAllWpUsers', async (_, thunkAPI) => {
-    if (current_user_id === "0" || !current_user_id) return;
-    try {
-        const response = await API.get(`${rest_url}wp/v2/users?page=1&per_page=100`);
-        return response.data;
-    } catch (error) {
-        thunkAPI.dispatch(
-            showNotification({
-                message: error,
-                isShow: true,
-                type: 'error',
-            })
-        );
-        return thunkAPI.rejectWithValue(error.message);
-    }
-})
 
 export const getAllBoards = createAsyncThunk('zenBoards/getAllBoards', async (_, thunkAPI) => {
     if (current_user_id === "0" || !current_user_id) return;
@@ -1181,44 +1165,44 @@ const boardSlice = createSlice({
 
                 board.board_assignee = board.board_assignee.filter(item => item.id !== res.user_id);
             })
-            .addCase(getMemberListOfBoard.fulfilled, (state, action) => {
-                const { res, board_id } = action.payload;
+            // .addCase(getMemberListOfBoard.fulfilled, (state, action) => {
+            //     const { res, board_id } = action.payload;
 
-                const scrumBoard = state.scrumBoards.find(b => Number(b.id) === Number(board_id));
-                if (scrumBoard) {
-                    const mergedMembers = [
-                        ...(scrumBoard.board_assignee ?? []),
-                        ...res
-                    ]
+            //     const scrumBoard = state.scrumBoards.find(b => Number(b.id) === Number(board_id));
+            //     if (scrumBoard) {
+            //         const mergedMembers = [
+            //             ...(scrumBoard.board_assignee ?? []),
+            //             ...res
+            //         ]
 
-                    const uniqueMembers = Object.values(
-                        mergedMembers.reduce((acc, member) => {
-                            acc[member.id] = { ...acc[member.id], ...member };
-                            return acc;
-                        }, {})
-                    );
+            //         const uniqueMembers = Object.values(
+            //             mergedMembers.reduce((acc, member) => {
+            //                 acc[member.id] = { ...acc[member.id], ...member };
+            //                 return acc;
+            //             }, {})
+            //         );
 
-                    scrumBoard.board_assignee = uniqueMembers;
-                    return;
-                };
+            //         scrumBoard.board_assignee = uniqueMembers;
+            //         return;
+            //     };
 
-                const board = state.data.find(b => Number(b.id) === Number(board_id));
-                if (!board) return;
+            //     const board = state.data.find(b => Number(b.id) === Number(board_id));
+            //     if (!board) return;
 
-                const mergedMembers = [
-                    ...(board.board_assignee ?? []),
-                    ...res
-                ];
+            //     const mergedMembers = [
+            //         ...(board.board_assignee ?? []),
+            //         ...res
+            //     ];
 
-                const uniqueMembers = Object.values(
-                    mergedMembers.reduce((acc, member) => {
-                        acc[member.id] = { ...acc[member.id], ...member };
-                        return acc;
-                    }, {})
-                );
+            //     const uniqueMembers = Object.values(
+            //         mergedMembers.reduce((acc, member) => {
+            //             acc[member.id] = { ...acc[member.id], ...member };
+            //             return acc;
+            //         }, {})
+            //     );
 
-                board.board_assignee = uniqueMembers;
-            })
+            //     board.board_assignee = uniqueMembers;
+            // })
             // card management
             .addCase(addMemberToCard.fulfilled, (state, action) => {
                 const { res, board_id, column_id, card_id, sprint_id } = action.payload;

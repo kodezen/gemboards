@@ -32,9 +32,6 @@ import { useSearchParams } from 'react-router-dom';
 
 
 const UserRole = () => {
-  // const totalUsers = users.length;
-  // const perPageUsers = 10;
-  // const currentPage = 1;
   const [dialogOpen, setDialogOpen] = useState(false);
   const [searchParams, setSearchParams] = useSearchParams();
   const params = searchParams.get('search') || ''; 
@@ -54,8 +51,9 @@ const UserRole = () => {
 };
 
 useEffect(() => {
-  dispatch(getAllUsers(
-    { page, perPage: per_page ,search: searchParams,}));
+  if(!users?.length) {
+    dispatch(getAllUsers({ page, perPage: per_page}));
+  }
 }, [page, per_page,searchParams]);
 
   const handleManagePermission = (user) => {
@@ -67,6 +65,7 @@ useEffect(() => {
   const searchValue = e.target.value;
   setPage(1);
   setSearchParams(searchValue)
+  dispatch(getAllUsers({search: searchValue}))
 }
 
   return (

@@ -17,30 +17,41 @@ import OverviewSkeleton from './overviewSkeleton';
 
 const Overview = () => {
   const dashboard = useSelector((state) => state.dashboard.data);
-  const [isLoading, setLoading] = useState(false)
+  const [overViewLoading, setOverViewLoading] = useState(true)
+  const [statusOverviewLoading, setStatusOverviewLoading] = useState(true)
   const dispatch = useDispatch();
+
   useEffect(() => {
     (async () => {
-      setLoading(true);
+      setOverViewLoading(true);
       try {
-        await dispatch(getDashboardOverview());
-      } finally {
-        setLoading(false);
-      }
-    })();
+          if(!dashboard?.overview) {
+            await dispatch(getDashboardOverview());
+          }
+        }catch (e) {
+          // console.log({e})
+        } finally {
+          setOverViewLoading(false);
+        }
+      })();
   }, []);
+
   useEffect(() => {
     (async () => {
-      setLoading(true);
+      setStatusOverviewLoading(true);
       try {
-        await dispatch(getDashboardStatusOverview());
+        if(!dashboard?.statusOverview) {
+          await dispatch(getDashboardStatusOverview());
+        }
+      } catch (e) {
+        // console.log({e})
       } finally {
-        setLoading(false);
+        setStatusOverviewLoading(false);
       }
     })();
   }, []);
 
-  if (isLoading) {
+  if (overViewLoading || statusOverviewLoading) {
     return (
       <OverviewSkeleton />
     )

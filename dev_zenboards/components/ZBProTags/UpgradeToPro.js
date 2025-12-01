@@ -17,9 +17,12 @@ const proList = [
 const UpgradeToPro = ({ open, onOpenChange }) => {
     const settings = useSelector((state) => state?.settings?.data);
     const dispatch = useDispatch();
+    
     useEffect(() => {
-        dispatch(getSettings())
-    }, []);
+        if(!settings) {
+            dispatch(getSettings())
+        }
+    }, [settings]);
 
     return (
         <Dialog.Root size="lg" open={open} onOpenChange={(e) => onOpenChange(e.open)} placement="center">

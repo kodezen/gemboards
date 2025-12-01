@@ -15,7 +15,9 @@ const MySettings = () => {
 	const profileSettings = useSelector((state) => state.settings.profileSettings);
 
 	useEffect(() => {
-		dispatch(getProfileSettings());
+		if(!profileSettings) {
+				dispatch(getProfileSettings());
+		}
 	}, [dispatch]);
 
 	return (

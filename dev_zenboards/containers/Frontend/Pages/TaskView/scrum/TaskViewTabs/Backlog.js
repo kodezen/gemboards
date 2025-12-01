@@ -78,9 +78,10 @@ export default function Backlog() {
             const incoming = payload?.sprints || [];
             allColumnsRef.current = incoming;
             setColumns(incoming);
-            dispatch(getMemberListOfBoard(urlBoardId)).then(() => {
+            // Todo: call fetch project member
+            // dispatch(getMemberListOfBoard(urlBoardId)).then(() => {
+                // });
                 setIsLoading(false);
-            });
         });
     }, [urlBoardId]);
 

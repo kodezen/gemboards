@@ -172,7 +172,7 @@ const settingSlice = createSlice({
     name: 'settings',
     initialState: {
         data: {},
-        profileSettings : {},
+        profileSettings : null,
         users: [],
         singleUser: null,
         pagination: {
@@ -197,7 +197,7 @@ const settingSlice = createSlice({
                 state.profileSettings = action.payload;
             })
             .addCase(updateProfileSettings.fulfilled, (state, action) => {
-                 state.profileSettings = action.payload;
+                state.profileSettings = action.payload;
             })
 
             .addCase(getAllUsers.fulfilled, (state, action) => {

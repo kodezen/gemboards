@@ -38,7 +38,9 @@ const Profile = () => {
     };
  
     useEffect(() => {
-        dispatch(getProfileSettings());
+        if(!profileSettings) {
+            dispatch(getProfileSettings());
+        }
     }, []);
 
     return (

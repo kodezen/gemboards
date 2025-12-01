@@ -16,14 +16,16 @@ const AdminSettings = () => {
   const dispatch = useDispatch();
 
   useEffect(() => {
-    dispatch(getSettings())
-  }, []);
+    if(!settings) {
+      dispatch(getSettings())
+    }
+  }, [settings]);
 
   const handleSubmit = (values, action) => {
     action.setSubmitting(true)
     const { websock_status, ...rest } = values;
-    dispatch(updateSettings({ ...rest, websock_status: websock_status ? 'running' : 'stopped' })).then(() => {
-      dispatch(getSettings());
+    dispatch(updateSettings({ ...rest })).then(() => {
+      // dispatch(getSettings());
       if(Number(values.logo) !== Number(settings.logo)) {
         API.get(`wp/v2/media/${values.logo}`).then((res) => {
           window.ZenBoardsGlobal.logo_url = res.data.source_url;

@@ -28,9 +28,11 @@ const Settings = () => {
 
   useEffect(() => {
     if (isUserManageEverything) {
-      dispatch(getSettings());
+      if(!settings) {
+        dispatch(getSettings())
+      }
     }
-  }, [isUserManageEverything])
+  }, [isUserManageEverything, settings])
 
   const onSubmit = async (values, action) => {
     action.setSubmitting(true);

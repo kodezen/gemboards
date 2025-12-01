@@ -25,13 +25,7 @@ const UserNotification = () => {
     const notificationContainerRef = useRef(null);
     const buttonRef = useRef(null);
 
-    useEffect(() => {
-        dispatch(fetchMembersForNotification());
-    }, [])
-
-
     const fetchNotifications = async () => {
-
         return await dispatch(fetchAllNotifications());
     }
 

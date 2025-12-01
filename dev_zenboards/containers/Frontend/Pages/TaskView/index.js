@@ -53,9 +53,10 @@ const TaskView = () => {
             const incoming = payload?.columns || [];
             allColumnsRef.current = incoming;
             setColumns(incoming);
-            dispatch(getMemberListOfBoard(urlBoardId)).then(() => {
-                setIsLoading(false);
-            });
+            // Todo: call fetch project member 
+            // dispatch(getMemberListOfBoard(urlBoardId)).then(() => {
+                // });
+            setIsLoading(false);
         });
     }, [urlBoardId, isBacklogTab]);
 

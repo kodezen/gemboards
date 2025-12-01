@@ -6,8 +6,7 @@ import { Field, useFormikContext } from 'formik';
 import { __ } from '@wordpress/i18n';
 import ItemBackground from '@ZBComponents/ItemBackground/ItemBackground';
 import { generateSlug, makeRequest } from '@ZBUtils/helper';
-import { useDispatch } from 'react-redux';
-import { getAllWpUsers } from '@ZBRedux/slices/BoardSlice/BoardSlice';
+import { useDispatch, useSelector } from 'react-redux';
 import { getAllUsers } from '@ZBRedux/slices/settingSlice/settingSlice';
 import { showNotification } from "@ZBRedux/slices/notificationSlice/notificationSlice";
 import { reactRenderIcon } from '@ZBComponents/IconPicker/helper';
@@ -18,6 +17,7 @@ import AddMemberToProjectDrawer from './AddMemberToProjectDrawer';
 const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 	const { values, setFieldValue } = useFormikContext();
 	const dispatch = useDispatch();
+	const users = useSelector(state => state.settings.users)
 	const [totalWPUsers, setTotalWPUsers] = useState([]);
 	const [filteredUsers, setFilteredUsers] = useState([]);
 	const [search, setSearch] = useState("");
@@ -30,15 +30,11 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 		{ label: __('Member', 'zenboards'), value: 'member' },
 	];
 
-	useEffect(() => {
-		dispatch(getAllUsers())
-	}, [])
-
 	// Load all WordPress users
 	useEffect(() => {
 		const loadData = () => {
 			setLoading(true);
-			dispatch(getAllWpUsers()).then(({ payload }) => {
+			dispatch(getAllUsers()).then(({ payload }) => {
 				const formattedUsers = payload.map((user) => ({
 					id: user.id,
 					name: user.name,
@@ -49,7 +45,9 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 				setLoading(false);
 			});
 		};
-		loadData();
+		if(!users?.length) {
+			loadData();
+		}
 	}, []);
 
 	// Filter users for adding (exclude already selected)

@@ -37,7 +37,9 @@ const TopBar = ({ setToggleOpen, toggleOpen }) => {
     }, [searchQuery])
 
     useEffect(() => {
-        dispatch(getProfileSettings());
+        if(!profileSettings) {
+            dispatch(getProfileSettings());
+        }
     }, []);
 
     return (

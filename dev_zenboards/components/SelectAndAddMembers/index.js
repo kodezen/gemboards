@@ -4,9 +4,9 @@ import { Avatar, Box, Button, Checkbox, Flex, Icon, Input, Separator, Skeleton, 
 //icons
 import { CiSearch } from "react-icons/ci";
 import { useClickOutside } from '@ZBHooks/index';
-import { getAllWpUsers } from '@ZBRedux/slices/BoardSlice/BoardSlice';
 import { useDispatch } from 'react-redux';
 import { MdPersonAddAlt1 } from 'react-icons/md';
+import { getAllUsers } from '@ZBRedux/slices/settingSlice/settingSlice';
 
 const SelectAndAddMembers = ({
     members = [],
@@ -22,6 +22,7 @@ const SelectAndAddMembers = ({
     margin,
 }) => {
     const dispatch = useDispatch();
+	const users = useSelector(state => state.settings.users);
     const containerRef = useRef(null);
     const [open, setOpen] = useState(false);
     useClickOutside(containerRef, () => setOpen(false));
@@ -30,7 +31,7 @@ const SelectAndAddMembers = ({
 
     useEffect(() => {
         const loadData = () => {
-            dispatch(getAllWpUsers()).then(({ payload }) => {
+            dispatch(getAllUsers()).then(({ payload }) => {
                 const filteredUsers = payload.map((user) => ({
                     id: user.id,
                     name: user.name,
@@ -39,7 +40,9 @@ const SelectAndAddMembers = ({
                 setTotalWPUsers(filteredUsers);
             })
         };
-        loadData();
+        if(!users?.length) {
+			loadData();
+		}
     }, []);
 
     const isAssigned = (memberId) => {
