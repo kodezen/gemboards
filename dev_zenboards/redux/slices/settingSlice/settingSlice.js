@@ -77,7 +77,7 @@ export const getAllUsers = createAsyncThunk(
   "zen/getAllUsers",
   async ({ page = 1, perPage = 10, search="" } = {}, thunkAPI) => {
     
-    const params = {}
+    let params = {}
     if(page) params = {...params, page}
     if(perPage) params = {...params, perPage}
     if(search) params = {...params, search}
@@ -185,7 +185,8 @@ const settingSlice = createSlice({
         total: 0,
         total_pages: 0,
         current_page: 1,
-        per_page: 10
+        per_page: 10,
+        isSettingsFetching: false,
       }
     },
     reducers: {
@@ -193,8 +194,15 @@ const settingSlice = createSlice({
     },
     extraReducers: (builder) => {
         builder
+            .addCase(getSettings.pending, (state, action) => {
+              state.isSettingsFetching = true;
+            })
             .addCase(getSettings.fulfilled, (state, action) => {
-                state.data = action.payload;
+              state.data = action.payload;
+              state.isSettingsFetching = false;
+            })
+            .addCase(getSettings.rejected, (state, action) => {
+              state.isSettingsFetching = false;
             })
             .addCase(updateSettings.fulfilled, (state, action) => {
                 state.data = action.payload;

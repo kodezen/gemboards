@@ -50,72 +50,72 @@ const Permission = () => {
 		},
         {
             id: 2,
-            label: __( 'Update Projects', 'zenboards' ),
+            label: __( 'Manage Projects', 'zenboards' ),
             desc: __( 'Allow to Create, update and delete projects.', 'zenboards' ),
             guest: (
                 <Checkbox
-                    name="permissions.update_projects.guest"
-                    defaultValue={values?.permissions?.update_projects.guest}
+                    name="permissions.manage_projects.guest"
+                    defaultValue={values?.permissions?.manage_projects.guest}
                     suffix='justify-center'
                 />
             ),
             member: (
                 <Checkbox
-                    name="permissions.update_projects.member"
-                    defaultValue={values?.permissions?.update_projects.member}
+                    name="permissions.manage_projects.member"
+                    defaultValue={values?.permissions?.manage_projects.member}
                     suffix='justify-center'
                 />
             ),
 
             manager: (
                 <Checkbox
-                    name="permissions.update_projects.manager"
-                    defaultValue={values?.permissions?.update_projects.manager}
+                    name="permissions.manage_projects.manager"
+                    defaultValue={values?.permissions?.manage_projects.manager}
                     suffix='justify-center'
                 />
             ),
             admin: (
                 <Checkbox
-                    name="permissions.update_projects.admin"
-                    defaultValue={values?.permissions?.update_projects.admin}
+                    name="permissions.manage_projects.admin"
+                    defaultValue={values?.permissions?.manage_projects.admin}
                     suffix='justify-center'
                 />
             ),
         },
-        {
-            id: 3,
-            label: __( 'View Projects', 'zenboards' ),
-            desc: __( 'Allow of view projects(boards & tasks).', 'zenboards' ),
-            guest: (
-                <Checkbox
-                    name="permissions.view_projects.guest"
-                    defaultValue={values?.permissions?.view_projects.guest}
-                    suffix='justify-center'
-                />
-            ),
-            member: (
-                <Checkbox
-                    name="permissions.view_projects.member"
-                    defaultValue={values?.permissions?.view_projects.member}
-                    suffix='justify-center'
-                />
-            ),
+        // {
+        //     id: 3,
+        //     label: __( 'View Projects', 'zenboards' ),
+        //     desc: __( 'Allow of view projects(boards & tasks).', 'zenboards' ),
+        //     guest: (
+        //         <Checkbox
+        //             name="permissions.view_projects.guest"
+        //             defaultValue={values?.permissions?.view_projects?.guest}
+        //             suffix='justify-center'
+        //         />
+        //     ),
+        //     member: (
+        //         <Checkbox
+        //             name="permissions.view_projects.member"
+        //             defaultValue={values?.permissions?.view_projects?.member}
+        //             suffix='justify-center'
+        //         />
+        //     ),
 
-            manager: (
-                <Checkbox
-                    name="permissions.view_projects.manager"
-                    defaultValue={values?.permissions?.view_projects.manager}
-                    suffix='justify-center'
-                />
-            ),
-            admin: (
-                <Checkbox
-                    name="permissions.view_projects.admin"
-                    defaultValue={values?.permissions?.view_projects.admin}
-                    suffix='justify-center'
-                />
-            ),
-        },
+        //     manager: (
+        //         <Checkbox
+        //             name="permissions.view_projects.manager"
+        //             defaultValue={values?.permissions?.view_projects?.manager}
+        //             suffix='justify-center'
+        //         />
+        //     ),
+        //     admin: (
+        //         <Checkbox
+        //             name="permissions.view_projects.admin"
+        //             defaultValue={values?.permissions?.view_projects?.admin}
+        //             suffix='justify-center'
+        //         />
+        //     ),
+        // },
         {
             id: 4,
             label: __( 'Manage Tasks', 'zenboards' ),

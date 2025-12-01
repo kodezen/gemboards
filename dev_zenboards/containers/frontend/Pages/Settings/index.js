@@ -1,24 +1,20 @@
-import { Box, Text, Button, Input, Flex, VStack } from '@chakra-ui/react';
+import { Flex, Loader } from '@chakra-ui/react';
 import { __ } from '@wordpress/i18n';
-import ZenTopBar from '@ZBComponents/ZenTopBar';
 import { Formik } from 'formik';
-// import useLocationQuery from '@Hooks/useLocationQuery';
 import LeftBar from './LeftBar';
 import Notifications from './Tabs/Notifications.js';
 import MySettings from './Tabs/MySettings';
 import Permission from './Tabs/Permission';
 import UsersRole from './Tabs/UsersRole';
 import { useLocation } from 'react-router-dom';
-import Trash from './Tabs/Trash';
-import Addons from './Tabs/Addons';
 import { useEffect } from 'react';
-import { getSettings, updateSettings, updateZenboardSettings } from '@ZBRedux/slices/settingSlice/settingSlice';
+import { getSettings, updateSettings } from '@ZBRedux/slices/settingSlice/settingSlice';
 import { useDispatch, useSelector } from 'react-redux';
 import { current_user_can, site_url } from '@ZBUtils/helper';
 import ZenBoardSettings from './Tabs/ZenboardSettings';
 
 const Settings = () => {
-  const settings = useSelector((state) => state?.settings.data);
+  const {data: settings, isSettingsFetching} = useSelector((state) => state?.settings);
   const locationQuery = useLocation();
   const dispatch = useDispatch();
   const isUserManageEverything = current_user_can?.manage_options;
@@ -27,10 +23,8 @@ const Settings = () => {
   const tab = tabMatch ? tabMatch[1] : 'boards-settings';
 
   useEffect(() => {
-    if (isUserManageEverything) {
-      if(!settings) {
-        dispatch(getSettings())
-      }
+    if (isUserManageEverything && (!settings || Object.keys(settings).length === 0)) {
+      dispatch(getSettings());
     }
   }, [isUserManageEverything, settings])
 
@@ -59,19 +53,25 @@ const Settings = () => {
       <LeftBar />
       {tab === 'my-settings' && <MySettings />}
       {tab === 'users-role' && <UsersRole />}
-      <Formik
-        enableReinitialize
-        initialValues={settings}
-        onSubmit={onSubmit}
-      >
-        {() => (
-          <>
-            {tab === 'permission' && <Permission />}
-            {tab === 'notification' && <Notifications />}
-            {tab === 'boards-settings' && <ZenBoardSettings />}
-          </>
-        )}
-      </Formik>
+      {
+        isSettingsFetching ? (
+          <Loader />
+        ) : (
+          <Formik
+            enableReinitialize
+            initialValues={settings}
+            onSubmit={onSubmit}
+          >
+            {() => (
+              <>
+                {tab === 'permission' && <Permission />}
+                {tab === 'notification' && <Notifications />}
+                {tab === 'boards-settings' && <ZenBoardSettings />}
+              </>
+            )}
+          </Formik>
+        )
+      }
       {/* {tab === 'trash' && <Trash />}
         {tab === 'add-ons' && <Addons />} */}
     </Flex>

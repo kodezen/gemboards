@@ -51,10 +51,10 @@ const UserRole = () => {
 };
 
 useEffect(() => {
-  if(!users?.length) {
-    dispatch(getAllUsers({ page, perPage: per_page}));
+  if (!users?.length) {
+    dispatch(getAllUsers());
   }
-}, [page, per_page,searchParams]);
+}, [users]);
 
   const handleManagePermission = (user) => {
     setSelectedUser(user);
