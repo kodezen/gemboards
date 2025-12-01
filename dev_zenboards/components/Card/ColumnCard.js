@@ -33,7 +33,6 @@ const ColumnCard = ({
     setOpenCardId,
     disableAssigneeEdit = false,
     listeners,
-    cardProps,
 }) => {
     const { data: kanbanBoard, scrumBoards } = useSelector((state) => state.boards);
     const boards = [...kanbanBoard, ...scrumBoards];
@@ -73,7 +72,7 @@ const ColumnCard = ({
         (item) => Number(item?.id) === Number(boardId)
     );
     const isScrumBoard = currentBoard?.board_type === 'scrum';
-    const isKanbanBoard = currentBoard?.board_type === 'kanban';
+    const isKanbanBoard = currentBoard?.board_type === 'kanaban';
     const tabView = isScrumBoard
         ? (localStorage.getItem("zb-board-scrum") || "ActiveSprint")
         : (localStorage.getItem("zb-board-kanaban") || "List");
@@ -232,20 +231,18 @@ const ColumnCard = ({
         tabView,
         currentBoard
     };
-
+    
     return (
         <>
             {isKanbanBoard && (
                 <KanbanColumnCard
                     {...updateProps}
-                    {...cardProps}
                 />
             )}
 
             {isScrumBoard && (
                 <ScrumColumnCard
                     {...updateProps}
-                    {...cardProps}
                 />
             )}
         </>

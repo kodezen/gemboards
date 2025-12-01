@@ -46,29 +46,7 @@ const SortableCard = ({
         onDragEnd: () => setIsSorting(false),
         onDragCancel: () => setIsSorting(false),
     });
-
-    const cardProps = {
-        taskId: card.task_id,
-        cardIndex,
-        columnIndex,
-        title: card.title,
-        cardData: card,
-        date_time: card.date_time,
-        assignee: card.assignees,
-        columnId,
-        cardId: card.id,
-        openCardId,
-        setOpenCardId,
-        disableAssigneeEdit: isSorting,
-        priority: card.priority,
-        due_date: card.due_date,
-        disablePriorityEdit: isSorting,
-        disableDateEdit: isSorting,
-        onPriorityChange: onCardPriorityChange,
-        onDateChange: onCardDateChange,
-        listeners,
-    };
-
+    
     return (
         <Box
             ref={setNodeRef}
@@ -100,7 +78,27 @@ const SortableCard = ({
             >
                 <>
                     <AutoSave debounceMs={500} />
-                    <ColumnCard cardProps={cardProps} />
+                    <ColumnCard
+                        taskId={card.task_id}
+                        cardIndex={cardIndex}
+                        columnIndex={columnIndex}
+                        title={card.title}
+                        cardData={card}
+                        date_time={card.date_time}
+                        assignee={card.assignees}
+                        columnId={columnId}
+                        cardId={card.id}
+                        openCardId={openCardId}
+                        setOpenCardId={setOpenCardId}
+                        disableAssigneeEdit={isSorting}
+                        priority={card.priority}
+                        due_date={card.due_date}
+                        disablePriorityEdit={isSorting}
+                        disableDateEdit={isSorting}
+                        onPriorityChange={onCardPriorityChange}
+                        onDateChange={onCardDateChange}
+                        listeners={listeners}
+                    />
                 </>
             </Formik>
         </Box>

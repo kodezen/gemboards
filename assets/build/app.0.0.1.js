@@ -1900,8 +1900,7 @@ const ColumnCard = ({
   columnIndex,
   setOpenCardId,
   disableAssigneeEdit = false,
-  listeners,
-  cardProps
+  listeners
 }) => {
   const {
     data: kanbanBoard,
@@ -1951,7 +1950,7 @@ const ColumnCard = ({
   }, [searchQuery]);
   const currentBoard = [...kanbanBoard, ...scrumBoards].find(item => Number(item?.id) === Number(boardId));
   const isScrumBoard = currentBoard?.board_type === 'scrum';
-  const isKanbanBoard = currentBoard?.board_type === 'kanban';
+  const isKanbanBoard = currentBoard?.board_type === 'kanaban';
   const tabView = isScrumBoard ? localStorage.getItem("zb-board-scrum") || "ActiveSprint" : localStorage.getItem("zb-board-kanaban") || "List";
   const isListTab = tabView === "List" || tabView === "Backlog";
   const priorityOptions = [{
@@ -2186,11 +2185,9 @@ const ColumnCard = ({
   };
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.Fragment, {
     children: [isKanbanBoard && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(_KanbanColumnCard__WEBPACK_IMPORTED_MODULE_13__["default"], {
-      ...updateProps,
-      ...cardProps
+      ...updateProps
     }), isScrumBoard && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_21__.jsx)(_ScrumColumnCard__WEBPACK_IMPORTED_MODULE_14__["default"], {
-      ...updateProps,
-      ...cardProps
+      ...updateProps
     })]
   });
 };
@@ -2591,7 +2588,6 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _styles_scss__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./styles.scss */ "./dev_zenboards/components/Card/styles.scss");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__);
-
 
 
 
@@ -3130,27 +3126,6 @@ const SortableCard = ({
     onDragEnd: () => setIsSorting(false),
     onDragCancel: () => setIsSorting(false)
   });
-  const cardProps = {
-    taskId: card.task_id,
-    cardIndex,
-    columnIndex,
-    title: card.title,
-    cardData: card,
-    date_time: card.date_time,
-    assignee: card.assignees,
-    columnId,
-    cardId: card.id,
-    openCardId,
-    setOpenCardId,
-    disableAssigneeEdit: isSorting,
-    priority: card.priority,
-    due_date: card.due_date,
-    disablePriorityEdit: isSorting,
-    disableDateEdit: isSorting,
-    onPriorityChange: onCardPriorityChange,
-    onDateChange: onCardDateChange,
-    listeners
-  };
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_1__.Box, {
     ref: setNodeRef,
     ...attributes,
@@ -3180,7 +3155,25 @@ const SortableCard = ({
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_ZBComponents_Formik_AutoSave__WEBPACK_IMPORTED_MODULE_9__["default"], {
           debounceMs: 500
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_ColumnCard__WEBPACK_IMPORTED_MODULE_8__["default"], {
-          cardProps: cardProps
+          taskId: card.task_id,
+          cardIndex: cardIndex,
+          columnIndex: columnIndex,
+          title: card.title,
+          cardData: card,
+          date_time: card.date_time,
+          assignee: card.assignees,
+          columnId: columnId,
+          cardId: card.id,
+          openCardId: openCardId,
+          setOpenCardId: setOpenCardId,
+          disableAssigneeEdit: isSorting,
+          priority: card.priority,
+          due_date: card.due_date,
+          disablePriorityEdit: isSorting,
+          disableDateEdit: isSorting,
+          onPriorityChange: onCardPriorityChange,
+          onDateChange: onCardDateChange,
+          listeners: listeners
         })]
       })
     })
