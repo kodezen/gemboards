@@ -314,6 +314,7 @@ export default function BacklogSprint({
                                             onCardPriorityChange={(priority) =>
                                                 handleUpdateCardPriority(card, priority)
                                             }
+                                            setColumns={setColumns}
                                             onCardDateChange={(date) => handleUpdateCardDate(card, date)}
                                         />
                                     ))

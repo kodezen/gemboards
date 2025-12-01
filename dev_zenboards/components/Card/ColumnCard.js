@@ -33,6 +33,7 @@ const ColumnCard = ({
     setOpenCardId,
     disableAssigneeEdit = false,
     listeners,
+    setColumns
 }) => {
     const { data: kanbanBoard, scrumBoards } = useSelector((state) => state.boards);
     const boards = [...kanbanBoard, ...scrumBoards];
@@ -229,7 +230,8 @@ const ColumnCard = ({
         formCard,
         setOpenAddDate,
         tabView,
-        currentBoard
+        currentBoard,
+        setColumns
     };
     
     return (

@@ -18,6 +18,7 @@ const SortableCard = ({
     setOpenCardId,
     onCardPriorityChange,
     onCardDateChange,
+    setColumns,
 }) => {
     // Initialize useSortable with proper data
     const {
@@ -98,6 +99,7 @@ const SortableCard = ({
                         onPriorityChange={onCardPriorityChange}
                         onDateChange={onCardDateChange}
                         listeners={listeners}
+                        setColumns={setColumns}
                     />
                 </>
             </Formik>

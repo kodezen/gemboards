@@ -40,9 +40,58 @@ const ScrumColumnCard = ({
     formCard,
     setOpenAddDate,
     tabView,
-    currentBoard
+    currentBoard,
+    setColumns,
+    columnId
 }) => {
     const dispatch = useDispatch();
+    const stageOptions = () => {
+        if (tabView === "Backlog") {
+            if (cardData.sprint_id) {
+                return [
+                    { value: "backlog", label: "Backlog" },
+                    ...(currentBoard?.sprints || []).map((sp) => ({
+                        value: sp.id,
+                        label: sp.title
+                    }))
+                ];
+            }
+            return [
+                { value: "backlog", label: "Backlog" },
+                ...(currentBoard?.sprints || []).map((sp) => ({
+                    value: sp.id,
+                    label: sp.title
+                }))
+            ];
+        }
+
+        return (currentBoard?.columns || []).map((col) => ({
+            value: col.id,
+            label: col.title,
+        }));
+    }
+    const defaultStage =() => {
+        if (tabView === "Backlog") {
+            if (cardData.sprint_id) {
+                const sprint = currentBoard?.sprints?.find(
+                    (sp) => Number(sp.id) === Number(cardData.sprint_id)
+                );
+                return {
+                    value: sprint?.id,
+                    label: sprint?.title
+                };
+            }
+            return { value: "backlog", label: "Backlog" };
+        }
+
+        const col = currentBoard?.columns?.find(
+            (c) => Number(c.id) === Number(cardData.column_id)
+        );
+        return {
+            value: col?.id,
+            label: col?.title
+        };
+    }
     return (
         <>
             {isListTab ? (
@@ -107,54 +156,8 @@ const ScrumColumnCard = ({
 
                                 <Table.Cell htmlWidth="12%" padding="4px 12px">
                                     <Select
-                                        options={(() => {
-                                            if (tabView === "Backlog") {
-                                                if (cardData.sprint_id) {
-                                                    return [
-                                                        { value: "backlog", label: "Backlog" },
-                                                        ...(currentBoard?.sprints || []).map((sp) => ({
-                                                            value: sp.id,
-                                                            label: sp.title
-                                                        }))
-                                                    ];
-                                                }
-                                                return [
-                                                    { value: "backlog", label: "Backlog" },
-                                                    ...(currentBoard?.sprints || []).map((sp) => ({
-                                                        value: sp.id,
-                                                        label: sp.title
-                                                    }))
-                                                ];
-                                            }
-
-                                            return (currentBoard?.columns || []).map((col) => ({
-                                                value: col.id,
-                                                label: col.title,
-                                            }));
-                                        })()}
-
-                                        defaultValue={(() => {
-                                            if (tabView === "Backlog") {
-                                                if (cardData.sprint_id) {
-                                                    const sprint = currentBoard?.sprints?.find(
-                                                        (sp) => Number(sp.id) === Number(cardData.sprint_id)
-                                                    );
-                                                    return {
-                                                        value: sprint?.id,
-                                                        label: sprint?.title
-                                                    };
-                                                }
-                                                return { value: "backlog", label: "Backlog" };
-                                            }
-
-                                            const col = currentBoard?.columns?.find(
-                                                (c) => Number(c.id) === Number(cardData.column_id)
-                                            );
-                                            return {
-                                                value: col?.id,
-                                                label: col?.title
-                                            };
-                                        })()}
+                                        options={stageOptions()}
+                                        defaultValue={defaultStage()}
 
                                         placeholder={
                                             tabView === "Backlog"
@@ -173,15 +176,24 @@ const ScrumColumnCard = ({
                                         }}
 
                                         onChange={(option) => {
-                                            dispatch(
-                                                moveCard({
-                                                    card_id: cardData.id,
-                                                    board_id: Number(cardData.board_id),
-                                                    ...(tabView === "Backlog"
-                                                        ? { sprint_id: option.value }
-                                                        : { column_id: option.value })
-                                                })
-                                            );
+                                            if(Number(columnId) !== Number(option.value)) {
+                                                setColumns(prev => 
+                                                    prev.map(item => {
+                                                        if(Number(item.id) === Number(option.value)) return {...item, cards: [...item.cards, cardData]}
+                                                        if(Number(item.id) === Number(columnId)) return {...item, cards: [...item.cards.filter(cardItem => Number(cardItem.id) !== Number(cardData.id))]}
+                                                        return item;
+                                                    })
+                                                )
+                                                dispatch(
+                                                    moveCard({
+                                                        card_id: cardData.id,
+                                                        board_id: Number(cardData.board_id),
+                                                        ...(tabView === "Backlog"
+                                                            ? { sprint_id: option.value }
+                                                            : { column_id: option.value })
+                                                    })
+                                                );
+                                            }
                                         }}
                                     />
                                 </Table.Cell>
