@@ -1,7 +1,6 @@
 import React from 'react';
 import { __ } from '@wordpress/i18n';
 import { Flex, Table, Box } from '@chakra-ui/react';
-import { useDispatch } from 'react-redux';
 import ColumnCardTitle from './Components/ColumnCardTitle';
 import ColumnCardPriority from './Components/ColumnCardPriority';
 import ColumnCardAddMember from './Components/ColumnCardAddMember';

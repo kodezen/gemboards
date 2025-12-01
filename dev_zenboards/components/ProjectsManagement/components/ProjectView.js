@@ -3,9 +3,7 @@ import { Button, Flex, Text } from '@chakra-ui/react';
 import { useSelector } from 'react-redux';
 import { useNavigate, useParams } from 'react-router-dom';
 import { __ } from "@wordpress/i18n";
-import MarketingTag from '@ZBComponents/MarketingTag';
 import NoData from '@ZBComponents/NoData';
-import { RiArrowDownSLine, RiArrowUpSLine } from 'react-icons/ri';
 import { CiFolderOn } from 'react-icons/ci';
 import { MdOutlineChecklist } from 'react-icons/md';
 import BoxView from '@ZBComponents/BoxView/BoxView';
@@ -21,21 +19,6 @@ const ProjectView = () => {
     const getInitialToggleStates = () => {
         const stored = localStorage.getItem(`zb-project-folder-${projectId}`);
         return stored ? JSON.parse(stored) : {};
-    };
-
-    const [folderToggles, setFolderToggles] = useState(getInitialToggleStates);
-
-    const toggleFolder = (folderId) => {
-        const newToggles = {
-            ...folderToggles,
-            [folderId]: !folderToggles[folderId]
-        };
-        setFolderToggles(newToggles);
-        localStorage.setItem(`zb-project-folder-${projectId}`, JSON.stringify(newToggles));
-    };
-
-    const isFolderOpen = (folderId) => {
-        return folderToggles[folderId] !== false;
     };
 
     const currentProject = projects.find(

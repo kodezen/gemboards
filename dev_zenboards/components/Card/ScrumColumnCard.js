@@ -43,7 +43,6 @@ const ScrumColumnCard = ({
     currentBoard
 }) => {
     const dispatch = useDispatch();
-
     return (
         <>
             {isListTab ? (
