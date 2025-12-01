@@ -23,6 +23,7 @@ const BoardCard = ({
     onClick = () => { },
     setOpenDrawer = () => { },
     setIsOpen = () => { },
+    projectID
 }) => {
     const [searchQuery, setSearchQuery] = useState(false);
     const [loading, setLoading] = useState(false);
@@ -177,6 +178,7 @@ const BoardCard = ({
                 members={!searchQuery ? totalWPUsers : fetchedMembers}
                 assignees={members}
                 addAction={handleAddMember}
+                projectID={projectID}
             />}
 
         </Box>

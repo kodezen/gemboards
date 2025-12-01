@@ -97,6 +97,7 @@ const DashboardFormInner = ({ boards, layout, setLayout, templateColumns, dataFe
                                 setId={setId}
                                 isOpen={isOpenCardId}
                                 setIsOpen={setIsOpenCardId}
+                                projectID={item.projectID}
                             />
                         </GridItem>
                     ))

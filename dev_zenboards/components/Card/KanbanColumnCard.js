@@ -7,6 +7,7 @@ import ColumnCardAddMember from './Components/ColumnCardAddMember';
 import ColumnCardDate from './Components/ColumnCardDate';
 
 import "./styles.scss";
+import { useSelector } from 'react-redux';
 
 const KanbanColumnCard = ({
     cardData,
@@ -36,6 +37,7 @@ const KanbanColumnCard = ({
     formCard,
     setOpenAddDate,
 }) => {
+    const boards = useSelector(state => state.boards.data)
     return (
         <>
             {isListTab ? (
@@ -74,6 +76,7 @@ const KanbanColumnCard = ({
                                         disableAssigneeEdit={disableAssigneeEdit}
                                         handleRemoveMember={handleRemoveMember}
                                         cardData={cardData}
+                                        projectID={boards.find(item => Number(item.id) === Number(boardId))?.project_id}
                                         btnStyles={{ bg: "var(--zenboards-secondary-color)", color: "var(--zenboards-font-black)", minWidth: "auto", width: "auto", borderRadius: "full" }}
                                     />
                                 </Table.Cell>
@@ -136,6 +139,7 @@ const KanbanColumnCard = ({
                                 hasAssignees={hasAssignees}
                                 disableAssigneeEdit={disableAssigneeEdit}
                                 handleRemoveMember={handleRemoveMember}
+                                projectID={boards.find(item => Number(item.id) === Number(boardId))?.project_id}
                                 cardData={cardData}
                                 btnStyles={{ mt: !hasAssignees ? "-16px" : "-12px", padding: !hasAssignees && !isListTab ? "4px" : "0px", border: !hasAssignees ? "1px solid var(--zenboards-border-color)" : "none" }}
                                 height="20px"

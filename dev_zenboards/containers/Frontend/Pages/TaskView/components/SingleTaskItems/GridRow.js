@@ -210,6 +210,7 @@ const GridRow = ({
                                 removeAction={(member) => {
                                     setFieldValue('assignees', values.assignees.filter(item => Number(item.id) !== Number(member.id)));
                                 }}
+                                projectID={currentBoard.project_id}
                             />
 
                             <Box position="relative">

@@ -7,6 +7,7 @@ import { useClickOutside } from '@ZBHooks/index';
 import { useDispatch, useSelector } from 'react-redux';
 import { MdPersonAddAlt1 } from 'react-icons/md';
 import { getAllUsers } from '@ZBRedux/slices/settingSlice/settingSlice';
+import { getProjectMembers } from '@ZBRedux/slices/projectSlice/projectSlice';
 
 const SelectAndAddMembers = ({
     members = [],
@@ -20,9 +21,11 @@ const SelectAndAddMembers = ({
     btnStyles,
     height,
     margin,
+    projectID
 }) => {
     const dispatch = useDispatch();
 	const users = useSelector(state => state.settings.users);
+	const {projectMembers} = useSelector(state => state.projects);
     const containerRef = useRef(null);
     const [open, setOpen] = useState(false);
     useClickOutside(containerRef, () => setOpen(false));
@@ -31,19 +34,19 @@ const SelectAndAddMembers = ({
 
     useEffect(() => {
         const loadData = () => {
-            dispatch(getAllUsers()).then(({ payload }) => {
-                const filteredUsers = payload.map((user) => ({
-                    id: user.id,
-                    name: user.name,
-                    avatar: user.avatar_urls['96']
+            if(projectMembers[projectID] && projectMembers[projectID]?.length) {
+                const filteredUsers = projectMembers[projectID]?.map((userItem) => ({
+                    id: userItem.user_id,
+                    name: userItem.user.username,
+                    avatar: userItem.user.avatar
                 }));
                 setTotalWPUsers(filteredUsers);
-            })
+            }
         };
         if(!users?.length) {
 			loadData();
 		}
-    }, []);
+    }, [projectID]);
 
     const isAssigned = (memberId) => {
         return assignees.some(assignee => Number(assignee.id) === Number(memberId));
@@ -132,7 +135,7 @@ const SelectAndAddMembers = ({
                             <Text fontSize="12px" fontWeight="400" color="var(--zenboards-font-black)" mb={2}>
                                 {__("Assignees", "zenboards")}
                             </Text>
-                            {totalWPUsers.length > 0 ?
+                            {totalWPUsers?.length > 0 ?
                                 totalWPUsers?.filter((user) => user?.name?.toLowerCase()?.includes(searchQuery?.toLowerCase()))
                                     .map((member) => {
                                         const assigned = isAssigned(member.id);

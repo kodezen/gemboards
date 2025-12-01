@@ -8,7 +8,7 @@ import { plugin_root_url } from '@ZBUtils/helper';
 import { useFormikContext } from 'formik';
 import { useDispatch } from 'react-redux';
 
-const ColumnCardAddMember = ({ hasAssignees, disableAssigneeEdit, handleRemoveMember, btnStyles, height, isListTab }) => {
+const ColumnCardAddMember = ({ hasAssignees, disableAssigneeEdit, handleRemoveMember, btnStyles, height, isListTab, projectID }) => {
     const { setFieldValue, values } = useFormikContext();
     const dispatch = useDispatch();
     
@@ -18,7 +18,7 @@ const ColumnCardAddMember = ({ hasAssignees, disableAssigneeEdit, handleRemoveMe
                 <>
                     {hasAssignees ? (
                         <>
-                            <AvatarGroup size="xs" stacking="last-on-top" onClick={() => setOpenAddMembers(true)} cursor="pointer">
+                            <AvatarGroup size="xs" stacking="last-on-top" cursor="pointer">
                                 {values?.assignees.slice(0, 2).map((item) => (
                                     <Avatar.Root key={item.name || item.id} className="zenboards-avatar" boxSize="24px">
                                         <Avatar.Fallback name={item.name || item.id} />
@@ -86,6 +86,7 @@ const ColumnCardAddMember = ({ hasAssignees, disableAssigneeEdit, handleRemoveMe
                 setFieldValue("assignees", members)
             }}
             height={height}
+            projectID={projectID}
         />
     );
 };
