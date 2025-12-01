@@ -4,7 +4,7 @@ import CreateProjectFormInner from './CreateProjectFormInner';
 import ReactFormikModal from '@ZBComponents/Modal/ReactFormikModal';
 import { useDispatch, useSelector } from 'react-redux';
 import { getInitialValues } from '../helper';
-import { createProject, getProjects } from '@ZBRedux/slices/projectSlice/projectSlice';
+import { addProjectMember, createProject, getProjects } from '@ZBRedux/slices/projectSlice/projectSlice';
 import { createBoard, getAllBoards } from '@ZBRedux/slices/BoardSlice/BoardSlice';
 import { current_user_id, initialColumnData, makeRequest } from '@ZBUtils/helper';
 import { createColumn } from '@ZBRedux/slices/BoardSlice/columns/columns';
@@ -34,6 +34,7 @@ const CreateProject = ({ toggleOpen }) => {
 	}, []);
 
 	const onSubmitHandler = async (values, actions) => {
+		actions.setSubmitting(true)
 		try {
 			if (!values?.id) {
 				// 1. Create project
@@ -89,12 +90,18 @@ const CreateProject = ({ toggleOpen }) => {
 				const {selectedMembers} = values;
 
 				if(!!selectedMembers.length) {
-					selectedMembers.forEach(element => {
-						makeRequest('add_project_member', {
+					const prevMembers = projects.projectMembers[values.id];
+					const notInPrev = selectedMembers.filter(
+						(sel) => !prevMembers.some(prev => Number(prev.user_id) === Number(sel.id))
+					);
+
+					notInPrev.forEach(element => {
+						dispatch(addProjectMember({
 							user_id: element.id,
 							id: values?.id,
 							role: element.role,
-						});
+							addedUserData: element
+						}));
 					}); 
 				}
 
@@ -121,6 +128,8 @@ const CreateProject = ({ toggleOpen }) => {
 			}
 		} catch (error) {
 			console.error("Error in onSubmitHandler:", error);
+		} finally {
+			actions.setSubmitting(false)
 		}
 	};
 

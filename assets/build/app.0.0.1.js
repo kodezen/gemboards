@@ -8308,6 +8308,7 @@ const CreateProject = ({
     }
   }, []);
   const onSubmitHandler = async (values, actions) => {
+    actions.setSubmitting(true);
     try {
       if (!values?.id) {
         // 1. Create project
@@ -8367,12 +8368,15 @@ const CreateProject = ({
           selectedMembers
         } = values;
         if (!!selectedMembers.length) {
-          selectedMembers.forEach(element => {
-            (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_8__.makeRequest)('add_project_member', {
+          const prevMembers = projects.projectMembers[values.id];
+          const notInPrev = selectedMembers.filter(sel => !prevMembers.some(prev => Number(prev.user_id) === Number(sel.id)));
+          notInPrev.forEach(element => {
+            dispatch((0,_ZBRedux_slices_projectSlice_projectSlice__WEBPACK_IMPORTED_MODULE_6__.addProjectMember)({
               user_id: element.id,
               id: values?.id,
-              role: element.role
-            });
+              role: element.role,
+              addedUserData: element
+            }));
           });
         }
         await dispatch((0,_ZBRedux_slices_projectSlice_projectSlice__WEBPACK_IMPORTED_MODULE_6__.createProject)(values));
@@ -8398,6 +8402,8 @@ const CreateProject = ({
       }
     } catch (error) {
       console.error("Error in onSubmitHandler:", error);
+    } finally {
+      actions.setSubmitting(false);
     }
   };
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.Fragment, {
@@ -29885,6 +29891,7 @@ const deleteFolder = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyn
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   addProjectMember: () => (/* binding */ addProjectMember),
 /* harmony export */   createProject: () => (/* binding */ createProject),
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__),
 /* harmony export */   deleteProject: () => (/* binding */ deleteProject),
@@ -29914,6 +29921,23 @@ const getProjectMembers = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.creat
     return {
       members: response.roles,
       project_id
+    };
+  } catch (error) {
+    (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_1__.handleSliceError)(thunkAPI, error);
+  }
+});
+const addProjectMember = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('zenBoards/addProjectMember', async (payloadData, thunkAPI) => {
+  try {
+    const {
+      addedUserData,
+      ...payload
+    } = payloadData;
+    const response = await (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_1__.makeRequest)('add_project_member', {
+      ...payload
+    });
+    return {
+      member: addedUserData,
+      project_id: payload.id
     };
   } catch (error) {
     (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_1__.handleSliceError)(thunkAPI, error);
@@ -29977,6 +30001,12 @@ const tasksSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createSlice)
         members
       } = action.payload;
       state.projectMembers[project_id] = members;
+    }).addCase(addProjectMember.fulfilled, (state, action) => {
+      const {
+        project_id,
+        member
+      } = action.payload;
+      state.projectMembers[project_id] = [...state.projectMembers[project_id], member];
     })
     // Folder
     .addCase(_folderActions__WEBPACK_IMPORTED_MODULE_3__.createFolder.fulfilled, (state, action) => {

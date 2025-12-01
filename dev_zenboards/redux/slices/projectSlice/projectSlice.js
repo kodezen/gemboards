@@ -26,6 +26,18 @@ export const getProjectMembers = createAsyncThunk('zenBoards/getProjectMembers',
         handleSliceError(thunkAPI, error)
     }
 });
+export const addProjectMember = createAsyncThunk('zenBoards/addProjectMember', async (payloadData, thunkAPI) => {
+    try {
+        const { addedUserData, ...payload } = payloadData;
+        const response = await makeRequest('add_project_member', { ...payload })
+        return {
+            member: addedUserData,
+            project_id: payload.id
+        }
+    } catch (error) {
+        handleSliceError(thunkAPI, error)
+    }
+});
 
 export const deleteProject = createAsyncThunk('zenBoards/deleteProject', async (id, thunkAPI) => {
     try {
@@ -87,6 +99,10 @@ const tasksSlice = createSlice({
             .addCase(getProjectMembers.fulfilled, (state, action) => {
                 const {project_id, members} = action.payload;
                 state.projectMembers[project_id] = members;
+            })
+            .addCase(addProjectMember.fulfilled, (state, action) => {
+                const {project_id, member} = action.payload;
+                state.projectMembers[project_id] = [...state.projectMembers[project_id], member];
             })
             // Folder
             .addCase(createFolder.fulfilled, (state, action) => {
