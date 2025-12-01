@@ -4,7 +4,7 @@ import { Avatar, Box, Button, Checkbox, Flex, Icon, Input, Separator, Skeleton, 
 //icons
 import { CiSearch } from "react-icons/ci";
 import { useClickOutside } from '@ZBHooks/index';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { MdPersonAddAlt1 } from 'react-icons/md';
 import { getAllUsers } from '@ZBRedux/slices/settingSlice/settingSlice';
 
