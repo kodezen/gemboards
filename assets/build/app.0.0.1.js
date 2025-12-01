@@ -6325,7 +6325,7 @@ const ReactModalFormik = ({
               children: cancelButtonLabel
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Button, {
               type: "submit",
-              isLoading: isSubmitting,
+              loading: isSubmitting,
               ..._assets_scss_chakra__WEBPACK_IMPORTED_MODULE_9__.primaryBtn,
               children: submitButtonLabel
             })]

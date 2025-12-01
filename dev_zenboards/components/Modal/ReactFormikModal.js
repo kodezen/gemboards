@@ -290,7 +290,7 @@ const ReactModalFormik = ({
 										{cancelButtonLabel}
 									</Button>
 									
-									<Button type="submit" isLoading={isSubmitting} {...primaryBtn}> 
+									<Button type="submit" loading={isSubmitting} {...primaryBtn}> 
 										{submitButtonLabel}
 									</Button>
 								</div>
