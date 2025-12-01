@@ -37,10 +37,10 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 			setLoading(true);
 			dispatch(getAllUsers()).then(({ payload }) => {
 				const formattedUsers = payload.users?.map((user) => ({
-					id: user.id,
-					name: user.name,
-					avatar: user.avatar_url,
-					email: user.email || `user${user.id}@example.com`
+					id: user?.id,
+					name: user?.name,
+					avatar: user?.avatar_url,
+					email: user?.email || `user${user?.id}@example.com`
 				}));
 				setTotalWPUsers(formattedUsers);
 				setLoading(false);
@@ -56,11 +56,11 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 		if (search) {
 			const selectedMemberIds = (values.selectedMembers || []).map(m => m.id);
 			const filtered = totalWPUsers.filter(user => {
-				if (selectedMemberIds.includes(user.id)) return false;
+				if (selectedMemberIds.includes(user?.id)) return false;
 				const searchLower = search.toLowerCase();
 				return (
-					user.name.toLowerCase().includes(searchLower) ||
-					user.email.toLowerCase().includes(searchLower)
+					user?.name.toLowerCase().includes(searchLower) ||
+					user?.email.toLowerCase().includes(searchLower)
 				);
 			});
 			setFilteredUsers(filtered);
@@ -77,10 +77,10 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 			dispatch(getProjectMembers(values.id)).then(res => {
 				const selectedMember = (res.roles || []).map(m => {
 					return {
-						id: m.id,
+						id: m?.id,
 						name: m?.user?.username,
 						role: m?.role,
-						avatar: m?.user.avatar,
+						avatar: m?.user?.avatar,
 					}
 				});
 				setFieldValue('selectedMembers', selectedMember);
@@ -95,7 +95,7 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 
 	const handleAddMember = (user) => {
 		const currentMembers = values.selectedMembers || [];
-		if (!currentMembers.find(m => m.id === user.id)) {
+		if (!currentMembers.find(m => m.id === user?.id)) {
 			setFieldValue('selectedMembers', [...currentMembers, { ...user, role: addRole }]);
 			setSearch("");
 			setAddRole('member');
@@ -281,6 +281,7 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 				roleSelect={roleSelect}
 				searchSelectedMembers={searchSelectedMembers}
 				setSearchSelectedMembers={setSearchSelectedMembers}
+				setTotalWPUsers={setTotalWPUsers}
 				addRole={addRole}
 				setAddRole={setAddRole}
 				handleRemoveMember={handleRemoveMember}

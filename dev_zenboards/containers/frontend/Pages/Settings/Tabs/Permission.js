@@ -10,7 +10,6 @@ import { __ } from '@wordpress/i18n';
 import { useFormikContext } from 'formik';
 import Checkbox from '@ZBComponents/Formik/Checkbox';
 
-
 const Permission = () => {
 	const { values, handleSubmit, dirty } = useFormikContext();
 	const permissions = [
@@ -21,14 +20,14 @@ const Permission = () => {
 			guest: (
 				<Checkbox
 					name="permissions.allow_comments.guest"
-					defaultValue={values?.permissions?.allow_comments.guest}
+					defaultValue={values?.permissions?.allow_comments?.guest}
 					suffix='justify-center'
 				/>
 			),
 			member: (
 				<Checkbox
 					name="permissions.allow_comments.member"
-					defaultValue={values?.permissions?.allow_comments.member}
+					defaultValue={values?.permissions?.allow_comments?.member}
 					suffix='justify-center'
 				/>
 			),
@@ -36,14 +35,14 @@ const Permission = () => {
 			manager: (
 				<Checkbox
 					name="permissions.allow_comments.manager"
-					defaultValue={values?.permissions?.allow_comments.manager}
+					defaultValue={values?.permissions?.allow_comments?.manager}
 					suffix='justify-center'
 				/>
 			),
 			admin: (
 				<Checkbox
 					name="permissions.allow_comments.admin"
-					defaultValue={values?.permissions?.allow_comments.admin}
+					defaultValue={values?.permissions?.allow_comments?.admin}
 					suffix='justify-center'
 				/>
 			),
@@ -55,14 +54,14 @@ const Permission = () => {
             guest: (
                 <Checkbox
                     name="permissions.manage_projects.guest"
-                    defaultValue={values?.permissions?.manage_projects.guest}
+                    defaultValue={values?.permissions?.manage_projects?.guest}
                     suffix='justify-center'
                 />
             ),
             member: (
                 <Checkbox
                     name="permissions.manage_projects.member"
-                    defaultValue={values?.permissions?.manage_projects.member}
+                    defaultValue={values?.permissions?.manage_projects?.member}
                     suffix='justify-center'
                 />
             ),
@@ -70,14 +69,14 @@ const Permission = () => {
             manager: (
                 <Checkbox
                     name="permissions.manage_projects.manager"
-                    defaultValue={values?.permissions?.manage_projects.manager}
+                    defaultValue={values?.permissions?.manage_projects?.manager}
                     suffix='justify-center'
                 />
             ),
             admin: (
                 <Checkbox
                     name="permissions.manage_projects.admin"
-                    defaultValue={values?.permissions?.manage_projects.admin}
+                    defaultValue={values?.permissions?.manage_projects?.admin}
                     suffix='justify-center'
                 />
             ),
@@ -123,14 +122,14 @@ const Permission = () => {
             guest: (
                 <Checkbox
                     name="permissions.manage_tasks.guest"
-                    defaultValue={values?.permissions?.manage_tasks.guest}
+                    defaultValue={values?.permissions?.manage_tasks?.guest}
                     suffix='justify-center'
                 />
             ),
             member: (
                 <Checkbox
                     name="permissions.manage_tasks.member"
-                    defaultValue={values?.permissions?.manage_tasks.member}
+                    defaultValue={values?.permissions?.manage_tasks?.member}
                     suffix='justify-center'
                 />
             ),
@@ -138,19 +137,20 @@ const Permission = () => {
             manager: (
                 <Checkbox
                     name="permissions.manage_tasks.manager"
-                    defaultValue={values?.permissions?.manage_tasks.manager}
+                    defaultValue={values?.permissions?.manage_tasks?.manager}
                     suffix='justify-center'
                 />
             ),
             admin: (
                 <Checkbox
                     name="permissions.manage_tasks.admin"
-                    defaultValue={values?.permissions?.manage_tasks.admin}
+                    defaultValue={values?.permissions?.manage_tasks?.admin}
                     suffix='justify-center'
                 />
             ),
         },
 	];
+
 	return (
 		<Flex { ...settingsContent }>
 			<ZenTopBar
