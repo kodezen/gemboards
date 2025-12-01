@@ -75,10 +75,16 @@ export const updateProfileSettings = createAsyncThunk('zen/updateProfileSettings
 
 export const getAllUsers = createAsyncThunk(
   "zen/getAllUsers",
-  async ({ page = 1, perPage = 10 } = {}, thunkAPI) => {
+  async ({ page = 1, perPage = 10, search="" } = {}, thunkAPI) => {
+    
+    const params = {}
+    if(page) params = {...params, page}
+    if(perPage) params = {...params, perPage}
+    if(search) params = {...params, search}
+
     try {
       const res = await API.get(`${namespace}users`, {
-        params: { paged: page, per_page: perPage },
+        ...params,
       });
       return res.data;
     } catch (error) {

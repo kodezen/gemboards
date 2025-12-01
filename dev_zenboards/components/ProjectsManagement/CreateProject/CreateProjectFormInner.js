@@ -13,6 +13,7 @@ import { reactRenderIcon } from '@ZBComponents/IconPicker/helper';
 import { MdOutlineSettings } from 'react-icons/md';
 import ZenBoardsTooltip from '@ZBComponents/ZenBoardsTooltip';
 import AddMemberToProjectDrawer from './AddMemberToProjectDrawer';
+import { getProjectMembers } from '@ZBRedux/slices/projectSlice/projectSlice';
 
 const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 	const { values, setFieldValue } = useFormikContext();
@@ -35,10 +36,10 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 		const loadData = () => {
 			setLoading(true);
 			dispatch(getAllUsers()).then(({ payload }) => {
-				const formattedUsers = payload.map((user) => ({
+				const formattedUsers = payload.users?.map((user) => ({
 					id: user.id,
 					name: user.name,
-					avatar: user.avatar_urls['96'],
+					avatar: user.avatar_url,
 					email: user.email || `user${user.id}@example.com`
 				}));
 				setTotalWPUsers(formattedUsers);
@@ -70,7 +71,10 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 
 	useEffect(() => {
 		if (!!values.id && !!totalWPUsers?.length) {
-			makeRequest('get_project_members', { project_id: values.id }).then(res => {
+			// Todo: add condition if alrady ProjectMembers exists 
+			// if exists dont fetch just use the existing data
+			// if doesnt exists fetch and use the response data
+			dispatch(getProjectMembers(values.id)).then(res => {
 				const selectedMember = (res.roles || []).map(m => {
 					return {
 						id: m.id,
