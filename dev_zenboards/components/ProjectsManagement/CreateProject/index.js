@@ -8,7 +8,6 @@ import { createProject, getProjects } from '@ZBRedux/slices/projectSlice/project
 import { createBoard, getAllBoards } from '@ZBRedux/slices/BoardSlice/BoardSlice';
 import { current_user_id, initialColumnData, makeRequest } from '@ZBUtils/helper';
 import { createColumn } from '@ZBRedux/slices/BoardSlice/columns/columns';
-import { addMemberToBoard } from '@ZBRedux/slices/BoardSlice/boardMember/boardMember';
 import { getFolders } from '@ZBRedux/slices/projectSlice/folderActions';
 import ProjectMenus from '../ProjectMenus';
 
@@ -88,7 +87,7 @@ const CreateProject = ({ toggleOpen }) => {
 				// Update project if id exists
 				const projectBoard = boards?.data?.find((board) => board?.project_id === values?.id);
 				const {selectedMembers} = values;
-				console.log({selectedMembers})
+
 				if(!!selectedMembers.length) {
 					selectedMembers.forEach(element => {
 						makeRequest('add_project_member', {
