@@ -12,8 +12,6 @@ import Checkbox from '@ZBComponents/Formik/Checkbox';
 
 const Permission = () => {
 	const { values, handleSubmit, dirty } = useFormikContext();
-	console.log({ values });
-
 	const permissions = [
 		{
 			id: 1,
