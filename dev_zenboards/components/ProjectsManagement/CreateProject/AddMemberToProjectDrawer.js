@@ -8,6 +8,7 @@ import { CiSearch } from 'react-icons/ci';
 import { IoClose } from 'react-icons/io5';
 import { cancelSm } from '../../../../assets/scss/chakra';
 import Select from 'react-select';
+import { useSelector } from 'react-redux';
 
 const AddMemberToProjectDrawer = ({
     drawerOpen,
@@ -23,9 +24,11 @@ const AddMemberToProjectDrawer = ({
     handleRemoveMember,
     handleAddMember,
     setAddRole,
+    fetchUsers,
     handleRoleChange
 }) => {
     const { values } = useFormikContext();
+    const users = useSelector(state => state.settings.users)
     return (
         <Drawer.Root
             open={drawerOpen}
@@ -61,19 +64,27 @@ const AddMemberToProjectDrawer = ({
                                     <Input
                                         placeholder={__('Type name to search...', 'zenboards')}
                                         value={search}
-                                        onChange={(e) => setSearch(e.target.value)}
+                                        onChange={(e) => {
+                                            setSearch(e.target.value)
+                                            fetchUsers(e.target.value)
+                                        }}
                                         size="sm"
                                     />
                                 </InputGroup>
 
                                 {/* Search Results Dropdown */}
-                                {search && filteredUsers.length > 0 && (
+                                {search && (
                                     <Flex
                                         flexDirection="column"
                                         border="1px solid var(--zenboards-border-color)"
                                         bg="white"
                                     >
-                                        {filteredUsers.map((user) => (
+                                        {/* Todo: fix filter */}
+                                        {!!filteredUsers?.length && filteredUsers
+                                        // .filter((userItem) => userItem?.user?.username.toLowerCase().includes(searchLower) || userItem?.user?.email.toLowerCase().includes(searchLower))
+                                        // {!!users?.length && users
+                                        // .filter((userItem) => userItem?.user?.username.toLowerCase().includes(searchLower) || userItem?.user?.email.toLowerCase().includes(searchLower))
+                                        .map((user) => (
                                             <Flex
                                                 key={user.id}
                                                 align="center"
@@ -119,7 +130,7 @@ const AddMemberToProjectDrawer = ({
                                     </Flex>
                                 )}
 
-                                {search && filteredUsers.length === 0 && (
+                                {search && filteredUsers?.length === 0 && (
                                     <Text fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-black)" textAlign="center" py={2}>
                                         {__('No users found', 'zenboards')}
                                     </Text>
@@ -143,7 +154,7 @@ const AddMemberToProjectDrawer = ({
                                         </Flex>
 
                                         <Flex flexDirection="column" gap="8px">
-                                            {displayedMembers.map((member) => (
+                                            {values.selectedMembers.map((member) => (
                                                 <Flex align="center" gap={2} key={member?.id}>
                                                     <Flex
                                                         align="center"
@@ -169,8 +180,8 @@ const AddMemberToProjectDrawer = ({
                                                         </Flex>
 
                                                         <Select
-                                                            // value={roleSelect.find(role => role.value === addRole)}
-                                                            // onChange={(selectedOption) => setAddRole(selectedOption.value)}
+                                                            value={roleSelect.find(role => role.value === member.role)}
+                                                            onChange={(selectedOption) => setAddRole(selectedOption.value)}
                                                             options={roleSelect}
                                                             placeholder={__('Select role', 'zenboards')}
                                                             isSearchable={false}

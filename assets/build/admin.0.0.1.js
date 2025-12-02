@@ -5503,26 +5503,12 @@ const getAllUsers = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsync
   perPage = 10,
   search = ""
 } = {}, thunkAPI) => {
-  let params = {};
-  if (page) params = {
-    ...params,
-    page
-  };
-  if (perPage) params = {
-    ...params,
-    perPage
-  };
-  if (search) params = {
-    ...params,
-    search
-  };
-  console.log({
-    params
-  });
+  let urlParams = "";
+  if (page) urlParams += `page=${page}`;
+  if (perPage) urlParams += `&per_page=${perPage}`;
+  if (search) urlParams += `&search=${search}`;
   try {
-    const res = await _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_1__.API.get(`${_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_1__.namespace}users`, {
-      ...params
-    });
+    const res = await _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_1__.API.get(`${_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_1__.namespace}users?${urlParams}`);
     return res.data;
   } catch (error) {
     var _error$response$data$, _error$response$data$2;

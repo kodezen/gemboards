@@ -19,8 +19,14 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 	const { values, setFieldValue } = useFormikContext();
 	const dispatch = useDispatch();
 	const users = useSelector(state => state.settings.users)
+	const {projectMembers} = useSelector(state => state.projects)
 	const [totalWPUsers, setTotalWPUsers] = useState([]);
-	const [filteredUsers, setFilteredUsers] = useState([]);
+	const [filteredUsers, setFilteredUsers] = useState(users.length > 0 ? users.map((user) => ({
+					id: user?.user_id,
+					name: user?.name,
+					avatar: user?.avatar_url,
+					email: user?.email || `user${user?.id}@example.com`
+				})) : []);
 	const [search, setSearch] = useState("");
 	const [searchSelectedMembers, setSearchSelectedMembers] = useState("");
 	const [loading, setLoading] = useState(false);
@@ -31,62 +37,84 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 		{ label: __('Member', 'zenboards'), value: 'member' },
 	];
 
+	const fetchUsers = async (keyword) => {
+		const { payload: { users }} = await dispatch(getAllUsers({search: keyword}));
+		
+		setFilteredUsers(
+			users?.map((user) => ({
+				id: user?.user_id,
+				name: user?.name,
+				avatar: user?.avatar_url,
+				email: user?.email || `user${user?.id}@example.com`
+			}))
+		)
+	}
+
 	// Load all WordPress users
-	useEffect(() => {
-		const loadData = () => {
-			setLoading(true);
-			dispatch(getAllUsers()).then(({ payload }) => {
-				const formattedUsers = payload.users?.map((user) => ({
-					id: user?.id,
-					name: user?.name,
-					avatar: user?.avatar_url,
-					email: user?.email || `user${user?.id}@example.com`
-				}));
-				setTotalWPUsers(formattedUsers);
-				setLoading(false);
-			});
-		};
-		if(!users?.length) {
-			loadData();
-		}
-	}, []);
+	// useEffect(() => {
+	// 	const loadData = () => {
+	// 		setLoading(true);
+	// 		dispatch(getAllUsers()).then(({ payload }) => {
+	// 			const formattedUsers = payload.users?.map((user) => ({
+	// 				id: user?.id,
+	// 				name: user?.name,
+	// 				avatar: user?.avatar_url,
+	// 				email: user?.email || `user${user?.id}@example.com`
+	// 			}));
+	// 			setTotalWPUsers(formattedUsers);
+	// 			setLoading(false);
+	// 		});
+	// 	};
+	// 	if(!users?.length) {
+	// 		loadData();
+	// 	}
+	// }, []);
 
 	// Filter users for adding (exclude already selected)
-	useEffect(() => {
-		if (search) {
-			const selectedMemberIds = (values.selectedMembers || []).map(m => m.id);
-			const filtered = totalWPUsers.filter(user => {
-				if (selectedMemberIds.includes(user?.id)) return false;
-				const searchLower = search.toLowerCase();
-				return (
-					user?.name.toLowerCase().includes(searchLower) ||
-					user?.email.toLowerCase().includes(searchLower)
-				);
-			});
-			setFilteredUsers(filtered);
-		} else {
-			setFilteredUsers([]);
-		}
-	}, [search, totalWPUsers, values.selectedMembers]);
+	// useEffect(() => {
+	// 	if (search) {
+	// 		const selectedMemberIds = (values.selectedMembers || []).map(m => m.id);
+	// 		const filtered = totalWPUsers.filter(user => {
+	// 			if (selectedMemberIds.includes(user?.id)) return false;
+	// 			const searchLower = search.toLowerCase();
+	// 			return (
+	// 				user?.name.toLowerCase().includes(searchLower) ||
+	// 				user?.email.toLowerCase().includes(searchLower)
+	// 			);
+	// 		});
+	// 		setFilteredUsers(filtered);
+	// 	} else {
+	// 		setFilteredUsers([]);
+	// 	}
+	// }, [search, totalWPUsers, values.selectedMembers]);
 
 	useEffect(() => {
-		if (!!values.id && !!totalWPUsers?.length) {
-			// Todo: add condition if alrady ProjectMembers exists 
-			// if exists dont fetch just use the existing data
-			// if doesnt exists fetch and use the response data
-			dispatch(getProjectMembers(values.id)).then(res => {
-				const selectedMember = (res.roles || []).map(m => {
+		if (values.id) {
+			if(projectMembers[values?.id]) {
+				const selectedMember = projectMembers[values?.id]?.map(m => {
 					return {
-						id: m?.id,
+						id: m?.user_id,
 						name: m?.user?.username,
 						role: m?.role,
 						avatar: m?.user?.avatar,
 					}
 				});
 				setFieldValue('selectedMembers', selectedMember);
-			});
+			} else {
+				dispatch(getProjectMembers(values.id)).then(({payload: {members}}) => {
+					const selectedMember = members.map(m => {
+						return {
+							id: m?.user_id,
+							name: m?.user?.username,
+							role: m?.role,
+							avatar: m?.user?.avatar,
+						}
+					});
+					setFieldValue('selectedMembers', selectedMember);
+				});
+			}
 		}
-	}, [values.id, totalWPUsers?.length])
+	}, [values.id])
 
 	// Filter selected members for display
 	const displayedMembers = (values.selectedMembers || []).filter(member =>
@@ -116,19 +144,20 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 	};
 
 	const handleAddMemberToProject = (payload) => {
-		makeRequest('add_project_member', {
-			user_id: payload.id,
-			id: values?.id,
-			role: addRole,
-		});
+		// dispatch(addProjectMember({
+		// 	user_id: payload.id,
+		// 	id: values?.id,
+		// 	role: addRole,
+		// 	addedUserData: payload
+		// }))
 
-		dispatch(
-			showNotification({
-				message: __('Member added successfully.', 'zenboards'),
-				isShow: true,
-				type: 'success',
-			})
-		);
+		// dispatch(
+		// 	showNotification({
+		// 		message: __('Member added successfully.', 'zenboards'),
+		// 		isShow: true,
+		// 		type: 'success',
+		// 	})
+		// );
 
 		setSearch("");
 		setAddRole('member');
@@ -287,6 +316,7 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 				handleRemoveMember={handleRemoveMember}
 				handleAddMember={handleAddMember}
 				handleRoleChange={handleRoleChange}
+				fetchUsers={fetchUsers}
 			/>
 		</Flex>
 	);
