@@ -29,8 +29,7 @@ export const getProjectMembers = createAsyncThunk('zenBoards/getProjectMembers',
 export const addProjectMember = createAsyncThunk('zenBoards/addProjectMember', async (payloadData, thunkAPI) => {
     try {
         const { addedUserData, ...payload } = payloadData;
-        const response = await makeRequest('add_project_member', { ...payload })
-        // console.log({payload});
+        const response = await makeRequest('add_project_member', { ...payload });
         return {
             member: addedUserData,
             project_id: payload.id
@@ -114,23 +113,6 @@ const tasksSlice = createSlice({
                         avatar: member?.avatar,
                     },
                 }];
-                /**
-                 * avatar
-: 
-                    "https://secure.gravatar.com/avatar/5820c3ef5ca40b4b595e0822ad74b6faba7604afd9c44dd1d4a8ab56a3668262?s=96&d=mm&r=g"
-                    email
-                    : 
-                    "fidel.mann@example.net"
-                    id
-                    : 
-                    30
-                    name
-                    : 
-                    "Fidel"
-                    role
-                    : 
-                    "member"
-                 * */ 
             })
             // Folder
             .addCase(createFolder.fulfilled, (state, action) => {

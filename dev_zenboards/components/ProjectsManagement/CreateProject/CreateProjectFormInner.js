@@ -100,7 +100,6 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 					}
 				});
 				
-				console.log({selectedMember});
 				setFieldValue('selectedMembers', selectedMember);
 			} else {
 				dispatch(getProjectMembers(values.id)).then(({payload: {members}}) => {
@@ -112,7 +111,6 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 							avatar: m?.user?.avatar,
 						}
 					});
-					console.log({selectedMember, members});
 					setFieldValue('selectedMembers', selectedMember);
 				});
 			}
@@ -125,7 +123,6 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 	);
 
 	const handleAddMember = (user) => {
-		console.log({user});
 		const currentMembers = values.selectedMembers || [];
 		if (!currentMembers.find(m => m.id === user?.id)) {
 			setFieldValue('selectedMembers', [...currentMembers, { ...user, role: addRole }]);

@@ -102,9 +102,7 @@ const AddMemberToProjectDrawer = ({
                                                     align="center"
                                                     gap={2}
                                                     flex="1"
-                                                    onClick={() => {handleAddMember(user)
-                                                        console.log({user}, "2");
-                                                    }}
+                                                    onClick={() => handleAddMember(user)}
                                                 >
                                                     <Avatar.Root boxSize="24px">
                                                         <Avatar.Fallback name={user.name} />

@@ -181,8 +181,8 @@ const ScrumColumnCard = ({
                                             if(Number(columnId) !== Number(option.value)) {
                                                 setColumns(prev => 
                                                     prev.map(item => {
-                                                        if(Number(item.id) === Number(option.value)) return {...item, cards: [...item.cards, cardData]}
-                                                        if(Number(item.id) === Number(columnId)) return {...item, cards: [...item.cards.filter(cardItem => Number(cardItem.id) !== Number(cardData.id))]}
+                                                        if(Number(item.id) === Number(option.value)) return {...item, cards: [...item?.cards, cardData]}
+                                                        if(Number(item.id) === Number(columnId)) return {...item, cards: [...item?.cards.filter(cardItem => Number(cardItem.id) !== Number(cardData.id))]}
                                                         return item;
                                                     })
                                                 )

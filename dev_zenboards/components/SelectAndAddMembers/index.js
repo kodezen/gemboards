@@ -4,10 +4,8 @@ import { Avatar, Box, Button, Checkbox, Flex, Icon, Input, Separator, Skeleton, 
 //icons
 import { CiSearch } from "react-icons/ci";
 import { useClickOutside } from '@ZBHooks/index';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 import { MdPersonAddAlt1 } from 'react-icons/md';
-import { getAllUsers } from '@ZBRedux/slices/settingSlice/settingSlice';
-import { getProjectMembers } from '@ZBRedux/slices/projectSlice/projectSlice';
 
 const SelectAndAddMembers = ({
     members = [],
@@ -23,15 +21,13 @@ const SelectAndAddMembers = ({
     margin,
     projectID
 }) => {
-    const dispatch = useDispatch();
-	const users = useSelector(state => state.settings.users);
 	const {projectMembers} = useSelector(state => state.projects);
     const containerRef = useRef(null);
     const [open, setOpen] = useState(false);
     useClickOutside(containerRef, () => setOpen(false));
     const [searchQuery, setSearchQuery] = useState("");
     const [totalWPUsers, setTotalWPUsers] = useState(members ?? []);
-    console.log({totalWPUsers});
+    
     useEffect(() => {
         const loadData = () => {
             if(projectMembers[projectID] && projectMembers[projectID]?.length) {
@@ -44,10 +40,7 @@ const SelectAndAddMembers = ({
                 console.log({filteredUsers, projectMembers});
             }
         };
-        // if(!users?.length) {
-        // }
         loadData();
-        console.log("called");
     }, [open, projectMembers]);
 
     const isAssigned = (memberId) => {
