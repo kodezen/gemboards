@@ -12,169 +12,178 @@ import Checkbox from '@ZBComponents/Formik/Checkbox';
 
 const Permission = () => {
 	const { values, handleSubmit, dirty } = useFormikContext();
+	console.log({ values });
+
 	const permissions = [
 		{
 			id: 1,
-			label: __( 'Allow Comments', 'zenboards' ),
-			desc: __( 'Permit replying to card', 'zenboards' ),
+			key: "allow_comments",
+			label: __("Allow Comments", "zenboards"),
+			desc: __("Permit replying to card", "zenboards"),
+
 			guest: (
 				<Checkbox
 					name="permissions.allow_comments.guest"
 					defaultValue={values?.permissions?.allow_comments?.guest}
-					suffix='justify-center'
+					suffix="justify-center"
 				/>
 			),
 			member: (
 				<Checkbox
 					name="permissions.allow_comments.member"
 					defaultValue={values?.permissions?.allow_comments?.member}
-					suffix='justify-center'
+					suffix="justify-center"
 				/>
 			),
-
 			manager: (
 				<Checkbox
 					name="permissions.allow_comments.manager"
 					defaultValue={values?.permissions?.allow_comments?.manager}
-					suffix='justify-center'
+					suffix="justify-center"
 				/>
 			),
 			admin: (
 				<Checkbox
 					name="permissions.allow_comments.admin"
 					defaultValue={values?.permissions?.allow_comments?.admin}
-					suffix='justify-center'
+					suffix="justify-center"
 				/>
 			),
 		},
-        {
-            id: 2,
-            label: __( 'Manage Projects', 'zenboards' ),
-            desc: __( 'Allow to Create, update and delete projects.', 'zenboards' ),
-            guest: (
-                <Checkbox
-                    name="permissions.manage_projects.guest"
-                    defaultValue={values?.permissions?.manage_projects?.guest}
-                    suffix='justify-center'
-                />
-            ),
-            member: (
-                <Checkbox
-                    name="permissions.manage_projects.member"
-                    defaultValue={values?.permissions?.manage_projects?.member}
-                    suffix='justify-center'
-                />
-            ),
 
-            manager: (
-                <Checkbox
-                    name="permissions.manage_projects.manager"
-                    defaultValue={values?.permissions?.manage_projects?.manager}
-                    suffix='justify-center'
-                />
-            ),
-            admin: (
-                <Checkbox
-                    name="permissions.manage_projects.admin"
-                    defaultValue={values?.permissions?.manage_projects?.admin}
-                    suffix='justify-center'
-                />
-            ),
-        },
-        // {
-        //     id: 3,
-        //     label: __( 'View Projects', 'zenboards' ),
-        //     desc: __( 'Allow of view projects(boards & tasks).', 'zenboards' ),
-        //     guest: (
-        //         <Checkbox
-        //             name="permissions.view_projects.guest"
-        //             defaultValue={values?.permissions?.view_projects?.guest}
-        //             suffix='justify-center'
-        //         />
-        //     ),
-        //     member: (
-        //         <Checkbox
-        //             name="permissions.view_projects.member"
-        //             defaultValue={values?.permissions?.view_projects?.member}
-        //             suffix='justify-center'
-        //         />
-        //     ),
+		{
+			id: 2,
+			key: "update_projects",
+			label: __("Update Projects", "zenboards"),
+			desc: __("Allow to update and modify projects.", "zenboards"),
 
-        //     manager: (
-        //         <Checkbox
-        //             name="permissions.view_projects.manager"
-        //             defaultValue={values?.permissions?.view_projects?.manager}
-        //             suffix='justify-center'
-        //         />
-        //     ),
-        //     admin: (
-        //         <Checkbox
-        //             name="permissions.view_projects.admin"
-        //             defaultValue={values?.permissions?.view_projects?.admin}
-        //             suffix='justify-center'
-        //         />
-        //     ),
-        // },
-        {
-            id: 4,
-            label: __( 'Manage Tasks', 'zenboards' ),
-            desc: __( 'Allow to create, update and delete tasks.', 'zenboards' ),
-            guest: (
-                <Checkbox
-                    name="permissions.manage_tasks.guest"
-                    defaultValue={values?.permissions?.manage_tasks?.guest}
-                    suffix='justify-center'
-                />
-            ),
-            member: (
-                <Checkbox
-                    name="permissions.manage_tasks.member"
-                    defaultValue={values?.permissions?.manage_tasks?.member}
-                    suffix='justify-center'
-                />
-            ),
+			guest: (
+				<Checkbox
+					name="permissions.update_projects.guest"
+					defaultValue={values?.permissions?.update_projects?.guest}
+					suffix="justify-center"
+				/>
+			),
+			member: (
+				<Checkbox
+					name="permissions.update_projects.member"
+					defaultValue={values?.permissions?.update_projects?.member}
+					suffix="justify-center"
+				/>
+			),
+			manager: (
+				<Checkbox
+					name="permissions.update_projects.manager"
+					defaultValue={values?.permissions?.update_projects?.manager}
+					suffix="justify-center"
+				/>
+			),
+			admin: (
+				<Checkbox
+					name="permissions.update_projects.admin"
+					defaultValue={values?.permissions?.update_projects?.admin}
+					suffix="justify-center"
+				/>
+			),
+		},
 
-            manager: (
-                <Checkbox
-                    name="permissions.manage_tasks.manager"
-                    defaultValue={values?.permissions?.manage_tasks?.manager}
-                    suffix='justify-center'
-                />
-            ),
-            admin: (
-                <Checkbox
-                    name="permissions.manage_tasks.admin"
-                    defaultValue={values?.permissions?.manage_tasks?.admin}
-                    suffix='justify-center'
-                />
-            ),
-        },
+		{
+			id: 3,
+			key: "view_projects",
+			label: __("View Projects", "zenboards"),
+			desc: __("Allow viewing boards & tasks.", "zenboards"),
+
+			guest: (
+				<Checkbox
+					name="permissions.view_projects.guest"
+					defaultValue={values?.permissions?.view_projects?.guest}
+					suffix="justify-center"
+				/>
+			),
+			member: (
+				<Checkbox
+					name="permissions.view_projects.member"
+					defaultValue={values?.permissions?.view_projects?.member}
+					suffix="justify-center"
+				/>
+			),
+			manager: (
+				<Checkbox
+					name="permissions.view_projects.manager"
+					defaultValue={values?.permissions?.view_projects?.manager}
+					suffix="justify-center"
+				/>
+			),
+			admin: (
+				<Checkbox
+					name="permissions.view_projects.admin"
+					defaultValue={values?.permissions?.view_projects?.admin}
+					suffix="justify-center"
+				/>
+			),
+		},
+
+		{
+			id: 4,
+			key: "manage_tasks",
+			label: __("Manage Tasks", "zenboards"),
+			desc: __("Allow creating, updating and deleting tasks.", "zenboards"),
+
+			guest: (
+				<Checkbox
+					name="permissions.manage_tasks.guest"
+					defaultValue={values?.permissions?.manage_tasks?.guest}
+					suffix="justify-center"
+				/>
+			),
+			member: (
+				<Checkbox
+					name="permissions.manage_tasks.member"
+					defaultValue={values?.permissions?.manage_tasks?.member}
+					suffix="justify-center"
+				/>
+			),
+			manager: (
+				<Checkbox
+					name="permissions.manage_tasks.manager"
+					defaultValue={values?.permissions?.manage_tasks?.manager}
+					suffix="justify-center"
+				/>
+			),
+			admin: (
+				<Checkbox
+					name="permissions.manage_tasks.admin"
+					defaultValue={values?.permissions?.manage_tasks?.admin}
+					suffix="justify-center"
+				/>
+			),
+		},
 	];
 
 	return (
-		<Flex { ...settingsContent }>
+		<Flex {...settingsContent}>
 			<ZenTopBar
-				isStickyScroll={ true }
-				title={ __( 'Permissions', 'zenboards' ) }
-				subtitle={ __( 'Manage Permissions', 'zenboards' ) }
+				isStickyScroll={true}
+				title={__("Permissions", "zenboards")}
+				subtitle={__("Manage Permissions", "zenboards")}
 				rightContent={
 					<Button
-						onClick={ handleSubmit }
-						disabled={ ! dirty }
-						{ ...primaryBtn }
+						onClick={handleSubmit}
+						disabled={!dirty}
+						{...primaryBtn}
 					>
-						{ __( 'Save changes', 'zenboards' ) }
+						{__("Save changes", "zenboards")}
 					</Button>
 				}
 			/>
 
 			<ZenTopBar
-				title={ __( 'Permission', 'zenboards' ) }
+				title={__("Permission", "zenboards")}
 				titleSize="md"
-				subtitle={ __(
+				subtitle={__(
 					'Configure the basic settings for your community.',
 					'zenboards'
-				) }
+				)}
 				subtitleSize="sm"
 				subtitleWeight="normal"
 				marginBottom="16px"
@@ -186,139 +195,100 @@ const Permission = () => {
 				<Table.Root size="lg" mb={10}>
 					<Table.Row border="1px solid #CBD1D7">
 						<Table.ColumnHeader
-							border={ 'none' }
-							padding={ 'none' }
-							margin={ '0' }
-							paddingBlock={ '10px' }
-							textAlign={ 'left' }
+							border="none"
+							padding="none"
+							margin="0"
+							paddingBlock="10px"
+							textAlign="left"
 						>
-							<Text marginLeft={ '10px' }>
+							<Text marginLeft="10px">
 								<ZBLabel
 									type="basic"
-									label={ __( 'ACTION', 'zenboards' ) }
+									label={__("ACTION", "zenboards")}
 									color="#586774"
 								/>
 							</Text>
 						</Table.ColumnHeader>
 
-						{/*<Table.ColumnHeader*/}
-						{/*	paddingBlock={ '12px' }*/}
-						{/*	border={ 'none' }*/}
-						{/*	padding={ 'none' }*/}
-						{/*	margin={ '0' }*/}
-						{/*	width="115px"*/}
-						{/*	textAlign={ 'center' }*/}
-						{/*>*/}
-						{/*	<ZBLabel*/}
-						{/*		type="basic"*/}
-						{/*		label={ __( 'GUEST', 'zenboards' ) }*/}
-						{/*		color="#586774"*/}
-						{/*	/>*/}
-						{/*</Table.ColumnHeader>*/}
-
 						<Table.ColumnHeader
-							paddingBlock={ '12px' }
-							border={ 'none' }
-							padding={ 'none' }
-							margin={ '0' }
+							paddingBlock="12px"
+							border="none"
+							padding="none"
+							margin="0"
 							width="115px"
-							textAlign={ 'center' }
+							textAlign="center"
 						>
-							<ZBLabel
-								type="basic"
-								label={ __( 'MEMBER', 'zenboards' ) }
-								color="#586774"
-							/>
+							<ZBLabel type="basic" label={__("GUEST", "zenboards")} color="#586774" />
 						</Table.ColumnHeader>
 
 						<Table.ColumnHeader
-							paddingBlock={ '12px' }
-							border={ 'none' }
-							padding={ 'none' }
-							margin={ '0' }
+							paddingBlock="12px"
+							border="none"
+							padding="none"
+							margin="0"
 							width="115px"
-							textAlign={ 'center' }
+							textAlign="center"
 						>
-							<ZBLabel
-								type="basic"
-								label={ __( 'MANAGER', 'zenboards' ) }
-								color="#586774"
-							/>
+							<ZBLabel type="basic" label={__("MEMBER", "zenboards")} color="#586774" />
 						</Table.ColumnHeader>
 
 						<Table.ColumnHeader
-							paddingBlock={ '12px' }
-							border={ 'none' }
-							padding={ 'none' }
-							margin={ '0' }
+							paddingBlock="12px"
+							border="none"
+							padding="none"
+							margin="0"
 							width="115px"
-							textAlign={ 'center' }
+							textAlign="center"
 						>
-							<ZBLabel
-								type="basic"
-								label={ __( 'ADMIN', 'zenboards' ) }
-								color="#586774"
-							/>
+							<ZBLabel type="basic" label={__("MANAGER", "zenboards")} color="#586774" />
+						</Table.ColumnHeader>
+
+						<Table.ColumnHeader
+							paddingBlock="12px"
+							border="none"
+							padding="none"
+							margin="0"
+							width="115px"
+							textAlign="center"
+						>
+							<ZBLabel type="basic" label={__("ADMIN", "zenboards")} color="#586774" />
 						</Table.ColumnHeader>
 					</Table.Row>
 
-					{ permissions.map( ( item ) => (
+					{permissions.map((item) => (
 						<Table.Row
-							key={ item.id }
-							width={ '100%' }
+							key={item.id}
+							width="100%"
 							border="1px solid #CBD1D7"
 						>
 							<Table.Cell
-								border={ 'none' }
-								display={ 'flex' }
-								flexDirection={ 'column' }
-								alignItems={ 'self-start' }
-								justifyContent={ 'center' }
+								border="none"
+								display="flex"
+								flexDirection="column"
+								alignItems="self-start"
+								justifyContent="center"
 							>
-								<ZBLabel
-									type="basic"
-									label={ __( item?.label, 'zenboards' ) }
-								/>
-								<ZBLabel
-									type="miniTitle"
-									label={ __( item?.desc, 'zenboards' ) }
-								/>
+								<ZBLabel type="basic" label={item.label} />
+								<ZBLabel type="miniTitle" label={item.desc} />
 							</Table.Cell>
 
-							{/*<Table.Cell*/}
-							{/*	border={ 'none' }*/}
-							{/*	width="115px"*/}
-							{/*	textAlign={ 'center' }*/}
-							{/*	margin={ 'auto' }*/}
-							{/*>*/}
-							{/*	{ item.guest }*/}
-							{/*</Table.Cell>*/}
-
-							<Table.Cell
-								border={ 'none' }
-								textAlign={ 'center' }
-								margin={ 'auto' }
-							>
-								{ item.member }
+							<Table.Cell border="none" textAlign="center" margin="auto">
+								{item.guest}
 							</Table.Cell>
 
-							<Table.Cell
-								border={ 'none' }
-								textAlign={ 'center' }
-								margin={ 'auto' }
-							>
-								{ item.manager }
+							<Table.Cell border="none" textAlign="center" margin="auto">
+								{item.member}
 							</Table.Cell>
 
-							<Table.Cell
-								border={ 'none' }
-								textAlign={ 'center' }
-								margin={ 'auto' }
-							>
-								{ item.admin }
+							<Table.Cell border="none" textAlign="center" margin="auto">
+								{item.manager}
+							</Table.Cell>
+
+							<Table.Cell border="none" textAlign="center" margin="auto">
+								{item.admin}
 							</Table.Cell>
 						</Table.Row>
-					) ) }
+					))}
 				</Table.Root>
 			</Table.ScrollArea>
 		</Flex>
