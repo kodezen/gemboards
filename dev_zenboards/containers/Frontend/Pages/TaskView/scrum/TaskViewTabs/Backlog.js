@@ -289,6 +289,7 @@ export default function Backlog() {
                                                             handleUpdateCardPriority(card, priority)
                                                         }
                                                         onCardDateChange={(date) => handleUpdateCardDate(card, date)}
+                                                        setColumns={setColumns}
                                                     />
                                                 ))
                                             ) : backlogCards?.length === 0 ? (
