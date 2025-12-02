@@ -5700,6 +5700,38 @@ const tasksSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createSlice)
 
 /***/ }),
 
+/***/ "./dev_zenboards/redux/slices/upgradeToProSlice/upgradeToProSlice.js":
+/*!***************************************************************************!*\
+  !*** ./dev_zenboards/redux/slices/upgradeToProSlice/upgradeToProSlice.js ***!
+  \***************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__),
+/* harmony export */   upgradeProModal: () => (/* binding */ upgradeProModal)
+/* harmony export */ });
+/* harmony import */ var _reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @reduxjs/toolkit */ "./node_modules/@reduxjs/toolkit/dist/redux-toolkit.modern.mjs");
+
+const upgradeToProSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createSlice)({
+  name: 'upgradetopro',
+  initialState: {
+    show_upgrade_modal: false
+  },
+  reducers: {
+    upgradeProModal: (state, actions) => {
+      state.show_upgrade_modal = actions.payload;
+    }
+  }
+});
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (upgradeToProSlice.reducer);
+const {
+  upgradeProModal
+} = upgradeToProSlice.actions;
+
+/***/ }),
+
 /***/ "./dev_zenboards/redux/slices/userNotificationSlice/userNotificationSlice.js":
 /*!***********************************************************************************!*\
   !*** ./dev_zenboards/redux/slices/userNotificationSlice/userNotificationSlice.js ***!
@@ -5920,6 +5952,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _slices_dashboardSlice_dashboardSlice__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./slices/dashboardSlice/dashboardSlice */ "./dev_zenboards/redux/slices/dashboardSlice/dashboardSlice.js");
 /* harmony import */ var _slices_authSlice_authSlice__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./slices/authSlice/authSlice */ "./dev_zenboards/redux/slices/authSlice/authSlice.js");
 /* harmony import */ var _slices_userNotificationSlice_userNotificationSlice__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./slices/userNotificationSlice/userNotificationSlice */ "./dev_zenboards/redux/slices/userNotificationSlice/userNotificationSlice.js");
+/* harmony import */ var _slices_upgradeToProSlice_upgradeToProSlice__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./slices/upgradeToProSlice/upgradeToProSlice */ "./dev_zenboards/redux/slices/upgradeToProSlice/upgradeToProSlice.js");
+
 
 
 
@@ -5945,7 +5979,8 @@ const store = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.configureStore)({
     tasks: _slices_tasksSlice_tasksSlice__WEBPACK_IMPORTED_MODULE_6__["default"],
     notification: _slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_2__["default"],
     settings: _slices_settingSlice_settingSlice__WEBPACK_IMPORTED_MODULE_3__["default"],
-    userNotifications: _slices_userNotificationSlice_userNotificationSlice__WEBPACK_IMPORTED_MODULE_10__["default"]
+    userNotifications: _slices_userNotificationSlice_userNotificationSlice__WEBPACK_IMPORTED_MODULE_10__["default"],
+    upgradeToPro: _slices_upgradeToProSlice_upgradeToProSlice__WEBPACK_IMPORTED_MODULE_11__["default"]
   },
   middleware: getDefaultMiddleware => getDefaultMiddleware().concat(...middleware)
 });

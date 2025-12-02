@@ -5,6 +5,7 @@ import { plugin_root_url } from '@ZBUtils/helper';
 import { useDispatch, useSelector } from 'react-redux';
 import { getSettings } from '@ZBRedux/slices/settingSlice/settingSlice';
 import { IoCheckmark } from 'react-icons/io5';
+import { upgradeProModal } from '@ZBRedux/slices/upgradeToProSlice/upgradeToProSlice';
 
 const proList = [
     { label: __('Detailed Statistics', 'zenboards') },
@@ -14,8 +15,9 @@ const proList = [
     { label: __('Scrum Management', 'zenboards') },
 ]
 
-const UpgradeToPro = ({ open, onOpenChange }) => {
+const UpgradeToPro = () => {
     const settings = useSelector((state) => state?.settings?.data);
+    const upgradeToPro = useSelector((state) => state.upgradeToPro);
     const dispatch = useDispatch();
     
     useEffect(() => {
@@ -24,8 +26,12 @@ const UpgradeToPro = ({ open, onOpenChange }) => {
         }
     }, [settings]);
 
+	const onRequestClose = () => {
+		dispatch(upgradeProModal(false));
+	};
+
     return (
-        <Dialog.Root size="lg" open={open} onOpenChange={(e) => onOpenChange(e.open)} placement="center">
+        <Dialog.Root size="lg" open={upgradeToPro?.show_upgrade_modal} onOpenChange={onRequestClose} placement="center" className="zenboards-pro" zIndex="99999">
             <Portal>
                 <Dialog.Backdrop />
                 <Dialog.Positioner>

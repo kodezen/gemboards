@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Button, Flex, Text } from '@chakra-ui/react';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { useParams, useNavigate } from 'react-router-dom';
 import { __ } from "@wordpress/i18n";
 import MarketingTag from '@ZBComponents/MarketingTag';
@@ -10,6 +10,7 @@ import BoxView from '@ZBComponents/BoxView/BoxView';
 import ComingSoon from '@ZBComponents/ComingSoon';
 import UpgradeToPro from '@ZBComponents/ZBProTags/UpgradeToPro';
 import { is_pro } from '@ZBUtils/helper';
+import { upgradeProModal } from '@ZBRedux/slices/upgradeToProSlice/upgradeToProSlice';
 
 const FolderView = () => {
     const { projectId, folderId } = useParams();
@@ -18,7 +19,8 @@ const FolderView = () => {
     const boards = useSelector(state => state.boards.data || []);
     const navigate = useNavigate();
     const [showProModal, setShowProModal] = useState(false);
-
+    const dispatch = useDispatch();
+    
     useEffect(() => {
         if (!is_pro) {
             setShowProModal(true);
@@ -26,11 +28,7 @@ const FolderView = () => {
     }, []);
 
     if (!is_pro) {
-        return (
-            <>
-                <UpgradeToPro open={showProModal} onOpenChange={setShowProModal} />
-            </>
-        );
+        dispatch(upgradeProModal(true));
     }
 
     const currentFolder = folders?.find(

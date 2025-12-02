@@ -10,7 +10,6 @@ import { current_user_id, initialColumnData } from '@ZBUtils/helper';
 import { createColumn } from '@ZBRedux/slices/BoardSlice/columns/columns';
 import { getFolders } from '@ZBRedux/slices/projectSlice/folderActions';
 import ProjectMenus from '../ProjectMenus';
-import { SkeletonText } from '@chakra-ui/react';
 
 const CreateProject = ({ toggleOpen }) => {
 	const projects = useSelector(state => state?.projects);

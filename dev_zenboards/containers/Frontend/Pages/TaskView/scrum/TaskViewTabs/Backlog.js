@@ -25,6 +25,7 @@ import { areColumnsEqual, is_pro } from "@ZBUtils/helper";
 import BacklogSprint from "../BacklogSprints";
 import ListTabSkeleton from "@ZBComponents/Skeletons/ListTabSkeleton";
 import UpgradeToPro from "@ZBComponents/ZBProTags/UpgradeToPro";
+import { upgradeProModal } from "@ZBRedux/slices/upgradeToProSlice/upgradeToProSlice";
 
 /**
  * ListTab Component
@@ -47,7 +48,6 @@ export default function Backlog() {
     });
     const [activeId, setActiveId] = useState(null);
     const [openCardId, setOpenCardId] = useState(null);
-
     const dispatch = useDispatch();
     const { boardId: urlBoardId } = useParams();
     const sensors = useSensors(useSensor(PointerSensor, {
@@ -86,11 +86,7 @@ export default function Backlog() {
     }, [urlBoardId]);
 
     if (!is_pro) {
-        return (
-            <>
-                <UpgradeToPro open={showProModal} onOpenChange={setShowProModal} />
-            </>
-        );
+        dispatch(upgradeProModal(true));
     }
 
     useEffect(() => {
