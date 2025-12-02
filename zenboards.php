@@ -3,7 +3,7 @@
  * Plugin Name:		ZenBoards
  * Plugin URI:		https://zenboards.pro
  * Description:		Project management software
- * Version:			0.0.2
+ * Version:			0.0.3
  * Author:			Kodezen Limited
  * Author URI:		https://kodezen.com
  * License:			GPL-3.0+
@@ -44,7 +44,7 @@ final class ZenBoards {
 		/**
 		 * Defines CONSTANTS for Whole plugins.
 		 */
-		define( 'ZENBOARDS_VERSION', '0.0.2' );
+		define( 'ZENBOARDS_VERSION', '0.0.3' );
 		define( 'ZENBOARDS_DB_VERSION', '0.0.1' );
 		define( 'ZENBOARDS_SETTINGS_NAME', 'zenboards_settings' );
 		define( 'ZENBOARDS_PLUGIN_FILE', __FILE__ );
