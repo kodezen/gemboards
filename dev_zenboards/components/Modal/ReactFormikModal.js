@@ -9,7 +9,7 @@ import {
 	MdLaptopMac,
 	MdViewColumn,
 } from 'react-icons/md';
-import { CloseButton, Button, Text } from '@chakra-ui/react';
+import { CloseButton, Button, Text, Spinner } from '@chakra-ui/react';
 import { primaryBtn } from '../../../assets/scss/chakra';
 
 import './styles.scss';
@@ -278,7 +278,7 @@ const ReactModalFormik = ({
 										/>
 									)}
 
-									<CloseButton onClick={onRequestClose} size="xs" />
+									<CloseButton onClick={onRequestClose} size="xs" disabled={isSubmitting} />
 								</div>
 							</div>
 
@@ -289,9 +289,18 @@ const ReactModalFormik = ({
 									<Button onClick={onRequestClose} variant="outline">
 										{cancelButtonLabel}
 									</Button>
-									
-									<Button type="submit" loading={isSubmitting} {...primaryBtn}> 
-										{submitButtonLabel}
+
+									<Button type="submit" loading={isSubmitting} {...primaryBtn} disabled={isSubmitting}>
+										{isSubmitting ? (
+											<>
+												<Spinner
+													color="var(--zenboards-primary-color)"
+													css={{ "--spinner-track-color": "var(--zenboards-secondary-color)" }}
+												/>
+
+												{submitButtonLabel}
+											</>
+										) : submitButtonLabel}
 									</Button>
 								</div>
 							)}
