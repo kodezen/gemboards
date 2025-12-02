@@ -31,22 +31,24 @@ const SelectAndAddMembers = ({
     useClickOutside(containerRef, () => setOpen(false));
     const [searchQuery, setSearchQuery] = useState("");
     const [totalWPUsers, setTotalWPUsers] = useState(members ?? []);
-
+    console.log({totalWPUsers});
     useEffect(() => {
         const loadData = () => {
             if(projectMembers[projectID] && projectMembers[projectID]?.length) {
                 const filteredUsers = projectMembers[projectID]?.map((userItem) => ({
-                    id: userItem.user_id,
-                    name: userItem.user.username,
-                    avatar: userItem.user.avatar
+                    id: userItem?.user_id,
+                    name: userItem?.user.username,
+                    avatar: userItem?.user.avatar
                 }));
                 setTotalWPUsers(filteredUsers);
+                console.log({filteredUsers, projectMembers});
             }
         };
-        if(!users?.length) {
-			loadData();
-		}
-    }, [projectID]);
+        // if(!users?.length) {
+        // }
+        loadData();
+        console.log("called");
+    }, [open, projectMembers]);
 
     const isAssigned = (memberId) => {
         return assignees.some(assignee => Number(assignee.id) === Number(memberId));

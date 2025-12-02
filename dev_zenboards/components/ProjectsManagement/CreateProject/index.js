@@ -94,6 +94,7 @@ const CreateProject = ({ toggleOpen }) => {
 					const notInPrev = selectedMembers.filter(
 						(sel) => !prevMembers.some(prev => Number(prev.user_id) === Number(sel.id))
 					);
+					console.log({prevMembers, selectedMembers});
 
 					notInPrev.forEach(element => {
 						dispatch(addProjectMember({

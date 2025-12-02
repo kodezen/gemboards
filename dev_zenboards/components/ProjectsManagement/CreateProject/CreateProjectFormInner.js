@@ -42,7 +42,7 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 		
 		setFilteredUsers(
 			users?.map((user) => ({
-				id: user?.user_id,
+				id: user?.id,
 				name: user?.name,
 				avatar: user?.avatar_url,
 				email: user?.email || `user${user?.id}@example.com`
@@ -99,6 +99,8 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 						avatar: m?.user?.avatar,
 					}
 				});
+				
+				console.log({selectedMember});
 				setFieldValue('selectedMembers', selectedMember);
 			} else {
 				dispatch(getProjectMembers(values.id)).then(({payload: {members}}) => {
@@ -110,6 +112,7 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 							avatar: m?.user?.avatar,
 						}
 					});
+					console.log({selectedMember, members});
 					setFieldValue('selectedMembers', selectedMember);
 				});
 			}
@@ -122,6 +125,7 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 	);
 
 	const handleAddMember = (user) => {
+		console.log({user});
 		const currentMembers = values.selectedMembers || [];
 		if (!currentMembers.find(m => m.id === user?.id)) {
 			setFieldValue('selectedMembers', [...currentMembers, { ...user, role: addRole }]);
