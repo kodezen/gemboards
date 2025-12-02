@@ -1,7 +1,8 @@
 import React from 'react';
 import { __ } from '@wordpress/i18n';
-import { Flex, Icon, Text } from '@chakra-ui/react';
+import { Flex, Icon, Image, Text } from '@chakra-ui/react';
 import { LuFileX2 } from 'react-icons/lu';
+import { plugin_root_url } from '@ZBUtils/helper';
 
 const NoData = ({
     icon = LuFileX2,
@@ -14,6 +15,7 @@ const NoData = ({
     boxShadow = "",
     borderRadius = "",
     key,
+    nothingFound = false,
 }) => {
     return (
         <Flex
@@ -31,7 +33,11 @@ const NoData = ({
             boxShadow={boxShadow}
             height="fit-content"
         >
-            <Icon as={icon} fontSize="32px" />
+            {nothingFound ? (
+                <Image src={plugin_root_url + "/assets/images/nothingFound.svg"} />
+            ) : (
+                <Icon as={icon} fontSize="32px" />
+            )}
             <Text fontSize="16px" fontWeight="600" lineHeight="24px" color="var(--zenboards-font-color)">
                 {/* translators: %s: title */}
                 {sprintf(
