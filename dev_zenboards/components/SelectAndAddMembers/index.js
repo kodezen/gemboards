@@ -37,7 +37,6 @@ const SelectAndAddMembers = ({
                     avatar: userItem?.user.avatar
                 }));
                 setTotalWPUsers(filteredUsers);
-                console.log({filteredUsers, projectMembers});
             }
         };
         loadData();

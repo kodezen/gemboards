@@ -11,24 +11,27 @@ import ComingSoon from '@ZBComponents/ComingSoon';
 import UpgradeToPro from '@ZBComponents/ZBProTags/UpgradeToPro';
 import { is_pro } from '@ZBUtils/helper';
 import { upgradeProModal } from '@ZBRedux/slices/upgradeToProSlice/upgradeToProSlice';
+import UpgradeToProBox from '@ZBComponents/ZBProTags/UpgradeToProBox';
 
 const FolderView = () => {
     const { projectId, folderId } = useParams();
     const projects = useSelector(state => state.projects.data);
     const folders = useSelector(state => state.projects.folders);
+    const isUpgradeModalOpen = useSelector(state => state.upgradeToPro?.show_upgrade_modal || false);
     const boards = useSelector(state => state.boards.data || []);
     const navigate = useNavigate();
-    const [showProModal, setShowProModal] = useState(false);
     const dispatch = useDispatch();
-    
-    useEffect(() => {
-        if (!is_pro) {
-            setShowProModal(true);
-        }
-    }, []);
 
     if (!is_pro) {
-        dispatch(upgradeProModal(true));
+        useEffect(() => {
+            dispatch(upgradeProModal(true));
+        }, []);
+
+        if (!isUpgradeModalOpen) {
+            return <UpgradeToProBox />;
+        }
+
+        return null;
     }
 
     const currentFolder = folders?.find(

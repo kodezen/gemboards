@@ -26,6 +26,7 @@ import BacklogSprint from "../BacklogSprints";
 import ListTabSkeleton from "@ZBComponents/Skeletons/ListTabSkeleton";
 import UpgradeToPro from "@ZBComponents/ZBProTags/UpgradeToPro";
 import { upgradeProModal } from "@ZBRedux/slices/upgradeToProSlice/upgradeToProSlice";
+import UpgradeToProBox from "@ZBComponents/ZBProTags/UpgradeToProBox";
 
 /**
  * ListTab Component
@@ -33,6 +34,7 @@ import { upgradeProModal } from "@ZBRedux/slices/upgradeToProSlice/upgradeToProS
  */
 export default function Backlog() {
     const { scrumBoards } = useSelector((state) => state.boards);
+    const isUpgradeModalOpen = useSelector(state => state.upgradeToPro?.show_upgrade_modal || false);
     const [isLoading, setIsLoading] = useState(false);
     const [currentColumnId, setCurrentColumnId] = useState(null);
     const [sprintOpenCardId, setSprintOpenCardId] = useState(null);
@@ -86,7 +88,15 @@ export default function Backlog() {
     }, [urlBoardId]);
 
     if (!is_pro) {
-        dispatch(upgradeProModal(true));
+        useEffect(() => {
+            dispatch(upgradeProModal(true));
+        }, []);
+
+        if (!isUpgradeModalOpen) {
+            return <UpgradeToProBox height="calc(100vh - 170px)" />;
+        }
+
+        return null;
     }
 
     useEffect(() => {

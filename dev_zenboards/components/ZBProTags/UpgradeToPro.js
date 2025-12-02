@@ -21,9 +21,7 @@ const UpgradeToPro = () => {
     const dispatch = useDispatch();
     
     useEffect(() => {
-        if(!settings) {
-            dispatch(getSettings())
-        }
+        dispatch(getSettings())
     }, [settings]);
 
 	const onRequestClose = () => {
