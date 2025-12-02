@@ -3,11 +3,7 @@ import { __ } from '@wordpress/i18n';
 import CreateProjectFormInner from './CreateProjectFormInner';
 import ReactFormikModal from '@ZBComponents/Modal/ReactFormikModal';
 import { useDispatch, useSelector } from 'react-redux';
-import { getInitialValues } from '../helper';
-import { addProjectMember, createProject, getProjects } from '@ZBRedux/slices/projectSlice/projectSlice';
-import { createBoard, getAllBoards } from '@ZBRedux/slices/BoardSlice/BoardSlice';
-import { current_user_id, initialColumnData, makeRequest } from '@ZBUtils/helper';
-import { createColumn } from '@ZBRedux/slices/BoardSlice/columns/columns';
+
 import { getFolders } from '@ZBRedux/slices/projectSlice/folderActions';
 import ProjectMenus from '../ProjectMenus';
 
