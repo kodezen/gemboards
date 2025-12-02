@@ -6,7 +6,7 @@ import { Box, Button, Flex, Icon, Text } from '@chakra-ui/react';
 import ZBMenu from '@ZBComponents/Chakra/ZBMenu';
 import CreateFolder from './CreateFolder';
 import CreateBoard from './CreateBoard';
-import { current_user_can, is_pro } from '@ZBUtils/helper';
+import { current_user_can } from '@ZBUtils/helper';
 import { reactRenderIcon } from '@ZBComponents/IconPicker/helper';
 import { showNotification } from '@ZBRedux/slices/notificationSlice/notificationSlice';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -18,8 +18,9 @@ import { FaRegTrashAlt } from 'react-icons/fa';
 import { LuPencil } from 'react-icons/lu';
 import { folderIcon, projectIcon, scrumIcon } from '../../../assets/icons';
 import { plusIcon } from '../../../assets/staticIcons';
+import SidebarSkeleton from '@ZBComponents/Skeletons/SidebarSkeleton';
 
-const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
+const ProjectMenus = ({ setId, setOpenModal, toggleOpen, loading }) => {
     const projects = useSelector(state => state.projects);
     const navigate = useNavigate();
     const location = useLocation();
@@ -141,171 +142,177 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen }) => {
                 )}
             </Flex>
 
-            {(current_user_can.manage_options && projects.data?.length === 0) && (
+            {loading ? (
+                <SidebarSkeleton />
+            ) : (
                 <>
-                    {current_user_can.manage_options && (
-                        <Button
-                            aria-label="Add project"
-                            variant="plain"
-                            size="xs"
-                            padding="8px 10px"
-                            width="calc(100% - 32px)"
-                            height="auto"
-                            fontSize="12px"
-                            fontWeight="500"
-                            lineHeight="16px"
-                            color="var(--zenboards-font-black)"
-                            justifyContent="flex-start"
-                            ml={4}
-                            _hover={{ bg: "var(--zenboards-secondary-color)" }}
-                            onClick={() => setOpenModal(true)}
-                        >
-                            <Icon as={GoPlus} boxSize="16px" /> {__('Create project', 'zenboards')}
-                        </Button>
+                    {(current_user_can.manage_options && projects.data?.length === 0) && (
+                        <>
+                            {current_user_can.manage_options && (
+                                <Button
+                                    aria-label="Add project"
+                                    variant="plain"
+                                    size="xs"
+                                    padding="8px 10px"
+                                    width="calc(100% - 32px)"
+                                    height="auto"
+                                    fontSize="12px"
+                                    fontWeight="500"
+                                    lineHeight="16px"
+                                    color="var(--zenboards-font-black)"
+                                    justifyContent="flex-start"
+                                    ml={4}
+                                    _hover={{ bg: "var(--zenboards-secondary-color)" }}
+                                    onClick={() => setOpenModal(true)}
+                                >
+                                    <Icon as={GoPlus} boxSize="16px" /> {__('Create project', 'zenboards')}
+                                </Button>
+                            )}
+                        </>
+                    )}
+
+                    {(!current_user_can.manage_options && projects.data?.length === 0) && (
+                        <Text fontSize="14px" fontWeight="500" lineHeight="16px" textAlign="center" padding=" 0 16px 0px 16px">
+                            {__(`You don't have any projects assigned yet.`, 'zenboards')}
+                        </Text>
+                    )}
+
+                    <Box maxHeight="calc(100% - 182px)" overflowY="auto" padding="0px 0px 16px 16px"
+                        css={{
+                            '&::-webkit-scrollbar': {
+                                width: '8px',
+                            },
+                            '&::-webkit-scrollbar-track': {
+                                width: '6px',
+                            },
+                            '&::-webkit-scrollbar-thumb': {
+                                background: "#CBD1D7",
+                                borderRadius: '9999px',
+                            },
+                        }}
+                    >
+                        {projects.data?.length > 0 && projects.data.map((project, index, array) => {
+                            return (
+                                <React.Fragment key={project?.id}>
+                                    <Flex
+                                        alignItems="center"
+                                        justifyContent="space-between"
+                                        width="calc(100% - 16px)"
+                                        borderRadius="4px"
+                                        bg={(location.pathname === `/projects/${project?.id}` || location.pathname === `/projects/${project?.id}/`) ? 'var(--zenboards-primary-light)' : 'transparent'}
+                                        mb={2}
+                                        padding="6px 8px"
+                                        onClick={() => {
+                                            navigate("/projects/" + project?.id)
+                                            toggleProject(project?.id)
+                                        }}
+                                        _hover={{
+                                            bg: location.pathname === `/projects/${project?.id}` ? 'var(--zenboards-primary-light)' : 'var(--zenboards-secondary-color)',
+                                        }}
+                                        cursor="pointer"
+                                    >
+                                        <Flex gap={2} alignItems="center">
+                                            <Text
+                                                background={project?.color}
+                                                fontSize="10px"
+                                                fontWeight="600"
+                                                lineHeight="14px"
+                                                color="var(--zenboards-secondary-color)"
+                                                borderRadius="4px" boxSize="20px"
+                                                padding="3px 6px"
+                                            >
+                                                {reactRenderIcon(project?.icon)}
+                                            </Text>
+
+                                            {toggleOpen && (
+                                                <Text fontSize="14px" fontWeight="500" lineHeight="20px">
+                                                    {project?.title}
+                                                </Text>
+                                            )}
+                                        </Flex>
+
+                                        <Flex gap={2} alignItems="center">
+                                            <ZBMenu
+                                                variant="ghost"
+                                                btnStyles={{ height: "auto", minWidth: "auto" }}
+                                                items={[
+                                                    {
+                                                        label: __('Update', 'zenboards'),
+                                                        value: 'update',
+                                                        icon: <LuPencil />,
+                                                        onClick: () => {
+                                                            setId(project?.id);
+                                                            setOpenModal(true);
+                                                        },
+                                                    },
+                                                    {
+                                                        label: __('Delete', 'zenboards'),
+                                                        value: 'delete',
+                                                        icon: <FaRegTrashAlt />,
+                                                        styles: {
+                                                            color: 'fg.error',
+                                                            _hover: { bg: 'bg.error', color: 'fg.error' },
+                                                        },
+                                                        onClick: () => handleDelete(project?.id),
+                                                    },
+                                                ]}
+                                            />
+
+                                            <ZBMenu
+                                                open={plusIcon()}
+                                                btnStyles={{ height: "auto", minWidth: "auto" }}
+                                                variant="plain"
+                                                positioning={{
+                                                    placement: 'right-start',
+                                                    gutter: 8,
+                                                    offset: { crossAxis: 8 },
+                                                    flip: false,
+                                                }}
+                                                items={getCreateMenuItems(project?.id)}
+                                            />
+                                        </Flex>
+                                    </Flex>
+
+                                    <FolderMap
+                                        openProjects={openProjects}
+                                        project={project}
+                                        setProjectId={setProjectId}
+                                        setOpenBoardModal={setOpenBoardModal}
+                                        setFolderId={setFolderId}
+                                        setOpenFolderModal={setOpenFolderModal}
+                                        toggleFolder={toggleFolder}
+                                        openFolders={openFolders}
+                                        setBoardID={setBoardID}
+                                    />
+                                </React.Fragment>
+                            )
+                        })}
+                    </Box>
+
+                    {openFolderModal && (
+                        <CreateFolder
+                            openModal={openFolderModal}
+                            onRequestClose={closeFolderModal}
+                            project_id={projectId}
+                            id={folderId}
+                        />
+                    )}
+
+                    {openBoardModal && (
+                        <CreateBoard
+                            isOpen={openBoardModal}
+                            onRequestClose={() => {
+                                setOpenBoardModal(false);
+                                setFolderId(null);
+                                setProjectId(null);
+                            }}
+                            project_id={projectId}
+                            folder_id={folderId}
+                            id={boardID}
+                            boardType={boardType}
+                        />
                     )}
                 </>
-            )}
-
-            {(!current_user_can.manage_options && projects.data?.length === 0) && (
-                <Text fontSize="14px" fontWeight="500" lineHeight="16px" textAlign="center" padding=" 0 16px 0px 16px">
-                    {__(`You don't have any projects assigned yet.`, 'zenboards')}
-                </Text>
-            )}
-
-            <Box maxHeight="calc(100% - 182px)" overflowY="auto" padding="0px 0px 16px 16px"
-                css={{
-                    '&::-webkit-scrollbar': {
-                        width: '8px',
-                    },
-                    '&::-webkit-scrollbar-track': {
-                        width: '6px',
-                    },
-                    '&::-webkit-scrollbar-thumb': {
-                        background: "#CBD1D7",
-                        borderRadius: '9999px',
-                    },
-                }}
-            >
-                {projects.data?.length > 0 && projects.data.map((project, index, array) => {
-                    return (
-                        <React.Fragment key={project?.id}>
-                            <Flex
-                                alignItems="center"
-                                justifyContent="space-between"
-                                width="calc(100% - 16px)"
-                                borderRadius="4px"
-                                bg={(location.pathname === `/projects/${project?.id}` || location.pathname === `/projects/${project?.id}/`) ? 'var(--zenboards-primary-light)' : 'transparent'}
-                                mb={2}
-                                padding="6px 8px"
-                                onClick={() => {
-                                    navigate("/projects/" + project?.id)
-                                    toggleProject(project?.id)
-                                }}
-                                _hover={{
-                                    bg: location.pathname === `/projects/${project?.id}` ? 'var(--zenboards-primary-light)' : 'var(--zenboards-secondary-color)',
-                                }}
-                                cursor="pointer"
-                            >
-                                <Flex gap={2} alignItems="center">
-                                    <Text
-                                        background={project?.color}
-                                        fontSize="10px"
-                                        fontWeight="600"
-                                        lineHeight="14px"
-                                        color="var(--zenboards-secondary-color)"
-                                        borderRadius="4px" boxSize="20px"
-                                        padding="3px 6px"
-                                    >
-                                        {reactRenderIcon(project?.icon)}
-                                    </Text>
-
-                                    {toggleOpen && (
-                                        <Text fontSize="14px" fontWeight="500" lineHeight="20px">
-                                            {project?.title}
-                                        </Text>
-                                    )}
-                                </Flex>
-
-                                <Flex gap={2} alignItems="center">
-                                    <ZBMenu
-                                        variant="ghost"
-                                        btnStyles={{ height: "auto", minWidth: "auto" }}
-                                        items={[
-                                            {
-                                                label: __('Update', 'zenboards'),
-                                                value: 'update',
-                                                icon: <LuPencil />,
-                                                onClick: () => {
-                                                    setId(project?.id);
-                                                    setOpenModal(true);
-                                                },
-                                            },
-                                            {
-                                                label: __('Delete', 'zenboards'),
-                                                value: 'delete',
-                                                icon: <FaRegTrashAlt />,
-                                                styles: {
-                                                    color: 'fg.error',
-                                                    _hover: { bg: 'bg.error', color: 'fg.error' },
-                                                },
-                                                onClick: () => handleDelete(project?.id),
-                                            },
-                                        ]}
-                                    />
-
-                                    <ZBMenu
-                                        open={plusIcon()}
-                                        btnStyles={{ height: "auto", minWidth: "auto" }}
-                                        variant="plain"
-                                        positioning={{
-                                            placement: 'right-start',
-                                            gutter: 8,
-                                            offset: { crossAxis: 8 },
-                                            flip: false,
-                                        }}
-                                        items={getCreateMenuItems(project?.id)}
-                                    />
-                                </Flex>
-                            </Flex>
-
-                            <FolderMap
-                                openProjects={openProjects}
-                                project={project}
-                                setProjectId={setProjectId}
-                                setOpenBoardModal={setOpenBoardModal}
-                                setFolderId={setFolderId}
-                                setOpenFolderModal={setOpenFolderModal}
-                                toggleFolder={toggleFolder}
-                                openFolders={openFolders}
-                                setBoardID={setBoardID}
-                            />
-                        </React.Fragment>
-                    )
-                })}
-            </Box>
-
-            {openFolderModal && (
-                <CreateFolder
-                    openModal={openFolderModal}
-                    onRequestClose={closeFolderModal}
-                    project_id={projectId}
-                    id={folderId}
-                />
-            )}
-
-            {openBoardModal && (
-                <CreateBoard
-                    isOpen={openBoardModal}
-                    onRequestClose={() => {
-                        setOpenBoardModal(false);
-                        setFolderId(null);
-                        setProjectId(null);
-                    }}
-                    project_id={projectId}
-                    folder_id={folderId}
-                    id={boardID}
-                    boardType={boardType}
-                />
             )}
         </>
     );

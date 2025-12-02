@@ -3,9 +3,14 @@ import { __ } from '@wordpress/i18n';
 import CreateProjectFormInner from './CreateProjectFormInner';
 import ReactFormikModal from '@ZBComponents/Modal/ReactFormikModal';
 import { useDispatch, useSelector } from 'react-redux';
-
+import { getInitialValues } from '../helper';
+import { addProjectMember, createProject, getProjects } from '@ZBRedux/slices/projectSlice/projectSlice';
+import { createBoard, getAllBoards } from '@ZBRedux/slices/BoardSlice/BoardSlice';
+import { current_user_id, initialColumnData } from '@ZBUtils/helper';
+import { createColumn } from '@ZBRedux/slices/BoardSlice/columns/columns';
 import { getFolders } from '@ZBRedux/slices/projectSlice/folderActions';
 import ProjectMenus from '../ProjectMenus';
+import { SkeletonText } from '@chakra-ui/react';
 
 const CreateProject = ({ toggleOpen }) => {
 	const projects = useSelector(state => state?.projects);
@@ -13,6 +18,7 @@ const CreateProject = ({ toggleOpen }) => {
 	const [openModal, setOpenModal] = useState(false);
 	const [drawerOpen, setDrawerOpen] = useState(false);
 	const [id, setId] = useState(null);
+	const [loading, setLoading] = useState(false);
 
 	const dispatch = useDispatch();
 
@@ -22,11 +28,13 @@ const CreateProject = ({ toggleOpen }) => {
 	};
 
 	useEffect(() => {
+		setLoading(true);
 		if (current_user_id !== "0" || current_user_id) {
 			dispatch(getProjects());
 			dispatch(getFolders());
 			dispatch(getAllBoards());
 		}
+		setLoading(false);
 	}, []);
 
 	const onSubmitHandler = async (values, actions) => {
@@ -135,6 +143,7 @@ const CreateProject = ({ toggleOpen }) => {
 				setId={setId}
 				setOpenModal={setOpenModal}
 				toggleOpen={toggleOpen}
+				loading={loading}
 			/>
 
 			<ReactFormikModal
