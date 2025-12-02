@@ -7,8 +7,9 @@ import { BsPersonPlusFill } from 'react-icons/bs';
 import { plugin_root_url } from '@ZBUtils/helper';
 import { useFormikContext } from 'formik';
 import { useDispatch } from 'react-redux';
+import { removeMemberFromCard } from '@ZBRedux/slices/BoardSlice/cardMember/cardMember';
 
-const ColumnCardAddMember = ({ hasAssignees, disableAssigneeEdit, handleRemoveMember, btnStyles, height, isListTab, projectID }) => {
+const ColumnCardAddMember = ({ hasAssignees, disableAssigneeEdit, handleRemoveMember, btnStyles, height, isListTab, projectID, boardType }) => {
     const { setFieldValue, values } = useFormikContext();
     const dispatch = useDispatch();
     
@@ -52,6 +53,7 @@ const ColumnCardAddMember = ({ hasAssignees, disableAssigneeEdit, handleRemoveMe
                                                             column_id: values?.column_id,
                                                             card_id: values?.id,
                                                             user_id: item.id,
+                                                            board_type: boardType
                                                         })
                                                     );
                                                 }}

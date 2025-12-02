@@ -131,6 +131,7 @@ const ScrumColumnCard = ({
                                         handleRemoveMember={handleRemoveMember}
                                         cardData={cardData}
                                         projectID={currentBoard.project_id}
+                                        boardType={currentBoard?.board_type}
                                         btnStyles={{ bg: "var(--zenboards-secondary-color)", color: "var(--zenboards-font-black)", minWidth: "auto", width: "auto", borderRadius: "full" }}
                                     />
                                 </Table.Cell>
@@ -241,6 +242,7 @@ const ScrumColumnCard = ({
                                 btnStyles={{ mt: !hasAssignees ? "-16px" : "-12px", padding: !hasAssignees && !isListTab ? "4px" : "0px", border: !hasAssignees ? "1px solid var(--zenboards-border-color)" : "none" }}
                                 height="20px"
                                 projectID={currentBoard.project_id}
+                                boardType={currentBoard?.board_type}
                             />
 
                             <ColumnCardDate
