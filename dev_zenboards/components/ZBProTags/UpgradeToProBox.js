@@ -20,7 +20,7 @@ const UpgradeToProBox = ({ height = "calc(100vh - 112px)" }) => {
     
     useEffect(() => {
         dispatch(getSettings());
-    }, [settings]);
+    }, []);
 
     return (
         <Flex alignItems="center" justifyContent="center" height={height}>

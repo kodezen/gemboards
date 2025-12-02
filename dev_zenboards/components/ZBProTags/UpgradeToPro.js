@@ -22,7 +22,7 @@ const UpgradeToPro = () => {
     
     useEffect(() => {
         dispatch(getSettings())
-    }, [settings]);
+    }, []);
 
 	const onRequestClose = () => {
 		dispatch(upgradeProModal(false));
