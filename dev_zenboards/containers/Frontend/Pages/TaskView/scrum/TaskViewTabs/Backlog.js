@@ -24,8 +24,9 @@ import { handleDragEnd as handleBacklogDragEnd } from "../../helper";
 import { areColumnsEqual, is_pro } from "@ZBUtils/helper";
 import BacklogSprint from "../BacklogSprints";
 import ListTabSkeleton from "@ZBComponents/Skeletons/ListTabSkeleton";
-import UpgradeToProBox from "@ZBComponents/ZBProTags/UpgradetoProBox";
 import UpgradeToPro from "@ZBComponents/ZBProTags/UpgradeToPro";
+import { upgradeProModal } from "@ZBRedux/slices/upgradeToProSlice/upgradeToProSlice";
+import UpgradeToProBox from "@ZBComponents/ZBProTags/UpgradeToProBox";
 
 /**
  * ListTab Component
@@ -33,6 +34,7 @@ import UpgradeToPro from "@ZBComponents/ZBProTags/UpgradeToPro";
  */
 export default function Backlog() {
     const { scrumBoards } = useSelector((state) => state.boards);
+    const isUpgradeModalOpen = useSelector(state => state.upgradeToPro?.show_upgrade_modal || false);
     const [isLoading, setIsLoading] = useState(false);
     const [currentColumnId, setCurrentColumnId] = useState(null);
     const [sprintOpenCardId, setSprintOpenCardId] = useState(null);
@@ -48,7 +50,6 @@ export default function Backlog() {
     });
     const [activeId, setActiveId] = useState(null);
     const [openCardId, setOpenCardId] = useState(null);
-
     const dispatch = useDispatch();
     const { boardId: urlBoardId } = useParams();
     const sensors = useSensors(useSensor(PointerSensor, {
@@ -79,18 +80,23 @@ export default function Backlog() {
             const incoming = payload?.sprints || [];
             allColumnsRef.current = incoming;
             setColumns(incoming);
-            dispatch(getMemberListOfBoard(urlBoardId)).then(() => {
+            // Todo: call fetch project member
+            // dispatch(getMemberListOfBoard(urlBoardId)).then(() => {
+                // });
                 setIsLoading(false);
-            });
         });
     }, [urlBoardId]);
 
     if (!is_pro) {
-        return (
-            <>
-                <UpgradeToPro open={showProModal} onOpenChange={setShowProModal} />
-            </>
-        );
+        useEffect(() => {
+            dispatch(upgradeProModal(true));
+        }, []);
+
+        if (!isUpgradeModalOpen) {
+            return <UpgradeToProBox height="calc(100vh - 170px)" />;
+        }
+
+        return null;
     }
 
     useEffect(() => {
@@ -250,10 +256,11 @@ export default function Backlog() {
                                         <Table.Root size="xs" margin={0} mt="6px" >
                                             <Table.Header>
                                                 <Table.Row bg="var(--zenboards-secondary-color)" borderBottom="1px solid var(--zenboards-border-color)">
-                                                    <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-color)" p="8px 12px" htmlWidth="55%">{__("Task Name", "zenboards")}</Table.ColumnHeader>
-                                                    <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-color)" p="8px 12px" htmlWidth="15%">{__("Assignees", "zenboards")}</Table.ColumnHeader>
-                                                    <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-color)" p="8px 12px" htmlWidth="15%">{__("Date", "zenboards")}</Table.ColumnHeader>
-                                                    <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-color)" p="8px 12px" htmlWidth="15%">{__("Priority", "zenboards")}</Table.ColumnHeader>
+                                                    <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-color)" p="8px 12px" htmlWidth="52%">{__("Task Name", "zenboards")}</Table.ColumnHeader>
+                                                    <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-color)" p="8px 12px" htmlWidth="12%">{__("Assignees", "zenboards")}</Table.ColumnHeader>
+                                                    <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-color)" p="8px 12px" htmlWidth="12%">{__("Date", "zenboards")}</Table.ColumnHeader>
+                                                    <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-color)" p="8px 12px" htmlWidth="12%">{__("Priority", "zenboards")}</Table.ColumnHeader>
+                                                    <Table.ColumnHeader fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-color)" p="8px 12px" htmlWidth="12%">{__("Stage", "zenboards")}</Table.ColumnHeader>
                                                 </Table.Row>
                                             </Table.Header>
                                         </Table.Root>
@@ -288,6 +295,7 @@ export default function Backlog() {
                                                             handleUpdateCardPriority(card, priority)
                                                         }
                                                         onCardDateChange={(date) => handleUpdateCardDate(card, date)}
+                                                        setColumns={setColumns}
                                                     />
                                                 ))
                                             ) : backlogCards?.length === 0 ? (
@@ -317,7 +325,6 @@ export default function Backlog() {
                                                     bg="rgba(255,255,255,0.1)"
                                                 />
                                             )}
-
                                         </SortableContext>
                                     </DndContext>
                                 </>) : null}

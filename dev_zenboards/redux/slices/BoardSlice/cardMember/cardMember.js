@@ -30,8 +30,9 @@ export const addMemberToCard = createAsyncThunk('zenBoards/addMemberToCard', asy
     }
 });
 
-export const removeMemberFromCard = createAsyncThunk('zenBoards/removeMemberFromCard', async (memberData, thunkAPI) => {
+export const removeMemberFromCard = createAsyncThunk('zenBoards/removeMemberFromCard', async (payloadData, thunkAPI) => {
     try {
+        const { board_type, ...memberData } = payloadData;
         return makeRequest('remove_card_users', memberData)
             .then((res) => {
                 thunkAPI.dispatch(
@@ -41,7 +42,7 @@ export const removeMemberFromCard = createAsyncThunk('zenBoards/removeMemberFrom
                         type: 'success',
                     })
                 );
-                return { res, board_id: memberData.board_id, column_id: memberData.column_id, card_id: memberData.card_id, sprint_id: memberData.sprint_id };
+                return { res, board_id: payloadData.board_id, column_id: payloadData.column_id, card_id: payloadData.card_id, sprint_id: payloadData.sprint_id, board_type };
             })
     } catch (error) {
         thunkAPI.dispatch(

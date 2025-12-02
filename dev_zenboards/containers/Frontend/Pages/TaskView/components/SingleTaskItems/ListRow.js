@@ -192,6 +192,7 @@ const ListRow = ({
                                     removeAction={(member) => {
                                         setFieldValue('assignees', values.assignees.filter(item => Number(item.id) !== Number(member.id)));
                                     }}
+                                    // projectID={boards.find(item => Number(item.id) === Number(boardId))?.project_id}
                                 />
 
                                 {/* Date picker */}

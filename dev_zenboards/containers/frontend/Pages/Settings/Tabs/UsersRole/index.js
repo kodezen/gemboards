@@ -2,21 +2,11 @@ import React, { useState } from 'react';
 import {
   Button,
   Flex,
-  Icon,
-  Input,
   Table,
   Text,
-  ButtonGroup,
-  IconButton,
-  Pagination,
-  Dialog,
-  Portal,
   Box,
 } from '@chakra-ui/react';
 import { __ } from '@wordpress/i18n';
-import { IoIosSearch } from 'react-icons/io';
-import { IoFilter } from 'react-icons/io5';
-import { LuChevronLeft, LuChevronRight } from 'react-icons/lu';
 import ZenTopBar from '@ZBComponents/ZenTopBar';
 import ZBLabel from '@ZBComponents/Chakra/Label/ZBLabel';
 import { settingsContent } from '../../../../../../../assets/scss/chakra';
@@ -29,15 +19,10 @@ import { getAllUsers } from '@ZBRedux/slices/settingSlice/settingSlice';
 import { useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 
-
-
 const UserRole = () => {
-  // const totalUsers = users.length;
-  // const perPageUsers = 10;
-  // const currentPage = 1;
   const [dialogOpen, setDialogOpen] = useState(false);
   const [searchParams, setSearchParams] = useSearchParams();
-  const params = searchParams.get('search') || ''; 
+  const params = searchParams.get('search') || '';
   const pageParam = Number(searchParams.get('page')) || 1;
   const [page, setPage] = useState(pageParam);
   const dispatch = useDispatch();
@@ -49,25 +34,20 @@ const UserRole = () => {
   const [selectedUser, setSelectedUser] = useState(null);
 
   const handlePageChange = (newPage) => {
-  setPage(newPage);
-  setSearchParams({ page: newPage });
-};
+    setPage(newPage);
+    setSearchParams({ page: newPage });
+  };
 
-useEffect(() => {
-  dispatch(getAllUsers(
-    { page, perPage: per_page ,search: searchParams,}));
-}, [page, per_page,searchParams]);
+  useEffect(() => {
+    if (!users?.length) {
+      dispatch(getAllUsers());
+    }
+  }, [users]);
 
   const handleManagePermission = (user) => {
     setSelectedUser(user);
     setPermOpen(true);
   };
-
-  const searchHandler = (e) => {
-  const searchValue = e.target.value;
-  setPage(1);
-  setSearchParams(searchValue)
-}
 
   return (
     <Flex {...settingsContent}>
@@ -120,12 +100,12 @@ useEffect(() => {
               <Box border={"1px solid #E2483D"} rounded={"full"} padding={"10px"} mb={"10px"} color="#E2483D">
                 <FiTrash2 size={"20px"} />
               </Box>
-              <Text fontSize="2xl" fontWeight="medium" color={"#141A24"}>{__('Delete all items forever?' , 'zenboards')}</Text>
-              <Text fontSize="sm" color="#586774">{__('This action cannot be undone.' , 'zenboards')}</Text>
+              <Text fontSize="2xl" fontWeight="medium" color={"#141A24"}>{__('Delete all items forever?', 'zenboards')}</Text>
+              <Text fontSize="sm" color="#586774">{__('This action cannot be undone.', 'zenboards')}</Text>
             </Flex>
             <Flex justifyContent={"flex-end"} gap={"12px"} paddingTop={"20px"}>
-              <Button variant="outline" onClick={() => setDialogOpen(false)}>{__('Cancel' , 'zenboards')}</Button>
-              <Button background={"#E2483D"} onClick={() => setDialogOpen(false)}>{__('Delete All' , 'zenboards')}</Button>
+              <Button variant="outline" onClick={() => setDialogOpen(false)}>{__('Cancel', 'zenboards')}</Button>
+              <Button background={"#E2483D"} onClick={() => setDialogOpen(false)}>{__('Delete All', 'zenboards')}</Button>
             </Flex>
           </ReactModal>
         </Flex>

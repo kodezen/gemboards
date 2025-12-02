@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { __ } from "@wordpress/i18n";
 import { Box, Flex, Icon, Text } from "@chakra-ui/react";
 import { closestCenter, DndContext, DragOverlay, rectIntersection } from "@dnd-kit/core";
@@ -8,6 +8,10 @@ import SortableColumn from "../../components/SortableColumn/SortableColumn";
 import AddColumnListForm from "../../components/AddColumnListForm";
 import { GoPlus } from "react-icons/go";
 import GridTabSkeleton from "@ZBComponents/Skeletons/GridTabSkeleton";
+import { is_pro } from "@ZBUtils/helper";
+import UpgradeToProBox from "@ZBComponents/ZBProTags/UpgradeToProBox";
+import { useDispatch, useSelector } from "react-redux";
+import { upgradeProModal } from "@ZBRedux/slices/upgradeToProSlice/upgradeToProSlice";
 
 /**
  * GridTab Component
@@ -30,6 +34,21 @@ const ActiveSprint = ({
     setColumns,
     isLoading,
 }) => {
+    const isUpgradeModalOpen = useSelector(state => state.upgradeToPro?.show_upgrade_modal || false);
+    const dispatch = useDispatch();
+
+    if (!is_pro) {
+        useEffect(() => {
+            dispatch(upgradeProModal(true));
+        }, []);
+
+        if (!isUpgradeModalOpen) {
+            return <UpgradeToProBox height="calc(100vh - 170px)" />;
+        }
+
+        return null;
+    }
+
     return (
         <>
             {isLoading ? (

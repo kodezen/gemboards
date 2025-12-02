@@ -23,7 +23,7 @@ export const getSettings = createAsyncThunk('zen/getSettings', (thunkAPI) => {
 
 export const updateSettings = createAsyncThunk('zen/updateSettings', async (formData, thunkAPI) => {
   try {
-    await makeRequest('update_settings', {...formData})
+    await makeRequest('update_settings', { ...formData })
     return formData;
   } catch (error) {
     thunkAPI.dispatch(
@@ -75,11 +75,14 @@ export const updateProfileSettings = createAsyncThunk('zen/updateProfileSettings
 
 export const getAllUsers = createAsyncThunk(
   "zen/getAllUsers",
-  async ({ page = 1, perPage = 10 } = {}, thunkAPI) => {
+  async ({ page = 1, perPage = 10, search = "" } = {}, thunkAPI) => {
+    let urlParams = "";
+    if (page) urlParams += `page=${page}`
+    if (perPage) urlParams += `&per_page=${perPage}`
+    if (search) urlParams += `&search=${search}`
+
     try {
-      const res = await API.get(`${namespace}users`, {
-        params: { paged: page, per_page: perPage },
-      });
+      const res = await API.get(`${namespace}users?${urlParams}`);
       return res.data;
     } catch (error) {
       thunkAPI.dispatch(
@@ -152,7 +155,7 @@ export const updateZenboardSettings = createAsyncThunk(
   "settings/updateZenboardSettings",
   async (formData, thunkAPI) => {
     try {
-      const response = await makeRequest(`update_settings`, {...formData});
+      const response = await makeRequest(`update_settings`, { ...formData });
       console.log("update response:", response);
       thunkAPI.dispatch(
         showNotification({
@@ -169,57 +172,65 @@ export const updateZenboardSettings = createAsyncThunk(
 );
 
 const settingSlice = createSlice({
-    name: 'settings',
-    initialState: {
-        data: {},
-        profileSettings : {},
-        users: [],
-        singleUser: null,
-        pagination: {
-        total: 0,
-        total_pages: 0,
-        current_page: 1,
-        per_page: 10
-      }
-    },
-    reducers: {
+  name: 'settings',
+  initialState: {
+    data: {},
+    profileSettings: null,
+    users: [],
+    singleUser: null,
+    pagination: {
+      total: 0,
+      total_pages: 0,
+      current_page: 1,
+      per_page: 10,
+      isSettingsFetching: false,
+    }
+  },
+  reducers: {
 
-    },
-    extraReducers: (builder) => {
-        builder
-            .addCase(getSettings.fulfilled, (state, action) => {
-                state.data = action.payload;
-            })
-            .addCase(updateSettings.fulfilled, (state, action) => {
-                state.data = action.payload;
-            })
-            .addCase(getProfileSettings.fulfilled, (state, action) => {
-                state.profileSettings = action.payload;
-            })
-            .addCase(updateProfileSettings.fulfilled, (state, action) => {
-                 state.profileSettings = action.payload;
-            })
+  },
+  extraReducers: (builder) => {
+    builder
+      .addCase(getSettings.pending, (state, action) => {
+        state.isSettingsFetching = true;
+      })
+      .addCase(getSettings.fulfilled, (state, action) => {
+        state.data = action.payload;
+        state.isSettingsFetching = false;
+      })
+      .addCase(getSettings.rejected, (state, action) => {
+        state.isSettingsFetching = false;
+      })
+      .addCase(updateSettings.fulfilled, (state, action) => {
+        state.data = action.payload;
+      })
+      .addCase(getProfileSettings.fulfilled, (state, action) => {
+        state.profileSettings = action.payload;
+      })
+      .addCase(updateProfileSettings.fulfilled, (state, action) => {
+        state.profileSettings = action.payload;
+      })
 
-            .addCase(getAllUsers.fulfilled, (state, action) => {
-                const { users = [], pagination = {} } = action.payload || {};
-                state.users = users;
-                state.pagination = pagination;
-            })
-          .addCase(getSingleUser.fulfilled, (state, action) => {
-             state.singleUser = action.payload; 
-         })
-          
-         .addCase(updateUserRoles.fulfilled, (state, action) => {
-            const updatedUser = action.payload;
-            if (state.singleUser?.id === updatedUser.id) {
-            state.singleUser = updatedUser;
-            }
-          })
+      .addCase(getAllUsers.fulfilled, (state, action) => {
+        const { users = [], pagination = {} } = action.payload || {};
+        state.users = users;
+        state.pagination = pagination;
+      })
+      .addCase(getSingleUser.fulfilled, (state, action) => {
+        state.singleUser = action.payload;
+      })
 
-        .addCase(updateZenboardSettings.fulfilled, (state,  payload ) => {
+      .addCase(updateUserRoles.fulfilled, (state, action) => {
+        const updatedUser = action.payload;
+        if (state.singleUser?.id === updatedUser.id) {
+          state.singleUser = updatedUser;
+        }
+      })
+
+      .addCase(updateZenboardSettings.fulfilled, (state, payload) => {
         state.data = payload;
       })
-    }
+  }
 });
 
 export default settingSlice.reducer;

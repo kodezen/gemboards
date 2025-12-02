@@ -2,11 +2,12 @@ import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { Box, Flex, Tag, Text } from '@chakra-ui/react';
 import { useDispatch } from 'react-redux';
-import { deleteBoard, getAllWpUsers } from '@ZBRedux/slices/BoardSlice/BoardSlice';
+import { deleteBoard } from '@ZBRedux/slices/BoardSlice/BoardSlice';
 import ZMenu from '@ZBComponents/Chakra/ZBMenu';
 import SelectAndAddMembers from '@ZBComponents/SelectAndAddMembers';
 import { addMemberToBoard } from '@ZBRedux/slices/BoardSlice/boardMember/boardMember';
 import AvatarGroupList from '@ZBComponents/AvatarGroup';
+import { getAllUsers } from '@ZBRedux/slices/settingSlice/settingSlice';
 
 const BoardCard = ({
     tag = __('Kanaban', 'zenboards'),
@@ -22,6 +23,7 @@ const BoardCard = ({
     onClick = () => { },
     setOpenDrawer = () => { },
     setIsOpen = () => { },
+    projectID
 }) => {
     const [searchQuery, setSearchQuery] = useState(false);
     const [loading, setLoading] = useState(false);
@@ -43,19 +45,23 @@ const BoardCard = ({
         }
     }, [searchQuery])
 
-    useEffect(() => {
-        const loadData = () => {
-            dispatch(getAllWpUsers()).then(({ payload }) => {
-                const filteredUsers = payload.map((user) => ({
-                    id: user.id,
-                    name: user.name,
-                    avatar: user.avatar_urls['96']
-                }));
-                setTotalWPUsers(filteredUsers);
-            })
-        };
-        loadData();
-    }, []);
+    /*
+        Todo: call getProjectMembers api if user's not avialable
+    */ 
+
+    // useEffect(() => {
+    //     const loadData = () => {
+    //         dispatch(getAllUsers()).then(({ payload }) => {
+    //             const filteredUsers = payload.map((user) => ({
+    //                 id: user.id,
+    //                 name: user.name,
+    //                 avatar: user.avatar_urls['96']
+    //             }));
+    //             setTotalWPUsers(filteredUsers);
+    //         })
+    //     };
+    //     loadData();
+    // }, []);
 
     const handleAddMember = (member) => {
         if (member?.ID || member?.id) {
@@ -172,6 +178,7 @@ const BoardCard = ({
                 members={!searchQuery ? totalWPUsers : fetchedMembers}
                 assignees={members}
                 addAction={handleAddMember}
+                projectID={projectID}
             />}
 
         </Box>

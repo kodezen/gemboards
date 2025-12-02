@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { __ } from '@wordpress/i18n';
 import { Box, Flex, Icon, Text } from '@chakra-ui/react';
 import ZBMenu from '@ZBComponents/Chakra/ZBMenu';
@@ -37,13 +37,9 @@ const FolderMap = ({
     const { projectId, folderId, boardId } = useParams();
     const projects = useSelector(state => state.projects.data);
     const folders = useSelector(state => state.projects.folders);
-    const { data: kanabanBoards, scrumBoards } = useSelector((state) => state.boards);
-    const boards = [...kanabanBoards, ...scrumBoards];
-    const [openMoveModal, setOpenMoveModal] = useState({
-        isOpen: false,
-        openId: null,
-        itemType: ''
-    });
+    const { data: kanbanBoards, scrumBoards } = useSelector((state) => state.boards);
+    const boards = [...kanbanBoards, ...scrumBoards];
+    
 
     const projectFolders = folders.filter(
         folder => Number(folder?.project_id) === Number(project.id)

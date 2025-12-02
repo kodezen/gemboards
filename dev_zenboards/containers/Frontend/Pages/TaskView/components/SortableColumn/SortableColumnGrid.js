@@ -14,7 +14,6 @@ import GridRow from "../SingleTaskItems/GridRow";
 const SortableColumnGrid = ({ collapse, setCollapse, setNodeRef, column, listeners, attributes, handleDeleteColumn, baseBg, openTaskInput, columnIndex, columnId, openCardId, setOpenCardId, transform, transition, isDragging, tabView, handleCardReorder, setOpenTaskInput, formatDate, newTask, setNewTask, setCurrentColumnId, getGridColumnToggleKey }) => {
     return (
         <Flex
-            width="100%"
             alignItems="flex-start"
             gap="0px"
             key={`column_${column.id}`}
@@ -23,7 +22,7 @@ const SortableColumnGrid = ({ collapse, setCollapse, setNodeRef, column, listene
                 transform: CSS.Transform.toString(transform),
                 transition,
                 opacity: isDragging ? 0.5 : 1,
-                width: collapse ? '24px' : '100%',
+                width: collapse ? '24px' : 'unset',
             }}
         >
             {collapse ? (

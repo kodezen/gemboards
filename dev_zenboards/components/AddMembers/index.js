@@ -14,11 +14,11 @@ import ZBDrawer from '@ZBComponents/Chakra/ZBDrawer';
 import Dropdown from '@ZBComponents/Dropdown';
 import React, { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
-import { getAllWpUsers } from '@ZBRedux/slices/BoardSlice/BoardSlice';
 import AddMemberDropdown from './AddMemberDropdown';
 import { removeMemberFromBoard } from '@ZBRedux/slices/BoardSlice/boardMember/boardMember';
 //icons
 import { CiSearch } from "react-icons/ci";
+import { getAllUsers } from '@ZBRedux/slices/settingSlice/settingSlice';
 
 const roleOptions = [
     { label: __("Make Member", "zenboards"), value: "member" },
@@ -55,7 +55,8 @@ const AddMembers = ({
 
     useEffect(() => {
         const loadData = () => {
-            dispatch(getAllWpUsers()).then(({ payload }) => {
+            // add condition when this component is used
+            dispatch(getAllUsers()).then(({ payload }) => {
                 const filteredUsers = payload.map((user) => ({
                     id: user.id,
                     name: user.name,

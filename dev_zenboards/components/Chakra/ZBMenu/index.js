@@ -1,12 +1,13 @@
-import { useState } from "react";
+import React from "react";
 import { Box, Button, Flex, Menu, Portal, Text } from "@chakra-ui/react"
 import { BsThreeDots } from "react-icons/bs";
 import { __ } from '@wordpress/i18n';
 import { LuChevronRight } from "react-icons/lu";
 import { is_pro } from "@ZBUtils/helper";
 import Pro2 from "@ZBComponents/ZBProTags/Pro2";
-import UpgradeToPro from "@ZBComponents/ZBProTags/UpgradeToPro";
 import Tag2 from "@ZBComponents/MarketingTag/Tag2";
+import { upgradeProModal } from "@ZBRedux/slices/upgradeToProSlice/upgradeToProSlice";
+import { useDispatch } from "react-redux";
 
 const renderLabel = (label) => {
     if (typeof label === "string") {
@@ -26,7 +27,7 @@ const RenderMenuItems = ({ items, handleProClick }) => {
                         </Menu.ItemGroupLabel>
                     )}
 
-                    <RenderMenuItems items={item.items || []} handleProClick={handleProClick}  />
+                    <RenderMenuItems items={item.items || []} handleProClick={handleProClick} />
                 </Menu.ItemGroup>
             );
         }
@@ -43,7 +44,7 @@ const RenderMenuItems = ({ items, handleProClick }) => {
                     <Portal>
                         <Menu.Positioner>
                             <Menu.Content zIndex="9999">
-                                <RenderMenuItems items={item.submenu} handleProClick={handleProClick}  />
+                                <RenderMenuItems items={item.submenu} handleProClick={handleProClick} />
                             </Menu.Content>
                         </Menu.Positioner>
                     </Portal>
@@ -115,7 +116,13 @@ const ZBMenu = ({
     variant = 'plain',
     onOpenChange,
 }) => {
-    const [upgradeToPro, setUpgradeToPro] = useState(false);
+    const dispatch = useDispatch();
+    const handlePro = () => {
+        if (!is_pro) {
+            dispatch(upgradeProModal(true));
+        }
+    }
+
     return (
         <>
             <Menu.Root positioning={positioning} onOpenChange={onOpenChange} color="red">
@@ -137,17 +144,12 @@ const ZBMenu = ({
                         <Menu.Content zIndex="9999" cursor='pointer'>
                             <RenderMenuItems
                                 items={items}
-                                handleProClick={() => setUpgradeToPro(true)}
+                                handleProClick={() => handlePro()}
                             />
                         </Menu.Content>
                     </Menu.Positioner>
                 </Portal>
             </Menu.Root>
-
-            <UpgradeToPro
-                open={upgradeToPro}
-                onOpenChange={setUpgradeToPro}
-            />
         </>
     )
 }

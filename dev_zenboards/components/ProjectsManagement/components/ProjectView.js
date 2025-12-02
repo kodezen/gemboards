@@ -1,11 +1,9 @@
-import React, { useState } from 'react';
-import { Button, Flex, Text } from '@chakra-ui/react';
+import React from 'react';
+import { Button, Flex, HStack, Skeleton, SkeletonCircle, Text } from '@chakra-ui/react';
 import { useSelector } from 'react-redux';
 import { useNavigate, useParams } from 'react-router-dom';
 import { __ } from "@wordpress/i18n";
-import MarketingTag from '@ZBComponents/MarketingTag';
 import NoData from '@ZBComponents/NoData';
-import { RiArrowDownSLine, RiArrowUpSLine } from 'react-icons/ri';
 import { CiFolderOn } from 'react-icons/ci';
 import { MdOutlineChecklist } from 'react-icons/md';
 import BoxView from '@ZBComponents/BoxView/BoxView';
@@ -18,31 +16,14 @@ const ProjectView = () => {
     const folders = useSelector(state => state.projects.folders);
     const boards = useSelector(state => state.boards.data || []);
 
-    const getInitialToggleStates = () => {
-        const stored = localStorage.getItem(`zb-project-folder-${projectId}`);
-        return stored ? JSON.parse(stored) : {};
-    };
-
-    const [folderToggles, setFolderToggles] = useState(getInitialToggleStates);
-
-    const toggleFolder = (folderId) => {
-        const newToggles = {
-            ...folderToggles,
-            [folderId]: !folderToggles[folderId]
-        };
-        setFolderToggles(newToggles);
-        localStorage.setItem(`zb-project-folder-${projectId}`, JSON.stringify(newToggles));
-    };
-
-    const isFolderOpen = (folderId) => {
-        return folderToggles[folderId] !== false;
-    };
-
     const currentProject = projects.find(
         project => Number(project.id) === Number(projectId)
     );
 
-    if (!currentProject) return <p>Project not found.</p>;
+    if (!currentProject) return <HStack gap="5">
+        <SkeletonCircle size="5" />
+        <Skeleton height="5" />
+    </HStack>;
 
     const projectFolders = folders.filter(
         folder => Number(folder.project_id) === Number(projectId)

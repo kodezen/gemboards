@@ -73,25 +73,27 @@ const ZBTabs = ({
                     </Tabs.List>
                 </Flex>
             ) : (
-                <Tabs.List borderBottomWidth="0" padding={padding}>
-                    {tabs.map((tab) => (
-                        <Tabs.Trigger
-                            key={tab.value}
-                            value={tab.value}
-                            fontSIze="14px"
-                            fontWeight="400"
-                            color="var(--zenboards-font-color)"
-                            _selected={{
-                                borderBottom: "2px solid var(--zenboards-primary-color)",
-                                color: "var(--zenboards-primary-color)",
-                                fontWeight: "500",
-                            }}
-                        >
-                            {tab?.icon && <Icon boxSize="16px">{tab?.icon}</Icon>}
-                            {tab?.label}
-                        </Tabs.Trigger>
-                    ))}
-                </Tabs.List>
+                <Flex borderBottom="1px solid var(--zenboards-border-color)">
+                    <Tabs.List padding={padding}>
+                        {tabs.map((tab) => (
+                            <Tabs.Trigger
+                                key={tab.value}
+                                value={tab.value}
+                                fontSIze="14px"
+                                fontWeight="400"
+                                color="var(--zenboards-font-color)"
+                                _selected={{
+                                    borderBottom: "2px solid var(--zenboards-primary-color)",
+                                    color: "var(--zenboards-primary-color)",
+                                    fontWeight: "500",
+                                }}
+                            >
+                                {tab?.icon && <Icon boxSize="16px">{tab?.icon}</Icon>}
+                                {tab?.label}
+                            </Tabs.Trigger>
+                        ))}
+                    </Tabs.List>
+                </Flex>
             )}
 
             {tabs.map((tab) => (

@@ -5,7 +5,7 @@ import { CSS } from '@dnd-kit/utilities';
 import { useDndMonitor } from '@dnd-kit/core';
 import { Formik } from 'formik';
 import { useDispatch } from 'react-redux';
-import { createCard, updateCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
+import { updateCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
 import ColumnCard from './ColumnCard';
 import AutoSave from '@ZBComponents/Formik/AutoSave';
 
@@ -18,6 +18,7 @@ const SortableCard = ({
     setOpenCardId,
     onCardPriorityChange,
     onCardDateChange,
+    setColumns,
 }) => {
     // Initialize useSortable with proper data
     const {
@@ -46,7 +47,7 @@ const SortableCard = ({
         onDragEnd: () => setIsSorting(false),
         onDragCancel: () => setIsSorting(false),
     });
-
+    
     return (
         <Box
             ref={setNodeRef}
@@ -65,10 +66,10 @@ const SortableCard = ({
                 onSubmit={(values) => {
                     const payload = {
                         ...values,
-                        due_date: values.due_date ? values.due_date : "",
-                        labels: values.labels.length === 0 ? "" : values.labels,
-                        priority: values.priority,
-                        assignees: values.assignees.map(item => item.id).join(','), //'1,2'
+                        due_date: values?.due_date ? values?.due_date : "",
+                        labels: values?.labels.length === 0 ? "" : values?.labels,
+                        priority: values?.priority,
+                        assignees: values?.assignees.map(item => item.id).join(','), //'1,2'
                     };
 
                     if (payload.id) {
@@ -98,6 +99,7 @@ const SortableCard = ({
                         onPriorityChange={onCardPriorityChange}
                         onDateChange={onCardDateChange}
                         listeners={listeners}
+                        setColumns={setColumns}
                     />
                 </>
             </Formik>

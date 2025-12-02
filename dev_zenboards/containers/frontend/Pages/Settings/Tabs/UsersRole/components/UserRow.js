@@ -1,14 +1,12 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { Avatar, Flex, Table, Badge, Text, Menu, Portal } from '@chakra-ui/react';
 import { HiDotsHorizontal } from 'react-icons/hi';
-import { RiUserSettingsLine, RiDeleteBinLine } from 'react-icons/ri';
+import { RiUserSettingsLine } from 'react-icons/ri';
 import ZBLabel from '@ZBComponents/Chakra/Label/ZBLabel';
-import { useDispatch, useSelector } from 'react-redux';
-import { deleteUser, getAllProjects } from '@ZBRedux/slices/settingSlice/settingSlice';
 
 const UserRow = ({ item, index, onManagePermission }) => {
-
   const showName = item?.first_name || item?.last_name ? `${item?.first_name} ${item?.last_name}` : item?.username || '—';
+  
   return (
     <Table.Row key={item.id ?? index} background="white" borderTop="1px solid #CBD1D7">
       <Table.Cell padding="10px 14px" fontWeight="medium" color="#38414A" display="flex" gap="5px">
@@ -23,23 +21,23 @@ const UserRow = ({ item, index, onManagePermission }) => {
       </Table.Cell>
 
       <Table.Cell padding="10px 14px">
-         {Array.isArray(item?.projects) && item.projects.length > 0 ? (
-    item.projects.map((proj, i) => (
-      <Badge
-        key={i}
-        bg={'#fff'}
-        color={'#454F59'}
-        fontSize="xs"
-        px={2}
-        py={1}
-        border={'1px solid #CBD1D7'}
-        borderRadius="md"
-        mr="6px"
-      >
-        {proj.title}
-      </Badge>
-    ))
-  )  : (
+        {Array.isArray(item?.projects) && item.projects.length > 0 ? (
+          item.projects.map((proj, i) => (
+            <Badge
+              key={i}
+              bg={'#fff'}
+              color={'#454F59'}
+              fontSize="xs"
+              px={2}
+              py={1}
+              border={'1px solid #CBD1D7'}
+              borderRadius="md"
+              mr="6px"
+            >
+              {proj.title}
+            </Badge>
+          ))
+        ) : (
           <Text fontSize="sm" color="#38414A">N/A</Text>
         )}
       </Table.Cell>

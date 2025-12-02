@@ -7,8 +7,9 @@ import { BsPersonPlusFill } from 'react-icons/bs';
 import { plugin_root_url } from '@ZBUtils/helper';
 import { useFormikContext } from 'formik';
 import { useDispatch } from 'react-redux';
+import { removeMemberFromCard } from '@ZBRedux/slices/BoardSlice/cardMember/cardMember';
 
-const ColumnCardAddMember = ({ hasAssignees, disableAssigneeEdit, handleRemoveMember, btnStyles, height, isListTab }) => {
+const ColumnCardAddMember = ({ hasAssignees, disableAssigneeEdit, handleRemoveMember, btnStyles, height, isListTab, projectID, boardType }) => {
     const { setFieldValue, values } = useFormikContext();
     const dispatch = useDispatch();
     
@@ -18,8 +19,8 @@ const ColumnCardAddMember = ({ hasAssignees, disableAssigneeEdit, handleRemoveMe
                 <>
                     {hasAssignees ? (
                         <>
-                            <AvatarGroup size="xs" stacking="last-on-top" onClick={() => setOpenAddMembers(true)} cursor="pointer">
-                                {values.assignees.slice(0, 2).map((item) => (
+                            <AvatarGroup size="xs" stacking="last-on-top" cursor="pointer">
+                                {values?.assignees.slice(0, 2).map((item) => (
                                     <Avatar.Root key={item.name || item.id} className="zenboards-avatar" boxSize="24px">
                                         <Avatar.Fallback name={item.name || item.id} />
                                         <Avatar.Image
@@ -48,10 +49,11 @@ const ColumnCardAddMember = ({ hasAssignees, disableAssigneeEdit, handleRemoveMe
                                                     e.stopPropagation();
                                                     dispatch(
                                                         removeMemberFromCard({
-                                                            board_id: values.board_id,
-                                                            column_id: values.column_id,
-                                                            card_id: values.id,
+                                                            board_id: values?.board_id,
+                                                            column_id: values?.column_id,
+                                                            card_id: values?.id,
                                                             user_id: item.id,
+                                                            board_type: boardType
                                                         })
                                                     );
                                                 }}
@@ -61,9 +63,9 @@ const ColumnCardAddMember = ({ hasAssignees, disableAssigneeEdit, handleRemoveMe
                                         )}
                                     </Avatar.Root>
                                 ))}
-                                {values.assignees.length > 2 && (
+                                {values?.assignees.length > 2 && (
                                     <Avatar.Root boxSize="24px">
-                                        <Avatar.Fallback>+{values.assignees.length - 2}</Avatar.Fallback>
+                                        <Avatar.Fallback>+{values?.assignees.length - 2}</Avatar.Fallback>
                                     </Avatar.Root>
                                 )}
                             </AvatarGroup>
@@ -86,6 +88,7 @@ const ColumnCardAddMember = ({ hasAssignees, disableAssigneeEdit, handleRemoveMe
                 setFieldValue("assignees", members)
             }}
             height={height}
+            projectID={projectID}
         />
     );
 };

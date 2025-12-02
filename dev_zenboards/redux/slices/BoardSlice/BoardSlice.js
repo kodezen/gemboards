@@ -1,4 +1,4 @@
-import { createAsyncThunk, createSlice, current } from "@reduxjs/toolkit";
+import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import { API, current_user_id, getColumnData, getInitialCardData, makeRequest, namespace, rest_url } from "@ZBUtils/helper";
 import { showNotification } from "../notificationSlice/notificationSlice";
 import { __ } from "@wordpress/i18n";
@@ -7,27 +7,10 @@ import { archiveCard, createCard, deleteCard, moveCard, sortCardOrder, updateCar
 import { addMemberToBoard, getMemberListOfBoard, removeMemberFromBoard } from "./boardMember/boardMember";
 import { addMemberToCard, removeMemberFromCard } from "./cardMember/cardMember";
 import { addTaskComment, deleteTaskComment, updateTaskComment } from "./comments/comments";
-import { addCheckListInCard, deleteCheckListInCard, toggleCheckListItem } from "./checkList/checkList";
 import { setTaskPriority, createLabel, deleteLabel, updateTaskLabels } from "./TaskDetailsActions/TaskDetailsActions";
 import { deleteProject } from "../projectSlice/projectSlice";
 import { completeSprint, createSprint, deleteSprint, startSprint, updateSprint } from "./sprints/sprints";
 
-export const getAllWpUsers = createAsyncThunk('zenBoards/getAllWpUsers', async (_, thunkAPI) => {
-    if (current_user_id === "0" || !current_user_id) return;
-    try {
-        const response = await API.get(`${rest_url}wp/v2/users?page=1&per_page=100`);
-        return response.data;
-    } catch (error) {
-        thunkAPI.dispatch(
-            showNotification({
-                message: error,
-                isShow: true,
-                type: 'error',
-            })
-        );
-        return thunkAPI.rejectWithValue(error.message);
-    }
-})
 
 export const getAllBoards = createAsyncThunk('zenBoards/getAllBoards', async (_, thunkAPI) => {
     if (current_user_id === "0" || !current_user_id) return;
@@ -1182,85 +1165,88 @@ const boardSlice = createSlice({
 
                 board.board_assignee = board.board_assignee.filter(item => item.id !== res.user_id);
             })
-            .addCase(getMemberListOfBoard.fulfilled, (state, action) => {
-                const { res, board_id } = action.payload;
+            // .addCase(getMemberListOfBoard.fulfilled, (state, action) => {
+            //     const { res, board_id } = action.payload;
 
-                const scrumBoard = state.scrumBoards.find(b => Number(b.id) === Number(board_id));
-                if (scrumBoard) {
-                    const mergedMembers = [
-                        ...(scrumBoard.board_assignee ?? []),
-                        ...res
-                    ]
+            //     const scrumBoard = state.scrumBoards.find(b => Number(b.id) === Number(board_id));
+            //     if (scrumBoard) {
+            //         const mergedMembers = [
+            //             ...(scrumBoard.board_assignee ?? []),
+            //             ...res
+            //         ]
 
-                    const uniqueMembers = Object.values(
-                        mergedMembers.reduce((acc, member) => {
-                            acc[member.id] = { ...acc[member.id], ...member };
-                            return acc;
-                        }, {})
-                    );
+            //         const uniqueMembers = Object.values(
+            //             mergedMembers.reduce((acc, member) => {
+            //                 acc[member.id] = { ...acc[member.id], ...member };
+            //                 return acc;
+            //             }, {})
+            //         );
 
-                    scrumBoard.board_assignee = uniqueMembers;
-                    return;
-                };
+            //         scrumBoard.board_assignee = uniqueMembers;
+            //         return;
+            //     };
 
-                const board = state.data.find(b => Number(b.id) === Number(board_id));
-                if (!board) return;
+            //     const board = state.data.find(b => Number(b.id) === Number(board_id));
+            //     if (!board) return;
 
-                const mergedMembers = [
-                    ...(board.board_assignee ?? []),
-                    ...res
-                ];
+            //     const mergedMembers = [
+            //         ...(board.board_assignee ?? []),
+            //         ...res
+            //     ];
 
-                const uniqueMembers = Object.values(
-                    mergedMembers.reduce((acc, member) => {
-                        acc[member.id] = { ...acc[member.id], ...member };
-                        return acc;
-                    }, {})
-                );
+            //     const uniqueMembers = Object.values(
+            //         mergedMembers.reduce((acc, member) => {
+            //             acc[member.id] = { ...acc[member.id], ...member };
+            //             return acc;
+            //         }, {})
+            //     );
 
-                board.board_assignee = uniqueMembers;
-            })
+            //     board.board_assignee = uniqueMembers;
+            // })
             // card management
             .addCase(addMemberToCard.fulfilled, (state, action) => {
-                const { res, board_id, column_id, card_id, sprint_id } = action.payload;
-
-                // for backlog card
-                if (!sprint_id && !column_id) {
-                    const board = state.scrumBoards.find(b => Number(b.id) === Number(board_id));
-                    if (!board) return;
-
-                    const card = board.backlog_cards.find(c => Number(c.id) === Number(card_id));
-                    if (!card) return;
-
-                    card.assignees = [...(card?.assignees ?? []), res];
-                    return;
-                };
-
-                // for sprint card
-                if (sprint_id) {
-                    const board = state.scrumBoards.find(b => Number(b.id) === Number(board_id));
-                    if (!board) return;
-
-                    const sprint = board.sprints.find(s => Number(s.id) === Number(sprint_id));
-                    if (!sprint) return;
-
-                    if (sprint.is_active) {
-                        const column = board.columns.find(c => Number(c.id) === Number(column_id));
-                        if (!column) return;
-
-                        const card = column.cards.find(c => Number(c.id) === Number(card_id));
+                const { res, board_id, column_id, card_id, sprint_id, board_type } = action.payload;
+                
+                if(board_type === 'scrum') {
+                    // for backlog card
+                    if (!sprint_id && !column_id) {
+                        const board = state.scrumBoards.find(b => Number(b.id) === Number(board_id));
+                        if (!board) return;
+    
+                        const card = board.backlog_cards.find(c => Number(c.id) === Number(card_id));
                         if (!card) return;
-
+    
                         card.assignees = [...(card?.assignees ?? []), res];
                         return;
-                    }
-
-                    const card = sprint.cards.find(c => Number(c.id) === Number(card_id));
-                    if (!card) return;
-
-                    card.assignees = [...(card?.assignees ?? []), res];
+                    };
+    
+                    // for sprint card
+                    if (sprint_id) {
+                        const board = state.scrumBoards.find(b => Number(b.id) === Number(board_id));
+                        if (!board) return;
+    
+                        const sprint = board.sprints.find(s => Number(s.id) === Number(sprint_id));
+                        if (!sprint) return;
+    
+                        if (sprint.is_active) {
+                            const column = board.columns.find(c => Number(c.id) === Number(column_id));
+                            if (!column) return;
+    
+                            const card = column.cards.find(c => Number(c.id) === Number(card_id));
+                            if (!card) return;
+    
+                            card.assignees = [...(card?.assignees ?? []), res];
+                            return;
+                        }
+    
+                        const card = sprint.cards.find(c => Number(c.id) === Number(card_id));
+                        if (!card) return;
+    
+                        card.assignees = [...(card?.assignees ?? []), res];
+                        return;
+                    };
                     return;
-                };
+                }
 
                 const board = state.data.find(b => Number(b.id) === Number(board_id));
                 if (!board) return;

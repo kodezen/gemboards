@@ -18,6 +18,7 @@ import FolderView from '@ZBComponents/ProjectsManagement/components/FolderView';
 import TaskView from '@ZBContainers/frontend/Pages/TaskView';
 
 import './app.scss';
+import UpgradeToPro from '@ZBComponents/ZBProTags/UpgradeToPro';
 
 const basePathName = () => {
   const pathSegments = window.location.pathname.split('/');
@@ -88,6 +89,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <Provider store={store}>
         <ChakraProvider value={theme}>
           <Notification />
+          <UpgradeToPro />
           <RouterProvider router={routes} />
         </ChakraProvider>
       </Provider>

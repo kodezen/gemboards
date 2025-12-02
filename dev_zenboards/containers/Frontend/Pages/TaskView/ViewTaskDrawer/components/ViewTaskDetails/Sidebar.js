@@ -131,6 +131,7 @@ const Sidebar = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenCheck
                         removeAction={(member) => {
                             dispatch(removeMemberFromCard({ board_id: values.board_id, column_id: values.column_id, card_id: values.id, user_id: member.id }));
                         }}
+                        projectID={currentBoard.project_id}
                     />
                 </Flex>
 

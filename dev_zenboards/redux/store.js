@@ -10,6 +10,7 @@ import projectReducer from './slices/projectSlice/projectSlice';
 import dashboardReducer from './slices/dashboardSlice/dashboardSlice';
 import authReducer from './slices/authSlice/authSlice';
 import userNotificationReducer from './slices/userNotificationSlice/userNotificationSlice';
+import upgradeToProReducer from './slices/upgradeToProSlice/upgradeToProSlice';
 
 let middleware = [];
 if ( process.env.NODE_ENV !== 'production' ) {
@@ -27,6 +28,7 @@ const store = configureStore( {
 		notification: notificationReducer,
 		settings: settingReducer,
 		userNotifications: userNotificationReducer,
+		upgradeToPro: upgradeToProReducer,
 	},
 	middleware: ( getDefaultMiddleware ) =>
 		getDefaultMiddleware().concat( ...middleware ),

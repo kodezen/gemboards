@@ -22,10 +22,12 @@ import { GiAncientColumns } from "react-icons/gi";
 import { FaList } from 'react-icons/fa6';
 import { areColumnsEqual } from '@ZBUtils/helper.js';
 import { activeIcon, scrumIcon } from '../../../../../assets/staticIcons/index.js';
+import { getProjectMembers } from '@ZBRedux/slices/projectSlice/projectSlice.js';
 
 const TaskView = () => {
-    const { data: kanabanBoards, scrumBoards } = useSelector((state) => state.boards);
-    const boards = [...kanabanBoards, ...scrumBoards];
+    const { data: kanbanBoards, scrumBoards } = useSelector((state) => state.boards);
+    const { projectMembers } = useSelector((state) => state.projects);
+    const boards = [...kanbanBoards, ...scrumBoards];
     const [isLoading, setIsLoading] = useState(false);
     const [activeCard, setActiveCard] = useState(null);
     const [activeColumn, setActiveColumn] = useState(null);
@@ -53,9 +55,10 @@ const TaskView = () => {
             const incoming = payload?.columns || [];
             allColumnsRef.current = incoming;
             setColumns(incoming);
-            dispatch(getMemberListOfBoard(urlBoardId)).then(() => {
-                setIsLoading(false);
-            });
+            // Todo: call fetch project member 
+            // dispatch(getMemberListOfBoard(urlBoardId)).then(() => {
+                // });
+            setIsLoading(false);
         });
     }, [urlBoardId, isBacklogTab]);
 
@@ -66,6 +69,13 @@ const TaskView = () => {
             setColumns(matchedColumns);
         }
     }, [matchedColumns]);
+
+    useEffect(() => {
+        // initialize the current members of the project if not exist.
+        if(matchedBoard && !projectMembers[matchedBoard?.project_id]) {
+            dispatch(getProjectMembers(matchedBoard?.project_id))
+        }
+    }, [matchedBoard?.project_id])
 
     const sensors = useSensors(
         useSensor(PointerSensor, {

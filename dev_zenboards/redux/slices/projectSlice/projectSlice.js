@@ -15,6 +15,30 @@ export const getProjects = createAsyncThunk('zenBoards/getProjects', async (_, t
         .catch((error) => handleSliceError(thunkAPI, error));
 });
 
+export const getProjectMembers = createAsyncThunk('zenBoards/getProjectMembers', async (project_id, thunkAPI) => {
+    try {
+        const response = await makeRequest('get_project_members', { project_id })
+        return {
+            members: response.roles,
+            project_id
+        }
+    } catch (error) {
+        handleSliceError(thunkAPI, error)
+    }
+});
+export const addProjectMember = createAsyncThunk('zenBoards/addProjectMember', async (payloadData, thunkAPI) => {
+    try {
+        const { addedUserData, ...payload } = payloadData;
+        const response = await makeRequest('add_project_member', { ...payload });
+        return {
+            member: addedUserData,
+            project_id: payload.id
+        }
+    } catch (error) {
+        handleSliceError(thunkAPI, error)
+    }
+});
+
 export const deleteProject = createAsyncThunk('zenBoards/deleteProject', async (id, thunkAPI) => {
     try {
         const state = thunkAPI.getState();
@@ -41,7 +65,8 @@ const tasksSlice = createSlice({
     name: 'projects',
     initialState: {
         data: [],
-        folders: []
+        folders: [],
+        projectMembers: {}
     },
     reducers: {
 
@@ -70,6 +95,24 @@ const tasksSlice = createSlice({
                 const deletedProjectId = action.payload;
                 state.data = state.data.filter(item => Number(item?.id) !== Number(deletedProjectId));
                 state.folders = state.folders.filter(folder => Number(folder?.project_id) !== Number(deletedProjectId));
+            })
+            .addCase(getProjectMembers.fulfilled, (state, action) => {
+                const {project_id, members} = action.payload;
+                state.projectMembers[project_id] = members;
+            })
+            .addCase(addProjectMember.fulfilled, (state, action) => {
+                const {project_id, member} = action.payload;
+                state.projectMembers[project_id] = [...state.projectMembers[project_id], {
+                    user_id: member?.id,
+                    role: member?.role,
+                    user: {
+                        username: member?.name,
+                        first_name: "",
+                        last_name: "",
+                        email: member?.email,
+                        avatar: member?.avatar,
+                    },
+                }];
             })
             // Folder
             .addCase(createFolder.fulfilled, (state, action) => {
