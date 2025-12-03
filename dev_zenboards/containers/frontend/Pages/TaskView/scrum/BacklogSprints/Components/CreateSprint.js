@@ -9,8 +9,9 @@ import { ZBInput, ZBTextarea } from '../../../../../../../../assets/scss/chakra'
 import { useDispatch } from 'react-redux';
 import { showNotification } from '@ZBRedux/slices/notificationSlice/notificationSlice';
 import { getDateAfterWeeks, weekOptions } from '../helper';
+import { createSprint } from '@ZBRedux/slices/BoardSlice/sprints/sprints';
 
-const CreateSprint = ({ isOpen, onClose, currentBoard, getInitialValues, dateTime, setDateTime }) => {
+const CreateSprint = ({ isOpen, onClose, getInitialValues, dateTime, setDateTime }) => {
     const dispatch = useDispatch();
     return (
         <ReactModalFormik
@@ -42,46 +43,6 @@ const CreateSprint = ({ isOpen, onClose, currentBoard, getInitialValues, dateTim
                         }));
                         return;
                     };
-
-                    if (values.move_cards) {
-                        const params = {
-                            move_cards: values.move_cards,
-                            board_id: currentBoard?.id,
-                            current_sprint_id: currentSprint?.id
-                        }
-
-                        if (values.move_cards === 'new_sprint') params.new_sprint_title = values.title;
-                        if (!isNaN(values.move_cards)) {
-                            params.sprint_id = values.move_cards;
-                            params.move_cards = 'existence_sprint';
-                        };
-
-                        dispatch(completeSprint(params))
-                            .finally(() => {
-                                if (values.move_cards === 'new_sprint') dispatch(getBoard(currentBoard?.id));
-                                onClose();
-                                setSubmitting(false);
-                            })
-                        return;
-                    }
-
-                    if (values?.id && !values?.is_active && !values?.is_completed) {
-                        if (!currentSprint?.cards?.length) {
-                            dispatch(showNotification({
-                                message: __('Sprint must have at least one card', 'zenboards'),
-                                isShow: true,
-                                type: 'error'
-                            }));
-                            return;
-                        }
-                        dispatch(startSprint(values))
-                            .then(() => dispatch(getBoard(currentBoard?.id)))
-                            .finally(() => {
-                                onClose();
-                                setSubmitting(false);
-                            });
-                        return;
-                    }
 
                     dispatch(createSprint(values))
                         .finally(() => {

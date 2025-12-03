@@ -9,6 +9,8 @@ import { ZBInput, ZBTextarea } from '../../../../../../../../assets/scss/chakra'
 import { useDispatch } from 'react-redux';
 import { showNotification } from '@ZBRedux/slices/notificationSlice/notificationSlice';
 import { getDateAfterWeeks, weekOptions } from '../helper';
+import { startSprint } from '@ZBRedux/slices/BoardSlice/sprints/sprints';
+import { getBoard } from '@ZBRedux/slices/BoardSlice/BoardSlice';
 
 const StartSprint = ({ isOpen, onClose, currentBoard, getInitialValues, dateTime, setDateTime }) => {
     const dispatch = useDispatch();
@@ -43,28 +45,6 @@ const StartSprint = ({ isOpen, onClose, currentBoard, getInitialValues, dateTime
                         return;
                     };
 
-                    if (values.move_cards) {
-                        const params = {
-                            move_cards: values.move_cards,
-                            board_id: currentBoard?.id,
-                            current_sprint_id: currentSprint?.id
-                        }
-
-                        if (values.move_cards === 'new_sprint') params.new_sprint_title = values.title;
-                        if (!isNaN(values.move_cards)) {
-                            params.sprint_id = values.move_cards;
-                            params.move_cards = 'existence_sprint';
-                        };
-
-                        dispatch(completeSprint(params))
-                            .finally(() => {
-                                if (values.move_cards === 'new_sprint') dispatch(getBoard(currentBoard?.id));
-                                onClose();
-                                setSubmitting(false);
-                            })
-                        return;
-                    }
-
                     if (values?.id && !values?.is_active && !values?.is_completed) {
                         if (!currentSprint?.cards?.length) {
                             dispatch(showNotification({
@@ -82,12 +62,6 @@ const StartSprint = ({ isOpen, onClose, currentBoard, getInitialValues, dateTime
                             });
                         return;
                     }
-
-                    dispatch(createSprint(values))
-                        .finally(() => {
-                            onClose();
-                            setSubmitting(false);
-                        });
                 },
             }}
             suffix='create-sprint'

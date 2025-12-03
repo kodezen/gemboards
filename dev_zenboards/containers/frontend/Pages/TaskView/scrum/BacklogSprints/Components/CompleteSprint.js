@@ -6,6 +6,8 @@ import ReactModalFormik from '@ZBComponents/Modal/ReactFormikModal';
 import Select from 'react-select';
 import { ZBInput } from '../../../../../../../../assets/scss/chakra';
 import { useDispatch } from 'react-redux';
+import { completeSprint } from '@ZBRedux/slices/BoardSlice/sprints/sprints';
+import { getBoard } from '@ZBRedux/slices/BoardSlice/BoardSlice';
 
 const CompleteSprint = ({ isOpen, onClose, completeSprintOptions, getInitialValues }) => {
     const dispatch = useDispatch();
@@ -61,30 +63,6 @@ const CompleteSprint = ({ isOpen, onClose, completeSprintOptions, getInitialValu
                             })
                         return;
                     }
-
-                    if (values?.id && !values?.is_active && !values?.is_completed) {
-                        if (!currentSprint?.cards?.length) {
-                            dispatch(showNotification({
-                                message: __('Sprint must have at least one card', 'zenboards'),
-                                isShow: true,
-                                type: 'error'
-                            }));
-                            return;
-                        }
-                        dispatch(startSprint(values))
-                            .then(() => dispatch(getBoard(currentBoard?.id)))
-                            .finally(() => {
-                                onClose();
-                                setSubmitting(false);
-                            });
-                        return;
-                    }
-
-                    dispatch(createSprint(values))
-                        .finally(() => {
-                            onClose();
-                            setSubmitting(false);
-                        });
                 },
             }}
             suffix='complete-sprint'
