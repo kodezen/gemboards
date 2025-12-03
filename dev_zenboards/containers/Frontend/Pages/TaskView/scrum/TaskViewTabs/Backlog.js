@@ -9,22 +9,18 @@ import { useState } from "react";
 import { useCallback } from "react";
 import SortableCard from "@ZBComponents/Card/SortableCard";
 import { RiArrowDownSLine, RiArrowUpSLine } from "react-icons/ri";
-import ZBTable from "@ZBComponents/Chakra/ZBTable";
 import { updateCard } from "@ZBRedux/slices/BoardSlice/cards/cards";
 import { setTaskPriority } from "@ZBRedux/slices/BoardSlice/TaskDetailsActions/TaskDetailsActions";
 import ListRow from "../../components/SingleTaskItems/ListRow";
-import CreateSprint from "../BacklogSprints/CreateSprint";
-import { tableHeaderData } from "../helper";
+import SprintManagement from "../BacklogSprints/SprintManagement";
 import { useParams } from "react-router-dom";
 import { useRef } from "react";
 import { useEffect } from "react";
 import { getBoard } from "@ZBRedux/slices/BoardSlice/BoardSlice";
-import { getMemberListOfBoard } from "@ZBRedux/slices/BoardSlice/boardMember/boardMember";
 import { handleDragEnd as handleBacklogDragEnd } from "../../helper";
 import { areColumnsEqual, is_pro } from "@ZBUtils/helper";
 import BacklogSprint from "../BacklogSprints";
 import ListTabSkeleton from "@ZBComponents/Skeletons/ListTabSkeleton";
-import UpgradeToPro from "@ZBComponents/ZBProTags/UpgradeToPro";
 import { upgradeProModal } from "@ZBRedux/slices/upgradeToProSlice/upgradeToProSlice";
 import UpgradeToProBox from "@ZBComponents/ZBProTags/UpgradeToProBox";
 
@@ -380,7 +376,7 @@ export default function Backlog() {
 
                         {/* sprint Modal */}
                         {openSprintModal && (
-                            <CreateSprint
+                            <SprintManagement
                                 isOpen={openSprintModal}
                                 onClose={() => setOpenSprintModal(false)}
                                 currentColumnId={currentColumnId}

@@ -52,7 +52,6 @@ export const mergeDateAndTime = (date="", time = "") => {
     return iso.slice(0, 10) + " " + iso.slice(11, 16);
 };
 
-
 const FormInner = ({ completeSprintOptions , isNew}) => {
     const { values, setFieldValue } = useFormikContext();
     const [dateTime, setDateTime] = useState({ 
@@ -221,7 +220,7 @@ const CompleteSprintForm = ({ setFieldValue, completeSprintOptions, values }) =>
                 </Text>
 
                 <Select
-                    className='zenboards-select '
+                    className='zenboards-select'
                     classNamePrefix='zenboards-select'
                     isSearchable
                     isClearable

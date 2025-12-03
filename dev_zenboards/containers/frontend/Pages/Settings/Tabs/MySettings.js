@@ -173,7 +173,6 @@ const MySettings = () => {
 						</Box>
 					</Form>
 				</Flex>
-
 			)}
 		</Formik>
 	);
