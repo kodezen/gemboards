@@ -7050,13 +7050,13 @@ const NoData = ({
       fontWeight: "600",
       lineHeight: "24px",
       color: "var(--zenboards-font-color)",
-      children: sprintf((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('%s', 'zenboards'), title)
+      children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('%s', 'zenboards'), title)
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Text, {
       fontSize: "14px",
       fontWeight: "400",
       lineHeight: "20px",
       color: "var(--zenboards-gray-color)",
-      children: sprintf((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('%s', 'zenboards'), subTitle)
+      children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('%s', 'zenboards'), subTitle)
     }), buttons]
   }, key);
 };
@@ -25440,8 +25440,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/dist/react-redux.mjs");
 /* harmony import */ var _ZBRedux_slices_BoardSlice_sprints_sprints__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @ZBRedux/slices/BoardSlice/sprints/sprints */ "./dev_zenboards/redux/slices/BoardSlice/sprints/sprints.js");
 /* harmony import */ var _ZBRedux_slices_BoardSlice_BoardSlice__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @ZBRedux/slices/BoardSlice/BoardSlice */ "./dev_zenboards/redux/slices/BoardSlice/BoardSlice.js");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__);
+/* harmony import */ var _ZBRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! @ZBRedux/slices/notificationSlice/notificationSlice */ "./dev_zenboards/redux/slices/notificationSlice/notificationSlice.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__);
 
 
 
@@ -25453,14 +25454,73 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
+
+const CompleteSprintForm = ({
+  completeSprintOptions
+}) => {
+  const {
+    values,
+    setFieldValue
+  } = (0,formik__WEBPACK_IMPORTED_MODULE_6__.useFormikContext)();
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
+    direction: "column",
+    gap: 4,
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
+      direction: "column",
+      gap: 2,
+      className: "zenboards-complete-sprint-form",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Text, {
+        as: "label",
+        m: 0,
+        fontSize: "0.875rem",
+        fontWeight: "500",
+        children: [(0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Move open work items to', 'zenboards'), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Span, {
+          color: "red",
+          children: "*"
+        })]
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(react_select__WEBPACK_IMPORTED_MODULE_8__["default"], {
+        className: "zenboards-select",
+        classNamePrefix: "zenboards-select",
+        isSearchable: true,
+        isClearable: true,
+        options: completeSprintOptions,
+        value: completeSprintOptions.find(op => op.value === values.move_cards),
+        onChange: option => {
+          setFieldValue('move_cards', option ? option.value : '');
+        }
+      })]
+    }), values.move_cards === 'new_sprint' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
+      direction: "column",
+      gap: 2,
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Text, {
+        as: "label",
+        m: 0,
+        fontSize: "0.875rem",
+        fontWeight: "500",
+        children: [(0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Sprint name ', 'zenboards'), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Span, {
+          color: "red",
+          children: "*"
+        })]
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(formik__WEBPACK_IMPORTED_MODULE_6__.Field, {
+        as: _chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Input,
+        ..._assets_scss_chakra__WEBPACK_IMPORTED_MODULE_9__.ZBInput,
+        name: "title",
+        placeholder: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Enter sprint name', 'zenboards'),
+        required: true
+      })]
+    })]
+  });
+};
 const CompleteSprint = ({
   isOpen,
   onClose,
   completeSprintOptions,
-  getInitialValues
+  getInitialValues,
+  currentBoard,
+  currentSprint
 }) => {
   const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_10__.useDispatch)();
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_ZBComponents_Modal_ReactFormikModal__WEBPACK_IMPORTED_MODULE_7__["default"], {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(_ZBComponents_Modal_ReactFormikModal__WEBPACK_IMPORTED_MODULE_7__["default"], {
     onRequestClose: onClose,
     isOpen: isOpen,
     title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Complete Sprint', 'zenboards'),
@@ -25474,92 +25534,47 @@ const CompleteSprint = ({
       onSubmit: (values, {
         setSubmitting
       }) => {
-        if (!values?.title) {
-          dispatch(showNotification({
+        if (!values.move_cards) {
+          dispatch((0,_ZBRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_13__.showNotification)({
+            message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Please select where to move cards', 'zenboards'),
+            isShow: true,
+            type: 'error'
+          }));
+          setSubmitting(false);
+          return;
+        }
+        if (values.move_cards === 'new_sprint' && !values?.title) {
+          dispatch((0,_ZBRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_13__.showNotification)({
             message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Sprint title is required', 'zenboards'),
             isShow: true,
             type: 'error'
           }));
+          setSubmitting(false);
           return;
         }
-        ;
-        if (!values?.start_date || !values?.end_date) {
-          dispatch(showNotification({
-            message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Start and end date is required', 'zenboards'),
-            isShow: true,
-            type: 'error'
-          }));
-          return;
+        const params = {
+          move_cards: values.move_cards,
+          board_id: currentBoard?.id,
+          current_sprint_id: currentSprint?.id
+        };
+        if (values.move_cards === 'new_sprint') {
+          params.new_sprint_title = values.title;
         }
-        ;
-        if (values.move_cards) {
-          const params = {
-            move_cards: values.move_cards,
-            board_id: currentBoard?.id,
-            current_sprint_id: currentSprint?.id
-          };
-          if (values.move_cards === 'new_sprint') params.new_sprint_title = values.title;
-          if (!isNaN(values.move_cards)) {
-            params.sprint_id = values.move_cards;
-            params.move_cards = 'existence_sprint';
-          }
-          ;
-          dispatch((0,_ZBRedux_slices_BoardSlice_sprints_sprints__WEBPACK_IMPORTED_MODULE_11__.completeSprint)(params)).finally(() => {
-            if (values.move_cards === 'new_sprint') dispatch((0,_ZBRedux_slices_BoardSlice_BoardSlice__WEBPACK_IMPORTED_MODULE_12__.getBoard)(currentBoard?.id));
-            onClose();
-            setSubmitting(false);
-          });
-          return;
+        if (values.move_cards !== 'new_sprint' && values.move_cards !== 'backlog') {
+          params.sprint_id = values.move_cards;
+          params.move_cards = 'existence_sprint';
         }
+        dispatch((0,_ZBRedux_slices_BoardSlice_sprints_sprints__WEBPACK_IMPORTED_MODULE_11__.completeSprint)(params)).then(() => {
+          dispatch((0,_ZBRedux_slices_BoardSlice_BoardSlice__WEBPACK_IMPORTED_MODULE_12__.getBoard)(currentBoard?.id));
+        }).finally(() => {
+          onClose();
+          setSubmitting(false);
+        });
       }
     },
     suffix: "complete-sprint",
-    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
-      direction: "column",
-      gap: 4,
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
-        direction: "column",
-        gap: 2,
-        className: "zenboards-complete-sprint-form",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Text, {
-          as: "label",
-          m: 0,
-          fontSize: "0.875rem",
-          fontWeight: "500",
-          children: [(0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Move open work items to', 'zenboards'), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Span, {
-            color: "red",
-            children: "*"
-          })]
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(react_select__WEBPACK_IMPORTED_MODULE_8__["default"], {
-          className: "zenboards-select",
-          classNamePrefix: "zenboards-select",
-          isSearchable: true,
-          isClearable: true,
-          options: completeSprintOptions,
-          onChange: option => {
-            setFieldValue('move_cards', option.value);
-          }
-        })]
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
-        direction: "column",
-        gap: 2,
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Text, {
-          as: "label",
-          m: 0,
-          fontSize: "0.875rem",
-          fontWeight: "500",
-          children: [(0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Sprint name ', 'zenboards'), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Span, {
-            color: "red",
-            children: "*"
-          })]
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(formik__WEBPACK_IMPORTED_MODULE_6__.Field, {
-          as: _chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Input,
-          ..._assets_scss_chakra__WEBPACK_IMPORTED_MODULE_9__.ZBInput,
-          name: "title",
-          placeholder: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Enter sprint name', 'zenboards'),
-          required: true
-        })]
-      })]
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(CompleteSprintForm, {
+      completeSprintOptions: completeSprintOptions
     })
   });
 };
@@ -25616,9 +25631,43 @@ const CreateSprint = ({
   onClose,
   getInitialValues,
   dateTime,
-  setDateTime
+  setDateTime,
+  dateAccordingToWeek
 }) => {
   const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_12__.useDispatch)();
+  const onSubmitHandler = (values, {
+    setSubmitting
+  }) => {
+    const formattedStart = (0,_helper__WEBPACK_IMPORTED_MODULE_14__.formatDateTime)(dateTime?.startDate, dateTime?.startTime);
+    const formattedEnd = (0,_helper__WEBPACK_IMPORTED_MODULE_14__.formatDateTime)(dateTime?.endDate, dateTime?.endTime);
+    if (!values?.title) {
+      dispatch((0,_ZBRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_13__.showNotification)({
+        message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Sprint title is required', 'zenboards'),
+        isShow: true,
+        type: 'error'
+      }));
+      setSubmitting(false);
+      return;
+    }
+    if (!dateTime?.startDate || !dateTime?.endDate) {
+      dispatch((0,_ZBRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_13__.showNotification)({
+        message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Start and end date is required', 'zenboards'),
+        isShow: true,
+        type: 'error'
+      }));
+      setSubmitting(false);
+      return;
+    }
+    const payload = {
+      ...values,
+      start_date: formattedStart,
+      end_date: formattedEnd
+    };
+    dispatch((0,_ZBRedux_slices_BoardSlice_sprints_sprints__WEBPACK_IMPORTED_MODULE_15__.createSprint)(payload)).finally(() => {
+      onClose();
+      setSubmitting(false);
+    });
+  };
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_ZBComponents_Modal_ReactFormikModal__WEBPACK_IMPORTED_MODULE_8__["default"], {
     onRequestClose: onClose,
     isOpen: isOpen,
@@ -25630,32 +25679,7 @@ const CreateSprint = ({
     size: "small",
     formik: {
       initialValues: getInitialValues(),
-      onSubmit: (values, {
-        setSubmitting
-      }) => {
-        if (!values?.title) {
-          dispatch((0,_ZBRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_13__.showNotification)({
-            message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Sprint title is required', 'zenboards'),
-            isShow: true,
-            type: 'error'
-          }));
-          return;
-        }
-        ;
-        if (!values?.start_date || !values?.end_date) {
-          dispatch((0,_ZBRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_13__.showNotification)({
-            message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Start and end date is required', 'zenboards'),
-            isShow: true,
-            type: 'error'
-          }));
-          return;
-        }
-        ;
-        dispatch((0,_ZBRedux_slices_BoardSlice_sprints_sprints__WEBPACK_IMPORTED_MODULE_15__.createSprint)(values)).finally(() => {
-          onClose();
-          setSubmitting(false);
-        });
-      }
+      onSubmit: onSubmitHandler
     },
     suffix: "create-sprint",
     children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
@@ -25702,7 +25726,7 @@ const CreateSprint = ({
             classNamePrefix: "zenboards-select",
             options: _helper__WEBPACK_IMPORTED_MODULE_14__.weekOptions,
             value: _helper__WEBPACK_IMPORTED_MODULE_14__.weekOptions.find(item => item.value === dateTime.duration),
-            onChange: option => dateAccordingTowEeek(option.value)
+            onChange: option => dateAccordingToWeek(option.value)
           })]
         })]
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
@@ -25746,16 +25770,17 @@ const CreateSprint = ({
               value: dateTime.startTime,
               width: '40%',
               onChange: e => {
+                const val = e.target.value;
                 if (dateTime.duration === 'custom') {
                   setDateTime({
                     ...dateTime,
-                    startTime: e.target.value
+                    startTime: val
                   });
                 } else {
                   setDateTime({
                     ...dateTime,
-                    startTime: e.target.value,
-                    endTime: e.target.value
+                    startTime: val,
+                    endTime: val
                   });
                 }
               }
@@ -25876,11 +25901,55 @@ const StartSprint = ({
   isOpen,
   onClose,
   currentBoard,
+  currentSprint,
   getInitialValues,
   dateTime,
-  setDateTime
+  setDateTime,
+  dateAccordingToWeek
 }) => {
   const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_12__.useDispatch)();
+  const onSubmitHandler = (values, {
+    setSubmitting
+  }) => {
+    if (!values?.title) {
+      dispatch((0,_ZBRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_13__.showNotification)({
+        message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Sprint title is required', 'zenboards'),
+        isShow: true,
+        type: 'error'
+      }));
+      setSubmitting(false);
+      return;
+    }
+    if (!dateTime?.startDate || !dateTime?.endDate) {
+      dispatch((0,_ZBRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_13__.showNotification)({
+        message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Start and end date is required', 'zenboards'),
+        isShow: true,
+        type: 'error'
+      }));
+      setSubmitting(false);
+      return;
+    }
+    if (!currentSprint?.cards?.length) {
+      dispatch((0,_ZBRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_13__.showNotification)({
+        message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Sprint must have at least one card', 'zenboards'),
+        isShow: true,
+        type: 'error'
+      }));
+      setSubmitting(false);
+      return;
+    }
+    const formattedStart = (0,_helper__WEBPACK_IMPORTED_MODULE_14__.formatDateTime)(dateTime?.startDate, dateTime?.startTime);
+    const formattedEnd = (0,_helper__WEBPACK_IMPORTED_MODULE_14__.formatDateTime)(dateTime?.endDate, dateTime?.endTime);
+    const payload = {
+      ...values,
+      start_date: formattedStart,
+      end_date: formattedEnd
+    };
+    dispatch((0,_ZBRedux_slices_BoardSlice_sprints_sprints__WEBPACK_IMPORTED_MODULE_15__.startSprint)(payload)).then(() => dispatch((0,_ZBRedux_slices_BoardSlice_BoardSlice__WEBPACK_IMPORTED_MODULE_16__.getBoard)(currentBoard?.id))).finally(() => {
+      onClose();
+      setSubmitting(false);
+    });
+  };
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsx)(_ZBComponents_Modal_ReactFormikModal__WEBPACK_IMPORTED_MODULE_8__["default"], {
     onRequestClose: onClose,
     isOpen: isOpen,
@@ -25891,46 +25960,13 @@ const StartSprint = ({
     isEnabledResize: false,
     size: "small",
     formik: {
-      initialValues: getInitialValues(),
-      onSubmit: (values, {
-        setSubmitting
-      }) => {
-        if (!values?.title) {
-          dispatch((0,_ZBRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_13__.showNotification)({
-            message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Sprint title is required', 'zenboards'),
-            isShow: true,
-            type: 'error'
-          }));
-          return;
-        }
-        ;
-        if (!values?.start_date || !values?.end_date) {
-          dispatch((0,_ZBRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_13__.showNotification)({
-            message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Start and end date is required', 'zenboards'),
-            isShow: true,
-            type: 'error'
-          }));
-          return;
-        }
-        ;
-        if (values?.id && !values?.is_active && !values?.is_completed) {
-          if (!currentSprint?.cards?.length) {
-            dispatch((0,_ZBRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_13__.showNotification)({
-              message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Sprint must have at least one card', 'zenboards'),
-              isShow: true,
-              type: 'error'
-            }));
-            return;
-          }
-          dispatch((0,_ZBRedux_slices_BoardSlice_sprints_sprints__WEBPACK_IMPORTED_MODULE_15__.startSprint)(values)).then(() => dispatch((0,_ZBRedux_slices_BoardSlice_BoardSlice__WEBPACK_IMPORTED_MODULE_16__.getBoard)(currentBoard?.id))).finally(() => {
-            onClose();
-            setSubmitting(false);
-          });
-          return;
-        }
-      }
+      initialValues: {
+        ...getInitialValues(),
+        is_active: true
+      },
+      onSubmit: onSubmitHandler
     },
-    suffix: "create-sprint",
+    suffix: "start-sprint",
     children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
       direction: "column",
       gap: 4,
@@ -25975,7 +26011,7 @@ const StartSprint = ({
             classNamePrefix: "zenboards-select",
             options: _helper__WEBPACK_IMPORTED_MODULE_14__.weekOptions,
             value: _helper__WEBPACK_IMPORTED_MODULE_14__.weekOptions.find(item => item.value === dateTime.duration),
-            onChange: option => dateAccordingTowEeek(option.value)
+            onChange: option => dateAccordingToWeek(option.value)
           })]
         })]
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
@@ -26144,16 +26180,23 @@ const SprintManagement = ({
     endTime: (0,_helper__WEBPACK_IMPORTED_MODULE_5__.getLocalTime)()
   });
   const currentSprint = currentBoard?.sprints.find(column => Number(column.id) === Number(currentColumnId));
+  console.log({
+    currentColumnId,
+    currentSprint
+  });
   const getInitialValues = () => {
     if (currentSprint && !isNew) {
       const {
         cards,
         ...restSprint
       } = currentSprint;
+      console.log({
+        restSprint
+      });
       return {
         ...restSprint,
-        start_date: new Date(restSprint.start_date.replace(' ', 'T')),
-        end_date: new Date(restSprint.end_date.replace(' ', 'T'))
+        start_date: restSprint?.start_date ? restSprint?.start_date : new Date(),
+        end_date: restSprint?.end_date ? restSprint?.end_date : new Date()
       };
     }
     return {
@@ -26166,17 +26209,28 @@ const SprintManagement = ({
     };
   };
   const getModalType = () => {
-    if (currentSprint?.is_active && !isNew) {
+    // if (isNew) {
+    //     return 'create';
+    // }
+    if (currentSprint?.is_active) {
       return 'complete';
     }
-    if (!currentSprint?.is_active && !currentSprint?.is_completed && !isNew) {
+    // if (currentSprint && !currentSprint?.is_active && !currentSprint?.is_completed) {
+    //     return 'start';
+    // }
+    // if (currentSprint?.is_active && !isNew) {
+    //     return 'complete';
+    // }
+    if (currentSprint && !currentSprint?.is_active && !currentSprint?.is_completed && !isNew) {
       return 'start';
     }
     return 'create';
   };
+  // console.log({currentSprint});
+
   const modalType = getModalType();
   const currentBoardSprints = (_currentBoard$sprints = currentBoard?.sprints) !== null && _currentBoard$sprints !== void 0 ? _currentBoard$sprints : [];
-  const completeSprintOptions = [...currentBoardSprints.map(sprint => ({
+  const completeSprintOptions = [...currentBoardSprints.filter(sprint => sprint.id !== currentSprint?.id).map(sprint => ({
     label: sprint.title,
     value: sprint.id
   })), {
@@ -26190,14 +26244,30 @@ const SprintManagement = ({
     setIsNew(false);
     onClose();
   };
+  const dateAccordingToWeek = week => {
+    if (week === 'custom') {
+      setDateTime({
+        ...dateTime,
+        duration: week
+      });
+    } else {
+      setDateTime({
+        ...dateTime,
+        duration: week,
+        endDate: (0,_helper__WEBPACK_IMPORTED_MODULE_5__.getDateAfterWeeks)(week)
+      });
+    }
+  };
   if (modalType === 'start') {
     return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_Components_StartSprint__WEBPACK_IMPORTED_MODULE_3__["default"], {
       isOpen: isOpen,
       onClose: handleClose,
+      currentBoard: currentBoard,
       currentSprint: currentSprint,
       getInitialValues: getInitialValues,
       dateTime: dateTime,
-      setDateTime: setDateTime
+      setDateTime: setDateTime,
+      dateAccordingToWeek: dateAccordingToWeek
     });
   }
   if (modalType === 'complete') {
@@ -26207,9 +26277,7 @@ const SprintManagement = ({
       currentSprint: currentSprint,
       currentBoard: currentBoard,
       completeSprintOptions: completeSprintOptions,
-      getInitialValues: getInitialValues,
-      dateTime: dateTime,
-      setDateTime: setDateTime
+      getInitialValues: getInitialValues
     });
   }
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_Components_CreateSprint__WEBPACK_IMPORTED_MODULE_2__["default"], {
@@ -26218,7 +26286,8 @@ const SprintManagement = ({
     currentBoard: currentBoard,
     getInitialValues: getInitialValues,
     dateTime: dateTime,
-    setDateTime: setDateTime
+    setDateTime: setDateTime,
+    dateAccordingToWeek: dateAccordingToWeek
   });
 };
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (SprintManagement);
@@ -26234,6 +26303,7 @@ const SprintManagement = ({
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   formatDateTime: () => (/* binding */ formatDateTime),
 /* harmony export */   getDateAfterWeeks: () => (/* binding */ getDateAfterWeeks),
 /* harmony export */   getLocalTime: () => (/* binding */ getLocalTime),
 /* harmony export */   mergeDateAndTime: () => (/* binding */ mergeDateAndTime),
@@ -26278,6 +26348,15 @@ const mergeDateAndTime = (date = "", time = "") => {
   d.setHours(parseInt(hours), parseInt(minutes), 0, 0);
   const iso = d?.toISOString();
   return iso.slice(0, 10) + " " + iso.slice(11, 16);
+};
+const formatDateTime = (dateObj, timeStr) => {
+  if (!dateObj) return '';
+  const d = new Date(dateObj);
+  const year = d.getFullYear();
+  const month = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  const time = timeStr || '00:00';
+  return `${year}-${month}-${day} ${time}`;
 };
 
 /***/ }),

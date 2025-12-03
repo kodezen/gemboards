@@ -20,16 +20,18 @@ const SprintManagement = ({
         endDate: getDateAfterWeeks(1),
         endTime: getLocalTime(),
     });
-
+    
     const currentSprint = currentBoard?.sprints.find(column => Number(column.id) === Number(currentColumnId));
+    console.log({currentColumnId, currentSprint});
 
     const getInitialValues = () => {
         if (currentSprint && !isNew) {
             const { cards, ...restSprint } = currentSprint;
+            console.log({restSprint});
             return {
                 ...restSprint,
-                start_date: new Date(restSprint.start_date.replace(' ', 'T')),
-                end_date: new Date(restSprint.end_date.replace(' ', 'T')),
+                start_date: restSprint?.start_date ? restSprint?.start_date : new Date(),
+                end_date: restSprint?.end_date ? restSprint?.end_date : new Date(),
             };
         }
         return {
@@ -43,21 +45,33 @@ const SprintManagement = ({
     };
 
     const getModalType = () => {
-        if (currentSprint?.is_active && !isNew) {
+        // if (isNew) {
+        //     return 'create';
+        // }
+        if (currentSprint?.is_active) {
             return 'complete';
         }
-        if (!currentSprint?.is_active && !currentSprint?.is_completed && !isNew) {
+        // if (currentSprint && !currentSprint?.is_active && !currentSprint?.is_completed) {
+        //     return 'start';
+        // }
+        // if (currentSprint?.is_active && !isNew) {
+        //     return 'complete';
+        // }
+        if (currentSprint && !currentSprint?.is_active && !currentSprint?.is_completed && !isNew) {
             return 'start';
         }
         return 'create';
     };
+    // console.log({currentSprint});
 
     const modalType = getModalType();
 
     const currentBoardSprints = currentBoard?.sprints ?? [];
 
     const completeSprintOptions = [
-        ...currentBoardSprints.map(sprint => ({ label: sprint.title, value: sprint.id })),
+        ...currentBoardSprints
+            .filter(sprint => sprint.id !== currentSprint?.id)
+            .map(sprint => ({ label: sprint.title, value: sprint.id })),
         { label: __('Backlog', 'zenboards'), value: 'backlog' },
         { label: __('New Sprint', 'zenboards'), value: 'new_sprint' },
     ];
@@ -67,15 +81,32 @@ const SprintManagement = ({
         onClose();
     };
 
+    const dateAccordingToWeek = (week) => {
+        if (week === 'custom') {
+            setDateTime({
+                ...dateTime,
+                duration: week,
+            })
+        } else {
+            setDateTime({
+                ...dateTime,
+                duration: week,
+                endDate: getDateAfterWeeks(week),
+            })
+        }
+    };
+
     if (modalType === 'start') {
         return (
             <StartSprint
                 isOpen={isOpen}
                 onClose={handleClose}
+                currentBoard={currentBoard}
                 currentSprint={currentSprint}
                 getInitialValues={getInitialValues}
                 dateTime={dateTime}
                 setDateTime={setDateTime}
+                dateAccordingToWeek={dateAccordingToWeek}
             />
         );
     }
@@ -89,8 +120,6 @@ const SprintManagement = ({
                 currentBoard={currentBoard}
                 completeSprintOptions={completeSprintOptions}
                 getInitialValues={getInitialValues}
-                dateTime={dateTime}
-                setDateTime={setDateTime}
             />
         );
     }
@@ -103,6 +132,7 @@ const SprintManagement = ({
             getInitialValues={getInitialValues}
             dateTime={dateTime}
             setDateTime={setDateTime}
+            dateAccordingToWeek={dateAccordingToWeek}
         />
     );
 };

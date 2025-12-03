@@ -33,10 +33,20 @@ export const getLocalTime = () => {
     return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hour12: false });
 };
 
-export const mergeDateAndTime = (date="", time = "") => {
+export const mergeDateAndTime = (date = "", time = "") => {
     const d = new Date(date);
     const [hours, minutes] = time?.split(":");
     d.setHours(parseInt(hours), parseInt(minutes), 0, 0);
     const iso = d?.toISOString();
     return iso.slice(0, 10) + " " + iso.slice(11, 16);
+};
+
+export const formatDateTime = (dateObj, timeStr) => {
+    if (!dateObj) return '';
+    const d = new Date(dateObj);
+    const year = d.getFullYear();
+    const month = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    const time = timeStr || '00:00';
+    return `${year}-${month}-${day} ${time}`;
 };

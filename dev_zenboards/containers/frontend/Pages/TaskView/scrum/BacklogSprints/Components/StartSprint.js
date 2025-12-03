@@ -8,12 +8,62 @@ import DateTimePicker from '@ZBComponents/DateTimePicker';
 import { ZBInput, ZBTextarea } from '../../../../../../../../assets/scss/chakra';
 import { useDispatch } from 'react-redux';
 import { showNotification } from '@ZBRedux/slices/notificationSlice/notificationSlice';
-import { getDateAfterWeeks, weekOptions } from '../helper';
+import { formatDateTime, getDateAfterWeeks, weekOptions } from '../helper';
 import { startSprint } from '@ZBRedux/slices/BoardSlice/sprints/sprints';
 import { getBoard } from '@ZBRedux/slices/BoardSlice/BoardSlice';
 
-const StartSprint = ({ isOpen, onClose, currentBoard, getInitialValues, dateTime, setDateTime }) => {
+const StartSprint = ({ isOpen, onClose, currentBoard, currentSprint, getInitialValues, dateTime, setDateTime, dateAccordingToWeek }) => {
     const dispatch = useDispatch();
+
+    const onSubmitHandler = (values, { setSubmitting }) => {
+        if (!values?.title) {
+            dispatch(showNotification({
+                message: __('Sprint title is required', 'zenboards'),
+                isShow: true,
+                type: 'error'
+            }));
+            setSubmitting(false);
+            return;
+        }
+
+        if (!dateTime?.startDate || !dateTime?.endDate) {
+            dispatch(showNotification({
+                message: __('Start and end date is required', 'zenboards'),
+                isShow: true,
+                type: 'error'
+            }));
+            setSubmitting(false);
+            return;
+        }
+
+        if (!currentSprint?.cards?.length) {
+            dispatch(showNotification({
+                message: __('Sprint must have at least one card', 'zenboards'),
+                isShow: true,
+                type: 'error'
+            }));
+            setSubmitting(false);
+            return;
+        }
+
+        const formattedStart = formatDateTime(dateTime?.startDate, dateTime?.startTime);
+        const formattedEnd = formatDateTime(dateTime?.endDate, dateTime?.endTime);
+
+        const payload = {
+            ...values,
+            start_date: formattedStart,
+            end_date: formattedEnd,
+
+        };
+
+        dispatch(startSprint(payload))
+            .then(() => dispatch(getBoard(currentBoard?.id)))
+            .finally(() => {
+                onClose();
+                setSubmitting(false);
+            });
+    }
+
     return (
         <ReactModalFormik
             onRequestClose={onClose}
@@ -25,46 +75,10 @@ const StartSprint = ({ isOpen, onClose, currentBoard, getInitialValues, dateTime
             isEnabledResize={false}
             size='small'
             formik={{
-                initialValues: getInitialValues(),
-                onSubmit: (values, { setSubmitting }) => {
-                    if (!values?.title) {
-                        dispatch(showNotification({
-                            message: __('Sprint title is required', 'zenboards'),
-                            isShow: true,
-                            type: 'error'
-                        }));
-                        return;
-                    };
-
-                    if (!values?.start_date || !values?.end_date) {
-                        dispatch(showNotification({
-                            message: __('Start and end date is required', 'zenboards'),
-                            isShow: true,
-                            type: 'error'
-                        }));
-                        return;
-                    };
-
-                    if (values?.id && !values?.is_active && !values?.is_completed) {
-                        if (!currentSprint?.cards?.length) {
-                            dispatch(showNotification({
-                                message: __('Sprint must have at least one card', 'zenboards'),
-                                isShow: true,
-                                type: 'error'
-                            }));
-                            return;
-                        }
-                        dispatch(startSprint(values))
-                            .then(() => dispatch(getBoard(currentBoard?.id)))
-                            .finally(() => {
-                                onClose();
-                                setSubmitting(false);
-                            });
-                        return;
-                    }
-                },
+                initialValues: {...getInitialValues(), is_active: true},
+                onSubmit: onSubmitHandler,
             }}
-            suffix='create-sprint'
+            suffix='start-sprint'
         >
             <Flex direction="column" gap={4}>
                 <Flex width={'100%'} gap={'20px'}>
@@ -91,7 +105,7 @@ const StartSprint = ({ isOpen, onClose, currentBoard, getInitialValues, dateTime
                             classNamePrefix='zenboards-select'
                             options={weekOptions}
                             value={weekOptions.find(item => item.value === dateTime.duration)}
-                            onChange={(option) => dateAccordingTowEeek(option.value)}
+                            onChange={(option) => dateAccordingToWeek(option.value)}
                         />
                     </Flex>
                 </Flex>

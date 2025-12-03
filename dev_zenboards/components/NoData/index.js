@@ -1,5 +1,5 @@
 import React from 'react';
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 import { Flex, Icon, Image, Text } from '@chakra-ui/react';
 import { LuFileX2 } from 'react-icons/lu';
 import { plugin_root_url } from '@ZBUtils/helper';

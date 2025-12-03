@@ -8,11 +8,48 @@ import DateTimePicker from '@ZBComponents/DateTimePicker';
 import { ZBInput, ZBTextarea } from '../../../../../../../../assets/scss/chakra';
 import { useDispatch } from 'react-redux';
 import { showNotification } from '@ZBRedux/slices/notificationSlice/notificationSlice';
-import { getDateAfterWeeks, weekOptions } from '../helper';
+import { formatDateTime, getDateAfterWeeks, weekOptions } from '../helper';
 import { createSprint } from '@ZBRedux/slices/BoardSlice/sprints/sprints';
 
-const CreateSprint = ({ isOpen, onClose, getInitialValues, dateTime, setDateTime }) => {
+const CreateSprint = ({ isOpen, onClose, getInitialValues, dateTime, setDateTime, dateAccordingToWeek }) => {
     const dispatch = useDispatch();
+
+    const onSubmitHandler = (values, { setSubmitting }) => {
+        const formattedStart = formatDateTime(dateTime?.startDate, dateTime?.startTime);
+        const formattedEnd = formatDateTime(dateTime?.endDate, dateTime?.endTime);
+
+        if (!values?.title) {
+            dispatch(showNotification({
+                message: __('Sprint title is required', 'zenboards'),
+                isShow: true,
+                type: 'error'
+            }));
+            setSubmitting(false);
+            return;
+        }
+
+        if (!dateTime?.startDate || !dateTime?.endDate) {
+            dispatch(showNotification({
+                message: __('Start and end date is required', 'zenboards'),
+                isShow: true,
+                type: 'error'
+            }));
+            setSubmitting(false);
+            return;
+        }
+
+        const payload = {
+            ...values,
+            start_date: formattedStart,
+            end_date: formattedEnd
+        };
+
+        dispatch(createSprint(payload)).finally(() => {
+            onClose();
+            setSubmitting(false);
+        });
+    }
+
     return (
         <ReactModalFormik
             onRequestClose={onClose}
@@ -25,31 +62,7 @@ const CreateSprint = ({ isOpen, onClose, getInitialValues, dateTime, setDateTime
             size='small'
             formik={{
                 initialValues: getInitialValues(),
-                onSubmit: (values, { setSubmitting }) => {
-                    if (!values?.title) {
-                        dispatch(showNotification({
-                            message: __('Sprint title is required', 'zenboards'),
-                            isShow: true,
-                            type: 'error'
-                        }));
-                        return;
-                    };
-
-                    if (!values?.start_date || !values?.end_date) {
-                        dispatch(showNotification({
-                            message: __('Start and end date is required', 'zenboards'),
-                            isShow: true,
-                            type: 'error'
-                        }));
-                        return;
-                    };
-
-                    dispatch(createSprint(values))
-                        .finally(() => {
-                            onClose();
-                            setSubmitting(false);
-                        });
-                },
+                onSubmit: onSubmitHandler,
             }}
             suffix='create-sprint'
         >
@@ -78,7 +91,7 @@ const CreateSprint = ({ isOpen, onClose, getInitialValues, dateTime, setDateTime
                             classNamePrefix='zenboards-select'
                             options={weekOptions}
                             value={weekOptions.find(item => item.value === dateTime.duration)}
-                            onChange={(option) => dateAccordingTowEeek(option.value)}
+                            onChange={(option) => dateAccordingToWeek(option.value)}
                         />
                     </Flex>
                 </Flex>
@@ -113,17 +126,11 @@ const CreateSprint = ({ isOpen, onClose, getInitialValues, dateTime, setDateTime
                                 value={dateTime.startTime}
                                 width={'40%'}
                                 onChange={(e) => {
+                                    const val = e.target.value;
                                     if (dateTime.duration === 'custom') {
-                                        setDateTime({
-                                            ...dateTime,
-                                            startTime: e.target.value
-                                        })
+                                        setDateTime({ ...dateTime, startTime: val })
                                     } else {
-                                        setDateTime({
-                                            ...dateTime,
-                                            startTime: e.target.value,
-                                            endTime: e.target.value,
-                                        })
+                                        setDateTime({ ...dateTime, startTime: val, endTime: val })
                                     }
                                 }}
                             />
