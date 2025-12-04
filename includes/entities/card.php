@@ -5,6 +5,7 @@ namespace ZenBoards\Entities;
 use ZenBoards\Classes\AbstractEntity;
 use ZenBoards\Classes\Datetime;
 use ZenBoards\Classes\Exception\ZenboardsInvalidArgumentException;
+use ZenBoards\Entities\Column;
 use ZenBoards\Collections\CardAssigneeCollection;
 use ZenBoards\Collections\TaskAttachmentCollection;
 use ZenBoards\Collections\TaskChecklistCollection;
@@ -92,6 +93,21 @@ class Card extends AbstractEntity {
 
 	public function get_task() {
 		return get_post( $this->get_task_id() );
+	}
+
+	/**
+	 * Get the column entity associated with this card.
+	 *
+	 * @return Column|false
+	 */
+	public function get_column() {
+		$column_id = $this->get_column_id();
+
+		if ( ! $column_id ) {
+			return false;
+		}
+
+		return Helper::get_column( $column_id );
 	}
 
 	/**

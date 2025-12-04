@@ -277,6 +277,7 @@ class Dashboard {
 				'task_id'              => $card->get_task_id(),
 				'title'                => $task->post_title,
 				'description_rendered' => get_post_meta( $task_id, 'task_rendered', true ),
+				'stage' 			   => $card->get_column() ? $card->get_column()->get_title() : '',
 				'description'          => $task_description,
 				'sort_order'           => $card->get_sort_order(),
 				'due_date'             => $card->get_due_date() ? $card->get_due_date()->format( 'Y-m-d' ) : '',

@@ -165,7 +165,7 @@ class Boards extends WP_REST_Controller {
 				'where'    => [
 					[
 						'key'   => 'board_id',
-						'value' => 2,
+						'value' => $board_id,
 					],
 					[
 						'key'   => 'is_active',
