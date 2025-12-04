@@ -53,7 +53,6 @@ const StartSprint = ({ isOpen, onClose, currentBoard, currentSprint, getInitialV
             ...values,
             start_date: formattedStart,
             end_date: formattedEnd,
-
         };
 
         dispatch(startSprint(payload))

@@ -19,6 +19,7 @@ import { CiSearch } from "react-icons/ci";
 import { current_user_id, generateSlug } from '@ZBUtils/helper';
 import { Formik, Form } from 'formik';
 import MarketingTag from '@ZBComponents/MarketingTag';
+import { FiUsers } from 'react-icons/fi';
 
 const DEBOUNCE_MS = 250;
 
@@ -157,8 +158,8 @@ const TaskFilter = ({
                       <Box
                         p="12px 16px"
                         width="100%"
-                        bg="var(--zenboards-secondary-color)"
-                        borderBottom="1px solid var(--zenboards-border-color)"
+                        bg="#FFF"
+                        // borderBottom="1px solid var(--zenboards-border-color)"
                         borderTop="1px solid var(--zenboards-border-color)"
                       >
                         <Text color="var(--zenboards-font-black)" fontSize="14px" fontWeight="500">
@@ -166,14 +167,14 @@ const TaskFilter = ({
                         </Text>
                       </Box>
 
-                      <Flex flexDirection="column" alignItems="flex-start" gap="16px" width="100%" p={4}>
+                      <Flex flexDirection="column" alignItems="flex-start" gap="16px" width="100%" p={4} bg="var(--zenboards-secondary-color)">
                         <CheckboxRoot isChecked={notAssigned} onChange={toggleNotAssigned}>
                           <CheckboxHiddenInput />
                           <CheckboxControl />
                           <CheckboxLabel display="flex" gap="8px" alignItems="center" fontSize="16px" fontWeight="500">
-                            <Avatar.Root size="xs" boxSize="24px">
-                              <Avatar.Fallback name={__('No assignee', 'zenboards')} />
-                            </Avatar.Root>
+                            <Box bg="var(--zenboards-border-color)" borderRadius="50%" p="5px">
+                              <FiUsers boxSize="14px" />
+                            </Box>
                             <Text color="var(--zenboards-font-color)" fontSize="14px" fontWeight="400">
                               {__('No assignee', 'zenboards')}
                             </Text>
@@ -184,9 +185,12 @@ const TaskFilter = ({
                           <CheckboxHiddenInput />
                           <CheckboxControl />
                           <CheckboxLabel display="flex" gap="8px" alignItems="center" fontSize="16px" fontWeight="500">
-                            <Avatar.Root size="xs" boxSize="24px">
+                            {/* <Avatar.Root size="xs" boxSize="24px">
                               <Avatar.Fallback name={__('Assigned to me', 'zenboards')} />
-                            </Avatar.Root>
+                            </Avatar.Root> */}
+                            <Box bg="var(--zenboards-border-color)" borderRadius="50%" p="5px">
+                              <FiUsers boxSize="14px" />
+                            </Box>
                             <Text color="var(--zenboards-font-color)" fontSize="14px" fontWeight="400">
                               {__('Assigned to me', 'zenboards')}
                             </Text>

@@ -44,9 +44,12 @@ export const mergeDateAndTime = (date = "", time = "") => {
 export const formatDateTime = (dateObj, timeStr) => {
     if (!dateObj) return '';
     const d = new Date(dateObj);
-    const year = d.getFullYear();
-    const month = String(d.getMonth() + 1).padStart(2, '0');
-    const day = String(d.getDate()).padStart(2, '0');
-    const time = timeStr || '00:00';
-    return `${year}-${month}-${day} ${time}`;
+    if (timeStr) {
+        const [hours = '00', minutes = '00'] = timeStr.split(':');
+        d.setHours(parseInt(hours, 10) || 0, parseInt(minutes, 10) || 0, 0, 0);
+    } else {
+        d.setHours(0, 0, 0, 0);
+    }
+    
+    return d.toISOString();
 };
