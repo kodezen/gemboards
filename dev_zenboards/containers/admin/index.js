@@ -15,10 +15,14 @@ const AdminSettings = () => {
   const { data: settings } = useSelector(state => state.settings);
   const dispatch = useDispatch();
   const [showReloadDialog, setShowReloadDialog] = useState(false);
+  const [loading, setLoading] = useState(Object.entries(settings).length === 0);
 
   useEffect(() => {
-    if (!settings) {
-      dispatch(getSettings())
+    if (Object.entries(settings).length === 0) {
+      setLoading(true)
+      dispatch(getSettings()).then(
+        setLoading(false)
+      )
     }
   }, [settings]);
 
@@ -45,7 +49,7 @@ const AdminSettings = () => {
 
   return (
     <Box className="zenboards-settings">
-      {!settings ? (
+      {loading ? (
         <AdminSettingsSkeleton />
       ) : (
         <>

@@ -2269,9 +2269,11 @@ const AdminSettings = () => {
   } = (0,react_redux__WEBPACK_IMPORTED_MODULE_0__.useSelector)(state => state.settings);
   const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_0__.useDispatch)();
   const [showReloadDialog, setShowReloadDialog] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(false);
+  const [loading, setLoading] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(Object.entries(settings).length === 0);
   (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(() => {
-    if (!settings) {
-      dispatch((0,_ZBRedux_slices_settingSlice_settingSlice_js__WEBPACK_IMPORTED_MODULE_16__.getSettings)());
+    if (Object.entries(settings).length === 0) {
+      setLoading(true);
+      dispatch((0,_ZBRedux_slices_settingSlice_settingSlice_js__WEBPACK_IMPORTED_MODULE_16__.getSettings)()).then(setLoading(false));
     }
   }, [settings]);
   const handleReload = () => {
@@ -2300,7 +2302,7 @@ const AdminSettings = () => {
   };
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Box, {
     className: "zenboards-settings",
-    children: !settings ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsx)(_components_AdminSettingsSkeleton_js__WEBPACK_IMPORTED_MODULE_14__["default"], {}) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.Fragment, {
+    children: loading ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsx)(_components_AdminSettingsSkeleton_js__WEBPACK_IMPORTED_MODULE_14__["default"], {}) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.Fragment, {
       children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsx)(formik__WEBPACK_IMPORTED_MODULE_2__.Formik, {
         enableReinitialize: true,
         initialValues: (_settings = {
