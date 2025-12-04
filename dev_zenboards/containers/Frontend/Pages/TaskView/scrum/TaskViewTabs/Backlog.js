@@ -105,7 +105,7 @@ export default function Backlog() {
     const getColumnToggleKey = (id) => `zb-backlog-create-${id}`;
     const [toggleOn, setToggleOn] = useState(() => {
         const toggleState = localStorage.getItem(getColumnToggleKey(`backlog-${matchedBoard.id}`));
-        return toggleState === null ? false : toggleState === "true";
+        return toggleState === null ? true : toggleState === "true";
     });
 
     const handleDragStart = useCallback((event) => {
