@@ -5,6 +5,7 @@ import { useFormikContext } from 'formik';
 import Select from 'react-select';
 import Checkbox from '@ZBComponents/Formik/Checkbox';
 import SettingsUploadImage from '@ZBComponents/SettingUploadImage';
+import { notification_position, path, site_url, title } from '@ZBUtils/helper';
 
 const notificationPositions = [
     {
@@ -57,7 +58,10 @@ const AdminSettingsForm = () => {
                     subtitle={__('Upload logo with recommended 180x180px size.', 'zenboards')}
                     name="logo"
                     value={values?.logo}
-                    saveValueHandler={(img) => setFieldValue('logo', img)}
+                    saveValueHandler={(img) => {
+                        setFieldValue('logo', img);
+                        window.ZenBoardsGlobal.logo = img;
+                    }}
                     type="admin"
                 />
 
@@ -77,8 +81,12 @@ const AdminSettingsForm = () => {
                         border="1px solid #E0E4E8"
                         borderRadius="4px"
                         placeholder={__("Zenboard title", "zenboards")}
-                        value={values.title || ""}
-                        onChange={(e) => setFieldValue("title", e.target.value)}
+                        value={values?.title || title || ""}
+                        onChange={(e) => {
+                            const newTitle = e.target.value;
+                            setFieldValue("title", newTitle);
+                            window.ZenBoardsGlobal.title = newTitle;
+                        }}
                     />
                 </Flex>
 
@@ -92,15 +100,24 @@ const AdminSettingsForm = () => {
                         </Text>
                     </Flex>
 
-                    <Input
-                        width="224px" padding="10px" border="1px solid #E0E4E8" borderRadius="4px" placeholder={__("Zenboard path", "zenboards")}
-                        value={values.path || ""}
-                        onChange={(e) => {
-                            const newPath = e.target.value;
-                            setFieldValue("path", newPath);
-                            window.ZenBoardsGlobal.path = newPath;
-                        }}
-                    />
+                    <Flex border="1px solid #E0E4E8" borderRadius="4px">
+                        <Text fontSize="14px" fontWeight="500" color="#586774" margin='0' bg="#F6F7F8" lineHeight="24px" padding="10px">
+                            {site_url}/
+                        </Text>
+                        <Input
+                            width="224px"
+                            padding="10px"
+                            border="none"
+                            outline="none"
+                            placeholder={__("Zenboard path", "zenboards")}
+                            value={values?.path || path || ""}
+                            onChange={(e) => {
+                                const newPath = e.target.value;
+                                setFieldValue("path", newPath);
+                                window.ZenBoardsGlobal.path = newPath;
+                            }}
+                        />
+                    </Flex>
                 </Flex>
 
                 <Checkbox
@@ -122,9 +139,10 @@ const AdminSettingsForm = () => {
                         className="zenboards-select zenboards-select--300"
                         classNamePrefix="zenboards-select"
                         options={notificationPositions}
-                        value={notificationPositions.find(option => values?.notification_position?.includes(option.value))}
+                        value={notificationPositions.find(option => (values?.notification_position || notification_position)?.includes(option.value))}
                         onChange={(option) => {
-                            setFieldValue('notification_position', option.value)
+                            setFieldValue('notification_position', option.value);
+                            window.ZenBoardsGlobal.notification_position = option.value;
                         }}
                         menuPlacement="top"
                     />

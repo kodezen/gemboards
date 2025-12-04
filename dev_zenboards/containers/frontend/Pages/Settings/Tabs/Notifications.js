@@ -113,7 +113,7 @@ const Notifications = () => {
 				title={ __( 'Customize notifications', 'zenboards' ) }
 				titleSize="md"
 				subtitle={ __(
-					'Configure the basic settings for your community.',
+					'Configure the basic settings for your projects.',
 					'zenboards'
 				) }
 				subtitleSize="sm"

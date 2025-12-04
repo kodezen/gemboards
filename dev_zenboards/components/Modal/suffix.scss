@@ -1,5 +1,5 @@
 .zenboards-modal {
-    &--create-board, &--create-projects, &--set-sprint {
+    &--create-board, &--create-projects, &--set-sprint, &--complete-sprint {
         .zenboards-modal__content {
             overflow-y: visible;
         }

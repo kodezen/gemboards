@@ -21,6 +21,8 @@ export const {
 	site_url,
 	app_route,
 	logo_url,
+	title,
+	notification_position,
 } = window.ZenBoardsGlobal;
 
 export const is_pro = Boolean(window.ZenBoardsGlobal.is_pro)
@@ -528,19 +530,19 @@ export const notification = (message, type = 'info') => {
 
 export const baseURL = (path) => {
 	const siteUrl = window?.ZenBoardsGlobal?.site_url || '';
-	const communityPath = window?.ZenBoardsGlobal?.path || '';
+	const boardPath = window?.ZenBoardsGlobal?.path || '';
 
 	const cleanSiteUrl = siteUrl.replace(/\/$/, '');
 
-	let cleanCommunityPath = communityPath.trim();
+	let cleanBoardPath = boardPath.trim();
 
-	if (cleanCommunityPath === '/') {
-		cleanCommunityPath = '';
-	} else if (cleanCommunityPath) {
-		cleanCommunityPath = '/' + cleanCommunityPath.replace(/^\/+|\/+$/g, '');
+	if (cleanBoardPath === '/') {
+		cleanBoardPath = '';
+	} else if (cleanBoardPath) {
+		cleanBoardPath = '/' + cleanBoardPath.replace(/^\/+|\/+$/g, '');
 	}
 
-	return `${cleanSiteUrl}${cleanCommunityPath}${path}`;
+	return `${cleanSiteUrl}${cleanBoardPath}${path}`;
 };
 
 export const kodeZenCustomColors = [

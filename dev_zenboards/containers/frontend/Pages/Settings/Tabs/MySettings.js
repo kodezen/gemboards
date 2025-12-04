@@ -131,7 +131,7 @@ const MySettings = () => {
 						<ZenTopBar
 							title={__('Time preferences', 'zenboards')}
 							titleSize="md"
-							subtitle={__('Configure the basic settings for your community.', 'zenboards')}
+							subtitle={__('Configure the basic settings for your projects.', 'zenboards')}
 							subtitleSize="sm"
 							subtitleWeight="normal"
 							marginBottom="16px"
@@ -173,7 +173,6 @@ const MySettings = () => {
 						</Box>
 					</Form>
 				</Flex>
-
 			)}
 		</Formik>
 	);

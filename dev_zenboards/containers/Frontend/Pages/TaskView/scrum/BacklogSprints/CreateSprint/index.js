@@ -52,7 +52,7 @@ const CreateSprint = ({
         { label: __('Backlog', 'zenboards'), value: 'backlog' },
         { label: __('New Sprint', 'zenboards'), value: 'new_sprint' },
     ];
-
+    
     return (
         <ReactModalFormik
             onRequestClose={() => {
