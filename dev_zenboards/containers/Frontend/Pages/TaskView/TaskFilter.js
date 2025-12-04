@@ -1,10 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import {
-  CheckboxHiddenInput,
-  CheckboxControl,
-  CheckboxLabel,
-  CheckboxRoot,
   Flex,
   Input,
   Text,
@@ -12,7 +8,7 @@ import {
   Portal,
   Box,
   Icon,
-  Avatar,
+  Checkbox,
 } from '@chakra-ui/react';
 import Dropdown from '@ZBComponents/Dropdown';
 import { CiSearch } from "react-icons/ci";
@@ -102,7 +98,7 @@ const TaskFilter = ({
               left: "auto",
               transform: "none",
               margin: 0,
-              width: "296px",
+              width: "320px",
             }}
           >
             <Dialog.Header p="12px 16px 0 16px">
@@ -159,7 +155,6 @@ const TaskFilter = ({
                         p="12px 16px"
                         width="100%"
                         bg="#FFF"
-                        // borderBottom="1px solid var(--zenboards-border-color)"
                         borderTop="1px solid var(--zenboards-border-color)"
                       >
                         <Text color="var(--zenboards-font-black)" fontSize="14px" fontWeight="500">
@@ -168,23 +163,23 @@ const TaskFilter = ({
                       </Box>
 
                       <Flex flexDirection="column" alignItems="flex-start" gap="16px" width="100%" p={4} bg="var(--zenboards-secondary-color)">
-                        <CheckboxRoot isChecked={notAssigned} onChange={toggleNotAssigned}>
-                          <CheckboxHiddenInput />
-                          <CheckboxControl />
-                          <CheckboxLabel display="flex" gap="8px" alignItems="center" fontSize="16px" fontWeight="500">
+                        <Checkbox.Root size="sm" colorPalette="blue" isChecked={notAssigned} onChange={toggleNotAssigned}>
+                          <Checkbox.HiddenInput />
+                          <Checkbox.Control />
+                          <Checkbox.Label display="flex" gap="8px" alignItems="center" fontSize="16px" fontWeight="500">
                             <Box bg="var(--zenboards-border-color)" borderRadius="50%" p="5px">
                               <FiUsers boxSize="14px" />
                             </Box>
                             <Text color="var(--zenboards-font-color)" fontSize="14px" fontWeight="400">
                               {__('No assignee', 'zenboards')}
                             </Text>
-                          </CheckboxLabel>
-                        </CheckboxRoot>
+                          </Checkbox.Label>
+                        </Checkbox.Root>
 
-                        <CheckboxRoot isChecked={assignedToMe} onChange={toggleAssignedToMe}>
-                          <CheckboxHiddenInput />
-                          <CheckboxControl />
-                          <CheckboxLabel display="flex" gap="8px" alignItems="center" fontSize="16px" fontWeight="500">
+                        <Checkbox.Root size="sm" colorPalette="blue" isChecked={assignedToMe} onChange={toggleAssignedToMe}>
+                          <Checkbox.HiddenInput />
+                          <Checkbox.Control />
+                          <Checkbox.Label display="flex" gap="8px" alignItems="center" fontSize="16px" fontWeight="500">
                             {/* <Avatar.Root size="xs" boxSize="24px">
                               <Avatar.Fallback name={__('Assigned to me', 'zenboards')} />
                             </Avatar.Root> */}
@@ -194,13 +189,13 @@ const TaskFilter = ({
                             <Text color="var(--zenboards-font-color)" fontSize="14px" fontWeight="400">
                               {__('Assigned to me', 'zenboards')}
                             </Text>
-                          </CheckboxLabel>
-                        </CheckboxRoot>
+                          </Checkbox.Label>
+                        </Checkbox.Root>
 
-                        <CheckboxRoot width="100%">
-                          <CheckboxHiddenInput />
-                          <CheckboxControl />
-                          <CheckboxLabel width="100%">
+                        <Checkbox.Root size="sm" colorPalette="blue" width="100%">
+                          <Checkbox.HiddenInput />
+                          <Checkbox.Control />
+                          <Checkbox.Label width="100%">
                             <Dropdown
                               width="100%"
                               name="filters.assignee_dropdown"
@@ -209,8 +204,8 @@ const TaskFilter = ({
                               showClear
                               onChange={handleAssigneeDropdownChange}
                             />
-                          </CheckboxLabel>
-                        </CheckboxRoot>
+                          </Checkbox.Label>
+                        </Checkbox.Root>
                       </Flex>
                     </Flex>
 
