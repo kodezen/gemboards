@@ -14,6 +14,7 @@
 
 use ZenBoards\API;
 use ZenBoards\hooks\Activity;
+use ZenBoards\hooks\Menu;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -97,6 +98,7 @@ final class ZenBoards {
 
 		// @TODO: make Hooks class and move this to it.
 		Activity::init();
+		Menu::init();
 	}
 
 	public function set_global_settings() {
