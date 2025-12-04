@@ -101,6 +101,7 @@ const TaskFilter = ({
               left: "auto",
               transform: "none",
               margin: 0,
+              width: "296px",
             }}
           >
             <Dialog.Header p="12px 16px 0 16px">

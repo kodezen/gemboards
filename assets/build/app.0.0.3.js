@@ -17855,7 +17855,8 @@ const TaskFilter = ({
             right: "24px",
             left: "auto",
             transform: "none",
-            margin: 0
+            margin: 0,
+            width: "296px"
           },
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.DialogHeader, {
             p: "12px 16px 0 16px",
