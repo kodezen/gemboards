@@ -528,19 +528,19 @@ export const notification = (message, type = 'info') => {
 
 export const baseURL = (path) => {
 	const siteUrl = window?.ZenBoardsGlobal?.site_url || '';
-	const communityPath = window?.ZenBoardsGlobal?.path || '';
+	const boardPath = window?.ZenBoardsGlobal?.path || '';
 
 	const cleanSiteUrl = siteUrl.replace(/\/$/, '');
 
-	let cleanCommunityPath = communityPath.trim();
+	let cleanBoardPath = boardPath.trim();
 
-	if (cleanCommunityPath === '/') {
-		cleanCommunityPath = '';
-	} else if (cleanCommunityPath) {
-		cleanCommunityPath = '/' + cleanCommunityPath.replace(/^\/+|\/+$/g, '');
+	if (cleanBoardPath === '/') {
+		cleanBoardPath = '';
+	} else if (cleanBoardPath) {
+		cleanBoardPath = '/' + cleanBoardPath.replace(/^\/+|\/+$/g, '');
 	}
 
-	return `${cleanSiteUrl}${cleanCommunityPath}${path}`;
+	return `${cleanSiteUrl}${cleanBoardPath}${path}`;
 };
 
 export const kodeZenCustomColors = [

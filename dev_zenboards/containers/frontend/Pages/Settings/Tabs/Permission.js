@@ -179,7 +179,7 @@ const Permission = () => {
 				title={__("Permission", "zenboards")}
 				titleSize="md"
 				subtitle={__(
-					'Configure the basic settings for your community.',
+					'Configure the basic settings for your projects.',
 					'zenboards'
 				)}
 				subtitleSize="sm"

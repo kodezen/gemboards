@@ -6501,15 +6501,15 @@ const notification = (message, type = 'info') => {
 };
 const baseURL = path => {
   const siteUrl = window?.ZenBoardsGlobal?.site_url || '';
-  const communityPath = window?.ZenBoardsGlobal?.path || '';
+  const boardPath = window?.ZenBoardsGlobal?.path || '';
   const cleanSiteUrl = siteUrl.replace(/\/$/, '');
-  let cleanCommunityPath = communityPath.trim();
-  if (cleanCommunityPath === '/') {
-    cleanCommunityPath = '';
-  } else if (cleanCommunityPath) {
-    cleanCommunityPath = '/' + cleanCommunityPath.replace(/^\/+|\/+$/g, '');
+  let cleanBoardPath = boardPath.trim();
+  if (cleanBoardPath === '/') {
+    cleanBoardPath = '';
+  } else if (cleanBoardPath) {
+    cleanBoardPath = '/' + cleanBoardPath.replace(/^\/+|\/+$/g, '');
   }
-  return `${cleanSiteUrl}${cleanCommunityPath}${path}`;
+  return `${cleanSiteUrl}${cleanBoardPath}${path}`;
 };
 const kodeZenCustomColors = ['#F43F5E', '#0EA5E9', '#10B981', '#8B5CF6', '#F59E0B', '#64748B', '#1E293B', '#A855F7', '#14B8A6', '#F87171', '#C084FC', '#60A5FA', '#4ADE80', '#FACC15', '#FB923C', '#94A3B8', '#18181B', '#F5F5F5'];
 const areColumnsEqual = (a, b) => {
