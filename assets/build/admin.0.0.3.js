@@ -1933,8 +1933,10 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react_select__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! react-select */ "./node_modules/react-select/dist/react-select.esm.js");
 /* harmony import */ var _ZBComponents_Formik_Checkbox__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @ZBComponents/Formik/Checkbox */ "./dev_zenboards/components/Formik/Checkbox/index.js");
 /* harmony import */ var _ZBComponents_SettingUploadImage__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @ZBComponents/SettingUploadImage */ "./dev_zenboards/components/SettingUploadImage/index.js");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__);
+/* harmony import */ var _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @ZBUtils/helper */ "./dev_zenboards/utils/helper.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__);
+
 
 
 
@@ -1973,7 +1975,7 @@ const AdminSettingsForm = () => {
       setFieldValue("load_on_entire_site", true);
     }
   }, [values?.path, setFieldValue]);
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Flex, {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Flex, {
     direction: "column",
     width: {
       base: "100%",
@@ -1987,7 +1989,7 @@ const AdminSettingsForm = () => {
       md: "0"
     },
     mx: "auto",
-    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Flex, {
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Flex, {
       flexDirection: "column",
       gap: "16px",
       padding: "24px",
@@ -1995,109 +1997,130 @@ const AdminSettingsForm = () => {
       borderRadius: "4px",
       border: "1px solid #E0E4E8",
       boxShadow: "0px 0px 1px 0px rgba(20, 26, 36, 0.20), 0px 1px 2px 0px rgba(20, 26, 36, 0.10)",
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_ZBComponents_SettingUploadImage__WEBPACK_IMPORTED_MODULE_8__["default"], {
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_ZBComponents_SettingUploadImage__WEBPACK_IMPORTED_MODULE_8__["default"], {
         title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Site logo', 'zenboards'),
         subtitle: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Upload logo with recommended 180x180px size.', 'zenboards'),
         name: "logo",
         value: values?.logo,
-        saveValueHandler: img => setFieldValue('logo', img),
+        saveValueHandler: img => {
+          setFieldValue('logo', img);
+          window.ZenBoardsGlobal.logo = img;
+        },
         type: "admin"
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Flex, {
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Flex, {
         justifyContent: "space-between",
         alignItems: "center",
         width: "100%",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Flex, {
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Flex, {
           flexDirection: "column",
           gap: "4px",
           alignItems: "flex-start",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Text, {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Text, {
             fontSize: "14px",
             fontWeight: "500",
             color: "#141A24",
             margin: "0",
             children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Zenboard title", "zenboards")
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Text, {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Text, {
             fontSize: "14px",
             fontWeight: "400",
             color: "#586774",
             margin: "0",
             children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("This title will appear in meta tags and email notifications.", "zenboards")
           })]
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Input, {
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Input, {
           width: "224px",
           padding: "10px",
           border: "1px solid #E0E4E8",
           borderRadius: "4px",
           placeholder: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Zenboard title", "zenboards"),
-          value: values.title || "",
-          onChange: e => setFieldValue("title", e.target.value)
+          value: values?.title || _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_9__.title || "",
+          onChange: e => {
+            const newTitle = e.target.value;
+            setFieldValue("title", newTitle);
+            window.ZenBoardsGlobal.title = newTitle;
+          }
         })]
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Flex, {
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Flex, {
         justifyContent: "space-between",
         alignItems: "center",
         width: "100%",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Flex, {
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Flex, {
           flexDirection: "column",
           gap: "4px",
           alignItems: "flex-start",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Text, {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Text, {
             fontSize: "14px",
             fontWeight: "500",
             color: "#141A24",
             margin: "0",
             children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Zenboard path", "zenboards")
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Text, {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Text, {
             fontSize: "14px",
             fontWeight: "400",
             color: "#586774",
             margin: "0",
             children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("This title will appear in meta tags and email notifications.", "zenboards")
           })]
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Input, {
-          width: "224px",
-          padding: "10px",
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Flex, {
           border: "1px solid #E0E4E8",
           borderRadius: "4px",
-          placeholder: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Zenboard path", "zenboards"),
-          value: values.path || "",
-          onChange: e => {
-            const newPath = e.target.value;
-            setFieldValue("path", newPath);
-            window.ZenBoardsGlobal.path = newPath;
-          }
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Text, {
+            fontSize: "14px",
+            fontWeight: "500",
+            color: "#586774",
+            margin: "0",
+            bg: "#F6F7F8",
+            lineHeight: "24px",
+            padding: "10px",
+            children: [_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_9__.site_url, "/"]
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Input, {
+            width: "224px",
+            padding: "10px",
+            border: "none",
+            outline: "none",
+            placeholder: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Zenboard path", "zenboards"),
+            value: values?.path || _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_9__.path || "",
+            onChange: e => {
+              const newPath = e.target.value;
+              setFieldValue("path", newPath);
+              window.ZenBoardsGlobal.path = newPath;
+            }
+          })]
         })]
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_ZBComponents_Formik_Checkbox__WEBPACK_IMPORTED_MODULE_7__["default"], {
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_ZBComponents_Formik_Checkbox__WEBPACK_IMPORTED_MODULE_7__["default"], {
         title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Enable load on entire site", "zenboards"),
         name: "load_on_entire_site"
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Flex, {
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Flex, {
         justifyContent: "space-between",
         alignItems: "start",
         width: "100%",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Flex, {
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Flex, {
           flexDirection: "column",
           gap: "4px",
           alignItems: "flex-start",
           width: "100%",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Text, {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Text, {
             fontSize: "14px",
             fontWeight: "500",
             color: "#141A24",
             margin: "0",
             children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Notification position", "zenboards")
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Text, {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Text, {
             fontSize: "14px",
             fontWeight: "400",
             color: "#586774",
             margin: "0",
             children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Set your in app notification position", "zenboards")
           })]
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(react_select__WEBPACK_IMPORTED_MODULE_6__["default"], {
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(react_select__WEBPACK_IMPORTED_MODULE_6__["default"], {
           className: "zenboards-select zenboards-select--300",
           classNamePrefix: "zenboards-select",
           options: notificationPositions,
-          value: notificationPositions.find(option => values?.notification_position?.includes(option.value)),
+          value: notificationPositions.find(option => (values?.notification_position || _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_9__.notification_position)?.includes(option.value)),
           onChange: option => {
             setFieldValue('notification_position', option.value);
+            window.ZenBoardsGlobal.notification_position = option.value;
           },
           menuPlacement: "top"
         })]
@@ -2261,7 +2284,10 @@ const AdminSettings = () => {
       if (Number(values.logo) !== Number(settings.logo)) {
         _ZBUtils_helper_js__WEBPACK_IMPORTED_MODULE_11__.API.get(`wp/v2/media/${values.logo}`).then(res => {
           window.ZenBoardsGlobal.logo_url = res.data.source_url;
+          window.ZenBoardsGlobal.logo = values.logo;
         });
+      } else {
+        window.ZenBoardsGlobal.logo = values.logo;
       }
       action.setSubmitting(false);
     });
@@ -2277,7 +2303,8 @@ const AdminSettings = () => {
       children: ({
         submitForm,
         dirty,
-        isSubmitting
+        isSubmitting,
+        values
       }) => {
         return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.Fragment, {
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Box, {
@@ -2304,13 +2331,14 @@ const AdminSettings = () => {
                 fontWeight: 500,
                 color: ' var(--zenboards-font-black)',
                 margin: 0,
-                children: settings?.title + " " + (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_10__.__)("Settings", "zenboards")
+                children: (_ZBUtils_helper_js__WEBPACK_IMPORTED_MODULE_11__.title || values?.title) + " " + (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_10__.__)("Settings", "zenboards")
               })]
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Button, {
               onClick: submitForm,
               disabled: !dirty || isSubmitting,
               loading: isSubmitting,
-              ..._assets_scss_chakra_js__WEBPACK_IMPORTED_MODULE_12__.primaryBtn,
+              size: "sm",
+              bg: "#388BFF",
               children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_10__.__)("Save changes", "zenboards")
             })]
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsx)(_components_AdminSettingsForm_js__WEBPACK_IMPORTED_MODULE_3__["default"], {}), _ZBUtils_helper_js__WEBPACK_IMPORTED_MODULE_11__.is_pro_active && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_16__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Box, {
@@ -6028,6 +6056,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   namespace: () => (/* binding */ namespace),
 /* harmony export */   nonce: () => (/* binding */ nonce),
 /* harmony export */   notification: () => (/* binding */ notification),
+/* harmony export */   notification_position: () => (/* binding */ notification_position),
 /* harmony export */   path: () => (/* binding */ path),
 /* harmony export */   plugin_root_path: () => (/* binding */ plugin_root_path),
 /* harmony export */   plugin_root_url: () => (/* binding */ plugin_root_url),
@@ -6036,6 +6065,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   runUploader: () => (/* binding */ runUploader),
 /* harmony export */   site_url: () => (/* binding */ site_url),
 /* harmony export */   sliceString: () => (/* binding */ sliceString),
+/* harmony export */   title: () => (/* binding */ title),
 /* harmony export */   useQuery: () => (/* binding */ useQuery),
 /* harmony export */   zenboards_nonce: () => (/* binding */ zenboards_nonce)
 /* harmony export */ });
@@ -6069,7 +6099,9 @@ const {
   route_path,
   site_url,
   app_route,
-  logo_url
+  logo_url,
+  title,
+  notification_position
 } = window.ZenBoardsGlobal;
 const is_pro = Boolean(window.ZenBoardsGlobal.is_pro);
 const API = axios__WEBPACK_IMPORTED_MODULE_2__["default"].create({

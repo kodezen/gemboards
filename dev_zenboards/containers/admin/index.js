@@ -5,7 +5,7 @@ import { Formik } from 'formik';
 import AdminSettingsForm from './components/AdminSettingsForm.js';
 import { Box, Button, Flex, Icon, Image, Text } from '@chakra-ui/react';
 import { __ } from '@wordpress/i18n';
-import { API, is_pro_active, license_page_url, logo_url, site_url } from '@ZBUtils/helper.js';
+import { API, is_pro_active, license_page_url, logo_url, title } from '@ZBUtils/helper.js';
 import { primaryBtn } from '../../../assets/scss/chakra.js';
 import AdminSettingsSkeleton from './components/AdminSettingsSkeleton.js';
 import { lockedContent } from '../../../assets/staticIcons/index.js';
@@ -16,7 +16,7 @@ const AdminSettings = () => {
   const dispatch = useDispatch();
 
   useEffect(() => {
-    if(!settings) {
+    if (!settings) {
       dispatch(getSettings())
     }
   }, [settings]);
@@ -26,11 +26,13 @@ const AdminSettings = () => {
     const { websock_status, ...rest } = values;
     dispatch(updateSettings({ ...rest })).then(() => {
       // dispatch(getSettings());
-      if(Number(values.logo) !== Number(settings.logo)) {
+      if (Number(values.logo) !== Number(settings.logo)) {
         API.get(`wp/v2/media/${values.logo}`).then((res) => {
           window.ZenBoardsGlobal.logo_url = res.data.source_url;
+          window.ZenBoardsGlobal.logo = values.logo;
         });
-        
+      } else {
+        window.ZenBoardsGlobal.logo = values.logo;
       }
       action.setSubmitting(false)
     });
@@ -48,7 +50,7 @@ const AdminSettings = () => {
           } ?? {}}
           onSubmit={handleSubmit}
         >
-          {({ submitForm, dirty, isSubmitting }) => {
+          {({ submitForm, dirty, isSubmitting, values }) => {
             return (
               <>
                 <Box
@@ -79,12 +81,19 @@ const AdminSettings = () => {
                       color={' var(--zenboards-font-black)'}
                       margin={0}
                     >
-                      {settings?.title + " " + __("Settings", "zenboards")}
+                      {(title || values?.title) + " " + __("Settings", "zenboards")}
                     </Text>
                   </Box>
-                  <Button onClick={submitForm} disabled={!dirty || isSubmitting} loading={isSubmitting}
-                    {...primaryBtn}
-                  >{__("Save changes", "zenboards")}</Button>
+
+                  <Button
+                    onClick={submitForm}
+                    disabled={!dirty || isSubmitting}
+                    loading={isSubmitting}
+                    size="sm" 
+                    bg="#388BFF"
+                  >
+                    {__("Save changes", "zenboards")}
+                  </Button>
                 </Box>
 
                 <AdminSettingsForm />
@@ -116,6 +125,7 @@ const AdminSettings = () => {
                         </Text>
                       </Flex>
                     </Flex>
+
                     <Button
                       {...primaryBtn}
                       onClick={() => window.open(license_page_url)}
@@ -130,7 +140,5 @@ const AdminSettings = () => {
     </Box>
   );
 }
-
-
 
 export default AdminSettings;

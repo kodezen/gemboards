@@ -31147,6 +31147,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   namespace: () => (/* binding */ namespace),
 /* harmony export */   nonce: () => (/* binding */ nonce),
 /* harmony export */   notification: () => (/* binding */ notification),
+/* harmony export */   notification_position: () => (/* binding */ notification_position),
 /* harmony export */   path: () => (/* binding */ path),
 /* harmony export */   plugin_root_path: () => (/* binding */ plugin_root_path),
 /* harmony export */   plugin_root_url: () => (/* binding */ plugin_root_url),
@@ -31155,6 +31156,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   runUploader: () => (/* binding */ runUploader),
 /* harmony export */   site_url: () => (/* binding */ site_url),
 /* harmony export */   sliceString: () => (/* binding */ sliceString),
+/* harmony export */   title: () => (/* binding */ title),
 /* harmony export */   useQuery: () => (/* binding */ useQuery),
 /* harmony export */   zenboards_nonce: () => (/* binding */ zenboards_nonce)
 /* harmony export */ });
@@ -31188,7 +31190,9 @@ const {
   route_path,
   site_url,
   app_route,
-  logo_url
+  logo_url,
+  title,
+  notification_position
 } = window.ZenBoardsGlobal;
 const is_pro = Boolean(window.ZenBoardsGlobal.is_pro);
 const API = axios__WEBPACK_IMPORTED_MODULE_2__["default"].create({

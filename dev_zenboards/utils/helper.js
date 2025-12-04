@@ -21,6 +21,8 @@ export const {
 	site_url,
 	app_route,
 	logo_url,
+	title,
+	notification_position,
 } = window.ZenBoardsGlobal;
 
 export const is_pro = Boolean(window.ZenBoardsGlobal.is_pro)
