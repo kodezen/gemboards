@@ -4,7 +4,9 @@ namespace ZenBoards\Collections;
 
 use ZenBoards\Classes\AbstractCollection;
 use ZenBoards\Classes\Exception\ZenboardsException;
+use ZenBoards\Classes\Exception\ZenboardsInvalidArgumentException;
 use ZenBoards\Entities\Board;
+use ZenBoards\Utils\Helper;
 
 class BoardCollection extends AbstractCollection {
 
@@ -30,6 +32,17 @@ class BoardCollection extends AbstractCollection {
 		}
 		if ( ! $user_id ) {
 			return [];
+		}
+
+		if ( current_user_can( 'manage_zenboards' ) ) {
+			try {
+				return ( new self( [
+					'per_page' => - 1,
+				] ) )->get_results();
+			} catch ( ZenboardsInvalidArgumentException $e ) {
+				Helper::error_log( $e->getMessage() );
+				return [];
+			}
 		}
 
 		$cache_key   = "zenboards_boards_for_user_{$user_id}";
