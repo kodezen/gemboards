@@ -123,8 +123,9 @@ class Dashboard {
 	public function get_overview() {
 		global $wpdb;
 		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-		$result = $wpdb->get_row(
-			"SELECT
+		if ( current_user_can('manage_zenboards') ) {
+			$result = $wpdb->get_row(
+				"SELECT
 						  SUM(IF(cnt > 0, 1, 0)) AS assigned_count,
 						  SUM(IF(cnt = 0, 1, 0)) AS unassigned_count,
 						  SUM(IF(t.is_completed = 0, 1, 0)) AS in_progress_count,
@@ -137,7 +138,36 @@ class Dashboard {
 						  WHERE c.updated_at >= DATE_SUB(NOW(), INTERVAL 7 DAY)
 						  GROUP BY c.id
 						) AS t;"
-		);
+			);
+		} else {
+			$result = $wpdb->get_row(
+				$wpdb->prepare(
+					"SELECT
+						SUM(IF(cnt > 0, 1, 0)) AS assigned_count,
+						SUM(IF(cnt = 0, 1, 0)) AS unassigned_count,
+						SUM(IF(t.is_completed = 0, 1, 0)) AS in_progress_count,
+						SUM(IF(t.is_completed = 1, 1, 0)) AS completed_count
+					FROM
+						(
+							SELECT
+								c.is_completed,
+								COUNT(ca.card_id) AS cnt
+							FROM
+								wp_zenboards_cards c
+								LEFT JOIN {$wpdb->prefix}zenboards_card_assignees ca ON c.id = ca.card_id
+								INNER JOIN {$wpdb->prefix}zenboards_boards board ON board.project_id = c.board_id
+								INNER JOIN {$wpdb->prefix}zenboards_roles rl ON rl.object_type = 'project'
+								AND rl.object_id = board.project_id
+								AND rl.user_id = %d
+							WHERE
+								c.updated_at >= DATE_SUB(NOW(), INTERVAL 7 DAY)
+							GROUP BY
+								c.id
+						) AS t", get_current_user_id()
+				)
+			);
+		}
+
 		// phpcs:enable
 
 		if ( ! $result instanceof stdClass ) {
@@ -277,7 +307,7 @@ class Dashboard {
 				'task_id'              => $card->get_task_id(),
 				'title'                => $task->post_title,
 				'description_rendered' => get_post_meta( $task_id, 'task_rendered', true ),
-				'stage' 			   => $card->get_column() ? $card->get_column()->get_title() : '',
+				'stage'                => $card->get_column() ? $card->get_column()->get_title() : '',
 				'description'          => $task_description,
 				'sort_order'           => $card->get_sort_order(),
 				'due_date'             => $card->get_due_date() ? $card->get_due_date()->format( 'Y-m-d' ) : '',
