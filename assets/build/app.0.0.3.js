@@ -6562,11 +6562,9 @@ const ZBChakraModal = ({
       children: ({
         isSubmitting,
         submitForm
-      }) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(formik__WEBPACK_IMPORTED_MODULE_7__.Form, {
+      }) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(formik__WEBPACK_IMPORTED_MODULE_7__.Form, {
         onSubmit: submitForm,
-        children: [console.log({
-          formik
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_1__.Portal, {
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_1__.Portal, {
           children: [backdrop && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.DialogBackdrop, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.DialogPositioner, {
             children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.DialogContent, {
               children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.DialogHeader, {
@@ -6615,7 +6613,7 @@ const ZBChakraModal = ({
               })]
             })
           })]
-        })]
+        })
       })
     })
   }, key);
@@ -7342,7 +7340,6 @@ const CreateBoard = ({
       const boardId = id || values.board_id;
       const updateData = {
         ...values,
-        // id: boardId,
         id: Number(boardId),
         board_id: Number(boardId)
       };
@@ -9562,7 +9559,7 @@ const ProjectMenus = ({
         fontSize: "12px",
         fontWeight: "500",
         lineHeight: "16px",
-        color: "#738496",
+        color: "var(--zenboards-font-color)",
         p: 1,
         children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('PROJECT', 'zenboards')
       }), _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_12__.current_user_can?.manage_options && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_23__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Button, {
@@ -10739,15 +10736,12 @@ __webpack_require__.r(__webpack_exports__);
 
 
 const mainItems = [{
-  title: "Dashboard",
+  title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_5__.__)('Dashboard', 'zenboards'),
   icon: react_icons_rx__WEBPACK_IMPORTED_MODULE_11__.RxDashboard,
   url: "/"
-}
-// { title: "Report", icon: FiPieChart, url: "/reports" },
-// { title: "Settings", icon: IoSettingsOutline, url: "/settings" },
-];
+}];
 const footerItems = [{
-  title: "Settings",
+  title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_5__.__)('Settings', 'zenboards'),
   icon: react_icons_io5__WEBPACK_IMPORTED_MODULE_12__.IoSettingsOutline,
   url: "/settings"
 }];
@@ -10796,9 +10790,10 @@ const ZBSidebar = ({
           fontSize: "12px",
           fontWeight: "500",
           lineHeight: "16px",
+          color: "var(--zenboards-font-color)",
           p: 1,
           mb: 1,
-          children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_5__.__)(' MAIN', 'zenboards')
+          children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_5__.__)('MAIN', 'zenboards')
         }), mainItems.map((item, index, array) => {
           if (activeRoutePath === item.url) item.isActive = true;else item.isActive = false;
           return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Button, {

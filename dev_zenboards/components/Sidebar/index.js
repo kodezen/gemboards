@@ -1,10 +1,4 @@
-import {
-  Flex,
-  Text,
-  Button,
-  Image,
-  Box,
-} from "@chakra-ui/react"
+import { Flex, Text, Button, Image, Box, } from "@chakra-ui/react"
 import { __ } from '@wordpress/i18n';
 import { useLocation, useNavigate } from "react-router-dom"
 import CreateProject from "@ZBComponents/ProjectsManagement/CreateProject";
@@ -18,13 +12,11 @@ import { IoIosArrowForward } from "react-icons/io";
 import { TbLayoutSidebarLeftExpand, TbLayoutSidebarRightExpand } from "react-icons/tb";
 
 const mainItems = [
-  { title: "Dashboard", icon: RxDashboard, url: "/", },
-  // { title: "Report", icon: FiPieChart, url: "/reports" },
-  // { title: "Settings", icon: IoSettingsOutline, url: "/settings" },
+  { title: __('Dashboard', 'zenboards'), icon: RxDashboard, url: "/", },
 ]
 
 const footerItems = [
-  { title: "Settings", icon: IoSettingsOutline, url: "/settings" },
+  { title: __('Settings', 'zenboards'), icon: IoSettingsOutline, url: "/settings" },
 ]
 
 const ZBSidebar = ({ toggleOpen, setToggleOpen }) => {
@@ -54,8 +46,8 @@ const ZBSidebar = ({ toggleOpen, setToggleOpen }) => {
         </Flex>
 
         <Box p="20px 16px 12px 20px" borderBottom="1px solid var(--zenboards-border-color)">
-          <Text fontSize="12px" fontWeight="500" lineHeight="16px" p={1} mb={1}>
-            {__(' MAIN', 'zenboards')}
+          <Text fontSize="12px" fontWeight="500" lineHeight="16px" color="var(--zenboards-font-color)" p={1} mb={1}>
+            {__('MAIN', 'zenboards')}
           </Text>
 
           {mainItems.map((item, index, array) => {

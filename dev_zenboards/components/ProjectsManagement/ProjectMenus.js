@@ -120,7 +120,7 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen, loading }) => {
     return (
         <>
             <Flex justify="space-between" align="center" gap={1} padding="8px 0" m="4px 0">
-                <Text fontSize="12px" fontWeight="500" lineHeight="16px" color="#738496" p={1}>
+                <Text fontSize="12px" fontWeight="500" lineHeight="16px" color="var(--zenboards-font-color)" p={1}>
                     {__('PROJECT', 'zenboards')}
                 </Text>
 

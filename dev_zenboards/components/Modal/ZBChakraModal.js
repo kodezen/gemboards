@@ -31,7 +31,6 @@ const ZBChakraModal = ({
             <Formik {...formik}>
                 {({ isSubmitting, submitForm }) => (
                     <Form onSubmit={submitForm}>
-                        {console.log({ formik })}
                         <Portal>
                             {backdrop && <Dialog.Backdrop />}
                             <Dialog.Positioner>
