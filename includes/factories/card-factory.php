@@ -102,6 +102,15 @@ class CardFactory extends ZenboardsFactory {
 			}
 		}
 
+		if ( $this->faker->boolean() ) {
+			$checklist_groups = ChecklistGroupFactory::init()->with_card( $card->get_id() )->create( $this->faker->numberBetween( 1, 4 ) );
+			foreach ( $checklist_groups as $checklist_group ) {
+				ChecklistFactory::init()->with_card( $card->get_id() )->with_checklist_group( $checklist_group->get_id() )->create(
+					$this->faker->numberBetween( 4, 8 ),
+				);
+			}
+		}
+
 		return $card;
 	}
 }
