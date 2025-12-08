@@ -1,0 +1,86 @@
+<?php
+
+namespace ZenBoards\factories;
+
+use ZenBoards\Entities\Board;
+use ZenBoards\Entities\Column;
+
+class BoardFactory extends ZenboardsFactory {
+
+	protected array $project_ids = [];
+	protected array $folder_ids = [];
+	protected bool $new_folder = false;
+
+	public function with_projects( array $project_ids ): BoardFactory {
+		$this->project_ids = $project_ids;
+
+		return $this;
+	}
+
+	public function with_folders( array $folder_ids ): BoardFactory {
+		$this->folder_ids = $folder_ids;
+
+		return $this;
+	}
+
+	public function with_new_folder(): BoardFactory {
+		$this->new_folder = true;
+
+		return $this;
+	}
+
+	protected function create_object(): Board {
+		$board = new Board();
+		$board->set_title( $this->faker->sentence( 1 ) );
+		if ( empty( $this->project_ids ) ) {
+			$project = ProjectFactory::init()->create();
+			$project = reset( $project );
+			if ( ! $project ) {
+				// incomplete board!
+				return $board;
+			}
+			$board->set_project_id( $project->get_id() );
+		} else {
+			$board->set_project_id( $this->project_ids[ array_rand( $this->project_ids ) ] );
+		}
+		$board_types = [ 'kanban', 'scrum' ];
+		$board->set_board_type( $board_types[ array_rand( $board_types ) ] );
+		$board->set_icon_color( $this->faker->hexColor() );
+
+		if ( $this->new_folder ) {
+			$folder = FolderFactory::init()->create();
+			$folder = reset( $folder );
+			$board->set_folder_id( $folder->get_id() );
+		} else if ( empty( $this->folder_ids ) ) {
+			$board->set_folder_id( 0 );
+		} else {
+			$board->set_folder_id( $this->folder_ids[ array_rand( $this->folder_ids ) ] );
+		}
+		$board->save();
+
+		$columns = [
+			[
+				'title' => 'To Do',
+				'color' => '#141A24'
+			],
+			[
+				'title' => 'In Progress',
+				'color' => '#EA580C'
+			],
+			[
+				'title' => 'Done',
+				'color' => '#22A06B'
+			]
+		];
+		foreach ( $columns as $column_data ) {
+			$column = new Column();
+			$column->set_board_id( $board->get_id() );
+			$column->set_title( $column_data['title'] );
+			$column->set_slug( sanitize_title( $column_data['title'] ) );
+			$column->set_color( $column_data['color'] );
+			$column->save();
+		}
+
+		return $board;
+	}
+}

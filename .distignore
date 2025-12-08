@@ -25,8 +25,12 @@ jsconfig.json
 .vscode
 .github
 .phpactor.json
-bin/strauss.phar
 vendor
 .idea
 tailwind.config.js
 postcss.config.cjs
+bin
+.circleci
+tests
+phpunit.xml.dist
+includes/factories

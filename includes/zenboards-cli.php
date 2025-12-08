@@ -1,0 +1,93 @@
+<?php
+
+namespace ZenBoards;
+
+use WP_CLI;
+use WP_CLI\ExitException;
+use WP_User;
+use ZenBoards\Entities\Board;
+use ZenBoards\factories\BoardFactory;
+use ZenBoards\factories\CardFactory;
+use ZenBoards\factories\FolderFactory;
+use ZenBoards\factories\ProjectFactory;
+use ZenBoards\factories\SprintFactory;
+use ZenBoards\factories\UserFactory;
+
+class ZenboardsCLI {
+
+	/**
+	 * Generate dummy data
+	 *
+	 * ## OPTIONS
+	 *
+	 * [--projects=<count>]
+	 * : Number of projects to generate
+	 *
+	 * [--boards=<count>]
+	 * : Number of boards to generate
+	 *
+	 * [--cards=<count>]
+	 * : Number of cards to generate
+	 *
+	 * [--users=<count>]
+	 * : Number of users to generate
+	 *
+	 * @when after_wp_load
+	 * @throws ExitException
+	 */
+	public function generate( $args, $assoc_args ) {
+		$projects_count = $assoc_args['projects'] ?? 1;
+		$boards_count   = $assoc_args['boards'] ?? 1;
+		if ( ! isset( $assoc_args['cards'] ) ) {
+			WP_CLI::error( __( 'Please specify cards count.', 'zenboards' ) );
+		}
+		$cards_count = absint( $assoc_args['cards'] );
+
+		WP_CLI::line( __( 'Generating projects......', 'zenboards' ) );
+		$projects    = ProjectFactory::init()->create( $projects_count );
+		$project_ids = array_map( fn( $project ) => $project->get_id(), $projects );
+		WP_CLI::line( sprintf( __( 'Generated projects: (%d)', 'zenboards' ), $projects_count ) );
+
+		$assignees   = [];
+		$users_count = absint( $assoc_args['users'] ?? 0 );
+		if ( $users_count ) {
+			WP_CLI::line( __( 'Generating users......', 'zenboards' ) );
+			$users     = UserFactory::init()->with_projects( $project_ids )->create( $users_count );
+			$assignees = array_map( fn( WP_User $user ) => $user->ID, $users );
+			WP_CLI::line( sprintf( __( 'Generated users: (%d)', 'zenboards' ), $users_count ) );
+		}
+
+		foreach ( $projects as $project ) {
+			$folders    = FolderFactory::init()->with_projects( [ $project->get_id() ] )->create( max( $boards_count - 1, 1 ) );
+			$folder_ids = array_map( fn( $folder ) => $folder->get_id(), $folders );
+			$folder_ids = [ 0, ... $folder_ids ];
+			/** @var Board[] $boards */
+			$boards = BoardFactory::init()->with_projects( [ $project->get_id() ] )->with_folders( $folder_ids )->create( $boards_count );
+			foreach ( $boards as $board ) {
+				if ( ! $board->get_id() ) {
+					continue;
+				}
+
+				$sprints = [];
+				if ( 'scrum' === $board->get_board_type() ) {
+					$sprints = SprintFactory::init()->with_board_id( $board->get_id() )->create( max( absint( $cards_count / 4 ), 1 ) );
+					$sprints = array_map( fn( $sprint ) => $sprint->get_id(), $sprints );
+					$sprints = [ 0, ... $sprints ];
+				}
+
+				CardFactory::init()
+				           ->with_boards( [ $board->get_id() ] )
+				           ->with_columns(
+					           array_map( fn( $column ) => $column->get_id(), $board->get_columns() )
+				           )
+				           ->with_assignees( $assignees )
+				           ->with_sprints( $sprints )
+				           ->create( $cards_count );
+			}
+		}
+
+
+		WP_CLI::success( "Total Generated Items: \nProjects count: $projects_count\nBoards count: $boards_count\nCards count: $cards_count" );
+	}
+
+}

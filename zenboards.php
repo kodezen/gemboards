@@ -14,7 +14,10 @@
 
 use ZenBoards\API;
 use ZenBoards\hooks\Activity;
+use ZenBoards\hooks\Dashboard;
 use ZenBoards\hooks\Menu;
+use ZenBoards\Utils\Helper;
+use ZenBoards\ZenboardsCLI;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -41,6 +44,7 @@ final class ZenBoards {
 
 		return $instance;
 	}
+
 	public function define_constants() {
 		/**
 		 * Defines CONSTANTS for Whole plugins.
@@ -82,6 +86,14 @@ final class ZenBoards {
 		// Init action.
 		do_action( 'zenboards_before_init' );
 
+		if ( defined( 'WP_CLI' ) && WP_CLI ) {
+			try {
+				WP_CLI::add_command( 'zenboards', ZenboardsCLI::class );
+			} catch ( Exception $e ) {
+				Helper::error_log( $e->getMessage() );
+			}
+		}
+
 		$this->dispatch_hooks();
 		// Init action.
 		do_action( 'zenboards_init' );
@@ -99,6 +111,7 @@ final class ZenBoards {
 		// @TODO: make Hooks class and move this to it.
 		Activity::init();
 		Menu::init();
+		Dashboard::init();
 	}
 
 	public function set_global_settings() {
