@@ -68,7 +68,8 @@ class ZenboardsCLI {
 		}
 
 		$GLOBALS['zenboards_generating'] = true;
-		self::$progress                   = make_progress_bar( 'Generating boards, cards, and more for each project', $projects_count * $boards_count * $cards_count * max( $boards_count - 1, 1 ) );
+		$total_items                     = $projects_count * $boards_count * $cards_count * max( $boards_count - 1, 1 );
+		self::$progress                  = make_progress_bar( 'Generating boards, cards, and more for each project', $total_items );
 		foreach ( $projects as $project ) {
 			$folders    = FolderFactory::init()->with_projects( [ $project->get_id() ] )->create( max( $boards_count - 1, 1 ) );
 			$folder_ids = array_map( fn( $folder ) => $folder->get_id(), $folders );
@@ -101,7 +102,7 @@ class ZenboardsCLI {
 		$GLOBALS['zenboards_generating'] = false;
 		self::$progress->finish();
 		WP_CLI::line();
-		WP_CLI::success( "Total Generated Items: \nProjects count: $projects_count\nBoards count: $boards_count\nCards count: $cards_count" );
+		WP_CLI::success( "Total Generated Items: $total_items" );
 	}
 
 }
