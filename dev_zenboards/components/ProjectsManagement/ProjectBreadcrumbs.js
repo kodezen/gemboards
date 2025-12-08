@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Button, Flex, Icon, Skeleton, Text } from '@chakra-ui/react';
+import { Button, Flex, Icon, Skeleton, SkeletonText, Text } from '@chakra-ui/react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate, useParams } from 'react-router-dom';
 import { __ } from "@wordpress/i18n";
@@ -16,6 +16,7 @@ import { TbDroplet } from 'react-icons/tb';
 import { HiOutlineArchive } from 'react-icons/hi';
 import CreateBoard from './CreateBoard';
 import CreateFolder from './CreateFolder';
+import ProjectBreadCrumbSkeleton from '@ZBComponents/Skeletons/ProjectBreadCrumbSkeleton';
 
 const ProjectBreadcrumbs = () => {
     const { projectId, boardId, folderId } = useParams();
@@ -63,10 +64,6 @@ const ProjectBreadcrumbs = () => {
         project => Number(project.id) === singleProjectId
     );
 
-    if (!currentProject) {
-        return <Skeleton height="5" width="50%" />;
-    }
-
     const closeFolderModal = () => {
         setOpenFolderModal(false);
         // setFolderId(null);
@@ -83,7 +80,6 @@ const ProjectBreadcrumbs = () => {
             })
         );
     };
-
 
     const projectMenus = () => [
         {
@@ -120,6 +116,7 @@ const ProjectBreadcrumbs = () => {
             },
         }
     ];
+
     const folderMenus = [
         {
             label: __('Update', 'zenboards'),
@@ -169,7 +166,8 @@ const ProjectBreadcrumbs = () => {
         //         // handleDeleteFolder(folderId);
         //     },
         // },
-    ]
+    ];
+
     const boardMenus = [
         {
             label: __('Update', 'zenboards'),
@@ -237,46 +235,24 @@ const ProjectBreadcrumbs = () => {
         //         // handleDeleteBoard(boardId);
         //     },
         // },
-    ]
+    ];
 
     return (
-        <Flex justifyContent="space-between" borderBottom="1px solid var(--zenboards-border-color)" padding="8px 16px 8px 6px" mb="8px" width="100%">
-            <Flex alignItems="center" flexWrap="wrap">
-                <Button
-                    variant="link"
-                    fontWeight="400" fontSize="14px" lineHeight="20px" color="var(--zenboards-font-color)" padding="4px 12px" height="auto"
-                    onClick={() => navigate(`/projects/${currentProject?.id}`)}
-                >
-                    {currentProject?.title}
-                </Button>
-
-                {showProjectMenu && ( 
-                    <ZBMenu
-                        variant="ghost"
-                        btnStyles={{ height: "auto", minWidth: "auto" }}
-                        positioning={{
-                            placement: 'right-start',
-                            gutter: 8,
-                            offset: { crossAxis: 8 },
-                            flip: false,
-                        }}
-                        items={projectMenus()}
-                    />
-                )}
-
-                {currentFolder && (
-                    <>
-                        <Icon as={IoIosArrowForward} size="sm" />
+        <>
+            {!currentProject ? (
+                <ProjectBreadCrumbSkeleton />
+            ) : (
+                <Flex justifyContent="space-between" borderBottom="1px solid var(--zenboards-border-color)" padding="8px 16px 8px 6px" mb="8px" width="100%">
+                    <Flex alignItems="center" flexWrap="wrap">
                         <Button
                             variant="link"
                             fontWeight="400" fontSize="14px" lineHeight="20px" color="var(--zenboards-font-color)" padding="4px 12px" height="auto"
-                            onClick={() =>
-                                navigate(`/projects/${currentProject?.id}/folders/${encodeURIComponent(currentFolder?.id)}`)
-                            }
+                            onClick={() => navigate(`/projects/${currentProject?.id}`)}
                         >
-                            {currentFolder?.title}
+                            {currentProject?.title}
                         </Button>
-                        {showFolderMenu && ( 
+
+                        {showProjectMenu && ( 
                             <ZBMenu
                                 variant="ghost"
                                 btnStyles={{ height: "auto", minWidth: "auto" }}
@@ -286,64 +262,93 @@ const ProjectBreadcrumbs = () => {
                                     offset: { crossAxis: 8 },
                                     flip: false,
                                 }}
-                                items={folderMenus}
+                                items={projectMenus()}
                             />
                         )}
-                    </>
-                )}
 
-                {currentBoard && (
-                    <>
-                        <Icon as={IoIosArrowForward} size="sm" />
-                        <Button
-                            variant="link"
-                            fontWeight="400" fontSize="14px" lineHeight="20px" color="var(--zenboards-font-color)" padding="4px 12px" height="auto"
-                            onClick={() => navigate(`/boards/${currentBoard?.id}`)}
-                        >
-                            {currentBoard?.title}
-                        </Button>
-                        {boardId && ( 
-                            <ZBMenu
-                                variant="ghost"
-                                btnStyles={{ height: "auto", minWidth: "auto" }}
-                                positioning={{
-                                    placement: 'right-start',
-                                    gutter: 8,
-                                    offset: { crossAxis: 8 },
-                                    flip: false,
-                                }}
-                                items={boardMenus}
-                            />
+                        {currentFolder && (
+                            <>
+                                <Icon as={IoIosArrowForward} size="sm" />
+                                <Button
+                                    variant="link"
+                                    fontWeight="400" fontSize="14px" lineHeight="20px" color="var(--zenboards-font-color)" padding="4px 12px" height="auto"
+                                    onClick={() =>
+                                        navigate(`/projects/${currentProject?.id}/folders/${encodeURIComponent(currentFolder?.id)}`)
+                                    }
+                                >
+                                    {currentFolder?.title}
+                                </Button>
+                                {showFolderMenu && ( 
+                                    <ZBMenu
+                                        variant="ghost"
+                                        btnStyles={{ height: "auto", minWidth: "auto" }}
+                                        positioning={{
+                                            placement: 'right-start',
+                                            gutter: 8,
+                                            offset: { crossAxis: 8 },
+                                            flip: false,
+                                        }}
+                                        items={folderMenus}
+                                    />
+                                )}
+                            </>
                         )}
-                    </>
-                )}
-            </Flex>
 
-            <Button size="xs" bg="var(--zenboards-primary-color)" onClick={handleCopyLink}>
-                {__("Share", "zenboards")}
-            </Button>
-            {openFolderModal && (
-                <CreateFolder
-                    openModal={openFolderModal}
-                    onRequestClose={closeFolderModal}
-                    project_id={projectId}
-                    id={folderId}
-                />
-            )}
+                        {currentBoard && (
+                            <>
+                                <Icon as={IoIosArrowForward} size="sm" />
+                                <Button
+                                    variant="link"
+                                    fontWeight="400" fontSize="14px" lineHeight="20px" color="var(--zenboards-font-color)" padding="4px 12px" height="auto"
+                                    onClick={() => navigate(`/boards/${currentBoard?.id}`)}
+                                >
+                                    {currentBoard?.title}
+                                </Button>
+                                {boardId && ( 
+                                    <ZBMenu
+                                        variant="ghost"
+                                        btnStyles={{ height: "auto", minWidth: "auto" }}
+                                        positioning={{
+                                            placement: 'right-start',
+                                            gutter: 8,
+                                            offset: { crossAxis: 8 },
+                                            flip: false,
+                                        }}
+                                        items={boardMenus}
+                                    />
+                                )}
+                            </>
+                        )}
+                    </Flex>
 
-            {openBoardModal && (
-                <CreateBoard
-                    isOpen={openBoardModal}
-                    onRequestClose={() => {
-                        setOpenBoardModal(false);
-                    }}
-                    project_id={projectId}
-                    folder_id={folderId}
-                    id={boardId}
-                    boardType={boardType}
-                />
+                    <Button size="xs" bg="var(--zenboards-primary-color)" onClick={handleCopyLink}>
+                        {__("Share", "zenboards")}
+                    </Button>
+
+                    {openFolderModal && (
+                        <CreateFolder
+                            openModal={openFolderModal}
+                            onRequestClose={closeFolderModal}
+                            project_id={projectId}
+                            id={folderId}
+                        />
+                    )}
+
+                    {openBoardModal && (
+                        <CreateBoard
+                            isOpen={openBoardModal}
+                            onRequestClose={() => {
+                                setOpenBoardModal(false);
+                            }}
+                            project_id={projectId}
+                            folder_id={folderId}
+                            id={boardId}
+                            boardType={boardType}
+                        />
+                    )}
+                </Flex>
             )}
-        </Flex>
+        </>
     );
 };
 
