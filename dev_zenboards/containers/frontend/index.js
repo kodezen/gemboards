@@ -26,7 +26,7 @@ const Frontend = () => {
             <TopBar setToggleOpen={setToggleOpen} toggleOpen={toggleOpen} />
 
             <Flex height="calc(100vh - 55px)" overflow="hidden">
-                <ZBSidebar toggleOpen={toggleOpen} />
+                <ZBSidebar toggleOpen={toggleOpen} setToggleOpen={setToggleOpen} />
 
                 <Box flex="1" bg="#fff" overflowX="hidden" overflowY="auto" height="calc(100vh - 55px)">
                     {!hideProjectBreadcrumbs && <ProjectBreadcrumbs />}

@@ -14,6 +14,7 @@ import { IoSettingsOutline } from "react-icons/io5";
 import { MdLogout } from 'react-icons/md';
 import { GoSidebarCollapse, GoSidebarExpand } from 'react-icons/go';
 import { RiArrowDownSLine } from 'react-icons/ri';
+import { TbLayoutSidebarLeftExpand, TbLayoutSidebarRightExpand } from 'react-icons/tb';
 
 const TopBar = ({ setToggleOpen, toggleOpen }) => {
     const [searchQuery, setSearchQuery] = useState('');
@@ -37,20 +38,22 @@ const TopBar = ({ setToggleOpen, toggleOpen }) => {
     }, [searchQuery])
 
     useEffect(() => {
-        if(!profileSettings) {
+        if (!profileSettings) {
             dispatch(getProfileSettings());
         }
     }, []);
 
     return (
         <>
-            <Flex justify="space-between" align="center" borderBottom="1px solid var(--zenboards-border-color)" padding=" 0 16px 0 0">
-                <Flex justifyContent={toggleOpen ? "space-between" : "center"} alignItems="center" padding="16px" width={toggleOpen ? "264px" : "64px"} borderRight="1px solid var(--zenboards-border-color)">
-                    {toggleOpen && <Image src={plugin_root_url + "/assets/images/logo.svg"} />}
-                    <Button p={0} minW="auto" height="auto" variant="plain" onClick={() => setToggleOpen(!toggleOpen)}>
-                        {toggleOpen ? <GoSidebarCollapse /> : <GoSidebarExpand />}
-                    </Button>
-                </Flex>
+            <Flex justify="space-between" align="center" borderBottom="1px solid var(--zenboards-border-color)" padding="9px 16px">
+                {!toggleOpen &&
+                    <Flex alignItems="center" gap={4}>
+                        <Button p={0} minW="auto" height="auto" variant="plain" onClick={() => setToggleOpen(!toggleOpen)}>
+                            {toggleOpen ? <TbLayoutSidebarLeftExpand /> : <TbLayoutSidebarRightExpand />}
+                        </Button>
+                        <Image src={plugin_root_url + "/assets/images/logo.svg"} />
+                    </Flex>
+                }
 
                 {/* Center - Search */}
                 {/* <Box
@@ -75,7 +78,7 @@ const TopBar = ({ setToggleOpen, toggleOpen }) => {
                 </Box> */}
 
                 {/* Right side - Notifications and Profile */}
-                <HStack gap={'12px'}>
+                <HStack gap={'12px'} justifyContent="flex-end" width="100%">
                     <Menu.Root>
                         <Menu.Trigger cursor="pointer" asChild>
                             <Box
