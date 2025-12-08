@@ -233,7 +233,6 @@ export default function BacklogSprint({
                                         icon: <LuArchive />,
                                         styles: {
                                             color: "fg.error",
-                                            fontWeight: "600",
                                             _hover: { bg: "bg.error", color: "fg.error" },
                                         },
                                         onClick: () => handleDeleteColumn(column?.id),

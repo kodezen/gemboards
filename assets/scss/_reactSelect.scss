@@ -234,7 +234,7 @@
                     font-size: 12px;
                     font-weight: 500;
                     line-height: 16px;
-                    padding: 8px 4px;
+                    padding: 0px;
                     color: var(--zenboards-font-black);
                 }
             }
@@ -260,6 +260,23 @@
             &__menu-list {
                 padding-top: 0;
                 padding-bottom: 0;
+            }
+        }
+    }
+
+    &--task-column-priority-grid {
+        .zenboards-select {
+            &__single-value {
+                margin: 0;
+                span {
+                    font-size: 12px;
+                    font-weight: 500;
+                    line-height: 16px;
+                    padding: 4px;
+                    border: 1px solid var(--zenboards-border-color);
+                    border-radius: 4px;
+                    color: var(--zenboards-font-black);
+                }
             }
         }
     }

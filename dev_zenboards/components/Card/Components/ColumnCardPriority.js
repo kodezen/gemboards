@@ -27,7 +27,7 @@ const ColumnCardPriority = ({ priorityOptions, priorityValue, isListTab }) => {
                 </>
             }
             classNamePrefix="zenboards-select"
-            className="zenboards-select zenboards-select--task-column-priority"
+            className={`zenboards-select zenboards-select--task-column-priority ${!isListTab ? "zenboards-select--task-column-priority-grid" : null}`}
             value={
                 priorityOptions.find(
                     opt =>

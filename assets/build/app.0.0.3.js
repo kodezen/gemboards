@@ -2456,7 +2456,7 @@ const ColumnCardPriority = ({
       })
     }),
     classNamePrefix: "zenboards-select",
-    className: "zenboards-select zenboards-select--task-column-priority",
+    className: `zenboards-select zenboards-select--task-column-priority ${!isListTab ? "zenboards-select--task-column-priority-grid" : null}`,
     value: priorityOptions.find(opt => opt.value === values?.priority?.slug || opt.value === values?.priority) || null,
     onChange: selected => {
       const currentValue = values?.priority?.slug || values?.priority;
@@ -23441,7 +23441,6 @@ const SortableColumnGrid = ({
                 icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsx)(react_icons_lu__WEBPACK_IMPORTED_MODULE_13__.LuArchive, {}),
                 styles: {
                   color: "fg.error",
-                  fontWeight: "600",
                   _hover: {
                     bg: "bg.error",
                     color: "fg.error"
@@ -23714,7 +23713,6 @@ const SortableColumnList = ({
               icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_20__.jsx)(react_icons_lu__WEBPACK_IMPORTED_MODULE_15__.LuArchive, {}),
               styles: {
                 color: "fg.error",
-                fontWeight: "600",
                 _hover: {
                   bg: "bg.error",
                   color: "fg.error"
@@ -26380,7 +26378,6 @@ function BacklogSprint({
                 icon: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_25__.jsx)(react_icons_lu__WEBPACK_IMPORTED_MODULE_23__.LuArchive, {}),
                 styles: {
                   color: "fg.error",
-                  fontWeight: "600",
                   _hover: {
                     bg: "bg.error",
                     color: "fg.error"
@@ -26542,7 +26539,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
 /* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/box/index.js");
-/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/text/index.js");
+/* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/button/button.js");
 /* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/flex/flex.js");
 /* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/icon/icon.js");
 /* harmony import */ var _dnd_kit_core__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @dnd-kit/core */ "./node_modules/@dnd-kit/core/dist/core.esm.js");
@@ -26690,24 +26687,19 @@ const ActiveSprint = ({
           p: "2px",
           width: "100%",
           onClick: () => setOpenColumnInput(true),
-          children: [!openColumnInput && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
+          children: [!openColumnInput && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Button, {
             width: "fit-content",
             alignItems: "center",
             gap: "2px",
             p: "6px 10px",
             border: "1px dashed var(--zenboards-border-color)",
             borderRadius: "4px",
-            cursor: "pointer",
+            variant: "4px",
+            marginBottom: "24px",
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Icon, {
               as: react_icons_go__WEBPACK_IMPORTED_MODULE_11__.GoPlus,
               size: "sm"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Text, {
-              fontSize: "14px",
-              whiteSpace: "nowrap",
-              fontWeight: "600",
-              color: "var(--zenboards-text-color)",
-              children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Add Another List", "zenboards")
-            })]
+            }), " ", (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Add stage", "zenboards")]
           }), openColumnInput && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsx)(_components_AddColumnListForm__WEBPACK_IMPORTED_MODULE_10__["default"], {
             columns: columns,
             setOpenColumnInput: setOpenColumnInput
