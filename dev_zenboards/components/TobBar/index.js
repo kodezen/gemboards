@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { Box, Flex, HStack, Input, Menu, Image, Portal, Avatar, Button, Icon } from '@chakra-ui/react';
+import { Box, Flex, HStack, Menu, Image, Portal, Avatar, Button, Icon } from '@chakra-ui/react';
 import { useDispatch, useSelector } from 'react-redux';
 import { getUser } from '@ZBRedux/slices/userSlice/userSlice';
 import CustomSearchShow from './CustomSearchShow';
@@ -9,12 +9,11 @@ import { current_user_id, makeRequest, site_url, plugin_root_url } from '@ZBUtil
 import { getProfileSettings } from '@ZBRedux/slices/settingSlice/settingSlice';
 import UserNotification from '@ZBComponents/UserNotification';
 //icons
-import { CiSearch } from "react-icons/ci";
 import { IoSettingsOutline } from "react-icons/io5";
 import { MdLogout } from 'react-icons/md';
-import { GoSidebarCollapse, GoSidebarExpand } from 'react-icons/go';
 import { RiArrowDownSLine } from 'react-icons/ri';
 import { TbLayoutSidebarLeftExpand, TbLayoutSidebarRightExpand } from 'react-icons/tb';
+import ZenBoardsTooltip from '@ZBComponents/ZenBoardsTooltip';
 
 const TopBar = ({ setToggleOpen, toggleOpen }) => {
     const [searchQuery, setSearchQuery] = useState('');
@@ -48,9 +47,11 @@ const TopBar = ({ setToggleOpen, toggleOpen }) => {
             <Flex justify="space-between" align="center" borderBottom="1px solid var(--zenboards-border-color)" padding="9px 16px">
                 {!toggleOpen &&
                     <Flex alignItems="center" gap={4}>
-                        <Button p={0} minW="auto" height="auto" variant="plain" onClick={() => setToggleOpen(!toggleOpen)}>
-                            {toggleOpen ? <TbLayoutSidebarLeftExpand /> : <TbLayoutSidebarRightExpand />}
-                        </Button>
+                        <ZenBoardsTooltip content={__("Open sidebar", 'zenboards')} delay={0} showDelay={0} position="bottom-left" suffix="topbar">
+                            <Button p={0} minW="auto" height="auto" variant="plain" onClick={() => setToggleOpen(!toggleOpen)}>
+                                {toggleOpen ? <TbLayoutSidebarLeftExpand /> : <TbLayoutSidebarRightExpand />}
+                            </Button>
+                        </ZenBoardsTooltip>
                         <Image src={plugin_root_url + "/assets/images/logo.svg"} />
                     </Flex>
                 }

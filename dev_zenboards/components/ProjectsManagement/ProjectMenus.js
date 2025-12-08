@@ -120,12 +120,11 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen, loading }) => {
 
     return (
         <>
-            <Flex justify="space-between" align="center" gap={1} padding=" 0 16px 8px 16px" mb={1}>
-                {toggleOpen && (
-                    <Text fontSize="12px" fontWeight="500" lineHeight="16px" color="#738496" p={1}>
-                        {__('PROJECT', 'zenboards')}
-                    </Text>
-                )}
+            <Flex justify="space-between" align="center" gap={1} padding="8px 0" m="4px 0">
+                <Text fontSize="12px" fontWeight="500" lineHeight="16px" color="#738496" p={1}>
+                    {__('PROJECT', 'zenboards')}
+                </Text>
+
                 {current_user_can?.manage_options && (
                     <Button
                         aria-label="Add project"
@@ -177,7 +176,7 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen, loading }) => {
                         </Text>
                     )}
 
-                    <Box maxHeight="calc(100% - 182px)" overflowY="auto" padding="0px 0px 16px 16px"
+                    <Box maxHeight="calc(100% - 182px)" overflowY="auto" padding="0px 0px 16px 0px"
                         css={{
                             '&::-webkit-scrollbar': {
                                 width: '8px',
