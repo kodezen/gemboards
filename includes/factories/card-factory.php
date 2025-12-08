@@ -10,6 +10,8 @@ use ZenBoards\Utils\Helper;
 
 class CardFactory extends ZenboardsFactory {
 
+	use HasCliProgressbar;
+
 	protected array $column_ids = [];
 	protected array $board_ids = [];
 	protected array $sprint_ids = [];

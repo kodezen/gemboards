@@ -68,7 +68,7 @@ class ZenboardsCLI {
 		}
 
 		$GLOBALS['zenboards_generating'] = true;
-		$total_items                     = $projects_count * $boards_count * $cards_count * max( $boards_count - 1, 1 );
+		$total_items                     = ( $projects_count * $boards_count * $cards_count ) + ( $projects_count * max( $boards_count - 1, 1 ) ) + max( absint( ( $projects_count * $boards_count * $cards_count ) / 4 ), 1 );
 		self::$progress                  = make_progress_bar( 'Generating boards, cards, and more for each project', $total_items );
 		foreach ( $projects as $project ) {
 			$folders    = FolderFactory::init()->with_projects( [ $project->get_id() ] )->create( max( $boards_count - 1, 1 ) );

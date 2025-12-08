@@ -7,6 +7,8 @@ use ZenBoards\Entities\Folder;
 
 class FolderFactory extends ZenboardsFactory {
 
+	use HasCliProgressbar;
+
 	protected array $project_ids = [];
 
 	public function with_projects( array $project_ids ): FolderFactory {

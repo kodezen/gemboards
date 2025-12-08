@@ -6,6 +6,8 @@ use ZenBoardsPro\Entities\Sprint;
 
 class SprintFactory extends ZenboardsFactory {
 
+	use HasCliProgressbar;
+
 	protected int $board_id = 0;
 
 	public function with_board_id( int $board_id ) {

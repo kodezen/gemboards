@@ -7,6 +7,8 @@ use ZenBoards\Entities\Column;
 
 class BoardFactory extends ZenboardsFactory {
 
+	use HasCliProgressbar;
+
 	protected array $project_ids = [];
 	protected array $folder_ids = [];
 	protected bool $new_folder = false;
