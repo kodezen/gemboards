@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import CreateProjectFormInner from './CreateProjectFormInner';
-import ReactFormikModal from '@ZBComponents/Modal/ReactFormikModal';
+import ZBChakraModal from '@ZBComponents/Modal/ZBChakraModal';
 import { useDispatch, useSelector } from 'react-redux';
 import { getInitialValues } from '../helper';
 import { addProjectMember, createProject, getProjects } from '@ZBRedux/slices/projectSlice/projectSlice';
@@ -90,9 +90,9 @@ const CreateProject = ({ toggleOpen }) => {
 			} else {
 				// Update project if id exists
 				const projectBoard = boards?.data?.find((board) => board?.project_id === values?.id);
-				const {selectedMembers} = values;
+				const { selectedMembers } = values;
 
-				if(!!selectedMembers.length) {
+				if (!!selectedMembers.length) {
 					const prevMembers = projects.projectMembers[values.id];
 					const notInPrev = selectedMembers.filter(
 						(sel) => !prevMembers.some(prev => Number(prev.user_id) === Number(sel.id))
@@ -105,7 +105,7 @@ const CreateProject = ({ toggleOpen }) => {
 							role: element.role,
 							addedUserData: element
 						}));
-					}); 
+					});
 				}
 
 				await dispatch(createProject(values));
@@ -114,19 +114,19 @@ const CreateProject = ({ toggleOpen }) => {
 
 				// Update board members if members changed
 				// if (projectBoard && values?.selectedMembers) {
-					// const currentMemberIds = projectBoard?.board_assignee?.map(m => m.id) || [];
-					// const newMemberIds = values.selectedMembers.map(m => m.id);
+				// const currentMemberIds = projectBoard?.board_assignee?.map(m => m.id) || [];
+				// const newMemberIds = values.selectedMembers.map(m => m.id);
 
-					// Add new members
-					// const membersToAdd = values?.selectedMembers.filter(m => !currentMemberIds.includes(m.id));
-					// await Promise.all(
-					// 	membersToAdd.map(member =>
-					// 		dispatch(addMemberToBoard({
-					// 			board_id: projectBoard?.board_id,
-					// 			user_id: member?.id
-					// 		}))
-					// 	)
-					// );
+				// Add new members
+				// const membersToAdd = values?.selectedMembers.filter(m => !currentMemberIds.includes(m.id));
+				// await Promise.all(
+				// 	membersToAdd.map(member =>
+				// 		dispatch(addMemberToBoard({
+				// 			board_id: projectBoard?.board_id,
+				// 			user_id: member?.id
+				// 		}))
+				// 	)
+				// );
 				// }
 			}
 		} catch (error) {
@@ -135,6 +135,8 @@ const CreateProject = ({ toggleOpen }) => {
 			actions.setSubmitting(false)
 		}
 	};
+
+	const backdrop = (drawerOpen && openModal) || (!drawerOpen && openModal);
 
 	return (
 		<>
@@ -145,37 +147,21 @@ const CreateProject = ({ toggleOpen }) => {
 				loading={loading}
 			/>
 
-			<ReactFormikModal
-				title={__(id ? 'Update Project' : 'Create Project', 'zenboards')}
-				isOpen={openModal}
-				onRequestClose={onRequestClose}
-				submitButtonLabel={__(id ? 'Update' : 'Create', 'zenboards')}
-				suffix="create-projects"
-				size="small"
+			<ZBChakraModal
+				label={__(id ? 'Update Project' : 'Create Project', 'zenboards')}
+				open={openModal}
+				backdrop={backdrop}
+				onOpenChange={onRequestClose}
 				formik={{
 					enableReinitialize: true,
 					initialValues: getInitialValues(id, projects.data, boards.data),
 					onSubmit: onSubmitHandler,
 				}}
-				style={{
-					overlay: {
-						background: drawerOpen ? 'transparent' : 'rgba(41, 42, 46, 0.28)',
-						overflow: 'visible',
-						display: 'flex',
-						justifyContent: 'center',
-						zIndex: 9999,
-					},
-					content: {
-						inset: 'unset',
-						padding: 0,
-						border: 0,
-						overflow: 'none',
-						marginTop: '50px',
-					},
-				}}
+				submitButtonLabel={__(id ? 'Update' : 'Create', 'zenboards')}
+				suffix="create-projects"
 			>
 				<CreateProjectFormInner drawerOpen={drawerOpen} setDrawerOpen={setDrawerOpen} />
-			</ReactFormikModal >
+			</ZBChakraModal>
 		</>
 	);
 };
