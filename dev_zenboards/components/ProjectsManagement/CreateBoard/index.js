@@ -1,6 +1,6 @@
 import React from 'react';
 import { __ } from '@wordpress/i18n';
-import ReactFormikModal from '@ZBComponents/Modal/ReactFormikModal';
+import ZBChakraModal from '@ZBComponents/Modal/ZBChakraModal';
 import CreateBoardFormInner from './CreateBoardFormInner';
 import { current_user_id, initialColumnData } from '@ZBUtils/helper';
 import { useDispatch, useSelector } from 'react-redux';
@@ -90,21 +90,20 @@ const CreateBoard = ({ onRequestClose, isOpen, project_id, folder_id, id = null,
   };
 
   return (
-    <ReactFormikModal
-      title={__(id ? 'Update Board' : 'Create Board', 'zenboards')}
-      isOpen={isOpen}
-      onRequestClose={onRequestClose}
-      submitButtonLabel={__(id ? 'Update' : 'Create', 'zenboards')}
-      suffix="create-board"
-      size="small"
+    <ZBChakraModal
+      label={__(id ? 'Update Board' : 'Create Board', 'zenboards')}
+      open={isOpen}
+      onOpenChange={onRequestClose}
       formik={{
         enableReinitialize: true,
         initialValues: getInitialValues(id, boards.data),
         onSubmit: onSubmitHandler,
       }}
+      submitButtonLabel={__(id ? 'Update' : 'Create', 'zenboards')}
+      suffix="create-board"
     >
       <CreateBoardFormInner />
-    </ReactFormikModal>
+    </ZBChakraModal>
   );
 };
 

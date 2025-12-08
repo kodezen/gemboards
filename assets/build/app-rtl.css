@@ -158,200 +158,6 @@
 .zenboards-tooltip--topbar .zenboards-tooltip__arrow--bottom {
   border-color: transparent transparent var(--zenboards-font-black) transparent;
 }
-/*!***********************************************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/components/ZenBoardsMenu/styles.scss ***!
-  \***********************************************************************************************************************************************************************************************************************************************************************************************************/
-.zenboards-dd {
-  position: relative;
-  border: none;
-  cursor: pointer;
-  background: transparent;
-  padding: 2px 6px !important;
-  border-radius: 4px;
-  border: 1px solid var(--menu-border-color);
-}
-.zenboards-dd:focus, .zenboards-dd:hover {
-  border: 1px solid var(--menu-border-focus) !important;
-  background: none !important;
-  color: none;
-}
-.zenboards-dd__lists .zenboards-more-options {
-  position: relative;
-  min-width: 175px;
-  z-index: 99999;
-  border-radius: 4px;
-  background: #fff;
-  margin: 0;
-  padding: 8px 8px 4px 8px;
-  box-shadow: var(--zenboards-box-shadow);
-}
-.zenboards-dd__lists .zenboards-more-options svg {
-  width: 16px;
-  height: 16px;
-}
-.zenboards-dd__lists .zenboards-more-options__item {
-  cursor: pointer;
-  margin-bottom: 0;
-  border-radius: 6px;
-  list-style: none;
-}
-.zenboards-dd__lists .zenboards-more-options__item a,
-.zenboards-dd__lists .zenboards-more-options__item button {
-  display: flex;
-  justify-content: flex-start;
-  background: transparent;
-  cursor: pointer;
-  border: none;
-  width: 100%;
-  border-radius: 6px;
-  padding: 8px 10px 8px 10px;
-  color: var(--zenboards-font-black);
-}
-.zenboards-dd__lists .zenboards-more-options__item a:hover,
-.zenboards-dd__lists .zenboards-more-options__item button:hover {
-  background: var(--zenboards-secondary-color);
-  border-radius: 4px;
-}
-.zenboards-dd__lists .zenboards-more-options__item .chakra-separator {
-  margin: 4px 0;
-}
-.zenboards-dd__lists .zenboards-more-options__remover {
-  color: var(--zenboards-warning) !important;
-}
-.zenboards-dd-variant--transparent {
-  --menu-border-color: transparent;
-}
-.zenboards-dd-variant--transparent:focus, .zenboards-dd-variant--transparent:hover {
-  --menu-border-focus: transparent;
-}
-.zenboards-dd-variant--default {
-  --menu-border-color: var(--zenboards-border-color);
-}
-.zenboards-dd-variant--default:focus, .zenboards-dd-variant--default:hover {
-  --menu-border-focus: var(--zenboards-primary-color);
-}
-/*!***************************************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/components/Modal/styles.scss ***!
-  \***************************************************************************************************************************************************************************************************************************************************************************************************/
-body.ReactModal__Body--open {
-  overflow: hidden;
-}
-
-.zenboards-modal-overlay {
-  position: fixed;
-  top: 0;
-  right: 0;
-  left: 0;
-  bottom: 0;
-  background: rgba(41, 42, 46, 0.28);
-  overflow-y: scroll;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 9999;
-}
-
-.zenboards-modal-overlay--top {
-  align-items: flex-start;
-  padding-top: 20px;
-}
-
-.zenboards-modal-overlay--bottom {
-  align-items: flex-end;
-  padding-bottom: 20px;
-}
-
-.zenboards-modal-overlay--center {
-  align-items: center;
-}
-
-.zenboards-modal {
-  position: relative;
-  background: #fff;
-  border-radius: 8px;
-  transition: all ease 0.8s;
-  margin: 0 auto;
-  height: -moz-fit-content;
-  height: fit-content;
-}
-
-.zenboards-modal--small {
-  width: 600px;
-}
-
-.zenboards-modal--medium {
-  width: 1020px;
-}
-
-.zenboards-modal--large {
-  width: calc(100vw - 17px);
-  min-height: 100vh;
-}
-
-.zenboards-modal__head {
-  display: flex;
-  gap: 10px;
-  justify-content: space-between;
-  flex-direction: row;
-  align-items: center;
-  padding: 20px 24px;
-  border-bottom: 1px solid var(--zenboards-border-color);
-}
-
-.zenboards-modal__head .zenboards-modal-buttons {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.zenboards-modal__head .zenboards-modal-buttons button {
-  padding: 8px;
-  background: #fff;
-  color: #111;
-  border: 1px solid var(--zenboards-border-color) !important;
-  border-radius: 4px;
-  display: flex;
-  transition: all 0.3s ease;
-  justify-content: center;
-  align-items: center;
-  font-size: 16px;
-  cursor: pointer;
-}
-
-.zenboards-modal__head .zenboards-modal-buttons button:hover {
-  border-color: var(--zenboards-primary-color) !important;
-}
-
-.zenboards-modal__content {
-  background: #fff;
-  padding: 24px;
-}
-
-.zenboards-modal__footer {
-  display: flex;
-  justify-content: flex-end;
-  gap: 16px;
-  margin: 0 24px;
-  padding: 20px 0;
-  border-top: 1px solid var(--zenboards-border-color);
-  background: #fff;
-}
-
-.zenboards-modal__content {
-  -ms-overflow-style: none; /* for Internet Explorer, Edge */
-  scrollbar-width: none; /* for Firefox */
-  overflow-y: scroll;
-}
-
-.zenboards-modal__content::-webkit-scrollbar {
-  display: none; /* for Chrome, Safari, and Opera */
-}
-/*!***************************************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/components/Modal/suffix.scss ***!
-  \***************************************************************************************************************************************************************************************************************************************************************************************************/
-.zenboards-modal--create-board .zenboards-modal__content, .zenboards-modal--create-projects .zenboards-modal__content, .zenboards-modal--set-sprint .zenboards-modal__content, .zenboards-modal--complete-sprint .zenboards-modal__content, .zenboards-modal--create-sprint .zenboards-modal__content, .zenboards-modal--start-sprint .zenboards-modal__content {
-  overflow-y: visible;
-}
 /*!***************************************************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/components/CustomSwitch/switchfield.scss ***!
   \***************************************************************************************************************************************************************************************************************************************************************************************************************/
@@ -2433,6 +2239,200 @@ body.zenboards-drawer-open--start-md {
   transform: translateY(0);
   transition: opacity 160ms ease, transform 160ms ease, visibility 0ms linear 0ms;
   pointer-events: auto;
+}
+/*!***********************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/components/ZenBoardsMenu/styles.scss ***!
+  \***********************************************************************************************************************************************************************************************************************************************************************************************************/
+.zenboards-dd {
+  position: relative;
+  border: none;
+  cursor: pointer;
+  background: transparent;
+  padding: 2px 6px !important;
+  border-radius: 4px;
+  border: 1px solid var(--menu-border-color);
+}
+.zenboards-dd:focus, .zenboards-dd:hover {
+  border: 1px solid var(--menu-border-focus) !important;
+  background: none !important;
+  color: none;
+}
+.zenboards-dd__lists .zenboards-more-options {
+  position: relative;
+  min-width: 175px;
+  z-index: 99999;
+  border-radius: 4px;
+  background: #fff;
+  margin: 0;
+  padding: 8px 8px 4px 8px;
+  box-shadow: var(--zenboards-box-shadow);
+}
+.zenboards-dd__lists .zenboards-more-options svg {
+  width: 16px;
+  height: 16px;
+}
+.zenboards-dd__lists .zenboards-more-options__item {
+  cursor: pointer;
+  margin-bottom: 0;
+  border-radius: 6px;
+  list-style: none;
+}
+.zenboards-dd__lists .zenboards-more-options__item a,
+.zenboards-dd__lists .zenboards-more-options__item button {
+  display: flex;
+  justify-content: flex-start;
+  background: transparent;
+  cursor: pointer;
+  border: none;
+  width: 100%;
+  border-radius: 6px;
+  padding: 8px 10px 8px 10px;
+  color: var(--zenboards-font-black);
+}
+.zenboards-dd__lists .zenboards-more-options__item a:hover,
+.zenboards-dd__lists .zenboards-more-options__item button:hover {
+  background: var(--zenboards-secondary-color);
+  border-radius: 4px;
+}
+.zenboards-dd__lists .zenboards-more-options__item .chakra-separator {
+  margin: 4px 0;
+}
+.zenboards-dd__lists .zenboards-more-options__remover {
+  color: var(--zenboards-warning) !important;
+}
+.zenboards-dd-variant--transparent {
+  --menu-border-color: transparent;
+}
+.zenboards-dd-variant--transparent:focus, .zenboards-dd-variant--transparent:hover {
+  --menu-border-focus: transparent;
+}
+.zenboards-dd-variant--default {
+  --menu-border-color: var(--zenboards-border-color);
+}
+.zenboards-dd-variant--default:focus, .zenboards-dd-variant--default:hover {
+  --menu-border-focus: var(--zenboards-primary-color);
+}
+/*!***************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/components/Modal/styles.scss ***!
+  \***************************************************************************************************************************************************************************************************************************************************************************************************/
+body.ReactModal__Body--open {
+  overflow: hidden;
+}
+
+.zenboards-modal-overlay {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  bottom: 0;
+  background: rgba(41, 42, 46, 0.28);
+  overflow-y: scroll;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.zenboards-modal-overlay--top {
+  align-items: flex-start;
+  padding-top: 20px;
+}
+
+.zenboards-modal-overlay--bottom {
+  align-items: flex-end;
+  padding-bottom: 20px;
+}
+
+.zenboards-modal-overlay--center {
+  align-items: center;
+}
+
+.zenboards-modal {
+  position: relative;
+  background: #fff;
+  border-radius: 8px;
+  transition: all ease 0.8s;
+  margin: 0 auto;
+  height: -moz-fit-content;
+  height: fit-content;
+}
+
+.zenboards-modal--small {
+  width: 600px;
+}
+
+.zenboards-modal--medium {
+  width: 1020px;
+}
+
+.zenboards-modal--large {
+  width: calc(100vw - 17px);
+  min-height: 100vh;
+}
+
+.zenboards-modal__head {
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  flex-direction: row;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--zenboards-border-color);
+}
+
+.zenboards-modal__head .zenboards-modal-buttons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.zenboards-modal__head .zenboards-modal-buttons button {
+  padding: 8px;
+  background: #fff;
+  color: #111;
+  border: 1px solid var(--zenboards-border-color) !important;
+  border-radius: 4px;
+  display: flex;
+  transition: all 0.3s ease;
+  justify-content: center;
+  align-items: center;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.zenboards-modal__head .zenboards-modal-buttons button:hover {
+  border-color: var(--zenboards-primary-color) !important;
+}
+
+.zenboards-modal__content {
+  background: #fff;
+  padding: 24px;
+}
+
+.zenboards-modal__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 16px;
+  margin: 0 24px;
+  padding: 20px 0;
+  border-top: 1px solid var(--zenboards-border-color);
+  background: #fff;
+}
+
+.zenboards-modal__content {
+  -ms-overflow-style: none; /* for Internet Explorer, Edge */
+  scrollbar-width: none; /* for Firefox */
+  overflow-y: scroll;
+}
+
+.zenboards-modal__content::-webkit-scrollbar {
+  display: none; /* for Chrome, Safari, and Opera */
+}
+/*!***************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/components/Modal/suffix.scss ***!
+  \***************************************************************************************************************************************************************************************************************************************************************************************************/
+.zenboards-modal--create-board .zenboards-modal__content, .zenboards-modal--create-projects .zenboards-modal__content, .zenboards-modal--set-sprint .zenboards-modal__content, .zenboards-modal--complete-sprint .zenboards-modal__content, .zenboards-modal--create-sprint .zenboards-modal__content, .zenboards-modal--start-sprint .zenboards-modal__content {
+  overflow-y: visible;
 }
 /*!*******************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/app.scss ***!
