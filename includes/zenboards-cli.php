@@ -2,8 +2,10 @@
 
 namespace ZenBoards;
 
+use cli\progress\Bar;
 use WP_CLI;
 use WP_CLI\ExitException;
+use WP_CLI\NoOp;
 use WP_User;
 use ZenBoards\Entities\Board;
 use ZenBoards\factories\BoardFactory;
@@ -12,8 +14,14 @@ use ZenBoards\factories\FolderFactory;
 use ZenBoards\factories\ProjectFactory;
 use ZenBoards\factories\SprintFactory;
 use ZenBoards\factories\UserFactory;
+use function WP_CLI\Utils\make_progress_bar;
 
 class ZenboardsCLI {
+
+	/**
+	 * @var Bar|NoOp
+	 */
+	public static $progress;
 
 	/**
 	 * Generate dummy data
@@ -47,6 +55,7 @@ class ZenboardsCLI {
 		$projects    = ProjectFactory::init()->create( $projects_count );
 		$project_ids = array_map( fn( $project ) => $project->get_id(), $projects );
 		WP_CLI::line( sprintf( __( 'Generated projects: (%d)', 'zenboards' ), $projects_count ) );
+		WP_CLI::line();
 
 		$assignees   = [];
 		$users_count = absint( $assoc_args['users'] ?? 0 );
@@ -55,8 +64,11 @@ class ZenboardsCLI {
 			$users     = UserFactory::init()->with_projects( $project_ids )->create( $users_count );
 			$assignees = array_map( fn( WP_User $user ) => $user->ID, $users );
 			WP_CLI::line( sprintf( __( 'Generated users: (%d)', 'zenboards' ), $users_count ) );
+			WP_CLI::line();
 		}
 
+		$GLOBALS['zenboards_generating'] = true;
+		self::$progress                   = make_progress_bar( 'Generating boards, cards, and more for each project', $projects_count * $boards_count * $cards_count * max( $boards_count - 1, 1 ) );
 		foreach ( $projects as $project ) {
 			$folders    = FolderFactory::init()->with_projects( [ $project->get_id() ] )->create( max( $boards_count - 1, 1 ) );
 			$folder_ids = array_map( fn( $folder ) => $folder->get_id(), $folders );
@@ -86,7 +98,9 @@ class ZenboardsCLI {
 			}
 		}
 
-
+		$GLOBALS['zenboards_generating'] = false;
+		self::$progress->finish();
+		WP_CLI::line();
 		WP_CLI::success( "Total Generated Items: \nProjects count: $projects_count\nBoards count: $boards_count\nCards count: $cards_count" );
 	}
 
