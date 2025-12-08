@@ -102,7 +102,7 @@ class ZenboardsCLI {
 		$GLOBALS['zenboards_generating'] = false;
 		self::$progress->finish();
 		WP_CLI::line();
-		WP_CLI::success( "Total Generated Items: $total_items" );
+		WP_CLI::success( "Total Generated Items: \nProjects count: $projects_count\nBoards count: " . ( $projects_count * $boards_count ) . "\nCards count: " . ( $projects_count * $boards_count * $cards_count ) );
 	}
 
 }
