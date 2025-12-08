@@ -1,11 +1,13 @@
 import React from 'react';
 import { __ } from '@wordpress/i18n';
-import { Box, Button, Flex, Input, } from '@chakra-ui/react';
+import { Box, Button, Flex, Input, Text } from '@chakra-ui/react';
 import { useFormikContext } from 'formik';
 import ZBLabel from '@ZBComponents/Chakra/Labels';
 import { primaryBtn, settingsContent } from '../../../../../../../assets/scss/chakra';
 import ZenTopBar from '@ZBComponents/ZenTopBar';
 import SettingsUploadImage from '@ZBComponents/SettingUploadImage';
+import Select from 'react-select';
+import { notificationPositions, notification_position } from '@ZBUtils/helper';
 
 const ZenBoardSettings = () => {
     const { setFieldValue, values, dirty, handleSubmit } = useFormikContext();
@@ -73,6 +75,29 @@ const ZenBoardSettings = () => {
                                     setFieldValue("path", newPath);
                                     window.ZenBoardsGlobal.path = newPath;
                                 }}
+                            />
+                        </Flex>
+
+                        <Flex justifyContent="space-between" alignItems="start" width="100%">
+                            <Flex flexDirection="column" gap="4px" alignItems="flex-start" width="100%">
+                                <Text fontSize="14px" fontWeight="500" color="#141A24" margin='0'>
+                                    {__("Notification position", "zenboards")}
+                                </Text>
+                                <Text fontSize="14px" fontWeight="400" color="#586774" margin='0'>
+                                    {__("Set your in app notification position", "zenboards")}
+                                </Text>
+                            </Flex>
+
+                            <Select
+                                className="zenboards-select zenboards-select--300"
+                                classNamePrefix="zenboards-select"
+                                options={notificationPositions}
+                                value={notificationPositions.find(option => (values?.notification_position || notification_position)?.includes(option.value))}
+                                onChange={(option) => {
+                                    setFieldValue('notification_position', option.value);
+                                    window.ZenBoardsGlobal.notification_position = option.value;
+                                }}
+                                menuPlacement="top"
                             />
                         </Flex>
                     </Box>

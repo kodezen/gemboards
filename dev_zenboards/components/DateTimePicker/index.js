@@ -1,7 +1,7 @@
 import '../../tailwind.scss';
 
-import Datepicker from "react-advance-datepicker";
 import React from "react";
+import Datepicker from "react-advance-datepicker";
 
 const DateTimePicker = ({ value, onChange, isDisabled = false, ...props }) => {
   const normalizedValue = {
