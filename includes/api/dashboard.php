@@ -39,11 +39,21 @@ class Dashboard {
 	public function register_routes() {
 		register_rest_route(
 			$this->namespace,
+			'/' . $this->rest_base . '/stats',
+			[
+				'methods'             => WP_REST_Server::READABLE,
+				'callback'            => [ $this, 'get_stats' ],
+				'permission_callback' => 'is_user_logged_in',
+				'args'                => [],
+			],
+		);
+		register_rest_route(
+			$this->namespace,
 			'/' . $this->rest_base . '/overview',
 			[
 				'methods'             => WP_REST_Server::READABLE,
 				'callback'            => [ $this, 'get_overview' ],
-				'permission_callback' => [ $this, 'can_view_overview' ],
+				'permission_callback' => 'is_user_logged_in',
 				'args'                => [],
 			],
 		);
@@ -120,10 +130,27 @@ class Dashboard {
 		return is_user_logged_in();
 	}
 
-	public function get_overview() {
+	public function get_stats() {
+		$cache_key   = 'dashboard_stats_' . get_current_user_id();
+		$cache_group = 'zenboards_dashboard_stats';
+		$has_cache   = wp_cache_get( $cache_key, $cache_group );
+		if ( $has_cache ) {
+			return rest_ensure_response( $has_cache );
+		}
+
+		$data = [
+			'overview'        => $this->get_overview_data(),
+			'status_overview' => $this->get_status_overview_data(),
+		];
+		wp_cache_set( $cache_key, $data, $cache_group );
+
+		return rest_ensure_response( $data );
+	}
+
+	private function get_overview_data() {
 		global $wpdb;
-		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-		if ( current_user_can('manage_zenboards') ) {
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Implemented caching on upper level.
+		if ( current_user_can( 'manage_zenboards' ) ) {
 			$result = $wpdb->get_row(
 				"SELECT
 						  SUM(IF(cnt > 0, 1, 0)) AS assigned_count,
@@ -131,7 +158,7 @@ class Dashboard {
 						  SUM(IF(t.is_completed = 0, 1, 0)) AS in_progress_count,
 						  SUM(IF(t.is_completed = 1, 1, 0)) AS completed_count
 						FROM (
-						  SELECT c.id, c.is_completed, COUNT(ca.card_id) AS cnt
+						  SELECT c.is_completed, COUNT(ca.card_id) AS cnt
 						  FROM {$wpdb->prefix}zenboards_cards c
 						  LEFT JOIN {$wpdb->prefix}zenboards_card_assignees ca
 						    ON c.id = ca.card_id
@@ -153,7 +180,7 @@ class Dashboard {
 								c.is_completed,
 								COUNT(ca.card_id) AS cnt
 							FROM
-								wp_zenboards_cards c
+								{$wpdb->prefix}zenboards_cards c
 								LEFT JOIN {$wpdb->prefix}zenboards_card_assignees ca ON c.id = ca.card_id
 								INNER JOIN {$wpdb->prefix}zenboards_boards board ON board.project_id = c.board_id
 								INNER JOIN {$wpdb->prefix}zenboards_roles rl ON rl.object_type = 'project'
@@ -167,11 +194,10 @@ class Dashboard {
 				)
 			);
 		}
-
 		// phpcs:enable
 
 		if ( ! $result instanceof stdClass ) {
-			wp_send_json( (object) [
+			return ( (object) [
 				'assigned_count'    => 0,
 				'unassigned_count'  => 0,
 				'in_progress_count' => 0,
@@ -184,14 +210,15 @@ class Dashboard {
 		$result->in_progress_count = (int) $result->in_progress_count;
 		$result->completed_count   = (int) $result->completed_count;
 
-		wp_send_json( $result );
+		return $result;
 	}
 
-	public function get_status_overview() {
+	private function get_status_overview_data() {
 		global $wpdb;
 
-		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-		return $wpdb->get_results( "SELECT
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Implemented caching on upper level.
+		if ( current_user_can( 'manage_zenboards' ) ) {
+			return $wpdb->get_results( "SELECT
 				col.title,
 				col.slug,
 				COUNT(c.id) AS card_count
@@ -199,7 +226,41 @@ class Dashboard {
 				{$wpdb->prefix}zenboards_columns col
 				INNER JOIN {$wpdb->prefix}zenboards_cards c ON c.column_id = col.id
 				GROUP BY col.title, col.slug" );
+		} else {
+			return $wpdb->get_results(
+				$wpdb->prepare( "SELECT
+						col.title,
+						col.slug,
+						COUNT(c.id) AS card_count
+					FROM
+						{$wpdb->prefix}zenboards_columns AS col
+						LEFT JOIN {$wpdb->prefix}zenboards_cards AS c ON c.column_id = col.id
+					WHERE
+						col.board_id IN (
+							SELECT
+								board.id
+							FROM
+								{$wpdb->prefix}zenboards_boards AS board
+								INNER JOIN {$wpdb->prefix}zenboards_roles AS role ON role.object_id = board.project_id
+								AND role.object_type = 'project'
+								AND role.user_id = %d
+						)
+					GROUP BY
+						col.title, col.slug", get_current_user_id() )
+			);
+		}
 		// phpcs:enable
+	}
+
+	/**
+	 * @TODO: Need to remove this after frontend implementation of `dashboard/stats` API.
+	 */
+	public function get_overview() {
+		wp_send_json( $this->get_overview_data() );
+	}
+
+	public function get_status_overview() {
+		return $this->get_status_overview_data();
 	}
 
 	public function get_current_week_tasks() {
