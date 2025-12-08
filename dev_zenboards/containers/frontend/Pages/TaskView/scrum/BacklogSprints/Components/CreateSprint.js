@@ -66,8 +66,8 @@ const CreateSprint = ({ isOpen, onClose, getInitialValues, dateTime, setDateTime
             }}
             suffix='create-sprint'
         >
-            <Flex direction="column" gap={4}>
-                <Flex width={'100%'} gap={'20px'}>
+            <Flex direction="column" gap={6}>
+                <Flex width={'100%'} gap="16px">
                     <Flex width={'calc(100% - 24px)'} direction="column" gap={2}>
                         <Text as="label" m={0} fontSize="0.875rem" fontWeight="500" >
                             {__('Sprint name ', 'zenboards')}
@@ -83,7 +83,7 @@ const CreateSprint = ({ isOpen, onClose, getInitialValues, dateTime, setDateTime
                     </Flex>
                     <Flex width={'40%'} direction="column" gap={2}>
                         <Text as="label" m={0} fontSize="0.875rem" fontWeight="500" >
-                            {__('Duration', 'zenboards')}
+                            {__('Duration ', 'zenboards')}
                             <Span color="red">*</Span>
                         </Text>
                         <Select
@@ -99,10 +99,10 @@ const CreateSprint = ({ isOpen, onClose, getInitialValues, dateTime, setDateTime
                 <Flex flexDirection={'column'} gap={4} >
                     <Flex direction="column" gap={2} position="relative">
                         <Text as="label" m={0} fontSize="0.875rem" fontWeight="500" >
-                            {__('Start date', 'zenboards')}
+                            {__('Start date ', 'zenboards')}
                             <Span color="red">*</Span>
                         </Text>
-                        <Flex alignItems={'center'} gap={'20px'}>
+                        <Flex alignItems={'center'} gap="16px">
                             <DateTimePicker
                                 primaryColor={"blue"}
                                 value={dateTime.startDate}
@@ -142,7 +142,7 @@ const CreateSprint = ({ isOpen, onClose, getInitialValues, dateTime, setDateTime
                             {__('End date ', 'zenboards')}
                             <Span color="red">*</Span>
                         </Text>
-                        <Flex alignItems={'center'} gap={'20px'}>
+                        <Flex alignItems={'center'} gap="16px">
                             <DateTimePicker
                                 primaryColor={"blue"}
                                 value={dateTime.endDate}

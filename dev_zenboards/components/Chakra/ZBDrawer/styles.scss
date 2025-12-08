@@ -1,31 +1,35 @@
 body.zenboards-drawer-open {
-  &--end-xs{
-    margin-right: 300px;
-    transition: margin 0.3s ease;
-  }
-  &--end-sm{
-    margin-right: 406px;
-    transition: margin 0.3s ease;
-  }
-  &--end-md{
-    margin-right: 495px;
-    transition: margin 0.3s ease;
-  }
+    &--end-xs {
+        margin-right: 300px;
+        transition: margin 0.3s ease;
+    }
+
+    &--end-sm {
+        margin-right: 406px;
+        transition: margin 0.3s ease;
+    }
+
+    &--end-md {
+        margin-right: 495px;
+        transition: margin 0.3s ease;
+    }
 }
 
 body.zenboards-drawer-open {
-  &--start-xs{
-    margin-left: 300px;
-    transition: margin 0.3s ease;
-  }
-  &--start-sm{
-    margin-right: 406px;
-    transition: margin 0.3s ease;
-  }
-  &--start-md{
-    margin-right: 495px;
-    transition: margin 0.3s ease;
-  }
+    &--start-xs {
+        margin-left: 264px;
+        transition: margin 0.3s ease;
+    }
+
+    &--start-sm {
+        margin-left: 264px;
+        transition: margin 0.3s ease;
+    }
+
+    &--start-md {
+        margin-left: 264px;
+        transition: margin 0.3s ease;
+    }
 }
 
 .zenboards-drawer {
@@ -37,6 +41,7 @@ body.zenboards-drawer-open {
     visibility: hidden;
     transition: all 0.3s ease;
     z-index: 999;
+
     &--open {
         opacity: 1;
         visibility: visible;
@@ -51,7 +56,16 @@ body.zenboards-drawer-open {
     &--open.zenboards-drawer--end .zenboards-drawer__panel {
         transform: translateX(0);
     }
-    
+
+    &--start .zenboards-drawer__panel {
+        left: 0;
+        transform: translateX(-100%);
+    }
+
+    &--open.zenboards-drawer--start .zenboards-drawer__panel {
+        transform: translateX(0);
+    }
+
     &--xs {
         .zenboards-drawer__panel {
             width: 320px;
@@ -81,6 +95,7 @@ body.zenboards-drawer-open {
             width: 896px;
         }
     }
+
     &--full {
         .zenboards-drawer__panel {
             width: 100vw;

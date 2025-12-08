@@ -23,6 +23,7 @@ const ZBCustomDrawer = ({
     closeOnInteractOutside = false,
     initialFocusEl = null,
     shrinkPageOnOpen = false,
+    header = false,
     showCloseButton = true,
     suffix = "",
 }) => {
@@ -93,32 +94,34 @@ const ZBCustomDrawer = ({
                 )}
 
                 <div className="zenboards-drawer__panel">
-                    <Flex
-                        justifyContent="space-between"
-                        alignItems="center"
-                        padding="12px 24px"
-                        borderBottom="1px solid var(--zenboards-border-color)"
-                    >
-                        <Text fontSize="sm" fontWeight="semibold" lineHeight="28px">{title}</Text>
+                    {header && (
+                        <Flex
+                            justifyContent="space-between"
+                            alignItems="center"
+                            padding="12px 24px"
+                            borderBottom="1px solid var(--zenboards-border-color)"
+                        >
+                            <Text fontSize="sm" fontWeight="semibold" lineHeight="28px">{title}</Text>
 
-                        {resize ? (
-                            <Flex justifyContent="space-between" alignItems="center" gap="12px">
-                                <Button
-                                    size="xs"
-                                    variant="plain"
-                                    border="1px solid var(--zenboards-border-color)"
-                                    onClick={toggleDrawerSize}
-                                >
-                                    {sizeIcons[drawerSize]}
-                                </Button>
+                            {resize ? (
+                                <Flex justifyContent="space-between" alignItems="center" gap="12px">
+                                    <Button
+                                        size="xs"
+                                        variant="plain"
+                                        border="1px solid var(--zenboards-border-color)"
+                                        onClick={toggleDrawerSize}
+                                    >
+                                        {sizeIcons[drawerSize]}
+                                    </Button>
 
-                            </Flex>
-                        ) : (
-                            showCloseButton && <CloseButton onClick={handleClose} size="xs" />
-                        )}
-                    </Flex>
+                                </Flex>
+                            ) : (
+                                showCloseButton && <CloseButton onClick={handleClose} size="xs" />
+                            )}
+                        </Flex>
+                    )}
 
-                    <Box p={6}>
+                    <Box p={6} className="zenboards-drawer__body">
                         {children}
                     </Box>
 

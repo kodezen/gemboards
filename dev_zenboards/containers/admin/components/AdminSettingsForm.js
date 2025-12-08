@@ -5,34 +5,7 @@ import { useFormikContext } from 'formik';
 import Select from 'react-select';
 import Checkbox from '@ZBComponents/Formik/Checkbox';
 import SettingsUploadImage from '@ZBComponents/SettingUploadImage';
-import { notification_position, path, site_url, title } from '@ZBUtils/helper';
-
-const notificationPositions = [
-    {
-        label: __("Top Left", "zenboards"),
-        value: "top-left",
-    },
-    {
-        label: __("Top Center", "zenboards"),
-        value: "top-center",
-    },
-    {
-        label: __("Top Right", "zenboards"),
-        value: "top-right",
-    },
-    {
-        label: __("Bottom Left", "zenboards"),
-        value: "bottom-left",
-    },
-    {
-        label: __("Bottom Center", "zenboards"),
-        value: "bottom-center",
-    },
-    {
-        label: __("Bottom Right", "zenboards"),
-        value: "bottom-right",
-    },
-];
+import { notification_position, notificationPositions, path, site_url, title } from '@ZBUtils/helper';
 
 const AdminSettingsForm = () => {
     const { setFieldValue, values } = useFormikContext();

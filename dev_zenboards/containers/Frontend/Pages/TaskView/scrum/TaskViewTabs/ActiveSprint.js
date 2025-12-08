@@ -1,6 +1,6 @@
 import React, { useEffect } from "react";
 import { __ } from "@wordpress/i18n";
-import { Box, Flex, Icon, Text } from "@chakra-ui/react";
+import { Box, Button, Flex, Icon, Text } from "@chakra-ui/react";
 import { closestCenter, DndContext, DragOverlay, rectIntersection } from "@dnd-kit/core";
 import SortableCardPlaceholder from "../../components/SortableCardPlacholder";
 import { horizontalListSortingStrategy, SortableContext } from "@dnd-kit/sortable";
@@ -154,25 +154,18 @@ const ActiveSprint = ({
                             onClick={() => setOpenColumnInput(true)}
                         >
                             {!openColumnInput && (
-                                <Flex
+                                <Button
                                     width="fit-content"
                                     alignItems="center"
                                     gap="2px"
                                     p="6px 10px"
                                     border="1px dashed var(--zenboards-border-color)"
                                     borderRadius="4px"
-                                    cursor="pointer"
+                                    variant="4px"
+                                    marginBottom="24px"
                                 >
-                                    <Icon as={GoPlus} size="sm" />
-                                    <Text
-                                        fontSize="14px"
-                                        whiteSpace="nowrap"
-                                        fontWeight="600"
-                                        color="var(--zenboards-text-color)"
-                                    >
-                                        {__("Add Another List", "zenboards")}
-                                    </Text>
-                                </Flex>
+                                    <Icon as={GoPlus} size="sm" /> {__("Add stage", "zenboards")}
+                                </Button>
                             )}
 
                             {openColumnInput && (

@@ -1,6 +1,6 @@
 import { __ } from '@wordpress/i18n';
 import React from 'react';
-import ReactFormikModal from '@ZBComponents/Modal/ReactFormikModal';
+import ZBChakraModal from '@ZBComponents/Modal/ZBChakraModal';
 import CreateFolderForminner from './CreateFolderForminner';
 import { useDispatch, useSelector } from 'react-redux';
 import { createFolder } from '@ZBRedux/slices/projectSlice/folderActions';
@@ -47,22 +47,20 @@ const CreateFolder = ({ openModal, onRequestClose, project_id, id }) => {
   }
 
   return (
-    <ReactFormikModal
-      title={__(id ? 'Update Folder' : 'Create Folder', 'zenboards')}
-      isOpen={openModal}
-      onRequestClose={onRequestClose}
-      submitButtonLabel={__(id ? 'Update' : 'Create', 'zenboards')}
-      suffix="projects"
-      size="small"
+    <ZBChakraModal
+      label={__(id ? 'Update Folder' : 'Create Folder', 'zenboards')}
+      open={openModal}
+      onOpenChange={onRequestClose}
       formik={{
         enableReinitialize: true,
         initialValues: initialValues(id, folders),
         onSubmit: onSubmitHandler,
       }}
+      submitButtonLabel={__(id ? 'Update' : 'Create', 'zenboards')}
+      suffix="projects"
     >
       <CreateFolderForminner />
-    </ReactFormikModal>
-
+    </ZBChakraModal>
   );
 };
 
