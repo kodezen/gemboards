@@ -34,3 +34,4 @@ bin
 tests
 phpunit.xml.dist
 includes/factories
+.phpunit.result.cache

@@ -11,3 +11,4 @@ assets/js/*.txt
 **/*.map
 prepros.config
 .DS_Store
+.phpunit.result.cache

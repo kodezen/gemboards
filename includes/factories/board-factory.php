@@ -63,15 +63,18 @@ class BoardFactory extends ZenboardsFactory {
 		$columns = [
 			[
 				'title' => 'To Do',
-				'color' => '#141A24'
+				'color' => '#141A24',
+				'sort_order' => 1,
 			],
 			[
 				'title' => 'In Progress',
-				'color' => '#EA580C'
+				'color' => '#EA580C',
+				'sort_order' => 2,
 			],
 			[
 				'title' => 'Done',
-				'color' => '#22A06B'
+				'color' => '#22A06B',
+				'sort_order' => 3,
 			]
 		];
 		foreach ( $columns as $column_data ) {
@@ -80,6 +83,7 @@ class BoardFactory extends ZenboardsFactory {
 			$column->set_title( $column_data['title'] );
 			$column->set_slug( sanitize_title( $column_data['title'] ) );
 			$column->set_color( $column_data['color'] );
+			$column->set_sort_order( $column_data['sort_order'] );
 			$column->save();
 		}
 

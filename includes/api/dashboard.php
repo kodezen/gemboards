@@ -382,7 +382,7 @@ class Dashboard {
 			];
 		}
 
-		wp_send_json( $card_data );
+		return rest_ensure_response( $card_data );
 	}
 
 	private function normalize_terms( $terms ): array {

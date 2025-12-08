@@ -1,1 +1,0 @@
-{"version":1,"defects":[],"times":{"Test_Dashboard_Api::test_register_routes":0.038,"Test_Dashboard_Api::test_blocks_unauthorized_users":0.031,"Test_Dashboard_Api::test_stats_endpoint":0.038}}
