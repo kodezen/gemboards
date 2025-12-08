@@ -10,13 +10,12 @@ import { useLocation, useNavigate } from "react-router-dom"
 import CreateProject from "@ZBComponents/ProjectsManagement/CreateProject";
 import ZBCustomDrawer from "@ZBComponents/Chakra/ZBDrawer/ZBCustomDrawer";
 import { plugin_root_url } from "@ZBUtils/helper";
-
+import ZenBoardsTooltip from "@ZBComponents/ZenBoardsTooltip";
 //icons
 import { RxDashboard } from "react-icons/rx";
 import { IoSettingsOutline } from "react-icons/io5";
 import { IoIosArrowForward } from "react-icons/io";
 import { TbLayoutSidebarLeftExpand, TbLayoutSidebarRightExpand } from "react-icons/tb";
-import ZenBoardsTooltip from "@ZBComponents/ZenBoardsTooltip";
 
 const mainItems = [
   { title: "Dashboard", icon: RxDashboard, url: "/", },

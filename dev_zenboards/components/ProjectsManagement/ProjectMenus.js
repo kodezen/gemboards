@@ -11,14 +11,13 @@ import { reactRenderIcon } from '@ZBComponents/IconPicker/helper';
 import { showNotification } from '@ZBRedux/slices/notificationSlice/notificationSlice';
 import { useLocation, useNavigate } from 'react-router-dom';
 import FolderMap from './FolderMap';
-
+import SidebarSkeleton from '@ZBComponents/Skeletons/SidebarSkeleton';
 //icons
 import { GoPlus } from 'react-icons/go';
 import { FaRegTrashAlt } from 'react-icons/fa';
 import { LuPencil } from 'react-icons/lu';
 import { folderIcon, projectIcon, scrumIcon } from '../../../assets/icons';
 import { plusIcon } from '../../../assets/staticIcons';
-import SidebarSkeleton from '@ZBComponents/Skeletons/SidebarSkeleton';
 
 const ProjectMenus = ({ setId, setOpenModal, toggleOpen, loading }) => {
     const projects = useSelector(state => state.projects);

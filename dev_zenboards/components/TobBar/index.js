@@ -8,12 +8,12 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { current_user_id, makeRequest, site_url, plugin_root_url } from '@ZBUtils/helper';
 import { getProfileSettings } from '@ZBRedux/slices/settingSlice/settingSlice';
 import UserNotification from '@ZBComponents/UserNotification';
+import ZenBoardsTooltip from '@ZBComponents/ZenBoardsTooltip';
 //icons
 import { IoSettingsOutline } from "react-icons/io5";
 import { MdLogout } from 'react-icons/md';
 import { RiArrowDownSLine } from 'react-icons/ri';
 import { TbLayoutSidebarLeftExpand, TbLayoutSidebarRightExpand } from 'react-icons/tb';
-import ZenBoardsTooltip from '@ZBComponents/ZenBoardsTooltip';
 
 const TopBar = ({ setToggleOpen, toggleOpen }) => {
     const [searchQuery, setSearchQuery] = useState('');

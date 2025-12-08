@@ -1,5 +1,5 @@
 import React from 'react';
-import { Box, HStack, SkeletonText, Stack } from '@chakra-ui/react';
+import { Box, HStack, SkeletonText } from '@chakra-ui/react';
 
 const ProjectBreadCrumbSkeleton = () => {
     return (
