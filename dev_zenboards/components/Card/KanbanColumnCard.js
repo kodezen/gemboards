@@ -37,7 +37,7 @@ const KanbanColumnCard = ({
     formCard,
     setOpenAddDate,
 }) => {
-    const boards = useSelector(state => state.boards.data)
+    const boards = useSelector(state => state.boards.data);
     return (
         <>
             {isListTab ? (
