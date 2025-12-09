@@ -45,13 +45,13 @@ export const updateCard = createAsyncThunk('zenBoards/updateCard', async (cardDa
     if (cardData?.labels && cardData?.labels.length > 0) cardData.labels = cardData?.labels?.map(item => item.slug);
     const res = await makeRequest('create_card', { ...cardData });
 
-    thunkAPI.dispatch(
-      showNotification({
-        message: __('Card updated successfully', 'zenboards'),
-        isShow: true,
-        type: 'success',
-      })
-    );
+    // thunkAPI.dispatch(
+    //   showNotification({
+    //     message: __('Card updated successfully', 'zenboards'),
+    //     isShow: true,
+    //     type: 'success',
+    //   })
+    // );
 
     return {
       data: res,

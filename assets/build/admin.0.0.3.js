@@ -4449,11 +4449,13 @@ const removeMemberFromCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.cr
       ...memberData
     } = payloadData;
     return (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_1__.makeRequest)('remove_card_users', memberData).then(res => {
-      thunkAPI.dispatch((0,_ZBRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_3__.showNotification)({
-        message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Member removed from card successfully', 'zenboards'),
-        isShow: true,
-        type: 'success'
-      }));
+      // thunkAPI.dispatch(
+      //     showNotification({
+      //         message: __('Member removed from card successfully', 'zenboards'),
+      //         isShow: true,
+      //         type: 'success',
+      //     })
+      // );
       return {
         res,
         board_id: payloadData.board_id,
@@ -4541,11 +4543,15 @@ const updateCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncT
     const res = await (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_1__.makeRequest)('create_card', {
       ...cardData
     });
-    thunkAPI.dispatch((0,_ZBRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_3__.showNotification)({
-      message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Card updated successfully', 'zenboards'),
-      isShow: true,
-      type: 'success'
-    }));
+
+    // thunkAPI.dispatch(
+    //   showNotification({
+    //     message: __('Card updated successfully', 'zenboards'),
+    //     isShow: true,
+    //     type: 'success',
+    //   })
+    // );
+
     return {
       data: res,
       cardData

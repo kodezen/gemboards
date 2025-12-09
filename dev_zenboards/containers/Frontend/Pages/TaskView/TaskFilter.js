@@ -175,7 +175,7 @@ const TaskFilter = ({
                         onClick={() => toggleFilterItem('assignee')}
                         cursor="pointer"
                       >
-                        {filterItem?.assignee ? <Icon as={RiArrowDownSLine} boxSize="16px" /> : <Icon as={RiArrowRightSLine} boxSize="16px" />}
+                        <Icon as={filterItem?.assignee ? RiArrowDownSLine : RiArrowRightSLine} boxSize="16px" />
                         <Text color="var(--zenboards-font-black)" fontSize="14px" fontWeight="500" lineHeight="20px">
                           {__('Assignee', 'zenboards')}
                         </Text>
@@ -188,7 +188,7 @@ const TaskFilter = ({
                             <Checkbox.Control />
                             <Checkbox.Label display="flex" gap="8px" alignItems="center" fontSize="16px" fontWeight="500">
                               <Box bg="var(--zenboards-border-color)" borderRadius="50%" p="5px">
-                                <FiUsers boxSize="14px" />
+                                <Icon as={FiUsers} boxSize="14px" />
                               </Box>
                               <Text color="var(--zenboards-font-color)" fontSize="14px" fontWeight="400">
                                 {__('No assignee', 'zenboards')}
@@ -204,7 +204,7 @@ const TaskFilter = ({
                               <Avatar.Fallback name={__('Assigned to me', 'zenboards')} />
                             </Avatar.Root> */}
                               <Box bg="var(--zenboards-border-color)" borderRadius="50%" p="5px">
-                                <FiUsers boxSize="14px" />
+                                <Icon as={FiUsers} boxSize="14px" />
                               </Box>
                               <Text color="var(--zenboards-font-color)" fontSize="14px" fontWeight="400">
                                 {__('Assigned to me', 'zenboards')}
@@ -239,7 +239,7 @@ const TaskFilter = ({
                       onClick={() => toggleFilterItem('creator')}
                       cursor="pointer"
                     >
-                      {filterItem?.creator ? <Icon as={RiArrowDownSLine} boxSize="16px" /> : <Icon as={RiArrowRightSLine} boxSize="16px" />}
+                      <Icon as={filterItem?.creator ? RiArrowDownSLine : RiArrowRightSLine} boxSize="16px" />
                       <Text color="var(--zenboards-font-black)" fontSize="14px" fontWeight="500">
                         {__('Filter by creator', 'zenboards')}
                       </Text>

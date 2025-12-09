@@ -3,10 +3,9 @@ import { Text, Flex, Input, Textarea, Button, Tag, Avatar, AvatarGroup, Span, Bo
 import { Field, useFormikContext } from 'formik';
 import { __ } from '@wordpress/i18n';
 import ItemBackground from '@ZBComponents/ItemBackground/ItemBackground';
-import { generateSlug, makeRequest } from '@ZBUtils/helper';
+import { generateSlug } from '@ZBUtils/helper';
 import { useDispatch, useSelector } from 'react-redux';
 import { getAllUsers } from '@ZBRedux/slices/settingSlice/settingSlice';
-import { showNotification } from "@ZBRedux/slices/notificationSlice/notificationSlice";
 import { reactRenderIcon } from '@ZBComponents/IconPicker/helper';
 import { MdOutlineSettings } from 'react-icons/md';
 import ZenBoardsTooltip from '@ZBComponents/ZenBoardsTooltip';
@@ -27,7 +26,6 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 	})) : []);
 	const [search, setSearch] = useState("");
 	const [searchSelectedMembers, setSearchSelectedMembers] = useState("");
-	const [loading, setLoading] = useState(false);
 	const [addRole, setAddRole] = useState('member');
 
 	const roleSelect = [
@@ -47,44 +45,6 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 			}))
 		)
 	}
-
-	// Load all WordPress users
-	// useEffect(() => {
-	// 	const loadData = () => {
-	// 		setLoading(true);
-	// 		dispatch(getAllUsers()).then(({ payload }) => {
-	// 			const formattedUsers = payload.users?.map((user) => ({
-	// 				id: user?.id,
-	// 				name: user?.name,
-	// 				avatar: user?.avatar_url,
-	// 				email: user?.email || `user${user?.id}@example.com`
-	// 			}));
-	// 			setTotalWPUsers(formattedUsers);
-	// 			setLoading(false);
-	// 		});
-	// 	};
-	// 	if(!users?.length) {
-	// 		loadData();
-	// 	}
-	// }, []);
-
-	// Filter users for adding (exclude already selected)
-	// useEffect(() => {
-	// 	if (search) {
-	// 		const selectedMemberIds = (values.selectedMembers || []).map(m => m.id);
-	// 		const filtered = totalWPUsers.filter(user => {
-	// 			if (selectedMemberIds.includes(user?.id)) return false;
-	// 			const searchLower = search.toLowerCase();
-	// 			return (
-	// 				user?.name.toLowerCase().includes(searchLower) ||
-	// 				user?.email.toLowerCase().includes(searchLower)
-	// 			);
-	// 		});
-	// 		setFilteredUsers(filtered);
-	// 	} else {
-	// 		setFilteredUsers([]);
-	// 	}
-	// }, [search, totalWPUsers, values.selectedMembers]);
 
 	useEffect(() => {
 		if (values.id) {
@@ -126,14 +86,6 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 			setFieldValue('selectedMembers', [...currentMembers, { ...user, role: addRole }]);
 			setSearch("");
 			setAddRole('member');
-
-			dispatch(
-				showNotification({
-					message: __('Member added successfully.', 'zenboards'),
-					isShow: true,
-					type: 'success',
-				})
-			);
 		}
 	};
 
@@ -142,22 +94,7 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 		setFieldValue('selectedMembers', currentMembers.filter(m => m.id !== userId));
 	};
 
-	const handleAddMemberToProject = (payload) => {
-		// dispatch(addProjectMember({
-		// 	user_id: payload.id,
-		// 	id: values?.id,
-		// 	role: addRole,
-		// 	addedUserData: payload
-		// }))
-
-		// dispatch(
-		// 	showNotification({
-		// 		message: __('Member added successfully.', 'zenboards'),
-		// 		isShow: true,
-		// 		type: 'success',
-		// 	})
-		// );
-
+	const handleAddMemberToProject = () => {
 		setSearch("");
 		setAddRole('member');
 	};
