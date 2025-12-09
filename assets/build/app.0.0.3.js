@@ -9693,7 +9693,6 @@ const ProjectMenus = ({
           lineHeight: "16px",
           color: "var(--zenboards-font-black)",
           justifyContent: "flex-start",
-          ml: 4,
           _hover: {
             bg: "var(--zenboards-secondary-color)"
           },
