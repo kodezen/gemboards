@@ -1,5 +1,5 @@
 import React from 'react';
-import { Box, Text, Flex, Input, Textarea, Tag, HStack, Icon } from '@chakra-ui/react';
+import { Box, Text, Flex, Input, Textarea, Tag, HStack, Icon, Span } from '@chakra-ui/react';
 import { Field, useFormikContext } from 'formik';
 import { __ } from '@wordpress/i18n';
 import Select from 'react-select';
@@ -23,7 +23,8 @@ const CreateBoardFormInner = () => {
 		<Flex flexDirection="column" gap="24px">
 			<Flex direction="column" gap="6px" width="100%">
 				<Text fontSize="14px" fontWeight="500" as={'label'}>
-					{__('Icon & name', 'zenboards')}
+					{__('Icon & name ', 'zenboards')}
+					<Span color="red">*</Span>
 				</Text>
 
 				<Flex gap="12px">
@@ -79,7 +80,8 @@ const CreateBoardFormInner = () => {
 
 			<Flex direction="column" gap="6px" width="100%">
 				<Text fontSize="14px" fontWeight="500" as="label">
-					{__('Board Type', 'zenboards')}
+					{__('Board Type ', 'zenboards')}
+					<Span color="red">*</Span>
 				</Text>
 
 				<Select

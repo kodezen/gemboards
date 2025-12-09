@@ -170,7 +170,7 @@ const CreateProject = ({ toggleOpen }) => {
 				}}
 				submitButtonLabel={__(id ? 'Update' : 'Create', 'zenboards')}
 				disableSubmit={values => !values?.title}
-				disableContent={__('Add project name', 'zenboards')}
+				disableContent={__('Project name is required', 'zenboards')}
 				suffix="create-projects"
 			>
 				<CreateProjectFormInner drawerOpen={drawerOpen} setDrawerOpen={setDrawerOpen} />

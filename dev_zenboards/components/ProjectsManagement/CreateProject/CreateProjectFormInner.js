@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Text, Flex, Input, Textarea, Button, Tag, Avatar, AvatarGroup, Span, } from '@chakra-ui/react';
+import { Text, Flex, Input, Textarea, Button, Tag, Avatar, AvatarGroup, Span, Box, } from '@chakra-ui/react';
 import { Field, useFormikContext } from 'formik';
 import { __ } from '@wordpress/i18n';
 import ItemBackground from '@ZBComponents/ItemBackground/ItemBackground';
@@ -17,14 +17,14 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 	const { values, setFieldValue } = useFormikContext();
 	const dispatch = useDispatch();
 	const users = useSelector(state => state.settings.users)
-	const {projectMembers} = useSelector(state => state.projects)
+	const { projectMembers } = useSelector(state => state.projects)
 	const [totalWPUsers, setTotalWPUsers] = useState([]);
 	const [filteredUsers, setFilteredUsers] = useState(users.length > 0 ? users.map((user) => ({
-					id: user?.user_id,
-					name: user?.name,
-					avatar: user?.avatar_url,
-					email: user?.email || `user${user?.id}@example.com`
-				})) : []);
+		id: user?.user_id,
+		name: user?.name,
+		avatar: user?.avatar_url,
+		email: user?.email || `user${user?.id}@example.com`
+	})) : []);
 	const [search, setSearch] = useState("");
 	const [searchSelectedMembers, setSearchSelectedMembers] = useState("");
 	const [loading, setLoading] = useState(false);
@@ -36,8 +36,8 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 	];
 
 	const fetchUsers = async (keyword) => {
-		const { payload: { users }} = await dispatch(getAllUsers({search: keyword}));
-		
+		const { payload: { users } } = await dispatch(getAllUsers({ search: keyword }));
+
 		setFilteredUsers(
 			users?.map((user) => ({
 				id: user?.id,
@@ -88,7 +88,7 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 
 	useEffect(() => {
 		if (values.id) {
-			if(projectMembers[values?.id]) {
+			if (projectMembers[values?.id]) {
 				const selectedMember = projectMembers[values?.id]?.map(m => {
 					return {
 						id: m?.user_id,
@@ -97,10 +97,10 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 						avatar: m?.user?.avatar,
 					}
 				});
-				
+
 				setFieldValue('selectedMembers', selectedMember);
 			} else {
-				dispatch(getProjectMembers(values.id)).then(({payload: {members}}) => {
+				dispatch(getProjectMembers(values.id)).then(({ payload: { members } }) => {
 					const selectedMember = members.map(m => {
 						return {
 							id: m?.user_id,
@@ -179,12 +179,18 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 				</Text>
 
 				<Flex gap="12px" alignItems="center">
-					<ItemBackground
-						defaultIcon={reactRenderIcon(values?.icon)}
-						defaultColor={values?.color}
-						onColorChange={(color) => setFieldValue('color', color)}
-						onIconChange={(icon) => setFieldValue('icon', icon)}
-					/>
+					<Box
+						border='1px solid var(--zenboards-border-color)'
+						borderRadius="4px"
+						padding="5px"
+					>
+						<ItemBackground
+							defaultIcon={reactRenderIcon(values?.icon)}
+							defaultColor={values?.color}
+							onColorChange={(color) => setFieldValue('color', color)}
+							onIconChange={(icon) => setFieldValue('icon', icon)}
+						/>
+					</Box>
 					<Field
 						name="title"
 						as={Input}

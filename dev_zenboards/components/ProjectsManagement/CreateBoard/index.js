@@ -7,6 +7,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { createBoard, updateBoard } from '@ZBRedux/slices/BoardSlice/BoardSlice';
 import { createColumn } from '@ZBRedux/slices/BoardSlice/columns/columns';
 import { addMemberToBoard } from '@ZBRedux/slices/BoardSlice/boardMember/boardMember';
+import { showNotification } from '@ZBRedux/slices/notificationSlice/notificationSlice';
 
 const CreateBoard = ({ onRequestClose, isOpen, project_id, folder_id, id = null, boardType = 'kanban' }) => {
   const boards = useSelector(state => state.boards);
@@ -14,6 +15,16 @@ const CreateBoard = ({ onRequestClose, isOpen, project_id, folder_id, id = null,
   const dispatch = useDispatch();
 
   const onSubmitHandler = (values, actions) => {
+    if (values?.board_title || values?.board_title.trim() === "") {
+      dispatch(
+        showNotification({
+          message: __('Board name is required', 'zenboards'),
+          isShow: true,
+          type: 'error',
+        })
+      );
+      return;
+    }
     if (id || values.board_id) {
       const boardId = id || values.board_id;
       const updateData = {
@@ -99,6 +110,8 @@ const CreateBoard = ({ onRequestClose, isOpen, project_id, folder_id, id = null,
         onSubmit: onSubmitHandler,
       }}
       submitButtonLabel={__(id ? 'Update' : 'Create', 'zenboards')}
+      disableSubmit={values => !values?.board_title}
+      disableContent={__('Board name is required', 'zenboards')}
       suffix="create-board"
     >
       <CreateBoardFormInner />
