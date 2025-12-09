@@ -4,6 +4,7 @@ import {
 	Flex,
 	Input,
 	VStack,
+	Span,
 } from '@chakra-ui/react';
 import { Field, useFormikContext } from 'formik';
 import React from 'react';
@@ -23,7 +24,8 @@ const CreateFolderForminner = () => {
 		>
 			<Box spaceY="6px" width="100%">
 				<Text fontSize="14px" fontWeight=" 500" as={'label'}>
-					{__('Name', 'zenboards')}
+					{__('Name ', 'zenboards')}
+					<Span color="red">*</Span>
 				</Text>
 				<Field
 					name="folder_title"

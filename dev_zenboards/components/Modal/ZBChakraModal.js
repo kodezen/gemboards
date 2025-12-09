@@ -89,7 +89,7 @@ const ZBChakraModal = ({
                                         </Dialog.Footer>
                                     )}
 
-                                    <Dialog.CloseTrigger asChild top="12px" right="16px">
+                                    <Dialog.CloseTrigger asChild top="16px" right="16px">
                                         <CloseButton size="xs" />
                                     </Dialog.CloseTrigger>
                                 </Dialog.Content>

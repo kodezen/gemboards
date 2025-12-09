@@ -57,7 +57,9 @@ const CreateFolder = ({ openModal, onRequestClose, project_id, id }) => {
         onSubmit: onSubmitHandler,
       }}
       submitButtonLabel={__(id ? 'Update' : 'Create', 'zenboards')}
-      suffix="projects"
+      disableSubmit={values => !values?.folder_title}
+			disableContent={__('Folder title is required', 'zenboards')}
+      suffix="folder"
     >
       <CreateFolderForminner />
     </ZBChakraModal>
