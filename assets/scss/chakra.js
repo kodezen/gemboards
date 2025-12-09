@@ -108,3 +108,27 @@ export const cancelSm = {
     justifyContent: "flex-start",
     boxShadow: "0 0 0 1px #CBD1D7 inset;",
 }
+
+export const createBtn = {
+    bg: "var(--zenboards-primary-color)",
+    lineHeight: "20px",
+    fontSize: "14px",
+    fontWeight: "400",
+    width: "auto",
+    height: "auto",
+    minWidth: "auto",
+    padding: "8px 14px",
+}
+
+export const cancelBtn = {
+    bg: "transparent",
+    color: "var(--zenboards-font-black)",
+    border: "1px solid var(--zenboards-border-color)",
+    lineHeight: "20px",
+    fontSize: "14px",
+    fontWeight: "400",
+    width: "auto",
+    height: "auto",
+    minWidth: "auto",
+    padding: "8px 14px",
+}

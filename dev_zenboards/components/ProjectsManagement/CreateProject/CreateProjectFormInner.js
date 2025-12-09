@@ -1,7 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import {
-	Text, Flex, Input, Textarea, Button, Tag, Avatar, AvatarGroup,
-} from '@chakra-ui/react';
+import { Text, Flex, Input, Textarea, Button, Tag, Avatar, AvatarGroup, Span, } from '@chakra-ui/react';
 import { Field, useFormikContext } from 'formik';
 import { __ } from '@wordpress/i18n';
 import ItemBackground from '@ZBComponents/ItemBackground/ItemBackground';
@@ -176,7 +174,8 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 		<Flex flexDirection="column" gap="24px">
 			<Flex direction="column" gap="6px" width="100%">
 				<Text fontSize="14px" fontWeight="500">
-					{__('Color & name', 'zenboards')}
+					{__('Color & name ', 'zenboards')}
+					<Span color="red">*</Span>
 				</Text>
 
 				<Flex gap="12px" alignItems="center">
@@ -257,8 +256,9 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 					</Text>
 					<ZenBoardsTooltip
 						content={(values?.id || values?.id !== 0) ? __('Add new member', 'zenboards') : __('Please create the project first, to add member', 'zenboards')}
-						variant='black'
+						suffix='disable'
 						showDelay={0}
+						delay={0}
 					>
 						<Button size="sm" variant="outline" onClick={() => setDrawerOpen(true)} disabled={values?.id === 0}>
 							<MdOutlineSettings /> {__('Manage', 'zenboards')}

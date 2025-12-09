@@ -10,6 +10,7 @@ import { current_user_id, initialColumnData } from '@ZBUtils/helper';
 import { createColumn } from '@ZBRedux/slices/BoardSlice/columns/columns';
 import { getFolders } from '@ZBRedux/slices/projectSlice/folderActions';
 import ProjectMenus from '../ProjectMenus';
+import { showNotification } from '@ZBRedux/slices/notificationSlice/notificationSlice';
 
 const CreateProject = ({ toggleOpen }) => {
 	const projects = useSelector(state => state?.projects);
@@ -37,6 +38,16 @@ const CreateProject = ({ toggleOpen }) => {
 	}, []);
 
 	const onSubmitHandler = async (values, actions) => {
+		if (values?.title || values?.title.trim() === "") {
+			dispatch(
+				showNotification({
+					message: __('Project name is required', 'zenboards'),
+					isShow: true,
+					type: 'error',
+				})
+			);
+			return;
+		}
 		actions.setSubmitting(true)
 		try {
 			if (!values?.id) {
@@ -158,6 +169,8 @@ const CreateProject = ({ toggleOpen }) => {
 					onSubmit: onSubmitHandler,
 				}}
 				submitButtonLabel={__(id ? 'Update' : 'Create', 'zenboards')}
+				disableSubmit={values => !values?.title}
+				disableContent={__('Add project name', 'zenboards')}
 				suffix="create-projects"
 			>
 				<CreateProjectFormInner drawerOpen={drawerOpen} setDrawerOpen={setDrawerOpen} />

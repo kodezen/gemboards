@@ -189,4 +189,19 @@
             border-color: transparent transparent var(--zenboards-font-black) transparent;
         }
     }
+
+    &--disable {
+        .zenboards-tooltip__box {
+            color: #fff;
+            background: var(--zenboards-font-black);
+            padding: 4px 8px;
+            box-shadow: var(--zenboards-box-shadow);
+            font-size: 12px;
+            font-weight: 400;
+            line-height: 20px;
+        }
+        .zenboards-tooltip__arrow--top {
+            border-color: var(--zenboards-font-black) transparent transparent transparent;
+        }
+    }
 }
