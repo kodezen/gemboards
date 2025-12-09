@@ -7397,7 +7397,7 @@ const CreateBoard = ({
   const boards = (0,react_redux__WEBPACK_IMPORTED_MODULE_5__.useSelector)(state => state.boards);
   const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_5__.useDispatch)();
   const onSubmitHandler = (values, actions) => {
-    if (values?.board_title || values?.board_title.trim() === "") {
+    if (!values?.board_title || !values?.board_title.trim() === "") {
       dispatch((0,_ZBRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_9__.showNotification)({
         message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Board name is required', 'zenboards'),
         isShow: true,
@@ -8451,7 +8451,7 @@ const CreateProject = ({
     setLoading(false);
   }, []);
   const onSubmitHandler = async (values, actions) => {
-    if (values?.title || values?.title.trim() === "") {
+    if (!values?.title || !values?.title.trim() === "") {
       dispatch((0,_ZBRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_12__.showNotification)({
         message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Project name is required', 'zenboards'),
         isShow: true,

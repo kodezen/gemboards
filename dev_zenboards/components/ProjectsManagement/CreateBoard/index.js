@@ -15,7 +15,7 @@ const CreateBoard = ({ onRequestClose, isOpen, project_id, folder_id, id = null,
   const dispatch = useDispatch();
 
   const onSubmitHandler = (values, actions) => {
-    if (values?.board_title || values?.board_title.trim() === "") {
+    if (!values?.board_title || !values?.board_title.trim() === "") {
       dispatch(
         showNotification({
           message: __('Board name is required', 'zenboards'),

@@ -38,7 +38,7 @@ const CreateProject = ({ toggleOpen }) => {
 	}, []);
 
 	const onSubmitHandler = async (values, actions) => {
-		if (values?.title || values?.title.trim() === "") {
+		if (!values?.title || !values?.title.trim() === "") {
 			dispatch(
 				showNotification({
 					message: __('Project name is required', 'zenboards'),
