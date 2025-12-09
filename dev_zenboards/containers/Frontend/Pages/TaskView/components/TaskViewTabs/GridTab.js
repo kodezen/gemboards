@@ -13,7 +13,7 @@ import {
 } from "@dnd-kit/sortable";
 import { GoPlus } from "react-icons/go";
 import SortableColumn from "../SortableColumn/SortableColumn";
-import SortableCardPlaceholder from "../SortableCardPlacholder";
+import SortableGridPlaceholder from "../SortableGridPlaceholder";
 import AddColumnListForm from "../AddColumnListForm";
 import GridTabSkeleton from "@ZBComponents/Skeletons/GridTabSkeleton";
 
@@ -101,7 +101,7 @@ const GridTab = ({
                             {/* =============== Drag Overlay (ghost preview) =============== */}
                             <DragOverlay dropAnimation={{ duration: 200, easing: "ease" }}>
                                 {(activeCard || activeColumn) && (
-                                    <SortableCardPlaceholder
+                                    <SortableGridPlaceholder
                                         card={activeCard}
                                         column={activeColumn}
                                         isOverlay
