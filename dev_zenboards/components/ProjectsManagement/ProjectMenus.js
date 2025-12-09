@@ -119,7 +119,7 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen, loading }) => {
 
     return (
         <>
-            <Flex justify="space-between" align="center" gap={1} padding="8px 0" m="4px 0">
+            <Flex justify="space-between" align="center" gap={1} padding="8px 16px 8px 0" m="4px 0">
                 <Text fontSize="12px" fontWeight="500" lineHeight="16px" color="var(--zenboards-font-color)" p={1}>
                     {__('PROJECT', 'zenboards')}
                 </Text>
@@ -169,13 +169,7 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen, loading }) => {
                         </>
                     )}
 
-                    {(!current_user_can.manage_options && projects.data?.length === 0) && (
-                        <Text fontSize="14px" fontWeight="500" lineHeight="16px" textAlign="center" padding=" 0 16px 0px 16px">
-                            {__(`You don't have any projects assigned yet.`, 'zenboards')}
-                        </Text>
-                    )}
-
-                    <Box maxHeight="calc(100% - 182px)" overflowY="auto" padding="0px 0px 16px 0px"
+                    <Box maxHeight="calc(100% - 86px)" overflowY="auto" padding="0px 0px 16px 0px"
                         css={{
                             '&::-webkit-scrollbar': {
                                 width: '8px',

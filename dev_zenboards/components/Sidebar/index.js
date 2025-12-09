@@ -98,7 +98,7 @@ const ZBSidebar = ({ toggleOpen, setToggleOpen }) => {
               borderRadius: '9999px',
             },
           }}
-          p="0px 16px"
+          p="0px 0px 0px 16px"
         >
           <CreateProject toggleOpen={toggleOpen} />
         </Box>

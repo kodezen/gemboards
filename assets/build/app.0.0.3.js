@@ -9653,7 +9653,7 @@ const ProjectMenus = ({
       justify: "space-between",
       align: "center",
       gap: 1,
-      padding: "8px 0",
+      padding: "8px 16px 8px 0",
       m: "4px 0",
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_23__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Text, {
         fontSize: "12px",
@@ -9703,15 +9703,8 @@ const ProjectMenus = ({
             boxSize: "16px"
           }), " ", (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Create project', 'zenboards')]
         })
-      }), !_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_12__.current_user_can.manage_options && projects.data?.length === 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_23__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Text, {
-        fontSize: "14px",
-        fontWeight: "500",
-        lineHeight: "16px",
-        textAlign: "center",
-        padding: " 0 16px 0px 16px",
-        children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)(`You don't have any projects assigned yet.`, 'zenboards')
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_23__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Box, {
-        maxHeight: "calc(100% - 182px)",
+        maxHeight: "calc(100% - 86px)",
         overflowY: "auto",
         padding: "0px 0px 16px 0px",
         css: {
@@ -10939,7 +10932,7 @@ const ZBSidebar = ({
             borderRadius: '9999px'
           }
         },
-        p: "0px 16px",
+        p: "0px 0px 0px 16px",
         children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(_ZBComponents_ProjectsManagement_CreateProject__WEBPACK_IMPORTED_MODULE_7__["default"], {
           toggleOpen: toggleOpen
         })
