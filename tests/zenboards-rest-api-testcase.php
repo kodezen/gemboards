@@ -45,13 +45,19 @@ abstract class Zenboards_REST_Api_TestCase extends WP_Test_REST_TestCase {
 			$this->assertArrayHasKey( $path, $routes );
 
 			foreach ( $routes[ $path ] as $route ) {
-				foreach ( $endpoint['methods'] as $method ) {
-					$this->assertArrayHasKey( $method, $route['methods'], "$method method not registered." );
-				}
 				$this->assertIsCallable( $route['callback'], "$path Endpoint callback is not callable." );
 				if ( isset( $route['permission_callback'] ) ) {
 					$this->assertIsCallable( $route['permission_callback'], "$path Endpoint permission_callback is not callable." );
 				}
+			}
+
+			$registered_methods = [];
+			foreach ( $routes[ $path ] as $route ) {
+				$registered_methods = array_merge( $registered_methods, array_keys( $route['methods'] ) );
+			}
+
+			foreach ( $endpoint['methods'] as $method ) {
+				$this->assertContains( $method, $registered_methods, "$method method not registered." );
 			}
 		}
 	}
@@ -67,7 +73,10 @@ abstract class Zenboards_REST_Api_TestCase extends WP_Test_REST_TestCase {
 		global $wp_rest_server;
 
 		foreach ( $endpoints as $endpoint ) {
-			$request  = new WP_REST_Request( 'GET', $this->get_full_endpoint( $endpoint['endpoint'] ) );
+			$request = new WP_REST_Request( 'GET', $this->get_full_endpoint( $endpoint['endpoint'] ) );
+			if ( isset( $endpoint['query_params'] ) ) {
+				$request->set_query_params( $endpoint['query_params'] );
+			}
 			$response = $wp_rest_server->dispatch( $request );
 			$this->assertEquals( 401, $response->get_status() );
 		}
