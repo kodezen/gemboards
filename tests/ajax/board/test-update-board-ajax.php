@@ -120,6 +120,7 @@ class Test_Update_Board_Ajax extends Zenboards_Ajax_TestCase {
 
 		$response  = json_decode( $this->_last_response );
 		$board_res = $response->data;
+		$this->assertEquals( $board_id, $board_res->id );
 		$this->assertEquals( $new_board_title, $board_res->title );
 		$this->assertEquals( $new_board_type, $board_res->board_type );
 		$this->assertEquals( $new_project_id, $board_res->project_id );

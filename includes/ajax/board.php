@@ -6,6 +6,7 @@ use ZenBoards\Classes\AbstractAjaxHandler;
 use ZenBoards\Classes\Exception\ZenboardsException;
 use ZenBoards\Classes\Exception\ZenboardsInvalidArgumentException;
 use ZenBoards\Collections\BoardCollection;
+use ZenBoards\Entities\Column;
 use ZenBoards\Utils\Helper;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -20,7 +21,6 @@ class Board extends AbstractAjaxHandler {
 				'permission' => 'manage_boards',
 				'fields'     => [
 					'board_title'      => 'string',
-					'board_slug'       => 'string',
 					'board_type'       => 'string',
 					'owner_id'         => 'integer',
 					'project_id'       => 'integer',
@@ -72,21 +72,43 @@ class Board extends AbstractAjaxHandler {
 		];
 	}
 
-	public function create_board( $request ) {
-		$title      = $request['board_title'];
-		$board_type = $request['board_type'] ?? '';
-		$slug       = $request['board_slug'] ?? '';
-		$owner_id   = $request['owner_id'] ?? get_current_user_id();
-		$project_id = $request['project_id'] ?? 0;
-		$folder_id  = $request['folder_id'] ?? null;
-		$icon_color = $request['board_icon_color'] ?? '';
-		$is_private = $request['is_private'] ?? false;
-
-		if ( empty( $title ) || empty( $board_type ) || empty( $slug ) || empty( $owner_id ) || empty( $project_id ) ) {
+	public function create_board( array $payload ) {
+		if ( ! isset( $payload['board_title'] ) ) {
 			wp_send_json_error( [
-				'message' => __( 'All fields are required.', 'zenboards' ),
+				'message' => __( 'Board title is required', 'zenboards' ),
 			] );
 		}
+
+		if ( ! isset( $payload['project_id'] ) ) {
+			wp_send_json_error( [
+				'message' => __( 'Project id is required', 'zenboards' ),
+			] );
+		}
+
+		$title      = $payload['board_title'];
+		$board_type = $payload['board_type'] ?? 'kanban';
+		$owner_id   = $payload['owner_id'] ?? get_current_user_id();
+
+		$project_id = $payload['project_id'];
+		$project    = Helper::get_project( $project_id );
+		if ( ! $project ) {
+			wp_send_json_error( [
+				'message' => __( 'Project not found', 'zenboards' ),
+			] );
+		}
+
+		$folder_id = $payload['folder_id'] ?? null;
+		if ( $folder_id ) {
+			$folder = Helper::get_folder( $folder_id );
+			if ( ! $folder ) {
+				wp_send_json_error( [
+					'message' => __( 'Folder not found', 'zenboards' ),
+				] );
+			}
+		}
+
+		$icon_color = $payload['board_icon_color'] ?? '';
+		$is_private = $payload['is_private'] ?? false;
 
 		$board = new \ZenBoards\Entities\Board();
 		$board->set_title( $title );
@@ -101,6 +123,46 @@ class Board extends AbstractAjaxHandler {
 			wp_send_json_error( [
 				'message' => $result->get_error_message(),
 			] );
+		}
+
+		$columns = [
+			[
+				'title'      => 'To Do',
+				'color'      => '#141A24',
+				'sort_order' => 1,
+			],
+			[
+				'title'      => 'In Progress',
+				'color'      => '#EA580C',
+				'sort_order' => 2,
+			],
+			[
+				'title'      => 'Done',
+				'color'      => '#22A06B',
+				'sort_order' => 3,
+			]
+		];
+		foreach ( $columns as $column_data ) {
+			$column = new Column();
+			$column->set_board_id( $board->get_id() );
+			$column->set_title( $column_data['title'] );
+			$column->set_slug( sanitize_title( $column_data['title'] ) );
+			$column->set_color( $column_data['color'] );
+			$column->set_sort_order( $column_data['sort_order'] );
+			$column->save();
+		}
+
+		$done_column_id = 0;
+		foreach ( $board->get_columns() as $column ) {
+			if ( 'done' === $column->get_slug() ) {
+				$done_column_id = $column->get_id();
+				break;
+			}
+		}
+
+		if ( $done_column_id ) {
+			$board->set_completed_column_id( $done_column_id );
+			$board->save();
 		}
 
 		wp_send_json_success( $this->get_board_array( $board ) );
