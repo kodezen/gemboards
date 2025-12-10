@@ -697,10 +697,14 @@ class Boards extends WP_REST_Controller {
 	}
 
 	private function get_board_array( Board $board ): array {
-		return array_merge( $board->get_data(), [
-			'id'         => $board->get_id(),
-			'created_at' => $board->get_date_created_at() ? $board->get_date_created_at()->format( 'Y-m-d H:i:s' ) : null,
-			'updated_at' => $board->get_date_updated_at() ? $board->get_date_updated_at()->format( 'Y-m-d H:i:s' ) : null,
+		$data = $board->get_data();
+		unset( $data['settings'] );
+
+		return array_merge( $data, [
+			'id'                  => $board->get_id(),
+			'completed_column_id' => $board->get_completed_column_id(),
+			'created_at'          => $board->get_date_created_at() ? $board->get_date_created_at()->format( 'Y-m-d H:i:s' ) : null,
+			'updated_at'          => $board->get_date_updated_at() ? $board->get_date_updated_at()->format( 'Y-m-d H:i:s' ) : null,
 		] );
 	}
 

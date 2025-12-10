@@ -6,7 +6,7 @@ use ZenBoards\factories\ProjectFactory;
 use ZenBoards\Utils\Helper;
 
 /**
- * @testdox ajax/board.php - update_board Ajax.
+ * @testdox ajax/board.php - create_board Ajax.
  */
 class Test_Create_Board_Ajax extends Zenboards_Ajax_TestCase {
 
@@ -47,6 +47,9 @@ class Test_Create_Board_Ajax extends Zenboards_Ajax_TestCase {
 	}
 
 
+	/**
+	 * @testdox with proper data.
+	 */
 	public function test_ajax() {
 		$projects   = ProjectFactory::init()->create();
 		$project    = reset( $projects );
