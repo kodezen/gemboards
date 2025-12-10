@@ -38,4 +38,6 @@ tests_add_filter( 'muplugins_loaded', '_manually_load_plugin' );
 require "{$_tests_dir}/includes/bootstrap.php";
 
 // custom abstract classes
+require_once dirname( __FILE__, 2 ) . '/tests/zenboards-test-helper.php';
 require_once dirname( __FILE__, 2 ) . '/tests/zenboards-rest-api-testcase.php';
+require_once dirname( __FILE__, 2 ) . '/tests/zenboards-ajax-testcase.php';

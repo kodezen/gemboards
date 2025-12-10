@@ -2,6 +2,8 @@
 
 abstract class Zenboards_REST_Api_TestCase extends WP_Test_REST_TestCase {
 
+	use Zenboards_Test_Helper;
+
 	protected string $namespace = '/zenboards/v1';
 
 	public function setUp(): void {
@@ -75,15 +77,4 @@ abstract class Zenboards_REST_Api_TestCase extends WP_Test_REST_TestCase {
 		return "$this->namespace/$endpoint";
 	}
 
-	protected function create_and_set_admin_user() {
-		$role = get_role( 'administrator' );
-		$role->add_cap( 'manage_zenboards' );
-
-		$user_id = $this->factory()->user->create( [
-			'role' => 'administrator',
-		] );
-		wp_set_current_user( $user_id );
-
-		return $user_id;
-	}
 }

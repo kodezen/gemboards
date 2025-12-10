@@ -10,7 +10,7 @@ use ZenBoards\Utils\Helper;
 
 class Board extends AbstractEntity {
 
-	protected string $table       = 'zenboards_boards';
+	protected string $table = 'zenboards_boards';
 	protected string $object_type = 'board';
 
 	protected array $data = [
@@ -24,9 +24,12 @@ class Board extends AbstractEntity {
 		'owner_id'     => 0,
 		'created_at'   => '',
 		'updated_at'   => '',
+		'settings'     => [
+			'completed_column_id' => 0,
+		],
 	];
 
-	protected array $columns     = [];
+	protected array $columns = [];
 	protected bool $read_columns = false;
 
 	public function get_project_id( string $context = 'view' ): int {
@@ -55,6 +58,23 @@ class Board extends AbstractEntity {
 
 	protected function get_is_private( string $context = 'view' ): bool {
 		return Helper::string_to_bool( $this->get_prop( 'is_private', $context ) );
+	}
+
+	public function get_settings( string $context = 'view' ): array {
+		return $this->get_prop( 'settings', $context );
+	}
+
+	public function get_board_settings( string $key = '', string $context = 'view' ) {
+		$settings = $this->get_settings( $context );
+		if ( empty( $key ) ) {
+			return $settings;
+		} else {
+			return array_key_exists( $key, $settings ) ? $settings[ $key ] : null;
+		}
+	}
+
+	public function get_completed_column_id(): int {
+		return absint( $this->get_board_settings( 'completed_column_id' ) );
 	}
 
 	public function is_private( string $context = 'view' ): bool {
@@ -138,6 +158,109 @@ class Board extends AbstractEntity {
 
 	public function set_is_private( $value ) {
 		$this->set_prop( 'is_private', Helper::string_to_bool( $value ) );
+	}
+
+	public function set_board_settings( string $key, $value ) {
+		$settings         = $this->get_board_settings();
+		$settings[ $key ] = $value;
+
+		$this->set_prop( 'settings', $settings );
+	}
+
+	public function set_completed_column_id( int $column_id ) {
+		$this->set_board_settings( 'completed_column_id', $column_id );
+	}
+
+	public function set_props( $props, string $context = 'set' ) {
+		if ( array_key_exists( 'settings', $props ) && null === $props['settings'] ) {
+			unset( $props['settings'] );
+		} else {
+			$props['settings'] = json_decode( $props['settings'], true );
+		}
+
+		return parent::set_props( $props, $context );
+	}
+
+	/**
+	 * Methods are protected and final to keep this as an internal API.
+	 *
+	 * @param string $context
+	 *
+	 * @return array
+	 * @internal
+	 */
+	protected function prepare_for_db( string $context = 'create' ): array {
+		$data   = [];
+		$format = [];
+
+		$now = current_time( 'mysql', 1 );
+
+		if ( 'create' === $context ) {
+			if ( array_key_exists( 'created_at', $this->data ) ) {
+				$this->set_date_prop( 'created_at', $now );
+			}
+
+			if ( array_key_exists( 'date_created', $this->data ) ) {
+				$this->set_date_prop( 'date_created', $now );
+			}
+		}
+
+		// Always set.
+		if ( array_key_exists( 'updated_at', $this->data ) ) {
+			$this->set_date_prop( 'updated_at', $now );
+		}
+
+		if ( array_key_exists( 'date_updated', $this->data ) ) {
+			$this->set_date_prop( 'date_updated', $now );
+		}
+
+		// Should just get data from change when available and check context?
+		$raw_data = $this->get_changes();
+
+		if ( empty( $raw_data ) && 'create' === $context ) {
+			$raw_data = $this->get_data(); // get defaults.
+		}
+
+		$extra_data_keys = $this->get_extra_data_keys();
+
+		foreach ( array_keys( $this->data ) as $key ) {
+			if ( 'update' === $context && ( str_contains( 'date_created', $key ) || str_contains( 'created_at', $key ) ) ) {
+				continue;
+			}
+
+			if ( in_array( $key, $extra_data_keys, true ) ) {
+				continue;
+			}
+
+			$getter = 'get_' . $key;
+			if ( method_exists( $this, $getter ) ) {
+				$value = $this->{$getter}( 'edit' );
+			} else {
+				$value = $raw_data[ $key ] ?? null;
+			}
+
+			if ( $value && is_a( $value, Datetime::class ) ) {
+				$value = $this->prepare_date_for_db( $value );
+			}
+
+			if ( is_array( $value ) ) {
+				$value = wp_json_encode( $value );
+			}
+
+			if ( is_object( $value ) ) {
+				$value = maybe_serialize( $value );
+			}
+
+			$data[ $key ] = $value;
+			$format[]     = $this->predict_format( $key, $value );
+		}
+
+		// Not using any filter for handling format.
+		// If necessary update format for column in $wpdb::$field_types.
+		return [
+			'data'   => apply_filters( 'zenboards/' . $this->object_type . '/db/' . $context, $data, $this ),
+			'format' => $format,
+		];
 	}
 
 }

@@ -3,7 +3,7 @@
  * Plugin Name:		ZenBoards
  * Plugin URI:		https://zenboards.pro
  * Description:		Project management software
- * Version:			0.0.3
+ * Version:			0.0.4
  * Author:			Kodezen Limited
  * Author URI:		https://kodezen.com
  * License:			GPL-3.0+
@@ -16,6 +16,7 @@ use ZenBoards\API;
 use ZenBoards\hooks\Activity;
 use ZenBoards\hooks\Dashboard;
 use ZenBoards\hooks\Menu;
+use ZenBoards\Installer;
 use ZenBoards\Utils\Helper;
 use ZenBoards\ZenboardsCLI;
 
@@ -29,6 +30,7 @@ final class ZenBoards {
 		$this->define_constants();
 		$this->set_global_settings();
 		$this->load_dependency();
+		Installer::init();
 		register_activation_hook( __FILE__, [ $this, 'activate' ] );
 		register_deactivation_hook( __FILE__, [ $this, 'deactivate' ] );
 		add_action( 'plugins_loaded', [ $this, 'on_plugins_loaded' ] );
@@ -49,7 +51,7 @@ final class ZenBoards {
 		/**
 		 * Defines CONSTANTS for Whole plugins.
 		 */
-		define( 'ZENBOARDS_VERSION', '0.0.3' );
+		define( 'ZENBOARDS_VERSION', '0.0.4' );
 		define( 'ZENBOARDS_DB_VERSION', '0.0.1' );
 		define( 'ZENBOARDS_SETTINGS_NAME', 'zenboards_settings' );
 		define( 'ZENBOARDS_PLUGIN_FILE', __FILE__ );
@@ -125,7 +127,7 @@ final class ZenBoards {
 	}
 
 	public function activate() {
-		ZenBoards\Installer::init();
+		ZenBoards\Installer::install();
 	}
 
 	public function deactivate() {

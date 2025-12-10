@@ -6,15 +6,75 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+use Exception;
 use ZenBoards\Settings\Base;
+use ZenBoards\Utils\Helper;
 
 class Installer {
 
 	public static function init() {
-		$self = new self();
-		Database::create_initial_custom_table();
-		$self->add_role();
-		$self->add_settings();
+		add_action( 'init', [ __CLASS__, 'check_version' ], 5 );
+	}
+
+	/**
+	 * Check version & run installer if needed.
+	 *
+	 * @since 0.0.4
+	 * @return void
+	 */
+	public static function check_version() {
+		$requires_update = version_compare( get_option( 'zenboards_version' ), ZENBOARDS_VERSION, '<' );
+		if ( ! defined( 'IFRAME_REQUEST' ) && $requires_update ) {
+			define( 'ZENBOARDS_UPDATING', true );
+			// Run the installer.
+			self::install();
+
+			/**
+			 * Run after Zenboards has been updated.
+			 *
+			 * @since 0.0.4
+			 */
+			do_action( 'zenboards/updated' );
+		}
+	}
+
+	public static function install() {
+		if ( ! is_blog_installed() ) {
+			return;
+		}
+
+		// Check if we are not already running this routine.
+		if ( 'yes' === get_transient( 'zenboards_installing' ) ) {
+			return;
+		}
+
+		// If we made it till here nothing is running yet, lets set the transient now.
+		set_transient( 'zenboards_installing', 'yes', MINUTE_IN_SECONDS * 10 );
+
+		define( 'ZENBOARDS_INSTALLING', true );
+
+		global $wpdb;
+		$wpdb->hide_errors();
+
+		try {
+			$self = new self();
+			Database::create_initial_custom_table();
+			$self->add_role();
+			$self->add_settings();
+
+			update_option( 'zenboards_version', ZENBOARDS_VERSION );
+		} catch ( Exception $e ) {
+			Helper::error_log( $e->getMessage() );
+		} finally {
+			delete_transient( 'zenboards_installing' );
+		}
+
+		/**
+		 * Run after Zenboards has been installed or updated.
+		 *
+		 * @since 0.0.4
+		 */
+		do_action( 'zenboards/installed' );
 	}
 
 	public function add_role() {

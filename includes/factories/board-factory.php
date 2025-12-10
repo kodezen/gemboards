@@ -62,18 +62,18 @@ class BoardFactory extends ZenboardsFactory {
 
 		$columns = [
 			[
-				'title' => 'To Do',
-				'color' => '#141A24',
+				'title'      => 'To Do',
+				'color'      => '#141A24',
 				'sort_order' => 1,
 			],
 			[
-				'title' => 'In Progress',
-				'color' => '#EA580C',
+				'title'      => 'In Progress',
+				'color'      => '#EA580C',
 				'sort_order' => 2,
 			],
 			[
-				'title' => 'Done',
-				'color' => '#22A06B',
+				'title'      => 'Done',
+				'color'      => '#22A06B',
 				'sort_order' => 3,
 			]
 		];
@@ -85,6 +85,19 @@ class BoardFactory extends ZenboardsFactory {
 			$column->set_color( $column_data['color'] );
 			$column->set_sort_order( $column_data['sort_order'] );
 			$column->save();
+		}
+
+		$done_column_id = 0;
+		foreach ( $board->get_columns() as $column ) {
+			if ( 'done' === $column->get_slug() ) {
+				$done_column_id = $column->get_id();
+				break;
+			}
+		}
+
+		if ( $done_column_id ) {
+			$board->set_completed_column_id( $done_column_id );
+			$board->save();
 		}
 
 		return $board;
