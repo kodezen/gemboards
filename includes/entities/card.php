@@ -15,7 +15,7 @@ use ZenBoards\Utils\Helper;
 
 class Card extends AbstractEntity {
 
-	protected string $table       = 'zenboards_cards';
+	protected string $table = 'zenboards_cards';
 	protected string $object_type = 'card';
 
 	protected array $data = [
@@ -30,16 +30,16 @@ class Card extends AbstractEntity {
 		'updated_at'   => '',
 	];
 
-	protected array $assignees     = [];
+	protected array $assignees = [];
 	protected bool $read_assignees = false;
 
-	protected array $attachments     = [];
+	protected array $attachments = [];
 	protected bool $read_attachments = false;
 
-	protected array $checklists     = [];
+	protected array $checklists = [];
 	protected bool $read_checklists = false;
 
-	protected array $checklist_groups     = [];
+	protected array $checklist_groups = [];
 	protected bool $read_checklist_groups = false;
 
 	public function get_task_id( string $context = 'view' ): int {
@@ -48,6 +48,10 @@ class Card extends AbstractEntity {
 
 	public function get_board_id( string $context = 'view' ): int {
 		return (int) $this->get_prop( 'board_id', $context );
+	}
+
+	public function get_board( string $context = 'view' ) {
+		return Helper::get_board( $this->get_board_id() );
 	}
 
 	public function get_column_id( string $context = 'view' ): int {

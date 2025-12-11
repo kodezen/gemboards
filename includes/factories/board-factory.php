@@ -12,6 +12,7 @@ class BoardFactory extends ZenboardsFactory {
 	protected array $project_ids = [];
 	protected array $folder_ids = [];
 	protected bool $new_folder = false;
+	protected ?string $board_type = null;
 
 	public function with_projects( array $project_ids ): BoardFactory {
 		$this->project_ids = $project_ids;
@@ -31,6 +32,12 @@ class BoardFactory extends ZenboardsFactory {
 		return $this;
 	}
 
+	public function with_board_type( string $board_type ): BoardFactory {
+		$this->board_type = $board_type;
+
+		return $this;
+	}
+
 	protected function create_object(): Board {
 		$board = new Board();
 		$board->set_title( $this->faker->sentence( 1 ) );
@@ -45,8 +52,14 @@ class BoardFactory extends ZenboardsFactory {
 		} else {
 			$board->set_project_id( $this->project_ids[ array_rand( $this->project_ids ) ] );
 		}
-		$board_types = [ 'kanban', 'scrum' ];
-		$board->set_board_type( $board_types[ array_rand( $board_types ) ] );
+
+		if ( ! $this->board_type ) {
+			$board_types = [ 'kanban', 'scrum' ];
+			$board->set_board_type( $board_types[ array_rand( $board_types ) ] );
+		} else {
+			$board->set_board_type( $this->board_type );
+		}
+
 		$board->set_icon_color( $this->faker->hexColor() );
 
 		if ( $this->new_folder ) {

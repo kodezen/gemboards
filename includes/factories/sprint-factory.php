@@ -10,7 +10,7 @@ class SprintFactory extends ZenboardsFactory {
 
 	protected int $board_id = 0;
 
-	public function with_board_id( int $board_id ) {
+	public function with_board_id( int $board_id ): SprintFactory {
 		$this->board_id = $board_id;
 
 		return $this;

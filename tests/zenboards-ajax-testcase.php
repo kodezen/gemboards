@@ -9,8 +9,9 @@ abstract class Zenboards_Ajax_TestCase extends WP_Ajax_UnitTestCase {
 
 	/**
 	 * @testdox without nonce.
+	 * @test
 	 */
-	public function test_without_nonce() {
+	public function without_nonce() {
 		$_POST['action'] = $this->get_ajax_action();
 
 		try {
@@ -27,8 +28,9 @@ abstract class Zenboards_Ajax_TestCase extends WP_Ajax_UnitTestCase {
 
 	/**
 	 * @testdox with invalid nonce.
+	 * @test
 	 */
-	public function test_invalid_nonce() {
+	public function invalid_nonce() {
 		$_POST['action']   = $this->get_ajax_action();
 		$_POST['security'] = wp_create_nonce( 'zenboards_invalid_nonce' );
 
