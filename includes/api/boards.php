@@ -195,6 +195,10 @@ class Boards extends WP_REST_Controller {
 							'key'   => 'board_id',
 							'value' => $board->get_id(),
 						],
+						[
+							'key'   => 'archived',
+							'value' => 0,
+						]
 					],
 				];
 				if ( ! empty( $card_ids ) ) {
@@ -858,6 +862,10 @@ class Boards extends WP_REST_Controller {
 						'key'   => 'sprint_id',
 						'value' => $sprint->get_id(),
 					],
+					[
+						'key'   => 'archived',
+						'value' => 0,
+					]
 				];
 				if ( ! empty( $card_ids ) ) {
 					$conditions[] = [
@@ -917,7 +925,7 @@ class Boards extends WP_REST_Controller {
 							{$wpdb->prefix}zenboards_cards AS c
 							LEFT JOIN {$wpdb->prefix}zenboards_card_assignees AS ca ON ca.card_id = c.id
 						WHERE
-							ca.card_id IS NULL AND c.sprint_id = %d", $sprint_id
+							ca.card_id IS NULL AND c.sprint_id = %d AND c.archived = 0", $sprint_id
 			)
 		);
 		// phpcs:enable
@@ -964,14 +972,14 @@ class Boards extends WP_REST_Controller {
 			// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery
 			$results  = $wpdb->get_results(
 				$wpdb->prepare(
-					'SELECT
+					"SELECT
 							card.id
 						FROM
-							wp_posts AS post
-							INNER JOIN wp_zenboards_cards card ON post.ID = card.task_id AND card.sprint_id = %d
+							$wpdb->posts AS post
+							INNER JOIN wp_zenboards_cards card ON post.ID = card.task_id AND card.sprint_id = %d AND card.archived = 0
 						WHERE
 							post.post_title LIKE %s
-							OR post.post_content LIKE %s',
+							OR post.post_content LIKE %s",
 					$sprint_id,
 					$search,
 					$search,
