@@ -245,22 +245,32 @@ class Card extends AbstractAjaxHandler {
 		] ) );
 	}
 
-	public function move_card( $request ) {
-		$card_id   = $request['card_id'] ?? 0;
-		$column_id = $request['column_id'] ?? 0;
-		$sprint_id = $request['sprint_id'] ?? 0;
-
-		if ( empty( $card_id ) ) {
+	public function move_card( array $payload ) {
+		if ( ! isset( $payload['card_id'] ) ) {
 			wp_send_json_error( [
 				'message' => 'Card ID is required.',
 			] );
 		}
-
+		$card_id = $payload['card_id'];
 		$card = Helper::get_card( $card_id );
 		if ( ! $card ) {
 			wp_send_json_error( [
 				'message' => __( 'Invalid card id.', 'zenboards' ),
 			] );
+		}
+
+		$column_id = $payload['column_id'] ?? 0;
+		$sprint_id = $payload['sprint_id'] ?? 0;
+
+		$board = $card->get_board();
+		if ( ! $board ) {
+			wp_send_json_error( [
+				'message' => __( 'Invalid card board.', 'zenboards' ),
+			] );
+		}
+		$completed_column_id = $board->get_completed_column_id();
+		if ( $completed_column_id && $completed_column_id === $column_id ) {
+			$card->set_is_completed( true );
 		}
 
 		if ( $column_id ) {
@@ -296,12 +306,12 @@ class Card extends AbstractAjaxHandler {
 				continue;
 			}
 
-			$card_id     = absint( $card['card_id'] );
-			$sort_order  = absint( $card['sort_order'] );
+			$card_id    = absint( $card['card_id'] );
+			$sort_order = absint( $card['sort_order'] );
 			$conditions .= $wpdb->prepare(
 				"WHEN %d THEN %d \n", $card_id, $sort_order
 			);
-			$card_ids[]  = $card_id;
+			$card_ids[] = $card_id;
 		}
 
 		$card_ids_formatter = implode( ',', array_fill( 0, count( $card_ids ), '%d' ) );

@@ -6,6 +6,7 @@ use ZenBoards\Classes\AbstractAjaxHandler;
 use ZenBoards\Classes\Exception\ZenboardsException;
 use ZenBoards\Classes\Exception\ZenboardsInvalidArgumentException;
 use ZenBoards\Collections\BoardCollection;
+use ZenBoards\Entities\Card;
 use ZenBoards\Entities\Column;
 use ZenBoards\Utils\Helper;
 
@@ -257,6 +258,22 @@ class Board extends AbstractAjaxHandler {
 			wp_send_json_error( [
 				'message' => $result->get_error_message(),
 			] );
+		}
+
+		if ( $board->get_completed_column_id() ) {
+			global $wpdb;
+			// update completed cards
+			$wpdb->query(
+				$wpdb->prepare(
+					"UPDATE {$wpdb->prefix}zenboards_cards
+					SET
+						is_completed = 1
+					WHERE
+						column_id = %d
+						AND is_completed = 1 AND archived = 0", $board->get_completed_column_id()
+				)
+			);
+			( new Card() )->clear_cache();
 		}
 
 		wp_send_json_success( $this->get_board_array( $board ) );

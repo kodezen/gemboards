@@ -2,10 +2,8 @@
 
 namespace ZenBoards\factories;
 
-use ZenBoards\Classes\AbstractEntity;
 use ZenBoards\Entities\Card;
 use ZenBoards\entities\CardAssignee;
-use ZenBoards\factories\ZenboardsFactory;
 use ZenBoards\Utils\Helper;
 
 class CardFactory extends ZenboardsFactory {
@@ -41,7 +39,7 @@ class CardFactory extends ZenboardsFactory {
 		return $this;
 	}
 
-	protected function create_object(): AbstractEntity {
+	protected function create_object(): Card {
 		$card = new Card();
 
 		if ( empty( $this->column_ids ) ) {

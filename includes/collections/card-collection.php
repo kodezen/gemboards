@@ -17,7 +17,7 @@ class CardCollection extends AbstractCollection {
 
 	protected string $order_by = 'id'; // phpcs:ignore WordPress.NamingConventions.ValidVariableName.PropertyNotSnakeCase
 
-	protected string $order       = 'ASC';
+	protected string $order = 'ASC';
 	protected string $return_type = Card::class; // phpcs:ignore WordPress.NamingConventions.ValidVariableName.PropertyNotSnakeCase
 
 	/**
@@ -54,6 +54,10 @@ class CardCollection extends AbstractCollection {
 					'value'   => $card_ids,
 					'compare' => 'IN',
 				],
+				[
+					'key'   => 'archived',
+					'value' => 0,
+				]
 			], $conditions ),
 		] ) )->get_results() ?? [] );
 	}
@@ -77,7 +81,7 @@ class CardCollection extends AbstractCollection {
 							{$wpdb->prefix}zenboards_cards AS c
 							LEFT JOIN {$wpdb->prefix}zenboards_card_assignees AS ca ON ca.card_id = c.id
 						WHERE
-							ca.card_id IS NULL AND c.column_id = %d AND c.board_id = %d", $column_id, $board_id
+							ca.card_id IS NULL AND c.column_id = %d AND c.board_id = %d AND c.archived = 0", $column_id, $board_id
 				)
 			);
 			// phpcs:enable
@@ -135,7 +139,7 @@ class CardCollection extends AbstractCollection {
 							card.id
 						FROM
 							wp_posts AS post
-							INNER JOIN wp_zenboards_cards card ON post.ID = card.task_id AND card.board_id = %d
+							INNER JOIN wp_zenboards_cards card ON post.ID = card.task_id AND card.board_id = %d AND card.archived = 0
 						WHERE
 							post.post_title LIKE %s
 							OR post.post_content LIKE %s',
