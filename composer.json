@@ -1,7 +1,7 @@
 {
   "name": "kodezen/zenboards",
   "description": "Project management software",
-  "minimum-stability": "stable",
+  "minimum-stability": "dev",
   "license": "gpl",
   "authors": [
     {
@@ -20,6 +20,9 @@
     "symfony/var-dumper": "^5.4",
     "fakerphp/faker": "^1.24",
     "wp-cli/wp-cli-bundle": "^2.12"
+  },
+  "scripts": {
+    "test": "phpunit"
   },
   "config": {
     "allow-plugins": {

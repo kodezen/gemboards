@@ -120,11 +120,13 @@ class Project extends AbstractAjaxHandler {
 			] );
 		}
 
-		$role = new Role();
-		$role->set_object_id( $project->get_id() );
-		$role->set_user_id( $owner );
-		$role->set_role( 'admin' );
-		$role->save();
+		if ( ! current_user_can( 'manage_zenboards' ) ) {
+			$role = new Role();
+			$role->set_object_id( $project->get_id() );
+			$role->set_user_id( $owner );
+			$role->set_role( 'admin' );
+			$role->save();
+		}
 
 		wp_send_json_success( $this->get_project_data( $project ) );
 	}
@@ -225,6 +227,33 @@ class Project extends AbstractAjaxHandler {
 					],
 				] );
 			}, $roles );
+
+			$users = array_map( fn( $user ) => [
+				'object_id'   => 0,
+				'object_type' => 'project',
+				'role'        => 'admin',
+				'user_id'     => $user->ID,
+				'user'        => [
+					'first_name'   => $user->first_name,
+					'last_name'    => $user->last_name,
+					'email'        => $user->user_email,
+					'display_name' => $user->display_name,
+					'username'     => $user->user_login,
+					'avatar'       => get_avatar_url( $user->ID ),
+				]
+			], get_users( [
+				'role__in' => [ 'administrator', 'zenboards_admin' ],
+			] ) );
+
+			$user_ids = [];
+			$roles    = array_merge( $users, $roles );
+			foreach ( $roles as $index => $role ) {
+				if ( in_array( $role['user_id'], $user_ids, true ) ) {
+					unset( $roles[ $index ] );
+					continue;
+				}
+				$user_ids[] = $role['user_id'];
+			}
 
 			wp_send_json_success( [
 				'roles' => $roles,

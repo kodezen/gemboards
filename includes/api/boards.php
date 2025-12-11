@@ -93,8 +93,8 @@ class Boards extends WP_REST_Controller {
 
 	public function check_board_permissions( WP_REST_Request $request ): bool {
 		return is_user_logged_in() && PermissionResolver::can( 'view_projects', [
-			'board_id' => $request->get_param( 'id' ),
-		] );
+				'board_id' => $request->get_param( 'id' ),
+			] );
 	}
 
 	public function get_item( $request ) {
@@ -104,14 +104,19 @@ class Boards extends WP_REST_Controller {
 			return new WP_Error( 'not_found', __( 'Board not found', 'zenboards' ), [ 'status' => 404 ] );
 		}
 
-		if ( ! current_user_can( 'manage_options' ) ) {
-			$roles = new RoleCollection( [
-				'object_type' => 'project',
-				'object_id'   => $board->get_project_id(),
-				'user_id'     => get_current_user_id(),
-			] );
-			$roles = $roles->get_results();
-			$role  = reset( $roles );
+		if ( ! current_user_can( 'manage_zenboards' ) ) {
+			try {
+				$roles = new RoleCollection( [
+					'object_type' => 'project',
+					'object_id'   => $board->get_project_id(),
+					'user_id'     => get_current_user_id(),
+					'fields'      => 'ids'
+				] );
+				$roles = $roles->get_results();
+			} catch ( ZenboardsInvalidArgumentException $e ) {
+				$roles = [];
+			}
+			$role = reset( $roles );
 			if ( ! $role ) {
 				return new WP_Error(
 					'forbidden_action',
@@ -476,45 +481,45 @@ class Boards extends WP_REST_Controller {
 									'type'       => 'object',
 									'required'   => [ 'id', 'title', 'date_time', 'assignees' ],
 									'properties' => [
-										'id'          => [
+										'id'                   => [
 											'description' => __( 'ID of the card.', 'zenboards' ),
 											'type'        => 'integer',
 										],
-										'task_id'     => [
+										'task_id'              => [
 											'description' => __( 'ID of the task.', 'zenboards' ),
 											'type'        => 'integer',
 										],
-										'column_id'   => [
+										'column_id'            => [
 											'description' => __( 'Column ID.', 'zenboards' ),
 											'type'        => 'integer',
 										],
-										'board_id'    => [
+										'board_id'             => [
 											'description' => __( 'Unique identifier for the board.', 'zenboards' ),
 											'type'        => 'integer',
 										],
-										'title'       => [
+										'title'                => [
 											'description' => __( 'Card title (task title).', 'zenboards' ),
 											'type'        => 'string',
 										],
-										'sort_order'  => [
+										'sort_order'           => [
 											'description' => __( 'Card position in the column.', 'zenboards' ),
 											'type'        => 'integer',
 										],
-										'due_date'    => [
+										'due_date'             => [
 											'description' => __( 'Due date of this card.', 'zenboards' ),
 											'type'        => 'string',
 										],
-										'assignees'   => [
+										'assignees'            => [
 											'description' => __( 'List of assigned users.', 'zenboards' ),
 											'type'        => 'array',
 											'items'       => [
-												'type' => 'object',
+												'type'       => 'object',
 												'properties' => [
-													'id'   => [
+													'id'     => [
 														'type'        => 'integer',
 														'description' => __( 'User ID.', 'zenboards' ),
 													],
-													'name' => [
+													'name'   => [
 														'type'        => 'string',
 														'description' => __( 'User display name.', 'zenboards' ),
 													],
@@ -525,7 +530,7 @@ class Boards extends WP_REST_Controller {
 												],
 											],
 										],
-										'description' => [
+										'description'          => [
 											'type'        => 'string',
 											'description' => __( 'Full description of the task.', 'zenboards' ),
 										],
@@ -533,37 +538,37 @@ class Boards extends WP_REST_Controller {
 											'type'        => 'string',
 											'description' => __( 'Full rendered description of the task.', 'zenboards' ),
 										],
-										'comments'    => [
+										'comments'             => [
 											'type'  => 'array',
 											'items' => [
-												'type' => 'object',
+												'type'       => 'object',
 												'properties' => [
-													'id'   => [ 'type' => 'integer' ],
+													'id'      => [ 'type' => 'integer' ],
 													'user_id' => [ 'type' => 'integer' ],
 													'content' => [ 'type' => 'string' ],
-													'date' => [ 'type' => 'datetime' ],
-													'avatar' => [ 'type' => 'string' ],
-													'author' => [ 'type' => 'string' ],
+													'date'    => [ 'type' => 'datetime' ],
+													'avatar'  => [ 'type' => 'string' ],
+													'author'  => [ 'type' => 'string' ],
 												],
 											],
 										],
-										'activity'    => [
+										'activity'             => [
 											'type'  => 'array',
 											'items' => [
-												'type' => 'object',
+												'type'       => 'object',
 												'properties' => [
-													'id' => [ 'type' => 'integer' ],
-													'content' => [ 'type' => 'string' ],
+													'id'        => [ 'type' => 'integer' ],
+													'content'   => [ 'type' => 'string' ],
 													'date_time' => [ 'type' => 'string' ],
-													'author' => [ 'type' => 'string' ],
-													'avatar' => [ 'type' => 'string' ],
+													'author'    => [ 'type' => 'string' ],
+													'avatar'    => [ 'type' => 'string' ],
 												],
 											],
 										],
-										'priority'    => [
+										'priority'             => [
 											'type'  => 'array',
 											'items' => [
-												'type' => 'object',
+												'type'       => 'object',
 												'properties' => [
 													'id'   => [ 'type' => 'integer' ],
 													'name' => [ 'type' => 'string' ],
@@ -571,39 +576,39 @@ class Boards extends WP_REST_Controller {
 												],
 											],
 										],
-										'labels'      => [
+										'labels'               => [
 											'type'  => 'array',
 											'items' => [
-												'type' => 'object',
+												'type'       => 'object',
 												'properties' => [
-													'id'   => [ 'type' => 'integer' ],
-													'name' => [ 'type' => 'string' ],
-													'bg_color' => [ 'type' => 'string' ],
+													'id'         => [ 'type' => 'integer' ],
+													'name'       => [ 'type' => 'string' ],
+													'bg_color'   => [ 'type' => 'string' ],
 													'text_color' => [ 'type' => 'string' ],
 												],
 											],
 										],
-										'attachments' => [
+										'attachments'          => [
 											'type'  => 'array',
 											'items' => [
-												'type' => 'object',
+												'type'       => 'object',
 												'properties' => [
-													'id'   => [ 'type' => 'integer' ],
-													'file_url' => [ 'type' => 'string' ],
+													'id'        => [ 'type' => 'integer' ],
+													'file_url'  => [ 'type' => 'string' ],
 													'file_name' => [ 'type' => 'string' ],
 													'file_type' => [ 'type' => 'string' ],
 													'file_size' => [ 'type' => 'integer' ],
-													'date' => [ 'type' => 'string' ],
+													'date'      => [ 'type' => 'string' ],
 												],
 											],
 										],
-										'checklist'   => [
+										'checklist'            => [
 											'type'  => 'array',
 											'items' => [
-												'type' => 'object',
+												'type'       => 'object',
 												'properties' => [
-													'id' => [ 'type' => 'integer' ],
-													'label' => [ 'type' => 'string' ],
+													'id'         => [ 'type' => 'integer' ],
+													'label'      => [ 'type' => 'string' ],
 													'is_checked' => [ 'type' => 'boolean' ],
 													'sort_order' => [ 'type' => 'integer' ],
 												],
@@ -692,10 +697,14 @@ class Boards extends WP_REST_Controller {
 	}
 
 	private function get_board_array( Board $board ): array {
-		return array_merge( $board->get_data(), [
-			'id'         => $board->get_id(),
-			'created_at' => $board->get_date_created_at() ? $board->get_date_created_at()->format( 'Y-m-d H:i:s' ) : null,
-			'updated_at' => $board->get_date_updated_at() ? $board->get_date_updated_at()->format( 'Y-m-d H:i:s' ) : null,
+		$data = $board->get_data();
+		unset( $data['settings'] );
+
+		return array_merge( $data, [
+			'id'                  => $board->get_id(),
+			'completed_column_id' => $board->get_completed_column_id(),
+			'created_at'          => $board->get_date_created_at() ? $board->get_date_created_at()->format( 'Y-m-d H:i:s' ) : null,
+			'updated_at'          => $board->get_date_updated_at() ? $board->get_date_updated_at()->format( 'Y-m-d H:i:s' ) : null,
 		] );
 	}
 
@@ -878,9 +887,9 @@ class Boards extends WP_REST_Controller {
 					$cards = array_merge( $cards, $no_assignee_cards );
 				}
 
-				usort($cards, function ( $a, $b ) {
+				usort( $cards, function ( $a, $b ) {
 					return $b->get_sort_order() <=> $a->get_sort_order();
-				});
+				} );
 
 				return array_merge( $sprint->get_data(), [
 					'id'         => $sprint->get_id(),

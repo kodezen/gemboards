@@ -1,4 +1,5 @@
 <?php
+
 namespace ZenBoards\Database;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -8,9 +9,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 use ZenBoards\Utils\Helper;
 
 class CreateBoardsTable {
+
 	public static function up( $prefix, $charset_collate ) {
 		$table_name = $prefix . Helper::BOARDS_TABLE_NAME;
-		$sql        = "CREATE TABLE IF NOT EXISTS $table_name (
+		$sql        = "CREATE TABLE $table_name (
             id BIGINT(20) UNSIGNED AUTO_INCREMENT PRIMARY KEY,
             project_id BIGINT(20) UNSIGNED NOT NULL,
             folder_id BIGINT(20) UNSIGNED DEFAULT NULL,
@@ -20,9 +22,11 @@ class CreateBoardsTable {
             icon_color VARCHAR(20),
             is_private BOOLEAN DEFAULT FALSE,
             owner_id BIGINT(20) UNSIGNED,
+            settings LONGTEXT,
             created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
             updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
         ) $charset_collate;";
 		dbDelta( $sql );
 	}
+
 }

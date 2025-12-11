@@ -67,6 +67,9 @@ abstract class AbstractRequestHandler {
 			$this->respond_success( $response );
 		} catch ( ZenboardsException $e ) {
 			$this->respond_error( $e->toWpError() );
+		} catch (\WPAjaxDieStopException | \WPAjaxDieContinueException $e) {
+			// let PHPUnit handle wp_die() internally
+			throw $e;
 		} catch ( Exception $e ) {
 			$this->respond_error( new WP_Error( 'something-went-wrong', $e->getMessage(), [ 'code' => 500 ] ) );
 		}

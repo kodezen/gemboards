@@ -1,0 +1,18 @@
+<?php
+
+trait Zenboards_Test_Helper {
+
+	protected function create_and_set_admin_user() {
+		$role = get_role( 'administrator' );
+		$role->add_cap( 'manage_zenboards' );
+
+		/** @var WP_UnitTestCase $this */
+		$user_id = $this->factory()->user->create( [
+			'role' => 'administrator',
+		] );
+		wp_set_current_user( $user_id );
+
+		return $user_id;
+	}
+
+}
