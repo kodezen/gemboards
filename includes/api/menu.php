@@ -46,104 +46,145 @@ class Menu {
 		$cache_group = 'zenboards_workspace_user_menu';
 		$has_cache   = wp_cache_get( $cache_key, $cache_group );
 		if ( $has_cache ) {
-			return rest_ensure_response($has_cache);
+			return rest_ensure_response( $has_cache );
 		}
 
 		global $wpdb;
 		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery
-		$results = $wpdb->get_results(
-			$wpdb->prepare("
-			(
-					SELECT
-						'folder' AS type,
-						folder.id AS item_id,
-						folder.project_id,
-						project.title AS project_name,
-						project.slug AS project_slug,
-						project.icon AS project_icon,
-						project.color AS project_color,
-						folder.id AS folder_id,
-						NULL AS board_type,
-						folder.title AS item_title,
-						NULL AS color,
-						folder.created_at AS created_at
-					FROM
-						{$wpdb->prefix}zenboards_folders AS folder
-						LEFT JOIN {$wpdb->prefix}zenboards_projects AS project ON project.id = folder.project_id
-						INNER JOIN {$wpdb->prefix}zenboards_roles AS role ON role.object_type = 'project'
-						AND role.object_id = project.id AND role.user_id = %d
-				)
-				UNION
-				(
-					SELECT
-						'board' AS type,
-						board.id AS item_id,
-						board.project_id,
-						project.title AS project_name,
-						project.slug AS project_slug,
-						project.icon AS project_icon,
-						project.color AS project_color,
-						board.folder_id AS folder_id,
-						board.board_type AS board_type,
-						board.title AS item_title,
-						board.icon_color AS color,
-						board.created_at AS created_at
-					FROM
-						{$wpdb->prefix}zenboards_boards AS board
-						LEFT JOIN {$wpdb->prefix}zenboards_projects AS project ON project.id = board.project_id
-						INNER JOIN {$wpdb->prefix}zenboards_roles AS role ON role.object_type = 'project'
-						AND role.object_id = project.id AND role.user_id = %d
-				)
-				ORDER BY
-					created_at ASC", $user_id, $user_id)
-		);
+		if ( current_user_can( 'manage_zenboards' ) ) {
+			$folders = $wpdb->get_results( "
+				SELECT
+					'folder' AS type,
+					folder.id AS item_id,
+					folder.project_id,
+					project.title AS project_name,
+					project.slug AS project_slug,
+					project.icon AS project_icon,
+					project.color AS project_color,
+					folder.id AS folder_id,
+					NULL AS board_type,
+					folder.title AS item_title,
+					NULL AS color,
+					folder.created_at AS created_at
+				FROM
+					{$wpdb->prefix}zenboards_folders folder
+					LEFT JOIN {$wpdb->prefix}zenboards_projects project ON project.id = folder.project_id
+			" );
+			$boards  = $wpdb->get_results(
+				"SELECT
+					'board' AS type,
+					b.id AS item_id,
+					b.project_id,
+					p.title AS project_name,
+					p.slug AS project_slug,
+					p.icon AS project_icon,
+					p.color AS project_color,
+					b.folder_id,
+					b.board_type AS board_type,
+					b.title AS item_title,
+					b.icon_color AS color,
+					b.created_at
+				FROM
+					{$wpdb->prefix}zenboards_boards b
+					LEFT JOIN {$wpdb->prefix}zenboards_projects p ON p.id = b.project_id"
+			);
+		} else {
+			$folders = $wpdb->get_results(
+				$wpdb->prepare( "SELECT
+					'folder' AS type,
+					folder.id AS item_id,
+					folder.project_id,
+					project.title AS project_name,
+					project.slug AS project_slug,
+					project.icon AS project_icon,
+					project.color AS project_color,
+					folder.id AS folder_id,
+					NULL AS board_type,
+					folder.title AS item_title,
+					NULL AS color,
+					folder.created_at AS created_at
+				FROM
+					{$wpdb->prefix}zenboards_folders folder
+					LEFT JOIN {$wpdb->prefix}zenboards_projects project ON project.id = folder.project_id
+					INNER JOIN {$wpdb->prefix}zenboards_roles role ON role.object_type = 'project'
+					AND role.object_id = project.id
+					AND role.user_id = %d", $user_id )
+			);
+			$boards  = $wpdb->get_results(
+				$wpdb->prepare( "SELECT
+					'board' AS type,
+					b.id AS item_id,
+					b.project_id,
+					p.title AS project_name,
+					p.slug AS project_slug,
+					p.icon AS project_icon,
+					p.color AS project_color,
+					b.folder_id,
+					b.board_type AS board_type,
+					b.title AS item_title,
+					b.icon_color AS color,
+					b.created_at
+				FROM
+					{$wpdb->prefix}zenboards_boards b
+					LEFT JOIN {$wpdb->prefix}zenboards_projects p ON p.id = b.project_id
+					INNER JOIN {$wpdb->prefix}zenboards_roles r ON r.object_type = 'project'
+					AND r.object_id = p.id
+					AND r.user_id = %d", $user_id )
+			);
+		}
 		// phpcs:enable
 
-		$data = [];
-		foreach ( $results as $item ) {
-			$dt = [
-				'type'    => $item->type,
-				'project' => [
-					'id'    => absint($item->project_id),
-					'name'  => $item->project_name,
-					'slug'  => $item->project_slug,
-					'icon'  => $item->project_icon,
-					'color' => $item->project_color,
-				],
-			];
+		$results = array_merge( $folders, $boards );
+		usort( $results, fn( $a, $b ) => strcmp( $a->created_at, $b->created_at ) );
 
+		$data = [];
+		foreach ( $results as $result ) {
+			$data[ absint( $result->project_id ) ] = [
+				'id'    => absint( $result->project_id ),
+				'name'  => $result->project_name,
+				'slug'  => $result->project_slug,
+				'icon'  => $result->project_icon,
+				'color' => $result->project_color,
+			];
+		}
+
+		foreach ( $results as $item ) {
 			if ( 'folder' === $item->type ) {
-				$dt['folder'] = [
-					'id'     => absint($item->item_id),
+				$dt                                                   = [
+					'type'   => $item->type,
+					'id'     => absint( $item->item_id ),
 					'name'   => $item->item_title,
-					'boards' => array_map(
-						function ( $board_res ) {
-							return [
-								'id'    => absint($board_res->item_id),
-								'name'  => $board_res->item_title,
-								'type'  => $board_res->board_type,
-								'color' => $board_res->color,
-							];
-						},
-						array_filter($results, fn( $res_item) => 'board' === $res_item->type && $res_item->folder_id === $item->item_id )
+					'boards' => array_values(
+						array_map(
+							function ( $board_res ) {
+								return [
+									'id'    => absint( $board_res->item_id ),
+									'name'  => $board_res->item_title,
+									'type'  => $board_res->board_type,
+									'color' => $board_res->color,
+								];
+							},
+							array_filter( $results, fn( $res_item ) => 'board' === $res_item->type && $res_item->folder_id === $item->item_id )
+						)
 					),
 				];
-				$data[]       = $dt;
+				$data[ absint( $item->project_id ) ][ $item->type ][] = $dt;
 				continue;
 			}
 
-			if ( 'board' === $item->type && 0 === absint($item->folder_id) ) {
-				$dt['board'] = [
-					'id'    => absint($item->item_id),
+			if ( 'board' === $item->type && 0 === absint( $item->folder_id ) ) {
+				$dt                                                   = [
+					'id'    => absint( $item->item_id ),
 					'name'  => $item->item_title,
 					'type'  => $item->board_type,
 					'color' => $item->color,
 				];
-				$data[]      = $dt;
+				$data[ absint( $item->project_id ) ][ $item->type ][] = $dt;
 			}
 		}
+		$data = array_values( $data );
 		wp_cache_set( $cache_key, $data, $cache_group );
 
-		return rest_ensure_response($data);
+		return rest_ensure_response( $data );
 	}
 }
