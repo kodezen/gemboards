@@ -5,6 +5,9 @@ use ZenBoards\factories\BoardFactory;
 use ZenBoards\factories\CardFactory;
 use ZenBoards\factories\ProjectFactory;
 
+/**
+ * @testdox Dashboard API
+ */
 class Test_Dashboard_Api extends Zenboards_REST_Api_TestCase {
 
 	public function test_register_routes() {

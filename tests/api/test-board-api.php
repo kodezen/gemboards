@@ -2,6 +2,9 @@
 
 use ZenBoards\factories\BoardFactory;
 
+/**
+ * @testdox Board API
+ */
 class Test_Board_Api extends Zenboards_REST_Api_TestCase {
 
 	public function test_register_routes() {

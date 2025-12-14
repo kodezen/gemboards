@@ -15,4 +15,14 @@ trait Zenboards_Test_Helper {
 		return $user_id;
 	}
 
+	protected function create_and_set_subscriber_user() {
+		/** @var WP_UnitTestCase $this */
+		$user_id = $this->factory()->user->create( [
+			'role' => 'subscriber',
+		] );
+		wp_set_current_user( $user_id );
+
+		return $user_id;
+	}
+
 }
