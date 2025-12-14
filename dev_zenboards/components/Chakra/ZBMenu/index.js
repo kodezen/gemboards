@@ -16,6 +16,17 @@ const renderLabel = (label) => {
     return label; // JSX
 };
 
+const renderIcon = (icon) => {
+    if (!icon) return <Icon as={BsThreeDots} />;
+    if (typeof icon === 'function') {
+        return <Icon as={icon} />;
+    }
+    if (React.isValidElement(icon)) {
+        return icon;
+    }
+    return <Icon as={icon} />;
+};
+
 const RenderMenuItems = ({ items, handleProClick }) => {
     return items.map((item, i) => {
         if (item.type === "group") {
@@ -34,11 +45,13 @@ const RenderMenuItems = ({ items, handleProClick }) => {
 
         const hasSubmenu = Array.isArray(item.submenu) && item.submenu.length > 0;
 
+        const icon = renderIcon(item.icon);
+
         if (hasSubmenu) {
             return (
                 <Menu.Root key={i} positioning={{ placement: "right-start", gutter: 2 }}>
                     <Menu.TriggerItem display="flex" justifyContent="space-between" alignItems="center">
-                        <Flex alignItems="center" gap={2}><Icon as={item.icon} /> {renderLabel(item.label)}</Flex> <LuChevronRight />
+                        <Flex alignItems="center" gap={2}>{icon}{renderLabel(item.label)}</Flex> <LuChevronRight />
                     </Menu.TriggerItem>
 
                     <Portal>
@@ -72,7 +85,7 @@ const RenderMenuItems = ({ items, handleProClick }) => {
             >
                 {item.desc ? (
                     <Flex gap={2}>
-                        <Icon as={item.icon} />
+                        {icon}
                         <Flex direction="column" gap="2px">
                             {isDisabled ? (
                                 <Flex alignItems="center" gap={2} width="100%">
@@ -87,7 +100,7 @@ const RenderMenuItems = ({ items, handleProClick }) => {
                     </Flex>
                 ) : (
                     <Flex alignItems="center" gap={2} width="100%">
-                        <Icon as={item.icon} />
+                        {icon}
                         {isDisabled ? (
                             <Flex alignItems="center" justifyContent="space-between" gap={2} width="100%">
                                 {renderLabel(item.label)}
@@ -122,6 +135,8 @@ const ZBMenu = ({
             dispatch(upgradeProModal(true));
         }
     }
+    
+    const openIcon = renderIcon(open);
 
     return (
         <>
@@ -136,7 +151,7 @@ const ZBMenu = ({
                         {...btnStyles}
                         onClick={(e) => e.stopPropagation()}
                     >
-                        {open}
+                        {openIcon}
                     </Button>
                 </Menu.Trigger>
                 <Portal>

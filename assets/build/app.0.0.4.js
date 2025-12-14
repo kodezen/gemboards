@@ -4216,6 +4216,22 @@ const renderLabel = label => {
   }
   return label; // JSX
 };
+const renderIcon = icon => {
+  if (!icon) return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Icon, {
+    as: react_icons_bs__WEBPACK_IMPORTED_MODULE_7__.BsThreeDots
+  });
+  if (typeof icon === 'function') {
+    return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Icon, {
+      as: icon
+    });
+  }
+  if (react__WEBPACK_IMPORTED_MODULE_0___default().isValidElement(icon)) {
+    return icon;
+  }
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Icon, {
+    as: icon
+  });
+};
 const RenderMenuItems = ({
   items,
   handleProClick
@@ -4232,6 +4248,7 @@ const RenderMenuItems = ({
       }, i);
     }
     const hasSubmenu = Array.isArray(item.submenu) && item.submenu.length > 0;
+    const icon = renderIcon(item.icon);
     if (hasSubmenu) {
       return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.MenuRoot, {
         positioning: {
@@ -4245,9 +4262,7 @@ const RenderMenuItems = ({
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
             alignItems: "center",
             gap: 2,
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Icon, {
-              as: item.icon
-            }), " ", renderLabel(item.label)]
+            children: [icon, renderLabel(item.label)]
           }), " ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(react_icons_lu__WEBPACK_IMPORTED_MODULE_9__.LuChevronRight, {})]
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_1__.Portal, {
           children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.MenuPositioner, {
@@ -4280,9 +4295,7 @@ const RenderMenuItems = ({
       },
       children: item.desc ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
         gap: 2,
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Icon, {
-          as: item.icon
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
+        children: [icon, /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
           direction: "column",
           gap: "2px",
           children: [isDisabled ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
@@ -4314,9 +4327,7 @@ const RenderMenuItems = ({
         alignItems: "center",
         gap: 2,
         width: "100%",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Icon, {
-          as: item.icon
-        }), isDisabled ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
+        children: [icon, isDisabled ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
           alignItems: "center",
           justifyContent: "space-between",
           gap: 2,
@@ -4347,6 +4358,7 @@ const ZBMenu = ({
       dispatch((0,_ZBRedux_slices_upgradeToProSlice_upgradeToProSlice__WEBPACK_IMPORTED_MODULE_13__.upgradeProModal)(true));
     }
   };
+  const openIcon = renderIcon(open);
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.Fragment, {
     children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.MenuRoot, {
       positioning: positioning,
@@ -4362,7 +4374,7 @@ const ZBMenu = ({
           outline: "none",
           ...btnStyles,
           onClick: e => e.stopPropagation(),
-          children: open
+          children: openIcon
         })
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_1__.Portal, {
         children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.MenuPositioner, {
@@ -9139,35 +9151,75 @@ const ProjectBreadcrumbs = () => {
   const [openFolderModal, setOpenFolderModal] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
   const [openBoardModal, setOpenBoardModal] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
   const [boardType, setBoardType] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('kanban');
-  const projects = (0,react_redux__WEBPACK_IMPORTED_MODULE_4__.useSelector)(state => state.projects.data);
-  const folders = (0,react_redux__WEBPACK_IMPORTED_MODULE_4__.useSelector)(state => state.projects.folders);
-  const {
-    data: kanbanBoards,
-    scrumBoards
-  } = (0,react_redux__WEBPACK_IMPORTED_MODULE_4__.useSelector)(state => state.boards);
-  const boards = [...kanbanBoards, ...scrumBoards];
-  const showFolderMenu = !boardId && folderId;
-  const showProjectMenu = !boardId && !folderId && projectId;
+  const menu = (0,react_redux__WEBPACK_IMPORTED_MODULE_4__.useSelector)(state => state.menu.data);
   const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_4__.useDispatch)();
+
+  // Find current board from menu structure (search all projects)
   const currentBoard = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => {
     if (!boardId) return null;
-    return boards.find(board => Number(board.id) === Number(boardId));
-  }, [boardId, boards]);
-  const singleProjectId = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => {
-    if (projectId) return Number(projectId);
-    return currentBoard ? Number(currentBoard.project_id) : null;
-  }, [projectId, currentBoard]);
+
+    // Search in all projects
+    for (let project of menu || []) {
+      // Search in root level boards
+      if (project.boards) {
+        const board = project.boards.find(b => Number(b.id) === Number(boardId));
+        if (board) {
+          return {
+            ...board,
+            project_id: project.id,
+            folder_id: null
+          };
+        }
+      }
+
+      // Search in folders' boards
+      if (project.folders) {
+        for (let folder of project.folders) {
+          if (folder.boards) {
+            const board = folder.boards.find(b => Number(b.id) === Number(boardId));
+            if (board) {
+              return {
+                ...board,
+                project_id: project.id,
+                folder_id: folder.id
+              };
+            }
+          }
+        }
+      }
+    }
+    return null;
+  }, [boardId, menu]);
+
+  // Find current project - use projectId from URL, or get from current board
+  const currentProject = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => {
+    let searchProjectId = projectId;
+
+    // If no projectId in URL but we have a board, use its project_id
+    if (!searchProjectId && currentBoard?.project_id) {
+      searchProjectId = currentBoard.project_id;
+    }
+    return menu?.find(project => Number(project.id) === Number(searchProjectId));
+  }, [menu, projectId, currentBoard]);
+
+  // Find current folder from menu structure
   const currentFolder = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => {
-    if (!folderId && !currentBoard) return null;
-    if (currentBoard) {
-      return folders.find(folder => Number(folder.id) === Number(currentBoard.folder_id));
-    }
-    if (Number(folderId)) {
-      return folders.find(folder => Number(folder.id) === Number(folderId));
-    }
-    return folders.find(folder => folder.title.toLowerCase() === decodeURIComponent(folderId).toLowerCase());
-  }, [folderId, currentBoard, folders]);
-  const currentProject = projects.find(project => Number(project.id) === singleProjectId);
+    if (!folderId && !currentBoard?.folder_id) return null;
+    if (!currentProject) return null;
+
+    // Determine which folder to search for
+    const folderToFind = folderId || currentBoard?.folder_id;
+    return currentProject.folders?.find(folder => Number(folder.id) === Number(folderToFind));
+  }, [folderId, currentBoard, currentProject]);
+
+  // Show menus based on what's currently being viewed
+  const showProjectMenu = !boardId && !folderId && !!currentProject;
+  const showFolderMenu = !boardId && !!currentFolder;
+  console.log({
+    showProjectMenu,
+    showFolderMenu,
+    boardId
+  });
   const closeFolderModal = () => {
     setOpenFolderModal(false);
     // setFolderId(null);
@@ -9180,7 +9232,7 @@ const ProjectBreadcrumbs = () => {
       type: "success"
     }));
   };
-  const projectMenus = () => [{
+  const projectMenus = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => [{
     icon: _assets_icons__WEBPACK_IMPORTED_MODULE_12__.folderIcon,
     label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_6__.__)('Folder', 'zenboards'),
     desc: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_6__.__)('Organize tasks and files', 'zenboards'),
@@ -9214,8 +9266,11 @@ const ProjectBreadcrumbs = () => {
       setOpenBoardModal(true);
       setBoardType('scrum');
     }
-  }];
-  const folderMenus = [{
+  }], []);
+  console.log({
+    projectMenus
+  });
+  const folderMenus = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => [{
     label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_6__.__)('Update', 'zenboards'),
     value: 'update',
     icon: react_icons_lu__WEBPACK_IMPORTED_MODULE_11__.LuPencil,
@@ -9263,8 +9318,8 @@ const ProjectBreadcrumbs = () => {
   //         // handleDeleteFolder(folderId);
   //     },
   // },
-  ];
-  const boardMenus = [{
+  ], []);
+  const boardMenus = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => [{
     label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_6__.__)('Update', 'zenboards'),
     value: 'update',
     icon: react_icons_lu__WEBPACK_IMPORTED_MODULE_11__.LuPencil,
@@ -9326,9 +9381,9 @@ const ProjectBreadcrumbs = () => {
   //         // handleDeleteBoard(boardId);
   //     },
   // },
-  ];
+  ], [boardId]);
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_20__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_20__.Fragment, {
-    children: !currentProject ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_20__.jsx)(_ZBComponents_Skeletons_ProjectBreadCrumbSkeleton__WEBPACK_IMPORTED_MODULE_19__["default"], {}) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_20__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Flex, {
+    children: !currentProject && !currentBoard ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_20__.jsx)(_ZBComponents_Skeletons_ProjectBreadCrumbSkeleton__WEBPACK_IMPORTED_MODULE_19__["default"], {}) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_20__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Flex, {
       justifyContent: "space-between",
       borderBottom: "1px solid var(--zenboards-border-color)",
       padding: "8px 16px 8px 6px",
@@ -9346,7 +9401,7 @@ const ProjectBreadcrumbs = () => {
           padding: "4px 12px",
           height: "auto",
           onClick: () => navigate(`/projects/${currentProject?.id}`),
-          children: currentProject?.title
+          children: currentProject?.name
         }), showProjectMenu && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_20__.jsx)(_ZBComponents_Chakra_ZBMenu__WEBPACK_IMPORTED_MODULE_10__["default"], {
           variant: "ghost",
           btnStyles: {
@@ -9361,7 +9416,7 @@ const ProjectBreadcrumbs = () => {
             },
             flip: false
           },
-          items: projectMenus()
+          items: projectMenus
         }), currentFolder && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_20__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_20__.Fragment, {
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_20__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Icon, {
             as: react_icons_io__WEBPACK_IMPORTED_MODULE_7__.IoIosArrowForward,
@@ -9375,7 +9430,7 @@ const ProjectBreadcrumbs = () => {
             padding: "4px 12px",
             height: "auto",
             onClick: () => navigate(`/projects/${currentProject?.id}/folders/${encodeURIComponent(currentFolder?.id)}`),
-            children: currentFolder?.title
+            children: currentFolder?.name
           }), showFolderMenu && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_20__.jsx)(_ZBComponents_Chakra_ZBMenu__WEBPACK_IMPORTED_MODULE_10__["default"], {
             variant: "ghost",
             btnStyles: {
@@ -9405,8 +9460,8 @@ const ProjectBreadcrumbs = () => {
             padding: "4px 12px",
             height: "auto",
             onClick: () => navigate(`/boards/${currentBoard?.id}`),
-            children: currentBoard?.title
-          }), boardId && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_20__.jsx)(_ZBComponents_Chakra_ZBMenu__WEBPACK_IMPORTED_MODULE_10__["default"], {
+            children: currentBoard?.name
+          }), !!boardId && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_20__.jsx)(_ZBComponents_Chakra_ZBMenu__WEBPACK_IMPORTED_MODULE_10__["default"], {
             variant: "ghost",
             btnStyles: {
               height: "auto",
