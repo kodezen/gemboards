@@ -6,7 +6,6 @@ import { useDispatch, useSelector } from 'react-redux';
 import { handleDragEnd } from './helper.js';
 import { PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
 import { getBoard } from '@ZBRedux/slices/BoardSlice/BoardSlice';
-import { getMemberListOfBoard } from '@ZBRedux/slices/BoardSlice/boardMember/boardMember';
 import TaskFilter from './TaskFilter.js';
 import AvatarGroupList from '@ZBComponents/AvatarGroup';
 import ZBTabs from '@ZBComponents/Chakra/Tabs';
@@ -36,15 +35,12 @@ const TaskView = () => {
     const [OpenMemberDrawer, setOpenMemberDrawer] = useState(false);
     const [currentColumnId, setCurrentColumnId] = useState(null);
     const [openCardId, setOpenCardId] = useState(null);
-
     const dispatch = useDispatch();
     const { boardId: urlBoardId } = useParams();
-
     const matchedBoard = boards?.find((item) => Number(item.id) === Number(urlBoardId));
     const matchedColumns = matchedBoard?.columns ?? [];
     const [columns, setColumns] = useState(matchedColumns);
     const allColumnsRef = useRef(matchedColumns);
-
     const isScrumBoard = matchedBoard?.board_type === 'scrum';
     const isBacklogTab = localStorage.getItem('zb-board-scrum') === 'Backlog';
 
