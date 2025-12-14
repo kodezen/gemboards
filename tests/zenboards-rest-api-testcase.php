@@ -6,6 +6,9 @@ abstract class Zenboards_REST_Api_TestCase extends WP_Test_REST_TestCase {
 
 	protected string $namespace = '/zenboards/v1';
 
+	public const REST_MISSING_CALLBACK_PARAM = 'rest_missing_callback_param';
+	public const REST_INVALID_PARAM = 'rest_invalid_param';
+
 	public function setUp(): void {
 		parent::setUp();
 
@@ -52,13 +55,16 @@ abstract class Zenboards_REST_Api_TestCase extends WP_Test_REST_TestCase {
 			}
 
 			$registered_methods = [];
+			$actual_args        = [];
 			foreach ( $routes[ $path ] as $route ) {
 				$registered_methods = array_merge( $registered_methods, array_keys( $route['methods'] ) );
+				if ( in_array( $endpoint['method'], array_keys( $route['methods'] ), true ) ) {
+					$actual_args = $route['args'];
+				}
 			}
 
-			foreach ( $endpoint['methods'] as $method ) {
-				$this->assertContains( $method, $registered_methods, "$method method not registered." );
-			}
+			$this->assertContains( $endpoint['method'], $registered_methods, "{$endpoint['method']} method not registered." );
+			$this->assertSame( $endpoint['args'] ?? [], $actual_args );
 		}
 	}
 
@@ -73,13 +79,26 @@ abstract class Zenboards_REST_Api_TestCase extends WP_Test_REST_TestCase {
 		global $wp_rest_server;
 
 		foreach ( $endpoints as $endpoint ) {
-			$request = new WP_REST_Request( 'GET', $this->get_full_endpoint( $endpoint['endpoint'] ) );
+			$request = new WP_REST_Request( $endpoint['method'], $this->get_full_endpoint( $endpoint['endpoint'] ) );
 			if ( isset( $endpoint['query_params'] ) ) {
 				$request->set_query_params( $endpoint['query_params'] );
+			}
+			if ( isset( $endpoint['body_params'] ) ) {
+				$request->set_query_params( $endpoint['body_params'] );
 			}
 			$response = $wp_rest_server->dispatch( $request );
 			$this->assertEquals( 401, $response->get_status() );
 		}
+	}
+
+	protected function assert_invalid_params_from_response( WP_REST_Response $response, string $code, array $params ) {
+		$this->assertEquals( 400, $response->get_status() );
+		$data = $response->get_data();
+		$this->assertIsArray( $data );
+		$this->assertArrayHasKey( 'code', $data );
+		$this->assertEquals( $code, $data['code'] );
+		$this->assertIsArray( $data['data'] );
+		$this->assertSame( $params, $data['data']['params'] );
 	}
 
 	protected function get_full_endpoint( string $endpoint ): string {

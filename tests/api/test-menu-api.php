@@ -14,7 +14,29 @@ class Test_Menu_Api extends Zenboards_REST_Api_TestCase {
 		$this->_test_register_routes( [
 			[
 				'endpoint' => 'workspace-menu',
-				'methods'  => [ 'GET' ],
+				'method'   => 'GET',
+			],
+			[
+				'endpoint' => 'workspace-menu/move-item',
+				'method'   => 'POST',
+				'args'     => [
+					'object_id'          => [
+						'type'        => 'integer',
+						'required'    => true,
+						'description' => __( 'Object ID', 'zenboards' ),
+					],
+					'target_object_id'   => [
+						'type'        => 'integer',
+						'required'    => true,
+						'description' => __( 'Target Object ID', 'zenboards' ),
+					],
+					'target_object_type' => [
+						'type'        => 'string',
+						'required'    => true,
+						'enum'        => [ 'project', 'folder' ],
+						'description' => __( 'Target Object Type', 'zenboards' ),
+					],
+				],
 			],
 		] );
 	}
@@ -23,7 +45,16 @@ class Test_Menu_Api extends Zenboards_REST_Api_TestCase {
 		$this->_test_blocks_unauthorized_users( [
 			[
 				'endpoint' => 'workspace-menu',
-				'methods'  => [ 'GET' ],
+				'method'   => 'GET',
+			],
+			[
+				'endpoint'    => 'workspace-menu/move-item',
+				'method'      => 'POST',
+				'body_params' => [
+					'object_id'          => 1,
+					'target_object_id'   => 1,
+					'target_object_type' => 'project',
+				]
 			],
 		] );
 	}
@@ -145,10 +176,10 @@ class Test_Menu_Api extends Zenboards_REST_Api_TestCase {
 		$role->set_role( 'member' );
 		$role->save();
 		/** @var Board[] $boards */
-		$boards = Board::factory()->with( [
+		$boards        = Board::factory()->with( [
 			'project_id' => $project->get_id(),
 			'folder_id'  => 0,
-		] )->create(2);
+		] )->create( 2 );
 		$expected_menu = [
 			[
 				'id'     => $project->get_id(),
@@ -170,7 +201,7 @@ class Test_Menu_Api extends Zenboards_REST_Api_TestCase {
 		Board::factory()->with( [
 			'project_id' => $project->get_id(),
 			'folder_id'  => 0,
-		] )->create(3);
+		] )->create( 3 );
 
 
 		$path     = $this->get_full_endpoint( 'workspace-menu' );
@@ -185,6 +216,41 @@ class Test_Menu_Api extends Zenboards_REST_Api_TestCase {
 			$expected_menu,
 			$response->get_data()
 		);
+	}
+
+	public function test_move_item_api_empty_body() {
+		global $wp_rest_server;
+
+		$this->create_and_set_admin_user();
+
+		$path     = $this->get_full_endpoint( 'workspace-menu/move-item' );
+		$request  = new WP_REST_Request( 'POST', $path );
+		$response = $wp_rest_server->dispatch( $request );
+		$this->assertInstanceOf( WP_REST_Response::class, $response );
+		$this->assert_invalid_params_from_response( $response, self::REST_MISSING_CALLBACK_PARAM, [
+			'object_id',
+			'target_object_id',
+			'target_object_type'
+		] );
+	}
+
+	public function test_move_item_api_with_invalid_object_id() {
+		global $wp_rest_server;
+
+		$this->create_and_set_admin_user();
+
+		$path    = $this->get_full_endpoint( 'workspace-menu/move-item' );
+		$request = new WP_REST_Request( 'POST', $path );
+		$request->set_body_params( [
+			'object_id' => 1,
+			'target_object_id' => 1,
+			'target_object_type' => 'project'
+		] );
+		$response = $wp_rest_server->dispatch( $request );
+		$this->assertInstanceOf( WP_REST_Response::class, $response );
+		$this->assert_invalid_params_from_response( $response, self::REST_INVALID_PARAM, [
+			'object_id',
+		] );
 	}
 
 }

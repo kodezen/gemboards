@@ -226,7 +226,10 @@ class Menu {
 		$object_id = $request->get_param( 'object_id' );
 		$board     = Helper::get_board( $object_id );
 		if ( ! $board ) {
-			return new WP_Error( 'not-found', __( 'Invalid object id.', 'zenboards' ) );
+			return new WP_Error( 'rest_invalid_param', __( 'Invalid object id.', 'zenboards' ), [
+				'status' => 400,
+				'params' => [ 'object_id' ]
+			] );
 		}
 
 		$target_object_id   = $request->get_param( 'target_object_id' );
@@ -234,13 +237,19 @@ class Menu {
 		if ( 'folder' === $target_object_type ) {
 			$folder = Helper::get_folder( $target_object_id );
 			if ( ! $folder ) {
-				return new WP_Error( 'not-found', __( 'Invalid target object id.', 'zenboards' ) );
+				return new WP_Error( 'rest_invalid_param', __( 'Invalid target object id.', 'zenboards' ), [
+					'status' => 400,
+					'params' => [ 'target_object_id' ]
+				] );
 			}
 			$board->set_folder_id( $folder->get_id() );
 		} else {
 			$project = Helper::get_project( $target_object_id );
 			if ( ! $project ) {
-				return new WP_Error( 'not-found', __( 'Invalid target object id.', 'zenboards' ) );
+				return new WP_Error( 'rest_invalid_param', __( 'Invalid target object id.', 'zenboards' ), [
+					'status' => 400,
+					'params' => [ 'target_object_id' ]
+				] );
 			}
 			$board->set_project_id( $project->get_id() );
 		}

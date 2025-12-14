@@ -11,11 +11,29 @@ class Test_Board_Api extends Zenboards_REST_Api_TestCase {
 		$this->_test_register_routes( [
 			[
 				'endpoint' => 'boards',
-				'methods'  => [ 'GET' ],
+				'method'  => 'GET',
 			],
 			[
 				'endpoint' => 'boards/(?P<id>\d+)',
-				'methods'  => [ 'GET' ],
+				'method'  => 'GET',
+				'args'                => [
+					'id'           => [
+						'type'        => 'integer',
+						'required'    => true,
+						'description' => __( 'Board ID', 'zenboards' ),
+					],
+					'search'       => [
+						'type'        => 'string',
+						'required'    => false,
+						'default'     => '',
+						'description' => __( 'Search query.', 'zenboards' ),
+					],
+					'assignee_ids' => [
+						'type'        => 'string',
+						'required'    => false,
+						'description' => __( 'card assignee filter', 'zenboards' ),
+					],
+				],
 			]
 		] );
 	}
@@ -25,11 +43,11 @@ class Test_Board_Api extends Zenboards_REST_Api_TestCase {
 		$this->_test_blocks_unauthorized_users( [
 			[
 				'endpoint' => 'boards',
-				'methods'  => [ 'GET' ],
+				'method'  => 'GET',
 			],
 			[
 				'endpoint' => "boards/{$board->get_id()}",
-				'methods'  => [ 'GET' ],
+				'method'  => 'GET',
 			]
 		] );
 	}

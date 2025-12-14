@@ -13,11 +13,11 @@ class Test_Dashboard_Api extends Zenboards_REST_Api_TestCase {
 		$this->_test_register_routes( [
 			[
 				'endpoint' => 'dashboard/current-week-tasks',
-				'methods'  => [ 'GET' ],
+				'method'  => 'GET',
 			],
 			[
 				'endpoint' => 'dashboard/stats',
-				'methods'  => [ 'GET' ],
+				'method'  => 'GET',
 			]
 		] );
 	}
@@ -26,11 +26,11 @@ class Test_Dashboard_Api extends Zenboards_REST_Api_TestCase {
 		$this->_test_blocks_unauthorized_users( [
 			[
 				'endpoint' => 'dashboard/current-week-tasks',
-				'methods'  => [ 'GET' ],
+				'method'  => 'GET',
 			],
 			[
 				'endpoint' => 'dashboard/stats',
-				'methods'  => [ 'GET' ],
+				'method'  => 'GET',
 			]
 		] );
 	}
