@@ -132,3 +132,19 @@ export const cancelBtn = {
     minWidth: "auto",
     padding: "8px 14px",
 }
+
+export const commonInput = {
+    color: "var(--zencom-font-color) !important" ,
+    borderColor: "var(--zencom-border-color)" ,
+    outline: "var(--zencom-border-color)" ,
+    _active: "var(--zencom-border-color)" ,
+    focusRing: "var(--zencom-border-color)",
+}
+
+export const xCloseBtn = {
+    size: "xs" ,
+    color: "var(--zencom-font-color)" ,
+    bg: "transparent" ,
+    border: "1px solid var(--zencom-border-color)" ,
+    _hover: {bg: "var(--zencom-secondary-color)"},
+}

@@ -10,7 +10,7 @@ import {
 	MdViewColumn,
 } from 'react-icons/md';
 import { CloseButton, Button, Text, Spinner } from '@chakra-ui/react';
-import { primaryBtn } from '../../../assets/scss/chakra';
+import { primaryBtn, xCloseBtn } from '../../../assets/scss/chakra';
 
 import './styles.scss';
 import './suffix.scss';
@@ -278,7 +278,7 @@ const ReactModalFormik = ({
 										/>
 									)}
 
-									<CloseButton onClick={onRequestClose} size="xs" disabled={isSubmitting} />
+									<CloseButton onClick={onRequestClose} disabled={isSubmitting} {...xCloseBtn} />
 								</div>
 							</div>
 

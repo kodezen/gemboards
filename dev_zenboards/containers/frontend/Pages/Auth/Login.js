@@ -7,8 +7,6 @@ import {
     Field,
     Icon,
     Input,
-    Link,
-    Text
 } from '@chakra-ui/react';
 import { FiUser } from "react-icons/fi";
 import { Formik } from "formik";
@@ -17,7 +15,7 @@ import { useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { clearBtn } from '../../../../../assets/scss/chakra';
 import ZBLabel from '@ZBComponents/Chakra/Labels';
-import { API, current_user_id, namespace, site_url } from '@ZBUtils/helper';
+import { site_url } from '@ZBUtils/helper';
 import { showNotification } from '@ZBRedux/slices/notificationSlice/notificationSlice';
 import ZenLoader from '@ZBComponents/ZenLoader';
 import { signIn, signUp } from '@ZBRedux/slices/authSlice/authSlice';

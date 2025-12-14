@@ -1,5 +1,5 @@
 import React from "react";
-import { Box, Button, Flex, Menu, Portal, Text } from "@chakra-ui/react"
+import { Button, Flex, Icon, Menu, Portal, Text } from "@chakra-ui/react"
 import { BsThreeDots } from "react-icons/bs";
 import { __ } from '@wordpress/i18n';
 import { LuChevronRight } from "react-icons/lu";
@@ -38,7 +38,7 @@ const RenderMenuItems = ({ items, handleProClick }) => {
             return (
                 <Menu.Root key={i} positioning={{ placement: "right-start", gutter: 2 }}>
                     <Menu.TriggerItem display="flex" justifyContent="space-between" alignItems="center">
-                        <Flex alignItems="center" gap={2}>{item.icon} {renderLabel(item.label)}</Flex> <LuChevronRight />
+                        <Flex alignItems="center" gap={2}><Icon as={item.icon} /> {renderLabel(item.label)}</Flex> <LuChevronRight />
                     </Menu.TriggerItem>
 
                     <Portal>
@@ -72,7 +72,7 @@ const RenderMenuItems = ({ items, handleProClick }) => {
             >
                 {item.desc ? (
                     <Flex gap={2}>
-                        {item.icon}
+                        <Icon as={item.icon} />
                         <Flex direction="column" gap="2px">
                             {isDisabled ? (
                                 <Flex alignItems="center" gap={2} width="100%">
@@ -87,7 +87,7 @@ const RenderMenuItems = ({ items, handleProClick }) => {
                     </Flex>
                 ) : (
                     <Flex alignItems="center" gap={2} width="100%">
-                        {item.icon}
+                        <Icon as={item.icon} />
                         {isDisabled ? (
                             <Flex alignItems="center" justifyContent="space-between" gap={2} width="100%">
                                 {renderLabel(item.label)}
