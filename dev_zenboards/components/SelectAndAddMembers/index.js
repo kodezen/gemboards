@@ -48,7 +48,7 @@ const SelectAndAddMembers = ({
 
     return (
         <Box position={'relative'} height={height} margin={margin}>
-            <Button
+            <Flex
                 aria-label="Member"
                 variant="outline"
                 size="xs"
@@ -64,7 +64,7 @@ const SelectAndAddMembers = ({
                 {...btnStyles}
             >
                 {btnIcon && <Icon as={btnIcon} />} {btnTitle}
-            </Button>
+            </Flex>
 
             {open && (
                 <Flex

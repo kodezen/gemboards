@@ -50,8 +50,8 @@ const UserRow = ({ item, index, onManagePermission }) => {
           <Portal>
             <Menu.Positioner>
               <Menu.Content>
-                <Menu.Item color="#586774" cursor="pointer" onClick={onManagePermission}>
-                  <RiUserSettingsLine /> {'Manage permission'}
+                <Menu.Item color="#586774" cursor="pointer" onClick={onManagePermission} display="flex" alignItems="center" gap={2}>
+                  <RiUserSettingsLine /> Manage permission
                 </Menu.Item>
                 {/* <Menu.Item color="#E2483D" 
                 cursor="not-allowed" >

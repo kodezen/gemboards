@@ -141,7 +141,7 @@ const UserNotification = () => {
                             onClick={handlerMarkAllAsRead}
                         >
                             <ZenBoardsTooltip position="left" variant='black' content={__("Mark all as read", "zenboards")} >
-                                <Icon size="sm">{checkDouble()}</Icon>
+                                <Icon size="sm">{checkDouble}</Icon>
                             </ZenBoardsTooltip>
                         </Button>
                     </Flex>

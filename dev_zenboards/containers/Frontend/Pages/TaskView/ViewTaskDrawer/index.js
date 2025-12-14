@@ -173,24 +173,24 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, isBacklog, disableAssigne
 
                                                 <ZBMenu
                                                     btnStyles={{ height: "auto", minWidth: "auto", padding: "6px", border: "1px solid var(--zenboards-border-color)", bg: "#FFF", }}
-                                                    open={resizeCard === "lg" ? sidebarIcon() : resizeCard === "xl" ? mediumIcon() : fullIcon()}
+                                                    open={resizeCard === "lg" ? sidebarIcon : resizeCard === "xl" ? mediumIcon : fullIcon}
                                                     items={[
                                                         {
                                                             label: __("Sidebar", "zenboards"),
                                                             value: "sidebar",
-                                                            icon: sidebarIcon(),
+                                                            icon: sidebarIcon,
                                                             onClick: () => setResizeCard("lg"),
                                                         },
                                                         {
                                                             label: __("Medium Screen", "zenboards"),
                                                             value: "medium",
-                                                            icon: mediumIcon(),
+                                                            icon: mediumIcon,
                                                             onClick: () => setResizeCard("xl"),
                                                         },
                                                         {
                                                             label: __("Full Screen", "zenboards"),
                                                             value: "full",
-                                                            icon: fullIcon(),
+                                                            icon: fullIcon,
                                                             onClick: () => setResizeCard("full"),
                                                         },
                                                     ]}

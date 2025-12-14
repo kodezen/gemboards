@@ -156,13 +156,13 @@ const SortableColumnGrid = ({ collapse, setCollapse, setNodeRef, column, listene
                                         {
                                             label: __("Mark as complete", "zenboards"),
                                             value: "mark_complete",
-                                            icon: <FiCheckSquare />,
+                                            icon: FiCheckSquare,
                                             onClick: () => { },
                                         },
                                         {
                                             label: __("Delete", "zenboards"),
                                             value: "delete",
-                                            icon: <BsTrash />,
+                                            icon: BsTrash,
                                             styles: {
                                                 color: "fg.error",
                                                 _hover: { bg: "bg.error", color: "fg.error" },
@@ -173,7 +173,7 @@ const SortableColumnGrid = ({ collapse, setCollapse, setNodeRef, column, listene
                                         {
                                             label: __("Delete", "zenboards"),
                                             value: "delete",
-                                            icon: <BsTrash />,
+                                            icon: BsTrash,
                                             styles: {
                                                 color: "fg.error",
                                                 _hover: { bg: "bg.error", color: "fg.error" },

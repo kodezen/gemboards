@@ -19,14 +19,14 @@ const LeftBar = () => {
 
     const mainMenu = isUserManageEverything
         ? [
-            { label: __("Zenboard Settings", "zenboards"), icon: <LuSettings2 />, key: "boards-settings" },
-            { label: __("My settings", "zenboards"), icon: <LuSettings2 />, key: "my-settings" },
-            { label: __("Users role", "zenboards"), icon: <FiUsers />, key: "users-role" },
-            { label: __("Permission", "zenboards"), icon: <RiUserSettingsLine />, key: "permission" },
-            { label: __("Notifications", "zenboards"), icon: <IoMdNotificationsOutline />, key: "notification" },
+            { label: __("Zenboard Settings", "zenboards"), icon: LuSettings2, key: "boards-settings" },
+            { label: __("My settings", "zenboards"), icon: LuSettings2, key: "my-settings" },
+            { label: __("Users role", "zenboards"), icon: FiUsers, key: "users-role" },
+            { label: __("Permission", "zenboards"), icon: RiUserSettingsLine, key: "permission" },
+            { label: __("Notifications", "zenboards"), icon: IoMdNotificationsOutline, key: "notification" },
         ]
         : [
-            { label: __("My settings", "zenboards"), icon: <LuSettings2 />, key: "my-settings" },
+            { label: __("My settings", "zenboards"), icon: LuSettings2, key: "my-settings" },
         ];
 
     const other = [
@@ -43,6 +43,7 @@ const LeftBar = () => {
             <>
                 {menu && menu.map((btn, index) => {
                     const isActive = currentTab === btn.key;
+                    const IconComponent = btn?.icon;
 
                     return (
                         <Button
@@ -57,7 +58,7 @@ const LeftBar = () => {
                             onClick={() => navigate(`/settings?tab=${btn.key}`)}
                         >
                             <Flex gap={2}>
-                                {btn?.icon}
+                                {IconComponent && <IconComponent />}
                                 {btn?.label}
                             </Flex>
                             {isActive && <Icon as={MdOutlineKeyboardArrowRight} size="md" />}

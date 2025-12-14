@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Flex, Icon, Tabs } from "@chakra-ui/react";
+import { Box, Flex, Icon, Tabs } from "@chakra-ui/react";
 
 const ZBTabs = ({
     variant = "unstyled",
@@ -53,7 +53,7 @@ const ZBTabs = ({
                             <Tabs.Trigger
                                 key={tab.value}
                                 value={tab.value}
-                                fontSIze="14px"
+                                fontSize="14px"
                                 fontWeight="400"
                                 color="var(--zenboards-font-color)"
                                 _selected={{
@@ -62,7 +62,7 @@ const ZBTabs = ({
                                     fontWeight: "500",
                                 }}
                             >
-                                {tab?.icon && <Icon boxSize="16px">{tab?.icon}</Icon>}
+                                {tab?.icon && (typeof tab?.icon === 'object' ? <Box boxSize="16px" display="flex" alignItems="center">{tab?.icon}</Box> : <Icon as={tab?.icon} boxSize="16px"></Icon>)}
                                 {tab?.label}
                             </Tabs.Trigger>
                         ))}
@@ -79,7 +79,7 @@ const ZBTabs = ({
                             <Tabs.Trigger
                                 key={tab.value}
                                 value={tab.value}
-                                fontSIze="14px"
+                                fontSize="14px"
                                 fontWeight="400"
                                 color="var(--zenboards-font-color)"
                                 _selected={{
@@ -88,7 +88,7 @@ const ZBTabs = ({
                                     fontWeight: "500",
                                 }}
                             >
-                                {tab?.icon && <Icon boxSize="16px">{tab?.icon}</Icon>}
+                                {tab?.icon && (typeof tab?.icon === 'object' ? <Box boxSize="16px" display="flex" alignItems="center">{tab?.icon}</Box> : <Icon as={tab?.icon} boxSize="16px"></Icon>)}
                                 {tab?.label}
                             </Tabs.Trigger>
                         ))}

@@ -72,7 +72,7 @@ const ProjectView = () => {
                         {projectBoards.length > 0 ? (
                             <>
                                 {projectBoards.map((board, index, array) => (
-                                    <Flex direction="column" alignItems="flex-start" mb={index === array.length - 1 ? 0 : 2}>
+                                    <Flex key={index} direction="column" alignItems="flex-start" mb={index === array.length - 1 ? 0 : 2}>
                                         <Button
                                             key={board.id}
                                             variant="plain"
@@ -119,20 +119,17 @@ const ProjectView = () => {
 
                                                 {folderBoards.length > 0 ? (
                                                     <>
-                                                        {folderBoards.map(board => (
-                                                            <Button
-                                                                key={board.id}
+                                                        {folderBoards.map((board, idx) => (
+                                                            <Flex
+                                                                as="button"
+                                                                key={idx}
+                                                                onClick={() => navigate(`/boards/${board.id}`)}
+                                                                cursor="pointer"
                                                                 variant="plain"
-                                                                minWidth="auto"
-                                                                height="auto"
-                                                                p={0}
-                                                                marginLeft="24px"
-                                                                onClick={() =>
-                                                                    navigate(`/boards/${board.id}`)
-                                                                }
+                                                                gap={2}
                                                             >
                                                                 <MdOutlineChecklist /> {board?.title}
-                                                            </Button>
+                                                            </Flex>
                                                         ))}
                                                     </>
                                                 ) : (

@@ -120,7 +120,7 @@ const ProjectBreadcrumbs = () => {
         {
             label: __('Update', 'zenboards'),
             value: 'update',
-            icon: <LuPencil />,
+            icon: LuPencil,
             onClick: () => {
                 setOpenFolderModal(true);
             },
@@ -171,7 +171,7 @@ const ProjectBreadcrumbs = () => {
         {
             label: __('Update', 'zenboards'),
             value: 'update',
-            icon: <LuPencil />,
+            icon: LuPencil,
             onClick: () => {
                 setOpenBoardModal(true);
             },
@@ -179,7 +179,7 @@ const ProjectBreadcrumbs = () => {
         {
             label: __('Copy Link', 'zenboards'),
             value: 'copy-link',
-            icon: <GoLink />,
+            icon: GoLink,
             onClick: () => {
                 copyToClipboard(site_url + `/workspace/boards/${boardId}`);
             },
@@ -187,7 +187,7 @@ const ProjectBreadcrumbs = () => {
         {
             label: __('Color', 'zenboards'),
             value: 'color',
-            icon: <TbDroplet />,
+            icon: TbDroplet,
             tag: __('Coming Soon', 'zenboards'),
             disabled: true,
             onClick: () => { },
@@ -195,7 +195,7 @@ const ProjectBreadcrumbs = () => {
         {
             label: __('Favorite', 'zenboards'),
             value: 'favorite',
-            icon: <FaRegStar />,
+            icon: FaRegStar,
             tag: __('Coming Soon', 'zenboards'),
             disabled: true,
             onClick: () => { },
@@ -203,7 +203,7 @@ const ProjectBreadcrumbs = () => {
         {
             label: __('Duplicate', 'zenboards'),
             value: 'duplicate',
-            icon: <LuCopy />,
+            icon: LuCopy,
             tag: __('Coming Soon', 'zenboards'),
             disabled: true,
             onClick: () => { },
@@ -217,7 +217,7 @@ const ProjectBreadcrumbs = () => {
         {
             label: __('Archive', 'zenboards'),
             value: 'archive',
-            icon: <HiOutlineArchive />,
+            icon: HiOutlineArchive,
             tag: __('Coming Soon', 'zenboards'),
             disabled: true,
             onClick: () => { },

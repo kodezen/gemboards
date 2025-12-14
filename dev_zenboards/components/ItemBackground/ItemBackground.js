@@ -34,7 +34,7 @@ const ItemBackground = ({ onColorChange, onIconChange, showIcons = true, default
             const IconComponent = allIcons[selectedIcon];
             return <IconComponent size={18} />;
         }
-        return <Text fontWeight="500">{selectedLetter}</Text>;
+        return <Text as={'span'} fontWeight="500">{selectedLetter}</Text>;
     };
 
     return (

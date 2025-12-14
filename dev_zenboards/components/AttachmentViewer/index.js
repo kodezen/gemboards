@@ -173,13 +173,13 @@ const AttachmentViewer = ({ attachment, idx, onRemove }) => {
                         {
                             label: __("Download", "zenboards"),
                             value: "download",
-                            icon: <IoDownloadOutline />,
+                            icon: IoDownloadOutline,
                             onClick: () => handleDownload(),
                         },
                         {
                             label: __('Remove', 'zenboards'),
                             value: 'remove',
-                            icon: <BsTrash />,
+                            icon: BsTrash,
                             styles: {
                                 color: 'fg.error',
                                 _hover: {
