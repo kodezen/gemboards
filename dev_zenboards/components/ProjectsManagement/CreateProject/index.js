@@ -4,11 +4,9 @@ import CreateProjectFormInner from './CreateProjectFormInner';
 import ZBChakraModal from '@ZBComponents/Modal/ZBChakraModal';
 import { useDispatch, useSelector } from 'react-redux';
 import { getInitialValues } from '../helper';
-import { addProjectMember, createProject, getProjects } from '@ZBRedux/slices/projectSlice/projectSlice';
-import { createBoard, getAllBoards } from '@ZBRedux/slices/BoardSlice/BoardSlice';
-import { API, current_user_id, initialColumnData, namespace } from '@ZBUtils/helper';
-import { createColumn } from '@ZBRedux/slices/BoardSlice/columns/columns';
-import { getFolders } from '@ZBRedux/slices/projectSlice/folderActions';
+import { addProjectMember, createProject } from '@ZBRedux/slices/projectSlice/projectSlice';
+import { createBoard } from '@ZBRedux/slices/BoardSlice/BoardSlice';
+import { current_user_id } from '@ZBUtils/helper';
 import ProjectMenus from '../ProjectMenus';
 import { showNotification } from '@ZBRedux/slices/notificationSlice/notificationSlice';
 import { fetchMenus } from '@ZBRedux/slices/menuSlice/menuSlice';
@@ -35,7 +33,6 @@ const CreateProject = ({ toggleOpen }) => {
 			// dispatch(getFolders());
 			// dispatch(getAllBoards());
 			dispatch(fetchMenus());
-			
 		}
 		setLoading(false);
 	}, []);
@@ -73,33 +70,7 @@ const CreateProject = ({ toggleOpen }) => {
 						board_assignee: [],
 						member_count: 0,
 					};
-					await dispatch(createBoard(initialBoardData)).then(async ({ payload: boardPayload }) => {
-						// 3. Create default columns
-						const columns = initialColumnData();
-						await Promise.all(
-							columns.map(col =>
-								dispatch(createColumn({ ...col, board_id: boardPayload?.board_id }))
-							)
-						);
-
-						// 4. Add current user to board
-						// await dispatch(addMemberToBoard({
-						// 	board_id: boardPayload?.board_id,
-						// 	user_id: current_user_id
-						// }));
-
-						// 5. Add selected members to the board
-						// if (values?.selectedMembers && values?.selectedMembers.length > 0) {
-						// 	await Promise.all(
-						// 		values?.selectedMembers.map(member =>
-						// 			dispatch(addMemberToBoard({
-						// 				board_id: boardPayload?.board_id,
-						// 				user_id: member.id
-						// 			}))
-						// 		)
-						// 	);
-						// }
-					});
+					await dispatch(createBoard(initialBoardData));
 				});
 			} else {
 				// Update project if id exists
@@ -182,3 +153,31 @@ const CreateProject = ({ toggleOpen }) => {
 };
 
 export default CreateProject;
+
+// await dispatch(createBoard(initialBoardData)).then(async ({ payload: boardPayload }) => {
+	// 3. Create default columns
+	// const columns = initialColumnData();
+	// await Promise.all(
+	// 	columns.map(col =>
+	// 		dispatch(createColumn({ ...col, board_id: boardPayload?.board_id }))
+	// 	)
+	// );
+
+	// 4. Add current user to board
+	// await dispatch(addMemberToBoard({
+	// 	board_id: boardPayload?.board_id,
+	// 	user_id: current_user_id
+	// }));
+
+	// 5. Add selected members to the board
+	// if (values?.selectedMembers && values?.selectedMembers.length > 0) {
+	// 	await Promise.all(
+	// 		values?.selectedMembers.map(member =>
+	// 			dispatch(addMemberToBoard({
+	// 				board_id: boardPayload?.board_id,
+	// 				user_id: member.id
+	// 			}))
+	// 		)
+	// 	);
+	// }
+// });
