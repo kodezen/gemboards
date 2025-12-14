@@ -2,11 +2,9 @@ import React from 'react';
 import { __ } from '@wordpress/i18n';
 import ZBChakraModal from '@ZBComponents/Modal/ZBChakraModal';
 import CreateBoardFormInner from './CreateBoardFormInner';
-import { current_user_id, initialColumnData } from '@ZBUtils/helper';
+import { current_user_id } from '@ZBUtils/helper';
 import { useDispatch, useSelector } from 'react-redux';
 import { createBoard, updateBoard } from '@ZBRedux/slices/BoardSlice/BoardSlice';
-import { createColumn } from '@ZBRedux/slices/BoardSlice/columns/columns';
-import { addMemberToBoard } from '@ZBRedux/slices/BoardSlice/boardMember/boardMember';
 import { showNotification } from '@ZBRedux/slices/notificationSlice/notificationSlice';
 
 const CreateBoard = ({ onRequestClose, isOpen, project_id, folder_id, id = null, boardType = 'kanban' }) => {

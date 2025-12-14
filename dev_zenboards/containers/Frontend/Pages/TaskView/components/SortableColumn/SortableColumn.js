@@ -120,7 +120,8 @@ const SortableColumn = ({
     newTask,
     setNewTask,
     setCurrentColumnId,
-  }
+    currentBoard,
+  };
 
   return (
     <>
