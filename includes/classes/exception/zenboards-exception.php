@@ -163,7 +163,7 @@ class ZenboardsException extends Exception {
 		return new self( $wp_error->get_error_message(), $wp_error->get_error_code(), $wp_error->get_error_data() );
 	}
 
-	public static function convert_exception( Exception $exception, string $error_code = null, $data = null ): self {
+	public static function convert_exception( Exception $exception, ?string $error_code = null, $data = null ): self {
 		$data = $data ?? [];
 		return new self(
 			$exception->getMessage(),
