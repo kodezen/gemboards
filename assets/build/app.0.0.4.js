@@ -7418,19 +7418,7 @@ const CreateBoard = ({
         onRequestClose();
       });
     } else {
-      dispatch((0,_ZBRedux_slices_BoardSlice_BoardSlice__WEBPACK_IMPORTED_MODULE_6__.createBoard)(values)).then(async ({
-        payload
-      }) => {
-        await dispatch((0,_ZBRedux_slices_BoardSlice_boardMember_boardMember__WEBPACK_IMPORTED_MODULE_8__.addMemberToBoard)({
-          board_id: payload.board_id,
-          user_id: _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_4__.current_user_id
-        }));
-        const columns = (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_4__.initialColumnData)();
-        await Promise.all(columns.map(col => dispatch((0,_ZBRedux_slices_BoardSlice_columns_columns__WEBPACK_IMPORTED_MODULE_7__.createColumn)({
-          ...col,
-          board_id: payload.board_id
-        }))));
-      }).finally(() => {
+      dispatch((0,_ZBRedux_slices_BoardSlice_BoardSlice__WEBPACK_IMPORTED_MODULE_6__.createBoard)(values)).finally(() => {
         actions.setSubmitting(false);
         actions.resetForm();
         onRequestClose();
@@ -7493,6 +7481,16 @@ const CreateBoard = ({
   });
 };
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (CreateBoard);
+
+// .then(async ({ payload }) => {
+//   await dispatch(addMemberToBoard({ board_id: payload.board_id, user_id: current_user_id }));
+//   const columns = initialColumnData();
+//   await Promise.all(
+//     columns.map(col =>
+//       dispatch(createColumn({ ...col, board_id: payload.board_id }))
+//     )
+//   );
+// })
 
 /***/ }),
 
@@ -300517,4 +300515,4 @@ document.addEventListener('DOMContentLoaded', () => {
 
 /******/ })()
 ;
-//# sourceMappingURL=app.0.0.3.js.map
+//# sourceMappingURL=app.0.0.4.js.map
