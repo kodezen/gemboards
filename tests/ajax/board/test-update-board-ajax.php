@@ -130,4 +130,29 @@ class Test_Update_Board_Ajax extends Zenboards_Ajax_TestCase {
 		$this->assertObjectHasProperty( 'updated_at', $board_res );
 	}
 
+	/**
+	 * @testdox without board_type.
+	 */
+	public function test_ajax_without_board_update() {
+		$project = Project::factory()->create();
+
+		/** @var Board $board */
+		$board = Board::factory()->with( [
+			'project_id' => $project->get_id(),
+			'board_type' => 'scrum',
+		] )->create();
+
+		$_POST['id']          = $board->get_id();
+		$_POST['board_title'] = $board->get_title();
+		$this->send_ajax();
+		$this->test_ajax_success();
+
+		$response  = json_decode( $this->_last_response );
+		$board_res = $response->data;
+		$this->assertEquals( 'scrum', $board_res->board_type );
+
+		$board_object = Helper::get_board( $board->get_id() );
+		$this->assertEquals( 'scrum', $board_object->get_board_type() );
+	}
+
 }
