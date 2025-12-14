@@ -168,7 +168,7 @@ class Menu {
 						)
 					),
 				];
-				$data[ absint( $item->project_id ) ][ $item->type ][] = $dt;
+				$data[ absint( $item->project_id ) ][ 'folders' ][] = $dt;
 				continue;
 			}
 
@@ -179,7 +179,7 @@ class Menu {
 					'type'  => $item->board_type,
 					'color' => $item->color,
 				];
-				$data[ absint( $item->project_id ) ][ $item->type ][] = $dt;
+				$data[ absint( $item->project_id ) ][ 'boards' ][] = $dt;
 			}
 		}
 		$data = array_values( $data );
