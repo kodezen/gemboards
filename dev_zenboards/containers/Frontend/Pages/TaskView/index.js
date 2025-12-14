@@ -123,13 +123,13 @@ const TaskView = () => {
         {
             value: "Backlog",
             label: "Backlog",
-            icon: scrumIcon(),
+            icon: scrumIcon,
             content: <Backlog {...props} />
         },
         {
             value: "ActiveSprint",
             label: "Active Sprint",
-            icon: activeIcon(),
+            icon: activeIcon,
             content: <ActiveSprint {...props} />
         },
     ];
@@ -138,13 +138,13 @@ const TaskView = () => {
         {
             value: "List",
             label: "List",
-            icon: <FaList />,
+            icon: FaList,
             content: <ListTab {...props} />
         },
         {
             value: "Grid",
             label: "Grid",
-            icon: <GiAncientColumns />,
+            icon: GiAncientColumns,
             content: <GridTab {...props} />
         },
     ]

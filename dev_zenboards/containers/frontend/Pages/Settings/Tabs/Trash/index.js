@@ -146,7 +146,7 @@ const Trash = () => {
           <Table.Body>
             {users.length > 0 ? (
               users.map((item, idx) => (
-                <UserRow key={item.user_id ?? idx} index={idx} item={item} onManagePermission={() => handleManagePermission(item)} />
+                <UserRow key={idx} index={idx} item={item} onManagePermission={() => handleManagePermission(item)} />
               ))
             ) : (
               <Text padding="14px">{'No data found'}</Text>

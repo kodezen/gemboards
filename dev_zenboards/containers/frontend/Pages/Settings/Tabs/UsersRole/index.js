@@ -86,7 +86,7 @@ const UserRole = () => {
             {usersToRender.length > 0 ? (
               usersToRender.map((item, idx) => (
                 <UserRow
-                  key={item.user_id ?? idx}
+                  key={idx}
                   index={idx}
                   item={item}
                   onManagePermission={() => handleManagePermission(item)}

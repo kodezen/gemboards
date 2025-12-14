@@ -203,7 +203,7 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen, loading }) => {
                                         cursor="pointer"
                                     >
                                         <Flex gap={2} alignItems="center">
-                                            <Text
+                                            <Box
                                                 background={project?.color}
                                                 fontSize="10px"
                                                 fontWeight="600"
@@ -213,7 +213,7 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen, loading }) => {
                                                 padding="3px 6px"
                                             >
                                                 {reactRenderIcon(project?.icon)}
-                                            </Text>
+                                            </Box>
 
                                             {toggleOpen && (
                                                 <Text fontSize="14px" fontWeight="500" lineHeight="20px">
@@ -230,7 +230,7 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen, loading }) => {
                                                     {
                                                         label: __('Update', 'zenboards'),
                                                         value: 'update',
-                                                        icon: <LuPencil />,
+                                                        icon: LuPencil,
                                                         onClick: () => {
                                                             setId(project?.id);
                                                             setOpenModal(true);
@@ -239,7 +239,7 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen, loading }) => {
                                                     {
                                                         label: __('Delete', 'zenboards'),
                                                         value: 'delete',
-                                                        icon: <FaRegTrashAlt />,
+                                                        icon: FaRegTrashAlt,
                                                         styles: {
                                                             color: 'fg.error',
                                                             _hover: { bg: 'bg.error', color: 'fg.error' },
@@ -250,7 +250,7 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen, loading }) => {
                                             />
 
                                             <ZBMenu
-                                                open={plusIcon()}
+                                                open={plusIcon}
                                                 btnStyles={{ height: "auto", minWidth: "auto" }}
                                                 variant="plain"
                                                 positioning={{

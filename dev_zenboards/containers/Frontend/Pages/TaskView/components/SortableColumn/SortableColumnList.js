@@ -118,7 +118,7 @@ const SortableColumnList = ({toggleOn, setToggleOn, setNodeRef, isListTab, colum
                                 {
                                     label: __("Delete", "zenboards"),
                                     value: "delete",
-                                    icon: <LuArchive />,
+                                    icon: LuArchive,
                                     styles: {
                                         color: "fg.error",
                                         _hover: { bg: "bg.error", color: "fg.error" },

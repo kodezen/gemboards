@@ -39,7 +39,7 @@ const CreateBoardFormInner = () => {
 							defaultTextColor='var(--zenboards-primary-color)'
 							textColorSaveHandler={handleIconColorSaveHandler}
 						>
-							<Icon as={boardIcon} boxSize="16px" />
+							<Icon boxSize="16px">{boardIcon}</Icon>
 						</IconColor>
 					</Box>
 

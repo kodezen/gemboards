@@ -148,7 +148,9 @@ const AdminSettings = () => {
                       boxShadow={"0 0 1px 0 rgba(20, 26, 36, 0.30), 0 2px 4px 0 rgba(20, 26, 36, 0.10)"}
                     >
                       <Flex gap={'12px'}>
-                        <Icon as={lockedContent}></Icon>
+                        <Box width="52px" height="52px" display="flex" alignItems="center" justifyContent="center" flexShrink={0}>
+                          {lockedContent}
+                        </Box>
                         <Flex flexDirection={'column'} >
                           <Text fontSize={'20px'} fontWeight={'500'} lineHeight={"30px"}>
                             {__("Manage license ", "zenboards")}

@@ -231,7 +231,7 @@ const FolderMap = ({
                                             borderRadius="4px"
                                             boxSize="20px"
                                         >
-                                            {boardIcon()}
+                                            {boardIcon}
                                         </Icon>
                                         <Text fontSize="14px" fontWeight="500" lineHeight="16px">
                                             {board?.title}
@@ -245,7 +245,7 @@ const FolderMap = ({
                                             {
                                                 label: __('Update', 'zenboards'),
                                                 value: 'update',
-                                                icon: <LuPencil />,
+                                                icon: LuPencil,
                                                 onClick: () => {
                                                     setOpenBoardModal(true);
                                                     setBoardID(board.id);
@@ -254,7 +254,7 @@ const FolderMap = ({
                                             {
                                                 label: __('Copy Link', 'zenboards'),
                                                 value: 'copy-link',
-                                                icon: <GoLink />,
+                                                icon: GoLink,
                                                 onClick: () => {
                                                     copyToClipboard(site_url + `/workspace/boards/${board.id}`);
                                                 },
@@ -262,7 +262,7 @@ const FolderMap = ({
                                             {
                                                 label: __('Color', 'zenboards'),
                                                 value: 'color',
-                                                icon: <TbDroplet />,
+                                                icon: TbDroplet,
                                                 tag: __('Coming Soon', 'zenboards'),
                                                 disabled: true,
                                                 onClick: () => { },
@@ -270,7 +270,7 @@ const FolderMap = ({
                                             {
                                                 label: __('Favorite', 'zenboards'),
                                                 value: 'favorite',
-                                                icon: <FaRegStar />,
+                                                icon: FaRegStar,
                                                 tag: __('Coming Soon', 'zenboards'),
                                                 disabled: true,
                                                 onClick: () => { },
@@ -278,7 +278,7 @@ const FolderMap = ({
                                             {
                                                 label: __('Duplicate', 'zenboards'),
                                                 value: 'duplicate',
-                                                icon: <LuCopy />,
+                                                icon: LuCopy,
                                                 tag: __('Coming Soon', 'zenboards'),
                                                 disabled: true,
                                                 onClick: () => { },
@@ -286,13 +286,13 @@ const FolderMap = ({
                                             {
                                                 label: __('Move', 'zenboards'),
                                                 value: 'move',
-                                                icon: <IoIosLogOut />,
+                                                icon: IoIosLogOut,
                                                 submenu: createMoveSubmenu(board.id, 'board')
                                             },
                                             {
                                                 label: __('Archive', 'zenboards'),
                                                 value: 'archive',
-                                                icon: <HiOutlineArchive />,
+                                                icon: HiOutlineArchive,
                                                 tag: __('Coming Soon', 'zenboards'),
                                                 disabled: true,
                                                 onClick: () => { },
@@ -300,7 +300,7 @@ const FolderMap = ({
                                             {
                                                 label: __('Delete', 'zenboards'),
                                                 value: 'delete',
-                                                icon: <FaRegTrashAlt />,
+                                                icon: FaRegTrashAlt,
                                                 styles: {
                                                     color: 'fg.error',
                                                     _hover: { bg: 'bg.error', color: 'fg.error' },
@@ -343,7 +343,9 @@ const FolderMap = ({
                                             _hover={{ bg: folderId === folder?.id ? 'var(--zenboards-primary-light)' : 'var(--zenboards-secondary-color)' }}
                                         >
                                             <Flex alignItems="center" gap={2} cursor="pointer">
-                                                <Icon as={folderIcon} boxSize="16px" />
+                                                <Box boxSize="16px">
+                                                    {folderIcon}
+                                                </Box>
                                                 <Text fontSize="0.875rem" margin={0} fontWeight="500">
                                                     {folder?.title}
                                                 </Text>
@@ -356,7 +358,7 @@ const FolderMap = ({
                                                     {
                                                         label: __('Update', 'zenboards'),
                                                         value: 'update',
-                                                        icon: <LuPencil />,
+                                                        icon: LuPencil,
                                                         onClick: () => {
                                                             setFolderId(folder?.id);
                                                             setOpenFolderModal(true);
@@ -365,7 +367,7 @@ const FolderMap = ({
                                                     {
                                                         label: __('Create Board', 'zenboards'),
                                                         value: 'create',
-                                                        icon: <FaPlus />,
+                                                        icon: FaPlus,
                                                         onClick: () => {
                                                             setProjectId(project.id);
                                                             setFolderId(folder?.id);
@@ -376,13 +378,13 @@ const FolderMap = ({
                                                     {
                                                         label: __('Move', 'zenboards'),
                                                         value: 'move',
-                                                        icon: <IoIosLogOut />,
+                                                        icon: IoIosLogOut,
                                                         submenu: createMoveSubmenu(folder.id, 'folder')
                                                     },
                                                     {
                                                         label: __('Delete', 'zenboards'),
                                                         value: 'delete',
-                                                        icon: <FaRegTrashAlt />,
+                                                        icon: FaRegTrashAlt,
                                                         styles: {
                                                             color: 'fg.error',
                                                             _hover: { bg: 'bg.error', color: 'fg.error' },
@@ -424,7 +426,7 @@ const FolderMap = ({
                                                                     borderRadius="4px"
                                                                     boxSize="20px"
                                                                 >
-                                                                    {boardIcon()}
+                                                                    {boardIcon}
                                                                 </Icon>
                                                                 <Text fontSize="14px" fontWeight="500" lineHeight="16px">
                                                                     {board?.title}
@@ -438,7 +440,7 @@ const FolderMap = ({
                                                                     {
                                                                         label: __('Update', 'zenboards'),
                                                                         value: 'update',
-                                                                        icon: <LuPencil />,
+                                                                        icon: LuPencil,
                                                                         onClick: () => {
                                                                             setOpenBoardModal(true);
                                                                             setBoardID(board.id);
@@ -447,7 +449,7 @@ const FolderMap = ({
                                                                     {
                                                                         label: __('Copy Link', 'zenboards'),
                                                                         value: 'copy-link',
-                                                                        icon: <GoLink />,
+                                                                        icon: GoLink,
                                                                         onClick: () => {
                                                                             copyToClipboard(site_url + `/workspace/boards/${board.id}`);
                                                                         },
@@ -455,7 +457,7 @@ const FolderMap = ({
                                                                     {
                                                                         label: __('Color', 'zenboards'),
                                                                         value: 'color',
-                                                                        icon: <TbDroplet />,
+                                                                        icon: TbDroplet,
                                                                         tag: __('Coming Soon', 'zenboards'),
                                                                         disabled: true,
                                                                         onClick: () => { },
@@ -463,7 +465,7 @@ const FolderMap = ({
                                                                     {
                                                                         label: __('Favorite', 'zenboards'),
                                                                         value: 'favorite',
-                                                                        icon: <FaRegStar />,
+                                                                        icon: FaRegStar,
                                                                         tag: __('Coming Soon', 'zenboards'),
                                                                         disabled: true,
                                                                         onClick: () => { },
@@ -471,13 +473,13 @@ const FolderMap = ({
                                                                     {
                                                                         label: __('Move', 'zenboards'),
                                                                         value: 'move',
-                                                                        icon: <IoIosLogOut />,
+                                                                        icon: IoIosLogOut,
                                                                         submenu: createMoveSubmenu(board.id, 'board')
                                                                     },
                                                                     {
                                                                         label: __('Duplicate', 'zenboards'),
                                                                         value: 'duplicate',
-                                                                        icon: <LuCopy />,
+                                                                        icon: LuCopy,
                                                                         tag: __('Coming Soon', 'zenboards'),
                                                                         disabled: true,
                                                                         onClick: () => { },
@@ -485,7 +487,7 @@ const FolderMap = ({
                                                                     {
                                                                         label: __('Archive', 'zenboards'),
                                                                         value: 'archive',
-                                                                        icon: <HiOutlineArchive />,
+                                                                        icon: HiOutlineArchive,
                                                                         tag: __('Coming Soon', 'zenboards'),
                                                                         disabled: true,
                                                                         onClick: () => { },
@@ -493,7 +495,7 @@ const FolderMap = ({
                                                                     {
                                                                         label: __('Delete', 'zenboards'),
                                                                         value: 'delete',
-                                                                        icon: <FaRegTrashAlt />,
+                                                                        icon: FaRegTrashAlt,
                                                                         styles: {
                                                                             color: 'fg.error',
                                                                             _hover: { bg: 'bg.error', color: 'fg.error' },

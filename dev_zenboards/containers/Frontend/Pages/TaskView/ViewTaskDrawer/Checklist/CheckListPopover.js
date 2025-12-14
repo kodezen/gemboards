@@ -201,7 +201,7 @@ const CheckListPopover = ({ checkListData, setCheckListData, showPlaceHolder, se
                                     {
                                         label: __("Edit", "zenboards"),
                                         value: "edit",
-                                        icon: <MdOutlineEdit />,
+                                        icon: MdOutlineEdit,
                                         onClick: () => {
                                             setEditedGroupLabel(checkListGroup.label)
                                             setEditingGroupId(checkListGroup.id)
@@ -210,13 +210,13 @@ const CheckListPopover = ({ checkListData, setCheckListData, showPlaceHolder, se
                                     {
                                         label: __("Add another item", "zenboards"),
                                         value: 'add-task',
-                                        icon: <GoPlus />,
+                                        icon: GoPlus,
                                         onClick: () => setShowPlaceHolder(checkListGroup.id),
                                     },
                                     {
                                         label: __('Delete', 'zenboards'),
                                         value: 'delete',
-                                        icon: <LuArchive />,
+                                        icon: LuArchive,
                                         styles: {
                                             color: 'fg.error',
                                             _hover: {
@@ -301,7 +301,7 @@ const CheckListPopover = ({ checkListData, setCheckListData, showPlaceHolder, se
                                             {
                                                 label: __("Edit", "zenboards"),
                                                 value: "edit",
-                                                icon: <MdOutlineEdit />,
+                                                icon: MdOutlineEdit,
                                                 onClick: () => {
                                                     setEditingId(task.id);
                                                     setEditedLabel(task.label);
@@ -310,7 +310,7 @@ const CheckListPopover = ({ checkListData, setCheckListData, showPlaceHolder, se
                                             {
                                                 label: __('Delete', 'zenboards'),
                                                 value: 'delete',
-                                                icon: <LuArchive />,
+                                                icon: LuArchive,
                                                 styles: {
                                                     color: 'fg.error',
                                                     _hover: {

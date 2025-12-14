@@ -11,7 +11,7 @@ import { useDispatch } from "react-redux";
 
 const renderLabel = (label) => {
     if (typeof label === "string") {
-        return <Box dangerouslySetInnerHTML={{ __html: label }} />;
+        return <Text as={'span'} dangerouslySetInnerHTML={{ __html: label }} />;
     }
     return label; // JSX
 };
@@ -36,7 +36,7 @@ const RenderMenuItems = ({ items, handleProClick }) => {
 
         if (hasSubmenu) {
             return (
-                <Menu.Root positioning={{ placement: "right-start", gutter: 2 }}>
+                <Menu.Root key={i} positioning={{ placement: "right-start", gutter: 2 }}>
                     <Menu.TriggerItem display="flex" justifyContent="space-between" alignItems="center">
                         <Flex alignItems="center" gap={2}>{item.icon} {renderLabel(item.label)}</Flex> <LuChevronRight />
                     </Menu.TriggerItem>

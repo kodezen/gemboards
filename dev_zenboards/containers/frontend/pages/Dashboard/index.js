@@ -73,7 +73,7 @@ const Dashboard = () => {
         {
             value: "overview",
             label: "Overview",
-            icon: <LuChartColumnBig />,
+            icon: LuChartColumnBig,
             content: <>
                 <Overview />
             </>
@@ -81,7 +81,7 @@ const Dashboard = () => {
         {
             value: "projects",
             label: "Projects",
-            icon: <LuSquareKanban />,
+            icon: LuSquareKanban,
             content: <>
                 <Project />
             </>
