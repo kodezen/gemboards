@@ -6,18 +6,19 @@ import { CSS } from "@dnd-kit/utilities";
 import SortableCard from "@ZBComponents/Card/SortableCard";
 import ZBMenu from "@ZBComponents/Chakra/ZBMenu";
 import { adjustOpacity } from "../../helper";
-import { LuCheck } from "react-icons/lu";
+import { LuCheck, LuX } from "react-icons/lu";
 import { RiArrowLeftSLine } from "react-icons/ri";
 import { GoPlus } from "react-icons/go";
 import GridRow from "../SingleTaskItems/GridRow";
 import { FiCheckSquare } from "react-icons/fi";
 import { BsTrash } from "react-icons/bs";
+import { cancelSm, commonInput, saveSm, xCloseBtn } from "../../../../../../../assets/scss/chakra";
 
 const SortableColumnGrid = ({ collapse, setCollapse, setNodeRef, column, listeners, attributes, handleDeleteColumn, baseBg, openTaskInput, columnIndex, openCardId, setOpenCardId, transform, transition, isDragging, tabView, handleCardReorder, setOpenTaskInput, formatDate, newTask, setNewTask, setCurrentColumnId, getGridColumnToggleKey, currentBoard }) => {
     const isCompletedColumn =
         currentBoard?.board_type === 'scrum' &&
         Number(column?.id) === Number(currentBoard?.completed_column_id);
-        
+
     return (
         <Flex
             alignItems="flex-start"
@@ -102,30 +103,40 @@ const SortableColumnGrid = ({ collapse, setCollapse, setNodeRef, column, listene
                         >
                             <Flex align="center">
                                 <Editable.Root defaultValue={column?.title || "Click to edit"}>
-                                    <Editable.Preview
-                                        bg={baseBg}
-                                        color="#fff"
-                                        fontWeight="500"
-                                        fontSize="12px"
-                                        lineHeight="16px"
-                                        padding="4px"
-                                        borderRadius="4px"
-                                        minHeight="24px"
-                                    />
-                                    <Editable.Input
-                                        padding="4px"
-                                        minHeight="24px"
-                                        fontWeight="500"
-                                        fontSize="12px"
-                                        lineHeight="16px"
-                                    />
-                                    <Editable.Control>
-                                        <Editable.SubmitTrigger asChild>
-                                            <IconButton variant="outline" size="xs" height='auto' padding={1}>
-                                                <LuCheck />
+                                    <Box position="relative">
+                                        <Editable.Preview
+                                            bg={baseBg}
+                                            color="#fff"
+                                            fontWeight="500"
+                                            fontSize="12px"
+                                            lineHeight="16px"
+                                            padding="4px"
+                                            borderRadius="4px"
+                                            minHeight="24px"
+                                        />
+                                        <Editable.Input
+                                            padding="4px"
+                                            minHeight="24px"
+                                            fontWeight="500"
+                                            fontSize="12px"
+                                            lineHeight="16px"
+                                            {...commonInput}
+                                        />
+                                    </Box>
+                                    <Flex alignItems="center" gap={2} position="absolute" bottom="-36px" bg={adjustOpacity(baseBg, 0.06)} zIndex="1">
+                                        <Editable.CancelTrigger asChild>
+                                            <IconButton {...cancelSm}>
+                                                <LuX />
                                             </IconButton>
-                                        </Editable.SubmitTrigger>
-                                    </Editable.Control>
+                                        </Editable.CancelTrigger>
+                                        <Editable.Control>
+                                            <Editable.SubmitTrigger asChild>
+                                                <IconButton {...saveSm}>
+                                                    <LuCheck />
+                                                </IconButton>
+                                            </Editable.SubmitTrigger>
+                                        </Editable.Control>
+                                    </Flex>
                                 </Editable.Root>
 
                                 <Text fontSize="12px" fontWeight="500" lineHeight="16px">{column?.cards?.length > 0 && column?.cards?.length}</Text>

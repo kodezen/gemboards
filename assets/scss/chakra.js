@@ -134,17 +134,17 @@ export const cancelBtn = {
 }
 
 export const commonInput = {
-    color: "var(--zencom-font-color) !important" ,
-    borderColor: "var(--zencom-border-color)" ,
-    outline: "var(--zencom-border-color)" ,
-    _active: "var(--zencom-border-color)" ,
-    focusRing: "var(--zencom-border-color)",
+    color: "var(--zenboards-font-black) !important" ,
+    borderColor: "var(--zenboards-border-color)" ,
+    outline: "var(--zenboards-border-color)" ,
+    _active: "var(--zenboards-border-color)" ,
+    focusRing: "var(--zenboards-primary-color)",
 }
 
 export const xCloseBtn = {
     size: "xs" ,
-    color: "var(--zencom-font-color)" ,
+    color: "var(--zenboards-font-color)" ,
     bg: "transparent" ,
-    border: "1px solid var(--zencom-border-color)" ,
-    _hover: {bg: "var(--zencom-secondary-color)"},
+    border: "1px solid var(--zenboards-border-color)" ,
+    _hover: {bg: "var(--zenboards-secondary-color)"},
 }
