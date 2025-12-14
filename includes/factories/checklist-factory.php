@@ -7,31 +7,18 @@ use ZenBoards\Utils\Helper;
 
 class ChecklistFactory extends ZenboardsFactory {
 
-	protected int $checklist_group_id = 0;
-	protected int $card_id = 0;
-
-	public function with_checklist_group( int $checklist_group_id ): ChecklistFactory {
-		$this->checklist_group_id = $checklist_group_id;
-
-		return $this;
-	}
-
-	public function with_card( int $card_id ): ChecklistFactory {
-		$this->card_id = $card_id;
-
-		return $this;
-	}
-
 	/**
+	 * @param array $data *
+	 *
 	 * @inheritDoc
 	 */
-	protected function create_object() {
+	protected function create_object( array $data ) {
 		$checklist = new TaskChecklist();
-		$checklist->set_checklist_group_id( $this->checklist_group_id );
-		if ( $this->card_id ) {
-			$checklist->set_card_id( $this->card_id );
-		} else {
-			$checklist_group = Helper::get_checklist_group( $this->checklist_group_id );
+		$checklist->set_checklist_group_id( $data['checklist_group_id'] ?? 0 );
+		if ( isset( $data['card_id'] ) ) {
+			$checklist->set_card_id( $data['card_id'] );
+		} else if ( isset( $data['checklist_group_id'] ) ) {
+			$checklist_group = Helper::get_checklist_group( $data['checklist_group_id'] );
 			$checklist->set_card_id( $checklist_group->get_card_id() );
 		}
 		$checklist->set_label( $this->faker->realText( 15 ) );

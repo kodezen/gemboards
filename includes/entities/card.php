@@ -10,6 +10,7 @@ use ZenBoards\Collections\CardAssigneeCollection;
 use ZenBoards\Collections\TaskAttachmentCollection;
 use ZenBoards\Collections\TaskChecklistCollection;
 use ZenBoards\Collections\TaskChecklistGroupCollection;
+use ZenBoards\factories\CardFactory;
 use ZenBoards\Utils\Helper;
 
 
@@ -41,6 +42,10 @@ class Card extends AbstractEntity {
 
 	protected array $checklist_groups = [];
 	protected bool $read_checklist_groups = false;
+
+	public static function factory(): CardFactory {
+		return CardFactory::init();
+	}
 
 	public function get_task_id( string $context = 'view' ): int {
 		return (int) $this->get_prop( 'task_id', $context );

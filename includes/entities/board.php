@@ -6,6 +6,7 @@ use ZenBoards\Classes\AbstractEntity;
 use ZenBoards\Classes\Datetime;
 use ZenBoards\Classes\Exception\ZenboardsInvalidArgumentException;
 use ZenBoards\Collections\ColumnCollection;
+use ZenBoards\factories\BoardFactory;
 use ZenBoards\Utils\Helper;
 
 class Board extends AbstractEntity {
@@ -31,6 +32,10 @@ class Board extends AbstractEntity {
 
 	protected array $columns = [];
 	protected bool $read_columns = false;
+
+	public static function factory(): BoardFactory {
+		return BoardFactory::init();
+	}
 
 	public function get_project_id( string $context = 'view' ): int {
 		return (int) $this->get_prop( 'project_id', $context );

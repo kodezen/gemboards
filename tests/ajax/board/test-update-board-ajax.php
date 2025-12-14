@@ -1,8 +1,8 @@
 <?php
 
-use ZenBoards\factories\BoardFactory;
-use ZenBoards\factories\FolderFactory;
-use ZenBoards\factories\ProjectFactory;
+use ZenBoards\Entities\Board;
+use ZenBoards\Entities\Folder;
+use ZenBoards\Entities\Project;
 use ZenBoards\Utils\Helper;
 
 /**
@@ -68,20 +68,19 @@ class Test_Update_Board_Ajax extends Zenboards_Ajax_TestCase {
 	 * @testdox with proper data.
 	 */
 	public function test_ajax() {
-		$projects   = ProjectFactory::init()->create();
-		$project    = reset( $projects );
+		$project    = Project::factory()->create();
 		$project_id = $project->get_id();
 
-		$projects       = ProjectFactory::init()->create();
-		$project        = reset( $projects );
+		$project        = Project::factory()->create();
 		$new_project_id = $project->get_id();
 
-		$folders       = FolderFactory::init()->create();
-		$folder        = reset( $folders );
+		$folder        = Folder::factory()->with( [
+			'project_id' => $project_id,
+		] )->create();
 		$new_folder_id = $folder->get_id();
 
-		$boards     = BoardFactory::init()->with_projects( [ $project_id ] )->create();
-		$board      = reset( $boards );
+		/** @var Board $board */
+		$board      = Board::factory()->random_projects( [ $project_id ] )->create();
 		$board_id   = $board->get_id();
 		$board_type = $board->get_type();
 		$icon_color = $board->get_icon_color();

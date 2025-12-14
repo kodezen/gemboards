@@ -1,6 +1,6 @@
 <?php
 
-use ZenBoards\factories\BoardFactory;
+use ZenBoards\Entities\Board;
 
 /**
  * @testdox Board API
@@ -21,8 +21,7 @@ class Test_Board_Api extends Zenboards_REST_Api_TestCase {
 	}
 
 	public function test_blocks_unauthorized_users() {
-		$boards = BoardFactory::init()->create();
-		$board  = reset( $boards );
+		$board = Board::factory()->create();
 		$this->_test_blocks_unauthorized_users( [
 			[
 				'endpoint' => 'boards',

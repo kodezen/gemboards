@@ -6,11 +6,12 @@ use ZenBoards\Classes\AbstractEntity;
 use ZenBoards\Classes\Datetime;
 use ZenBoards\Classes\Exception\ZenboardsInvalidArgumentException;
 use ZenBoards\Collections\TaskChecklistCollection;
+use ZenBoards\factories\ChecklistGroupFactory;
 use ZenBoards\Utils\Helper;
 
 class TaskChecklistGroup extends AbstractEntity {
 
-	protected string $table       = 'zenboards_task_checklist_groups';
+	protected string $table = 'zenboards_task_checklist_groups';
 	protected string $object_type = 'task_checklist_group';
 
 	protected array $data = [
@@ -20,8 +21,12 @@ class TaskChecklistGroup extends AbstractEntity {
 		'updated_at' => '',
 	];
 
-	protected array $checklists     = [];
+	protected array $checklists = [];
 	protected bool $read_checklists = false;
+
+	public static function factory(): ChecklistGroupFactory {
+		return ChecklistGroupFactory::init();
+	}
 
 	public function get_card_id( string $context = 'view' ): int {
 		return (int) $this->get_prop( 'card_id', $context );

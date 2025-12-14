@@ -4,6 +4,7 @@ namespace ZenBoards\factories;
 
 use ZenBoards\Entities\Board;
 use ZenBoards\Entities\Column;
+use ZenBoards\Entities\Project;
 
 class BoardFactory extends ZenboardsFactory {
 
@@ -12,15 +13,14 @@ class BoardFactory extends ZenboardsFactory {
 	protected array $project_ids = [];
 	protected array $folder_ids = [];
 	protected bool $new_folder = false;
-	protected ?string $board_type = null;
 
-	public function with_projects( array $project_ids ): BoardFactory {
+	public function random_projects( array $project_ids ): BoardFactory {
 		$this->project_ids = $project_ids;
 
 		return $this;
 	}
 
-	public function with_folders( array $folder_ids ): BoardFactory {
+	public function random_folders( array $folder_ids ): BoardFactory {
 		$this->folder_ids = $folder_ids;
 
 		return $this;
@@ -32,18 +32,13 @@ class BoardFactory extends ZenboardsFactory {
 		return $this;
 	}
 
-	public function with_board_type( string $board_type ): BoardFactory {
-		$this->board_type = $board_type;
-
-		return $this;
-	}
-
-	protected function create_object(): Board {
+	protected function create_object( array $data = [] ): Board {
 		$board = new Board();
 		$board->set_title( $this->faker->sentence( 1 ) );
-		if ( empty( $this->project_ids ) ) {
-			$project = ProjectFactory::init()->create();
-			$project = reset( $project );
+		if ( isset( $data['project_id'] ) ) {
+			$board->set_project_id( $data['project_id'] );
+		} else if ( empty( $this->project_ids ) ) {
+			$project = Project::factory()->create();
 			if ( ! $project ) {
 				// incomplete board!
 				return $board;
@@ -53,23 +48,25 @@ class BoardFactory extends ZenboardsFactory {
 			$board->set_project_id( $this->project_ids[ array_rand( $this->project_ids ) ] );
 		}
 
-		if ( ! $this->board_type ) {
+		if ( isset( $data['board_type'] ) ) {
+			$board->set_board_type( $data['board_type'] );
+		} else {
 			$board_types = [ 'kanban', 'scrum' ];
 			$board->set_board_type( $board_types[ array_rand( $board_types ) ] );
-		} else {
-			$board->set_board_type( $this->board_type );
 		}
 
 		$board->set_icon_color( $this->faker->hexColor() );
 
-		if ( $this->new_folder ) {
+		if ( isset( $data['folder_id'] ) ) {
+			$board->set_folder_id( $data['folder_id'] );
+		} else if ( $this->new_folder ) {
 			$folder = FolderFactory::init()->create();
 			$folder = reset( $folder );
 			$board->set_folder_id( $folder->get_id() );
-		} else if ( empty( $this->folder_ids ) ) {
-			$board->set_folder_id( 0 );
-		} else {
+		} else if ( ! empty( $this->folder_ids ) ) {
 			$board->set_folder_id( $this->folder_ids[ array_rand( $this->folder_ids ) ] );
+		} else {
+			$board->set_folder_id( 0 );
 		}
 		$board->save();
 

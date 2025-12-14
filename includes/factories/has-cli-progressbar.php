@@ -10,15 +10,26 @@ trait HasCliProgressbar {
 	/**
 	 * @param int $count
 	 *
-	 * @return AbstractEntity[]
+	 * @return AbstractEntity[]|AbstractEntity
 	 */
-	public function create( int $count = 1 ): array {
+	public function create( int $count = 1 ) {
 		global $zenboards_generating;
+
+		if ( 1 === $count ) {
+			/** @var ZenboardsFactory $this */
+			$object = $this->create_object( $this->data );
+
+			if ( $zenboards_generating ) {
+				ZenboardsCLI::$progress->tick();
+			}
+
+			return $object;
+		}
 
 		$objects = [];
 		for ( $i = 0; $i < $count; $i ++ ) {
 			/** @var ZenboardsFactory $this */
-			$objects[] = $this->create_object();
+			$objects[] = $this->create_object( $this->data );
 			if ( $zenboards_generating ) {
 				ZenboardsCLI::$progress->tick();
 			}

@@ -20,18 +20,18 @@ class Helper {
 
 	use DatetimeHelper, Card, Board, Project, Notification;
 
-	const BOARDS_TABLE_NAME            = ZENBOARDS_PLUGIN_SLUG . '_boards';
-	const BOARD_CARD_TABLE_NAME        = ZENBOARDS_PLUGIN_SLUG . '_cards';
-	const CARD_ASSIGNEES_TABLE_NAME    = ZENBOARDS_PLUGIN_SLUG . '_card_assignees';
-	const BOARD_COLUMN_TABLE_NAME      = ZENBOARDS_PLUGIN_SLUG . '_columns';
+	const BOARDS_TABLE_NAME = ZENBOARDS_PLUGIN_SLUG . '_boards';
+	const BOARD_CARD_TABLE_NAME = ZENBOARDS_PLUGIN_SLUG . '_cards';
+	const CARD_ASSIGNEES_TABLE_NAME = ZENBOARDS_PLUGIN_SLUG . '_card_assignees';
+	const BOARD_COLUMN_TABLE_NAME = ZENBOARDS_PLUGIN_SLUG . '_columns';
 	const BOARD_ATTACHMENTS_TABLE_NAME = ZENBOARDS_PLUGIN_SLUG . '_task_attachments';
-	const BOARD_CHECKLISTS_TABLE_NAME  = ZENBOARDS_PLUGIN_SLUG . '_task_checklists';
-	const BOARDS_NOTIFICATION_TABLE    = ZENBOARDS_PLUGIN_SLUG . '_notifications';
-	const BOARDS_NOTIFIED_USER_TABLE   = ZENBOARDS_PLUGIN_SLUG . '_notified_users';
-	const USER_BOARD_IDS_META_KEY      = 'zenboards_user_board_ids';
-	const BOARD_TASK_POST_TYPE         = 'zenboards_task';
-	const PROJECTS_TABLE_NAME          = ZENBOARDS_PLUGIN_SLUG . '_projects';
-	const FOLDERS_TABLE_NAME           = ZENBOARDS_PLUGIN_SLUG . '_folders';
+	const BOARD_CHECKLISTS_TABLE_NAME = ZENBOARDS_PLUGIN_SLUG . '_task_checklists';
+	const BOARDS_NOTIFICATION_TABLE = ZENBOARDS_PLUGIN_SLUG . '_notifications';
+	const BOARDS_NOTIFIED_USER_TABLE = ZENBOARDS_PLUGIN_SLUG . '_notified_users';
+	const USER_BOARD_IDS_META_KEY = 'zenboards_user_board_ids';
+	const BOARD_TASK_POST_TYPE = 'zenboards_task';
+	const PROJECTS_TABLE_NAME = ZENBOARDS_PLUGIN_SLUG . '_projects';
+	const FOLDERS_TABLE_NAME = ZENBOARDS_PLUGIN_SLUG . '_folders';
 
 	const ROLES_TABLE_NAME = ZENBOARDS_PLUGIN_SLUG . '_roles';
 
@@ -56,6 +56,10 @@ class Helper {
 		$value = apply_filters( "zenboards/get_{$key}_settings", $value, $key );
 
 		return apply_filters( 'zenboards/get_settings', $value, $key );
+	}
+
+	public static function has_pro() {
+		return class_exists( 'ZenBoardsPro' );
 	}
 
 	public static function move_array_item_by_key( $items, $key, $value, $new_position ) {
@@ -100,12 +104,12 @@ class Helper {
 				],
 			] ) )->get_results();
 		} catch ( ZenboardsInvalidArgumentException $e ) {
-			self::error_log(sprintf(
+			self::error_log( sprintf(
 				'Exception caught in %s on line %d: %s',
 				$e->getFile(),
 				$e->getLine(),
 				$e->getMessage()
-			));
+			) );
 		}
 
 		return [];

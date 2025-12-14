@@ -4,10 +4,11 @@ namespace ZenBoards\Entities;
 
 use ZenBoards\Classes\AbstractEntity;
 use ZenBoards\Classes\Datetime;
+use ZenBoards\factories\ChecklistFactory;
 
 class TaskChecklist extends AbstractEntity {
 
-	protected string $table       = 'zenboards_task_checklists';
+	protected string $table = 'zenboards_task_checklists';
 	protected string $object_type = 'task_checklist';
 
 	protected array $data = [
@@ -19,6 +20,10 @@ class TaskChecklist extends AbstractEntity {
 		'created_at'         => '',
 		'updated_at'         => '',
 	];
+
+	public static function factory(): ChecklistFactory {
+		return ChecklistFactory::init();
+	}
 
 	public function get_card_id( string $context = 'view' ): int {
 		return (int) $this->get_prop( 'card_id', $context );

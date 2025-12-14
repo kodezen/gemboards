@@ -2,8 +2,6 @@
 
 use ZenBoards\Entities\Board;
 use ZenBoards\Entities\Card;
-use ZenBoards\factories\BoardFactory;
-use ZenBoards\factories\CardFactory;
 use ZenBoards\Utils\Helper;
 
 /**
@@ -33,13 +31,16 @@ class Test_Move_Card_Ajax extends Zenboards_Ajax_TestCase {
 	 * @testdox with proper data - Kanban board.
 	 */
 	public function test_ajax() {
-		$boards = BoardFactory::init()->with_board_type( 'kanban' )->create();
+		$board = Board::factory()->with( [
+			'board_type' => 'kanban'
+		] )->create();
 		/** @var Board $board */
-		$board      = reset( $boards );
 		$column_ids = array_map( fn( $column ) => $column->get_id(), $board->get_columns() );
-		$cards      = CardFactory::init()->with_boards( [ $board->get_id() ] )->with_columns( [ $column_ids[0] ] )->create();
 		/** @var Card $card */
-		$card               = reset( $cards );
+		$card      = Card::factory()->with( [
+			'board_id' => $board->get_id(),
+			'column_id' => $column_ids[0]
+		] )->create();
 		$card_column_id     = $card->get_column_id();
 		$new_column_id      = $board->get_completed_column_id();
 		$_POST['card_id']   = $card->get_id();

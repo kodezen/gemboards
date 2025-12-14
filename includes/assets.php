@@ -83,7 +83,7 @@ class Assets {
 			'logo'                  => $zenboards_settings->logo,
 			'logo_url'              => ! empty( $zenboards_settings->logo ) ? wp_get_attachment_image_url( $zenboards_settings->logo, 'full' ) : str_replace( rtrim( site_url(), '/' ), '', plugins_url( '/assets/images/logo.svg', ZENBOARDS_PLUGIN_FILE ) ),
 			'notification_position' => $zenboards_settings->notification_position,
-			'is_pro'                => class_exists( 'ZenBoardsPro' ),
+			'is_pro'                => Helper::has_pro(),
 			'current_user_can'      => [
 				'manage_options'   => current_user_can( 'manage_options' ),
 				'manage_zenboards' => current_user_can( 'manage_zenboards' ),
