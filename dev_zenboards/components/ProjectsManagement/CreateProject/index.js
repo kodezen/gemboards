@@ -26,17 +26,6 @@ const CreateProject = ({ toggleOpen }) => {
 		setOpenModal(false);
 	};
 
-	useEffect(() => {
-		setLoading(true);
-		if (current_user_id !== "0" || current_user_id) {
-			// dispatch(getProjects());
-			// dispatch(getFolders());
-			// dispatch(getAllBoards());
-			dispatch(fetchMenus());
-		}
-		setLoading(false);
-	}, []);
-
 	const onSubmitHandler = async (values, actions) => {
 		if (!values?.title || !values?.title.trim() === "") {
 			dispatch(

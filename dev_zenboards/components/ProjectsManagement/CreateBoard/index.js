@@ -38,15 +38,7 @@ const CreateBoard = ({ onRequestClose, isOpen, project_id, folder_id, id = null,
           onRequestClose();
         });
     } else {
-      dispatch(createBoard(values)).then(async ({ payload }) => {
-        await dispatch(addMemberToBoard({ board_id: payload.board_id, user_id: current_user_id }));
-        const columns = initialColumnData();
-        await Promise.all(
-          columns.map(col =>
-            dispatch(createColumn({ ...col, board_id: payload.board_id }))
-          )
-        );
-      }).finally(() => {
+      dispatch(createBoard(values)).finally(() => {
         actions.setSubmitting(false);
         actions.resetForm();
         onRequestClose();

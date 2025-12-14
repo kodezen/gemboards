@@ -16,13 +16,15 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   cancelSm: () => (/* binding */ cancelSm),
 /* harmony export */   clearBtn: () => (/* binding */ clearBtn),
 /* harmony export */   commonBtn: () => (/* binding */ commonBtn),
+/* harmony export */   commonInput: () => (/* binding */ commonInput),
 /* harmony export */   createBtn: () => (/* binding */ createBtn),
 /* harmony export */   primaryBtn: () => (/* binding */ primaryBtn),
 /* harmony export */   responsiveContent: () => (/* binding */ responsiveContent),
 /* harmony export */   saveSm: () => (/* binding */ saveSm),
 /* harmony export */   secondaryBtn: () => (/* binding */ secondaryBtn),
 /* harmony export */   settingsContent: () => (/* binding */ settingsContent),
-/* harmony export */   settingsInner: () => (/* binding */ settingsInner)
+/* harmony export */   settingsInner: () => (/* binding */ settingsInner),
+/* harmony export */   xCloseBtn: () => (/* binding */ xCloseBtn)
 /* harmony export */ });
 const settingsContent = {
   flexDirection: "column",
@@ -177,6 +179,22 @@ const cancelBtn = {
   height: "auto",
   minWidth: "auto",
   padding: "8px 14px"
+};
+const commonInput = {
+  color: "var(--zenboards-font-black) !important",
+  borderColor: "var(--zenboards-border-color)",
+  outline: "var(--zenboards-border-color)",
+  _active: "var(--zenboards-border-color)",
+  focusRing: "var(--zenboards-primary-color)"
+};
+const xCloseBtn = {
+  size: "xs",
+  color: "var(--zenboards-font-color)",
+  bg: "transparent",
+  border: "1px solid var(--zenboards-border-color)",
+  _hover: {
+    bg: "var(--zenboards-secondary-color)"
+  }
 };
 
 /***/ }),
@@ -5359,6 +5377,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   createFolder: () => (/* binding */ createFolder),
 /* harmony export */   deleteFolder: () => (/* binding */ deleteFolder),
+/* harmony export */   getFolder: () => (/* binding */ getFolder),
 /* harmony export */   getFolders: () => (/* binding */ getFolders)
 /* harmony export */ });
 /* harmony import */ var _reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @reduxjs/toolkit */ "./node_modules/@reduxjs/toolkit/dist/redux-toolkit.modern.mjs");
@@ -5373,6 +5392,11 @@ const createFolder = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyn
 });
 const getFolders = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('zenBoards/getFolders', async (_, thunkAPI) => {
   return await (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_1__.makeRequest)('get_folders').then(res => res).catch(error => (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_1__.handleSliceError)(thunkAPI, error));
+});
+const getFolder = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('zenBoards/getFolder', async (id, thunkAPI) => {
+  return await (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_1__.makeRequest)('get_folders', {
+    id
+  }).then(res => res).catch(error => (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_1__.handleSliceError)(thunkAPI, error));
 });
 const deleteFolder = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('zenBoards/deleteFolder', async (id, thunkAPI) => {
   return await (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_1__.makeRequest)('delete_folder', {
@@ -5395,6 +5419,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   createProject: () => (/* binding */ createProject),
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__),
 /* harmony export */   deleteProject: () => (/* binding */ deleteProject),
+/* harmony export */   getProject: () => (/* binding */ getProject),
 /* harmony export */   getProjectMembers: () => (/* binding */ getProjectMembers),
 /* harmony export */   getProjects: () => (/* binding */ getProjects)
 /* harmony export */ });
@@ -5412,6 +5437,11 @@ const createProject = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsy
 });
 const getProjects = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('zenBoards/getProjects', async (_, thunkAPI) => {
   return await (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_1__.makeRequest)('get_projects').then(res => res).catch(error => (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_1__.handleSliceError)(thunkAPI, error));
+});
+const getProject = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('zenBoards/getProject', async (id, thunkAPI) => {
+  return await (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_1__.makeRequest)('get_project', {
+    id
+  }).then(res => res).catch(error => (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_1__.handleSliceError)(thunkAPI, error));
 });
 const getProjectMembers = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('zenBoards/getProjectMembers', async (project_id, thunkAPI) => {
   try {
@@ -5491,6 +5521,15 @@ const tasksSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createSlice)
       });
     }).addCase(getProjects.fulfilled, (state, action) => {
       state.data = action.payload;
+    }).addCase(getProject.fulfilled, (state, action) => {
+      if (state.data.find(item => Number(item.id) === Number(action.payload.id))) {
+        state.data = [...state.data.map(item => Number(item.id) === Number(action.payload.id) ? {
+          ...item,
+          ...action.payload
+        } : item)];
+      } else {
+        state.data = [...state.data, action.payload];
+      }
     }).addCase(deleteProject.fulfilled, (state, action) => {
       const deletedProjectId = action.payload;
       state.data = state.data.filter(item => Number(item?.id) !== Number(deletedProjectId));
@@ -5533,6 +5572,15 @@ const tasksSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createSlice)
       });
     }).addCase(_folderActions__WEBPACK_IMPORTED_MODULE_3__.getFolders.fulfilled, (state, action) => {
       state.folders = action.payload;
+    }).addCase(_folderActions__WEBPACK_IMPORTED_MODULE_3__.getFolder.fulfilled, (state, action) => {
+      if (state.folders.find(item => Number(item.id) === Number(action.payload[0].id))) {
+        state.folders = [...state.folders.map(item => Number(item.id) === Number(action.payload[0].id) ? {
+          ...item,
+          ...action.payload[0]
+        } : item)];
+      } else {
+        state.folders = [...state.folders, action.payload[0]];
+      }
     }).addCase(_folderActions__WEBPACK_IMPORTED_MODULE_3__.deleteFolder.fulfilled, (state, action) => {
       state.folders = state.folders.filter(item => Number(item.id) !== Number(action.payload));
     });

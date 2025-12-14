@@ -21,6 +21,7 @@ import { plusIcon } from '../../../assets/staticIcons';
 
 const ProjectMenus = ({ setId, setOpenModal, toggleOpen, loading }) => {
     const projects = useSelector(state => state.projects);
+    const menu = useSelector(state => state.menu.data);
     const navigate = useNavigate();
     const location = useLocation();
     const [openFolders, setOpenFolders] = useState(() => {
@@ -47,7 +48,7 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen, loading }) => {
 
     const toggleProject = (projectId) => {
         setOpenProjects((prev) => {
-            const newOpenProjects = prev.includes(projectId) ? prev.filter((id) => id !== projectId) : [...prev, projectId];
+            const newOpenProjects = { ...prev, [projectId]: !prev[projectId] };
             localStorage.setItem('zenboards_open_projects', JSON.stringify(newOpenProjects));
             return newOpenProjects;
         });
@@ -55,7 +56,7 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen, loading }) => {
 
     const toggleFolder = (folderId) => {
         setOpenFolders((prev) => {
-            const newOpenFolders = prev.includes(folderId) ? prev.filter((id) => id !== folderId) : [...prev, folderId];
+            const newOpenFolders = { ...prev, [folderId]: !prev[folderId] };
             localStorage.setItem('zenboards_open_folders', JSON.stringify(newOpenFolders));
             return newOpenFolders;
         });
@@ -144,7 +145,7 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen, loading }) => {
                 <SidebarSkeleton />
             ) : (
                 <>
-                    {(current_user_can.manage_options && projects.data?.length === 0) && (
+                    {(current_user_can.manage_options && menu?.length === 0) && (
                         <>
                             {current_user_can.manage_options && (
                                 <Button
@@ -182,9 +183,9 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen, loading }) => {
                             },
                         }}
                     >
-                        {projects.data?.length > 0 && projects.data.map((project, index, array) => {
+                        {menu?.length > 0 && menu.map((project, index) => {
                             return (
-                                <React.Fragment key={project?.id}>
+                                <React.Fragment key={index}>
                                     <Flex
                                         alignItems="center"
                                         justifyContent="space-between"
@@ -217,7 +218,7 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen, loading }) => {
 
                                             {toggleOpen && (
                                                 <Text fontSize="14px" fontWeight="500" lineHeight="20px">
-                                                    {project?.title}
+                                                    {project?.name}
                                                 </Text>
                                             )}
                                         </Flex>

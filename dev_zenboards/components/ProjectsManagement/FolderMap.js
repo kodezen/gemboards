@@ -16,7 +16,6 @@ import { FaPlus, FaRegStar } from 'react-icons/fa6';
 import { HiOutlineArchive } from 'react-icons/hi';
 import { FaRegTrashAlt } from 'react-icons/fa';
 import { boardIcon, folderIcon } from '../../../assets/staticIcons';
-import { createMenuData } from './helper';
 import { MdOutlineCheckBoxOutlineBlank, MdRadioButtonChecked, MdRadioButtonUnchecked } from 'react-icons/md';
 import { IoIosLogOut } from 'react-icons/io';
 import { IoCheckbox } from 'react-icons/io5';
@@ -36,6 +35,7 @@ const FolderMap = ({
     const dispatch = useDispatch();
     const { projectId, folderId, boardId } = useParams();
     const projects = useSelector(state => state.projects.data);
+    const menu = useSelector(state => state.menu.data);
     const folders = useSelector(state => state.projects.folders);
     const { data: kanbanBoards, scrumBoards } = useSelector((state) => state.boards);
     const boards = [...kanbanBoards, ...scrumBoards];
@@ -67,62 +67,87 @@ const FolderMap = ({
     };
 
     const handleMoveToProject = (projectID, itemId, type) => {
-        const currentBoard = boards?.find(item => Number(item.id) === Number(itemId));
-        const currentFolder = folders?.find(item => Number(item.id) === Number(itemId));
-        if (type === 'board') {
-            dispatch(updateBoard({
-                id: currentBoard?.id,
-                board_id: currentBoard?.id,
-                board_title: currentBoard?.title,
-                board_slug: currentBoard?.slug,
-                board_type: currentBoard?.board_type,
-                board_icon_color: currentBoard?.icon_color,
-                board_icon_bg_color: currentBoard?.board_icon_bg_color,
-                description: currentBoard?.description,
-                owner_id: currentBoard?.owner_id,
-                board_assignee: currentBoard?.board_assignee,
-                member_count: currentBoard?.member_count,
-                is_private: currentBoard?.is_private,
-                project_id: projectID,
-                folder_id: null,
-            }))
-        } else {
-            dispatch(createFolder({ ...currentFolder, folder_title: currentFolder?.title, project_id: projectID }))
-        }
+        // const currentBoard = boards?.find(item => Number(item.id) === Number(itemId));
+        // const currentFolder = folders?.find(item => Number(item.id) === Number(itemId));
+        // if (type === 'board') {
+        //     dispatch(updateBoard({
+        //         id: currentBoard?.id,
+        //         board_id: currentBoard?.id,
+        //         board_title: currentBoard?.title,
+        //         board_slug: currentBoard?.slug,
+        //         board_type: currentBoard?.board_type,
+        //         board_icon_color: currentBoard?.icon_color,
+        //         board_icon_bg_color: currentBoard?.board_icon_bg_color,
+        //         description: currentBoard?.description,
+        //         owner_id: currentBoard?.owner_id,
+        //         board_assignee: currentBoard?.board_assignee,
+        //         member_count: currentBoard?.member_count,
+        //         is_private: currentBoard?.is_private,
+        //         project_id: projectID,
+        //         folder_id: null,
+        //     }))
+        // } else {
+        //     dispatch(createFolder({ ...currentFolder, folder_title: currentFolder?.title, project_id: projectID }))
+        // }
     }
     const handleMoveToFolder = (projectID, folderID, itemId, type) => {
-        const currentBoard = boards?.find(item => Number(item.id) === Number(itemId));
-        dispatch(updateBoard({
-            id: currentBoard?.id,
-            board_id: currentBoard?.id,
-            board_title: currentBoard?.title,
-            board_slug: currentBoard?.slug,
-            board_type: currentBoard?.board_type,
-            board_icon_color: currentBoard?.icon_color,
-            board_icon_bg_color: currentBoard?.board_icon_bg_color,
-            description: currentBoard?.description,
-            owner_id: currentBoard?.owner_id,
-            board_assignee: currentBoard?.board_assignee,
-            member_count: currentBoard?.member_count,
-            is_private: currentBoard?.is_private,
-            project_id: projectID,
-            folder_id: folderID
-        }))
+        // const currentBoard = boards?.find(item => Number(item.id) === Number(itemId));
+        // dispatch(updateBoard({
+        //     id: currentBoard?.id,
+        //     board_id: currentBoard?.id,
+        //     board_title: currentBoard?.title,
+        //     board_slug: currentBoard?.slug,
+        //     board_type: currentBoard?.board_type,
+        //     board_icon_color: currentBoard?.icon_color,
+        //     board_icon_bg_color: currentBoard?.board_icon_bg_color,
+        //     description: currentBoard?.description,
+        //     owner_id: currentBoard?.owner_id,
+        //     board_assignee: currentBoard?.board_assignee,
+        //     member_count: currentBoard?.member_count,
+        //     is_private: currentBoard?.is_private,
+        //     project_id: projectID,
+        //     folder_id: folderID
+        // }))
     }
 
     const createMoveSubmenu = (itemId, type) => {
-        const renderArray = createMenuData(projects, folders, boards);
-        const currentBoard = type === 'board' && boards.find(item => Number(item.id) === Number(itemId));
-        const currentFolder = type === 'folder' && folders.find(item => Number(item.id) === Number(itemId));
+        const currentBoard = type === 'board' && project?.boards?.find(item => Number(item.id) === Number(itemId));
+        const currentBoardInFolder = type === 'board' && project?.folders?.flatMap(f => f.boards || []).find(item => Number(item.id) === Number(itemId));
+        const boardToMove = currentBoard || currentBoardInFolder;
+        
+        const currentFolder = type === 'folder' && project?.folders?.find(item => Number(item.id) === Number(itemId));
 
-        const submenus = (projectData) => {
-            if (type === 'board') {
-                return [
+        if (type === 'board') {
+            return menu?.map(projectItem => ({
+                label: (
+                    <Flex alignItems={'center'} gap={2} cursor='pointer'>
+                        {Number(boardToMove?.project_id) === Number(projectItem.id) ||
+                         (Number(boardToMove?.project_id) === Number(project?.id)) ? (
+                            <Icon
+                                as={MdRadioButtonChecked}
+                                cursor="pointer"
+                                color="var(--zenboards-primary-color)"
+                                boxSize="16px"
+                            />
+                        ) : (
+                            <Icon
+                                as={MdRadioButtonUnchecked}
+                                cursor="pointer"
+                                color="var(--zenboards-font-black)"
+                                boxSize="16px"
+                            />
+                        )}
+                        <Text>{projectItem?.name}</Text>
+                    </Flex>
+                ),
+                value: `project-${projectItem?.id}`,
+                submenu: [
+                    // Root level option
                     {
                         label: (
                             <Flex alignItems={'center'} gap={2} cursor='pointer' justifyContent="space-between" width="100%">
-                                <Text>{projectData?.title}</Text>
-                                {Number(currentBoard.project_id) === Number(projectData.id) && Number(currentBoard.folder_id) === 0 ? (
+                                <Text>{projectItem?.name}</Text>
+                                {Number(boardToMove?.project_id) === Number(projectItem.id) && !currentBoardInFolder ? (
                                     <Icon
                                         as={IoCheckbox}
                                         cursor="pointer"
@@ -139,14 +164,16 @@ const FolderMap = ({
                                 )}
                             </Flex>
                         ),
-                        value: `project-root-${projectData.id}`,
-                        onClick: () => handleMoveToProject(projectData.id, itemId, type)
+                        value: `project-root-${projectItem?.id}`,
+                        onClick: () => handleMoveToProject(projectItem?.id, itemId, type)
                     },
-                    ...projectData?.folders.map(folder => ({
+                    // Folders in project
+                    ...(projectItem?.folders?.map(folder => ({
                         label: (
                             <Flex alignItems={'center'} gap={2} cursor='pointer' justifyContent="space-between" width="100%">
-                                <Text>{folder?.title}</Text>
-                                {Number(currentBoard.folder_id) === Number(folder.id) ? (
+                                <Text>{folder?.name}</Text>
+                                {Number(currentBoardInFolder?.id) === Number(itemId) && 
+                                 project?.folders?.find(f => f.boards?.some(b => Number(b.id) === Number(itemId)))?.id === Number(folder.id) ? (
                                     <Icon
                                         as={IoCheckbox}
                                         cursor="pointer"
@@ -164,48 +191,50 @@ const FolderMap = ({
                             </Flex>
                         ),
                         value: `folder-${folder.id}`,
-                        onClick: () => handleMoveToFolder(projectData.id, folder.id, itemId, type)
-                    }))
-                ];
-            }
-            return [];
-        };
+                        onClick: () => handleMoveToFolder(projectItem?.id, folder.id, itemId, type)
+                    })) || [])
+                ]
+            })) || [];
+        }
 
-        return renderArray.map(project => ({
-            label: (
-                <Flex alignItems={'center'} gap={2} cursor='pointer'>
-                    {Number(currentBoard?.project_id) === Number(project.id) ||
-                        Number(currentFolder?.project_id) === Number(project.id) ? (
-                        <Icon
-                            as={MdRadioButtonChecked}
-                            cursor="pointer"
-                            color="var(--zenboards-primary-color)"
-                            boxSize="16px"
-                        />
-                    ) : (
-                        <Icon
-                            as={MdRadioButtonUnchecked}
-                            cursor="pointer"
-                            color="var(--zenboards-font-black)"
-                            boxSize="16px"
-                        />
-                    )}
-                    <Text>{project.title}</Text>
-                </Flex>
-            ),
-            value: `project-${project.id}`,
-            onClick: type === 'folder' ? () => handleMoveToProject(project.id, itemId, type) : undefined,
-            submenu: [...submenus(project)]
-        }));
+        // For moving folders: show only projects (folders move between projects)
+        if (type === 'folder') {
+            return menu?.map(projectItem => ({
+                label: (
+                    <Flex alignItems={'center'} gap={2} cursor='pointer'>
+                        {Number(currentFolder?.project_id) === Number(projectItem.id) ? (
+                            <Icon
+                                as={MdRadioButtonChecked}
+                                cursor="pointer"
+                                color="var(--zenboards-primary-color)"
+                                boxSize="16px"
+                            />
+                        ) : (
+                            <Icon
+                                as={MdRadioButtonUnchecked}
+                                cursor="pointer"
+                                color="var(--zenboards-font-black)"
+                                boxSize="16px"
+                            />
+                        )}
+                        <Text>{projectItem?.name}</Text>
+                    </Flex>
+                ),
+                value: `project-${projectItem?.id}`,
+                onClick: () => handleMoveToProject(projectItem?.id, itemId, type)
+            })) || [];
+        }
+
+        return [];
     }
 
     return (
         <>
-            {openProjects.includes(project.id) && (
+            {openProjects?.[project?.id] && (
                 <Box ml={2} mt={1}>
-                    {projectBoards.length > 0 && (
+                    {project?.boards?.length > 0 && (
                         <>
-                            {projectBoards.map((board, index) => (
+                            {project?.boards?.map((board, index) => (
                                 <Flex
                                     key={index}
                                     justifyContent="space-between"
@@ -234,7 +263,7 @@ const FolderMap = ({
                                             {boardIcon}
                                         </Icon>
                                         <Text fontSize="14px" fontWeight="500" lineHeight="16px">
-                                            {board?.title}
+                                            {board?.name}
                                         </Text>
                                     </Flex>
 
@@ -316,9 +345,9 @@ const FolderMap = ({
                         </>
                     )}
 
-                    {projectFolders.length > 0 && (
+                    {project?.folders?.length > 0 && (
                         <>
-                            {projectFolders.map((folder, index) => {
+                            {project?.folders?.map((folder, index) => {
                                 const folderBoards = boards.filter(
                                     board => Number(board.project_id) === Number(project.id) && Number(board.folder_id) === Number(folder?.id)
                                 );
@@ -347,7 +376,7 @@ const FolderMap = ({
                                                     {folderIcon}
                                                 </Box>
                                                 <Text fontSize="0.875rem" margin={0} fontWeight="500">
-                                                    {folder?.title}
+                                                    {folder?.name}
                                                 </Text>
                                             </Flex>
 
@@ -371,7 +400,6 @@ const FolderMap = ({
                                                         onClick: () => {
                                                             setProjectId(project.id);
                                                             setFolderId(folder?.id);
-                                                            // setFolderId(folder?.project_id);
                                                             setOpenBoardModal(true);
                                                         },
                                                     },
@@ -397,9 +425,9 @@ const FolderMap = ({
                                             />
                                         </Flex>
 
-                                        {openFolders.includes(folder?.id) && folderBoards.length > 0 && (
+                                        {openFolders?.[folder?.id] && folder?.boards?.length > 0 && (
                                             <Box ml={4} mt={1}>
-                                                {folderBoards.map((board, boardIndex) => {
+                                                {folder?.boards?.map((board, boardIndex) => {
                                                     return (
                                                         <Flex
                                                             key={boardIndex}
@@ -429,7 +457,7 @@ const FolderMap = ({
                                                                     {boardIcon}
                                                                 </Icon>
                                                                 <Text fontSize="14px" fontWeight="500" lineHeight="16px">
-                                                                    {board?.title}
+                                                                    {board?.name}
                                                                 </Text>
                                                             </Flex>
 
