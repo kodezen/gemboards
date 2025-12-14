@@ -5209,6 +5209,49 @@ const dashboardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createSl
 
 /***/ }),
 
+/***/ "./dev_zenboards/redux/slices/menuSlice/menuSlice.js":
+/*!***********************************************************!*\
+  !*** ./dev_zenboards/redux/slices/menuSlice/menuSlice.js ***!
+  \***********************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__),
+/* harmony export */   fetchMenus: () => (/* binding */ fetchMenus)
+/* harmony export */ });
+/* harmony import */ var _reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @reduxjs/toolkit */ "./node_modules/@reduxjs/toolkit/dist/redux-toolkit.modern.mjs");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @ZBUtils/helper */ "./dev_zenboards/utils/helper.js");
+
+
+
+const fetchMenus = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('zenboards/fetchMenus', async thunkAPI => {
+  try {
+    const response = await _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_2__.API.get(`${_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_2__.namespace}workspace-menu`);
+    return response.data;
+  } catch (error) {
+    return (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_2__.handleSliceError)(thunkAPI, error);
+  }
+});
+const menuSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createSlice)({
+  name: 'menu',
+  initialState: {
+    data: []
+  },
+  reducers: {},
+  extraReducers: builder => {
+    builder.addCase(fetchMenus.fulfilled, (state, action) => {
+      state.data = action.payload;
+    });
+  }
+});
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (menuSlice.reducer);
+
+/***/ }),
+
 /***/ "./dev_zenboards/redux/slices/notificationSlice/notificationSlice.js":
 /*!***************************************************************************!*\
   !*** ./dev_zenboards/redux/slices/notificationSlice/notificationSlice.js ***!
@@ -6021,6 +6064,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _slices_authSlice_authSlice__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./slices/authSlice/authSlice */ "./dev_zenboards/redux/slices/authSlice/authSlice.js");
 /* harmony import */ var _slices_userNotificationSlice_userNotificationSlice__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./slices/userNotificationSlice/userNotificationSlice */ "./dev_zenboards/redux/slices/userNotificationSlice/userNotificationSlice.js");
 /* harmony import */ var _slices_upgradeToProSlice_upgradeToProSlice__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./slices/upgradeToProSlice/upgradeToProSlice */ "./dev_zenboards/redux/slices/upgradeToProSlice/upgradeToProSlice.js");
+/* harmony import */ var _slices_menuSlice_menuSlice__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./slices/menuSlice/menuSlice */ "./dev_zenboards/redux/slices/menuSlice/menuSlice.js");
+
 
 
 
@@ -6048,7 +6093,8 @@ const store = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.configureStore)({
     notification: _slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_2__["default"],
     settings: _slices_settingSlice_settingSlice__WEBPACK_IMPORTED_MODULE_3__["default"],
     userNotifications: _slices_userNotificationSlice_userNotificationSlice__WEBPACK_IMPORTED_MODULE_10__["default"],
-    upgradeToPro: _slices_upgradeToProSlice_upgradeToProSlice__WEBPACK_IMPORTED_MODULE_11__["default"]
+    upgradeToPro: _slices_upgradeToProSlice_upgradeToProSlice__WEBPACK_IMPORTED_MODULE_11__["default"],
+    menu: _slices_menuSlice_menuSlice__WEBPACK_IMPORTED_MODULE_12__["default"]
   },
   middleware: getDefaultMiddleware => getDefaultMiddleware().concat(...middleware)
 });

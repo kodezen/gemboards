@@ -6,15 +6,16 @@ import { useDispatch, useSelector } from 'react-redux';
 import { getInitialValues } from '../helper';
 import { addProjectMember, createProject, getProjects } from '@ZBRedux/slices/projectSlice/projectSlice';
 import { createBoard, getAllBoards } from '@ZBRedux/slices/BoardSlice/BoardSlice';
-import { current_user_id, initialColumnData } from '@ZBUtils/helper';
+import { API, current_user_id, initialColumnData, namespace } from '@ZBUtils/helper';
 import { createColumn } from '@ZBRedux/slices/BoardSlice/columns/columns';
 import { getFolders } from '@ZBRedux/slices/projectSlice/folderActions';
 import ProjectMenus from '../ProjectMenus';
 import { showNotification } from '@ZBRedux/slices/notificationSlice/notificationSlice';
+import { fetchMenus } from '@ZBRedux/slices/menuSlice/menuSlice';
 
 const CreateProject = ({ toggleOpen }) => {
 	const projects = useSelector(state => state?.projects);
-	const boards = useSelector(state => state?.boards);
+	const menu = useSelector(state => state?.menu?.data);
 	const [openModal, setOpenModal] = useState(false);
 	const [drawerOpen, setDrawerOpen] = useState(false);
 	const [id, setId] = useState(null);
@@ -30,9 +31,11 @@ const CreateProject = ({ toggleOpen }) => {
 	useEffect(() => {
 		setLoading(true);
 		if (current_user_id !== "0" || current_user_id) {
-			dispatch(getProjects());
-			dispatch(getFolders());
-			dispatch(getAllBoards());
+			// dispatch(getProjects());
+			// dispatch(getFolders());
+			// dispatch(getAllBoards());
+			dispatch(fetchMenus());
+			
 		}
 		setLoading(false);
 	}, []);
@@ -55,7 +58,7 @@ const CreateProject = ({ toggleOpen }) => {
 				await dispatch(createProject(values)).then(async ({ payload: projectPayload }) => {
 					actions.setSubmitting(false);
 					setId(projectPayload.id)
-					actions.setValues(getInitialValues(projectPayload.id, [projectPayload], boards.data))
+					actions.setValues(getInitialValues(projectPayload.id, [projectPayload], projects.projectMembers))
 
 					// 2. Create initial board (directly under project, no folder)
 					const initialBoardData = {
@@ -100,7 +103,6 @@ const CreateProject = ({ toggleOpen }) => {
 				});
 			} else {
 				// Update project if id exists
-				const projectBoard = boards?.data?.find((board) => board?.project_id === values?.id);
 				const { selectedMembers } = values;
 
 				if (!!selectedMembers.length) {
@@ -165,7 +167,7 @@ const CreateProject = ({ toggleOpen }) => {
 				onOpenChange={onRequestClose}
 				formik={{
 					enableReinitialize: true,
-					initialValues: getInitialValues(id, projects.data, boards.data),
+					initialValues: getInitialValues(id, projects.data, projects.projectMembers),
 					onSubmit: onSubmitHandler,
 				}}
 				submitButtonLabel={__(id ? 'Update' : 'Create', 'zenboards')}
