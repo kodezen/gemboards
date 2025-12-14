@@ -59,7 +59,7 @@ const CreateProject = ({ toggleOpen }) => {
 						board_assignee: [],
 						member_count: 0,
 					};
-					await dispatch(createBoard(initialBoardData));
+					dispatch(createBoard(initialBoardData));
 				});
 			} else {
 				// Update project if id exists

@@ -13,11 +13,15 @@ import GridRow from "../SingleTaskItems/GridRow";
 import { FiCheckSquare } from "react-icons/fi";
 import { BsTrash } from "react-icons/bs";
 import { cancelSm, commonInput, saveSm, xCloseBtn } from "../../../../../../../assets/scss/chakra";
+import { updateBoard } from "@ZBRedux/slices/BoardSlice/BoardSlice";
+import { useDispatch } from "react-redux";
+import { showNotification } from "@ZBRedux/slices/notificationSlice/notificationSlice";
 
 const SortableColumnGrid = ({ collapse, setCollapse, setNodeRef, column, listeners, attributes, handleDeleteColumn, baseBg, openTaskInput, columnIndex, openCardId, setOpenCardId, transform, transition, isDragging, tabView, handleCardReorder, setOpenTaskInput, formatDate, newTask, setNewTask, setCurrentColumnId, getGridColumnToggleKey, currentBoard }) => {
     const isCompletedColumn =
         currentBoard?.board_type === 'scrum' &&
         Number(column?.id) === Number(currentBoard?.completed_column_id);
+    const dispatch = useDispatch();
 
     return (
         <Flex
@@ -168,7 +172,18 @@ const SortableColumnGrid = ({ collapse, setCollapse, setNodeRef, column, listene
                                             label: __("Mark as complete", "zenboards"),
                                             value: "mark_complete",
                                             icon: FiCheckSquare,
-                                            onClick: () => { },
+                                            onClick: () => {
+                                                dispatch(updateBoard({
+                                                    id: currentBoard?.id,
+                                                    board_title: currentBoard?.board_title ?? currentBoard?.title ?? '',
+                                                    completed_column_id: column?.id,
+                                                }))
+                                                dispatch(showNotification({
+                                                    message: __(`${column?.title} is marked as complete`, 'zenboards'),
+                                                    isShow: true,
+                                                    type: 'success'
+                                                }));
+                                            },
                                         },
                                         {
                                             label: __("Delete", "zenboards"),

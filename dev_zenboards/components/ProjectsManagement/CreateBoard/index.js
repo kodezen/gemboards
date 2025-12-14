@@ -38,11 +38,7 @@ const CreateBoard = ({ onRequestClose, isOpen, project_id, folder_id, id = null,
           onRequestClose();
         });
     } else {
-      dispatch(createBoard(values)).finally(() => {
-        actions.setSubmitting(false);
-        actions.resetForm();
-        onRequestClose();
-      });
+      dispatch(createBoard(values));
     }
   };
 
