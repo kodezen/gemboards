@@ -43,7 +43,6 @@ const CreateBoard = ({ onRequestClose, isOpen, project_id, folder_id, id = null,
 
       dispatch(updateBoard(updateData))
         .then(() => {
-          dispatch(fetchMenus());
           actions.setValues({});
           actions.setSubmitting(false);
           onRequestClose();

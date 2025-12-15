@@ -18,6 +18,7 @@ import { FaRegTrashAlt } from 'react-icons/fa';
 import { LuPencil } from 'react-icons/lu';
 import { folderIcon, projectIcon, scrumIcon } from '../../../assets/icons';
 import { plusIcon } from '../../../assets/staticIcons';
+import { fetchMenus } from '@ZBRedux/slices/menuSlice/menuSlice';
 
 const ProjectMenus = ({ setId, setOpenModal, toggleOpen, loading }) => {
     const projects = useSelector(state => state.projects);
@@ -63,7 +64,9 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen, loading }) => {
     };
 
     const handleDelete = (id) => {
-        dispatch(deleteProject(id));
+        dispatch(deleteProject(id)).then(() => {
+            dispatch(fetchMenus())
+        });
         dispatch(showNotification({
             message: __('Project deleted successful.', 'zenboards'),
             isShow: true,

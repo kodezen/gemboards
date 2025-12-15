@@ -60,11 +60,15 @@ const FolderMap = ({
                 boardsInFolder.map((board) => dispatch(deleteBoard(board.id)))
             );
         }
-        dispatch(deleteFolder(folderId));
+        dispatch(deleteFolder(folderId)).then(() => {
+            dispatch(fetchMenus())
+        });
     };
 
     const handleDeleteBoard = (id) => {
-        dispatch(deleteBoard(id));
+        dispatch(deleteBoard(id)).then(() => {
+            dispatch(fetchMenus())
+        });
     };
 
     const handleMoveToProject = (projectID, itemId, type) => {
