@@ -8144,7 +8144,7 @@ const CreateProjectFormInner = ({
             members
           }
         }) => {
-          const selectedMember = members.map(m => {
+          const selectedMember = !!members.length && members.map(m => {
             return {
               id: m?.user_id,
               name: m?.user?.username,
@@ -8395,6 +8395,11 @@ const CreateProject = ({
   const [id, setId] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null);
   const [loading, setLoading] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
   const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_4__.useDispatch)();
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    if (id && !projects.data.find(item => Number(item.id) === id)) {
+      dispatch((0,_ZBRedux_slices_projectSlice_projectSlice__WEBPACK_IMPORTED_MODULE_6__.getProject)(id));
+    }
+  }, [id]);
   const onRequestClose = () => {
     setId(null);
     setOpenModal(false);

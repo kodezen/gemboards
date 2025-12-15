@@ -4,7 +4,7 @@ import CreateProjectFormInner from './CreateProjectFormInner';
 import ZBChakraModal from '@ZBComponents/Modal/ZBChakraModal';
 import { useDispatch, useSelector } from 'react-redux';
 import { getInitialValues } from '../helper';
-import { addProjectMember, createProject } from '@ZBRedux/slices/projectSlice/projectSlice';
+import { addProjectMember, createProject, getProject } from '@ZBRedux/slices/projectSlice/projectSlice';
 import { createBoard } from '@ZBRedux/slices/BoardSlice/BoardSlice';
 import { current_user_id } from '@ZBUtils/helper';
 import ProjectMenus from '../ProjectMenus';
@@ -20,6 +20,12 @@ const CreateProject = ({ toggleOpen }) => {
 	const [loading, setLoading] = useState(false);
 
 	const dispatch = useDispatch();
+
+	useEffect(() => {
+		if(id && !projects.data.find(item => Number(item.id) === (id))) {
+			dispatch(getProject(id))
+		}
+	}, [id])
 
 	const onRequestClose = () => {
 		setId(null);

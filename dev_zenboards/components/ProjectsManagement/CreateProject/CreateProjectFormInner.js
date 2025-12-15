@@ -61,7 +61,7 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 				setFieldValue('selectedMembers', selectedMember);
 			} else {
 				dispatch(getProjectMembers(values.id)).then(({ payload: { members } }) => {
-					const selectedMember = members.map(m => {
+					const selectedMember = !!members.length && members.map(m => {
 						return {
 							id: m?.user_id,
 							name: m?.user?.username,
