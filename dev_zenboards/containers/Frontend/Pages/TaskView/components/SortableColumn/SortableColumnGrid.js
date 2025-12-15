@@ -39,7 +39,7 @@ const SortableColumnGrid = ({ collapse, setCollapse, setNodeRef, column, listene
             className="zenboards-column"
         >
             {collapse ? (
-                <ZenBoardsTooltip content={__("Collapse column", 'zenboards')} delay={0} showDelay={0} position="bottom">
+                <ZenBoardsTooltip content={__("Collapse column", 'zenboards')} position="bottom">
                     <Flex
                         onClick={() =>
                             setCollapse((prev) => {
@@ -110,7 +110,7 @@ const SortableColumnGrid = ({ collapse, setCollapse, setNodeRef, column, listene
                             bg={adjustOpacity(baseBg, 0.06)}
                         >
                             <Flex align="center" gap="8px">
-                                <ZenBoardsTooltip content={__("Marked as complete", 'zenboards')} delay={0} showDelay={0} position="right" suffix="mark-complete">
+                                <ZenBoardsTooltip content={__("Marked as complete", 'zenboards')} position="right" suffix="mark-complete">
                                     {isCompletedColumn && <Icon as={FiCheckSquare} color="var(--zenboards-font-black)" boxSize="16px" ml={2} />}
                                 </ZenBoardsTooltip>
 
@@ -159,7 +159,7 @@ const SortableColumnGrid = ({ collapse, setCollapse, setNodeRef, column, listene
                             </Flex>
 
                             <Box display="flex" gap="4px" alignItems="center">
-                                <ZenBoardsTooltip content={__("Collapse column", 'zenboards')} delay={0} showDelay={0} position="left">
+                                <ZenBoardsTooltip content={__("Collapse column", 'zenboards')} position="left">
                                     <Button
                                         onClick={() =>
                                             setCollapse(prev => {

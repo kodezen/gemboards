@@ -172,7 +172,7 @@ const TaskFilter = ({
                         borderTop="1px solid var(--zenboards-border-color)"
                         alignItems="center"
                         gap="6px"
-                        onClick={() => toggleFilterItem('assignee')}
+                        // onClick={() => toggleFilterItem('assignee')}
                         cursor="pointer"
                       >
                         <Icon as={filterItem?.assignee ? RiArrowDownSLine : RiArrowRightSLine} boxSize="16px" />
@@ -181,7 +181,7 @@ const TaskFilter = ({
                         </Text>
                       </Flex>
 
-                      {filterItem?.assignee && (
+                      {/* {filterItem?.assignee && ( */}
                         <Flex flexDirection="column" alignItems="flex-start" gap="16px" width="100%" p={4} bg="var(--zenboards-secondary-color)">
                           <Checkbox.Root size="sm" colorPalette="blue" isChecked={notAssigned} onChange={toggleNotAssigned}>
                             <Checkbox.HiddenInput />
@@ -227,10 +227,10 @@ const TaskFilter = ({
                             </Checkbox.Label>
                           </Checkbox.Root>
                         </Flex>
-                      )}
+                      {/* )} */}
                     </Flex>
 
-                    <Flex
+                    {/* <Flex
                       p="12px 16px"
                       width="100%"
                       bg="#FFF"
@@ -259,7 +259,7 @@ const TaskFilter = ({
                           onChange={(value) => setStage(value || '')}
                         />
                       </Box>
-                    )}
+                    )} */}
 
                     {/* <Box
                       p="12px 16px"

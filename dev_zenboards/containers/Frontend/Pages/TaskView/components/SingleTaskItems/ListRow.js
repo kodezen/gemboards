@@ -73,12 +73,11 @@ const ListRow = ({
                 setNewTask({ title: '', assignees: [], priority: '', dueDate: null });
                 setOpenTaskInput(false);
             }
-
         })
     }
 
     const initialValues = useMemo(() => ({
-        column_id: isBacklog ? 0 : column?.id,
+        column_id: isBacklog ? column?.id : column?.id,
         slug: "",
         title: "",
         board_id: boardId,
