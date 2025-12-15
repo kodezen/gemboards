@@ -7418,6 +7418,14 @@ const CreateBoard = ({
   boardType = 'kanban'
 }) => {
   const boards = (0,react_redux__WEBPACK_IMPORTED_MODULE_5__.useSelector)(state => state.boards);
+  const allBoards = [...boards?.data, ...boards?.scrumBoards];
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    if (id && !allBoards.find(item => Number(item.id) === Number(id))) {
+      dispatch((0,_ZBRedux_slices_BoardSlice_BoardSlice__WEBPACK_IMPORTED_MODULE_6__.getBoard)({
+        boardId: id
+      }));
+    }
+  }, [id]);
   const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_5__.useDispatch)();
   const onSubmitHandler = (values, actions) => {
     if (!values?.board_title || !values?.board_title.trim() === "") {
@@ -7491,7 +7499,7 @@ const CreateBoard = ({
     onOpenChange: onRequestClose,
     formik: {
       enableReinitialize: true,
-      initialValues: getInitialValues(id, boards.data),
+      initialValues: getInitialValues(id, allBoards),
       onSubmit: onSubmitHandler
     },
     submitButtonLabel: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)(id ? 'Update' : 'Create', 'zenboards'),
@@ -8396,7 +8404,7 @@ const CreateProject = ({
   const [loading, setLoading] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
   const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_4__.useDispatch)();
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
-    if (id && !projects.data.find(item => Number(item.id) === id)) {
+    if (id && !projects.data.find(item => Number(item.id) === Number(id))) {
       dispatch((0,_ZBRedux_slices_projectSlice_projectSlice__WEBPACK_IMPORTED_MODULE_6__.getProject)(id));
     }
   }, [id]);

@@ -22,7 +22,7 @@ const CreateProject = ({ toggleOpen }) => {
 	const dispatch = useDispatch();
 
 	useEffect(() => {
-		if(id && !projects.data.find(item => Number(item.id) === (id))) {
+		if(id && !projects.data.find(item => Number(item.id) === Number(id))) {
 			dispatch(getProject(id))
 		}
 	}, [id])

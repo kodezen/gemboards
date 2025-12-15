@@ -1,15 +1,22 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { __ } from '@wordpress/i18n';
 import ZBChakraModal from '@ZBComponents/Modal/ZBChakraModal';
 import CreateBoardFormInner from './CreateBoardFormInner';
 import { current_user_id } from '@ZBUtils/helper';
 import { useDispatch, useSelector } from 'react-redux';
-import { createBoard, updateBoard } from '@ZBRedux/slices/BoardSlice/BoardSlice';
+import { createBoard, getBoard, updateBoard } from '@ZBRedux/slices/BoardSlice/BoardSlice';
 import { showNotification } from '@ZBRedux/slices/notificationSlice/notificationSlice';
 import { fetchMenus } from '@ZBRedux/slices/menuSlice/menuSlice';
 
 const CreateBoard = ({ onRequestClose, isOpen, project_id, folder_id, id = null, boardType = 'kanban' }) => {
   const boards = useSelector(state => state.boards);
+  const allBoards = [...boards?.data, ...boards?.scrumBoards]
+
+  useEffect(() => {
+      if(id && !allBoards.find(item => Number(item.id) === Number(id))) {
+        dispatch(getBoard({boardId: id}))
+      }
+    }, [id])
 
   const dispatch = useDispatch();
 
@@ -93,7 +100,7 @@ const CreateBoard = ({ onRequestClose, isOpen, project_id, folder_id, id = null,
       onOpenChange={onRequestClose}
       formik={{
         enableReinitialize: true,
-        initialValues: getInitialValues(id, boards.data),
+        initialValues: getInitialValues(id, allBoards),
         onSubmit: onSubmitHandler,
       }}
       submitButtonLabel={__(id ? 'Update' : 'Create', 'zenboards')}
