@@ -1,9 +1,9 @@
 import { __ } from '@wordpress/i18n';
-import React from 'react';
+import React, { useEffect } from 'react';
 import ZBChakraModal from '@ZBComponents/Modal/ZBChakraModal';
 import CreateFolderForminner from './CreateFolderForminner';
 import { useDispatch, useSelector } from 'react-redux';
-import { createFolder } from '@ZBRedux/slices/projectSlice/folderActions';
+import { createFolder, getFolder } from '@ZBRedux/slices/projectSlice/folderActions';
 import { showNotification } from '@ZBRedux/slices/notificationSlice/notificationSlice';
 import { fetchMenus } from '@ZBRedux/slices/menuSlice/menuSlice';
 
@@ -11,6 +11,12 @@ const CreateFolder = ({ openModal, onRequestClose, project_id, id }) => {
   const { folders } = useSelector(state => state.projects);
 
   const dispatch = useDispatch();
+
+  useEffect(() => {
+    if(id && !folders.find(item => Number(item.id) === Number(id))) {
+      dispatch(getFolder(id))
+    }
+  }, [id])
 
   const onSubmitHandler = (values, action) => {
     if (!values?.folder_title) {

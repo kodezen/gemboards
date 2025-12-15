@@ -7691,6 +7691,11 @@ const CreateFolder = ({
     folders
   } = (0,react_redux__WEBPACK_IMPORTED_MODULE_4__.useSelector)(state => state.projects);
   const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_4__.useDispatch)();
+  (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(() => {
+    if (id && !folders.find(item => Number(item.id) === Number(id))) {
+      dispatch((0,_ZBRedux_slices_projectSlice_folderActions__WEBPACK_IMPORTED_MODULE_5__.getFolder)(id));
+    }
+  }, [id]);
   const onSubmitHandler = (values, action) => {
     if (!values?.folder_title) {
       dispatch((0,_ZBRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_6__.showNotification)({
