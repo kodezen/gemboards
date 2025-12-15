@@ -11,6 +11,7 @@ import { MdOutlineSettings } from 'react-icons/md';
 import ZenBoardsTooltip from '@ZBComponents/ZenBoardsTooltip';
 import AddMemberToProjectDrawer from './AddMemberToProjectDrawer';
 import { getProjectMembers } from '@ZBRedux/slices/projectSlice/projectSlice';
+import { commonInput } from '../../../../assets/scss/chakra';
 
 const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 	const { values, setFieldValue } = useFormikContext();
@@ -131,11 +132,11 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 					<Field
 						name="title"
 						as={Input}
-						placeholder={__('Ex. Hello project', 'zenboards')}
+						placeholder={__('Ex. Dev Team', 'zenboards')}
 						size="sm"
 						fontSize="14px"
 						color="var(--zenboards-text-color)"
-						border="1px solid #E0E4E8"
+						{...commonInput}
 						borderRadius="4px"
 						_placeholder={{ color: "#738496" }}
 						onBlur={(e) => setFieldValue('slug', generateSlug(e.target.value))}
@@ -158,7 +159,7 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 					placeholder={__('Add description...', 'zenboards')}
 					height="126px"
 					borderRadius=" 4px"
-					border=" 1px solid #E4E4E7"
+					{...commonInput}
 					name="description"
 				/>
 			</Flex>

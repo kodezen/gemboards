@@ -138,8 +138,7 @@ const ListTab = ({
                             alignItems="flex-start"
                             justifyContent="center"
                             borderRadius="4px"
-                            p="2px"
-                            width="100%"
+                            p="2px" 
                             onClick={() => setOpenColumnInput(true)}
                         >
                             {!openColumnInput && (

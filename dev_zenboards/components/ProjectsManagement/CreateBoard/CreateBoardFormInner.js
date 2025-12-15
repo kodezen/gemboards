@@ -6,6 +6,7 @@ import Select from 'react-select';
 import IconColor from '@ZBComponents/IconColor';
 import { generateSlug, kodeZenCustomColors } from '@ZBUtils/helper';
 import { boardIcon } from '../../../../assets/staticIcons';
+import { commonInput } from '../../../../assets/scss/chakra';
 
 const CreateBoardFormInner = () => {
 	const { values, setFieldValue } = useFormikContext();
@@ -46,11 +47,11 @@ const CreateBoardFormInner = () => {
 					<Field
 						name="board_title"
 						as={Input}
-						placeholder={__('Ex. Hello project', 'zenboards')}
+						placeholder={__('Ex. Dev Team Sprint', 'zenboards')}
 						size="sm"
 						fontSize="14px"
 						color="var(--zenboards-text-color)"
-						border="1px solid #E0E4E8"
+						{...commonInput}
 						borderRadius="4px"
 						_placeholder={{ color: "#738496" }}
 						onBlur={(e) => setFieldValue('board_slug', generateSlug(e.target.value))}
@@ -73,7 +74,9 @@ const CreateBoardFormInner = () => {
 					placeholder={__('Add description...', 'zenboards')}
 					height="126px"
 					borderRadius=" 4px"
-					border=" 1px solid #E4E4E7"
+					fontSize="14px"
+					color="var(--zenboards-text-color)"
+					{...commonInput}
 					name="description"
 				/>
 			</Flex>
@@ -91,7 +94,7 @@ const CreateBoardFormInner = () => {
 					}
 					options={boardType}
 					placeholder={__('Select Board Type', 'zenboards')}
-					className="zenboards-select"
+					className="zenboards-select zenboards-select--create-board"
 					classNamePrefix="zenboards-select"
 				/>
 			</Flex>

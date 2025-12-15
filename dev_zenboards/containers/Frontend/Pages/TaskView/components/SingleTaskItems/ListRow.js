@@ -17,6 +17,7 @@ import SelectAndAddMembers from '@ZBComponents/SelectAndAddMembers/index.js';
 import { RiCloseLargeLine } from 'react-icons/ri';
 import { MdPersonAddAlt1 } from 'react-icons/md';
 import moment from "moment";
+import { HiUserPlus } from 'react-icons/hi2';
 
 const ListRow = ({
     newTask,
@@ -180,10 +181,13 @@ const ListRow = ({
                                                     )}
                                                 </AvatarGroup>
                                             ) : (
-                                                <Text border="1px solid var(--zenboards-border-color)" borderRadius="4px" p={1}><MdPersonAddAlt1 /></Text>
+                                                <Text fontSize="14px" border="1px solid var(--zenboards-border-color)" borderRadius="4px" p="2px 4px" cursor="pointer">
+                                                    <Icon as={HiUserPlus} boxSize="16px" />
+                                                </Text>
                                             )}
                                         </>
                                     }
+                                    btnStyles={{ _hover: {bg: "var(--zenboards-secondary-color)"} }}
                                     btnIcon=""
                                     assignees={values?.assignees}
                                     addAction={(member) => {

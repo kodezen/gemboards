@@ -1,13 +1,13 @@
 import React from 'react';
 import { useFormikContext } from 'formik';
-import { Button, Flex, Input } from '@chakra-ui/react';
+import { Box, Button, Flex, Input } from '@chakra-ui/react';
 import ItemBackground from '@ZBComponents/ItemBackground/ItemBackground';
 import { generateSlug } from '@ZBUtils/helper';
 import { __ } from "@wordpress/i18n";
 import { useSelector } from 'react-redux';
 import { useParams } from 'react-router-dom';
 import { IoCloseSharp } from 'react-icons/io5';
-import { cancelSm, saveSm } from '../../../../../../../assets/scss/chakra';
+import { cancelSm, commonInput, saveSm } from '../../../../../../../assets/scss/chakra';
 
 const AddColumnListFormInner = ({ columns, setOpenColumnInput }) => {
     const { boardId } = useParams();
@@ -26,25 +26,28 @@ const AddColumnListFormInner = ({ columns, setOpenColumnInput }) => {
     return (
         <>
             {isListTab ? (
-                <Flex gap="6px" alignItems="center" mb="3" bg="transparent" border="1px solid var(--zenboards-border-color)" p="3" borderRadius="4px" width="50%">
-                    <ItemBackground
-                        onColorChange={(color) =>
-                            setFieldValue("column_color", color)
-                        }
-                        showIcons={false}
-                    />
+                <Flex gap="6px" alignItems="center" mb="3" bg="transparent" border="1px solid var(--zenboards-border-color)" p="3" borderRadius="4px">
+                    <Box
+                        border='1px solid var(--zenboards-border-color)'
+                        borderRadius="4px"
+                        padding="0 5px 5px 5px"
+                    >
+                        <ItemBackground
+                            onColorChange={(color) =>
+                                setFieldValue("column_color", color)
+                            }
+                            showIcons={false}
+                        />
+                    </Box>
 
                     <Input
-                        placeholder="Enter list name"
+                        placeholder={__("Enter stage name", "zenboards")}
                         name="column_title"
-                        bg="#FFF"
                         isRequired
                         height="32px"
                         padding={2}
-                        color="black"
-                        borderColor="var(--zenboards-border-color)"
-                        _placeholder={{ color: "gray.400" }}
-                        _focus={{ borderColor: "blue.400" }}
+                        width="400px"
+                        {...commonInput}
                         onChange={(e) => {
                             setFieldValue('column_title', e.target.value);
                             setFieldValue('column_slug', generateSlug(e.target.value));
@@ -76,26 +79,29 @@ const AddColumnListFormInner = ({ columns, setOpenColumnInput }) => {
                     </Button>
                 </Flex>
             ) : (
-                <Flex gap="8px" direction="column" bg="transparent" border="1px solid var(--zenboards-border-color)" p="3" borderRadius="4px" width="300px">
+                <Flex gap="8px" direction="column" bg="transparent" border="1px solid var(--zenboards-border-color)" p="3" borderRadius="4px">
                     <Flex gap="6px" alignItems="center">
-                        <ItemBackground
-                            onColorChange={(color) =>
-                                setFieldValue("column_color", color)
-                            }
-                            showIcons={false}
-                        />
+                        <Box
+                            border='1px solid var(--zenboards-border-color)'
+                            borderRadius="4px"
+                            padding="0 5px 5px 5px"
+                        >
+                            <ItemBackground
+                                onColorChange={(color) =>
+                                    setFieldValue("column_color", color)
+                                }
+                                showIcons={false}
+                            />
+                        </Box>
 
                         <Input
-                            placeholder="Enter list name"
+                            placeholder={__("Enter stage name", "zenboards")}
                             name="column_title"
-                            bg="#FFF"
                             isRequired
                             height="32px"
                             padding={2}
-                            color="black"
-                            borderColor="var(--zenboards-border-color)"
-                            _placeholder={{ color: "gray.400" }}
-                            _focus={{ borderColor: "blue.400" }}
+                            width="300px"
+                            {...commonInput}
                             onChange={(e) => {
                                 setFieldValue('column_title', e.target.value);
                                 setFieldValue('column_slug', generateSlug(e.target.value));

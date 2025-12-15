@@ -17,6 +17,8 @@ import { addMemberToCard, removeMemberFromCard } from '@ZBRedux/slices/BoardSlic
 import { showNotification } from '@ZBRedux/slices/notificationSlice/notificationSlice';
 import { RiCloseLargeLine } from 'react-icons/ri';
 import CustomDateDropdown from '../../ViewTaskDrawer/CustomDateSelector';
+import { HiUserPlus } from "react-icons/hi2";
+
 
 const GridRow = ({
     newTask,
@@ -194,15 +196,17 @@ const GridRow = ({
                                                 </AvatarGroup>
                                             </>
                                         ) : (
-                                            <>
-                                                <Text border="1px solid var(--zenboards-border-color)" borderRadius="4px" p={1}><MdPersonAddAlt1 /></Text>
-                                                {__('Assign members', 'zenboards')}
-                                            </>
+                                            <Flex alignItems="center" gap={1} cursor="pointer">
+                                                <Text fontSize="14px" border="1px solid var(--zenboards-border-color)" borderRadius="4px" p="2px 4px">
+                                                    <Icon as={HiUserPlus} boxSize="16px" />
+                                                </Text>
+                                                <Text fontSize="12px" fontWeight="500" lineHeight="16px">{__('Assign members', 'zenboards')}</Text>
+                                            </Flex>
                                         )}
                                     </>
                                 }
                                 btnIcon=""
-                                btnStyles={{ padding: '4px' }}
+                                btnStyles={{ padding: '4px', _hover: {bg: "var(--zenboards-secondary-color)"} }}
                                 assignees={values?.assignees}
                                 addAction={(member) => {
                                     setFieldValue('assignees', [...values.assignees, member]);

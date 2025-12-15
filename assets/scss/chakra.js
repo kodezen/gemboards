@@ -136,9 +136,9 @@ export const cancelBtn = {
 export const commonInput = {
     color: "var(--zenboards-font-black) !important" ,
     borderColor: "var(--zenboards-border-color)" ,
-    outline: "var(--zenboards-border-color)" ,
-    _active: "var(--zenboards-border-color)" ,
-    focusRing: "var(--zenboards-primary-color)",
+    outline: "var(--zenboards-primary-color)" ,
+    _active: "var(--zenboards-primary-color)" ,
+    _focus: { borderColor: "var(--zenboards-primary-color)"}
 }
 
 export const xCloseBtn = {

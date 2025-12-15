@@ -6,7 +6,7 @@ import {
     Portal,
     Spinner,
 } from "@chakra-ui/react"
-import { cancelBtn, createBtn, primaryBtn } from '../../../assets/scss/chakra';
+import { cancelBtn, createBtn, primaryBtn, xCloseBtn } from '../../../assets/scss/chakra';
 import { Form, Formik } from 'formik';
 import { __ } from '@wordpress/i18n';
 import ZenBoardsTooltip from '@ZBComponents/ZenBoardsTooltip';
@@ -90,7 +90,7 @@ const ZBChakraModal = ({
                                     )}
 
                                     <Dialog.CloseTrigger asChild top="16px" right="16px">
-                                        <CloseButton size="xs" />
+                                        <CloseButton {...xCloseBtn} />
                                     </Dialog.CloseTrigger>
                                 </Dialog.Content>
                             </Dialog.Positioner>

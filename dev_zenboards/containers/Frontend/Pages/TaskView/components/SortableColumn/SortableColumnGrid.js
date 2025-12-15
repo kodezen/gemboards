@@ -11,11 +11,11 @@ import { RiArrowLeftSLine } from "react-icons/ri";
 import { GoPlus } from "react-icons/go";
 import GridRow from "../SingleTaskItems/GridRow";
 import { FiCheckSquare } from "react-icons/fi";
-import { BsTrash } from "react-icons/bs";
-import { cancelSm, commonInput, saveSm, xCloseBtn } from "../../../../../../../assets/scss/chakra";
+import { cancelSm, saveSm } from "../../../../../../../assets/scss/chakra";
 import { updateBoard } from "@ZBRedux/slices/BoardSlice/BoardSlice";
 import { useDispatch } from "react-redux";
 import { showNotification } from "@ZBRedux/slices/notificationSlice/notificationSlice";
+import { FaRegTrashAlt } from "react-icons/fa";
 
 const SortableColumnGrid = ({ collapse, setCollapse, setNodeRef, column, listeners, attributes, handleDeleteColumn, baseBg, openTaskInput, columnIndex, openCardId, setOpenCardId, transform, transition, isDragging, tabView, handleCardReorder, setOpenTaskInput, formatDate, newTask, setNewTask, setCurrentColumnId, getGridColumnToggleKey, currentBoard }) => {
     const isCompletedColumn =
@@ -124,7 +124,11 @@ const SortableColumnGrid = ({ collapse, setCollapse, setNodeRef, column, listene
                                             fontWeight="500"
                                             fontSize="12px"
                                             lineHeight="16px"
-                                            {...commonInput}
+                                            style={{
+                                                caretColor: 'var(--zenboards-primary-color)', 
+                                                border: "1px solid var(--zenboards-primary-color)",
+                                                outline: "none",
+                                            }}
                                         />
                                     </Box>
                                     <Flex alignItems="center" gap={2} position="absolute" bottom="-36px" bg={adjustOpacity(baseBg, 0.06)} zIndex="1">
@@ -188,7 +192,7 @@ const SortableColumnGrid = ({ collapse, setCollapse, setNodeRef, column, listene
                                         {
                                             label: __("Delete", "zenboards"),
                                             value: "delete",
-                                            icon: BsTrash,
+                                            icon: FaRegTrashAlt,
                                             styles: {
                                                 color: "fg.error",
                                                 _hover: { bg: "bg.error", color: "fg.error" },
@@ -199,7 +203,7 @@ const SortableColumnGrid = ({ collapse, setCollapse, setNodeRef, column, listene
                                         {
                                             label: __("Delete", "zenboards"),
                                             value: "delete",
-                                            icon: BsTrash,
+                                            icon: FaRegTrashAlt,
                                             styles: {
                                                 color: "fg.error",
                                                 _hover: { bg: "bg.error", color: "fg.error" },
