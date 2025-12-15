@@ -77,7 +77,7 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 
 	// Filter selected members for display
 	const displayedMembers = (values.selectedMembers || []).filter(member =>
-		member.name.toLowerCase().includes(searchSelectedMembers.toLowerCase())
+		member?.name?.toLowerCase()?.includes(searchSelectedMembers?.toLowerCase())
 	);
 
 	const handleAddMember = (user) => {
@@ -224,8 +224,8 @@ const CreateProjectFormInner = ({ setDrawerOpen, drawerOpen }) => {
 							<Flex alignItems="center" gap="8px">
 								{values.selectedMembers?.length > 0 && (
 									<AvatarGroup gap="0" spaceX="-3" size="xs">
-										{values.selectedMembers.slice(0, 3).map((member) => (
-											<Avatar.Root key={member.id}>
+										{values.selectedMembers.slice(0, 3).map((member,idx) => (
+											<Avatar.Root key={idx}>
 												<Avatar.Fallback name={member.name} />
 												<Avatar.Image src={member.avatar} />
 											</Avatar.Root>
