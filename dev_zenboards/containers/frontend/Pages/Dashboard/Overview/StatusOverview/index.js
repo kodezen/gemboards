@@ -118,6 +118,7 @@ const StatusOverview = ({ statusOverview }) => {
         </Pie>
 
         <Tooltip content={<CustomTooltip />} />
+        
         <Legend
           layout="vertical"
           verticalAlign="middle"

@@ -3,6 +3,7 @@ import { Badge, Box, Table, Text } from '@chakra-ui/react';
 import { GrFlag } from "react-icons/gr";
 import { __ } from '@wordpress/i18n';
 import { API, namespace } from "@ZBUtils/helper";
+import { LuFlag } from 'react-icons/lu';
 
 const AssignedToMe = () => {
   const [data, setData] = useState([]);
@@ -37,7 +38,7 @@ const AssignedToMe = () => {
   }
 
   return (
-    <Table.Root variant='unstyled' border='1px solid var(--zenboards-border-color)' maxW={{base: "100%", sm: "100%", md: "100%", xl: "1024px"}} >
+    <Table.Root variant='unstyled' border='1px solid var(--zenboards-border-color)' maxW={{ base: "100%", sm: "100%", md: "100%", xl: "1024px" }} >
       <Table.Header>
         <Table.Row border='1px solid var(--zenboards-border-color)'>
           <Table.Cell
@@ -53,35 +54,46 @@ const AssignedToMe = () => {
 
         <Table.Row border='1px solid var(--zenboards-border-color)'>
           <Table.Cell
-            fontSize="0.875rem"
+            fontSize="14px"
+            fontWeight="500"
+            lineHeight="20px"
             color="var(--zenboards-gray-color)"
             border="none"
+            htmlWidth="55%"
           >
             {__('Name', 'zenboards')}
           </Table.Cell>
 
           <Table.Cell
-            fontSize="0.875rem"
+            fontSize="14px"
+            fontWeight="500"
+            lineHeight="20px"
             color="var(--zenboards-gray-color)"
             border="none"
+            htmlWidth="15%"
           >
             {__('End Date', 'zenboards')}
           </Table.Cell>
 
           <Table.Cell
-            fontSize="0.875rem"
+            fontSize="14px"
+            fontWeight="500"
+            lineHeight="20px"
             color="var(--zenboards-gray-color)"
             border="none"
+            htmlWidth="15%"
           >
             {__('Status', 'zenboards')}
           </Table.Cell>
 
           <Table.Cell
-            fontSize="0.875rem"
+            fontSize="14px"
+            fontWeight="500"
+            lineHeight="20px"
             color="var(--zenboards-gray-color)"
             border="none"
-            width='15%'
-            textAlign='left'
+            htmlWidth="15%"
+            textAlign="end"
           >
             {__('Priority', 'zenboards')}
           </Table.Cell>
@@ -89,8 +101,14 @@ const AssignedToMe = () => {
       </Table.Header>
 
       <Table.Body borderInline='1px solid var(--zenboards-border-color)'>
-        {
-          data.map((item) => (
+        {data.map((item) => {
+          const priorityColors = {
+            high: "#C9372C",
+            medium: "#E2B203",
+            low: "#454F59"
+          };
+
+          return (
             <Table.Row
               key={item.id}
               background="transparent"
@@ -105,23 +123,9 @@ const AssignedToMe = () => {
                 display='flex'
                 gap='16px'
               >
-                {item.name}
-                {
-                  item.bug === true
-                    ?
-                    <Badge
-                      colorPalette="red"
-                      borderRadius='4px'
-                      border='1px solid var(--zenboards-border-color)'
-                      fontSize='0.75rem'
-                      size='md'
-                    >
-                      {__('Bugs', 'zenboards')}
-                    </Badge>
-                    :
-                    ''
-                }
+                {item.title}
               </Table.Cell>
+              
               <Table.Cell
                 color='var(--zenboards-font-black)'
                 fontSize="0.875rem"
@@ -131,6 +135,7 @@ const AssignedToMe = () => {
               >
                 {item.end_Date}
               </Table.Cell>
+
               <Table.Cell
                 fontSize='0.75rem'
                 border='none'
@@ -149,33 +154,38 @@ const AssignedToMe = () => {
                   }
                 </Badge>
               </Table.Cell>
+
               <Table.Cell
                 border='none'
                 width='15%'
-                textAlign='center'
+                textAlign='end'
               >
-                {
-                  item.priority === 'high'
-                    ?
-                    <Box
-                      color='#E2483D'
-                      display='flex'
-                      fontSize='0.75rem'
-                      fontWeight='500'
-                      alignItems='center'
-                      justifyContent='flex-start'
-                      gap='5px'
+                <Text
+                  fontSize="12px"
+                  fontWeight="500"
+                  lineHeight="16px"
+                  color={priorityColors[item?.priority?.slug] || "#454F59"}
+                  textTransform="capitalize"
+                  display="flex"
+                  alignItems="center"
+                  gap="4px"
+                >
+                  {item?.priority?.slug ? (
+                    <><LuFlag color={priorityColors[item?.priority?.slug] || "#454F59"} /> {item?.priority?.slug}</>
+                  ) : (
+                    <Text
+                      fontWeight="500"
+                      color="var(--zenboards-font-black)"
+                      fontSize="14px"
                     >
-                      <GrFlag size={15} /> {__('High', 'zenboards')}
-                    </Box>
-                    :
-                    <Text text>
-                      {__('Low', 'zenboards')}
+                      {__('N/A', 'zenboards')}
                     </Text>
-                }
+                  )}
+                </Text>
               </Table.Cell>
             </Table.Row>
-          ))}
+          )
+        })}
       </Table.Body>
     </Table.Root>
   );
