@@ -15,7 +15,7 @@ export const getFolders = createAsyncThunk('zenBoards/getFolders', async (_, thu
 });
 
 export const getFolder = createAsyncThunk('zenBoards/getFolder', async (id, thunkAPI) => {
-    return await makeRequest('get_folders', {id})
+    return await makeRequest('get_folder', {id})
         .then((res) => res)
         .catch((error) => handleSliceError(thunkAPI, error));
 });

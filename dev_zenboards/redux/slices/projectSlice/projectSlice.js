@@ -146,10 +146,10 @@ const tasksSlice = createSlice({
                 state.folders = action.payload;
             })
             .addCase(getFolder.fulfilled, (state, action) => {
-                if(state.folders.find(item => Number(item.id) === Number(action.payload[0].id))) {
-                    state.folders = [...state.folders.map(item => Number(item.id) === Number(action.payload[0].id) ? {...item, ...action.payload[0]} : item)];
+                if(state.folders.find(item => Number(item.id) === Number(action.payload.id))) {
+                    state.folders = [...state.folders.map(item => Number(item.id) === Number(action.payload.id) ? {...item, ...action.payload} : item)];
                 } else {
-                    state.folders = [...state.folders, action.payload[0]];
+                    state.folders = [...state.folders, action.payload];
                 }
             })
             .addCase(deleteFolder.fulfilled, (state, action) => {

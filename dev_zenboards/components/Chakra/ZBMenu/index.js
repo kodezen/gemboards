@@ -17,7 +17,7 @@ const renderLabel = (label) => {
 };
 
 const renderIcon = (icon) => {
-    if (!icon) return <Icon as={BsThreeDots} />;
+    if (!icon) return;
     if (typeof icon === 'function') {
         return <Icon as={icon} />;
     }

@@ -108,7 +108,7 @@ const CreateBoard = ({ onRequestClose, isOpen, project_id, folder_id, id = null,
 
   return (
     <ZBChakraModal
-      label={__(id ? 'Update Board' : 'Create Board', 'zenboards')}
+      label={__(id ? 'Update Board' : 'Create Board', 'zenboards')} // this will never update the label and translation is wrong
       open={isOpen}
       onOpenChange={onRequestClose}
       formik={{
@@ -116,7 +116,7 @@ const CreateBoard = ({ onRequestClose, isOpen, project_id, folder_id, id = null,
         initialValues: getInitialValues(id, allBoards),
         onSubmit: onSubmitHandler,
       }}
-      submitButtonLabel={__(id ? 'Update' : 'Create', 'zenboards')}
+      submitButtonLabel={__(id ? 'Update' : 'Create', 'zenboards')} // this will never update the submitButtonLabel and translation is wrong
       disableSubmit={values => !values?.board_title}
       disableContent={__('Board name is required', 'zenboards')}
       suffix="create-board"

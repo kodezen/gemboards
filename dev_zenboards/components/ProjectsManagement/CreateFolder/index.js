@@ -11,12 +11,13 @@ const CreateFolder = ({ openModal, onRequestClose, project_id, id }) => {
   const { folders } = useSelector(state => state.projects);
 
   const dispatch = useDispatch();
-
+  const foundFolder = !!folders.length && folders.find(item => Number(item?.id) === Number(id));
+  
   useEffect(() => {
-    if(id && !folders.find(item => Number(item.id) === Number(id))) {
+    if(id && !foundFolder) {
       dispatch(getFolder(id))
     }
-  }, [id])
+  }, [id, foundFolder])
 
   const onSubmitHandler = (values, action) => {
     if (!values?.folder_title) {
