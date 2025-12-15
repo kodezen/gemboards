@@ -73,7 +73,7 @@ class Test_Menu_Api extends Zenboards_REST_Api_TestCase {
 		$this->assertInstanceOf( WP_REST_Response::class, $response );
 		$this->assertEquals( 200, $response->get_status() );
 		$this->assertIsArray( $response->get_data() );
-		$this->assertEmpty( $response->get_data() );
+		$this->assertEmpty( $response->get_data() ?? [] );
 	}
 
 	/**
@@ -203,7 +203,6 @@ class Test_Menu_Api extends Zenboards_REST_Api_TestCase {
 			'folder_id'  => 0,
 		] )->create( 3 );
 
-
 		$path     = $this->get_full_endpoint( 'workspace-menu' );
 		$request  = new WP_REST_Request( 'GET', $path );
 		$response = $wp_rest_server->dispatch( $request );
@@ -242,8 +241,8 @@ class Test_Menu_Api extends Zenboards_REST_Api_TestCase {
 		$path    = $this->get_full_endpoint( 'workspace-menu/move-item' );
 		$request = new WP_REST_Request( 'POST', $path );
 		$request->set_body_params( [
-			'object_id' => 1,
-			'target_object_id' => 1,
+			'object_id'          => 1,
+			'target_object_id'   => 1,
 			'target_object_type' => 'project'
 		] );
 		$response = $wp_rest_server->dispatch( $request );

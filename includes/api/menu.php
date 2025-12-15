@@ -79,22 +79,19 @@ class Menu {
 		$cache_key   = 'menu_for_user_' . $user_id;
 		$cache_group = 'zenboards_workspace_user_menu';
 		$has_cache   = wp_cache_get( $cache_key, $cache_group );
-		if ( $has_cache ) {
+		if ( false !== $has_cache ) {
 			return $has_cache;
 		}
 
 		global $wpdb;
 		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery
 		if ( current_user_can( 'manage_zenboards' ) ) {
-			$folders = $wpdb->get_results( "
+			$projects = $wpdb->get_results( "SELECT * FROM {$wpdb->prefix}zenboards_projects" );
+			$folders  = $wpdb->get_results( "
 				SELECT
 					'folder' AS type,
 					folder.id AS item_id,
 					folder.project_id,
-					project.title AS project_name,
-					project.slug AS project_slug,
-					project.icon AS project_icon,
-					project.color AS project_color,
 					folder.id AS folder_id,
 					NULL AS board_type,
 					folder.title AS item_title,
@@ -102,36 +99,40 @@ class Menu {
 					folder.created_at AS created_at
 				FROM
 					{$wpdb->prefix}zenboards_folders folder
-					LEFT JOIN {$wpdb->prefix}zenboards_projects project ON project.id = folder.project_id
 			" );
-			$boards  = $wpdb->get_results(
+			$boards   = $wpdb->get_results(
 				"SELECT
 					'board' AS type,
 					b.id AS item_id,
 					b.project_id,
-					p.title AS project_name,
-					p.slug AS project_slug,
-					p.icon AS project_icon,
-					p.color AS project_color,
 					b.folder_id,
 					b.board_type AS board_type,
 					b.title AS item_title,
 					b.icon_color AS color,
 					b.created_at
 				FROM
-					{$wpdb->prefix}zenboards_boards b
-					LEFT JOIN {$wpdb->prefix}zenboards_projects p ON p.id = b.project_id"
+					{$wpdb->prefix}zenboards_boards b"
 			);
 		} else {
-			$folders = $wpdb->get_results(
-				$wpdb->prepare( "SELECT
+			$projects              = $wpdb->get_results(
+				$wpdb->prepare( "
+					SELECT project.* FROM {$wpdb->prefix}zenboards_projects project 
+					    INNER JOIN {$wpdb->prefix}zenboards_roles role ON 
+					        role.object_type = 'project' AND role.object_id = project.id AND role.user_id = %d
+				", $user_id )
+			);
+			$project_ids           = array_map( fn( $project ) => $project->id, $projects );
+			$project_ids_formatter = implode( ',', array_fill( 0, count( $project_ids ), '%d' ) );
+
+			$folders = [];
+			$boards  = [];
+
+			if ( ! empty( $project_ids ) ) {
+				$folders = $wpdb->get_results(
+					$wpdb->prepare( "SELECT
 					'folder' AS type,
 					folder.id AS item_id,
 					folder.project_id,
-					project.title AS project_name,
-					project.slug AS project_slug,
-					project.icon AS project_icon,
-					project.color AS project_color,
 					folder.id AS folder_id,
 					NULL AS board_type,
 					folder.title AS item_title,
@@ -139,20 +140,13 @@ class Menu {
 					folder.created_at AS created_at
 				FROM
 					{$wpdb->prefix}zenboards_folders folder
-					LEFT JOIN {$wpdb->prefix}zenboards_projects project ON project.id = folder.project_id
-					INNER JOIN {$wpdb->prefix}zenboards_roles role ON role.object_type = 'project'
-					AND role.object_id = project.id
-					AND role.user_id = %d", $user_id )
-			);
-			$boards  = $wpdb->get_results(
-				$wpdb->prepare( "SELECT
+					WHERE folder.project_id IN ($project_ids_formatter)", ...$project_ids )
+				);
+				$boards  = $wpdb->get_results(
+					$wpdb->prepare( "SELECT
 					'board' AS type,
 					b.id AS item_id,
 					b.project_id,
-					p.title AS project_name,
-					p.slug AS project_slug,
-					p.icon AS project_icon,
-					p.color AS project_color,
 					b.folder_id,
 					b.board_type AS board_type,
 					b.title AS item_title,
@@ -160,11 +154,9 @@ class Menu {
 					b.created_at
 				FROM
 					{$wpdb->prefix}zenboards_boards b
-					LEFT JOIN {$wpdb->prefix}zenboards_projects p ON p.id = b.project_id
-					INNER JOIN {$wpdb->prefix}zenboards_roles r ON r.object_type = 'project'
-					AND r.object_id = p.id
-					AND r.user_id = %d", $user_id )
-			);
+					WHERE b.project_id IN ($project_ids_formatter)", ...$project_ids )
+				);
+			}
 		}
 		// phpcs:enable
 
@@ -172,13 +164,13 @@ class Menu {
 		usort( $results, fn( $a, $b ) => strcmp( $a->created_at, $b->created_at ) );
 
 		$data = [];
-		foreach ( $results as $result ) {
-			$data[ absint( $result->project_id ) ] = [
-				'id'    => absint( $result->project_id ),
-				'name'  => $result->project_name,
-				'slug'  => $result->project_slug,
-				'icon'  => $result->project_icon,
-				'color' => $result->project_color,
+		foreach ( $projects as $project ) {
+			$data[ absint( $project->id ) ] = [
+				'id'    => absint( $project->id ),
+				'name'  => $project->title,
+				'slug'  => $project->slug,
+				'icon'  => $project->icon,
+				'color' => $project->color,
 			];
 		}
 
