@@ -16,6 +16,7 @@ import { updateBoard } from "@ZBRedux/slices/BoardSlice/BoardSlice";
 import { useDispatch } from "react-redux";
 import { showNotification } from "@ZBRedux/slices/notificationSlice/notificationSlice";
 import { FaRegTrashAlt } from "react-icons/fa";
+import ZenBoardsTooltip from "@ZBComponents/ZenBoardsTooltip";
 
 const SortableColumnGrid = ({ collapse, setCollapse, setNodeRef, column, listeners, attributes, handleDeleteColumn, baseBg, openTaskInput, columnIndex, openCardId, setOpenCardId, transform, transition, isDragging, tabView, handleCardReorder, setOpenTaskInput, formatDate, newTask, setNewTask, setCurrentColumnId, getGridColumnToggleKey, currentBoard }) => {
     const isCompletedColumn =
@@ -35,53 +36,56 @@ const SortableColumnGrid = ({ collapse, setCollapse, setNodeRef, column, listene
                 opacity: isDragging ? 0.5 : 1,
                 width: collapse ? '24px' : 'unset',
             }}
+            className="zenboards-column"
         >
             {collapse ? (
-                <Flex
-                    onClick={() =>
-                        setCollapse((prev) => {
-                            const newValue = !prev;
-                            localStorage.setItem(getGridColumnToggleKey(column.id), newValue);
-                            return newValue;
-                        })
-                    }
-                    {...listeners}
-                    cursor="grab"
-                    borderRadius="6px"
-                    style={{
-                        whiteSpace: "nowrap",
-                        rotate: "90deg",
-                        width: '24px',
-                        marginTop: '-8px',
-                    }}
-                >
+                <ZenBoardsTooltip content={__("Collapse column", 'zenboards')} delay={0} showDelay={0} position="bottom">
                     <Flex
-                        cursor="pointer"
-                        gap={2}
-                        color="#fff"
-                        padding="6px"
-                        alignItems="center"
+                        onClick={() =>
+                            setCollapse((prev) => {
+                                const newValue = !prev;
+                                localStorage.setItem(getGridColumnToggleKey(column.id), newValue);
+                                return newValue;
+                            })
+                        }
+                        {...listeners}
+                        cursor="grab"
                         borderRadius="6px"
-                        whiteSpace="nowrap"
-                        bg={adjustOpacity(baseBg, 0.06)}
+                        style={{
+                            whiteSpace: "nowrap",
+                            rotate: "90deg",
+                            width: '24px',
+                            marginTop: '-8px',
+                        }}
                     >
-                        <Text
-                            bg={baseBg}
-                            fontWeight="500"
-                            fontSize="12px"
-                            lineHeight="16px"
-                            borderRadius="4px"
+                        <Flex
+                            cursor="pointer"
+                            gap={2}
+                            color="#fff"
+                            padding="6px"
+                            alignItems="center"
+                            borderRadius="6px"
                             whiteSpace="nowrap"
-                            padding="4px"
+                            bg={adjustOpacity(baseBg, 0.06)}
                         >
-                            {column?.title}
-                        </Text>
+                            <Text
+                                bg={baseBg}
+                                fontWeight="500"
+                                fontSize="12px"
+                                lineHeight="16px"
+                                borderRadius="4px"
+                                whiteSpace="nowrap"
+                                padding="4px"
+                            >
+                                {column?.title}
+                            </Text>
 
-                        <Text fontSize="12px" fontWeight="500" color={baseBg} lineHeight="16px">{column?.cards?.length === 0 ? 0 : column?.cards?.length}</Text>
+                            <Text fontSize="12px" fontWeight="500" color={baseBg} lineHeight="16px">{column?.cards?.length === 0 ? 0 : column?.cards?.length}</Text>
 
-                        {isCompletedColumn && <Icon as={FiCheckSquare} rotate="270deg" color="var(--zenboards-font-black)" boxSize="16px" />}
+                            {isCompletedColumn && <Icon as={FiCheckSquare} rotate="270deg" color="var(--zenboards-font-black)" boxSize="16px" />}
+                        </Flex>
                     </Flex>
-                </Flex>
+                </ZenBoardsTooltip>
             ) : (
                 <>
                     <Flex
@@ -106,8 +110,10 @@ const SortableColumnGrid = ({ collapse, setCollapse, setNodeRef, column, listene
                             bg={adjustOpacity(baseBg, 0.06)}
                         >
                             <Flex align="center" gap="8px">
-                                {isCompletedColumn && <Icon as={FiCheckSquare} color="var(--zenboards-font-black)" boxSize="16px" ml={2} />}
-                                
+                                <ZenBoardsTooltip content={__("Marked as complete", 'zenboards')} delay={0} showDelay={0} position="right" suffix="mark-complete">
+                                    {isCompletedColumn && <Icon as={FiCheckSquare} color="var(--zenboards-font-black)" boxSize="16px" ml={2} />}
+                                </ZenBoardsTooltip>
+
                                 <Editable.Root defaultValue={column?.title || "Click to edit"}>
                                     <Box position="relative">
                                         <Editable.Preview
@@ -127,7 +133,7 @@ const SortableColumnGrid = ({ collapse, setCollapse, setNodeRef, column, listene
                                             fontSize="12px"
                                             lineHeight="16px"
                                             style={{
-                                                caretColor: 'var(--zenboards-primary-color)', 
+                                                caretColor: 'var(--zenboards-primary-color)',
                                                 border: "1px solid var(--zenboards-primary-color)",
                                                 outline: "none",
                                             }}
@@ -153,21 +159,23 @@ const SortableColumnGrid = ({ collapse, setCollapse, setNodeRef, column, listene
                             </Flex>
 
                             <Box display="flex" gap="4px" alignItems="center">
-                                <Button
-                                    onClick={() =>
-                                        setCollapse(prev => {
-                                            const newValue = !prev;
-                                            localStorage.setItem(getGridColumnToggleKey(column.id), newValue);
-                                            return newValue;
-                                        })
-                                    }
-                                    variant="plain"
-                                    minWidth="auto"
-                                    height="auto"
-                                    padding={1}
-                                >
-                                    <RiArrowLeftSLine />
-                                </Button>
+                                <ZenBoardsTooltip content={__("Collapse column", 'zenboards')} delay={0} showDelay={0} position="left">
+                                    <Button
+                                        onClick={() =>
+                                            setCollapse(prev => {
+                                                const newValue = !prev;
+                                                localStorage.setItem(getGridColumnToggleKey(column.id), newValue);
+                                                return newValue;
+                                            })
+                                        }
+                                        variant="plain"
+                                        minWidth="auto"
+                                        height="auto"
+                                        padding={1}
+                                    >
+                                        <RiArrowLeftSLine />
+                                    </Button>
+                                </ZenBoardsTooltip>
 
                                 <ZBMenu
                                     btnStyles={{ bg: "transparent" }}

@@ -29,6 +29,7 @@ const SortableColumnList = ({toggleOn, setToggleOn, setNodeRef, column, listener
                 transition,
                 opacity: isDragging ? 0.5 : 1,
             }}
+            className="zenboards-column"
         >
             <Icon
                 {...listeners}

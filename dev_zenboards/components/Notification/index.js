@@ -3,20 +3,23 @@ import { __ } from '@wordpress/i18n';
 import { useSelector, useDispatch } from 'react-redux';
 import { createPortal } from 'react-dom';
 import { showNotification } from '@ZBRedux/slices/notificationSlice/notificationSlice';
-import { Button } from '@chakra-ui/react';
-import { RiCloseLargeLine } from "react-icons/ri";
+import { Button, Icon } from '@chakra-ui/react';
+import { IoMdCheckmarkCircleOutline, IoMdClose } from 'react-icons/io';
+import { IoWarningOutline } from 'react-icons/io5';
+import { MdErrorOutline, MdInfoOutline } from 'react-icons/md';
 
 const iconType = (type) => {
 	switch (type) {
 		case 'success':
-			return 'notify-success';
+			return <Icon as={IoMdCheckmarkCircleOutline} boxSize="20px" />;
 		case 'warning':
-			return 'notify-warning';
+			return <Icon as={IoWarningOutline} boxSize="20px" />;
 		case 'error':
-			return 'notify-error';
+			return <Icon as={MdErrorOutline} boxSize="20px" />;
 		case 'info':
+			return <Icon as={MdInfoOutline} boxSize="20px" />;
 		default:
-			return 'notify-information';
+			return <Icon as={MdInfoOutline} boxSize="20px" />;
 	}
 };
 
@@ -33,7 +36,7 @@ const Notification = () => {
 	useEffect(() => {
 		if (notification.isShow && targetElement) {
 			notificationRef.current.style.position = 'fixed';
-			notificationRef.current.style.left = '45%';
+			notificationRef.current.style.left = '50%';
 			notificationRef.current.style.bottom = '50px';
 			notificationRef.current.style.transform = 'translateX(-39%)';
 			document.body.appendChild(notificationRef.current);
@@ -76,50 +79,48 @@ const Notification = () => {
 
 	return (
 		<>
-			{notification?.isShow &&
-				createPortal(
-					<div
-						className={`zenboards-notification ${notification.type &&
-							`zenboards-notification--${notification.type}`
-							}`}
-						ref={notificationRef}
-					>
-						<div className="zenboards-notification__message">
-							<span
-								className={
-									'zenboards-icon zenboards-icon--' +
-									iconType(notification.type)
-								}
-								style={{ fontSize: '20px' }}
-								aria-hidden={true}
+			{notification?.isShow && createPortal(
+				<div
+					className={`zenboards-notification ${notification.type &&
+						`zenboards-notification--${notification.type}`
+						}`}
+					ref={notificationRef}
+				>
+					<div className="zenboards-notification__message">
+						{iconType(notification?.type)}
+						{notification.isHtml ? (
+							<div
+								dangerouslySetInnerHTML={{
+									__html: __(
+										notification.message,
+										'zenboards'),
+								}}
 							/>
-							{notification.isHtml ? (
-								<div
-									dangerouslySetInnerHTML={{
-										__html: __(
-											notification.message,
-											'zenboards'),
-									}}
-								/>
-							) : (
-								__(
-									notification.message,
-									'zenboards')
-							)}
-						</div>
-						<Button
-							bg='transparent'
-							onClick={closeHandler}
-							aria-label={__(
-								'Close notification',
-								'zenboards'
-							)}
-						>
-							<RiCloseLargeLine />
-						</Button>
-					</div>,
-					document.body
-				)}
+						) : (
+							__(
+								notification.message,
+								'zenboards')
+						)}
+					</div>
+
+					<Button
+						bg="transparent"
+						variant="plain"
+						color="#fff"
+						padding={1}
+						minWidth="auto"
+						height="auto"
+						onClick={closeHandler}
+						aria-label={__(
+							'Close notification',
+							'zenboards'
+						)}
+					>
+						<IoMdClose />
+					</Button>
+				</div>,
+				document.body
+			)}
 		</>
 	);
 };
