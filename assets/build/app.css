@@ -111,7 +111,7 @@
   bottom: 100%;
   left: 10px;
   border-width: 0 5px 5px 5px;
-  border-color: transparent transparent var(--tooltip-bg) transparent;
+  border-color: transparent transparent var(--zenboards-font-black) transparent;
 }
 .zenboards-tooltip__variant--light-blue {
   --tooltip-bg: var(--zenboards-primary-color);
