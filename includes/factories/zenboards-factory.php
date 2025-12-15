@@ -15,6 +15,7 @@ abstract class ZenboardsFactory {
 
 	protected Generator $faker;
 	protected string $table;
+	protected array $data = [];
 
 	public function __construct() {
 		$this->faker = Factory::create();
@@ -28,14 +29,28 @@ abstract class ZenboardsFactory {
 	}
 
 	/**
+	 * @param array $data
+	 *
+	 * @return static
+	 */
+	public function with( array $data ) {
+		$this->data = $data;
+		return $this;
+	}
+
+	/**
 	 * @param int $count
 	 *
-	 * @return AbstractEntity[]
+	 * @return AbstractEntity[]|AbstractEntity
 	 */
-	public function create( int $count = 1 ): array {
+	public function create( int $count = 1 ) {
+		if ( 1 === $count ) {
+			return $this->create_object( $this->data );
+		}
+
 		$objects = [];
 		for ( $i = 0; $i < $count; $i ++ ) {
-			$objects[] = $this->create_object();
+			$objects[] = $this->create_object( $this->data );
 		}
 
 		return $objects;
@@ -44,5 +59,5 @@ abstract class ZenboardsFactory {
 	/**
 	 * @return AbstractEntity|stdClass
 	 */
-	abstract protected function create_object();
+	abstract protected function create_object( array $data );
 }

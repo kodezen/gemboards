@@ -1,9 +1,8 @@
 <?php
 
+use ZenBoards\Entities\Board;
 use ZenBoards\Entities\Card;
-use ZenBoards\factories\BoardFactory;
-use ZenBoards\factories\CardFactory;
-use ZenBoards\factories\ProjectFactory;
+use ZenBoards\Entities\Project;
 
 /**
  * @testdox Dashboard API
@@ -14,11 +13,11 @@ class Test_Dashboard_Api extends Zenboards_REST_Api_TestCase {
 		$this->_test_register_routes( [
 			[
 				'endpoint' => 'dashboard/current-week-tasks',
-				'methods'  => [ 'GET' ],
+				'method'  => 'GET',
 			],
 			[
 				'endpoint' => 'dashboard/stats',
-				'methods'  => [ 'GET' ],
+				'method'  => 'GET',
 			]
 		] );
 	}
@@ -27,11 +26,11 @@ class Test_Dashboard_Api extends Zenboards_REST_Api_TestCase {
 		$this->_test_blocks_unauthorized_users( [
 			[
 				'endpoint' => 'dashboard/current-week-tasks',
-				'methods'  => [ 'GET' ],
+				'method'  => 'GET',
 			],
 			[
 				'endpoint' => 'dashboard/stats',
-				'methods'  => [ 'GET' ],
+				'method'  => 'GET',
 			]
 		] );
 	}
@@ -65,24 +64,34 @@ class Test_Dashboard_Api extends Zenboards_REST_Api_TestCase {
 		global $wp_rest_server;
 		$user_id = $this->create_and_set_admin_user();
 
-		$projects = ProjectFactory::init()->create();
-		$project  = reset( $projects );
-		$boards   = BoardFactory::init()->with_projects( [ $project->get_id() ] )->create();
-		$board    = reset( $boards );
+		$project = Project::factory()->create();
+		/** @var Board $board */
+		$board = Board::factory()->with( [
+			'project_id' => $project->get_id(),
+		] )->create();
 
-		$assigned_cards     = CardFactory::init()
-		                                 ->with_boards( [ $board->get_id() ] )
-		                                 ->with_columns(
-			                                 array_map( fn( $column ) => $column->get_id(), $board->get_columns() )
-		                                 )
-		                                 ->with_assignees( [ $user_id ] )
-		                                 ->create( 5 );
-		$unassigned_cards   = CardFactory::init()
-		                                 ->with_boards( [ $board->get_id() ] )
-		                                 ->with_columns(
-			                                 array_map( fn( $column ) => $column->get_id(), $board->get_columns() )
-		                                 )
-		                                 ->create( 3 );
+		$column_ids       = array_map( fn( $column ) => $column->get_id(), $board->get_columns() );
+		$assigned_cards   = [];
+		$unassigned_cards = [];
+		foreach ( $column_ids as $column_id ) {
+			$assigned_cards   = array_merge( $assigned_cards, Card::factory()
+			                                                      ->with( [
+				                                                      'board_id'                   => $board->get_id(),
+				                                                      'column_id'                  => $column_id,
+				                                                      'assignees'                  => [ $user_id ],
+				                                                      'disable_checklist_creation' => true
+			                                                      ] )
+			                                                      ->create( 6 ) );
+			$unassigned_cards = array_merge( $unassigned_cards, Card::factory()
+			                                                        ->with( [
+				                                                        'board_id'                   => $board->get_id(),
+				                                                        'column_id'                  => $column_id,
+				                                                        'disable_checklist_creation' => true
+			                                                        ] )
+			                                                        ->create( 3 ) );
+		}
+
+
 		$in_progress_counts = 0;
 		$completed_counts   = 0;
 		$columns            = [
@@ -111,8 +120,8 @@ class Test_Dashboard_Api extends Zenboards_REST_Api_TestCase {
 		$this->assertEqualsCanonicalizing(
 			[
 				'overview'        => (object) [
-					'assigned_count'    => 5,
-					'unassigned_count'  => 3,
+					'assigned_count'    => 18,
+					'unassigned_count'  => 9,
 					'in_progress_count' => $in_progress_counts,
 					'completed_count'   => $completed_counts,
 				],

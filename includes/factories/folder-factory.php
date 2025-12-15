@@ -9,27 +9,13 @@ class FolderFactory extends ZenboardsFactory {
 
 	use HasCliProgressbar;
 
-	protected array $project_ids = [];
-
-	public function with_projects( array $project_ids ): FolderFactory {
-		$this->project_ids = $project_ids;
-
-		return $this;
-	}
-
-	protected function create_object(): AbstractEntity {
+	protected function create_object( array $data ): AbstractEntity {
 		$folder = new Folder();
 		$folder->set_title( $this->faker->sentence( 1 ) );
-		if ( empty( $this->project_ids ) ) {
-			$project = ProjectFactory::init()->create();
-			$project = reset( $project );
-			if ( ! $project ) {
-				// incomplete board!
-				return $folder;
-			}
-			$folder->set_project_id( $project->get_id() );
+		if ( isset( $data['project_id'] ) ) {
+			$folder->set_project_id( $data['project_id'] );
 		} else {
-			$folder->set_project_id( $this->project_ids[ array_rand( $this->project_ids ) ] );
+			$folder->set_project_id( 0 );
 		}
 		$folder->save();
 

@@ -6,7 +6,7 @@ use ZenBoards\Entities\Project;
 
 class ProjectFactory extends ZenboardsFactory {
 
-	public function create_object(): Project {
+	public function create_object( array $data ): Project {
 		$project = new Project();
 		$title   = $this->faker->sentence( 1 );
 		$project->set_title( $title );

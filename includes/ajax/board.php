@@ -184,7 +184,7 @@ class Board extends AbstractAjaxHandler {
 
 		$id             = $payload['id'];
 		$title          = $payload['board_title'];
-		$board_type     = $payload['board_type'] ?? 'kanban';
+		$board_type     = $payload['board_type'] ?? null;
 		$owner_id       = $payload['owner_id'] ?? 0;
 		$project_id     = $payload['project_id'] ?? 0;
 		$folder_id      = $payload['folder_id'] ?? null;
@@ -227,7 +227,10 @@ class Board extends AbstractAjaxHandler {
 		}
 
 		$board->set_title( $title );
-		$board->set_board_type( $board_type );
+
+		if ( $board_type ) {
+			$board->set_board_type( $board_type );
+		}
 
 		if ( $owner_id ) {
 			$board->set_owner_id( $owner_id );

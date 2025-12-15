@@ -4,62 +4,31 @@ namespace ZenBoards\factories;
 
 use ZenBoards\Entities\Card;
 use ZenBoards\entities\CardAssignee;
+use ZenBoards\Entities\TaskChecklist;
+use ZenBoards\Entities\TaskChecklistGroup;
 use ZenBoards\Utils\Helper;
 
 class CardFactory extends ZenboardsFactory {
 
 	use HasCliProgressbar;
 
-	protected array $column_ids = [];
-	protected array $board_ids = [];
-	protected array $sprint_ids = [];
-	protected array $assignees = [];
-
-	public function with_columns( array $column_ids ): self {
-		$this->column_ids = $column_ids;
-
-		return $this;
-	}
-
-	public function with_boards( array $board_ids ): self {
-		$this->board_ids = $board_ids;
-
-		return $this;
-	}
-
-	public function with_sprints( array $sprint_ids ): self {
-		$this->sprint_ids = $sprint_ids;
-
-		return $this;
-	}
-
-	public function with_assignees( array $assignees ): self {
-		$this->assignees = $assignees;
-
-		return $this;
-	}
-
-	protected function create_object(): Card {
+	protected function create_object( array $data ): Card {
 		$card = new Card();
 
-		if ( empty( $this->column_ids ) ) {
-			$column = ColumnFactory::init()->create();
-			$column = reset( $column );
-			$card->set_column_id( $column->get_id() );
+		if ( isset( $data['column_id'] ) ) {
+			$card->set_column_id( $data['column_id'] );
 		} else {
-			$card->set_column_id( $this->column_ids[ array_rand( $this->column_ids ) ] );
+			$card->set_column_id( 0 );
 		}
 
-		if ( empty( $this->board_ids ) ) {
-			$board = BoardFactory::init()->create();
-			$board = reset( $board );
-			$card->set_board_id( $board->get_id() );
+		if ( isset( $data['board_id'] ) ) {
+			$card->set_board_id( $data['board_id'] );
 		} else {
-			$card->set_board_id( $this->board_ids[ array_rand( $this->board_ids ) ] );
+			$card->set_board_id( 0 );
 		}
 
-		if ( ! empty( $this->sprint_ids ) ) {
-			$card->set_sprint_id( $this->sprint_ids[ array_rand( $this->sprint_ids ) ] );
+		if ( isset( $data['sprint_id'] ) ) {
+			$card->set_sprint_id( $data['sprint_id'] );
 		}
 
 		$card->set_due_date( $this->faker->boolean()
@@ -93,8 +62,8 @@ class CardFactory extends ZenboardsFactory {
 
 		$card->save();
 
-		if ( ! empty( $this->assignees ) ) {
-			foreach ( $this->assignees as $assignee ) {
+		if ( isset( $data['assignees'] ) ) {
+			foreach ( $data['assignees'] as $assignee ) {
 				$card_assignee = new CardAssignee();
 				$card_assignee->set_card_id( $card->get_id() );
 				$card_assignee->set_user_id( absint( $assignee ) );
@@ -102,10 +71,15 @@ class CardFactory extends ZenboardsFactory {
 			}
 		}
 
-		if ( $this->faker->boolean() ) {
-			$checklist_groups = ChecklistGroupFactory::init()->with_card( $card->get_id() )->create( $this->faker->numberBetween( 1, 4 ) );
+		if ( $this->faker->boolean() && ! ( $data['disable_checklist_creation'] ?? false ) ) {
+			$checklist_groups = TaskChecklistGroup::factory()->with( [
+				'card_id' => $card->get_id(),
+			] )->create( $this->faker->numberBetween( 1, 4 ) );
 			foreach ( $checklist_groups as $checklist_group ) {
-				ChecklistFactory::init()->with_card( $card->get_id() )->with_checklist_group( $checklist_group->get_id() )->create(
+				TaskChecklist::factory()->with( [
+					'card_id'            => $card->get_id(),
+					'checklist_group_id' => $checklist_group->get_id(),
+				] )->create(
 					$this->faker->numberBetween( 4, 8 ),
 				);
 			}

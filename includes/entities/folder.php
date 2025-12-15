@@ -3,11 +3,12 @@
 namespace ZenBoards\Entities;
 
 use ZenBoards\Classes\AbstractEntity;
+use ZenBoards\factories\FolderFactory;
 
 
 class Folder extends AbstractEntity {
 
-	protected string $table       = 'zenboards_folders';
+	protected string $table = 'zenboards_folders';
 	protected string $object_type = 'folder';
 
 	protected array $data = [
@@ -18,6 +19,10 @@ class Folder extends AbstractEntity {
 		'created_at' => '',
 		'updated_at' => '',
 	];
+
+	public static function factory(): FolderFactory {
+		return FolderFactory::init();
+	}
 
 	public function get_project_id( string $context = 'view' ) {
 		return (int) $this->get_prop( 'project_id', $context );

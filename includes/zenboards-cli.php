@@ -8,12 +8,16 @@ use WP_CLI\ExitException;
 use WP_CLI\NoOp;
 use WP_User;
 use ZenBoards\Entities\Board;
+use ZenBoards\Entities\Card;
+use ZenBoards\Entities\Project;
 use ZenBoards\factories\BoardFactory;
 use ZenBoards\factories\CardFactory;
 use ZenBoards\factories\FolderFactory;
 use ZenBoards\factories\ProjectFactory;
 use ZenBoards\factories\SprintFactory;
 use ZenBoards\factories\UserFactory;
+use ZenBoards\Utils\Helper;
+use ZenBoardsPro\Entities\Sprint;
 use function WP_CLI\Utils\make_progress_bar;
 
 class ZenboardsCLI {
@@ -52,7 +56,7 @@ class ZenboardsCLI {
 		$cards_count = absint( $assoc_args['cards'] );
 
 		WP_CLI::line( __( 'Generating projects......', 'zenboards' ) );
-		$projects    = ProjectFactory::init()->create( $projects_count );
+		$projects    = Project::factory()->create( $projects_count );
 		$project_ids = array_map( fn( $project ) => $project->get_id(), $projects );
 		WP_CLI::line( sprintf( __( 'Generated projects: (%d)', 'zenboards' ), $projects_count ) );
 		WP_CLI::line();
@@ -61,8 +65,14 @@ class ZenboardsCLI {
 		$users_count = absint( $assoc_args['users'] ?? 0 );
 		if ( $users_count ) {
 			WP_CLI::line( __( 'Generating users......', 'zenboards' ) );
-			$users     = UserFactory::init()->with_projects( $project_ids )->create( $users_count );
-			$assignees = array_map( fn( WP_User $user ) => $user->ID, $users );
+			$users = UserFactory::init()->with( [
+				'projects' => $project_ids,
+			] )->create( $users_count );
+			if ( 1 === count( $users ) ) {
+				$assignees = [ $users->ID ];
+			} else {
+				$assignees = array_map( fn( WP_User $user ) => $user->ID, $users );
+			}
 			WP_CLI::line( sprintf( __( 'Generated users: (%d)', 'zenboards' ), $users_count ) );
 			WP_CLI::line();
 		}
@@ -71,31 +81,48 @@ class ZenboardsCLI {
 		$total_items                     = ( $projects_count * $boards_count * $cards_count ) + ( $projects_count * max( $boards_count - 1, 1 ) ) + max( absint( ( $projects_count * $boards_count * $cards_count ) / 4 ), 1 );
 		self::$progress                  = make_progress_bar( 'Generating boards, cards, and more for each project', $total_items );
 		foreach ( $projects as $project ) {
-			$folders    = FolderFactory::init()->with_projects( [ $project->get_id() ] )->create( max( $boards_count - 1, 1 ) );
+			$folder_count = max( $boards_count - 1, 1 );
+			$folders      = FolderFactory::init()->with( [
+				'project_id' => $project->get_id(),
+			] )->create( $folder_count );
+			if ( 1 === $folder_count ) {
+				$folders = [ $folders ];
+			}
 			$folder_ids = array_map( fn( $folder ) => $folder->get_id(), $folders );
 			$folder_ids = [ 0, ... $folder_ids ];
+
 			/** @var Board[] $boards */
-			$boards = BoardFactory::init()->with_projects( [ $project->get_id() ] )->with_folders( $folder_ids )->create( $boards_count );
+			$boards = Board::factory()->with( [
+				'project_id' => $project->get_id(),
+				'folder_id'  => $folder_ids[ array_rand( $folder_ids ) ],
+			] )->create( $boards_count );
+			if ( 1 === $boards_count ) {
+				$boards = [ $boards ];
+			}
+
 			foreach ( $boards as $board ) {
 				if ( ! $board->get_id() ) {
 					continue;
 				}
 
 				$sprints = [];
-				if ( 'scrum' === $board->get_board_type() ) {
-					$sprints = SprintFactory::init()->with_board_id( $board->get_id() )->create( max( absint( $cards_count / 4 ), 1 ) );
+				if ( 'scrum' === $board->get_board_type() && Helper::has_pro() ) {
+					$sprints = Sprint::factory()->with( [
+						'board_id' => $board->get_id()
+					] )->create( max( absint( $cards_count / 4 ), 1 ) );
 					$sprints = array_map( fn( $sprint ) => $sprint->get_id(), $sprints );
 					$sprints = [ 0, ... $sprints ];
 				}
+				$column_ids = array_map( fn( $column ) => $column->get_id(), $board->get_columns() );
 
-				CardFactory::init()
-				           ->with_boards( [ $board->get_id() ] )
-				           ->with_columns(
-					           array_map( fn( $column ) => $column->get_id(), $board->get_columns() )
-				           )
-				           ->with_assignees( $assignees )
-				           ->with_sprints( $sprints )
-				           ->create( $cards_count );
+				Card::factory()
+				    ->with( [
+					    'board_id'  => $board->get_id(),
+					    'assignees' => $assignees,
+					    'sprint_id' => $sprints[ array_rand( $sprints ) ],
+					    'column_id' => $column_ids[ array_rand( $column_ids ) ],
+				    ] )
+				    ->create( $cards_count );
 			}
 		}
 

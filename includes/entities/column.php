@@ -3,11 +3,12 @@
 namespace ZenBoards\Entities;
 
 use ZenBoards\Classes\AbstractEntity;
+use ZenBoards\factories\ColumnFactory;
 
 
 class Column extends AbstractEntity {
 
-	protected string $table       = 'zenboards_columns';
+	protected string $table = 'zenboards_columns';
 	protected string $object_type = 'column';
 
 	protected array $data = [
@@ -17,6 +18,10 @@ class Column extends AbstractEntity {
 		'color'      => null,
 		'sort_order' => 1,
 	];
+
+	public static function factory(): ColumnFactory {
+		return ColumnFactory::init();
+	}
 
 	public function get_board_id( string $context = 'view' ) {
 		return $this->get_prop( 'board_id', $context );

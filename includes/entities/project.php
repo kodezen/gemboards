@@ -5,6 +5,7 @@ namespace ZenBoards\Entities;
 use ZenBoards\Classes\AbstractEntity;
 use ZenBoards\Classes\Exception\ZenboardsInvalidArgumentException;
 use ZenBoards\Collections\FolderCollection;
+use ZenBoards\factories\ProjectFactory;
 use ZenBoards\Utils\Helper;
 
 
@@ -27,6 +28,10 @@ class Project extends AbstractEntity {
 
 	protected array $folders     = [];
 	protected bool $read_folders = false;
+
+	public static function factory(): ProjectFactory {
+		return ProjectFactory::init();
+	}
 
 	public function get_owner_id( string $context = 'view' ) {
 		return (int) $this->get_prop( 'owner_id', $context );

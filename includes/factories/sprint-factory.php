@@ -8,17 +8,9 @@ class SprintFactory extends ZenboardsFactory {
 
 	use HasCliProgressbar;
 
-	protected int $board_id = 0;
-
-	public function with_board_id( int $board_id ): SprintFactory {
-		$this->board_id = $board_id;
-
-		return $this;
-	}
-
-	protected function create_object(): Sprint {
+	protected function create_object( array $data ): Sprint {
 		$sprint = new Sprint();
-		$sprint->set_board_id( $this->board_id );
+		$sprint->set_board_id( $data['board_id'] ?? 0 );
 		$title = $this->faker->sentence( 1 );
 		$sprint->set_title( $title );
 		$sprint->set_slug( sanitize_title( $title ) );
