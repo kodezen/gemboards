@@ -8574,8 +8574,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react_icons_md__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! react-icons/md */ "./node_modules/react-icons/md/index.mjs");
 /* harmony import */ var react_icons_io__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! react-icons/io */ "./node_modules/react-icons/io/index.mjs");
 /* harmony import */ var react_icons_io5__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! react-icons/io5 */ "./node_modules/react-icons/io5/index.mjs");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_22___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_22__);
+/* harmony import */ var _ZBRedux_slices_menuSlice_menuSlice__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! @ZBRedux/slices/menuSlice/menuSlice */ "./dev_zenboards/redux/slices/menuSlice/menuSlice.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_23___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_23__);
 
 
 
@@ -8587,6 +8588,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
 //icons
+
 
 
 
@@ -8637,47 +8639,22 @@ const FolderMap = ({
     dispatch((0,_ZBRedux_slices_BoardSlice_BoardSlice__WEBPACK_IMPORTED_MODULE_9__.deleteBoard)(id));
   };
   const handleMoveToProject = (projectID, itemId, type) => {
-    // const currentBoard = boards?.find(item => Number(item.id) === Number(itemId));
-    // const currentFolder = folders?.find(item => Number(item.id) === Number(itemId));
-    // if (type === 'board') {
-    //     dispatch(updateBoard({
-    //         id: currentBoard?.id,
-    //         board_id: currentBoard?.id,
-    //         board_title: currentBoard?.title,
-    //         board_slug: currentBoard?.slug,
-    //         board_type: currentBoard?.board_type,
-    //         board_icon_color: currentBoard?.icon_color,
-    //         board_icon_bg_color: currentBoard?.board_icon_bg_color,
-    //         description: currentBoard?.description,
-    //         owner_id: currentBoard?.owner_id,
-    //         board_assignee: currentBoard?.board_assignee,
-    //         member_count: currentBoard?.member_count,
-    //         is_private: currentBoard?.is_private,
-    //         project_id: projectID,
-    //         folder_id: null,
-    //     }))
-    // } else {
-    //     dispatch(createFolder({ ...currentFolder, folder_title: currentFolder?.title, project_id: projectID }))
-    // }
+    _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_11__.API.post(`${_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_11__.namespace}workspace-menu/move-item`, {
+      object_id: itemId,
+      target_object_id: projectID,
+      target_object_type: "project"
+    }).then(() => {
+      dispatch((0,_ZBRedux_slices_menuSlice_menuSlice__WEBPACK_IMPORTED_MODULE_22__.fetchMenus)());
+    });
   };
   const handleMoveToFolder = (projectID, folderID, itemId, type) => {
-    // const currentBoard = boards?.find(item => Number(item.id) === Number(itemId));
-    // dispatch(updateBoard({
-    //     id: currentBoard?.id,
-    //     board_id: currentBoard?.id,
-    //     board_title: currentBoard?.title,
-    //     board_slug: currentBoard?.slug,
-    //     board_type: currentBoard?.board_type,
-    //     board_icon_color: currentBoard?.icon_color,
-    //     board_icon_bg_color: currentBoard?.board_icon_bg_color,
-    //     description: currentBoard?.description,
-    //     owner_id: currentBoard?.owner_id,
-    //     board_assignee: currentBoard?.board_assignee,
-    //     member_count: currentBoard?.member_count,
-    //     is_private: currentBoard?.is_private,
-    //     project_id: projectID,
-    //     folder_id: folderID
-    // }))
+    _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_11__.API.post(`${_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_11__.namespace}workspace-menu/move-item`, {
+      object_id: itemId,
+      target_object_id: folderID,
+      target_object_type: "folder"
+    }).then(() => {
+      dispatch((0,_ZBRedux_slices_menuSlice_menuSlice__WEBPACK_IMPORTED_MODULE_22__.fetchMenus)());
+    });
   };
   const createMoveSubmenu = (itemId, type) => {
     const currentBoard = type === 'board' && project?.boards?.find(item => Number(item.id) === Number(itemId));
@@ -8686,21 +8663,21 @@ const FolderMap = ({
     const currentFolder = type === 'folder' && project?.folders?.find(item => Number(item.id) === Number(itemId));
     if (type === 'board') {
       return menu?.map(projectItem => ({
-        label: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_22__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
+        label: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_23__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
           alignItems: 'center',
           gap: 2,
           cursor: "pointer",
-          children: [Number(boardToMove?.project_id) === Number(projectItem.id) || Number(boardToMove?.project_id) === Number(project?.id) ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_22__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Icon, {
+          children: [Number(boardToMove?.project_id) === Number(projectItem.id) || Number(boardToMove?.project_id) === Number(project?.id) ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_23__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Icon, {
             as: react_icons_md__WEBPACK_IMPORTED_MODULE_19__.MdRadioButtonChecked,
             cursor: "pointer",
             color: "var(--zenboards-primary-color)",
             boxSize: "16px"
-          }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_22__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Icon, {
+          }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_23__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Icon, {
             as: react_icons_md__WEBPACK_IMPORTED_MODULE_19__.MdRadioButtonUnchecked,
             cursor: "pointer",
             color: "var(--zenboards-font-black)",
             boxSize: "16px"
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_22__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Text, {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_23__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Text, {
             children: projectItem?.name
           })]
         }),
@@ -8708,20 +8685,20 @@ const FolderMap = ({
         submenu: [
         // Root level option
         {
-          label: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_22__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
+          label: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_23__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
             alignItems: 'center',
             gap: 2,
             cursor: "pointer",
             justifyContent: "space-between",
             width: "100%",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_22__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Text, {
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_23__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Text, {
               children: projectItem?.name
-            }), Number(boardToMove?.project_id) === Number(projectItem.id) && !currentBoardInFolder ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_22__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Icon, {
+            }), Number(boardToMove?.project_id) === Number(projectItem.id) && !currentBoardInFolder ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_23__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Icon, {
               as: react_icons_io5__WEBPACK_IMPORTED_MODULE_21__.IoCheckbox,
               cursor: "pointer",
               color: "var(--zenboards-primary-color)",
               boxSize: "16px"
-            }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_22__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Icon, {
+            }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_23__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Icon, {
               as: react_icons_md__WEBPACK_IMPORTED_MODULE_19__.MdOutlineCheckBoxOutlineBlank,
               cursor: "pointer",
               color: "var(--zenboards-font-black)",
@@ -8733,20 +8710,20 @@ const FolderMap = ({
         },
         // Folders in project
         ...(projectItem?.folders?.map(folder => ({
-          label: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_22__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
+          label: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_23__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
             alignItems: 'center',
             gap: 2,
             cursor: "pointer",
             justifyContent: "space-between",
             width: "100%",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_22__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Text, {
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_23__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Text, {
               children: folder?.name
-            }), Number(currentBoardInFolder?.id) === Number(itemId) && project?.folders?.find(f => f.boards?.some(b => Number(b.id) === Number(itemId)))?.id === Number(folder.id) ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_22__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Icon, {
+            }), Number(currentBoardInFolder?.id) === Number(itemId) && project?.folders?.find(f => f.boards?.some(b => Number(b.id) === Number(itemId)))?.id === Number(folder.id) ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_23__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Icon, {
               as: react_icons_io5__WEBPACK_IMPORTED_MODULE_21__.IoCheckbox,
               cursor: "pointer",
               color: "var(--zenboards-primary-color)",
               boxSize: "16px"
-            }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_22__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Icon, {
+            }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_23__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Icon, {
               as: react_icons_md__WEBPACK_IMPORTED_MODULE_19__.MdOutlineCheckBoxOutlineBlank,
               cursor: "pointer",
               color: "var(--zenboards-font-black)",
@@ -8762,21 +8739,21 @@ const FolderMap = ({
     // For moving folders: show only projects (folders move between projects)
     if (type === 'folder') {
       return menu?.map(projectItem => ({
-        label: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_22__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
+        label: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_23__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
           alignItems: 'center',
           gap: 2,
           cursor: "pointer",
-          children: [Number(currentFolder?.project_id) === Number(projectItem.id) ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_22__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Icon, {
+          children: [Number(currentFolder?.project_id) === Number(projectItem.id) ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_23__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Icon, {
             as: react_icons_md__WEBPACK_IMPORTED_MODULE_19__.MdRadioButtonChecked,
             cursor: "pointer",
             color: "var(--zenboards-primary-color)",
             boxSize: "16px"
-          }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_22__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Icon, {
+          }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_23__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Icon, {
             as: react_icons_md__WEBPACK_IMPORTED_MODULE_19__.MdRadioButtonUnchecked,
             cursor: "pointer",
             color: "var(--zenboards-font-black)",
             boxSize: "16px"
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_22__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Text, {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_23__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Text, {
             children: projectItem?.name
           })]
         }),
@@ -8786,12 +8763,12 @@ const FolderMap = ({
     }
     return [];
   };
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_22__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_22__.Fragment, {
-    children: openProjects?.[project?.id] && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_22__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Box, {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_23__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_23__.Fragment, {
+    children: openProjects?.[project?.id] && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_23__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Box, {
       ml: 2,
       mt: 1,
-      children: [project?.boards?.length > 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_22__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_22__.Fragment, {
-        children: project?.boards?.map((board, index) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_22__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
+      children: [project?.boards?.length > 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_23__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_23__.Fragment, {
+        children: project?.boards?.map((board, index) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_23__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
           justifyContent: "space-between",
           alignItems: "center",
           width: "calc(100% - 16px)",
@@ -8807,10 +8784,10 @@ const FolderMap = ({
             navigate(`/boards/${board.id}`);
           },
           cursor: "pointer",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_22__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_23__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
             alignItems: "center",
             gap: 2,
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_22__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Icon, {
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_23__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Icon, {
               fontSize: "10px",
               fontWeight: "600",
               lineHeight: "14px",
@@ -8818,13 +8795,13 @@ const FolderMap = ({
               borderRadius: "4px",
               boxSize: "20px",
               children: _assets_staticIcons__WEBPACK_IMPORTED_MODULE_18__.boardIcon
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_22__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Text, {
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_23__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Text, {
               fontSize: "14px",
               fontWeight: "500",
               lineHeight: "16px",
               children: board?.name
             })]
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_22__.jsx)(_ZBComponents_Chakra_ZBMenu__WEBPACK_IMPORTED_MODULE_6__["default"], {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_23__.jsx)(_ZBComponents_Chakra_ZBMenu__WEBPACK_IMPORTED_MODULE_6__["default"], {
             variant: "ghost",
             btnStyles: {
               height: "auto"
@@ -8894,11 +8871,11 @@ const FolderMap = ({
             }]
           })]
         }, index))
-      }), project?.folders?.length > 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_22__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_22__.Fragment, {
+      }), project?.folders?.length > 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_23__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_23__.Fragment, {
         children: project?.folders?.map((folder, index) => {
           const folderBoards = boards.filter(board => Number(board.project_id) === Number(project.id) && Number(board.folder_id) === Number(folder?.id));
-          return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_22__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Box, {
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_22__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
+          return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_23__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Box, {
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_23__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
               justifyContent: "space-between",
               alignItems: "center",
               bg: folderId === folder?.id ? 'var(--zenboards-primary-light)' : 'transparent',
@@ -8916,20 +8893,20 @@ const FolderMap = ({
               _hover: {
                 bg: folderId === folder?.id ? 'var(--zenboards-primary-light)' : 'var(--zenboards-secondary-color)'
               },
-              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_22__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_23__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
                 alignItems: "center",
                 gap: 2,
                 cursor: "pointer",
-                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_22__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Box, {
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_23__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Box, {
                   boxSize: "16px",
                   children: _assets_staticIcons__WEBPACK_IMPORTED_MODULE_18__.folderIcon
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_22__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Text, {
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_23__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Text, {
                   fontSize: "0.875rem",
                   margin: 0,
                   fontWeight: "500",
                   children: folder?.name
                 })]
-              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_22__.jsx)(_ZBComponents_Chakra_ZBMenu__WEBPACK_IMPORTED_MODULE_6__["default"], {
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_23__.jsx)(_ZBComponents_Chakra_ZBMenu__WEBPACK_IMPORTED_MODULE_6__["default"], {
                 variant: "ghost",
                 btnStyles: {
                   height: "auto"
@@ -8972,11 +8949,11 @@ const FolderMap = ({
                   }
                 }]
               })]
-            }), openFolders?.[folder?.id] && folder?.boards?.length > 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_22__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Box, {
+            }), openFolders?.[folder?.id] && folder?.boards?.length > 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_23__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Box, {
               ml: 4,
               mt: 1,
               children: folder?.boards?.map((board, boardIndex) => {
-                return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_22__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
+                return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_23__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
                   justifyContent: "space-between",
                   alignItems: "center",
                   bg: Number(board.id) === Number(boardId) ? 'var(--zenboards-primary-light)' : 'transparent',
@@ -8992,10 +8969,10 @@ const FolderMap = ({
                     bg: Number(board.id) === Number(boardId) ? 'var(--zenboards-primary-light)' : 'var(--zenboards-secondary-color)'
                   },
                   cursor: "pointer",
-                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_22__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
+                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_23__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
                     alignItems: "center",
                     gap: 2,
-                    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_22__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Icon, {
+                    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_23__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Icon, {
                       fontSize: "10px",
                       fontWeight: "600",
                       lineHeight: "14px",
@@ -9003,13 +8980,13 @@ const FolderMap = ({
                       borderRadius: "4px",
                       boxSize: "20px",
                       children: _assets_staticIcons__WEBPACK_IMPORTED_MODULE_18__.boardIcon
-                    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_22__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Text, {
+                    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_23__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Text, {
                       fontSize: "14px",
                       fontWeight: "500",
                       lineHeight: "16px",
                       children: board?.name
                     })]
-                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_22__.jsx)(_ZBComponents_Chakra_ZBMenu__WEBPACK_IMPORTED_MODULE_6__["default"], {
+                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_23__.jsx)(_ZBComponents_Chakra_ZBMenu__WEBPACK_IMPORTED_MODULE_6__["default"], {
                     variant: "ghost",
                     btnStyles: {
                       height: "auto"

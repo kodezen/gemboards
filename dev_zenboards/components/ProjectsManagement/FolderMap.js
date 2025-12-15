@@ -4,9 +4,9 @@ import { Box, Flex, Icon, Text } from '@chakra-ui/react';
 import ZBMenu from '@ZBComponents/Chakra/ZBMenu';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
-import { deleteBoard, updateBoard } from '@ZBRedux/slices/BoardSlice/BoardSlice';
-import { createFolder, deleteFolder } from '@ZBRedux/slices/projectSlice/folderActions';
-import { copyToClipboard, site_url } from '@ZBUtils/helper';
+import { deleteBoard } from '@ZBRedux/slices/BoardSlice/BoardSlice';
+import { deleteFolder } from '@ZBRedux/slices/projectSlice/folderActions';
+import { API, copyToClipboard, namespace, site_url } from '@ZBUtils/helper';
 
 //icons
 import { GoLink } from 'react-icons/go';
@@ -19,6 +19,7 @@ import { boardIcon, folderIcon } from '../../../assets/staticIcons';
 import { MdOutlineCheckBoxOutlineBlank, MdRadioButtonChecked, MdRadioButtonUnchecked } from 'react-icons/md';
 import { IoIosLogOut } from 'react-icons/io';
 import { IoCheckbox } from 'react-icons/io5';
+import { fetchMenus } from '@ZBRedux/slices/menuSlice/menuSlice';
 
 const FolderMap = ({
     openProjects,
@@ -67,47 +68,22 @@ const FolderMap = ({
     };
 
     const handleMoveToProject = (projectID, itemId, type) => {
-        // const currentBoard = boards?.find(item => Number(item.id) === Number(itemId));
-        // const currentFolder = folders?.find(item => Number(item.id) === Number(itemId));
-        // if (type === 'board') {
-        //     dispatch(updateBoard({
-        //         id: currentBoard?.id,
-        //         board_id: currentBoard?.id,
-        //         board_title: currentBoard?.title,
-        //         board_slug: currentBoard?.slug,
-        //         board_type: currentBoard?.board_type,
-        //         board_icon_color: currentBoard?.icon_color,
-        //         board_icon_bg_color: currentBoard?.board_icon_bg_color,
-        //         description: currentBoard?.description,
-        //         owner_id: currentBoard?.owner_id,
-        //         board_assignee: currentBoard?.board_assignee,
-        //         member_count: currentBoard?.member_count,
-        //         is_private: currentBoard?.is_private,
-        //         project_id: projectID,
-        //         folder_id: null,
-        //     }))
-        // } else {
-        //     dispatch(createFolder({ ...currentFolder, folder_title: currentFolder?.title, project_id: projectID }))
-        // }
+        API.post(`${namespace}workspace-menu/move-item`, {
+            object_id: itemId,
+            target_object_id: projectID,
+            target_object_type: "project"
+        }).then(() => {
+			dispatch(fetchMenus())
+        })
     }
     const handleMoveToFolder = (projectID, folderID, itemId, type) => {
-        // const currentBoard = boards?.find(item => Number(item.id) === Number(itemId));
-        // dispatch(updateBoard({
-        //     id: currentBoard?.id,
-        //     board_id: currentBoard?.id,
-        //     board_title: currentBoard?.title,
-        //     board_slug: currentBoard?.slug,
-        //     board_type: currentBoard?.board_type,
-        //     board_icon_color: currentBoard?.icon_color,
-        //     board_icon_bg_color: currentBoard?.board_icon_bg_color,
-        //     description: currentBoard?.description,
-        //     owner_id: currentBoard?.owner_id,
-        //     board_assignee: currentBoard?.board_assignee,
-        //     member_count: currentBoard?.member_count,
-        //     is_private: currentBoard?.is_private,
-        //     project_id: projectID,
-        //     folder_id: folderID
-        // }))
+        API.post(`${namespace}workspace-menu/move-item`, {
+            object_id: itemId,
+            target_object_id: folderID,
+            target_object_type: "folder"
+        }).then(() => {
+			dispatch(fetchMenus())
+        })
     }
 
     const createMoveSubmenu = (itemId, type) => {
