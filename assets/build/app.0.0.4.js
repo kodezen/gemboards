@@ -9196,11 +9196,6 @@ const ProjectBreadcrumbs = () => {
   // Show menus based on what's currently being viewed
   const showProjectMenu = !boardId && !folderId && !!currentProject;
   const showFolderMenu = !boardId && !!currentFolder;
-  console.log({
-    showProjectMenu,
-    showFolderMenu,
-    boardId
-  });
   const closeFolderModal = () => {
     setOpenFolderModal(false);
     // setFolderId(null);
@@ -9248,9 +9243,6 @@ const ProjectBreadcrumbs = () => {
       setBoardType('scrum');
     }
   }], []);
-  console.log({
-    projectMenus
-  });
   const folderMenus = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => [{
     label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_6__.__)('Update', 'zenboards'),
     value: 'update',

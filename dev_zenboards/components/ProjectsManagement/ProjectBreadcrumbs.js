@@ -85,7 +85,6 @@ const ProjectBreadcrumbs = () => {
     // Show menus based on what's currently being viewed
     const showProjectMenu = !boardId && !folderId && !!currentProject;
     const showFolderMenu = !boardId && !!currentFolder;
-    console.log({showProjectMenu,showFolderMenu,boardId})
 
     const closeFolderModal = () => {
         setOpenFolderModal(false);
@@ -139,7 +138,6 @@ const ProjectBreadcrumbs = () => {
             },
         }
     ], []);
-    console.log({projectMenus})
 
     const folderMenus = useMemo(() => [
         {
