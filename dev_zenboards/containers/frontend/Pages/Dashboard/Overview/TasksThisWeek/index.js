@@ -1,6 +1,6 @@
 import React from 'react';
-import { Avatar, AvatarGroup, Badge, Box, Button, Flex, Table, Text } from '@chakra-ui/react';
-import { __, sprintf } from '@wordpress/i18n';
+import { Avatar, AvatarGroup, Box, Button, Flex, Table, Text } from '@chakra-ui/react';
+import { __ } from '@wordpress/i18n';
 import { useDispatch, useSelector } from 'react-redux';
 import { useEffect } from 'react';
 import { getDashboardWeekTasks } from '@ZBRedux/slices/dashboardSlice/dashboardSlice';
@@ -74,13 +74,13 @@ const TaskThisWeek = () => {
           <Table.Header>
             <Table.Row border='1px solid var(--zenboards-border-color)'>
               <Table.Cell colSpan={3} border='none' fontSize="1rem" fontWeight="500" color="var(--zenboards-font-black)">
-                {__('Tasks this week', 'zenboards')}
+                {__('Tasks this week', 'zenboards')} 
               </Table.Cell>
-              <Table.Cell colSpan={2} border='none' textAlign='right'>
+              {/* <Table.Cell colSpan={2} border='none' textAlign='right'>
                 <Button color='var(--zenboards-primary-color)' variant='plain' padding={0}>
                   {__('View All', 'zenboards')}
                 </Button>
-              </Table.Cell>
+              </Table.Cell> */}
             </Table.Row>
             <Table.Row border='1px solid var(--zenboards-border-color)'>
               {tableHeaders.map((header, index) => (
@@ -101,13 +101,6 @@ const TaskThisWeek = () => {
 
           <Table.Body borderInline='1px solid var(--zenboards-border-color)'>
             {dashboard?.weekTasks?.slice(0, 5)?.map((item) => {
-              const formatStatusSlug = (slug) =>
-                slug?.split('-')
-                  .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-                  .join(' ');
-
-              const statusSlug = item?.column?.slug;
-
               const priorityColors = {
                 high: "#C9372C",
                 medium: "#E2B203",
