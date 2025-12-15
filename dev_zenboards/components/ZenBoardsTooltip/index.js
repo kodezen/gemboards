@@ -8,7 +8,7 @@ const ZenBoardsTooltip = ({
     position = 'top',
     showArrow = true,
     disabled = false,
-    variant = "light-blue",
+    variant = "black",
     delay = 150,
     showDelay = 1000,
     suffix,
