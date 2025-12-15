@@ -5168,8 +5168,7 @@ const authSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createSlice)(
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__),
-/* harmony export */   getDashboardOverview: () => (/* binding */ getDashboardOverview),
-/* harmony export */   getDashboardStatusOverview: () => (/* binding */ getDashboardStatusOverview),
+/* harmony export */   getDashboardStatus: () => (/* binding */ getDashboardStatus),
 /* harmony export */   getDashboardWeekTasks: () => (/* binding */ getDashboardWeekTasks)
 /* harmony export */ });
 /* harmony import */ var _reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @reduxjs/toolkit */ "./node_modules/@reduxjs/toolkit/dist/redux-toolkit.modern.mjs");
@@ -5179,17 +5178,9 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-const getDashboardOverview = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)("zenboards/getDashboardOverview", async (_, thunkAPI) => {
+const getDashboardStatus = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)("zenboards/getDashboardStatus", async (_, thunkAPI) => {
   try {
-    const response = await _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_1__.API.get(`${_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_1__.namespace}dashboard/overview`);
-    return response.data;
-  } catch (error) {
-    return (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_1__.handleSliceError)(thunkAPI, error);
-  }
-});
-const getDashboardStatusOverview = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)("zenboards/getDashboardStatusOverview", async (_, thunkAPI) => {
-  try {
-    const response = await _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_1__.API.get(`${_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_1__.namespace}dashboard/status-overview`);
+    const response = await _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_1__.API.get(`${_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_1__.namespace}dashboard/stats`);
     return response.data;
   } catch (error) {
     return (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_1__.handleSliceError)(thunkAPI, error);
@@ -5214,11 +5205,9 @@ const dashboardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createSl
   },
   reducers: {},
   extraReducers: builder => {
-    builder.addCase(getDashboardOverview.fulfilled, (state, action) => {
-      state.data.overview = action.payload;
-    }).addCase(getDashboardWeekTasks.fulfilled, (state, action) => {
+    builder.addCase(getDashboardWeekTasks.fulfilled, (state, action) => {
       state.data.weekTasks = action.payload;
-    }).addCase(getDashboardStatusOverview.fulfilled, (state, action) => {
+    }).addCase(getDashboardStatus.fulfilled, (state, action) => {
       state.data.statusOverview = action.payload;
     });
   }

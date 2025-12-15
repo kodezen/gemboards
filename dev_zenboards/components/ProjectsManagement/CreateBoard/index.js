@@ -6,6 +6,7 @@ import { current_user_id } from '@ZBUtils/helper';
 import { useDispatch, useSelector } from 'react-redux';
 import { createBoard, updateBoard } from '@ZBRedux/slices/BoardSlice/BoardSlice';
 import { showNotification } from '@ZBRedux/slices/notificationSlice/notificationSlice';
+import { fetchMenus } from '@ZBRedux/slices/menuSlice/menuSlice';
 
 const CreateBoard = ({ onRequestClose, isOpen, project_id, folder_id, id = null, boardType = 'kanban' }) => {
   const boards = useSelector(state => state.boards);
@@ -34,11 +35,13 @@ const CreateBoard = ({ onRequestClose, isOpen, project_id, folder_id, id = null,
       dispatch(updateBoard(updateData))
         .then(() => {
           actions.setSubmitting(false);
+          dispatch(fetchMenus())
           actions.setValues({})
           onRequestClose();
         });
     } else {
       dispatch(createBoard(values));
+      dispatch(fetchMenus())
     }
   };
 

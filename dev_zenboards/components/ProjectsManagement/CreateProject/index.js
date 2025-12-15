@@ -105,6 +105,7 @@ const CreateProject = ({ toggleOpen }) => {
 		} catch (error) {
 			console.error("Error in onSubmitHandler:", error);
 		} finally {
+			dispatch(fetchMenus())
 			actions.setSubmitting(false)
 		}
 	};
