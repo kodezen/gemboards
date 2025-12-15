@@ -1,5 +1,5 @@
-import { __ } from '@wordpress/i18n';
 import React, { useEffect } from 'react';
+import { __ } from '@wordpress/i18n';
 import ZBChakraModal from '@ZBComponents/Modal/ZBChakraModal';
 import CreateFolderForminner from './CreateFolderForminner';
 import { useDispatch, useSelector } from 'react-redux';
@@ -53,11 +53,15 @@ const CreateFolder = ({ openModal, onRequestClose, project_id, id }) => {
       folder_slug: '',
       is_private: false
     }
-  }
+  };
+
+  const folderCreateLabel = id ? __('Update Folder', 'zenboards') : __('Create Board', 'zenboards');
+
+  const submitFolderLabel = id ? __('Update', 'zenboards') : __('Create', 'zenboards');
 
   return (
     <ZBChakraModal
-      label={__(id ? 'Update Folder' : 'Create Folder', 'zenboards')}
+      label={folderCreateLabel}
       open={openModal}
       onOpenChange={onRequestClose}
       formik={{
@@ -65,7 +69,7 @@ const CreateFolder = ({ openModal, onRequestClose, project_id, id }) => {
         initialValues: initialValues(id, folders),
         onSubmit: onSubmitHandler,
       }}
-      submitButtonLabel={__(id ? 'Update' : 'Create', 'zenboards')}
+      submitButtonLabel={submitFolderLabel}
       disableSubmit={values => !values?.folder_title}
 			disableContent={__('Folder title is required', 'zenboards')}
       suffix="folder"

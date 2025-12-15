@@ -5385,7 +5385,7 @@ const getFolders = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncT
   return await (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_1__.makeRequest)('get_folders').then(res => res).catch(error => (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_1__.handleSliceError)(thunkAPI, error));
 });
 const getFolder = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('zenBoards/getFolder', async (id, thunkAPI) => {
-  return await (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_1__.makeRequest)('get_folders', {
+  return await (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_1__.makeRequest)('get_folder', {
     id
   }).then(res => res).catch(error => (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_1__.handleSliceError)(thunkAPI, error));
 });
@@ -5564,13 +5564,13 @@ const tasksSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createSlice)
     }).addCase(_folderActions__WEBPACK_IMPORTED_MODULE_3__.getFolders.fulfilled, (state, action) => {
       state.folders = action.payload;
     }).addCase(_folderActions__WEBPACK_IMPORTED_MODULE_3__.getFolder.fulfilled, (state, action) => {
-      if (state.folders.find(item => Number(item.id) === Number(action.payload[0].id))) {
-        state.folders = [...state.folders.map(item => Number(item.id) === Number(action.payload[0].id) ? {
+      if (state.folders.find(item => Number(item.id) === Number(action.payload.id))) {
+        state.folders = [...state.folders.map(item => Number(item.id) === Number(action.payload.id) ? {
           ...item,
-          ...action.payload[0]
+          ...action.payload
         } : item)];
       } else {
-        state.folders = [...state.folders, action.payload[0]];
+        state.folders = [...state.folders, action.payload];
       }
     }).addCase(_folderActions__WEBPACK_IMPORTED_MODULE_3__.deleteFolder.fulfilled, (state, action) => {
       state.folders = state.folders.filter(item => Number(item.id) !== Number(action.payload));

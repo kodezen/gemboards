@@ -118,6 +118,10 @@ const CreateProject = ({ toggleOpen }) => {
 
 	const backdrop = (drawerOpen && openModal) || (!drawerOpen && openModal);
 
+	const projectCreateLabel = id ? __('Update Project', 'zenboards') : __('Create Board', 'zenboards');
+
+	const submitProjectLabel = id ? __('Update', 'zenboards') : __('Create', 'zenboards');
+
 	return (
 		<>
 			<ProjectMenus
@@ -128,7 +132,7 @@ const CreateProject = ({ toggleOpen }) => {
 			/>
 
 			<ZBChakraModal
-				label={__(id ? 'Update Project' : 'Create Project', 'zenboards')}
+				label={projectCreateLabel}
 				open={openModal}
 				backdrop={backdrop}
 				onOpenChange={onRequestClose}
@@ -137,7 +141,7 @@ const CreateProject = ({ toggleOpen }) => {
 					initialValues: getInitialValues(id, projects.data, projects.projectMembers),
 					onSubmit: onSubmitHandler,
 				}}
-				submitButtonLabel={__(id ? 'Update' : 'Create', 'zenboards')}
+				submitButtonLabel={submitProjectLabel}
 				disableSubmit={values => !values?.title}
 				disableContent={__('Project name is required', 'zenboards')}
 				suffix="create-projects"
