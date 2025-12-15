@@ -109,6 +109,7 @@ const ListRow = ({
                         gap="8px"
                         p="8px 12px 8px 0"
                         borderBottom="1px solid var(--zenboards-border-color)"
+                        className='zenboards-add-card-in-list'
                     >
                         <Flex flexBasis="70%" align="center" justifyContent="space-between" gap="8px">
                             <Input

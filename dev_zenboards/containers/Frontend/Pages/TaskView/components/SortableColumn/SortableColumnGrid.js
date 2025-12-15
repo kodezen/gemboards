@@ -105,7 +105,9 @@ const SortableColumnGrid = ({ collapse, setCollapse, setNodeRef, column, listene
                             height="32px"
                             bg={adjustOpacity(baseBg, 0.06)}
                         >
-                            <Flex align="center">
+                            <Flex align="center" gap="8px">
+                                {isCompletedColumn && <Icon as={FiCheckSquare} color="var(--zenboards-font-black)" boxSize="16px" ml={2} />}
+                                
                                 <Editable.Root defaultValue={column?.title || "Click to edit"}>
                                     <Box position="relative">
                                         <Editable.Preview
@@ -148,8 +150,6 @@ const SortableColumnGrid = ({ collapse, setCollapse, setNodeRef, column, listene
                                 </Editable.Root>
 
                                 <Text fontSize="12px" fontWeight="500" lineHeight="16px">{column?.cards?.length > 0 && column?.cards?.length}</Text>
-
-                                {isCompletedColumn && <Icon as={FiCheckSquare} color="var(--zenboards-font-black)" boxSize="16px" ml={2} />}
                             </Flex>
 
                             <Box display="flex" gap="4px" alignItems="center">

@@ -106,6 +106,7 @@ const ScrumColumnCard = ({
                                     backgroundColor: isMenuOpen || isRowHovered ? 'var(--zenboards-secondary-color)' : undefined,
                                     transition: "background-color 0.2s ease-in-out"
                                 }}
+                                className='zenboards-scrum-single-card-in-backlog'
                             >
                                 <Table.Cell htmlWidth="52%" cursor="pointer" padding="8px 12px">
                                     <ColumnCardTitle
@@ -132,7 +133,7 @@ const ScrumColumnCard = ({
                                         cardData={cardData}
                                         projectID={currentBoard.project_id}
                                         boardType={currentBoard?.board_type}
-                                        btnStyles={{ bg: "var(--zenboards-secondary-color)", color: "var(--zenboards-font-black)", minWidth: "auto", width: "auto", borderRadius: "full" }}
+                                        btnStyles={{ color: "var(--zenboards-font-black)", minWidth: "auto", width: "auto", borderRadius: "full" }}
                                     />
                                 </Table.Cell>
 
@@ -215,6 +216,7 @@ const ScrumColumnCard = ({
                     onMouseEnter={() => setIsRowHovered(true)}
                     onMouseLeave={() => setIsRowHovered(false)}
                     {...listeners}
+                    className='zenboards-scrum-single-card-in-active'
                 >
                     <ColumnCardTitle
                         isEditingTitle={isEditingTitle}
@@ -239,7 +241,7 @@ const ScrumColumnCard = ({
                                 disableAssigneeEdit={disableAssigneeEdit}
                                 handleRemoveMember={handleRemoveMember}
                                 cardData={cardData}
-                                btnStyles={{ mt: !hasAssignees ? "-16px" : "-12px", padding: !hasAssignees && !isListTab ? "4px" : "0px", border: !hasAssignees ? "1px solid var(--zenboards-border-color)" : "none" }}
+                                btnStyles={{ mt: !hasAssignees ? "-4px" : "-2px", padding: !hasAssignees && !isListTab ? "4px" : "0px", border: !hasAssignees ? "1px solid var(--zenboards-border-color)" : "none" }}
                                 height="20px"
                                 projectID={currentBoard.project_id}
                                 boardType={currentBoard?.board_type}

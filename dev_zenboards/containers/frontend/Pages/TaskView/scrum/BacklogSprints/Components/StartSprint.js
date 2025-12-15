@@ -5,7 +5,7 @@ import { Field } from 'formik';
 import ReactModalFormik from '@ZBComponents/Modal/ReactFormikModal';
 import Select from 'react-select';
 import DateTimePicker from '@ZBComponents/DateTimePicker';
-import { ZBInput, ZBTextarea } from '../../../../../../../../assets/scss/chakra';
+import { commonInput } from '../../../../../../../../assets/scss/chakra';
 import { useDispatch } from 'react-redux';
 import { showNotification } from '@ZBRedux/slices/notificationSlice/notificationSlice';
 import { formatDateTime, getDateAfterWeeks, weekOptions } from '../helper';
@@ -88,7 +88,7 @@ const StartSprint = ({ isOpen, onClose, currentBoard, currentSprint, getInitialV
                         </Text>
                         <Field
                             as={Input}
-                            {...ZBInput}
+                            {...commonInput}
                             name="title"
                             placeholder={__('Enter sprint name', 'zenboards')}
                             required
@@ -196,7 +196,7 @@ const StartSprint = ({ isOpen, onClose, currentBoard, currentSprint, getInitialV
                     <Text as="label" m={0} fontSize="0.875rem" fontWeight="500" >{__('Goal', 'zenboards')}</Text>
                     <Field
                         as={Textarea}
-                        {...ZBTextarea}
+                        {...commonInput}
                         name="goal"
                         placeholder={__('Enter goal', 'zenboards')}
                     />

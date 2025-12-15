@@ -1,18 +1,19 @@
 import React from 'react';
 import { __ } from '@wordpress/i18n';
 import SelectAndAddMembers from '@ZBComponents/SelectAndAddMembers';
-import { Avatar, AvatarGroup, Button, Icon } from '@chakra-ui/react';
+import { Avatar, AvatarGroup, Button, Icon, Text } from '@chakra-ui/react';
 import { RiCloseLargeLine } from 'react-icons/ri';
 import { BsPersonPlusFill } from 'react-icons/bs';
 import { plugin_root_url } from '@ZBUtils/helper';
 import { useFormikContext } from 'formik';
 import { useDispatch } from 'react-redux';
 import { removeMemberFromCard } from '@ZBRedux/slices/BoardSlice/cardMember/cardMember';
+import { HiUserPlus } from 'react-icons/hi2';
 
 const ColumnCardAddMember = ({ hasAssignees, disableAssigneeEdit, handleRemoveMember, btnStyles, height, isListTab, projectID, boardType }) => {
     const { setFieldValue, values } = useFormikContext();
     const dispatch = useDispatch();
-    
+
     return (
         <SelectAndAddMembers
             btnTitle={
@@ -71,7 +72,7 @@ const ColumnCardAddMember = ({ hasAssignees, disableAssigneeEdit, handleRemoveMe
                             </AvatarGroup>
                         </>
                     ) : (
-                        <BsPersonPlusFill />
+                        <Icon as={HiUserPlus} boxSize="16px" />
                     )}
                 </>
             }

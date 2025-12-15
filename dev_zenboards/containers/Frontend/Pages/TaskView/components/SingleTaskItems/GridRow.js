@@ -122,7 +122,7 @@ const GridRow = ({
                     low: "#454F59"
                 };
                 return (
-                    <Flex direction="column" alignItems="start" width="100%" bg="#fff">
+                    <Flex direction="column" alignItems="start" width="100%" bg="#fff" className='zenboards-add-card-in-grid'>
                         <ResizeAbleTextArea
                             name="title"
                             placeholder={__('Enter task name', 'zenboards')}
