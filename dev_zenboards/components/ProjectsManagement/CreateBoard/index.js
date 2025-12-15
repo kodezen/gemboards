@@ -29,8 +29,10 @@ const CreateBoard = ({ onRequestClose, isOpen, project_id, folder_id, id = null,
           type: 'error',
         })
       );
+      actions.setSubmitting(false);
       return;
     }
+    
     if (id || values.board_id) {
       const boardId = id || values.board_id;
       const updateData = {
@@ -41,14 +43,25 @@ const CreateBoard = ({ onRequestClose, isOpen, project_id, folder_id, id = null,
 
       dispatch(updateBoard(updateData))
         .then(() => {
+          dispatch(fetchMenus());
+          actions.setValues({});
           actions.setSubmitting(false);
-          dispatch(fetchMenus())
-          actions.setValues({})
           onRequestClose();
+        })
+        .catch(() => {
+          actions.setSubmitting(false);
         });
     } else {
-      dispatch(createBoard(values));
-      dispatch(fetchMenus())
+      dispatch(createBoard(values))
+        .then(() => {
+          dispatch(fetchMenus());
+          actions.setValues({});
+          actions.setSubmitting(false);
+          onRequestClose();
+        })
+        .catch(() => {
+          actions.setSubmitting(false);
+        });
     }
   };
 

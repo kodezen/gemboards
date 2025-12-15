@@ -47,7 +47,7 @@ const CreateBoardFormInner = () => {
 					<Field
 						name="board_title"
 						as={Input}
-						placeholder={__('Ex. Dev Team Sprint', 'zenboards')}
+						placeholder={__('Ex. Dev Team', 'zenboards')}
 						size="sm"
 						fontSize="14px"
 						color="var(--zenboards-text-color)"

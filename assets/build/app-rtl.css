@@ -2446,6 +2446,9 @@ body.ReactModal__Body--open {
 .zenboards-modal--create-board .zenboards-modal__content, .zenboards-modal--create-projects .zenboards-modal__content, .zenboards-modal--set-sprint .zenboards-modal__content, .zenboards-modal--complete-sprint .zenboards-modal__content, .zenboards-modal--create-sprint .zenboards-modal__content, .zenboards-modal--start-sprint .zenboards-modal__content {
   overflow-y: visible;
 }
+.zenboards-modal--create-board .zenboards-modal__content .zenboards-select--create-board, .zenboards-modal--create-projects .zenboards-modal__content .zenboards-select--create-board, .zenboards-modal--set-sprint .zenboards-modal__content .zenboards-select--create-board, .zenboards-modal--complete-sprint .zenboards-modal__content .zenboards-select--create-board, .zenboards-modal--create-sprint .zenboards-modal__content .zenboards-select--create-board, .zenboards-modal--start-sprint .zenboards-modal__content .zenboards-select--create-board {
+  z-index: 9;
+}
 /*!*******************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./dev_zenboards/app.scss ***!
   \*******************************************************************************************************************************************************************************************************************************************************************************/
