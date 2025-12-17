@@ -18,7 +18,7 @@ class UserFactory extends ZenboardsFactory {
 			'first_name'    => $this->faker->firstName,
 			'last_name'     => $this->faker->lastName,
 			'description'   => $this->faker->text,
-			'role'          => $data['is_admin'] ? 'administrator' : 'subscriber',
+			'role'          => isset( $data['is_admin'] ) ? 'administrator' : 'subscriber',
 		] );
 		if ( is_wp_error( $user_id ) ) {
 			Helper::error_log( $user_id->get_error_message() );

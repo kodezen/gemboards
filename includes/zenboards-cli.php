@@ -48,15 +48,18 @@ class ZenboardsCLI {
 	 * @throws ExitException
 	 */
 	public function generate( $args, $assoc_args ) {
-		$projects_count = $assoc_args['projects'] ?? 1;
-		$boards_count   = $assoc_args['boards'] ?? 1;
+		$projects_count = absint($assoc_args['projects'] ?? 1);
+		$boards_count   = absint($assoc_args['boards'] ?? 1);
 		if ( ! isset( $assoc_args['cards'] ) ) {
 			WP_CLI::error( __( 'Please specify cards count.', 'zenboards' ) );
 		}
 		$cards_count = absint( $assoc_args['cards'] );
 
 		WP_CLI::line( __( 'Generating projects......', 'zenboards' ) );
-		$projects    = Project::factory()->create( $projects_count );
+		$projects = Project::factory()->create( $projects_count );
+		if ( ! is_array( $projects ) ) {
+			$projects = [ $projects ];
+		}
 		$project_ids = array_map( fn( $project ) => $project->get_id(), $projects );
 		WP_CLI::line( sprintf( __( 'Generated projects: (%d)', 'zenboards' ), $projects_count ) );
 		WP_CLI::line();
@@ -68,7 +71,7 @@ class ZenboardsCLI {
 			$users = UserFactory::init()->with( [
 				'projects' => $project_ids,
 			] )->create( $users_count );
-			if ( 1 === count( $users ) ) {
+			if ( ! is_array( $users ) ) {
 				$assignees = [ $users->ID ];
 			} else {
 				$assignees = array_map( fn( WP_User $user ) => $user->ID, $users );
