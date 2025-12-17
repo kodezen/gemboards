@@ -184,7 +184,7 @@ export default function BacklogSprint({
                     padding="4px"
                     borderRadius="4px"
                     height="32px"
-                    bg="#DCFFF1"
+                    bg="#22a06b0f"
                 >
                     <Flex
                         justifyContent="space-between"
@@ -193,8 +193,8 @@ export default function BacklogSprint({
                     >
                         <Editable.Root defaultValue={column?.title || "Click to edit"}>
                             <Editable.Preview
-                                bg="#BAF3DB"
-                                color="#1F845A"
+                                bg="#22A06B"
+                                color="#fff"
                                 fontWeight="500"
                                 fontSize="12px"
                                 lineHeight="16px"

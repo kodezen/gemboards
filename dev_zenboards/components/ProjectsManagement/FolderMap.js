@@ -381,12 +381,13 @@ const FolderMap = ({
                                                             setOpenBoardModal(true);
                                                         },
                                                     },
-                                                    {
-                                                        label: __('Move', 'zenboards'),
-                                                        value: 'move',
-                                                        icon: IoIosLogOut,
-                                                        submenu: createMoveSubmenu(folder.id, 'folder')
-                                                    },
+                                                    // TODO: THERE ARE BACKEND ISSUE, NEED TO FIX THIS
+                                                    // {
+                                                    //     label: __('Move', 'zenboards'),
+                                                    //     value: 'move',
+                                                    //     icon: IoIosLogOut,
+                                                    //     submenu: createMoveSubmenu(folder.id, 'folder')
+                                                    // },
                                                     {
                                                         label: __('Delete', 'zenboards'),
                                                         value: 'delete',

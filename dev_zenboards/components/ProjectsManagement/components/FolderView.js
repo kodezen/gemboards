@@ -65,7 +65,7 @@ const FolderView = () => {
                     </BoxView>
 
                     <BoxView title={__("List", "zenboards")}>
-                        {folder?.boards?.length > 0 && folder?.boards?.map((board, index) => (
+                        {folder?.boards?.length > 0 ? folder?.boards?.map((board, index) => (
                             <Flex direction="column" alignItems="flex-start" gap={2} key={index}>
                                 <Button
                                     key={index}
@@ -81,7 +81,12 @@ const FolderView = () => {
                                     <MdOutlineChecklist /> {board?.name}
                                 </Button>
                             </Flex>
-                        ))}
+                        )) : (
+                            <NoData
+                                title={__('No item found!', 'zenboards')}
+                                subTitle={__('No boards found for this folder.', 'zenboards')}
+                            />
+                        )}
                     </BoxView>
 
                     <BoxView title={__("Status overview", "zenboards")}>

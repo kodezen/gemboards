@@ -8,14 +8,14 @@ import { CiFolderOn } from 'react-icons/ci';
 import { MdOutlineChecklist } from 'react-icons/md';
 import BoxView from '@ZBComponents/BoxView/BoxView';
 import ComingSoon from '@ZBComponents/ComingSoon';
-import { getProject } from '@ZBRedux/slices/projectSlice/projectSlice';
 
 const ProjectView = () => {
     const { projectId } = useParams();
     const navigate = useNavigate();
     const menu = useSelector(state => state.menu.data);
-
     const project = menu.find(item => Number(item.id) === Number(projectId))
+    const folders = project?.folders ?? [];
+    const boards = project?.boards ?? [];
 
     if (!project) return <HStack gap="5">
         <SkeletonCircle size="5" />
@@ -24,7 +24,7 @@ const ProjectView = () => {
 
     return (
         <>
-            {project?.boards?.length === 0 && project?.boards?.length === 0 ? (
+            {folders.length === 0 && boards.length === 0 ? (
                 <NoData
                     title={__('No item found!', 'zenboards')}
                     subTitle={__('No folders or boards found for this project.', 'zenboards')}
