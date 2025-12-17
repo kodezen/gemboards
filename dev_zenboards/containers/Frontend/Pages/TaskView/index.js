@@ -261,6 +261,7 @@ const TaskView = () => {
                     defaultValue={"Backlog"}
                     localStorageKey="zb-board-scrum"
                     key="zb-board-scrum"
+                    padding="0"
                     externalItem={
                         <Flex alignItems="center" gap="8px">
                             <AvatarGroupList
@@ -300,6 +301,7 @@ const TaskView = () => {
                     defaultValue={"List"}
                     localStorageKey="zb-board-kanaban"
                     key="zb-board-kanaban"
+                    padding="0"
                     externalItem={
                         <Flex alignItems="center" gap="8px">
                             <AvatarGroupList

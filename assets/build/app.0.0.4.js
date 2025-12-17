@@ -23185,8 +23185,8 @@ const SortableColumnGrid = ({
   currentBoard
 }) => {
   var _column$cards, _column$cards$length;
-  const isCompletedColumn = currentBoard?.board_type === 'scrum' && Number(column?.id) === Number(currentBoard?.completed_column_id);
   const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_21__.useDispatch)();
+  const isCompletedColumn = currentBoard?.board_type === 'scrum' && Number(column?.id) === Number(currentBoard?.completed_column_id);
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_25__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Flex, {
     alignItems: "flex-start",
     gap: "0px",
@@ -23199,7 +23199,7 @@ const SortableColumnGrid = ({
     },
     className: "zenboards-column",
     children: collapse ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_25__.jsx)(_ZBComponents_ZenBoardsTooltip__WEBPACK_IMPORTED_MODULE_24__["default"], {
-      content: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_8__.__)("Collapse column", 'zenboards'),
+      content: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_8__.__)("Expand column", 'zenboards'),
       position: "bottom",
       children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_25__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Flex, {
         onClick: () => setCollapse(prev => {
@@ -25088,6 +25088,7 @@ const TaskView = () => {
       tabs: scrumTabs,
       defaultValue: "Backlog",
       localStorageKey: "zb-board-scrum",
+      padding: "0",
       externalItem: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_24__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Flex, {
         alignItems: "center",
         gap: "8px",
@@ -25115,6 +25116,7 @@ const TaskView = () => {
       tabs: kanabanTabs,
       defaultValue: "List",
       localStorageKey: "zb-board-kanaban",
+      padding: "0",
       externalItem: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_24__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Flex, {
         alignItems: "center",
         gap: "8px",

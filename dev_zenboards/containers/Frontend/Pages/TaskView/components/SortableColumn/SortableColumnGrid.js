@@ -19,10 +19,10 @@ import { FaRegTrashAlt } from "react-icons/fa";
 import ZenBoardsTooltip from "@ZBComponents/ZenBoardsTooltip";
 
 const SortableColumnGrid = ({ collapse, setCollapse, setNodeRef, column, listeners, attributes, handleDeleteColumn, baseBg, openTaskInput, columnIndex, openCardId, setOpenCardId, transform, transition, isDragging, tabView, handleCardReorder, setOpenTaskInput, formatDate, newTask, setNewTask, setCurrentColumnId, getGridColumnToggleKey, currentBoard }) => {
+    const dispatch = useDispatch();
     const isCompletedColumn =
         currentBoard?.board_type === 'scrum' &&
         Number(column?.id) === Number(currentBoard?.completed_column_id);
-    const dispatch = useDispatch();
 
     return (
         <Flex
@@ -39,7 +39,7 @@ const SortableColumnGrid = ({ collapse, setCollapse, setNodeRef, column, listene
             className="zenboards-column"
         >
             {collapse ? (
-                <ZenBoardsTooltip content={__("Collapse column", 'zenboards')} position="bottom">
+                <ZenBoardsTooltip content={__("Expand column", 'zenboards')} position="bottom">
                     <Flex
                         onClick={() =>
                             setCollapse((prev) => {
