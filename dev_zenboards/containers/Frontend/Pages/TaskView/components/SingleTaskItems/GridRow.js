@@ -49,6 +49,9 @@ const GridRow = ({
             actions.setSubmitting(false)
             return;
         }
+
+        setOpenTaskInput(false);
+
         const { assignees, ...rest } = values;
         dispatch(createCard({
             ...rest,

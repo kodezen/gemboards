@@ -49,7 +49,7 @@ const GridTab = ({
                         gap="8px"
                         alignItems="flex-start"
                         w="fit-content"
-                        height="calc(100vh - 186px)"
+                        height="calc(100vh - 168px)"
                     >
                         <DndContext
                             sensors={sensors}

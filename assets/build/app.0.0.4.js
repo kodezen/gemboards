@@ -21964,6 +21964,7 @@ const GridRow = ({
       actions.setSubmitting(false);
       return;
     }
+    setOpenTaskInput(false);
     const {
       assignees,
       ...rest
@@ -22507,8 +22508,6 @@ __webpack_require__.r(__webpack_exports__);
 const ListRow = ({
   newTask,
   setNewTask,
-  formatDate,
-  setCurrentColumnId,
   column = {},
   setOpenTaskInput,
   isBacklog = false,
@@ -23984,7 +23983,7 @@ const GridTab = ({
         gap: "8px",
         alignItems: "flex-start",
         w: "fit-content",
-        height: "calc(100vh - 186px)",
+        height: "calc(100vh - 168px)",
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)(_dnd_kit_core__WEBPACK_IMPORTED_MODULE_6__.DndContext, {
           sensors: sensors,
           onDragStart: handleDragStart
@@ -26593,7 +26592,7 @@ const ActiveSprint = ({
         gap: "8px",
         alignItems: "flex-start",
         w: "fit-content",
-        height: "calc(100vh - 186px)",
+        height: "calc(100vh - 168px)",
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsxs)(_dnd_kit_core__WEBPACK_IMPORTED_MODULE_6__.DndContext, {
           sensors: sensors,
           onDragStart: handleDragStart

@@ -22,8 +22,6 @@ import { HiUserPlus } from 'react-icons/hi2';
 const ListRow = ({
     newTask,
     setNewTask,
-    formatDate,
-    setCurrentColumnId,
     column = {},
     setOpenTaskInput,
     isBacklog = false,
