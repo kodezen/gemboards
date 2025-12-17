@@ -1,6 +1,6 @@
 import React from "react";
 import { __ } from "@wordpress/i18n";
-import { Box, Button, Flex, Icon, Input, Text } from "@chakra-ui/react";
+import { Box, Button, Flex, Icon, Input, Spinner, Text } from "@chakra-ui/react";
 import {
     closestCenter,
     rectIntersection,
@@ -38,19 +38,21 @@ const ListTab = ({
     setCurrentColumnId,
     setColumns,
     isLoading,
+    hasMore,
+    handleScroll,
 }) => {
     return (
         <>
             {isLoading ? (
                 <ListTabSkeleton />
             ) : (
-                <Box overflowY="auto">
+                <Box height="calc(100vh - 168px)" overflowY="auto" onScroll={handleScroll}>
                     <Flex
                         direction="column"
                         padding="16px 12px 16px 16px"
                         gap="16px"
                         alignItems="flex-start"
-                        height="calc(100vh - 186px)"
+                        // height="calc(100vh - 186px)"
                     >
                         <DndContext
                             sensors={sensors}
@@ -138,7 +140,7 @@ const ListTab = ({
                             alignItems="flex-start"
                             justifyContent="center"
                             borderRadius="4px"
-                            p="2px" 
+                            p="2px"
                             onClick={() => setOpenColumnInput(true)}
                         >
                             {!openColumnInput && (
@@ -164,6 +166,32 @@ const ListTab = ({
                             )}
                         </Flex>
                     </Flex>
+
+                    {isLoading && columns.length > 0 && (
+                        <Flex
+                            justifyContent="center"
+                            alignItems="center"
+                            padding="16px"
+                            gap="8px"
+                        >
+                            <Spinner size="sm" />
+                            <Text fontSize="14px" color="gray.600">
+                                {__("Loading more cards...", "zenboards")}
+                            </Text>
+                        </Flex>
+                    )}
+
+                    {!hasMore && columns.length > 0 && (
+                        <Flex
+                            justifyContent="center"
+                            alignItems="center"
+                            padding="16px"
+                        >
+                            <Text fontSize="14px" color="var(--zenboards-font-color)" textAlign="center">
+                                {__("All cards loaded", "zenboards")}
+                            </Text>
+                        </Flex>
+                    )}
                 </Box>
             )}
         </>

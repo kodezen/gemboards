@@ -14,8 +14,6 @@ import GridTab from './components/TaskViewTabs/GridTab.js';
 import { ViewTaskDetails } from './ViewTaskDrawer/index.js';
 import Backlog from './scrum/TaskViewTabs/Backlog.js';
 import ActiveSprint from './scrum/TaskViewTabs/ActiveSprint.js';
-
-//icons
 import { IoFilter } from "react-icons/io5";
 import { GiAncientColumns } from "react-icons/gi";
 import { FaList } from 'react-icons/fa6';
@@ -38,40 +36,54 @@ const TaskView = () => {
     const dispatch = useDispatch();
     const { boardId: urlBoardId } = useParams();
     const matchedBoard = boards?.find((item) => Number(item.id) === Number(urlBoardId));
+    const [page, setPage] = useState(1);
+    const [hasMore, setHasMore] = useState(true);
     const matchedColumns = matchedBoard?.columns ?? [];
     const [columns, setColumns] = useState(matchedColumns);
     const allColumnsRef = useRef(matchedColumns);
     const isScrumBoard = matchedBoard?.board_type === 'scrum';
     const isBacklogTab = localStorage.getItem('zb-board-scrum') === 'Backlog';
+    const isLoadingMoreRef = useRef(false);
 
     useEffect(() => {
-        //if (isBacklogTab) return;
         setIsLoading(true);
-        dispatch(getBoard(urlBoardId)).then(({ payload }) => {
-            const incoming = payload?.columns || [];
-            allColumnsRef.current = incoming;
-            setColumns(incoming);
-            // Todo: call fetch project member 
-            // dispatch(getMemberListOfBoard(urlBoardId)).then(() => {
-                // });
-            setIsLoading(false);
-        });
-    }, [urlBoardId, isBacklogTab]);
+        setPage(1);
+        setHasMore(true);
+        isLoadingMoreRef.current = false;
+        
+        dispatch(getBoard({ boardId: urlBoardId, page: 1, isInitialLoad: true }))
+            .then(({ payload }) => {
+                const incoming = payload?.columns || [];
+                allColumnsRef.current = incoming;
+                setColumns(incoming);
+        
+                const pag = payload?.pagination;
+                if (pag) {
+                    setPage(pag.current_page);
+                    setHasMore(pag.current_page < pag.total_pages);
+                }
+        
+                setIsLoading(false);
+            })
+            .catch(() => {
+                setIsLoading(false);
+            });
+    }, [urlBoardId, isBacklogTab, dispatch]);
 
     useEffect(() => {
         if (!matchedBoard?.columns?.length) return;
-        if (!areColumnsEqual(matchedColumns, allColumnsRef.current)) {
+        
+        if (!isLoadingMoreRef.current && !areColumnsEqual(matchedColumns, allColumnsRef.current)) {
             allColumnsRef.current = matchedColumns;
             setColumns(matchedColumns);
         }
     }, [matchedColumns]);
 
     useEffect(() => {
-        // initialize the current members of the project if not exist.
         if(matchedBoard && !projectMembers[matchedBoard?.project_id]) {
             dispatch(getProjectMembers(matchedBoard?.project_id))
         }
-    }, [matchedBoard?.project_id])
+    }, [matchedBoard?.project_id, dispatch, projectMembers])
 
     const sensors = useSensors(
         useSensor(PointerSensor, {
@@ -83,7 +95,6 @@ const TaskView = () => {
         const { active } = event;
         const { id } = active;
 
-        // Card overlay
         const foundCard = matchedColumns
             .flatMap((col) => col.cards)
             .find((card) => `card-${card.id}` === id);
@@ -93,6 +104,62 @@ const TaskView = () => {
         if (String(id).startsWith('column-')) {
             const col = matchedColumns.find((c) => `column-${c.id}` === String(id));
             if (col) setActiveColumn(col);
+        }
+    };
+
+    const loadMore = () => {
+        if (isLoading || !hasMore || isLoadingMoreRef.current) return;
+
+        const nextPage = page + 1;
+        setIsLoading(true);
+        isLoadingMoreRef.current = true;
+
+        dispatch(getBoard({ boardId: urlBoardId, page: nextPage, isLoadMore: true }))
+            .then(({ payload }) => {
+                const nextCols = payload?.columns || [];
+
+                setColumns((prev) => {
+                    const merged = prev.map((c) => ({ ...c, cards: [...(c.cards || [])] }));
+
+                    const findIndex = (id) => merged.findIndex((m) => Number(m.id) === Number(id));
+
+                    nextCols.forEach((incoming) => {
+                        const idx = findIndex(incoming.id);
+                        if (idx > -1) {
+                            const existing = merged[idx];
+                            const existingIds = new Set((existing.cards || []).map((c) => Number(c.id)));
+                            const newCards = (incoming.cards || []).filter((c) => !existingIds.has(Number(c.id)));
+                            merged[idx] = { ...existing, cards: [...existing.cards, ...newCards] };
+                        } else {
+                            merged.push({ ...incoming });
+                        }
+                    });
+
+                    allColumnsRef.current = merged;
+
+                    return merged;
+                });
+
+                const pag = payload?.pagination;
+                if (pag) {
+                    setPage(pag.current_page);
+                    setHasMore(pag.current_page < pag.total_pages);
+                }
+
+                setIsLoading(false);
+                isLoadingMoreRef.current = false;
+            })
+            .catch(() => {
+                setIsLoading(false);
+                isLoadingMoreRef.current = false;
+            });
+    };
+    
+    const handleScroll = (e) => {
+        const el = e.target;
+        const nearBottom = el.scrollHeight - el.scrollTop - el.clientHeight < 100;
+        if (nearBottom && hasMore && !isLoading) {
+            loadMore();
         }
     };
 
@@ -112,7 +179,10 @@ const TaskView = () => {
         setCurrentColumnId,
         setColumns,
         matchedBoard,
+        loadMore, 
+        hasMore, 
         isLoading,
+        handleScroll
     };
 
     const scrumTabs = [
@@ -152,6 +222,11 @@ const TaskView = () => {
             ? filterValues.assignee_ids.map(String)
             : (filterValues?.assignee_ids ? [String(filterValues.assignee_ids)] : []);
 
+        // Reset pagination when applying filters
+        setPage(1);
+        setHasMore(true);
+        isLoadingMoreRef.current = false;
+
         let nextColumns = allColumnsRef.current || [];
 
         if (matchedBoard.board_type === 'scrum') {
@@ -178,7 +253,7 @@ const TaskView = () => {
             nextColumns = nextColumns.filter(stageMatches);
         }
 
-        if (search) {// todo: update it later after member
+        if (search) {
             const q = search.toLowerCase();
             nextColumns = nextColumns.map(col => ({
                 ...col,
@@ -210,6 +285,8 @@ const TaskView = () => {
             stage,
             search,
             assignee_ids: assignee_ids_arr.join(','),
+            page: 1,
+            isInitialLoad: true
         }))
             .then(({ payload }) => {
                 const fresh = payload?.columns || [];
@@ -250,6 +327,12 @@ const TaskView = () => {
                     }));
                 }
                 setColumns(nc);
+
+                const pag = payload?.pagination;
+                if (pag) {
+                    setPage(pag.current_page);
+                    setHasMore(pag.current_page < pag.total_pages);
+                }
             });
     };
 
@@ -267,17 +350,7 @@ const TaskView = () => {
                             <AvatarGroupList
                                 avatars={matchedBoard?.board_assignee}
                                 onClick={() => setOpenMemberDrawer(true)}
-                            // isAssignable={true}
                             />
-
-                            {/* TODO: IT WILL BE ADDED IN THE FUTURE & This component has to be reuseable */}
-                            {/* <AddMembers
-                            assignedMember={matchedBoard?.board_assignee}
-                            open={OpenMemberDrawer}
-                            onClose={() => setOpenMemberDrawer(false)}
-                            boardId={urlBoardId}
-                            /> */}
-
                             <Button
                                 variant="outline"
                                 fontSize="12px"
@@ -307,17 +380,7 @@ const TaskView = () => {
                             <AvatarGroupList
                                 avatars={matchedBoard?.board_assignee}
                                 onClick={() => setOpenMemberDrawer(true)}
-                            // isAssignable={true}
                             />
-
-                            {/* TODO: IT WILL BE ADDED IN THE FUTURE & This component has to be reuseable */}
-                            {/* <AddMembers
-                            assignedMember={matchedBoard?.board_assignee}
-                            open={OpenMemberDrawer}
-                            onClose={() => setOpenMemberDrawer(false)}
-                            boardId={urlBoardId}
-                            /> */}
-
                             <Button
                                 variant="outline"
                                 fontSize="12px"

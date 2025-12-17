@@ -1,6 +1,6 @@
 import React from "react";
 import { __ } from "@wordpress/i18n";
-import { Box, Button, Flex, Icon } from "@chakra-ui/react";
+import { Box, Button, Flex, Icon, Spinner, Text } from "@chakra-ui/react";
 import {
     closestCenter,
     rectIntersection,
@@ -37,19 +37,21 @@ const GridTab = ({
     setCurrentColumnId,
     setColumns,
     isLoading,
+    hasMore,
+    handleScroll,
 }) => {
+
     return (
         <>
-            {isLoading ? (
+            {isLoading && !columns.length ? (
                 <GridTabSkeleton />
             ) : (
-                <Box overflow="auto">
+                <Box height="calc(100vh - 168px)" overflowY="auto" onScroll={handleScroll}>
                     <Flex
                         padding="16px 12px 16px 16px"
                         gap="8px"
                         alignItems="flex-start"
                         w="fit-content"
-                        height="calc(100vh - 168px)"
                     >
                         <DndContext
                             sensors={sensors}
@@ -164,6 +166,32 @@ const GridTab = ({
                             )}
                         </Flex>
                     </Flex>
+
+                    {isLoading && columns.length > 0 && (
+                        <Flex 
+                            justifyContent="center" 
+                            alignItems="center" 
+                            padding="16px"
+                            gap="8px"
+                        >
+                            <Spinner size="sm" />
+                            <Text fontSize="14px" color="gray.600">
+                                {__("Loading more cards...", "zenboards")}
+                            </Text>
+                        </Flex>
+                    )}
+                    
+                    {!hasMore && columns.length > 0 && (
+                        <Flex 
+                            justifyContent="center" 
+                            alignItems="center" 
+                            padding="16px"
+                        >
+                            <Text fontSize="14px" color="var(--zenboards-font-color)" textAlign="center">
+                                {__("All cards loaded", "zenboards")}
+                            </Text>
+                        </Flex>
+                    )}
                 </Box>
             )}
         </>

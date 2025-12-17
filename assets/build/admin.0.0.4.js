@@ -2529,6 +2529,7 @@ const getBoard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThu
     if (filters.stage) queryParams += `&stage=${filters.stage}`;
     if (filters.search) queryParams += `&search=${filters.search}`;
     if (filters.assignee_ids) queryParams += `&assignee_ids=${filters.assignee_ids}`;
+    if (filters.page) queryParams += `&page=${filters.page}`;
     const url = `${_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_1__.namespace}boards/${boardId}${queryParams ? '?' + queryParams.substring(1) : ''}`;
     const response = await _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_1__.API.get(url);
     return response.data;
@@ -2630,6 +2631,8 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createSlice)
       state.data = action.payload.filter(item => item.board_type !== 'scrum');
     }).addCase(getBoard.fulfilled, (state, action) => {
       const isScrumBoard = action.payload?.board_type === 'scrum';
+      const isLoadMore = action.meta.arg?.isLoadMore;
+      const isInitialLoad = action.meta.arg?.isInitialLoad;
       if (isScrumBoard) {
         if (!state.scrumBoards.length) {
           state.scrumBoards = [action.payload];
@@ -2637,6 +2640,23 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createSlice)
         }
         state.scrumBoards = state.scrumBoards.map(item => {
           if (Number(item.id) === Number(action.payload.id)) {
+            if (isLoadMore && item.columns) {
+              const mergedColumns = item.columns.map(col => {
+                const incomingCol = action.payload.columns?.find(c => Number(c.id) === Number(col.id));
+                if (!incomingCol) return col;
+                const existingIds = new Set((col.cards || []).map(c => Number(c.id)));
+                const newCards = (incomingCol.cards || []).filter(c => !existingIds.has(Number(c.id)));
+                return {
+                  ...col,
+                  cards: [...(col.cards || []), ...newCards]
+                };
+              });
+              return {
+                ...item,
+                ...action.payload,
+                columns: mergedColumns
+              };
+            }
             return {
               ...item,
               ...action.payload
@@ -2646,7 +2666,6 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createSlice)
         });
         return;
       }
-      ;
       if (!state.data.length) {
         state.data = [action.payload];
         return;
