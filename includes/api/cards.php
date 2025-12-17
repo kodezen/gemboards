@@ -222,14 +222,4 @@ class Cards extends WP_REST_Controller {
 			'checklists'  => array_values( $checklist_groups ),
 		] );
 	}
-
-	private function normalize_terms( $terms ): array {
-		return array_map( function ( $term ) {
-			return [
-				'id'   => (int) $term->term_id,
-				'name' => $term->name,
-				'slug' => $term->slug,
-			];
-		}, $terms );
-	}
 }
