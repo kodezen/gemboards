@@ -119,20 +119,30 @@ class Cards extends WP_REST_Controller {
 			] );
 		}
 
-		$task_description = apply_filters( 'the_content', $task->post_content );
-		$priority         = get_the_terms( $task_id, ZENBOARDS_PLUGIN_SLUG . '_priority' ) ?: [];
-		$labels           = get_the_terms( $task_id, ZENBOARDS_PLUGIN_SLUG . '_label' ) ?: [];
+		$priority = [];
+		$labels   = [];
 
-		$priority_data = $this->normalize_terms( $priority );
-
-		$labels_data = array_map( function ( $term ) {
-			return [
-				'id'         => (int) $term->term_id,
-				'name'       => $term->name,
-				'bg_color'   => get_term_meta( $term->term_id, 'bg_color', true ) ?: '#cccccc',
-				'text_color' => get_term_meta( $term->term_id, 'text_color', true ) ?: '#000000',
-			];
-		}, $labels );
+		$terms = wp_get_object_terms(
+			9005,
+			[ 'zenboards_label', 'zenboards_priority' ],
+		);
+		foreach ( $terms as $term ) {
+			if ( 'zenboards_label' === $term->taxonomy ) {
+				$labels[] = [
+					'id'         => $term->term_id,
+					'name'       => $term->name,
+					'slug'       => $term->slug,
+					'bg_color'   => get_term_meta( $term->term_id, 'bg_color', true ) ?: '#cccccc',
+					'text_color' => get_term_meta( $term->term_id, 'text_color', true ) ?: '#000000',
+				];
+			} else {
+				$priority = [
+					'id'   => $term->term_id,
+					'name' => $term->name,
+					'slug' => $term->slug,
+				];
+			}
+		}
 
 		$attachments = array_map( function ( $attachment ) {
 			return [
@@ -153,19 +163,25 @@ class Cards extends WP_REST_Controller {
 			];
 		}, $card->get_assignees() );
 
-		$checklist_groups = array_map( function ( $checklist_group ) use ( $task_id ) {
-			return [
+		$checklist_groups = [];
+		foreach ( $card->get_checklist_groups() as $checklist_group ) {
+			$checklist_groups[ $checklist_group->get_id() ] = [
 				'id'      => $checklist_group->get_id(),
 				'task_id' => $task_id,
 				'card_id' => $checklist_group->get_card_id(),
 				'label'   => $checklist_group->get_label(),
-				'items'   => array_map( fn( $checklist ) => array_merge( $checklist->get_data(), [
-					'id'         => $checklist->get_id(),
-					'created_at' => ! empty( $checklist->get_date_created_at() ) ? $checklist->get_date_created_at()->format( 'Y-m-d H:i:s' ) : null,
-					'updated_at' => ! empty( $checklist->get_date_updated_at() ) ? $checklist->get_date_updated_at()->format( 'Y-m-d H:i:s' ) : null,
-				] ), $checklist_group->get_checklists() ),
+				'items'   => [],
 			];
-		}, $card->get_checklist_groups() );
+		}
+
+		$checklist_items = $card->get_checklists();
+		foreach ( $checklist_items as $checklist_item ) {
+			$checklist_groups[ $checklist_item->get_checklist_group_id() ]['items'][] = array_merge( $checklist_item->get_data(), [
+				'id'         => $checklist_item->get_id(),
+				'created_at' => $checklist_item->get_date_created_at() ? $checklist_item->get_date_created_at()->format( 'Y-m-d H:i:s' ) : null,
+				'updated_at' => $checklist_item->get_date_updated_at() ? $checklist_item->get_date_updated_at()->format( 'Y-m-d H:i:s' ) : null,
+			] );
+		}
 
 		$comment_data = array_map( function ( $comment ) {
 			return [
@@ -192,17 +208,18 @@ class Cards extends WP_REST_Controller {
 			'column_id'   => $card->get_column_id(),
 			'board_id'    => $card->get_board_id(),
 			'task_id'     => $card->get_task_id(),
+			'sprint_id'   => $card->get_sprint_id(),
 			'title'       => $task->post_title,
-			'description' => $task_description,
+			'description' => apply_filters( 'the_content', $task->post_content ),
 			'sort_order'  => $card->get_sort_order(),
 			'due_date'    => $card->get_due_date() ? $card->get_due_date()->format( 'Y-m-d' ) : null,
-			'assignee'    => $assignee_list,
+			'assignees'   => $assignee_list,
 			'comments'    => $comment_data,
 			'activity'    => $activity_data,
-			'priority'    => $priority_data,
-			'labels'      => $labels_data,
+			'priority'    => $priority,
+			'labels'      => $labels,
 			'attachments' => $attachments,
-			'checklists'  => $checklist_groups,
+			'checklists'  => array_values( $checklist_groups ),
 		] );
 	}
 
