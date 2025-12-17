@@ -1,6 +1,6 @@
 import React from "react";
 import { __ } from "@wordpress/i18n";
-import { Box, Button, Flex, Icon, Spinner, Text } from "@chakra-ui/react";
+import { Box, Button, Flex, Icon, } from "@chakra-ui/react";
 import {
     closestCenter,
     rectIntersection,
@@ -16,6 +16,7 @@ import SortableColumn from "../SortableColumn/SortableColumn";
 import SortableGridPlaceholder from "../SortableGridPlaceholder";
 import AddColumnListForm from "../AddColumnListForm";
 import GridTabSkeleton from "@ZBComponents/Skeletons/GridTabSkeleton";
+import SeeMore from "../../SeeMore";
 
 /**
  * GridTab Component
@@ -40,7 +41,6 @@ const GridTab = ({
     hasMore,
     handleScroll,
 }) => {
-
     return (
         <>
             {isLoading && !columns.length ? (
@@ -167,31 +167,7 @@ const GridTab = ({
                         </Flex>
                     </Flex>
 
-                    {isLoading && columns.length > 0 && (
-                        <Flex 
-                            justifyContent="center" 
-                            alignItems="center" 
-                            padding="16px"
-                            gap="8px"
-                        >
-                            <Spinner size="sm" />
-                            <Text fontSize="14px" color="gray.600">
-                                {__("Loading more cards...", "zenboards")}
-                            </Text>
-                        </Flex>
-                    )}
-                    
-                    {!hasMore && columns.length > 0 && (
-                        <Flex 
-                            justifyContent="center" 
-                            alignItems="center" 
-                            padding="16px"
-                        >
-                            <Text fontSize="14px" color="var(--zenboards-font-color)" textAlign="center">
-                                {__("All cards loaded", "zenboards")}
-                            </Text>
-                        </Flex>
-                    )}
+                    <SeeMore isLoading={isLoading} columns={columns} hasMore={hasMore} />
                 </Box>
             )}
         </>
