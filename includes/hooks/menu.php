@@ -69,6 +69,11 @@ class Menu {
 		} catch ( ZenboardsInvalidArgumentException $e ) {
 			Helper::error_log( $e->getMessage() );
 		}
+
+		if ( current_user_can( 'manage_zenboards' ) ) {
+			$cache_key = 'menu_for_user_' . get_current_user_id();
+			wp_cache_delete( $cache_key, $cache_group );
+		}
 	}
 
 	public function clear_cache_after_deleted( int $entity_id, AbstractEntity $entity ) {

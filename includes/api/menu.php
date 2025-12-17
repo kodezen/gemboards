@@ -243,6 +243,7 @@ class Menu {
 					'params' => [ 'target_object_id' ]
 				] );
 			}
+			$board->set_folder_id( 0 );
 			$board->set_project_id( $project->get_id() );
 		}
 
