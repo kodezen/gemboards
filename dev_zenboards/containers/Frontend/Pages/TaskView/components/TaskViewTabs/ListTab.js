@@ -46,7 +46,7 @@ const ListTab = ({
             {isLoading ? (
                 <ListTabSkeleton />
             ) : (
-                <Box height="calc(100vh - 168px)" overflowY="auto" onScroll={handleScroll}>
+                <Box height="calc(100vh - 154px)" overflowY="auto" onScroll={handleScroll}>
                     <Flex
                         direction="column"
                         padding="16px 12px 16px 16px"

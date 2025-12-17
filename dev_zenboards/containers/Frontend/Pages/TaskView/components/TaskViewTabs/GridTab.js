@@ -46,7 +46,7 @@ const GridTab = ({
             {isLoading && !columns.length ? (
                 <GridTabSkeleton />
             ) : (
-                <Box height="calc(100vh - 168px)" overflowY="auto" onScroll={handleScroll}>
+                <Box height="calc(100vh - 154px)" overflowY="auto" onScroll={handleScroll}>
                     <Flex
                         padding="16px 12px 16px 16px"
                         gap="8px"
