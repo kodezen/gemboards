@@ -211,12 +211,13 @@ class Boards extends WP_REST_Controller {
 		$response['columns'] = [];
 		foreach ( $columns as $column ) {
 			$response['columns'][ $column->get_id() ] = [
-				'id'         => $column->get_id(),
-				'sort_order' => $column->get_sort_order(),
-				'board_id'   => $board_id,
-				'title'      => $column->get_title(),
-				'color'      => $column->get_color(),
-				'cards'      => [],
+				'id'                => $column->get_id(),
+				'sort_order'        => $column->get_sort_order(),
+				'board_id'          => $board_id,
+				'title'             => $column->get_title(),
+				'color'             => $column->get_color(),
+				'total_cards_count' => 0,
+				'cards'             => [],
 			];
 		}
 
@@ -229,8 +230,11 @@ class Boards extends WP_REST_Controller {
 		$cards_cache_key = "card_objects_$cache_key";
 		$card_objects    = wp_cache_get( $cards_cache_key, $cache_group );
 
+		$columns_cards_count_cache_key = "columns_cards_count_$cache_key";
+		$columns_cards_count_list      = wp_cache_get( $columns_cards_count_cache_key, $cache_group );
+
 		global $wpdb;
-		if ( ! is_array( $card_objects ) || ! isset( $response['pagination'] ) ) {
+		if ( ! is_array( $card_objects ) || ! isset( $response['pagination'] ) || false === $columns_cards_count_list ) {
 			$card_query = $wpdb->prepare( "
 			SELECT card.*, post.post_title, post.post_content 
 				FROM {$wpdb->prefix}zenboards_cards card
@@ -304,9 +308,16 @@ class Boards extends WP_REST_Controller {
 			wp_cache_set( $pagination_cache_key, $pagination, $cache_group );
 			$response['pagination'] = $pagination;
 
+			$columns_cards_count_list = $wpdb->get_results( str_replace( "card.*, post.post_title, post.post_content", "column_id, COUNT(*) AS cards", $card_query . ' GROUP BY column_id' ) );
+			wp_cache_set( $columns_cards_count_cache_key, $columns_cards_count_list, $cache_group );
+
 			$card_query   .= $wpdb->prepare( " ORDER BY sort_order LIMIT %d, %d", $offset, $per_page );
 			$card_objects = $wpdb->get_results( $card_query );
 			wp_cache_set( $cards_cache_key, $card_objects, $cache_group );
+		}
+
+		foreach ( ( $columns_cards_count_list ?? [] ) as $columns_cards_count_item ) {
+			$response['columns'][ (int) $columns_cards_count_item->column_id ]['total_cards_count'] = (int) $columns_cards_count_item->cards;
 		}
 
 		$all_card_data = [];
