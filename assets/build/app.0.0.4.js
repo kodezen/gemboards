@@ -3003,7 +3003,7 @@ const ScrumColumnCard = ({
               padding: "4px 12px",
               children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(react_select__WEBPACK_IMPORTED_MODULE_10__["default"], {
                 options: stageOptions(),
-                defaultValue: defaultStage(),
+                value: defaultStage(),
                 placeholder: tabView === "Backlog" ? cardData.sprint_id ? currentBoard?.sprints?.find(s => Number(s.id) === Number(cardData.sprint_id))?.title : "Backlog" : currentBoard?.columns?.find(c => Number(c.id) === Number(cardData.column_id))?.title,
                 classNamePrefix: "zenboards-select",
                 className: "zenboards-select zenboards-select--task-column-priority",
@@ -3013,28 +3013,48 @@ const ScrumColumnCard = ({
                   Placeholder: _ZBComponents_ZenSelect__WEBPACK_IMPORTED_MODULE_11__.PriorityPlaceholder
                 },
                 onChange: option => {
-                  if (Number(columnId) !== Number(option.value)) {
-                    setColumns(prev => prev.map(item => {
-                      if (Number(item.id) === Number(option.value)) return {
-                        ...item,
-                        cards: item?.cards?.length > 0 ? [...item?.cards, cardData] : [cardData]
+                  const isBacklogTab = tabView === "Backlog";
+                  const moveToBacklog = isBacklogTab && option.value === 'backlog';
+                  const newVal = option.value;
+                  if (moveToBacklog ? cardData.sprint_id === 0 || cardData.sprint_id === '0' : Number(columnId) === Number(newVal)) return;
+                  setColumns(prev => prev.map(item => {
+                    if (!moveToBacklog && Number(item.id) === Number(newVal)) {
+                      const updatedCard = {
+                        ...cardData,
+                        ...(isBacklogTab ? {
+                          sprint_id: Number(newVal),
+                          column_id: 0
+                        } : {
+                          column_id: Number(newVal)
+                        })
                       };
-                      if (Number(item.id) === Number(columnId)) return {
+                      return {
                         ...item,
-                        cards: [...item?.cards.filter(cardItem => Number(cardItem.id) !== Number(cardData.id))]
+                        cards: item?.cards?.length > 0 ? [...item?.cards, updatedCard] : [updatedCard]
                       };
-                      return item;
-                    }));
-                    dispatch((0,_ZBRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_12__.moveCard)({
-                      card_id: cardData.id,
-                      board_id: Number(cardData.board_id),
-                      ...(tabView === "Backlog" ? {
-                        sprint_id: option.value
-                      } : {
-                        column_id: option.value
-                      })
-                    }));
+                    }
+                    if (!moveToBacklog && Number(item.id) === Number(columnId)) {
+                      return {
+                        ...item,
+                        cards: item?.cards?.filter(cardItem => Number(cardItem.id) !== Number(cardData.id))
+                      };
+                    }
+                    return item;
+                  }));
+                  const movePayload = {
+                    card_id: cardData.id,
+                    board_id: Number(cardData.board_id)
+                  };
+                  if (isBacklogTab) {
+                    if (moveToBacklog) {
+                      movePayload.sprint_id = 0;
+                    } else {
+                      movePayload.sprint_id = Number(newVal);
+                    }
+                  } else {
+                    movePayload.column_id = Number(newVal);
                   }
+                  dispatch((0,_ZBRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_12__.moveCard)(movePayload));
                 }
               })
             })]
@@ -22520,6 +22540,7 @@ const ListRow = ({
   } = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_13__.useParams)();
   const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_14__.useDispatch)();
   const boards = (0,react_redux__WEBPACK_IMPORTED_MODULE_14__.useSelector)(state => state.boards);
+  const matchedBoard = boards.scrumBoards?.find(b => Number(b.id) === Number(boardId));
   const [openAddDate, setOpenAddDate] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
   const onSubmitHandler = (values, actions) => {
     actions.setSubmitting(true);
@@ -22532,19 +22553,26 @@ const ListRow = ({
       actions.setSubmitting(false);
       return;
     }
+    const matchedBoard = boards.scrumBoards?.find(b => Number(b.id) === Number(boardId));
+    const defaultColumnId = matchedBoard?.columns?.length > 0 ? matchedBoard.columns[0].id : 0;
+    const cardId = values.id || `temp-${Date.now()}`;
+    const payload = {
+      ...values,
+      id: cardId,
+      column_id: isBacklog ? 0 : isBacklogSprint ? defaultColumnId : values.column_id || 0,
+      sprint_id: isBacklogSprint ? column?.id || 0 : 0,
+      labels: values?.labels?.length > 0 ? values.labels : "",
+      due_date: values?.due_date ? values.due_date : ""
+    };
     const {
       assignees,
       ...rest
-    } = values;
-    dispatch((0,_ZBRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_15__.createCard)({
-      ...rest,
-      labels: rest?.labels?.length > 0 ? rest?.labels : "",
-      due_date: rest?.due_date ? rest?.due_date : ""
-    })).then(async ({
+    } = payload;
+    dispatch((0,_ZBRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_15__.createCard)(rest)).then(async ({
       payload
     }) => {
-      if (payload.res.id) {
-        const addPromises = assignees.map(item => dispatch((0,_ZBRedux_slices_BoardSlice_cardMember_cardMember_js__WEBPACK_IMPORTED_MODULE_20__.addMemberToCard)({
+      if (payload?.res?.id) {
+        const addPromises = (assignees || []).map(item => dispatch((0,_ZBRedux_slices_BoardSlice_cardMember_cardMember_js__WEBPACK_IMPORTED_MODULE_20__.addMemberToCard)({
           board_id: payload.boardId,
           column_id: payload.columnId,
           card_id: payload.res.id,
@@ -22573,19 +22601,25 @@ const ListRow = ({
   };
   const initialValues = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => {
     var _ref;
+    const matchedBoard = boards.scrumBoards?.find(b => Number(b.id) === Number(boardId));
+    const defaultColumnId = matchedBoard?.columns?.length > 0 ? matchedBoard.columns[0].id : 0;
+    const defaultColumnCardsLength = matchedBoard?.columns?.length > 0 ? matchedBoard.columns[0].cards?.length || 0 : 0;
+    const columnId = isBacklog ? 0 : isBacklogSprint ? defaultColumnId : column?.id || defaultColumnId || 0;
+    const sprintId = isBacklogSprint ? column?.id || 0 : 0;
+    const sortOrder = isBacklog ? backlogCards.length + 1 : isBacklogSprint ? defaultColumnCardsLength + 1 : (_ref = column?.cards?.length + 1) !== null && _ref !== void 0 ? _ref : 1;
     return {
-      column_id: isBacklog ? column?.id : column?.id,
+      column_id: columnId,
       slug: "",
       title: "",
       board_id: boardId,
       id: `temp-${Date.now()}`,
-      sprint_id: isBacklogSprint ? column?.id : 0,
-      sort_order: isBacklog ? backlogCards.length + 1 : (_ref = column?.cards?.length + 1) !== null && _ref !== void 0 ? _ref : 1,
+      sprint_id: sprintId,
+      sort_order: sortOrder,
       assignees: [],
       priority: newTask?.priority || '',
       due_date: newTask?.dueDate || ''
     };
-  }, [column?.id, boardId, column?.cards?.length]);
+  }, [column?.id, boardId, column?.cards?.length, backlogCards.length, boards.scrumBoards]);
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_25__.jsx)(formik__WEBPACK_IMPORTED_MODULE_11__.Formik, {
     enableReinitialize: false,
     initialValues: initialValues,
@@ -22835,9 +22869,10 @@ const ListRow = ({
               isDisabled: isSubmitting,
               loading: isSubmitting,
               onClick: () => {
+                var _matchedBoard$columns;
                 setFieldValue('priority', newTask?.priority || null);
                 setFieldValue('due_date', newTask?.dueDate || null);
-                setFieldValue('column_id', column?.id);
+                setFieldValue('column_id', isBacklog ? 0 : isBacklogSprint ? (_matchedBoard$columns = matchedBoard?.columns?.[0]?.id) !== null && _matchedBoard$columns !== void 0 ? _matchedBoard$columns : 0 : column?.id || 0);
                 handleSubmit();
                 setOpenTaskInput(false);
                 setNewTask({
@@ -26478,7 +26513,7 @@ function BacklogSprint({
         formatDate: formatDate,
         newTask: newTask,
         setNewTask: setNewTask,
-        isBacklog: true,
+        isBacklog: false,
         isBacklogSprint: true,
         setCurrentColumnId: setCurrentColumnId,
         column: column,
@@ -26818,7 +26853,7 @@ function Backlog() {
       setColumns(incoming);
       // Todo: call fetch project member
       // dispatch(getMemberListOfBoard(urlBoardId)).then(() => {
-      // });
+      // })
       setIsLoading(false);
     });
   }, [urlBoardId]);
@@ -27801,7 +27836,7 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createSlice)
         if (isBacklogCard) {
           const foundBoard = state.scrumBoards.find(board => Number(board.id) === Number(boardId));
           if (!foundBoard) return;
-          foundBoard.backlogCards = [...(foundBoard.backlogCards || []), newCard];
+          foundBoard.backlog_cards = [...(foundBoard.backlog_cards || []), newCard];
           return;
         }
         ;
@@ -27852,7 +27887,16 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createSlice)
         if (isBacklogCard) {
           const foundBoard = state.scrumBoards.find(board => Number(board.id) === Number(boardId));
           if (!foundBoard) return;
-          foundBoard.backlog_cards = [...foundBoard.backlog_cards, newCard];
+          const prev = foundBoard.backlog_cards || [];
+          const hasTemp = prev.some(card => card.id === cardData.id);
+          if (hasTemp) {
+            foundBoard.backlog_cards = prev.map(card => card.id === cardData.id ? {
+              ...card,
+              ...newCard
+            } : card);
+          } else {
+            foundBoard.backlog_cards = [...prev, newCard];
+          }
           return;
         }
         ;
@@ -28175,10 +28219,11 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createSlice)
         const cardToMove = sourceColumn.cards.find(c => Number(c.id) === Number(card_id));
         if (!cardToMove) return;
 
-        // add temporarily to new column
+        // add temporarily to new column and reset sprint/column ids so UI shows Backlog
         foundBoard.backlog_cards = [...(foundBoard.backlog_cards || []), {
           ...cardToMove,
-          column_id
+          sprint_id: 0,
+          column_id: 0
         }];
 
         // remove from source

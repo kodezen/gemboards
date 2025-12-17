@@ -2959,7 +2959,7 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createSlice)
         if (isBacklogCard) {
           const foundBoard = state.scrumBoards.find(board => Number(board.id) === Number(boardId));
           if (!foundBoard) return;
-          foundBoard.backlogCards = [...(foundBoard.backlogCards || []), newCard];
+          foundBoard.backlog_cards = [...(foundBoard.backlog_cards || []), newCard];
           return;
         }
         ;
@@ -3010,7 +3010,16 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createSlice)
         if (isBacklogCard) {
           const foundBoard = state.scrumBoards.find(board => Number(board.id) === Number(boardId));
           if (!foundBoard) return;
-          foundBoard.backlog_cards = [...foundBoard.backlog_cards, newCard];
+          const prev = foundBoard.backlog_cards || [];
+          const hasTemp = prev.some(card => card.id === cardData.id);
+          if (hasTemp) {
+            foundBoard.backlog_cards = prev.map(card => card.id === cardData.id ? {
+              ...card,
+              ...newCard
+            } : card);
+          } else {
+            foundBoard.backlog_cards = [...prev, newCard];
+          }
           return;
         }
         ;
@@ -3333,10 +3342,11 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createSlice)
         const cardToMove = sourceColumn.cards.find(c => Number(c.id) === Number(card_id));
         if (!cardToMove) return;
 
-        // add temporarily to new column
+        // add temporarily to new column and reset sprint/column ids so UI shows Backlog
         foundBoard.backlog_cards = [...(foundBoard.backlog_cards || []), {
           ...cardToMove,
-          column_id
+          sprint_id: 0,
+          column_id: 0
         }];
 
         // remove from source

@@ -338,7 +338,7 @@ export default function BacklogSprint({
                         formatDate={formatDate}
                         newTask={newTask}
                         setNewTask={setNewTask}
-                        isBacklog={true}
+                        isBacklog={false}
                         isBacklogSprint={true}
                         setCurrentColumnId={setCurrentColumnId}
                         column={column}

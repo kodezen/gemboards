@@ -78,8 +78,8 @@ export default function Backlog() {
             setColumns(incoming);
             // Todo: call fetch project member
             // dispatch(getMemberListOfBoard(urlBoardId)).then(() => {
-                // });
-                setIsLoading(false);
+                // })
+            setIsLoading(false);
         });
     }, [urlBoardId]);
 

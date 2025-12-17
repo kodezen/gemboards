@@ -160,7 +160,7 @@ const ScrumColumnCard = ({
                                 <Table.Cell htmlWidth="12%" padding="4px 12px">
                                     <Select
                                         options={stageOptions()}
-                                        defaultValue={defaultStage()}
+                                        value={defaultStage()}
 
                                         placeholder={
                                             tabView === "Backlog"
@@ -179,24 +179,46 @@ const ScrumColumnCard = ({
                                         }}
 
                                         onChange={(option) => {
-                                            if(Number(columnId) !== Number(option.value)) {
-                                                setColumns(prev => 
-                                                    prev.map(item => {
-                                                        if(Number(item.id) === Number(option.value)) return {...item, cards: item?.cards?.length > 0 ? [...item?.cards, cardData] : [cardData]}
-                                                        if(Number(item.id) === Number(columnId)) return {...item, cards: [...item?.cards.filter(cardItem => Number(cardItem.id) !== Number(cardData.id))]}
-                                                        return item;
-                                                    })
-                                                )
-                                                dispatch(
-                                                    moveCard({
-                                                        card_id: cardData.id,
-                                                        board_id: Number(cardData.board_id),
-                                                        ...(tabView === "Backlog"
-                                                            ? { sprint_id: option.value }
-                                                            : { column_id: option.value })
-                                                    })
-                                                );
+                                            const isBacklogTab = tabView === "Backlog";
+                                            const moveToBacklog = isBacklogTab && option.value === 'backlog';
+                                            const newVal = option.value;
+
+                                            if (moveToBacklog ? (cardData.sprint_id === 0 || cardData.sprint_id === '0') : Number(columnId) === Number(newVal)) return;
+
+                                            setColumns(prev => 
+                                                prev.map(item => {
+                                                    if (!moveToBacklog && Number(item.id) === Number(newVal)) {
+                                                        const updatedCard = {
+                                                            ...cardData,
+                                                            ...(isBacklogTab ? { sprint_id: Number(newVal), column_id: 0 } : { column_id: Number(newVal) })
+                                                        };
+                                                        return { ...item, cards: item?.cards?.length > 0 ? [...item?.cards, updatedCard] : [updatedCard] };
+                                                    }
+
+                                                    if (!moveToBacklog && Number(item.id) === Number(columnId)) {
+                                                        return { ...item, cards: item?.cards?.filter(cardItem => Number(cardItem.id) !== Number(cardData.id)) };
+                                                    }
+
+                                                    return item;
+                                                })
+                                            );
+
+                                            const movePayload = {
+                                                card_id: cardData.id,
+                                                board_id: Number(cardData.board_id),
+                                            };
+
+                                            if (isBacklogTab) {
+                                                if (moveToBacklog) {
+                                                    movePayload.sprint_id = 0;
+                                                } else {
+                                                    movePayload.sprint_id = Number(newVal);
+                                                }
+                                            } else {
+                                                movePayload.column_id = Number(newVal);
                                             }
+
+                                            dispatch(moveCard(movePayload));
                                         }}
                                     />
                                 </Table.Cell>
