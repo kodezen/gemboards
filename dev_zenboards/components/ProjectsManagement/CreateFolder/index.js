@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { __ } from '@wordpress/i18n';
 import ZBChakraModal from '@ZBComponents/Modal/ZBChakraModal';
-import CreateFolderForminner from './CreateFolderForminner';
+import CreateFolderFromInner from './CreateFolderFromInner';
 import { useDispatch, useSelector } from 'react-redux';
 import { createFolder, getFolder } from '@ZBRedux/slices/projectSlice/folderActions';
 import { showNotification } from '@ZBRedux/slices/notificationSlice/notificationSlice';
@@ -55,7 +55,7 @@ const CreateFolder = ({ openModal, onRequestClose, project_id, id }) => {
     }
   };
 
-  const folderCreateLabel = id ? __('Update Folder', 'zenboards') : __('Create Board', 'zenboards');
+  const folderCreateLabel = id ? __('Update Folder', 'zenboards') : __('Create Folder', 'zenboards');
 
   const submitFolderLabel = id ? __('Update', 'zenboards') : __('Create', 'zenboards');
 
@@ -74,7 +74,7 @@ const CreateFolder = ({ openModal, onRequestClose, project_id, id }) => {
 			disableContent={__('Folder title is required', 'zenboards')}
       suffix="folder"
     >
-      <CreateFolderForminner />
+      <CreateFolderFromInner />
     </ZBChakraModal>
   );
 };

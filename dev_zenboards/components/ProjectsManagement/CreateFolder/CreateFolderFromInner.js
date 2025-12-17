@@ -1,7 +1,6 @@
 import {
 	Box,
 	Text,
-	Flex,
 	Input,
 	VStack,
 	Span,
@@ -9,11 +8,12 @@ import {
 import { Field, useFormikContext } from 'formik';
 import React from 'react';
 import { __ } from '@wordpress/i18n';
-import CustomSwitch from '@ZBComponents/CustomSwitch';
 import { generateSlug } from '@ZBUtils/helper';
+import { commonInput } from '../../../../assets/scss/chakra';
 
-const CreateFolderForminner = () => {
+const CreateFolderFromInner = () => {
 	const { setFieldValue } = useFormikContext();
+
 	return (
 		<VStack
 			display="flex"
@@ -37,13 +37,14 @@ const CreateFolderForminner = () => {
 					border="1px solid var(--zenboards-border-color)"
 					borderRadius="4px"
 					onBlur={(e) => setFieldValue('folder_slug', generateSlug(e.target.value))}
+					{...commonInput}
 				/>
 			</Box>
 		</VStack>
 	);
 };
 
-export default CreateFolderForminner;
+export default CreateFolderFromInner;
 
 
 /****

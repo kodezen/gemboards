@@ -7,7 +7,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { deleteBoard } from '@ZBRedux/slices/BoardSlice/BoardSlice';
 import { deleteFolder } from '@ZBRedux/slices/projectSlice/folderActions';
 import { API, copyToClipboard, namespace, site_url } from '@ZBUtils/helper';
-
+import { fetchMenus } from '@ZBRedux/slices/menuSlice/menuSlice';
 //icons
 import { GoLink } from 'react-icons/go';
 import { TbDroplet } from 'react-icons/tb';
@@ -19,7 +19,6 @@ import { boardIcon, folderIcon } from '../../../assets/staticIcons';
 import { MdOutlineCheckBoxOutlineBlank, MdRadioButtonChecked, MdRadioButtonUnchecked } from 'react-icons/md';
 import { IoIosLogOut } from 'react-icons/io';
 import { IoCheckbox } from 'react-icons/io5';
-import { fetchMenus } from '@ZBRedux/slices/menuSlice/menuSlice';
 
 const FolderMap = ({
     openProjects,
@@ -34,21 +33,10 @@ const FolderMap = ({
 }) => {
     const navigate = useNavigate();
     const dispatch = useDispatch();
-    const { projectId, folderId, boardId } = useParams();
-    const projects = useSelector(state => state.projects.data);
+    const { folderId, boardId } = useParams();
     const menu = useSelector(state => state.menu.data);
-    const folders = useSelector(state => state.projects.folders);
     const { data: kanbanBoards, scrumBoards } = useSelector((state) => state.boards);
     const boards = [...kanbanBoards, ...scrumBoards];
-    
-
-    const projectFolders = folders.filter(
-        folder => Number(folder?.project_id) === Number(project.id)
-    );
-
-    const projectBoards = boards.filter(
-        board => Number(board.project_id) === Number(project.id) && Number(board.folder_id) === 0
-    );
 
     const handleDeleteFolder = async (folderId) => {
         const boardsInFolder = boards.filter(
@@ -77,16 +65,17 @@ const FolderMap = ({
             target_object_id: projectID,
             target_object_type: "project"
         }).then(() => {
-			dispatch(fetchMenus())
+            dispatch(fetchMenus())
         })
     }
+
     const handleMoveToFolder = (projectID, folderID, itemId, type) => {
         API.post(`${namespace}workspace-menu/move-item`, {
             object_id: itemId,
             target_object_id: folderID,
             target_object_type: "folder"
         }).then(() => {
-			dispatch(fetchMenus())
+            dispatch(fetchMenus())
         })
     }
 
@@ -94,15 +83,25 @@ const FolderMap = ({
         const currentBoard = type === 'board' && project?.boards?.find(item => Number(item.id) === Number(itemId));
         const currentBoardInFolder = type === 'board' && project?.folders?.flatMap(f => f.boards || []).find(item => Number(item.id) === Number(itemId));
         const boardToMove = currentBoard || currentBoardInFolder;
-        
+        const isBoardInProjectItem = (board, projItem) => {
+            if (!board) return false;
+            if (board?.project_id) return Number(board.project_id) === Number(projItem?.id);
+            if (projItem?.boards?.some(b => Number(b.id) === Number(board.id))) return true;
+            if (projItem?.folders?.some(f => f.boards?.some(b => Number(b.id) === Number(board.id)))) return true;
+            return false;
+        };
+
+        const isBoardInFolder = (boardId, folder) => {
+            return Boolean(folder?.boards?.some(b => Number(b.id) === Number(boardId)));
+        };
+
         const currentFolder = type === 'folder' && project?.folders?.find(item => Number(item.id) === Number(itemId));
 
         if (type === 'board') {
             return menu?.map(projectItem => ({
                 label: (
                     <Flex alignItems={'center'} gap={2} cursor='pointer'>
-                        {Number(boardToMove?.project_id) === Number(projectItem.id) ||
-                         (Number(boardToMove?.project_id) === Number(project?.id)) ? (
+                        {isBoardInProjectItem(boardToMove, projectItem) || Number(boardToMove?.project_id) === Number(project?.id) ? (
                             <Icon
                                 as={MdRadioButtonChecked}
                                 cursor="pointer"
@@ -127,7 +126,7 @@ const FolderMap = ({
                         label: (
                             <Flex alignItems={'center'} gap={2} cursor='pointer' justifyContent="space-between" width="100%">
                                 <Text>{projectItem?.name}</Text>
-                                {Number(boardToMove?.project_id) === Number(projectItem.id) && !currentBoardInFolder ? (
+                                {isBoardInProjectItem(boardToMove, projectItem) && !currentBoardInFolder ? (
                                     <Icon
                                         as={IoCheckbox}
                                         cursor="pointer"
@@ -152,8 +151,7 @@ const FolderMap = ({
                         label: (
                             <Flex alignItems={'center'} gap={2} cursor='pointer' justifyContent="space-between" width="100%">
                                 <Text>{folder?.name}</Text>
-                                {Number(currentBoardInFolder?.id) === Number(itemId) && 
-                                 project?.folders?.find(f => f.boards?.some(b => Number(b.id) === Number(itemId)))?.id === Number(folder.id) ? (
+                                {Number(currentBoardInFolder?.id) === Number(itemId) && isBoardInFolder(itemId, folder) ? (
                                     <Icon
                                         as={IoCheckbox}
                                         cursor="pointer"
