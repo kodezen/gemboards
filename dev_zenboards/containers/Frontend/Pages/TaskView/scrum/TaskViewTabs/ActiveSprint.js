@@ -61,6 +61,7 @@ const ActiveSprint = ({
                         alignItems="flex-start"
                         w="fit-content"
                         height="calc(100vh - 168px)"
+                        className="zenboards-active-sprint"
                     >
                         <DndContext
                             sensors={sensors}

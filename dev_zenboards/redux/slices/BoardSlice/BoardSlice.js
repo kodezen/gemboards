@@ -159,6 +159,22 @@ const boardSlice = createSlice({
                 const isLoadMore = action.meta.arg?.isLoadMore;
                 const isInitialLoad = action.meta.arg?.isInitialLoad;
 
+                const mergeColumns = (existingColumns, incomingColumns) => {
+                    return existingColumns.map(col => {
+                        const incomingCol = incomingColumns?.find(c => Number(c.id) === Number(col.id));
+                        if (!incomingCol) return col;
+
+                        const existingIds = new Set((col.cards || []).map(c => Number(c.id)));
+                        const newCards = (incomingCol.cards || []).filter(c => !existingIds.has(Number(c.id)));
+
+                        return {
+                            ...col,
+                            ...incomingCol,
+                            cards: [...(col.cards || []), ...newCards]
+                        };
+                    });
+                };
+
                 if (isScrumBoard) {
                     if (!state.scrumBoards.length) {
                         state.scrumBoards = [action.payload];
@@ -167,19 +183,7 @@ const boardSlice = createSlice({
                     state.scrumBoards = state.scrumBoards.map((item) => {
                         if (Number(item.id) === Number(action.payload.id)) {
                             if (isLoadMore && item.columns) {
-                                const mergedColumns = item.columns.map(col => {
-                                    const incomingCol = action.payload.columns?.find(c => Number(c.id) === Number(col.id));
-                                    if (!incomingCol) return col;
-
-                                    const existingIds = new Set((col.cards || []).map(c => Number(c.id)));
-                                    const newCards = (incomingCol.cards || []).filter(c => !existingIds.has(Number(c.id)));
-
-                                    return {
-                                        ...col,
-                                        cards: [...(col.cards || []), ...newCards]
-                                    };
-                                });
-
+                                const mergedColumns = mergeColumns(item.columns, action.payload.columns);
                                 return { ...item, ...action.payload, columns: mergedColumns };
                             }
                             return { ...item, ...action.payload };
@@ -193,8 +197,13 @@ const boardSlice = createSlice({
                     state.data = [action.payload];
                     return;
                 }
+                
                 state.data = state.data.map((item) => {
                     if (Number(item.id) === Number(action.payload.id)) {
+                        if (isLoadMore && item.columns) {
+                            const mergedColumns = mergeColumns(item.columns, action.payload.columns);
+                            return { ...item, ...action.payload, columns: mergedColumns };
+                        }
                         return { ...item, ...action.payload };
                     }
                     return item;
