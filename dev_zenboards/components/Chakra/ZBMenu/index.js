@@ -79,9 +79,9 @@ const RenderMenuItems = ({ items, handleProClick }) => {
                         handleProClick();
                     }
                 }}
-                {...item.styles}
                 opacity={1}
                 _hover={{ bg: isDisabled ? 'inherit' : 'var(--zenboards-secondary-color)' }}
+                {...item.styles}
             >
                 {item.desc ? (
                     <Flex gap={2}>

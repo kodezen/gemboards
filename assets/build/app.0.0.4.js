@@ -4314,11 +4314,11 @@ const RenderMenuItems = ({
           handleProClick();
         }
       },
-      ...item.styles,
       opacity: 1,
       _hover: {
         bg: isDisabled ? 'inherit' : 'var(--zenboards-secondary-color)'
       },
+      ...item.styles,
       children: item.desc ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
         gap: 2,
         children: [icon, /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_15__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
@@ -9233,12 +9233,19 @@ const ProjectBreadcrumbs = () => {
       setOpenFolderModal(true);
     }
   }, {
+    styles: {
+      borderBottom: "1px solid var(--zenboards-border-color)",
+      _hover: {
+        bg: "transparent"
+      }
+    }
+  }, {
     icon: _assets_icons__WEBPACK_IMPORTED_MODULE_12__.projectIcon,
     label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_6__.__)('Kanban', 'zenboards'),
     desc: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_6__.__)('Manage workflow with boards', 'zenboards'),
     value: 'kanban',
     styles: {
-      marginBottom: '10px'
+      margin: '10px 0'
     },
     onClick: () => {
       setOpenBoardModal(true);

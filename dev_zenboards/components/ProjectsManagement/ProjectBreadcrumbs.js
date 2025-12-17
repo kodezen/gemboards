@@ -148,12 +148,13 @@ const ProjectBreadcrumbs = () => {
                 setOpenFolderModal(true);
             },
         },
+        { styles: { borderBottom: "1px solid var(--zenboards-border-color)", _hover: { bg: "transparent" } } },
         {
             icon: projectIcon,
             label: __('Kanban', 'zenboards'),
             desc: __('Manage workflow with boards', 'zenboards'),
             value: 'kanban',
-            styles: { marginBottom: '10px' },
+            styles: { margin: '10px 0' },
             onClick: () => {
                 setOpenBoardModal(true);
                 setBoardType('kanban');
