@@ -1,6 +1,6 @@
 import React from "react";
 import { __ } from "@wordpress/i18n";
-import { Box, Button, Flex, Icon } from "@chakra-ui/react";
+import { Box, Button, Flex, Icon, } from "@chakra-ui/react";
 import {
     closestCenter,
     rectIntersection,
@@ -13,9 +13,10 @@ import {
 } from "@dnd-kit/sortable";
 import { GoPlus } from "react-icons/go";
 import SortableColumn from "../SortableColumn/SortableColumn";
-import SortableCardPlaceholder from "../SortableCardPlacholder";
+import SortableGridPlaceholder from "../SortableGridPlaceholder";
 import AddColumnListForm from "../AddColumnListForm";
 import GridTabSkeleton from "@ZBComponents/Skeletons/GridTabSkeleton";
+import SeeMore from "../../SeeMore";
 
 /**
  * GridTab Component
@@ -37,19 +38,20 @@ const GridTab = ({
     setCurrentColumnId,
     setColumns,
     isLoading,
+    hasMore,
+    handleScroll,
 }) => {
     return (
         <>
-            {isLoading ? (
+            {isLoading && !columns.length ? (
                 <GridTabSkeleton />
             ) : (
-                <Box overflow="auto">
+                <Box height="calc(100vh - 154px)" overflowY="auto" onScroll={handleScroll}>
                     <Flex
                         padding="16px 12px 16px 16px"
                         gap="8px"
                         alignItems="flex-start"
                         w="fit-content"
-                        height="calc(100vh - 186px)"
                     >
                         <DndContext
                             sensors={sensors}
@@ -101,7 +103,7 @@ const GridTab = ({
                             {/* =============== Drag Overlay (ghost preview) =============== */}
                             <DragOverlay dropAnimation={{ duration: 200, easing: "ease" }}>
                                 {(activeCard || activeColumn) && (
-                                    <SortableCardPlaceholder
+                                    <SortableGridPlaceholder
                                         card={activeCard}
                                         column={activeColumn}
                                         isOverlay
@@ -164,6 +166,8 @@ const GridTab = ({
                             )}
                         </Flex>
                     </Flex>
+
+                    <SeeMore isLoading={isLoading} columns={columns} hasMore={hasMore} />
                 </Box>
             )}
         </>

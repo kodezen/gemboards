@@ -58,7 +58,7 @@ const ZBSidebar = ({ toggleOpen, setToggleOpen }) => {
               <Button
                 onClick={() => navigate(item.url)}
                 _hover={{ bg: "var(--zenboards-secondary-color)" }}
-                key={item?.index}
+                key={index}
                 size="sm"
                 fontWeight="500"
                 variant="plain"
@@ -98,7 +98,7 @@ const ZBSidebar = ({ toggleOpen, setToggleOpen }) => {
               borderRadius: '9999px',
             },
           }}
-          p="0px 16px"
+          p="0px 0px 0px 16px"
         >
           <CreateProject toggleOpen={toggleOpen} />
         </Box>
@@ -112,7 +112,7 @@ const ZBSidebar = ({ toggleOpen, setToggleOpen }) => {
               <Button
                 onClick={() => navigate(item.url)}
                 _hover={{ bg: "var(--zenboards-secondary-color)" }}
-                key={item?.index}
+                key={index}
                 size="sm"
                 fontSize="14px"
                 lineHeight="20px"

@@ -1,15 +1,23 @@
+import React, { useEffect } from 'react';
 import { __ } from '@wordpress/i18n';
-import React from 'react';
 import ZBChakraModal from '@ZBComponents/Modal/ZBChakraModal';
-import CreateFolderForminner from './CreateFolderForminner';
+import CreateFolderFromInner from './CreateFolderFromInner';
 import { useDispatch, useSelector } from 'react-redux';
-import { createFolder } from '@ZBRedux/slices/projectSlice/folderActions';
+import { createFolder, getFolder } from '@ZBRedux/slices/projectSlice/folderActions';
 import { showNotification } from '@ZBRedux/slices/notificationSlice/notificationSlice';
+import { fetchMenus } from '@ZBRedux/slices/menuSlice/menuSlice';
 
 const CreateFolder = ({ openModal, onRequestClose, project_id, id }) => {
   const { folders } = useSelector(state => state.projects);
 
   const dispatch = useDispatch();
+  const foundFolder = !!folders.length && folders.find(item => Number(item?.id) === Number(id));
+  
+  useEffect(() => {
+    if(id && !foundFolder) {
+      dispatch(getFolder(id))
+    }
+  }, [id, foundFolder])
 
   const onSubmitHandler = (values, action) => {
     if (!values?.folder_title) {
@@ -22,6 +30,7 @@ const CreateFolder = ({ openModal, onRequestClose, project_id, id }) => {
     }
     dispatch(createFolder(values))
       .finally(() => {
+        dispatch(fetchMenus())
         action.setSubmitting(false);
         onRequestClose();
       })
@@ -44,11 +53,15 @@ const CreateFolder = ({ openModal, onRequestClose, project_id, id }) => {
       folder_slug: '',
       is_private: false
     }
-  }
+  };
+
+  const folderCreateLabel = id ? __('Update Folder', 'zenboards') : __('Create Folder', 'zenboards');
+
+  const submitFolderLabel = id ? __('Update', 'zenboards') : __('Create', 'zenboards');
 
   return (
     <ZBChakraModal
-      label={__(id ? 'Update Folder' : 'Create Folder', 'zenboards')}
+      label={folderCreateLabel}
       open={openModal}
       onOpenChange={onRequestClose}
       formik={{
@@ -56,10 +69,12 @@ const CreateFolder = ({ openModal, onRequestClose, project_id, id }) => {
         initialValues: initialValues(id, folders),
         onSubmit: onSubmitHandler,
       }}
-      submitButtonLabel={__(id ? 'Update' : 'Create', 'zenboards')}
-      suffix="projects"
+      submitButtonLabel={submitFolderLabel}
+      disableSubmit={values => !values?.folder_title}
+			disableContent={__('Folder title is required', 'zenboards')}
+      suffix="folder"
     >
-      <CreateFolderForminner />
+      <CreateFolderFromInner />
     </ZBChakraModal>
   );
 };

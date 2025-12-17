@@ -35,13 +35,13 @@ export const removeMemberFromCard = createAsyncThunk('zenBoards/removeMemberFrom
         const { board_type, ...memberData } = payloadData;
         return makeRequest('remove_card_users', memberData)
             .then((res) => {
-                thunkAPI.dispatch(
-                    showNotification({
-                        message: __('Member removed from card successfully', 'zenboards'),
-                        isShow: true,
-                        type: 'success',
-                    })
-                );
+                // thunkAPI.dispatch(
+                //     showNotification({
+                //         message: __('Member removed from card successfully', 'zenboards'),
+                //         isShow: true,
+                //         type: 'success',
+                //     })
+                // );
                 return { res, board_id: payloadData.board_id, column_id: payloadData.column_id, card_id: payloadData.card_id, sprint_id: payloadData.sprint_id, board_type };
             })
     } catch (error) {

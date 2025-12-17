@@ -12,7 +12,7 @@ const Project = () => {
         <BookMark />
       </Flex>
 
-      <AssignedToMe />
+      {/* <AssignedToMe /> */}
     </Flex>
   );
 };

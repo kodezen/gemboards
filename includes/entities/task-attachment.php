@@ -3,6 +3,7 @@
 namespace ZenBoards\Entities;
 
 use ZenBoards\Classes\AbstractEntity;
+use ZenBoards\Classes\Datetime;
 
 class TaskAttachment extends AbstractEntity {
 
@@ -43,6 +44,11 @@ class TaskAttachment extends AbstractEntity {
 		return $this->get_prop( 'file_size', $context );
 	}
 
+	/**
+	 * @param string $context
+	 *
+	 * @return ?Datetime
+	 */
 	public function get_date_created_at( string $context = 'view' ) {
 		return $this->get_prop( 'created_at', $context );
 	}

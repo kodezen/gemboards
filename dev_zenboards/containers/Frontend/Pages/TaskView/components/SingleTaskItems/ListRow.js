@@ -17,12 +17,11 @@ import SelectAndAddMembers from '@ZBComponents/SelectAndAddMembers/index.js';
 import { RiCloseLargeLine } from 'react-icons/ri';
 import { MdPersonAddAlt1 } from 'react-icons/md';
 import moment from "moment";
+import { HiUserPlus } from 'react-icons/hi2';
 
 const ListRow = ({
     newTask,
     setNewTask,
-    formatDate,
-    setCurrentColumnId,
     column = {},
     setOpenTaskInput,
     isBacklog = false,
@@ -33,6 +32,7 @@ const ListRow = ({
     const { boardId } = useParams();
     const dispatch = useDispatch();
     const boards = useSelector((state) => state.boards);
+    const matchedBoard = boards.scrumBoards?.find((b) => Number(b.id) === Number(boardId));
     const [openAddDate, setOpenAddDate] = useState(false);
 
     const onSubmitHandler = (values, actions) => {
@@ -46,15 +46,26 @@ const ListRow = ({
             actions.setSubmitting(false)
             return;
         }
-        const { assignees, ...rest } = values;
-        dispatch(createCard({
-            ...rest,
-            labels: rest?.labels?.length > 0 ? rest?.labels : "",
-            due_date: rest?.due_date ? rest?.due_date : "",
-        })).then(async ({ payload }) => {
-            if (payload.res.id) {
 
-                const addPromises = assignees.map(item =>
+        const matchedBoard = boards.scrumBoards?.find((b) => Number(b.id) === Number(boardId));
+        const defaultColumnId = matchedBoard?.columns?.length > 0 ? matchedBoard.columns[0].id : 0;
+
+        const cardId = values.id || `temp-${Date.now()}`;
+
+        const payload = {
+            ...values,
+            id: cardId,
+            column_id: isBacklog ? 0 : (isBacklogSprint ? defaultColumnId : values.column_id || 0),
+            sprint_id: isBacklogSprint ? column?.id || 0 : 0,
+            labels: values?.labels?.length > 0 ? values.labels : "",
+            due_date: values?.due_date ? values.due_date : "",
+        };
+
+        const { assignees, ...rest } = payload;
+
+        dispatch(createCard(rest)).then(async ({ payload }) => {
+            if (payload?.res?.id) {
+                const addPromises = (assignees || []).map(item =>
                     dispatch(
                         addMemberToCard({
                             board_id: payload.boardId,
@@ -62,32 +73,41 @@ const ListRow = ({
                             card_id: payload.res.id,
                             user_id: item.id,
                         })
-                    ))
+                    ));
                 await Promise.all(addPromises);
-                actions.setSubmitting(false)
+                actions.setSubmitting(false);
                 setNewTask({ title: '', assignees: [], priority: '', dueDate: null });
                 setOpenTaskInput(false);
             } else {
-                actions.setSubmitting(false)
+                actions.setSubmitting(false);
                 setNewTask({ title: '', assignees: [], priority: '', dueDate: null });
                 setOpenTaskInput(false);
             }
-
         })
     }
 
-    const initialValues = useMemo(() => ({
-        column_id: isBacklog ? 0 : column?.id,
-        slug: "",
-        title: "",
-        board_id: boardId,
-        id: `temp-${Date.now()}`,
-        sprint_id: isBacklogSprint ? column?.id : 0,
-        sort_order: isBacklog ? backlogCards.length + 1 : column?.cards?.length + 1 ?? 1,
-        assignees: [],
-        priority: newTask?.priority || '',
-        due_date: newTask?.dueDate || ''
-    }), [column?.id, boardId, column?.cards?.length]);
+    const initialValues = useMemo(() => {
+        const matchedBoard = boards.scrumBoards?.find((b) => Number(b.id) === Number(boardId));
+        const defaultColumnId = matchedBoard?.columns?.length > 0 ? matchedBoard.columns[0].id : 0;
+        const defaultColumnCardsLength = matchedBoard?.columns?.length > 0 ? (matchedBoard.columns[0].cards?.length || 0) : 0;
+
+        const columnId = isBacklog ? 0 : (isBacklogSprint ? defaultColumnId : column?.id || defaultColumnId || 0);
+        const sprintId = isBacklogSprint ? column?.id || 0 : 0;
+        const sortOrder = isBacklog ? (backlogCards.length + 1) : (isBacklogSprint ? (defaultColumnCardsLength + 1) : (column?.cards?.length + 1 ?? 1));
+
+        return {
+            column_id: columnId,
+            slug: "",
+            title: "",
+            board_id: boardId,
+            id: `temp-${Date.now()}`,
+            sprint_id: sprintId,
+            sort_order: sortOrder,
+            assignees: [],
+            priority: newTask?.priority || '',
+            due_date: newTask?.dueDate || ''
+        };
+    }, [column?.id, boardId, column?.cards?.length, backlogCards.length, boards.scrumBoards]);
 
     return (
         <Formik
@@ -108,6 +128,7 @@ const ListRow = ({
                         gap="8px"
                         p="8px 12px 8px 0"
                         borderBottom="1px solid var(--zenboards-border-color)"
+                        className='zenboards-add-card-in-list'
                     >
                         <Flex flexBasis="70%" align="center" justifyContent="space-between" gap="8px">
                             <Input
@@ -180,10 +201,13 @@ const ListRow = ({
                                                     )}
                                                 </AvatarGroup>
                                             ) : (
-                                                <Text border="1px solid var(--zenboards-border-color)" borderRadius="4px" p={1}><MdPersonAddAlt1 /></Text>
+                                                <Text fontSize="14px" border="1px solid var(--zenboards-border-color)" borderRadius="4px" p="2px 4px" cursor="pointer">
+                                                    <Icon as={HiUserPlus} boxSize="16px" />
+                                                </Text>
                                             )}
                                         </>
                                     }
+                                    btnStyles={{ _hover: {bg: "var(--zenboards-secondary-color)"} }}
                                     btnIcon=""
                                     assignees={values?.assignees}
                                     addAction={(member) => {
@@ -303,7 +327,7 @@ const ListRow = ({
                                     onClick={() => {
                                         setFieldValue('priority', newTask?.priority || null);
                                         setFieldValue('due_date', newTask?.dueDate || null);
-                                        setFieldValue('column_id', column?.id);
+                                        setFieldValue('column_id', isBacklog ? 0 : (isBacklogSprint ? (matchedBoard?.columns?.[0]?.id ?? 0) : column?.id || 0));
                                         handleSubmit();
                                         setOpenTaskInput(false);
                                         setNewTask({ title: '', assignees: [], priority: '', dueDate: null });

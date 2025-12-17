@@ -6,9 +6,17 @@ use ZenBoards\Classes\AbstractAjaxHandler;
 use ZenBoards\Classes\Exception\ZenboardsException;
 use ZenBoards\Classes\Exception\ZenboardsInvalidArgumentException;
 use ZenBoards\Classes\PermissionResolver;
+use ZenBoards\Collections\BoardCollection;
+use ZenBoards\Collections\CardCollection;
 use ZenBoards\Collections\ProjectCollection;
 use ZenBoards\Collections\RoleCollection;
+use ZenBoards\Entities\CardAssignee;
+use ZenBoards\Entities\Column;
+use ZenBoards\Entities\Notification;
 use ZenBoards\Entities\Role;
+use ZenBoards\Entities\TaskAttachment;
+use ZenBoards\Entities\TaskChecklist;
+use ZenBoards\Entities\TaskChecklistGroup;
 use ZenBoards\Utils\Helper;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -347,9 +355,96 @@ class Project extends AbstractAjaxHandler {
 					"DELETE FROM {$wpdb->prefix}zenboards_roles WHERE object_id = %d AND object_type = 'project'", $id
 				)
 			);
-			// phpcs:enable
-
 			( new Role() )->clear_cache();
+
+			$board_ids = ( new BoardCollection( [
+				'per_page' => - 1,
+				'fields'   => 'ids',
+				'where'    => [
+					[
+						'key'   => 'project_id',
+						'value' => $id
+					]
+				]
+			] ) )->get_results();
+			$cards     = ( new CardCollection( [
+				'per_page' => - 1,
+				'where'    => [
+					[
+						'key'     => 'board_id',
+						'value'   => $board_ids,
+						'compare' => 'IN'
+					]
+				]
+			] ) )->get_results();
+
+			$task_ids            = array_map( fn( $card ) => $card->get_task_id(), $cards );
+			$card_ids            = array_map( fn( $card ) => $card->get_id(), $cards );
+			$board_ids_formatter = implode( ',', array_fill( 0, count( $board_ids ), '%d' ) );
+			$card_ids_formatter  = implode( ',', array_fill( 0, count( $card_ids ), '%d' ) );
+			$task_ids_formatter  = implode( ',', array_fill( 0, count( $task_ids ), '%d' ) );
+
+
+			$wpdb->query(
+				$wpdb->prepare(
+					"DELETE FROM {$wpdb->prefix}zenboards_boards WHERE project_id = %d", $id
+				)
+			);
+			$wpdb->query(
+				$wpdb->prepare(
+					"DELETE FROM {$wpdb->prefix}zenboards_folders WHERE project_id = %d", $id
+				)
+			);
+			$wpdb->query(
+				$wpdb->prepare(
+					"DELETE FROM {$wpdb->prefix}zenboards_columns WHERE board_id IN ($board_ids_formatter)", ...$board_ids
+				)
+			);
+			$wpdb->query(
+				$wpdb->prepare(
+					"DELETE FROM {$wpdb->prefix}zenboards_cards WHERE board_id IN ($board_ids_formatter)", ...$board_ids
+				)
+			);
+			$wpdb->query(
+				$wpdb->prepare(
+					"DELETE FROM {$wpdb->prefix}zenboards_card_assignees WHERE card_id IN ($card_ids_formatter)", ...$card_ids
+				)
+			);
+			$wpdb->query(
+				$wpdb->prepare(
+					"DELETE FROM {$wpdb->prefix}zenboards_task_checklists WHERE card_id IN ($card_ids_formatter)", ...$card_ids
+				)
+			);
+			$wpdb->query(
+				$wpdb->prepare(
+					"DELETE FROM {$wpdb->prefix}zenboards_task_checklist_groups WHERE card_id IN ($card_ids_formatter)", ...$card_ids
+				)
+			);
+			$wpdb->query(
+				$wpdb->prepare(
+					"DELETE FROM {$wpdb->prefix}zenboards_task_attachments WHERE task_id IN ($task_ids_formatter)", ...$task_ids
+				)
+			);
+			$wpdb->query(
+				$wpdb->prepare(
+					"DELETE FROM {$wpdb->prefix}zenboards_notifications WHERE object_type = 'task' AND object_id IN ($task_ids_formatter)", ...$task_ids
+				)
+			);
+			foreach ( $task_ids as $task_id ) {
+				wp_delete_post( $task_id, true );
+			}
+			// phpcs:enable
+			( new Role() )->clear_cache();
+			( new \ZenBoards\Entities\Board() )->clear_cache();
+			( new \ZenBoards\Entities\Folder() )->clear_cache();
+			( new Column() )->clear_cache();
+			( new \ZenBoards\Entities\Card() )->clear_cache();
+			( new CardAssignee() )->clear_cache();
+			( new TaskChecklistGroup() )->clear_cache();
+			( new TaskChecklist() )->clear_cache();
+			( new TaskAttachment() )->clear_cache();
+			( new Notification() )->clear_cache();
+
 
 			wp_send_json_success( [ 'message' => __( 'Project deleted successfully.', 'zenboards' ) ] );
 		} catch ( ZenboardsException $e ) {

@@ -164,25 +164,25 @@ const ColumnCard = ({
             positioning={{ placement: "bottom-end" }}
             items={[
                 {
-                    label: __("Edit", "zenboards"), value: "edit", icon: <MdOutlineEdit />,
+                    label: __("Edit", "zenboards"), value: "edit", icon: MdOutlineEdit,
                     onClick: () => setIsEditingTitle(true)
                 },
-                { label: __("Duplicate", "zenboards"), value: "duplicate", icon: <HiOutlineDuplicate />, tag: __('Coming Soon', 'zenboards'), disabled: true, },
+                { label: __("Duplicate", "zenboards"), value: "duplicate", icon: HiOutlineDuplicate, tag: __('Coming Soon', 'zenboards'), disabled: true, },
                 {
                     label: __("Share", "zenboards"),
                     value: "share",
-                    icon: <IoShareOutline />,
+                    icon: IoShareOutline,
 
                     onClick: () => {
                         copyToClipboard(site_url + `/workspace/boards/${boardId}/?task_id=${taskId}&title=${(titleDraft || '').toLocaleLowerCase().replace(/\s+/g, '_')}`)
                     },
                 },
-                { label: __("Move", "zenboards"), value: "move", icon: <IoShuffle />, tag: __('Coming Soon', 'zenboards'), onClick: () => { } },
-                { label: __("Archive", "zenboards"), value: "archive", icon: <LuArchive />, tag: __('Coming Soon', 'zenboards'), disabled: true, onClick: () => dispatch(archiveCard({ columnId, cardId, boardId, sprintId: cardData?.sprint_id })) },
+                { label: __("Move", "zenboards"), value: "move", icon: IoShuffle, tag: __('Coming Soon', 'zenboards'), onClick: () => { } },
+                { label: __("Archive", "zenboards"), value: "archive", icon: LuArchive, tag: __('Coming Soon', 'zenboards'), disabled: true, onClick: () => dispatch(archiveCard({ columnId, cardId, boardId, sprintId: cardData?.sprint_id })) },
                 {
                     label: __("Delete", "zenboards"),
                     value: "delete",
-                    icon: <FaRegTrashCan />,
+                    icon: FaRegTrashCan,
                     styles: { color: 'fg.error', _hover: { bg: 'bg.error', color: 'fg.error' } },
                     onClick: () => dispatch(deleteCard({ columnId, cardId, boardId, sprintId: cardData?.sprint_id })),
                 },

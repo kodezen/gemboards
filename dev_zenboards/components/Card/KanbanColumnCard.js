@@ -37,7 +37,7 @@ const KanbanColumnCard = ({
     formCard,
     setOpenAddDate,
 }) => {
-    const boards = useSelector(state => state.boards.data)
+    const boards = useSelector(state => state.boards.data);
     return (
         <>
             {isListTab ? (
@@ -52,6 +52,7 @@ const KanbanColumnCard = ({
                                     backgroundColor: isMenuOpen || isRowHovered ? 'var(--zenboards-secondary-color)' : undefined,
                                     transition: "background-color 0.2s ease-in-out"
                                 }}
+                                className='zenboards-kanban-single-card-in-list'
                             >
                                 <Table.Cell htmlWidth="55%" cursor="pointer" padding="8px 12px">
                                     <ColumnCardTitle
@@ -78,7 +79,7 @@ const KanbanColumnCard = ({
                                         cardData={cardData}
                                         projectID={boards?.length && boards.find(item => Number(item.id) === Number(boardId))?.project_id}
                                         boardType={boards?.length && boards.find(item => Number(item.id) === Number(boardId))?.board_type}
-                                        btnStyles={{ bg: "var(--zenboards-secondary-color)", color: "var(--zenboards-font-black)", minWidth: "auto", width: "auto", borderRadius: "full" }}
+                                        btnStyles={{ color: "var(--zenboards-font-black)", minWidth: "auto", width: "auto", borderRadius: "full" }}
                                     />
                                 </Table.Cell>
 
@@ -117,6 +118,7 @@ const KanbanColumnCard = ({
                     onMouseEnter={() => setIsRowHovered(true)}
                     onMouseLeave={() => setIsRowHovered(false)}
                     {...listeners}
+                    className='zenboards-kanban-single-card-in-grid'
                 >
                     <ColumnCardTitle
                         isEditingTitle={isEditingTitle}
@@ -143,7 +145,7 @@ const KanbanColumnCard = ({
                                 projectID={boards?.length && boards?.find(item => Number(item.id) === Number(boardId))?.project_id}
                                 boardType={boards?.length && boards?.find(item => Number(item.id) === Number(boardId))?.board_type}
                                 cardData={cardData}
-                                btnStyles={{ mt: !hasAssignees ? "-16px" : "-12px", padding: !hasAssignees && !isListTab ? "4px" : "0px", border: !hasAssignees ? "1px solid var(--zenboards-border-color)" : "none" }}
+                                btnStyles={{ mt: !hasAssignees ? "-4px" : "-2px", padding: !hasAssignees && !isListTab ? "4px" : "0px", border: !hasAssignees ? "1px solid var(--zenboards-border-color)" : "none" }}
                                 height="20px"
                             />
 

@@ -18,9 +18,11 @@ import { FaRegTrashAlt } from 'react-icons/fa';
 import { LuPencil } from 'react-icons/lu';
 import { folderIcon, projectIcon, scrumIcon } from '../../../assets/icons';
 import { plusIcon } from '../../../assets/staticIcons';
+import { fetchMenus } from '@ZBRedux/slices/menuSlice/menuSlice';
 
 const ProjectMenus = ({ setId, setOpenModal, toggleOpen, loading }) => {
     const projects = useSelector(state => state.projects);
+    const menu = useSelector(state => state.menu.data);
     const navigate = useNavigate();
     const location = useLocation();
     const [openFolders, setOpenFolders] = useState(() => {
@@ -47,7 +49,7 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen, loading }) => {
 
     const toggleProject = (projectId) => {
         setOpenProjects((prev) => {
-            const newOpenProjects = prev.includes(projectId) ? prev.filter((id) => id !== projectId) : [...prev, projectId];
+            const newOpenProjects = { ...prev, [projectId]: !prev[projectId] };
             localStorage.setItem('zenboards_open_projects', JSON.stringify(newOpenProjects));
             return newOpenProjects;
         });
@@ -55,14 +57,16 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen, loading }) => {
 
     const toggleFolder = (folderId) => {
         setOpenFolders((prev) => {
-            const newOpenFolders = prev.includes(folderId) ? prev.filter((id) => id !== folderId) : [...prev, folderId];
+            const newOpenFolders = { ...prev, [folderId]: !prev[folderId] };
             localStorage.setItem('zenboards_open_folders', JSON.stringify(newOpenFolders));
             return newOpenFolders;
         });
     };
 
     const handleDelete = (id) => {
-        dispatch(deleteProject(id));
+        dispatch(deleteProject(id)).then(() => {
+            dispatch(fetchMenus())
+        });
         dispatch(showNotification({
             message: __('Project deleted successful.', 'zenboards'),
             isShow: true,
@@ -119,7 +123,7 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen, loading }) => {
 
     return (
         <>
-            <Flex justify="space-between" align="center" gap={1} padding="8px 0" m="4px 0">
+            <Flex justify="space-between" align="center" gap={1} padding="8px 16px 8px 0" m="4px 0">
                 <Text fontSize="12px" fontWeight="500" lineHeight="16px" color="var(--zenboards-font-color)" p={1}>
                     {__('PROJECT', 'zenboards')}
                 </Text>
@@ -144,7 +148,7 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen, loading }) => {
                 <SidebarSkeleton />
             ) : (
                 <>
-                    {(current_user_can.manage_options && projects.data?.length === 0) && (
+                    {(current_user_can.manage_options && menu?.length === 0) && (
                         <>
                             {current_user_can.manage_options && (
                                 <Button
@@ -159,7 +163,6 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen, loading }) => {
                                     lineHeight="16px"
                                     color="var(--zenboards-font-black)"
                                     justifyContent="flex-start"
-                                    ml={4}
                                     _hover={{ bg: "var(--zenboards-secondary-color)" }}
                                     onClick={() => setOpenModal(true)}
                                 >
@@ -169,13 +172,7 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen, loading }) => {
                         </>
                     )}
 
-                    {(!current_user_can.manage_options && projects.data?.length === 0) && (
-                        <Text fontSize="14px" fontWeight="500" lineHeight="16px" textAlign="center" padding=" 0 16px 0px 16px">
-                            {__(`You don't have any projects assigned yet.`, 'zenboards')}
-                        </Text>
-                    )}
-
-                    <Box maxHeight="calc(100% - 182px)" overflowY="auto" padding="0px 0px 16px 0px"
+                    <Box maxHeight="calc(100% - 86px)" overflowY="auto" padding="0px 0px 16px 0px"
                         css={{
                             '&::-webkit-scrollbar': {
                                 width: '8px',
@@ -189,9 +186,9 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen, loading }) => {
                             },
                         }}
                     >
-                        {projects.data?.length > 0 && projects.data.map((project, index, array) => {
+                        {menu?.length > 0 && menu.map((project, index) => {
                             return (
-                                <React.Fragment key={project?.id}>
+                                <React.Fragment key={index}>
                                     <Flex
                                         alignItems="center"
                                         justifyContent="space-between"
@@ -210,7 +207,7 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen, loading }) => {
                                         cursor="pointer"
                                     >
                                         <Flex gap={2} alignItems="center">
-                                            <Text
+                                            <Box
                                                 background={project?.color}
                                                 fontSize="10px"
                                                 fontWeight="600"
@@ -220,11 +217,11 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen, loading }) => {
                                                 padding="3px 6px"
                                             >
                                                 {reactRenderIcon(project?.icon)}
-                                            </Text>
+                                            </Box>
 
                                             {toggleOpen && (
                                                 <Text fontSize="14px" fontWeight="500" lineHeight="20px">
-                                                    {project?.title}
+                                                    {project?.name}
                                                 </Text>
                                             )}
                                         </Flex>
@@ -237,7 +234,7 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen, loading }) => {
                                                     {
                                                         label: __('Update', 'zenboards'),
                                                         value: 'update',
-                                                        icon: <LuPencil />,
+                                                        icon: LuPencil,
                                                         onClick: () => {
                                                             setId(project?.id);
                                                             setOpenModal(true);
@@ -246,7 +243,7 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen, loading }) => {
                                                     {
                                                         label: __('Delete', 'zenboards'),
                                                         value: 'delete',
-                                                        icon: <FaRegTrashAlt />,
+                                                        icon: FaRegTrashAlt,
                                                         styles: {
                                                             color: 'fg.error',
                                                             _hover: { bg: 'bg.error', color: 'fg.error' },
@@ -257,7 +254,7 @@ const ProjectMenus = ({ setId, setOpenModal, toggleOpen, loading }) => {
                                             />
 
                                             <ZBMenu
-                                                open={plusIcon()}
+                                                open={plusIcon}
                                                 btnStyles={{ height: "auto", minWidth: "auto" }}
                                                 variant="plain"
                                                 positioning={{

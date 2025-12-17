@@ -108,3 +108,43 @@ export const cancelSm = {
     justifyContent: "flex-start",
     boxShadow: "0 0 0 1px #CBD1D7 inset;",
 }
+
+export const createBtn = {
+    bg: "var(--zenboards-primary-color)",
+    lineHeight: "20px",
+    fontSize: "14px",
+    fontWeight: "400",
+    width: "auto",
+    height: "auto",
+    minWidth: "auto",
+    padding: "8px 14px",
+}
+
+export const cancelBtn = {
+    bg: "transparent",
+    color: "var(--zenboards-font-black)",
+    border: "1px solid var(--zenboards-border-color)",
+    lineHeight: "20px",
+    fontSize: "14px",
+    fontWeight: "400",
+    width: "auto",
+    height: "auto",
+    minWidth: "auto",
+    padding: "8px 14px",
+}
+
+export const commonInput = {
+    color: "var(--zenboards-font-black) !important" ,
+    borderColor: "var(--zenboards-border-color)" ,
+    outline: "var(--zenboards-primary-color)" ,
+    _active: "var(--zenboards-primary-color)" ,
+    _focus: { borderColor: "var(--zenboards-primary-color)"}
+}
+
+export const xCloseBtn = {
+    size: "xs" ,
+    color: "var(--zenboards-font-color)" ,
+    bg: "transparent" ,
+    border: "1px solid var(--zenboards-border-color)" ,
+    _hover: {bg: "var(--zenboards-secondary-color)"},
+}

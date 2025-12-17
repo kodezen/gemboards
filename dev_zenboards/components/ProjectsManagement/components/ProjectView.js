@@ -12,32 +12,19 @@ import ComingSoon from '@ZBComponents/ComingSoon';
 const ProjectView = () => {
     const { projectId } = useParams();
     const navigate = useNavigate();
-    const projects = useSelector(state => state.projects.data);
-    const folders = useSelector(state => state.projects.folders);
-    const boards = useSelector(state => state.boards.data || []);
+    const menu = useSelector(state => state.menu.data);
+    const project = menu.find(item => Number(item.id) === Number(projectId))
+    const folders = project?.folders ?? [];
+    const boards = project?.boards ?? [];
 
-    const currentProject = projects.find(
-        project => Number(project.id) === Number(projectId)
-    );
-
-    if (!currentProject) return <HStack gap="5">
+    if (!project) return <HStack gap="5">
         <SkeletonCircle size="5" />
         <Skeleton height="5" />
     </HStack>;
 
-    const projectFolders = folders.filter(
-        folder => Number(folder.project_id) === Number(projectId)
-    );
-
-    const projectBoards = boards.filter(
-        board =>
-            Number(board.project_id) === Number(projectId) &&
-            Number(board.folder_id) === 0
-    );
-
     return (
         <>
-            {projectBoards.length === 0 && projectFolders.length === 0 ? (
+            {folders.length === 0 && boards.length === 0 ? (
                 <NoData
                     title={__('No item found!', 'zenboards')}
                     subTitle={__('No folders or boards found for this project.', 'zenboards')}
@@ -69,10 +56,10 @@ const ProjectView = () => {
                     </BoxView>
 
                     <BoxView title={__("List", "zenboards")}>
-                        {projectBoards.length > 0 ? (
+                        {project?.boards?.length > 0 ? (
                             <>
-                                {projectBoards.map((board, index, array) => (
-                                    <Flex direction="column" alignItems="flex-start" mb={index === array.length - 1 ? 0 : 2}>
+                                {project?.boards?.map((board, index, array) => (
+                                    <Flex key={index} direction="column" alignItems="flex-start" mb={index === array.length - 1 ? 0 : 2}>
                                         <Button
                                             key={board.id}
                                             variant="plain"
@@ -81,7 +68,7 @@ const ProjectView = () => {
                                             p={0}
                                             onClick={() => navigate(`/boards/${board.id}`)}
                                         >
-                                            <MdOutlineChecklist /> {board?.title}
+                                            <MdOutlineChecklist /> {board?.name}
                                         </Button>
                                     </Flex>
                                 ))}
@@ -92,15 +79,10 @@ const ProjectView = () => {
                             </Text>
                         )}
 
-                        {projectFolders.length > 0 && (
+                        {project?.folders?.length > 0 && (
                             <>
                                 <Flex direction="column" alignItems="flex-start" gap={2} mt={6}>
-                                    {projectFolders.map(folder => {
-                                        const folderBoards = boards.filter(
-                                            board =>
-                                                Number(board.project_id) === Number(projectId) &&
-                                                Number(board.folder_id) === Number(folder.id)
-                                        );
+                                    {project?.folders?.map(folder => {
 
                                         return (
                                             <React.Fragment key={folder.id} >
@@ -114,25 +96,22 @@ const ProjectView = () => {
                                                     }
                                                 >
                                                     <CiFolderOn />
-                                                    {folder?.title}
+                                                    {folder?.name}
                                                 </Button>
 
-                                                {folderBoards.length > 0 ? (
+                                                {folder?.boards?.length > 0 ? (
                                                     <>
-                                                        {folderBoards.map(board => (
-                                                            <Button
-                                                                key={board.id}
+                                                        {folder?.boards?.map((board, idx) => (
+                                                            <Flex
+                                                                as="button"
+                                                                key={idx}
+                                                                onClick={() => navigate(`/boards/${board.id}`)}
+                                                                cursor="pointer"
                                                                 variant="plain"
-                                                                minWidth="auto"
-                                                                height="auto"
-                                                                p={0}
-                                                                marginLeft="24px"
-                                                                onClick={() =>
-                                                                    navigate(`/boards/${board.id}`)
-                                                                }
+                                                                gap={2}
                                                             >
-                                                                <MdOutlineChecklist /> {board?.title}
-                                                            </Button>
+                                                                <MdOutlineChecklist /> {board?.name}
+                                                            </Flex>
                                                         ))}
                                                     </>
                                                 ) : (

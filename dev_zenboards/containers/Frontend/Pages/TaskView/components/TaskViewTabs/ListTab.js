@@ -1,6 +1,6 @@
 import React from "react";
 import { __ } from "@wordpress/i18n";
-import { Box, Button, Flex, Icon, Input, Text } from "@chakra-ui/react";
+import { Box, Button, Flex, Icon, } from "@chakra-ui/react";
 import {
     closestCenter,
     rectIntersection,
@@ -13,10 +13,10 @@ import {
 } from "@dnd-kit/sortable";
 import { GoPlus } from "react-icons/go";
 import SortableColumn from "../SortableColumn/SortableColumn";
-import ItemBackground from "@ZBComponents/ItemBackground/ItemBackground";
 import AddColumnListForm from "../AddColumnListForm";
 import SortableListPlaceholder from "../SortableListPlaceholder";
 import ListTabSkeleton from "@ZBComponents/Skeletons/ListTabSkeleton";
+import SeeMore from "../../SeeMore";
 
 /**
  * ListTab Component
@@ -38,19 +38,21 @@ const ListTab = ({
     setCurrentColumnId,
     setColumns,
     isLoading,
+    hasMore,
+    handleScroll,
 }) => {
     return (
         <>
             {isLoading ? (
                 <ListTabSkeleton />
             ) : (
-                <Box overflowY="auto">
+                <Box height="calc(100vh - 154px)" overflowY="auto" onScroll={handleScroll}>
                     <Flex
                         direction="column"
                         padding="16px 12px 16px 16px"
                         gap="16px"
                         alignItems="flex-start"
-                        height="calc(100vh - 186px)"
+                        // height="calc(100vh - 186px)"
                     >
                         <DndContext
                             sensors={sensors}
@@ -139,7 +141,6 @@ const ListTab = ({
                             justifyContent="center"
                             borderRadius="4px"
                             p="2px"
-                            width="100%"
                             onClick={() => setOpenColumnInput(true)}
                         >
                             {!openColumnInput && (
@@ -165,6 +166,8 @@ const ListTab = ({
                             )}
                         </Flex>
                     </Flex>
+
+                    <SeeMore isLoading={isLoading} columns={columns} hasMore={hasMore} />
                 </Box>
             )}
         </>

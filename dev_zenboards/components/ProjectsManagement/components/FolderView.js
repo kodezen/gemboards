@@ -12,15 +12,15 @@ import UpgradeToPro from '@ZBComponents/ZBProTags/UpgradeToPro';
 import { is_pro } from '@ZBUtils/helper';
 import { upgradeProModal } from '@ZBRedux/slices/upgradeToProSlice/upgradeToProSlice';
 import UpgradeToProBox from '@ZBComponents/ZBProTags/UpgradeToProBox';
+import { getFolder } from '@ZBRedux/slices/projectSlice/folderActions';
 
 const FolderView = () => {
     const { projectId, folderId } = useParams();
-    const projects = useSelector(state => state.projects.data);
-    const folders = useSelector(state => state.projects.folders);
+    const menu = useSelector(state => state.menu.data);
     const isUpgradeModalOpen = useSelector(state => state.upgradeToPro?.show_upgrade_modal || false);
-    const boards = useSelector(state => state.boards.data || []);
     const navigate = useNavigate();
     const dispatch = useDispatch();
+    const folder = menu.find(item => Number(item.id) === Number(projectId))?.folders?.find(item => Number(item.id) === Number(folderId) && item);
 
     if (!is_pro) {
         useEffect(() => {
@@ -34,23 +34,11 @@ const FolderView = () => {
         return null;
     }
 
-    const currentFolder = folders?.find(
-        folder =>
-            Number(folder.project_id) === Number(projectId) &&
-            Number(folder.id) === Number(folderId)
-    );
-
-    if (!currentFolder) return <Text fontSize="16px" fontWeight="400" color="var(--zenboards-font-color)">{__("Folder not found.", "zenboards")}</Text>;
-
-    const folderBoards = boards.filter(
-        board =>
-            Number(board.project_id) === Number(projectId) &&
-            Number(board.folder_id) === Number(currentFolder.id)
-    );
+    if (!folder) return <Text fontSize="16px" fontWeight="400" color="var(--zenboards-font-color)">{__("Folder not found.", "zenboards")}</Text>;
 
     return (
         <>
-            {folderBoards.length > 0 ? (
+            {folder ? (
                 <Flex flexWrap="wrap" gap={4} p={4} width={{ base: "100%", sm: "100%", md: "100%", xl: "1024px" }} margin="0 auto">
                     <BoxView title={__("Recently open", "zenboards")}>
                         <Flex
@@ -77,7 +65,7 @@ const FolderView = () => {
                     </BoxView>
 
                     <BoxView title={__("List", "zenboards")}>
-                        {folderBoards.map((board, index) => (
+                        {folder?.boards?.length > 0 ? folder?.boards?.map((board, index) => (
                             <Flex direction="column" alignItems="flex-start" gap={2} key={index}>
                                 <Button
                                     key={index}
@@ -90,10 +78,15 @@ const FolderView = () => {
                                         navigate(`/boards/${board.id}`)
                                     }
                                 >
-                                    <MdOutlineChecklist /> {board?.title}
+                                    <MdOutlineChecklist /> {board?.name}
                                 </Button>
                             </Flex>
-                        ))}
+                        )) : (
+                            <NoData
+                                title={__('No item found!', 'zenboards')}
+                                subTitle={__('No boards found for this folder.', 'zenboards')}
+                            />
+                        )}
                     </BoxView>
 
                     <BoxView title={__("Status overview", "zenboards")}>

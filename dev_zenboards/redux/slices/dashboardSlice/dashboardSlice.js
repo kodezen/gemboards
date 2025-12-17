@@ -2,28 +2,18 @@ import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import { API, handleSliceError, namespace } from "@ZBUtils/helper";
 import { __ } from "@wordpress/i18n";
 
-export const getDashboardOverview = createAsyncThunk(
-  "zenboards/getDashboardOverview",
+export const getDashboardStatus = createAsyncThunk(
+  "zenboards/getDashboardStatus",
   async (_, thunkAPI) => {
     try {
-      const response = await API.get(`${namespace}dashboard/overview`);
+      const response = await API.get(`${namespace}dashboard/stats`);
       return response.data;
     } catch (error) {
       return handleSliceError(thunkAPI, error);
     }
   }
 );
-export const getDashboardStatusOverview = createAsyncThunk(
-  "zenboards/getDashboardStatusOverview",
-  async (_, thunkAPI) => {
-    try {
-      const response = await API.get(`${namespace}dashboard/status-overview`);
-      return response.data;
-    } catch (error) {
-      return handleSliceError(thunkAPI, error);
-    }
-  }
-);
+
 export const getDashboardWeekTasks = createAsyncThunk(
   "zenboards/getDashboardWeekTasks",
   async (_, thunkAPI) => {
@@ -48,13 +38,10 @@ const dashboardSlice = createSlice({
     reducers: {},
     extraReducers: (builder) => {
         builder
-            .addCase(getDashboardOverview.fulfilled, (state, action) => {
-                state.data.overview = action.payload;
-            })
             .addCase(getDashboardWeekTasks.fulfilled, (state, action) => {
                 state.data.weekTasks = action.payload;
             })
-            .addCase(getDashboardStatusOverview.fulfilled, (state, action) => {
+            .addCase(getDashboardStatus.fulfilled, (state, action) => {
                 state.data.statusOverview = action.payload;
             })
     }

@@ -1,7 +1,7 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import { handleSliceError, makeRequest } from "@ZBUtils/helper";
 import { __ } from "@wordpress/i18n";
-import { createFolder, deleteFolder, getFolders } from "./folderActions";
+import { createFolder, deleteFolder, getFolder, getFolders } from "./folderActions";
 
 export const createProject = createAsyncThunk('zenBoards/createProject', async (formData, thunkAPI) => {
     return await makeRequest('create_project', formData)
@@ -11,6 +11,12 @@ export const createProject = createAsyncThunk('zenBoards/createProject', async (
 
 export const getProjects = createAsyncThunk('zenBoards/getProjects', async (_, thunkAPI) => {
     return await makeRequest('get_projects')
+        .then((res) => res)
+        .catch((error) => handleSliceError(thunkAPI, error));
+});
+
+export const getProject = createAsyncThunk('zenBoards/getProject', async (id, thunkAPI) => {
+    return await makeRequest('get_project', {id})
         .then((res) => res)
         .catch((error) => handleSliceError(thunkAPI, error));
 });
@@ -91,6 +97,13 @@ const tasksSlice = createSlice({
             .addCase(getProjects.fulfilled, (state, action) => {
                 state.data = action.payload;
             })
+            .addCase(getProject.fulfilled, (state, action) => {
+                if(state.data.find(item => Number(item.id) === Number(action.payload.id))) {
+                    state.data = [...state.data.map(item => Number(item.id) === Number(action.payload.id) ? {...item, ...action.payload} : item)];
+                } else {
+                    state.data = [...state.data, action.payload];
+                }
+            })
             .addCase(deleteProject.fulfilled, (state, action) => {
                 const deletedProjectId = action.payload;
                 state.data = state.data.filter(item => Number(item?.id) !== Number(deletedProjectId));
@@ -131,6 +144,13 @@ const tasksSlice = createSlice({
             })
             .addCase(getFolders.fulfilled, (state, action) => {
                 state.folders = action.payload;
+            })
+            .addCase(getFolder.fulfilled, (state, action) => {
+                if(state.folders.find(item => Number(item.id) === Number(action.payload.id))) {
+                    state.folders = [...state.folders.map(item => Number(item.id) === Number(action.payload.id) ? {...item, ...action.payload} : item)];
+                } else {
+                    state.folders = [...state.folders, action.payload];
+                }
             })
             .addCase(deleteFolder.fulfilled, (state, action) => {
                 state.folders = state.folders.filter(item => Number(item.id) !== Number(action.payload));

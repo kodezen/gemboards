@@ -1,8 +1,9 @@
+import React from 'react';
 import { Flex, Text, Box } from '@chakra-ui/react';
 import { __ } from '@wordpress/i18n';
 import BoxView from '@ZBComponents/BoxView/BoxView';
-import React from 'react';
 import { Cell, Pie, PieChart, Tooltip, Legend } from 'recharts';
+import { BsClipboard2Data } from 'react-icons/bs';
 
 const COLORS_MAP = {
   "To Do": "var(--zenboards-border-color)",
@@ -14,11 +15,12 @@ const StatusOverview = ({ statusOverview }) => {
 
   const data = statusOverview?.map(item => ({
     name: item.title,
-    value: parseInt(item.card_count),
-  }));
+    value: parseInt(item.card_count, 10) || 0,
+  })) || [];
+
+  const total = data.reduce((sum, entry) => sum + (entry.value || 0), 0);
 
   const renderCenterLabel = () => {
-    const total = data?.reduce((sum, entry) => sum + entry.value, 0);
     return (
       <text
         x="120"
@@ -92,39 +94,64 @@ const StatusOverview = ({ statusOverview }) => {
 
   return (
     <BoxView title={__("Status overview", "zenboards")} width="calc(50% - 8px)">
-      <PieChart width={400} height={400}>
-        <Pie
-          data={data}
-          cx={120}
-          cy={200}
-          innerRadius={80}
-          outerRadius={100}
-          fill="#8884d8"
-          paddingAngle={0}
-          dataKey="value"
-          stroke="#fff"
-          strokeWidth={0}
-          isAnimationActive={false}
-          startAngle={90}
-          endAngle={-270}
-          label={renderCenterLabel}
-        >
-          {data?.map((entry, index) => (
-            <Cell
-              key={`cell-${index}`}
-              fill={COLORS_MAP[entry.name] || '#ccc'}
-            />
-          ))}
-        </Pie>
+      {data?.length > 0 && total > 0 ? (
+        <PieChart width={400} height={400}>
+          <Pie
+            data={data}
+            cx={120}
+            cy={200}
+            innerRadius={80}
+            outerRadius={100}
+            fill="#8884d8"
+            paddingAngle={0}
+            dataKey="value"
+            stroke="#fff"
+            strokeWidth={0}
+            isAnimationActive={false}
+            startAngle={90}
+            endAngle={-270}
+            label={renderCenterLabel}
+          >
+            {data?.map((entry, index) => (
+              <Cell
+                key={`cell-${index}`}
+                fill={COLORS_MAP[entry.name] || '#ccc'}
+              />
+            ))}
+          </Pie>
 
-        <Tooltip content={<CustomTooltip />} />
-        <Legend
-          layout="vertical"
-          verticalAlign="middle"
-          align="right"
-          content={renderLegend}
-        />
-      </PieChart>
+          <Tooltip content={<CustomTooltip />} />
+
+          <Legend
+            layout="vertical"
+            verticalAlign="middle"
+            align="right"
+            content={renderLegend}
+          />
+        </PieChart>
+      ) : (
+        <Flex
+          flexDirection='column'
+          justifyContent='center'
+          alignItems='center'
+          padding='24px 16px'
+          gap={4}
+          height='100%'
+        >
+          <BsClipboard2Data size={30} />
+          <Text fontWeight='600'>
+            {__('Nothing to show yet', 'zenboards')}
+          </Text>
+          <Text
+            textAlign='center'
+            paddingInline={4}
+            fontSize='0.875rem'
+            color='var(--zenboards-gray-color)'
+          >
+            {__('No items have been opened. Open an item to view its status here.', 'zenboards')}
+          </Text>
+        </Flex>
+      )}
     </BoxView>
   );
 };

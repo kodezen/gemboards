@@ -4,7 +4,7 @@ import { __ } from '@wordpress/i18n';
 import { IoCloseSharp } from 'react-icons/io5';
 import { useNavigate } from 'react-router-dom';
 
-const ColumnCardTitle = ({ isEditingTitle, boardId, taskId, titleDraft, handleDone, isMenuOpen, isRowHovered, columnMenu, columnTile, setIsEditingTitle, isListTab, setOpenCardId }) => {
+const ColumnCardTitle = ({ isEditingTitle, boardId, taskId, titleDraft, handleDone, isMenuOpen, isRowHovered, columnMenu, columnTile, setIsEditingTitle, isListTab, setOpenCardId, }) => {
     const navigate = useNavigate();
     
     return (

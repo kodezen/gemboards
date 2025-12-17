@@ -14,6 +14,7 @@
 
 use ZenBoards\API;
 use ZenBoards\hooks\Activity;
+use ZenBoards\hooks\Board;
 use ZenBoards\hooks\Dashboard;
 use ZenBoards\hooks\Menu;
 use ZenBoards\Installer;
@@ -114,6 +115,7 @@ final class ZenBoards {
 		Activity::init();
 		Menu::init();
 		Dashboard::init();
+		Board::init();
 	}
 
 	public function set_global_settings() {

@@ -8,9 +8,7 @@ import { updateCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
 import { Box, Button, Editable, Flex, IconButton, Table } from '@chakra-ui/react';
 import { primaryBtn } from '../../../../../../../assets/scss/chakra';
 import ListRow from '../../components/SingleTaskItems/ListRow';
-import { tableHeaderData } from '../helper';
 import ZBMenu from '@ZBComponents/Chakra/ZBMenu';
-import ZBTable from '@ZBComponents/Chakra/ZBTable';
 import SortableCard from '@ZBComponents/Card/SortableCard';
 import { deleteSprint, updateSprint } from '@ZBRedux/slices/BoardSlice/sprints/sprints';
 import { handleDragEnd } from '../../helper';
@@ -186,7 +184,7 @@ export default function BacklogSprint({
                     padding="4px"
                     borderRadius="4px"
                     height="32px"
-                    bg="#DCFFF1"
+                    bg="#22a06b0f"
                 >
                     <Flex
                         justifyContent="space-between"
@@ -195,8 +193,8 @@ export default function BacklogSprint({
                     >
                         <Editable.Root defaultValue={column?.title || "Click to edit"}>
                             <Editable.Preview
-                                bg="#BAF3DB"
-                                color="#1F845A"
+                                bg="#22A06B"
+                                color="#fff"
                                 fontWeight="500"
                                 fontSize="12px"
                                 lineHeight="16px"
@@ -230,7 +228,7 @@ export default function BacklogSprint({
                                     {
                                         label: __("Delete", "zenboards"),
                                         value: "delete",
-                                        icon: <LuArchive />,
+                                        icon: LuArchive,
                                         styles: {
                                             color: "fg.error",
                                             _hover: { bg: "bg.error", color: "fg.error" },
@@ -340,7 +338,7 @@ export default function BacklogSprint({
                         formatDate={formatDate}
                         newTask={newTask}
                         setNewTask={setNewTask}
-                        isBacklog={true}
+                        isBacklog={false}
                         isBacklogSprint={true}
                         setCurrentColumnId={setCurrentColumnId}
                         column={column}

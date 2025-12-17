@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { __ } from '@wordpress/i18n';
 import { Flex, Input, Span, Text } from '@chakra-ui/react';
 import { Field, useFormikContext } from 'formik';
@@ -55,6 +55,19 @@ const CompleteSprintForm = ({ completeSprintOptions }) => {
 
 const CompleteSprint = ({ isOpen, onClose, completeSprintOptions, getInitialValues, currentBoard, currentSprint }) => {
     const dispatch = useDispatch();
+    const hasOpenCards = useMemo(() => {
+        if (!currentBoard?.columns || !currentSprint?.id) return false;
+
+        const completedColumnId = Number(currentBoard.completed_column_id);
+
+        return currentBoard.columns.some(column => {
+            if (Number(column.id) === completedColumnId) return false;
+
+            return column.cards?.some(card =>
+                Number(card.sprint_id) === Number(currentSprint.id)
+            );
+        });
+    }, [currentBoard, currentSprint]);
 
     return (
         <ReactModalFormik
@@ -69,37 +82,39 @@ const CompleteSprint = ({ isOpen, onClose, completeSprintOptions, getInitialValu
             formik={{
                 initialValues: getInitialValues(),
                 onSubmit: (values, { setSubmitting }) => {
-                    if (!values.move_cards) {
-                        dispatch(showNotification({
-                            message: __('Please select where to move cards', 'zenboards'),
-                            isShow: true,
-                            type: 'error'
-                        }));
-                        setSubmitting(false);
-                        return;
-                    }
+                    if (hasOpenCards) {
+                        if (!values.move_cards) {
+                            dispatch(showNotification({
+                                message: __('Please select where to move cards', 'zenboards'),
+                                isShow: true,
+                                type: 'error'
+                            }));
+                            setSubmitting(false);
+                            return;
+                        }
 
-                    if (values.move_cards === 'new_sprint' && !values?.title) {
-                        dispatch(showNotification({
-                            message: __('Sprint title is required', 'zenboards'),
-                            isShow: true,
-                            type: 'error'
-                        }));
-                        setSubmitting(false);
-                        return;
+                        if (values.move_cards === 'new_sprint' && !values?.title) {
+                            dispatch(showNotification({
+                                message: __('Sprint title is required', 'zenboards'),
+                                isShow: true,
+                                type: 'error'
+                            }));
+                            setSubmitting(false);
+                            return;
+                        }
                     }
 
                     const params = {
-                        move_cards: values.move_cards,
+                        move_cards: hasOpenCards ? values.move_cards : 'none',
                         board_id: currentBoard?.id,
                         current_sprint_id: currentSprint?.id
                     }
 
-                    if (values.move_cards === 'new_sprint') {
+                    if (hasOpenCards && values.move_cards === 'new_sprint') {
                         params.new_sprint_title = values.title;
                     }
 
-                    if (values.move_cards !== 'new_sprint' && values.move_cards !== 'backlog') {
+                    if (hasOpenCards && values.move_cards !== 'new_sprint' && values.move_cards !== 'backlog') {
                         params.sprint_id = values.move_cards;
                         params.move_cards = 'existence_sprint';
                     }
@@ -116,7 +131,13 @@ const CompleteSprint = ({ isOpen, onClose, completeSprintOptions, getInitialValu
             }}
             suffix='complete-sprint'
         >
-            <CompleteSprintForm completeSprintOptions={completeSprintOptions} />
+            {hasOpenCards ? (
+                <CompleteSprintForm completeSprintOptions={completeSprintOptions} />
+            ) : (
+                <Text fontSize="14px" fontWeight="500" color="var(--zenboards-font-black)" textAlign="center">
+                    {__('All work items in this sprint are already completed. Click "Complete" to finish the sprint.', 'zenboards')}
+                </Text>
+            )}
         </ReactModalFormik>
     );
 };

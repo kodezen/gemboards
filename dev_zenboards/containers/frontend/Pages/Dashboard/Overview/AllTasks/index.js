@@ -30,7 +30,7 @@ const AllTasks = ({ dashboardOverview }) => {
     <>
         <Flex flexWrap="wrap" gap={4}>
           {tasks.map((item, i) => (
-            <Flex direction="column" gap={2} width="calc(25% - 12px)" border="1px solid var(--zenboards-border-color)" borderRadius="4px" padding="16px">
+            <Flex key={i} direction="column" gap={2} width="calc(25% - 12px)" border="1px solid var(--zenboards-border-color)" borderRadius="4px" padding="16px">
               <Text fontSize="14px" fontWeight="400" lineHeight="20px" color="var(--zenboards-font-color)">
                 {item.name}
               </Text>

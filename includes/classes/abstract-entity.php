@@ -180,17 +180,10 @@ abstract class AbstractEntity {
 			$this->cache_group = $table;
 		}
 
-		$this->table        = $wpdb->prefix . $table;
-		$this->data         = array_merge( $this->data, $this->extra_data );
-		$this->data_format  = array_merge( $this->data_format, $this->extra_data_format );
-		$this->default_data = $this->data;
-
-		if ( empty( $this->default_format ) ) {
-			foreach ( $this->default_data as $key => $value ) {
-				$this->data_format[] = $this->predict_format( $key, $value );
-			}
-		}
-
+		$this->table               = $wpdb->prefix . $table;
+		$this->data                = array_merge( $this->data, $this->extra_data );
+		$this->data_format         = array_merge( $this->data_format, $this->extra_data_format );
+		$this->default_data        = $this->data;
 		$this->default_data_format = $this->data_format;
 
 		if ( is_numeric( $read ) && $read > 0 ) {
@@ -1176,6 +1169,10 @@ abstract class AbstractEntity {
 				$value = maybe_serialize( $value );
 			}
 
+			if ( is_bool( $value ) ) {
+				$value = (int) $value;
+			}
+
 			$data[ $key ] = $value;
 			$format[]     = $this->predict_format( $key, $value );
 		}
@@ -1463,9 +1460,9 @@ abstract class AbstractEntity {
 		}
 
 		$has_setter_or_getter = is_callable( [ $this, 'set_' . ltrim( $key, '_' ) ] ) || is_callable( [
-			$this,
-			'get_' . ltrim( $key, '_' ),
-		] );
+				$this,
+				'get_' . ltrim( $key, '_' ),
+			] );
 
 		if ( ! $has_setter_or_getter ) {
 			return false;

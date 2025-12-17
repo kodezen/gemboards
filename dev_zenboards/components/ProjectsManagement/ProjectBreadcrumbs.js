@@ -25,43 +25,66 @@ const ProjectBreadcrumbs = () => {
     const [openBoardModal, setOpenBoardModal] = useState(false);
     const [boardType, setBoardType] = useState('kanban');
 
-    const projects = useSelector(state => state.projects.data);
-    const folders = useSelector(state => state.projects.folders);
-    const {data: kanbanBoards, scrumBoards} = useSelector(state => state.boards);
-    const boards = [...kanbanBoards, ...scrumBoards];
-    const showFolderMenu = !boardId && folderId;
-    const showProjectMenu = !boardId && !folderId && projectId;
-
+    const menu = useSelector(state => state.menu.data);
     const dispatch = useDispatch();
+
+    // Find current board from menu structure (search all projects)
     const currentBoard = useMemo(() => {
         if (!boardId) return null;
-        return boards.find(board => Number(board.id) === Number(boardId));
-    }, [boardId, boards]);
 
-    const singleProjectId = useMemo(() => {
-        if (projectId) return Number(projectId);
-        return currentBoard ? Number(currentBoard.project_id) : null;
-    }, [projectId, currentBoard]);
+        // Search in all projects
+        for (let project of (menu || [])) {
+            // Search in root level boards
+            if (project.boards) {
+                const board = project.boards.find(b => Number(b.id) === Number(boardId));
+                if (board) {
+                    return { ...board, project_id: project.id, folder_id: null };
+                }
+            }
 
+            // Search in folders' boards
+            if (project.folders) {
+                for (let folder of project.folders) {
+                    if (folder.boards) {
+                        const board = folder.boards.find(b => Number(b.id) === Number(boardId));
+                        if (board) {
+                            return { ...board, project_id: project.id, folder_id: folder.id };
+                        }
+                    }
+                }
+            }
+        }
+
+        return null;
+    }, [boardId, menu]);
+
+    // Find current project - use projectId from URL, or get from current board
+    const currentProject = useMemo(() => {
+        let searchProjectId = projectId;
+        
+        // If no projectId in URL but we have a board, use its project_id
+        if (!searchProjectId && currentBoard?.project_id) {
+            searchProjectId = currentBoard.project_id;
+        }
+
+        return menu?.find(project => Number(project.id) === Number(searchProjectId));
+    }, [menu, projectId, currentBoard]);
+
+    // Find current folder from menu structure
     const currentFolder = useMemo(() => {
-        if (!folderId && !currentBoard) return null;
+        if (!folderId && !currentBoard?.folder_id) return null;
 
-        if (currentBoard) {
-            return folders.find(folder => Number(folder.id) === Number(currentBoard.folder_id));
-        }
+        if (!currentProject) return null;
 
-        if (Number(folderId)) {
-            return folders.find(folder => Number(folder.id) === Number(folderId));
-        }
+        // Determine which folder to search for
+        const folderToFind = folderId || currentBoard?.folder_id;
 
-        return folders.find(
-            folder => folder.title.toLowerCase() === decodeURIComponent(folderId).toLowerCase()
-        );
-    }, [folderId, currentBoard, folders]);
+        return currentProject.folders?.find(folder => Number(folder.id) === Number(folderToFind));
+    }, [folderId, currentBoard, currentProject]);
 
-    const currentProject = projects.find(
-        project => Number(project.id) === singleProjectId
-    );
+    // Show menus based on what's currently being viewed
+    const showProjectMenu = !boardId && !folderId && !!currentProject;
+    const showFolderMenu = !boardId && !!currentFolder;
 
     const closeFolderModal = () => {
         setOpenFolderModal(false);
@@ -80,7 +103,7 @@ const ProjectBreadcrumbs = () => {
         );
     };
 
-    const projectMenus = () => [
+    const projectMenus = useMemo(() => [
         {
             icon: folderIcon,
             label: __('Folder', 'zenboards'),
@@ -114,23 +137,24 @@ const ProjectBreadcrumbs = () => {
                 setBoardType('scrum');
             },
         }
-    ];
+    ], []);
 
-    const folderMenus = [
+    const folderMenus = useMemo(() => [
         {
             label: __('Update', 'zenboards'),
             value: 'update',
-            icon: <LuPencil />,
+            icon: LuPencil,
             onClick: () => {
                 setOpenFolderModal(true);
             },
         },
+        { styles: { borderBottom: "1px solid var(--zenboards-border-color)", _hover: { bg: "transparent" } } },
         {
             icon: projectIcon,
             label: __('Kanban', 'zenboards'),
             desc: __('Manage workflow with boards', 'zenboards'),
             value: 'kanban',
-            styles: { marginBottom: '10px' },
+            styles: { margin: '10px 0' },
             onClick: () => {
                 setOpenBoardModal(true);
                 setBoardType('kanban');
@@ -165,13 +189,13 @@ const ProjectBreadcrumbs = () => {
         //         // handleDeleteFolder(folderId);
         //     },
         // },
-    ];
+    ], []);
 
-    const boardMenus = [
+    const boardMenus = useMemo(() => [
         {
             label: __('Update', 'zenboards'),
             value: 'update',
-            icon: <LuPencil />,
+            icon: LuPencil,
             onClick: () => {
                 setOpenBoardModal(true);
             },
@@ -179,7 +203,7 @@ const ProjectBreadcrumbs = () => {
         {
             label: __('Copy Link', 'zenboards'),
             value: 'copy-link',
-            icon: <GoLink />,
+            icon: GoLink,
             onClick: () => {
                 copyToClipboard(site_url + `/workspace/boards/${boardId}`);
             },
@@ -187,7 +211,7 @@ const ProjectBreadcrumbs = () => {
         {
             label: __('Color', 'zenboards'),
             value: 'color',
-            icon: <TbDroplet />,
+            icon: TbDroplet,
             tag: __('Coming Soon', 'zenboards'),
             disabled: true,
             onClick: () => { },
@@ -195,7 +219,7 @@ const ProjectBreadcrumbs = () => {
         {
             label: __('Favorite', 'zenboards'),
             value: 'favorite',
-            icon: <FaRegStar />,
+            icon: FaRegStar,
             tag: __('Coming Soon', 'zenboards'),
             disabled: true,
             onClick: () => { },
@@ -203,7 +227,7 @@ const ProjectBreadcrumbs = () => {
         {
             label: __('Duplicate', 'zenboards'),
             value: 'duplicate',
-            icon: <LuCopy />,
+            icon: LuCopy,
             tag: __('Coming Soon', 'zenboards'),
             disabled: true,
             onClick: () => { },
@@ -217,7 +241,7 @@ const ProjectBreadcrumbs = () => {
         {
             label: __('Archive', 'zenboards'),
             value: 'archive',
-            icon: <HiOutlineArchive />,
+            icon: HiOutlineArchive,
             tag: __('Coming Soon', 'zenboards'),
             disabled: true,
             onClick: () => { },
@@ -234,11 +258,11 @@ const ProjectBreadcrumbs = () => {
         //         // handleDeleteBoard(boardId);
         //     },
         // },
-    ];
+    ], [boardId]);
 
     return (
         <>
-            {!currentProject ? (
+            {!currentProject && !currentBoard ? (
                 <ProjectBreadCrumbSkeleton />
             ) : (
                 <Flex justifyContent="space-between" borderBottom="1px solid var(--zenboards-border-color)" padding="8px 16px 8px 6px" mb="8px" width="100%">
@@ -248,7 +272,7 @@ const ProjectBreadcrumbs = () => {
                             fontWeight="400" fontSize="14px" lineHeight="20px" color="var(--zenboards-font-color)" padding="4px 12px" height="auto"
                             onClick={() => navigate(`/projects/${currentProject?.id}`)}
                         >
-                            {currentProject?.title}
+                            {currentProject?.name}
                         </Button>
 
                         {showProjectMenu && ( 
@@ -261,7 +285,7 @@ const ProjectBreadcrumbs = () => {
                                     offset: { crossAxis: 8 },
                                     flip: false,
                                 }}
-                                items={projectMenus()}
+                                items={projectMenus}
                             />
                         )}
 
@@ -275,7 +299,7 @@ const ProjectBreadcrumbs = () => {
                                         navigate(`/projects/${currentProject?.id}/folders/${encodeURIComponent(currentFolder?.id)}`)
                                     }
                                 >
-                                    {currentFolder?.title}
+                                    {currentFolder?.name}
                                 </Button>
                                 {showFolderMenu && ( 
                                     <ZBMenu
@@ -301,9 +325,9 @@ const ProjectBreadcrumbs = () => {
                                     fontWeight="400" fontSize="14px" lineHeight="20px" color="var(--zenboards-font-color)" padding="4px 12px" height="auto"
                                     onClick={() => navigate(`/boards/${currentBoard?.id}`)}
                                 >
-                                    {currentBoard?.title}
+                                    {currentBoard?.name}
                                 </Button>
-                                {boardId && ( 
+                                {!!boardId && ( 
                                     <ZBMenu
                                         variant="ghost"
                                         btnStyles={{ height: "auto", minWidth: "auto" }}

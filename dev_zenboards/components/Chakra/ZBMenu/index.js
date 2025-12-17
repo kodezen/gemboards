@@ -1,5 +1,5 @@
 import React from "react";
-import { Box, Button, Flex, Menu, Portal, Text } from "@chakra-ui/react"
+import { Button, Flex, Icon, Menu, Portal, Text } from "@chakra-ui/react"
 import { BsThreeDots } from "react-icons/bs";
 import { __ } from '@wordpress/i18n';
 import { LuChevronRight } from "react-icons/lu";
@@ -11,9 +11,20 @@ import { useDispatch } from "react-redux";
 
 const renderLabel = (label) => {
     if (typeof label === "string") {
-        return <Box dangerouslySetInnerHTML={{ __html: label }} />;
+        return <Text as={'span'} dangerouslySetInnerHTML={{ __html: label }} />;
     }
     return label; // JSX
+};
+
+const renderIcon = (icon) => {
+    if (!icon) return;
+    if (typeof icon === 'function') {
+        return <Icon as={icon} />;
+    }
+    if (React.isValidElement(icon)) {
+        return icon;
+    }
+    return <Icon as={icon} />;
 };
 
 const RenderMenuItems = ({ items, handleProClick }) => {
@@ -34,11 +45,13 @@ const RenderMenuItems = ({ items, handleProClick }) => {
 
         const hasSubmenu = Array.isArray(item.submenu) && item.submenu.length > 0;
 
+        const icon = renderIcon(item.icon);
+
         if (hasSubmenu) {
             return (
-                <Menu.Root positioning={{ placement: "right-start", gutter: 2 }}>
+                <Menu.Root key={i} positioning={{ placement: "right-start", gutter: 2 }}>
                     <Menu.TriggerItem display="flex" justifyContent="space-between" alignItems="center">
-                        <Flex alignItems="center" gap={2}>{item.icon} {renderLabel(item.label)}</Flex> <LuChevronRight />
+                        <Flex alignItems="center" gap={2}>{icon}{renderLabel(item.label)}</Flex> <LuChevronRight />
                     </Menu.TriggerItem>
 
                     <Portal>
@@ -66,13 +79,13 @@ const RenderMenuItems = ({ items, handleProClick }) => {
                         handleProClick();
                     }
                 }}
-                {...item.styles}
                 opacity={1}
                 _hover={{ bg: isDisabled ? 'inherit' : 'var(--zenboards-secondary-color)' }}
+                {...item.styles}
             >
                 {item.desc ? (
                     <Flex gap={2}>
-                        {item.icon}
+                        {icon}
                         <Flex direction="column" gap="2px">
                             {isDisabled ? (
                                 <Flex alignItems="center" gap={2} width="100%">
@@ -87,7 +100,7 @@ const RenderMenuItems = ({ items, handleProClick }) => {
                     </Flex>
                 ) : (
                     <Flex alignItems="center" gap={2} width="100%">
-                        {item.icon}
+                        {icon}
                         {isDisabled ? (
                             <Flex alignItems="center" justifyContent="space-between" gap={2} width="100%">
                                 {renderLabel(item.label)}
@@ -122,6 +135,8 @@ const ZBMenu = ({
             dispatch(upgradeProModal(true));
         }
     }
+    
+    const openIcon = renderIcon(open);
 
     return (
         <>
@@ -136,7 +151,7 @@ const ZBMenu = ({
                         {...btnStyles}
                         onClick={(e) => e.stopPropagation()}
                     >
-                        {open}
+                        {openIcon}
                     </Button>
                 </Menu.Trigger>
                 <Portal>

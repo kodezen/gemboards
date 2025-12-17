@@ -4,10 +4,10 @@ import { Box, Flex, Icon, Text } from '@chakra-ui/react';
 import ZBMenu from '@ZBComponents/Chakra/ZBMenu';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
-import { deleteBoard, updateBoard } from '@ZBRedux/slices/BoardSlice/BoardSlice';
-import { createFolder, deleteFolder } from '@ZBRedux/slices/projectSlice/folderActions';
-import { copyToClipboard, site_url } from '@ZBUtils/helper';
-
+import { deleteBoard } from '@ZBRedux/slices/BoardSlice/BoardSlice';
+import { deleteFolder } from '@ZBRedux/slices/projectSlice/folderActions';
+import { API, copyToClipboard, namespace, site_url } from '@ZBUtils/helper';
+import { fetchMenus } from '@ZBRedux/slices/menuSlice/menuSlice';
 //icons
 import { GoLink } from 'react-icons/go';
 import { TbDroplet } from 'react-icons/tb';
@@ -16,7 +16,6 @@ import { FaPlus, FaRegStar } from 'react-icons/fa6';
 import { HiOutlineArchive } from 'react-icons/hi';
 import { FaRegTrashAlt } from 'react-icons/fa';
 import { boardIcon, folderIcon } from '../../../assets/staticIcons';
-import { createMenuData } from './helper';
 import { MdOutlineCheckBoxOutlineBlank, MdRadioButtonChecked, MdRadioButtonUnchecked } from 'react-icons/md';
 import { IoIosLogOut } from 'react-icons/io';
 import { IoCheckbox } from 'react-icons/io5';
@@ -34,20 +33,10 @@ const FolderMap = ({
 }) => {
     const navigate = useNavigate();
     const dispatch = useDispatch();
-    const { projectId, folderId, boardId } = useParams();
-    const projects = useSelector(state => state.projects.data);
-    const folders = useSelector(state => state.projects.folders);
+    const { folderId, boardId } = useParams();
+    const menu = useSelector(state => state.menu.data);
     const { data: kanbanBoards, scrumBoards } = useSelector((state) => state.boards);
     const boards = [...kanbanBoards, ...scrumBoards];
-    
-
-    const projectFolders = folders.filter(
-        folder => Number(folder?.project_id) === Number(project.id)
-    );
-
-    const projectBoards = boards.filter(
-        board => Number(board.project_id) === Number(project.id) && Number(board.folder_id) === 0
-    );
 
     const handleDeleteFolder = async (folderId) => {
         const boardsInFolder = boards.filter(
@@ -59,70 +48,85 @@ const FolderMap = ({
                 boardsInFolder.map((board) => dispatch(deleteBoard(board.id)))
             );
         }
-        dispatch(deleteFolder(folderId));
+        dispatch(deleteFolder(folderId)).then(() => {
+            dispatch(fetchMenus())
+        });
     };
 
     const handleDeleteBoard = (id) => {
-        dispatch(deleteBoard(id));
+        dispatch(deleteBoard(id)).then(() => {
+            dispatch(fetchMenus())
+        });
     };
 
     const handleMoveToProject = (projectID, itemId, type) => {
-        const currentBoard = boards?.find(item => Number(item.id) === Number(itemId));
-        const currentFolder = folders?.find(item => Number(item.id) === Number(itemId));
-        if (type === 'board') {
-            dispatch(updateBoard({
-                id: currentBoard?.id,
-                board_id: currentBoard?.id,
-                board_title: currentBoard?.title,
-                board_slug: currentBoard?.slug,
-                board_type: currentBoard?.board_type,
-                board_icon_color: currentBoard?.icon_color,
-                board_icon_bg_color: currentBoard?.board_icon_bg_color,
-                description: currentBoard?.description,
-                owner_id: currentBoard?.owner_id,
-                board_assignee: currentBoard?.board_assignee,
-                member_count: currentBoard?.member_count,
-                is_private: currentBoard?.is_private,
-                project_id: projectID,
-                folder_id: null,
-            }))
-        } else {
-            dispatch(createFolder({ ...currentFolder, folder_title: currentFolder?.title, project_id: projectID }))
-        }
+        API.post(`${namespace}workspace-menu/move-item`, {
+            object_id: itemId,
+            target_object_id: projectID,
+            target_object_type: "project"
+        }).then(() => {
+            dispatch(fetchMenus())
+        })
     }
+
     const handleMoveToFolder = (projectID, folderID, itemId, type) => {
-        const currentBoard = boards?.find(item => Number(item.id) === Number(itemId));
-        dispatch(updateBoard({
-            id: currentBoard?.id,
-            board_id: currentBoard?.id,
-            board_title: currentBoard?.title,
-            board_slug: currentBoard?.slug,
-            board_type: currentBoard?.board_type,
-            board_icon_color: currentBoard?.icon_color,
-            board_icon_bg_color: currentBoard?.board_icon_bg_color,
-            description: currentBoard?.description,
-            owner_id: currentBoard?.owner_id,
-            board_assignee: currentBoard?.board_assignee,
-            member_count: currentBoard?.member_count,
-            is_private: currentBoard?.is_private,
-            project_id: projectID,
-            folder_id: folderID
-        }))
+        API.post(`${namespace}workspace-menu/move-item`, {
+            object_id: itemId,
+            target_object_id: folderID,
+            target_object_type: "folder"
+        }).then(() => {
+            dispatch(fetchMenus())
+        })
     }
 
     const createMoveSubmenu = (itemId, type) => {
-        const renderArray = createMenuData(projects, folders, boards);
-        const currentBoard = type === 'board' && boards.find(item => Number(item.id) === Number(itemId));
-        const currentFolder = type === 'folder' && folders.find(item => Number(item.id) === Number(itemId));
+        const currentBoard = type === 'board' && project?.boards?.find(item => Number(item.id) === Number(itemId));
+        const currentBoardInFolder = type === 'board' && project?.folders?.flatMap(f => f.boards || []).find(item => Number(item.id) === Number(itemId));
+        const boardToMove = currentBoard || currentBoardInFolder;
+        const isBoardInProjectItem = (board, projItem) => {
+            if (!board) return false;
+            if (board?.project_id) return Number(board.project_id) === Number(projItem?.id);
+            if (projItem?.boards?.some(b => Number(b.id) === Number(board.id))) return true;
+            if (projItem?.folders?.some(f => f.boards?.some(b => Number(b.id) === Number(board.id)))) return true;
+            return false;
+        };
 
-        const submenus = (projectData) => {
-            if (type === 'board') {
-                return [
+        const isBoardInFolder = (boardId, folder) => {
+            return Boolean(folder?.boards?.some(b => Number(b.id) === Number(boardId)));
+        };
+
+        const currentFolder = type === 'folder' && project?.folders?.find(item => Number(item.id) === Number(itemId));
+
+        if (type === 'board') {
+            return menu?.map(projectItem => ({
+                label: (
+                    <Flex alignItems={'center'} gap={2} cursor='pointer'>
+                        {isBoardInProjectItem(boardToMove, projectItem) || Number(boardToMove?.project_id) === Number(project?.id) ? (
+                            <Icon
+                                as={MdRadioButtonChecked}
+                                cursor="pointer"
+                                color="var(--zenboards-primary-color)"
+                                boxSize="16px"
+                            />
+                        ) : (
+                            <Icon
+                                as={MdRadioButtonUnchecked}
+                                cursor="pointer"
+                                color="var(--zenboards-font-black)"
+                                boxSize="16px"
+                            />
+                        )}
+                        <Text>{projectItem?.name}</Text>
+                    </Flex>
+                ),
+                value: `project-${projectItem?.id}`,
+                submenu: [
+                    // Root level option
                     {
                         label: (
                             <Flex alignItems={'center'} gap={2} cursor='pointer' justifyContent="space-between" width="100%">
-                                <Text>{projectData?.title}</Text>
-                                {Number(currentBoard.project_id) === Number(projectData.id) && Number(currentBoard.folder_id) === 0 ? (
+                                <Text>{projectItem?.name}</Text>
+                                {isBoardInProjectItem(boardToMove, projectItem) && !currentBoardInFolder ? (
                                     <Icon
                                         as={IoCheckbox}
                                         cursor="pointer"
@@ -139,14 +143,15 @@ const FolderMap = ({
                                 )}
                             </Flex>
                         ),
-                        value: `project-root-${projectData.id}`,
-                        onClick: () => handleMoveToProject(projectData.id, itemId, type)
+                        value: `project-root-${projectItem?.id}`,
+                        onClick: () => handleMoveToProject(projectItem?.id, itemId, type)
                     },
-                    ...projectData?.folders.map(folder => ({
+                    // Folders in project
+                    ...(projectItem?.folders?.map(folder => ({
                         label: (
                             <Flex alignItems={'center'} gap={2} cursor='pointer' justifyContent="space-between" width="100%">
-                                <Text>{folder?.title}</Text>
-                                {Number(currentBoard.folder_id) === Number(folder.id) ? (
+                                <Text>{folder?.name}</Text>
+                                {Number(currentBoardInFolder?.id) === Number(itemId) && isBoardInFolder(itemId, folder) ? (
                                     <Icon
                                         as={IoCheckbox}
                                         cursor="pointer"
@@ -164,48 +169,50 @@ const FolderMap = ({
                             </Flex>
                         ),
                         value: `folder-${folder.id}`,
-                        onClick: () => handleMoveToFolder(projectData.id, folder.id, itemId, type)
-                    }))
-                ];
-            }
-            return [];
-        };
+                        onClick: () => handleMoveToFolder(projectItem?.id, folder.id, itemId, type)
+                    })) || [])
+                ]
+            })) || [];
+        }
 
-        return renderArray.map(project => ({
-            label: (
-                <Flex alignItems={'center'} gap={2} cursor='pointer'>
-                    {Number(currentBoard?.project_id) === Number(project.id) ||
-                        Number(currentFolder?.project_id) === Number(project.id) ? (
-                        <Icon
-                            as={MdRadioButtonChecked}
-                            cursor="pointer"
-                            color="var(--zenboards-primary-color)"
-                            boxSize="16px"
-                        />
-                    ) : (
-                        <Icon
-                            as={MdRadioButtonUnchecked}
-                            cursor="pointer"
-                            color="var(--zenboards-font-black)"
-                            boxSize="16px"
-                        />
-                    )}
-                    <Text>{project.title}</Text>
-                </Flex>
-            ),
-            value: `project-${project.id}`,
-            onClick: type === 'folder' ? () => handleMoveToProject(project.id, itemId, type) : undefined,
-            submenu: [...submenus(project)]
-        }));
+        // For moving folders: show only projects (folders move between projects)
+        if (type === 'folder') {
+            return menu?.map(projectItem => ({
+                label: (
+                    <Flex alignItems={'center'} gap={2} cursor='pointer'>
+                        {Number(currentFolder?.project_id) === Number(projectItem.id) ? (
+                            <Icon
+                                as={MdRadioButtonChecked}
+                                cursor="pointer"
+                                color="var(--zenboards-primary-color)"
+                                boxSize="16px"
+                            />
+                        ) : (
+                            <Icon
+                                as={MdRadioButtonUnchecked}
+                                cursor="pointer"
+                                color="var(--zenboards-font-black)"
+                                boxSize="16px"
+                            />
+                        )}
+                        <Text>{projectItem?.name}</Text>
+                    </Flex>
+                ),
+                value: `project-${projectItem?.id}`,
+                onClick: () => handleMoveToProject(projectItem?.id, itemId, type)
+            })) || [];
+        }
+
+        return [];
     }
 
     return (
         <>
-            {openProjects.includes(project.id) && (
+            {openProjects?.[project?.id] && (
                 <Box ml={2} mt={1}>
-                    {projectBoards.length > 0 && (
+                    {project?.boards?.length > 0 && (
                         <>
-                            {projectBoards.map((board, index) => (
+                            {project?.boards?.map((board, index) => (
                                 <Flex
                                     key={index}
                                     justifyContent="space-between"
@@ -231,10 +238,10 @@ const FolderMap = ({
                                             borderRadius="4px"
                                             boxSize="20px"
                                         >
-                                            {boardIcon()}
+                                            {boardIcon}
                                         </Icon>
                                         <Text fontSize="14px" fontWeight="500" lineHeight="16px">
-                                            {board?.title}
+                                            {board?.name}
                                         </Text>
                                     </Flex>
 
@@ -245,7 +252,7 @@ const FolderMap = ({
                                             {
                                                 label: __('Update', 'zenboards'),
                                                 value: 'update',
-                                                icon: <LuPencil />,
+                                                icon: LuPencil,
                                                 onClick: () => {
                                                     setOpenBoardModal(true);
                                                     setBoardID(board.id);
@@ -254,7 +261,7 @@ const FolderMap = ({
                                             {
                                                 label: __('Copy Link', 'zenboards'),
                                                 value: 'copy-link',
-                                                icon: <GoLink />,
+                                                icon: GoLink,
                                                 onClick: () => {
                                                     copyToClipboard(site_url + `/workspace/boards/${board.id}`);
                                                 },
@@ -262,7 +269,7 @@ const FolderMap = ({
                                             {
                                                 label: __('Color', 'zenboards'),
                                                 value: 'color',
-                                                icon: <TbDroplet />,
+                                                icon: TbDroplet,
                                                 tag: __('Coming Soon', 'zenboards'),
                                                 disabled: true,
                                                 onClick: () => { },
@@ -270,7 +277,7 @@ const FolderMap = ({
                                             {
                                                 label: __('Favorite', 'zenboards'),
                                                 value: 'favorite',
-                                                icon: <FaRegStar />,
+                                                icon: FaRegStar,
                                                 tag: __('Coming Soon', 'zenboards'),
                                                 disabled: true,
                                                 onClick: () => { },
@@ -278,7 +285,7 @@ const FolderMap = ({
                                             {
                                                 label: __('Duplicate', 'zenboards'),
                                                 value: 'duplicate',
-                                                icon: <LuCopy />,
+                                                icon: LuCopy,
                                                 tag: __('Coming Soon', 'zenboards'),
                                                 disabled: true,
                                                 onClick: () => { },
@@ -286,13 +293,13 @@ const FolderMap = ({
                                             {
                                                 label: __('Move', 'zenboards'),
                                                 value: 'move',
-                                                icon: <IoIosLogOut />,
+                                                icon: IoIosLogOut,
                                                 submenu: createMoveSubmenu(board.id, 'board')
                                             },
                                             {
                                                 label: __('Archive', 'zenboards'),
                                                 value: 'archive',
-                                                icon: <HiOutlineArchive />,
+                                                icon: HiOutlineArchive,
                                                 tag: __('Coming Soon', 'zenboards'),
                                                 disabled: true,
                                                 onClick: () => { },
@@ -300,7 +307,7 @@ const FolderMap = ({
                                             {
                                                 label: __('Delete', 'zenboards'),
                                                 value: 'delete',
-                                                icon: <FaRegTrashAlt />,
+                                                icon: FaRegTrashAlt,
                                                 styles: {
                                                     color: 'fg.error',
                                                     _hover: { bg: 'bg.error', color: 'fg.error' },
@@ -316,9 +323,9 @@ const FolderMap = ({
                         </>
                     )}
 
-                    {projectFolders.length > 0 && (
+                    {project?.folders?.length > 0 && (
                         <>
-                            {projectFolders.map((folder, index) => {
+                            {project?.folders?.map((folder, index) => {
                                 const folderBoards = boards.filter(
                                     board => Number(board.project_id) === Number(project.id) && Number(board.folder_id) === Number(folder?.id)
                                 );
@@ -343,9 +350,11 @@ const FolderMap = ({
                                             _hover={{ bg: folderId === folder?.id ? 'var(--zenboards-primary-light)' : 'var(--zenboards-secondary-color)' }}
                                         >
                                             <Flex alignItems="center" gap={2} cursor="pointer">
-                                                <Icon as={folderIcon} boxSize="16px" />
+                                                <Box boxSize="16px">
+                                                    {folderIcon}
+                                                </Box>
                                                 <Text fontSize="0.875rem" margin={0} fontWeight="500">
-                                                    {folder?.title}
+                                                    {folder?.name}
                                                 </Text>
                                             </Flex>
 
@@ -356,7 +365,7 @@ const FolderMap = ({
                                                     {
                                                         label: __('Update', 'zenboards'),
                                                         value: 'update',
-                                                        icon: <LuPencil />,
+                                                        icon: LuPencil,
                                                         onClick: () => {
                                                             setFolderId(folder?.id);
                                                             setOpenFolderModal(true);
@@ -365,24 +374,24 @@ const FolderMap = ({
                                                     {
                                                         label: __('Create Board', 'zenboards'),
                                                         value: 'create',
-                                                        icon: <FaPlus />,
+                                                        icon: FaPlus,
                                                         onClick: () => {
                                                             setProjectId(project.id);
                                                             setFolderId(folder?.id);
-                                                            // setFolderId(folder?.project_id);
                                                             setOpenBoardModal(true);
                                                         },
                                                     },
-                                                    {
-                                                        label: __('Move', 'zenboards'),
-                                                        value: 'move',
-                                                        icon: <IoIosLogOut />,
-                                                        submenu: createMoveSubmenu(folder.id, 'folder')
-                                                    },
+                                                    // TODO: THERE ARE BACKEND ISSUE, NEED TO FIX THIS
+                                                    // {
+                                                    //     label: __('Move', 'zenboards'),
+                                                    //     value: 'move',
+                                                    //     icon: IoIosLogOut,
+                                                    //     submenu: createMoveSubmenu(folder.id, 'folder')
+                                                    // },
                                                     {
                                                         label: __('Delete', 'zenboards'),
                                                         value: 'delete',
-                                                        icon: <FaRegTrashAlt />,
+                                                        icon: FaRegTrashAlt,
                                                         styles: {
                                                             color: 'fg.error',
                                                             _hover: { bg: 'bg.error', color: 'fg.error' },
@@ -395,9 +404,9 @@ const FolderMap = ({
                                             />
                                         </Flex>
 
-                                        {openFolders.includes(folder?.id) && folderBoards.length > 0 && (
+                                        {openFolders?.[folder?.id] && folder?.boards?.length > 0 && (
                                             <Box ml={4} mt={1}>
-                                                {folderBoards.map((board, boardIndex) => {
+                                                {folder?.boards?.map((board, boardIndex) => {
                                                     return (
                                                         <Flex
                                                             key={boardIndex}
@@ -424,10 +433,10 @@ const FolderMap = ({
                                                                     borderRadius="4px"
                                                                     boxSize="20px"
                                                                 >
-                                                                    {boardIcon()}
+                                                                    {boardIcon}
                                                                 </Icon>
                                                                 <Text fontSize="14px" fontWeight="500" lineHeight="16px">
-                                                                    {board?.title}
+                                                                    {board?.name}
                                                                 </Text>
                                                             </Flex>
 
@@ -438,7 +447,7 @@ const FolderMap = ({
                                                                     {
                                                                         label: __('Update', 'zenboards'),
                                                                         value: 'update',
-                                                                        icon: <LuPencil />,
+                                                                        icon: LuPencil,
                                                                         onClick: () => {
                                                                             setOpenBoardModal(true);
                                                                             setBoardID(board.id);
@@ -447,7 +456,7 @@ const FolderMap = ({
                                                                     {
                                                                         label: __('Copy Link', 'zenboards'),
                                                                         value: 'copy-link',
-                                                                        icon: <GoLink />,
+                                                                        icon: GoLink,
                                                                         onClick: () => {
                                                                             copyToClipboard(site_url + `/workspace/boards/${board.id}`);
                                                                         },
@@ -455,7 +464,7 @@ const FolderMap = ({
                                                                     {
                                                                         label: __('Color', 'zenboards'),
                                                                         value: 'color',
-                                                                        icon: <TbDroplet />,
+                                                                        icon: TbDroplet,
                                                                         tag: __('Coming Soon', 'zenboards'),
                                                                         disabled: true,
                                                                         onClick: () => { },
@@ -463,7 +472,7 @@ const FolderMap = ({
                                                                     {
                                                                         label: __('Favorite', 'zenboards'),
                                                                         value: 'favorite',
-                                                                        icon: <FaRegStar />,
+                                                                        icon: FaRegStar,
                                                                         tag: __('Coming Soon', 'zenboards'),
                                                                         disabled: true,
                                                                         onClick: () => { },
@@ -471,13 +480,13 @@ const FolderMap = ({
                                                                     {
                                                                         label: __('Move', 'zenboards'),
                                                                         value: 'move',
-                                                                        icon: <IoIosLogOut />,
+                                                                        icon: IoIosLogOut,
                                                                         submenu: createMoveSubmenu(board.id, 'board')
                                                                     },
                                                                     {
                                                                         label: __('Duplicate', 'zenboards'),
                                                                         value: 'duplicate',
-                                                                        icon: <LuCopy />,
+                                                                        icon: LuCopy,
                                                                         tag: __('Coming Soon', 'zenboards'),
                                                                         disabled: true,
                                                                         onClick: () => { },
@@ -485,7 +494,7 @@ const FolderMap = ({
                                                                     {
                                                                         label: __('Archive', 'zenboards'),
                                                                         value: 'archive',
-                                                                        icon: <HiOutlineArchive />,
+                                                                        icon: HiOutlineArchive,
                                                                         tag: __('Coming Soon', 'zenboards'),
                                                                         disabled: true,
                                                                         onClick: () => { },
@@ -493,7 +502,7 @@ const FolderMap = ({
                                                                     {
                                                                         label: __('Delete', 'zenboards'),
                                                                         value: 'delete',
-                                                                        icon: <FaRegTrashAlt />,
+                                                                        icon: FaRegTrashAlt,
                                                                         styles: {
                                                                             color: 'fg.error',
                                                                             _hover: { bg: 'bg.error', color: 'fg.error' },

@@ -6,9 +6,8 @@ import { useFormikContext } from 'formik';
 import { __ } from '@wordpress/i18n';
 import { CiSearch } from 'react-icons/ci';
 import { IoClose } from 'react-icons/io5';
-import { cancelSm } from '../../../../assets/scss/chakra';
+import { cancelSm, commonInput, xCloseBtn } from '../../../../assets/scss/chakra';
 import Select from 'react-select';
-import { useSelector } from 'react-redux';
 
 const AddMemberToProjectDrawer = ({
     drawerOpen,
@@ -16,7 +15,6 @@ const AddMemberToProjectDrawer = ({
     search,
     setSearch,
     filteredUsers,
-    displayedMembers,
     roleSelect,
     searchSelectedMembers,
     setSearchSelectedMembers,
@@ -25,10 +23,9 @@ const AddMemberToProjectDrawer = ({
     handleAddMember,
     setAddRole,
     fetchUsers,
-    handleRoleChange
 }) => {
     const { values } = useFormikContext();
-    const users = useSelector(state => state.settings.users)
+    
     return (
         <Drawer.Root
             open={drawerOpen}
@@ -69,6 +66,7 @@ const AddMemberToProjectDrawer = ({
                                             fetchUsers(e.target.value)
                                         }}
                                         size="sm"
+                                        {...commonInput}
                                     />
                                 </InputGroup>
 
@@ -149,6 +147,7 @@ const AddMemberToProjectDrawer = ({
                                                     value={searchSelectedMembers}
                                                     onChange={(e) => setSearchSelectedMembers(e.target.value)}
                                                     size="sm"
+                                                    {...commonInput}
                                                 />
                                             </InputGroup>
                                         </Flex>
@@ -221,7 +220,7 @@ const AddMemberToProjectDrawer = ({
                         </Drawer.Body>
 
                         <Drawer.CloseTrigger asChild>
-                            <CloseButton size="xs" top="12px" right="24px" />
+                            <CloseButton {...xCloseBtn} top="12px" right="24px" />
                         </Drawer.CloseTrigger>
                     </Drawer.Content>
                 </Drawer.Positioner>

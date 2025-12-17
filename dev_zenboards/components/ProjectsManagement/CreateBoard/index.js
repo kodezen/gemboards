@@ -1,19 +1,38 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { __ } from '@wordpress/i18n';
 import ZBChakraModal from '@ZBComponents/Modal/ZBChakraModal';
 import CreateBoardFormInner from './CreateBoardFormInner';
-import { current_user_id, initialColumnData } from '@ZBUtils/helper';
+import { current_user_id } from '@ZBUtils/helper';
 import { useDispatch, useSelector } from 'react-redux';
-import { createBoard, updateBoard } from '@ZBRedux/slices/BoardSlice/BoardSlice';
-import { createColumn } from '@ZBRedux/slices/BoardSlice/columns/columns';
-import { addMemberToBoard } from '@ZBRedux/slices/BoardSlice/boardMember/boardMember';
+import { createBoard, getBoard, updateBoard } from '@ZBRedux/slices/BoardSlice/BoardSlice';
+import { showNotification } from '@ZBRedux/slices/notificationSlice/notificationSlice';
+import { fetchMenus } from '@ZBRedux/slices/menuSlice/menuSlice';
 
 const CreateBoard = ({ onRequestClose, isOpen, project_id, folder_id, id = null, boardType = 'kanban' }) => {
   const boards = useSelector(state => state.boards);
+  const allBoards = [...boards?.data, ...boards?.scrumBoards]
+
+  useEffect(() => {
+      if(id && !allBoards.find(item => Number(item.id) === Number(id))) {
+        dispatch(getBoard({boardId: id}))
+      }
+    }, [id])
 
   const dispatch = useDispatch();
 
   const onSubmitHandler = (values, actions) => {
+    if (!values?.board_title || !values?.board_title.trim() === "") {
+      dispatch(
+        showNotification({
+          message: __('Board name is required', 'zenboards'),
+          isShow: true,
+          type: 'error',
+        })
+      );
+      actions.setSubmitting(false);
+      return;
+    }
+    
     if (id || values.board_id) {
       const boardId = id || values.board_id;
       const updateData = {
@@ -24,25 +43,23 @@ const CreateBoard = ({ onRequestClose, isOpen, project_id, folder_id, id = null,
 
       dispatch(updateBoard(updateData))
         .then(() => {
+          actions.setValues({});
           actions.setSubmitting(false);
-          actions.setValues({})
           onRequestClose();
+        })
+        .catch(() => {
+          actions.setSubmitting(false);
         });
     } else {
       dispatch(createBoard(values))
-        .then(async ({ payload }) => {
-          await dispatch(addMemberToBoard({ board_id: payload.board_id, user_id: current_user_id }));
-          const columns = initialColumnData();
-          await Promise.all(
-            columns.map(col =>
-              dispatch(createColumn({ ...col, board_id: payload.board_id }))
-            )
-          );
-        })
-        .finally(() => {
+        .then(() => {
+          dispatch(fetchMenus());
+          actions.setValues({});
           actions.setSubmitting(false);
-          actions.resetForm();
           onRequestClose();
+        })
+        .catch(() => {
+          actions.setSubmitting(false);
         });
     }
   };
@@ -88,17 +105,23 @@ const CreateBoard = ({ onRequestClose, isOpen, project_id, folder_id, id = null,
     };
   };
 
+  const boardCreateLabel = id ? __('Update Board', 'zenboards') : __('Create Board', 'zenboards');
+
+  const submitBoardLabel = id ? __('Update', 'zenboards') : __('Create', 'zenboards');
+
   return (
     <ZBChakraModal
-      label={__(id ? 'Update Board' : 'Create Board', 'zenboards')}
+      label={boardCreateLabel}
       open={isOpen}
       onOpenChange={onRequestClose}
       formik={{
         enableReinitialize: true,
-        initialValues: getInitialValues(id, boards.data),
+        initialValues: getInitialValues(id, allBoards),
         onSubmit: onSubmitHandler,
       }}
-      submitButtonLabel={__(id ? 'Update' : 'Create', 'zenboards')}
+      submitButtonLabel={submitBoardLabel}
+      disableSubmit={values => !values?.board_title}
+      disableContent={__('Board name is required', 'zenboards')}
       suffix="create-board"
     >
       <CreateBoardFormInner />
@@ -107,3 +130,13 @@ const CreateBoard = ({ onRequestClose, isOpen, project_id, folder_id, id = null,
 };
 
 export default CreateBoard;
+
+// .then(async ({ payload }) => {
+//   await dispatch(addMemberToBoard({ board_id: payload.board_id, user_id: current_user_id }));
+//   const columns = initialColumnData();
+//   await Promise.all(
+//     columns.map(col =>
+//       dispatch(createColumn({ ...col, board_id: payload.board_id }))
+//     )
+//   );
+// })

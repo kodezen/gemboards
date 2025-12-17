@@ -2,6 +2,9 @@
     &--create-board, &--create-projects, &--set-sprint, &--complete-sprint, &--create-sprint, &--start-sprint {
         .zenboards-modal__content {
             overflow-y: visible;
+            .zenboards-select--create-board {
+                z-index: 9;
+            }
         }
     }
 }

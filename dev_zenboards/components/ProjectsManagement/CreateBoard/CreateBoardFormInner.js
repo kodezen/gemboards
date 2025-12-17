@@ -1,11 +1,12 @@
 import React from 'react';
-import { Box, Text, Flex, Input, Textarea, Tag, HStack, Icon } from '@chakra-ui/react';
+import { Box, Text, Flex, Input, Textarea, Tag, HStack, Icon, Span } from '@chakra-ui/react';
 import { Field, useFormikContext } from 'formik';
 import { __ } from '@wordpress/i18n';
 import Select from 'react-select';
 import IconColor from '@ZBComponents/IconColor';
 import { generateSlug, kodeZenCustomColors } from '@ZBUtils/helper';
 import { boardIcon } from '../../../../assets/staticIcons';
+import { commonInput } from '../../../../assets/scss/chakra';
 
 const CreateBoardFormInner = () => {
 	const { values, setFieldValue } = useFormikContext();
@@ -23,7 +24,8 @@ const CreateBoardFormInner = () => {
 		<Flex flexDirection="column" gap="24px">
 			<Flex direction="column" gap="6px" width="100%">
 				<Text fontSize="14px" fontWeight="500" as={'label'}>
-					{__('Icon & name', 'zenboards')}
+					{__('Icon & name ', 'zenboards')}
+					<Span color="red">*</Span>
 				</Text>
 
 				<Flex gap="12px">
@@ -38,18 +40,18 @@ const CreateBoardFormInner = () => {
 							defaultTextColor='var(--zenboards-primary-color)'
 							textColorSaveHandler={handleIconColorSaveHandler}
 						>
-							<Icon as={boardIcon} boxSize="16px" />
+							<Icon boxSize="16px">{boardIcon}</Icon>
 						</IconColor>
 					</Box>
 
 					<Field
 						name="board_title"
 						as={Input}
-						placeholder={__('Ex. Hello project', 'zenboards')}
+						placeholder={__('Ex. Dev Team', 'zenboards')}
 						size="sm"
 						fontSize="14px"
 						color="var(--zenboards-text-color)"
-						border="1px solid #E0E4E8"
+						{...commonInput}
 						borderRadius="4px"
 						_placeholder={{ color: "#738496" }}
 						onBlur={(e) => setFieldValue('board_slug', generateSlug(e.target.value))}
@@ -72,14 +74,17 @@ const CreateBoardFormInner = () => {
 					placeholder={__('Add description...', 'zenboards')}
 					height="126px"
 					borderRadius=" 4px"
-					border=" 1px solid #E4E4E7"
+					fontSize="14px"
+					color="var(--zenboards-text-color)"
+					{...commonInput}
 					name="description"
 				/>
 			</Flex>
 
 			<Flex direction="column" gap="6px" width="100%">
 				<Text fontSize="14px" fontWeight="500" as="label">
-					{__('Board Type', 'zenboards')}
+					{__('Board Type ', 'zenboards')}
+					<Span color="red">*</Span>
 				</Text>
 
 				<Select
@@ -89,7 +94,7 @@ const CreateBoardFormInner = () => {
 					}
 					options={boardType}
 					placeholder={__('Select Board Type', 'zenboards')}
-					className="zenboards-select"
+					className="zenboards-select zenboards-select--create-board"
 					classNamePrefix="zenboards-select"
 				/>
 			</Flex>

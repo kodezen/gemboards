@@ -124,7 +124,7 @@ const ReactModal = ({
 			{
 				type: 'button',
 				label: <span>{__('Full screen', 'zenboards')}</span>,
-				icon: <MdFullscreen />,
+				icon: MdFullscreen,
 				onClick: () => toggleIcon(0),
 			},
 		]
@@ -135,7 +135,7 @@ const ReactModal = ({
 			{
 				type: 'button',
 				label: <span>{__('Small screen', 'zenboards')}</span>,
-				icon: <MdPhoneAndroid />,
+				icon: MdPhoneAndroid,
 				onClick: () => toggleIcon(2),
 			},
 		]
@@ -274,7 +274,7 @@ const ReactModal = ({
 										{
 											type: 'button',
 											label: <span>{__('Medium screen', 'zenboards')}</span>,
-											icon: <MdLaptopMac />,
+											icon: MdLaptopMac,
 											onClick: () => toggleIcon(1),
 										},
 										...showSmallTab,

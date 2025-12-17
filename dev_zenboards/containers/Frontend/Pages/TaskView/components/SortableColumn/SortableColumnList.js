@@ -9,13 +9,14 @@ import { CSS } from "@dnd-kit/utilities";
 import SortableCard from "@ZBComponents/Card/SortableCard";
 import ZBMenu from "@ZBComponents/Chakra/ZBMenu";
 import { adjustOpacity } from "../../helper";
-import { LuArchive, LuCheck, } from "react-icons/lu";
+import { LuCheck, } from "react-icons/lu";
 import { RiArrowDownSLine, RiArrowUpSLine } from "react-icons/ri";
 import { GoPlus } from "react-icons/go";
 import ListRow from "../SingleTaskItems/ListRow";
 import { RxDragHandleDots2 } from "react-icons/rx";
+import { FaRegTrashAlt } from "react-icons/fa";
 
-const SortableColumnList = ({toggleOn, setToggleOn, setNodeRef, isListTab, column, listeners, attributes, handleDeleteColumn, baseBg, openTaskInput, columnIndex, columnId, openCardId, setOpenCardId, transform, transition, isDragging, tabView, handleCardReorder, setOpenTaskInput, formatDate, newTask, setNewTask, setCurrentColumnId, getListColumnToggleKey }) => {
+const SortableColumnList = ({toggleOn, setToggleOn, setNodeRef, column, listeners, attributes, handleDeleteColumn, baseBg, openTaskInput, columnIndex, openCardId, setOpenCardId, transform, transition, isDragging, tabView, handleCardReorder, setOpenTaskInput, formatDate, newTask, setNewTask, setCurrentColumnId, getListColumnToggleKey }) => {
     return (
         <Flex
             width="100%"
@@ -28,6 +29,7 @@ const SortableColumnList = ({toggleOn, setToggleOn, setNodeRef, isListTab, colum
                 transition,
                 opacity: isDragging ? 0.5 : 1,
             }}
+            className="zenboards-column"
         >
             <Icon
                 {...listeners}
@@ -98,6 +100,11 @@ const SortableColumnList = ({toggleOn, setToggleOn, setNodeRef, isListTab, colum
                                 fontWeight="500"
                                 fontSize="12px"
                                 lineHeight="16px"
+                                style={{
+                                    caretColor: 'var(--zenboards-primary-color)', 
+                                    border: "1px solid var(--zenboards-primary-color)",
+                                    outline: "none",
+                                }}
                             />
                             <Editable.Control>
                                 <Editable.SubmitTrigger asChild>
@@ -118,7 +125,7 @@ const SortableColumnList = ({toggleOn, setToggleOn, setNodeRef, isListTab, colum
                                 {
                                     label: __("Delete", "zenboards"),
                                     value: "delete",
-                                    icon: <LuArchive />,
+                                    icon: FaRegTrashAlt,
                                     styles: {
                                         color: "fg.error",
                                         _hover: { bg: "bg.error", color: "fg.error" },

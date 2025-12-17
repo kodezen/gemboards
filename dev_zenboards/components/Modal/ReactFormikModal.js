@@ -10,7 +10,7 @@ import {
 	MdViewColumn,
 } from 'react-icons/md';
 import { CloseButton, Button, Text, Spinner } from '@chakra-ui/react';
-import { primaryBtn } from '../../../assets/scss/chakra';
+import { primaryBtn, xCloseBtn } from '../../../assets/scss/chakra';
 
 import './styles.scss';
 import './suffix.scss';
@@ -126,7 +126,7 @@ const ReactModalFormik = ({
 			{
 				type: 'button',
 				label: <span>{__('Full screen', 'zenboards')}</span>,
-				icon: <MdFullscreen />,
+				icon: MdFullscreen,
 				onClick: () => toggleIcon(0),
 			},
 		]
@@ -137,7 +137,7 @@ const ReactModalFormik = ({
 			{
 				type: 'button',
 				label: <span>{__('Small screen', 'zenboards')}</span>,
-				icon: <MdPhoneAndroid />,
+				icon: MdPhoneAndroid,
 				onClick: () => toggleIcon(2),
 			},
 		]
@@ -270,7 +270,7 @@ const ReactModalFormik = ({
 												{
 													type: 'button',
 													label: <span>{__('Medium screen', 'zenboards')}</span>,
-													icon: <MdLaptopMac />,
+													icon: MdLaptopMac,
 													onClick: () => toggleIcon(1),
 												},
 												...showSmallTab,
@@ -278,7 +278,7 @@ const ReactModalFormik = ({
 										/>
 									)}
 
-									<CloseButton onClick={onRequestClose} size="xs" disabled={isSubmitting} />
+									<CloseButton onClick={onRequestClose} disabled={isSubmitting} {...xCloseBtn} />
 								</div>
 							</div>
 

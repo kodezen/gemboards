@@ -16,6 +16,7 @@ import { current_user_id, generateSlug } from '@ZBUtils/helper';
 import { Formik, Form } from 'formik';
 import MarketingTag from '@ZBComponents/MarketingTag';
 import { FiUsers } from 'react-icons/fi';
+import { RiArrowDownSLine, RiArrowRightSLine } from 'react-icons/ri';
 
 const DEBOUNCE_MS = 250;
 
@@ -86,6 +87,19 @@ const TaskFilter = ({
     setSelectedAssignees(arr.map(String));
   };
 
+  const [filterItem, setFilterItem] = useState(() => {
+    const raw = localStorage.getItem('zb_filtered');
+    return raw ? JSON.parse(raw) : {};
+  });
+
+  const toggleFilterItem = (key) => {
+    setFilterItem((prev) => {
+      const next = { ...(prev || {}), [key]: !prev?.[key] };
+      if (typeof window !== 'undefined') localStorage.setItem('zb_filtered', JSON.stringify(next));
+      return next;
+    });
+  };
+
   return (
     <Dialog.Root lazyMount open={open} onOpenChange={onClose} size="sm">
       <Portal>
@@ -151,63 +165,101 @@ const TaskFilter = ({
                     </Box>
 
                     <Flex flexDirection="column" alignItems="flex-start" width="100%">
-                      <Box
+                      <Flex
                         p="12px 16px"
                         width="100%"
                         bg="#FFF"
                         borderTop="1px solid var(--zenboards-border-color)"
+                        alignItems="center"
+                        gap="6px"
+                        // onClick={() => toggleFilterItem('assignee')}
+                        cursor="pointer"
                       >
-                        <Text color="var(--zenboards-font-black)" fontSize="14px" fontWeight="500">
+                        <Icon as={filterItem?.assignee ? RiArrowDownSLine : RiArrowRightSLine} boxSize="16px" />
+                        <Text color="var(--zenboards-font-black)" fontSize="14px" fontWeight="500" lineHeight="20px">
                           {__('Assignee', 'zenboards')}
                         </Text>
-                      </Box>
+                      </Flex>
 
-                      <Flex flexDirection="column" alignItems="flex-start" gap="16px" width="100%" p={4} bg="var(--zenboards-secondary-color)">
-                        <Checkbox.Root size="sm" colorPalette="blue" isChecked={notAssigned} onChange={toggleNotAssigned}>
-                          <Checkbox.HiddenInput />
-                          <Checkbox.Control />
-                          <Checkbox.Label display="flex" gap="8px" alignItems="center" fontSize="16px" fontWeight="500">
-                            <Box bg="var(--zenboards-border-color)" borderRadius="50%" p="5px">
-                              <FiUsers boxSize="14px" />
-                            </Box>
-                            <Text color="var(--zenboards-font-color)" fontSize="14px" fontWeight="400">
-                              {__('No assignee', 'zenboards')}
-                            </Text>
-                          </Checkbox.Label>
-                        </Checkbox.Root>
+                      {/* {filterItem?.assignee && ( */}
+                        <Flex flexDirection="column" alignItems="flex-start" gap="16px" width="100%" p={4} bg="var(--zenboards-secondary-color)">
+                          <Checkbox.Root size="sm" colorPalette="blue" isChecked={notAssigned} onChange={toggleNotAssigned}>
+                            <Checkbox.HiddenInput />
+                            <Checkbox.Control />
+                            <Checkbox.Label display="flex" gap="8px" alignItems="center" fontSize="16px" fontWeight="500">
+                              <Box bg="var(--zenboards-border-color)" borderRadius="50%" p="5px">
+                                <Icon as={FiUsers} boxSize="14px" />
+                              </Box>
+                              <Text color="var(--zenboards-font-color)" fontSize="14px" fontWeight="400">
+                                {__('No assignee', 'zenboards')}
+                              </Text>
+                            </Checkbox.Label>
+                          </Checkbox.Root>
 
-                        <Checkbox.Root size="sm" colorPalette="blue" isChecked={assignedToMe} onChange={toggleAssignedToMe}>
-                          <Checkbox.HiddenInput />
-                          <Checkbox.Control />
-                          <Checkbox.Label display="flex" gap="8px" alignItems="center" fontSize="16px" fontWeight="500">
-                            {/* <Avatar.Root size="xs" boxSize="24px">
+                          <Checkbox.Root size="sm" colorPalette="blue" isChecked={assignedToMe} onChange={toggleAssignedToMe}>
+                            <Checkbox.HiddenInput />
+                            <Checkbox.Control />
+                            <Checkbox.Label display="flex" gap="8px" alignItems="center" fontSize="16px" fontWeight="500">
+                              {/* <Avatar.Root size="xs" boxSize="24px">
                               <Avatar.Fallback name={__('Assigned to me', 'zenboards')} />
                             </Avatar.Root> */}
-                            <Box bg="var(--zenboards-border-color)" borderRadius="50%" p="5px">
-                              <FiUsers boxSize="14px" />
-                            </Box>
-                            <Text color="var(--zenboards-font-color)" fontSize="14px" fontWeight="400">
-                              {__('Assigned to me', 'zenboards')}
-                            </Text>
-                          </Checkbox.Label>
-                        </Checkbox.Root>
+                              <Box bg="var(--zenboards-border-color)" borderRadius="50%" p="5px">
+                                <Icon as={FiUsers} boxSize="14px" />
+                              </Box>
+                              <Text color="var(--zenboards-font-color)" fontSize="14px" fontWeight="400">
+                                {__('Assigned to me', 'zenboards')}
+                              </Text>
+                            </Checkbox.Label>
+                          </Checkbox.Root>
 
-                        <Checkbox.Root size="sm" colorPalette="blue" width="100%">
-                          <Checkbox.HiddenInput />
-                          <Checkbox.Control />
-                          <Checkbox.Label width="100%">
-                            <Dropdown
-                              width="100%"
-                              name="filters.assignee_dropdown"
-                              options={assigneeOptions}
-                              isMulti
-                              showClear
-                              onChange={handleAssigneeDropdownChange}
-                            />
-                          </Checkbox.Label>
-                        </Checkbox.Root>
-                      </Flex>
+                          <Checkbox.Root size="sm" colorPalette="blue" width="100%">
+                            <Checkbox.HiddenInput />
+                            <Checkbox.Control />
+                            <Checkbox.Label width="100%">
+                              <Dropdown
+                                width="100%"
+                                name="filters.assignee_dropdown"
+                                options={assigneeOptions}
+                                isMulti
+                                showClear
+                                onChange={handleAssigneeDropdownChange}
+                              />
+                            </Checkbox.Label>
+                          </Checkbox.Root>
+                        </Flex>
+                      {/* )} */}
                     </Flex>
+
+                    {/* <Flex
+                      p="12px 16px"
+                      width="100%"
+                      bg="#FFF"
+                      alignItems="center"
+                      gap="6px"
+                      onClick={() => toggleFilterItem('creator')}
+                      cursor="pointer"
+                    >
+                      <Icon as={filterItem?.creator ? RiArrowDownSLine : RiArrowRightSLine} boxSize="16px" />
+                      <Text color="var(--zenboards-font-black)" fontSize="14px" fontWeight="500">
+                        {__('Filter by creator', 'zenboards')}
+                      </Text>
+                    </Flex>
+
+                    {filterItem?.creator && (
+                      <Box bg="var(--zenboards-secondary-color)" width="100%">
+                        <Dropdown
+                          width="calc(100% - 32px)"
+                          m={4}
+                          name="filters.stage"
+                          options={comingSoonOption}
+                          // options={stageOptions}
+                          isMulti={false}
+                          showClear
+                          _defaultValue={stage || undefined}
+                          onChange={(value) => setStage(value || '')}
+                        />
+                      </Box>
+                    )} */}
 
                     {/* <Box
                       p="12px 16px"
