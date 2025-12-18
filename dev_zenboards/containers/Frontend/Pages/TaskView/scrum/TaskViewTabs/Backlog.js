@@ -168,7 +168,7 @@ export default function Backlog() {
                         padding="16px 12px 16px 16px"
                         gap="8px"
                         alignItems="flex-start"
-                        height="calc(100vh - 156px)"
+                        height="calc(100vh - 193px)"
                         mb="40px"
                         className="zenboards-tab-backlog"
                     >

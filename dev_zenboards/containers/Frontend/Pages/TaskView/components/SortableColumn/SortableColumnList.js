@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { Box, Button, Editable, Flex, Icon, IconButton, Table, Text } from "@chakra-ui/react";
 import { __ } from "@wordpress/i18n";
 import {
@@ -9,19 +9,21 @@ import { CSS } from "@dnd-kit/utilities";
 import SortableCard from "@ZBComponents/Card/SortableCard";
 import ZBMenu from "@ZBComponents/Chakra/ZBMenu";
 import { adjustOpacity } from "../../helper";
-import { LuCheck, } from "react-icons/lu";
+import { LuCheck, LuX, } from "react-icons/lu";
 import { RiArrowDownSLine, RiArrowUpSLine } from "react-icons/ri";
 import { GoPlus } from "react-icons/go";
 import ListRow from "../SingleTaskItems/ListRow";
 import { RxDragHandleDots2 } from "react-icons/rx";
 import { FaRegTrashAlt } from "react-icons/fa";
 
-const SortableColumnList = ({toggleOn, setToggleOn, setNodeRef, column, listeners, attributes, handleDeleteColumn, baseBg, openTaskInput, columnIndex, openCardId, setOpenCardId, transform, transition, isDragging, tabView, handleCardReorder, setOpenTaskInput, formatDate, newTask, setNewTask, setCurrentColumnId, getListColumnToggleKey }) => {
+const SortableColumnList = ({ toggleOn, setToggleOn, setNodeRef, column, listeners, attributes, handleDeleteColumn, baseBg, openTaskInput, columnIndex, openCardId, setOpenCardId, transform, transition, isDragging, tabView, handleCardReorder, setOpenTaskInput, formatDate, newTask, setNewTask, setCurrentColumnId, getListColumnToggleKey }) => {
+    const [isEditingTitle, setIsEditingTitle] = useState(false);
+
     return (
         <Flex
             width="100%"
             alignItems="flex-start"
-            gap="4px" 
+            gap="4px"
             key={`column_${column.id}`}
             ref={setNodeRef}
             style={{
@@ -82,7 +84,7 @@ const SortableColumnList = ({toggleOn, setToggleOn, setNodeRef, column, listener
                     height="32px"
                     bg={adjustOpacity(baseBg, 0.2)}
                 >
-                    <Flex align="center" gap="8px">
+                    <Flex align="center">
                         <Editable.Root defaultValue={column?.title || "Click to edit"}>
                             <Editable.Preview
                                 bg={baseBg}
@@ -101,54 +103,64 @@ const SortableColumnList = ({toggleOn, setToggleOn, setNodeRef, column, listener
                                 fontSize="12px"
                                 lineHeight="16px"
                                 style={{
-                                    caretColor: 'var(--zenboards-primary-color)', 
-                                    border: "1px solid var(--zenboards-primary-color)",
+                                    border: "1px solid var(--zenboards-border-color)",
                                     outline: "none",
                                 }}
+                                onFocus={() => setIsEditingTitle(true)}
+                                onBlur={() => setIsEditingTitle(false)}
                             />
-                            <Editable.Control>
+                            <Editable.Control mr="8px">
+                                <Editable.CancelTrigger asChild>
+                                    <IconButton variant="plain" size="xs" height='auto' padding={1} _hover={{ bg: adjustOpacity(baseBg, 0.1), color: "var(--zenboards-font-black)" }} border={`1px solid ${adjustOpacity(baseBg, 0.1)}`}>
+                                        <LuX />
+                                    </IconButton>
+                                </Editable.CancelTrigger>
                                 <Editable.SubmitTrigger asChild>
-                                    <IconButton variant="outline" size="xs" height='auto' padding={1}>
+                                    <IconButton variant="plain" size="xs" height='auto' padding={1} _hover={{ bg: adjustOpacity(baseBg, 0.1), color: "var(--zenboards-font-black)" }} border={`1px solid ${adjustOpacity(baseBg, 0.1)}`}>
                                         <LuCheck />
                                     </IconButton>
                                 </Editable.SubmitTrigger>
                             </Editable.Control>
                         </Editable.Root>
 
-                        <Text fontSize="12px" fontWeight="500" lineHeight="16px">{column?.cards?.length > 0 && column?.cards?.length}</Text>
+                        {!isEditingTitle && (
+                            <Text fontSize="12px" fontWeight="500" lineHeight="16px">{column?.cards?.length > 0 && column?.cards?.length}</Text>
+                        )}
                     </Flex>
 
-                    <Box display="flex" gap="4px" alignItems="center">
-                        <ZBMenu
-                            btnStyles={{ bg: "transparent" }}
-                            items={[
-                                {
-                                    label: __("Delete", "zenboards"),
-                                    value: "delete",
-                                    icon: FaRegTrashAlt,
-                                    styles: {
-                                        color: "fg.error",
-                                        _hover: { bg: "bg.error", color: "fg.error" },
+                    {!isEditingTitle && (
+                        <Box display="flex" gap="4px" alignItems="center">
+                            <ZBMenu
+                                btnStyles={{ bg: "transparent" }}
+                                items={[
+                                    {
+                                        label: __("Delete", "zenboards"),
+                                        value: "delete",
+                                        icon: FaRegTrashAlt,
+                                        styles: {
+                                            color: "fg.error",
+                                            _hover: { bg: "bg.error", color: "fg.error" },
+                                        },
+                                        onClick: () => handleDeleteColumn(column?.id),
                                     },
-                                    onClick: () => handleDeleteColumn(column?.id),
-                                },
-                            ]}
-                        />
+                                ]}
+                            />
 
-                        {!openTaskInput && (
-                            <Button
-                                variant="plain"
-                                justifyContent="flex-start"
-                                gap="4px"
-                                minWidth="auto"
-                                height="auto"
-                                padding={tabView !== "List" && 0}
-                                onClick={() => setOpenTaskInput(true)}
-                            >
-                                <GoPlus /> {tabView === "List" && __("Add Task", "zenboards")}
-                            </Button>
-                        )}
-                    </Box>
+                            {!openTaskInput && (
+                                <Button
+                                    variant="plain"
+                                    justifyContent="flex-start"
+                                    gap="4px"
+                                    minWidth="auto"
+                                    height="auto"
+                                    padding={tabView !== "List" && 0}
+                                    onClick={() => setOpenTaskInput(true)}
+                                >
+                                    <GoPlus /> {tabView === "List" && __("Add Task", "zenboards")}
+                                </Button>
+                            )}
+                        </Box>
+                    )}
                 </Box>
 
                 {toggleOn && (
@@ -187,14 +199,6 @@ const SortableColumnList = ({toggleOn, setToggleOn, setNodeRef, column, listener
                                             handleUpdateCardPriority(card, priority)
                                         }
                                         onCardDateChange={(date) => handleUpdateCardDate(card, date)}
-
-                                        // formatDate={formatDate}
-                                        // newTask={newTask}
-                                        // setNewTask={setNewTask}
-                                        // setCurrentColumnId={setCurrentColumnId}
-                                        // column={column}
-                                        // setOpenTaskInput={setOpenTaskInput}
-                                        // openTaskInput={openTaskInput}
                                     />
                                 ))
                             ) : column?.cards?.length === 0 ? (

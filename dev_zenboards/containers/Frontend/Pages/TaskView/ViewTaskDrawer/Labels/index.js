@@ -30,7 +30,6 @@ const Labels = ({ cardData = {}, top = "35%", left = "160px"  }) => {
   const [labelTitle, setLabelTitle] = useState('');
   const [selectedColor, setSelectedColor] = useState(availableColors[0]);
   const [loading, setLoading] = useState(false);
-
   const { values, setFieldValue, isSubmitting } = useFormikContext();
   const dropdownRef = useRef(null);
   const boardLabels = currentBoard?.labels || [];
@@ -129,7 +128,6 @@ const Labels = ({ cardData = {}, top = "35%", left = "160px"  }) => {
         ? normalized
         : [...normalized, label]
       : normalized.filter(l => Number(l.id) !== Number(label.id));
-
     setFieldValue('labels', updated);
   };
 

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { Box, Button, Editable, Flex, Icon, IconButton, Text, } from "@chakra-ui/react";
 import { __ } from "@wordpress/i18n";
 import { SortableContext, verticalListSortingStrategy, } from "@dnd-kit/sortable";
@@ -11,7 +11,6 @@ import { RiArrowLeftSLine } from "react-icons/ri";
 import { GoPlus } from "react-icons/go";
 import GridRow from "../SingleTaskItems/GridRow";
 import { FiCheckSquare } from "react-icons/fi";
-import { cancelSm, saveSm } from "../../../../../../../assets/scss/chakra";
 import { updateBoard } from "@ZBRedux/slices/BoardSlice/BoardSlice";
 import { useDispatch } from "react-redux";
 import { showNotification } from "@ZBRedux/slices/notificationSlice/notificationSlice";
@@ -23,6 +22,8 @@ const SortableColumnGrid = ({ collapse, setCollapse, setNodeRef, column, listene
     const isCompletedColumn =
         currentBoard?.board_type === 'scrum' &&
         Number(column?.id) === Number(currentBoard?.completed_column_id);
+
+    const [isEditingTitle, setIsEditingTitle] = useState(false);
 
     return (
         <Flex
@@ -110,131 +111,134 @@ const SortableColumnGrid = ({ collapse, setCollapse, setNodeRef, column, listene
                             bg={adjustOpacity(baseBg, 0.2)}
                         >
                             <Flex align="center" gap="8px">
-                                <ZenBoardsTooltip content={__("Marked as complete", 'zenboards')} position="right" suffix="mark-complete">
-                                    {isCompletedColumn && <Icon as={FiCheckSquare} color="var(--zenboards-font-black)" boxSize="16px" ml={2} />}
-                                </ZenBoardsTooltip>
-
                                 <Editable.Root defaultValue={column?.title || "Click to edit"}>
-                                    <Box position="relative">
-                                        <Editable.Preview
-                                            bg={baseBg}
-                                            color="#fff"
-                                            fontWeight="500"
-                                            fontSize="12px"
-                                            lineHeight="16px"
-                                            padding="4px"
-                                            borderRadius="4px"
-                                            minHeight="24px"
-                                        />
-                                        <Editable.Input
-                                            padding="4px"
-                                            minHeight="24px"
-                                            fontWeight="500"
-                                            fontSize="12px"
-                                            lineHeight="16px"
-                                            style={{
-                                                caretColor: 'var(--zenboards-primary-color)',
-                                                border: "1px solid var(--zenboards-primary-color)",
-                                                outline: "none",
-                                            }}
-                                        />
-                                    </Box>
-                                    <Flex alignItems="center" gap={2} position="absolute" bottom="-36px" bg={adjustOpacity(baseBg, 0.2)} zIndex="1">
+                                    <Editable.Preview
+                                        bg={baseBg}
+                                        color="#fff"
+                                        fontWeight="500"
+                                        fontSize="12px"
+                                        lineHeight="16px"
+                                        padding="4px"
+                                        borderRadius="4px"
+                                        minHeight="24px"
+                                    />
+                                    <Editable.Input
+                                        padding="4px"
+                                        minHeight="24px"
+                                        fontWeight="500"
+                                        fontSize="12px"
+                                        lineHeight="16px"
+                                        style={{
+                                            border: "1px solid var(--zenboards-border-color)",
+                                            outline: "none",
+                                        }}
+                                        onFocus={() => setIsEditingTitle(true)}
+                                        onBlur={() => setIsEditingTitle(false)}
+                                    />
+                                    <Editable.Control mr="8px">
                                         <Editable.CancelTrigger asChild>
-                                            <IconButton {...cancelSm}>
+                                            <IconButton variant="plain" size="xs" height='auto' padding={1} _hover={{ bg: adjustOpacity(baseBg, 0.1), color: "var(--zenboards-font-black)" }} border={`1px solid ${adjustOpacity(baseBg, 0.1)}`}>
                                                 <LuX />
                                             </IconButton>
                                         </Editable.CancelTrigger>
-                                        <Editable.Control>
-                                            <Editable.SubmitTrigger asChild>
-                                                <IconButton {...saveSm}>
-                                                    <LuCheck />
-                                                </IconButton>
-                                            </Editable.SubmitTrigger>
-                                        </Editable.Control>
-                                    </Flex>
+                                        <Editable.SubmitTrigger asChild>
+                                            <IconButton variant="plain" size="xs" height='auto' padding={1} _hover={{ bg: adjustOpacity(baseBg, 0.1), color: "var(--zenboards-font-black)" }} border={`1px solid ${adjustOpacity(baseBg, 0.1)}`}>
+                                                <LuCheck />
+                                            </IconButton>
+                                        </Editable.SubmitTrigger>
+                                    </Editable.Control>
                                 </Editable.Root>
 
-                                <Text fontSize="12px" fontWeight="500" lineHeight="16px">{column?.cards?.length > 0 && column?.cards?.length}</Text>
+                                {!isEditingTitle && (
+                                    <>
+                                        <ZenBoardsTooltip content={__("Marked as complete", 'zenboards')} position="right" suffix="mark-complete">
+                                            {isCompletedColumn && <Icon as={FiCheckSquare} color="var(--zenboards-font-black)" boxSize="16px" ml={2} />}
+                                        </ZenBoardsTooltip>
+
+                                        <Text fontSize="12px" fontWeight="500" lineHeight="16px">{column?.cards?.length > 0 && column?.cards?.length}</Text>
+                                    </>
+                                )}
                             </Flex>
 
-                            <Box display="flex" gap="4px" alignItems="center">
-                                <ZenBoardsTooltip content={__("Collapse column", 'zenboards')} position="left">
-                                    <Button
-                                        onClick={() =>
-                                            setCollapse(prev => {
-                                                const newValue = !prev;
-                                                localStorage.setItem(getGridColumnToggleKey(column.id), newValue);
-                                                return newValue;
-                                            })
-                                        }
-                                        variant="plain"
-                                        minWidth="auto"
-                                        height="auto"
-                                        padding={1}
-                                    >
-                                        <RiArrowLeftSLine />
-                                    </Button>
-                                </ZenBoardsTooltip>
+                            {!isEditingTitle && (
+                                <Box display="flex" gap="4px" alignItems="center">
+                                    <ZenBoardsTooltip content={__("Collapse column", 'zenboards')} position="left">
+                                        <Button
+                                            onClick={() =>
+                                                setCollapse(prev => {
+                                                    const newValue = !prev;
+                                                    localStorage.setItem(getGridColumnToggleKey(column.id), newValue);
+                                                    return newValue;
+                                                })
+                                            }
+                                            variant="plain"
+                                            minWidth="auto"
+                                            height="auto"
+                                            padding={1}
+                                        >
+                                            <RiArrowLeftSLine />
+                                        </Button>
+                                    </ZenBoardsTooltip>
 
-                                <ZBMenu
-                                    btnStyles={{ bg: "transparent" }}
-                                    items={currentBoard?.board_type === "scrum" && !isCompletedColumn ? [
-                                        {
-                                            label: __("Mark as complete", "zenboards"),
-                                            value: "mark_complete",
-                                            icon: FiCheckSquare,
-                                            onClick: () => {
-                                                dispatch(updateBoard({
-                                                    id: currentBoard?.id,
-                                                    board_title: currentBoard?.board_title ?? currentBoard?.title ?? '',
-                                                    completed_column_id: column?.id,
-                                                }))
-                                                dispatch(showNotification({
-                                                    message: __(`${column?.title} is marked as complete`, 'zenboards'),
-                                                    isShow: true,
-                                                    type: 'success'
-                                                }));
+                                    <ZBMenu
+                                        btnStyles={{ bg: "transparent" }}
+                                        items={currentBoard?.board_type === "scrum" && !isCompletedColumn ? [
+                                            {
+                                                label: __("Mark as complete", "zenboards"),
+                                                value: "mark_complete",
+                                                icon: FiCheckSquare,
+                                                onClick: () => {
+                                                    dispatch(updateBoard({
+                                                        id: currentBoard?.id,
+                                                        board_title: currentBoard?.board_title ?? currentBoard?.title ?? '',
+                                                        completed_column_id: column?.id,
+                                                    }))
+                                                    dispatch(showNotification({
+                                                        message: __(`${column?.title} is marked as complete`, 'zenboards'),
+                                                        isShow: true,
+                                                        type: 'success'
+                                                    }));
+                                                },
                                             },
-                                        },
-                                        {
-                                            label: __("Delete", "zenboards"),
-                                            value: "delete",
-                                            icon: FaRegTrashAlt,
-                                            styles: {
-                                                color: "fg.error",
-                                                _hover: { bg: "bg.error", color: "fg.error" },
+                                            {
+                                                label: __("Delete", "zenboards"),
+                                                value: "delete",
+                                                icon: FaRegTrashAlt,
+                                                styles: {
+                                                    color: "fg.error",
+                                                    _hover: { bg: "bg.error", color: "fg.error" },
+                                                },
+                                                onClick: () => handleDeleteColumn(column?.id),
                                             },
-                                            onClick: () => handleDeleteColumn(column?.id),
-                                        },
-                                    ] : [
-                                        {
-                                            label: __("Delete", "zenboards"),
-                                            value: "delete",
-                                            icon: FaRegTrashAlt,
-                                            styles: {
-                                                color: "fg.error",
-                                                _hover: { bg: "bg.error", color: "fg.error" },
+                                        ] : [
+                                            {
+                                                label: __("Delete", "zenboards"),
+                                                value: "delete",
+                                                icon: FaRegTrashAlt,
+                                                styles: {
+                                                    color: "fg.error",
+                                                    _hover: { bg: "bg.error", color: "fg.error" },
+                                                },
+                                                onClick: () => handleDeleteColumn(column?.id),
                                             },
-                                            onClick: () => handleDeleteColumn(column?.id),
-                                        },
-                                    ]}
-                                />
+                                        ]}
+                                    />
 
-                                {!openTaskInput && (
-                                    <Button
-                                        variant="plain"
-                                        justifyContent="flex-start"
-                                        gap="4px"
-                                        minWidth="auto"
-                                        height="auto"
-                                        padding={tabView !== "List" && 0}
-                                        onClick={() => setOpenTaskInput(true)}
-                                    >
-                                        <GoPlus />
-                                    </Button>
-                                )}
-                            </Box>
+                                    {!openTaskInput && (
+                                        <Button
+                                            variant="plain"
+                                            justifyContent="flex-start"
+                                            gap="4px"
+                                            minWidth="auto"
+                                            height="auto"
+                                            padding={tabView !== "List" && 0}
+                                            onClick={() => setOpenTaskInput(true)}
+                                        >
+                                            <GoPlus />
+                                        </Button>
+                                    )}
+                                </Box>
+                            )}
                         </Box>
 
                         <SortableContext
