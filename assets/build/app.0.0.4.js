@@ -21379,6 +21379,7 @@ const ViewTask = ({
   const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_12__.useDispatch)();
   const navigate = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_11__.useNavigate)();
   const projects = (0,react_redux__WEBPACK_IMPORTED_MODULE_12__.useSelector)(state => state.projects.data);
+  const menu = (0,react_redux__WEBPACK_IMPORTED_MODULE_12__.useSelector)(state => state.menu.data);
   const {
     data: kanbanBoards,
     scrumBoards
@@ -21388,10 +21389,32 @@ const ViewTask = ({
   const [isEditingDesc, setIsEditingDesc] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
   const [isOpenChecklistPopover, setOpenChecklistPopover] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
   const [resizeCard, setResizeCard] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)("lg");
+  const [loadingCard, setLoadingCard] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({
+    isLoading: false,
+    data: null
+  });
   const onDrawerClose = () => {
     navigate(`/boards/${cardData?.board_id}`);
     setIsOpen(false);
+    setLoadingCard({
+      isLoading: false,
+      data: null
+    });
   };
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    setLoadingCard({
+      ...loadingCard,
+      isLoading: true
+    });
+    dispatch((0,_ZBRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_16__.fetchCard)(cardData.id)).then(({
+      payload
+    }) => {
+      setLoadingCard({
+        isLoading: false,
+        data: payload.res
+      });
+    });
+  }, [cardData.id]);
   const uploadFile = async file => {
     const formData = new FormData();
     formData.append('action', `zenboards/upload_task_attachment`);
@@ -21467,10 +21490,45 @@ const ViewTask = ({
     children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Portal, {
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.DrawerBackdrop, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.DrawerPositioner, {
         children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.DrawerContent, {
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsx)(formik__WEBPACK_IMPORTED_MODULE_13__.Formik, {
+          children: [loadingCard.isLoading ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.Fragment, {
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.DrawerHeader, {
+              padding: "12px 24px",
+              borderBottom: "1px solid var(--zenboards-border-color)",
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Skeleton, {
+                height: "5",
+                width: "40%"
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Flex, {
+                gap: 1,
+                mr: "36px",
+                mt: "12px",
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Skeleton, {
+                  height: "8",
+                  width: "8",
+                  borderRadius: "4px"
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Skeleton, {
+                  height: "8",
+                  width: "8",
+                  borderRadius: "4px"
+                })]
+              })]
+            }), resizeCard !== "full" && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Skeleton, {
+              height: "32px",
+              m: "24px",
+              borderRadius: "4px"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Skeleton, {
+              height: "20px",
+              m: "24px",
+              borderRadius: "4px"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Skeleton, {
+              height: "16px",
+              m: "24px",
+              width: "60%",
+              borderRadius: "4px"
+            })]
+          }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsx)(formik__WEBPACK_IMPORTED_MODULE_13__.Formik, {
             enableReinitialize: true,
             initialValues: {
-              ...cardData
+              ...loadingCard.data
             },
             onSubmit: onSubmitHandler,
             children: ({
@@ -21499,22 +21557,17 @@ const ViewTask = ({
                 children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsx)(_ZBComponents_Formik_AutoSave__WEBPACK_IMPORTED_MODULE_15__["default"], {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.DrawerHeader, {
                   padding: "12px 24px",
                   borderBottom: "1px solid var(--zenboards-border-color)",
-                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.DrawerTitle, {
+                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.DrawerTitle, {
                     fontSize: "14px",
                     fontWeight: "400",
                     lineHeight: "20px",
                     color: "var(--zenboards-font-color)",
                     padding: "0 12px 8px 0",
-                    children: currentProject ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.Fragment, {
-                      children: [(0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Project", "zenboards"), " ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Icon, {
-                        as: react_icons_ri__WEBPACK_IMPORTED_MODULE_18__.RiArrowRightSLine,
-                        boxSize: "16px",
-                        margin: "0 12px"
-                      }), " ", currentProject?.title]
-                    }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Skeleton, {
-                      height: "5",
-                      width: "50%"
-                    })
+                    children: [(0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Project", "zenboards"), " ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Icon, {
+                      as: react_icons_ri__WEBPACK_IMPORTED_MODULE_18__.RiArrowRightSLine,
+                      boxSize: "16px",
+                      margin: "0 12px"
+                    }), " ", menu.find(item => Number(item.id) === Number(currentBoard.project_id))?.name]
                   }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Flex, {
                     gap: 1,
                     mr: "36px",
@@ -28172,6 +28225,67 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createSlice)
         ...state.data[foundBoardIndex],
         columns: updatedColumns
       };
+    }).addCase(_cards_cards__WEBPACK_IMPORTED_MODULE_5__.fetchCard.fulfilled, (state, action) => {
+      const {
+        columnId,
+        res: fetchedCard,
+        boardId
+      } = action.payload;
+      const allBoards = [...state.scrumBoards, ...state.data];
+      const foundBoard = allBoards.find(board => Number(board.id) === Number(boardId));
+      if (!foundBoard) return;
+      if (foundBoard.board_type === 'scrum') {
+        const isBacklogCard = !Boolean(fetchedCard?.sprint_id) && !Boolean(fetchedCard?.column_id);
+        const isBacklogSprintCard = fetchedCard?.sprint_id !== 0;
+        if (isBacklogCard) {
+          const foundBoard = state.scrumBoards.find(board => Number(board.id) === Number(boardId));
+          if (!foundBoard) return;
+          foundBoard.backlog_cards = foundBoard.backlog_cards.map(card => Number(card.id) === Number(fetchedCard.id) ? {
+            ...card,
+            ...fetchedCard
+          } : card);
+          return;
+        }
+        ;
+        if (isBacklogSprintCard) {
+          const foundBoard = state.scrumBoards.find(board => Number(board.id) === Number(boardId));
+          if (!foundBoard) return;
+          const foundSprint = foundBoard.sprints.find(sprint => Number(sprint.id) === Number(fetchedCard.sprint_id));
+          if (!foundSprint) return;
+          if (foundSprint?.is_active) {
+            const foundColumn = foundBoard.columns.find(column => Number(column.id) === Number(columnId));
+            if (!foundColumn) return;
+            foundColumn.cards = foundColumn.cards.map(card => Number(card.id) === Number(fetchedCard.id) ? {
+              ...card,
+              ...fetchedCard
+            } : card);
+          }
+          foundSprint.cards = foundSprint.cards.map(card => Number(card.id) === Number(fetchedCard.id) ? {
+            ...card,
+            ...fetchedCard
+          } : card);
+          return;
+        }
+        ;
+      }
+      const foundBoardIndex = state.data.findIndex(b => Number(b.id) === Number(boardId));
+      if (foundBoardIndex === -1) return;
+      const updatedColumns = state.data[foundBoardIndex].columns.map(column => {
+        if (Number(column.id) === Number(columnId)) {
+          return {
+            ...column,
+            cards: column.cards.map(card => Number(card.id) === Number(fetchedCard.id) ? {
+              ...card,
+              ...fetchedCard
+            } : card)
+          };
+        }
+        return column;
+      });
+      state.data[foundBoardIndex] = {
+        ...state.data[foundBoardIndex],
+        columns: updatedColumns
+      };
     }).addCase(_cards_cards__WEBPACK_IMPORTED_MODULE_5__.sortCardOrder.pending, (state, action) => {
       const {
         column_id,
@@ -29588,6 +29702,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   archiveCard: () => (/* binding */ archiveCard),
 /* harmony export */   createCard: () => (/* binding */ createCard),
 /* harmony export */   deleteCard: () => (/* binding */ deleteCard),
+/* harmony export */   fetchCard: () => (/* binding */ fetchCard),
 /* harmony export */   moveCard: () => (/* binding */ moveCard),
 /* harmony export */   sortCardOrder: () => (/* binding */ sortCardOrder),
 /* harmony export */   updateCard: () => (/* binding */ updateCard)
@@ -29621,6 +29736,33 @@ const createCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncT
       columnId: cardData.column_id,
       boardId: cardData.board_id,
       cardData
+    };
+  } catch (error) {
+    thunkAPI.dispatch((0,_ZBRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_3__.showNotification)({
+      message: error?.message || 'Failed to create card',
+      isShow: true,
+      type: 'error'
+    }));
+    return thunkAPI.rejectWithValue({
+      error: error.message,
+      columnId: cardData.column_id,
+      boardId: cardData.board_id,
+      cardData
+    });
+  }
+});
+const fetchCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('zenBoards/fetchCard', async (id, thunkAPI) => {
+  try {
+    const res = await _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_1__.API.get(_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_1__.namespace + 'cards/' + id);
+    thunkAPI.dispatch((0,_ZBRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_3__.showNotification)({
+      message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Card created successfully', 'zenboards'),
+      isShow: true,
+      type: 'success'
+    }));
+    return {
+      res: res.data,
+      columnId: res.data.column_id,
+      boardId: res.data.board_id
     };
   } catch (error) {
     thunkAPI.dispatch((0,_ZBRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_3__.showNotification)({

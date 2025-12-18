@@ -3136,6 +3136,67 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createSlice)
         ...state.data[foundBoardIndex],
         columns: updatedColumns
       };
+    }).addCase(_cards_cards__WEBPACK_IMPORTED_MODULE_5__.fetchCard.fulfilled, (state, action) => {
+      const {
+        columnId,
+        res: fetchedCard,
+        boardId
+      } = action.payload;
+      const allBoards = [...state.scrumBoards, ...state.data];
+      const foundBoard = allBoards.find(board => Number(board.id) === Number(boardId));
+      if (!foundBoard) return;
+      if (foundBoard.board_type === 'scrum') {
+        const isBacklogCard = !Boolean(fetchedCard?.sprint_id) && !Boolean(fetchedCard?.column_id);
+        const isBacklogSprintCard = fetchedCard?.sprint_id !== 0;
+        if (isBacklogCard) {
+          const foundBoard = state.scrumBoards.find(board => Number(board.id) === Number(boardId));
+          if (!foundBoard) return;
+          foundBoard.backlog_cards = foundBoard.backlog_cards.map(card => Number(card.id) === Number(fetchedCard.id) ? {
+            ...card,
+            ...fetchedCard
+          } : card);
+          return;
+        }
+        ;
+        if (isBacklogSprintCard) {
+          const foundBoard = state.scrumBoards.find(board => Number(board.id) === Number(boardId));
+          if (!foundBoard) return;
+          const foundSprint = foundBoard.sprints.find(sprint => Number(sprint.id) === Number(fetchedCard.sprint_id));
+          if (!foundSprint) return;
+          if (foundSprint?.is_active) {
+            const foundColumn = foundBoard.columns.find(column => Number(column.id) === Number(columnId));
+            if (!foundColumn) return;
+            foundColumn.cards = foundColumn.cards.map(card => Number(card.id) === Number(fetchedCard.id) ? {
+              ...card,
+              ...fetchedCard
+            } : card);
+          }
+          foundSprint.cards = foundSprint.cards.map(card => Number(card.id) === Number(fetchedCard.id) ? {
+            ...card,
+            ...fetchedCard
+          } : card);
+          return;
+        }
+        ;
+      }
+      const foundBoardIndex = state.data.findIndex(b => Number(b.id) === Number(boardId));
+      if (foundBoardIndex === -1) return;
+      const updatedColumns = state.data[foundBoardIndex].columns.map(column => {
+        if (Number(column.id) === Number(columnId)) {
+          return {
+            ...column,
+            cards: column.cards.map(card => Number(card.id) === Number(fetchedCard.id) ? {
+              ...card,
+              ...fetchedCard
+            } : card)
+          };
+        }
+        return column;
+      });
+      state.data[foundBoardIndex] = {
+        ...state.data[foundBoardIndex],
+        columns: updatedColumns
+      };
     }).addCase(_cards_cards__WEBPACK_IMPORTED_MODULE_5__.sortCardOrder.pending, (state, action) => {
       const {
         column_id,
@@ -4552,6 +4613,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   archiveCard: () => (/* binding */ archiveCard),
 /* harmony export */   createCard: () => (/* binding */ createCard),
 /* harmony export */   deleteCard: () => (/* binding */ deleteCard),
+/* harmony export */   fetchCard: () => (/* binding */ fetchCard),
 /* harmony export */   moveCard: () => (/* binding */ moveCard),
 /* harmony export */   sortCardOrder: () => (/* binding */ sortCardOrder),
 /* harmony export */   updateCard: () => (/* binding */ updateCard)
@@ -4585,6 +4647,33 @@ const createCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncT
       columnId: cardData.column_id,
       boardId: cardData.board_id,
       cardData
+    };
+  } catch (error) {
+    thunkAPI.dispatch((0,_ZBRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_3__.showNotification)({
+      message: error?.message || 'Failed to create card',
+      isShow: true,
+      type: 'error'
+    }));
+    return thunkAPI.rejectWithValue({
+      error: error.message,
+      columnId: cardData.column_id,
+      boardId: cardData.board_id,
+      cardData
+    });
+  }
+});
+const fetchCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('zenBoards/fetchCard', async (id, thunkAPI) => {
+  try {
+    const res = await _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_1__.API.get(_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_1__.namespace + 'cards/' + id);
+    thunkAPI.dispatch((0,_ZBRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_3__.showNotification)({
+      message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Card created successfully', 'zenboards'),
+      isShow: true,
+      type: 'success'
+    }));
+    return {
+      res: res.data,
+      columnId: res.data.column_id,
+      boardId: res.data.board_id
     };
   } catch (error) {
     thunkAPI.dispatch((0,_ZBRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_3__.showNotification)({

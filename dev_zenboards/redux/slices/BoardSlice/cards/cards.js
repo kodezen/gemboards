@@ -1,5 +1,5 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
-import { makeRequest} from "@ZBUtils/helper";
+import { API, makeRequest, namespace} from "@ZBUtils/helper";
 import { __ } from "@wordpress/i18n";
 import { showNotification } from "@ZBRedux/slices/notificationSlice/notificationSlice";
 
@@ -21,6 +21,39 @@ export const createCard = createAsyncThunk('zenBoards/createCard', async (cardDa
       columnId: cardData.column_id,
       boardId: cardData.board_id,
       cardData,
+    };
+  } catch (error) {
+    thunkAPI.dispatch(
+      showNotification({
+        message: error?.message || 'Failed to create card',
+        isShow: true,
+        type: 'error',
+      })
+    );
+
+    return thunkAPI.rejectWithValue({
+      error: error.message,
+      columnId: cardData.column_id,
+      boardId: cardData.board_id,
+      cardData,
+    });
+  }
+});
+export const fetchCard = createAsyncThunk('zenBoards/fetchCard', async (id, thunkAPI) => {
+  try {
+    const res = await API.get(namespace + 'cards/' + id );
+    thunkAPI.dispatch(
+      showNotification({
+        message: __('Card created successfully', 'zenboards'),
+        isShow: true,
+        type: 'success',
+      })
+    );
+
+    return {
+      res: res.data,
+      columnId: res.data.column_id,
+      boardId: res.data.board_id,
     };
   } catch (error) {
     thunkAPI.dispatch(

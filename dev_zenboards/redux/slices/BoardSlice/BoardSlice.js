@@ -3,7 +3,7 @@ import { API, current_user_id, getColumnData, getInitialCardData, makeRequest, n
 import { showNotification } from "../notificationSlice/notificationSlice";
 import { __ } from "@wordpress/i18n";
 import { createColumn, deleteColumn, sortColumn, updateColumn } from "./columns/columns";
-import { archiveCard, createCard, deleteCard, moveCard, sortCardOrder, updateCard } from "./cards/cards";
+import { archiveCard, createCard, deleteCard, fetchCard, moveCard, sortCardOrder, updateCard } from "./cards/cards";
 import { addMemberToBoard, getMemberListOfBoard, removeMemberFromBoard } from "./boardMember/boardMember";
 import { addMemberToCard, removeMemberFromCard } from "./cardMember/cardMember";
 import { addTaskComment, deleteTaskComment, updateTaskComment } from "./comments/comments";
@@ -678,6 +678,72 @@ const boardSlice = createSlice({
                         return {
                             ...column,
                             cards: column.cards.filter(card => card.id !== cardData.id),
+                        };
+                    }
+                    return column;
+                });
+
+                state.data[foundBoardIndex] = {
+                    ...state.data[foundBoardIndex],
+                    columns: updatedColumns,
+                };
+            })
+            .addCase(fetchCard.fulfilled, (state, action) => {
+                const { columnId, res: fetchedCard, boardId } = action.payload;
+
+                const allBoards = [...state.scrumBoards, ...state.data];
+                const foundBoard = allBoards.find(board => Number(board.id) === Number(boardId));
+                if (!foundBoard) return;
+
+                if (foundBoard.board_type === 'scrum') {
+
+                    const isBacklogCard = !Boolean(fetchedCard?.sprint_id) && !Boolean(fetchedCard?.column_id);
+                    const isBacklogSprintCard = fetchedCard?.sprint_id !== 0;
+
+                    if (isBacklogCard) {
+                        const foundBoard = state.scrumBoards.find(board => Number(board.id) === Number(boardId));
+                        if (!foundBoard) return;
+
+                        foundBoard.backlog_cards = foundBoard.backlog_cards.map(card => 
+                            Number(card.id) === Number(fetchedCard.id) ? { ...card, ...fetchedCard } : card
+                        );
+
+                        return;
+                    };
+
+                    if (isBacklogSprintCard) {
+                        const foundBoard = state.scrumBoards.find(board => Number(board.id) === Number(boardId));
+                        if (!foundBoard) return;
+
+                        const foundSprint = foundBoard.sprints.find(sprint => Number(sprint.id) === Number(fetchedCard.sprint_id));
+                        if (!foundSprint) return;
+
+                        if (foundSprint?.is_active) {
+                            const foundColumn = foundBoard.columns.find(column => Number(column.id) === Number(columnId));
+                            if (!foundColumn) return;
+
+                            foundColumn.cards = foundColumn.cards.map(card => 
+                                Number(card.id) === Number(fetchedCard.id) ? { ...card, ...fetchedCard } : card
+                            );
+                        }
+
+                        foundSprint.cards = foundSprint.cards.map(card => 
+                            Number(card.id) === Number(fetchedCard.id) ? { ...card, ...fetchedCard } : card
+                        );
+                        return;
+                    };
+                }
+
+                const foundBoardIndex = state.data.findIndex(b => Number(b.id) === Number(boardId));
+                if (foundBoardIndex === -1) return;
+
+                const updatedColumns = state.data[foundBoardIndex].columns.map(column => {
+                    if (Number(column.id) === Number(columnId)) {
+                        return {
+                            ...column,
+                            cards: column.cards.map(card =>
+                                Number(card.id) === Number(fetchedCard.id) ? { ...card, ...fetchedCard } : card
+                            ),
                         };
                     }
                     return column;
