@@ -21614,6 +21614,7 @@ const ViewTask = ({
                         p: "6px",
                         size: "xs",
                         border: "1px solid var(--zenboards-border-color)",
+                        outline: "none",
                         _hover: {
                           bg: "var(--zenboards-secondary-color)"
                         },

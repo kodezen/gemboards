@@ -170,7 +170,7 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, isBacklog, disableAssigne
 
                                             <Flex gap={1} mr="36px">
                                                 <ZenBoardsTooltip content={__("Open in new tab", "zenboards")} position="bottom" suffix="board-header">
-                                                    <Button {...commonBtn} variant="plain" p="6px" size="xs" border="1px solid var(--zenboards-border-color)" _hover={{ bg: "var(--zenboards-secondary-color)" }} onClick={handleOpenNewTab}>
+                                                    <Button {...commonBtn} variant="plain" p="6px" size="xs" border="1px solid var(--zenboards-border-color)" outline="none" _hover={{ bg: "var(--zenboards-secondary-color)" }} onClick={handleOpenNewTab}>
                                                         <FiExternalLink />
                                                     </Button>
                                                 </ZenBoardsTooltip>
