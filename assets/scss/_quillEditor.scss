@@ -283,13 +283,13 @@ img[decoding="async"] {
     width: 100%;
 }
 
-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 1.5em 0;
-    font-size: 1rem;
-    text-align: left; /* Adjust alignment as needed */
-}
+// table {
+//     width: 100%;
+//     border-collapse: collapse;
+//     margin: 1.5em 0;
+//     font-size: 1rem;
+//     text-align: left; /* Adjust alignment as needed */
+// }
 
 .ql-picker.ql-font {
     display: inline-block;
@@ -365,49 +365,49 @@ li[data-list="bullet"] .ql-ui {
     content: 'RTL';
 }
 
-table th, table td {
-    padding: 12px 15px;
-    border: 1px solid #ddd; /* Border around table cells */
-}
+// table th, table td {
+//     padding: 12px 15px;
+//     border: 1px solid #ddd; /* Border around table cells */
+// }
 
-table thead th {
-    background-color: #f4f4f4; /* Header background color */
-    color: #333; /* Header text color */
-    font-weight: bold;
-    text-transform: uppercase;
-}
+// table thead th {
+//     background-color: #f4f4f4; /* Header background color */
+//     color: #333; /* Header text color */
+//     font-weight: bold;
+//     text-transform: uppercase;
+// }
 
-table tbody tr:nth-child(even) {
-    background-color: #f9f9f9; /* Zebra striping for rows */
-}
+// table tbody tr:nth-child(even) {
+//     background-color: #f9f9f9; /* Zebra striping for rows */
+// }
 
-table tbody tr:hover {
-    background-color: #e9e9e9; /* Row hover effect */
-}
+// table tbody tr:hover {
+//     background-color: #e9e9e9; /* Row hover effect */
+// }
 
-@media (max-width: 768px) {
-    table, table tbody, table tr, table td {
-        display: block;
-        /* Make the table responsive */
-        width: 100%;
-    }
+// @media (max-width: 768px) {
+//     table, table tbody, table tr, table td {
+//         display: block;
+//         /* Make the table responsive */
+//         width: 100%;
+//     }
 
-    table tr {
-        margin-bottom: 1em;
-    }
+//     table tr {
+//         margin-bottom: 1em;
+//     }
 
-    table td {
-        padding: 12px;
-        text-align: right;
-        /* Align text to the right */
-        position: relative;
-    }
+//     table td {
+//         padding: 12px;
+//         text-align: right;
+//         /* Align text to the right */
+//         position: relative;
+//     }
 
-    table td::before {
-        content: attr(data-label);
-        /* Add a label before the content */
-        float: left;
-        text-transform: uppercase;
-        font-weight: bold;
-    }
-}
+//     table td::before {
+//         content: attr(data-label);
+//         /* Add a label before the content */
+//         float: left;
+//         text-transform: uppercase;
+//         font-weight: bold;
+//     }
+// }

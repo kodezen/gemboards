@@ -8,9 +8,9 @@ const ListTabSkeleton = () => {
                 {/* Column 1 */}
                 <Stack gap="3">
                     {/* Column Header */}
-                    <Flex gap="2" align="center" h="32px">
+                    {/* <Flex gap="2" align="center" h="32px">
                         <Skeleton width="20" height="6" borderRadius="4px" />
-                    </Flex>
+                    </Flex> */}
 
                     {/* Card Rows */}
                     <Stack gap="2" pl="6">
@@ -29,9 +29,9 @@ const ListTabSkeleton = () => {
                 {/* Column 2 */}
                 <Stack gap="3">
                     {/* Column Header */}
-                    <Flex gap="2" align="center" h="32px">
+                    {/* <Flex gap="2" align="center" h="32px">
                         <Skeleton width="20" height="6" borderRadius="4px" />
-                    </Flex>
+                    </Flex> */}
 
                     {/* Card Rows */}
                     <Stack gap="2" pl="6">
@@ -50,9 +50,9 @@ const ListTabSkeleton = () => {
                 {/* Column 3 */}
                 <Stack gap="3">
                     {/* Column Header */}
-                    <Flex gap="2" align="center" h="32px">
+                    {/* <Flex gap="2" align="center" h="32px">
                         <Skeleton width="20" height="6" borderRadius="4px" />
-                    </Flex>
+                    </Flex> */}
 
                     {/* Card Rows */}
                     <Stack gap="2" pl="6">

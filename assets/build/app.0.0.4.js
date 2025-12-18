@@ -1971,7 +1971,7 @@ const ColumnCard = ({
   }, [searchQuery]);
   const currentBoard = [...kanbanBoard, ...scrumBoards].find(item => Number(item?.id) === Number(boardId));
   const isScrumBoard = currentBoard?.board_type === 'scrum';
-  const isKanbanBoard = currentBoard?.board_type === 'kanaban';
+  const isKanbanBoard = currentBoard?.board_type === 'kanban';
   const tabView = isScrumBoard ? localStorage.getItem("zb-board-scrum") || "ActiveSprint" : localStorage.getItem("zb-board-kanaban") || "List";
   const isListTab = tabView === "List" || tabView === "Backlog";
   const priorityOptions = [{
@@ -8393,7 +8393,7 @@ const CreateProject = ({
             id: 0,
             board_title: 'List',
             board_slug: 'list',
-            board_type: 'kanaban',
+            board_type: 'kanban',
             description: '',
             owner_id: _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_8__.current_user_id,
             project_id: projectPayload?.id,
@@ -11052,18 +11052,9 @@ const ListTabSkeleton = () => {
     children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Flex, {
       direction: "column",
       gap: "16px",
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Stack, {
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Stack, {
         gap: "3",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Flex, {
-          gap: "2",
-          align: "center",
-          h: "32px",
-          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Skeleton, {
-            width: "20",
-            height: "6",
-            borderRadius: "4px"
-          })
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Stack, {
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Stack, {
           gap: "2",
           pl: "6",
           children: [...Array(3)].map((_, i) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Flex, {
@@ -11090,19 +11081,10 @@ const ListTabSkeleton = () => {
               borderRadius: "2px"
             })]
           }, i))
-        })]
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Stack, {
+        })
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Stack, {
         gap: "3",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Flex, {
-          gap: "2",
-          align: "center",
-          h: "32px",
-          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Skeleton, {
-            width: "20",
-            height: "6",
-            borderRadius: "4px"
-          })
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Stack, {
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Stack, {
           gap: "2",
           pl: "6",
           children: [...Array(3)].map((_, i) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Flex, {
@@ -11129,19 +11111,10 @@ const ListTabSkeleton = () => {
               borderRadius: "2px"
             })]
           }, i))
-        })]
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Stack, {
+        })
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Stack, {
         gap: "3",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Flex, {
-          gap: "2",
-          align: "center",
-          h: "32px",
-          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Skeleton, {
-            width: "20",
-            height: "6",
-            borderRadius: "4px"
-          })
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Stack, {
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Stack, {
           gap: "2",
           pl: "6",
           children: [...Array(3)].map((_, i) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Flex, {
@@ -11168,7 +11141,7 @@ const ListTabSkeleton = () => {
               borderRadius: "2px"
             })]
           }, i))
-        })]
+        })
       })]
     })
   });

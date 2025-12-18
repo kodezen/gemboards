@@ -57,7 +57,7 @@ const CreateProject = ({ toggleOpen }) => {
 						id: 0,
 						board_title: 'List',
 						board_slug: 'list',
-						board_type: 'kanaban',
+						board_type: 'kanban',
 						description: '',
 						owner_id: current_user_id,
 						project_id: projectPayload?.id,
