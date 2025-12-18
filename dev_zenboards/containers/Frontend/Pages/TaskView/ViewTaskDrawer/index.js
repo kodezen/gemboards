@@ -83,10 +83,7 @@ const ViewTask = ({ isOpen, setIsOpen, card, isBacklog, disableAssigneeEdit = fa
             labels: labels.length > 0 ? labels : "",
             due_date: due_date ? due_date : "",
             assignees: assignees.map(item => item.id).join(','),
-        })).then(({ payload }) => {
-            console.log({cardData, payload})
-            actions.setValues({ ...cardData, ...values, labels, due_date, assignees, ...payload.data })
-            setCardData({ ...cardData,  ...values, labels, due_date, assignees, ...payload.data })
+        })).then(() => {
             actions.setSubmitting(false)
         })
     };
@@ -159,15 +156,11 @@ const ViewTask = ({ isOpen, setIsOpen, card, isBacklog, disableAssigneeEdit = fa
                             <Formik
                                 enableReinitialize
                                 initialValues={{
-                                    // archived: false,
-                                    // is_completed: false,
-                                    // updated_at: "",
                                     ...cardData,
                                 }}
                                 onSubmit={onSubmitHandler}
                             >
                                 {({ values, setFieldValue, dirty }) => {
-                                    console.log({dirty, cardData, values})
                                     const hasAssignees = values?.assignees && values?.assignees?.length > 0;
 
                                     const props = {

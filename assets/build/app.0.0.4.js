@@ -21436,29 +21436,7 @@ const ViewTask = ({
       labels: labels.length > 0 ? labels : "",
       due_date: due_date ? due_date : "",
       assignees: assignees.map(item => item.id).join(',')
-    })).then(({
-      payload
-    }) => {
-      console.log({
-        cardData,
-        payload
-      });
-      actions.setValues({
-        ...cardData,
-        ...values,
-        labels,
-        due_date,
-        assignees,
-        ...payload.data
-      });
-      setCardData({
-        ...cardData,
-        ...values,
-        labels,
-        due_date,
-        assignees,
-        ...payload.data
-      });
+    })).then(() => {
       actions.setSubmitting(false);
     });
   };
@@ -21532,9 +21510,6 @@ const ViewTask = ({
           }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsx)(formik__WEBPACK_IMPORTED_MODULE_13__.Formik, {
             enableReinitialize: true,
             initialValues: {
-              // archived: false,
-              // is_completed: false,
-              // updated_at: "",
               ...cardData
             },
             onSubmit: onSubmitHandler,
@@ -21544,11 +21519,6 @@ const ViewTask = ({
               dirty
             }) => {
               var _values$title, _values$title2;
-              console.log({
-                dirty,
-                cardData,
-                values
-              });
               const hasAssignees = values?.assignees && values?.assignees?.length > 0;
               const props = {
                 currentBoard,
