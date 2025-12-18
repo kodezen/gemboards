@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { __ } from '@wordpress/i18n';
 import { Button, Flex, Text, Icon, Drawer, Portal, CloseButton, Skeleton, Editable, } from '@chakra-ui/react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { Formik } from 'formik';
 import axios from 'axios';
@@ -18,6 +18,7 @@ import ZBMenu from '@ZBComponents/Chakra/ZBMenu';
 import Sidebar from './components/ViewTaskDetails/Sidebar';
 import Medium from './components/ViewTaskDetails/Medium';
 import Full from './components/ViewTaskDetails/Full';
+import { AiOutlineClose } from 'react-icons/ai';
 
 const priorityOptions = [
     { value: 'high', label: <Text as="span" display="flex" alignItems="center" gap="6px" fontSize="14px"><LuFlag color="#C9372C" /> {__('High', 'zenboards')}</Text> },
@@ -26,9 +27,12 @@ const priorityOptions = [
 ];
 
 const ViewTask = ({ isOpen, setIsOpen, card: cardData, isBacklog, disableAssigneeEdit = false, }) => {
+    const { boardId } = useParams();
     const dispatch = useDispatch();
     const navigate = useNavigate();
     const projects = useSelector(state => state.projects.data);
+    const menu = useSelector(state => state.menu.data);
+    const project = menu.find(item => Number(item.id) === Number(boardId))
     const { data: kanbanBoards, scrumBoards } = useSelector((state) => state.boards);
     const boards = [...kanbanBoards, ...scrumBoards];
     const currentBoard = boards.find((b) => Number(b.id) === Number(cardData?.board_id));
@@ -155,9 +159,9 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, isBacklog, disableAssigne
 
                                         <Drawer.Header padding="12px 24px" borderBottom="1px solid var(--zenboards-border-color)">
                                             <Drawer.Title fontSize="14px" fontWeight="400" lineHeight="20px" color="var(--zenboards-font-color)" padding="0 12px 8px 0">
-                                                {currentProject ? (
+                                                {project ? (
                                                     <>
-                                                        {__("Project", "zenboards")} <Icon as={RiArrowRightSLine} boxSize="16px" margin="0 12px" /> {currentProject?.title}
+                                                        {__("Project", "zenboards")} <Icon as={RiArrowRightSLine} boxSize="16px" margin="0 12px" /> {project?.name}
                                                     </>
                                                 ) : (
                                                     <Skeleton height="5" width="50%" />
@@ -166,7 +170,7 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, isBacklog, disableAssigne
 
                                             <Flex gap={1} mr="36px">
                                                 <ZenBoardsTooltip content={__("Open in new tab", "zenboards")} position="bottom" suffix="board-header">
-                                                    <Button {...commonBtn} variant="plain" p="6px" size="xs" border="1px solid var(--zenboards-border-color)" _hover={{ bg: "var(--zenboards-secondary-color)" }} onClick={handleOpenNewTab}>
+                                                    <Button {...commonBtn} variant="plain" p="6px" size="xs" border="1px solid var(--zenboards-border-color)" outline="none" _hover={{ bg: "var(--zenboards-secondary-color)" }} onClick={handleOpenNewTab}>
                                                         <FiExternalLink />
                                                     </Button>
                                                 </ZenBoardsTooltip>
@@ -248,7 +252,9 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, isBacklog, disableAssigne
                         </Formik>
 
                         <Drawer.CloseTrigger asChild>
-                            <CloseButton onClick={onDrawerClose} size="xs" border="1px solid var(--zenboards-border-color)" top="12px" right="24px" />
+                            <CloseButton onClick={onDrawerClose} size="xs" border="1px solid var(--zenboards-border-color)" top="12px" right="24px">
+                                <AiOutlineClose />
+                            </CloseButton>
                         </Drawer.CloseTrigger>
                     </Drawer.Content>
                 </Drawer.Positioner>

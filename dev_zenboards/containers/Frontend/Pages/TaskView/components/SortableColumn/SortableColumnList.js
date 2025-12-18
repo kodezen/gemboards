@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Box, Button, Editable, Flex, Icon, IconButton, Table, Text } from "@chakra-ui/react";
+import { Box, Button, Flex, Icon, IconButton, Input, InputGroup, Table, Text } from "@chakra-ui/react";
 import { __ } from "@wordpress/i18n";
 import {
     SortableContext,
@@ -9,12 +9,14 @@ import { CSS } from "@dnd-kit/utilities";
 import SortableCard from "@ZBComponents/Card/SortableCard";
 import ZBMenu from "@ZBComponents/Chakra/ZBMenu";
 import { adjustOpacity } from "../../helper";
-import { LuCheck, LuX, } from "react-icons/lu";
 import { RiArrowDownSLine, RiArrowUpSLine } from "react-icons/ri";
 import { GoPlus } from "react-icons/go";
 import ListRow from "../SingleTaskItems/ListRow";
 import { RxDragHandleDots2 } from "react-icons/rx";
 import { FaRegTrashAlt } from "react-icons/fa";
+import { IoClose } from "react-icons/io5";
+import { AiOutlineEnter } from "react-icons/ai";
+import { commonInput } from "../../../../../../../assets/scss/chakra";
 
 const SortableColumnList = ({ toggleOn, setToggleOn, setNodeRef, column, listeners, attributes, handleDeleteColumn, baseBg, openTaskInput, columnIndex, openCardId, setOpenCardId, transform, transition, isDragging, tabView, handleCardReorder, setOpenTaskInput, formatDate, newTask, setNewTask, setCurrentColumnId, getListColumnToggleKey }) => {
     const [isEditingTitle, setIsEditingTitle] = useState(false);
@@ -84,82 +86,75 @@ const SortableColumnList = ({ toggleOn, setToggleOn, setNodeRef, column, listene
                     height="32px"
                     bg={adjustOpacity(baseBg, 0.2)}
                 >
-                    <Flex align="center">
-                        <Editable.Root defaultValue={column?.title || "Click to edit"}>
-                            <Editable.Preview
-                                bg={baseBg}
-                                color="#fff"
-                                fontWeight="500"
-                                fontSize="12px"
-                                lineHeight="16px"
-                                padding="4px"
-                                borderRadius="4px"
-                                minHeight="24px"
-                            />
-                            <Editable.Input
-                                padding="4px"
-                                minHeight="24px"
-                                fontWeight="500"
-                                fontSize="12px"
-                                lineHeight="16px"
-                                style={{
-                                    border: "1px solid var(--zenboards-border-color)",
-                                    outline: "none",
-                                }}
-                                onFocus={() => setIsEditingTitle(true)}
-                                onBlur={() => setIsEditingTitle(false)}
-                            />
-                            <Editable.Control mr="8px">
-                                <Editable.CancelTrigger asChild>
-                                    <IconButton variant="plain" size="xs" height='auto' padding={1} _hover={{ bg: adjustOpacity(baseBg, 0.1), color: "var(--zenboards-font-black)" }} border={`1px solid ${adjustOpacity(baseBg, 0.1)}`}>
-                                        <LuX />
+                    {isEditingTitle ? (
+                        <InputGroup
+                            endElement={
+                                <Flex gap={1}>
+                                    <IconButton size="xs" p={1} height="auto" minWidth="auto" bg={adjustOpacity(baseBg, 0.1)} color="var(--zenboards-font-black)" _hover={{ bg: "var(--zenboards-secondary-color)", color: "var(--zenboards-font-black)" }} onClick={() => setIsEditingTitle(!isEditingTitle)}>
+                                        <Icon as={IoClose} boxSize="12px" />
                                     </IconButton>
-                                </Editable.CancelTrigger>
-                                <Editable.SubmitTrigger asChild>
-                                    <IconButton variant="plain" size="xs" height='auto' padding={1} _hover={{ bg: adjustOpacity(baseBg, 0.1), color: "var(--zenboards-font-black)" }} border={`1px solid ${adjustOpacity(baseBg, 0.1)}`}>
-                                        <LuCheck />
+                                    <IconButton size="xs" p={1} height="auto" minWidth="auto" bg="var(--zenboards-primary-color)" color="#fff" _hover={{ opacity: 0.9 }}>
+                                        <Icon as={AiOutlineEnter} boxSize="12px" />
                                     </IconButton>
-                                </Editable.SubmitTrigger>
-                            </Editable.Control>
-                        </Editable.Root>
-
-                        {!isEditingTitle && (
-                            <Text fontSize="12px" fontWeight="500" lineHeight="16px">{column?.cards?.length > 0 && column?.cards?.length}</Text>
-                        )}
-                    </Flex>
-
-                    {!isEditingTitle && (
-                        <Box display="flex" gap="4px" alignItems="center">
-                            <ZBMenu
-                                btnStyles={{ bg: "transparent" }}
-                                items={[
-                                    {
-                                        label: __("Delete", "zenboards"),
-                                        value: "delete",
-                                        icon: FaRegTrashAlt,
-                                        styles: {
-                                            color: "fg.error",
-                                            _hover: { bg: "bg.error", color: "fg.error" },
-                                        },
-                                        onClick: () => handleDeleteColumn(column?.id),
-                                    },
-                                ]}
-                            />
-
-                            {!openTaskInput && (
-                                <Button
-                                    variant="plain"
-                                    justifyContent="flex-start"
-                                    gap="4px"
-                                    minWidth="auto"
-                                    height="auto"
-                                    padding={tabView !== "List" && 0}
-                                    onClick={() => setOpenTaskInput(true)}
+                                </Flex>
+                            }
+                            width="60%"
+                        >
+                            <Input placeholder={column?.title || "Click to edit"} size="xs" {...commonInput} height="26px" p={0} />
+                        </InputGroup>
+                    ) : (
+                        <>
+                            <Flex alignItems="center" gap="8px">
+                                <Text
+                                    bg={baseBg}
+                                    color="#FFF"
+                                    fontWeight="500"
+                                    fontSize="12px"
+                                    lineHeight="16px"
+                                    borderRadius="4px"
+                                    whiteSpace="nowrap"
+                                    padding="4px"
+                                    onClick={() => setIsEditingTitle(!isEditingTitle)}
+                                    cursor="pointer"
                                 >
-                                    <GoPlus /> {tabView === "List" && __("Add Task", "zenboards")}
-                                </Button>
-                            )}
-                        </Box>
+                                    {column?.title}
+                                </Text>
+
+                                <Text fontSize="12px" fontWeight="500" lineHeight="16px">{column?.cards?.length > 0 && column?.cards?.length}</Text>
+                            </Flex>
+
+                            <Box display="flex" gap="4px" alignItems="center">
+                                <ZBMenu
+                                    btnStyles={{ bg: "transparent" }}
+                                    items={[
+                                        {
+                                            label: __("Delete", "zenboards"),
+                                            value: "delete",
+                                            icon: FaRegTrashAlt,
+                                            styles: {
+                                                color: "fg.error",
+                                                _hover: { bg: "bg.error", color: "fg.error" },
+                                            },
+                                            onClick: () => handleDeleteColumn(column?.id),
+                                        },
+                                    ]}
+                                />
+
+                                {!openTaskInput && (
+                                    <Button
+                                        variant="plain"
+                                        justifyContent="flex-start"
+                                        gap="4px"
+                                        minWidth="auto"
+                                        height="auto"
+                                        padding={tabView !== "List" && 0}
+                                        onClick={() => setOpenTaskInput(true)}
+                                    >
+                                        <GoPlus /> {tabView === "List" && __("Add Task", "zenboards")}
+                                    </Button>
+                                )}
+                            </Box>
+                        </>
                     )}
                 </Box>
 
