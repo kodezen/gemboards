@@ -319,7 +319,7 @@ const boardSlice = createSlice({
                     return;
                 }
 
-                const kanbanBoard = state.data.find((item) => item.id === res.id);
+                const kanbanBoard = state.data.find((item) => Number(item.id) === Number(res.board_id));
                 if (!kanbanBoard) return;
 
                 // Replace the optimistically added column with the server response

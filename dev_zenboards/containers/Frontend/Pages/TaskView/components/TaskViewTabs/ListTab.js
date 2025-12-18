@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { __ } from "@wordpress/i18n";
 import { Box, Button, Flex, Icon, } from "@chakra-ui/react";
 import {
@@ -41,9 +41,16 @@ const ListTab = ({
     hasMore,
     handleScroll,
 }) => {
+    const [staticloader, setStaticLoader] = useState(true)
+    useEffect(() => {
+        setTimeout(() => {
+            setStaticLoader(false)
+        }, 500);
+    }, [])
+    
     return (
         <>
-            {isLoading ? (
+            {(staticloader || isLoading) ? (
                 <ListTabSkeleton />
             ) : (
                 <Box height="calc(100vh - 154px)" overflowY="auto" onScroll={handleScroll}>

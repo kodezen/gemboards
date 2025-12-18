@@ -73,7 +73,7 @@ const ColumnCard = ({
         (item) => Number(item?.id) === Number(boardId)
     );
     const isScrumBoard = currentBoard?.board_type === 'scrum';
-    const isKanbanBoard = currentBoard?.board_type === 'kanaban';
+    const isKanbanBoard = currentBoard?.board_type === 'kanban';
     const tabView = isScrumBoard
         ? (localStorage.getItem("zb-board-scrum") || "ActiveSprint")
         : (localStorage.getItem("zb-board-kanaban") || "List");

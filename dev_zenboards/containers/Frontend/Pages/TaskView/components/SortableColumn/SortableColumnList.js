@@ -17,9 +17,15 @@ import { FaRegTrashAlt } from "react-icons/fa";
 import { IoClose } from "react-icons/io5";
 import { AiOutlineEnter } from "react-icons/ai";
 import { commonInput } from "../../../../../../../assets/scss/chakra";
+import { useDispatch } from "react-redux";
+import { updateColumn } from "@ZBRedux/slices/BoardSlice/columns/columns";
 
 const SortableColumnList = ({ toggleOn, setToggleOn, setNodeRef, column, listeners, attributes, handleDeleteColumn, baseBg, openTaskInput, columnIndex, openCardId, setOpenCardId, transform, transition, isDragging, tabView, handleCardReorder, setOpenTaskInput, formatDate, newTask, setNewTask, setCurrentColumnId, getListColumnToggleKey }) => {
-    const [isEditingTitle, setIsEditingTitle] = useState(false);
+    const dispatch = useDispatch();
+    const [isEditingTitle, setIsEditingTitle] = useState({
+        isEditing: false,
+        title: null
+    });
 
     return (
         <Flex
@@ -86,21 +92,62 @@ const SortableColumnList = ({ toggleOn, setToggleOn, setNodeRef, column, listene
                     height="32px"
                     bg={adjustOpacity(baseBg, 0.2)}
                 >
-                    {isEditingTitle ? (
+                    {isEditingTitle?.isEditing ? (
                         <InputGroup
                             endElement={
                                 <Flex gap={1}>
-                                    <IconButton size="xs" p={1} height="auto" minWidth="auto" bg={adjustOpacity(baseBg, 0.1)} color="var(--zenboards-font-black)" _hover={{ bg: "var(--zenboards-secondary-color)", color: "var(--zenboards-font-black)" }} onClick={() => setIsEditingTitle(!isEditingTitle)}>
+                                    <IconButton size="xs" p={1} height="auto" minWidth="auto" bg={adjustOpacity(baseBg, 0.1)} color="var(--zenboards-font-black)" _hover={{ bg: "var(--zenboards-secondary-color)", color: "var(--zenboards-font-black)" }} onClick={() => setIsEditingTitle({
+                                        isEditing: false,
+                                        title: null
+                                    })}>
                                         <Icon as={IoClose} boxSize="12px" />
                                     </IconButton>
-                                    <IconButton size="xs" p={1} height="auto" minWidth="auto" bg="var(--zenboards-primary-color)" color="#fff" _hover={{ opacity: 0.9 }}>
+                                    <IconButton size="xs" p={1} height="auto" minWidth="auto" bg="var(--zenboards-primary-color)" color="#fff" _hover={{ opacity: 0.9 }}
+                                        onClick={() => {
+                                            dispatch(updateColumn({
+                                                id: column.id,
+                                                board_id: column.board_id,
+                                                column_title: isEditingTitle.title,
+                                                column_color: column?.color,
+                                                sort_order: column.sort_order,
+                                            }))
+                                            setIsEditingTitle({
+                                                isEditing: false,
+                                                title: null
+                                            })
+                                        }}
+                                    >
                                         <Icon as={AiOutlineEnter} boxSize="12px" />
                                     </IconButton>
                                 </Flex>
                             }
                             width="60%"
                         >
-                            <Input placeholder={column?.title || "Click to edit"} size="xs" {...commonInput} height="26px" p={0} />
+                            
+                            <Input placeholder={"Click to edit"} size="xs" {...commonInput} height="26px" p={0}
+                                value={isEditingTitle?.title}
+                                onChange={e=> {
+                                    setIsEditingTitle({
+                                            ...isEditingTitle,
+                                            title: e.target.value
+                                        })
+                                }}
+                                onKeyDown={e => {
+                                    if(e.key === 'Enter') {
+                                        dispatch(updateColumn({
+                                                id: column.id,
+                                                board_id: column.board_id,
+                                                column_title: isEditingTitle.title,
+                                                column_color: column?.color,
+                                                sort_order: column.sort_order,
+                                            }))
+                                        setIsEditingTitle({
+                                            isEditing: false,
+                                            title: null
+                                        })
+                                    }
+                                }}
+                            />
                         </InputGroup>
                     ) : (
                         <>
@@ -114,13 +161,16 @@ const SortableColumnList = ({ toggleOn, setToggleOn, setNodeRef, column, listene
                                     borderRadius="4px"
                                     whiteSpace="nowrap"
                                     padding="4px"
-                                    onClick={() => setIsEditingTitle(!isEditingTitle)}
+                                    onClick={() => setIsEditingTitle({
+                                        isEditing: !isEditingTitle.isEditing,
+                                        title: column.title
+                                    })}
                                     cursor="pointer"
                                 >
                                     {column?.title}
                                 </Text>
 
-                                <Text fontSize="12px" fontWeight="500" lineHeight="16px">{column?.cards?.length > 0 && column?.cards?.length}</Text>
+                                <Text fontSize="12px" fontWeight="500" lineHeight="16px">{column?.total_cards_count > 0 && column?.total_cards_count}</Text>
                             </Flex>
 
                             <Box display="flex" gap="4px" alignItems="center">
