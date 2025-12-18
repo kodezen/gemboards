@@ -7,7 +7,6 @@ use ZenBoards\Classes\Exception\ZenboardsInvalidArgumentException;
 use ZenBoards\Classes\PermissionResolver;
 use ZenBoards\Collections\BoardCollection;
 use ZenBoards\Collections\RoleCollection;
-use ZenBoards\Collections\TaskAttachmentCollection;
 use ZenBoards\Entities\Board;
 use ZenBoards\Entities\Column;
 
@@ -18,7 +17,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 use WP_REST_Controller;
 use WP_REST_Server;
 use WP_Error;
-use ZenBoards\Entities\TaskAttachment;
 use ZenBoards\Utils\Helper;
 use ZenBoardsPro\Collections\SprintCollection;
 
@@ -41,7 +39,6 @@ class Boards extends WP_REST_Controller {
 					'callback'            => [ $this, 'get_items' ],
 					'permission_callback' => 'is_user_logged_in',
 					'args'                => [],
-					'schema'              => [ $this, 'get_collection_schema' ],
 				],
 			]
 		);
@@ -77,7 +74,6 @@ class Boards extends WP_REST_Controller {
 							'description' => __( 'Current page', 'zenboards' ),
 						],
 					],
-					'schema'              => [ $this, 'get_item_schema' ],
 				],
 			]
 		);
@@ -337,16 +333,10 @@ class Boards extends WP_REST_Controller {
 				'task_id'     => $task_id,
 				'sprint_id'   => absint( $card_object->sprint_id ),
 				'title'       => $card_object->post_title,
-				'description' => apply_filters( 'the_content', $card_object->post_content ),
 				'sort_order'  => absint( $card_object->sort_order ),
 				'due_date'    => ! empty( $card_object->due_date ) ? get_date_from_gmt( $card_object->due_date, 'Y-m-d' ) : null,
 				'assignees'   => [],
-				'comments'    => [],
-				'activity'    => [],
 				'priority'    => null,
-				'labels'      => [],
-				'attachments' => [],
-				'checklists'  => []
 			];
 		}
 
@@ -354,47 +344,16 @@ class Boards extends WP_REST_Controller {
 			$card_ids_cache_key = md5( wp_json_encode( $all_card_ids ) );
 			$terms              = wp_get_object_terms(
 				$all_task_ids,
-				[ 'zenboards_label', 'zenboards_priority' ],
+				'zenboards_priority',
 				[
 					'fields' => 'all_with_object_id',
 				]
 			);
 			foreach ( $terms as $term ) {
-				if ( 'zenboards_label' === $term->taxonomy ) {
-					$all_card_data[ $task_card_map[ absint( $term->object_id ) ] ]['labels'][] = $labels[ $term->term_id ];
-				} else if ( 'zenboards_priority' === $term->taxonomy ) {
-					$all_card_data[ $task_card_map[ absint( $term->object_id ) ] ]['priority'] = $priorities[ $term->term_id ];
-				}
-			}
-
-			try {
-				/** @var TaskAttachment[] $attachments */
-				$attachments = ( new TaskAttachmentCollection( [
-					'per_page' => - 1,
-					'where'    => [
-						[
-							'key'      => 'task_id',
-							'value'    => $all_task_ids,
-							'operator' => 'IN'
-						]
-					]
-				] ) )->get_results();
-			} catch ( ZenboardsInvalidArgumentException $e ) {
-				$attachments = [];
-			}
-			foreach ( $attachments as $attachment ) {
-				$all_card_data[ $task_card_map[ $attachment->get_task_id() ] ]['attachments'][] = [
-					'id'        => $attachment->get_task_id(),
-					'file_url'  => $attachment->get_file_url(),
-					'file_name' => $attachment->get_file_name(),
-					'file_type' => $attachment->get_file_type(),
-					'file_size' => $attachment->get_file_size(),
-					'date'      => $attachment->get_date_created_at(),
-				];
+				$all_card_data[ $task_card_map[ absint( $term->object_id ) ] ]['priority'] = $priorities[ $term->term_id ];
 			}
 
 			$all_card_ids_formatter = implode( ',', array_fill( 0, count( $all_card_ids ), '%d' ) );
-
 			$assignees_cache_key = "card_assignees_$card_ids_cache_key";
 			$assignees           = wp_cache_get( $assignees_cache_key, $cache_group );
 			if ( false === $assignees ) {
@@ -420,91 +379,6 @@ class Boards extends WP_REST_Controller {
 					'name'   => $assignee->display_name,
 					'avatar' => get_avatar_url( $assignee->user_email, [ 'size' => 96 ] ),
 				];
-			}
-
-			$all_checklist_data          = [];
-			$checklist_group_cache_key   = "card_checklist_groups_$card_ids_cache_key";
-			$checklist_group_cache_group = "zenboards_task_checklist_groups";
-			$checklist_groups            = wp_cache_get( $checklist_group_cache_key, $checklist_group_cache_group );
-			if ( false === $checklist_groups ) {
-				$checklist_groups = $wpdb->get_results(
-					$wpdb->prepare( "
-						SELECT * FROM {$wpdb->prefix}zenboards_task_checklist_groups WHERE card_id IN ($all_card_ids_formatter)
-					", ...$all_card_ids )
-				);
-				wp_cache_set( $checklist_group_cache_key, $checklist_groups, $checklist_group_cache_group );
-			}
-			foreach ( $checklist_groups as $checklist_group ) {
-				$all_checklist_data[ (int) $checklist_group->id ] = [
-					'id'      => (int) $checklist_group->id,
-					'card_id' => (int) $checklist_group->card_id,
-					'label'   => $checklist_group->label,
-					'items'   => []
-				];
-			}
-
-			$checklist_items_cache_key   = "card_checklist_items_$card_ids_cache_key";
-			$checklist_items_cache_group = "zenboards_task_checklists";
-			$checklists                  = wp_cache_get( $checklist_items_cache_key, $checklist_items_cache_group );
-			if ( false === $checklists ) {
-				$checklists = $wpdb->get_results(
-					$wpdb->prepare( "
-						SELECT * FROM {$wpdb->prefix}zenboards_task_checklists WHERE card_id IN ($all_card_ids_formatter)
-					", ...$all_card_ids )
-				);
-				wp_cache_set( $checklist_items_cache_key, $checklists, $checklist_items_cache_group );
-			}
-			foreach ( $checklists as $checklist ) {
-				$all_checklist_data[ (int) $checklist->checklist_group_id ]['items'][] = [
-					'id'         => (int) $checklist->id,
-					'label'      => $checklist->label,
-					'is_checked' => (bool) $checklist->is_checked,
-					'created_at' => ! empty( $checklist->created_at ) ? get_date_from_gmt( $checklist->created_at ) : null,
-					'updated_at' => ! empty( $checklist->updated_at ) ? get_date_from_gmt( $checklist->updated_at ) : null,
-				];
-			}
-			foreach ( $all_checklist_data as $checklist_group ) {
-				$all_card_data[ $checklist_group['card_id'] ]['checklists'][] = $checklist_group;
-			}
-
-			$comments = array_map( function ( $comment ) {
-				return [
-					'id'        => (int) $comment->comment_ID,
-					'task_id'   => (int) $comment->comment_post_ID,
-					'content'   => $comment->comment_content,
-					'date_time' => get_comment_date( 'Y-m-d H:i', $comment ),
-					'author'    => $comment->comment_author,
-					'avatar'    => get_avatar_url( $comment->user_id, [ 'size' => 96 ] ),
-				];
-			}, get_comments( [
-				'post__in' => $all_task_ids,
-				'type'     => 'task_comment',
-				'status'   => 'approve',
-				'orderby'  => 'comment_ID',
-				'order'    => 'DESC',
-			] ) );
-			foreach ( $comments as $comment ) {
-				$all_card_data[ $task_card_map[ $comment['task_id'] ] ]['comments'][] = $comment;
-			}
-
-			$activities = array_map( function ( $comment ) {
-				return [
-					'id'        => (int) $comment->comment_ID,
-					'task_id'   => (int) $comment->comment_post_ID,
-					'content'   => $comment->comment_content,
-					'date_time' => get_comment_date( 'Y-m-d H:i', $comment ),
-					'author'    => $comment->comment_author,
-					'avatar'    => get_avatar_url( $comment->user_id, [ 'size' => 96 ] ),
-				];
-			}, get_comments( [
-				'post__in' => $all_task_ids,
-				'type'     => 'activity',
-				'status'   => 'approve',
-				'orderby'  => 'comment_ID',
-				'order'    => 'DESC',
-			] ) );
-			foreach ( $activities as $activity ) {
-				$all_card_data[ $task_card_map[ $activity['task_id'] ] ]['activity'][] = $activity;
 			}
 		}
 
@@ -586,310 +460,6 @@ class Boards extends WP_REST_Controller {
 		wp_cache_set( $cache_key, $response, $cache_group );
 
 		return rest_ensure_response( $response );
-	}
-
-	public function get_item_schema(): array {
-		return [
-			'$schema'    => 'http://json-schema.org/draft-04/schema#',
-			'type'       => 'object',
-			'properties' => [
-				'id'           => [
-					'description' => __( 'Unique identifier for the board.', 'zenboards' ),
-					'type'        => 'integer',
-					'context'     => [ 'view', 'edit' ],
-				],
-				'project_id'   => [
-					'description' => __( 'Unique identifier for the project.', 'zenboards' ),
-					'type'        => 'integer',
-					'context'     => [ 'view', 'edit' ],
-				],
-				'folder_id'    => [
-					'description' => __( 'Unique identifier for the folder.', 'zenboards' ),
-					'type'        => 'integer',
-					'context'     => [ 'view', 'edit' ],
-				],
-				'title'        => [
-					'description' => __( 'The title of the board.', 'zenboards' ),
-					'type'        => 'string',
-					'context'     => [ 'view', 'edit' ],
-				],
-				'icon_color'   => [
-					'description' => __( 'The icon color of the board.', 'zenboards' ),
-					'type'        => 'string',
-					'context'     => [ 'view', 'edit' ],
-				],
-				'board_type'   => [
-					'description' => __( 'The type of the board.', 'zenboards' ),
-					'type'        => 'string',
-					'context'     => [ 'view', 'edit' ],
-				],
-				'board_status' => [
-					'description' => __( 'The status of the board.', 'zenboards' ),
-					'type'        => 'string',
-					'context'     => [ 'view', 'edit' ],
-				],
-				'is_private'   => [
-					'type'        => 'integer',
-					'description' => __( 'Is private?', 'zenboards' ),
-				],
-				'owner_id'     => [
-					'type'        => 'integer',
-					'description' => __( 'Owner user ID', 'zenboards' ),
-				],
-				'created_at'   => [
-					'type'        => 'string',
-					'format'      => 'date-time',
-					'description' => __( 'Creation datetime', 'zenboards' ),
-				],
-				'updated_at'   => [
-					'type'        => 'string',
-					'format'      => 'date-time',
-					'description' => __( 'Update datetime', 'zenboards' ),
-				],
-				'columns'      => [
-					'description' => __( 'List of columns for this board.', 'zenboards' ),
-					'type'        => 'array',
-					'context'     => [ 'view' ],
-					'items'       => [
-						'type'       => 'object',
-						'required'   => [ 'id', 'title', 'cards' ],
-						'properties' => [
-							'id'         => [
-								'description' => __( 'Column ID.', 'zenboards' ),
-								'type'        => 'integer',
-							],
-							'board_id'   => [
-								'description' => __( 'Unique identifier for the board.', 'zenboards' ),
-								'type'        => 'integer',
-							],
-							'sort_order' => [
-								'description' => __( 'Column position in the board.', 'zenboards' ),
-								'type'        => 'integer',
-							],
-							'title'      => [
-								'description' => __( 'Column title.', 'zenboards' ),
-								'type'        => 'string',
-							],
-							'cards'      => [
-								'description' => __( 'Cards inside this column.', 'zenboards' ),
-								'type'        => 'array',
-								'items'       => [
-									'type'       => 'object',
-									'required'   => [ 'id', 'title', 'date_time', 'assignees' ],
-									'properties' => [
-										'id'                   => [
-											'description' => __( 'ID of the card.', 'zenboards' ),
-											'type'        => 'integer',
-										],
-										'task_id'              => [
-											'description' => __( 'ID of the task.', 'zenboards' ),
-											'type'        => 'integer',
-										],
-										'column_id'            => [
-											'description' => __( 'Column ID.', 'zenboards' ),
-											'type'        => 'integer',
-										],
-										'board_id'             => [
-											'description' => __( 'Unique identifier for the board.', 'zenboards' ),
-											'type'        => 'integer',
-										],
-										'title'                => [
-											'description' => __( 'Card title (task title).', 'zenboards' ),
-											'type'        => 'string',
-										],
-										'sort_order'           => [
-											'description' => __( 'Card position in the column.', 'zenboards' ),
-											'type'        => 'integer',
-										],
-										'due_date'             => [
-											'description' => __( 'Due date of this card.', 'zenboards' ),
-											'type'        => 'string',
-										],
-										'assignees'            => [
-											'description' => __( 'List of assigned users.', 'zenboards' ),
-											'type'        => 'array',
-											'items'       => [
-												'type'       => 'object',
-												'properties' => [
-													'id'     => [
-														'type'        => 'integer',
-														'description' => __( 'User ID.', 'zenboards' ),
-													],
-													'name'   => [
-														'type'        => 'string',
-														'description' => __( 'User display name.', 'zenboards' ),
-													],
-													'avatar' => [
-														'type'        => 'string',
-														'description' => __( 'User avatar url.', 'zenboards' ),
-													],
-												],
-											],
-										],
-										'description'          => [
-											'type'        => 'string',
-											'description' => __( 'Full description of the task.', 'zenboards' ),
-										],
-										'description_rendered' => [
-											'type'        => 'string',
-											'description' => __( 'Full rendered description of the task.', 'zenboards' ),
-										],
-										'comments'             => [
-											'type'  => 'array',
-											'items' => [
-												'type'       => 'object',
-												'properties' => [
-													'id'      => [ 'type' => 'integer' ],
-													'user_id' => [ 'type' => 'integer' ],
-													'content' => [ 'type' => 'string' ],
-													'date'    => [ 'type' => 'datetime' ],
-													'avatar'  => [ 'type' => 'string' ],
-													'author'  => [ 'type' => 'string' ],
-												],
-											],
-										],
-										'activity'             => [
-											'type'  => 'array',
-											'items' => [
-												'type'       => 'object',
-												'properties' => [
-													'id'        => [ 'type' => 'integer' ],
-													'content'   => [ 'type' => 'string' ],
-													'date_time' => [ 'type' => 'string' ],
-													'author'    => [ 'type' => 'string' ],
-													'avatar'    => [ 'type' => 'string' ],
-												],
-											],
-										],
-										'priority'             => [
-											'type'  => 'array',
-											'items' => [
-												'type'       => 'object',
-												'properties' => [
-													'id'   => [ 'type' => 'integer' ],
-													'name' => [ 'type' => 'string' ],
-													'slug' => [ 'type' => 'string' ],
-												],
-											],
-										],
-										'labels'               => [
-											'type'  => 'array',
-											'items' => [
-												'type'       => 'object',
-												'properties' => [
-													'id'         => [ 'type' => 'integer' ],
-													'name'       => [ 'type' => 'string' ],
-													'bg_color'   => [ 'type' => 'string' ],
-													'text_color' => [ 'type' => 'string' ],
-												],
-											],
-										],
-										'attachments'          => [
-											'type'  => 'array',
-											'items' => [
-												'type'       => 'object',
-												'properties' => [
-													'id'        => [ 'type' => 'integer' ],
-													'file_url'  => [ 'type' => 'string' ],
-													'file_name' => [ 'type' => 'string' ],
-													'file_type' => [ 'type' => 'string' ],
-													'file_size' => [ 'type' => 'integer' ],
-													'date'      => [ 'type' => 'string' ],
-												],
-											],
-										],
-										'checklist'            => [
-											'type'  => 'array',
-											'items' => [
-												'type'       => 'object',
-												'properties' => [
-													'id'         => [ 'type' => 'integer' ],
-													'label'      => [ 'type' => 'string' ],
-													'is_checked' => [ 'type' => 'boolean' ],
-													'sort_order' => [ 'type' => 'integer' ],
-												],
-											],
-										],
-									],
-								],
-							],
-						],
-					],
-				],
-				'labels'       => [
-					'type'  => 'array',
-					'items' => [
-						'type'       => 'object',
-						'properties' => [
-							'id'         => [ 'type' => 'integer' ],
-							'bg_color'   => [ 'type' => 'string' ],
-							'text_color' => [ 'type' => 'string' ],
-							'name'       => [ 'type' => 'string' ],
-						],
-					],
-				],
-			],
-		];
-	}
-
-	public function get_collection_schema(): array {
-		return [
-			'$schema' => 'http://json-schema.org/draft-04/schema#',
-			'type'    => 'array',
-			'items'   => [
-				'type'       => 'object',
-				'properties' => [
-					'id'           => [
-						'type'        => 'integer',
-						'description' => __( 'Board ID', 'zenboards' ),
-					],
-					'project_id'   => [
-						'description' => __( 'Unique identifier for the project.', 'zenboards' ),
-						'type'        => 'integer',
-						'context'     => [ 'view', 'edit' ],
-					],
-					'folder_id'    => [
-						'description' => __( 'Unique identifier for the folder.', 'zenboards' ),
-						'type'        => 'integer',
-						'context'     => [ 'view', 'edit' ],
-					],
-					'title'        => [
-						'type'        => 'string',
-						'description' => __( 'Board title', 'zenboards' ),
-					],
-					'icon_color'   => [
-						'type'        => 'string',
-						'description' => __( 'Icon color', 'zenboards' ),
-					],
-					'board_type'   => [
-						'type'        => 'string',
-						'description' => __( 'Board type', 'zenboards' ),
-					],
-					'board_status' => [
-						'type'        => 'string',
-						'description' => __( 'Board status', 'zenboards' ),
-					],
-					'owner_id'     => [
-						'type'        => 'integer',
-						'description' => __( 'Owner user ID', 'zenboards' ),
-					],
-					'is_private'   => [
-						'type'        => 'integer',
-						'description' => __( 'Is private?', 'zenboards' ),
-					],
-					'created_at'   => [
-						'type'        => 'string',
-						'format'      => 'date-time',
-						'description' => __( 'Creation datetime', 'zenboards' ),
-					],
-					'updated_at'   => [
-						'type'        => 'string',
-						'format'      => 'date-time',
-						'description' => __( 'Update datetime', 'zenboards' ),
-					],
-				],
-			],
-		];
 	}
 
 	private function get_board_array( Board $board ): array {
