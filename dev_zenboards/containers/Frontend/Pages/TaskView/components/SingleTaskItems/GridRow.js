@@ -136,6 +136,7 @@ const GridRow = ({
                                 setFieldValue('title', value);
                                 setFieldValue('slug', generateSlug(value));
                             }}
+                            onKeyDown={(e) => (e.key === 'Enter') && handleSubmit() }
                             border="none"
                             maxHeight="100px"
                             style={{ caretColor: 'var(--zenboards-primary-color)', outlineColor: 'transparent' }}
