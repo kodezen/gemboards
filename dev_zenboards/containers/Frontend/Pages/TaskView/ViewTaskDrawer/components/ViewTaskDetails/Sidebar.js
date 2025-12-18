@@ -249,7 +249,7 @@ const Sidebar = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenCheck
                 </Flex>
 
                 {/* Attachments */}
-                {values?.attachments.length > 0 && (
+                {values?.attachments?.length > 0 && (
                     <Flex padding="16px 0" direction="column">
                         <Flex alignItems="center" justifyContent="space-between" mb={4}>
                             <Text fontSize="16px" fontWeight="500" lineHeight="24px">
