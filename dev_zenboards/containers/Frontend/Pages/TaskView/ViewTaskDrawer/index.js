@@ -25,43 +25,34 @@ const priorityOptions = [
     { value: 'low', label: <Text as="span" display="flex" alignItems="center" gap="6px" fontSize="14px"><LuFlag color="#454F59" /> {__('Low', 'zenboards')}</Text> },
 ];
 
-const ViewTask = ({ isOpen, setIsOpen, card: cardData, isBacklog, disableAssigneeEdit = false, }) => {
+const ViewTask = ({ isOpen, setIsOpen, card, isBacklog, disableAssigneeEdit = false, }) => {
     const dispatch = useDispatch();
     const navigate = useNavigate();
     const projects = useSelector(state => state.projects.data);
     const menu = useSelector(state => state.menu.data);
     const { data: kanbanBoards, scrumBoards } = useSelector((state) => state.boards);
     const boards = [...kanbanBoards, ...scrumBoards];
-    const currentBoard = boards.find((b) => Number(b.id) === Number(cardData?.board_id));
+    const currentBoard = boards.find((b) => Number(b.id) === Number(card?.board_id));
     const [isEditingDesc, setIsEditingDesc] = useState(false);
     const [isOpenChecklistPopover, setOpenChecklistPopover] = useState(false);
     const [resizeCard, setResizeCard] = useState("lg");
-    const [loadingCard, setLoadingCard] = useState({
-        isLoading: false,
-        data: null
-    });
+    const [loadingCard, setLoadingCard] = useState(false);
+    const [cardData, setCardData] = useState(null);
 
     const onDrawerClose = () => {
         navigate(`/boards/${cardData?.board_id}`);
         setIsOpen(false)
-        setLoadingCard({
-            isLoading: false,
-            data: null
-        })
+        setLoadingCard(false)
+        setCardData(null)
     };
 
     useEffect(() => {
-        setLoadingCard({
-            ...loadingCard,
-            isLoading: true
+        setLoadingCard(true)
+        dispatch(fetchCard(card.id)).then(({payload}) => {
+            setLoadingCard(false)
+            setCardData(payload.res)
         })
-        dispatch(fetchCard(cardData.id)).then(({payload}) => {
-            setLoadingCard({
-                isLoading: false,
-                data: payload.res
-            })
-        })
-    }, [cardData.id])
+    }, [card.id])
     
 
     const uploadFile = async (file) => {
@@ -93,7 +84,9 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, isBacklog, disableAssigne
             due_date: due_date ? due_date : "",
             assignees: assignees.map(item => item.id).join(','),
         })).then(({ payload }) => {
-            actions.setValues({ ...values, labels, due_date, assignees, ...payload.data })
+            console.log({cardData, payload})
+            actions.setValues({ ...cardData, ...values, labels, due_date, assignees, ...payload.data })
+            setCardData({ ...cardData,  ...values, labels, due_date, assignees, ...payload.data })
             actions.setSubmitting(false)
         })
     };
@@ -145,7 +138,7 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, isBacklog, disableAssigne
                 <Drawer.Backdrop />
                 <Drawer.Positioner>
                     <Drawer.Content>
-                        {loadingCard.isLoading ? (
+                        {loadingCard ? (
                             <>
                                 <Drawer.Header padding="12px 24px" borderBottom="1px solid var(--zenboards-border-color)">
                                     <Skeleton height="5" width="40%" />
@@ -166,11 +159,15 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, isBacklog, disableAssigne
                             <Formik
                                 enableReinitialize
                                 initialValues={{
-                                    ...loadingCard.data,
+                                    // archived: false,
+                                    // is_completed: false,
+                                    // updated_at: "",
+                                    ...cardData,
                                 }}
                                 onSubmit={onSubmitHandler}
                             >
-                                {({ values, setFieldValue }) => {
+                                {({ values, setFieldValue, dirty }) => {
+                                    console.log({dirty, cardData, values})
                                     const hasAssignees = values?.assignees && values?.assignees?.length > 0;
 
                                     const props = {

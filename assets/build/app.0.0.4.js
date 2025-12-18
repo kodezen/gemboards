@@ -21372,7 +21372,7 @@ const priorityOptions = [{
 const ViewTask = ({
   isOpen,
   setIsOpen,
-  card: cardData,
+  card,
   isBacklog,
   disableAssigneeEdit = false
 }) => {
@@ -21385,36 +21385,27 @@ const ViewTask = ({
     scrumBoards
   } = (0,react_redux__WEBPACK_IMPORTED_MODULE_12__.useSelector)(state => state.boards);
   const boards = [...kanbanBoards, ...scrumBoards];
-  const currentBoard = boards.find(b => Number(b.id) === Number(cardData?.board_id));
+  const currentBoard = boards.find(b => Number(b.id) === Number(card?.board_id));
   const [isEditingDesc, setIsEditingDesc] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
   const [isOpenChecklistPopover, setOpenChecklistPopover] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
   const [resizeCard, setResizeCard] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)("lg");
-  const [loadingCard, setLoadingCard] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({
-    isLoading: false,
-    data: null
-  });
+  const [loadingCard, setLoadingCard] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
+  const [cardData, setCardData] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null);
   const onDrawerClose = () => {
     navigate(`/boards/${cardData?.board_id}`);
     setIsOpen(false);
-    setLoadingCard({
-      isLoading: false,
-      data: null
-    });
+    setLoadingCard(false);
+    setCardData(null);
   };
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
-    setLoadingCard({
-      ...loadingCard,
-      isLoading: true
-    });
-    dispatch((0,_ZBRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_16__.fetchCard)(cardData.id)).then(({
+    setLoadingCard(true);
+    dispatch((0,_ZBRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_16__.fetchCard)(card.id)).then(({
       payload
     }) => {
-      setLoadingCard({
-        isLoading: false,
-        data: payload.res
-      });
+      setLoadingCard(false);
+      setCardData(payload.res);
     });
-  }, [cardData.id]);
+  }, [card.id]);
   const uploadFile = async file => {
     const formData = new FormData();
     formData.append('action', `zenboards/upload_task_attachment`);
@@ -21448,7 +21439,20 @@ const ViewTask = ({
     })).then(({
       payload
     }) => {
+      console.log({
+        cardData,
+        payload
+      });
       actions.setValues({
+        ...cardData,
+        ...values,
+        labels,
+        due_date,
+        assignees,
+        ...payload.data
+      });
+      setCardData({
+        ...cardData,
         ...values,
         labels,
         due_date,
@@ -21490,7 +21494,7 @@ const ViewTask = ({
     children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Portal, {
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.DrawerBackdrop, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.DrawerPositioner, {
         children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.DrawerContent, {
-          children: [loadingCard.isLoading ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.Fragment, {
+          children: [loadingCard ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.Fragment, {
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.DrawerHeader, {
               padding: "12px 24px",
               borderBottom: "1px solid var(--zenboards-border-color)",
@@ -21528,14 +21532,23 @@ const ViewTask = ({
           }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_28__.jsx)(formik__WEBPACK_IMPORTED_MODULE_13__.Formik, {
             enableReinitialize: true,
             initialValues: {
-              ...loadingCard.data
+              // archived: false,
+              // is_completed: false,
+              // updated_at: "",
+              ...cardData
             },
             onSubmit: onSubmitHandler,
             children: ({
               values,
-              setFieldValue
+              setFieldValue,
+              dirty
             }) => {
               var _values$title, _values$title2;
+              console.log({
+                dirty,
+                cardData,
+                values
+              });
               const hasAssignees = values?.assignees && values?.assignees?.length > 0;
               const props = {
                 currentBoard,
