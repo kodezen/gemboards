@@ -44,7 +44,7 @@ export const fetchCard = createAsyncThunk('zenBoards/fetchCard', async (id, thun
     const res = await API.get(namespace + 'cards/' + id );
     thunkAPI.dispatch(
       showNotification({
-        message: __('Card created successfully', 'zenboards'),
+        message: __('Card fetched successfully', 'zenboards'),
         isShow: true,
         type: 'success',
       })
@@ -58,7 +58,7 @@ export const fetchCard = createAsyncThunk('zenBoards/fetchCard', async (id, thun
   } catch (error) {
     thunkAPI.dispatch(
       showNotification({
-        message: error?.message || 'Failed to create card',
+        message: error?.message || 'Failed to fetch card',
         isShow: true,
         type: 'error',
       })
@@ -66,9 +66,6 @@ export const fetchCard = createAsyncThunk('zenBoards/fetchCard', async (id, thun
 
     return thunkAPI.rejectWithValue({
       error: error.message,
-      columnId: cardData.column_id,
-      boardId: cardData.board_id,
-      cardData,
     });
   }
 });

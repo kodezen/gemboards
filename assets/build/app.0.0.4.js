@@ -29738,7 +29738,7 @@ const fetchCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncTh
   try {
     const res = await _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_1__.API.get(_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_1__.namespace + 'cards/' + id);
     thunkAPI.dispatch((0,_ZBRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_3__.showNotification)({
-      message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Card created successfully', 'zenboards'),
+      message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Card fetched successfully', 'zenboards'),
       isShow: true,
       type: 'success'
     }));
@@ -29749,15 +29749,12 @@ const fetchCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncTh
     };
   } catch (error) {
     thunkAPI.dispatch((0,_ZBRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_3__.showNotification)({
-      message: error?.message || 'Failed to create card',
+      message: error?.message || 'Failed to fetch card',
       isShow: true,
       type: 'error'
     }));
     return thunkAPI.rejectWithValue({
-      error: error.message,
-      columnId: cardData.column_id,
-      boardId: cardData.board_id,
-      cardData
+      error: error.message
     });
   }
 });
