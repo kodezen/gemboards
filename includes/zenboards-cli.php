@@ -122,7 +122,7 @@ class ZenboardsCLI {
 				    ->with( [
 					    'board_id'  => $board->get_id(),
 					    'assignees' => $assignees,
-					    'sprint_id' => $sprints[ array_rand( $sprints ) ],
+					    'sprint_id' => 'scrum' === $board->get_board_type() ? $sprints[ array_rand( $sprints ) ] : 0,
 					    'column_id' => $column_ids[ array_rand( $column_ids ) ],
 				    ] )
 				    ->create( $cards_count );
