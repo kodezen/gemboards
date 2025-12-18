@@ -16,9 +16,9 @@ import Notification from '@ZBComponents/Notification';
 import ProjectView from '@ZBComponents/ProjectsManagement/components/ProjectView';
 import FolderView from '@ZBComponents/ProjectsManagement/components/FolderView';
 import TaskView from '@ZBContainers/frontend/Pages/TaskView';
+import UpgradeToPro from '@ZBComponents/ZBProTags/UpgradeToPro';
 
 import './app.scss';
-import UpgradeToPro from '@ZBComponents/ZBProTags/UpgradeToPro';
 
 const basePathName = () => {
   const pathSegments = window.location.pathname.split('/');

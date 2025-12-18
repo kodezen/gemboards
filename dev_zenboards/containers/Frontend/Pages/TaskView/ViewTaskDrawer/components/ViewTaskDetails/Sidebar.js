@@ -3,7 +3,7 @@ import { __ } from '@wordpress/i18n';
 import { Box, Button, Flex, Text, Icon, Drawer, AvatarGroup, Avatar, } from '@chakra-ui/react';
 import Select from 'react-select';
 import MentionParser from '@ZBComponents/Mention/MentionParser';
-import { plugin_root_url, } from '@ZBUtils/helper';
+import { plugin_root_url, is_pro } from '@ZBUtils/helper';
 import {  RiCloseLargeLine } from 'react-icons/ri';
 import { GoPlus } from 'react-icons/go';
 import { LuFlag, LuPencilLine, LuTag } from 'react-icons/lu';
@@ -23,6 +23,8 @@ import CommentsAndActivity from '../../CommentsAndActivity';
 import CardStage from '../cardStage';
 import { useFormikContext } from 'formik';
 import { useDispatch } from 'react-redux';
+import { upgradeProModal } from '@ZBRedux/slices/upgradeToProSlice/upgradeToProSlice';
+import Pro2 from '@ZBComponents/ZBProTags/Pro2';
 
 const Sidebar = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenChecklistPopover, setOpenChecklistPopover, priorityOptions, setIsEditingDesc, disableAssigneeEdit, formatForEdit, uploadFile, resizeCard, hasAssignees, }) => {
     const { values, setFieldValue } = useFormikContext();
@@ -243,9 +245,15 @@ const Sidebar = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenCheck
                         <GoPlus /> {__("Attachments", "zenboards")}
                     </Button>
 
-                    <Button onClick={() => setOpenChecklistPopover(true)} display="flex" gap={1} alignItems="center" border="1px solid var(--zenboards-border-color)" bg="transparent" color="#454F59">
-                        <IoIosCheckboxOutline /> {__("Checklist", "zenboards")}
-                    </Button>
+                    {is_pro ? (
+                        <Button onClick={() => setOpenChecklistPopover(true)} display="flex" gap={1} alignItems="center" border="1px solid var(--zenboards-border-color)" bg="transparent" color="#454F59">
+                            <IoIosCheckboxOutline /> {__("Checklist", "zenboards")} 
+                        </Button>
+                    ) : (
+                        <Button onClick={() => dispatch(upgradeProModal(true))} position="relative" display="flex" gap={1} alignItems="center" border="1px solid var(--zenboards-border-color)" bg="transparent" color="#454F59">
+                            <IoIosCheckboxOutline /> {__("Checklist", "zenboards")} <Pro2 position="absolute" top="-8px" right="-4px" />
+                        </Button>
+                    )}
                 </Flex>
 
                 {/* Attachments */}
