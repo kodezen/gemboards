@@ -5,7 +5,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useEffect } from 'react';
 import { getDashboardWeekTasks } from '@ZBRedux/slices/dashboardSlice/dashboardSlice';
 import moment from 'moment';
-import { LuFlag } from 'react-icons/lu';
+import { IoFlagSharp } from 'react-icons/io5';
 import ZenBoardsTooltip from '@ZBComponents/ZenBoardsTooltip';
 import { sliceString } from '@ZBUtils/helper';
 import NoData from '@ZBComponents/NoData';
@@ -199,7 +199,7 @@ const TaskThisWeek = () => {
                       gap="4px"
                     >
                       {item?.priority?.slug ? (
-                        <><LuFlag color={priorityColors[item?.priority?.slug] || "#454F59"} /> {item?.priority?.slug}</>
+                        <><IoFlagSharp color={priorityColors[item?.priority?.slug] || "#454F59"} /> {item?.priority?.slug}</>
                       ) : (
                         <Text
                           fontWeight="500"
