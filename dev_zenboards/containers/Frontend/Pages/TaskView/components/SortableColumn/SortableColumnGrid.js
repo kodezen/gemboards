@@ -66,7 +66,7 @@ const SortableColumnGrid = ({ collapse, setCollapse, setNodeRef, column, listene
                             alignItems="center"
                             borderRadius="6px"
                             whiteSpace="nowrap"
-                            bg={adjustOpacity(baseBg, 0.06)}
+                            bg={adjustOpacity(baseBg, 0.2)}
                         >
                             <Text
                                 bg={baseBg}
@@ -95,7 +95,7 @@ const SortableColumnGrid = ({ collapse, setCollapse, setNodeRef, column, listene
                         gap="8px"
                         width="264px"
                         mb="40px"
-                        bg={adjustOpacity(baseBg, 0.06)}
+                        bg={adjustOpacity(baseBg, 0.1)}
                         {...listeners}
                     >
                         <Box
@@ -107,7 +107,7 @@ const SortableColumnGrid = ({ collapse, setCollapse, setNodeRef, column, listene
                             padding="0px"
                             borderRadius="4px"
                             height="32px"
-                            bg={adjustOpacity(baseBg, 0.06)}
+                            bg={adjustOpacity(baseBg, 0.2)}
                         >
                             <Flex align="center" gap="8px">
                                 <ZenBoardsTooltip content={__("Marked as complete", 'zenboards')} position="right" suffix="mark-complete">
@@ -139,7 +139,7 @@ const SortableColumnGrid = ({ collapse, setCollapse, setNodeRef, column, listene
                                             }}
                                         />
                                     </Box>
-                                    <Flex alignItems="center" gap={2} position="absolute" bottom="-36px" bg={adjustOpacity(baseBg, 0.06)} zIndex="1">
+                                    <Flex alignItems="center" gap={2} position="absolute" bottom="-36px" bg={adjustOpacity(baseBg, 0.2)} zIndex="1">
                                         <Editable.CancelTrigger asChild>
                                             <IconButton {...cancelSm}>
                                                 <LuX />

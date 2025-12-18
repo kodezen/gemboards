@@ -52,6 +52,7 @@ const GridTab = ({
                         gap="8px"
                         alignItems="flex-start"
                         w="fit-content"
+                        className="zenboards-tab-grid"
                     >
                         <DndContext
                             sensors={sensors}

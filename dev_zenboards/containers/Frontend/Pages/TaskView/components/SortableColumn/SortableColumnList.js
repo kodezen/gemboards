@@ -80,7 +80,7 @@ const SortableColumnList = ({toggleOn, setToggleOn, setNodeRef, column, listener
                     padding="4px"
                     borderRadius="4px"
                     height="32px"
-                    bg={adjustOpacity(baseBg, 0.06)}
+                    bg={adjustOpacity(baseBg, 0.2)}
                 >
                     <Flex align="center" gap="8px">
                         <Editable.Root defaultValue={column?.title || "Click to edit"}>

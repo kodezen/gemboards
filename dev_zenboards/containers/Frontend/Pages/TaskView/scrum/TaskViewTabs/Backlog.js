@@ -170,7 +170,7 @@ export default function Backlog() {
                         alignItems="flex-start"
                         height="calc(100vh - 156px)"
                         mb="40px"
-                        className="zenboards-backlog"
+                        className="zenboards-tab-backlog"
                     >
                         <Flex width="100%" alignItems="flex-start" gap="4px" >
                             <Button
