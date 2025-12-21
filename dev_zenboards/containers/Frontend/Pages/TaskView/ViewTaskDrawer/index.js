@@ -41,7 +41,7 @@ const ViewTask = ({ isOpen, setIsOpen, card, isBacklog, disableAssigneeEdit = fa
     const [cardData, setCardData] = useState(null);
 
     const onDrawerClose = () => {
-        navigate(`/boards/${cardData?.board_id}`);
+        navigate(`/boards/${card?.board_id}`);
         setIsOpen(false)
         setLoadingCard(false)
         setCardData(null)

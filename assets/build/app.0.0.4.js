@@ -8777,7 +8777,7 @@ const FolderMap = ({
               fontSize: "10px",
               fontWeight: "600",
               lineHeight: "14px",
-              color: board?.icon_color,
+              color: board?.color,
               borderRadius: "4px",
               boxSize: "20px",
               children: _assets_staticIcons__WEBPACK_IMPORTED_MODULE_19__.boardIcon
@@ -8965,7 +8965,7 @@ const FolderMap = ({
                       fontSize: "10px",
                       fontWeight: "600",
                       lineHeight: "14px",
-                      color: board?.icon_color,
+                      color: board?.color,
                       borderRadius: "4px",
                       boxSize: "20px",
                       children: _assets_staticIcons__WEBPACK_IMPORTED_MODULE_19__.boardIcon
@@ -21432,7 +21432,7 @@ const ViewTask = ({
   const [loadingCard, setLoadingCard] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
   const [cardData, setCardData] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null);
   const onDrawerClose = () => {
-    navigate(`/boards/${cardData?.board_id}`);
+    navigate(`/boards/${card?.board_id}`);
     setIsOpen(false);
     setLoadingCard(false);
     setCardData(null);
