@@ -20,6 +20,8 @@ import { MdCheckCircle, MdOutlineEdit, MdOutlineRadioButtonUnchecked } from "rea
 import { LuArchive } from "react-icons/lu";
 import { makeRequest } from "@ZBUtils/helper";
 import { GoPlus } from "react-icons/go";
+import { BsTrash } from "react-icons/bs";
+import { add } from "../../../../../../../assets/staticIcons";
 
 const CheckListPopover = ({ checkListData, setCheckListData, showPlaceHolder, setShowPlaceHolder }) => {
     const { values } = useFormikContext();
@@ -148,13 +150,13 @@ const CheckListPopover = ({ checkListData, setCheckListData, showPlaceHolder, se
     };
 
     return (
-        <>
+        <Flex direction="column" gap="16px">
             {!!checkListData?.length && checkListData.map((checkListGroup) => {
                 const progress = checkListGroup?.items?.length === 0 ? 0 : Math.round(
                     (checkListGroup?.items?.filter((task) => task.is_checked)?.length / checkListGroup?.items?.length) * 100
                 );
                 return (
-                    <Box width="100%" border="1px solid var(--zenboards-border-color)" borderRadius="4px" mb={4}>
+                    <Box width="100%" border="1px solid var(--zenboards-border-color)" borderRadius="4px">
                         <Flex alignItems="center" justifyContent="space-between" gap={3} borderBottom="1px solid var(--zenboards-border-color)" padding="10px 12px">
                             <Flex alignItems="center" gap={2} minW="50%">
                                 {Number(editingGroupId) === Number(checkListGroup.id) ? (
@@ -210,13 +212,13 @@ const CheckListPopover = ({ checkListData, setCheckListData, showPlaceHolder, se
                                     {
                                         label: __("Add another item", "zenboards"),
                                         value: 'add-task',
-                                        icon: GoPlus,
+                                        icon: add,
                                         onClick: () => setShowPlaceHolder(checkListGroup.id),
                                     },
                                     {
                                         label: __('Delete', 'zenboards'),
                                         value: 'delete',
-                                        icon: LuArchive,
+                                        icon: BsTrash,
                                         styles: {
                                             color: 'fg.error',
                                             _hover: {
@@ -343,7 +345,6 @@ const CheckListPopover = ({ checkListData, setCheckListData, showPlaceHolder, se
                                         fontWeight="500"
                                         fontSize="14px"
                                         color="var(--zenboards-font-black)"
-
                                         border="none"
                                         style={{ caretColor: 'var(--zenboards-primary-color)', outlineColor: 'transparent' }}
                                     />
@@ -411,7 +412,7 @@ const CheckListPopover = ({ checkListData, setCheckListData, showPlaceHolder, se
                     </Box>
                 )
             })}
-        </>
+        </Flex>
     );
 };
 
