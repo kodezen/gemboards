@@ -9,7 +9,7 @@ import { createBoard } from '@ZBRedux/slices/BoardSlice/BoardSlice';
 import { current_user_id } from '@ZBUtils/helper';
 import ProjectMenus from '../ProjectMenus';
 import { showNotification } from '@ZBRedux/slices/notificationSlice/notificationSlice';
-import { fetchMenus } from '@ZBRedux/slices/menuSlice/menuSlice';
+import { fetchMenus, updateMenuProject } from '@ZBRedux/slices/menuSlice/menuSlice';
 
 const CreateProject = ({ toggleOpen }) => {
 	const projects = useSelector(state => state?.projects);
@@ -49,6 +49,7 @@ const CreateProject = ({ toggleOpen }) => {
 				// 1. Create project
 				await dispatch(createProject(values)).then(async ({ payload: projectPayload }) => {
 					actions.setSubmitting(false);
+					dispatch(fetchMenus())
 					setId(projectPayload.id)
 					actions.setValues(getInitialValues(projectPayload.id, [projectPayload], projects.projectMembers))
 
@@ -88,6 +89,7 @@ const CreateProject = ({ toggleOpen }) => {
 				}
 
 				await dispatch(createProject(values));
+				dispatch(updateMenuProject(values))
 				actions.setSubmitting(false);
 				onRequestClose();
 
@@ -111,7 +113,6 @@ const CreateProject = ({ toggleOpen }) => {
 		} catch (error) {
 			console.error("Error in onSubmitHandler:", error);
 		} finally {
-			dispatch(fetchMenus())
 			actions.setSubmitting(false)
 		}
 	};

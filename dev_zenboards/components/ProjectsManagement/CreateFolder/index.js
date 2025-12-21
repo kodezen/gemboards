@@ -5,7 +5,7 @@ import CreateFolderFromInner from './CreateFolderFromInner';
 import { useDispatch, useSelector } from 'react-redux';
 import { createFolder, getFolder } from '@ZBRedux/slices/projectSlice/folderActions';
 import { showNotification } from '@ZBRedux/slices/notificationSlice/notificationSlice';
-import { fetchMenus } from '@ZBRedux/slices/menuSlice/menuSlice';
+import { fetchMenus, updateMenuFolder } from '@ZBRedux/slices/menuSlice/menuSlice';
 
 const CreateFolder = ({ openModal, onRequestClose, project_id, id }) => {
   const { folders } = useSelector(state => state.projects);
@@ -30,7 +30,11 @@ const CreateFolder = ({ openModal, onRequestClose, project_id, id }) => {
     }
     dispatch(createFolder(values))
       .finally(() => {
-        dispatch(fetchMenus())
+        if(values.id) {
+          dispatch(updateMenuFolder(values))
+        } else {
+          dispatch(fetchMenus())
+        }
         action.setSubmitting(false);
         onRequestClose();
       })

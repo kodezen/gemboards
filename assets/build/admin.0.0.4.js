@@ -5375,7 +5375,10 @@ const dashboardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createSl
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__),
-/* harmony export */   fetchMenus: () => (/* binding */ fetchMenus)
+/* harmony export */   fetchMenus: () => (/* binding */ fetchMenus),
+/* harmony export */   updateMenuBoard: () => (/* binding */ updateMenuBoard),
+/* harmony export */   updateMenuFolder: () => (/* binding */ updateMenuFolder),
+/* harmony export */   updateMenuProject: () => (/* binding */ updateMenuProject)
 /* harmony export */ });
 /* harmony import */ var _reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @reduxjs/toolkit */ "./node_modules/@reduxjs/toolkit/dist/redux-toolkit.modern.mjs");
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
@@ -5397,13 +5400,87 @@ const menuSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createSlice)(
   initialState: {
     data: []
   },
-  reducers: {},
+  reducers: {
+    updateMenuBoard: (state, action) => {
+      const {
+        payload
+      } = action;
+      const project = state.data.find(item => Number(item?.id) === Number(payload?.project_id));
+      if (project && Number(payload?.folder_id) === 0) {
+        project.boards = project.boards.map(item => {
+          if (Number(item?.id) === Number(payload?.id)) {
+            return {
+              ...item,
+              id: payload.id,
+              name: payload.board_title,
+              type: payload.board_type,
+              color: payload.board_icon_color
+            };
+          }
+          return item;
+        });
+      } else if (project && Number(payload?.folder_id) !== 0) {
+        const folder = project.folders.find(item => Number(item?.id) === Number(payload?.folder_id));
+        if (folder) {
+          folder.boards = folder.boards.map(item => {
+            if (Number(item?.id) === Number(payload?.id)) {
+              return {
+                ...item,
+                id: payload.id,
+                name: payload.board_title,
+                type: payload.board_type,
+                color: payload.board_icon_color
+              };
+            }
+            return item;
+          });
+        }
+      }
+    },
+    updateMenuFolder: (state, action) => {
+      const {
+        payload
+      } = action;
+      const project = state.data.find(item => Number(item?.id) === Number(payload?.project_id));
+      project.folders = project.folders.map(item => {
+        if (Number(item?.id) === Number(payload?.id)) {
+          return {
+            ...item,
+            name: payload.folder_title
+          };
+        }
+        return item;
+      });
+    },
+    updateMenuProject: (state, action) => {
+      const {
+        payload
+      } = action;
+      state.data = state.data.map(item => {
+        if (Number(item?.id) === Number(payload?.id)) {
+          return {
+            ...item,
+            id: payload.id,
+            name: payload.title,
+            slug: payload.slug,
+            color: payload.color
+          };
+        }
+        return item;
+      });
+    }
+  },
   extraReducers: builder => {
     builder.addCase(fetchMenus.fulfilled, (state, action) => {
       state.data = action.payload;
     });
   }
 });
+const {
+  updateMenuProject,
+  updateMenuBoard,
+  updateMenuFolder
+} = menuSlice.actions;
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (menuSlice.reducer);
 
 /***/ }),
