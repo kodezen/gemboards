@@ -6353,6 +6353,7 @@ const CreateBoardFormInner = () => {
             textColorSaveHandler: handleIconColorSaveHandler,
             children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Icon, {
               boxSize: "16px",
+              color: values.board_icon_color,
               children: _assets_staticIcons__WEBPACK_IMPORTED_MODULE_15__.boardIcon
             })
           })
@@ -6493,6 +6494,7 @@ const CreateBoard = ({
         board_id: Number(boardId)
       };
       dispatch((0,_ZBRedux_slices_BoardSlice_BoardSlice__WEBPACK_IMPORTED_MODULE_6__.updateBoard)(updateData)).then(() => {
+        dispatch((0,_ZBRedux_slices_menuSlice_menuSlice__WEBPACK_IMPORTED_MODULE_8__.updateMenuBoard)(updateData));
         actions.setValues({});
         actions.setSubmitting(false);
         onRequestClose();
@@ -6520,7 +6522,7 @@ const CreateBoard = ({
           board_title: boardData.title || '',
           board_slug: boardData.slug || '',
           board_type: boardData.board_type || boardType,
-          board_icon_color: boardData.icon_color || boardData.board_icon_color || '',
+          board_icon_color: boardData?.icon_color || boardData?.board_icon_color || '',
           board_icon_bg_color: boardData.board_icon_bg_color || '',
           description: boardData.description || '',
           owner_id: boardData.owner_id,
@@ -6766,7 +6768,11 @@ const CreateFolder = ({
       return;
     }
     dispatch((0,_ZBRedux_slices_projectSlice_folderActions__WEBPACK_IMPORTED_MODULE_5__.createFolder)(values)).finally(() => {
-      dispatch((0,_ZBRedux_slices_menuSlice_menuSlice__WEBPACK_IMPORTED_MODULE_7__.fetchMenus)());
+      if (values.id) {
+        dispatch((0,_ZBRedux_slices_menuSlice_menuSlice__WEBPACK_IMPORTED_MODULE_7__.updateMenuFolder)(values));
+      } else {
+        dispatch((0,_ZBRedux_slices_menuSlice_menuSlice__WEBPACK_IMPORTED_MODULE_7__.fetchMenus)());
+      }
       action.setSubmitting(false);
       onRequestClose();
     });
@@ -7496,6 +7502,7 @@ const CreateProject = ({
           payload: projectPayload
         }) => {
           actions.setSubmitting(false);
+          dispatch((0,_ZBRedux_slices_menuSlice_menuSlice__WEBPACK_IMPORTED_MODULE_11__.fetchMenus)());
           setId(projectPayload.id);
           actions.setValues((0,_helper__WEBPACK_IMPORTED_MODULE_5__.getInitialValues)(projectPayload.id, [projectPayload], projects.projectMembers));
 
@@ -7532,6 +7539,7 @@ const CreateProject = ({
           });
         }
         await dispatch((0,_ZBRedux_slices_projectSlice_projectSlice__WEBPACK_IMPORTED_MODULE_6__.createProject)(values));
+        dispatch((0,_ZBRedux_slices_menuSlice_menuSlice__WEBPACK_IMPORTED_MODULE_11__.updateMenuProject)(values));
         actions.setSubmitting(false);
         onRequestClose();
 
@@ -7555,7 +7563,6 @@ const CreateProject = ({
     } catch (error) {
       console.error("Error in onSubmitHandler:", error);
     } finally {
-      dispatch((0,_ZBRedux_slices_menuSlice_menuSlice__WEBPACK_IMPORTED_MODULE_11__.fetchMenus)());
       actions.setSubmitting(false);
     }
   };
@@ -7881,7 +7888,7 @@ const FolderMap = ({
               fontSize: "10px",
               fontWeight: "600",
               lineHeight: "14px",
-              color: board?.icon_color,
+              color: board?.color,
               borderRadius: "4px",
               boxSize: "20px",
               children: _assets_staticIcons__WEBPACK_IMPORTED_MODULE_19__.boardIcon
@@ -8069,7 +8076,7 @@ const FolderMap = ({
                       fontSize: "10px",
                       fontWeight: "600",
                       lineHeight: "14px",
-                      color: board?.icon_color,
+                      color: board?.color,
                       borderRadius: "4px",
                       boxSize: "20px",
                       children: _assets_staticIcons__WEBPACK_IMPORTED_MODULE_19__.boardIcon
@@ -17353,18 +17360,21 @@ const CheckListPopover = ({
             gap: '10px',
             borderBottom: "1px solid var(--zenboards-border-color)",
             onClick: () => handleToggle(task.id, checkListGroup.id),
-            children: [task?.is_checked ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_19__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Icon, {
-              as: react_icons_md__WEBPACK_IMPORTED_MODULE_15__.MdCheckCircle,
-              cursor: "pointer",
-              color: "var(--zenboards-primary-color)",
-              onClick: () => handleToggle(task.id, checkListGroup.id),
-              boxSize: "16px"
-            }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_19__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Icon, {
-              as: react_icons_md__WEBPACK_IMPORTED_MODULE_15__.MdOutlineRadioButtonUnchecked,
-              cursor: "pointer",
-              color: "var(--zenboards-font-black)",
-              onClick: () => handleToggle(task.id, checkListGroup.id),
-              boxSize: "16px"
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_19__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Button, {
+              variant: "plain",
+              minWidth: "auto",
+              height: "auto",
+              bg: "transparent",
+              p: 0,
+              color: task?.is_checked ? "var(--zenboards-primary-color)" : "var(--zenboards-font-black)",
+              onClick: e => {
+                e.stopPropagation();
+                handleToggle(task.id, checkListGroup.id);
+              },
+              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_19__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Icon, {
+                as: task?.is_checked ? react_icons_md__WEBPACK_IMPORTED_MODULE_15__.MdCheckCircle : react_icons_md__WEBPACK_IMPORTED_MODULE_15__.MdOutlineRadioButtonUnchecked,
+                boxSize: "16px"
+              })
             }), editingId === task.id ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_19__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Input, {
               size: "sm",
               ml: 2,
@@ -18078,7 +18088,6 @@ const CustomDateDropdown = ({
   left,
   dropDownType
 }) => {
-  var _values$due_date;
   const containerRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(null);
   (0,_ZBHooks_index__WEBPACK_IMPORTED_MODULE_10__.useClickOutside)(containerRef, () => setIsOpen(false));
   const {
@@ -18086,16 +18095,22 @@ const CustomDateDropdown = ({
     handleSubmit,
     values
   } = (0,formik__WEBPACK_IMPORTED_MODULE_9__.useFormikContext)();
-  const [date, setDate] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)((_values$due_date = values?.due_date) !== null && _values$due_date !== void 0 ? _values$due_date : new Date());
+  const [date, setDate] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(values?.due_date ? new Date(values?.due_date) : new Date());
+  const formatDateToYYYYMMDD = dateObj => {
+    if (!dateObj) return '';
+    const d = new Date(dateObj);
+    const year = d.getFullYear();
+    const month = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+  };
   const handleSave = async () => {
-    if (date) {
-      setFieldValue('due_date', date);
-    }
+    setFieldValue('due_date', formatDateToYYYYMMDD(date));
     if (dropDownType !== 'create-task') handleSubmit();
     setIsOpen(false);
   };
   const handleValueChange = newValue => {
-    setDate(newValue.endDate);
+    setDate(newValue.endDate instanceof Date ? newValue.endDate : new Date(newValue.endDate));
   };
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     const hiddenInput = containerRef.current?.querySelector('input');
@@ -19955,12 +19970,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__);
 /* harmony import */ var _CustomDateSelector__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../CustomDateSelector */ "./dev_zenboards/containers/frontend/Pages/TaskView/ViewTaskDrawer/CustomDateSelector.js");
-/* harmony import */ var _assets_staticIcons__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../../../../../../../assets/staticIcons */ "./assets/staticIcons/index.js");
-/* harmony import */ var moment__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! moment */ "moment");
-/* harmony import */ var moment__WEBPACK_IMPORTED_MODULE_7___default = /*#__PURE__*/__webpack_require__.n(moment__WEBPACK_IMPORTED_MODULE_7__);
-/* harmony import */ var _assets_scss_chakra__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../../../../../../../assets/scss/chakra */ "./assets/scss/chakra.js");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__);
+/* harmony import */ var moment__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! moment */ "moment");
+/* harmony import */ var moment__WEBPACK_IMPORTED_MODULE_6___default = /*#__PURE__*/__webpack_require__.n(moment__WEBPACK_IMPORTED_MODULE_6__);
+/* harmony import */ var formik__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! formik */ "./node_modules/formik/dist/formik.esm.js");
+/* harmony import */ var _assets_staticIcons__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../../../../../../../assets/staticIcons */ "./assets/staticIcons/index.js");
+/* harmony import */ var _assets_scss_chakra__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../../../../../../../../assets/scss/chakra */ "./assets/scss/chakra.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__);
+
 
 
 
@@ -19974,29 +19991,32 @@ const CardDate = ({
 }) => {
   const [isOpenAddDate, setOpenAddDate] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
   const [isOpenAddDateFromRight, setOpenAddDateFromRight] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Flex, {
+  const {
+    values
+  } = (0,formik__WEBPACK_IMPORTED_MODULE_7__.useFormikContext)();
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Flex, {
     alignItems: "center",
     padding: "6px 0",
-    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Flex, {
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Flex, {
       gap: 2,
       alignItems: "center",
       minWidth: "140px",
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Icon, {
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_3__.Icon, {
         boxSize: "16px",
-        children: _assets_staticIcons__WEBPACK_IMPORTED_MODULE_6__.calendar
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_1__.Text, {
-        ..._assets_scss_chakra__WEBPACK_IMPORTED_MODULE_8__.fontBold,
+        children: _assets_staticIcons__WEBPACK_IMPORTED_MODULE_8__.calendar
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_1__.Text, {
+        ..._assets_scss_chakra__WEBPACK_IMPORTED_MODULE_9__.fontBold,
         children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)("Date", "zenboards")
       })]
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_1__.Text, {
-      ..._assets_scss_chakra__WEBPACK_IMPORTED_MODULE_8__.fontBold,
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_1__.Text, {
+      ..._assets_scss_chakra__WEBPACK_IMPORTED_MODULE_9__.fontBold,
       cursor: "pointer",
       onClick: () => {
         setOpenAddDate(false);
         setOpenAddDateFromRight(true);
       },
-      children: cardData?.due_date ? moment__WEBPACK_IMPORTED_MODULE_7___default()(cardData?.due_date).format('MMM DD, YYYY') : (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)("Set Dates", "zenboards")
-    }), (isOpenAddDate || isOpenAddDateFromRight) && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_CustomDateSelector__WEBPACK_IMPORTED_MODULE_5__["default"], {
+      children: values?.due_date ? moment__WEBPACK_IMPORTED_MODULE_6___default()(values?.due_date).format('MMM DD, YYYY') : (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)("Set Dates", "zenboards")
+    }), (isOpenAddDate || isOpenAddDateFromRight) && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_CustomDateSelector__WEBPACK_IMPORTED_MODULE_5__["default"], {
       setIsOpen: isOpenAddDate ? setOpenAddDate : setOpenAddDateFromRight,
       cardData: cardData,
       top: '27%',
@@ -20056,8 +20076,8 @@ function CardStage({
     sort_order: 0
   });
   const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_6__.useDispatch)();
-  const currentSprint = currentBoard?.sprints?.find(sprint => Number(sprint.id) === Number(cardData.sprint_id));
-  const currentColumn = currentBoard?.columns?.find(column => Number(column.id) === Number(cardData.column_id));
+  const currentSprint = currentBoard?.sprints?.find(sprint => Number(sprint.id) === Number(cardData?.sprint_id));
+  const currentColumn = currentBoard?.columns?.find(column => Number(column.id) === Number(cardData?.column_id));
   const isSprintTab = localStorage.getItem('zenboard-board-type-view') === 'active_sprint';
   const getConditionalData = (backlogWithSprint, backlogWithoutSprint, defaultVal) => {
     if (!isBacklog) {
@@ -20262,31 +20282,40 @@ const priorityOptions = [{
 const ViewTask = ({
   isOpen,
   setIsOpen,
-  card: cardData,
+  card,
   isBacklog,
   disableAssigneeEdit = false
 }) => {
-  const {
-    boardId
-  } = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_11__.useParams)();
   const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_12__.useDispatch)();
   const navigate = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_11__.useNavigate)();
   const projects = (0,react_redux__WEBPACK_IMPORTED_MODULE_12__.useSelector)(state => state.projects.data);
   const menu = (0,react_redux__WEBPACK_IMPORTED_MODULE_12__.useSelector)(state => state.menu.data);
-  const project = menu.find(item => Number(item.id) === Number(boardId));
   const {
     data: kanbanBoards,
     scrumBoards
   } = (0,react_redux__WEBPACK_IMPORTED_MODULE_12__.useSelector)(state => state.boards);
   const boards = [...kanbanBoards, ...scrumBoards];
-  const currentBoard = boards.find(b => Number(b.id) === Number(cardData?.board_id));
+  const currentBoard = boards.find(b => Number(b.id) === Number(card?.board_id));
   const [isEditingDesc, setIsEditingDesc] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
   const [isOpenChecklistPopover, setOpenChecklistPopover] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
   const [resizeCard, setResizeCard] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)("lg");
+  const [loadingCard, setLoadingCard] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
+  const [cardData, setCardData] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null);
   const onDrawerClose = () => {
-    navigate(`/boards/${cardData?.board_id}`);
+    navigate(`/boards/${card?.board_id}`);
     setIsOpen(false);
+    setLoadingCard(false);
+    setCardData(null);
   };
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    setLoadingCard(true);
+    dispatch((0,_ZBRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_16__.fetchCard)(card.id)).then(({
+      payload
+    }) => {
+      setLoadingCard(false);
+      setCardData(payload.res);
+    });
+  }, [card.id]);
   const uploadFile = async file => {
     const formData = new FormData();
     formData.append('action', `zenboards/upload_task_attachment`);
@@ -20297,10 +20326,10 @@ const ViewTask = ({
     if (response.data?.success && response.data?.data?.file_url) {
       dispatch((0,_ZBRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_16__.updateCard)({
         ...cardData,
-        labels: cardData.labels.length > 0 ? cardData.labels : "",
-        due_date: cardData.due_date ? cardData.due_date : "",
-        assignees: cardData.assignees.map(item => item.id).join(','),
-        attachments: cardData.attachments.length > 0 ? [...cardData.attachments, response.data.data] : [response.data.data]
+        labels: cardData?.labels?.length > 0 ? cardData.labels : "",
+        due_date: cardData?.due_date ? cardData.due_date : "",
+        assignees: cardData?.assignees.map(item => item.id).join(','),
+        attachments: cardData?.attachments.length > 0 ? [...cardData.attachments, response.data.data] : [response.data.data]
       }));
     }
   };
@@ -20308,25 +20337,20 @@ const ViewTask = ({
     const {
       labels,
       due_date,
+      activity,
+      comments,
       assignees,
+      priority,
       ...rest
     } = values;
     actions.setSubmitting(true);
     dispatch((0,_ZBRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_16__.updateCard)({
       ...rest,
-      labels: labels.length > 0 ? labels : "",
+      labels: labels?.length > 0 ? labels : "",
       due_date: due_date ? due_date : "",
-      assignees: assignees.map(item => item.id).join(',')
-    })).then(({
-      payload
-    }) => {
-      actions.setValues({
-        ...values,
-        labels,
-        due_date,
-        assignees,
-        ...payload.data
-      });
+      assignees: assignees.map(item => item.id).join(','),
+      priority: typeof priority === "string" ? priority : priority?.slug
+    })).then(() => {
       actions.setSubmitting(false);
     });
   };
@@ -20363,7 +20387,42 @@ const ViewTask = ({
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_29__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.DrawerBackdrop, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_29__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.DrawerPositioner, {
         children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_29__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.DrawerContent, {
           className: "zenboards-view-card",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_29__.jsx)(formik__WEBPACK_IMPORTED_MODULE_13__.Formik, {
+          children: [loadingCard ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_29__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_29__.Fragment, {
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_29__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.DrawerHeader, {
+              padding: "12px 24px",
+              borderBottom: "1px solid var(--zenboards-border-color)",
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_29__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Skeleton, {
+                height: "5",
+                width: "40%"
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_29__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Flex, {
+                gap: 1,
+                mr: "36px",
+                mt: "12px",
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_29__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Skeleton, {
+                  height: "8",
+                  width: "8",
+                  borderRadius: "4px"
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_29__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Skeleton, {
+                  height: "8",
+                  width: "8",
+                  borderRadius: "4px"
+                })]
+              })]
+            }), resizeCard !== "full" && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_29__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Skeleton, {
+              height: "32px",
+              m: "24px",
+              borderRadius: "4px"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_29__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Skeleton, {
+              height: "20px",
+              m: "24px",
+              borderRadius: "4px"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_29__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Skeleton, {
+              height: "16px",
+              m: "24px",
+              width: "60%",
+              borderRadius: "4px"
+            })]
+          }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_29__.jsx)(formik__WEBPACK_IMPORTED_MODULE_13__.Formik, {
             enableReinitialize: true,
             initialValues: {
               ...cardData
@@ -20371,7 +20430,8 @@ const ViewTask = ({
             onSubmit: onSubmitHandler,
             children: ({
               values,
-              setFieldValue
+              setFieldValue,
+              dirty
             }) => {
               var _values$title, _values$title2;
               const hasAssignees = values?.assignees && values?.assignees?.length > 0;
@@ -20395,22 +20455,17 @@ const ViewTask = ({
                 children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_29__.jsx)(_ZBComponents_Formik_AutoSave__WEBPACK_IMPORTED_MODULE_15__["default"], {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_29__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.DrawerHeader, {
                   padding: "12px 24px",
                   borderBottom: "1px solid var(--zenboards-border-color)",
-                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_29__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.DrawerTitle, {
+                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_29__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.DrawerTitle, {
                     fontSize: "14px",
                     fontWeight: "400",
                     lineHeight: "20px",
                     color: "var(--zenboards-font-color)",
                     padding: "0 12px 8px 0",
-                    children: project ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_29__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_29__.Fragment, {
-                      children: [(0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Project", "zenboards"), " ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_29__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Icon, {
-                        as: react_icons_ri__WEBPACK_IMPORTED_MODULE_18__.RiArrowRightSLine,
-                        boxSize: "16px",
-                        margin: "0 12px"
-                      }), " ", project?.name]
-                    }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_29__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_10__.Skeleton, {
-                      height: "5",
-                      width: "50%"
-                    })
+                    children: [(0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Project", "zenboards"), " ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_29__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_9__.Icon, {
+                      as: react_icons_ri__WEBPACK_IMPORTED_MODULE_18__.RiArrowRightSLine,
+                      boxSize: "16px",
+                      margin: "0 12px"
+                    }), " ", menu.find(item => Number(item.id) === Number(currentBoard.project_id))?.name]
                   }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_29__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_8__.Flex, {
                     gap: 1,
                     mr: "36px",
@@ -20424,7 +20479,6 @@ const ViewTask = ({
                         p: "6px",
                         size: "xs",
                         border: "1px solid var(--zenboards-border-color)",
-                        outline: "none",
                         _hover: {
                           bg: "var(--zenboards-secondary-color)"
                         },
@@ -27139,6 +27193,67 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createSlice)
         ...state.data[foundBoardIndex],
         columns: updatedColumns
       };
+    }).addCase(_cards_cards__WEBPACK_IMPORTED_MODULE_5__.fetchCard.fulfilled, (state, action) => {
+      const {
+        columnId,
+        res: fetchedCard,
+        boardId
+      } = action.payload;
+      const allBoards = [...state.scrumBoards, ...state.data];
+      const foundBoard = allBoards.find(board => Number(board.id) === Number(boardId));
+      if (!foundBoard) return;
+      if (foundBoard.board_type === 'scrum') {
+        const isBacklogCard = !Boolean(fetchedCard?.sprint_id) && !Boolean(fetchedCard?.column_id);
+        const isBacklogSprintCard = fetchedCard?.sprint_id !== 0;
+        if (isBacklogCard) {
+          const foundBoard = state.scrumBoards.find(board => Number(board.id) === Number(boardId));
+          if (!foundBoard) return;
+          foundBoard.backlog_cards = foundBoard.backlog_cards.map(card => Number(card.id) === Number(fetchedCard.id) ? {
+            ...card,
+            ...fetchedCard
+          } : card);
+          return;
+        }
+        ;
+        if (isBacklogSprintCard) {
+          const foundBoard = state.scrumBoards.find(board => Number(board.id) === Number(boardId));
+          if (!foundBoard) return;
+          const foundSprint = foundBoard.sprints.find(sprint => Number(sprint.id) === Number(fetchedCard.sprint_id));
+          if (!foundSprint) return;
+          if (foundSprint?.is_active) {
+            const foundColumn = foundBoard.columns.find(column => Number(column.id) === Number(columnId));
+            if (!foundColumn) return;
+            foundColumn.cards = foundColumn.cards.map(card => Number(card.id) === Number(fetchedCard.id) ? {
+              ...card,
+              ...fetchedCard
+            } : card);
+          }
+          foundSprint.cards = foundSprint.cards.map(card => Number(card.id) === Number(fetchedCard.id) ? {
+            ...card,
+            ...fetchedCard
+          } : card);
+          return;
+        }
+        ;
+      }
+      const foundBoardIndex = state.data.findIndex(b => Number(b.id) === Number(boardId));
+      if (foundBoardIndex === -1) return;
+      const updatedColumns = state.data[foundBoardIndex].columns.map(column => {
+        if (Number(column.id) === Number(columnId)) {
+          return {
+            ...column,
+            cards: column.cards.map(card => Number(card.id) === Number(fetchedCard.id) ? {
+              ...card,
+              ...fetchedCard
+            } : card)
+          };
+        }
+        return column;
+      });
+      state.data[foundBoardIndex] = {
+        ...state.data[foundBoardIndex],
+        columns: updatedColumns
+      };
     }).addCase(_cards_cards__WEBPACK_IMPORTED_MODULE_5__.sortCardOrder.pending, (state, action) => {
       const {
         column_id,
@@ -28555,6 +28670,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   archiveCard: () => (/* binding */ archiveCard),
 /* harmony export */   createCard: () => (/* binding */ createCard),
 /* harmony export */   deleteCard: () => (/* binding */ deleteCard),
+/* harmony export */   fetchCard: () => (/* binding */ fetchCard),
 /* harmony export */   moveCard: () => (/* binding */ moveCard),
 /* harmony export */   sortCardOrder: () => (/* binding */ sortCardOrder),
 /* harmony export */   updateCard: () => (/* binding */ updateCard)
@@ -28603,9 +28719,33 @@ const createCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncT
     });
   }
 });
+const fetchCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('zenBoards/fetchCard', async (id, thunkAPI) => {
+  try {
+    const res = await _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_1__.API.get(_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_1__.namespace + 'cards/' + id);
+    thunkAPI.dispatch((0,_ZBRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_3__.showNotification)({
+      message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Card fetched successfully', 'zenboards'),
+      isShow: true,
+      type: 'success'
+    }));
+    return {
+      res: res.data,
+      columnId: res.data.column_id,
+      boardId: res.data.board_id
+    };
+  } catch (error) {
+    thunkAPI.dispatch((0,_ZBRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_3__.showNotification)({
+      message: error?.message || 'Failed to fetch card',
+      isShow: true,
+      type: 'error'
+    }));
+    return thunkAPI.rejectWithValue({
+      error: error.message
+    });
+  }
+});
 const updateCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('zenBoards/updateCard', async (cardData, thunkAPI) => {
   try {
-    if (cardData?.labels && cardData?.labels.length > 0) cardData.labels = cardData?.labels?.map(item => item.slug);
+    if (cardData?.labels && cardData?.labels?.length > 0) cardData.labels = cardData?.labels?.map(item => item.slug).join(',');
     const res = await (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_1__.makeRequest)('create_card', {
       ...cardData
     });
@@ -29403,7 +29543,10 @@ const dashboardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createSl
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__),
-/* harmony export */   fetchMenus: () => (/* binding */ fetchMenus)
+/* harmony export */   fetchMenus: () => (/* binding */ fetchMenus),
+/* harmony export */   updateMenuBoard: () => (/* binding */ updateMenuBoard),
+/* harmony export */   updateMenuFolder: () => (/* binding */ updateMenuFolder),
+/* harmony export */   updateMenuProject: () => (/* binding */ updateMenuProject)
 /* harmony export */ });
 /* harmony import */ var _reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @reduxjs/toolkit */ "./node_modules/@reduxjs/toolkit/dist/redux-toolkit.modern.mjs");
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
@@ -29425,13 +29568,87 @@ const menuSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createSlice)(
   initialState: {
     data: []
   },
-  reducers: {},
+  reducers: {
+    updateMenuBoard: (state, action) => {
+      const {
+        payload
+      } = action;
+      const project = state.data.find(item => Number(item?.id) === Number(payload?.project_id));
+      if (project && Number(payload?.folder_id) === 0) {
+        project.boards = project.boards.map(item => {
+          if (Number(item?.id) === Number(payload?.id)) {
+            return {
+              ...item,
+              id: payload.id,
+              name: payload.board_title,
+              type: payload.board_type,
+              color: payload.board_icon_color
+            };
+          }
+          return item;
+        });
+      } else if (project && Number(payload?.folder_id) !== 0) {
+        const folder = project.folders.find(item => Number(item?.id) === Number(payload?.folder_id));
+        if (folder) {
+          folder.boards = folder.boards.map(item => {
+            if (Number(item?.id) === Number(payload?.id)) {
+              return {
+                ...item,
+                id: payload.id,
+                name: payload.board_title,
+                type: payload.board_type,
+                color: payload.board_icon_color
+              };
+            }
+            return item;
+          });
+        }
+      }
+    },
+    updateMenuFolder: (state, action) => {
+      const {
+        payload
+      } = action;
+      const project = state.data.find(item => Number(item?.id) === Number(payload?.project_id));
+      project.folders = project.folders.map(item => {
+        if (Number(item?.id) === Number(payload?.id)) {
+          return {
+            ...item,
+            name: payload.folder_title
+          };
+        }
+        return item;
+      });
+    },
+    updateMenuProject: (state, action) => {
+      const {
+        payload
+      } = action;
+      state.data = state.data.map(item => {
+        if (Number(item?.id) === Number(payload?.id)) {
+          return {
+            ...item,
+            id: payload.id,
+            name: payload.title,
+            slug: payload.slug,
+            color: payload.color
+          };
+        }
+        return item;
+      });
+    }
+  },
   extraReducers: builder => {
     builder.addCase(fetchMenus.fulfilled, (state, action) => {
       state.data = action.payload;
     });
   }
 });
+const {
+  updateMenuProject,
+  updateMenuBoard,
+  updateMenuFolder
+} = menuSlice.actions;
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (menuSlice.reducer);
 
 /***/ }),

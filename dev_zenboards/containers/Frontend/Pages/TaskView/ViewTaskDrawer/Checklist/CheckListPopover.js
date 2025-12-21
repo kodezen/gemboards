@@ -244,23 +244,23 @@ const CheckListPopover = ({ checkListData, setCheckListData, showPlaceHolder, se
                                     borderBottom="1px solid var(--zenboards-border-color)"
                                     onClick={() => handleToggle(task.id, checkListGroup.id)}
                                 >
-                                    {task?.is_checked ? (
+                                    <Button
+                                        variant="plain"
+                                        minWidth="auto"
+                                        height="auto"
+                                        bg="transparent"
+                                        p={0}
+                                        color={task?.is_checked ? "var(--zenboards-primary-color)" : "var(--zenboards-font-black)"}
+                                        onClick={(e) => {
+                                            e.stopPropagation();
+                                            handleToggle(task.id, checkListGroup.id);
+                                        }}
+                                    >
                                         <Icon
-                                            as={MdCheckCircle}
-                                            cursor="pointer"
-                                            color="var(--zenboards-primary-color)"
-                                            onClick={() => handleToggle(task.id, checkListGroup.id)}
+                                            as={task?.is_checked ? MdCheckCircle : MdOutlineRadioButtonUnchecked}
                                             boxSize="16px"
                                         />
-                                    ) : (
-                                        <Icon
-                                            as={MdOutlineRadioButtonUnchecked}
-                                            cursor="pointer"
-                                            color="var(--zenboards-font-black)"
-                                            onClick={() => handleToggle(task.id, checkListGroup.id)}
-                                            boxSize="16px"
-                                        />
-                                    )}
+                                    </Button>
 
                                     {editingId === task.id ? (
                                         <Input
