@@ -3,12 +3,14 @@ import { Button, Flex, Icon, Text } from '@chakra-ui/react';
 import { __ } from '@wordpress/i18n';
 import { FaRegCalendarAlt } from 'react-icons/fa';
 import CustomDateDropdown from '../../CustomDateSelector';
+import { useFormikContext } from 'formik';
 
 const CardDate = ({
     cardData,
 }) => {
     const [isOpenAddDate, setOpenAddDate] = useState(false);
     const [isOpenAddDateFromRight, setOpenAddDateFromRight] = useState(false);
+    const {values} = useFormikContext();
 
     return (
         <Flex alignItems="center" mb={2}>
@@ -22,7 +24,7 @@ const CardDate = ({
             <Text color="#586774" fontSize="12px" lineHeight="16px" fontWeight="500" cursor="pointer" p="8px 4px"
                 onClick={() => { setOpenAddDate(false); setOpenAddDateFromRight(true) }}
             >
-                {cardData?.due_date ? cardData?.due_date : __("Set Dates", "zenboards")}
+                {values?.due_date ? values?.due_date : __("Set Dates", "zenboards")}
             </Text>
             
             {(isOpenAddDate || isOpenAddDateFromRight) && (
