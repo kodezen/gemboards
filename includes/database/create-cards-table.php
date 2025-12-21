@@ -23,6 +23,7 @@ class CreateCardsTable {
             due_date DATE NULL DEFAULT NULL,
             story_point SMALLINT UNSIGNED NOT NULL DEFAULT 0,
             updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+            completed_at DATETIME DEFAULT NULL,
             PRIMARY KEY  (id),
 		    KEY `idx_cards_board_archived_sort` (`board_id`, `archived`, `sort_order`)
         ) $charset_collate;";

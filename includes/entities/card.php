@@ -29,6 +29,7 @@ class Card extends AbstractEntity {
 		'story_point'  => 0,
 		'due_date'     => null,
 		'updated_at'   => '',
+		'completed_at' => '',
 	];
 
 	protected array $assignees = [];
@@ -73,6 +74,10 @@ class Card extends AbstractEntity {
 
 	public function get_date_updated( string $context = 'view' ) {
 		return $this->get_prop( 'updated_at', $context );
+	}
+
+	public function get_date_completed( string $context = 'view' ) {
+		return $this->get_prop( 'completed_at', $context );
 	}
 
 	public function is_completed( string $context = 'view' ): bool {
@@ -290,6 +295,10 @@ class Card extends AbstractEntity {
 
 	public function set_due_date( ?string $value ) {
 		$this->set_date_prop( 'due_date', $value );
+	}
+
+	public function set_completed_at( ?string $value ) {
+		$this->set_date_prop( 'completed_at', $value );
 	}
 
 	public function create() {
