@@ -7,19 +7,37 @@ import { plugin_root_url } from '@ZBUtils/helper';
 const Pro1 = ({
     title = __('Upgrade to unlock activity', 'zenboards'),
     subtitle = __(`That feature isn't available on your current plan`, 'zenboards'),
-    image = "/assets/images/404page.svg"
+    image = "/assets/images/activity.png"
 }) => {
     return (
-        <Box position="relative">
-            <Image src={plugin_root_url + image} width="80%" m="0 auto" />
+        <Box bg="#fff" position="relative">
+            <Image
+                src={plugin_root_url + image}
+                width="100%"
+                zIndex={1}
+                alt={__('activity', 'zenboards')}
+            />
+
+            <Image
+                src={plugin_root_url + "/assets/images/overlay.png"}
+                position="absolute"
+                top="0"
+                left="0"
+                width="100%"
+                height="100%"
+                zIndex={2}
+                alt={__('overlay', 'zenboards')}
+            />
 
             <Box
                 position="absolute"
-                bottom="0"
+                top="95%"
                 left="50%"
                 transform="translateX(-50%)"
                 textAlign="center"
                 width="100%"
+                zIndex={3}
+                pointerEvents="auto"
             >
                 <Flex justify="center">
                     <Text
@@ -42,7 +60,17 @@ const Pro1 = ({
                     {subtitle}
                 </Text>
 
-                <Button bg="var(--zenboards-primary-color)" color="#fff" m="16px 0 40px 0">
+                <Button
+                    bg="var(--zenboards-primary-color)"
+                    color="#fff"
+                    m="16px 0 40px 0"
+                    onClick={() =>
+                        window.open(
+                            'https://zenboards.pro/pricing/',
+                            '_blank'
+                        )
+                    }
+                >
                     {__('Upgrade to premium', 'zenboards')}
                 </Button>
             </Box>

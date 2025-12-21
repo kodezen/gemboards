@@ -11111,21 +11111,34 @@ __webpack_require__.r(__webpack_exports__);
 const Pro1 = ({
   title = (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_7__.__)('Upgrade to unlock activity', 'zenboards'),
   subtitle = (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_7__.__)(`That feature isn't available on your current plan`, 'zenboards'),
-  image = "/assets/images/404page.svg"
+  image = "/assets/images/activity.png"
 }) => {
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_1__.Box, {
+    bg: "#fff",
     position: "relative",
     children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Image, {
       src: _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_9__.plugin_root_url + image,
-      width: "80%",
-      m: "0 auto"
+      width: "100%",
+      zIndex: 1,
+      alt: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_7__.__)('activity', 'zenboards')
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_6__.Image, {
+      src: _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_9__.plugin_root_url + "/assets/images/overlay.png",
+      position: "absolute",
+      top: "0",
+      left: "0",
+      width: "100%",
+      height: "100%",
+      zIndex: 2,
+      alt: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_7__.__)('overlay', 'zenboards')
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_1__.Box, {
       position: "absolute",
-      bottom: "0",
+      top: "95%",
       left: "50%",
       transform: "translateX(-50%)",
       textAlign: "center",
       width: "100%",
+      zIndex: 3,
+      pointerEvents: "auto",
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_4__.Flex, {
         justify: "center",
         children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_2__.Text, {
@@ -11152,6 +11165,7 @@ const Pro1 = ({
         bg: "var(--zenboards-primary-color)",
         color: "#fff",
         m: "16px 0 40px 0",
+        onClick: () => window.open('https://zenboards.pro/pricing/', '_blank'),
         children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_7__.__)('Upgrade to premium', 'zenboards')
       })]
     })]
