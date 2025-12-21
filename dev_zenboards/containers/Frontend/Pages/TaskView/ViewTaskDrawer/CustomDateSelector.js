@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { Box, Button, Flex, Input, Separator, Text } from '@chakra-ui/react';
 import { formatDateForTaskDetails } from '@ZBUtils/helper';
@@ -25,10 +25,17 @@ const CustomDateDropdown = ({ setIsOpen, top, left, dropDownType }) => {
         setDate(newValue.endDate);
     }
 
+    useEffect(() => {
+        const hiddenInput = containerRef.current?.querySelector('input');
+        if (hiddenInput) {
+            hiddenInput.focus();
+        }
+    }, []);
+
     return (
         <Flex
             flexDirection="column"
-            width="268px"
+            width="340px"
             borderRadius="4px"
             padding="12px 0"
             borderWidth="1px"
