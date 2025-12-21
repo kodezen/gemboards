@@ -6,6 +6,7 @@ abstract class Zenboards_Ajax_TestCase extends WP_Ajax_UnitTestCase {
 
 	protected string $action = '';
 	protected string $nonce = 'zenboards_nonce';
+	protected string $namespace = 'zenboards';
 
 	/**
 	 * @testdox without nonce.
@@ -88,7 +89,7 @@ abstract class Zenboards_Ajax_TestCase extends WP_Ajax_UnitTestCase {
 	}
 
 	protected function get_ajax_action(): string {
-		return "zenboards/$this->action";
+		return "$this->namespace/$this->action";
 	}
 
 	protected function get_nonce() {
