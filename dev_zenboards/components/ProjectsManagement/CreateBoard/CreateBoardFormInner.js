@@ -19,7 +19,7 @@ const CreateBoardFormInner = () => {
 		{ label: 'Kanban', value: 'kanban' },
 		{ label:__('Scrum', 'zenboards'), value: 'scrum'},
 	]
-
+	
 	return (
 		<Flex flexDirection="column" gap="24px">
 			<Flex direction="column" gap="6px" width="100%">
@@ -40,7 +40,7 @@ const CreateBoardFormInner = () => {
 							defaultTextColor='var(--zenboards-primary-color)'
 							textColorSaveHandler={handleIconColorSaveHandler}
 						>
-							<Icon boxSize="16px">{boardIcon}</Icon>
+							<Icon boxSize="16px" color={values.board_icon_color}>{boardIcon}</Icon>
 						</IconColor>
 					</Box>
 

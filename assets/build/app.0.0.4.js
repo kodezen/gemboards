@@ -7249,6 +7249,7 @@ const CreateBoardFormInner = () => {
             textColorSaveHandler: handleIconColorSaveHandler,
             children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_17__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Icon, {
               boxSize: "16px",
+              color: values.board_icon_color,
               children: _assets_staticIcons__WEBPACK_IMPORTED_MODULE_15__.boardIcon
             })
           })
@@ -7416,7 +7417,7 @@ const CreateBoard = ({
           board_title: boardData.title || '',
           board_slug: boardData.slug || '',
           board_type: boardData.board_type || boardType,
-          board_icon_color: boardData.icon_color || boardData.board_icon_color || '',
+          board_icon_color: boardData?.icon_color || boardData?.board_icon_color || '',
           board_icon_bg_color: boardData.board_icon_bg_color || '',
           description: boardData.description || '',
           owner_id: boardData.owner_id,
