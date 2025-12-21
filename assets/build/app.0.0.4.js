@@ -3736,6 +3736,8 @@ __webpack_require__.r(__webpack_exports__);
 
 
 const DateTimePicker = ({
+  variant = "input",
+  // IF YOU WANT SHOW THE DATE PICKER DIRECTLY, DECLARE ANY VARIANT YOU WANT EXCEPT "input"
   value,
   onChange,
   isDisabled = false,
@@ -3748,13 +3750,9 @@ const DateTimePicker = ({
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(react_advance_datepicker__WEBPACK_IMPORTED_MODULE_2__["default"], {
     useRange: false,
     asSingle: true,
-    containerClassName: "relative w-full zenboards-date-picker"
-    // MIGHT NEED IN FUTURE. THIS WAS SHOWING A INPUT. CLICKING ON IT THE DATE DROPDOWN WAS SHOWING. NOW SHOWING THE DROPDOWN DIRECTLY. THERE ARE ALSO SOME CSS IN tailwind.css FILE. USING zenboards-date-picker CLASS TO SHOW THE DATA DROPDOWN DIRECTLY.  
-    // inputClassName="w-full border-[1px] border-[##e4e4e7] focus:border-[none] rounded-sm focus:ring-0 focus:outline-none bg-white placeholder:text-black text-[14px] px-[24px] py-[10px]"
-    // toggleClassName="absolute bg-transparent rounded-r-lg text-black right-0 h-full px-3 text-gray-400 focus:outline-none disabled:opacity-40 disabled:cursor-not-allowed"
-    ,
-    inputClassName: "hidden",
-    toggleClassName: "hidden",
+    containerClassName: variant === "input" ? "relative w-full" : "relative w-full zenboards-date-picker",
+    inputClassName: variant === "input" ? "w-full border-[1px] border-[##e4e4e7] focus:border-[none] rounded-sm focus:ring-0 focus:outline-none bg-white placeholder:text-black text-[14px] px-[24px] py-[10px]" : "hidden",
+    toggleClassName: variant === "input" ? "absolute bg-transparent rounded-r-lg text-black right-0 h-full px-3 text-gray-400 focus:outline-none disabled:opacity-40 disabled:cursor-not-allowed" : "hidden",
     primaryColor: "blue",
     value: normalizedValue,
     minDate: new Date(),
@@ -18149,7 +18147,8 @@ const CustomDateDropdown = ({
       children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_ZBComponents_DateTimePicker__WEBPACK_IMPORTED_MODULE_11__["default"], {
         value: date,
         onChange: handleValueChange,
-        primaryColor: "blue"
+        primaryColor: "blue",
+        variant: "auto-show"
       })
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Separator, {
       width: "100%",

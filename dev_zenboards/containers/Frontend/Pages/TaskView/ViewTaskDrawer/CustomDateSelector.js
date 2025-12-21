@@ -73,6 +73,7 @@ const CustomDateDropdown = ({ setIsOpen, top, left, dropDownType }) => {
                     value={date}
                     onChange={handleValueChange}
                     primaryColor="blue"
+                    variant='auto-show'
                 />
             </Box>
 
