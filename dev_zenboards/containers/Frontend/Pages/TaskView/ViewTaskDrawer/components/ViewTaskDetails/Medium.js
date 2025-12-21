@@ -3,25 +3,23 @@ import { __ } from '@wordpress/i18n';
 import { Box, Button, Flex, Text, Icon, Drawer, AvatarGroup, Avatar, } from '@chakra-ui/react';
 import Select from 'react-select';
 import MentionParser from '@ZBComponents/Mention/MentionParser';
+import { plugin_root_url } from '@ZBUtils/helper';
 import { RiCloseLargeLine } from 'react-icons/ri';
 import { GoPlus } from 'react-icons/go';
-import { LuFlag, LuPencilLine, LuTag } from 'react-icons/lu';
-import { FaRegCalendarAlt, FaRegUser } from 'react-icons/fa';
 import { IoIosCheckboxOutline } from 'react-icons/io';
 import SelectAndAddMembers from '@ZBComponents/SelectAndAddMembers';
-import { MdPersonAddAlt1 } from 'react-icons/md';
 import ResizeAbleTextArea from '@ZBComponents/ResizeAbleTextArea';
 import { removeMemberFromCard } from '@ZBRedux/slices/BoardSlice/cardMember/cardMember';
-import ZenBoardsTooltip from '@ZBComponents/ZenBoardsTooltip';
-import AttachmentViewer from '@ZBComponents/AttachmentViewer';
 import Checklist from '../../Checklist';
+import CardDate from '../cardDate';
 import { loadingIcon } from '../../../../../../../../assets/icons';
 import Labels from '../../Labels';
-import CustomDateDropdown from '../../CustomDateSelector';
 import CommentsAndActivity from '../../CommentsAndActivity';
 import CardStage from '../cardStage';
-import { useDispatch } from 'react-redux';
 import { useFormikContext } from 'formik';
+import { useDispatch } from 'react-redux';
+import { add, editPen, flag, user } from '../../../../../../../../assets/staticIcons';
+import { fontBold } from '../../../../../../../../assets/scss/chakra';
 
 const Medium = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenChecklistPopover, setOpenChecklistPopover, priorityOptions, setIsEditingDesc, disableAssigneeEdit, formatForEdit, uploadFile, resizeCard, hasAssignees, }) => {
     const { values, setFieldValue } = useFormikContext();
@@ -44,14 +42,16 @@ const Medium = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenCheckl
                 },
             }}
             overflowX="hidden"
+            bg="var(--zenboards-secondary-color)"
+            className="zenboards-view-card__body"
         >
-            <Box p="0 24px">
+            <Box p="0 24px" bg="#fff">
                 <Flex alignItems="flex-start" gap={6} flexWrap="wrap" width="100%">
-                    <Flex direction="column" gap="8px" width="calc(50% - 12px)">
+                    <Flex direction="column" gap="12px" width="calc(50% - 12px)">
                         <Flex alignItems="center">
                             <Flex gap={2} alignItems="center" minW="140px">
                                 <Icon boxSize="16px">{loadingIcon}</Icon>
-                                <Text fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-black)">
+                                <Text {...fontBold}>
                                     {__('Stage', 'zenboards')}
                                 </Text>
                             </Flex>
@@ -65,8 +65,8 @@ const Medium = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenCheckl
 
                         <Flex alignItems="center">
                             <Flex gap={2} alignItems="center" minW="140px">
-                                <Icon as={FaRegUser} boxSize="16px"></Icon>
-                                <Text fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-black)">
+                                <Icon boxSize="16px">{user}</Icon>
+                                <Text {...fontBold}>
                                     {__('Assignee', 'zenboards')}
                                 </Text>
                             </Flex>
@@ -118,7 +118,7 @@ const Medium = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenCheckl
                                                     </Avatar.Root>
                                                 ))}
                                             </AvatarGroup>
-                                        ) : <MdPersonAddAlt1 />}
+                                        ) : <Text bg="var(--zenboards-border-color)" p="5px" borderRadius="999px" cursor="pointer">{add}</Text>}
                                     </>
                                 }
                                 btnIcon=""
@@ -136,27 +136,15 @@ const Medium = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenCheckl
                             />
                         </Flex>
 
-                        <Flex alignItems="center">
-                            <Flex gap={2} alignItems="center" minW="140px">
-                                <Icon as={FaRegCalendarAlt} boxSize="16px" />
-                                <Text fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-black)">
-                                    {__("Date", "zenboards")}
-                                </Text>
-                            </Flex>
-
-                            <Text color="#586774" fontSize="12px" lineHeight="16px" fontWeight="500" cursor="pointer" p="8px 4px"
-                                onClick={() => { setOpenAddDate(false); setOpenAddDateFromRight(true) }}
-                            >
-                                {cardData?.due_date ? cardData?.due_date : __("Set Dates", "zenboards")}
-                            </Text>
-                        </Flex>
+                        <CardDate cardData={cardData} />
                     </Flex>
 
                     <Flex direction="column" gap="8px" width="calc(50% - 12px)">
-                        <Flex alignItems="center" mb={1}>
+                        {/* PRIORITY */}
+                        <Flex alignItems="center" p="6px 0">
                             <Flex gap={2} alignItems="center" minW="140px">
-                                <Icon as={LuFlag} boxSize="16px" />
-                                <Text fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-black)">
+                                <Icon boxSize="16px">{flag}</Icon>
+                                <Text {...fontBold}>
                                     {__('Priority', 'zenboards')}
                                 </Text>
                             </Flex>
@@ -165,7 +153,7 @@ const Medium = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenCheckl
                                 name="priority"
                                 options={priorityOptions}
                                 placeholder={
-                                    <Text color="#586774" fontSize="12px" lineHeight="16px" fontWeight="500" cursor="pointer" p="8px 4px">{__('Select Priority', 'zenboards')}</Text>
+                                    <Text color="#586774" {...fontBold} cursor="pointer">{__('Select Priority', 'zenboards')}</Text>
                                 }
                                 classNamePrefix="zenboards-select"
                                 className="zenboards-select zenboards-select--task-view-priority"
@@ -188,34 +176,16 @@ const Medium = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenCheckl
                             />
                         </Flex>
 
-                        <Flex alignItems="flex-start">
-                            <Flex gap={2} alignItems="center" minW="140px">
-                                <Icon as={LuTag} boxSize="16px" />
-                                <Text fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-black)">
-                                    {__('Label', 'zenboards')}
-                                </Text>
-                            </Flex>
-
-                            <Labels cardData={cardData} top="22%" left="460px" />
-                        </Flex>
+                        {/* LABELS */}
+                        <Labels cardData={cardData} top='224px' right='8px' />
                     </Flex>
                 </Flex>
 
-                {(isOpenAddDate || isOpenAddDateFromRight) && (
-                    <CustomDateDropdown
-                        setIsOpen={isOpenAddDate ? setOpenAddDate : setOpenAddDateFromRight}
-                        cardData={cardData}
-                        top={'13%'}
-                        left={'34%'}
-                        dropDownType={'drawerView'}
-                    />
-                )}
-
                 {/* DESCRIPTION */}
-                <Flex alignItems={"flex-start"} m="8px 0">
-                    <Flex gap={2} alignItems="center" minW="140px">
-                        <Icon as={LuPencilLine} boxSize="16px" />
-                        <Text fontSize="14px" fontWeight="500" lineHeight="20px" color="var(--zenboards-font-black)">
+                <Flex alignItems={"flex-start"} m="16px 0 0 0">
+                    <Flex gap={2} alignItems="center" minWidth="140px">
+                        <Icon boxSize="16px">{editPen}</Icon>
+                        <Text {...fontBold}>
                             {__("Description", "zenboards")}
                         </Text>
                     </Flex>
@@ -275,7 +245,7 @@ const Medium = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenCheckl
                 </Flex>
 
                 {/* Attachments */}
-                {values?.attachments.length > 0 && (
+                {/* {values?.attachments.length > 0 && (
                     <Flex padding="16px 0" direction="column">
                         <Flex alignItems="center" justifyContent="space-between" mb={4}>
                             <Text fontSize="16px" fontWeight="500" lineHeight="24px">
@@ -310,7 +280,7 @@ const Medium = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenCheckl
                             </Flex>
                         )}
                     </Flex>
-                )}
+                )} */}
 
                 {/* Checklist */}
                 <Checklist

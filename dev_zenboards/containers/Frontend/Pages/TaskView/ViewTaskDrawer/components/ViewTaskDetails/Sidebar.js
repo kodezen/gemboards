@@ -48,9 +48,9 @@ const Sidebar = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenCheck
             className="zenboards-view-card__body"
         >
             <Box p="0 24px" bg="#fff">
-                <Flex direction="column" gap={2}>
+                <Flex direction="column" gap="12px">
                     {/* STATUS */}
-                    <Flex alignItems="center" >
+                    <Flex alignItems="center">
                         <Flex gap={2} alignItems="center" minW="140px">
                             <Icon boxSize="16px">{loadingIcon}</Icon>
                             <Text {...fontBold}>
@@ -66,7 +66,7 @@ const Sidebar = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenCheck
                     </Flex>
 
                     {/* ASSIGNEE */}
-                    <Flex alignItems="center"  >
+                    <Flex alignItems="center">
                         <Flex gap={2} alignItems="center" minW="140px">
                             <Icon boxSize="16px">{user}</Icon>
                             <Text {...fontBold}>
@@ -179,15 +179,7 @@ const Sidebar = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenCheck
                     </Flex>
 
                     {/* LABELS */}
-                    <Flex alignItems="center" p="6px 0">
-                        <Flex gap={2} alignItems="center" minW="140px">
-                            <Icon boxSize="16px">{label}</Icon>
-                            <Text {...fontBold}>
-                                {__('Label', 'zenboards')}
-                            </Text>
-                        </Flex>
-                        <Labels cardData={cardData} />
-                    </Flex>
+                    <Labels cardData={cardData} top='25%' />
 
                     {/* DESCRIPTION */}
                     <Flex alignItems={"flex-start"} >

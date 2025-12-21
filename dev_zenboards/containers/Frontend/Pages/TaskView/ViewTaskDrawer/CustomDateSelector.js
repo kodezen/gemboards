@@ -47,7 +47,7 @@ const CustomDateDropdown = ({ setIsOpen, top, left, dropDownType }) => {
             boxShadow="var(--zenboards-box-shadow)"
             ref={containerRef}
         >
-            <Flex alignItems="center" justifyContent="space-between" gap="4px" height="auto" borderBottom="1px solid var(--zenboards-border-color)" padding="0 12px 16px 12px" mb={4}>
+            <Flex alignItems="center" justifyContent="space-between" gap="4px" height="auto" borderBottom="1px solid var(--zenboards-border-color)" padding="0 12px 16px 12px">
                 <Text
                     fontSize="14px"
                     fontWeight="500"

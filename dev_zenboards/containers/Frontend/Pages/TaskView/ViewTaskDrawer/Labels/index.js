@@ -17,8 +17,10 @@ import { RiArrowLeftSLine } from 'react-icons/ri';
 import { IoMdClose } from 'react-icons/io';
 import { availableColors } from './helper';
 import { useFormikContext } from 'formik';
+import { label } from '../../../../../../../assets/staticIcons';
+import { fontBold } from '../../../../../../../assets/scss/chakra';
 
-const Labels = ({ cardData = {}, top = "35%", left = "160px"  }) => {
+const Labels = ({ cardData = {}, top = "35%", left = "160px", right }) => {
   const dispatch = useDispatch();
   const { data: boards } = useSelector((state) => state.boards);
   const currentBoard = boards.find((b) => b.board_id === cardData?.board_id);
@@ -144,292 +146,307 @@ const Labels = ({ cardData = {}, top = "35%", left = "160px"  }) => {
   const [action, setActions] = useState(null);
 
   return (
-    <Flex wrap="wrap" gap="6px" alignItems="center">
-      {selectedLabels.map((l) => (
-        <Button
-          onClick={() => {
-            setIsOpen((o) => !o);
-            setIsFormOpen(false);
-          }}
-          size="xs"
-          color={l?.meta?.text_color || l?.text_color || '#000'}
-          bg={l?.meta?.bg_color || l?.bg_color || '#f0f0f0'}
-          key={l?.id}
-          fontSize="12px"
-          fontWeight="500"
-          lineHeight="16px"
-          height="auto"
-          justifyContent="flex-start"
-        >
-          {l?.name}
-        </Button>
-      ))}
+    <>
+      <Flex alignItems="center" p="6px 0">
+        <Flex gap={2} alignItems="center" minW="140px">
+          <Icon boxSize="16px">{label}</Icon>
+          <Text {...fontBold}>
+            {__('Label', 'zenboards')}
+          </Text>
+        </Flex>
 
-      {/* Trigger Button */}
-      <Text
-        onClick={() => {
-          setIsOpen((o) => !o);
-          setIsFormOpen(false);
-        }}
-        cursor="pointer"
-        color="#586774" fontSize="12px" lineHeight="16px" fontWeight="500" 
-      >
-        {__('Add label', 'zenboards')}
-      </Text>
+        <Flex wrap="wrap" gap="6px" alignItems="center">
+          {selectedLabels.map((l) => (
+            <Button
+              onClick={() => {
+                setIsOpen((o) => !o);
+                setIsFormOpen(false);
+              }}
+              size="xs"
+              color={l?.meta?.text_color || l?.text_color || '#000'}
+              bg={l?.meta?.bg_color || l?.bg_color || '#f0f0f0'}
+              key={l?.id}
+              fontSize="12px"
+              fontWeight="500"
+              lineHeight="16px"
+              height="auto"
+              justifyContent="flex-start"
+            >
+              {l?.name}
+            </Button>
+          ))}
 
-      {/* Label Dropdown */}
-      {isOpen && (
-        <Flex
-          ref={dropdownRef}
-          position="absolute"
-          top={top}
-          left={left}
-          width="300px"
-          bg="#FFF"
-          borderRadius="4px"
-          boxShadow="var(--zenboards-box-shadow)"
-          flexDir="column"
-          gap="8px"
-          p="4px"
-          zIndex="1000"
-        >
-          <Flex flexDir="column" maxH="200px" overflowY="auto" width="100%"
-            css={{
-              '&::-webkit-scrollbar': {
-                width: '8px',
-              },
-              '&::-webkit-scrollbar-track': {
-                width: '6px',
-              },
-              '&::-webkit-scrollbar-thumb': {
-                background: "#CBD1D7",
-                borderRadius: '9999px',
-              },
-            }}
-          >
-            {mergedLabels.length ? (mergedLabels.map((label) => {
-              const isChecked = selectedLabels.some(
-                (l) => Number(l?.id) === Number(label?.id)
-              );
-
-              return (
-                <Checkbox.Root
-                  key={label.id}
-                  checked={isChecked}
-                  onChange={(e) =>
-                    toggleLabel(e.target.checked, label)
-                  }
-                  disabled={
-                    isSubmitting
-                  }
-                  size="sm"
-                  colorPalette="blue"
-                  _hover={{ bg: "var(--zenboards-secondary-color)" }}
-                  padding="8px"
-                  onMouseEnter={() => setActions(label?.id)}
-                  onMouseLeave={() => setActions(null)}
-                >
-                  <Checkbox.HiddenInput />
-                  <Checkbox.Control />
-                  <Checkbox.Label width="100%">
-                    <Flex justify="space-between" align="center" gap="4px" width="100%">
-                      <Text
-                        fontSize="12px"
-                        fontWeight="400"
-                        color={label.meta?.text_color || label.text_color}
-                        align="center"
-                        padding="2px 6px"
-                        borderRadius="4px"
-                        lineHeight="16px"
-                        bg={label.meta?.bg_color || label.bg_color}
-                      >
-                        {label.name}
-                      </Text>
-
-                      {action === label?.id && (
-                        <Flex gap="8px">
-                          <Button
-                            size="xs"
-                            variant="outline"
-                            onClick={() => handleEdit(label)}
-                            bg="#fff"
-                            border="1px solid var(--zenboards-border-color)"
-                            height="auto"
-                            minWidth="auto"
-                            width="auto"
-                            padding="2px"
-                            _hover={{ bg: "var(--zenboards-secondary-color)" }}
-                          >
-                            <Icon as={GoPencil} color="var(--zenboards-font-black)" boxSize="14px" />
-                          </Button>
-
-                          <Button
-                            size="xs"
-                            variant="outline"
-                            onClick={() => handleDelete(label.id)}
-                            bg="#fff"
-                            border="1px solid var(--zenboards-border-color)"
-                            height="auto"
-                            minWidth="auto"
-                            width="auto"
-                            padding="2px"
-                            _hover={{ bg: "var(--zenboards-secondary-color)" }}
-                          >
-                            <Icon as={GoTrash} color="var(--zenboards-font-black)" boxSize="14px" />
-                          </Button>
-                        </Flex>
-                      )}
-                    </Flex>
-                  </Checkbox.Label>
-                </Checkbox.Root>
-              );
-            })
-            ) : (
-              <Text fontSize="12px" color="gray.500">
-                {__('No labels found', 'zenboards')}
-              </Text>
-            )}
-          </Flex>
-
-          <Separator />
-
-          <Button
-            w="full"
-            size="xs"
-            colorPalette="blue"
+          {/* Trigger Button */}
+          <Text
             onClick={() => {
-              setIsFormOpen(true);
-              setIsOpen(false);
-              setEditingLabel(null);
-              setLabelTitle('');
+              setIsOpen((o) => !o);
+              setIsFormOpen(false);
             }}
+            cursor="pointer"
+            color="#586774" fontSize="12px" lineHeight="16px" fontWeight="500"
           >
-            {__('Create New Label', 'zenboards')}
-          </Button>
-        </Flex>
-      )}
+            {__('Add label', 'zenboards')}
+          </Text>
 
-      {/* Create/Edit Label Form */}
-      {isFormOpen && (
-        <Flex
-          ref={dropdownRef}
-          position="absolute"
-          top="32%"
-          left="160px"
-          width="300px"
-          bg="#FFF"
-          borderRadius="4px"
-          boxShadow="var(--zenboards-box-shadow)"
-          flexDir="column"
-          zIndex="1000"
-        >
-          <Flex
-            justify="space-between"
-            align="center"
-            borderBottom="1px solid var(--zenboards-border-color)"
-            mb="16px"
-            p="16px"
-          >
-            <Button
-              variant="plain"
-              size="xs"
-              padding="0"
-              minWidth="auto"
-              onClick={() => {
-                resetFormState();
-                setIsOpen(true);
-              }}
+          {/* Label Dropdown */}
+          {isOpen && (
+            <Flex
+              ref={dropdownRef}
+              position="absolute"
+              // top={0}
+              // left={0}
+              top={top}
+              // left={left}
+              right={right}
+              width="300px"
+              bg="#FFF"
+              borderRadius="4px"
+              boxShadow="var(--zenboards-box-shadow)"
+              flexDir="column"
+              gap="8px"
+              p="4px"
+              zIndex="1000"
             >
-              <RiArrowLeftSLine />
-            </Button>
+              <Flex flexDir="column" maxH="200px" overflowY="auto" width="100%"
+                css={{
+                  '&::-webkit-scrollbar': {
+                    width: '8px',
+                  },
+                  '&::-webkit-scrollbar-track': {
+                    width: '6px',
+                  },
+                  '&::-webkit-scrollbar-thumb': {
+                    background: "#CBD1D7",
+                    borderRadius: '9999px',
+                  },
+                }}
+              >
+                {mergedLabels.length ? (mergedLabels.map((label) => {
+                  const isChecked = selectedLabels.some(
+                    (l) => Number(l?.id) === Number(label?.id)
+                  );
 
-            <Text fontSize="14px" fontWeight="500">
-              {editingLabel ? __('Edit Label', 'zenboards') : __('Create Label', 'zenboards')}
-            </Text>
+                  return (
+                    <Checkbox.Root
+                      key={label.id}
+                      checked={isChecked}
+                      onChange={(e) =>
+                        toggleLabel(e.target.checked, label)
+                      }
+                      disabled={
+                        isSubmitting
+                      }
+                      size="sm"
+                      colorPalette="blue"
+                      _hover={{ bg: "var(--zenboards-secondary-color)" }}
+                      padding="8px"
+                      onMouseEnter={() => setActions(label?.id)}
+                      onMouseLeave={() => setActions(null)}
+                    >
+                      <Checkbox.HiddenInput />
+                      <Checkbox.Control />
+                      <Checkbox.Label width="100%">
+                        <Flex justify="space-between" align="center" gap="4px" width="100%">
+                          <Text
+                            fontSize="12px"
+                            fontWeight="400"
+                            color={label.meta?.text_color || label.text_color}
+                            align="center"
+                            padding="2px 6px"
+                            borderRadius="4px"
+                            lineHeight="16px"
+                            bg={label.meta?.bg_color || label.bg_color}
+                          >
+                            {label.name}
+                          </Text>
 
-            <Button
-              variant="plain"
-              size="xs"
-              padding="0"
-              minWidth="auto"
-              onClick={() => {
-                resetFormState();
-                setIsOpen(false);
-              }}
-            >
-              <IoMdClose />
-            </Button>
-          </Flex>
+                          {action === label?.id && (
+                            <Flex gap="8px">
+                              <Button
+                                size="xs"
+                                variant="outline"
+                                onClick={() => handleEdit(label)}
+                                bg="#fff"
+                                border="1px solid var(--zenboards-border-color)"
+                                height="auto"
+                                minWidth="auto"
+                                width="auto"
+                                padding="2px"
+                                _hover={{ bg: "var(--zenboards-secondary-color)" }}
+                              >
+                                <Icon as={GoPencil} color="var(--zenboards-font-black)" boxSize="14px" />
+                              </Button>
 
-          {/* Preview */}
-          <Box
-            bg={selectedColor.bg_color}
-            borderRadius="4px"
-            px="8px"
-            py="4px"
-            m="0 16px"
-          >
-            <Text fontSize="12px" color={selectedColor.text_color}>
-              {labelTitle || __('Label preview', 'zenboards')}
-            </Text>
-          </Box>
+                              <Button
+                                size="xs"
+                                variant="outline"
+                                onClick={() => handleDelete(label.id)}
+                                bg="#fff"
+                                border="1px solid var(--zenboards-border-color)"
+                                height="auto"
+                                minWidth="auto"
+                                width="auto"
+                                padding="2px"
+                                _hover={{ bg: "var(--zenboards-secondary-color)" }}
+                              >
+                                <Icon as={GoTrash} color="var(--zenboards-font-black)" boxSize="14px" />
+                              </Button>
+                            </Flex>
+                          )}
+                        </Flex>
+                      </Checkbox.Label>
+                    </Checkbox.Root>
+                  );
+                })
+                ) : (
+                  <Text fontSize="12px" color="gray.500">
+                    {__('No labels found', 'zenboards')}
+                  </Text>
+                )}
+              </Flex>
 
-          {/* Title Input */}
-          <Box m="0 16px 16px 16px">
-            <Text fontSize="14px" fontWeight="500" mb="8px">
-              {__('Title', 'zenboards')}
-            </Text>
-            <Input
-              size="sm"
-              value={labelTitle}
-              onChange={(e) => setLabelTitle(e.target.value)}
-              placeholder={__('Enter label name', 'zenboards')}
-            />
-          </Box>
+              <Separator />
 
-          <Separator m="16px 0" />
-
-          {/* Colors */}
-          <Box m="0 16px">
-            <Text fontSize="14px" fontWeight="500" mb="8px">
-              {__('Colors', 'zenboards')}
-            </Text>
-            <Flex wrap="wrap" gap="4px">
-              {availableColors.map((color) => (
-                <Box
-                  key={color.id}
-                  w="24px"
-                  h="24px"
-                  borderRadius="full"
-                  cursor="pointer"
-                  bg={color.bg_color}
-                  border={
-                    selectedColor.bg_color === color.bg_color
-                      ? '3px solid #000'
-                      : '1px solid #E2E8F0'
-                  }
-                  onClick={() => setSelectedColor(color)}
-                  _hover={{ transform: 'scale(1.1)', transition: '0.2s' }}
-                />
-              ))}
+              <Button
+                w="full"
+                size="xs"
+                colorPalette="blue"
+                onClick={() => {
+                  setIsFormOpen(true);
+                  setIsOpen(false);
+                  setEditingLabel(null);
+                  setLabelTitle('');
+                }}
+              >
+                {__('Create New Label', 'zenboards')}
+              </Button>
             </Flex>
-          </Box>
+          )}
 
-          <Separator m="16px 0" />
+          {/* Create/Edit Label Form */}
+          {isFormOpen && (
+            <Flex
+              ref={dropdownRef}
+              position="absolute"
+              top="32%"
+              left="160px"
+              width="300px"
+              bg="#FFF"
+              borderRadius="4px"
+              boxShadow="var(--zenboards-box-shadow)"
+              flexDir="column"
+              zIndex="1000"
+            >
+              <Flex
+                justify="space-between"
+                align="center"
+                borderBottom="1px solid var(--zenboards-border-color)"
+                mb="16px"
+                p="16px"
+              >
+                <Button
+                  variant="plain"
+                  size="xs"
+                  padding="0"
+                  minWidth="auto"
+                  onClick={() => {
+                    resetFormState();
+                    setIsOpen(true);
+                  }}
+                >
+                  <RiArrowLeftSLine />
+                </Button>
 
-          <Button
-            size="xs"
-            colorPalette="blue"
-            onClick={handleSave}
-            isLoading={loading}
-            m="0 16px 16px 16px"
-            width="fit-content"
-          >
-            {editingLabel ? __('Update', 'zenboards') : __('Create', 'zenboards')}
-          </Button>
-        </Flex>
-      )}
-    </Flex >
+                <Text fontSize="14px" fontWeight="500">
+                  {editingLabel ? __('Edit Label', 'zenboards') : __('Create Label', 'zenboards')}
+                </Text>
+
+                <Button
+                  variant="plain"
+                  size="xs"
+                  padding="0"
+                  minWidth="auto"
+                  onClick={() => {
+                    resetFormState();
+                    setIsOpen(false);
+                  }}
+                >
+                  <IoMdClose />
+                </Button>
+              </Flex>
+
+              {/* Preview */}
+              <Box
+                bg={selectedColor.bg_color}
+                borderRadius="4px"
+                px="8px"
+                py="4px"
+                m="0 16px"
+              >
+                <Text fontSize="12px" color={selectedColor.text_color}>
+                  {labelTitle || __('Label preview', 'zenboards')}
+                </Text>
+              </Box>
+
+              {/* Title Input */}
+              <Box m="0 16px 16px 16px">
+                <Text fontSize="14px" fontWeight="500" mb="8px">
+                  {__('Title', 'zenboards')}
+                </Text>
+                <Input
+                  size="sm"
+                  value={labelTitle}
+                  onChange={(e) => setLabelTitle(e.target.value)}
+                  placeholder={__('Enter label name', 'zenboards')}
+                />
+              </Box>
+
+              <Separator m="16px 0" />
+
+              {/* Colors */}
+              <Box m="0 16px">
+                <Text fontSize="14px" fontWeight="500" mb="8px">
+                  {__('Colors', 'zenboards')}
+                </Text>
+                <Flex wrap="wrap" gap="4px">
+                  {availableColors.map((color) => (
+                    <Box
+                      key={color.id}
+                      w="24px"
+                      h="24px"
+                      borderRadius="full"
+                      cursor="pointer"
+                      bg={color.bg_color}
+                      border={
+                        selectedColor.bg_color === color.bg_color
+                          ? '3px solid #000'
+                          : '1px solid #E2E8F0'
+                      }
+                      onClick={() => setSelectedColor(color)}
+                      _hover={{ transform: 'scale(1.1)', transition: '0.2s' }}
+                    />
+                  ))}
+                </Flex>
+              </Box>
+
+              <Separator m="16px 0" />
+
+              <Button
+                size="xs"
+                colorPalette="blue"
+                onClick={handleSave}
+                isLoading={loading}
+                m="0 16px 16px 16px"
+                width="fit-content"
+              >
+                {editingLabel ? __('Update', 'zenboards') : __('Create', 'zenboards')}
+              </Button>
+            </Flex>
+          )}
+        </Flex >
+      </Flex>
+
+    </>
   );
 };
 
