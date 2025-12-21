@@ -2,8 +2,9 @@ import React, { useState } from 'react';
 import { Flex, Icon, Text } from '@chakra-ui/react';
 import { __ } from '@wordpress/i18n';
 import CustomDateDropdown from '../../CustomDateSelector';
-import { calendar } from '../../../../../../../../assets/staticIcons';
 import moment from 'moment';
+import { useFormikContext } from 'formik';
+import { calendar } from '../../../../../../../../assets/staticIcons';
 import { fontBold } from '../../../../../../../../assets/scss/chakra';
 
 const CardDate = ({
@@ -11,6 +12,7 @@ const CardDate = ({
 }) => {
     const [isOpenAddDate, setOpenAddDate] = useState(false);
     const [isOpenAddDateFromRight, setOpenAddDateFromRight] = useState(false);
+    const {values} = useFormikContext();
 
     return (
         <Flex alignItems="center" padding="6px 0">
@@ -24,7 +26,7 @@ const CardDate = ({
             <Text {...fontBold} cursor="pointer" 
                 onClick={() => { setOpenAddDate(false); setOpenAddDateFromRight(true) }}
             >
-                {cardData?.due_date ? moment(cardData?.due_date).format('MMM DD, YYYY') : __("Set Dates", "zenboards")}
+                {values?.due_date ? moment(values?.due_date).format('MMM DD, YYYY') : __("Set Dates", "zenboards")}
             </Text>
             
             {(isOpenAddDate || isOpenAddDateFromRight) && (

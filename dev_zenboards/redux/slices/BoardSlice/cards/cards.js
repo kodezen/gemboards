@@ -1,5 +1,5 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
-import { makeRequest} from "@ZBUtils/helper";
+import { API, makeRequest, namespace} from "@ZBUtils/helper";
 import { __ } from "@wordpress/i18n";
 import { showNotification } from "@ZBRedux/slices/notificationSlice/notificationSlice";
 
@@ -39,10 +39,40 @@ export const createCard = createAsyncThunk('zenBoards/createCard', async (cardDa
     });
   }
 });
+export const fetchCard = createAsyncThunk('zenBoards/fetchCard', async (id, thunkAPI) => {
+  try {
+    const res = await API.get(namespace + 'cards/' + id );
+    thunkAPI.dispatch(
+      showNotification({
+        message: __('Card fetched successfully', 'zenboards'),
+        isShow: true,
+        type: 'success',
+      })
+    );
+
+    return {
+      res: res.data,
+      columnId: res.data.column_id,
+      boardId: res.data.board_id,
+    };
+  } catch (error) {
+    thunkAPI.dispatch(
+      showNotification({
+        message: error?.message || 'Failed to fetch card',
+        isShow: true,
+        type: 'error',
+      })
+    );
+
+    return thunkAPI.rejectWithValue({
+      error: error.message,
+    });
+  }
+});
 
 export const updateCard = createAsyncThunk('zenBoards/updateCard', async (cardData, thunkAPI) => {
   try {
-    if (cardData?.labels && cardData?.labels.length > 0) cardData.labels = cardData?.labels?.map(item => item.slug);
+    if (cardData?.labels && cardData?.labels?.length > 0) cardData.labels = cardData?.labels?.map(item => item.slug).join(',');
     const res = await makeRequest('create_card', { ...cardData });
 
     // thunkAPI.dispatch(

@@ -23,8 +23,8 @@ export default function CardStage({
 
     const dispatch = useDispatch();
 
-    const currentSprint = currentBoard?.sprints?.find((sprint) => Number(sprint.id) === Number(cardData.sprint_id));
-    const currentColumn = currentBoard?.columns?.find((column) => Number(column.id) === Number(cardData.column_id));
+    const currentSprint = currentBoard?.sprints?.find((sprint) => Number(sprint.id) === Number(cardData?.sprint_id));
+    const currentColumn = currentBoard?.columns?.find((column) => Number(column.id) === Number(cardData?.column_id));
     const isSprintTab = localStorage.getItem('zenboard-board-type-view') === 'active_sprint';
 
     const getConditionalData = (backlogWithSprint, backlogWithoutSprint, defaultVal) => {

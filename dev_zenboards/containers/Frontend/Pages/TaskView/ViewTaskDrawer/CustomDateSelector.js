@@ -10,19 +10,26 @@ const CustomDateDropdown = ({ setIsOpen, top, left, dropDownType }) => {
     const containerRef = useRef(null);
     useClickOutside(containerRef, () => setIsOpen(false));
     const { setFieldValue, handleSubmit, values } = useFormikContext();
-    const [date, setDate] = useState(values?.due_date ?? new Date());
+    const [date, setDate] = useState(values?.due_date ? new Date(values?.due_date) : new Date());
+
+    const formatDateToYYYYMMDD = (dateObj) => {
+        if (!dateObj) return '';
+        const d = new Date(dateObj);
+        const year = d.getFullYear();
+        const month = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${year}-${month}-${day}`;
+    };
 
     const handleSave = async () => {
-        if (date) {
-            setFieldValue('due_date', date);
-        }
+        setFieldValue('due_date', formatDateToYYYYMMDD(date));
 
         if (dropDownType !== 'create-task') handleSubmit();
         setIsOpen(false);
     };
 
     const handleValueChange = (newValue) => {
-        setDate(newValue.endDate);
+        setDate(newValue.endDate instanceof Date ? newValue.endDate : new Date(newValue.endDate));
     }
 
     useEffect(() => {

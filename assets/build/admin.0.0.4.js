@@ -2238,6 +2238,67 @@ const boardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createSlice)
         ...state.data[foundBoardIndex],
         columns: updatedColumns
       };
+    }).addCase(_cards_cards__WEBPACK_IMPORTED_MODULE_5__.fetchCard.fulfilled, (state, action) => {
+      const {
+        columnId,
+        res: fetchedCard,
+        boardId
+      } = action.payload;
+      const allBoards = [...state.scrumBoards, ...state.data];
+      const foundBoard = allBoards.find(board => Number(board.id) === Number(boardId));
+      if (!foundBoard) return;
+      if (foundBoard.board_type === 'scrum') {
+        const isBacklogCard = !Boolean(fetchedCard?.sprint_id) && !Boolean(fetchedCard?.column_id);
+        const isBacklogSprintCard = fetchedCard?.sprint_id !== 0;
+        if (isBacklogCard) {
+          const foundBoard = state.scrumBoards.find(board => Number(board.id) === Number(boardId));
+          if (!foundBoard) return;
+          foundBoard.backlog_cards = foundBoard.backlog_cards.map(card => Number(card.id) === Number(fetchedCard.id) ? {
+            ...card,
+            ...fetchedCard
+          } : card);
+          return;
+        }
+        ;
+        if (isBacklogSprintCard) {
+          const foundBoard = state.scrumBoards.find(board => Number(board.id) === Number(boardId));
+          if (!foundBoard) return;
+          const foundSprint = foundBoard.sprints.find(sprint => Number(sprint.id) === Number(fetchedCard.sprint_id));
+          if (!foundSprint) return;
+          if (foundSprint?.is_active) {
+            const foundColumn = foundBoard.columns.find(column => Number(column.id) === Number(columnId));
+            if (!foundColumn) return;
+            foundColumn.cards = foundColumn.cards.map(card => Number(card.id) === Number(fetchedCard.id) ? {
+              ...card,
+              ...fetchedCard
+            } : card);
+          }
+          foundSprint.cards = foundSprint.cards.map(card => Number(card.id) === Number(fetchedCard.id) ? {
+            ...card,
+            ...fetchedCard
+          } : card);
+          return;
+        }
+        ;
+      }
+      const foundBoardIndex = state.data.findIndex(b => Number(b.id) === Number(boardId));
+      if (foundBoardIndex === -1) return;
+      const updatedColumns = state.data[foundBoardIndex].columns.map(column => {
+        if (Number(column.id) === Number(columnId)) {
+          return {
+            ...column,
+            cards: column.cards.map(card => Number(card.id) === Number(fetchedCard.id) ? {
+              ...card,
+              ...fetchedCard
+            } : card)
+          };
+        }
+        return column;
+      });
+      state.data[foundBoardIndex] = {
+        ...state.data[foundBoardIndex],
+        columns: updatedColumns
+      };
     }).addCase(_cards_cards__WEBPACK_IMPORTED_MODULE_5__.sortCardOrder.pending, (state, action) => {
       const {
         column_id,
@@ -3654,6 +3715,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   archiveCard: () => (/* binding */ archiveCard),
 /* harmony export */   createCard: () => (/* binding */ createCard),
 /* harmony export */   deleteCard: () => (/* binding */ deleteCard),
+/* harmony export */   fetchCard: () => (/* binding */ fetchCard),
 /* harmony export */   moveCard: () => (/* binding */ moveCard),
 /* harmony export */   sortCardOrder: () => (/* binding */ sortCardOrder),
 /* harmony export */   updateCard: () => (/* binding */ updateCard)
@@ -3702,9 +3764,33 @@ const createCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncT
     });
   }
 });
+const fetchCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('zenBoards/fetchCard', async (id, thunkAPI) => {
+  try {
+    const res = await _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_1__.API.get(_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_1__.namespace + 'cards/' + id);
+    thunkAPI.dispatch((0,_ZBRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_3__.showNotification)({
+      message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Card fetched successfully', 'zenboards'),
+      isShow: true,
+      type: 'success'
+    }));
+    return {
+      res: res.data,
+      columnId: res.data.column_id,
+      boardId: res.data.board_id
+    };
+  } catch (error) {
+    thunkAPI.dispatch((0,_ZBRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_3__.showNotification)({
+      message: error?.message || 'Failed to fetch card',
+      isShow: true,
+      type: 'error'
+    }));
+    return thunkAPI.rejectWithValue({
+      error: error.message
+    });
+  }
+});
 const updateCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('zenBoards/updateCard', async (cardData, thunkAPI) => {
   try {
-    if (cardData?.labels && cardData?.labels.length > 0) cardData.labels = cardData?.labels?.map(item => item.slug);
+    if (cardData?.labels && cardData?.labels?.length > 0) cardData.labels = cardData?.labels?.map(item => item.slug).join(',');
     const res = await (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_1__.makeRequest)('create_card', {
       ...cardData
     });
@@ -4391,7 +4477,10 @@ const dashboardSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createSl
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__),
-/* harmony export */   fetchMenus: () => (/* binding */ fetchMenus)
+/* harmony export */   fetchMenus: () => (/* binding */ fetchMenus),
+/* harmony export */   updateMenuBoard: () => (/* binding */ updateMenuBoard),
+/* harmony export */   updateMenuFolder: () => (/* binding */ updateMenuFolder),
+/* harmony export */   updateMenuProject: () => (/* binding */ updateMenuProject)
 /* harmony export */ });
 /* harmony import */ var _reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @reduxjs/toolkit */ "./node_modules/@reduxjs/toolkit/dist/redux-toolkit.modern.mjs");
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
@@ -4413,13 +4502,87 @@ const menuSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createSlice)(
   initialState: {
     data: []
   },
-  reducers: {},
+  reducers: {
+    updateMenuBoard: (state, action) => {
+      const {
+        payload
+      } = action;
+      const project = state.data.find(item => Number(item?.id) === Number(payload?.project_id));
+      if (project && Number(payload?.folder_id) === 0) {
+        project.boards = project.boards.map(item => {
+          if (Number(item?.id) === Number(payload?.id)) {
+            return {
+              ...item,
+              id: payload.id,
+              name: payload.board_title,
+              type: payload.board_type,
+              color: payload.board_icon_color
+            };
+          }
+          return item;
+        });
+      } else if (project && Number(payload?.folder_id) !== 0) {
+        const folder = project.folders.find(item => Number(item?.id) === Number(payload?.folder_id));
+        if (folder) {
+          folder.boards = folder.boards.map(item => {
+            if (Number(item?.id) === Number(payload?.id)) {
+              return {
+                ...item,
+                id: payload.id,
+                name: payload.board_title,
+                type: payload.board_type,
+                color: payload.board_icon_color
+              };
+            }
+            return item;
+          });
+        }
+      }
+    },
+    updateMenuFolder: (state, action) => {
+      const {
+        payload
+      } = action;
+      const project = state.data.find(item => Number(item?.id) === Number(payload?.project_id));
+      project.folders = project.folders.map(item => {
+        if (Number(item?.id) === Number(payload?.id)) {
+          return {
+            ...item,
+            name: payload.folder_title
+          };
+        }
+        return item;
+      });
+    },
+    updateMenuProject: (state, action) => {
+      const {
+        payload
+      } = action;
+      state.data = state.data.map(item => {
+        if (Number(item?.id) === Number(payload?.id)) {
+          return {
+            ...item,
+            id: payload.id,
+            name: payload.title,
+            slug: payload.slug,
+            color: payload.color
+          };
+        }
+        return item;
+      });
+    }
+  },
   extraReducers: builder => {
     builder.addCase(fetchMenus.fulfilled, (state, action) => {
       state.data = action.payload;
     });
   }
 });
+const {
+  updateMenuProject,
+  updateMenuBoard,
+  updateMenuFolder
+} = menuSlice.actions;
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (menuSlice.reducer);
 
 /***/ }),
