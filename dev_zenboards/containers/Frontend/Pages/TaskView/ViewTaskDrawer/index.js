@@ -125,7 +125,7 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, isBacklog, disableAssigne
             <Portal>
                 <Drawer.Backdrop />
                 <Drawer.Positioner>
-                    <Drawer.Content>
+                    <Drawer.Content className="zenboards-view-card">
                         <Formik
                             enableReinitialize
                             initialValues={{

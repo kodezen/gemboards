@@ -1,29 +1,17 @@
 import React from 'react';
-import { Box, Flex, Icon, Text, Button } from '@chakra-ui/react';
+import { Box, Flex, Icon, Text, Button, Image } from '@chakra-ui/react';
 import { __ } from '@wordpress/i18n';
 import { GoLock } from 'react-icons/go';
+import { plugin_root_url } from '@ZBUtils/helper';
 
 const Pro1 = ({
-    children,
     title = __('Upgrade to unlock activity', 'zenboards'),
     subtitle = __(`That feature isn't available on your current plan`, 'zenboards'),
-    opacity = 0.4,
-    height = "380px",
+    image = "/assets/images/404page.svg"
 }) => {
     return (
-        <Box position="relative" height={height} bg="linear-gradient(180deg, rgba(246, 247, 248, 0.00) 0%, rgba(246, 247, 248, 0.80) 49.95%, #F6F7F8 100%)">
-            <Box opacity={opacity}>
-                {children}
-            </Box>
-
-            <Box
-                position="absolute"
-                bottom="0"
-                left="0"
-                width="100%"
-                height="160px"
-                pointerEvents="none"
-            />
+        <Box position="relative">
+            <Image src={plugin_root_url + image} width="80%" m="0 auto" />
 
             <Box
                 position="absolute"

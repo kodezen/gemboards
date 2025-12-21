@@ -148,3 +148,10 @@ export const xCloseBtn = {
     border: "1px solid var(--zenboards-border-color)" ,
     _hover: {bg: "var(--zenboards-secondary-color)"},
 }
+
+export const fontBold = {
+    color: "var(--zenboards-font-black)",
+    fontSize: "14px",
+    lineHeight: "20px",
+    fontWeight: "500",
+}

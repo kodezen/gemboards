@@ -157,7 +157,6 @@ const Labels = ({ cardData = {}, top = "35%", left = "160px"  }) => {
           key={l?.id}
           fontSize="12px"
           fontWeight="500"
-          padding="2px 6px"
           lineHeight="16px"
           height="auto"
           justifyContent="flex-start"
@@ -173,7 +172,7 @@ const Labels = ({ cardData = {}, top = "35%", left = "160px"  }) => {
           setIsFormOpen(false);
         }}
         cursor="pointer"
-        color="#586774" fontSize="12px" lineHeight="16px" fontWeight="500" padding="2px 6px"
+        color="#586774" fontSize="12px" lineHeight="16px" fontWeight="500" 
       >
         {__('Add label', 'zenboards')}
       </Text>

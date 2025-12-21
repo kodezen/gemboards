@@ -57,7 +57,7 @@ const CommentsAndActivity = ({ cardData, resizeCard }) => {
                 {__('Comments and activity', 'zenboards')}
             </Text>
 
-            <Flex gap="8px" mb="16px" p={resizeCard === "full" ? "0 8px" : "0 12px"}>
+            <Flex gap="8px" mb="16px" p={resizeCard === "full" ? "0 8px" : "0 12px"} bg="#fff" borderBottom="1px solid var(--zenboards-border-color)">
                 <Button
                     onClick={() => setShow("activity")}
                     bg="transparent"
@@ -77,115 +77,66 @@ const CommentsAndActivity = ({ cardData, resizeCard }) => {
             </Flex>
 
             {show === "activity" ? (
-                <>
-                    <Text fontSize="14px" fontWeight="600" mb="12px" padding={resizeCard === "full" ? "0 16px" : "0 24px"}>
-                        {__(`Activity history`, "zenboards")}
-                    </Text>
+                <Flex flexDirection="column" gap="12px"
+                    css={{
+                        '&::-webkit-scrollbar': {
+                            width: '8px',
+                        },
+                        '&::-webkit-scrollbar-track': {
+                            width: '6px',
+                        },
+                        '&::-webkit-scrollbar-thumb': {
+                            background: "#CBD1D7",
+                            borderRadius: '9999px',
+                        },
+                    }}
+                    overflowY={resizeCard === "full" ? "auto" : null}
+                    // maxH="calc(100vh - 202px)"
+                >
+                    {is_pro ? (
+                        <Box p={resizeCard === "full" ? "0 16px" : "0 24px"}>
+                            {Boolean(cardData?.activity) && cardData?.activity.map((item) => (
+                                <Flex gap="8px" width="100%" alignItems="center" key={item.id}>
+                                    <AvatarRoot size="xs">
+                                        <AvatarFallback name={item.name || item.author} />
+                                        <AvatarImage src={item?.avatar} />
+                                    </AvatarRoot>
 
-                    <Flex flexDirection="column" gap="12px"
-                        css={{
-                            '&::-webkit-scrollbar': {
-                                width: '8px',
-                            },
-                            '&::-webkit-scrollbar-track': {
-                                width: '6px',
-                            },
-                            '&::-webkit-scrollbar-thumb': {
-                                background: "#CBD1D7",
-                                borderRadius: '9999px',
-                            },
-                        }}
-                        overflowY={resizeCard === "full" ? "auto" : null}
-                        maxH="calc(100vh - 202px)"
-                    >
-                        {is_pro ? (
-                            <Box p={resizeCard === "full" ? "0 16px" : "0 24px"}>
-                                {Boolean(cardData?.activity) && cardData?.activity.map((item) => (
-                                    <Flex gap="8px" width="100%" alignItems="center" key={item.id}>
-                                        <AvatarRoot size="xs">
-                                            <AvatarFallback name={item.name || item.author} />
-                                            <AvatarImage src={item?.avatar} />
-                                        </AvatarRoot>
-
-                                        <Flex
-                                            direction="column"
-                                            p="6px 12px 6px 0"
-                                            borderRadius="4px"
-                                            width="calc(100% - 39px)"
+                                    <Flex
+                                        direction="column"
+                                        p="6px 12px 6px 0"
+                                        borderRadius="4px"
+                                        width="calc(100% - 39px)"
+                                    >
+                                        <Text
+                                            dangerouslySetInnerHTML={{
+                                                __html: sprintf(
+                                                    //translate : %s content
+                                                    __('%s', "zenboards"),
+                                                    item.content
+                                                )
+                                            }}
+                                            fontSize="14px"
+                                            fontWeight="400"
+                                            color="var(--zenboards-font-black)"
+                                            wordBreak="break-all"
+                                        />
+                                        <Text
+                                            fontSize="14px"
+                                            fontWeight="400"
+                                            color="var(--zenboards-font-color)"
+                                            wordBreak="break-all"
                                         >
-                                            <Text
-                                                dangerouslySetInnerHTML={{
-                                                    __html: sprintf(
-                                                        //translate : %s content
-                                                        __('%s', "zenboards"),
-                                                        item.content
-                                                    )
-                                                }}
-                                                fontSize="14px"
-                                                fontWeight="400"
-                                                color="var(--zenboards-font-black)"
-                                                wordBreak="break-all"
-                                            />
-                                            <Text
-                                                fontSize="14px"
-                                                fontWeight="400"
-                                                color="var(--zenboards-font-color)"
-                                                wordBreak="break-all"
-                                            >
-                                                {item?.date_time}
-                                            </Text>
-                                        </Flex>
+                                            {item?.date_time}
+                                        </Text>
                                     </Flex>
-                                ))}
-                            </Box>
-                        ) : (
-                            <Pro1 opacity={1}>
-                                <Box p={resizeCard === "full" ? "0 16px" : "0 24px"}>
-                                    {(cardData?.activity ?? []).slice(0, 3).map((item, index) => {
-                                        const opacityLevels = [1, 0.6, 0.3];
-                                        return (
-                                            <Flex gap="8px" width="100%" alignItems="center" key={item.id} opacity={opacityLevels[index]}>
-                                                <AvatarRoot size="xs">
-                                                    <AvatarFallback name={item.name || item.author} />
-                                                    <AvatarImage src={item?.avatar} />
-                                                </AvatarRoot>
-
-                                                <Flex
-                                                    direction="column"
-                                                    p="6px 12px 6px 0"
-                                                    borderRadius="4px"
-                                                    width="calc(100% - 39px)"
-                                                >
-                                                    <Text
-                                                        dangerouslySetInnerHTML={{
-                                                            __html: sprintf(
-                                                                //translate : %s content
-                                                                __('%s', "zenboards"),
-                                                                item.content
-                                                            )
-                                                        }}
-                                                        fontSize="14px"
-                                                        fontWeight="400"
-                                                        color="var(--zenboards-font-black)"
-                                                        wordBreak="break-all"
-                                                    />
-                                                    <Text
-                                                        fontSize="14px"
-                                                        fontWeight="400"
-                                                        color="var(--zenboards-font-color)"
-                                                        wordBreak="break-all"
-                                                    >
-                                                        {item?.date_time}
-                                                    </Text>
-                                                </Flex>
-                                            </Flex>
-                                        )
-                                    })}
-                                </Box>
-                            </Pro1>
-                        )}
-                    </Flex>
-                </>
+                                </Flex>
+                            ))}
+                        </Box>
+                    ) : (
+                        <Pro1 />
+                    )}
+                </Flex>
             ) : (
                 <Box p={resizeCard === "full" ? "0 16px" : "0 24px"}>
                     <Text fontSize="14px" fontWeight="600" mb="12px">
@@ -325,7 +276,7 @@ const CommentsAndActivity = ({ cardData, resizeCard }) => {
                         })}
 
                         {shouldRenderInput && (
-                            <Flex gap="8px" width="100%" alignItems="start" position="sticky" bottom="0" bg="#fff" pt="12px">
+                            <Flex gap="8px" width="100%" alignItems="start" position="sticky" bottom="0" pt="12px">
                                 <Flex flexDirection="column" gap="8px" alignItems="flex-end" width="100%">
                                     <ResizeAbleTextArea
                                         placeholder={__('Write a comment...', 'zenboards')}

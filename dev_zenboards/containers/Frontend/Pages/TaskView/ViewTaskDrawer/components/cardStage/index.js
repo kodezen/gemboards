@@ -124,7 +124,7 @@ export default function CardStage({
                     </>
                 }
                 classNamePrefix="zenboards-select"
-                className="zenboards-select zenboards-select--clear zenboards-select--move-card"
+                className="zenboards-select zenboards-select--stage"
                 components={{
                     Option: CustomOption,
                     SingleValue: CustomSingleValue,
