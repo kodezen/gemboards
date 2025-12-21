@@ -5,7 +5,6 @@ namespace ZenBoards\Entities;
 use ZenBoards\Classes\AbstractEntity;
 use ZenBoards\Classes\Datetime;
 use ZenBoards\Classes\Exception\ZenboardsInvalidArgumentException;
-use ZenBoards\Entities\Column;
 use ZenBoards\Collections\CardAssigneeCollection;
 use ZenBoards\Collections\TaskAttachmentCollection;
 use ZenBoards\Collections\TaskChecklistCollection;
@@ -27,6 +26,7 @@ class Card extends AbstractEntity {
 		'sort_order'   => 1,
 		'is_completed' => false,
 		'archived'     => false,
+		'story_point'  => 0,
 		'due_date'     => null,
 		'updated_at'   => '',
 	];
@@ -89,6 +89,10 @@ class Card extends AbstractEntity {
 
 	protected function get_archived( string $context = 'view' ): bool {
 		return (bool) $this->get_prop( 'archived', $context );
+	}
+
+	public function get_story_point( string $context = 'view' ): int {
+		return (int) $this->get_prop( 'story_point', $context );
 	}
 
 	/**
@@ -278,6 +282,10 @@ class Card extends AbstractEntity {
 
 	public function set_archived( bool $value ) {
 		$this->set_prop( 'archived', $value );
+	}
+
+	public function set_story_point( int $value ) {
+		$this->set_prop( 'story_point', $value );
 	}
 
 	public function set_due_date( ?string $value ) {

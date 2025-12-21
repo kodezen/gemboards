@@ -15,6 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 class Card extends AbstractAjaxHandler {
+
 	public function __construct() {
 		$this->actions = [
 			'create_card'        => [
@@ -29,6 +30,7 @@ class Card extends AbstractAjaxHandler {
 					'description' => 'string',
 					'labels'      => 'string',
 					'sort_order'  => 'integer',
+					'story_point' => 'integer',
 					'due_date'    => 'string',
 					'priority'    => 'string',
 					'assignees'   => 'string',
@@ -104,6 +106,7 @@ class Card extends AbstractAjaxHandler {
 		$board_id    = $request['board_id'] ?? 0;
 		$sort_order  = $request['sort_order'] ?? 1;
 		$sprint_id   = $request['sprint_id'] ?? 0; // Optional sprint ID
+		$story_point = $request['story_point'] ?? 0; // Optional sprint ID
 		$due_date    = $request['due_date'] ?? null;
 		$description = $request['description'] ?? '';
 
@@ -156,6 +159,7 @@ class Card extends AbstractAjaxHandler {
 		$card->set_column_id( $column_id );
 		$card->set_board_id( $board_id );
 		$card->set_sprint_id( $sprint_id );
+		$card->set_story_point( $story_point );
 		$card->set_sort_order( $sort_order );
 		$card->set_due_date( $due_date );
 		$result = $card->save();
@@ -252,7 +256,7 @@ class Card extends AbstractAjaxHandler {
 			] );
 		}
 		$card_id = $payload['card_id'];
-		$card = Helper::get_card( $card_id );
+		$card    = Helper::get_card( $card_id );
 		if ( ! $card ) {
 			wp_send_json_error( [
 				'message' => __( 'Invalid card id.', 'zenboards' ),
