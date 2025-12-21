@@ -72,7 +72,7 @@ export const fetchCard = createAsyncThunk('zenBoards/fetchCard', async (id, thun
 
 export const updateCard = createAsyncThunk('zenBoards/updateCard', async (cardData, thunkAPI) => {
   try {
-    if (cardData?.labels && cardData?.labels.length > 0) cardData.labels = cardData?.labels?.map(item => item.slug);
+    if (cardData?.labels && cardData?.labels?.length > 0) cardData.labels = cardData?.labels?.map(item => item.slug).join(',');
     const res = await makeRequest('create_card', { ...cardData });
 
     // thunkAPI.dispatch(
