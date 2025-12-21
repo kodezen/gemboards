@@ -10,15 +10,15 @@ import Select from 'react-select';
 import ZenPopup from '@ZBComponents/ZenPopup/ZenPopup';
 import { IoCloseSharp, IoFlagSharp } from 'react-icons/io5';
 import ResizeAbleTextArea from '@ZBComponents/ResizeAbleTextArea';
-import { FiCalendar } from 'react-icons/fi';
+import { FiUserPlus } from 'react-icons/fi';
 import { MdPersonAddAlt1 } from 'react-icons/md';
 import SelectAndAddMembers from '@ZBComponents/SelectAndAddMembers';
 import { addMemberToCard, removeMemberFromCard } from '@ZBRedux/slices/BoardSlice/cardMember/cardMember';
 import { showNotification } from '@ZBRedux/slices/notificationSlice/notificationSlice';
 import { RiCloseLargeLine } from 'react-icons/ri';
 import CustomDateDropdown from '../../ViewTaskDrawer/CustomDateSelector';
-import { HiUserPlus } from "react-icons/hi2";
-
+import { LuFlag } from 'react-icons/lu';
+import { RxCalendar } from 'react-icons/rx';
 
 const GridRow = ({
     newTask,
@@ -140,6 +140,9 @@ const GridRow = ({
                             border="none"
                             maxHeight="100px"
                             style={{ caretColor: 'var(--zenboards-primary-color)', outlineColor: 'transparent' }}
+                            fontSize="14px"
+                            fontWeight="500"
+                            lineHeight="20px"
                         />
 
                         <Flex direction="column" width="calc(100% - 8px)" padding="0 0 8px 8px" mt={2}>
@@ -202,15 +205,15 @@ const GridRow = ({
                                         ) : (
                                             <Flex alignItems="center" gap={1} cursor="pointer">
                                                 <Text fontSize="14px" border="1px solid var(--zenboards-border-color)" borderRadius="4px" p="2px 4px">
-                                                    <Icon as={HiUserPlus} boxSize="16px" />
+                                                    <Icon as={FiUserPlus} boxSize="16px" />
                                                 </Text>
-                                                <Text fontSize="12px" fontWeight="500" lineHeight="16px">{__('Assign members', 'zenboards')}</Text>
+                                                <Text fontSize="12px" fontWeight="500" lineHeight="16px" color="var(--zenboards-font-color)">{__('Assign members', 'zenboards')}</Text>
                                             </Flex>
                                         )}
                                     </>
                                 }
                                 btnIcon=""
-                                btnStyles={{ padding: '4px', _hover: {bg: "var(--zenboards-secondary-color)"} }}
+                                btnStyles={{ padding: '4px', _hover: { bg: "var(--zenboards-secondary-color)" } }}
                                 assignees={values?.assignees}
                                 addAction={(member) => {
                                     setFieldValue('assignees', [...values.assignees, member]);
@@ -237,13 +240,13 @@ const GridRow = ({
                                 >
                                     {values?.due_date ? (
                                         <>
-                                            <Text border="1px solid var(--zenboards-border-color)" borderRadius="4px" p={1}><FiCalendar /></Text>
+                                            <Text border="1px solid var(--zenboards-border-color)" borderRadius="4px" p={1}><RxCalendar /></Text>
                                             {values?.due_date}
                                         </>
                                     ) : (
                                         <>
-                                            <Text border="1px solid var(--zenboards-border-color)" borderRadius="4px" p={1}><FiCalendar /></Text>
-                                            {__('Choose Due Date', 'zenboards')}
+                                            <Text border="1px solid var(--zenboards-border-color)" borderRadius="4px" p={1}><RxCalendar /></Text>
+                                            <Text color="var(--zenboards-font-color)">{__('Choose Due Date', 'zenboards')}</Text>
                                         </>
                                     )}
                                 </Button>
@@ -281,8 +284,8 @@ const GridRow = ({
                                             </>
                                         ) : (
                                             <>
-                                                <Text border="1px solid var(--zenboards-border-color)" borderRadius="4px" p={1}><IoFlagSharp /> </Text>
-                                                {__('Set priority', 'zenboards')}
+                                                <Text border="1px solid var(--zenboards-border-color)" borderRadius="4px" p={1}><LuFlag /> </Text>
+                                                <Text color="var(--zenboards-font-color)">{__('Set priority', 'zenboards')}</Text>
                                             </>
                                         )}
                                     </Button>

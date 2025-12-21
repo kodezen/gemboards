@@ -118,6 +118,10 @@ const ColumnCard = ({
                         border="none"
                         maxHeight="26px"
                         style={{ caretColor: 'var(--zenboards-primary-color)', outlineColor: 'transparent' }}
+                        fontSize="14px"
+                        fontWeight="500"
+                        lineHeight="20px"
+                        p={0}
                     />
                 ) : (
                     <ResizeAbleTextArea
@@ -134,6 +138,9 @@ const ColumnCard = ({
                         border="none"
                         maxHeight="200px"
                         style={{ caretColor: 'var(--zenboards-primary-color)', outlineColor: 'transparent' }}
+                        fontSize="14px"
+                        fontWeight="500"
+                        lineHeight="20px"
                     />
                 )}
             </>

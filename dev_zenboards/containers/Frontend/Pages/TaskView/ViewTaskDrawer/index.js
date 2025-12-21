@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { __ } from '@wordpress/i18n';
 import { Button, Flex, Text, Icon, Drawer, Portal, CloseButton, Skeleton, Editable, } from '@chakra-ui/react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { Formik } from 'formik';
 import axios from 'axios';
@@ -18,6 +18,7 @@ import ZBMenu from '@ZBComponents/Chakra/ZBMenu';
 import Sidebar from './components/ViewTaskDetails/Sidebar';
 import Medium from './components/ViewTaskDetails/Medium';
 import Full from './components/ViewTaskDetails/Full';
+import { AiOutlineClose } from 'react-icons/ai';
 
 const priorityOptions = [
     { value: 'high', label: <Text as="span" display="flex" alignItems="center" gap="6px" fontSize="14px"><LuFlag color="#C9372C" /> {__('High', 'zenboards')}</Text> },
@@ -67,10 +68,10 @@ const ViewTask = ({ isOpen, setIsOpen, card, isBacklog, disableAssigneeEdit = fa
         if (response.data?.success && response.data?.data?.file_url) {
             dispatch(updateCard({
                 ...cardData,
-                labels: cardData.labels.length > 0 ? cardData.labels : "",
-                due_date: cardData.due_date ? cardData.due_date : "",
-                assignees: cardData.assignees.map(item => item.id).join(','),
-                attachments: cardData.attachments.length > 0 ? [...cardData.attachments, response.data.data] : [response.data.data],
+                labels: cardData?.labels?.length > 0 ? cardData.labels : "",
+                due_date: cardData?.due_date ? cardData.due_date : "",
+                assignees: cardData?.assignees.map(item => item.id).join(','),
+                attachments: cardData?.attachments.length > 0 ? [...cardData.attachments, response.data.data] : [response.data.data],
             }))
         }
     };
@@ -80,7 +81,7 @@ const ViewTask = ({ isOpen, setIsOpen, card, isBacklog, disableAssigneeEdit = fa
         actions.setSubmitting(true)
         dispatch(updateCard({
             ...rest,
-            labels: labels.length > 0 ? labels : "",
+            labels: labels?.length > 0 ? labels : "",
             due_date: due_date ? due_date : "",
             assignees: assignees.map(item => item.id).join(','),
         })).then(() => {
@@ -274,7 +275,9 @@ const ViewTask = ({ isOpen, setIsOpen, card, isBacklog, disableAssigneeEdit = fa
                         )}
 
                         <Drawer.CloseTrigger asChild>
-                            <CloseButton onClick={onDrawerClose} size="xs" border="1px solid var(--zenboards-border-color)" top="12px" right="24px" />
+                            <CloseButton onClick={onDrawerClose} size="xs" border="1px solid var(--zenboards-border-color)" top="12px" right="24px">
+                                <AiOutlineClose />
+                            </CloseButton>
                         </Drawer.CloseTrigger>
                     </Drawer.Content>
                 </Drawer.Positioner>
