@@ -5,7 +5,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { SortableContext, verticalListSortingStrategy } from '@dnd-kit/sortable';
 import { setTaskPriority } from '@ZBRedux/slices/BoardSlice/TaskDetailsActions/TaskDetailsActions';
 import { updateCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
-import { Box, Button, Editable, Flex, IconButton, Table } from '@chakra-ui/react';
+import { Box, Button, Editable, Flex, IconButton, Table, Text } from '@chakra-ui/react';
 import { primaryBtn } from '../../../../../../../assets/scss/chakra';
 import ListRow from '../../components/SingleTaskItems/ListRow';
 import ZBMenu from '@ZBComponents/Chakra/ZBMenu';
@@ -17,6 +17,7 @@ import { closestCenter, DndContext } from '@dnd-kit/core';
 import { RiArrowDownSLine, RiArrowUpSLine } from 'react-icons/ri';
 import { LuArchive, LuCheck } from 'react-icons/lu';
 import { GoPlus } from 'react-icons/go';
+import { sliceString } from '@ZBUtils/helper';
 
 export default function BacklogSprint({
     index: columnIndex,
@@ -149,6 +150,7 @@ export default function BacklogSprint({
             alignItems="flex-start"
             gap="4px"
             key={`column_${column.id}`}
+            className="zenboards-tab-backlog__sprint"
         >
             <Button
                 onClick={() =>
@@ -252,6 +254,9 @@ export default function BacklogSprint({
                             )}
                         </Box>
                     </Flex>
+                    {/* <Flex direction="column" gap="8px">
+                        <Text fontSize="12px" fontWeight="400" color="var(--zenboards-font-color)">{sliceString(column?.goal, 100, "...")}</Text>
+                    </Flex> */}
 
                     <Button {...primaryBtn} size="sm" height="24px !important" padding="0 12px !important"
                         onClick={(e) => {
