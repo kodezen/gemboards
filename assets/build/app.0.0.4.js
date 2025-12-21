@@ -19044,7 +19044,6 @@ const CustomDateDropdown = ({
   left,
   dropDownType
 }) => {
-  var _values$due_date;
   const containerRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(null);
   (0,_ZBHooks_index__WEBPACK_IMPORTED_MODULE_10__.useClickOutside)(containerRef, () => setIsOpen(false));
   const {
@@ -19052,16 +19051,22 @@ const CustomDateDropdown = ({
     handleSubmit,
     values
   } = (0,formik__WEBPACK_IMPORTED_MODULE_9__.useFormikContext)();
-  const [date, setDate] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)((_values$due_date = values?.due_date) !== null && _values$due_date !== void 0 ? _values$due_date : new Date());
+  const [date, setDate] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(values?.due_date ? new Date(values?.due_date) : new Date());
+  const formatDateToYYYYMMDD = dateObj => {
+    if (!dateObj) return '';
+    const d = new Date(dateObj);
+    const year = d.getFullYear();
+    const month = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+  };
   const handleSave = async () => {
-    if (date) {
-      setFieldValue('due_date', date);
-    }
+    setFieldValue('due_date', formatDateToYYYYMMDD(date));
     if (dropDownType !== 'create-task') handleSubmit();
     setIsOpen(false);
   };
   const handleValueChange = newValue => {
-    setDate(newValue.endDate);
+    setDate(newValue.endDate instanceof Date ? newValue.endDate : new Date(newValue.endDate));
   };
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsxs)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_5__.Flex, {
     flexDirection: "column",
@@ -21474,7 +21479,10 @@ const ViewTask = ({
     const {
       labels,
       due_date,
+      activity,
+      comments,
       assignees,
+      priority,
       ...rest
     } = values;
     actions.setSubmitting(true);
@@ -21482,7 +21490,8 @@ const ViewTask = ({
       ...rest,
       labels: labels?.length > 0 ? labels : "",
       due_date: due_date ? due_date : "",
-      assignees: assignees.map(item => item.id).join(',')
+      assignees: assignees.map(item => item.id).join(','),
+      priority: typeof priority === "string" ? priority : priority?.slug
     })).then(() => {
       actions.setSubmitting(false);
     });

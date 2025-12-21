@@ -77,13 +77,14 @@ const ViewTask = ({ isOpen, setIsOpen, card, isBacklog, disableAssigneeEdit = fa
     };
 
     const onSubmitHandler = (values, actions) => {
-        const { labels, due_date, assignees, ...rest } = values;
+        const { labels, due_date, activity, comments, assignees, priority, ...rest } = values;
         actions.setSubmitting(true)
         dispatch(updateCard({
             ...rest,
             labels: labels?.length > 0 ? labels : "",
             due_date: due_date ? due_date : "",
             assignees: assignees.map(item => item.id).join(','),
+            priority: typeof priority === "string" ? priority : priority?.slug, 
         })).then(() => {
             actions.setSubmitting(false)
         })
