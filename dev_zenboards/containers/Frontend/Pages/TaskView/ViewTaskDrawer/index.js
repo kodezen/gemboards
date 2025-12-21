@@ -57,10 +57,10 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, isBacklog, disableAssigne
         if (response.data?.success && response.data?.data?.file_url) {
             dispatch(updateCard({
                 ...cardData,
-                labels: cardData.labels.length > 0 ? cardData.labels : "",
-                due_date: cardData.due_date ? cardData.due_date : "",
-                assignees: cardData.assignees.map(item => item.id).join(','),
-                attachments: cardData.attachments.length > 0 ? [...cardData.attachments, response.data.data] : [response.data.data],
+                labels: cardData?.labels?.length > 0 ? cardData.labels : "",
+                due_date: cardData?.due_date ? cardData.due_date : "",
+                assignees: cardData?.assignees.map(item => item.id).join(','),
+                attachments: cardData?.attachments.length > 0 ? [...cardData.attachments, response.data.data] : [response.data.data],
             }))
         }
     };
@@ -70,9 +70,9 @@ const ViewTask = ({ isOpen, setIsOpen, card: cardData, isBacklog, disableAssigne
         actions.setSubmitting(true)
         dispatch(updateCard({
             ...rest,
-            labels: labels.length > 0 ? labels : "",
+            labels: labels?.length > 0 ? labels : "",
             due_date: due_date ? due_date : "",
-            assignees: assignees.map(item => item.id).join(','),
+            assignees: assignees?.map(item => item.id).join(','),
         })).then(({ payload }) => {
             actions.setValues({ ...values, labels, due_date, assignees, ...payload.data })
             actions.setSubmitting(false)
