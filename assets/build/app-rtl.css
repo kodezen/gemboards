@@ -149,6 +149,14 @@
 .zenboards-tooltip--board-title .zenboards-tooltip__box--top {
   right: 58%;
 }
+.zenboards-tooltip--sprint-goal .zenboards-tooltip__box {
+  width: 100%;
+  white-space: wrap;
+  word-break: break-all;
+}
+.zenboards-tooltip--sprint-goal .zenboards-tooltip__box--top {
+  right: 50%;
+}
 .zenboards-tooltip--board-header .zenboards-tooltip__box {
   color: #fff;
   background: var(--zenboards-font-black);
