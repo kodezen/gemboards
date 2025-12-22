@@ -24,7 +24,7 @@ import { updateColumn } from "@ZBRedux/slices/BoardSlice/columns/columns";
 const SortableColumnGrid = ({ collapse, setCollapse, setNodeRef, column, listeners, attributes, handleDeleteColumn, baseBg, openTaskInput, columnIndex, openCardId, setOpenCardId, transform, transition, isDragging, tabView, handleCardReorder, setOpenTaskInput, formatDate, newTask, setNewTask, setCurrentColumnId, getGridColumnToggleKey, currentBoard }) => {
     const dispatch = useDispatch();
     const isCompletedColumn = currentBoard?.board_type === 'scrum' && Number(column?.id) === Number(currentBoard?.completed_column_id);
-        
+
     const [isEditingTitle, setIsEditingTitle] = useState({
         isEditing: false,
         title: null
@@ -145,24 +145,24 @@ const SortableColumnGrid = ({ collapse, setCollapse, setNodeRef, column, listene
                                         </Flex>
                                     }
                                 >
-                                    
+
                                     <Input placeholder={"Click to edit"} size="xs" {...commonInput} height="26px" p={0}
                                         value={isEditingTitle?.title}
-                                        onChange={e=> {
+                                        onChange={e => {
                                             setIsEditingTitle({
-                                                    ...isEditingTitle,
-                                                    title: e.target.value
-                                                })
+                                                ...isEditingTitle,
+                                                title: e.target.value
+                                            })
                                         }}
                                         onKeyDown={e => {
-                                            if(e.key === 'Enter') {
+                                            if (e.key === 'Enter') {
                                                 dispatch(updateColumn({
-                                                        id: column.id,
-                                                        board_id: column.board_id,
-                                                        column_title: isEditingTitle.title,
-                                                        column_color: column?.color,
-                                                        sort_order: column.sort_order,
-                                                    }))
+                                                    id: column.id,
+                                                    board_id: column.board_id,
+                                                    column_title: isEditingTitle.title,
+                                                    column_color: column?.color,
+                                                    sort_order: column.sort_order,
+                                                }))
                                                 setIsEditingTitle({
                                                     isEditing: false,
                                                     title: null
@@ -191,14 +191,66 @@ const SortableColumnGrid = ({ collapse, setCollapse, setNodeRef, column, listene
                                         >
                                             {column?.title}
                                         </Text>
-        
+
+                                        {isCompletedColumn ? (
+                                            <ZenBoardsTooltip content={__("Marked as complete", 'zenboards')} position="right" suffix="mark-complete">
+                                                <Icon as={FiCheckSquare} color="var(--zenboards-font-black)" boxSize="16px" />
+                                            </ZenBoardsTooltip>
+                                        ) : null}
+
                                         <Text fontSize="12px" fontWeight="500" lineHeight="16px">{column?.total_cards_count > 0 && column?.total_cards_count}</Text>
                                     </Flex>
 
                                     <Flex gap="4px" alignItems="center">
+                                        <ZenBoardsTooltip content={__("Collapse column", 'zenboards')} position="left">
+                                            <Button
+                                                onClick={() =>
+                                                    setCollapse(prev => {
+                                                        const newValue = !prev;
+                                                        localStorage.setItem(getGridColumnToggleKey(column.id), newValue);
+                                                        return newValue;
+                                                    })
+                                                }
+                                                variant="plain"
+                                                minWidth="auto"
+                                                height="auto"
+                                                padding={1}
+                                            >
+                                                <RiArrowLeftSLine />
+                                            </Button>
+                                        </ZenBoardsTooltip>
+
                                         <ZBMenu
                                             btnStyles={{ bg: "transparent" }}
-                                            items={[
+                                            items={currentBoard?.board_type === "scrum" && !isCompletedColumn ? [
+                                                {
+                                                    label: __("Mark as complete", "zenboards"),
+                                                    value: "mark_complete",
+                                                    icon: FiCheckSquare,
+                                                    onClick: () => {
+                                                        dispatch(updateBoard({
+                                                            id: currentBoard?.id,
+                                                            board_title: currentBoard?.board_title ?? currentBoard?.title ?? '',
+                                                            completed_column_id: column?.id,
+                                                        }))
+                                                        dispatch(showNotification({
+                                                            message: __(`${column?.title} is marked as complete`, 'zenboards'),
+                                                            isShow: true,
+                                                            type: 'success'
+                                                        }));
+                                                    },
+                                                },
+                                                {
+                                                    label: __("Delete", "zenboards"),
+                                                    value: "delete",
+                                                    icon: FaRegTrashAlt,
+                                                    styles: {
+                                                        color: "fg.error",
+                                                        _hover: { bg: "bg.error", color: "fg.error" },
+                                                    },
+                                                    onClick: () => handleDeleteColumn(column?.id),
+                                                },
+                                            ] : [
                                                 {
                                                     label: __("Delete", "zenboards"),
                                                     value: "delete",

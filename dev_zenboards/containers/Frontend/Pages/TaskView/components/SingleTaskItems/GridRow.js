@@ -91,7 +91,7 @@ const GridRow = ({
                     }))
                 } else if (isSprintActive) {
                     dispatch(showNotification({
-                        message: __("Task added to backlog", "zenboards"),
+                        message: <Text as="span">{__("Task added to", "zenboards")} <strong>{__("Backlog", "zenboards")}</strong></Text>,
                         isShow: true,
                         type: "success",
                     }))
