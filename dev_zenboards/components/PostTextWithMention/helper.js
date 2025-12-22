@@ -135,3 +135,22 @@ export const base64ToFile = (base64, filename) => {
     }
     return new File([u8arr], filename, { type: mime });
 };
+
+export const fixUnicode = (str) => {
+    // 1. Fix surrogate pairs first
+    str = str.replace(/\\u[dD][0-9A-Fa-f]{3}\\u[dD][0-9A-Fa-f]{3}/g, (match) => {
+        try {
+            const parts = match.split("\\u").filter(Boolean);
+            const high = parseInt(parts[0], 16);
+            const low = parseInt(parts[1], 16);
+            return String.fromCodePoint(((high - 0xD800) * 0x400) + (low - 0xDC00) + 0x10000);
+        } catch {
+            return "";
+        }
+    });
+
+    // 2. Remove lone (broken) surrogates to avoid JSON errors
+    return str
+        .replace(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])/g, "") // orphan high
+        .replace(/(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g, ""); // orphan low
+};

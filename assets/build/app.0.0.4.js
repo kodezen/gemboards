@@ -6279,6 +6279,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   base64ToFile: () => (/* binding */ base64ToFile),
 /* harmony export */   cleanPasteContent: () => (/* binding */ cleanPasteContent),
+/* harmony export */   fixUnicode: () => (/* binding */ fixUnicode),
 /* harmony export */   handlePasteLinkinEditor: () => (/* binding */ handlePasteLinkinEditor),
 /* harmony export */   zcBold: () => (/* binding */ zcBold),
 /* harmony export */   zcCode: () => (/* binding */ zcCode),
@@ -6450,6 +6451,23 @@ const base64ToFile = (base64, filename) => {
   return new File([u8arr], filename, {
     type: mime
   });
+};
+const fixUnicode = str => {
+  // 1. Fix surrogate pairs first
+  str = str.replace(/\\u[dD][0-9A-Fa-f]{3}\\u[dD][0-9A-Fa-f]{3}/g, match => {
+    try {
+      const parts = match.split("\\u").filter(Boolean);
+      const high = parseInt(parts[0], 16);
+      const low = parseInt(parts[1], 16);
+      return String.fromCodePoint((high - 0xD800) * 0x400 + (low - 0xDC00) + 0x10000);
+    } catch {
+      return "";
+    }
+  });
+
+  // 2. Remove lone (broken) surrogates to avoid JSON errors
+  return str.replace(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])/g, "") // orphan high
+  .replace(/(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g, ""); // orphan low
 };
 
 /***/ }),
@@ -7174,13 +7192,13 @@ const PostTextWithMention = ({
     });
 
     // Remove all class attributes
-    const elementsWithClass = div.querySelectorAll('[class]');
+    const elementsWithClass = div?.querySelectorAll('[class]');
     elementsWithClass.forEach(el => {
       el.removeAttribute('class');
     });
 
     // Remove all data-* attributes except data-imageId (for custom image wrapper)
-    const elementsWithData = div.querySelectorAll('[data-*]');
+    const elementsWithData = div?.querySelectorAll('[data-*]');
     elementsWithData.forEach(el => {
       Array.from(el.attributes).forEach(attr => {
         if (attr.name.startsWith('data-') && attr.name !== 'data-imageId' && attr.name !== 'data-image-id') {
@@ -17632,12 +17650,10 @@ const UserRole = () => {
         <LuChevronLeft />
       </IconButton>
     </Pagination.PrevTrigger>
- 
-    <Pagination.Items render={(pa) => <IconButton variant={{ base: 'ghost', _selected: 'outline' }} 
+     <Pagination.Items render={(pa) => <IconButton variant={{ base: 'ghost', _selected: 'outline' }} 
     onClick={() => setPage(pa.value)}
     >{pa.value}</IconButton>} />
- 
-    <Pagination.NextTrigger asChild>
+     <Pagination.NextTrigger asChild>
       <IconButton aria-label="Next" isDisabled={page === Math.ceil(total / per_page)}>
         <LuChevronRight />
       </IconButton>

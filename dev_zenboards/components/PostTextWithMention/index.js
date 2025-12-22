@@ -817,13 +817,13 @@ const PostTextWithMention = ({
         });
 
         // Remove all class attributes
-        const elementsWithClass = div.querySelectorAll('[class]');
+        const elementsWithClass = div?.querySelectorAll('[class]');
         elementsWithClass.forEach(el => {
             el.removeAttribute('class');
         });
 
         // Remove all data-* attributes except data-imageId (for custom image wrapper)
-        const elementsWithData = div.querySelectorAll('[data-*]');
+        const elementsWithData = div?.querySelectorAll('[data-*]');
         elementsWithData.forEach(el => {
             Array.from(el.attributes).forEach(attr => {
                 if (attr.name.startsWith('data-') && attr.name !== 'data-imageId' && attr.name !== 'data-image-id') {
