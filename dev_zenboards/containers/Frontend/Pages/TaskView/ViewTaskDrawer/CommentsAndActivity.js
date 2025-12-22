@@ -16,6 +16,8 @@ import ResizeAbleTextArea from '@ZBComponents/ResizeAbleTextArea';
 import { LuSendHorizontal } from 'react-icons/lu';
 import Pro1 from '@ZBComponents/ZBProTags/Pro1';
 import { is_pro } from '@ZBUtils/helper';
+import { FiEdit } from 'react-icons/fi';
+import { BsTrash } from 'react-icons/bs';
 
 const CommentsAndActivity = ({ cardData, resizeCard }) => {
     const [editComment, setEditComment] = useState({
@@ -93,7 +95,6 @@ const CommentsAndActivity = ({ cardData, resizeCard }) => {
                                 },
                             }}
                             overflowY={resizeCard === "full" ? "auto" : null}
-                        // maxH="calc(100vh - 202px)"
                             bg="var(--zenboards-secondary-color)"
                         >
                             <Box p={resizeCard === "full" ? "0 16px" : "0 24px"}>
@@ -166,15 +167,15 @@ const CommentsAndActivity = ({ cardData, resizeCard }) => {
                             const isEditingThisItem = editComment?.id === item.id;
 
                             return (
-                                <Flex gap="8px" width="100%" alignItems="center" key={item.id}>
+                                <Flex gap="16px" width="100%" alignItems="flex-start" key={item.id}>
                                     <AvatarRoot size="xs">
                                         <AvatarFallback name={item.name || item.author} />
                                         <AvatarImage src={item?.avatar} />
                                     </AvatarRoot>
 
-                                    <Flex flexDirection="column" gap="4px" w={'calc(100% - 39px)'}>
+                                    <Flex flexDirection="column" gap="4px" w='calc(100% - 39px)'>
                                         {isEditingThisItem ? (
-                                            <Flex alignItems="flex-start" justifyContent="space-between" gap="8px">
+                                            <Flex alignItems="flex-start" direction="column" gap="16px">
                                                 <ResizeAbleTextArea
                                                     placeholder={__('Write a comment...', 'zenboards')}
                                                     size="xs"
@@ -199,22 +200,49 @@ const CommentsAndActivity = ({ cardData, resizeCard }) => {
                                                     })}
                                                 />
 
-                                                <Button
-                                                    bg={'transparent'}
-                                                    border={'none'}
-                                                    fontSize="0.75rem"
-                                                    fontWeight="600"
-                                                    color="#161A1D"
-                                                    cursor={"pointer"}
-                                                    padding={'4px'}
-                                                    height={'20px'}
-                                                    onClick={handleCancel}
-                                                >
-                                                    {__("Cancel", "zenboards")}
-                                                </Button>
+                                                <Flex alignItems="flex-start" justifyContent="space-between" gap="8px">
+                                                    <Button
+                                                        bg="var(--zenboards-primary-color)"
+                                                        border="1px solid var(--zenboards-primary-color)"
+                                                        padding="6px 14px"
+                                                        fontSize="14px"
+                                                        fontWeight="500"
+                                                        cursor="pointer"
+                                                        height="auto"
+                                                        minWidth="auto"
+                                                        color="#fff"
+                                                        size="xs"
+                                                        onClick={() => {
+                                                            dispatch(updateTaskComment({
+                                                                comment: editComment.content,
+                                                                comment_id: editComment.id,
+                                                                task_id: values.task_id,
+                                                                column_id: values?.column_id,
+                                                                board_id: values?.board_id
+                                                            }));
+                                                            handleCancel();
+                                                        }}
+                                                    >
+                                                        {__("Update", "zenboards")}
+                                                    </Button>
+
+                                                    <Button
+                                                        bg="transparent"
+                                                        border="1px solid var(--zenboards-border-color)"
+                                                        padding="6px 14px"
+                                                        cursor="pointer"
+                                                        height="auto"
+                                                        minWidth="auto"
+                                                        color="var(--zenboards-font-black)"
+                                                        size="xs"
+                                                        onClick={handleCancel}
+                                                    >
+                                                        {__("Cancel", "zenboards")}
+                                                    </Button>
+                                                </Flex>
                                             </Flex>
                                         ) : (
-                                            <Flex alignItems="flex-start" justifyContent="space-between" gap="8px" bg="var(--zenboards-secondary-color)" p="6px 12px" borderRadius="4px">
+                                            <Flex direction="column" alignItems="flex-start" gap="16px" bg="var(--zenboards-secondary-color)">
                                                 <Text fontSize="14px" fontWeight="400" color="#161A1D" width="90%">
                                                     {__(item.content, "zenboards")}
                                                 </Text>
@@ -223,42 +251,30 @@ const CommentsAndActivity = ({ cardData, resizeCard }) => {
                                                     <Button
                                                         bg="transparent"
                                                         border="none"
-                                                        fontSize="0.75rem"
-                                                        fontWeight="600"
-                                                        color="#161A1D"
                                                         cursor="pointer"
-                                                        padding="4px"
-                                                        height="20px"
+                                                        padding="0px"
+                                                        height="auto"
+                                                        minWidth="auto"
+                                                        color="var(--zenboards-font-black)"
                                                         onClick={() => {
-                                                            if (editComment?.id === item.id) {
-                                                                dispatch(updateTaskComment({
-                                                                    comment: editComment.content,
-                                                                    comment_id: editComment.id,
-                                                                    task_id: values.task_id,
-                                                                    column_id: values?.column_id,
-                                                                    board_id: values?.board_id
-                                                                }));
-                                                                handleCancel();
-                                                            } else {
-                                                                setEditComment({
-                                                                    id: item.id,
-                                                                    content: item.content,
-                                                                });
-                                                            }
+                                                            setEditComment({
+                                                                id: item.id,
+                                                                content: item.content,
+                                                            });
                                                         }}
+                                                        size="xs"
                                                     >
-                                                        {editComment?.id === item.id ? __("Update", "zenboards") : __("Edit", "zenboards")}
+                                                        <FiEdit />
                                                     </Button>
 
                                                     <Button
                                                         bg="transparent"
                                                         border="none"
-                                                        fontSize="0.75rem"
-                                                        fontWeight="600"
-                                                        color="#161A1D"
                                                         cursor="pointer"
-                                                        padding="4px"
-                                                        height="20px"
+                                                        padding="0px"
+                                                        height="auto"
+                                                        minWidth="auto"
+                                                        color="var(--zenboards-font-black)"
                                                         onClick={() => {
                                                             dispatch(deleteTaskComment({
                                                                 comment_id: item.id,
@@ -267,8 +283,9 @@ const CommentsAndActivity = ({ cardData, resizeCard }) => {
                                                                 board_id: values?.board_id
                                                             }));
                                                         }}
+                                                        size="xs"
                                                     >
-                                                        {__("Delete", "zenboards")}
+                                                        <BsTrash />
                                                     </Button>
                                                 </Flex>
                                             </Flex>
@@ -279,14 +296,26 @@ const CommentsAndActivity = ({ cardData, resizeCard }) => {
                         })}
 
                         {shouldRenderInput && (
-                            <Flex gap="8px" width="100%" alignItems="start" pt="12px">
-                                <Flex flexDirection="column" gap="8px" alignItems="flex-end" width="100%">
+                            <Flex gap="8px" width="100%" alignItems="start" pt="12px" mb="24px">
+                                <Flex
+                                    flexDirection="column"
+                                    gap="8px"
+                                    alignItems="flex-end"
+                                    width="100%"
+                                    transition="border-color 0.2s ease"
+                                    _focusWithin={{
+                                        border: '1px solid var(--zenboards-primary-color)',
+                                    }}
+                                    padding="8px"
+                                    borderRadius="6px"
+                                    bg="#fff"
+                                >
                                     <ResizeAbleTextArea
                                         placeholder={__('Write a comment...', 'zenboards')}
                                         size="xs"
                                         autoFocus
-                                        maxHeight="200px"
-                                        style={{ caretColor: 'var(--zenboards-primary-color)', outlineColor: 'transparent' }}
+                                        maxHeight="240px"
+                                        style={{ caretColor: 'var(--zenboards-primary-color)', outlineColor: 'transparent', border: 'none' }}
                                         value={inputValue}
                                         onChange={(e) => setInputValue(e.target.value)}
                                     />
