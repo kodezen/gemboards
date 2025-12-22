@@ -72,7 +72,7 @@ const ViewTask = ({ isOpen, setIsOpen, card, isBacklog, disableAssigneeEdit = fa
                 ...cardData,
                 labels: cardData?.labels?.length > 0 ? cardData.labels : "",
                 due_date: cardData?.due_date ? cardData.due_date : "",
-                assignees: cardData?.assignees.map(item => item.id).join(','),
+                assignees: cardData?.assignees.length > 0 ? cardData?.assignees.map(item => item.id).join(',') : [],
                 attachments: cardData?.attachments.length > 0 ? [...cardData.attachments, response.data.data] : [response.data.data],
             }))
         }

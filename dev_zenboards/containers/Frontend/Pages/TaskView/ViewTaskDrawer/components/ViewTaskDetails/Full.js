@@ -188,7 +188,7 @@ const Full = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenChecklis
                                         priorityOptions.find(
                                             opt =>
                                                 opt.value === values?.priority?.slug ||
-                                                opt.value === values.priority
+                                                opt.value === values?.priority
                                         ) || null
                                     }
                                     onChange={(selected) => {
@@ -337,7 +337,7 @@ const Full = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenChecklis
                     />
                 </Box>
 
-                <Box width="calc(35% - 0px)" pb="16px" borderLeft="1px solid var(--zenboards-border-color)" minHeight="100%" maxHeight="fit-content" overflowY="auto" height="calc(100vh - 55px)">
+                <Box width="calc(35% - 0px)" pb="16px" borderLeft="1px solid var(--zenboards-border-color)" minHeight="100%" maxHeight="fit-content" overflowY="auto">
                     <CommentsAndActivity cardData={cardData} resizeCard={resizeCard} />
                 </Box>
             </Flex>
