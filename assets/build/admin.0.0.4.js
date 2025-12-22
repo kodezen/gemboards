@@ -3836,8 +3836,14 @@ const fetchCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncTh
 const updateCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('zenBoards/updateCard', async (cardData, thunkAPI) => {
   try {
     if (cardData?.labels && cardData?.labels?.length > 0) cardData.labels = cardData?.labels?.map(item => item.slug).join(',');
+    const {
+      activity,
+      comments,
+      checklist,
+      ...payloadData
+    } = cardData;
     const res = await (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_1__.makeRequest)('create_card', {
-      ...cardData
+      ...payloadData
     });
 
     // thunkAPI.dispatch(

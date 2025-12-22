@@ -24,6 +24,7 @@ import { upgradeProModal } from '@ZBRedux/slices/upgradeToProSlice/upgradeToProS
 import Pro2 from '@ZBComponents/ZBProTags/Pro2';
 import { add, editPen, flag, label, user } from '../../../../../../../../assets/staticIcons';
 import { fontBold } from '../../../../../../../../assets/scss/chakra';
+import { updateCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
 
 const Sidebar = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenChecklistPopover, setOpenChecklistPopover, priorityOptions, setIsEditingDesc, disableAssigneeEdit, formatForEdit, uploadFile, resizeCard, hasAssignees, }) => {
     const { values, setFieldValue } = useFormikContext();
@@ -281,7 +282,15 @@ const Sidebar = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenCheck
                                     <AttachmentViewer
                                         key={i}
                                         attachment={item}
-                                        idx={i}
+                                        onRemove={(attachmentID) => {
+                                            const payload = {
+                                                ...cardData, 
+                                                attachments: cardData.attachments.filter(item => Number(item.id) !== Number(attachmentID)),
+                                            }
+                                            // todo: need api for removing attachments
+                                            // dispatch(updateCard(payload))
+                                            // dispatch(updateCardAttachment(payload))
+                                        }}
                                     />
                                 ))}
                             </Flex>
