@@ -8,6 +8,7 @@ import { useDispatch } from 'react-redux';
 import { Icon } from '@chakra-ui/react';
 //icons
 import { RiArrowDownSLine } from 'react-icons/ri';
+import { useFormikContext } from 'formik';
 
 export default function CardStage({
     currentBoard,
@@ -19,6 +20,7 @@ export default function CardStage({
         column_id: "",
         sort_order: 0
     });
+    const {values, setValues} = useFormikContext();
 
     const dispatch = useDispatch();
 
@@ -141,7 +143,11 @@ export default function CardStage({
                         card_id: cardData.id,
                         board_id: Number(cardData.board_id),
                         ...(effectiveIsBacklog ? { sprint_id: option.value } : isSprintTab ? { sprint_id: currentSprint?.id, column_id: option.value } : { column_id: option.value })
-                    }))
+                    })).then(({payload}) => {
+                        if(payload?.res) {
+                            setValues({...payload?.res})
+                        }
+                    })
                 }}
                 defaultValue={defaultValue}
             />

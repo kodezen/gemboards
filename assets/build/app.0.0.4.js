@@ -16449,12 +16449,10 @@ const UserRole = () => {
         <LuChevronLeft />
       </IconButton>
     </Pagination.PrevTrigger>
- 
-    <Pagination.Items render={(pa) => <IconButton variant={{ base: 'ghost', _selected: 'outline' }} 
+     <Pagination.Items render={(pa) => <IconButton variant={{ base: 'ghost', _selected: 'outline' }} 
     onClick={() => setPage(pa.value)}
     >{pa.value}</IconButton>} />
- 
-    <Pagination.NextTrigger asChild>
+     <Pagination.NextTrigger asChild>
       <IconButton aria-label="Next" isDisabled={page === Math.ceil(total / per_page)}>
         <LuChevronRight />
       </IconButton>
@@ -20216,8 +20214,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/dist/react-redux.mjs");
 /* harmony import */ var _chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @chakra-ui/react */ "./node_modules/@chakra-ui/react/dist/esm/components/icon/icon.js");
 /* harmony import */ var react_icons_ri__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! react-icons/ri */ "./node_modules/react-icons/ri/index.mjs");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__);
+/* harmony import */ var formik__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! formik */ "./node_modules/formik/dist/formik.esm.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__);
 
 
 
@@ -20227,6 +20226,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
 //icons
+
 
 
 function CardStage({
@@ -20239,6 +20239,10 @@ function CardStage({
     column_id: "",
     sort_order: 0
   });
+  const {
+    values,
+    setValues
+  } = (0,formik__WEBPACK_IMPORTED_MODULE_9__.useFormikContext)();
   const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_6__.useDispatch)();
   const currentSprint = currentBoard?.sprints?.find(sprint => Number(sprint.id) === Number(cardData?.sprint_id));
   const currentColumn = currentBoard?.columns?.find(column => Number(column.id) === Number(cardData?.column_id));
@@ -20299,11 +20303,11 @@ function CardStage({
     label: currentColumn?.title
   });
   const placeholderText = getConditionalData((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('%s', 'zenboards'), (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_4__.capitalizeFirstLetter)(currentSprint?.title)), (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Move card to backlog", "zenboards"), (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('%s', 'zenboards'), (0,_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_4__.capitalizeFirstLetter)(currentColumn?.title)));
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.Fragment, {
-    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(react_select__WEBPACK_IMPORTED_MODULE_2__["default"], {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.Fragment, {
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(react_select__WEBPACK_IMPORTED_MODULE_2__["default"], {
       options: stageOptions,
-      placeholder: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.Fragment, {
-        children: [placeholderText, /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Icon, {
+      placeholder: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.Fragment, {
+        children: [placeholderText, /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_chakra_ui_react__WEBPACK_IMPORTED_MODULE_7__.Icon, {
           as: react_icons_ri__WEBPACK_IMPORTED_MODULE_8__.RiArrowDownSLine,
           size: "sm"
         })]
@@ -20331,7 +20335,15 @@ function CardStage({
           } : {
             column_id: option.value
           })
-        }));
+        })).then(({
+          payload
+        }) => {
+          if (payload?.res) {
+            setValues({
+              ...payload?.res
+            });
+          }
+        });
       },
       defaultValue: defaultValue
     })
@@ -20497,7 +20509,7 @@ const ViewTask = ({
         ...cardData,
         labels: cardData?.labels?.length > 0 ? cardData.labels : "",
         due_date: cardData?.due_date ? cardData.due_date : "",
-        assignees: cardData?.assignees.map(item => item.id).join(','),
+        assignees: cardData?.assignees.length > 0 ? cardData?.assignees.map(item => item.id).join(',') : [],
         attachments: cardData?.attachments.length > 0 ? [...cardData.attachments, response.data.data] : [response.data.data]
       }));
     }
