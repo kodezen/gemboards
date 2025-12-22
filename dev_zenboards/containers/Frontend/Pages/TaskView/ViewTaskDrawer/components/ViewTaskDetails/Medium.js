@@ -245,7 +245,7 @@ const Medium = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenCheckl
                 </Flex>
 
                 {/* Attachments */}
-                {/* {values?.attachments.length > 0 && (
+                {values?.attachments?.length > 0 && (
                     <Flex padding="16px 0" direction="column">
                         <Flex alignItems="center" justifyContent="space-between" mb={4}>
                             <Text fontSize="16px" fontWeight="500" lineHeight="24px">
@@ -274,13 +274,21 @@ const Medium = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenCheckl
                                     <AttachmentViewer
                                         key={i}
                                         attachment={item}
-                                        idx={i}
+                                        onRemove={(attachmentID) => {
+                                            const payload = {
+                                                ...cardData,
+                                                attachments: cardData.attachments.filter(item => Number(item.id) !== Number(attachmentID)),
+                                            }
+                                            // todo: need api for removing attachments
+                                            // dispatch(updateCard(payload))
+                                            // dispatch(updateCardAttachment(payload))
+                                        }}
                                     />
                                 ))}
                             </Flex>
                         )}
                     </Flex>
-                )} */}
+                )}
 
                 {/* Checklist */}
                 <Checklist

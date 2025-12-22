@@ -24,7 +24,6 @@ import { upgradeProModal } from '@ZBRedux/slices/upgradeToProSlice/upgradeToProS
 import Pro2 from '@ZBComponents/ZBProTags/Pro2';
 import { add, editPen, flag, label, user } from '../../../../../../../../assets/staticIcons';
 import { fontBold } from '../../../../../../../../assets/scss/chakra';
-import { updateCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
 
 const Sidebar = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenChecklistPopover, setOpenChecklistPopover, priorityOptions, setIsEditingDesc, disableAssigneeEdit, formatForEdit, uploadFile, resizeCard, hasAssignees, }) => {
     const { values, setFieldValue } = useFormikContext();

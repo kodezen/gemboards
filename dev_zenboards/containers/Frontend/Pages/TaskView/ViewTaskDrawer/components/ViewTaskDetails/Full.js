@@ -34,7 +34,7 @@ const Full = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenChecklis
             className="zenboards-view-card__body"
             p="0"
         >
-            <Flex alignItems="flex-start" justifyContent="space-between" width="100%" height="calc(100vh - 55px)" bg="#fff" p="0 24px 24px 24px">
+            <Flex alignItems="flex-start" justifyContent="space-between" width="100%" height="calc(100vh - 55px)" bg="#fff" p="0 0px 24px 24px">
                 <Box width="calc(65% - 0px)"
                     css={{
                         '&::-webkit-scrollbar': {
@@ -191,7 +191,7 @@ const Full = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenChecklis
                                         priorityOptions.find(
                                             opt =>
                                                 opt.value === values?.priority?.slug ||
-                                                opt.value === values.priority
+                                                opt.value === values?.priority
                                         ) || null
                                     }
                                     onChange={(selected) => {
@@ -275,7 +275,7 @@ const Full = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenChecklis
                     </Flex>
 
                     {/* Attachments */}
-                    {/* {values?.attachments.length > 0 && (
+                    {values?.attachments?.length > 0 && (
                         <Flex padding="16px 0" direction="column">
                             <Flex alignItems="center" justifyContent="space-between" mb={4}>
                                 <Text fontSize="16px" fontWeight="500" lineHeight="24px">
@@ -304,13 +304,21 @@ const Full = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenChecklis
                                         <AttachmentViewer
                                             key={i}
                                             attachment={item}
-                                            idx={i}
+                                            onRemove={(attachmentID) => {
+                                                const payload = {
+                                                    ...cardData,
+                                                    attachments: cardData.attachments.filter(item => Number(item.id) !== Number(attachmentID)),
+                                                }
+                                                // todo: need api for removing attachments
+                                                // dispatch(updateCard(payload))
+                                                // dispatch(updateCardAttachment(payload))
+                                            }}
                                         />
                                     ))}
                                 </Flex>
                             )}
                         </Flex>
-                    )} */}
+                    )}
 
                     {/* Checklist */}
                     <Checklist
@@ -327,7 +335,7 @@ const Full = ({ currentBoard, cardData, isBacklog, isEditingDesc, isOpenChecklis
                     />
                 </Box>
 
-                <Box width="calc(35% - 0px)" pb="16px" borderLeft="1px solid var(--zenboards-border-color)" minHeight="100%" maxHeight="fit-content" overflowY="auto" height="calc(100vh - 55px)">
+                <Box width="calc(35% - 0px)" pb="16px" borderLeft="1px solid var(--zenboards-border-color)" minHeight="100%" maxHeight="fit-content" overflowY="auto">
                     <CommentsAndActivity cardData={cardData} resizeCard={resizeCard} />
                 </Box>
             </Flex>

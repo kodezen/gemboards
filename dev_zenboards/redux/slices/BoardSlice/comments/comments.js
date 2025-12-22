@@ -62,7 +62,7 @@ export const deleteTaskComment = createAsyncThunk('zenBoards/deleteTaskComment',
             .then((res) => {
                 thunkAPI.dispatch(
                     showNotification({
-                        message: __('Comment updated successfully', 'zenboards'),
+                        message: __('Comment deleted successfully', 'zenboards'),
                         isShow: true,
                         type: 'success',
                     })

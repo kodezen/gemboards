@@ -96,6 +96,7 @@ const CommentsAndActivity = ({ cardData, resizeCard }) => {
                             }}
                             overflowY={resizeCard === "full" ? "auto" : null}
                             bg="var(--zenboards-secondary-color)"
+                            height={resizeCard === "full" && "calc(100vh - 190px)"}
                         >
                             <Box p={resizeCard === "full" ? "0 16px" : "0 24px"}>
                                 {Boolean(values?.activity) && values?.activity.map((item) => (
@@ -183,17 +184,6 @@ const CommentsAndActivity = ({ cardData, resizeCard }) => {
                                                     maxHeight="200px"
                                                     style={{ caretColor: 'var(--zenboards-primary-color)', outlineColor: 'transparent' }}
                                                     value={editComment.content}
-                                                    onBlur={() => {
-                                                        dispatch(updateTaskComment({
-                                                            comment: editComment.content,
-                                                            comment_id: editComment.id,
-                                                            task_id: values.task_id,
-                                                            column_id: values?.column_id,
-                                                            board_id: values?.board_id
-                                                        })).then(() => {
-                                                            handleCancel()
-                                                        })
-                                                    }}
                                                     onChange={(e) => setEditComment({
                                                         id: item.id,
                                                         content: e.target.value
@@ -205,9 +195,6 @@ const CommentsAndActivity = ({ cardData, resizeCard }) => {
                                                         bg="var(--zenboards-primary-color)"
                                                         border="1px solid var(--zenboards-primary-color)"
                                                         padding="6px 14px"
-                                                        fontSize="14px"
-                                                        fontWeight="500"
-                                                        cursor="pointer"
                                                         height="auto"
                                                         minWidth="auto"
                                                         color="#fff"
@@ -229,8 +216,7 @@ const CommentsAndActivity = ({ cardData, resizeCard }) => {
                                                     <Button
                                                         bg="transparent"
                                                         border="1px solid var(--zenboards-border-color)"
-                                                        padding="6px 14px"
-                                                        cursor="pointer"
+                                                        padding="6px 14px" 
                                                         height="auto"
                                                         minWidth="auto"
                                                         color="var(--zenboards-font-black)"
