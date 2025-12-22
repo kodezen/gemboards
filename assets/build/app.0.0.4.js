@@ -20084,8 +20084,12 @@ function CardStage({
   const currentSprint = currentBoard?.sprints?.find(sprint => Number(sprint.id) === Number(cardData?.sprint_id));
   const currentColumn = currentBoard?.columns?.find(column => Number(column.id) === Number(cardData?.column_id));
   const isSprintTab = localStorage.getItem('zenboard-board-type-view') === 'active_sprint';
+
+  // For Kanban boards, isBacklog should always be false
+  const isKanbanBoard = currentBoard?.board_type === 'kanban';
+  const effectiveIsBacklog = isKanbanBoard ? false : isBacklog;
   const getConditionalData = (backlogWithSprint, backlogWithoutSprint, defaultVal) => {
-    if (!isBacklog) {
+    if (!effectiveIsBacklog) {
       return defaultVal;
     } else if (currentSprint) {
       return backlogWithSprint;
@@ -20162,7 +20166,7 @@ function CardStage({
         dispatch((0,_ZBRedux_slices_BoardSlice_cards_cards__WEBPACK_IMPORTED_MODULE_5__.moveCard)({
           card_id: cardData.id,
           board_id: Number(cardData.board_id),
-          ...(isBacklog ? {
+          ...(effectiveIsBacklog ? {
             sprint_id: option.value
           } : isSprintTab ? {
             sprint_id: currentSprint?.id,

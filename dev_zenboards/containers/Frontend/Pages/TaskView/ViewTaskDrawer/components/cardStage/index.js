@@ -6,7 +6,6 @@ import { capitalizeFirstLetter } from '@ZBUtils/helper';
 import { moveCard } from '@ZBRedux/slices/BoardSlice/cards/cards';
 import { useDispatch } from 'react-redux';
 import { Icon } from '@chakra-ui/react';
-
 //icons
 import { RiArrowDownSLine } from 'react-icons/ri';
 
@@ -26,9 +25,12 @@ export default function CardStage({
     const currentSprint = currentBoard?.sprints?.find((sprint) => Number(sprint.id) === Number(cardData?.sprint_id));
     const currentColumn = currentBoard?.columns?.find((column) => Number(column.id) === Number(cardData?.column_id));
     const isSprintTab = localStorage.getItem('zenboard-board-type-view') === 'active_sprint';
+    
+    const isKanbanBoard = currentBoard?.board_type === 'kanban';
+    const effectiveIsBacklog = isKanbanBoard ? false : isBacklog;
 
     const getConditionalData = (backlogWithSprint, backlogWithoutSprint, defaultVal) => {
-        if (!isBacklog) {
+        if (!effectiveIsBacklog) {
             return defaultVal;
         } else if (currentSprint) {
             return backlogWithSprint;
@@ -138,7 +140,7 @@ export default function CardStage({
                     dispatch(moveCard({
                         card_id: cardData.id,
                         board_id: Number(cardData.board_id),
-                        ...(isBacklog ? { sprint_id: option.value } : isSprintTab ? { sprint_id: currentSprint?.id, column_id: option.value } : { column_id: option.value })
+                        ...(effectiveIsBacklog ? { sprint_id: option.value } : isSprintTab ? { sprint_id: currentSprint?.id, column_id: option.value } : { column_id: option.value })
                     }))
                 }}
                 defaultValue={defaultValue}
