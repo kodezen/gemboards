@@ -3811,11 +3811,6 @@ const createCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncT
 const fetchCard = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAsyncThunk)('zenBoards/fetchCard', async (id, thunkAPI) => {
   try {
     const res = await _ZBUtils_helper__WEBPACK_IMPORTED_MODULE_1__.API.get(_ZBUtils_helper__WEBPACK_IMPORTED_MODULE_1__.namespace + 'cards/' + id);
-    thunkAPI.dispatch((0,_ZBRedux_slices_notificationSlice_notificationSlice__WEBPACK_IMPORTED_MODULE_3__.showNotification)({
-      message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Card fetched successfully', 'zenboards'),
-      isShow: true,
-      type: 'success'
-    }));
     return {
       res: res.data,
       columnId: res.data.column_id,
